@@ -994,7 +994,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_2_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1005,7 +1005,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_3_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1016,7 +1016,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_4_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1027,7 +1027,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_5_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1038,7 +1038,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_6_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1049,7 +1049,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_7_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1060,7 +1060,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_8_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1071,7 +1071,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_9_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1082,7 +1082,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_10_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1093,7 +1093,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_11_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1104,7 +1104,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_12_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1115,7 +1115,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_13_idle_",
 			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1126,7 +1126,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_14_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1137,7 +1137,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_15_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1148,7 +1148,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_16_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1159,7 +1159,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_17_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1170,7 +1170,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_18_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1181,7 +1181,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_19_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1192,7 +1192,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_20_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1203,7 +1203,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_21_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1214,7 +1214,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_22_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1225,7 +1225,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_23_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1236,7 +1236,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_24_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1247,7 +1247,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_25_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1258,7 +1258,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_98_26_idle_",
 			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1269,7 +1269,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_28_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1280,7 +1280,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_29_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1291,7 +1291,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_30_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1302,7 +1302,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_31_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1313,7 +1313,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_32_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1324,7 +1324,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_33_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1335,7 +1335,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_34_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1346,7 +1346,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_35_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1357,7 +1357,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_tv_36_idle_",
 			"frames": Array.from({ length: 17 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1368,7 +1368,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_sys_def_2_idle_",
 			"frames": Array.from({ length: 320 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1379,7 +1379,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_sys_def_3_idle_",
 			"frames": Array.from({ length: 320 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1390,7 +1390,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_sys_def_4_idle_",
 			"frames": Array.from({ length: 320 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1401,7 +1401,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_sys_def_4_sys_def_btn_over_in_",
 			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": 0
 		});
 
@@ -1412,7 +1412,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_sys_def_4_sys_def_btn_over_",
 			"frames": Array.from({ length: 320 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1423,7 +1423,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_sys_def_4_sys_def_btn_out_",
 			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": 0
 		});
 
@@ -1434,7 +1434,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_spy_drills_2_2_idle_",
 			"frames": Array.from({ length: 400 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1445,7 +1445,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_spy_drills_3_idle_",
 			"frames": Array.from({ length: 400 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1456,7 +1456,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_spy_drills_4_idle_",
 			"frames": Array.from({ length: 400 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1467,7 +1467,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_spy_drills_4_spy_drills_btn_over_in_",
 			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": 0
 		});
 
@@ -1478,7 +1478,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_spy_drills_4_spy_drills_btn_over_",
 			"frames": Array.from({ length: 400 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1489,7 +1489,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_spy_drills_4_spy_drills_btn_out_",
 			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": 0
 		});
 
@@ -1500,7 +1500,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_286_2_idle_",
 			"frames": Array.from({ length: 84 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1511,7 +1511,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_286_6_idle_",
 			"frames": Array.from({ length: 73 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1522,7 +1522,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_286_9_idle_",
 			"frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1533,7 +1533,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_286_10_idle_",
 			"frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1544,7 +1544,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_286_11_idle_",
 			"frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1555,7 +1555,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_286_12_idle_",
 			"frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1566,7 +1566,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_286_13_idle_",
 			"frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1577,7 +1577,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_background_286_14_idle_",
 			"frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1588,7 +1588,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_missions_2_idle_",
 			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1599,7 +1599,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_missions_2_missions_btn_over_",
 			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1610,7 +1610,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "agentlobby_missions_2_missions_btn_out_",
 			"frames": Array.from({ length: 10 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": 0
 		});
 
@@ -1621,7 +1621,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "DefineSprite_442/DefineSprite_442_",
 			"frames": Array.from({ length: 121 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": -1
 		});
 
@@ -1632,7 +1632,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "DefineSprite_296/DefineSprite_296_",
 			"frames": Array.from({ length: 10 }, (_, i) => String(i + 11).padStart(4, "0")),
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": 0
 		});
 
@@ -1643,7 +1643,7 @@ export class AgentLobbyScene extends RoomScene {
 			"textureKey": "agentlobby",
 			"framePrefix": "DefineSprite_296/DefineSprite_296_",
 			"frames": [...Array.from({ length: 10 }, (_, i) => String(i + 31).padStart(4, "0")), ...Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0"))],
-			"frameRate": 9,
+			"frameRate": 24,
 			"repeat": 0
 		});
 
@@ -1672,32 +1672,32 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby_background_98_24.play("agentlobby_background_98_24_idle_play");
 		agentlobby_background_98_25.play("agentlobby_background_98_25_idle_play");
 		agentlobby_background_98_26.play("agentlobby_background_98_26_idle_play");
-		this.tweens.add({ targets: agentlobby_tv_2, x: [856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856], duration: 12556, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_3, x: [870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870], duration: 12556, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_4, x: [884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884], duration: 12556, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_5, x: [898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898], duration: 12556, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_6, x: [912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912], duration: 12556, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_7, x: [926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926], duration: 12556, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_8, x: [940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940], duration: 12556, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_9, x: [954, 841], duration: 12556, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_10, x: [654.5, 655.5, 656.5, 657.5, 658.5, 659.5, 660.5, 661.5, 662.5, 663.5, 664.5, 665.5, 666.5, 667.5, 668.5, 669.5, 670.5, 671.5, 672.5, 673.5, 674.5, 675.5, 676.5, 677.5, 678.5, 679.5, 680.5, 681.5, 682.5, 683.5, 684.5, 685.5, 558.5, 559.5, 560.5, 561.5, 562.5, 563.5, 564.5, 565.5, 566.5, 567.5, 568.5, 569.5, 570.5, 571.5, 572.5, 573.5, 574.5, 575.5, 576.5, 577.5, 578.5, 579.5, 580.5, 581.5, 582.5, 583.5, 584.5, 585.5, 586.5, 587.5, 588.5, 589.5, 590.5, 591.5, 592.5, 593.5, 594.5, 595.5, 596.5, 597.5, 598.5, 599.5, 600.5, 601.5, 602.5, 603.5, 604.5, 605.5, 606.5, 607.5, 608.5, 609.5, 610.5, 611.5, 612.5, 613.5, 614.5, 615.5, 616.5, 617.5, 618.5, 619.5, 620.5, 621.5, 622.5, 623.5, 624.5, 625.5, 626.5, 627.5, 628.5, 629.5, 630.5, 631.5, 632.5, 633.5, 634.5, 635.5, 636.5, 637.5, 638.5, 639.5, 640.5, 641.5, 642.5, 643.5, 644.5, 645.5, 646.5, 647.5, 648.5, 649.5, 650.5, 651.5, 652.5, 653.5, 654.5], duration: 14222, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_11, x: [622.5, 623.5, 624.5, 625.5, 626.5, 627.5, 628.5, 629.5, 630.5, 631.5, 632.5, 633.5, 634.5, 635.5, 636.5, 637.5, 638.5, 639.5, 640.5, 641.5, 642.5, 643.5, 644.5, 645.5, 646.5, 647.5, 648.5, 649.5, 650.5, 651.5, 652.5, 653.5, 654.5, 655.5, 656.5, 657.5, 658.5, 659.5, 660.5, 661.5, 662.5, 663.5, 664.5, 665.5, 666.5, 667.5, 668.5, 669.5, 670.5, 671.5, 672.5, 673.5, 674.5, 675.5, 676.5, 677.5, 678.5, 679.5, 680.5, 681.5, 682.5, 683.5, 684.5, 685.5, 558.5, 559.5, 560.5, 561.5, 562.5, 563.5, 564.5, 565.5, 566.5, 567.5, 568.5, 569.5, 570.5, 571.5, 572.5, 573.5, 574.5, 575.5, 576.5, 577.5, 578.5, 579.5, 580.5, 581.5, 582.5, 583.5, 584.5, 585.5, 586.5, 587.5, 588.5, 589.5, 590.5, 591.5, 592.5, 593.5, 594.5, 595.5, 596.5, 597.5, 598.5, 599.5, 600.5, 601.5, 602.5, 603.5, 604.5, 605.5, 606.5, 607.5, 608.5, 609.5, 610.5, 611.5, 612.5, 613.5, 614.5, 615.5, 616.5, 617.5, 618.5, 619.5, 620.5, 621.5, 622.5], duration: 14222, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_12, x: [590.5, 591.5, 592.5, 593.5, 594.5, 595.5, 596.5, 597.5, 598.5, 599.5, 600.5, 601.5, 602.5, 603.5, 604.5, 605.5, 606.5, 607.5, 608.5, 609.5, 610.5, 611.5, 612.5, 613.5, 614.5, 615.5, 616.5, 617.5, 618.5, 619.5, 620.5, 621.5, 622.5, 623.5, 624.5, 625.5, 626.5, 627.5, 628.5, 629.5, 630.5, 631.5, 632.5, 633.5, 634.5, 635.5, 636.5, 637.5, 638.5, 639.5, 640.5, 641.5, 642.5, 643.5, 644.5, 645.5, 646.5, 647.5, 648.5, 649.5, 650.5, 651.5, 652.5, 653.5, 654.5, 655.5, 656.5, 657.5, 658.5, 659.5, 660.5, 661.5, 662.5, 663.5, 664.5, 665.5, 666.5, 667.5, 668.5, 669.5, 670.5, 671.5, 672.5, 673.5, 674.5, 675.5, 676.5, 677.5, 678.5, 679.5, 680.5, 681.5, 682.5, 683.5, 684.5, 685.5, 558.5, 559.5, 560.5, 561.5, 562.5, 563.5, 564.5, 565.5, 566.5, 567.5, 568.5, 569.5, 570.5, 571.5, 572.5, 573.5, 574.5, 575.5, 576.5, 577.5, 578.5, 579.5, 580.5, 581.5, 582.5, 583.5, 584.5, 585.5, 586.5, 587.5, 588.5, 589.5, 590.5], duration: 14222, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_13, x: [558.5, 686.5], duration: 14222, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_14, x: [654.5, 656.5, 658.5, 660.5, 662.5, 664.5, 666.5, 668.5, 670.5, 672.5, 674.5, 676.5, 678.5, 680.5, 682.5, 684.5, 558.5, 560.5, 562.5, 564.5, 566.5, 568.5, 570.5, 572.5, 574.5, 576.5, 578.5, 580.5, 582.5, 584.5, 586.5, 588.5, 590.5, 592.5, 594.5, 596.5, 598.5, 600.5, 602.5, 604.5, 606.5, 608.5, 610.5, 612.5, 614.5, 616.5, 618.5, 620.5, 622.5, 624.5, 626.5, 628.5, 630.5, 632.5, 634.5, 636.5, 638.5, 640.5, 642.5, 644.5, 646.5, 648.5, 650.5, 652.5, 654.5], duration: 7111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_15, x: [622.5, 624.5, 626.5, 628.5, 630.5, 632.5, 634.5, 636.5, 638.5, 640.5, 642.5, 644.5, 646.5, 648.5, 650.5, 652.5, 654.5, 656.5, 658.5, 660.5, 662.5, 664.5, 666.5, 668.5, 670.5, 672.5, 674.5, 676.5, 678.5, 680.5, 682.5, 684.5, 558.5, 560.5, 562.5, 564.5, 566.5, 568.5, 570.5, 572.5, 574.5, 576.5, 578.5, 580.5, 582.5, 584.5, 586.5, 588.5, 590.5, 592.5, 594.5, 596.5, 598.5, 600.5, 602.5, 604.5, 606.5, 608.5, 610.5, 612.5, 614.5, 616.5, 618.5, 620.5, 622.5], duration: 7111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_16, x: [590.5, 592.5, 594.5, 596.5, 598.5, 600.5, 602.5, 604.5, 606.5, 608.5, 610.5, 612.5, 614.5, 616.5, 618.5, 620.5, 622.5, 624.5, 626.5, 628.5, 630.5, 632.5, 634.5, 636.5, 638.5, 640.5, 642.5, 644.5, 646.5, 648.5, 650.5, 652.5, 654.5, 656.5, 658.5, 660.5, 662.5, 664.5, 666.5, 668.5, 670.5, 672.5, 674.5, 676.5, 678.5, 680.5, 682.5, 684.5, 558.5, 560.5, 562.5, 564.5, 566.5, 568.5, 570.5, 572.5, 574.5, 576.5, 578.5, 580.5, 582.5, 584.5, 586.5, 588.5, 590.5], duration: 7111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_17, x: [558.5, 686.5], duration: 7111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_18, x: [594, 593, 592, 591, 590, 589, 588, 587, 586, 585, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_19, x: [605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 685, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_20, x: [612.6, 611.6, 610.6, 609.6, 608.6, 607.6, 606.6, 605.6, 604.6, 603.6, 602.6, 601.6, 600.6, 599.6, 598.6, 597.6, 596.6, 595.6, 594.6, 593.6, 592.6, 591.6, 590.6, 589.6, 588.6, 587.6, 586.6, 585.6, 684.6, 683.6, 682.6, 681.6, 680.6, 679.6, 678.6, 677.6, 676.6, 675.6, 674.6, 673.6, 672.6, 671.6, 670.6, 669.6, 668.6, 667.6, 666.6, 665.6, 664.6, 663.6, 662.6, 661.6, 660.6, 659.6, 658.6, 657.6, 656.6, 655.6, 654.6, 653.6, 652.6, 651.6, 650.6, 649.6, 648.6, 647.6, 646.6, 645.6, 644.6, 643.6, 642.6, 641.6, 640.6, 639.6, 638.6, 637.6, 636.6, 635.6, 634.6, 633.6, 632.6, 631.6, 630.6, 629.6, 628.6, 627.6, 626.6, 625.6, 624.6, 623.6, 622.6, 621.6, 620.6, 619.6, 618.6, 617.6, 616.6, 615.6, 614.6, 613.6, 612.6], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_21, x: [624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 585, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_22, x: [635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 685, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_23, x: [644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 585, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_24, x: [654.6, 653.6, 652.6, 651.6, 650.6, 649.6, 648.6, 647.6, 646.6, 645.6, 644.6, 643.6, 642.6, 641.6, 640.6, 639.6, 638.6, 637.6, 636.6, 635.6, 634.6, 633.6, 632.6, 631.6, 630.6, 629.6, 628.6, 627.6, 626.6, 625.6, 624.6, 623.6, 622.6, 621.6, 620.6, 619.6, 618.6, 617.6, 616.6, 615.6, 614.6, 613.6, 612.6, 611.6, 610.6, 609.6, 608.6, 607.6, 606.6, 605.6, 604.6, 603.6, 602.6, 601.6, 600.6, 599.6, 598.6, 597.6, 596.6, 595.6, 594.6, 593.6, 592.6, 591.6, 590.6, 589.6, 588.6, 587.6, 586.6, 585.6, 684.6, 683.6, 682.6, 681.6, 680.6, 679.6, 678.6, 677.6, 676.6, 675.6, 674.6, 673.6, 672.6, 671.6, 670.6, 669.6, 668.6, 667.6, 666.6, 665.6, 664.6, 663.6, 662.6, 661.6, 660.6, 659.6, 658.6, 657.6, 656.6, 655.6, 654.6], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_25, x: [665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 685, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_26, x: [674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 585, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674], duration: 11111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_tv_27, x: [684.6, 584.6], duration: 11111, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_2, x: [856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856], duration: 4708, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_3, x: [870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870], duration: 4708, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_4, x: [884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884], duration: 4708, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_5, x: [898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898], duration: 4708, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_6, x: [912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912], duration: 4708, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_7, x: [926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926], duration: 4708, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_8, x: [940, 939, 938, 937, 936, 935, 934, 933, 932, 931, 930, 929, 928, 927, 926, 925, 924, 923, 922, 921, 920, 919, 918, 917, 916, 915, 914, 913, 912, 911, 910, 909, 908, 907, 906, 905, 904, 903, 902, 901, 900, 899, 898, 897, 896, 895, 894, 893, 892, 891, 890, 889, 888, 887, 886, 885, 884, 883, 882, 881, 880, 879, 878, 877, 876, 875, 874, 873, 872, 871, 870, 869, 868, 867, 866, 865, 864, 863, 862, 861, 860, 859, 858, 857, 856, 855, 854, 853, 852, 851, 850, 849, 848, 847, 846, 845, 844, 843, 842, 954, 953, 952, 951, 950, 949, 948, 947, 946, 945, 944, 943, 942, 941, 940], duration: 4708, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_9, x: [954, 841], duration: 4708, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_10, x: [654.5, 655.5, 656.5, 657.5, 658.5, 659.5, 660.5, 661.5, 662.5, 663.5, 664.5, 665.5, 666.5, 667.5, 668.5, 669.5, 670.5, 671.5, 672.5, 673.5, 674.5, 675.5, 676.5, 677.5, 678.5, 679.5, 680.5, 681.5, 682.5, 683.5, 684.5, 685.5, 558.5, 559.5, 560.5, 561.5, 562.5, 563.5, 564.5, 565.5, 566.5, 567.5, 568.5, 569.5, 570.5, 571.5, 572.5, 573.5, 574.5, 575.5, 576.5, 577.5, 578.5, 579.5, 580.5, 581.5, 582.5, 583.5, 584.5, 585.5, 586.5, 587.5, 588.5, 589.5, 590.5, 591.5, 592.5, 593.5, 594.5, 595.5, 596.5, 597.5, 598.5, 599.5, 600.5, 601.5, 602.5, 603.5, 604.5, 605.5, 606.5, 607.5, 608.5, 609.5, 610.5, 611.5, 612.5, 613.5, 614.5, 615.5, 616.5, 617.5, 618.5, 619.5, 620.5, 621.5, 622.5, 623.5, 624.5, 625.5, 626.5, 627.5, 628.5, 629.5, 630.5, 631.5, 632.5, 633.5, 634.5, 635.5, 636.5, 637.5, 638.5, 639.5, 640.5, 641.5, 642.5, 643.5, 644.5, 645.5, 646.5, 647.5, 648.5, 649.5, 650.5, 651.5, 652.5, 653.5, 654.5], duration: 5333, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_11, x: [622.5, 623.5, 624.5, 625.5, 626.5, 627.5, 628.5, 629.5, 630.5, 631.5, 632.5, 633.5, 634.5, 635.5, 636.5, 637.5, 638.5, 639.5, 640.5, 641.5, 642.5, 643.5, 644.5, 645.5, 646.5, 647.5, 648.5, 649.5, 650.5, 651.5, 652.5, 653.5, 654.5, 655.5, 656.5, 657.5, 658.5, 659.5, 660.5, 661.5, 662.5, 663.5, 664.5, 665.5, 666.5, 667.5, 668.5, 669.5, 670.5, 671.5, 672.5, 673.5, 674.5, 675.5, 676.5, 677.5, 678.5, 679.5, 680.5, 681.5, 682.5, 683.5, 684.5, 685.5, 558.5, 559.5, 560.5, 561.5, 562.5, 563.5, 564.5, 565.5, 566.5, 567.5, 568.5, 569.5, 570.5, 571.5, 572.5, 573.5, 574.5, 575.5, 576.5, 577.5, 578.5, 579.5, 580.5, 581.5, 582.5, 583.5, 584.5, 585.5, 586.5, 587.5, 588.5, 589.5, 590.5, 591.5, 592.5, 593.5, 594.5, 595.5, 596.5, 597.5, 598.5, 599.5, 600.5, 601.5, 602.5, 603.5, 604.5, 605.5, 606.5, 607.5, 608.5, 609.5, 610.5, 611.5, 612.5, 613.5, 614.5, 615.5, 616.5, 617.5, 618.5, 619.5, 620.5, 621.5, 622.5], duration: 5333, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_12, x: [590.5, 591.5, 592.5, 593.5, 594.5, 595.5, 596.5, 597.5, 598.5, 599.5, 600.5, 601.5, 602.5, 603.5, 604.5, 605.5, 606.5, 607.5, 608.5, 609.5, 610.5, 611.5, 612.5, 613.5, 614.5, 615.5, 616.5, 617.5, 618.5, 619.5, 620.5, 621.5, 622.5, 623.5, 624.5, 625.5, 626.5, 627.5, 628.5, 629.5, 630.5, 631.5, 632.5, 633.5, 634.5, 635.5, 636.5, 637.5, 638.5, 639.5, 640.5, 641.5, 642.5, 643.5, 644.5, 645.5, 646.5, 647.5, 648.5, 649.5, 650.5, 651.5, 652.5, 653.5, 654.5, 655.5, 656.5, 657.5, 658.5, 659.5, 660.5, 661.5, 662.5, 663.5, 664.5, 665.5, 666.5, 667.5, 668.5, 669.5, 670.5, 671.5, 672.5, 673.5, 674.5, 675.5, 676.5, 677.5, 678.5, 679.5, 680.5, 681.5, 682.5, 683.5, 684.5, 685.5, 558.5, 559.5, 560.5, 561.5, 562.5, 563.5, 564.5, 565.5, 566.5, 567.5, 568.5, 569.5, 570.5, 571.5, 572.5, 573.5, 574.5, 575.5, 576.5, 577.5, 578.5, 579.5, 580.5, 581.5, 582.5, 583.5, 584.5, 585.5, 586.5, 587.5, 588.5, 589.5, 590.5], duration: 5333, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_13, x: [558.5, 686.5], duration: 5333, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_14, x: [654.5, 656.5, 658.5, 660.5, 662.5, 664.5, 666.5, 668.5, 670.5, 672.5, 674.5, 676.5, 678.5, 680.5, 682.5, 684.5, 558.5, 560.5, 562.5, 564.5, 566.5, 568.5, 570.5, 572.5, 574.5, 576.5, 578.5, 580.5, 582.5, 584.5, 586.5, 588.5, 590.5, 592.5, 594.5, 596.5, 598.5, 600.5, 602.5, 604.5, 606.5, 608.5, 610.5, 612.5, 614.5, 616.5, 618.5, 620.5, 622.5, 624.5, 626.5, 628.5, 630.5, 632.5, 634.5, 636.5, 638.5, 640.5, 642.5, 644.5, 646.5, 648.5, 650.5, 652.5, 654.5], duration: 2667, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_15, x: [622.5, 624.5, 626.5, 628.5, 630.5, 632.5, 634.5, 636.5, 638.5, 640.5, 642.5, 644.5, 646.5, 648.5, 650.5, 652.5, 654.5, 656.5, 658.5, 660.5, 662.5, 664.5, 666.5, 668.5, 670.5, 672.5, 674.5, 676.5, 678.5, 680.5, 682.5, 684.5, 558.5, 560.5, 562.5, 564.5, 566.5, 568.5, 570.5, 572.5, 574.5, 576.5, 578.5, 580.5, 582.5, 584.5, 586.5, 588.5, 590.5, 592.5, 594.5, 596.5, 598.5, 600.5, 602.5, 604.5, 606.5, 608.5, 610.5, 612.5, 614.5, 616.5, 618.5, 620.5, 622.5], duration: 2667, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_16, x: [590.5, 592.5, 594.5, 596.5, 598.5, 600.5, 602.5, 604.5, 606.5, 608.5, 610.5, 612.5, 614.5, 616.5, 618.5, 620.5, 622.5, 624.5, 626.5, 628.5, 630.5, 632.5, 634.5, 636.5, 638.5, 640.5, 642.5, 644.5, 646.5, 648.5, 650.5, 652.5, 654.5, 656.5, 658.5, 660.5, 662.5, 664.5, 666.5, 668.5, 670.5, 672.5, 674.5, 676.5, 678.5, 680.5, 682.5, 684.5, 558.5, 560.5, 562.5, 564.5, 566.5, 568.5, 570.5, 572.5, 574.5, 576.5, 578.5, 580.5, 582.5, 584.5, 586.5, 588.5, 590.5], duration: 2667, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_17, x: [558.5, 686.5], duration: 2667, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_18, x: [594, 593, 592, 591, 590, 589, 588, 587, 586, 585, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_19, x: [605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 685, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_20, x: [612.6, 611.6, 610.6, 609.6, 608.6, 607.6, 606.6, 605.6, 604.6, 603.6, 602.6, 601.6, 600.6, 599.6, 598.6, 597.6, 596.6, 595.6, 594.6, 593.6, 592.6, 591.6, 590.6, 589.6, 588.6, 587.6, 586.6, 585.6, 684.6, 683.6, 682.6, 681.6, 680.6, 679.6, 678.6, 677.6, 676.6, 675.6, 674.6, 673.6, 672.6, 671.6, 670.6, 669.6, 668.6, 667.6, 666.6, 665.6, 664.6, 663.6, 662.6, 661.6, 660.6, 659.6, 658.6, 657.6, 656.6, 655.6, 654.6, 653.6, 652.6, 651.6, 650.6, 649.6, 648.6, 647.6, 646.6, 645.6, 644.6, 643.6, 642.6, 641.6, 640.6, 639.6, 638.6, 637.6, 636.6, 635.6, 634.6, 633.6, 632.6, 631.6, 630.6, 629.6, 628.6, 627.6, 626.6, 625.6, 624.6, 623.6, 622.6, 621.6, 620.6, 619.6, 618.6, 617.6, 616.6, 615.6, 614.6, 613.6, 612.6], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_21, x: [624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 585, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_22, x: [635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 685, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_23, x: [644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 585, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_24, x: [654.6, 653.6, 652.6, 651.6, 650.6, 649.6, 648.6, 647.6, 646.6, 645.6, 644.6, 643.6, 642.6, 641.6, 640.6, 639.6, 638.6, 637.6, 636.6, 635.6, 634.6, 633.6, 632.6, 631.6, 630.6, 629.6, 628.6, 627.6, 626.6, 625.6, 624.6, 623.6, 622.6, 621.6, 620.6, 619.6, 618.6, 617.6, 616.6, 615.6, 614.6, 613.6, 612.6, 611.6, 610.6, 609.6, 608.6, 607.6, 606.6, 605.6, 604.6, 603.6, 602.6, 601.6, 600.6, 599.6, 598.6, 597.6, 596.6, 595.6, 594.6, 593.6, 592.6, 591.6, 590.6, 589.6, 588.6, 587.6, 586.6, 585.6, 684.6, 683.6, 682.6, 681.6, 680.6, 679.6, 678.6, 677.6, 676.6, 675.6, 674.6, 673.6, 672.6, 671.6, 670.6, 669.6, 668.6, 667.6, 666.6, 665.6, 664.6, 663.6, 662.6, 661.6, 660.6, 659.6, 658.6, 657.6, 656.6, 655.6, 654.6], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_25, x: [665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 685, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674, 673, 672, 671, 670, 669, 668, 667, 666, 665], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_26, x: [674, 673, 672, 671, 670, 669, 668, 667, 666, 665, 664, 663, 662, 661, 660, 659, 658, 657, 656, 655, 654, 653, 652, 651, 650, 649, 648, 647, 646, 645, 644, 643, 642, 641, 640, 639, 638, 637, 636, 635, 634, 633, 632, 631, 630, 629, 628, 627, 626, 625, 624, 623, 622, 621, 620, 619, 618, 617, 616, 615, 614, 613, 612, 611, 610, 609, 608, 607, 606, 605, 604, 603, 602, 601, 600, 599, 598, 597, 596, 595, 594, 593, 592, 591, 590, 589, 588, 587, 586, 585, 684, 683, 682, 681, 680, 679, 678, 677, 676, 675, 674], duration: 4167, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_tv_27, x: [684.6, 584.6], duration: 4167, repeat: -1, interpolation: "linear" });
 		agentlobby_tv_28.play("agentlobby_tv_28_idle_play");
 		agentlobby_tv_29.play("agentlobby_tv_29_idle_play");
 		agentlobby_tv_30.play("agentlobby_tv_30_idle_play");
@@ -1714,12 +1714,12 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby_spy_drills_3.play("agentlobby_spy_drills_3_idle_play");
 		agentlobby_spy_drills_4.play("agentlobby_spy_drills_4_idle_play");
 		agentlobby_background_286_2.play("agentlobby_background_286_2_idle_play");
-		this.tweens.add({ targets: agentlobby_background_286_3, x: [157.53, 158.65, 159.86, 160.97, 162.09, 163.3, 164.42, 165.54, 166.74, 167.86, 168.98, 170.18, 171.3, 88.67, 89.79, 90.99, 92.11, 93.23, 94.44, 95.56, 96.68, 97.88, 99, 100.12, 101.32, 102.44, 103.56, 104.77, 105.89, 107, 108.21, 109.33, 110.45, 111.65, 112.77, 113.89, 115.1, 116.22, 117.33, 118.54, 119.66, 120.78, 121.98, 123.1, 124.22, 125.43, 126.54, 127.66, 128.87, 129.99, 131.11, 132.31, 133.43, 134.55, 135.75, 136.87, 137.99, 139.2, 140.32, 141.44, 142.64, 143.76, 144.88, 146.08, 147.2, 148.32, 149.53, 150.65, 151.76, 152.97, 154.09, 155.21, 156.41, 157.53], y: [11.64, 11.21, 10.74, 10.32, 9.89, 9.42, 8.99, 8.56, 8.1, 7.67, 7.24, 6.78, 6.35, 38.07, 37.64, 37.18, 36.75, 36.32, 35.86, 35.43, 35, 34.53, 34.1, 33.68, 33.21, 32.78, 32.35, 31.89, 31.46, 31.03, 30.57, 30.14, 29.71, 29.25, 28.82, 28.39, 27.93, 27.5, 27.07, 26.6, 26.17, 25.75, 25.28, 24.85, 24.42, 23.96, 23.53, 23.1, 22.64, 22.21, 21.78, 21.32, 20.89, 20.46, 20, 19.57, 19.14, 18.67, 18.24, 17.82, 17.35, 16.92, 16.49, 16.03, 15.6, 15.17, 14.71, 14.28, 13.85, 13.39, 12.96, 12.53, 12.07, 11.64], duration: 8111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_background_286_4, x: [142.86, 143.98, 145.18, 146.3, 147.42, 148.62, 149.74, 150.86, 152.07, 153.19, 154.3, 155.51, 156.63, 157.75, 158.95, 160.07, 161.19, 162.4, 163.51, 164.63, 165.84, 166.96, 168.08, 169.28, 170.4, 87.77, 88.89, 90.09, 91.21, 92.33, 93.53, 94.65, 95.77, 96.98, 98.1, 99.22, 100.42, 101.54, 102.66, 103.86, 104.98, 106.1, 107.31, 108.43, 109.54, 110.75, 111.87, 112.99, 114.19, 115.31, 116.43, 117.64, 118.75, 119.87, 121.08, 122.2, 123.32, 124.52, 125.64, 126.76, 127.96, 129.08, 130.2, 131.41, 132.53, 133.65, 134.85, 135.97, 137.09, 138.29, 139.41, 140.53, 141.74, 142.86], y: [15.05, 14.62, 14.16, 13.73, 13.3, 12.83, 12.41, 11.98, 11.51, 11.08, 10.65, 10.19, 9.76, 9.33, 8.87, 8.44, 8.01, 7.55, 7.12, 6.69, 6.23, 5.8, 5.37, 4.91, 4.48, 36.2, 35.77, 35.3, 34.87, 34.44, 33.98, 33.55, 33.12, 32.66, 32.23, 31.8, 31.34, 30.91, 30.48, 30.02, 29.59, 29.16, 28.69, 28.27, 27.84, 27.37, 26.94, 26.51, 26.05, 25.62, 25.19, 24.73, 24.3, 23.87, 23.41, 22.98, 22.55, 22.09, 21.66, 21.23, 20.76, 20.34, 19.91, 19.44, 19.01, 18.58, 18.12, 17.69, 17.26, 16.8, 16.37, 15.94, 15.48, 15.05], duration: 8111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_background_286_5, x: [129.93, 131.05, 132.26, 133.37, 134.49, 135.7, 136.82, 137.94, 139.14, 140.26, 141.38, 142.58, 143.7, 144.82, 146.03, 147.15, 148.27, 149.47, 150.59, 151.71, 152.91, 154.03, 155.15, 156.36, 157.48, 158.6, 159.8, 160.92, 162.04, 163.24, 164.36, 165.48, 166.69, 167.81, 168.92, 170.13, 171.25, 88.62, 89.73, 90.94, 92.06, 93.18, 94.38, 95.5, 96.62, 97.83, 98.94, 100.06, 101.27, 102.39, 103.51, 104.71, 105.83, 106.95, 108.15, 109.27, 110.39, 111.6, 112.72, 113.84, 115.04, 116.16, 117.28, 118.48, 119.6, 120.72, 121.93, 123.05, 124.16, 125.37, 126.49, 127.61, 128.81, 129.93], y: [22.24, 21.81, 21.34, 20.92, 20.49, 20.02, 19.59, 19.16, 18.7, 18.27, 17.84, 17.38, 16.95, 16.52, 16.06, 15.63, 15.2, 14.74, 14.31, 13.88, 13.41, 12.99, 12.56, 12.09, 11.66, 11.23, 10.77, 10.34, 9.91, 9.45, 9.02, 8.59, 8.13, 7.7, 7.27, 6.81, 6.38, 38.1, 37.67, 37.2, 36.77, 36.35, 35.88, 35.45, 35.02, 34.56, 34.13, 33.7, 33.24, 32.81, 32.38, 31.92, 31.49, 31.06, 30.6, 30.17, 29.74, 29.27, 28.84, 28.42, 27.95, 27.52, 27.09, 26.63, 26.2, 25.77, 25.31, 24.88, 24.45, 23.99, 23.56, 23.13, 22.67, 22.24], duration: 8111, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_background_286_3, x: [157.53, 158.65, 159.86, 160.97, 162.09, 163.3, 164.42, 165.54, 166.74, 167.86, 168.98, 170.18, 171.3, 88.67, 89.79, 90.99, 92.11, 93.23, 94.44, 95.56, 96.68, 97.88, 99, 100.12, 101.32, 102.44, 103.56, 104.77, 105.89, 107, 108.21, 109.33, 110.45, 111.65, 112.77, 113.89, 115.1, 116.22, 117.33, 118.54, 119.66, 120.78, 121.98, 123.1, 124.22, 125.43, 126.54, 127.66, 128.87, 129.99, 131.11, 132.31, 133.43, 134.55, 135.75, 136.87, 137.99, 139.2, 140.32, 141.44, 142.64, 143.76, 144.88, 146.08, 147.2, 148.32, 149.53, 150.65, 151.76, 152.97, 154.09, 155.21, 156.41, 157.53], y: [11.64, 11.21, 10.74, 10.32, 9.89, 9.42, 8.99, 8.56, 8.1, 7.67, 7.24, 6.78, 6.35, 38.07, 37.64, 37.18, 36.75, 36.32, 35.86, 35.43, 35, 34.53, 34.1, 33.68, 33.21, 32.78, 32.35, 31.89, 31.46, 31.03, 30.57, 30.14, 29.71, 29.25, 28.82, 28.39, 27.93, 27.5, 27.07, 26.6, 26.17, 25.75, 25.28, 24.85, 24.42, 23.96, 23.53, 23.1, 22.64, 22.21, 21.78, 21.32, 20.89, 20.46, 20, 19.57, 19.14, 18.67, 18.24, 17.82, 17.35, 16.92, 16.49, 16.03, 15.6, 15.17, 14.71, 14.28, 13.85, 13.39, 12.96, 12.53, 12.07, 11.64], duration: 3042, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_background_286_4, x: [142.86, 143.98, 145.18, 146.3, 147.42, 148.62, 149.74, 150.86, 152.07, 153.19, 154.3, 155.51, 156.63, 157.75, 158.95, 160.07, 161.19, 162.4, 163.51, 164.63, 165.84, 166.96, 168.08, 169.28, 170.4, 87.77, 88.89, 90.09, 91.21, 92.33, 93.53, 94.65, 95.77, 96.98, 98.1, 99.22, 100.42, 101.54, 102.66, 103.86, 104.98, 106.1, 107.31, 108.43, 109.54, 110.75, 111.87, 112.99, 114.19, 115.31, 116.43, 117.64, 118.75, 119.87, 121.08, 122.2, 123.32, 124.52, 125.64, 126.76, 127.96, 129.08, 130.2, 131.41, 132.53, 133.65, 134.85, 135.97, 137.09, 138.29, 139.41, 140.53, 141.74, 142.86], y: [15.05, 14.62, 14.16, 13.73, 13.3, 12.83, 12.41, 11.98, 11.51, 11.08, 10.65, 10.19, 9.76, 9.33, 8.87, 8.44, 8.01, 7.55, 7.12, 6.69, 6.23, 5.8, 5.37, 4.91, 4.48, 36.2, 35.77, 35.3, 34.87, 34.44, 33.98, 33.55, 33.12, 32.66, 32.23, 31.8, 31.34, 30.91, 30.48, 30.02, 29.59, 29.16, 28.69, 28.27, 27.84, 27.37, 26.94, 26.51, 26.05, 25.62, 25.19, 24.73, 24.3, 23.87, 23.41, 22.98, 22.55, 22.09, 21.66, 21.23, 20.76, 20.34, 19.91, 19.44, 19.01, 18.58, 18.12, 17.69, 17.26, 16.8, 16.37, 15.94, 15.48, 15.05], duration: 3042, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_background_286_5, x: [129.93, 131.05, 132.26, 133.37, 134.49, 135.7, 136.82, 137.94, 139.14, 140.26, 141.38, 142.58, 143.7, 144.82, 146.03, 147.15, 148.27, 149.47, 150.59, 151.71, 152.91, 154.03, 155.15, 156.36, 157.48, 158.6, 159.8, 160.92, 162.04, 163.24, 164.36, 165.48, 166.69, 167.81, 168.92, 170.13, 171.25, 88.62, 89.73, 90.94, 92.06, 93.18, 94.38, 95.5, 96.62, 97.83, 98.94, 100.06, 101.27, 102.39, 103.51, 104.71, 105.83, 106.95, 108.15, 109.27, 110.39, 111.6, 112.72, 113.84, 115.04, 116.16, 117.28, 118.48, 119.6, 120.72, 121.93, 123.05, 124.16, 125.37, 126.49, 127.61, 128.81, 129.93], y: [22.24, 21.81, 21.34, 20.92, 20.49, 20.02, 19.59, 19.16, 18.7, 18.27, 17.84, 17.38, 16.95, 16.52, 16.06, 15.63, 15.2, 14.74, 14.31, 13.88, 13.41, 12.99, 12.56, 12.09, 11.66, 11.23, 10.77, 10.34, 9.91, 9.45, 9.02, 8.59, 8.13, 7.7, 7.27, 6.81, 6.38, 38.1, 37.67, 37.2, 36.77, 36.35, 35.88, 35.45, 35.02, 34.56, 34.13, 33.7, 33.24, 32.81, 32.38, 31.92, 31.49, 31.06, 30.6, 30.17, 29.74, 29.27, 28.84, 28.42, 27.95, 27.52, 27.09, 26.63, 26.2, 25.77, 25.31, 24.88, 24.45, 23.99, 23.56, 23.13, 22.67, 22.24], duration: 3042, repeat: -1, interpolation: "linear" });
 		agentlobby_background_286_6.play("agentlobby_background_286_6_idle_play");
-		this.tweens.add({ targets: agentlobby_background_286_7, x: [102.43, 103.55, 104.76, 105.87, 106.99, 108.2, 109.32, 110.44, 111.64, 112.76, 113.88, 115.08, 116.2, 117.32, 118.53, 119.65, 120.77, 121.97, 123.09, 124.21, 125.41, 126.53, 127.65, 128.86, 129.98, 131.1, 132.3, 133.42, 134.54, 135.74, 136.86, 137.98, 139.19, 140.31, 141.42, 142.63, 143.75, 144.87, 146.07, 147.19, 148.31, 149.52, 150.63, 151.75, 152.96, 154.08, 155.2, 156.4, 157.52, 158.64, 159.84, 160.96, 162.08, 163.29, 164.41, 165.53, 166.73, 167.85, 168.97, 170.17, 171.29, 88.66, 89.78, 90.98, 92.1, 93.22, 94.43, 95.55, 96.66, 97.87, 98.99, 100.11, 101.31, 102.43], y: [32.74, 32.31, 31.84, 31.42, 30.99, 30.52, 30.09, 29.66, 29.2, 28.77, 28.34, 27.88, 27.45, 27.02, 26.56, 26.13, 25.7, 25.24, 24.81, 24.38, 23.91, 23.49, 23.06, 22.59, 22.16, 21.73, 21.27, 20.84, 20.41, 19.95, 19.52, 19.09, 18.63, 18.2, 17.77, 17.31, 16.88, 16.45, 15.98, 15.56, 15.13, 14.66, 14.23, 13.8, 13.34, 12.91, 12.48, 12.02, 11.59, 11.16, 10.7, 10.27, 9.84, 9.38, 8.95, 8.52, 8.05, 7.63, 7.2, 6.73, 6.3, 38.02, 37.59, 37.13, 36.7, 36.27, 35.81, 35.38, 34.95, 34.49, 34.06, 33.63, 33.17, 32.74], duration: 8111, repeat: -1, interpolation: "linear" });
-		this.tweens.add({ targets: agentlobby_background_286_8, x: [86.44, 87.56, 88.77, 89.89, 91, 92.21, 93.33, 94.45, 95.65, 96.77, 97.89, 99.1, 100.21, 101.33, 102.54, 103.66, 104.78, 105.98, 107.1, 108.22, 109.42, 110.54, 111.66, 112.87, 113.99, 115.11, 116.31, 117.43, 118.55, 119.75, 120.87, 121.99, 123.2, 124.32, 125.43, 126.64, 127.76, 128.88, 130.08, 131.2, 132.32, 133.53, 134.65, 135.76, 136.97, 138.09, 139.21, 140.41, 141.53, 142.65, 143.86, 144.97, 146.09, 147.3, 148.42, 149.54, 150.74, 151.86, 152.98, 154.18, 155.3, 156.42, 157.63, 158.75, 159.87, 161.07, 162.19, 163.31, 164.51, 165.63, 166.75, 167.96, 169.08, 170.19], y: [33.32, 32.89, 32.42, 31.99, 31.56, 31.1, 30.67, 30.24, 29.78, 29.35, 28.92, 28.46, 28.03, 27.6, 27.14, 26.71, 26.28, 25.82, 25.39, 24.96, 24.49, 24.06, 23.63, 23.17, 22.74, 22.31, 21.85, 21.42, 20.99, 20.53, 20.1, 19.67, 19.21, 18.78, 18.35, 17.89, 17.46, 17.03, 16.56, 16.13, 15.7, 15.24, 14.81, 14.38, 13.92, 13.49, 13.06, 12.6, 12.17, 11.74, 11.28, 10.85, 10.42, 9.96, 9.53, 9.1, 8.63, 8.2, 7.77, 7.31, 6.88, 6.45, 5.99, 5.56, 5.13, 4.67, 4.24, 3.81, 3.35, 2.92, 2.49, 2.03, 1.6, 1.17], duration: 8111, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_background_286_7, x: [102.43, 103.55, 104.76, 105.87, 106.99, 108.2, 109.32, 110.44, 111.64, 112.76, 113.88, 115.08, 116.2, 117.32, 118.53, 119.65, 120.77, 121.97, 123.09, 124.21, 125.41, 126.53, 127.65, 128.86, 129.98, 131.1, 132.3, 133.42, 134.54, 135.74, 136.86, 137.98, 139.19, 140.31, 141.42, 142.63, 143.75, 144.87, 146.07, 147.19, 148.31, 149.52, 150.63, 151.75, 152.96, 154.08, 155.2, 156.4, 157.52, 158.64, 159.84, 160.96, 162.08, 163.29, 164.41, 165.53, 166.73, 167.85, 168.97, 170.17, 171.29, 88.66, 89.78, 90.98, 92.1, 93.22, 94.43, 95.55, 96.66, 97.87, 98.99, 100.11, 101.31, 102.43], y: [32.74, 32.31, 31.84, 31.42, 30.99, 30.52, 30.09, 29.66, 29.2, 28.77, 28.34, 27.88, 27.45, 27.02, 26.56, 26.13, 25.7, 25.24, 24.81, 24.38, 23.91, 23.49, 23.06, 22.59, 22.16, 21.73, 21.27, 20.84, 20.41, 19.95, 19.52, 19.09, 18.63, 18.2, 17.77, 17.31, 16.88, 16.45, 15.98, 15.56, 15.13, 14.66, 14.23, 13.8, 13.34, 12.91, 12.48, 12.02, 11.59, 11.16, 10.7, 10.27, 9.84, 9.38, 8.95, 8.52, 8.05, 7.63, 7.2, 6.73, 6.3, 38.02, 37.59, 37.13, 36.7, 36.27, 35.81, 35.38, 34.95, 34.49, 34.06, 33.63, 33.17, 32.74], duration: 3042, repeat: -1, interpolation: "linear" });
+		this.tweens.add({ targets: agentlobby_background_286_8, x: [86.44, 87.56, 88.77, 89.89, 91, 92.21, 93.33, 94.45, 95.65, 96.77, 97.89, 99.1, 100.21, 101.33, 102.54, 103.66, 104.78, 105.98, 107.1, 108.22, 109.42, 110.54, 111.66, 112.87, 113.99, 115.11, 116.31, 117.43, 118.55, 119.75, 120.87, 121.99, 123.2, 124.32, 125.43, 126.64, 127.76, 128.88, 130.08, 131.2, 132.32, 133.53, 134.65, 135.76, 136.97, 138.09, 139.21, 140.41, 141.53, 142.65, 143.86, 144.97, 146.09, 147.3, 148.42, 149.54, 150.74, 151.86, 152.98, 154.18, 155.3, 156.42, 157.63, 158.75, 159.87, 161.07, 162.19, 163.31, 164.51, 165.63, 166.75, 167.96, 169.08, 170.19], y: [33.32, 32.89, 32.42, 31.99, 31.56, 31.1, 30.67, 30.24, 29.78, 29.35, 28.92, 28.46, 28.03, 27.6, 27.14, 26.71, 26.28, 25.82, 25.39, 24.96, 24.49, 24.06, 23.63, 23.17, 22.74, 22.31, 21.85, 21.42, 20.99, 20.53, 20.1, 19.67, 19.21, 18.78, 18.35, 17.89, 17.46, 17.03, 16.56, 16.13, 15.7, 15.24, 14.81, 14.38, 13.92, 13.49, 13.06, 12.6, 12.17, 11.74, 11.28, 10.85, 10.42, 9.96, 9.53, 9.1, 8.63, 8.2, 7.77, 7.31, 6.88, 6.45, 5.99, 5.56, 5.13, 4.67, 4.24, 3.81, 3.35, 2.92, 2.49, 2.03, 1.6, 1.17], duration: 3042, repeat: -1, interpolation: "linear" });
 		agentlobby_background_286_9.play("agentlobby_background_286_9_idle_play");
 		agentlobby_background_286_10.play("agentlobby_background_286_10_idle_play");
 		agentlobby_background_286_11.play("agentlobby_background_286_11_idle_play");
