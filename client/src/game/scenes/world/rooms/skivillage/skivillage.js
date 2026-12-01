@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
+import { SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_VILLAGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -289,9 +289,9 @@ export class SkiVillageScene extends RoomScene {
 		this.physics.add.existing(ski_village_beach_trigger);
 
 		// ski_village_epf_trigger
-		const ski_village_epf_trigger = this.add.ellipse(1294, 493, 128, 128);
-		ski_village_epf_trigger.scaleX = 1.5347843162227457;
-		ski_village_epf_trigger.scaleY = 0.49660786796186496;
+		const ski_village_epf_trigger = this.add.ellipse(1322, 512, 128, 128);
+		ski_village_epf_trigger.scaleX = 0.906;
+		ski_village_epf_trigger.scaleY = 0.531;
 		ski_village_epf_trigger.alpha = 0.001;
 		ski_village_epf_trigger.isFilled = true;
 		this.physics.add.existing(ski_village_epf_trigger);
@@ -331,9 +331,9 @@ export class SkiVillageScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_BEACH);
 		}]);
 
-		// this.triggers.push([ski_village_epf_trigger, () => {
-		//     onJoinRoomTrigger(SCENE_ROOM_EP);
-		// }]);
+		this.triggers.push([ski_village_epf_trigger, () => {
+			onJoinRoomTrigger(SCENE_ROOM_AGENT_LOBBY);
+		}]);
 
 		this.triggers.push([ski_village_puffle_wild_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_WILD);
