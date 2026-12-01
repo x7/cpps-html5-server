@@ -477,6 +477,7 @@ export class BookRoomScene extends RoomScene {
 
 		bookroom_news_paper_machine_2.play("bookroom_news_paper_machine_2_idle_play");
 		bookroom_news_paper_machine_3.play("bookroom_news_paper_machine_3_idle_play");
+		this.audioManager.play("bookroom_sfx_printingPress");
 		// Creating animations ends here
 
 		// book_room_walk_trigger_png

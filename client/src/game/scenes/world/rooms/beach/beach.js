@@ -113,16 +113,8 @@ export class BeachScene extends RoomScene {
 		beach_222.setOrigin(0, 0);
 
 		// beach_bucket
-		const beach_bucket = this.add.image(977.3, 585.9, "beach", "beach_bucket_idle_0001");
+		const beach_bucket = this.add.sprite(964.5, 504.6065, "beach", "beach_bucket_idle_0001");
 		beach_bucket.setOrigin(0, 0);
-
-		// beach_bucket_2
-		const beach_bucket_2 = this.add.sprite(981, 504.6065, "beach", "beach_bucket_2_idle_0001");
-		beach_bucket_2.setOrigin(0, 0);
-
-		// beach_bucket_2_cover
-		const beach_bucket_2_cover = this.add.image(977.3, 589.1, "beach", "beach_bucket_2_cover_idle_0001");
-		beach_bucket_2_cover.setOrigin(0, 0);
 
 		// beach_bucket_btn
 		const beach_bucket_btn = this.add.image(975.1, 576.9, "beach", "Shape_227");
@@ -172,10 +164,10 @@ export class BeachScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "beach_bucket_2_idle",
-			"phaserAnimationKey": "beach_bucket_2_idle_play",
+			"logicalAnimationKey": "beach_bucket_idle",
+			"phaserAnimationKey": "beach_bucket_idle_play",
 			"textureKey": "beach",
-			"framePrefix": "beach_bucket_2_idle_",
+			"framePrefix": "beach_bucket_idle_",
 			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -183,10 +175,10 @@ export class BeachScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "beach_bucket_2_bucket_btn_over_in",
-			"phaserAnimationKey": "beach_bucket_2_bucket_btn_over_in_play",
+			"logicalAnimationKey": "beach_bucket_bucket_btn_over_1",
+			"phaserAnimationKey": "beach_bucket_bucket_btn_over_1_play",
 			"textureKey": "beach",
-			"framePrefix": "beach_bucket_2_bucket_btn_over_in_",
+			"framePrefix": "beach_bucket_bucket_btn_over_1_",
 			"frames": Array.from({ length: 59 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": 0
@@ -194,13 +186,46 @@ export class BeachScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "beach_bucket_2_bucket_btn_over",
-			"phaserAnimationKey": "beach_bucket_2_bucket_btn_over_play",
+			"logicalAnimationKey": "beach_bucket_bucket_btn_over_2",
+			"phaserAnimationKey": "beach_bucket_bucket_btn_over_2_play",
 			"textureKey": "beach",
-			"framePrefix": "beach_bucket_2_bucket_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"framePrefix": "beach_bucket_bucket_btn_over_2_",
+			"frames": Array.from({ length: 58 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
-			"repeat": -1
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "beach_bucket_bucket_btn_over_3",
+			"phaserAnimationKey": "beach_bucket_bucket_btn_over_3_play",
+			"textureKey": "beach",
+			"framePrefix": "beach_bucket_bucket_btn_over_3_",
+			"frames": Array.from({ length: 58 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "beach_bucket_bucket_btn_over_4",
+			"phaserAnimationKey": "beach_bucket_bucket_btn_over_4_play",
+			"textureKey": "beach",
+			"framePrefix": "beach_bucket_bucket_btn_over_4_",
+			"frames": Array.from({ length: 51 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "beach_bucket_bucket_btn_over_5",
+			"phaserAnimationKey": "beach_bucket_bucket_btn_over_5_play",
+			"textureKey": "beach",
+			"framePrefix": "beach_bucket_bucket_btn_over_5_",
+			"frames": Array.from({ length: 78 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
 		});
 
 		this.tweens.add({ targets: beach_ship, y: [-8, -8.1, -8.2, -8.2, -8.3, -8.4, -8.5, -8.5, -8.6, -8.7, -8.8, -8.8, -8.9, -9, -9.1, -9.2, -9.2, -9.3, -9.4, -9.5, -9.5, -9.6, -9.7, -9.8, -9.8, -9.9, -10, -10.1, -10.2, -10.2, -10.3, -10.4, -10.5, -10.5, -10.6, -10.7, -10.8, -10.8, -10.9, -11, -11, -11, -11, -11, -11, -11, -11, -11, -11, -11, -10.9, -10.8, -10.8, -10.7, -10.6, -10.5, -10.5, -10.4, -10.3, -10.2, -10.2, -10.1, -10, -9.9, -9.9, -9.8, -9.7, -9.6, -9.6, -9.5, -9.4, -9.3, -9.3, -9.2, -9.1, -9, -9, -8.9, -8.8, -8.7, -8.7, -8.6, -8.5, -8.4, -8.4, -8.3, -8.2, -8.1, -8.1, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8, -8], duration: 4167, repeat: -1, interpolation: "linear" });
@@ -291,9 +316,8 @@ export class BeachScene extends RoomScene {
 		});
 
 		beach_bucket_btn.on("pointerover", () => {
-			beach_bucket_2.chain();
-			beach_bucket_2.play("beach_bucket_2_bucket_btn_over_in_play");
-			beach_bucket_2.chain({ key: "beach_bucket_2_bucket_btn_over_play", startFrame: 0 });
+			const beach_bucket_next = { "beach_bucket_idle_play": "beach_bucket_bucket_btn_over_1_play", "beach_bucket_bucket_btn_over_1_play": "beach_bucket_bucket_btn_over_2_play", "beach_bucket_bucket_btn_over_2_play": "beach_bucket_bucket_btn_over_3_play", "beach_bucket_bucket_btn_over_3_play": "beach_bucket_bucket_btn_over_4_play", "beach_bucket_bucket_btn_over_4_play": "beach_bucket_bucket_btn_over_5_play", "beach_bucket_bucket_btn_over_5_play": "beach_bucket_bucket_btn_over_1_play" };
+			beach_bucket.play(beach_bucket_next[beach_bucket.anims.currentAnim ? beach_bucket.anims.currentAnim.key : "beach_bucket_idle_play"]);
 		});
 		// All interactive events end here
 

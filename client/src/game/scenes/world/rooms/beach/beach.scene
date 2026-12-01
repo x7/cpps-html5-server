@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "nextId": 28,
+  "nextId": 26,
   "objects": [
     {
       "id": "o1",
@@ -366,46 +366,6 @@
     },
     {
       "id": "o19",
-      "name": "beach_bucket_2",
-      "x": 964.5,
-      "y": 504.59999999999997,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/beach.json",
-      "frame": "DefineSprite_259/DefineSprite_259_0001",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o20",
-      "name": "beach_bucket_2_cover",
-      "x": 964.5,
-      "y": 504.59999999999997,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/beach.json",
-      "frame": "DefineSprite_259/DefineSprite_259_0001",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o21",
       "name": "beach_bucket_btn",
       "x": 975.1,
       "y": 576.9,
@@ -428,7 +388,7 @@
       "height": 60.0
     },
     {
-      "id": "o22",
+      "id": "o20",
       "name": "beach_interface",
       "x": 239,
       "y": -81,
@@ -448,7 +408,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o23",
+      "id": "o21",
       "name": "beach_block",
       "x": 0,
       "y": 0,
@@ -468,7 +428,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o24",
+      "id": "o22",
       "name": "beach_light",
       "x": 341.40000000000003,
       "y": 356,
@@ -488,7 +448,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o25",
+      "id": "o23",
       "name": "beach_ship_2",
       "x": 506.09999999999997,
       "y": 252.3,
@@ -508,7 +468,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o26",
+      "id": "o24",
       "name": "beach_dock",
       "x": 1071.4,
       "y": 287.90000000000003,
@@ -528,7 +488,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o27",
+      "id": "o25",
       "name": "beach_village",
       "x": 770,
       "y": 252.3,
