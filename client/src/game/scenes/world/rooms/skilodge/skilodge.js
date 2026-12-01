@@ -1,284 +1,415 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
-import { SKI_LODGE_ATTIC_LIGHT_OFF, SKI_LODGE_ATTIC_LIGHT_ON, SKI_LODGE_FIREPLACE_CLOCK_BIRD, SKI_LODGE_ICE_FISHING_DOOR_CLOSE, SKI_LODGE_ICE_FISHING_DOOR_OPEN, SKI_LODGE_PUFFLE_WILD_DOOR_CLOSE, SKI_LODGE_PUFFLE_WILD_DOOR_OPEN, SKI_LODGE_ROOM_MUSIC, SKI_LODGE_SKI_VILLAGE_DOOR_CLOSE, SKI_LODGE_SKI_VILLAGE_DOOR_OPEN } from "../../../../audio/audioConstants";
+import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_ATTIC, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { RoomScene } from "../RoomScene";
+import { SKI_LODGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
-// TODO: Add attic light
-// TODO: Figure out how long the interval is between the bird coming out
+const ROOM_SOUNDS = [
+	"skilodge_sfx_DoorLClose.mp3",
+	"skilodge_sfx_DoorLOpen.mp3",
+	"skilodge_sfx_DoorMClose.mp3",
+	"skilodge_sfx_DoorMOpen.mp3",
+	"skilodge_sfx_DoorRClose.mp3",
+	"skilodge_sfx_DoorROpen.mp3",
+	"skilodge_sfx_LightOff.mp3",
+	"skilodge_sfx_LightOn.mp3",
+	"skilodge_sound_323.mp3"
+];
 
 export class SkiLodgeScene extends RoomScene {
-    constructor() {
-        super(SCENE_ROOM_SKI_LODGE);
-    }
+	constructor() {
+		super(SCENE_ROOM_SKI_LODGE);
+	}
 
-    init(data) {
-        super.init(data);
-    }
+	init(data) {
+		super.init(data);
+	}
 
-    preloadContent() {
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.PACK,
-            "name": "skilodge",
-            "paths": ["assets/world/rooms/skilodge/skilodge-pack.json"]
-        });
+	preloadContent() {
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "skilodge",
+			paths: ["assets/world/rooms/skilodge/skilodge-pack.json"]
+		});
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.IMAGE,
-            "name": "ski_lodge_walking_trigger",
-            "paths": ["assets/world/rooms/skilodge/ski_lodge_walking_trigger.png"]
-        });
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.IMAGE,
+			"name": "ski_lodge_walking_trigger",
+			"paths": ["assets/world/rooms/skilodge/ski_lodge_walking_trigger.png"]
+		});
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_ROOM_MUSIC,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_ROOM_MUSIC}.mp3`]
-        });
+		for(const file of ROOM_SOUNDS) {
+			this.assetManager.load({
+				scene: this,
+				type: ASSET_TYPES.AUDIO,
+				name: file.replace(/\.\w+$/, ""),
+				paths: ["assets/world/rooms/skilodge/" + file]
+			});
+		}
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_SKI_VILLAGE_DOOR_OPEN,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_SKI_VILLAGE_DOOR_OPEN}.mp3`]
-        });
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.AUDIO,
+			"name": SKI_LODGE_ROOM_MUSIC,
+			"paths": [`assets/world/rooms/skilodge/${SKI_LODGE_ROOM_MUSIC}.mp3`]
+		});
+	}
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_SKI_VILLAGE_DOOR_CLOSE,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_SKI_VILLAGE_DOOR_CLOSE}.mp3`]
-        });
+	createContent() {
+		// skilodge_background
+		const skilodge_background = this.add.image(-256.6, -355.5, "skilodge", "skilodge_background_idle_0001");
+		skilodge_background.setOrigin(0, 0);
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_PUFFLE_WILD_DOOR_OPEN,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_PUFFLE_WILD_DOOR_OPEN}.mp3`]
-        });
+		// skilodge_background_2
+		const skilodge_background_2 = this.add.sprite(388.1, 125.4, "skilodge", "skilodge_background_2_idle_0001");
+		skilodge_background_2.setOrigin(0, 0);
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_PUFFLE_WILD_DOOR_CLOSE,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_PUFFLE_WILD_DOOR_CLOSE}.mp3`]
-        });
+		// skilodge_background_2_cover
+		const skilodge_background_2_cover = this.add.image(383.8, 121, "skilodge", "skilodge_background_2_cover_idle_0001");
+		skilodge_background_2_cover.setOrigin(0, 0);
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_ICE_FISHING_DOOR_OPEN,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_ICE_FISHING_DOOR_OPEN}.mp3`]
-        });
+		// skilodge_puffle_btn
+		const skilodge_puffle_btn = this.add.image(356.3, 62, "skilodge", "Shape_82");
+		skilodge_puffle_btn.setOrigin(0, 0);
+		skilodge_puffle_btn.alpha = 0.001;
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_ICE_FISHING_DOOR_CLOSE,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_ICE_FISHING_DOOR_CLOSE}.mp3`]
-        });
+		// skilodge_attic_btn
+		const skilodge_attic_btn = this.add.image(1153.4927, 41.0727, "skilodge", "Shape_82");
+		skilodge_attic_btn.setOrigin(0, 0);
+		skilodge_attic_btn.scaleX = 1.3268;
+		skilodge_attic_btn.scaleY = 1.3548;
+		skilodge_attic_btn.alpha = 0.001;
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_ATTIC_LIGHT_ON,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_ATTIC_LIGHT_ON}.mp3`]
-        });
+		// skilodge_village_btn
+		const skilodge_village_btn = this.add.image(30.5647, 322.4563, "skilodge", "Shape_82");
+		skilodge_village_btn.setOrigin(0, 0);
+		skilodge_village_btn.scaleX = 0.9945;
+		skilodge_village_btn.scaleY = 0.9246;
+		skilodge_village_btn.angle = -38.3377;
+		skilodge_village_btn.alpha = 0.001;
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_ATTIC_LIGHT_OFF,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_ATTIC_LIGHT_OFF}.mp3`]
-        });
+		// skilodge_fish_btn
+		const skilodge_fish_btn = this.add.image(918.2, 60, "skilodge", "Shape_82");
+		skilodge_fish_btn.setOrigin(0, 0);
+		skilodge_fish_btn.alpha = 0.001;
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": SKI_LODGE_FIREPLACE_CLOCK_BIRD,
-            "paths": [`assets/world/rooms/skilodge/${SKI_LODGE_FIREPLACE_CLOCK_BIRD}.mp3`]
-        });
-    }
+		// skilodge_132
+		const skilodge_132 = this.add.image(1214, 414, "skilodge", "DefineSprite_132");
+		skilodge_132.setOrigin(0, 0);
 
-    createContent() {
-        // ski_lodge_main_background_png
-		const ski_lodge_main_background_png = this.add.image(724, 312, "skilodge", "ski_lodge_main_background.png");
-		ski_lodge_main_background_png.scaleX = 0.9544967509482533;
-		ski_lodge_main_background_png.scaleY = 1.0074732075370678;
+		// skilodge_134
+		const skilodge_134 = this.add.image(684.7, 413.9, "skilodge", "DefineSprite_134");
+		skilodge_134.setOrigin(0, 0);
 
-		// ski_lodge_fire_wood_png
-		const ski_lodge_fire_wood_png = this.add.image(1279, 541, "skilodge", "ski_lodge_fire_wood.png");
+		// skilodge_136
+		const skilodge_136 = this.add.image(547.1, 441.9, "skilodge", "DefineSprite_136");
+		skilodge_136.setOrigin(0, 0);
 
-		// ski_lodge_fireplace_inside_png
-		const ski_lodge_fireplace_inside_png = this.add.image(1380, 530, "skilodge", "ski_lodge_fireplace_inside.png");
+		// skilodge_138
+		const skilodge_138 = this.add.image(576.6, 362.7, "skilodge", "DefineSprite_138");
+		skilodge_138.setOrigin(0, 0);
 
-		// ski_lodge_fire0001_png
-		const ski_lodge_fire0001_png = this.add.sprite(1438, 592, "skilodge", "ski_lodge_fire0001.png");
+		// skilodge_140
+		const skilodge_140 = this.add.image(594.7, 519.9, "skilodge", "DefineSprite_140");
+		skilodge_140.setOrigin(0, 0);
 
-		// skI_lodge_fireplace_png
-		const skI_lodge_fireplace_png = this.add.image(1405, 351, "skilodge", "skI_lodge_fireplace.png");
-		skI_lodge_fireplace_png.scaleX = 0.7529036899647735;
-		skI_lodge_fireplace_png.scaleY = 1.0225332274804464;
+		// skilodge_142
+		const skilodge_142 = this.add.image(1011.6, 478.2, "skilodge", "DefineSprite_142");
+		skilodge_142.setOrigin(0, 0);
 
-		// ski_lodge_fireplace_thing_png
-		const ski_lodge_fireplace_thing_png = this.add.image(1372, 119, "skilodge", "ski_lodge_fireplace_thing.png");
+		// skilodge_145
+		const skilodge_145 = this.add.image(619.7, 718, "skilodge", "DefineSprite_145");
+		skilodge_145.setOrigin(0, 0);
 
-		// ski_lodge_ski_village_door0001_png
-		const ski_lodge_ski_village_door0001_png = this.add.image(109, 435, "skilodge", "ski_lodge_ski_village_door0001.png");
+		// skilodge_147
+		const skilodge_147 = this.add.image(503.8, 687.9, "skilodge", "DefineSprite_147");
+		skilodge_147.setOrigin(0, 0);
 
-		// ski_lodge_ski_village_door0002_png
-		const ski_lodge_ski_village_door0002_png = this.add.image(109, 435, "skilodge", "ski_lodge_ski_village_door0002.png");
-		ski_lodge_ski_village_door0002_png.visible = false;
+		// skilodge_village
+		const skilodge_village = this.add.sprite(28.1, 272.7, "skilodge", "DefineSprite_158/DefineSprite_158_0001");
+		skilodge_village.setOrigin(0, 0);
 
-		// ski_lodge_middle_floor_wood_png
-		const ski_lodge_middle_floor_wood_png = this.add.image(847, 487, "skilodge", "ski_lodge_middle_floor_wood.png");
+		// skilodge_159
+		const skilodge_159 = this.add.image(857.6, 541.7, "skilodge", "DefineSprite_159");
+		skilodge_159.setOrigin(0, 0);
 
-		// ski_lodge_left_floor_wood_png
-		const ski_lodge_left_floor_wood_png = this.add.image(596, 556, "skilodge", "ski_lodge_left_floor_wood.png");
+		// skilodge_161
+		const skilodge_161 = this.add.image(179.5, 359.8, "skilodge", "DefineSprite_161");
+		skilodge_161.setOrigin(0, 0);
 
-		// ski_lodge_purple_chair_png
-		const ski_lodge_purple_chair_png = this.add.image(676, 501, "skilodge", "ski_lodge_purple_chair.png");
+		// skilodge_178
+		const skilodge_178 = this.add.image(-40.8, 462.1, "skilodge", "DefineSprite_178");
+		skilodge_178.setOrigin(0, 0);
 
-		// ski_lodge_red_small_chair_png
-		const ski_lodge_red_small_chair_png = this.add.image(1065, 535, "skilodge", "ski_lodge_red_small_chair.png");
+		// skilodge_180
+		const skilodge_180 = this.add.image(75.6, 585.4, "skilodge", "DefineSprite_180");
+		skilodge_180.setOrigin(0, 0);
 
-		// ski_lodge_find_four_table_png
-		const ski_lodge_find_four_table_png = this.add.image(1004, 555, "skilodge", "ski_lodge_find_four_table.png");
+		// skilodge_182
+		const skilodge_182 = this.add.image(-141.5, 508.1, "skilodge", "DefineSprite_182");
+		skilodge_182.setOrigin(0, 0);
 
-		// ski_lodge_red_small_chair_png_1
-		const ski_lodge_red_small_chair_png_1 = this.add.image(878, 607, "skilodge", "ski_lodge_red_small_chair.png");
+		// skilodge_339
+		const skilodge_339 = this.add.image(1234.9, -48.9, "skilodge", "skilodge_339_idle_0001");
+		skilodge_339.setOrigin(0, 0);
 
-		// ski_lodge_find_four_table_png_1
-		const ski_lodge_find_four_table_png_1 = this.add.image(815, 632, "skilodge", "ski_lodge_find_four_table.png");
+		// skilodge_339_2
+		const skilodge_339_2 = this.add.sprite(1330.6432, 493.0196, "skilodge", "skilodge_339_2_idle_0001");
+		skilodge_339_2.setOrigin(0, 0);
 
-		// ski_lodge_find_four_table_png_2
-		const ski_lodge_find_four_table_png_2 = this.add.image(1039, 724, "skilodge", "ski_lodge_find_four_table.png");
+		// skilodge_339_2_cover
+		const skilodge_339_2_cover = this.add.image(1325.7, 488.9, "skilodge", "skilodge_339_2_cover_idle_0001");
+		skilodge_339_2_cover.setOrigin(0, 0);
 
-		// ski_village_find_four_bottom_right
-		const ski_village_find_four_bottom_right = this.add.image(1034, 679, "skilodge", "ski_village_find_four0001.png");
+		// skilodge_341
+		const skilodge_341 = this.add.image(1231.5, 729.8, "skilodge", "DefineSprite_341");
+		skilodge_341.setOrigin(0, 0);
 
-		// ski_village_find_four_top_left
-		const ski_village_find_four_top_left = this.add.image(820, 589, "skilodge", "ski_village_find_four0001.png");
-		ski_village_find_four_top_left.flipX = true;
+		// skilodge_343
+		const skilodge_343 = this.add.image(815.4, 264.1, "skilodge", "DefineSprite_343");
+		skilodge_343.setOrigin(0, 0);
 
-		// ski_village_find_four_top_right
-		const ski_village_find_four_top_right = this.add.image(1013, 513, "skilodge", "ski_village_find_four0001.png");
-		ski_village_find_four_top_right.flipX = true;
+		// skilodge_fish_door
+		const skilodge_fish_door = this.add.sprite(859.4, 55.7, "skilodge", "DefineSprite_352/DefineSprite_352_0001");
+		skilodge_fish_door.setOrigin(0, 0);
 
-		// ski_village_find_four_bottom_right_hovered
-		const ski_village_find_four_bottom_right_hovered = this.add.image(1034, 679, "skilodge", "ski_village_find_four0002.png");
-		ski_village_find_four_bottom_right_hovered.visible = false;
+		// skilodge_attic
+		const skilodge_attic = this.add.sprite(1163.2, -15.5, "skilodge", "DefineSprite_355/DefineSprite_355_0001");
+		skilodge_attic.setOrigin(0, 0);
 
-		// ski_village_find_four_top_left_hovered
-		const ski_village_find_four_top_left_hovered = this.add.image(820, 589, "skilodge", "ski_village_find_four0002.png");
-		ski_village_find_four_top_left_hovered.flipX = true;
-		ski_village_find_four_top_left_hovered.visible = false;
+		// skilodge_village_2
+		const skilodge_village_2 = this.add.image(314.8, 422.1, "skilodge", "DefineSprite_357");
+		skilodge_village_2.setOrigin(0, 0);
+		skilodge_village_2.scaleY = -1;
+		skilodge_village_2.angle = 180;
+		skilodge_village_2.visible = false;
 
-		// ski_village_find_four_top_right_hovered
-		const ski_village_find_four_top_right_hovered = this.add.image(1013, 513, "skilodge", "ski_village_find_four0002.png");
-		ski_village_find_four_top_right_hovered.flipX = true;
-		ski_village_find_four_top_right_hovered.visible = false;
+		// skilodge_fish
+		const skilodge_fish = this.add.image(898.8, 260, "skilodge", "DefineSprite_359");
+		skilodge_fish.setOrigin(0, 0);
+		skilodge_fish.visible = false;
 
-		// ski_lodge_purple_chair_side_png
-		const ski_lodge_purple_chair_side_png = this.add.image(641, 580, "skilodge", "ski_lodge_purple_chair_side.png");
+		// skilodge_attic_2
+		const skilodge_attic_2 = this.add.image(1181.9, 176.9, "skilodge", "DefineSprite_360");
+		skilodge_attic_2.setOrigin(0, 0);
+		skilodge_attic_2.visible = false;
 
-		// ski_lodge_corner_desk_png
-		const ski_lodge_corner_desk_png = this.add.image(165, 757, "skilodge", "ski_lodge_corner_desk.png");
-		ski_lodge_corner_desk_png.scaleX = 1.03704827341635;
+		// skilodge_table205
+		const skilodge_table205 = this.add.image(878.602, 533.2112, "skilodge", "DefineSprite_362");
+		skilodge_table205.setOrigin(0, 0);
+		skilodge_table205.visible = false;
 
-		// ski_lodge_corner_desk_draw_png
-		const ski_lodge_corner_desk_draw_png = this.add.image(66, 671, "skilodge", "ski_lodge_corner_desk_draw.png");
+		// skilodge_table206
+		const skilodge_table206 = this.add.image(748.702, 671.1112, "skilodge", "DefineSprite_362");
+		skilodge_table206.setOrigin(0, 0);
+		skilodge_table206.visible = false;
 
-		// ski_lodge_bottom_left_wood_png
-		const ski_lodge_bottom_left_wood_png = this.add.image(366, 751, "skilodge", "ski_lodge_bottom_left_wood.png");
+		// skilodge_table207
+		const skilodge_table207 = this.add.image(1036.702, 667.1112, "skilodge", "DefineSprite_362");
+		skilodge_table207.setOrigin(0, 0);
+		skilodge_table207.visible = false;
 
-		// skI_lodge_bottom_small_trees_png
-		const skI_lodge_bottom_small_trees_png = this.add.image(439, 827, "skilodge", "skI_lodge_bottom_small_trees.png");
+		// skilodge_pufflewild
+		const skilodge_pufflewild = this.add.image(359.1, 260, "skilodge", "DefineSprite_359");
+		skilodge_pufflewild.setOrigin(0, 0);
+		skilodge_pufflewild.visible = false;
 
-		// ski_lodge_bottom_right_red_chair_side_png
-		const ski_lodge_bottom_right_red_chair_side_png = this.add.image(1268, 841, "skilodge", "ski_lodge_bottom_right_red_chair_side.png");
+		// skilodge_table206_2
+		const skilodge_table206_2 = this.add.image(914.7, 601.6, "skilodge", "skilodge_table206_2_idle_0001");
+		skilodge_table206_2.setOrigin(0, 0);
+		skilodge_table206_2.scaleY = -1;
+		skilodge_table206_2.angle = 180;
 
-		// ski_lodge_bottom_right_wood_png
-		const ski_lodge_bottom_right_wood_png = this.add.image(1168, 743, "skilodge", "ski_lodge_bottom_right_wood.png");
-		ski_lodge_bottom_right_wood_png.scaleX = 1.0239230825145487;
-		ski_lodge_bottom_right_wood_png.scaleY = 1.0613961374489609;
+		// skilodge_table206_2_2
+		const skilodge_table206_2_2 = this.add.sprite(908.3, 553.1, "skilodge", "skilodge_table206_2_2_idle_0001");
+		skilodge_table206_2_2.setOrigin(0, 0);
+		skilodge_table206_2_2.scaleY = -1;
+		skilodge_table206_2_2.angle = 180;
 
-		// ski_lodge_top_left_wood_png
-		const ski_lodge_top_left_wood_png = this.add.image(94, 22, "skilodge", "ski_lodge_top_left_wood.png");
+		// skilodge_game_btn
+		const skilodge_game_btn = this.add.image(888.6, 554.9, "skilodge", "Shape_367");
+		skilodge_game_btn.setOrigin(0, 0);
+		skilodge_game_btn.scaleX = 2;
+		skilodge_game_btn.scaleY = -2;
+		skilodge_game_btn.angle = 180;
+		skilodge_game_btn.alpha = 0.001;
 
-		// ski_lodge_top_right_wood_png
-		const ski_lodge_top_right_wood_png = this.add.image(1387, 41, "skilodge", "ski_lodge_top_right_wood.png");
+		// skilodge_table207_2
+		const skilodge_table207_2 = this.add.image(1043.6, 643.1, "skilodge", "skilodge_table207_2_idle_0001");
+		skilodge_table207_2.setOrigin(0, 0);
 
-		// ski_lodge_corner_desk_keyboard_png
-		const ski_lodge_corner_desk_keyboard_png = this.add.image(203, 671, "skilodge", "ski_lodge_corner_desk_keyboard.png");
+		// skilodge_table207_2_2
+		const skilodge_table207_2_2 = this.add.sprite(1050, 594.6, "skilodge", "skilodge_table207_2_2_idle_0001");
+		skilodge_table207_2_2.setOrigin(0, 0);
 
-		// ski_lodge_corner_desk_mouse_pad_png
-		const ski_lodge_corner_desk_mouse_pad_png = this.add.image(285, 715, "skilodge", "ski_lodge_corner_desk_mouse_pad.png");
+		// skilodge_game_btn_2
+		const skilodge_game_btn_2 = this.add.image(1069.7, 596.4, "skilodge", "Shape_367");
+		skilodge_game_btn_2.setOrigin(0, 0);
+		skilodge_game_btn_2.scaleX = 2;
+		skilodge_game_btn_2.scaleY = 2;
+		skilodge_game_btn_2.alpha = 0.001;
 
-		// ski_lodge_corner_desk_chair_png
-		const ski_lodge_corner_desk_chair_png = this.add.image(105, 733, "skilodge", "ski_lodge_corner_desk_chair.png");
+		// skilodge_table205_2
+		const skilodge_table205_2 = this.add.image(1072.7, 493.6, "skilodge", "skilodge_table205_2_idle_0001");
+		skilodge_table205_2.setOrigin(0, 0);
+		skilodge_table205_2.scaleY = -1;
+		skilodge_table205_2.angle = 180;
 
-		// ski_lodge_corner_desk_chair_top_png
-		const ski_lodge_corner_desk_chair_top_png = this.add.image(90, 681, "skilodge", "ski_lodge_corner_desk_chair_top.png");
+		// skilodge_table205_2_2
+		const skilodge_table205_2_2 = this.add.sprite(1066.3, 445.1, "skilodge", "skilodge_table205_2_2_idle_0001");
+		skilodge_table205_2_2.setOrigin(0, 0);
+		skilodge_table205_2_2.scaleY = -1;
+		skilodge_table205_2_2.angle = 180;
 
-		// ski_lodge_corner_desk_books_png
-		const ski_lodge_corner_desk_books_png = this.add.image(41, 546, "skilodge", "ski_lodge_corner_desk_books.png");
+		// skilodge_game_btn_3
+		const skilodge_game_btn_3 = this.add.image(1046.6, 446.9, "skilodge", "Shape_367");
+		skilodge_game_btn_3.setOrigin(0, 0);
+		skilodge_game_btn_3.scaleX = 2;
+		skilodge_game_btn_3.scaleY = -2;
+		skilodge_game_btn_3.angle = 180;
+		skilodge_game_btn_3.alpha = 0.001;
 
-		// ski_lodge_corner_desk_paper_png
-		const ski_lodge_corner_desk_paper_png = this.add.image(135, 614, "skilodge", "ski_lodge_corner_desk_paper.png");
+		// skilodge_foreground_391
+		const skilodge_foreground_391 = this.add.image(-145.6, 459.3, "skilodge", "DefineSprite_391");
+		skilodge_foreground_391.setOrigin(0, 0);
 
-		// ski_lodge_corner_desk_telephone_png
-		const ski_lodge_corner_desk_telephone_png = this.add.image(233, 766, "skilodge", "ski_lodge_corner_desk_telephone.png");
+		// skilodge_foreground_394
+		const skilodge_foreground_394 = this.add.image(728.5, 458, "skilodge", "DefineSprite_394");
+		skilodge_foreground_394.setOrigin(0, 0);
 
-		// skI_lodge_corner_desk_monitor_png
-		const skI_lodge_corner_desk_monitor_png = this.add.image(225, 605, "skilodge", "skI_lodge_corner_desk_monitor.png");
+		// skilodge_foreground_396
+		const skilodge_foreground_396 = this.add.image(1239.1, -64.3, "skilodge", "DefineSprite_396");
+		skilodge_foreground_396.setOrigin(0, 0);
 
-		// ski_lodge_ice_fishing_door0001_png
-		const ski_lodge_ice_fishing_door0001_png = this.add.image(958, 197, "skilodge", "ski_lodge_ice_fishing_door0001.png");
-		ski_lodge_ice_fishing_door0001_png.scaleX = 0.9429719890817784;
+		// skilodge_foreground_398
+		const skilodge_foreground_398 = this.add.image(-161, -64.3, "skilodge", "DefineSprite_398");
+		skilodge_foreground_398.setOrigin(0, 0);
 
-		// ski_lodge_ice_fishing_door0002_png
-		const ski_lodge_ice_fishing_door0002_png = this.add.image(958, 197, "skilodge", "ski_lodge_ice_fishing_door0002.png");
-		ski_lodge_ice_fishing_door0002_png.scaleX = 0.9429719890817784;
-		ski_lodge_ice_fishing_door0002_png.visible = false;
+		// skilodge_lodge_cat_btn
+		const skilodge_lodge_cat_btn = this.add.zone(1446.25, 897, 125.3, 107.8);
 
-		// ski_lodge_fishing_bbox_png
-		const ski_lodge_fishing_bbox_png = this.add.image(835, 328, "skilodge", "ski_lodge_fishing_bbox.png");
+		// skilodge_lodge_cat_btn_up
+		const skilodge_lodge_cat_btn_up = this.add.image(1388.9, 848.7, "skilodge", "Shape_400");
+		skilodge_lodge_cat_btn_up.setOrigin(0, 0);
 
-		// ski_lodge_puffle_wild_door0001_png
-		const ski_lodge_puffle_wild_door0001_png = this.add.image(447, 224, "skilodge", "ski_lodge_puffle_wild_door0001.png");
+		// skilodge_lodge_cat_btn_down_over
+		const skilodge_lodge_cat_btn_down_over = this.add.image(1383.6, 844.2, "skilodge", "Shape_401");
+		skilodge_lodge_cat_btn_down_over.setOrigin(0, 0);
+		skilodge_lodge_cat_btn_down_over.visible = false;
 
-		// ski_lodge_puffle_wild_door0002_png
-		const ski_lodge_puffle_wild_door0002_png = this.add.image(447, 224, "skilodge", "ski_lodge_puffle_wild_door0002.png");
-		ski_lodge_puffle_wild_door0002_png.visible = false;
+		// skilodge_block
+		const skilodge_block = this.add.image(0, 0, "skilodge", "DefineSprite_406");
+		skilodge_block.setOrigin(0, 0);
+		skilodge_block.visible = false;
 
-		// ski_lodge_middle_acorn_png
-		const ski_lodge_middle_acorn_png = this.add.image(1358, 526, "skilodge", "ski_lodge_middle_acorn.png");
-		ski_lodge_middle_acorn_png.scaleX = 0.7520466978500754;
-		ski_lodge_middle_acorn_png.scaleY = 0.7703720608927987;
+		// Creating animations starts here
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_background_2_idle",
+			"phaserAnimationKey": "skilodge_background_2_idle_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_background_2_idle_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
 
-		// ski_lodge_top_acorn_png
-		const ski_lodge_top_acorn_png = this.add.image(1380, 553, "skilodge", "ski_lodge_top_acorn.png");
-		ski_lodge_top_acorn_png.scaleX = 0.75433373378549;
-		ski_lodge_top_acorn_png.scaleY = 0.7640753018972681;
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_background_2_puffle_btn_over",
+			"phaserAnimationKey": "skilodge_background_2_puffle_btn_over_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_background_2_puffle_btn_over_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
 
-		// ski_lodge_bottom_acorn_png
-		const ski_lodge_bottom_acorn_png = this.add.image(1331, 483, "skilodge", "ski_lodge_bottom_acorn.png");
-		ski_lodge_bottom_acorn_png.scaleX = 0.8092538428311327;
-		ski_lodge_bottom_acorn_png.scaleY = 0.8132610436151196;
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_339_2_idle",
+			"phaserAnimationKey": "skilodge_339_2_idle_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_339_2_idle_",
+			"frames": Array.from({ length: 20 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
 
-		// ski_lodge_clock_png
-		const ski_lodge_clock_png = this.add.image(1397, 383, "skilodge", "ski_lodge_clock.png");
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_table206_2_2_idle",
+			"phaserAnimationKey": "skilodge_table206_2_2_idle_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_table206_2_2_idle_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
 
-		// ski_lodge_bird_coming_out_of_clock0001_png
-		const ski_lodge_bird_coming_out_of_clock0001_png = this.add.sprite(1263, 363, "skilodge", "ski_lodge_bird_coming_out_of_clock0001.png");
-		ski_lodge_bird_coming_out_of_clock0001_png.flipX = true;
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_table206_2_2_table206_over",
+			"phaserAnimationKey": "skilodge_table206_2_2_table206_over_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_table206_2_2_table206_over_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
 
-        // ski_lodge_walking_trigger
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_table207_2_2_idle",
+			"phaserAnimationKey": "skilodge_table207_2_2_idle_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_table207_2_2_idle_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_table207_2_2_table207_over",
+			"phaserAnimationKey": "skilodge_table207_2_2_table207_over_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_table207_2_2_table207_over_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_table205_2_2_idle",
+			"phaserAnimationKey": "skilodge_table205_2_2_idle_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_table205_2_2_idle_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "skilodge_table205_2_2_table205_over",
+			"phaserAnimationKey": "skilodge_table205_2_2_table205_over_play",
+			"textureKey": "skilodge",
+			"framePrefix": "skilodge_table205_2_2_table205_over_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		skilodge_339_2.play("skilodge_339_2_idle_play");
+		// Creating animations ends here
+
+		// ski_lodge_walking_trigger
 		const ski_lodge_walking_trigger = this.physics.add.sprite(764, 474, "ski_lodge_walking_trigger");
 		ski_lodge_walking_trigger.alpha = 0.001;
 		ski_lodge_walking_trigger.alphaTopLeft = 0.001;
@@ -286,20 +417,27 @@ export class SkiLodgeScene extends RoomScene {
 		ski_lodge_walking_trigger.alphaBottomLeft = 0.001;
 		ski_lodge_walking_trigger.alphaBottomRight = 0.001;
 		ski_lodge_walking_trigger.body.setSize(1520, 960, false);
-        this.collisionMap = this.createCollisionMap(this, 764, 474, "ski_lodge_walking_trigger");
 
-		// ski_lodge_ice_fishing_game_trigge
-		const ski_lodge_ice_fishing_game_trigge = this.physics.add.sprite(983, 278, "skilodge", "ski_lodge_ice_fishing_game_trigger.png");
-		ski_lodge_ice_fishing_game_trigge.scaleX = 0.6754926524153833;
-		ski_lodge_ice_fishing_game_trigge.alpha = 0.001;
-		ski_lodge_ice_fishing_game_trigge.alphaTopLeft = 0.001;
-		ski_lodge_ice_fishing_game_trigge.alphaTopRight = 0.001;
-		ski_lodge_ice_fishing_game_trigge.alphaBottomLeft = 0.001;
-		ski_lodge_ice_fishing_game_trigge.alphaBottomRight = 0.001;
-		ski_lodge_ice_fishing_game_trigge.body.setSize(189, 74, false);
+		// skI_lodge_attic_trigger
+		const skI_lodge_attic_trigger = this.physics.add.sprite(1272, 255, "skilodge", "Trigger_skI_lodge_attic_trigger");
+		skI_lodge_attic_trigger.alpha = 0.001;
+		skI_lodge_attic_trigger.alphaTopLeft = 0.001;
+		skI_lodge_attic_trigger.alphaTopRight = 0.001;
+		skI_lodge_attic_trigger.alphaBottomLeft = 0.001;
+		skI_lodge_attic_trigger.alphaBottomRight = 0.001;
+		skI_lodge_attic_trigger.body.setSize(176, 183, false);
+
+		// ski_lodge_ski_village_trigger
+		const ski_lodge_ski_village_trigger = this.physics.add.sprite(60, 506, "skilodge", "Trigger_ski_lodge_ski_village_trigger");
+		ski_lodge_ski_village_trigger.scaleY = 0.6364569419401336;
+		ski_lodge_ski_village_trigger.alpha = 0.001;
+		ski_lodge_ski_village_trigger.alphaTopLeft = 0.001;
+		ski_lodge_ski_village_trigger.alphaTopRight = 0.001;
+		ski_lodge_ski_village_trigger.alphaBottomLeft = 0.001;
+		ski_lodge_ski_village_trigger.alphaBottomRight = 0.001;
 
 		// ski_lodge_puffle_wild_trigger
-		const ski_lodge_puffle_wild_trigger = this.physics.add.sprite(440, 280, "skilodge", "ski_lodge_puffle_wild_trigger.png");
+		const ski_lodge_puffle_wild_trigger = this.physics.add.sprite(440, 280, "skilodge", "Trigger_ski_lodge_puffle_wild_trigger");
 		ski_lodge_puffle_wild_trigger.scaleX = 0.6117869784785134;
 		ski_lodge_puffle_wild_trigger.alpha = 0.001;
 		ski_lodge_puffle_wild_trigger.alphaTopLeft = 0.001;
@@ -308,163 +446,154 @@ export class SkiLodgeScene extends RoomScene {
 		ski_lodge_puffle_wild_trigger.alphaBottomRight = 0.001;
 		ski_lodge_puffle_wild_trigger.body.setSize(189, 74, false);
 
-		// ski_lodge_ski_village_trigger
-		const ski_lodge_ski_village_trigger = this.physics.add.sprite(60, 506, "skilodge", "ski_lodge_ski_village_trigger.png");
-		ski_lodge_ski_village_trigger.scaleY = 0.6364569419401336;
-		ski_lodge_ski_village_trigger.alpha = 0.001;
-		ski_lodge_ski_village_trigger.alphaTopLeft = 0.001;
-		ski_lodge_ski_village_trigger.alphaTopRight = 0.001;
-		ski_lodge_ski_village_trigger.alphaBottomLeft = 0.001;
-		ski_lodge_ski_village_trigger.alphaBottomRight = 0.001;
+		this.collisionMap = this.createCollisionMap(this, 764, 474, "ski_lodge_walking_trigger");
 
-		// skI_lodge_attic_trigger
-		const skI_lodge_attic_trigger = this.physics.add.sprite(1272, 255, "skilodge", "skI_lodge_attic_trigger.png");
-		skI_lodge_attic_trigger.alpha = 0.001;
-		skI_lodge_attic_trigger.alphaTopLeft = 0.001;
-		skI_lodge_attic_trigger.alphaTopRight = 0.001;
-		skI_lodge_attic_trigger.alphaBottomLeft = 0.001;
-		skI_lodge_attic_trigger.alphaBottomRight = 0.001;
-		skI_lodge_attic_trigger.body.setSize(176, 183, false);
+		// Setting triggers starts here
+		this.triggers.push([ski_lodge_walking_trigger, () => {
+			onWalkingTrigger(this);
+		}]);
 
-        // Setting triggers starts here
-        this.triggers.push([ski_lodge_walking_trigger, () => {
-            onWalkingTrigger(this);
-        }]);
+		this.triggers.push([skI_lodge_attic_trigger, () => {
+			onJoinRoomTrigger(SCENE_ROOM_ATTIC);
+		}]);
 
-        this.triggers.push([skI_lodge_attic_trigger, () => {
-            onJoinRoomTrigger(SCENE_ROOM_ATTIC);
-        }]);
+		this.triggers.push([ski_lodge_ski_village_trigger, () => {
+			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+		}]);
 
-        this.triggers.push([ski_lodge_ski_village_trigger, () => {
-            onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
-        }]);
+		this.triggers.push([ski_lodge_puffle_wild_trigger, () => {
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_WILD);
+		}]);
 
-        this.triggers.push([ski_lodge_puffle_wild_trigger, () => {
-            onJoinRoomTrigger(SCENE_ROOM_PUFFLE_WILD);
-        }]);
+		this.triggers.push([ski_lodge_ski_village_trigger, () => {
+			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+		}]);
+		// Setting triggers ends here
 
-        this.triggers.push([ski_lodge_ski_village_trigger, () => {
-            onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
-        }]);
-        // Setting triggers ends here
+		// Setting all interactives sprites starts here
+		skilodge_puffle_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_attic_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_village_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_fish_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_game_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_game_btn_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_game_btn_3.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_lodge_cat_btn.setInteractive({ useHandCursor: true });
+		skilodge_table205_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_table206_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodge_table207_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		// Setting all interactives sprites ends here
 
-        // Creating animations starts here
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "ski_lodge_fireplace_fire_animation",
-            "phaserAnimationKey": "ski_lodge_fireplace_fire_animation_play",
-            "textureKey": "skilodge",
-            "framePrefix": "ski_lodge_fire",
-            "frames": Array.from({ length: 20 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		// All interactive events start here
+		skilodge_puffle_btn.on("pointerout", () => {
+			this.audioManager.play("skilodge_sfx_DoorRClose");
+			skilodge_background_2.play({ key: "skilodge_background_2_idle_play", startFrame: 0 });
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "ski_lodge_fireplace_bird_coming_out_animation",
-            "phaserAnimationKey": "ski_lodge_fireplace_bird_coming_out_animation_play",
-            "textureKey": "skilodge",
-            "framePrefix": "ski_lodge_bird_coming_out_of_clock",
-            "frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		skilodge_puffle_btn.on("pointerover", () => {
+			this.audioManager.play("skilodge_sfx_DoorROpen");
+			skilodge_background_2.play("skilodge_background_2_puffle_btn_over_play");
+		});
 
-        ski_lodge_fire0001_png.play("ski_lodge_fireplace_fire_animation_play");
-        // Creating animations ends here
+		skilodge_attic_btn.on("pointerout", () => {
+			this.audioManager.play("skilodge_sfx_LightOff");
+			skilodge_attic.setFrame("DefineSprite_355/DefineSprite_355_0001");
+		});
 
-        // Setting all interactives sprites starts here
-        ski_lodge_ski_village_door0001_png.setInteractive({ useHandCursor: true });
-        ski_lodge_ski_village_door0002_png.setInteractive({ useHandCursor: true });
-        ski_village_find_four_bottom_right.setInteractive({ useHandCursor: true });
-        ski_village_find_four_bottom_right_hovered.setInteractive({ useHandCursor: true });
-        ski_village_find_four_top_left.setInteractive({ useHandCursor: true });
-        ski_village_find_four_top_left_hovered.setInteractive({ useHandCursor: true });
-        ski_village_find_four_top_right.setInteractive({ useHandCursor: true });
-        ski_village_find_four_top_right_hovered.setInteractive({ useHandCursor: true });
-        ski_lodge_ice_fishing_door0001_png.setInteractive({ useHandCursor: true });
-        ski_lodge_ice_fishing_door0002_png.setInteractive({ useHandCursor: true });
-        ski_lodge_puffle_wild_door0001_png.setInteractive({ useHandCursor: true });
-        ski_lodge_puffle_wild_door0002_png.setInteractive({ useHandCursor: true });
-        // Setting all interactives sprites ends here
+		skilodge_attic_btn.on("pointerover", () => {
+			this.audioManager.play("skilodge_sfx_LightOn");
+			skilodge_attic.setFrame("DefineSprite_355/DefineSprite_355_0002");
+		});
 
-        // All interactive events start here
-        ski_lodge_ski_village_door0001_png.on("pointerover", () => {
-            ski_lodge_ski_village_door0001_png.visible = false;
-            ski_lodge_ski_village_door0002_png.visible = true;
-            this.audioManager.play(SKI_LODGE_SKI_VILLAGE_DOOR_OPEN);
-        });
+		skilodge_village_btn.on("pointerout", () => {
+			this.audioManager.play("skilodge_sfx_DoorLClose");
+			skilodge_village.setFrame("DefineSprite_158/DefineSprite_158_0001");
+		});
 
-        ski_lodge_ski_village_door0002_png.on("pointerout", () => {
-            ski_lodge_ski_village_door0001_png.visible = true;
-            ski_lodge_ski_village_door0002_png.visible = false;
-            this.audioManager.play(SKI_LODGE_SKI_VILLAGE_DOOR_CLOSE);
-        });
+		skilodge_village_btn.on("pointerover", () => {
+			this.audioManager.play("skilodge_sfx_DoorLOpen");
+			skilodge_village.setFrame("DefineSprite_158/DefineSprite_158_0002");
+		});
 
-        ski_village_find_four_bottom_right.on("pointerover", () => {
-            ski_village_find_four_bottom_right.visible = false;
-            ski_village_find_four_bottom_right_hovered.visible = true;
-        });
+		skilodge_fish_btn.on("pointerout", () => {
+			this.audioManager.play("skilodge_sfx_DoorRClose");
+			skilodge_fish_door.setFrame("DefineSprite_352/DefineSprite_352_0001");
+		});
 
-        ski_village_find_four_bottom_right_hovered.on("pointerout", () => {
-            ski_village_find_four_bottom_right.visible = true;
-            ski_village_find_four_bottom_right_hovered.visible = false;
-        });
+		skilodge_fish_btn.on("pointerover", () => {
+			this.audioManager.play("skilodge_sfx_DoorROpen");
+			skilodge_fish_door.setFrame("DefineSprite_352/DefineSprite_352_0002");
+		});
 
-        ski_village_find_four_top_left.on("pointerover", () => {
-            ski_village_find_four_top_left.visible = false;
-            ski_village_find_four_top_left_hovered.visible = true;
-        });
+		skilodge_lodge_cat_btn.on("pointerover", () => {
+			skilodge_lodge_cat_btn_up.visible = false;
+			skilodge_lodge_cat_btn_down_over.visible = true;
+		});
 
-        ski_village_find_four_top_left_hovered.on("pointerout", () => {
-            ski_village_find_four_top_left.visible = true;
-            ski_village_find_four_top_left_hovered.visible = false;
-        });
+		skilodge_lodge_cat_btn.on("pointerout", () => {
+			skilodge_lodge_cat_btn_up.visible = true;
+			skilodge_lodge_cat_btn_down_over.visible = false;
+		});
 
-        ski_village_find_four_top_right.on("pointerover", () => {
-            ski_village_find_four_top_right.visible = false;
-            ski_village_find_four_top_right_hovered.visible = true;
-        });
+		skilodge_table205_2.on("pointerover", () => {
+			skilodge_table205_2_2.play("skilodge_table205_2_2_table205_over_play");
+		});
 
-        ski_village_find_four_top_right_hovered.on("pointerout", () => {
-            ski_village_find_four_top_right.visible = true;
-            ski_village_find_four_top_right_hovered.visible = false;
-        });
+		skilodge_table205_2.on("pointerout", () => {
+			skilodge_table205_2_2.play({ key: "skilodge_table205_2_2_idle_play", startFrame: 0 });
+		});
 
-        ski_lodge_ice_fishing_door0001_png.on("pointerover", () => {
-            ski_lodge_ice_fishing_door0001_png.visible = false;
-            ski_lodge_ice_fishing_door0002_png.visible = true;
-            this.audioManager.play(SKI_LODGE_ICE_FISHING_DOOR_OPEN);
-        });
+		skilodge_table206_2.on("pointerover", () => {
+			skilodge_table206_2_2.play("skilodge_table206_2_2_table206_over_play");
+		});
 
-        ski_lodge_ice_fishing_door0002_png.on("pointerout", () => {
-            ski_lodge_ice_fishing_door0001_png.visible = true;
-            ski_lodge_ice_fishing_door0002_png.visible = false;
-            this.audioManager.play(SKI_LODGE_ICE_FISHING_DOOR_CLOSE);
-        });
+		skilodge_table206_2.on("pointerout", () => {
+			skilodge_table206_2_2.play({ key: "skilodge_table206_2_2_idle_play", startFrame: 0 });
+		});
 
-        ski_lodge_puffle_wild_door0001_png.on("pointerover", () => {
-            ski_lodge_puffle_wild_door0001_png.visible = false;
-            ski_lodge_puffle_wild_door0002_png.visible = true;
-            this.audioManager.play(SKI_LODGE_PUFFLE_WILD_DOOR_OPEN);
-        });
+		skilodge_table207_2.on("pointerover", () => {
+			skilodge_table207_2_2.play("skilodge_table207_2_2_table207_over_play");
+		});
 
-        ski_lodge_puffle_wild_door0002_png.on("pointerout", () => {
-            ski_lodge_puffle_wild_door0001_png.visible = true;
-            ski_lodge_puffle_wild_door0002_png.visible = false;
-            this.audioManager.play(SKI_LODGE_PUFFLE_WILD_DOOR_CLOSE);
-        });
+		skilodge_table207_2.on("pointerout", () => {
+			skilodge_table207_2_2.play({ key: "skilodge_table207_2_2_idle_play", startFrame: 0 });
+		});
 
-        this.audioManager.play(SKI_LODGE_ROOM_MUSIC);
-        // All interactive events ends here
+		skilodge_lodge_cat_btn.on("pointerup", () => {
+			// TODO: showGameUpgrades()
+		});
 
-        super.createContent(this);
-    }
+		skilodge_game_btn_3.on("pointerover", () => {
+			skilodge_table205_2_2.play("skilodge_table205_2_2_table205_over_play");
+		});
 
-    update() {
-        super.update();
-    }
+		skilodge_game_btn_3.on("pointerout", () => {
+			skilodge_table205_2_2.play({ key: "skilodge_table205_2_2_idle_play", startFrame: 0 });
+		});
+
+		skilodge_game_btn.on("pointerover", () => {
+			skilodge_table206_2_2.play("skilodge_table206_2_2_table206_over_play");
+		});
+
+		skilodge_game_btn.on("pointerout", () => {
+			skilodge_table206_2_2.play({ key: "skilodge_table206_2_2_idle_play", startFrame: 0 });
+		});
+
+		skilodge_game_btn_2.on("pointerover", () => {
+			skilodge_table207_2_2.play("skilodge_table207_2_2_table207_over_play");
+		});
+
+		skilodge_game_btn_2.on("pointerout", () => {
+			skilodge_table207_2_2.play({ key: "skilodge_table207_2_2_idle_play", startFrame: 0 });
+		});
+		// All interactive events end here
+
+		this.audioManager.play(SKI_LODGE_ROOM_MUSIC);
+
+		super.createContent(this);
+	}
+
+	update() {
+		super.update();
+	}
 }
