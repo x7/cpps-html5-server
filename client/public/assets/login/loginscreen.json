@@ -1,0 +1,229 @@
+{
+  "textures": [
+    {
+      "image": "loginscreen-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1520,
+        "h": 1703
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "login-screen/background",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "login-screen/backText",
+          "frame": {
+            "x": 709,
+            "y": 1650,
+            "w": 61,
+            "h": 29
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 118,
+            "y": 8,
+            "w": 61,
+            "h": 29
+          },
+          "sourceSize": {
+            "w": 288,
+            "h": 44
+          }
+        },
+        {
+          "filename": "login-screen/button",
+          "frame": {
+            "x": 605,
+            "y": 1543,
+            "w": 318,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 105
+          }
+        },
+        {
+          "filename": "login-screen/buttonDown",
+          "frame": {
+            "x": 925,
+            "y": 962,
+            "w": 318,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 105
+          }
+        },
+        {
+          "filename": "login-screen/buttonOver",
+          "frame": {
+            "x": 925,
+            "y": 1069,
+            "w": 318,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 105
+          }
+        },
+        {
+          "filename": "login-screen/checkbox",
+          "frame": {
+            "x": 660,
+            "y": 1650,
+            "w": 47,
+            "h": 46
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 7,
+            "w": 47,
+            "h": 46
+          },
+          "sourceSize": {
+            "w": 53,
+            "h": 53
+          }
+        },
+        {
+          "filename": "login-screen/checkboxChecked",
+          "frame": {
+            "x": 605,
+            "y": 1650,
+            "w": 53,
+            "h": 53
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 53,
+            "h": 53
+          },
+          "sourceSize": {
+            "w": 53,
+            "h": 53
+          }
+        },
+        {
+          "filename": "login-screen/createOver",
+          "frame": {
+            "x": 0,
+            "y": 1543,
+            "w": 603,
+            "h": 134
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 13,
+            "w": 603,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 621,
+            "h": 160
+          }
+        },
+        {
+          "filename": "login-screen/linkOver",
+          "frame": {
+            "x": 925,
+            "y": 1176,
+            "w": 430,
+            "h": 70
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 5,
+            "w": 430,
+            "h": 70
+          },
+          "sourceSize": {
+            "w": 440,
+            "h": 80
+          }
+        },
+        {
+          "filename": "login-screen/static",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 878,
+            "h": 579
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 186,
+            "y": 0,
+            "w": 878,
+            "h": 579
+          },
+          "sourceSize": {
+            "w": 1064,
+            "h": 588
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0"
+  }
+}

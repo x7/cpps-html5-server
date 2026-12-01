@@ -1,0 +1,124 @@
+{
+  "textures": [
+    {
+      "image": "sharedevice-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 724,
+        "h": 647
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "share-device/button",
+          "frame": {
+            "x": 348,
+            "y": 412,
+            "w": 233,
+            "h": 94
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 233,
+            "h": 94
+          },
+          "sourceSize": {
+            "w": 233,
+            "h": 94
+          }
+        },
+        {
+          "filename": "share-device/buttonDown",
+          "frame": {
+            "x": 348,
+            "y": 508,
+            "w": 233,
+            "h": 94
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 233,
+            "h": 94
+          },
+          "sourceSize": {
+            "w": 233,
+            "h": 94
+          }
+        },
+        {
+          "filename": "share-device/buttonOver",
+          "frame": {
+            "x": 348,
+            "y": 508,
+            "w": 233,
+            "h": 94
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 233,
+            "h": 94
+          },
+          "sourceSize": {
+            "w": 233,
+            "h": 94
+          }
+        },
+        {
+          "filename": "share-device/panel",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 724,
+            "h": 410
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 724,
+            "h": 410
+          },
+          "sourceSize": {
+            "w": 724,
+            "h": 410
+          }
+        },
+        {
+          "filename": "share-device/text",
+          "frame": {
+            "x": 0,
+            "y": 412,
+            "w": 346,
+            "h": 235
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 102,
+            "y": 3,
+            "w": 346,
+            "h": 235
+          },
+          "sourceSize": {
+            "w": 542,
+            "h": 290
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0"
+  }
+}

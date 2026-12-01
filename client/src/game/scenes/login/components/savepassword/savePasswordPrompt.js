@@ -1,227 +1,135 @@
-import { showWarningImage, getWarningImages } from './savePasswordPromptHelper.js';
 import { enableRememberMeBoxes } from '../../loginHelper.js';
 import { BaseScene } from '../../../baseScene.js';
 import { ASSET_TYPES } from '../../../../assets/assetTypes.js';
 import { SCENE_LOGIN, SCENE_LOGIN_SHARED_PASSWORD } from '../../../sceneNames.js';
+
+const SLIDE_DELAY = 70 / 24 * 1000;
 
 export class LoginSavePasswordPromptScene extends BaseScene {
 	constructor() {
 		super(SCENE_LOGIN_SHARED_PASSWORD);
 	}
 
-    init(data = {}) {
-        data["launchScene"] = true;
+	init(data = {}) {
+		data["launchScene"] = true;
 		super.init(data);
-        this.warningLoopInterval = 5;
 	}
 
-    preload() {
-        this.assetManager.load({
+	preload() {
+		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.BITMAP_FONT,
-			name: "BurbankSmallBold",
-			paths: ["assets/fonts/BurbankSmallBold.png", "assets/fonts/BurbankSmallBold.xml"]
+			type: ASSET_TYPES.PACK,
+			name: "savepassword",
+			paths: ["assets/login/savepassword-pack.json"]
 		});
-    }
+	}
 
 	createContent() {
+		// login_save_password_blocker
+		const login_save_password_blocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.25);
+		login_save_password_blocker.setOrigin(0, 0);
+
+		// login_save_password_illustration
+		const login_save_password_illustration = this.add.image(0, 0, "savepassword", "save-password/illustration1");
+		login_save_password_illustration.setOrigin(0, 0);
+
 		// login_save_password_background_gui
-		const login_save_password_background_gui = this.add.image(206, 127, "login", "login-screen/warn");
-		login_save_password_background_gui.scaleX = 0.972656358219807;
-		login_save_password_background_gui.scaleY = 0.842584334675681;
+		const login_save_password_background_gui = this.add.image(237.2, 109.3, "savepassword", "save-password/panel");
 		login_save_password_background_gui.setOrigin(0, 0);
 
-		// login_save_password_exit_button
-		const login_save_password_exit_button = this.add.image(1255, 153, "login", "login-screen/closeButton");
-		login_save_password_exit_button.scaleX = 0.9985073690921258;
-		login_save_password_exit_button.scaleY = 1.0064519825596057;
-		login_save_password_exit_button.setOrigin(0, 0);
-
-		// login_save_password_warning_text
-		const login_save_password_warning_text = this.add.bitmapText(322, 162, "BurbankSmallBold", "If you save your password here, anyone who uses this\ncomputer could access your account.");
-		login_save_password_warning_text.scaleX = 1.3178779364290758;
-		login_save_password_warning_text.scaleY = 1.4738023138103065;
-		login_save_password_warning_text.text = "If you save your password here, anyone who uses this\ncomputer could access your account.";
-		login_save_password_warning_text.fontSize = 26;
+		// login_save_password_message
+		const login_save_password_message = this.add.image(357.2, 304.3, "savepassword", "save-password/message1");
+		login_save_password_message.setOrigin(0, 0);
 
 		// login_save_password_save_password_button
-		const login_save_password_save_password_button = this.add.image(331, 694, "login", "login-screen/publicpromptbutton0001");
-		login_save_password_save_password_button.scaleX = 1.0923562963385764;
-		login_save_password_save_password_button.scaleY = 1.1410290142906796;
+		const login_save_password_save_password_button = this.add.image(318.2, 712.3, "savepassword", "save-password/button");
 		login_save_password_save_password_button.setOrigin(0, 0);
 
 		// login_save_password_dont_save_password_button
-		const login_save_password_dont_save_password_button = this.add.image(704, 694, "login", "login-screen/publicpromptbutton0001");
-		login_save_password_dont_save_password_button.scaleX = 1.0923562963385764;
-		login_save_password_dont_save_password_button.scaleY = 1.1410290142906796;
+		const login_save_password_dont_save_password_button = this.add.image(639.2, 713.3, "savepassword", "save-password/button");
 		login_save_password_dont_save_password_button.setOrigin(0, 0);
 
 		// login_save_password_learn_more_button
-		const login_save_password_learn_more_button = this.add.image(1054, 711, "login", "login-screen/publicpromptbutton0001");
-		login_save_password_learn_more_button.scaleX = 0.7780157557432849;
-		login_save_password_learn_more_button.scaleY = 0.8350722534314228;
+		const login_save_password_learn_more_button = this.add.image(1015.2, 743.3, "savepassword", "save-password/learnButton");
 		login_save_password_learn_more_button.setOrigin(0, 0);
 
-		// login_save_password_save_password_button_hover
-		const login_save_password_save_password_button_hover = this.add.image(331, 694, "login", "login-screen/publicpromptbutton0002");
-		login_save_password_save_password_button_hover.scaleX = 1.0923562963385764;
-		login_save_password_save_password_button_hover.scaleY = 1.1410290142906796;
-		login_save_password_save_password_button_hover.setOrigin(0, 0);
-		login_save_password_save_password_button_hover.visible = false;
+		// login_save_password_exit_button
+		const login_save_password_exit_button = this.add.image(1208.2, 117.3, "savepassword", "save-password/close");
+		login_save_password_exit_button.setOrigin(0, 0);
 
-		// login_save_password_dont_save_password_button_hover
-		const login_save_password_dont_save_password_button_hover = this.add.image(704, 694, "login", "login-screen/publicpromptbutton0002");
-		login_save_password_dont_save_password_button_hover.scaleX = 1.0923562963385764;
-		login_save_password_dont_save_password_button_hover.scaleY = 1.1410290142906796;
-		login_save_password_dont_save_password_button_hover.setOrigin(0, 0);
-		login_save_password_dont_save_password_button_hover.visible = false;
+		// login_save_password_labels
+		const login_save_password_labels = this.add.image(365.2, 736.3, "savepassword", "save-password/labels");
+		login_save_password_labels.setOrigin(0, 0);
 
-		// login_save_password_learn_more_button_hover
-		const login_save_password_learn_more_button_hover = this.add.image(1054, 711, "login", "login-screen/publicpromptbutton0002");
-		login_save_password_learn_more_button_hover.scaleX = 0.7780157557432849;
-		login_save_password_learn_more_button_hover.scaleY = 0.8350722534314228;
-		login_save_password_learn_more_button_hover.setOrigin(0, 0);
-		login_save_password_learn_more_button_hover.visible = false;
+		// Setting all interactives sprites starts here
+		login_save_password_blocker.setInteractive();
+		login_save_password_save_password_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		login_save_password_dont_save_password_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		login_save_password_learn_more_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		login_save_password_exit_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		// Setting all interactives sprites ends here
 
-		// login_save_password_save_password_text
-		const login_save_password_save_password_text = this.add.bitmapText(357, 725, "BurbankSmallBold", "Save Password");
-		login_save_password_save_password_text.scaleX = 1.6430386634219252;
-		login_save_password_save_password_text.scaleY = 2.150240600629912;
-		login_save_password_save_password_text.text = "Save Password";
-		login_save_password_save_password_text.fontSize = 20;
+		// All interactive events start here
+		this.setupButton(login_save_password_save_password_button, "button", () => {
+			enableRememberMeBoxes(this.sceneManager.get("LoginScene"));
+			this.closePrompt();
+		});
 
-		// login_save_password_dont_save_password_text
-		const login_save_password_dont_save_password_text = this.add.bitmapText(760, 714, "BurbankSmallBold", "Don't Save\n Password");
-		login_save_password_dont_save_password_text.scaleX = 1.731842936474108;
-		login_save_password_dont_save_password_text.scaleY = 1.610576783957704;
-		login_save_password_dont_save_password_text.text = "Don't Save\n Password";
-		login_save_password_dont_save_password_text.fontSize = 20;
+		this.setupButton(login_save_password_dont_save_password_button, "button", () => {
+			this.closePrompt();
+		});
 
-		// login_save_password_learn_more_text
-		const login_save_password_learn_more_text = this.add.bitmapText(1095, 733, "BurbankSmallBold", "Learn More");
-		login_save_password_learn_more_text.scaleX = 1.2076005281156443;
-		login_save_password_learn_more_text.scaleY = 1.632911948932445;
-		login_save_password_learn_more_text.text = "Learn More";
-		login_save_password_learn_more_text.fontSize = 20;
+		this.setupButton(login_save_password_learn_more_button, "learnButton", () => {
+			// TODO: learn more page redirect
+		});
 
-		// login_save_password_exit_button_hover
-		const login_save_password_exit_button_hover = this.add.image(1293, 192, "login", "login-screen/moreserversclose0002");
-		login_save_password_exit_button_hover.scaleX = 1.1815823740163782;
-		login_save_password_exit_button_hover.scaleY = 1.2071175311940898;
-		login_save_password_exit_button_hover.visible = false;
+		this.setupButton(login_save_password_exit_button, "close", () => {
+			this.closePrompt();
+		});
+		// All interactive events end here
 
-        // Setting all interactives sprites starts here
-        login_save_password_save_password_button.setInteractive({ useHandCursor: true });
-        login_save_password_save_password_button_hover.setInteractive({ useHandCursor: true });
-        login_save_password_dont_save_password_button.setInteractive({ useHandCursor: true });
-        login_save_password_dont_save_password_button_hover.setInteractive({ useHandCursor: true });
-        login_save_password_learn_more_button.setInteractive({ useHandCursor: true });
-        login_save_password_learn_more_button_hover.setInteractive({ useHandCursor: true });
-        login_save_password_exit_button.setInteractive({ useHandCursor: true });
-        login_save_password_exit_button_hover.setInteractive({ useHandCursor: true });
-        // Setting all interactives sprites ends here
+		const slides = [
+			{ x: 291.2, y: 233.3 },
+			{ x: 272.2, y: 217.3 },
+			{ x: 306.2, y: 255.3 }
+		];
+		let idx = 0;
 
-        // All interactive events start here
-        login_save_password_save_password_button.on("pointerover", () => {
-            login_save_password_save_password_button.visible = false;
-            login_save_password_save_password_button_hover.visible = true;
-        });
+		const showSlide = () => {
+			const slide = slides[idx];
+			login_save_password_illustration.setFrame(`save-password/illustration${idx + 1}`);
+			login_save_password_illustration.setPosition(slide.x, slide.y);
+			login_save_password_message.setFrame(`save-password/message${idx + 1}`);
+			idx = (idx + 1) % slides.length;
+		};
 
-        login_save_password_save_password_button_hover.on("pointerout", () => {
-            login_save_password_save_password_button.visible = true;
-            login_save_password_save_password_button_hover.visible = false;
-        });
+		showSlide();
+		this.time.addEvent({ delay: SLIDE_DELAY, callback: showSlide, loop: true });
 
-        login_save_password_save_password_button_hover.on("pointerdown", () => {
-            enableRememberMeBoxes(this.sceneManager.get("LoginScene"));
-            this.sceneManager.resume(SCENE_LOGIN);
-            this.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
-        });
-
-        login_save_password_dont_save_password_button.on("pointerover", () => {
-            login_save_password_dont_save_password_button.visible = false;
-            login_save_password_dont_save_password_button_hover.visible = true;
-        });
-
-        login_save_password_dont_save_password_button_hover.on("pointerout", () => {
-            login_save_password_dont_save_password_button.visible = true;
-            login_save_password_dont_save_password_button_hover.visible = false;
-        });
-
-        login_save_password_dont_save_password_button_hover.on("pointerdown", () => {
-            this.sceneManager.resume(SCENE_LOGIN);
-            this.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
-        });
-
-        login_save_password_learn_more_button.on("pointerover", () => {
-            login_save_password_learn_more_button.visible = false;
-            login_save_password_learn_more_button_hover.visible = true;
-        });
-
-        login_save_password_learn_more_button_hover.on("pointerout", () => {
-            login_save_password_learn_more_button.visible = true;
-            login_save_password_learn_more_button_hover.visible = false;
-        });
-
-        login_save_password_learn_more_button_hover.on("pointerdown", () => {
-            // learn more page redirect here + close scene
-        });
-
-        login_save_password_exit_button.on("pointerover", () => {
-            login_save_password_exit_button.visible = false;
-            login_save_password_exit_button_hover.visible = true;
-        });
-
-        login_save_password_exit_button_hover.on("pointerout", () => {
-            login_save_password_exit_button.visible = true;
-            login_save_password_exit_button_hover.visible = false;
-        });
-
-        login_save_password_exit_button_hover.on("pointerdown", () => {
-            this.sceneManager.stop('LoginSavePasswordPromptScene');
-            this.sceneManager.resume('LoginScene');
-        });
-        // All interactive events end here
-
-        const totalWarningImages = Object.entries(getWarningImages()).length;
-        let imageIndex = 0;
-        let lastUsedImage = null;
-        let lastUsedText = null;
-
-        this.warningImageInterval = this.time.addEvent({
-            delay: this.warningLoopInterval * 1000,
-            callback: () => {
-                if(lastUsedImage !== null) {
-                    lastUsedImage.destroy();
-                }
-
-                if(lastUsedText !== null) {
-                    lastUsedText.destroy();
-                }
-
-                const {image, text} = showWarningImage(this, imageIndex);
-                lastUsedImage = image;
-                lastUsedText = text;
-
-                if(imageIndex === totalWarningImages - 1) {
-                    imageIndex = 0;
-                    return;
-                }
-
-                imageIndex = imageIndex + 1;
-            },
-            callbackScope: this,
-            loop: true,
-        });
-        
-        // Instantly start the loop
-        this.warningImageInterval.callback(this.warningImageInterval.callbackScope);
-        this.sceneManager.sendToTop(SCENE_LOGIN_SHARED_PASSWORD);
-
-        this.events.once("shutdown", this.shutdown, this);
+		this.sceneManager.sendToTop(SCENE_LOGIN_SHARED_PASSWORD);
 	}
 
-    shutdown() {
-        this.warningImageInterval.destroy();
-    }
+	setupButton(button, frame, onClick) {
+		button.on("pointerover", () => {
+			button.setFrame(`save-password/${frame}Over`);
+		});
+
+		button.on("pointerout", () => {
+			button.setFrame(`save-password/${frame}`);
+		});
+
+		button.on("pointerdown", () => {
+			button.setFrame(`save-password/${frame}Down`);
+		});
+
+		button.on("pointerup", () => {
+			button.setFrame(`save-password/${frame}Over`);
+			onClick();
+		});
+	}
+
+	closePrompt() {
+		this.sceneManager.resume(SCENE_LOGIN);
+		this.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
+	}
 }
