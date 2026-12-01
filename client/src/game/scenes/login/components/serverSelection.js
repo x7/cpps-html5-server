@@ -8,12 +8,37 @@ import packetRegistry from '../../../../network/packets/packetRegistry';
 import { ClientPenguin } from '../../../penguin/clientPenguin';
 import { receiveJoinRoomPacket, sendJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket';
 
-// TODO: get the list from the server
 const SERVERS = [
 	{ name: "Blizzard", population: 1, buddies: false, safeChat: false }
 ];
 
-const ROW_HEIGHT = 102;
+const FULL_POPULATION = 6;
+const SUGGESTED_COUNT = 5;
+const SERVERS_PER_PAGE = 22;
+
+const SUGGESTED_LAYOUT = {
+	prefix: "server-selection",
+	tile: [371, 179],
+	name: [476, 199],
+	fontSize: 50,
+	maxWidth: 318,
+	pop: [870, 198],
+	popFull: [858, 183],
+	buddy: [394, 200],
+	safeChat: [798, 201]
+};
+
+const MORE_LAYOUT = {
+	prefix: "more-servers",
+	tile: [212, 158],
+	name: [281, 171],
+	fontSize: 33,
+	maxWidth: 210,
+	pop: [542, 170],
+	popFull: [534, 161],
+	buddy: [227, 172],
+	safeChat: [495, 172]
+};
 
 export class ServerSelectionScene extends BaseScene {
 	constructor() {
@@ -23,6 +48,7 @@ export class ServerSelectionScene extends BaseScene {
 	init(data) {
 		super.init(data);
 		this.sceneManager.setCurrentScene(this);
+		this.morePage = 0;
 	}
 
 	preload() {
@@ -46,6 +72,17 @@ export class ServerSelectionScene extends BaseScene {
 		const server_selection_background = this.add.image(0, 0, "loginscreen", "login-screen/background");
 		server_selection_background.setOrigin(0, 0);
 
+		this.suggestedServers = this.add.container(0, 0);
+		this.moreServers = this.add.container(0, 0);
+		this.moreServers.visible = false;
+
+		this.createSuggestedServers();
+		this.createMoreServers();
+
+		this.events.emit("scene-awake");
+	}
+
+	createSuggestedServers() {
 		// server_selection_static
 		const server_selection_static = this.add.image(237, 64, "serverselection", "server-selection/static");
 		server_selection_static.setOrigin(0, 0);
@@ -58,47 +95,116 @@ export class ServerSelectionScene extends BaseScene {
 		const server_selection_more_servers_button = this.add.image(1185, 539, "serverselection", "server-selection/more");
 		server_selection_more_servers_button.setOrigin(0, 0);
 
-		// Setting all interactives sprites starts here
+		this.suggestedServers.add([server_selection_static, server_selection_unlock_items_button, server_selection_more_servers_button]);
+
+		// TODO: redemption
 		server_selection_unlock_items_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		server_selection_more_servers_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		// Setting all interactives sprites ends here
 
-		// TODO: more servers page + redemption
-		SERVERS.slice(0, 5).forEach((server, idx) => this.createServerRow(server, idx * ROW_HEIGHT));
+		server_selection_more_servers_button.on("pointerup", () => {
+			this.showMoreServers(true);
+		});
 
-		this.events.emit("scene-awake");
+		SERVERS.slice(0, SUGGESTED_COUNT).forEach((server, idx) => {
+			this.createServerRow(this.suggestedServers, SUGGESTED_LAYOUT, server, 0, idx * 102);
+		});
 	}
 
-	createServerRow(server, offsetY) {
-		const tile = this.add.image(371, 179 + offsetY, "serverselection", "server-selection/tile");
-		tile.setOrigin(0, 0);
+	createMoreServers() {
+		// more_servers_panel
+		const more_servers_panel = this.add.image(107, 36, "serverselection", "more-servers/panel");
+		more_servers_panel.setOrigin(0, 0);
 
-		const name = this.add.text(476, 199 + offsetY, server.name, { fontFamily: "Arial", fontSize: "50px", color: "#ffffff", resolution: 2 });
-		const maxWidth = 318;
-		if(name.width > maxWidth) {
-			name.setScale(maxWidth / name.width);
+		// more_servers_close_button
+		const more_servers_close_button = this.add.image(1349, 68, "serverselection", "more-servers/close");
+		more_servers_close_button.setOrigin(0, 0);
+
+		// more_servers_up_button
+		const more_servers_up_button = this.add.image(1283, 160, "serverselection", "more-servers/up");
+		more_servers_up_button.setOrigin(0, 0);
+
+		// more_servers_down_button
+		const more_servers_down_button = this.add.image(1283, 828, "serverselection", "more-servers/down");
+		more_servers_down_button.setOrigin(0, 0);
+
+		this.moreServersList = this.add.container(0, 0);
+		this.moreServers.add([more_servers_panel, more_servers_close_button, more_servers_up_button, more_servers_down_button, this.moreServersList]);
+
+		this.setupButton(more_servers_close_button, "close", () => {
+			this.showMoreServers(false);
+		});
+
+		this.setupButton(more_servers_up_button, "up", () => {
+			this.changeMorePage(-1);
+		});
+
+		this.setupButton(more_servers_down_button, "down", () => {
+			this.changeMorePage(1);
+		});
+
+		this.renderMorePage();
+	}
+
+	showMoreServers(show) {
+		this.suggestedServers.visible = !show;
+		this.moreServers.visible = show;
+	}
+
+	changeMorePage(dir) {
+		const maxPage = Math.max(0, Math.ceil(SERVERS.length / SERVERS_PER_PAGE) - 1);
+		const page = Math.min(Math.max(this.morePage + dir, 0), maxPage);
+		if(page == this.morePage) {
+			return;
 		}
 
-		const full = server.population >= 6;
-		const pop = this.add.image(full ? 858 : 870, (full ? 183 : 198) + offsetY, "serverselection", `server-selection/pop${Math.min(server.population, 6)}`);
+		this.morePage = page;
+		this.renderMorePage();
+	}
+
+	renderMorePage() {
+		this.moreServersList.removeAll(true);
+
+		const sorted = [...SERVERS].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+		const start = this.morePage * SERVERS_PER_PAGE;
+		sorted.slice(start, start + SERVERS_PER_PAGE).forEach((server, idx) => {
+			this.createServerRow(this.moreServersList, MORE_LAYOUT, server, (idx % 2) * 534, Math.floor(idx / 2) * 66);
+		});
+	}
+
+	createServerRow(container, layout, server, dx, dy) {
+		const frame = (name) => `${layout.prefix}/${name}`;
+		const full = server.population >= FULL_POPULATION;
+
+		const tile = this.add.image(layout.tile[0] + dx, layout.tile[1] + dy, "serverselection", frame("tile"));
+		tile.setOrigin(0, 0);
+
+		const name = this.add.text(layout.name[0] + dx, layout.name[1] + dy, server.name, { fontFamily: "Arial", fontSize: `${layout.fontSize}px`, color: "#ffffff", resolution: 2 });
+		if(name.width > layout.maxWidth) {
+			name.setScale(layout.maxWidth / name.width);
+		}
+
+		const popPos = full ? layout.popFull : layout.pop;
+		const pop = this.add.image(popPos[0] + dx, popPos[1] + dy, "serverselection", frame(`pop${Math.min(server.population, FULL_POPULATION)}`));
 		pop.setOrigin(0, 0);
 
-		const buddy = this.add.image(394, 200 + offsetY, "serverselection", "server-selection/buddy");
+		const buddy = this.add.image(layout.buddy[0] + dx, layout.buddy[1] + dy, "serverselection", frame("buddy"));
 		buddy.setOrigin(0, 0);
 		buddy.visible = server.buddies;
 
-		const safeChat = this.add.image(798, 201 + offsetY, "serverselection", "server-selection/safeChat");
+		const safeChat = this.add.image(layout.safeChat[0] + dx, layout.safeChat[1] + dy, "serverselection", frame("safeChat"));
 		safeChat.setOrigin(0, 0);
 		safeChat.visible = server.safeChat;
+
+		container.add([tile, name, pop, buddy, safeChat]);
 
 		tile.setInteractive({ pixelPerfect: true, useHandCursor: true });
 
 		tile.on("pointerover", () => {
-			tile.setFrame("server-selection/tileHover");
+			tile.setFrame(frame("tileHover"));
 		});
 
 		tile.on("pointerout", () => {
-			tile.setFrame("server-selection/tile");
+			tile.setFrame(frame("tile"));
 		});
 
 		tile.on("pointerup", async () => {
@@ -110,8 +216,28 @@ export class ServerSelectionScene extends BaseScene {
 		});
 	}
 
+	setupButton(button, frame, onClick) {
+		button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+
+		button.on("pointerover", () => {
+			button.setFrame(`more-servers/${frame}Over`);
+		});
+
+		button.on("pointerout", () => {
+			button.setFrame(`more-servers/${frame}`);
+		});
+
+		button.on("pointerdown", () => {
+			button.setFrame(`more-servers/${frame}Down`);
+		});
+
+		button.on("pointerup", () => {
+			button.setFrame(`more-servers/${frame}Over`);
+			onClick();
+		});
+	}
+
 	async connectToServer() {
-		// first we connect to the websocket once connected we send packets
 		displayLoading(SCENE_SERVER_SELECTION, "Connecting to websocket");
 		const networkManager = getManager();
 		if(networkManager == null) {

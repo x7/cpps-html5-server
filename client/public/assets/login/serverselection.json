@@ -4,16 +4,436 @@
       "image": "serverselection-0.png",
       "format": "RGBA8888",
       "size": {
-        "w": 1046,
-        "h": 1284
+        "w": 1482,
+        "h": 1961
       },
       "scale": 1,
       "frames": [
         {
-          "filename": "server-selection/badge",
+          "filename": "more-servers/buddy",
+          "frame": {
+            "x": 1448,
+            "y": 287,
+            "w": 34,
+            "h": 34
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 34,
+            "h": 34
+          },
+          "sourceSize": {
+            "w": 34,
+            "h": 34
+          }
+        },
+        {
+          "filename": "more-servers/close",
+          "frame": {
+            "x": 1335,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/closeDown",
+          "frame": {
+            "x": 1394,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/closeOver",
+          "frame": {
+            "x": 1335,
+            "y": 58,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/down",
+          "frame": {
+            "x": 1394,
+            "y": 58,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/downDown",
+          "frame": {
+            "x": 1335,
+            "y": 116,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/downOver",
+          "frame": {
+            "x": 1394,
+            "y": 116,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/panel",
           "frame": {
             "x": 0,
-            "y": 1061,
+            "y": 0,
+            "w": 1333,
+            "h": 900
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1333,
+            "h": 900
+          },
+          "sourceSize": {
+            "w": 1333,
+            "h": 900
+          }
+        },
+        {
+          "filename": "more-servers/pop1",
+          "frame": {
+            "x": 1320,
+            "y": 944,
+            "w": 149,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 40
+          }
+        },
+        {
+          "filename": "more-servers/pop2",
+          "frame": {
+            "x": 1294,
+            "y": 1210,
+            "w": 149,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 40
+          }
+        },
+        {
+          "filename": "more-servers/pop3",
+          "frame": {
+            "x": 1294,
+            "y": 1252,
+            "w": 149,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 40
+          }
+        },
+        {
+          "filename": "more-servers/pop4",
+          "frame": {
+            "x": 1294,
+            "y": 1294,
+            "w": 149,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 40
+          }
+        },
+        {
+          "filename": "more-servers/pop5",
+          "frame": {
+            "x": 1320,
+            "y": 902,
+            "w": 151,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 151,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 151,
+            "h": 40
+          }
+        },
+        {
+          "filename": "more-servers/pop6",
+          "frame": {
+            "x": 1294,
+            "y": 989,
+            "w": 179,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 179,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 179,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/safeChat",
+          "frame": {
+            "x": 1445,
+            "y": 1210,
+            "w": 37,
+            "h": 36
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 37,
+            "h": 36
+          },
+          "sourceSize": {
+            "w": 37,
+            "h": 36
+          }
+        },
+        {
+          "filename": "more-servers/tile",
+          "frame": {
+            "x": 778,
+            "y": 1771,
+            "w": 514,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 514,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 514,
+            "h": 62
+          }
+        },
+        {
+          "filename": "more-servers/tileHover",
+          "frame": {
+            "x": 778,
+            "y": 1835,
+            "w": 514,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 514,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 514,
+            "h": 62
+          }
+        },
+        {
+          "filename": "more-servers/up",
+          "frame": {
+            "x": 1335,
+            "y": 174,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/upDown",
+          "frame": {
+            "x": 1394,
+            "y": 174,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "more-servers/upOver",
+          "frame": {
+            "x": 1335,
+            "y": 232,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "server-selection/badge",
+          "frame": {
+            "x": 1294,
+            "y": 1047,
             "w": 160,
             "h": 161
           },
@@ -33,8 +453,8 @@
         {
           "filename": "server-selection/buddy",
           "frame": {
-            "x": 492,
-            "y": 1061,
+            "x": 1394,
+            "y": 287,
             "w": 52,
             "h": 52
           },
@@ -54,8 +474,8 @@
         {
           "filename": "server-selection/more",
           "frame": {
-            "x": 778,
-            "y": 869,
+            "x": 1048,
+            "y": 989,
             "w": 229,
             "h": 182
           },
@@ -75,8 +495,8 @@
         {
           "filename": "server-selection/pop1",
           "frame": {
-            "x": 162,
-            "y": 1148,
+            "x": 1007,
+            "y": 1899,
             "w": 224,
             "h": 60
           },
@@ -96,8 +516,8 @@
         {
           "filename": "server-selection/pop2",
           "frame": {
-            "x": 229,
-            "y": 1210,
+            "x": 1233,
+            "y": 1899,
             "w": 224,
             "h": 60
           },
@@ -117,8 +537,8 @@
         {
           "filename": "server-selection/pop3",
           "frame": {
-            "x": 388,
-            "y": 1148,
+            "x": 1048,
+            "y": 1173,
             "w": 224,
             "h": 60
           },
@@ -138,8 +558,8 @@
         {
           "filename": "server-selection/pop4",
           "frame": {
-            "x": 455,
-            "y": 1210,
+            "x": 1048,
+            "y": 1235,
             "w": 224,
             "h": 60
           },
@@ -159,8 +579,8 @@
         {
           "filename": "server-selection/pop5",
           "frame": {
-            "x": 0,
-            "y": 1224,
+            "x": 778,
+            "y": 1899,
             "w": 227,
             "h": 60
           },
@@ -180,8 +600,8 @@
         {
           "filename": "server-selection/pop6",
           "frame": {
-            "x": 162,
-            "y": 1061,
+            "x": 1048,
+            "y": 902,
             "w": 270,
             "h": 85
           },
@@ -201,8 +621,8 @@
         {
           "filename": "server-selection/safeChat",
           "frame": {
-            "x": 434,
-            "y": 1061,
+            "x": 1394,
+            "y": 232,
             "w": 56,
             "h": 53
           },
@@ -223,7 +643,7 @@
           "filename": "server-selection/static",
           "frame": {
             "x": 0,
-            "y": 0,
+            "y": 902,
             "w": 1046,
             "h": 867
           },
@@ -244,7 +664,7 @@
           "filename": "server-selection/tile",
           "frame": {
             "x": 0,
-            "y": 869,
+            "y": 1771,
             "w": 776,
             "h": 94
           },
@@ -265,7 +685,7 @@
           "filename": "server-selection/tileHover",
           "frame": {
             "x": 0,
-            "y": 965,
+            "y": 1867,
             "w": 776,
             "h": 94
           },
