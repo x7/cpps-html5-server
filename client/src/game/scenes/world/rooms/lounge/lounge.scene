@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "nextId": 286,
+  "nextId": 242,
   "objects": [
     {
       "id": "o1",
@@ -344,46 +344,6 @@
     },
     {
       "id": "o18",
-      "name": "lounge_background_10",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o19",
-      "name": "lounge_background_10_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o20",
       "name": "lounge_background_11",
       "x": -18.7,
       "y": -281.7,
@@ -403,7 +363,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o21",
+      "id": "o19",
       "name": "lounge_background_11_cover",
       "x": -18.7,
       "y": -281.7,
@@ -423,7 +383,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o22",
+      "id": "o20",
       "name": "lounge_background_12",
       "x": -18.7,
       "y": -281.7,
@@ -443,7 +403,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o23",
+      "id": "o21",
       "name": "lounge_background_12_cover",
       "x": -18.7,
       "y": -281.7,
@@ -463,7 +423,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o24",
+      "id": "o22",
       "name": "lounge_background_13",
       "x": -18.7,
       "y": -281.7,
@@ -483,7 +443,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o25",
+      "id": "o23",
       "name": "lounge_background_13_cover",
       "x": -18.7,
       "y": -281.7,
@@ -503,47 +463,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o26",
-      "name": "lounge_background_14",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o27",
-      "name": "lounge_background_14_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o28",
+      "id": "o24",
       "name": "lounge_background_15",
       "x": -18.7,
       "y": -281.7,
@@ -563,7 +483,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o29",
+      "id": "o25",
       "name": "lounge_background_15_cover",
       "x": -18.7,
       "y": -281.7,
@@ -583,7 +503,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o30",
+      "id": "o26",
       "name": "lounge_background_16",
       "x": -18.7,
       "y": -281.7,
@@ -603,7 +523,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o31",
+      "id": "o27",
       "name": "lounge_background_16_cover",
       "x": -18.7,
       "y": -281.7,
@@ -623,7 +543,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o32",
+      "id": "o28",
       "name": "lounge_background_17",
       "x": -18.7,
       "y": -281.7,
@@ -643,7 +563,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o33",
+      "id": "o29",
       "name": "lounge_background_17_cover",
       "x": -18.7,
       "y": -281.7,
@@ -663,47 +583,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o34",
-      "name": "lounge_background_18",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o35",
-      "name": "lounge_background_18_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o36",
+      "id": "o30",
       "name": "lounge_background_19",
       "x": -18.7,
       "y": -281.7,
@@ -723,7 +603,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o37",
+      "id": "o31",
       "name": "lounge_background_19_cover",
       "x": -18.7,
       "y": -281.7,
@@ -743,7 +623,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o38",
+      "id": "o32",
       "name": "lounge_background_20",
       "x": -18.7,
       "y": -281.7,
@@ -763,7 +643,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o39",
+      "id": "o33",
       "name": "lounge_background_20_cover",
       "x": -18.7,
       "y": -281.7,
@@ -783,7 +663,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o40",
+      "id": "o34",
       "name": "lounge_background_21",
       "x": -18.7,
       "y": -281.7,
@@ -803,7 +683,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o41",
+      "id": "o35",
       "name": "lounge_background_21_cover",
       "x": -18.7,
       "y": -281.7,
@@ -823,47 +703,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o42",
-      "name": "lounge_background_22",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o43",
-      "name": "lounge_background_22_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o44",
+      "id": "o36",
       "name": "lounge_background_23",
       "x": -18.7,
       "y": -281.7,
@@ -883,7 +723,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o45",
+      "id": "o37",
       "name": "lounge_background_23_cover",
       "x": -18.7,
       "y": -281.7,
@@ -903,7 +743,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o46",
+      "id": "o38",
       "name": "lounge_background_24",
       "x": -18.7,
       "y": -281.7,
@@ -923,7 +763,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o47",
+      "id": "o39",
       "name": "lounge_background_24_cover",
       "x": -18.7,
       "y": -281.7,
@@ -943,7 +783,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o48",
+      "id": "o40",
       "name": "lounge_background_25",
       "x": -18.7,
       "y": -281.7,
@@ -963,7 +803,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o49",
+      "id": "o41",
       "name": "lounge_background_25_cover",
       "x": -18.7,
       "y": -281.7,
@@ -983,47 +823,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o50",
-      "name": "lounge_background_26",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o51",
-      "name": "lounge_background_26_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o52",
+      "id": "o42",
       "name": "lounge_background_27",
       "x": -18.7,
       "y": -281.7,
@@ -1043,7 +843,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o53",
+      "id": "o43",
       "name": "lounge_background_27_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1063,7 +863,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o54",
+      "id": "o44",
       "name": "lounge_background_28",
       "x": -18.7,
       "y": -281.7,
@@ -1083,7 +883,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o55",
+      "id": "o45",
       "name": "lounge_background_28_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1103,7 +903,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o56",
+      "id": "o46",
       "name": "lounge_background_29",
       "x": -18.7,
       "y": -281.7,
@@ -1123,7 +923,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o57",
+      "id": "o47",
       "name": "lounge_background_29_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1143,47 +943,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o58",
-      "name": "lounge_background_30",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o59",
-      "name": "lounge_background_30_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o60",
+      "id": "o48",
       "name": "lounge_background_31",
       "x": -18.7,
       "y": -281.7,
@@ -1203,7 +963,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o61",
+      "id": "o49",
       "name": "lounge_background_31_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1223,7 +983,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o62",
+      "id": "o50",
       "name": "lounge_background_32",
       "x": -18.7,
       "y": -281.7,
@@ -1243,7 +1003,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o63",
+      "id": "o51",
       "name": "lounge_background_32_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1263,7 +1023,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o64",
+      "id": "o52",
       "name": "lounge_background_33",
       "x": -18.7,
       "y": -281.7,
@@ -1283,7 +1043,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o65",
+      "id": "o53",
       "name": "lounge_background_33_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1303,47 +1063,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o66",
-      "name": "lounge_background_34",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o67",
-      "name": "lounge_background_34_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o68",
+      "id": "o54",
       "name": "lounge_background_35",
       "x": -18.7,
       "y": -281.7,
@@ -1363,7 +1083,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o69",
+      "id": "o55",
       "name": "lounge_background_35_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1383,7 +1103,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o70",
+      "id": "o56",
       "name": "lounge_background_36",
       "x": -18.7,
       "y": -281.7,
@@ -1403,7 +1123,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o71",
+      "id": "o57",
       "name": "lounge_background_36_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1423,7 +1143,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o72",
+      "id": "o58",
       "name": "lounge_background_37",
       "x": -18.7,
       "y": -281.7,
@@ -1443,7 +1163,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o73",
+      "id": "o59",
       "name": "lounge_background_37_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1463,47 +1183,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o74",
-      "name": "lounge_background_38",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o75",
-      "name": "lounge_background_38_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o76",
+      "id": "o60",
       "name": "lounge_background_39",
       "x": -18.7,
       "y": -281.7,
@@ -1523,7 +1203,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o77",
+      "id": "o61",
       "name": "lounge_background_39_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1543,7 +1223,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o78",
+      "id": "o62",
       "name": "lounge_background_40",
       "x": -18.7,
       "y": -281.7,
@@ -1563,7 +1243,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o79",
+      "id": "o63",
       "name": "lounge_background_40_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1583,7 +1263,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o80",
+      "id": "o64",
       "name": "lounge_background_41",
       "x": -18.7,
       "y": -281.7,
@@ -1603,7 +1283,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o81",
+      "id": "o65",
       "name": "lounge_background_41_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1623,47 +1303,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o82",
-      "name": "lounge_background_42",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o83",
-      "name": "lounge_background_42_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o84",
+      "id": "o66",
       "name": "lounge_background_43",
       "x": -18.7,
       "y": -281.7,
@@ -1683,7 +1323,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o85",
+      "id": "o67",
       "name": "lounge_background_43_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1703,7 +1343,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o86",
+      "id": "o68",
       "name": "lounge_background_44",
       "x": -18.7,
       "y": -281.7,
@@ -1723,7 +1363,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o87",
+      "id": "o69",
       "name": "lounge_background_44_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1743,7 +1383,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o88",
+      "id": "o70",
       "name": "lounge_background_45",
       "x": -18.7,
       "y": -281.7,
@@ -1763,7 +1403,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o89",
+      "id": "o71",
       "name": "lounge_background_45_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1783,47 +1423,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o90",
-      "name": "lounge_background_46",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o91",
-      "name": "lounge_background_46_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o92",
+      "id": "o72",
       "name": "lounge_background_47",
       "x": -18.7,
       "y": -281.7,
@@ -1843,7 +1443,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o93",
+      "id": "o73",
       "name": "lounge_background_47_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1863,7 +1463,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o94",
+      "id": "o74",
       "name": "lounge_background_48",
       "x": -18.7,
       "y": -281.7,
@@ -1883,7 +1483,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o95",
+      "id": "o75",
       "name": "lounge_background_48_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1903,7 +1503,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o96",
+      "id": "o76",
       "name": "lounge_background_49",
       "x": -18.7,
       "y": -281.7,
@@ -1923,7 +1523,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o97",
+      "id": "o77",
       "name": "lounge_background_49_cover",
       "x": -18.7,
       "y": -281.7,
@@ -1943,47 +1543,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o98",
-      "name": "lounge_background_50",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o99",
-      "name": "lounge_background_50_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o100",
+      "id": "o78",
       "name": "lounge_background_51",
       "x": -18.7,
       "y": -281.7,
@@ -2003,7 +1563,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o101",
+      "id": "o79",
       "name": "lounge_background_51_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2023,7 +1583,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o102",
+      "id": "o80",
       "name": "lounge_background_52",
       "x": -18.7,
       "y": -281.7,
@@ -2043,7 +1603,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o103",
+      "id": "o81",
       "name": "lounge_background_52_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2063,7 +1623,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o104",
+      "id": "o82",
       "name": "lounge_background_53",
       "x": -18.7,
       "y": -281.7,
@@ -2083,7 +1643,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o105",
+      "id": "o83",
       "name": "lounge_background_53_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2103,47 +1663,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o106",
-      "name": "lounge_background_54",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o107",
-      "name": "lounge_background_54_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o108",
+      "id": "o84",
       "name": "lounge_background_55",
       "x": -18.7,
       "y": -281.7,
@@ -2163,7 +1683,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o109",
+      "id": "o85",
       "name": "lounge_background_55_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2183,7 +1703,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o110",
+      "id": "o86",
       "name": "lounge_background_56",
       "x": -18.7,
       "y": -281.7,
@@ -2203,7 +1723,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o111",
+      "id": "o87",
       "name": "lounge_background_56_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2223,7 +1743,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o112",
+      "id": "o88",
       "name": "lounge_background_57",
       "x": -18.7,
       "y": -281.7,
@@ -2243,7 +1763,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o113",
+      "id": "o89",
       "name": "lounge_background_57_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2263,47 +1783,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o114",
-      "name": "lounge_background_58",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o115",
-      "name": "lounge_background_58_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o116",
+      "id": "o90",
       "name": "lounge_background_59",
       "x": -18.7,
       "y": -281.7,
@@ -2323,7 +1803,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o117",
+      "id": "o91",
       "name": "lounge_background_59_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2343,7 +1823,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o118",
+      "id": "o92",
       "name": "lounge_background_60",
       "x": -18.7,
       "y": -281.7,
@@ -2363,7 +1843,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o119",
+      "id": "o93",
       "name": "lounge_background_60_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2383,7 +1863,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o120",
+      "id": "o94",
       "name": "lounge_background_61",
       "x": -18.7,
       "y": -281.7,
@@ -2403,7 +1883,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o121",
+      "id": "o95",
       "name": "lounge_background_61_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2423,47 +1903,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o122",
-      "name": "lounge_background_62",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o123",
-      "name": "lounge_background_62_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o124",
+      "id": "o96",
       "name": "lounge_background_63",
       "x": -18.7,
       "y": -281.7,
@@ -2483,7 +1923,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o125",
+      "id": "o97",
       "name": "lounge_background_63_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2503,7 +1943,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o126",
+      "id": "o98",
       "name": "lounge_background_64",
       "x": -18.7,
       "y": -281.7,
@@ -2523,7 +1963,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o127",
+      "id": "o99",
       "name": "lounge_background_64_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2543,7 +1983,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o128",
+      "id": "o100",
       "name": "lounge_background_65",
       "x": -18.7,
       "y": -281.7,
@@ -2563,7 +2003,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o129",
+      "id": "o101",
       "name": "lounge_background_65_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2583,47 +2023,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o130",
-      "name": "lounge_background_66",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o131",
-      "name": "lounge_background_66_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o132",
+      "id": "o102",
       "name": "lounge_background_67",
       "x": -18.7,
       "y": -281.7,
@@ -2643,7 +2043,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o133",
+      "id": "o103",
       "name": "lounge_background_67_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2663,7 +2063,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o134",
+      "id": "o104",
       "name": "lounge_background_68",
       "x": -18.7,
       "y": -281.7,
@@ -2683,7 +2083,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o135",
+      "id": "o105",
       "name": "lounge_background_68_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2703,7 +2103,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o136",
+      "id": "o106",
       "name": "lounge_background_69",
       "x": -18.7,
       "y": -281.7,
@@ -2723,7 +2123,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o137",
+      "id": "o107",
       "name": "lounge_background_69_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2743,47 +2143,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o138",
-      "name": "lounge_background_70",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o139",
-      "name": "lounge_background_70_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o140",
+      "id": "o108",
       "name": "lounge_background_71",
       "x": -18.7,
       "y": -281.7,
@@ -2803,7 +2163,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o141",
+      "id": "o109",
       "name": "lounge_background_71_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2823,7 +2183,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o142",
+      "id": "o110",
       "name": "lounge_background_72",
       "x": -18.7,
       "y": -281.7,
@@ -2843,7 +2203,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o143",
+      "id": "o111",
       "name": "lounge_background_72_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2863,7 +2223,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o144",
+      "id": "o112",
       "name": "lounge_background_73",
       "x": -18.7,
       "y": -281.7,
@@ -2883,7 +2243,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o145",
+      "id": "o113",
       "name": "lounge_background_73_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2903,47 +2263,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o146",
-      "name": "lounge_background_74",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o147",
-      "name": "lounge_background_74_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o148",
+      "id": "o114",
       "name": "lounge_background_75",
       "x": -18.7,
       "y": -281.7,
@@ -2963,7 +2283,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o149",
+      "id": "o115",
       "name": "lounge_background_75_cover",
       "x": -18.7,
       "y": -281.7,
@@ -2983,7 +2303,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o150",
+      "id": "o116",
       "name": "lounge_background_76",
       "x": -18.7,
       "y": -281.7,
@@ -3003,7 +2323,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o151",
+      "id": "o117",
       "name": "lounge_background_76_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3023,7 +2343,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o152",
+      "id": "o118",
       "name": "lounge_background_77",
       "x": -18.7,
       "y": -281.7,
@@ -3043,7 +2363,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o153",
+      "id": "o119",
       "name": "lounge_background_77_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3063,47 +2383,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o154",
-      "name": "lounge_background_78",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o155",
-      "name": "lounge_background_78_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o156",
+      "id": "o120",
       "name": "lounge_background_79",
       "x": -18.7,
       "y": -281.7,
@@ -3123,7 +2403,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o157",
+      "id": "o121",
       "name": "lounge_background_79_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3143,7 +2423,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o158",
+      "id": "o122",
       "name": "lounge_background_80",
       "x": -18.7,
       "y": -281.7,
@@ -3163,7 +2443,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o159",
+      "id": "o123",
       "name": "lounge_background_80_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3183,7 +2463,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o160",
+      "id": "o124",
       "name": "lounge_background_81",
       "x": -18.7,
       "y": -281.7,
@@ -3203,7 +2483,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o161",
+      "id": "o125",
       "name": "lounge_background_81_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3223,47 +2503,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o162",
-      "name": "lounge_background_82",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o163",
-      "name": "lounge_background_82_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o164",
+      "id": "o126",
       "name": "lounge_background_83",
       "x": -18.7,
       "y": -281.7,
@@ -3283,7 +2523,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o165",
+      "id": "o127",
       "name": "lounge_background_83_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3303,7 +2543,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o166",
+      "id": "o128",
       "name": "lounge_background_84",
       "x": -18.7,
       "y": -281.7,
@@ -3323,7 +2563,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o167",
+      "id": "o129",
       "name": "lounge_background_84_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3343,7 +2583,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o168",
+      "id": "o130",
       "name": "lounge_background_85",
       "x": -18.7,
       "y": -281.7,
@@ -3363,7 +2603,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o169",
+      "id": "o131",
       "name": "lounge_background_85_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3383,47 +2623,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o170",
-      "name": "lounge_background_86",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o171",
-      "name": "lounge_background_86_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o172",
+      "id": "o132",
       "name": "lounge_background_87",
       "x": -18.7,
       "y": -281.7,
@@ -3443,7 +2643,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o173",
+      "id": "o133",
       "name": "lounge_background_87_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3463,7 +2663,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o174",
+      "id": "o134",
       "name": "lounge_background_88",
       "x": -18.7,
       "y": -281.7,
@@ -3483,7 +2683,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o175",
+      "id": "o135",
       "name": "lounge_background_88_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3503,7 +2703,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o176",
+      "id": "o136",
       "name": "lounge_background_89",
       "x": -18.7,
       "y": -281.7,
@@ -3523,7 +2723,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o177",
+      "id": "o137",
       "name": "lounge_background_89_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3543,47 +2743,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o178",
-      "name": "lounge_background_90",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o179",
-      "name": "lounge_background_90_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o180",
+      "id": "o138",
       "name": "lounge_background_91",
       "x": -18.7,
       "y": -281.7,
@@ -3603,7 +2763,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o181",
+      "id": "o139",
       "name": "lounge_background_91_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3623,7 +2783,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o182",
+      "id": "o140",
       "name": "lounge_background_92",
       "x": -18.7,
       "y": -281.7,
@@ -3643,7 +2803,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o183",
+      "id": "o141",
       "name": "lounge_background_92_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3663,7 +2823,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o184",
+      "id": "o142",
       "name": "lounge_background_93",
       "x": -18.7,
       "y": -281.7,
@@ -3683,7 +2843,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o185",
+      "id": "o143",
       "name": "lounge_background_93_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3703,47 +2863,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o186",
-      "name": "lounge_background_94",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o187",
-      "name": "lounge_background_94_cover",
-      "x": -18.7,
-      "y": -281.7,
-      "angle": 0,
-      "alpha": 1.0,
-      "visible": true,
-      "scope": "local",
-      "scaleX": 1,
-      "scaleY": 1,
-      "type": "image",
-      "asset": "assets/lounge.json",
-      "frame": "DefineSprite_340",
-      "originX": 0,
-      "originY": 0,
-      "flipX": false,
-      "flipY": false,
-      "tint": "#ffffff"
-    },
-    {
-      "id": "o188",
+      "id": "o144",
       "name": "lounge_background_95",
       "x": -18.7,
       "y": -281.7,
@@ -3763,7 +2883,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o189",
+      "id": "o145",
       "name": "lounge_background_95_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3783,7 +2903,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o190",
+      "id": "o146",
       "name": "lounge_background_96",
       "x": -18.7,
       "y": -281.7,
@@ -3803,7 +2923,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o191",
+      "id": "o147",
       "name": "lounge_background_96_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3823,7 +2943,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o192",
+      "id": "o148",
       "name": "lounge_background_97",
       "x": -18.7,
       "y": -281.7,
@@ -3843,7 +2963,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o193",
+      "id": "o149",
       "name": "lounge_background_97_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3863,7 +2983,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o194",
+      "id": "o150",
       "name": "lounge_background_98",
       "x": -18.7,
       "y": -281.7,
@@ -3883,7 +3003,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o195",
+      "id": "o151",
       "name": "lounge_background_98_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3903,7 +3023,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o196",
+      "id": "o152",
       "name": "lounge_background_99",
       "x": -18.7,
       "y": -281.7,
@@ -3923,7 +3043,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o197",
+      "id": "o153",
       "name": "lounge_background_99_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3943,7 +3063,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o198",
+      "id": "o154",
       "name": "lounge_background_100",
       "x": -18.7,
       "y": -281.7,
@@ -3963,7 +3083,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o199",
+      "id": "o155",
       "name": "lounge_background_100_cover",
       "x": -18.7,
       "y": -281.7,
@@ -3983,7 +3103,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o200",
+      "id": "o156",
       "name": "lounge_background_101",
       "x": -18.7,
       "y": -281.7,
@@ -4003,7 +3123,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o201",
+      "id": "o157",
       "name": "lounge_background_101_cover",
       "x": -18.7,
       "y": -281.7,
@@ -4023,7 +3143,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o202",
+      "id": "o158",
       "name": "lounge_background_102",
       "x": -18.7,
       "y": -281.7,
@@ -4043,7 +3163,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o203",
+      "id": "o159",
       "name": "lounge_background_102_cover",
       "x": -18.7,
       "y": -281.7,
@@ -4063,7 +3183,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o204",
+      "id": "o160",
       "name": "lounge_background_103",
       "x": -18.7,
       "y": -281.7,
@@ -4083,7 +3203,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o205",
+      "id": "o161",
       "name": "lounge_background_103_cover",
       "x": -18.7,
       "y": -281.7,
@@ -4103,7 +3223,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o206",
+      "id": "o162",
       "name": "lounge_background_104",
       "x": -18.7,
       "y": -281.7,
@@ -4123,7 +3243,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o207",
+      "id": "o163",
       "name": "lounge_background_104_cover",
       "x": -18.7,
       "y": -281.7,
@@ -4143,7 +3263,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o208",
+      "id": "o164",
       "name": "lounge_background_105",
       "x": -18.7,
       "y": -281.7,
@@ -4163,7 +3283,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o209",
+      "id": "o165",
       "name": "lounge_background_105_cover",
       "x": -18.7,
       "y": -281.7,
@@ -4183,7 +3303,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o210",
+      "id": "o166",
       "name": "lounge_background_106",
       "x": -18.7,
       "y": -281.7,
@@ -4203,7 +3323,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o211",
+      "id": "o167",
       "name": "lounge_background_106_cover",
       "x": -18.7,
       "y": -281.7,
@@ -4223,7 +3343,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o212",
+      "id": "o168",
       "name": "lounge_background_107",
       "x": -18.7,
       "y": -281.7,
@@ -4243,7 +3363,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o213",
+      "id": "o169",
       "name": "lounge_background_107_cover",
       "x": -18.7,
       "y": -281.7,
@@ -4263,7 +3383,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o214",
+      "id": "o170",
       "name": "lounge_background_159",
       "x": 519.0,
       "y": 394.4,
@@ -4303,10 +3423,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o215"
+      "id": "o171"
     },
     {
-      "id": "o216",
+      "id": "o172",
       "name": "lounge_background_159_2",
       "x": 1015.9,
       "y": 394.4,
@@ -4346,7 +3466,7 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o217"
+      "id": "o173"
     },
     {
       "alpha": 1.0,
@@ -4366,10 +3486,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o218"
+      "id": "o174"
     },
     {
-      "id": "o219",
+      "id": "o175",
       "name": "lounge_chair_button",
       "x": 122.12493697999999,
       "y": 738.24472704,
@@ -4408,10 +3528,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o220"
+      "id": "o176"
     },
     {
-      "id": "o221",
+      "id": "o177",
       "name": "lounge_chair_button_2",
       "x": 290.9,
       "y": 691.3,
@@ -4450,10 +3570,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o222"
+      "id": "o178"
     },
     {
-      "id": "o223",
+      "id": "o179",
       "name": "lounge_chair_button_3",
       "x": 362.8,
       "y": 816.4,
@@ -4492,10 +3612,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o224"
+      "id": "o180"
     },
     {
-      "id": "o225",
+      "id": "o181",
       "name": "lounge_chair_button_4",
       "x": 235.9,
       "y": 846.5,
@@ -4517,7 +3637,7 @@
       "height": 62.0
     },
     {
-      "id": "o226",
+      "id": "o182",
       "name": "lounge_375",
       "x": 168.40000000000003,
       "y": 699.8,
@@ -4537,7 +3657,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o227",
+      "id": "o183",
       "name": "lounge_377",
       "x": 209.3,
       "y": 836.6,
@@ -4557,7 +3677,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o228",
+      "id": "o184",
       "name": "lounge_379",
       "x": 412.5,
       "y": 787.7,
@@ -4577,7 +3697,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o229",
+      "id": "o185",
       "name": "lounge_385",
       "x": 255.6,
       "y": 153.9,
@@ -4614,7 +3734,7 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o230"
+      "id": "o186"
     },
     {
       "alpha": 1.0,
@@ -4634,7 +3754,7 @@
       "originX": 0,
       "originY": 0,
       "visible": false,
-      "id": "o231"
+      "id": "o187"
     },
     {
       "alpha": 1.0,
@@ -4654,7 +3774,7 @@
       "originX": 0,
       "originY": 0,
       "visible": false,
-      "id": "o232"
+      "id": "o188"
     },
     {
       "alpha": 1.0,
@@ -4674,10 +3794,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o233"
+      "id": "o189"
     },
     {
-      "id": "o234",
+      "id": "o190",
       "name": "lounge_bits_bolts_machine",
       "x": 119.7,
       "y": 246.10000000000002,
@@ -4697,7 +3817,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o235",
+      "id": "o191",
       "name": "lounge_screen_button",
       "x": 220.95000000000002,
       "y": 390.8,
@@ -4710,7 +3830,7 @@
       "height": 79.4
     },
     {
-      "id": "o236",
+      "id": "o192",
       "name": "lounge_vending_machine",
       "x": 7,
       "y": 381.40000000000003,
@@ -4730,7 +3850,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o237",
+      "id": "o193",
       "name": "lounge_442",
       "x": 64.815258668,
       "y": 613.682959256,
@@ -4750,7 +3870,7 @@
       "tint": "#d0d0d0"
     },
     {
-      "id": "o238",
+      "id": "o194",
       "name": "lounge_448",
       "x": 285,
       "y": 471.5,
@@ -4787,7 +3907,7 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o239"
+      "id": "o195"
     },
     {
       "alpha": 1.0,
@@ -4807,7 +3927,7 @@
       "originX": 0,
       "originY": 0,
       "visible": false,
-      "id": "o240"
+      "id": "o196"
     },
     {
       "alpha": 1.0,
@@ -4827,7 +3947,7 @@
       "originX": 0,
       "originY": 0,
       "visible": false,
-      "id": "o241"
+      "id": "o197"
     },
     {
       "alpha": 1.0,
@@ -4847,10 +3967,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o242"
+      "id": "o198"
     },
     {
-      "id": "o243",
+      "id": "o199",
       "name": "lounge_thin_ice_machine",
       "x": 1063.8,
       "y": 140.4,
@@ -4870,7 +3990,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o244",
+      "id": "o200",
       "name": "lounge_screen_button_2",
       "x": 1201.75,
       "y": 266.75,
@@ -4900,7 +4020,7 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o245"
+      "id": "o201"
     },
     {
       "alpha": 1.0,
@@ -4920,7 +4040,7 @@
       "originX": 0,
       "originY": 0,
       "visible": false,
-      "id": "o246"
+      "id": "o202"
     },
     {
       "alpha": 1.0,
@@ -4940,7 +4060,7 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o247"
+      "id": "o203"
     },
     {
       "alpha": 1.0,
@@ -4960,10 +4080,10 @@
       "originX": 0,
       "originY": 0,
       "visible": false,
-      "id": "o248"
+      "id": "o204"
     },
     {
-      "id": "o249",
+      "id": "o205",
       "name": "lounge_astro_machine",
       "x": 1159.3999999999999,
       "y": 272.6,
@@ -4983,7 +4103,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o250",
+      "id": "o206",
       "name": "lounge_screen_button_3",
       "x": 1277.75,
       "y": 371.70000000000005,
@@ -4996,7 +4116,7 @@
       "height": 81.2
     },
     {
-      "id": "o251",
+      "id": "o207",
       "name": "lounge_486",
       "x": 1159.7,
       "y": 445.6,
@@ -5016,7 +4136,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o252",
+      "id": "o208",
       "name": "lounge_493",
       "x": 1286.8,
       "y": 533.3000000000001,
@@ -5036,7 +4156,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o253",
+      "id": "o209",
       "name": "lounge_495",
       "x": 1073,
       "y": 362.2,
@@ -5073,10 +4193,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o254"
+      "id": "o210"
     },
     {
-      "id": "o255",
+      "id": "o211",
       "name": "lounge_chair_button_5",
       "x": 1163.3,
       "y": 819.7,
@@ -5098,7 +4218,7 @@
       "height": 63.400000000000006
     },
     {
-      "id": "o256",
+      "id": "o212",
       "name": "lounge_379_2",
       "x": 1113.6,
       "y": 791.0,
@@ -5135,10 +4255,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o257"
+      "id": "o213"
     },
     {
-      "id": "o258",
+      "id": "o214",
       "name": "lounge_chair_button_6",
       "x": 1395.07506302,
       "y": 745.94472704,
@@ -5177,10 +4297,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o259"
+      "id": "o215"
     },
     {
-      "id": "o260",
+      "id": "o216",
       "name": "lounge_chair_button_7",
       "x": 1231.9,
       "y": 701.2,
@@ -5202,7 +4322,7 @@
       "height": 43.800000000000004
     },
     {
-      "id": "o261",
+      "id": "o217",
       "name": "lounge_501",
       "x": 1355.0,
       "y": 712.6,
@@ -5239,10 +4359,10 @@
       "originX": 0,
       "originY": 0,
       "visible": true,
-      "id": "o262"
+      "id": "o218"
     },
     {
-      "id": "o263",
+      "id": "o219",
       "name": "lounge_chair_button_8",
       "x": 1287.5,
       "y": 839.2,
@@ -5264,7 +4384,7 @@
       "height": 62.0
     },
     {
-      "id": "o264",
+      "id": "o220",
       "name": "lounge_377_2",
       "x": 1314.1000000000001,
       "y": 829.3,
@@ -5284,7 +4404,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o265",
+      "id": "o221",
       "name": "lounge_503",
       "x": 737.4,
       "y": 450.8,
@@ -5304,7 +4424,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o266",
+      "id": "o222",
       "name": "lounge_503_2",
       "x": 685.0177734480001,
       "y": 450.8,
@@ -5324,7 +4444,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o267",
+      "id": "o223",
       "name": "lounge_503_3",
       "x": 635.286108384,
       "y": 450.8,
@@ -5344,7 +4464,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o268",
+      "id": "o224",
       "name": "lounge_503_4",
       "x": 587.529162576,
       "y": 450.8,
@@ -5364,7 +4484,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o269",
+      "id": "o225",
       "name": "lounge_503_5",
       "x": 799.3,
       "y": 450.8,
@@ -5384,7 +4504,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o270",
+      "id": "o226",
       "name": "lounge_503_6",
       "x": 851.982226552,
       "y": 450.8,
@@ -5404,7 +4524,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o271",
+      "id": "o227",
       "name": "lounge_503_7",
       "x": 901.713891616,
       "y": 450.8,
@@ -5424,7 +4544,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o272",
+      "id": "o228",
       "name": "lounge_503_8",
       "x": 949.4708374239999,
       "y": 450.8,
@@ -5444,7 +4564,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o273",
+      "id": "o229",
       "name": "lounge_505",
       "x": 909.9,
       "y": 365.7,
@@ -5464,7 +4584,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o274",
+      "id": "o230",
       "name": "lounge_505_2",
       "x": 926.2,
       "y": 390.3,
@@ -5484,7 +4604,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o275",
+      "id": "o231",
       "name": "lounge_505_3",
       "x": 625.7,
       "y": 365.7,
@@ -5504,7 +4624,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o276",
+      "id": "o232",
       "name": "lounge_505_4",
       "x": 609.4,
       "y": 390.3,
@@ -5524,7 +4644,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o277",
+      "id": "o233",
       "name": "lounge_507",
       "x": 575.5,
       "y": 361.40000000000003,
@@ -5544,7 +4664,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o278",
+      "id": "o234",
       "name": "lounge_507_2",
       "x": 961.4,
       "y": 361.4,
@@ -5564,7 +4684,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o279",
+      "id": "o235",
       "name": "lounge_foreground",
       "x": 325.8,
       "y": -69.1,
@@ -5584,7 +4704,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o280",
+      "id": "o236",
       "name": "lounge_dance_trigger",
       "x": 1293.7,
       "y": 605.1,
@@ -5604,7 +4724,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o281",
+      "id": "o237",
       "name": "lounge_bits_trigger",
       "x": 216.39999999999998,
       "y": 421.6,
@@ -5624,7 +4744,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o282",
+      "id": "o238",
       "name": "lounge_astro_trigger",
       "x": 1153.6999999999998,
       "y": 388,
@@ -5644,7 +4764,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o283",
+      "id": "o239",
       "name": "lounge_thin_ice_trigger",
       "x": 1060,
       "y": 318.5,
@@ -5664,7 +4784,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o284",
+      "id": "o240",
       "name": "lounge_block",
       "x": -3.3,
       "y": 0,
@@ -5684,7 +4804,7 @@
       "tint": "#ffffff"
     },
     {
-      "id": "o285",
+      "id": "o241",
       "name": "lounge_snowball_block",
       "x": 539.6,
       "y": 149,

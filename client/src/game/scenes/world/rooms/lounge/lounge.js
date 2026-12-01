@@ -102,18 +102,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_9
 		const lounge_background_9 = this.add.sprite(883.3, -192.5, "lounge", "lounge_background_9_idle_0001");
 		lounge_background_9.setOrigin(0, 0);
+		lounge_background_9.visible = false;
 
 		// lounge_background_9_cover
 		const lounge_background_9_cover = this.add.image(878.7, 21.5678, "lounge", "lounge_background_9_cover_idle_0001");
 		lounge_background_9_cover.setOrigin(0, 0);
-
-		// lounge_background_10
-		const lounge_background_10 = this.add.sprite(878.7265, 203.0995, "lounge", "lounge_background_10_idle_0001");
-		lounge_background_10.setOrigin(0, 0);
-
-		// lounge_background_10_cover
-		const lounge_background_10_cover = this.add.image(874.7, 198.5678, "lounge", "lounge_background_10_cover_idle_0001");
-		lounge_background_10_cover.setOrigin(0, 0);
 
 		// lounge_background_11
 		const lounge_background_11 = this.add.sprite(878.7973, 150.8876, "lounge", "lounge_background_11_idle_0001");
@@ -134,18 +127,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_13
 		const lounge_background_13 = this.add.sprite(875.1, -195.3, "lounge", "lounge_background_13_idle_0001");
 		lounge_background_13.setOrigin(0, 0);
+		lounge_background_13.visible = false;
 
 		// lounge_background_13_cover
 		const lounge_background_13_cover = this.add.image(870.7, 21.5678, "lounge", "lounge_background_13_cover_idle_0001");
 		lounge_background_13_cover.setOrigin(0, 0);
-
-		// lounge_background_14
-		const lounge_background_14 = this.add.sprite(870.5265, 200.2995, "lounge", "lounge_background_14_idle_0001");
-		lounge_background_14.setOrigin(0, 0);
-
-		// lounge_background_14_cover
-		const lounge_background_14_cover = this.add.image(865.7, 195.5678, "lounge", "lounge_background_14_cover_idle_0001");
-		lounge_background_14_cover.setOrigin(0, 0);
 
 		// lounge_background_15
 		const lounge_background_15 = this.add.sprite(870.5973, 148.0876, "lounge", "lounge_background_15_idle_0001");
@@ -166,18 +152,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_17
 		const lounge_background_17 = this.add.sprite(773, -165.6, "lounge", "lounge_background_17_idle_0001");
 		lounge_background_17.setOrigin(0, 0);
+		lounge_background_17.visible = false;
 
 		// lounge_background_17_cover
 		const lounge_background_17_cover = this.add.image(768.7, 21.5678, "lounge", "lounge_background_17_cover_idle_0001");
 		lounge_background_17_cover.setOrigin(0, 0);
-
-		// lounge_background_18
-		const lounge_background_18 = this.add.sprite(768.4265, 229.9995, "lounge", "lounge_background_18_idle_0001");
-		lounge_background_18.setOrigin(0, 0);
-
-		// lounge_background_18_cover
-		const lounge_background_18_cover = this.add.image(763.7, 225.5678, "lounge", "lounge_background_18_cover_idle_0001");
-		lounge_background_18_cover.setOrigin(0, 0);
 
 		// lounge_background_19
 		const lounge_background_19 = this.add.sprite(768.4973, 177.7876, "lounge", "lounge_background_19_idle_0001");
@@ -198,18 +177,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_21
 		const lounge_background_21 = this.add.sprite(774.9, -165.3, "lounge", "lounge_background_21_idle_0001");
 		lounge_background_21.setOrigin(0, 0);
+		lounge_background_21.visible = false;
 
 		// lounge_background_21_cover
 		const lounge_background_21_cover = this.add.image(770.7, 21.5678, "lounge", "lounge_background_21_cover_idle_0001");
 		lounge_background_21_cover.setOrigin(0, 0);
-
-		// lounge_background_22
-		const lounge_background_22 = this.add.sprite(770.3265, 230.2995, "lounge", "lounge_background_22_idle_0001");
-		lounge_background_22.setOrigin(0, 0);
-
-		// lounge_background_22_cover
-		const lounge_background_22_cover = this.add.image(765.7, 225.5678, "lounge", "lounge_background_22_cover_idle_0001");
-		lounge_background_22_cover.setOrigin(0, 0);
 
 		// lounge_background_23
 		const lounge_background_23 = this.add.sprite(770.3973, 178.0876, "lounge", "lounge_background_23_idle_0001");
@@ -230,18 +202,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_25
 		const lounge_background_25 = this.add.sprite(717.9, -165.6, "lounge", "lounge_background_25_idle_0001");
 		lounge_background_25.setOrigin(0, 0);
+		lounge_background_25.visible = false;
 
 		// lounge_background_25_cover
 		const lounge_background_25_cover = this.add.image(713.7, 21.5678, "lounge", "lounge_background_25_cover_idle_0001");
 		lounge_background_25_cover.setOrigin(0, 0);
-
-		// lounge_background_26
-		const lounge_background_26 = this.add.sprite(713.3265, 229.9995, "lounge", "lounge_background_26_idle_0001");
-		lounge_background_26.setOrigin(0, 0);
-
-		// lounge_background_26_cover
-		const lounge_background_26_cover = this.add.image(708.7, 225.5678, "lounge", "lounge_background_26_cover_idle_0001");
-		lounge_background_26_cover.setOrigin(0, 0);
 
 		// lounge_background_27
 		const lounge_background_27 = this.add.sprite(713.3973, 177.7876, "lounge", "lounge_background_27_idle_0001");
@@ -262,18 +227,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_29
 		const lounge_background_29 = this.add.sprite(717.9, -165.3, "lounge", "lounge_background_29_idle_0001");
 		lounge_background_29.setOrigin(0, 0);
+		lounge_background_29.visible = false;
 
 		// lounge_background_29_cover
 		const lounge_background_29_cover = this.add.image(713.7, 21.5678, "lounge", "lounge_background_29_cover_idle_0001");
 		lounge_background_29_cover.setOrigin(0, 0);
-
-		// lounge_background_30
-		const lounge_background_30 = this.add.sprite(713.3265, 230.2995, "lounge", "lounge_background_30_idle_0001");
-		lounge_background_30.setOrigin(0, 0);
-
-		// lounge_background_30_cover
-		const lounge_background_30_cover = this.add.image(708.7, 225.5678, "lounge", "lounge_background_30_cover_idle_0001");
-		lounge_background_30_cover.setOrigin(0, 0);
 
 		// lounge_background_31
 		const lounge_background_31 = this.add.sprite(713.3973, 178.0876, "lounge", "lounge_background_31_idle_0001");
@@ -294,18 +252,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_33
 		const lounge_background_33 = this.add.sprite(609.9, -192.6, "lounge", "lounge_background_33_idle_0001");
 		lounge_background_33.setOrigin(0, 0);
+		lounge_background_33.visible = false;
 
 		// lounge_background_33_cover
 		const lounge_background_33_cover = this.add.image(605.7, 21.5678, "lounge", "lounge_background_33_cover_idle_0001");
 		lounge_background_33_cover.setOrigin(0, 0);
-
-		// lounge_background_34
-		const lounge_background_34 = this.add.sprite(605.3265, 202.9995, "lounge", "lounge_background_34_idle_0001");
-		lounge_background_34.setOrigin(0, 0);
-
-		// lounge_background_34_cover
-		const lounge_background_34_cover = this.add.image(600.7, 198.5678, "lounge", "lounge_background_34_cover_idle_0001");
-		lounge_background_34_cover.setOrigin(0, 0);
 
 		// lounge_background_35
 		const lounge_background_35 = this.add.sprite(605.3973, 150.7876, "lounge", "lounge_background_35_idle_0001");
@@ -326,18 +277,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_37
 		const lounge_background_37 = this.add.sprite(609.9, -192.6, "lounge", "lounge_background_37_idle_0001");
 		lounge_background_37.setOrigin(0, 0);
+		lounge_background_37.visible = false;
 
 		// lounge_background_37_cover
 		const lounge_background_37_cover = this.add.image(605.7, 21.5678, "lounge", "lounge_background_37_cover_idle_0001");
 		lounge_background_37_cover.setOrigin(0, 0);
-
-		// lounge_background_38
-		const lounge_background_38 = this.add.sprite(605.3265, 202.9995, "lounge", "lounge_background_38_idle_0001");
-		lounge_background_38.setOrigin(0, 0);
-
-		// lounge_background_38_cover
-		const lounge_background_38_cover = this.add.image(600.7, 198.5678, "lounge", "lounge_background_38_cover_idle_0001");
-		lounge_background_38_cover.setOrigin(0, 0);
 
 		// lounge_background_39
 		const lounge_background_39 = this.add.sprite(605.3973, 150.7876, "lounge", "lounge_background_39_idle_0001");
@@ -358,18 +302,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_41
 		const lounge_background_41 = this.add.sprite(884.4, -281.3, "lounge", "lounge_background_41_idle_0001");
 		lounge_background_41.setOrigin(0, 0);
+		lounge_background_41.visible = false;
 
 		// lounge_background_41_cover
 		const lounge_background_41_cover = this.add.image(879.7, 21.5678, "lounge", "lounge_background_41_cover_idle_0001");
 		lounge_background_41_cover.setOrigin(0, 0);
-
-		// lounge_background_42
-		const lounge_background_42 = this.add.sprite(878.5217, 229.8222, "lounge", "lounge_background_42_idle_0001");
-		lounge_background_42.setOrigin(0, 0);
-
-		// lounge_background_42_cover
-		const lounge_background_42_cover = this.add.image(873.7, 225.5678, "lounge", "lounge_background_42_cover_idle_0001");
-		lounge_background_42_cover.setOrigin(0, 0);
 
 		// lounge_background_43
 		const lounge_background_43 = this.add.sprite(878.6129, 162.336, "lounge", "lounge_background_43_idle_0001");
@@ -390,18 +327,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_45
 		const lounge_background_45 = this.add.sprite(884.4, -281.3, "lounge", "lounge_background_45_idle_0001");
 		lounge_background_45.setOrigin(0, 0);
+		lounge_background_45.visible = false;
 
 		// lounge_background_45_cover
 		const lounge_background_45_cover = this.add.image(879.7, 21.5678, "lounge", "lounge_background_45_cover_idle_0001");
 		lounge_background_45_cover.setOrigin(0, 0);
-
-		// lounge_background_46
-		const lounge_background_46 = this.add.sprite(878.5217, 229.8222, "lounge", "lounge_background_46_idle_0001");
-		lounge_background_46.setOrigin(0, 0);
-
-		// lounge_background_46_cover
-		const lounge_background_46_cover = this.add.image(873.7, 225.5678, "lounge", "lounge_background_46_cover_idle_0001");
-		lounge_background_46_cover.setOrigin(0, 0);
 
 		// lounge_background_47
 		const lounge_background_47 = this.add.sprite(878.6129, 162.336, "lounge", "lounge_background_47_idle_0001");
@@ -422,18 +352,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_49
 		const lounge_background_49 = this.add.sprite(788.4, -281.3, "lounge", "lounge_background_49_idle_0001");
 		lounge_background_49.setOrigin(0, 0);
+		lounge_background_49.visible = false;
 
 		// lounge_background_49_cover
 		const lounge_background_49_cover = this.add.image(783.7, 21.5678, "lounge", "lounge_background_49_cover_idle_0001");
 		lounge_background_49_cover.setOrigin(0, 0);
-
-		// lounge_background_50
-		const lounge_background_50 = this.add.sprite(782.5217, 229.8222, "lounge", "lounge_background_50_idle_0001");
-		lounge_background_50.setOrigin(0, 0);
-
-		// lounge_background_50_cover
-		const lounge_background_50_cover = this.add.image(777.7, 225.5678, "lounge", "lounge_background_50_cover_idle_0001");
-		lounge_background_50_cover.setOrigin(0, 0);
 
 		// lounge_background_51
 		const lounge_background_51 = this.add.sprite(782.6129, 162.336, "lounge", "lounge_background_51_idle_0001");
@@ -454,18 +377,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_53
 		const lounge_background_53 = this.add.sprite(788.4, -281.3, "lounge", "lounge_background_53_idle_0001");
 		lounge_background_53.setOrigin(0, 0);
+		lounge_background_53.visible = false;
 
 		// lounge_background_53_cover
 		const lounge_background_53_cover = this.add.image(783.7, 21.5678, "lounge", "lounge_background_53_cover_idle_0001");
 		lounge_background_53_cover.setOrigin(0, 0);
-
-		// lounge_background_54
-		const lounge_background_54 = this.add.sprite(782.5217, 229.8222, "lounge", "lounge_background_54_idle_0001");
-		lounge_background_54.setOrigin(0, 0);
-
-		// lounge_background_54_cover
-		const lounge_background_54_cover = this.add.image(777.7, 225.5678, "lounge", "lounge_background_54_cover_idle_0001");
-		lounge_background_54_cover.setOrigin(0, 0);
 
 		// lounge_background_55
 		const lounge_background_55 = this.add.sprite(782.6129, 162.336, "lounge", "lounge_background_55_idle_0001");
@@ -486,18 +402,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_57
 		const lounge_background_57 = this.add.sprite(690.8, -281.3, "lounge", "lounge_background_57_idle_0001");
 		lounge_background_57.setOrigin(0, 0);
+		lounge_background_57.visible = false;
 
 		// lounge_background_57_cover
 		const lounge_background_57_cover = this.add.image(686.7, 21.5678, "lounge", "lounge_background_57_cover_idle_0001");
 		lounge_background_57_cover.setOrigin(0, 0);
-
-		// lounge_background_58
-		const lounge_background_58 = this.add.sprite(684.9217, 229.8222, "lounge", "lounge_background_58_idle_0001");
-		lounge_background_58.setOrigin(0, 0);
-
-		// lounge_background_58_cover
-		const lounge_background_58_cover = this.add.image(680.7, 225.5678, "lounge", "lounge_background_58_cover_idle_0001");
-		lounge_background_58_cover.setOrigin(0, 0);
 
 		// lounge_background_59
 		const lounge_background_59 = this.add.sprite(685.0129, 162.336, "lounge", "lounge_background_59_idle_0001");
@@ -518,18 +427,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_61
 		const lounge_background_61 = this.add.sprite(690.8, -281.3, "lounge", "lounge_background_61_idle_0001");
 		lounge_background_61.setOrigin(0, 0);
+		lounge_background_61.visible = false;
 
 		// lounge_background_61_cover
 		const lounge_background_61_cover = this.add.image(686.7, 21.5678, "lounge", "lounge_background_61_cover_idle_0001");
 		lounge_background_61_cover.setOrigin(0, 0);
-
-		// lounge_background_62
-		const lounge_background_62 = this.add.sprite(684.9217, 229.8222, "lounge", "lounge_background_62_idle_0001");
-		lounge_background_62.setOrigin(0, 0);
-
-		// lounge_background_62_cover
-		const lounge_background_62_cover = this.add.image(680.7, 225.5678, "lounge", "lounge_background_62_cover_idle_0001");
-		lounge_background_62_cover.setOrigin(0, 0);
 
 		// lounge_background_63
 		const lounge_background_63 = this.add.sprite(685.0129, 162.336, "lounge", "lounge_background_63_idle_0001");
@@ -550,18 +452,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_65
 		const lounge_background_65 = this.add.sprite(598.4, -281.7, "lounge", "lounge_background_65_idle_0001");
 		lounge_background_65.setOrigin(0, 0);
+		lounge_background_65.visible = false;
 
 		// lounge_background_65_cover
 		const lounge_background_65_cover = this.add.image(593.7, 21.5678, "lounge", "lounge_background_65_cover_idle_0001");
 		lounge_background_65_cover.setOrigin(0, 0);
-
-		// lounge_background_66
-		const lounge_background_66 = this.add.sprite(592.5217, 229.4222, "lounge", "lounge_background_66_idle_0001");
-		lounge_background_66.setOrigin(0, 0);
-
-		// lounge_background_66_cover
-		const lounge_background_66_cover = this.add.image(587.7, 224.5678, "lounge", "lounge_background_66_cover_idle_0001");
-		lounge_background_66_cover.setOrigin(0, 0);
 
 		// lounge_background_67
 		const lounge_background_67 = this.add.sprite(592.6129, 161.936, "lounge", "lounge_background_67_idle_0001");
@@ -582,18 +477,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_69
 		const lounge_background_69 = this.add.sprite(598.4, -281.7, "lounge", "lounge_background_69_idle_0001");
 		lounge_background_69.setOrigin(0, 0);
+		lounge_background_69.visible = false;
 
 		// lounge_background_69_cover
 		const lounge_background_69_cover = this.add.image(593.7, 21.5678, "lounge", "lounge_background_69_cover_idle_0001");
 		lounge_background_69_cover.setOrigin(0, 0);
-
-		// lounge_background_70
-		const lounge_background_70 = this.add.sprite(592.5217, 229.4222, "lounge", "lounge_background_70_idle_0001");
-		lounge_background_70.setOrigin(0, 0);
-
-		// lounge_background_70_cover
-		const lounge_background_70_cover = this.add.image(587.7, 224.5678, "lounge", "lounge_background_70_cover_idle_0001");
-		lounge_background_70_cover.setOrigin(0, 0);
 
 		// lounge_background_71
 		const lounge_background_71 = this.add.sprite(592.6129, 161.936, "lounge", "lounge_background_71_idle_0001");
@@ -614,18 +502,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_73
 		const lounge_background_73 = this.add.sprite(907.1, -76.5, "lounge", "lounge_background_73_idle_0001");
 		lounge_background_73.setOrigin(0, 0);
+		lounge_background_73.visible = false;
 
 		// lounge_background_73_cover
 		const lounge_background_73_cover = this.add.image(902.7, 21.5678, "lounge", "lounge_background_73_cover_idle_0001");
 		lounge_background_73_cover.setOrigin(0, 0);
-
-		// lounge_background_74
-		const lounge_background_74 = this.add.sprite(902.5265, 319.0995, "lounge", "lounge_background_74_idle_0001");
-		lounge_background_74.setOrigin(0, 0);
-
-		// lounge_background_74_cover
-		const lounge_background_74_cover = this.add.image(897.7, 314.5678, "lounge", "lounge_background_74_cover_idle_0001");
-		lounge_background_74_cover.setOrigin(0, 0);
 
 		// lounge_background_75
 		const lounge_background_75 = this.add.sprite(902.5973, 266.8876, "lounge", "lounge_background_75_idle_0001");
@@ -646,18 +527,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_77
 		const lounge_background_77 = this.add.sprite(907.1, -76.4, "lounge", "lounge_background_77_idle_0001");
 		lounge_background_77.setOrigin(0, 0);
+		lounge_background_77.visible = false;
 
 		// lounge_background_77_cover
 		const lounge_background_77_cover = this.add.image(902.7, 21.5678, "lounge", "lounge_background_77_cover_idle_0001");
 		lounge_background_77_cover.setOrigin(0, 0);
-
-		// lounge_background_78
-		const lounge_background_78 = this.add.sprite(902.5265, 319.1995, "lounge", "lounge_background_78_idle_0001");
-		lounge_background_78.setOrigin(0, 0);
-
-		// lounge_background_78_cover
-		const lounge_background_78_cover = this.add.image(897.7, 314.5678, "lounge", "lounge_background_78_cover_idle_0001");
-		lounge_background_78_cover.setOrigin(0, 0);
 
 		// lounge_background_79
 		const lounge_background_79 = this.add.sprite(902.5973, 266.9876, "lounge", "lounge_background_79_idle_0001");
@@ -678,18 +552,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_81
 		const lounge_background_81 = this.add.sprite(577.3, -76.5, "lounge", "lounge_background_81_idle_0001");
 		lounge_background_81.setOrigin(0, 0);
+		lounge_background_81.visible = false;
 
 		// lounge_background_81_cover
 		const lounge_background_81_cover = this.add.image(572.7, 21.5678, "lounge", "lounge_background_81_cover_idle_0001");
 		lounge_background_81_cover.setOrigin(0, 0);
-
-		// lounge_background_82
-		const lounge_background_82 = this.add.sprite(572.7265, 319.0995, "lounge", "lounge_background_82_idle_0001");
-		lounge_background_82.setOrigin(0, 0);
-
-		// lounge_background_82_cover
-		const lounge_background_82_cover = this.add.image(568.7, 314.5678, "lounge", "lounge_background_82_cover_idle_0001");
-		lounge_background_82_cover.setOrigin(0, 0);
 
 		// lounge_background_83
 		const lounge_background_83 = this.add.sprite(572.7973, 266.8876, "lounge", "lounge_background_83_idle_0001");
@@ -710,18 +577,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_85
 		const lounge_background_85 = this.add.sprite(577.1, -76.4, "lounge", "lounge_background_85_idle_0001");
 		lounge_background_85.setOrigin(0, 0);
+		lounge_background_85.visible = false;
 
 		// lounge_background_85_cover
 		const lounge_background_85_cover = this.add.image(572.7, 21.5678, "lounge", "lounge_background_85_cover_idle_0001");
 		lounge_background_85_cover.setOrigin(0, 0);
-
-		// lounge_background_86
-		const lounge_background_86 = this.add.sprite(572.5265, 319.1995, "lounge", "lounge_background_86_idle_0001");
-		lounge_background_86.setOrigin(0, 0);
-
-		// lounge_background_86_cover
-		const lounge_background_86_cover = this.add.image(567.7, 314.5678, "lounge", "lounge_background_86_cover_idle_0001");
-		lounge_background_86_cover.setOrigin(0, 0);
 
 		// lounge_background_87
 		const lounge_background_87 = this.add.sprite(572.5973, 266.9876, "lounge", "lounge_background_87_idle_0001");
@@ -742,18 +602,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_89
 		const lounge_background_89 = this.add.sprite(715.5, -49.8, "lounge", "lounge_background_89_idle_0001");
 		lounge_background_89.setOrigin(0, 0);
+		lounge_background_89.visible = false;
 
 		// lounge_background_89_cover
 		const lounge_background_89_cover = this.add.image(710.7, 21.5678, "lounge", "lounge_background_89_cover_idle_0001");
 		lounge_background_89_cover.setOrigin(0, 0);
-
-		// lounge_background_90
-		const lounge_background_90 = this.add.sprite(675.64, 271.5016, "lounge", "lounge_background_90_idle_0001");
-		lounge_background_90.setOrigin(0, 0);
-
-		// lounge_background_90_cover
-		const lounge_background_90_cover = this.add.image(670.7, 266.5678, "lounge", "lounge_background_90_cover_idle_0001");
-		lounge_background_90_cover.setOrigin(0, 0);
 
 		// lounge_background_91
 		const lounge_background_91 = this.add.sprite(675.64, 102.5016, "lounge", "lounge_background_91_idle_0001");
@@ -774,18 +627,11 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_93
 		const lounge_background_93 = this.add.sprite(715.5, -49.8, "lounge", "lounge_background_93_idle_0001");
 		lounge_background_93.setOrigin(0, 0);
+		lounge_background_93.visible = false;
 
 		// lounge_background_93_cover
 		const lounge_background_93_cover = this.add.image(710.7, 21.5678, "lounge", "lounge_background_93_cover_idle_0001");
 		lounge_background_93_cover.setOrigin(0, 0);
-
-		// lounge_background_94
-		const lounge_background_94 = this.add.sprite(675.64, 271.5016, "lounge", "lounge_background_94_idle_0001");
-		lounge_background_94.setOrigin(0, 0);
-
-		// lounge_background_94_cover
-		const lounge_background_94_cover = this.add.image(670.7, 266.5678, "lounge", "lounge_background_94_cover_idle_0001");
-		lounge_background_94_cover.setOrigin(0, 0);
 
 		// lounge_background_95
 		const lounge_background_95 = this.add.sprite(675.64, 102.5016, "lounge", "lounge_background_95_idle_0001");
@@ -822,6 +668,7 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_99
 		const lounge_background_99 = this.add.sprite(598.5, 117.7, "lounge", "lounge_background_99_idle_0001");
 		lounge_background_99.setOrigin(0, 0);
+		lounge_background_99.visible = false;
 
 		// lounge_background_99_cover
 		const lounge_background_99_cover = this.add.image(593.7, 113.5678, "lounge", "lounge_background_99_cover_idle_0001");
@@ -846,6 +693,7 @@ export class LoungeScene extends RoomScene {
 		// lounge_background_102
 		const lounge_background_102 = this.add.sprite(925.6, 117.7, "lounge", "lounge_background_102_idle_0001");
 		lounge_background_102.setOrigin(0, 0);
+		lounge_background_102.visible = false;
 
 		// lounge_background_102_cover
 		const lounge_background_102_cover = this.add.image(920.7, 113.5678, "lounge", "lounge_background_102_cover_idle_0001");
@@ -1354,17 +1202,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_10_idle",
-			"phaserAnimationKey": "lounge_background_10_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_10_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_11_idle",
 			"phaserAnimationKey": "lounge_background_11_idle_play",
 			"textureKey": "lounge",
@@ -1391,17 +1228,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_13_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_13_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_14_idle",
-			"phaserAnimationKey": "lounge_background_14_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_14_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -1442,17 +1268,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_18_idle",
-			"phaserAnimationKey": "lounge_background_18_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_18_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_19_idle",
 			"phaserAnimationKey": "lounge_background_19_idle_play",
 			"textureKey": "lounge",
@@ -1479,17 +1294,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_21_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_21_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_22_idle",
-			"phaserAnimationKey": "lounge_background_22_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_22_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -1530,17 +1334,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_26_idle",
-			"phaserAnimationKey": "lounge_background_26_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_26_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_27_idle",
 			"phaserAnimationKey": "lounge_background_27_idle_play",
 			"textureKey": "lounge",
@@ -1567,17 +1360,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_29_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_29_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_30_idle",
-			"phaserAnimationKey": "lounge_background_30_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_30_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -1618,17 +1400,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_34_idle",
-			"phaserAnimationKey": "lounge_background_34_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_34_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_35_idle",
 			"phaserAnimationKey": "lounge_background_35_idle_play",
 			"textureKey": "lounge",
@@ -1655,17 +1426,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_37_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_37_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_38_idle",
-			"phaserAnimationKey": "lounge_background_38_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_38_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -1706,17 +1466,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_42_idle",
-			"phaserAnimationKey": "lounge_background_42_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_42_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_43_idle",
 			"phaserAnimationKey": "lounge_background_43_idle_play",
 			"textureKey": "lounge",
@@ -1743,17 +1492,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_45_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_45_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_46_idle",
-			"phaserAnimationKey": "lounge_background_46_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_46_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -1794,17 +1532,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_50_idle",
-			"phaserAnimationKey": "lounge_background_50_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_50_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_51_idle",
 			"phaserAnimationKey": "lounge_background_51_idle_play",
 			"textureKey": "lounge",
@@ -1831,17 +1558,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_53_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_53_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_54_idle",
-			"phaserAnimationKey": "lounge_background_54_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_54_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -1882,17 +1598,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_58_idle",
-			"phaserAnimationKey": "lounge_background_58_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_58_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_59_idle",
 			"phaserAnimationKey": "lounge_background_59_idle_play",
 			"textureKey": "lounge",
@@ -1919,17 +1624,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_61_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_61_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_62_idle",
-			"phaserAnimationKey": "lounge_background_62_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_62_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -1970,17 +1664,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_66_idle",
-			"phaserAnimationKey": "lounge_background_66_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_66_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_67_idle",
 			"phaserAnimationKey": "lounge_background_67_idle_play",
 			"textureKey": "lounge",
@@ -2007,17 +1690,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_69_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_69_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_70_idle",
-			"phaserAnimationKey": "lounge_background_70_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_70_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -2058,17 +1730,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_74_idle",
-			"phaserAnimationKey": "lounge_background_74_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_74_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_75_idle",
 			"phaserAnimationKey": "lounge_background_75_idle_play",
 			"textureKey": "lounge",
@@ -2095,17 +1756,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_77_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_77_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_78_idle",
-			"phaserAnimationKey": "lounge_background_78_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_78_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -2146,17 +1796,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_82_idle",
-			"phaserAnimationKey": "lounge_background_82_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_82_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_83_idle",
 			"phaserAnimationKey": "lounge_background_83_idle_play",
 			"textureKey": "lounge",
@@ -2183,17 +1822,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_85_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_85_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_86_idle",
-			"phaserAnimationKey": "lounge_background_86_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_86_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -2234,17 +1862,6 @@ export class LoungeScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "lounge_background_90_idle",
-			"phaserAnimationKey": "lounge_background_90_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_90_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "lounge_background_91_idle",
 			"phaserAnimationKey": "lounge_background_91_idle_play",
 			"textureKey": "lounge",
@@ -2271,17 +1888,6 @@ export class LoungeScene extends RoomScene {
 			"phaserAnimationKey": "lounge_background_93_idle_play",
 			"textureKey": "lounge",
 			"framePrefix": "lounge_background_93_idle_",
-			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "lounge_background_94_idle",
-			"phaserAnimationKey": "lounge_background_94_idle_play",
-			"textureKey": "lounge",
-			"framePrefix": "lounge_background_94_idle_",
 			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -2470,101 +2076,6 @@ export class LoungeScene extends RoomScene {
 		lounge_background_6.play("lounge_background_6_idle_play");
 		lounge_background_7.play("lounge_background_7_idle_play");
 		lounge_background_8.play("lounge_background_8_idle_play");
-		lounge_background_9.play("lounge_background_9_idle_play");
-		lounge_background_10.play("lounge_background_10_idle_play");
-		lounge_background_11.play("lounge_background_11_idle_play");
-		lounge_background_12.play("lounge_background_12_idle_play");
-		lounge_background_13.play("lounge_background_13_idle_play");
-		lounge_background_14.play("lounge_background_14_idle_play");
-		lounge_background_15.play("lounge_background_15_idle_play");
-		lounge_background_16.play("lounge_background_16_idle_play");
-		lounge_background_17.play("lounge_background_17_idle_play");
-		lounge_background_18.play("lounge_background_18_idle_play");
-		lounge_background_19.play("lounge_background_19_idle_play");
-		lounge_background_20.play("lounge_background_20_idle_play");
-		lounge_background_21.play("lounge_background_21_idle_play");
-		lounge_background_22.play("lounge_background_22_idle_play");
-		lounge_background_23.play("lounge_background_23_idle_play");
-		lounge_background_24.play("lounge_background_24_idle_play");
-		lounge_background_25.play("lounge_background_25_idle_play");
-		lounge_background_26.play("lounge_background_26_idle_play");
-		lounge_background_27.play("lounge_background_27_idle_play");
-		lounge_background_28.play("lounge_background_28_idle_play");
-		lounge_background_29.play("lounge_background_29_idle_play");
-		lounge_background_30.play("lounge_background_30_idle_play");
-		lounge_background_31.play("lounge_background_31_idle_play");
-		lounge_background_32.play("lounge_background_32_idle_play");
-		lounge_background_33.play("lounge_background_33_idle_play");
-		lounge_background_34.play("lounge_background_34_idle_play");
-		lounge_background_35.play("lounge_background_35_idle_play");
-		lounge_background_36.play("lounge_background_36_idle_play");
-		lounge_background_37.play("lounge_background_37_idle_play");
-		lounge_background_38.play("lounge_background_38_idle_play");
-		lounge_background_39.play("lounge_background_39_idle_play");
-		lounge_background_40.play("lounge_background_40_idle_play");
-		lounge_background_41.play("lounge_background_41_idle_play");
-		lounge_background_42.play("lounge_background_42_idle_play");
-		lounge_background_43.play("lounge_background_43_idle_play");
-		lounge_background_44.play("lounge_background_44_idle_play");
-		lounge_background_45.play("lounge_background_45_idle_play");
-		lounge_background_46.play("lounge_background_46_idle_play");
-		lounge_background_47.play("lounge_background_47_idle_play");
-		lounge_background_48.play("lounge_background_48_idle_play");
-		lounge_background_49.play("lounge_background_49_idle_play");
-		lounge_background_50.play("lounge_background_50_idle_play");
-		lounge_background_51.play("lounge_background_51_idle_play");
-		lounge_background_52.play("lounge_background_52_idle_play");
-		lounge_background_53.play("lounge_background_53_idle_play");
-		lounge_background_54.play("lounge_background_54_idle_play");
-		lounge_background_55.play("lounge_background_55_idle_play");
-		lounge_background_56.play("lounge_background_56_idle_play");
-		lounge_background_57.play("lounge_background_57_idle_play");
-		lounge_background_58.play("lounge_background_58_idle_play");
-		lounge_background_59.play("lounge_background_59_idle_play");
-		lounge_background_60.play("lounge_background_60_idle_play");
-		lounge_background_61.play("lounge_background_61_idle_play");
-		lounge_background_62.play("lounge_background_62_idle_play");
-		lounge_background_63.play("lounge_background_63_idle_play");
-		lounge_background_64.play("lounge_background_64_idle_play");
-		lounge_background_65.play("lounge_background_65_idle_play");
-		lounge_background_66.play("lounge_background_66_idle_play");
-		lounge_background_67.play("lounge_background_67_idle_play");
-		lounge_background_68.play("lounge_background_68_idle_play");
-		lounge_background_69.play("lounge_background_69_idle_play");
-		lounge_background_70.play("lounge_background_70_idle_play");
-		lounge_background_71.play("lounge_background_71_idle_play");
-		lounge_background_72.play("lounge_background_72_idle_play");
-		lounge_background_73.play("lounge_background_73_idle_play");
-		lounge_background_74.play("lounge_background_74_idle_play");
-		lounge_background_75.play("lounge_background_75_idle_play");
-		lounge_background_76.play("lounge_background_76_idle_play");
-		lounge_background_77.play("lounge_background_77_idle_play");
-		lounge_background_78.play("lounge_background_78_idle_play");
-		lounge_background_79.play("lounge_background_79_idle_play");
-		lounge_background_80.play("lounge_background_80_idle_play");
-		lounge_background_81.play("lounge_background_81_idle_play");
-		lounge_background_82.play("lounge_background_82_idle_play");
-		lounge_background_83.play("lounge_background_83_idle_play");
-		lounge_background_84.play("lounge_background_84_idle_play");
-		lounge_background_85.play("lounge_background_85_idle_play");
-		lounge_background_86.play("lounge_background_86_idle_play");
-		lounge_background_87.play("lounge_background_87_idle_play");
-		lounge_background_88.play("lounge_background_88_idle_play");
-		lounge_background_89.play("lounge_background_89_idle_play");
-		lounge_background_90.play("lounge_background_90_idle_play");
-		lounge_background_91.play("lounge_background_91_idle_play");
-		lounge_background_92.play("lounge_background_92_idle_play");
-		lounge_background_93.play("lounge_background_93_idle_play");
-		lounge_background_94.play("lounge_background_94_idle_play");
-		lounge_background_95.play("lounge_background_95_idle_play");
-		lounge_background_96.play("lounge_background_96_idle_play");
-		lounge_background_97.play("lounge_background_97_idle_play");
-		lounge_background_98.play("lounge_background_98_idle_play");
-		lounge_background_99.play("lounge_background_99_idle_play");
-		lounge_background_100.play("lounge_background_100_idle_play");
-		lounge_background_101.play("lounge_background_101_idle_play");
-		lounge_background_102.play("lounge_background_102_idle_play");
-		lounge_background_103.play("lounge_background_103_idle_play");
 		lounge_background_104.play("lounge_background_104_idle_play");
 		lounge_background_105.play("lounge_background_105_idle_play");
 		lounge_background_106.play("lounge_background_106_idle_play");
