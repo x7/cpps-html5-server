@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD } from "../../../sceneNames";
+import { SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 
@@ -140,12 +140,13 @@ export class ShipHoldScene extends RoomScene {
 		ship_hold_pirate_ship_trigger.body.setSize(246, 289, false);
 
 		// ship_hold_captain_quarters_trigger
-		const ship_hold_captain_quarters_trigger = this.add.image(1316, 514, "shiphold", "Trigger_ship_hold_captain_quarters_trigger");
+		const ship_hold_captain_quarters_trigger = this.physics.add.sprite(1316, 514, "shiphold", "Trigger_ship_hold_captain_quarters_trigger");
 		ship_hold_captain_quarters_trigger.alpha = 0.001;
 		ship_hold_captain_quarters_trigger.alphaTopLeft = 0.001;
 		ship_hold_captain_quarters_trigger.alphaTopRight = 0.001;
 		ship_hold_captain_quarters_trigger.alphaBottomLeft = 0.001;
 		ship_hold_captain_quarters_trigger.alphaBottomRight = 0.001;
+		ship_hold_captain_quarters_trigger.body.setSize(197, 76, false);
 
 		this.collisionMap = this.createCollisionMap(this, 760, 413, "ship_hold_walking_trigger");
 
@@ -158,9 +159,9 @@ export class ShipHoldScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_PIRATE_SHIP);
 		}]);
 
-		// this.triggers.push([ship_hold_captain_quarters_trigger, () => {
-		//     // onJoinRoomTrigger();
-		// }]);
+		this.triggers.push([ship_hold_captain_quarters_trigger, () => {
+			onJoinRoomTrigger(SCENE_ROOM_SHIP_QUARTERS);
+		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here

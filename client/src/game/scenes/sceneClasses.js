@@ -59,6 +59,7 @@ import { AgentLobbyScene } from "./world/rooms/agentlobby/agentlobby.js";
 import { CaveScene } from "./world/rooms/cave/cave.js";
 import { EverydayPhoningFacilityScene } from "./world/rooms/everydayphoningfacility/everydayphoningfacility.js";
 import { CloudForestScene } from "./world/rooms/cloudforest/cloudforest.js";
+import { ShipQuartersScene } from "./world/rooms/shipquarters/shipquarters.js";
 import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 
 export const classScenes = {
@@ -124,4 +125,5 @@ export const classScenes = {
     "cavescene": CaveScene,
     "everydayphoningfacilityscene": EverydayPhoningFacilityScene,
     "cloudforestscene": CloudForestScene,
+    "shipquartersscene": ShipQuartersScene,
 };
