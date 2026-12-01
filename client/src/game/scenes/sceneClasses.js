@@ -57,6 +57,7 @@ import { SkateParkScene } from "./world/rooms/skatepark/skatepark.js";
 import { SchoolScene } from "./world/rooms/school/school.js";
 import { AgentLobbyScene } from "./world/rooms/agentlobby/agentlobby.js";
 import { CaveScene } from "./world/rooms/cave/cave.js";
+import { EverydayPhoningFacilityScene } from "./world/rooms/everydayphoningfacility/everydayphoningfacility.js";
 import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 
 export const classScenes = {
@@ -120,4 +121,5 @@ export const classScenes = {
     "schoolscene": SchoolScene,
     "agentlobbyscene": AgentLobbyScene,
     "cavescene": CaveScene,
+    "everydayphoningfacilityscene": EverydayPhoningFacilityScene,
 };

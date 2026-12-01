@@ -59,4 +59,5 @@ export const SCENE_ROOM_SKATE_PARK = "SkateParkScene";
 export const SCENE_ROOM_SCHOOL =  "SchoolScene";
 export const SCENE_ROOM_AGENT_LOBBY = "AgentLobbyScene";
 export const SCENE_ROOM_CAVE = "CaveScene";
+export const SCENE_ROOM_EVERYDAY_PHONING_FACILITY = "EverydayPhoningFacilityScene";
 // Scene names end here

@@ -1,7 +1,8 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_AGENT_LOBBY } from "../../../sceneNames";
+import { SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
+import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 
 const ROOM_SOUNDS = [
@@ -1736,10 +1737,15 @@ export class AgentLobbyScene extends RoomScene {
 			onWalkingTrigger(this);
 		}]);
 
-		// TODO: agentLobby_mc doesn't go anywhere yet
-		// TODO: missionsTrigger_mc doesn't go anywhere yet
+		// agentlobby_agent_lobby_exit
+		const agentlobby_agent_lobby_exit = this.physics.add.sprite(1180, 288, "agentlobby", "DefineSprite_533");
+		agentlobby_agent_lobby_exit.setOrigin(0, 0);
+		agentlobby_agent_lobby_exit.alpha = 0.001;
+		this.triggers.push([agentlobby_agent_lobby_exit, () => {
+			onJoinRoomTrigger(SCENE_ROOM_EVERYDAY_PHONING_FACILITY);
+		}]);
 
-		// TODO: agentLobby_mc doesn't go anywhere yet
+		// TODO: missionsTrigger_mc doesn't go anywhere yet
 
 		// Setting all interactives sprites starts here
 		agentlobby_sys_def_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });

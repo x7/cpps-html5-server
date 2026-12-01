@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
+import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_VILLAGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -332,7 +332,7 @@ export class SkiVillageScene extends RoomScene {
 		}]);
 
 		this.triggers.push([ski_village_epf_trigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_AGENT_LOBBY);
+			onJoinRoomTrigger(SCENE_ROOM_EVERYDAY_PHONING_FACILITY);
 		}]);
 
 		this.triggers.push([ski_village_puffle_wild_trigger, () => {
