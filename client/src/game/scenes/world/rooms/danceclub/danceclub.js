@@ -1,183 +1,439 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
-import { DANCE_CLUB_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { RoomScene } from "../RoomScene";
+import { DANCE_CLUB_ROOM_MUSIC } from "../../../../audio/audioConstants";
+
+const ROOM_SOUNDS = [
+	"dance_club_sfx_LightOff.mp3",
+	"dance_club_sfx_LightOn.mp3",
+	"dance_club_sfx_SpeakerClose.mp3",
+	"dance_club_sfx_SpeakerOpen.mp3",
+	"dance_club_sound_58.mp3"
+];
 
 export class DanceclubScene extends RoomScene {
-    constructor() {
-        super(SCENE_ROOM_DANCE_CLUB);
-    }
+	constructor() {
+		super(SCENE_ROOM_DANCE_CLUB);
+	}
 
-    init(data) {
-        super.init(data);
+	init(data) {
+		super.init(data);
+	}
 
-    }
+	preloadContent() {
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "dance_club",
+			paths: ["assets/world/rooms/danceclub/dance_club-pack.json"]
+		});
 
-    preloadContent() {
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.PACK,
-            "name": "danceclub",
-            "paths": ["assets/world/rooms/danceclub/danceclub-pack.json"]
-        });
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.IMAGE,
+			"name": "danceclub_walking_trigger",
+			"paths": ["assets/world/rooms/danceclub/danceclub_walking_trigger.png"]
+		});
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.IMAGE,
-            "name": "danceclub_walking_trigger",
-            "paths": ["assets/world/rooms/danceclub/danceclub_walking_trigger.png"]
-        });
+		for(const file of ROOM_SOUNDS) {
+			this.assetManager.load({
+				scene: this,
+				type: ASSET_TYPES.AUDIO,
+				name: file.replace(/\.\w+$/, ""),
+				paths: ["assets/world/rooms/danceclub/" + file]
+			});
+		}
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": DANCE_CLUB_ROOM_MUSIC,
-            "paths": ["assets/world/rooms/danceclub/danceclub_room_music.mp3"]
-        });
-    }
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.AUDIO,
+			"name": DANCE_CLUB_ROOM_MUSIC,
+			"paths": ["assets/world/rooms/danceclub/danceclub_room_music.mp3"]
+		});
+	}
 
-    createContent() {
-		// danceclub_dance_floor0001_png
-		const danceclub_dance_floor0001_png = this.add.sprite(709, 885, "danceclub", "danceclub_dance_floor0001.png");
-		danceclub_dance_floor0001_png.scaleX = 0.9009585112642639;
-		danceclub_dance_floor0001_png.scaleY = 0.9698731025407039;
+	createContent() {
+		// danceclub_block
+		const danceclub_block = this.add.image(0, 0, "dance_club", "DefineSprite_46");
+		danceclub_block.setOrigin(0, 0);
+		danceclub_block.visible = false;
 
-		// danceclub_town_door0001_png
-		const danceclub_town_door0001_png = this.add.image(210, 366, "danceclub", "danceclub_town_door0001.png");
-		danceclub_town_door0001_png.scaleX = 0.8747037961197944;
-		danceclub_town_door0001_png.scaleY = 1.0390493591352845;
+		// danceclub_lounge_btn
+		const danceclub_lounge_btn = this.add.image(1259.8, 175.4, "dance_club", "Shape_53");
+		danceclub_lounge_btn.setOrigin(0, 0);
+		danceclub_lounge_btn.alpha = 0.001;
 
-		// danceclub_main_background_png
-		const danceclub_main_background_png = this.add.image(-50, -107, "danceclub", "danceclub_main_background.png");
-		danceclub_main_background_png.scaleX = 0.9053063850229959;
-		danceclub_main_background_png.scaleY = 0.9787574859418197;
-		danceclub_main_background_png.setOrigin(0, 0);
+		// danceclub_lounge_btn_up
+		const danceclub_lounge_btn_up = this.add.image(1276.3, 213.2, "dance_club", "Shape_47");
+		danceclub_lounge_btn_up.setOrigin(0, 0);
 
-		// danceclub_railing_right_side_png
-		const danceclub_railing_right_side_png = this.add.image(441, 331, "danceclub", "danceclub_railing_right_side.png");
-		danceclub_railing_right_side_png.scaleX = 1.0942252769353578;
-		danceclub_railing_right_side_png.scaleY = 0.9987322042779724;
+		// danceclub_lounge_btn_down_over
+		const danceclub_lounge_btn_down_over = this.add.image(1276.3, 213.2, "dance_club", "Shape_51");
+		danceclub_lounge_btn_down_over.setOrigin(0, 0);
+		danceclub_lounge_btn_down_over.visible = false;
 
-		// danceclub_left_bottom_speaker_bpx_png
-		const danceclub_left_bottom_speaker_bpx_png = this.add.image(373, 342, "danceclub", "danceclub_left_bottom_speaker_bpx.png");
-		danceclub_left_bottom_speaker_bpx_png.scaleX = 0.9771959652850684;
-		danceclub_left_bottom_speaker_bpx_png.scaleY = 0.9843933266277761;
+		// danceclub_lounge_btn_down_over_up
+		const danceclub_lounge_btn_down_over_up = this.add.image(1331.5, 208.7, "dance_club", "DefineSprite_49");
+		danceclub_lounge_btn_down_over_up.setOrigin(0, 0);
 
-		// danceclub_left_side_top_railing_png
-		const danceclub_left_side_top_railing_png = this.add.image(246, 349, "danceclub", "danceclub_left_side_top_railing.png");
-		danceclub_left_side_top_railing_png.visible = false;
+		// danceclub_lounge_btn_up_2
+		const danceclub_lounge_btn_up_2 = this.add.image(1276, 213.2, "dance_club", "Shape_50");
+		danceclub_lounge_btn_up_2.setOrigin(0, 0);
 
-		// danceclub_railing_right_side_png_1
-		const danceclub_railing_right_side_png_1 = this.add.image(779, 268, "danceclub", "danceclub_railing_right_side.png");
-		danceclub_railing_right_side_png_1.scaleX = 0.8477412582937142;
-		danceclub_railing_right_side_png_1.scaleY = 0.8548200219946321;
-		danceclub_railing_right_side_png_1.flipX = true;
-		danceclub_railing_right_side_png_1.visible = false;
+		// danceclub_lounge_btn_down_over_2
+		const danceclub_lounge_btn_down_over_2 = this.add.image(1276, 213.2, "dance_club", "Shape_52");
+		danceclub_lounge_btn_down_over_2.setOrigin(0, 0);
+		danceclub_lounge_btn_down_over_2.visible = false;
 
-		// danceclub_unground_entrance0001_png
-		const danceclub_unground_entrance0001_png = this.add.image(1004, 317, "danceclub", "danceclub_unground_entrance0001.png");
-		danceclub_unground_entrance0001_png.scaleX = 0.9447800622134415;
-		danceclub_unground_entrance0001_png.scaleY = 1.0142906247448638;
+		// danceclub_town_btn
+		const danceclub_town_btn = this.add.image(83.5, 170.9, "dance_club", "Shape_60");
+		danceclub_town_btn.setOrigin(0, 0);
+		danceclub_town_btn.alpha = 0.001;
 
-		// danceclub_unground_entrance0002_png
-		const danceclub_unground_entrance0002_png = this.add.image(973, 323, "danceclub", "danceclub_unground_entrance0002.png");
-		danceclub_unground_entrance0002_png.scaleX = 0.9447800622134415;
-		danceclub_unground_entrance0002_png.scaleY = 1.0142906247448638;
-		danceclub_unground_entrance0002_png.visible = false;
+		// danceclub_town_btn_down_over_up
+		const danceclub_town_btn_down_over_up = this.add.image(107.1, 208.2, "dance_club", "Shape_55");
+		danceclub_town_btn_down_over_up.setOrigin(0, 0);
 
-		// danceclub_sound_studio_png
-		const danceclub_sound_studio_png = this.add.image(696, 394, "danceclub", "danceclub_sound_studio.png");
-		danceclub_sound_studio_png.scaleX = 0.9310852366825809;
-		danceclub_sound_studio_png.scaleY = 0.911569501272237;
+		// danceclub_town_btn_up
+		const danceclub_town_btn_up = this.add.image(95.5, 195.7, "dance_club", "DefineSprite_57");
+		danceclub_town_btn_up.setOrigin(0, 0);
 
-		// danceclub_sound_studio_small_floor_png
-		const danceclub_sound_studio_small_floor_png = this.add.image(693, 366, "danceclub", "danceclub_sound_studio_small_floor.png");
-		danceclub_sound_studio_small_floor_png.scaleX = 1.0535443209387254;
-		danceclub_sound_studio_small_floor_png.scaleY = 1.1947952522846803;
+		// danceclub_town_btn_down_over
+		const danceclub_town_btn_down_over = this.add.sprite(63.8551, -98.704, "dance_club", "DefineSprite_59/DefineSprite_59_0001");
+		danceclub_town_btn_down_over.setOrigin(0, 0);
+		danceclub_town_btn_down_over.scaleX = 0.9996;
+		danceclub_town_btn_down_over.visible = false;
 
-		// danceclub_sound_studio_top_png
-		const danceclub_sound_studio_top_png = this.add.image(691, 357, "danceclub", "danceclub_sound_studio_top.png");
-		danceclub_sound_studio_top_png.scaleX = 0.9428957415427648;
-		danceclub_sound_studio_top_png.scaleY = 0.9561268857597519;
+		// danceclub_background_71
+		const danceclub_background_71 = this.add.sprite(260.5, 487.7, "dance_club", "DefineSprite_71/DefineSprite_71_0001");
+		danceclub_background_71.setOrigin(0, 0);
 
-		// danceclub_green_puffle0001_png
-		const danceclub_green_puffle0001_png = this.add.sprite(1011, 196, "danceclub", "danceclub_green_puffle0001.png");
-		danceclub_green_puffle0001_png.scaleX = 1.0004423251731371;
-		danceclub_green_puffle0001_png.scaleY = 0.9821093951253981;
+		// danceclub_background_104
+		const danceclub_background_104 = this.add.image(-125, -120, "dance_club", "DefineSprite_104");
+		danceclub_background_104.setOrigin(0, 0);
 
-		// danceclub_dance_contest_signup_table_png
-		const danceclub_dance_contest_signup_table_png = this.add.image(1103, 433, "danceclub", "danceclub_dance_contest_signup_table.png");
-		danceclub_dance_contest_signup_table_png.scaleX = 0.8971162675328774;
-		danceclub_dance_contest_signup_table_png.scaleY = 1.1084367974640368;
+		// danceclub_background_109
+		const danceclub_background_109 = this.add.sprite(1066.7, 16, "dance_club", "DefineSprite_109/DefineSprite_109_0001");
+		danceclub_background_109.setOrigin(0, 0);
 
-		// danceclub_bottom_left_couch_png
-		const danceclub_bottom_left_couch_png = this.add.image(174, 760, "danceclub", "danceclub_bottom_left_couch.png");
-		danceclub_bottom_left_couch_png.scaleX = 1.0217538402979924;
-		danceclub_bottom_left_couch_png.scaleY = 1.0883350846943038;
+		// danceclub_background_118
+		const danceclub_background_118 = this.add.sprite(269.8, 21.7, "dance_club", "DefineSprite_118/DefineSprite_118_0001");
+		danceclub_background_118.setOrigin(0, 0);
 
-		// danceclub_dance_contest_signup_png
-		const danceclub_dance_contest_signup_png = this.add.image(1134, 275, "danceclub", "danceclub_dance_contest_signup.png");
-		danceclub_dance_contest_signup_png.scaleX = 1.1258415271136748;
-		danceclub_dance_contest_signup_png.scaleY = 1.1157181485820509;
-		danceclub_dance_contest_signup_png.angle = -5;
+		// danceclub_121
+		const danceclub_121 = this.add.image(109.2, 487.2, "dance_club", "DefineSprite_121");
+		danceclub_121.setOrigin(0, 0);
 
-		// danceclub_upstairs_door0001_png
-		const danceclub_upstairs_door0001_png = this.add.image(1302, 329, "danceclub", "danceclub_upstairs_door0001.png");
-		danceclub_upstairs_door0001_png.scaleX = 0.8829717390252741;
+		// danceclub_123
+		const danceclub_123 = this.add.image(1378.9, 617.5, "dance_club", "DefineSprite_123");
+		danceclub_123.setOrigin(0, 0);
 
-		// danceclub_bottom_right_speaker0001_png
-		const danceclub_bottom_right_speaker0001_png = this.add.sprite(993, 325, "danceclub", "danceclub_bottom_right_speaker0001.png");
-		danceclub_bottom_right_speaker0001_png.scaleX = 1.1420120944242962;
-		danceclub_bottom_right_speaker0001_png.scaleY = 0.9813609972235328;
+		// danceclub_127
+		const danceclub_127 = this.add.image(1364.4, 728.4, "dance_club", "DefineSprite_127");
+		danceclub_127.setOrigin(0, 0);
 
-		// danceclub_left_bottom_speaker0001_png
-		const danceclub_left_bottom_speaker0001_png = this.add.sprite(383, 349, "danceclub", "danceclub_left_bottom_speaker0001.png");
-		danceclub_left_bottom_speaker0001_png.scaleX = 1.0053695544648633;
-		danceclub_left_bottom_speaker0001_png.scaleY = 0.938941908833967;
+		// danceclub_129
+		const danceclub_129 = this.add.image(1300.9, 795.2, "dance_club", "DefineSprite_129");
+		danceclub_129.setOrigin(0, 0);
 
-		// danceclub_left_bottom_speaker0001_png_1
-		const danceclub_left_bottom_speaker0001_png_1 = this.add.sprite(255, 62, "danceclub", "danceclub_left_bottom_speaker0001.png");
-		danceclub_left_bottom_speaker0001_png_1.scaleX = 0.573994024016248;
-		danceclub_left_bottom_speaker0001_png_1.scaleY = 0.5626009278874076;
-		danceclub_left_bottom_speaker0001_png_1.visible = false;
+		// danceclub_131
+		const danceclub_131 = this.add.image(1262.6, 792.9, "dance_club", "DefineSprite_131");
+		danceclub_131.setOrigin(0, 0);
 
-		// danceclub_upstairs_door0002_png
-		const danceclub_upstairs_door0002_png = this.add.image(1302, 329, "danceclub", "danceclub_upstairs_door0002.png");
-		danceclub_upstairs_door0002_png.scaleX = 0.8829717390252741;
-		danceclub_upstairs_door0002_png.scaleY = 1.006040199697122;
-		danceclub_upstairs_door0002_png.visible = false;
+		// danceclub_133
+		const danceclub_133 = this.add.image(-42.3, 556.8, "dance_club", "DefineSprite_133");
+		danceclub_133.setOrigin(0, 0);
 
-		// danceclub_upstairs_entrance_png
-		const danceclub_upstairs_entrance_png = this.add.image(1249, 240, "danceclub", "danceclub_upstairs_entrance.png");
-		danceclub_upstairs_entrance_png.scaleX = 0.8726917390649486;
-		danceclub_upstairs_entrance_png.scaleY = 1.0247854494728579;
+		// danceclub_135
+		const danceclub_135 = this.add.image(379.1, 278.4, "dance_club", "DefineSprite_135");
+		danceclub_135.setOrigin(0, 0);
 
-		// danceclub_contest_signup_paper_pencils0001_png
-		const danceclub_contest_signup_paper_pencils0001_png = this.add.sprite(1084, 384, "danceclub", "danceclub_contest_signup_paper_pencils0001.png");
-		danceclub_contest_signup_paper_pencils0001_png.scaleX = 0.9360987075088671;
-		danceclub_contest_signup_paper_pencils0001_png.scaleY = 0.9361858602713252;
+		// danceclub_135_2
+		const danceclub_135_2 = this.add.image(1002.1, 282, "dance_club", "DefineSprite_135");
+		danceclub_135_2.setOrigin(0, 0);
+		danceclub_135_2.scaleX = 1.0042;
+		danceclub_135_2.scaleY = -1.0053;
+		danceclub_135_2.angle = 180;
 
-		// danceclub_right_side_railing_png
-		const danceclub_right_side_railing_png = this.add.image(1124, 492, "danceclub", "danceclub_right_side_railing.png");
-		danceclub_right_side_railing_png.scaleX = 1.0023430426575806;
-		danceclub_right_side_railing_png.scaleY = 0.8099631340552891;
+		// danceclub_boiler_btn
+		const danceclub_boiler_btn = this.add.image(978.5, 244.6, "dance_club", "Shape_144");
+		danceclub_boiler_btn.setOrigin(0, 0);
+		danceclub_boiler_btn.alpha = 0.001;
 
-		// danceclub_bottom_right_speaker0001_png_1
-		const danceclub_bottom_right_speaker0001_png_1 = this.add.sprite(876, 51, "danceclub", "danceclub_bottom_right_speaker0001.png");
-		danceclub_bottom_right_speaker0001_png_1.scaleX = 0.4551570301098177;
-		danceclub_bottom_right_speaker0001_png_1.scaleY = 0.49349854327660236;
-		danceclub_bottom_right_speaker0001_png_1.visible = false;
+		// danceclub_boiler_btn_down_over_up
+		const danceclub_boiler_btn_down_over_up = this.add.image(976.9, 218.1, "dance_club", "DefineSprite_137");
+		danceclub_boiler_btn_down_over_up.setOrigin(0, 0);
 
-		// danceclub_lights_png
-		const danceclub_lights_png = this.add.image(726, 353, "danceclub", "danceclub_lights.png");
-		danceclub_lights_png.scaleX = 0.896281530343336;
-		danceclub_lights_png.scaleY = 1.5862322997171228;
+		// danceclub_boiler_btn_down_over_up_2
+		const danceclub_boiler_btn_down_over_up_2 = this.add.sprite(992.4763, 259.7923, "dance_club", "DefineSprite_142/DefineSprite_142_0001");
+		danceclub_boiler_btn_down_over_up_2.setOrigin(0, 0);
+
+		// danceclub_boiler_btn_down_over
+		const danceclub_boiler_btn_down_over = this.add.image(912.5, 243.2, "dance_club", "Shape_143");
+		danceclub_boiler_btn_down_over.setOrigin(0, 0);
+		danceclub_boiler_btn_down_over.visible = false;
+
+		// danceclub_dance_btn
+		const danceclub_dance_btn = this.add.image(1071.2, 130.1, "dance_club", "Shape_194");
+		danceclub_dance_btn.setOrigin(0, 0);
+		danceclub_dance_btn.alpha = 0.001;
+
+		// danceclub_dance_btn_up
+		const danceclub_dance_btn_up = this.add.sprite(1112.125, 133.6404, "dance_club", "DefineSprite_174/DefineSprite_174_0001");
+		danceclub_dance_btn_up.setOrigin(0, 0);
+		danceclub_dance_btn_up.scaleX = 1.0426;
+		danceclub_dance_btn_up.scaleY = 1.0426;
+
+		// danceclub_dance_btn_down_over
+		const danceclub_dance_btn_down_over = this.add.image(1121.4, 122.5, "dance_club", "Shape_183");
+		danceclub_dance_btn_down_over.setOrigin(0, 0);
+		danceclub_dance_btn_down_over.visible = false;
+
+		// danceclub_dance_btn_down_over_2
+		const danceclub_dance_btn_down_over_2 = this.add.sprite(1108.2095, 126.0178, "dance_club", "DefineSprite_174/DefineSprite_174_0001");
+		danceclub_dance_btn_down_over_2.setOrigin(0, 0);
+		danceclub_dance_btn_down_over_2.scaleX = 1.101;
+		danceclub_dance_btn_down_over_2.scaleY = 1.101;
+		danceclub_dance_btn_down_over_2.visible = false;
+
+		// danceclub_dance_btn_up_2
+		const danceclub_dance_btn_up_2 = this.add.image(1073.9, 345.7285, "dance_club", "DefineSprite_182");
+		danceclub_dance_btn_up_2.setOrigin(0, 0);
+
+		// danceclub_dance_btn_down_over_3
+		const danceclub_dance_btn_down_over_3 = this.add.image(1073.9, 320.4263, "dance_club", "DefineSprite_193");
+		danceclub_dance_btn_down_over_3.setOrigin(0, 0);
+		danceclub_dance_btn_down_over_3.visible = false;
+
+		// danceclub_corner_211
+		const danceclub_corner_211 = this.add.image(1073.6, -26.3, "dance_club", "DefineSprite_211");
+		danceclub_corner_211.setOrigin(0, 0);
+
+		// danceclub_corner_214
+		const danceclub_corner_214 = this.add.sprite(1089.2, 50.9, "dance_club", "DefineSprite_214/DefineSprite_214_0001");
+		danceclub_corner_214.setOrigin(0, 0);
+
+		// danceclub_puffle
+		const danceclub_puffle = this.add.sprite(1007.6, 123.8, "dance_club", "DefineSprite_244/DefineSprite_244_0001");
+		danceclub_puffle.setOrigin(0, 0);
+
+		// danceclub_puffle_btn
+		const danceclub_puffle_btn = this.add.image(1013.7, 187.1, "dance_club", "Shape_245");
+		danceclub_puffle_btn.setOrigin(0, 0);
+		danceclub_puffle_btn.alpha = 0.001;
+
+		// danceclub_249
+		const danceclub_249 = this.add.image(1124.1, 443.1, "dance_club", "DefineSprite_249");
+		danceclub_249.setOrigin(0, 0);
+
+		// danceclub_251
+		const danceclub_251 = this.add.image(281.5, 241.1, "dance_club", "DefineSprite_251");
+		danceclub_251.setOrigin(0, 0);
+
+		// danceclub_142
+		const danceclub_142 = this.add.sprite(390.5237, 282.7923, "dance_club", "DefineSprite_142/DefineSprite_142_0001");
+		danceclub_142.setOrigin(0, 0);
+		danceclub_142.scaleX = 1.0022;
+		danceclub_142.scaleY = -1.0073;
+		danceclub_142.angle = 180;
+
+		// danceclub_254
+		const danceclub_254 = this.add.image(235.6, 390, "dance_club", "DefineSprite_254");
+		danceclub_254.setOrigin(0, 0);
+
+		// danceclub_256
+		const danceclub_256 = this.add.image(1479.6, 741.4, "dance_club", "DefineSprite_256");
+		danceclub_256.setOrigin(0, 0);
+
+		// danceclub_dj_btn
+		const danceclub_dj_btn = this.add.image(512.2, 300.6, "dance_club", "Shape_273");
+		danceclub_dj_btn.setOrigin(0, 0);
+		danceclub_dj_btn.alpha = 0.001;
+
+		// danceclub_dj_btn_up
+		const danceclub_dj_btn_up = this.add.image(513.6, 300.7, "dance_club", "DefineSprite_265");
+		danceclub_dj_btn_up.setOrigin(0, 0);
+
+		// danceclub_dj_btn_down_over
+		const danceclub_dj_btn_down_over = this.add.image(499.3, 291.7, "dance_club", "Shape_266");
+		danceclub_dj_btn_down_over.setOrigin(0, 0);
+		danceclub_dj_btn_down_over.visible = false;
+
+		// danceclub_dj_btn_down_over_2
+		const danceclub_dj_btn_down_over_2 = this.add.image(504.3445, 296.125, "dance_club", "DefineSprite_272");
+		danceclub_dj_btn_down_over_2.setOrigin(0, 0);
+		danceclub_dj_btn_down_over_2.scaleX = 1.05;
+		danceclub_dj_btn_down_over_2.scaleY = 1.05;
+		danceclub_dj_btn_down_over_2.visible = false;
+
+		// danceclub_foreground_305
+		const danceclub_foreground_305 = this.add.image(-206.4, 26.1, "dance_club", "DefineSprite_305");
+		danceclub_foreground_305.setOrigin(0, 0);
+
+		// danceclub_tvscreen_mc
+		const danceclub_tvscreen_mc = this.add.sprite(441.7, -53, "dance_club", "danceclub_tvscreen_mc_idle_0001");
+		danceclub_tvscreen_mc.setOrigin(0, 0);
+
+		// danceclub_lounge
+		const danceclub_lounge = this.add.image(1269.9, 440, "dance_club", "DefineSprite_343");
+		danceclub_lounge.setOrigin(0, 0);
+		danceclub_lounge.visible = false;
+
+		// danceclub_town
+		const danceclub_town = this.add.image(133.4, 424.4, "dance_club", "DefineSprite_345");
+		danceclub_town.setOrigin(0, 0);
+		danceclub_town.visible = false;
+
+		// danceclub_boiler
+		const danceclub_boiler = this.add.image(970, 309.6, "dance_club", "DefineSprite_347");
+		danceclub_boiler.setOrigin(0, 0);
+		danceclub_boiler.visible = false;
+
+		// danceclub_dancing
+		const danceclub_dancing = this.add.image(1048.3, 356.5, "dance_club", "DefineSprite_349");
+		danceclub_dancing.setOrigin(0, 0);
+		danceclub_dancing.visible = false;
+
+		// danceclub_mixmaster
+		const danceclub_mixmaster = this.add.image(600, 320, "dance_club", "DefineSprite_350");
+		danceclub_mixmaster.setOrigin(0, 0);
+		danceclub_mixmaster.visible = false;
+
+		// Creating animations starts here
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_town_btn_down_over_animation",
+			"phaserAnimationKey": "danceclub_town_btn_down_over_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_59/DefineSprite_59_",
+			"frames": Array.from({ length: 15 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_background_71_animation",
+			"phaserAnimationKey": "danceclub_background_71_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_71/DefineSprite_71_",
+			"frames": Array.from({ length: 36 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_background_109_animation",
+			"phaserAnimationKey": "danceclub_background_109_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_109/DefineSprite_109_",
+			"frames": Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_background_118_animation",
+			"phaserAnimationKey": "danceclub_background_118_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_118/DefineSprite_118_",
+			"frames": Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_boiler_btn_down_over_up_2_animation",
+			"phaserAnimationKey": "danceclub_boiler_btn_down_over_up_2_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_142/DefineSprite_142_",
+			"frames": Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_corner_214_animation",
+			"phaserAnimationKey": "danceclub_corner_214_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_214/DefineSprite_214_",
+			"frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_puffle_animation",
+			"phaserAnimationKey": "danceclub_puffle_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_244/DefineSprite_244_",
+			"frames": Array.from({ length: 187 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_142_animation",
+			"phaserAnimationKey": "danceclub_142_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_142/DefineSprite_142_",
+			"frames": Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_tvscreen_mc_idle",
+			"phaserAnimationKey": "danceclub_tvscreen_mc_idle_play",
+			"textureKey": "dance_club",
+			"framePrefix": "danceclub_tvscreen_mc_idle_",
+			"frames": Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_puffle_animation_2",
+			"phaserAnimationKey": "danceclub_puffle_animation_2_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_244/DefineSprite_244_",
+			"frames": Array.from({ length: 29 }, (_, i) => String(i + 188).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		danceclub_background_71.play("danceclub_background_71_animation_play");
+		danceclub_background_109.play("danceclub_background_109_animation_play");
+		danceclub_background_118.play("danceclub_background_118_animation_play");
+		danceclub_boiler_btn_down_over_up_2.play("danceclub_boiler_btn_down_over_up_2_animation_play");
+		danceclub_corner_214.play("danceclub_corner_214_animation_play");
+		danceclub_puffle.play("danceclub_puffle_animation_play");
+		danceclub_142.play("danceclub_142_animation_play");
+		danceclub_tvscreen_mc.play("danceclub_tvscreen_mc_idle_play");
+		// Creating animations ends here
+
+		// danceclub_walking_trigger_png
+		const danceclub_walking_trigger_png = this.physics.add.sprite(758, 479, "dance_club", "Trigger_danceclub_walking_trigger");
+		danceclub_walking_trigger_png.alpha = 0.001;
+		danceclub_walking_trigger_png.alphaTopLeft = 0.001;
+		danceclub_walking_trigger_png.alphaTopRight = 0.001;
+		danceclub_walking_trigger_png.alphaBottomLeft = 0.001;
+		danceclub_walking_trigger_png.alphaBottomRight = 0.001;
+		danceclub_walking_trigger_png.body.setSize(1520, 960, false);
 
 		// danceclub_town_trigger_png
-		const danceclub_town_trigger_png = this.physics.add.sprite(194, 466, "danceclub", "danceclub_town_trigger.png");
+		const danceclub_town_trigger_png = this.physics.add.sprite(194, 466, "dance_club", "Trigger_danceclub_town_trigger");
 		danceclub_town_trigger_png.alpha = 0.001;
 		danceclub_town_trigger_png.alphaTopLeft = 0.001;
 		danceclub_town_trigger_png.alphaTopRight = 0.001;
@@ -185,19 +441,8 @@ export class DanceclubScene extends RoomScene {
 		danceclub_town_trigger_png.alphaBottomRight = 0.001;
 		danceclub_town_trigger_png.body.setSize(139, 139, false);
 
-		// danceclub_dance_contest_trigger_png
-		const danceclub_dance_contest_trigger_png = this.physics.add.sprite(1104, 400, "danceclub", "danceclub_dance_contest_trigger.png");
-		danceclub_dance_contest_trigger_png.scaleX = 0.7535507445298227;
-		danceclub_dance_contest_trigger_png.scaleY = 1.0018607252927696;
-		danceclub_dance_contest_trigger_png.alpha = 0.001;
-		danceclub_dance_contest_trigger_png.alphaTopLeft = 0.001;
-		danceclub_dance_contest_trigger_png.alphaTopRight = 0.001;
-		danceclub_dance_contest_trigger_png.alphaBottomLeft = 0.001;
-		danceclub_dance_contest_trigger_png.alphaBottomRight = 0.001;
-		danceclub_dance_contest_trigger_png.body.setSize(174, 134, false);
-
 		// danceclub_lounge_trigger_png
-		const danceclub_lounge_trigger_png = this.physics.add.sprite(1297, 442, "danceclub", "danceclub_lounge_trigger.png");
+		const danceclub_lounge_trigger_png = this.physics.add.sprite(1297, 442, "dance_club", "Trigger_danceclub_lounge_trigger");
 		danceclub_lounge_trigger_png.alpha = 0.001;
 		danceclub_lounge_trigger_png.alphaTopLeft = 0.001;
 		danceclub_lounge_trigger_png.alphaTopRight = 0.001;
@@ -206,7 +451,7 @@ export class DanceclubScene extends RoomScene {
 		danceclub_lounge_trigger_png.body.setSize(160, 80, false);
 
 		// danceclub_cave_trigger_png
-		const danceclub_cave_trigger_png = this.physics.add.sprite(993, 365, "danceclub", "danceclub_cave_trigger.png");
+		const danceclub_cave_trigger_png = this.physics.add.sprite(993, 365, "dance_club", "Trigger_danceclub_cave_trigger");
 		danceclub_cave_trigger_png.scaleX = 0.7990584340272201;
 		danceclub_cave_trigger_png.scaleY = 0.9018012689198701;
 		danceclub_cave_trigger_png.alpha = 0.001;
@@ -216,159 +461,122 @@ export class DanceclubScene extends RoomScene {
 		danceclub_cave_trigger_png.alphaBottomRight = 0.001;
 		danceclub_cave_trigger_png.body.setSize(120, 109, false);
 
-		// danceclub_sound_studio_trigger_png
-		const danceclub_sound_studio_trigger_png = this.physics.add.sprite(692, 366, "danceclub", "danceclub_sound_studio_trigger.png");
-		danceclub_sound_studio_trigger_png.alpha = 0.001;
-		danceclub_sound_studio_trigger_png.alphaTopLeft = 0.001;
-		danceclub_sound_studio_trigger_png.alphaTopRight = 0.001;
-		danceclub_sound_studio_trigger_png.alphaBottomLeft = 0.001;
-		danceclub_sound_studio_trigger_png.alphaBottomRight = 0.001;
-		danceclub_sound_studio_trigger_png.body.setSize(190, 60, false);
+		this.collisionMap = this.createCollisionMap(this, 758, 479, "danceclub_walking_trigger", null);
 
-		// danceclub_walking_trigger_png
-		const danceclub_walking_trigger_png = this.physics.add.sprite(758, 479, "danceclub", "danceclub_walking_trigger.png");
-		danceclub_walking_trigger_png.alpha = 0.001;
-		danceclub_walking_trigger_png.alphaTopLeft = 0.001;
-		danceclub_walking_trigger_png.alphaTopRight = 0.001;
-		danceclub_walking_trigger_png.alphaBottomLeft = 0.001;
-		danceclub_walking_trigger_png.alphaBottomRight = 0.001;
-		danceclub_walking_trigger_png.body.setSize(1520, 960, false);
-        this.collisionMap = this.createCollisionMap(this, 758, 479, "danceclub_walking_trigger", null);
+		// Setting triggers starts here
+		this.triggers.push([danceclub_walking_trigger_png, () => {
+			onWalkingTrigger(this);
+		}]);
+		
+		this.triggers.push([danceclub_town_trigger_png, () => {
+			onJoinRoomTrigger(SCENE_ROOM_TOWN);
+		}]);
 
-        // Setting triggers starts here
-        this.triggers.push([danceclub_walking_trigger_png, () => {
-            onWalkingTrigger(this);
-        }]);
-        
-        this.triggers.push([danceclub_town_trigger_png, () => {
-            onJoinRoomTrigger(SCENE_ROOM_TOWN);
-        }]);
+		this.triggers.push([danceclub_lounge_trigger_png, () => {
+			onJoinRoomTrigger(SCENE_ROOM_LOUNGE);
+		}]);
 
-        this.triggers.push([danceclub_lounge_trigger_png, () => {
-            onJoinRoomTrigger(SCENE_ROOM_LOUNGE);
-        }]);
+		this.triggers.push([danceclub_cave_trigger_png, () => {
+			onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM);
+		}]);
+		// Setting triggers ends here
 
-        this.triggers.push([danceclub_cave_trigger_png, () => {
-            onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM);
-        }]);
-        // Setting triggers ends here
+		// Setting all interactives sprites starts here
+		danceclub_lounge_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		danceclub_town_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		danceclub_boiler_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		danceclub_dance_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		danceclub_puffle_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		danceclub_dj_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		// Setting all interactives sprites ends here
 
-        // Animations start here
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "danceclub_green_puffle_dance_animation",
-            "phaserAnimationKey": "danceclub_green_puffle_dance_animation_play",
-            "textureKey": "danceclub",
-            "framePrefix": "danceclub_green_puffle",
-            "frames": Array.from({ length: 99 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		// All interactive events start here
+		danceclub_lounge_btn.on("pointerover", () => {
+			danceclub_lounge_btn_up.visible = false;
+			danceclub_lounge_btn_up_2.visible = false;
+			danceclub_lounge_btn_down_over.visible = true;
+			danceclub_lounge_btn_down_over_2.visible = true;
+			this.audioManager.play("dance_club_sfx_LightOn");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "danceclub_bottom_right_speaker_animation",
-            "phaserAnimationKey": "danceclub_bottom_right_speaker_animation_play",
-            "textureKey": "danceclub",
-            "framePrefix": "danceclub_bottom_right_speaker",
-            "frames": Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		danceclub_lounge_btn.on("pointerout", () => {
+			danceclub_lounge_btn_up.visible = true;
+			danceclub_lounge_btn_up_2.visible = true;
+			danceclub_lounge_btn_down_over.visible = false;
+			danceclub_lounge_btn_down_over_2.visible = false;
+			this.audioManager.play("dance_club_sfx_LightOff");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "danceclub_bottom_left_speaker_animation",
-            "phaserAnimationKey": "danceclub_bottom_left_speaker_animation_play",
-            "textureKey": "danceclub",
-            "framePrefix": "danceclub_left_bottom_speaker",
-            "frames": Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		danceclub_town_btn.on("pointerover", () => {
+			danceclub_town_btn_up.visible = false;
+			danceclub_town_btn_down_over.visible = true;
+			danceclub_town_btn_down_over.play("danceclub_town_btn_down_over_animation_play");
+			this.audioManager.play("dance_club_sound_58");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "danceclub_dance_floor_animation",
-            "phaserAnimationKey": "danceclub_dance_floor_animation_play",
-            "textureKey": "danceclub",
-            "framePrefix": "danceclub_dance_floor",
-            "frames": Array.from({ length: 36 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		danceclub_town_btn.on("pointerout", () => {
+			danceclub_town_btn_up.visible = true;
+			danceclub_town_btn_down_over.visible = false;
+			danceclub_town_btn_down_over.stop();
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "danceclub_dance_contest_signup_animation",
-            "phaserAnimationKey": "danceclub_dance_contest_signup_animation_play",
-            "textureKey": "danceclub",
-            "framePrefix": "danceclub_contest_signup_paper_pencils",
-            "frames": Array.from({ length: 55 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": 0
-        });
+		danceclub_boiler_btn.on("pointerover", () => {
+			danceclub_boiler_btn_down_over.visible = true;
+			this.audioManager.play("dance_club_sfx_SpeakerOpen");
+		});
 
-        danceclub_green_puffle0001_png.play("danceclub_green_puffle_dance_animation_play");
-        danceclub_bottom_right_speaker0001_png.play("danceclub_bottom_right_speaker_animation_play");
-        danceclub_left_bottom_speaker0001_png.play("danceclub_bottom_left_speaker_animation_play");
-        danceclub_dance_floor0001_png.play("danceclub_dance_floor_animation_play");
-        danceclub_left_bottom_speaker0001_png_1.play("danceclub_bottom_left_speaker_animation_play");
-        danceclub_bottom_right_speaker0001_png_1.play("danceclub_bottom_right_speaker_animation_play");
-        // Animations end here
+		danceclub_boiler_btn.on("pointerout", () => {
+			danceclub_boiler_btn_down_over.visible = false;
+			this.audioManager.play("dance_club_sfx_SpeakerClose");
+		});
 
-        // Setting all interactives sprites starts here
-        danceclub_upstairs_door0001_png.setInteractive({ useHandCursor: true });
-        danceclub_upstairs_door0002_png.setInteractive({ useHandCursor: true });
-        danceclub_dance_contest_signup_png.setInteractive({ useHandCursor: true });
-        danceclub_unground_entrance0001_png.setInteractive({ useHandCursor: true });
-        danceclub_unground_entrance0002_png.setInteractive({ useHandCursor: true });
-        // Setting all interactives sprites ends here
+		danceclub_dance_btn.on("pointerover", () => {
+			danceclub_dance_btn_up.visible = false;
+			danceclub_dance_btn_up_2.visible = false;
+			danceclub_dance_btn_down_over.visible = true;
+			danceclub_dance_btn_down_over_2.visible = true;
+			danceclub_dance_btn_down_over_2.setFrame("DefineSprite_174/DefineSprite_174_0001");
+			danceclub_dance_btn_down_over_3.visible = true;
+			// TODO: showDancingHint()
+		});
 
-        // All interactive events start here
-        danceclub_upstairs_door0001_png.on("pointerover", () => {
-            danceclub_upstairs_door0001_png.visible = false;
-            danceclub_upstairs_door0002_png.visible = true;
-        });
+		danceclub_dance_btn.on("pointerout", () => {
+			danceclub_dance_btn_up.visible = true;
+			danceclub_dance_btn_up_2.visible = true;
+			danceclub_dance_btn_down_over.visible = false;
+			danceclub_dance_btn_down_over_2.visible = false;
+			danceclub_dance_btn_down_over_2.stop();
+			danceclub_dance_btn_down_over_3.visible = false;
+			// TODO: hideDancingHint()
+		});
 
-        danceclub_upstairs_door0002_png.on("pointerout", () => {
-            danceclub_upstairs_door0001_png.visible = true;
-            danceclub_upstairs_door0002_png.visible = false;
-        });
+		danceclub_dj_btn.on("pointerover", () => {
+			danceclub_dj_btn_up.visible = false;
+			danceclub_dj_btn_down_over.visible = true;
+			danceclub_dj_btn_down_over_2.visible = true;
+			// TODO: showMixMasterHint()
+		});
 
-        danceclub_dance_contest_signup_png.on("pointerover", () => {
-            danceclub_contest_signup_paper_pencils0001_png.play("danceclub_dance_contest_signup_animation_play");
-        });
+		danceclub_dj_btn.on("pointerout", () => {
+			danceclub_dj_btn_up.visible = true;
+			danceclub_dj_btn_down_over.visible = false;
+			danceclub_dj_btn_down_over_2.visible = false;
+			// TODO: hideMixMasterHint()
+		});
 
-        danceclub_dance_contest_signup_png.on("pointerout", () => {
-            danceclub_contest_signup_paper_pencils0001_png.stop("danceclub_dance_contest_signup_animation_play");
-        });
+		danceclub_puffle_btn.on("pointerover", () => {
+			danceclub_puffle.chain();
+			danceclub_puffle.play("danceclub_puffle_animation_2_play");
+			danceclub_puffle.chain("danceclub_puffle_animation_play");
+		});
+		// All interactive events end here
 
-        danceclub_unground_entrance0001_png.on("pointerover", () => {
-            danceclub_unground_entrance0001_png.visible = false;
-            danceclub_bottom_right_speaker0001_png.visible = false;
-            danceclub_unground_entrance0002_png.visible = true;
-            danceclub_bottom_right_speaker0001_png.stop("danceclub_bottom_right_speaker_animation_play");
-        });
+		this.audioManager.play(DANCE_CLUB_ROOM_MUSIC);
 
-        danceclub_unground_entrance0002_png.on("pointerout", () => {
-            danceclub_unground_entrance0001_png.visible = true;
-            danceclub_bottom_right_speaker0001_png.visible = true;
-            danceclub_unground_entrance0002_png.visible = false;
-            danceclub_bottom_right_speaker0001_png.play("danceclub_bottom_right_speaker_animation_play");
-        });
-        // All interactive events end here
+		super.createContent(this);
+	}
 
-        this.audioManager.play(DANCE_CLUB_ROOM_MUSIC);
-        super.createContent(this);
-    }
-
-    update() {
-        super.update();
-    }
+	update() {
+		super.update();
+	}
 }

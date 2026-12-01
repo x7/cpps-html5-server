@@ -1,146 +1,239 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
-import { DOCKS_ROOM_BOUNCY_CIRCLES, DOCKS_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { RoomScene } from "../RoomScene";
+import { DOCKS_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
 export class DocksScene extends RoomScene {
-    constructor() {
-        super(SCENE_ROOM_DOCKS);
-    }
+	constructor() {
+		super(SCENE_ROOM_DOCKS);
+	}
 
-    init(data) {
-        super.init(data);
-    }
+	init(data) {
+		super.init(data);
+	}
 
-    preloadContent() {
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.PACK,
-            "name": "docks",
-            "paths": ["assets/world/rooms/docks/docks-pack.json"]
-        });
+	preloadContent() {
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "docks",
+			paths: ["assets/world/rooms/docks/docks-pack.json"]
+		});
 
 		this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.IMAGE,
-            "name": "docks_walking_trigger",
-            "paths": ["assets/world/rooms/docks/docks_walking_trigger.png"]
-        });
-
-
-		this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": DOCKS_ROOM_MUSIC,
-            "paths": ["assets/world/rooms/docks/docks_music.mp3"]
-        });
+			scene: this,
+			type: ASSET_TYPES.IMAGE,
+			name: "docks_walking_trigger",
+			paths: ["assets/world/rooms/docks/docks_walking_trigger.png"]
+		});
 
 		this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": DOCKS_ROOM_BOUNCY_CIRCLES,
-            "paths": ["assets/world/rooms/docks/dock2013-tubes.mp3"]
-        });
-    }
+			"scene": this,
+			"type": ASSET_TYPES.AUDIO,
+			"name": DOCKS_ROOM_MUSIC,
+			"paths": ["assets/world/rooms/docks/docks_music.mp3"]
+		});
+	}
 
-    createContent() {
-		// docks_main_background_png
-		const docks_main_background_png = this.add.image(741, 117, "docks", "docks_main_background.png");
-		docks_main_background_png.scaleX = 1.0124038953450232;
-		docks_main_background_png.scaleY = 1.1699199091683639;
+	createContent() {
+		// docks_weather_effects
+		const docks_weather_effects = this.add.image(-1520, -160, "docks", "DefineSprite_174");
+		docks_weather_effects.setOrigin(0, 0);
 
-		// docks_main_png
-		const docks_main_png = this.add.image(-25, 30, "docks", "docks_main.png");
-		docks_main_png.scaleX = 0.9737051414804503;
-		docks_main_png.scaleY = 0.9884389522891749;
-		docks_main_png.setOrigin(0, 0);
+		// docks_background_178
+		const docks_background_178 = this.add.image(-71.6, 29.8, "docks", "DefineSprite_178");
+		docks_background_178.setOrigin(0, 0);
 
-		// docks_bench_png
-		const docks_bench_png = this.add.image(940, 330, "docks", "docks_bench.png");
-		docks_bench_png.scaleX = 0.7225244291851599;
-		docks_bench_png.scaleY = 0.963019855890167;
+		// docks_beach_btn
+		const docks_beach_btn = this.add.image(84, 70, "docks", "Shape_179");
+		docks_beach_btn.setOrigin(0, 0);
+		docks_beach_btn.alpha = 0.001;
 
-		// docks_frozen_right_side_png
-		const docks_frozen_right_side_png = this.add.image(1481, 512, "docks", "docks_frozen_right_side.png");
-		docks_frozen_right_side_png.scaleX = 1.0987685856923155;
-		docks_frozen_right_side_png.scaleY = 1.0340967529708107;
+		// docks_village_btn
+		const docks_village_btn = this.add.image(320, -20, "docks", "Shape_181");
+		docks_village_btn.setOrigin(0, 0);
+		docks_village_btn.alpha = 0.001;
 
-		// docks_pink_surfboard_png
-		const docks_pink_surfboard_png = this.add.image(1223, 665, "docks", "docks_pink_surfboard.png");
-		docks_pink_surfboard_png.scaleX = 0.959256029284872;
-		docks_pink_surfboard_png.scaleY = 0.9261652676946989;
+		// docks_town_btn
+		const docks_town_btn = this.add.image(1170, 70, "docks", "Shape_183");
+		docks_town_btn.setOrigin(0, 0);
+		docks_town_btn.alpha = 0.001;
 
-		// docks_surf_board_sale_png
-		const docks_surf_board_sale_png = this.add.image(806, 633, "docks", "docks_surf_board_sale.png");
+		// docks_187
+		const docks_187 = this.add.image(220.9, 351.1, "docks", "DefineSprite_187");
+		docks_187.setOrigin(0, 0);
 
-		// docks_buy_surf_board_png
-		const docks_buy_surf_board_png = this.add.sprite(777, 631, "docks", "docks_buy_surf_board.png");
-		docks_buy_surf_board_png.scaleX = 0.6920965595273212;
-		docks_buy_surf_board_png.scaleY = 0.8338788371388933;
+		// docks_boat
+		const docks_boat = this.add.sprite(24.2, 528.9, "docks", "docks_boat_idle_0001");
+		docks_boat.setOrigin(0, 0);
 
-		// docks_stairs_png
-		const docks_stairs_png = this.add.image(423, 478, "docks", "docks_stairs.png");
-		docks_stairs_png.scaleX = 1.1873409581787242;
-		docks_stairs_png.scaleY = 1.1482171785705582;
+		// docks_boat_btn
+		const docks_boat_btn = this.add.image(22.4, 530.1, "docks", "Shape_194");
+		docks_boat_btn.setOrigin(0, 0);
+		docks_boat_btn.alpha = 0.001;
 
-		// docks_lampost_png
-		const docks_lampost_png = this.add.image(558, 464, "docks", "docks_lampost.png");
-		docks_lampost_png.scaleX = 1.2824485690103873;
-		docks_lampost_png.scaleY = 1.305629426638525;
+		// docks_dock_197
+		const docks_dock_197 = this.add.image(-54.7, 366.2, "docks", "DefineSprite_197");
+		docks_dock_197.setOrigin(0, 0);
 
-		// docks_hydro_hopper0001_png
-		const docks_hydro_hopper0001_png = this.add.sprite(194, 645, "docks", "docks_hydro_hopper0001.png");
-		docks_hydro_hopper0001_png.scaleX = 1.1530051512062083;
-		docks_hydro_hopper0001_png.scaleY = 1.092112535850837;
+		// docks_200
+		const docks_200 = this.add.image(436.1, 436.8, "docks", "DefineSprite_200");
+		docks_200.setOrigin(0, 0);
 
-		// docks_deck_board_png
-		const docks_deck_board_png = this.add.image(275, 617, "docks", "docks_deck_board.png");
-		docks_deck_board_png.scaleX = 0.9906023400653966;
-		docks_deck_board_png.scaleY = 1.0394387001499181;
+		// docks_202
+		const docks_202 = this.add.image(501.8, 565.6, "docks", "DefineSprite_202");
+		docks_202.setOrigin(0, 0);
 
-		// docks_bouncy_circles0001_png
-		const docks_bouncy_circles0001_png = this.add.sprite(572, 678, "docks", "docks_bouncy_circles0001.png");
-		docks_bouncy_circles0001_png.scaleX = 0.9893160264392027;
-		docks_bouncy_circles0001_png.scaleY = 0.9667309758275568;
+		// docks_tubes
+		const docks_tubes = this.add.sprite(389.3, 553.5, "docks", "DefineSprite_208/DefineSprite_208_0001");
+		docks_tubes.setOrigin(0, 0);
 
-		// docks_random_stick_png
-		const docks_random_stick_png = this.add.image(343, 823, "docks", "docks_random_stick.png");
-		docks_random_stick_png.scaleX = 1.2022791734090184;
-		docks_random_stick_png.scaleY = 1.0052508727404124;
+		// docks_tubes_btn
+		const docks_tubes_btn = this.add.image(435.1, 628.4, "docks", "Shape_206");
+		docks_tubes_btn.setOrigin(0, 0);
+		docks_tubes_btn.alpha = 0.001;
 
-		// docks_right_side_chair_png
-		const docks_right_side_chair_png = this.add.image(221, 330, "docks", "docks_right_side_chair.png");
-		docks_right_side_chair_png.scaleX = 0.9059397327441412;
-		docks_right_side_chair_png.scaleY = 0.7585583243832948;
+		// docks_210
+		const docks_210 = this.add.image(249.6, 744.6, "docks", "DefineSprite_210");
+		docks_210.setOrigin(0, 0);
 
-		// docks_left_side_chair_png
-		const docks_left_side_chair_png = this.add.image(166, 359, "docks", "docks_left_side_chair.png");
-		docks_left_side_chair_png.scaleX = 0.8823557579528026;
-		docks_left_side_chair_png.scaleY = 0.652412431045195;
+		// docks_212
+		const docks_212 = this.add.image(1272.9, 384.3, "docks", "DefineSprite_212");
+		docks_212.setOrigin(0, 0);
 
-		// docks_ski_village_trigger
-		const docks_ski_village_trigger = this.add.ellipse(714, 253, 128, 128);
-		docks_ski_village_trigger.scaleX = 1.2679146399238799;
-		docks_ski_village_trigger.scaleY = 0.7493950913979157;
-		docks_ski_village_trigger.alpha = 0.001;
-		docks_ski_village_trigger.isFilled = true;
+		// docks_214
+		const docks_214 = this.add.image(771.5, 530.5, "docks", "DefineSprite_214");
+		docks_214.setOrigin(0, 0);
 
-		// docks_beach_trigger
-		const docks_beach_trigger = this.add.ellipse(394, 247, 128, 128);
-		docks_beach_trigger.scaleX = 1.2679146399238799;
-		docks_beach_trigger.scaleY = 0.7493950913979157;
-		docks_beach_trigger.alpha = 0.001;
-		docks_beach_trigger.isFilled = true;
+		// docks_216
+		const docks_216 = this.add.image(812.8, 272.4, "docks", "DefineSprite_216");
+		docks_216.setOrigin(0, 0);
 
-		// docks_town_trigger
-		const docks_town_trigger = this.add.ellipse(1439, 240, 128, 128);
-		docks_town_trigger.scaleX = 1.2679146399238799;
-		docks_town_trigger.scaleY = 2.0280017444606337;
-		docks_town_trigger.alpha = 0.001;
-		docks_town_trigger.isFilled = true;
+		// docks_218
+		const docks_218 = this.add.image(83.7, 253.8, "docks", "DefineSprite_218");
+		docks_218.setOrigin(0, 0);
+
+		// docks_220
+		const docks_220 = this.add.image(74.4, 295.4, "docks", "DefineSprite_220");
+		docks_220.setOrigin(0, 0);
+
+		// docks_hydrocatalog_222
+		const docks_hydrocatalog_222 = this.add.image(682.1, 535.9, "docks", "DefineSprite_222");
+		docks_hydrocatalog_222.setOrigin(0, 0);
+
+		// docks_hydrocatalog_btn
+		const docks_hydrocatalog_btn = this.add.image(691.6, 573.9, "docks", "Shape_229");
+		docks_hydrocatalog_btn.setOrigin(0, 0);
+		docks_hydrocatalog_btn.alpha = 0.001;
+
+		// docks_hydrocatalog_btn_up
+		const docks_hydrocatalog_btn_up = this.add.image(706.4, 597.3, "docks", "DefineSprite_224");
+		docks_hydrocatalog_btn_up.setOrigin(0, 0);
+
+		// docks_hydrocatalog_btn_down_over
+		const docks_hydrocatalog_btn_down_over = this.add.sprite(700.7, 593.8, "docks", "DefineSprite_228/DefineSprite_228_0001");
+		docks_hydrocatalog_btn_down_over.setOrigin(0, 0);
+		docks_hydrocatalog_btn_down_over.visible = false;
+
+		// docks_dock_cat_btn
+		const docks_dock_cat_btn = this.add.zone(1440.25, 889.3, 125.3, 107.8);
+
+		// docks_dock_cat_btn_up
+		const docks_dock_cat_btn_up = this.add.image(1382.9, 841, "docks", "Shape_232");
+		docks_dock_cat_btn_up.setOrigin(0, 0);
+
+		// docks_dock_cat_btn_down_over
+		const docks_dock_cat_btn_down_over = this.add.image(1377.6, 836.5, "docks", "Shape_233");
+		docks_dock_cat_btn_down_over.setOrigin(0, 0);
+		docks_dock_cat_btn_down_over.visible = false;
+
+		// docks_interface_236
+		const docks_interface_236 = this.add.image(239, -81, "docks", "Shape_236");
+		docks_interface_236.setOrigin(0, 0);
+
+		// docks_block
+		const docks_block = this.add.image(0, 0, "docks", "DefineSprite_239");
+		docks_block.setOrigin(0, 0);
+		docks_block.visible = false;
+
+		// docks_beach
+		const docks_beach = this.add.image(247.512, 244.7257, "docks", "DefineSprite_241");
+		docks_beach.setOrigin(0, 0);
+		docks_beach.scaleX = 0.4373;
+		docks_beach.scaleY = 0.3509;
+		docks_beach.angle = -7.001;
+		docks_beach.visible = false;
+
+		// docks_village
+		const docks_village = this.add.image(578.0012, 220.1, "docks", "DefineSprite_241");
+		docks_village.setOrigin(0, 0);
+		docks_village.scaleX = 0.4376;
+		docks_village.scaleY = 0.3509;
+		docks_village.visible = false;
+
+		// docks_town
+		const docks_town = this.add.image(1193.566, 239.7238, "docks", "DefineSprite_241");
+		docks_town.setOrigin(0, 0);
+		docks_town.scaleX = 1.0147;
+		docks_town.scaleY = 0.3503;
+		docks_town.angle = 9.7682;
+		docks_town.visible = false;
+
+		// docks_hydro
+		const docks_hydro = this.add.image(84.9, 534.9, "docks", "DefineSprite_243");
+		docks_hydro.setOrigin(0, 0);
+		docks_hydro.visible = false;
+
+		// Creating animations starts here
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "docks_boat_idle",
+			"phaserAnimationKey": "docks_boat_idle_play",
+			"textureKey": "docks",
+			"framePrefix": "docks_boat_idle_",
+			"frames": Array.from({ length: 80 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "docks_boat_boat_btn_over",
+			"phaserAnimationKey": "docks_boat_boat_btn_over_play",
+			"textureKey": "docks",
+			"framePrefix": "docks_boat_boat_btn_over_",
+			"frames": Array.from({ length: 80 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "docks_hydrocatalog_btn_down_over_animation",
+			"phaserAnimationKey": "docks_hydrocatalog_btn_down_over_animation_play",
+			"textureKey": "docks",
+			"framePrefix": "DefineSprite_228/DefineSprite_228_",
+			"frames": Array.from({ length: 4 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "docks_tubes_animation",
+			"phaserAnimationKey": "docks_tubes_animation_play",
+			"textureKey": "docks",
+			"framePrefix": "DefineSprite_208/DefineSprite_208_",
+			"frames": [...Array.from({ length: 33 }, (_, i) => String(i + 2).padStart(4, "0")), ...Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0"))],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		docks_boat.play("docks_boat_idle_play");
+		// Creating animations ends here
 
 		// docks_walking_trigger
 		const docks_walking_trigger = this.physics.add.sprite(767, 422, "docks_walking_trigger");
@@ -149,13 +242,32 @@ export class DocksScene extends RoomScene {
 		docks_walking_trigger.alphaTopRight = 0.001;
 		docks_walking_trigger.alphaBottomLeft = 0.001;
 		docks_walking_trigger.alphaBottomRight = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 767, 422, "docks_walking_trigger");
 
-		// Setting arcade physics sprites starts here
-		this.physics.add.existing(docks_ski_village_trigger);
+		// docks_beach_trigger
+		const docks_beach_trigger = this.add.ellipse(394, 247, 128, 128);
+		docks_beach_trigger.scaleX = 1.2679146399238799;
+		docks_beach_trigger.scaleY = 0.7493950913979157;
+		docks_beach_trigger.alpha = 0.001;
+		docks_beach_trigger.isFilled = true;
 		this.physics.add.existing(docks_beach_trigger);
+
+		// docks_ski_village_trigger
+		const docks_ski_village_trigger = this.add.ellipse(714, 253, 128, 128);
+		docks_ski_village_trigger.scaleX = 1.2679146399238799;
+		docks_ski_village_trigger.scaleY = 0.7493950913979157;
+		docks_ski_village_trigger.alpha = 0.001;
+		docks_ski_village_trigger.isFilled = true;
+		this.physics.add.existing(docks_ski_village_trigger);
+
+		// docks_town_trigger
+		const docks_town_trigger = this.add.ellipse(1439, 240, 128, 128);
+		docks_town_trigger.scaleX = 1.2679146399238799;
+		docks_town_trigger.scaleY = 2.0280017444606337;
+		docks_town_trigger.alpha = 0.001;
+		docks_town_trigger.isFilled = true;
 		this.physics.add.existing(docks_town_trigger);
-		// Setting arcade physics sprites ends here
+
+		this.collisionMap = this.createCollisionMap(this, 767, 422, "docks_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([docks_walking_trigger, () => {
@@ -175,82 +287,64 @@ export class DocksScene extends RoomScene {
 		}]);
 		// Setting triggers ends here
 
-        // Animations start here
-        createAnimation({
-            scene: this,
-            logicalAnimationKey: "docks_bouncy_things",
-			phaserAnimationKey: "docks_bouncy_things_play",
-			textureKey: "docks",
-            framePrefix: "docks_bouncy_circles",
-			frames: ["0001","0002","0003","0004","0005","0006","0007","0008","0009","0010","0011","0012","0013","0014","0015","0016","0017","0018","0019","0020","0021","0022","0023","0024","0025","0026","0027","0028","0029","0030","0031","0032","0033","0034"], 
-			framesExtension: ".png",
-			frameRate: 24,
-			repeat: 0
-        });
+		// Setting all interactives sprites starts here
+		docks_beach_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		docks_village_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		docks_town_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		docks_boat_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		docks_tubes_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		docks_hydrocatalog_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		docks_dock_cat_btn.setInteractive({ useHandCursor: true });
+		// Setting all interactives sprites ends here
 
-        createAnimation({
-            scene: this,
-            logicalAnimationKey: "docks_hydro_hopper_move",
-			phaserAnimationKey: "docks_hydro_hopper_move_play",
-			textureKey: "docks",
-            framePrefix: "docks_hydro_hopper",
-			frames: [
-				"0001","0002","0003","0004","0005","0006","0007","0008","0009","0010",
-  				"0011","0012","0013","0014","0015","0016","0017","0018","0019","0020",
-  				"0021","0022","0023","0024","0025","0026","0027","0028","0029","0030",
-  				"0031","0032","0033","0034","0035","0036","0037","0038","0039","0040",
-  				"0041","0042","0043","0044","0045","0046","0047","0048","0049","0050",
-  				"0051","0052","0053","0054","0055","0056","0057","0058","0059","0060",
-  				"0061","0062","0063","0064","0065","0066","0067","0068","0069","0070",
-  				"0071","0072","0073","0074","0075","0076","0077","0078","0079","0080"
-			], 
-			framesExtension: ".png",
-			frameRate: 24,
-			repeat: -1
-        });
+		// All interactive events start here
+		docks_hydrocatalog_btn.on("pointerover", () => {
+			docks_hydrocatalog_btn_up.visible = false;
+			docks_hydrocatalog_btn_down_over.visible = true;
+			docks_hydrocatalog_btn_down_over.play("docks_hydrocatalog_btn_down_over_animation_play");
+		});
 
-        createAnimation({
-            scene: this,
-            logicalAnimationKey: "docks_buy_hoppers_note",
-			phaserAnimationKey: "docks_buy_hoppers_note_play",
-			textureKey: "docks",
-            framePrefix: "docks_buy_surf_board",
-			frames: ["0001","0002","0003","0004"], 
-			framesExtension: ".png",
-			frameRate: 16,
-			repeat: 0
-        });
+		docks_hydrocatalog_btn.on("pointerout", () => {
+			docks_hydrocatalog_btn_up.visible = true;
+			docks_hydrocatalog_btn_down_over.visible = false;
+			docks_hydrocatalog_btn_down_over.stop();
+		});
 
-        docks_hydro_hopper0001_png.play("docks_hydro_hopper_move_play");
-        // Animations end here
+		docks_dock_cat_btn.on("pointerover", () => {
+			docks_dock_cat_btn_up.visible = false;
+			docks_dock_cat_btn_down_over.visible = true;
+		});
 
-        // Setting all interactives sprites starts here
-        docks_bouncy_circles0001_png.setInteractive({ useHandCursor: true });
-        docks_buy_surf_board_png.setInteractive({ useHandCursor: true });
-        // Setting all interactives sprites ends here
+		docks_dock_cat_btn.on("pointerout", () => {
+			docks_dock_cat_btn_up.visible = true;
+			docks_dock_cat_btn_down_over.visible = false;
+		});
 
-        // All interactive events start here
-        docks_bouncy_circles0001_png.on("pointerover", () => {
-            docks_bouncy_circles0001_png.play("docks_bouncy_things_play");
-			this.audioManager.play(DOCKS_ROOM_BOUNCY_CIRCLES);
-        });
+		docks_tubes_btn.on("pointerover", () => {
+			docks_tubes.play("docks_tubes_animation_play");
+		});
 
-        docks_buy_surf_board_png.on("pointerover", () => {
-            docks_buy_surf_board_png.play("docks_buy_hoppers_note_play");
-        });
+		docks_dock_cat_btn.on("pointerup", () => {
+			// TODO: showContent("dock_catalogue")
+		});
 
-        docks_buy_surf_board_png.on("pointerout", () => {
-            docks_buy_surf_board_png.setFrame("docks_buy_surf_board0001.png");
-        });
+		docks_hydrocatalog_btn.on("pointerup", () => {
+			// TODO: showContent("dock_catalogue")
+		});
 
-        docks_buy_surf_board_png.on("pointerdown", () => {
-            console.log("Buy!!!!!!!!!!")
-        });
-        // All interactive events ends here
+		docks_boat_btn.on("pointerover", () => {
+			docks_boat.play({ key: "docks_boat_boat_btn_over_play", startFrame: docks_boat.anims.currentFrame.index - 1 });
+		});
+
+		docks_boat_btn.on("pointerout", () => {
+			docks_boat.play({ key: "docks_boat_idle_play", startFrame: docks_boat.anims.currentFrame.index - 1 });
+		});
+		// All interactive events end here
 
 		this.audioManager.play(DOCKS_ROOM_MUSIC);
+
 		super.createContent(this);
-    }
+	}
 
 	update() {
 		super.update();

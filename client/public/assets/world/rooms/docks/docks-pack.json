@@ -4,17 +4,14 @@
             {
                 "type": "multiatlas",
                 "url": "assets/world/rooms/docks/docks.json",
-                "path": "assets/world/rooms/docks",
+                "path": "assets/world/rooms/docks/",
                 "key": "docks"
             }
         ]
     },
     "meta": {
-        "app": "Phaser Editor 2D - Asset Pack Editor",
-        "contentType": "phasereditor2d.pack.core.AssetContentType",
-        "url": "https://phasereditor2d.com",
-        "version": 2,
-        "showAllFilesInBlocks": false,
-        "visible": true
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
     }
 }

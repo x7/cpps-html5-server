@@ -3,18 +3,15 @@
         "files": [
             {
                 "type": "multiatlas",
-                "url": "assets/world/rooms/dojo/firedojo/fire_dojo.json",
-                "path": "assets/world/rooms/dojo/firedojo",
-                "key": "fire_dojo"
+                "url": "assets/world/rooms/dojo/firedojo/firedojo.json",
+                "path": "assets/world/rooms/dojo/firedojo/",
+                "key": "firedojo"
             }
         ]
     },
     "meta": {
-        "app": "Phaser Editor 2D - Asset Pack Editor",
-        "contentType": "phasereditor2d.pack.core.AssetContentType",
-        "url": "https://phasereditor2d.com",
-        "version": 2,
-        "showAllFilesInBlocks": false,
-        "visible": true
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
     }
 }
