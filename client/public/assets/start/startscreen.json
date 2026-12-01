@@ -1,0 +1,229 @@
+{
+  "textures": [
+    {
+      "image": "startscreen-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1520,
+        "h": 1679
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "start-screen/background",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "start-screen/button",
+          "frame": {
+            "x": 272,
+            "y": 1553,
+            "w": 351,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 351,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 351,
+            "h": 90
+          }
+        },
+        {
+          "filename": "start-screen/buttonOver",
+          "frame": {
+            "x": 625,
+            "y": 1553,
+            "w": 351,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 351,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 351,
+            "h": 90
+          }
+        },
+        {
+          "filename": "start-screen/buttonTop",
+          "frame": {
+            "x": 1132,
+            "y": 1346,
+            "w": 353,
+            "h": 92
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 353,
+            "h": 92
+          },
+          "sourceSize": {
+            "w": 353,
+            "h": 92
+          }
+        },
+        {
+          "filename": "start-screen/createPenguin0001",
+          "frame": {
+            "x": 0,
+            "y": 1346,
+            "w": 564,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 564,
+            "h": 205
+          }
+        },
+        {
+          "filename": "start-screen/createPenguin0002",
+          "frame": {
+            "x": 566,
+            "y": 1346,
+            "w": 564,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 564,
+            "h": 205
+          }
+        },
+        {
+          "filename": "start-screen/loginPenguin0001",
+          "frame": {
+            "x": 1286,
+            "y": 1440,
+            "w": 148,
+            "h": 209
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 148,
+            "h": 209
+          },
+          "sourceSize": {
+            "w": 152,
+            "h": 210
+          }
+        },
+        {
+          "filename": "start-screen/loginPenguin0002",
+          "frame": {
+            "x": 1132,
+            "y": 1440,
+            "w": 152,
+            "h": 209
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 152,
+            "h": 209
+          },
+          "sourceSize": {
+            "w": 152,
+            "h": 210
+          }
+        },
+        {
+          "filename": "start-screen/logo",
+          "frame": {
+            "x": 0,
+            "y": 1553,
+            "w": 270,
+            "h": 126
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 270,
+            "h": 126
+          },
+          "sourceSize": {
+            "w": 270,
+            "h": 126
+          }
+        },
+        {
+          "filename": "start-screen/panel",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 1267,
+            "h": 382
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1267,
+            "h": 382
+          },
+          "sourceSize": {
+            "w": 1267,
+            "h": 382
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0"
+  }
+}
