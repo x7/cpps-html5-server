@@ -1,1512 +1,1489 @@
 {
-	"textures": [
-		{
-			"image": "beacon-0.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 2022,
-				"h": 1932
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "beacon_sky.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1622,
-						"h": 660
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1622,
-						"h": 660
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 1622,
-						"h": 660
-					}
-				},
-				{
-					"filename": "beacon_poole.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 329,
-						"h": 15
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 329,
-						"h": 15
-					},
-					"frame": {
-						"x": 1625,
-						"y": 1,
-						"w": 329,
-						"h": 15
-					}
-				},
-				{
-					"filename": "beacon_arm.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 12,
-						"h": 70
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 12,
-						"h": 70
-					},
-					"frame": {
-						"x": 1956,
-						"y": 1,
-						"w": 12,
-						"h": 70
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0001.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 18,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0002.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 18,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0003.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 18,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0006.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 89,
-						"h": 143
-					},
-					"frame": {
-						"x": 1927,
-						"y": 73,
-						"w": 89,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0023.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 89,
-						"h": 143
-					},
-					"frame": {
-						"x": 1927,
-						"y": 218,
-						"w": 89,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 225,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0005.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 225,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0006.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 225,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0010.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 363,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0014.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 363,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0015.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 363,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0016.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 363,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0017.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 363,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0018.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 363,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0019.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 363,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0007.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 432,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0008.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 432,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0009.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 432,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0011.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 525,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0010.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 639,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0011.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 639,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0012.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1625,
-						"y": 639,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0012.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1927,
-						"y": 687,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_water.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1564,
-						"h": 554
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1564,
-						"h": 554
-					},
-					"frame": {
-						"x": 1,
-						"y": 663,
-						"w": 1564,
-						"h": 554
-					}
-				},
-				{
-					"filename": "beacon_under_layer.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1487,
-						"h": 712
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1487,
-						"h": 712
-					},
-					"frame": {
-						"x": 1,
-						"y": 1219,
-						"w": 1487,
-						"h": 712
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0013.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1567,
-						"y": 846,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0014.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1567,
-						"y": 846,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0015.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1567,
-						"y": 846,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_downstairs_rail.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 144,
-						"h": 199
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 144,
-						"h": 199
-					},
-					"frame": {
-						"x": 1869,
-						"y": 849,
-						"w": 144,
-						"h": 199
-					}
-				},
-				{
-					"filename": "beacon_wooden_box.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 142,
-						"h": 94
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 142,
-						"h": 94
-					},
-					"frame": {
-						"x": 1869,
-						"y": 1050,
-						"w": 142,
-						"h": 94
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0016.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1567,
-						"y": 1053,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0017.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1567,
-						"y": 1053,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_launch_pad_open0018.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 205
-					},
-					"frame": {
-						"x": 1567,
-						"y": 1053,
-						"w": 300,
-						"h": 205
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0007.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 107,
-						"h": 143
-					},
-					"frame": {
-						"x": 1869,
-						"y": 1146,
-						"w": 107,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_launch_pad.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 300,
-						"h": 171
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 300,
-						"h": 171
-					},
-					"frame": {
-						"x": 1490,
-						"y": 1260,
-						"w": 300,
-						"h": 171
-					}
-				},
-				{
-					"filename": "beacon_downstairs.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 194,
-						"h": 135
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 194,
-						"h": 135
-					},
-					"frame": {
-						"x": 1792,
-						"y": 1291,
-						"w": 194,
-						"h": 135
-					}
-				},
-				{
-					"filename": "beacon_downstairs_hovered0002.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 194,
-						"h": 135
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 194,
-						"h": 135
-					},
-					"frame": {
-						"x": 1792,
-						"y": 1291,
-						"w": 194,
-						"h": 135
-					}
-				},
-				{
-					"filename": "beacon_downstairs_hovered0001.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 194,
-						"h": 135
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 194,
-						"h": 135
-					},
-					"frame": {
-						"x": 1792,
-						"y": 1428,
-						"w": 194,
-						"h": 135
-					}
-				},
-				{
-					"filename": "beacon_telescope.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 174,
-						"h": 187
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 174,
-						"h": 187
-					},
-					"frame": {
-						"x": 1490,
-						"y": 1433,
-						"w": 174,
-						"h": 187
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0022.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 107,
-						"h": 143
-					},
-					"frame": {
-						"x": 1666,
-						"y": 1433,
-						"w": 107,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0013.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 82,
-						"h": 160
-					},
-					"frame": {
-						"x": 1490,
-						"y": 1622,
-						"w": 82,
-						"h": 160
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0008.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 96,
-						"h": 143
-					},
-					"frame": {
-						"x": 1490,
-						"y": 1784,
-						"w": 96,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0009.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 11,
-						"w": 82,
-						"h": 149
-					},
-					"frame": {
-						"x": 1574,
-						"y": 1622,
-						"w": 82,
-						"h": 149
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0020.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 11,
-						"w": 82,
-						"h": 149
-					},
-					"frame": {
-						"x": 1588,
-						"y": 1773,
-						"w": 82,
-						"h": 149
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0021.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 96,
-						"h": 143
-					},
-					"frame": {
-						"x": 1658,
-						"y": 1622,
-						"w": 96,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_grid.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 79,
-						"h": 34
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 79,
-						"h": 34
-					},
-					"frame": {
-						"x": 1666,
-						"y": 1578,
-						"w": 79,
-						"h": 34
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1672,
-						"y": 1767,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0002.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1672,
-						"y": 1767,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0003.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1672,
-						"y": 1767,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0004.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1672,
-						"y": 1767,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0025.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1672,
-						"y": 1767,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0029.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1672,
-						"y": 1767,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0005.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1775,
-						"y": 1565,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0024.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1756,
-						"y": 1710,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0026.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1840,
-						"y": 1710,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0027.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1859,
-						"y": 1565,
-						"w": 82,
-						"h": 143
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 78,
-						"h": 142
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 78,
-						"h": 142
-					},
-					"frame": {
-						"x": 1943,
-						"y": 1565,
-						"w": 78,
-						"h": 142
-					}
-				},
-				{
-					"filename": "beacon_toggle_switch0028.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 107,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 17,
-						"w": 82,
-						"h": 143
-					},
-					"frame": {
-						"x": 1924,
-						"y": 1710,
-						"w": 82,
-						"h": 143
-					}
-				}
-			]
-		},
-		{
-			"image": "beacon-1.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1958,
-				"h": 1763
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "beacon_floor_light_off.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1300,
-						"h": 589
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1300,
-						"h": 589
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 1300,
-						"h": 589
-					}
-				},
-				{
-					"filename": "beacon_floor_light_on0001.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1300,
-						"h": 589
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1300,
-						"h": 589
-					},
-					"frame": {
-						"x": 1,
-						"y": 592,
-						"w": 1300,
-						"h": 589
-					}
-				},
-				{
-					"filename": "beacon_bottom_railing.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1318,
-						"h": 325
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1318,
-						"h": 325
-					},
-					"frame": {
-						"x": 1,
-						"y": 1183,
-						"w": 1318,
-						"h": 325
-					}
-				},
-				{
-					"filename": "beacon_inside.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 654,
-						"h": 519
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 654,
-						"h": 519
-					},
-					"frame": {
-						"x": 1303,
-						"y": 1,
-						"w": 654,
-						"h": 519
-					}
-				},
-				{
-					"filename": "beacon_light_off.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 602,
-						"h": 403
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 602,
-						"h": 403
-					},
-					"frame": {
-						"x": 1303,
-						"y": 522,
-						"w": 602,
-						"h": 403
-					}
-				},
-				{
-					"filename": "beacon_light_ono.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 602,
-						"h": 403
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 602,
-						"h": 403
-					},
-					"frame": {
-						"x": 1321,
-						"y": 927,
-						"w": 602,
-						"h": 403
-					}
-				},
-				{
-					"filename": "beacon_railing.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 982,
-						"h": 199
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 982,
-						"h": 199
-					},
-					"frame": {
-						"x": 1,
-						"y": 1510,
-						"w": 982,
-						"h": 199
-					}
-				},
-				{
-					"filename": "beacon_roof.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 759,
-						"h": 252
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 759,
-						"h": 252
-					},
-					"frame": {
-						"x": 985,
-						"y": 1510,
-						"w": 759,
-						"h": 252
-					}
-				}
-			]
-		},
-		{
-			"image": "beacon-2.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1302,
-				"h": 591
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "beacon_floor_light_on0002.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1300,
-						"h": 589
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1300,
-						"h": 589
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 1300,
-						"h": 589
-					}
-				}
-			]
-		}
-	],
-	"meta": {
-		"app": "https://www.codeandweb.com/texturepacker",
-		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:d791d30ab1f39d3d297cf83be86216c7:8c0579277aec352ea61a255dfbe55bf2:63084432eb181d237027740380d40adc$"
-	}
+  "textures": [
+    {
+      "image": "beacon-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2986,
+        "h": 2986
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_187",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 1623,
+            "h": 662
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1439,
+            "y": 79,
+            "w": 1623,
+            "h": 662
+          },
+          "sourceSize": {
+            "w": 4560,
+            "h": 900
+          }
+        },
+        {
+          "filename": "DefineSprite_193/DefineSprite_193_0001",
+          "frame": {
+            "x": 1625,
+            "y": 0,
+            "w": 1301,
+            "h": 589
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1301,
+            "h": 589
+          },
+          "sourceSize": {
+            "w": 1301,
+            "h": 589
+          }
+        },
+        {
+          "filename": "DefineSprite_220",
+          "frame": {
+            "x": 0,
+            "y": 1626,
+            "w": 1487,
+            "h": 711
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1487,
+            "h": 711
+          },
+          "sourceSize": {
+            "w": 1487,
+            "h": 711
+          }
+        },
+        {
+          "filename": "DefineSprite_223/DefineSprite_223_0001",
+          "frame": {
+            "x": 2759,
+            "y": 2609,
+            "w": 194,
+            "h": 135
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 135
+          }
+        },
+        {
+          "filename": "DefineSprite_229",
+          "frame": {
+            "x": 2171,
+            "y": 2410,
+            "w": 298,
+            "h": 170
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 170
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 170
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0001",
+          "frame": {
+            "x": 2387,
+            "y": 591,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0002",
+          "frame": {
+            "x": 2387,
+            "y": 591,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0003",
+          "frame": {
+            "x": 2387,
+            "y": 591,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0004",
+          "frame": {
+            "x": 2687,
+            "y": 591,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0005",
+          "frame": {
+            "x": 2687,
+            "y": 591,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0006",
+          "frame": {
+            "x": 2687,
+            "y": 591,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0007",
+          "frame": {
+            "x": 2387,
+            "y": 797,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0008",
+          "frame": {
+            "x": 2387,
+            "y": 797,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0009",
+          "frame": {
+            "x": 2387,
+            "y": 797,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0010",
+          "frame": {
+            "x": 2687,
+            "y": 797,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0011",
+          "frame": {
+            "x": 2687,
+            "y": 797,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0012",
+          "frame": {
+            "x": 2687,
+            "y": 797,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0013",
+          "frame": {
+            "x": 2387,
+            "y": 1003,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0014",
+          "frame": {
+            "x": 2387,
+            "y": 1003,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0015",
+          "frame": {
+            "x": 2387,
+            "y": 1003,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0016",
+          "frame": {
+            "x": 2687,
+            "y": 1003,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0017",
+          "frame": {
+            "x": 2687,
+            "y": 1003,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0018",
+          "frame": {
+            "x": 2687,
+            "y": 1003,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_246",
+          "frame": {
+            "x": 2801,
+            "y": 1633,
+            "w": 175,
+            "h": 185
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 175,
+            "h": 185
+          },
+          "sourceSize": {
+            "w": 175,
+            "h": 185
+          }
+        },
+        {
+          "filename": "DefineSprite_264",
+          "frame": {
+            "x": 1567,
+            "y": 2155,
+            "w": 602,
+            "h": 403
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 403
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 403
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0001",
+          "frame": {
+            "x": 2445,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0002",
+          "frame": {
+            "x": 2445,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0003",
+          "frame": {
+            "x": 2445,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0004",
+          "frame": {
+            "x": 2445,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0005",
+          "frame": {
+            "x": 2528,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0006",
+          "frame": {
+            "x": 1522,
+            "y": 769,
+            "w": 87,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 87,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0007",
+          "frame": {
+            "x": 2801,
+            "y": 2007,
+            "w": 106,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 106,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0008",
+          "frame": {
+            "x": 1522,
+            "y": 0,
+            "w": 95,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 95,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0009",
+          "frame": {
+            "x": 2279,
+            "y": 2717,
+            "w": 81,
+            "h": 147
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 12,
+            "w": 81,
+            "h": 147
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0010",
+          "frame": {
+            "x": 2904,
+            "y": 2410,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0011",
+          "frame": {
+            "x": 1522,
+            "y": 286,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0012",
+          "frame": {
+            "x": 1522,
+            "y": 447,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0013",
+          "frame": {
+            "x": 1522,
+            "y": 608,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0014",
+          "frame": {
+            "x": 2904,
+            "y": 2410,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0015",
+          "frame": {
+            "x": 2904,
+            "y": 2410,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0016",
+          "frame": {
+            "x": 2904,
+            "y": 2410,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0017",
+          "frame": {
+            "x": 2904,
+            "y": 2410,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0018",
+          "frame": {
+            "x": 2904,
+            "y": 2410,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0019",
+          "frame": {
+            "x": 2904,
+            "y": 2410,
+            "w": 81,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 81,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0020",
+          "frame": {
+            "x": 2362,
+            "y": 2746,
+            "w": 81,
+            "h": 147
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 12,
+            "w": 81,
+            "h": 147
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0021",
+          "frame": {
+            "x": 1522,
+            "y": 143,
+            "w": 95,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 95,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0022",
+          "frame": {
+            "x": 2171,
+            "y": 2746,
+            "w": 106,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 106,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0023",
+          "frame": {
+            "x": 2364,
+            "y": 2582,
+            "w": 87,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 87,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0024",
+          "frame": {
+            "x": 2611,
+            "y": 2678,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0025",
+          "frame": {
+            "x": 2445,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0026",
+          "frame": {
+            "x": 2611,
+            "y": 2821,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0027",
+          "frame": {
+            "x": 2694,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0028",
+          "frame": {
+            "x": 2777,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_305/DefineSprite_305_0029",
+          "frame": {
+            "x": 2445,
+            "y": 2746,
+            "w": 81,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 18,
+            "w": 81,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 159
+          }
+        },
+        {
+          "filename": "DefineSprite_319",
+          "frame": {
+            "x": 1489,
+            "y": 1633,
+            "w": 654,
+            "h": 520
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 654,
+            "h": 520
+          },
+          "sourceSize": {
+            "w": 654,
+            "h": 520
+          }
+        },
+        {
+          "filename": "DefineSprite_321",
+          "frame": {
+            "x": 2171,
+            "y": 2155,
+            "w": 760,
+            "h": 253
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 760,
+            "h": 253
+          },
+          "sourceSize": {
+            "w": 760,
+            "h": 253
+          }
+        },
+        {
+          "filename": "DefineSprite_332",
+          "frame": {
+            "x": 1567,
+            "y": 2560,
+            "w": 602,
+            "h": 403
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 403
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 403
+          }
+        },
+        {
+          "filename": "DefineSprite_336",
+          "frame": {
+            "x": 2145,
+            "y": 1633,
+            "w": 654,
+            "h": 520
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 654,
+            "h": 520
+          },
+          "sourceSize": {
+            "w": 654,
+            "h": 520
+          }
+        },
+        {
+          "filename": "DefineSprite_337/DefineSprite_337_0001",
+          "frame": {
+            "x": 1625,
+            "y": 591,
+            "w": 760,
+            "h": 714
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 760,
+            "h": 714
+          },
+          "sourceSize": {
+            "w": 760,
+            "h": 714
+          }
+        },
+        {
+          "filename": "DefineSprite_339",
+          "frame": {
+            "x": 2759,
+            "y": 2410,
+            "w": 143,
+            "h": 197
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 143,
+            "h": 197
+          },
+          "sourceSize": {
+            "w": 143,
+            "h": 197
+          }
+        },
+        {
+          "filename": "DefineSprite_348",
+          "frame": {
+            "x": 1625,
+            "y": 1307,
+            "w": 1317,
+            "h": 324
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1317,
+            "h": 324
+          },
+          "sourceSize": {
+            "w": 1317,
+            "h": 324
+          }
+        },
+        {
+          "filename": "DefineSprite_350",
+          "frame": {
+            "x": 2944,
+            "y": 1209,
+            "w": 42,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 42,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 62
+          }
+        },
+        {
+          "filename": "DefineSprite_352",
+          "frame": {
+            "x": 0,
+            "y": 2896,
+            "w": 176,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 176,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 90
+          }
+        },
+        {
+          "filename": "DefineSprite_354",
+          "frame": {
+            "x": 2171,
+            "y": 2582,
+            "w": 191,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 191,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 191,
+            "h": 133
+          }
+        },
+        {
+          "filename": "DefineSprite_356",
+          "frame": {
+            "x": 2471,
+            "y": 2410,
+            "w": 286,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 286,
+            "h": 132
+          }
+        },
+        {
+          "filename": "DefineSprite_359",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "Shape_188",
+          "frame": {
+            "x": 0,
+            "y": 2339,
+            "w": 1565,
+            "h": 555
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1565,
+            "h": 555
+          },
+          "sourceSize": {
+            "w": 1565,
+            "h": 555
+          }
+        },
+        {
+          "filename": "Shape_239",
+          "frame": {
+            "x": 2471,
+            "y": 2544,
+            "w": 286,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 286,
+            "h": 132
+          }
+        },
+        {
+          "filename": "Shape_244",
+          "frame": {
+            "x": 2801,
+            "y": 1820,
+            "w": 175,
+            "h": 185
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 175,
+            "h": 185
+          },
+          "sourceSize": {
+            "w": 175,
+            "h": 185
+          }
+        },
+        {
+          "filename": "Shape_279",
+          "frame": {
+            "x": 1489,
+            "y": 2155,
+            "w": 75,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 75,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 75,
+            "h": 112
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0"
+  }
 }

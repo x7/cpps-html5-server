@@ -1,290 +1,496 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
-import { BOOK_ROOM_BOOK_CLOSE, BOOK_ROOM_BOOK_OPEN, BOOK_ROOM_EXIT_LIGHTS_OFF, BOOK_ROOM_EXIT_LIGHTS_ON, BOOK_ROOM_MUSIC, BOOK_ROOM_PRINTING_NEWSPAPER } from "../../../../audio/audioConstants";
+import { RoomScene } from "../RoomScene";
 import { SCENE_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { RoomScene } from "../RoomScene";
 
-// TODO: Create newspaper animation
-// TODO: Fix mancala event bugging out and staying on "hover over" image
+const ROOM_SOUNDS = [
+	"bookroom_sfx_BookClose.mp3",
+	"bookroom_sfx_BookOpen.mp3",
+	"bookroom_sfx_LightOff.mp3",
+	"bookroom_sfx_LightOn.mp3",
+	"bookroom_sfx_printingPress.mp3"
+];
 
 export class BookRoomScene extends RoomScene {
-    constructor() {
-        super(SCENE_BOOK_ROOM);
-    }
+	constructor() {
+		super(SCENE_BOOK_ROOM);
+	}
 
-    init(data) {
-        super.init(data);
-    }
+	init(data) {
+		super.init(data);
+	}
 
-    preloadContent() {
-        this.assetManager.load({
-            scene: this,
-            type: ASSET_TYPES.PACK,
-            name: "bookroom",
-            paths: ["assets/world/rooms/bookroom/bookroom-pack.json"]
-        });
+	preloadContent() {
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "bookroom",
+			paths: ["assets/world/rooms/bookroom/bookroom-pack.json"]
+		});
 
-        this.assetManager.load({
-            scene: this,
-            type: ASSET_TYPES.IMAGE,
-            name: "bookroom_walk_trigger",
-            paths: ["assets/world/rooms/bookroom/book_room_walk_trigger.png"]
-        });
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.IMAGE,
+			name: "bookroom_walk_trigger",
+			paths: ["assets/world/rooms/bookroom/book_room_walk_trigger.png"]
+		});
 
-        // this.assetManager.load({
-        //     scene: this,
-        //     type: ASSET_TYPES.AUDIO,
-        //     name: BOOK_ROOM_MUSIC,
-        //     paths: ["assets/world/rooms/bookroom/bookroom-pack.json"]
-        // });
+		for(const file of ROOM_SOUNDS) {
+			this.assetManager.load({
+				scene: this,
+				type: ASSET_TYPES.AUDIO,
+				name: file.replace(/\.\w+$/, ""),
+				paths: ["assets/world/rooms/bookroom/" + file]
+			});
+		}
+	}
 
-        this.assetManager.load({
-            scene: this,
-            type: ASSET_TYPES.AUDIO,
-            name: BOOK_ROOM_EXIT_LIGHTS_ON,
-            paths: ["assets/world/rooms/bookroom/book_room_exit_light_on.mp3"]
-        });
+	createContent() {
+		// bookroom_background_25
+		const bookroom_background_25 = this.add.image(244.2, 339.4, "bookroom", "Shape_25");
+		bookroom_background_25.setOrigin(0, 0);
 
-        this.assetManager.load({
-            scene: this,
-            type: ASSET_TYPES.AUDIO,
-            name: BOOK_ROOM_EXIT_LIGHTS_OFF,
-            paths: ["assets/world/rooms/bookroom/book_room_exit_light_off.mp3"]
-        });
+		// bookroom_background_31
+		const bookroom_background_31 = this.add.image(-122.6, -11.2, "bookroom", "DefineSprite_31");
+		bookroom_background_31.setOrigin(0, 0);
 
-        this.assetManager.load({
-            scene: this,
-            type: ASSET_TYPES.AUDIO,
-            name: BOOK_ROOM_BOOK_OPEN,
-            paths: ["assets/world/rooms/bookroom/book_room_book_open.mp3"]
-        });
+		// bookroom_background_44
+		const bookroom_background_44 = this.add.image(901.7, 75.6, "bookroom", "DefineSprite_44");
+		bookroom_background_44.setOrigin(0, 0);
 
-        this.assetManager.load({
-            scene: this,
-            type: ASSET_TYPES.AUDIO,
-            name: BOOK_ROOM_BOOK_CLOSE,
-            paths: ["assets/world/rooms/bookroom/book_room_book_close.mp3"]
-        });
+		// bookroom_artframes_btn
+		const bookroom_artframes_btn = this.add.image(468.5, 31.2, "bookroom", "Shape_57");
+		bookroom_artframes_btn.setOrigin(0, 0);
+		bookroom_artframes_btn.alpha = 0.001;
 
-        this.assetManager.load({
-            scene: this,
-            type: ASSET_TYPES.AUDIO,
-            name: BOOK_ROOM_PRINTING_NEWSPAPER,
-            paths: ["assets/world/rooms/bookroom/book_room_printing_newspaper.mp3"]
-        });
-    }
+		// bookroom_artframes_btn_up
+		const bookroom_artframes_btn_up = this.add.image(693.5, 103.4, "bookroom", "DefineSprite_46");
+		bookroom_artframes_btn_up.setOrigin(0, 0);
 
-    createContent() {
-        // book_room_main_background_png
-		const book_room_main_background_png = this.add.image(-59, -8, "bookroom", "book_room_main_background.png");
-		book_room_main_background_png.scaleX = 0.9224648006840986;
-		book_room_main_background_png.setOrigin(0, 0);
+		// bookroom_artframes_btn_down_over
+		const bookroom_artframes_btn_down_over = this.add.image(698.1682, 99.0207, "bookroom", "DefineSprite_46");
+		bookroom_artframes_btn_down_over.setOrigin(0, 0);
+		bookroom_artframes_btn_down_over.scaleX = 1.0699;
+		bookroom_artframes_btn_down_over.scaleY = 1.0699;
+		bookroom_artframes_btn_down_over.visible = false;
 
-		// book_room_purple_box_png
-		const book_room_purple_box_png = this.add.image(135, 800, "bookroom", "book_room_purple_box.png");
+		// bookroom_artframes_btn_up_2
+		const bookroom_artframes_btn_up_2 = this.add.image(586.7, 108.8, "bookroom", "DefineSprite_48");
+		bookroom_artframes_btn_up_2.setOrigin(0, 0);
 
-		// book_room_small_newspaper_png
-		const book_room_small_newspaper_png = this.add.image(229, 904, "bookroom", "book_room_small_newspaper.png");
+		// bookroom_artframes_btn_down_over_2
+		const bookroom_artframes_btn_down_over_2 = this.add.image(583.9762, 104.769, "bookroom", "DefineSprite_48");
+		bookroom_artframes_btn_down_over_2.setOrigin(0, 0);
+		bookroom_artframes_btn_down_over_2.scaleX = 1.0699;
+		bookroom_artframes_btn_down_over_2.scaleY = 1.0699;
+		bookroom_artframes_btn_down_over_2.visible = false;
 
-		// book_room_mancala_instructions0001_png
-		const book_room_mancala_instructions0001_png = this.add.image(1371, 279, "bookroom", "book_room_mancala_instructions0001.png");
+		// bookroom_artframes_btn_up_3
+		const bookroom_artframes_btn_up_3 = this.add.image(485.9, 196, "bookroom", "DefineSprite_50");
+		bookroom_artframes_btn_up_3.setOrigin(0, 0);
 
-		// symbol_730002_png
-		const symbol_730002_png = this.add.image(1405, 314, "bookroom", "Symbol 730002.png");
-		symbol_730002_png.visible = false;
+		// bookroom_artframes_btn_down_over_3
+		const bookroom_artframes_btn_down_over_3 = this.add.image(476.0762, 198.069, "bookroom", "DefineSprite_50");
+		bookroom_artframes_btn_down_over_3.setOrigin(0, 0);
+		bookroom_artframes_btn_down_over_3.scaleX = 1.0699;
+		bookroom_artframes_btn_down_over_3.scaleY = 1.0699;
+		bookroom_artframes_btn_down_over_3.visible = false;
 
-		// book_room_exit_door_couch_png
-		const book_room_exit_door_couch_png = this.add.image(1354, 498, "bookroom", "book_room_exit_door_couch.png");
+		// bookroom_artframes_btn_up_4
+		const bookroom_artframes_btn_up_4 = this.add.image(514.3, 116.1, "bookroom", "DefineSprite_52");
+		bookroom_artframes_btn_up_4.setOrigin(0, 0);
 
-		// book_room_cpt_png
-		const book_room_cpt_png = this.add.image(992, 191, "bookroom", "book_room_cpt.png");
-		book_room_cpt_png.scaleX = 0.9036278332491338;
-		book_room_cpt_png.scaleY = 0.9359804456732669;
+		// bookroom_artframes_btn_down_over_4
+		const bookroom_artframes_btn_down_over_4 = this.add.image(506.5212, 112.621, "bookroom", "DefineSprite_52");
+		bookroom_artframes_btn_down_over_4.setOrigin(0, 0);
+		bookroom_artframes_btn_down_over_4.scaleX = 1.0699;
+		bookroom_artframes_btn_down_over_4.scaleY = 1.0699;
+		bookroom_artframes_btn_down_over_4.visible = false;
 
-		// book_room_bottom_right_couch_table_png
-		const book_room_bottom_right_couch_table_png = this.add.image(1368, 690, "bookroom", "book_room_bottom_right_couch_table.png");
+		// bookroom_artframes_btn_up_5
+		const bookroom_artframes_btn_up_5 = this.add.image(703.3, 174.6, "bookroom", "DefineSprite_54");
+		bookroom_artframes_btn_up_5.setOrigin(0, 0);
 
-		// book_room_bottom_right_couch_plant_png
-		const book_room_bottom_right_couch_plant_png = this.add.image(1403, 606, "bookroom", "book_room_bottom_right_couch_plant.png");
+		// bookroom_artframes_btn_down_over_5
+		const bookroom_artframes_btn_down_over_5 = this.add.image(708.6907, 175.2224, "bookroom", "DefineSprite_54");
+		bookroom_artframes_btn_down_over_5.setOrigin(0, 0);
+		bookroom_artframes_btn_down_over_5.scaleX = 1.0699;
+		bookroom_artframes_btn_down_over_5.scaleY = 1.0699;
+		bookroom_artframes_btn_down_over_5.visible = false;
 
-		// book_room_bottom_right_couch_png
-		const book_room_bottom_right_couch_png = this.add.image(1339, 826, "bookroom", "book_room_bottom_right_couch.png");
+		// bookroom_artframes_btn_up_6
+		const bookroom_artframes_btn_up_6 = this.add.image(596.2, 203.1, "bookroom", "DefineSprite_56");
+		bookroom_artframes_btn_up_6.setOrigin(0, 0);
 
-		// book_room_penguin_art0001_png
-		const book_room_penguin_art0001_png = this.add.image(634, 159, "bookroom", "book_room_penguin_art0001.png");
-		book_room_penguin_art0001_png.scaleX = 0.9292081560798866;
-		book_room_penguin_art0001_png.scaleY = 0.9161004115217309;
+		// bookroom_artframes_btn_down_over_6
+		const bookroom_artframes_btn_down_over_6 = this.add.image(594.1328, 205.6332, "bookroom", "DefineSprite_56");
+		bookroom_artframes_btn_down_over_6.setOrigin(0, 0);
+		bookroom_artframes_btn_down_over_6.scaleX = 1.0699;
+		bookroom_artframes_btn_down_over_6.scaleY = 1.0699;
+		bookroom_artframes_btn_down_over_6.visible = false;
 
-		// book_room_penguin_art0002_png
-		const book_room_penguin_art0002_png = this.add.image(632, 159, "bookroom", "book_room_penguin_art0002.png");
-		book_room_penguin_art0002_png.scaleX = 0.89941382427573;
-		book_room_penguin_art0002_png.scaleY = 0.9204188643993122;
-		book_room_penguin_art0002_png.visible = false;
+		// bookroom_background_68
+		const bookroom_background_68 = this.add.image(573.7, 53, "bookroom", "DefineSprite_68");
+		bookroom_background_68.setOrigin(0, 0);
 
-		// book_room_view_books_cabinet0001_png
-		const book_room_view_books_cabinet0001_png = this.add.image(443, 322, "bookroom", "book_room_view_books_cabinet0001.png");
-		book_room_view_books_cabinet0001_png.scaleX = 0.9215779496361554;
-		book_room_view_books_cabinet0001_png.scaleY = 0.9991799061005874;
+		// bookroom_background_84
+		const bookroom_background_84 = this.add.image(1390.9, 167, "bookroom", "DefineSprite_84");
+		bookroom_background_84.setOrigin(0, 0);
 
-		// book_room_view_books_cabinet0002_png
-		const book_room_view_books_cabinet0002_png = this.add.image(443, 322, "bookroom", "book_room_view_books_cabinet0002.png");
-		book_room_view_books_cabinet0002_png.scaleX = 0.9215779496361554;
-		book_room_view_books_cabinet0002_png.scaleY = 0.9991799061005874;
-		book_room_view_books_cabinet0002_png.visible = false;
+		// bookroom_mancala_btn
+		const bookroom_mancala_btn = this.add.image(1396.9, 177, "bookroom", "Shape_69");
+		bookroom_mancala_btn.setOrigin(0, 0);
+		bookroom_mancala_btn.alpha = 0.001;
 
-		// book_room_small_cabinet_png
-		const book_room_small_cabinet_png = this.add.image(344, 455, "bookroom", "book_room_small_cabinet.png");
+		// bookroom_mancala_btn_down_over_up
+		const bookroom_mancala_btn_down_over_up = this.add.image(1396.9, 177, "bookroom", "Shape_69");
+		bookroom_mancala_btn_down_over_up.setOrigin(0, 0);
 
-		// book_room_wanted_poser_png
-		const book_room_wanted_poser_png = this.add.image(317, 608, "bookroom", "book_room_wanted_poser.png");
+		// bookroom_mancala_btn_down_over
+		const bookroom_mancala_btn_down_over = this.add.image(1390.9, 167, "bookroom", "Shape_72");
+		bookroom_mancala_btn_down_over.setOrigin(0, 0);
+		bookroom_mancala_btn_down_over.visible = false;
 
-		// book_room_newspaper_printer_png
-		const book_room_newspaper_printer_png = this.add.sprite(371, 741, "bookroom", "book_room_newspaper_printer.png");
-		book_room_newspaper_printer_png.scaleX = 0.955932969331434;
-		book_room_newspaper_printer_png.scaleY = 0.9302935205344396;
+		// bookroom_mancala_btn_down_over_up_2
+		const bookroom_mancala_btn_down_over_up_2 = this.add.image(1393.4, 170.5, "bookroom", "Shape_70");
+		bookroom_mancala_btn_down_over_up_2.setOrigin(0, 0);
 
-		// book_room_wall_lights_png
-		const book_room_wall_lights_png = this.add.image(757, 480, "bookroom", "book_room_wall_lights.png");
-		book_room_wall_lights_png.scaleX = 0.9334932760751589;
+		// bookroom_mancala_btn_down_over_up_3
+		const bookroom_mancala_btn_down_over_up_3 = this.add.image(1402.9, 205.5, "bookroom", "Shape_71");
+		bookroom_mancala_btn_down_over_up_3.setOrigin(0, 0);
 
-		// book_room_bottom_left_chair_png
-		const book_room_bottom_left_chair_png = this.add.image(781, 743, "bookroom", "book_room_bottom_left_chair.png");
+		// bookroom_door_btn
+		const bookroom_door_btn = this.add.image(1205.701, 245.8, "bookroom", "Shape_87");
+		bookroom_door_btn.setOrigin(0, 0);
+		bookroom_door_btn.scaleX = 3.0099;
+		bookroom_door_btn.scaleY = 5.28;
+		bookroom_door_btn.alpha = 0.001;
 
-		// book_room_small_window_bottom_png
-		const book_room_small_window_bottom_png = this.add.image(872, 620, "bookroom", "book_room_small_window_bottom.png");
+		// bookroom_door_btn_down_over
+		const bookroom_door_btn_down_over = this.add.image(1211.4199, 252.136, "bookroom", "Shape_86");
+		bookroom_door_btn_down_over.setOrigin(0, 0);
+		bookroom_door_btn_down_over.scaleX = 3.0099;
+		bookroom_door_btn_down_over.scaleY = 5.28;
+		bookroom_door_btn_down_over.visible = false;
 
-		// book_room_hat_hanger_png
-		const book_room_hat_hanger_png = this.add.image(786, 305, "bookroom", "book_room_hat_hanger.png");
+		// bookroom_table101
+		const bookroom_table101 = this.add.sprite(1301.8, 498.6, "bookroom", "DefineSprite_97/DefineSprite_97_0001");
+		bookroom_table101.setOrigin(0, 0);
+		bookroom_table101.scaleX = -0.7194;
+		bookroom_table101.scaleY = 0.7315;
 
-		// book_room_top_small_plant_png
-		const book_room_top_small_plant_png = this.add.image(792, 415, "bookroom", "book_room_top_small_plant.png");
+		// bookroom_game_btn
+		const bookroom_game_btn = this.add.image(1282.1, 498.6, "bookroom", "Shape_87");
+		bookroom_game_btn.setOrigin(0, 0);
+		bookroom_game_btn.scaleX = -2;
+		bookroom_game_btn.scaleY = 2;
+		bookroom_game_btn.alpha = 0.001;
 
-		// book_room_right_side_bigger_desk_png
-		const book_room_right_side_bigger_desk_png = this.add.image(972, 331, "bookroom", "book_room_right_side_bigger_desk.png");
-		book_room_right_side_bigger_desk_png.scaleX = 0.94602865583623;
+		// bookroom_table100
+		const bookroom_table100 = this.add.sprite(1178.8, 586.6, "bookroom", "DefineSprite_97/DefineSprite_97_0001");
+		bookroom_table100.setOrigin(0, 0);
+		bookroom_table100.scaleX = -0.7194;
+		bookroom_table100.scaleY = 0.7315;
 
-		// book_room_right_side_wall_png
-		const book_room_right_side_wall_png = this.add.image(837, 244, "bookroom", "book_room_right_side_wall.png");
+		// bookroom_game_btn_2
+		const bookroom_game_btn_2 = this.add.image(1159.1, 586.6, "bookroom", "Shape_87");
+		bookroom_game_btn_2.setOrigin(0, 0);
+		bookroom_game_btn_2.scaleX = -2;
+		bookroom_game_btn_2.scaleY = 2;
+		bookroom_game_btn_2.alpha = 0.001;
 
-		// book_room_main_office_chair_png
-		const book_room_main_office_chair_png = this.add.image(652, 297, "bookroom", "book_room_main_office_chair.png");
+		// bookroom_table102
+		const bookroom_table102 = this.add.sprite(1797, 552.2, "bookroom", "DefineSprite_97/DefineSprite_97_0001");
+		bookroom_table102.setOrigin(0, 0);
+		bookroom_table102.scaleX = -0.7194;
+		bookroom_table102.scaleY = 0.7315;
 
-		// book_room_main_office_table_png
-		const book_room_main_office_table_png = this.add.image(625, 404, "bookroom", "book_room_main_office_table.png");
+		// bookroom_game_btn_3
+		const bookroom_game_btn_3 = this.add.image(1777.3, 552.2, "bookroom", "Shape_87");
+		bookroom_game_btn_3.setOrigin(0, 0);
+		bookroom_game_btn_3.scaleX = -2;
+		bookroom_game_btn_3.scaleY = 2;
+		bookroom_game_btn_3.alpha = 0.001;
 
-		// book_room_penguin_art_painting_png
-		const book_room_penguin_art_painting_png = this.add.image(639, 80, "bookroom", "book_room_penguin_art_painting.png");
+		// bookroom_table104
+		const bookroom_table104 = this.add.sprite(1230.7, 729.6, "bookroom", "DefineSprite_97/DefineSprite_97_0001");
+		bookroom_table104.setOrigin(0, 0);
+		bookroom_table104.scaleX = -0.7194;
+		bookroom_table104.scaleY = 0.7315;
 
-		// book_room_penguin_art_text0001_png
-		const book_room_penguin_art_text0001_png = this.add.image(639, 80, "bookroom", "book_room_penguin_art_text0001.png");
-		book_room_penguin_art_text0001_png.scaleX = 0.5333207007234047;
-		book_room_penguin_art_text0001_png.scaleY = 0.576082620018079;
+		// bookroom_game_btn_4
+		const bookroom_game_btn_4 = this.add.image(1211, 729.6, "bookroom", "Shape_87");
+		bookroom_game_btn_4.setOrigin(0, 0);
+		bookroom_game_btn_4.scaleX = -2;
+		bookroom_game_btn_4.scaleY = 2;
+		bookroom_game_btn_4.alpha = 0.001;
 
-		// book_room_rail_png
-		const book_room_rail_png = this.add.image(854, 477, "bookroom", "book_room_rail.png");
+		// bookroom_table103
+		const bookroom_table103 = this.add.sprite(1344.5, 616.7, "bookroom", "DefineSprite_97/DefineSprite_97_0001");
+		bookroom_table103.setOrigin(0, 0);
+		bookroom_table103.scaleX = -0.7194;
+		bookroom_table103.scaleY = 0.7315;
 
-		// book_room_right_side_desk_chair_png
-		const book_room_right_side_desk_chair_png = this.add.image(1025, 407, "bookroom", "book_room_right_side_desk_chair.png");
+		// bookroom_game_btn_5
+		const bookroom_game_btn_5 = this.add.image(1324.8, 616.7, "bookroom", "Shape_87");
+		bookroom_game_btn_5.setOrigin(0, 0);
+		bookroom_game_btn_5.scaleX = -2;
+		bookroom_game_btn_5.scaleY = 2;
+		bookroom_game_btn_5.alpha = 0.001;
 
-		// book_room_right_side_desk_png
-		const book_room_right_side_desk_png = this.add.image(1053, 464, "bookroom", "book_room_right_side_desk.png");
+		// bookroom_99
+		const bookroom_99 = this.add.image(738.1, 656.4, "bookroom", "DefineSprite_99");
+		bookroom_99.setOrigin(0, 0);
 
-		// book_room_mancala_table_1_not_hover
-		const book_room_mancala_table_1_not_hover = this.add.image(1190, 559, "bookroom", "book_room_mancala_table0001.png");
+		// bookroom_101
+		const bookroom_101 = this.add.image(576.3, 243.7, "bookroom", "DefineSprite_101");
+		bookroom_101.setOrigin(0, 0);
 
-		// book_room_mancala_table_2_not_hover
-		const book_room_mancala_table_2_not_hover = this.add.image(1078, 629, "bookroom", "book_room_mancala_table0001.png");
+		// bookroom_108
+		const bookroom_108 = this.add.image(508.6, 337, "bookroom", "DefineSprite_108");
+		bookroom_108.setOrigin(0, 0);
 
-		// book_room_mancala_table_3_not_hover
-		const book_room_mancala_table_3_not_hover = this.add.image(1230, 685, "bookroom", "book_room_mancala_table0001.png");
+		// bookroom_110
+		const bookroom_110 = this.add.image(769.8, 235.6, "bookroom", "DefineSprite_110");
+		bookroom_110.setOrigin(0, 0);
 
-		// book_room_mancala_table_4_not_hover
-		const book_room_mancala_table_4_not_hover = this.add.image(1116, 786, "bookroom", "book_room_mancala_table0001.png");
+		// bookroom_112
+		const bookroom_112 = this.add.image(747.9, 360, "bookroom", "DefineSprite_112");
+		bookroom_112.setOrigin(0, 0);
 
-		// book_room_mancala_table_1_hover
-		const book_room_mancala_table_1_hover = this.add.image(1190, 559, "bookroom", "book_room_mancala_table0003.png");
-		book_room_mancala_table_1_hover.visible = false;
+		// bookroom_114
+		const bookroom_114 = this.add.image(807.7, 545.1, "bookroom", "DefineSprite_114");
+		bookroom_114.setOrigin(0, 0);
 
-		// book_room_mancala_table_2_hover
-		const book_room_mancala_table_2_hover = this.add.image(1078, 629, "bookroom", "book_room_mancala_table0003.png");
-		book_room_mancala_table_2_hover.visible = false;
+		// bookroom_120
+		const bookroom_120 = this.add.image(1310.7, 387.5, "bookroom", "DefineSprite_120");
+		bookroom_120.setOrigin(0, 0);
 
-		// book_room_mancala_table_3_hover
-		const book_room_mancala_table_3_hover = this.add.image(1230, 685, "bookroom", "book_room_mancala_table0003.png");
-		book_room_mancala_table_3_hover.visible = false;
+		// bookroom_124
+		const bookroom_124 = this.add.image(1360.6, 635.6, "bookroom", "DefineSprite_124");
+		bookroom_124.setOrigin(0, 0);
 
-		// book_room_mancala_table_4_hover
-		const book_room_mancala_table_4_hover = this.add.image(1116, 786, "bookroom", "book_room_mancala_table0003.png");
-		book_room_mancala_table_4_hover.visible = false;
+		// bookroom_126
+		const bookroom_126 = this.add.image(1378.7, 504.3, "bookroom", "DefineSprite_126");
+		bookroom_126.setOrigin(0, 0);
 
-		// book_room_bottom_left_desk_png
-		const book_room_bottom_left_desk_png = this.add.image(879, 742, "bookroom", "book_room_bottom_left_desk.png");
+		// bookroom_128
+		const bookroom_128 = this.add.image(1278.5, 699.7, "bookroom", "DefineSprite_128");
+		bookroom_128.setOrigin(0, 0);
 
-		// book_room_bottom_right_desk_png
-		const book_room_bottom_right_desk_png = this.add.image(985, 782, "bookroom", "book_room_bottom_right_desk.png");
+		// bookroom_130
+		const bookroom_130 = this.add.image(833.7, 633.4, "bookroom", "DefineSprite_130");
+		bookroom_130.setOrigin(0, 0);
 
-		// book_room_wall_png
-		const book_room_wall_png = this.add.image(940, 763, "bookroom", "book_room_wall.png");
-		book_room_wall_png.scaleX = 0.8464276906035506;
+		// bookroom_132
+		const bookroom_132 = this.add.image(955.1, 650.9, "bookroom", "DefineSprite_132");
+		bookroom_132.setOrigin(0, 0);
 
-		// book_room_mancala_table_4_trigger_png
-		const book_room_mancala_table_4_trigger_png = this.physics.add.sprite(1115, 775, "bookroom", "book_room_mancala_trigger.png");
-		book_room_mancala_table_4_trigger_png.scaleX = 0.7519427003247866;
-		book_room_mancala_table_4_trigger_png.scaleY = 0.5156306183558828;
-		book_room_mancala_table_4_trigger_png.alpha = 0.001;
-		book_room_mancala_table_4_trigger_png.alphaTopLeft = 0.001;
-		book_room_mancala_table_4_trigger_png.alphaTopRight = 0.001;
-		book_room_mancala_table_4_trigger_png.alphaBottomLeft = 0.001;
-		book_room_mancala_table_4_trigger_png.alphaBottomRight = 0.001;
-		book_room_mancala_table_4_trigger_png.body.setSize(160, 120, false);
+		// bookroom_144
+		const bookroom_144 = this.add.image(846.2, 156.8, "bookroom", "DefineSprite_144");
+		bookroom_144.setOrigin(0, 0);
 
-		// book_room_mancala_table_3_trigger_png
-		const book_room_mancala_table_3_trigger_png = this.physics.add.sprite(1229, 675, "bookroom", "book_room_mancala_trigger.png");
-		book_room_mancala_table_3_trigger_png.scaleX = 0.7432724930267998;
-		book_room_mancala_table_3_trigger_png.scaleY = 0.5664056147647432;
-		book_room_mancala_table_3_trigger_png.alpha = 0.001;
-		book_room_mancala_table_3_trigger_png.alphaTopLeft = 0.001;
-		book_room_mancala_table_3_trigger_png.alphaTopRight = 0.001;
-		book_room_mancala_table_3_trigger_png.alphaBottomLeft = 0.001;
-		book_room_mancala_table_3_trigger_png.alphaBottomRight = 0.001;
-		book_room_mancala_table_3_trigger_png.body.setSize(160, 120, false);
+		// bookroom_146
+		const bookroom_146 = this.add.image(770.9, -10.3, "bookroom", "DefineSprite_146");
+		bookroom_146.setOrigin(0, 0);
 
-		// book_room_mancala_table_2_trigger_png
-		const book_room_mancala_table_2_trigger_png = this.physics.add.sprite(1078, 621, "bookroom", "book_room_mancala_trigger.png");
-		book_room_mancala_table_2_trigger_png.scaleX = 0.7266316778562156;
-		book_room_mancala_table_2_trigger_png.scaleY = 0.5640323647091106;
-		book_room_mancala_table_2_trigger_png.alpha = 0.001;
-		book_room_mancala_table_2_trigger_png.alphaTopLeft = 0.001;
-		book_room_mancala_table_2_trigger_png.alphaTopRight = 0.001;
-		book_room_mancala_table_2_trigger_png.alphaBottomLeft = 0.001;
-		book_room_mancala_table_2_trigger_png.alphaBottomRight = 0.001;
-		book_room_mancala_table_2_trigger_png.body.setSize(160, 120, false);
+		// bookroom_148
+		const bookroom_148 = this.add.image(1007.3, 333.9, "bookroom", "DefineSprite_148");
+		bookroom_148.setOrigin(0, 0);
 
-		// book_room_mancala_table_1_trigger_png_1
-		const book_room_mancala_table_1_trigger_png_1 = this.physics.add.sprite(1194, 549, "bookroom", "book_room_mancala_trigger.png");
-		book_room_mancala_table_1_trigger_png_1.scaleX = 0.7636059943674992;
-		book_room_mancala_table_1_trigger_png_1.scaleY = 0.5968503607162771;
-		book_room_mancala_table_1_trigger_png_1.alpha = 0.001;
-		book_room_mancala_table_1_trigger_png_1.alphaTopLeft = 0.001;
-		book_room_mancala_table_1_trigger_png_1.alphaTopRight = 0.001;
-		book_room_mancala_table_1_trigger_png_1.alphaBottomLeft = 0.001;
-		book_room_mancala_table_1_trigger_png_1.alphaBottomRight = 0.001;
-		book_room_mancala_table_1_trigger_png_1.body.setSize(160, 120, false);
+		// bookroom_153
+		const bookroom_153 = this.add.image(1001, 387, "bookroom", "DefineSprite_153");
+		bookroom_153.setOrigin(0, 0);
 
-		// book_room_exit_door_light_png
-		const book_room_exit_door_light_png = this.add.image(1226, 341, "bookroom", "book_room_exit_door_light.png");
-		book_room_exit_door_light_png.scaleX = 0.13370852823221513;
-		book_room_exit_door_light_png.scaleY = 0.24060622729907638;
-		book_room_exit_door_light_png.alpha = 0.001;
-		book_room_exit_door_light_png.alphaTopLeft = 0.001;
-		book_room_exit_door_light_png.alphaTopRight = 0.001;
-		book_room_exit_door_light_png.alphaBottomLeft = 0.001;
-		book_room_exit_door_light_png.alphaBottomRight = 0.001;
+		// bookroom_155
+		const bookroom_155 = this.add.image(8.4, 716.4, "bookroom", "DefineSprite_155");
+		bookroom_155.setOrigin(0, 0);
+
+		// bookroom_157
+		const bookroom_157 = this.add.image(135.8, 867.4, "bookroom", "DefineSprite_157");
+		bookroom_157.setOrigin(0, 0);
+
+		// bookroom_159
+		const bookroom_159 = this.add.image(832.6, 426.2, "bookroom", "DefineSprite_159");
+		bookroom_159.setOrigin(0, 0);
+
+		// bookroom_book1_btn
+		const bookroom_book1_btn = this.add.image(318.5, 177.2, "bookroom", "Shape_168");
+		bookroom_book1_btn.setOrigin(0, 0);
+		bookroom_book1_btn.alpha = 0.001;
+
+		// bookroom_book1_btn_down_over
+		const bookroom_book1_btn_down_over = this.add.image(314.5, 173.2, "bookroom", "Shape_166");
+		bookroom_book1_btn_down_over.setOrigin(0, 0);
+		bookroom_book1_btn_down_over.visible = false;
+
+		// bookroom_book1_btn_down_over_up
+		const bookroom_book1_btn_down_over_up = this.add.image(317, 175.8, "bookroom", "DefineSprite_163");
+		bookroom_book1_btn_down_over_up.setOrigin(0, 0);
+
+		// bookroom_book1_btn_down_over_up_2
+		const bookroom_book1_btn_down_over_up_2 = this.add.image(341, 241.1, "bookroom", "Shape_164");
+		bookroom_book1_btn_down_over_up_2.setOrigin(0, 0);
+
+		// bookroom_book1_btn_up
+		const bookroom_book1_btn_up = this.add.image(358.9, 233.6, "bookroom", "Shape_165");
+		bookroom_book1_btn_up.setOrigin(0, 0);
+
+		// bookroom_book1_btn_down_over_2
+		const bookroom_book1_btn_down_over_2 = this.add.image(336.4, 240.6, "bookroom", "Shape_167");
+		bookroom_book1_btn_down_over_2.setOrigin(0, 0);
+		bookroom_book1_btn_down_over_2.visible = false;
+
+		// bookroom_179
+		const bookroom_179 = this.add.image(254.3, 337, "bookroom", "DefineSprite_179");
+		bookroom_179.setOrigin(0, 0);
+
+		// bookroom_bulletin
+		const bookroom_bulletin = this.add.image(174.6, 481.3, "bookroom", "DefineSprite_189");
+		bookroom_bulletin.setOrigin(0, 0);
+
+		// bookroom_191
+		const bookroom_191 = this.add.image(566.3, 704.6, "bookroom", "DefineSprite_191");
+		bookroom_191.setOrigin(0, 0);
+
+		// bookroom_191_2
+		const bookroom_191_2 = this.add.image(446.3, 704.6, "bookroom", "DefineSprite_191");
+		bookroom_191_2.setOrigin(0, 0);
+
+		// bookroom_news_paper_machine
+		const bookroom_news_paper_machine = this.add.image(-5, 507, "bookroom", "bookroom_news_paper_machine_idle_0001");
+		bookroom_news_paper_machine.setOrigin(0, 0);
+
+		// bookroom_news_paper_machine_2
+		const bookroom_news_paper_machine_2 = this.add.sprite(-113.5, 462.8574, "bookroom", "bookroom_news_paper_machine_2_idle_0001");
+		bookroom_news_paper_machine_2.setOrigin(0, 0);
+
+		// bookroom_news_paper_machine_2_cover
+		const bookroom_news_paper_machine_2_cover = this.add.image(229.9, 721.9, "bookroom", "bookroom_news_paper_machine_2_cover_idle_0001");
+		bookroom_news_paper_machine_2_cover.setOrigin(0, 0);
+
+		// bookroom_news_paper_machine_3
+		const bookroom_news_paper_machine_3 = this.add.sprite(306.2, 743.3, "bookroom", "bookroom_news_paper_machine_3_idle_0001");
+		bookroom_news_paper_machine_3.setOrigin(0, 0);
+
+		// bookroom_foreground
+		const bookroom_foreground = this.add.image(-110.1, -13.8, "bookroom", "DefineSprite_218");
+		bookroom_foreground.setOrigin(0, 0);
+
+		// bookroom_block
+		const bookroom_block = this.add.image(-100, 0, "bookroom", "DefineSprite_220");
+		bookroom_block.setOrigin(0, 0);
+		bookroom_block.visible = false;
+
+		// bookroom_coffee
+		const bookroom_coffee = this.add.image(1167.2024, 347.6, "bookroom", "DefineSprite_222");
+		bookroom_coffee.setOrigin(0, 0);
+		bookroom_coffee.scaleX = 1.6666;
+		bookroom_coffee.scaleY = 0.9;
+		bookroom_coffee.visible = false;
+
+		// bookroom_table101_2
+		const bookroom_table101_2 = this.add.image(1322.8, 500.1, "bookroom", "DefineSprite_224");
+		bookroom_table101_2.setOrigin(0, 0);
+		bookroom_table101_2.scaleX = -1;
+		bookroom_table101_2.visible = false;
+
+		// bookroom_table100_2
+		const bookroom_table100_2 = this.add.image(1198.5, 585.3, "bookroom", "DefineSprite_224");
+		bookroom_table100_2.setOrigin(0, 0);
+		bookroom_table100_2.scaleX = -1;
+		bookroom_table100_2.visible = false;
+
+		// bookroom_table102_2
+		const bookroom_table102_2 = this.add.image(1816.9, 553.3, "bookroom", "DefineSprite_224");
+		bookroom_table102_2.setOrigin(0, 0);
+		bookroom_table102_2.scaleX = -1;
+		bookroom_table102_2.visible = false;
+
+		// bookroom_table103_2
+		const bookroom_table103_2 = this.add.image(1365.6, 618.9, "bookroom", "DefineSprite_224");
+		bookroom_table103_2.setOrigin(0, 0);
+		bookroom_table103_2.scaleX = -1;
+		bookroom_table103_2.visible = false;
+
+		// bookroom_table104_2
+		const bookroom_table104_2 = this.add.image(1250.7, 733.3, "bookroom", "DefineSprite_224");
+		bookroom_table104_2.setOrigin(0, 0);
+		bookroom_table104_2.scaleX = -1;
+		bookroom_table104_2.visible = false;
+
+		// bookroom_chair_trigger1
+		const bookroom_chair_trigger1 = this.add.image(573.9, 717.9, "bookroom", "DefineSprite_226");
+		bookroom_chair_trigger1.setOrigin(0, 0);
+		bookroom_chair_trigger1.visible = false;
+
+		// bookroom_chair_trigger2
+		const bookroom_chair_trigger2 = this.add.image(457.9, 719.9, "bookroom", "DefineSprite_228");
+		bookroom_chair_trigger2.setOrigin(0, 0);
+		bookroom_chair_trigger2.visible = false;
+
+		// bookroom_book2_btn
+		const bookroom_book2_btn = this.add.zone(1431.55, 869.9, 96.5, 135.2);
+
+		// bookroom_book2_btn_up
+		const bookroom_book2_btn_up = this.add.image(1386.5, 802.3, "bookroom", "Shape_230");
+		bookroom_book2_btn_up.setOrigin(0, 0);
+
+		// bookroom_book2_btn_down_over
+		const bookroom_book2_btn_down_over = this.add.image(1383.3, 802.3, "bookroom", "Shape_232");
+		bookroom_book2_btn_down_over.setOrigin(0, 0);
+		bookroom_book2_btn_down_over.visible = false;
+
+		// bookroom_book2_btn_up_2
+		const bookroom_book2_btn_up_2 = this.add.image(1398, 830.3, "bookroom", "Shape_231");
+		bookroom_book2_btn_up_2.setOrigin(0, 0);
+
+		// bookroom_book2_btn_down_over_2
+		const bookroom_book2_btn_down_over_2 = this.add.image(1393.9, 819.1, "bookroom", "Shape_233");
+		bookroom_book2_btn_down_over_2.setOrigin(0, 0);
+		bookroom_book2_btn_down_over_2.visible = false;
+
+		// Creating animations starts here
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "bookroom_news_paper_machine_2_idle",
+			"phaserAnimationKey": "bookroom_news_paper_machine_2_idle_play",
+			"textureKey": "bookroom",
+			"framePrefix": "bookroom_news_paper_machine_2_idle_",
+			"frames": Array.from({ length: 16 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "bookroom_news_paper_machine_3_idle",
+			"phaserAnimationKey": "bookroom_news_paper_machine_3_idle_play",
+			"textureKey": "bookroom",
+			"framePrefix": "bookroom_news_paper_machine_3_idle_",
+			"frames": Array.from({ length: 5 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		bookroom_news_paper_machine_2.play("bookroom_news_paper_machine_2_idle_play");
+		bookroom_news_paper_machine_3.play("bookroom_news_paper_machine_3_idle_play");
+		// Creating animations ends here
+
+		// book_room_walk_trigger_png
+		const book_room_walk_trigger_png = this.physics.add.sprite(738, 477, "bookroom_walk_trigger");
+		book_room_walk_trigger_png.scaleY = 1.0688214550772455;
+		book_room_walk_trigger_png.alpha = 0.001;
+		book_room_walk_trigger_png.alphaTopLeft = 0.001;
+		book_room_walk_trigger_png.alphaTopRight = 0.001;
+		book_room_walk_trigger_png.alphaBottomLeft = 0.001;
+		book_room_walk_trigger_png.alphaBottomRight = 0.001;
+		book_room_walk_trigger_png.body.setSize(1720, 964, false);
 
 		// book_room_exit_trigger_png
-		const book_room_exit_trigger_png = this.physics.add.sprite(1224, 339, "bookroom", "book_room_exit_trigger.png");
+		const book_room_exit_trigger_png = this.physics.add.sprite(1224, 339, "bookroom", "Trigger_book_room_exit_trigger");
 		book_room_exit_trigger_png.scaleX = 0.8730536356382065;
 		book_room_exit_trigger_png.scaleY = 0.8670730488886225;
 		book_room_exit_trigger_png.angle = 90;
@@ -295,180 +501,130 @@ export class BookRoomScene extends RoomScene {
 		book_room_exit_trigger_png.alphaBottomRight = 0.001;
 		book_room_exit_trigger_png.body.setSize(200, 120, false);
 
-        // book_room_walk_trigger_png
-		const book_room_walk_trigger_png = this.physics.add.sprite(738, 477, "bookroom_walk_trigger");
-		book_room_walk_trigger_png.scaleY = 1.0688214550772455;
-		book_room_walk_trigger_png.alpha = 0.001;
-		book_room_walk_trigger_png.alphaTopLeft = 0.001;
-		book_room_walk_trigger_png.alphaTopRight = 0.001;
-		book_room_walk_trigger_png.alphaBottomLeft = 0.001;
-		book_room_walk_trigger_png.alphaBottomRight = 0.001;
-		book_room_walk_trigger_png.body.setSize(1720, 964, false);
-        this.collisionMap = this.createCollisionMap(this, 738, 477, "bookroom_walk_trigger", null);
+		this.collisionMap = this.createCollisionMap(this, 738, 477, "bookroom_walk_trigger", null);
 
-        // Setting triggers starts here
-        this.triggers.push([book_room_walk_trigger_png, () => {
-            onWalkingTrigger(this);
-        }]);
+		// Setting triggers starts here
+		this.triggers.push([book_room_walk_trigger_png, () => {
+			onWalkingTrigger(this);
+		}]);
 
-        this.triggers.push([book_room_exit_trigger_png, () => {
-            onJoinRoomTrigger(SCENE_ROOM_COFFEE_SHOP);
-        }]);
-        // Setting triggers ends here
-        
-        // Creating animations ends here
-        // createAnimation({
-        //     "scene": this,
-        //     "logicalAnimationKey": "book_room_printing_newspaper_animation",
-        //     "phaserAnimationKey": "book_room_printing_newspaper_animation_play",
-        //     "textureKey": "bookroom",
-        //     "framePrefix": ""
-        // });
-        // Creating animations ends here
+		this.triggers.push([book_room_exit_trigger_png, () => {
+			onJoinRoomTrigger(SCENE_ROOM_COFFEE_SHOP);
+		}]);
+		// Setting triggers ends here
 
-        // Setting all interactives sprites starts here
-        book_room_mancala_instructions0001_png.setInteractive({ useHandCursor: true });
-        symbol_730002_png.setInteractive({ useHandCursor: true });
-        book_room_penguin_art0001_png.setInteractive({ useHandCursor: true });
-        book_room_penguin_art0002_png.setInteractive({ useHandCursor: true });
-        book_room_view_books_cabinet0001_png.setInteractive({ useHandCursor: true });
-        book_room_view_books_cabinet0002_png.setInteractive({ useHandCursor: true });
-        book_room_mancala_table_1_not_hover.setInteractive({ useHandCursor: true });
-        book_room_mancala_table_2_not_hover.setInteractive({ useHandCursor: true });
-        book_room_mancala_table_3_not_hover.setInteractive({ useHandCursor: true });
-        book_room_mancala_table_4_not_hover.setInteractive({ useHandCursor: true });
-        book_room_mancala_table_1_hover.setInteractive({ useHandCursor: true });
-        book_room_mancala_table_2_hover.setInteractive({ useHandCursor: true });
-        book_room_mancala_table_3_hover.setInteractive({ useHandCursor: true });
-        book_room_mancala_table_4_hover.setInteractive({ useHandCursor: true });
-        book_room_exit_door_light_png.setInteractive({ useHandCursor: true });
-        // Setting all interactives sprites ends here
+		// Setting all interactives sprites starts here
+		bookroom_artframes_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_mancala_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_door_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_game_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_game_btn_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_game_btn_3.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_game_btn_4.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_game_btn_5.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_book1_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		bookroom_book2_btn.setInteractive({ useHandCursor: true });
+		// Setting all interactives sprites ends here
 
-        // All interactive events start here
-        book_room_mancala_instructions0001_png.on("pointerover", () => {
-            book_room_mancala_instructions0001_png.visible = false;
-            symbol_730002_png.visible = true;
-        });
+		// All interactive events start here
+		bookroom_artframes_btn.on("pointerover", () => {
+			bookroom_artframes_btn_up.visible = false;
+			bookroom_artframes_btn_up_2.visible = false;
+			bookroom_artframes_btn_up_3.visible = false;
+			bookroom_artframes_btn_up_4.visible = false;
+			bookroom_artframes_btn_up_5.visible = false;
+			bookroom_artframes_btn_up_6.visible = false;
+			bookroom_artframes_btn_down_over.visible = true;
+			bookroom_artframes_btn_down_over_2.visible = true;
+			bookroom_artframes_btn_down_over_3.visible = true;
+			bookroom_artframes_btn_down_over_4.visible = true;
+			bookroom_artframes_btn_down_over_5.visible = true;
+			bookroom_artframes_btn_down_over_6.visible = true;
+		});
 
-        symbol_730002_png.on("pointerout", () => {
-            book_room_mancala_instructions0001_png.visible = true;
-            symbol_730002_png.visible = false;
-        });
+		bookroom_artframes_btn.on("pointerout", () => {
+			bookroom_artframes_btn_up.visible = true;
+			bookroom_artframes_btn_up_2.visible = true;
+			bookroom_artframes_btn_up_3.visible = true;
+			bookroom_artframes_btn_up_4.visible = true;
+			bookroom_artframes_btn_up_5.visible = true;
+			bookroom_artframes_btn_up_6.visible = true;
+			bookroom_artframes_btn_down_over.visible = false;
+			bookroom_artframes_btn_down_over_2.visible = false;
+			bookroom_artframes_btn_down_over_3.visible = false;
+			bookroom_artframes_btn_down_over_4.visible = false;
+			bookroom_artframes_btn_down_over_5.visible = false;
+			bookroom_artframes_btn_down_over_6.visible = false;
+		});
 
-        symbol_730002_png.on("pointerdown", () => {
-            console.log("instructions");
-        });
+		bookroom_mancala_btn.on("pointerover", () => {
+			bookroom_mancala_btn_down_over.visible = true;
+		});
 
-        book_room_penguin_art0001_png.on("pointerover", () => {
-            book_room_penguin_art0001_png.visible = false;
-            book_room_penguin_art0002_png.visible = true;
-        });
+		bookroom_mancala_btn.on("pointerout", () => {
+			bookroom_mancala_btn_down_over.visible = false;
+		});
 
-        book_room_penguin_art0002_png.on("pointerout", () => {
-            book_room_penguin_art0001_png.visible = true;
-            book_room_penguin_art0002_png.visible = false;
-        });
+		bookroom_door_btn.on("pointerover", () => {
+			bookroom_door_btn_down_over.visible = true;
+			this.audioManager.play("bookroom_sfx_LightOn");
+		});
 
-        book_room_penguin_art0002_png.on("pointerdown", () => {
-            console.log("penguin art");
-        });
+		bookroom_door_btn.on("pointerout", () => {
+			bookroom_door_btn_down_over.visible = false;
+			this.audioManager.play("bookroom_sfx_LightOff");
+		});
 
-        book_room_view_books_cabinet0001_png.on("pointerover", () => {
-            book_room_view_books_cabinet0001_png.visible = false;
-            book_room_view_books_cabinet0002_png.visible = true;
-            this.audioManager.play(BOOK_ROOM_BOOK_OPEN);
-        });
+		bookroom_book1_btn.on("pointerover", () => {
+			bookroom_book1_btn_up.visible = false;
+			bookroom_book1_btn_down_over.visible = true;
+			bookroom_book1_btn_down_over_2.visible = true;
+		});
 
-        book_room_view_books_cabinet0002_png.on("pointerout", () => {
-            book_room_view_books_cabinet0001_png.visible = true;
-            book_room_view_books_cabinet0002_png.visible = false;
-            this.audioManager.play(BOOK_ROOM_BOOK_CLOSE);
-        });
+		bookroom_book1_btn.on("pointerout", () => {
+			bookroom_book1_btn_up.visible = true;
+			bookroom_book1_btn_down_over.visible = false;
+			bookroom_book1_btn_down_over_2.visible = false;
+		});
 
-        book_room_view_books_cabinet0002_png.on("pointerdown", () => {
-            console.log("view books");
-        });
+		bookroom_book2_btn.on("pointerover", () => {
+			bookroom_book2_btn_up.visible = false;
+			bookroom_book2_btn_up_2.visible = false;
+			bookroom_book2_btn_down_over.visible = true;
+			bookroom_book2_btn_down_over_2.visible = true;
+			this.audioManager.play("bookroom_sfx_BookOpen");
+		});
 
-        book_room_mancala_table_1_not_hover.on("pointerover", () => {
-            book_room_mancala_table_1_not_hover.visible = false;
-            book_room_mancala_table_1_hover.visible = true;
-        });
+		bookroom_book2_btn.on("pointerout", () => {
+			bookroom_book2_btn_up.visible = true;
+			bookroom_book2_btn_up_2.visible = true;
+			bookroom_book2_btn_down_over.visible = false;
+			bookroom_book2_btn_down_over_2.visible = false;
+			this.audioManager.play("bookroom_sfx_BookClose");
+		});
 
-        book_room_mancala_table_1_hover.on("pointerout", () => {
-            book_room_mancala_table_1_not_hover.visible = true;
-            book_room_mancala_table_1_hover.visible = false;
-        });
+		bookroom_mancala_btn.on("pointerup", () => {
+			// TODO: showContent("mancala_help")
+		});
 
-        book_room_mancala_table_1_hover.on("pointerdown", () => {
-            console.log("mancala table 1");
-        });
+		bookroom_book1_btn.on("pointerup", () => {
+			// TODO: showContent("library")
+		});
 
-        book_room_mancala_table_2_not_hover.on("pointerover", () => {
-            book_room_mancala_table_2_not_hover.visible = false;
-            book_room_mancala_table_2_hover.visible = true;
-        });
+		bookroom_book2_btn.on("pointerup", () => {
+			// TODO: showContent("library")
+		});
 
-        book_room_mancala_table_2_hover.on("pointerout", () => {
-            book_room_mancala_table_2_not_hover.visible = true;
-            book_room_mancala_table_2_hover.visible = false;
-        });
+		bookroom_artframes_btn.on("pointerup", () => {
+			// TODO: showContent("ugc_wall")
+		});
+		// All interactive events end here
 
-        book_room_mancala_table_2_hover.on("pointerdown", () => {
-            console.log("mancala table 2");
-        });
 
-        book_room_mancala_table_3_not_hover.on("pointerover", () => {
-            book_room_mancala_table_3_not_hover.visible = false;
-            book_room_mancala_table_3_hover.visible = true;
-        });
+		super.createContent(this);
+	}
 
-        book_room_mancala_table_3_hover.on("pointerout", () => {
-            book_room_mancala_table_3_not_hover.visible = true;
-            book_room_mancala_table_3_hover.visible = false;
-        });
-
-        book_room_mancala_table_3_hover.on("pointerdown", () => {
-            console.log("mancala table 3");
-        });
-
-        book_room_mancala_table_4_not_hover.on("pointerover", () => {
-            book_room_mancala_table_4_not_hover.visible = false;
-            book_room_mancala_table_4_hover.visible = true;
-        });
-
-        book_room_mancala_table_4_hover.on("pointerout", () => {
-            book_room_mancala_table_4_not_hover.visible = true;
-            book_room_mancala_table_4_hover.visible = false;
-        });
-
-        book_room_mancala_table_4_hover.on("pointerdown", () => {
-            console.log("mancala table 4");
-        });
-
-        book_room_exit_door_light_png.on("pointerover", () => {
-            book_room_exit_door_light_png.alpha = 1;
-            book_room_exit_door_light_png.alphaTopLeft = 1;
-            book_room_exit_door_light_png.alphaTopRight = 1;
-            book_room_exit_door_light_png.alphaBottomLeft = 1;
-            book_room_exit_door_light_png.alphaBottomRight = 1;
-            this.audioManager.play(BOOK_ROOM_EXIT_LIGHTS_ON);
-        });
-
-        book_room_exit_door_light_png.on("pointerout", () => {
-            book_room_exit_door_light_png.alpha = 0.001;
-            book_room_exit_door_light_png.alphaTopLeft = 0.001;
-            book_room_exit_door_light_png.alphaTopRight = 0.001;
-            book_room_exit_door_light_png.alphaBottomLeft = 0.001;
-            book_room_exit_door_light_png.alphaBottomRight = 0.001;
-            this.audioManager.play(BOOK_ROOM_EXIT_LIGHTS_OFF);
-        });
-        // All interactive events ends here
-
-        this.audioManager.play(BOOK_ROOM_PRINTING_NEWSPAPER);
-        super.createContent(this);
-    }
-
-    update() {
-        super.update();
-    }
+	update() {
+		super.update();
+	}
 }
