@@ -1,327 +1,1557 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
-import { PET_SHOP_PLAZA_DOOR_CLOSE, PET_SHOP_PLAZA_DOOR_OPEN, PET_SHOP_PUFFLE_HOTEL_DOOR_CLOSE, PET_SHOP_PUFFLE_HOTEL_DOOR_OPEN, PET_SHOP_PUFFLE_PARK_DOOR_CLOSE, PET_SHOP_PUFFLE_PARK_DOOR_OPEN, PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { RoomScene } from "../RoomScene";
+import { PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
-// TODO: Fix the puffle adopt animations pretty sure i did the wrong ones xd
-// TODO: Add lights to puffle berry machine
-// TODO: Add lights to adopt me puffle shelter
-// TODO: Pretty sure im missing some underground puffle animations (walking around ones)
-// TODO: Add glass thing above puffle scape ball
+const ROOM_SOUNDS = [
+	"petshop_sfx_DoorMiddleClose.mp3",
+	"petshop_sfx_DoorMiddleOpen.mp3",
+	"petshop_sfx_DoorPetClose.mp3",
+	"petshop_sfx_DoorPetOpen.mp3",
+	"petshop_sfx_DoorRightClose.mp3",
+	"petshop_sfx_DoorRightOpen.mp3",
+	"petshop_sfx_cannonend.mp3",
+	"petshop_sfx_puffle_bounce.mp3",
+	"petshop_sound_311.mp3",
+	"petshop_sound_313.mp3",
+	"petshop_sound_315.mp3",
+	"petshop_sound_411.mp3",
+	"petshop_sound_481.mp3",
+	"petshop_sound_482.mp3",
+	"petshop_sound_487.mp3",
+	"petshop_sound_511.mp3",
+	"petshop_sound_681.mp3"
+];
 
 export class PetShopScene extends RoomScene {
-    constructor() {
-        super(SCENE_ROOM_PET_SHOP);
-    }
-
-    init(data) {
-        super.init(data);
-    }
-
-    preloadContent() {
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.PACK,
-            "name": "petshop",
-            "paths": ["assets/world/rooms/petshop/petshop-pack.json"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.IMAGE,
-            "name": "pet_shop_walking_trigger0002",
-            "paths": ["assets/world/rooms/petshop/pet_shop_walking_trigger0002.png"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": PET_SHOP_ROOM_MUSIC,
-            "paths": ["assets/world/rooms/petshop/pet_shop_room_music.mp3"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": PET_SHOP_PLAZA_DOOR_OPEN,
-            "paths": ["assets/world/rooms/petshop/pet_shop_plaza_door_open.mp3"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": PET_SHOP_PLAZA_DOOR_CLOSE,
-            "paths": ["assets/world/rooms/petshop/pet_shop_plaza_door_close.mp3"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": PET_SHOP_PUFFLE_HOTEL_DOOR_OPEN,
-            "paths": ["assets/world/rooms/petshop/pet_shop_puffle_hotel_door_open.mp3"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": PET_SHOP_PUFFLE_HOTEL_DOOR_CLOSE,
-            "paths": ["assets/world/rooms/petshop/pet_shop_puffle_hotel_door_close.mp3"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": PET_SHOP_PUFFLE_PARK_DOOR_OPEN,
-            "paths": ["assets/world/rooms/petshop/pet_shop_puffle_park_door_open.mp3"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": PET_SHOP_PUFFLE_PARK_DOOR_CLOSE,
-            "paths": ["assets/world/rooms/petshop/pet_shop_puffle_park_door_close.mp3"]
-        });
-    }
-
-    createContent() {
-	// pet_shop_puffle_scape_bg_png
-		const pet_shop_puffle_scape_bg_png = this.add.image(961, 179, "petshop", "pet_shop_puffle_scape_bg.png");
-
-		// pet_shop_outside_backgrounds_png
-		const pet_shop_outside_backgrounds_png = this.add.image(917, 312, "petshop", "pet_shop_outside_backgrounds.png");
-
-		// pet_shop_puffle_launch_window0001_png
-		const pet_shop_puffle_launch_window0001_png = this.add.sprite(1177, 161, "petshop", "pet_shop_puffle_launch_window0001.png");
-
-		// pet_shop_puffle_launch_bg_png
-		const pet_shop_puffle_launch_bg_png = this.add.image(1196, 281, "petshop", "pet_shop_puffle_launch_bg.png");
-
-		// pet_shop_puffle_launch_machine0001_png
-		const pet_shop_puffle_launch_machine0001_png = this.add.sprite(1217, 224, "petshop", "pet_shop_puffle_launch_machine0001.png");
-
-		// pet_shop_pufflescape_ball0001_png
-		const pet_shop_pufflescape_ball0001_png = this.add.sprite(971, 212, "petshop", "pet_shop_pufflescape_ball0001.png");
-
-		// pet_shop_plaza_doore0001_png
-		const pet_shop_plaza_doore0001_png = this.add.image(738, 186, "petshop", "pet_shop_plaza_doore0001.png");
-
-		// pet_shop_plaza_doore0002_png
-		const pet_shop_plaza_doore0002_png = this.add.image(738, 186, "petshop", "pet_shop_plaza_doore0002.png");
-		pet_shop_plaza_doore0002_png.visible = false;
-
-		// pet_shop_outer_layer_png
-		const pet_shop_outer_layer_png = this.add.image(748, 475, "petshop", "pet_shop_outer_layer.png");
-
-		// pet_shop_blue_puffle_top_left0001_png
-		const pet_shop_blue_puffle_top_left0001_png = this.add.sprite(150, 141, "petshop", "pet_shop_blue_puffle_top_left0001.png");
-
-		// pet_shop_puffle_park_door0001_png
-		const pet_shop_puffle_park_door0001_png = this.add.image(1431, 339, "petshop", "pet_shop_puffle_park_door0001.png");
-
-		// pet_shop_puffle_park_door0002_png
-		const pet_shop_puffle_park_door0002_png = this.add.image(1431, 339, "petshop", "pet_shop_puffle_park_door0002.png");
-		pet_shop_puffle_park_door0002_png.visible = false;
-
-		// pet_shop_blue_puffle_top_middle_walking0001_png
-		const pet_shop_blue_puffle_top_middle_walking0001_png = this.add.sprite(806, 8, "petshop", "pet_shop_blue_puffle_top_middle_walking0001.png");
-
-		// pet_shop_background_png
-		const pet_shop_background_png = this.add.image(748, 472, "petshop", "pet_shop_background.png");
-
-		// pet_shop_puffle_berry_top0001_png
-		const pet_shop_puffle_berry_top0001_png = this.add.image(546, 155, "petshop", "pet_shop_puffle_berry_top0001.png");
-		pet_shop_puffle_berry_top0001_png.scaleY = 1.0541005123973575;
-
-		// pet_shop_puffle_berry_bottom_png
-		const pet_shop_puffle_berry_bottom_png = this.add.image(527, 377, "petshop", "pet_shop_puffle_berry_bottom.png");
-
-		// pet_shop_puffle_berry_carpet_png
-		const pet_shop_puffle_berry_carpet_png = this.add.image(571, 426, "petshop", "pet_shop_puffle_berry_carpet.png");
-
-		// pet_shop_top_tunnels_png
-		const pet_shop_top_tunnels_png = this.add.image(819, 194, "petshop", "pet_shop_top_tunnels.png");
-
-		// pet_shop_blue_puffle_top_right_walk_through_tunnels0001_png
-		const pet_shop_blue_puffle_top_right_walk_through_tunnels0001_png = this.add.sprite(1327, 42, "petshop", "pet_shop_blue_puffle_top_right_walk_through_tunnels0001.png");
-
-		// pet_shop_right_side_tunnel_top_png
-		const pet_shop_right_side_tunnel_top_png = this.add.image(607, 152, "petshop", "pet_shop_right_side_tunnel_top.png");
-		pet_shop_right_side_tunnel_top_png.setOrigin(0.40616491162638574, 0.43224858613554384);
-
-		// pet_shop_adopt_a_puffle_background_png
-		const pet_shop_adopt_a_puffle_background_png = this.add.image(291, 326, "petshop", "pet_shop_adopt_a_puffle_background.png");
-
-		// pet_shop_adopt_a_puffle_white_puffle0001_png
-		const pet_shop_adopt_a_puffle_white_puffle0001_png = this.add.sprite(354, 252, "petshop", "pet_shop_adopt_a_puffle_white_puffle0001.png");
-
-		// pet_shop_adopt_a_puffle_purple_puffle0001_png
-		const pet_shop_adopt_a_puffle_purple_puffle0001_png = this.add.sprite(255, 236, "petshop", "pet_shop_adopt_a_puffle_purple_puffle0001.png");
-
-		// pet_shop_puffle_berry_circle0001_png
-		const pet_shop_puffle_berry_circle0001_png = this.add.image(477, 301, "petshop", "pet_shop_puffle_berry_circle0001.png");
-
-		// pet_shop_adopt_a_puffle_border_png
-		const pet_shop_adopt_a_puffle_border_png = this.add.image(209, 273, "petshop", "pet_shop_adopt_a_puffle_border.png");
-		pet_shop_adopt_a_puffle_border_png.scaleX = 0.9623945408349526;
-		pet_shop_adopt_a_puffle_border_png.scaleY = 0.9590495974049525;
-
-		// pet_shop_adopt_a_puffle_top_wood_png
-		const pet_shop_adopt_a_puffle_top_wood_png = this.add.image(320, 203, "petshop", "pet_shop_adopt_a_puffle_top_wood.png");
-		pet_shop_adopt_a_puffle_top_wood_png.scaleX = 0.9816187031199654;
-		pet_shop_adopt_a_puffle_top_wood_png.scaleY = 1.0151974798662593;
-
-		// pet_shopo_puffle_hotel_entrace_backgrouond_png
-		const pet_shopo_puffle_hotel_entrace_backgrouond_png = this.add.image(99, 552, "petshop", "pet_shopo_puffle_hotel_entrace_backgrouond.png");
-
-		// pet_shop_puffle_hotel_door0001_png
-		const pet_shop_puffle_hotel_door0001_png = this.add.image(14, 557, "petshop", "pet_shop_puffle_hotel_door0001.png");
-
-		// pet_shop_puffle_hotel_door0002_png
-		const pet_shop_puffle_hotel_door0002_png = this.add.image(11, 577, "petshop", "pet_shop_puffle_hotel_door0002.png");
-		pet_shop_puffle_hotel_door0002_png.visible = false;
-
-		// pet_shop_puffle_hotel_stand_entrance_png
-		const pet_shop_puffle_hotel_stand_entrance_png = this.add.image(-4, 553, "petshop", "pet_shop_puffle_hotel_stand_entrance.png");
-
-		// pet_shop_floor_wood_png
-		const pet_shop_floor_wood_png = this.add.image(303, 441, "petshop", "pet_shop_floor_wood.png");
-
-		// pet_shop_book0001_png
-		const pet_shop_book0001_png = this.add.image(240, 483, "petshop", "pet_shop_book0001.png");
-
-		// pet_shop_book0002_png
-		const pet_shop_book0002_png = this.add.image(240, 483, "petshop", "pet_shop_book0002.png");
-
-		// pet_shop_litte_stand_png_4
-		const pet_shop_litte_stand_png_4 = this.add.image(1389, 544, "petshop", "pet_shop_litte_stand.png");
-		pet_shop_litte_stand_png_4.scaleX = 1.0738474752877867;
-		pet_shop_litte_stand_png_4.scaleY = 1.1848640302302222;
-
-		// pet_shop_litte_stand_png_5
-		const pet_shop_litte_stand_png_5 = this.add.image(1416, 535, "petshop", "pet_shop_litte_stand.png");
-		pet_shop_litte_stand_png_5.scaleX = 1.0738474752877867;
-		pet_shop_litte_stand_png_5.scaleY = 1.1848640302302222;
-
-		// pet_shop_litte_stand_png_6
-		const pet_shop_litte_stand_png_6 = this.add.image(1365, 579, "petshop", "pet_shop_litte_stand.png");
-		pet_shop_litte_stand_png_6.scaleX = 1.0738474752877867;
-		pet_shop_litte_stand_png_6.scaleY = 1.1848640302302222;
-
-		// pet_shop_puffle_park_door_railing_left_side_png_1
-		const pet_shop_puffle_park_door_railing_left_side_png_1 = this.add.image(1398, 557, "petshop", "pet_shop_puffle_park_door_railing_left_side.png");
-
-		// pet_shop_bottom_right_blue_stand_top_png
-		const pet_shop_bottom_right_blue_stand_top_png = this.add.image(1328, 609, "petshop", "pet_shop_bottom_right_blue_stand_top.png");
-
-		// pet_shop_bottom_right_blue_stand_png
-		const pet_shop_bottom_right_blue_stand_png = this.add.image(1287, 834, "petshop", "pet_shop_bottom_right_blue_stand.png");
-
-		// pet_shop_middle_carpet_png
-		const pet_shop_middle_carpet_png = this.add.image(736, 672, "petshop", "pet_shop_middle_carpet.png");
-
-		// pet_shop_pink_seat_png
-		const pet_shop_pink_seat_png = this.add.image(303, 887, "petshop", "pet_shop_pink_seat.png");
-
-		// pet_shop_bottom_png
-		const pet_shop_bottom_png = this.add.image(725, 882, "petshop", "pet_shop_bottom.png");
-
-		// pet_shop_red_puffle_carpet_png
-		const pet_shop_red_puffle_carpet_png = this.add.image(738, 664, "petshop", "pet_shop_red_puffle_carpet.png");
-
-		// pet_shop_skate_board_png
-		const pet_shop_skate_board_png = this.add.image(920, 786, "petshop", "pet_shop_skate_board.png");
-
-		// pet_shop_food_bowl_png
-		const pet_shop_food_bowl_png = this.add.image(1000, 866, "petshop", "pet_shop_food_bowl.png");
-
-		// pet_shop_bouncy_call_png
-		const pet_shop_bouncy_call_png = this.add.image(446, 406, "petshop", "pet_shop_bouncy_call.png");
-
-		// pet_shop_green_food_bowl_png
-		const pet_shop_green_food_bowl_png = this.add.image(872, 399, "petshop", "pet_shop_green_food_bowl.png");
-
-		// pet_shop_orange_food_bowl_png
-		const pet_shop_orange_food_bowl_png = this.add.image(910, 438, "petshop", "pet_shop_orange_food_bowl.png");
-
-		// pet_shop_green_truck_bottom_png
-		const pet_shop_green_truck_bottom_png = this.add.image(1182, 514, "petshop", "pet_shop_green_truck_bottom.png");
-
-		// pet_shop_green_truck_top_png
-		const pet_shop_green_truck_top_png = this.add.image(1191, 444, "petshop", "pet_shop_green_truck_top.png");
-
-		// pet_shop_pink_stand_png
-		const pet_shop_pink_stand_png = this.add.image(522, 849, "petshop", "pet_shop_pink_stand.png");
-
-		// pet_shop_painting_stuff_png
-		const pet_shop_painting_stuff_png = this.add.image(257, 573, "petshop", "pet_shop_painting_stuff.png");
-
-		// pet_shop_pink_roller_blades_png
-		const pet_shop_pink_roller_blades_png = this.add.image(205, 649, "petshop", "pet_shop_pink_roller_blades.png");
-
-		// pet_shop_puffle_hotel_stand_entrance_puffle_icon_png
-		const pet_shop_puffle_hotel_stand_entrance_puffle_icon_png = this.add.image(53, 292, "petshop", "pet_shop_puffle_hotel_stand_entrance_puffle_icon.png");
-
-		// pet_shop_adopt_a_puffle_text0001_png
-		const pet_shop_adopt_a_puffle_text0001_png = this.add.image(296, 112, "petshop", "pet_shop_adopt_a_puffle_text0001.png");
-
-		// pet_shop_pink_puffle_top_of_adopt_a_puffle0001_png
-		const pet_shop_pink_puffle_top_of_adopt_a_puffle0001_png = this.add.sprite(243, 152, "petshop", "pet_shop_pink_puffle_top_of_adopt_a_puffle0001.png");
-
-		// pet_shop_orange_puffle_top_of_adopt_a_puffle0001_png
-		const pet_shop_orange_puffle_top_of_adopt_a_puffle0001_png = this.add.sprite(314, 138, "petshop", "pet_shop_orange_puffle_top_of_adopt_a_puffle0001.png");
-
-		// pet_shop_black_puffle_top_of_adopt_a_puffle0001_png
-		const pet_shop_black_puffle_top_of_adopt_a_puffle0001_png = this.add.sprite(390, 149, "petshop", "pet_shop_black_puffle_top_of_adopt_a_puffle0001.png");
-
-		// pet_shop_top_left_disco_ball_png
-		const pet_shop_top_left_disco_ball_png = this.add.image(49, 92, "petshop", "pet_shop_top_left_disco_ball.png");
-
-		// pet_shop_top_left_disco_ball_handle_png
-		const pet_shop_top_left_disco_ball_handle_png = this.add.image(43, -4, "petshop", "pet_shop_top_left_disco_ball_handle.png");
-
-		// pet_shop_adopt_a_puffle_yellow_puffle0001_png
-		const pet_shop_adopt_a_puffle_yellow_puffle0001_png = this.add.sprite(319, 295, "petshop", "pet_shop_adopt_a_puffle_yellow_puffle0001.png");
-
-		// pet_shop_adopt_a_puffle_brown_puffle0001_png
-		const pet_shop_adopt_a_puffle_brown_puffle0001_png = this.add.sprite(260, 292, "petshop", "pet_shop_adopt_a_puffle_brown_puffle0001.png");
-
-		// pet_shop_adopt_a_puffle_green_puffle0001_png
-		const pet_shop_adopt_a_puffle_green_puffle0001_png = this.add.sprite(207, 307, "petshop", "pet_shop_adopt_a_puffle_green_puffle0001.png");
-
-		// pet_shop_adopt_a_puffle_red_puffle0001_png
-		const pet_shop_adopt_a_puffle_red_puffle0001_png = this.add.sprite(361, 335, "petshop", "pet_shop_adopt_a_puffle_red_puffle0001.png");
-
-		// pet_shop_adopt_a_puffle_orange_cat_puffle0001_png
-		const pet_shop_adopt_a_puffle_orange_cat_puffle0001_png = this.add.sprite(317, 355, "petshop", "pet_shop_adopt_a_puffle_orange_cat_puffle0001.png");
-
-		// pet_shop_adopt_a_puffle_blue_cat_puffle0001_png
-		const pet_shop_adopt_a_puffle_blue_cat_puffle0001_png = this.add.sprite(259, 338, "petshop", "pet_shop_adopt_a_puffle_blue_cat_puffle0001.png");
-
-		// pet_shop_adopt_a_puffle_blue_puffle0001_png
-		const pet_shop_adopt_a_puffle_blue_puffle0001_png = this.add.sprite(214, 363, "petshop", "pet_shop_adopt_a_puffle_blue_puffle0001.png");
-
-		// pet_shop_adopt_a_puffle_list_png
-		const pet_shop_adopt_a_puffle_list_png = this.add.image(424, 305, "petshop", "pet_shop_adopt_a_puffle_list.png");
-
-		// pet_shop_litte_stand_png
-		const pet_shop_litte_stand_png = this.add.image(1253, 489, "petshop", "pet_shop_litte_stand.png");
-
-		// pet_shop_litte_stand_png_1
-		const pet_shop_litte_stand_png_1 = this.add.image(1279, 457, "petshop", "pet_shop_litte_stand.png");
-
-		// pet_shop_litte_stand_png_2
-		const pet_shop_litte_stand_png_2 = this.add.image(1302, 448, "petshop", "pet_shop_litte_stand.png");
-
-		// pet_shop_litte_stand_png_3
-		const pet_shop_litte_stand_png_3 = this.add.image(1329, 440, "petshop", "pet_shop_litte_stand.png");
-		pet_shop_litte_stand_png_3.scaleX = 1.0738474752877867;
-		pet_shop_litte_stand_png_3.scaleY = 1.1848640302302222;
-
-		// pet_shop_puffle_park_door_railing_left_side_png
-		const pet_shop_puffle_park_door_railing_left_side_png = this.add.image(1294, 466, "petshop", "pet_shop_puffle_park_door_railing_left_side.png");
+	constructor() {
+		super(SCENE_ROOM_PET_SHOP);
+	}
+
+	init(data) {
+		super.init(data);
+	}
+
+	preloadContent() {
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "petshop",
+			paths: ["assets/world/rooms/petshop/petshop-pack.json"]
+		});
+
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.IMAGE,
+			"name": "pet_shop_walking_trigger0002",
+			"paths": ["assets/world/rooms/petshop/pet_shop_walking_trigger0002.png"]
+		});
+
+		for(const file of ROOM_SOUNDS) {
+			this.assetManager.load({
+				scene: this,
+				type: ASSET_TYPES.AUDIO,
+				name: file.replace(/\.\w+$/, ""),
+				paths: ["assets/world/rooms/petshop/" + file]
+			});
+		}
+
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.AUDIO,
+			"name": PET_SHOP_ROOM_MUSIC,
+			"paths": ["assets/world/rooms/petshop/pet_shop_room_music.mp3"]
+		});
+	}
+
+	createContent() {
+		// petshop_background_286
+		const petshop_background_286 = this.add.image(326.2, 100, "petshop", "DefineSprite_286");
+		petshop_background_286.setOrigin(0, 0);
+
+		// petshop_rollerscape_button
+		const petshop_rollerscape_button = this.add.image(916, 83.9, "petshop", "Shape_317");
+		petshop_rollerscape_button.setOrigin(0, 0);
+		petshop_rollerscape_button.alpha = 0.001;
+
+		// petshop_rollerscape_button_down_over_up
+		const petshop_rollerscape_button_down_over_up = this.add.image(872, 20, "petshop", "DefineSprite_289");
+		petshop_rollerscape_button_down_over_up.setOrigin(0, 0);
+
+		// petshop_rollerscape_button_up
+		const petshop_rollerscape_button_up = this.add.image(934.5, 145.8667, "petshop", "DefineSprite_299");
+		petshop_rollerscape_button_up.setOrigin(0, 0);
+
+		// petshop_rollerscape_button_down_over
+		const petshop_rollerscape_button_down_over = this.add.sprite(924.494, 48.9521, "petshop", "DefineSprite_316/DefineSprite_316_0001");
+		petshop_rollerscape_button_down_over.setOrigin(0, 0);
+		petshop_rollerscape_button_down_over.visible = false;
+
+		// petshop_rollerscape_button_down_over_up_2
+		const petshop_rollerscape_button_down_over_up_2 = this.add.image(962.7, 74.5, "petshop", "DefineSprite_302");
+		petshop_rollerscape_button_down_over_up_2.setOrigin(0, 0);
+
+		// petshop_puffle_cannon_button
+		const petshop_puffle_cannon_button = this.add.image(1092.6, 105.6, "petshop", "Shape_413");
+		petshop_puffle_cannon_button.setOrigin(0, 0);
+		petshop_puffle_cannon_button.alpha = 0.001;
+
+		// petshop_puffle_cannon_button_down_over_up
+		const petshop_puffle_cannon_button_down_over_up = this.add.image(1123.5, 132.4, "petshop", "DefineSprite_321");
+		petshop_puffle_cannon_button_down_over_up.setOrigin(0, 0);
+
+		// petshop_puffle_cannon_button_up
+		const petshop_puffle_cannon_button_up = this.add.image(1123.3, 133.5, "petshop", "DefineSprite_324");
+		petshop_puffle_cannon_button_up.setOrigin(0, 0);
+
+		// petshop_puffle_cannon_button_down_over
+		const petshop_puffle_cannon_button_down_over = this.add.sprite(1117.6, 9.5, "petshop", "DefineSprite_354/DefineSprite_354_0001");
+		petshop_puffle_cannon_button_down_over.setOrigin(0, 0);
+		petshop_puffle_cannon_button_down_over.visible = false;
+
+		// petshop_puffle_cannon_button_down_over_up_2
+		const petshop_puffle_cannon_button_down_over_up_2 = this.add.image(1096, 69.5, "petshop", "DefineSprite_327");
+		petshop_puffle_cannon_button_down_over_up_2.setOrigin(0, 0);
+
+		// petshop_puffle_cannon_button_up_2
+		const petshop_puffle_cannon_button_up_2 = this.add.image(1157.1, 201, "petshop", "DefineSprite_342");
+		petshop_puffle_cannon_button_up_2.setOrigin(0, 0);
+
+		// petshop_puffle_cannon_button_down_over_2
+		const petshop_puffle_cannon_button_down_over_2 = this.add.sprite(1090.3483, 42.0133, "petshop", "DefineSprite_412/DefineSprite_412_0001");
+		petshop_puffle_cannon_button_down_over_2.setOrigin(0, 0);
+		petshop_puffle_cannon_button_down_over_2.visible = false;
+
+		// petshop_puffle_cannon_button_down_over_up_3
+		const petshop_puffle_cannon_button_down_over_up_3 = this.add.image(1112, 69.5, "petshop", "DefineSprite_345");
+		petshop_puffle_cannon_button_down_over_up_3.setOrigin(0, 0);
+
+		// petshop_plaza_button
+		const petshop_plaza_button = this.add.image(641.5003, 99.8218, "petshop", "Shape_417");
+		petshop_plaza_button.setOrigin(0, 0);
+		petshop_plaza_button.scaleX = 1.9672;
+		petshop_plaza_button.scaleY = 1.6943;
+		petshop_plaza_button.alpha = 0.001;
+
+		// petshop_plaza_button_up
+		const petshop_plaza_button_up = this.add.image(648.9, 105.7, "petshop", "Shape_415");
+		petshop_plaza_button_up.setOrigin(0, 0);
+
+		// petshop_plaza_button_down_over
+		const petshop_plaza_button_down_over = this.add.image(648.9, 106.6, "petshop", "Shape_416");
+		petshop_plaza_button_down_over.setOrigin(0, 0);
+		petshop_plaza_button_down_over.visible = false;
+
+		// petshop_background_420
+		const petshop_background_420 = this.add.image(-21.5, -21.5, "petshop", "DefineSprite_420");
+		petshop_background_420.setOrigin(0, 0);
+
+		// petshop_door_park_button
+		const petshop_door_park_button = this.add.image(1387.8, 174, "petshop", "Shape_432");
+		petshop_door_park_button.setOrigin(0, 0);
+		petshop_door_park_button.alpha = 0.001;
+
+		// petshop_door_park_button_up
+		const petshop_door_park_button_up = this.add.image(1391.5, 174.9, "petshop", "DefineSprite_422");
+		petshop_door_park_button_up.setOrigin(0, 0);
+
+		// petshop_door_park_button_down_over
+		const petshop_door_park_button_down_over = this.add.image(1392.2, 175.7, "petshop", "DefineSprite_425");
+		petshop_door_park_button_down_over.setOrigin(0, 0);
+		petshop_door_park_button_down_over.visible = false;
+
+		// petshop_door_park_button_down_over_2
+		const petshop_door_park_button_down_over_2 = this.add.image(1450, 419, "petshop", "DefineSprite_430");
+		petshop_door_park_button_down_over_2.setOrigin(0, 0);
+		petshop_door_park_button_down_over_2.visible = false;
+
+		// petshop_door_park_button_up_2
+		const petshop_door_park_button_up_2 = this.add.image(1419.7, 307.7, "petshop", "Shape_423");
+		petshop_door_park_button_up_2.setOrigin(0, 0);
+
+		// petshop_door_park_button_down_over_3
+		const petshop_door_park_button_down_over_3 = this.add.image(1424, 294, "petshop", "Shape_431");
+		petshop_door_park_button_down_over_3.setOrigin(0, 0);
+		petshop_door_park_button_down_over_3.visible = false;
+
+		// petshop_background_453
+		const petshop_background_453 = this.add.image(-20, -21.5, "petshop", "DefineSprite_453");
+		petshop_background_453.setOrigin(0, 0);
+
+		// petshop_sign_exit
+		const petshop_sign_exit = this.add.sprite(1429, 126.8, "petshop", "DefineSprite_460/DefineSprite_460_0001");
+		petshop_sign_exit.setOrigin(0, 0);
+
+		// petshop_goldberrymachine
+		const petshop_goldberrymachine = this.add.image(477.9, 17.9, "petshop", "petshop_goldberrymachine_idle_0001");
+		petshop_goldberrymachine.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_2
+		const petshop_goldberrymachine_2 = this.add.sprite(571.1, 30.1, "petshop", "petshop_goldberrymachine_2_idle_0001");
+		petshop_goldberrymachine_2.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_3
+		const petshop_goldberrymachine_3 = this.add.sprite(579.3, 30.9, "petshop", "petshop_goldberrymachine_3_idle_0001");
+		petshop_goldberrymachine_3.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_4
+		const petshop_goldberrymachine_4 = this.add.sprite(587.3, 32.9, "petshop", "petshop_goldberrymachine_4_idle_0001");
+		petshop_goldberrymachine_4.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_5
+		const petshop_goldberrymachine_5 = this.add.sprite(594.9, 35.5, "petshop", "petshop_goldberrymachine_5_idle_0001");
+		petshop_goldberrymachine_5.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_6
+		const petshop_goldberrymachine_6 = this.add.sprite(601.7, 39.3, "petshop", "petshop_goldberrymachine_6_idle_0001");
+		petshop_goldberrymachine_6.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_7
+		const petshop_goldberrymachine_7 = this.add.sprite(608.3, 44.1, "petshop", "petshop_goldberrymachine_7_idle_0001");
+		petshop_goldberrymachine_7.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_8
+		const petshop_goldberrymachine_8 = this.add.sprite(614.1, 49.9, "petshop", "petshop_goldberrymachine_8_idle_0001");
+		petshop_goldberrymachine_8.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_9
+		const petshop_goldberrymachine_9 = this.add.sprite(618.9, 56.3, "petshop", "petshop_goldberrymachine_9_idle_0001");
+		petshop_goldberrymachine_9.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_10
+		const petshop_goldberrymachine_10 = this.add.sprite(622.5, 63.5, "petshop", "petshop_goldberrymachine_10_idle_0001");
+		petshop_goldberrymachine_10.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_11
+		const petshop_goldberrymachine_11 = this.add.sprite(625.3, 71.1, "petshop", "petshop_goldberrymachine_11_idle_0001");
+		petshop_goldberrymachine_11.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_12
+		const petshop_goldberrymachine_12 = this.add.sprite(627.1, 79.1, "petshop", "petshop_goldberrymachine_12_idle_0001");
+		petshop_goldberrymachine_12.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_13
+		const petshop_goldberrymachine_13 = this.add.sprite(627.7, 87.1, "petshop", "petshop_goldberrymachine_13_idle_0001");
+		petshop_goldberrymachine_13.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_14
+		const petshop_goldberrymachine_14 = this.add.sprite(627.1, 95.1, "petshop", "petshop_goldberrymachine_14_idle_0001");
+		petshop_goldberrymachine_14.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_15
+		const petshop_goldberrymachine_15 = this.add.sprite(625.3, 102.9, "petshop", "petshop_goldberrymachine_15_idle_0001");
+		petshop_goldberrymachine_15.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_16
+		const petshop_goldberrymachine_16 = this.add.sprite(622.3, 110.5, "petshop", "petshop_goldberrymachine_16_idle_0001");
+		petshop_goldberrymachine_16.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_17
+		const petshop_goldberrymachine_17 = this.add.sprite(618.3, 117.7, "petshop", "petshop_goldberrymachine_17_idle_0001");
+		petshop_goldberrymachine_17.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_18
+		const petshop_goldberrymachine_18 = this.add.sprite(613.5, 124.1, "petshop", "petshop_goldberrymachine_18_idle_0001");
+		petshop_goldberrymachine_18.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_19
+		const petshop_goldberrymachine_19 = this.add.sprite(607.7, 129.7, "petshop", "petshop_goldberrymachine_19_idle_0001");
+		petshop_goldberrymachine_19.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_20
+		const petshop_goldberrymachine_20 = this.add.sprite(601.1, 134.3, "petshop", "petshop_goldberrymachine_20_idle_0001");
+		petshop_goldberrymachine_20.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_21
+		const petshop_goldberrymachine_21 = this.add.sprite(594.1, 138.3, "petshop", "petshop_goldberrymachine_21_idle_0001");
+		petshop_goldberrymachine_21.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_22
+		const petshop_goldberrymachine_22 = this.add.sprite(586.7, 141.5, "petshop", "petshop_goldberrymachine_22_idle_0001");
+		petshop_goldberrymachine_22.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_23
+		const petshop_goldberrymachine_23 = this.add.sprite(578.9, 143.3, "petshop", "petshop_goldberrymachine_23_idle_0001");
+		petshop_goldberrymachine_23.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_24
+		const petshop_goldberrymachine_24 = this.add.sprite(570.9, 144.1, "petshop", "petshop_goldberrymachine_24_idle_0001");
+		petshop_goldberrymachine_24.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_25
+		const petshop_goldberrymachine_25 = this.add.sprite(562.9, 144.1, "petshop", "petshop_goldberrymachine_25_idle_0001");
+		petshop_goldberrymachine_25.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_26
+		const petshop_goldberrymachine_26 = this.add.sprite(554.9, 142.5, "petshop", "petshop_goldberrymachine_26_idle_0001");
+		petshop_goldberrymachine_26.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_27
+		const petshop_goldberrymachine_27 = this.add.sprite(547.3, 139.9, "petshop", "petshop_goldberrymachine_27_idle_0001");
+		petshop_goldberrymachine_27.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_28
+		const petshop_goldberrymachine_28 = this.add.sprite(540.1, 136.1, "petshop", "petshop_goldberrymachine_28_idle_0001");
+		petshop_goldberrymachine_28.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_29
+		const petshop_goldberrymachine_29 = this.add.sprite(533.5, 131.5, "petshop", "petshop_goldberrymachine_29_idle_0001");
+		petshop_goldberrymachine_29.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_30
+		const petshop_goldberrymachine_30 = this.add.sprite(527.7, 125.7, "petshop", "petshop_goldberrymachine_30_idle_0001");
+		petshop_goldberrymachine_30.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_31
+		const petshop_goldberrymachine_31 = this.add.sprite(522.9, 119.3, "petshop", "petshop_goldberrymachine_31_idle_0001");
+		petshop_goldberrymachine_31.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_32
+		const petshop_goldberrymachine_32 = this.add.sprite(519.1, 112.1, "petshop", "petshop_goldberrymachine_32_idle_0001");
+		petshop_goldberrymachine_32.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_33
+		const petshop_goldberrymachine_33 = this.add.sprite(516.1, 104.3, "petshop", "petshop_goldberrymachine_33_idle_0001");
+		petshop_goldberrymachine_33.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_34
+		const petshop_goldberrymachine_34 = this.add.sprite(514.3, 96.3, "petshop", "petshop_goldberrymachine_34_idle_0001");
+		petshop_goldberrymachine_34.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_35
+		const petshop_goldberrymachine_35 = this.add.sprite(513.7, 88.3, "petshop", "petshop_goldberrymachine_35_idle_0001");
+		petshop_goldberrymachine_35.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_36
+		const petshop_goldberrymachine_36 = this.add.sprite(514.1, 80.5, "petshop", "petshop_goldberrymachine_36_idle_0001");
+		petshop_goldberrymachine_36.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_37
+		const petshop_goldberrymachine_37 = this.add.sprite(515.7, 72.7, "petshop", "petshop_goldberrymachine_37_idle_0001");
+		petshop_goldberrymachine_37.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_38
+		const petshop_goldberrymachine_38 = this.add.sprite(518.3, 64.9, "petshop", "petshop_goldberrymachine_38_idle_0001");
+		petshop_goldberrymachine_38.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_39
+		const petshop_goldberrymachine_39 = this.add.sprite(522.3, 57.7, "petshop", "petshop_goldberrymachine_39_idle_0001");
+		petshop_goldberrymachine_39.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_40
+		const petshop_goldberrymachine_40 = this.add.sprite(527.1, 51.1, "petshop", "petshop_goldberrymachine_40_idle_0001");
+		petshop_goldberrymachine_40.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_41
+		const petshop_goldberrymachine_41 = this.add.sprite(532.7, 45.3, "petshop", "petshop_goldberrymachine_41_idle_0001");
+		petshop_goldberrymachine_41.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_42
+		const petshop_goldberrymachine_42 = this.add.sprite(539.3, 40.3, "petshop", "petshop_goldberrymachine_42_idle_0001");
+		petshop_goldberrymachine_42.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_43
+		const petshop_goldberrymachine_43 = this.add.sprite(546.5, 36.1, "petshop", "petshop_goldberrymachine_43_idle_0001");
+		petshop_goldberrymachine_43.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_44
+		const petshop_goldberrymachine_44 = this.add.sprite(554.5, 32.9, "petshop", "petshop_goldberrymachine_44_idle_0001");
+		petshop_goldberrymachine_44.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_45
+		const petshop_goldberrymachine_45 = this.add.sprite(562.7, 30.9, "petshop", "petshop_goldberrymachine_45_idle_0001");
+		petshop_goldberrymachine_45.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_46
+		const petshop_goldberrymachine_46 = this.add.image(508.7, 38.2, "petshop", "petshop_goldberrymachine_46_idle_0001");
+		petshop_goldberrymachine_46.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_47
+		const petshop_goldberrymachine_47 = this.add.sprite(518.1012, 32.6012, "petshop", "petshop_goldberrymachine_47_idle_0001");
+		petshop_goldberrymachine_47.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_48
+		const petshop_goldberrymachine_48 = this.add.sprite(518.5012, 37.6012, "petshop", "petshop_goldberrymachine_48_idle_0001");
+		petshop_goldberrymachine_48.setOrigin(0, 0);
+
+		// petshop_goldberrymachine_49
+		const petshop_goldberrymachine_49 = this.add.sprite(555.0509, 37.3509, "petshop", "petshop_goldberrymachine_49_idle_0001");
+		petshop_goldberrymachine_49.setOrigin(0, 0);
+
+		// petshop_background_490
+		const petshop_background_490 = this.add.image(140.7, -21.5, "petshop", "DefineSprite_490");
+		petshop_background_490.setOrigin(0, 0);
+
+		// petshop_background_496
+		const petshop_background_496 = this.add.image(407, 270.8, "petshop", "DefineSprite_496");
+		petshop_background_496.setOrigin(0, 0);
+
+		// petshop_background_503
+		const petshop_background_503 = this.add.sprite(-161.5, 391, "petshop", "DefineSprite_503/DefineSprite_503_0001");
+		petshop_background_503.setOrigin(0, 0);
+
+		// petshop_gold_berry_btn
+		const petshop_gold_berry_btn = this.add.image(440.9, 18, "petshop", "Shape_507");
+		petshop_gold_berry_btn.setOrigin(0, 0);
+		petshop_gold_berry_btn.alpha = 0.001;
+
+		// petshop_gold_berry_btn_up
+		const petshop_gold_berry_btn_up = this.add.image(407, -662.1, "petshop", "DefineSprite_506");
+		petshop_gold_berry_btn_up.setOrigin(0, 0);
+
+		// petshop_gold_berry_btn_down_over
+		const petshop_gold_berry_btn_down_over = this.add.image(407, 17.9, "petshop", "DefineSprite_506");
+		petshop_gold_berry_btn_down_over.setOrigin(0, 0);
+		petshop_gold_berry_btn_down_over.visible = false;
+
+		// petshop_spout
+		const petshop_spout = this.add.sprite(411.8, 219, "petshop", "DefineSprite_513/DefineSprite_513_0001");
+		petshop_spout.setOrigin(0, 0);
+
+		// petshop_house_puffles
+		const petshop_house_puffles = this.add.image(185.28, 179.4, "petshop", "petshop_house_puffles_idle_0001");
+		petshop_house_puffles.setOrigin(0, 0);
+
+		// petshop_house_puffles_2
+		const petshop_house_puffles_2 = this.add.sprite(356.7, 267.5, "petshop", "petshop_house_puffles_2_idle_0001");
+		petshop_house_puffles_2.setOrigin(0, 0);
+
+		// petshop_house_puffles_3
+		const petshop_house_puffles_3 = this.add.image(256.5, 184.2, "petshop", "petshop_house_puffles_3_idle_0001");
+		petshop_house_puffles_3.setOrigin(0, 0);
+
+		// petshop_house_puffles_4
+		const petshop_house_puffles_4 = this.add.sprite(267, 269.2, "petshop", "petshop_house_puffles_4_idle_0001");
+		petshop_house_puffles_4.setOrigin(0, 0);
+
+		// petshop_house_puffles_5
+		const petshop_house_puffles_5 = this.add.image(275.9, 294, "petshop", "petshop_house_puffles_5_idle_0001");
+		petshop_house_puffles_5.setOrigin(0, 0);
+
+		// petshop_house_puffles_6
+		const petshop_house_puffles_6 = this.add.sprite(335.1, 328.3, "petshop", "petshop_house_puffles_6_idle_0001");
+		petshop_house_puffles_6.setOrigin(0, 0);
+
+		// petshop_house_puffles_7
+		const petshop_house_puffles_7 = this.add.image(261.6, 314.3, "petshop", "petshop_house_puffles_7_idle_0001");
+		petshop_house_puffles_7.setOrigin(0, 0);
+
+		// petshop_house_puffles_8
+		const petshop_house_puffles_8 = this.add.sprite(278.6, 330.4, "petshop", "petshop_house_puffles_8_idle_0001");
+		petshop_house_puffles_8.setOrigin(0, 0);
+
+		// petshop_house_puffles_9
+		const petshop_house_puffles_9 = this.add.image(201.7, 326.9, "petshop", "petshop_house_puffles_9_idle_0001");
+		petshop_house_puffles_9.setOrigin(0, 0);
+
+		// petshop_house_puffles_10
+		const petshop_house_puffles_10 = this.add.sprite(212.2, 342.4, "petshop", "petshop_house_puffles_10_idle_0001");
+		petshop_house_puffles_10.setOrigin(0, 0);
+
+		// petshop_house_puffles_11
+		const petshop_house_puffles_11 = this.add.image(221.1, 360.0329, "petshop", "petshop_house_puffles_11_idle_0001");
+		petshop_house_puffles_11.setOrigin(0, 0);
+
+		// petshop_house_puffles_12
+		const petshop_house_puffles_12 = this.add.sprite(250.3561, 374.3, "petshop", "petshop_house_puffles_12_idle_0001");
+		petshop_house_puffles_12.setOrigin(0, 0);
+
+		// petshop_house_puffles_13
+		const petshop_house_puffles_13 = this.add.image(243.3117, 357.3839, "petshop", "petshop_house_puffles_13_idle_0001");
+		petshop_house_puffles_13.setOrigin(0, 0);
+
+		// petshop_house_puffles_14
+		const petshop_house_puffles_14 = this.add.sprite(255.0852, 372.2652, "petshop", "petshop_house_puffles_14_idle_0001");
+		petshop_house_puffles_14.setOrigin(0, 0);
+
+		// petshop_house_puffles_15
+		const petshop_house_puffles_15 = this.add.image(198.9, 382.9, "petshop", "petshop_house_puffles_15_idle_0001");
+		petshop_house_puffles_15.setOrigin(0, 0);
+
+		// petshop_house_puffles_16
+		const petshop_house_puffles_16 = this.add.sprite(215.9, 399, "petshop", "petshop_house_puffles_16_idle_0001");
+		petshop_house_puffles_16.setOrigin(0, 0);
+
+		// petshop_house_puffles_17
+		const petshop_house_puffles_17 = this.add.image(227.3, 367.7529, "petshop", "petshop_house_puffles_17_idle_0001");
+		petshop_house_puffles_17.setOrigin(0, 0);
+
+		// petshop_house_puffles_18
+		const petshop_house_puffles_18 = this.add.sprite(310.9756, 380.9, "petshop", "petshop_house_puffles_18_idle_0001");
+		petshop_house_puffles_18.setOrigin(0, 0);
+
+		// petshop_house_puffles_19
+		const petshop_house_puffles_19 = this.add.image(306.9761, 347.5, "petshop", "petshop_house_puffles_19_idle_0001");
+		petshop_house_puffles_19.setOrigin(0, 0);
+
+		// petshop_house_puffles_20
+		const petshop_house_puffles_20 = this.add.sprite(363.8, 363, "petshop", "petshop_house_puffles_20_idle_0001");
+		petshop_house_puffles_20.setOrigin(0, 0);
+
+		// petshop_house_puffles_21
+		const petshop_house_puffles_21 = this.add.image(-270, 190, "petshop", "petshop_house_puffles_21_idle_0001");
+		petshop_house_puffles_21.setOrigin(0, 0);
+
+		// petshop_background_619
+		const petshop_background_619 = this.add.image(-21.5, -21.5, "petshop", "DefineSprite_619");
+		petshop_background_619.setOrigin(0, 0);
+
+		// petshop_background_621
+		const petshop_background_621 = this.add.image(174.7, 396.8, "petshop", "DefineSprite_621");
+		petshop_background_621.setOrigin(0, 0);
+
+		// petshop_sign_adopt
+		const petshop_sign_adopt = this.add.sprite(225.6, 81.9, "petshop", "DefineSprite_629/DefineSprite_629_0001");
+		petshop_sign_adopt.setOrigin(0, 0);
+
+		// petshop_orange
+		const petshop_orange = this.add.sprite(302.3, 93.6, "petshop", "DefineSprite_638/DefineSprite_638_0001");
+		petshop_orange.setOrigin(0, 0);
+
+		// petshop_pink
+		const petshop_pink = this.add.sprite(219.3, 109.5, "petshop", "DefineSprite_640/DefineSprite_640_0001");
+		petshop_pink.setOrigin(0, 0);
+
+		// petshop_black
+		const petshop_black = this.add.image(386.4, 132.7, "petshop", "petshop_black_idle_0001");
+		petshop_black.setOrigin(0, 0);
+
+		// petshop_black_2
+		const petshop_black_2 = this.add.sprite(396.7, 153.5, "petshop", "petshop_black_2_idle_0001");
+		petshop_black_2.setOrigin(0, 0);
+
+		// petshop_background_650
+		const petshop_background_650 = this.add.image(404, 503.5, "petshop", "DefineSprite_650");
+		petshop_background_650.setOrigin(0, 0);
+
+		// petshop_rug_puffles
+		const petshop_rug_puffles = this.add.sprite(539.4, 570.1, "petshop", "DefineSprite_675/DefineSprite_675_0001");
+		petshop_rug_puffles.setOrigin(0, 0);
+
+		// petshop_flying_berry
+		const petshop_flying_berry = this.add.sprite(-49.8, 208.7, "petshop", "DefineSprite_682/DefineSprite_682_0001");
+		petshop_flying_berry.setOrigin(0, 0);
+
+		// petshop_685
+		const petshop_685 = this.add.image(1389.4095, 549.2152, "petshop", "DefineSprite_685");
+		petshop_685.setOrigin(0, 0);
+		petshop_685.scaleX = 1.0577;
+		petshop_685.scaleY = 1.019;
+		petshop_685.angle = -2.4275;
+
+		// petshop_687
+		const petshop_687 = this.add.image(1479.6292, 505.2696, "petshop", "DefineSprite_687");
+		petshop_687.setOrigin(0, 0);
+		petshop_687.scaleX = 1.0827;
+		petshop_687.scaleY = 1.0316;
+		petshop_687.angle = 3.0221;
+
+		// petshop_687_2
+		const petshop_687_2 = this.add.image(1369.8506, 577.7812, "petshop", "DefineSprite_687");
+		petshop_687_2.setOrigin(0, 0);
+		petshop_687_2.scaleX = 1.0815;
+		petshop_687_2.scaleY = 1.0305;
+		petshop_687_2.angle = -5.6745;
+
+		// petshop_689
+		const petshop_689 = this.add.image(1118.2, 384.2, "petshop", "DefineSprite_689");
+		petshop_689.setOrigin(0, 0);
+
+		// petshop_693
+		const petshop_693 = this.add.image(1114, 456.7, "petshop", "DefineSprite_693");
+		petshop_693.setOrigin(0, 0);
+
+		// petshop_692
+		const petshop_692 = this.add.image(1308.1099, 443.5459, "petshop", "DefineSprite_692");
+		petshop_692.setOrigin(0, 0);
+		petshop_692.scaleX = 1.0493;
+		petshop_692.scaleY = 1.0226;
+		petshop_692.angle = -2.0021;
+
+		// petshop_692_2
+		const petshop_692_2 = this.add.image(1331.1, 438.2, "petshop", "DefineSprite_692");
+		petshop_692_2.setOrigin(0, 0);
+		petshop_692_2.scaleX = 1.05;
+		petshop_692_2.scaleY = 1.0233;
+
+		// petshop_692_3
+		const petshop_692_3 = this.add.image(1352.9823, 431.9466, "petshop", "DefineSprite_692");
+		petshop_692_3.setOrigin(0, 0);
+		petshop_692_3.scaleX = 1.0498;
+		petshop_692_3.scaleY = 1.0231;
+		petshop_692_3.angle = 2.5086;
+
+		// petshop_692_4
+		const petshop_692_4 = this.add.image(1373.0403, 424.1684, "petshop", "DefineSprite_692");
+		petshop_692_4.setOrigin(0, 0);
+		petshop_692_4.scaleX = 1.0499;
+		petshop_692_4.scaleY = 1.0232;
+		petshop_692_4.angle = 1.2556;
+
+		// petshop_692_5
+		const petshop_692_5 = this.add.image(1409.8844, 523.7614, "petshop", "DefineSprite_692");
+		petshop_692_5.setOrigin(0, 0);
+		petshop_692_5.scaleX = 1.0491;
+		petshop_692_5.scaleY = 1.0224;
+		petshop_692_5.angle = 0.5128;
+
+		// petshop_692_6
+		const petshop_692_6 = this.add.image(1433.6982, 515.2275, "petshop", "DefineSprite_692");
+		petshop_692_6.setOrigin(0, 0);
+		petshop_692_6.scaleX = 1.0491;
+		petshop_692_6.scaleY = 1.0224;
+		petshop_692_6.angle = 0.8374;
+
+		// petshop_692_7
+		const petshop_692_7 = this.add.image(1458.1507, 506.5547, "petshop", "DefineSprite_692");
+		petshop_692_7.setOrigin(0, 0);
+		petshop_692_7.scaleX = 1.049;
+		petshop_692_7.scaleY = 1.0223;
+		petshop_692_7.angle = 1.5561;
+
+		// petshop_695
+		const petshop_695 = this.add.image(1349.1, 491.5, "petshop", "DefineSprite_695");
+		petshop_695.setOrigin(0, 0);
+
+		// petshop_700
+		const petshop_700 = this.add.image(1218.5, 472.1, "petshop", "DefineSprite_700");
+		petshop_700.setOrigin(0, 0);
+
+		// petshop_702
+		const petshop_702 = this.add.image(1245.5, 420.5, "petshop", "DefineSprite_702");
+		petshop_702.setOrigin(0, 0);
+
+		// petshop_704
+		const petshop_704 = this.add.image(1181.5, 690.5, "petshop", "DefineSprite_704");
+		petshop_704.setOrigin(0, 0);
+
+		// petshop_book
+		const petshop_book = this.add.image(195.8, 424, "petshop", "Shape_721");
+		petshop_book.setOrigin(0, 0);
+		petshop_book.alpha = 0.001;
+
+		// petshop_book_up
+		const petshop_book_up = this.add.image(166, 427.3, "petshop", "DefineSprite_712");
+		petshop_book_up.setOrigin(0, 0);
+
+		// petshop_book_down_over
+		const petshop_book_down_over = this.add.sprite(157.8211, 427.0649, "petshop", "DefineSprite_720/DefineSprite_720_0001");
+		petshop_book_down_over.setOrigin(0, 0);
+		petshop_book_down_over.visible = false;
+
+		// petshop_725
+		const petshop_725 = this.add.image(941.8, 812.7, "petshop", "DefineSprite_725");
+		petshop_725.setOrigin(0, 0);
+
+		// petshop_727
+		const petshop_727 = this.add.image(913, 740.4, "petshop", "DefineSprite_727");
+		petshop_727.setOrigin(0, 0);
+
+		// petshop_729
+		const petshop_729 = this.add.image(427.7, 368.7, "petshop", "DefineSprite_729");
+		petshop_729.setOrigin(0, 0);
+
+		// petshop_731
+		const petshop_731 = this.add.image(856, 367.7, "petshop", "DefineSprite_731");
+		petshop_731.setOrigin(0, 0);
+
+		// petshop_733
+		const petshop_733 = this.add.image(890.8, 409.2, "petshop", "DefineSprite_733");
+		petshop_733.setOrigin(0, 0);
+
+		// petshop_hotel_btn
+		const petshop_hotel_btn = this.add.image(-184, 198, "petshop", "Shape_738");
+		petshop_hotel_btn.setOrigin(0, 0);
+		petshop_hotel_btn.alpha = 0.001;
+
+		// petshop_hotel_btn_up
+		const petshop_hotel_btn_up = this.add.image(5.4, 374.4, "petshop", "DefineSprite_735");
+		petshop_hotel_btn_up.setOrigin(0, 0);
+
+		// petshop_hotel_btn_down_over
+		const petshop_hotel_btn_down_over = this.add.image(5.6, 358.6, "petshop", "DefineSprite_737");
+		petshop_hotel_btn_down_over.setOrigin(0, 0);
+		petshop_hotel_btn_down_over.visible = false;
+
+		// petshop_hotel_entrance_743
+		const petshop_hotel_entrance_743 = this.add.image(-196.7, 193.8, "petshop", "DefineSprite_743");
+		petshop_hotel_entrance_743.setOrigin(0, 0);
+
+		// petshop_746
+		const petshop_746 = this.add.image(181, 482.6, "petshop", "DefineSprite_746");
+		petshop_746.setOrigin(0, 0);
+
+		// petshop_748
+		const petshop_748 = this.add.image(180.1, 625.5, "petshop", "DefineSprite_748");
+		petshop_748.setOrigin(0, 0);
+
+		// petshop_750
+		const petshop_750 = this.add.image(194.5, 768.7, "petshop", "DefineSprite_750");
+		petshop_750.setOrigin(0, 0);
+
+		// petshop_752
+		const petshop_752 = this.add.image(472.3, 743.4, "petshop", "DefineSprite_752");
+		petshop_752.setOrigin(0, 0);
+
+		// petshop_754
+		const petshop_754 = this.add.image(518.5, 753.4, "petshop", "DefineSprite_754");
+		petshop_754.setOrigin(0, 0);
+
+		// petshop_foreground
+		const petshop_foreground = this.add.image(-136.6, -41.6, "petshop", "DefineSprite_760");
+		petshop_foreground.setOrigin(0, 0);
+
+		// petshop_puffle_director
+		const petshop_puffle_director = this.add.image(-101, -1, "petshop", "petshop_puffle_director_idle_0001");
+		petshop_puffle_director.setOrigin(0, 0);
+
+		// petshop_adopt_button
+		const petshop_adopt_button = this.add.image(185.2, 66.8, "petshop", "Shape_763");
+		petshop_adopt_button.setOrigin(0, 0);
+		petshop_adopt_button.alpha = 0.001;
+
+		// petshop_clip_board_button
+		const petshop_clip_board_button = this.add.image(1365.8, 818.3, "petshop", "Shape_417");
+		petshop_clip_board_button.setOrigin(0, 0);
+		petshop_clip_board_button.alpha = 0.001;
+
+		// petshop_clip_board_button_up
+		const petshop_clip_board_button_up = this.add.image(1372.5, 830.4, "petshop", "Shape_765");
+		petshop_clip_board_button_up.setOrigin(0, 0);
+
+		// petshop_clip_board_button_down_over
+		const petshop_clip_board_button_down_over = this.add.image(1367.4, 826.2, "petshop", "Shape_768");
+		petshop_clip_board_button_down_over.setOrigin(0, 0);
+		petshop_clip_board_button_down_over.visible = false;
+
+		// petshop_clip_board_button_up_2
+		const petshop_clip_board_button_up_2 = this.add.image(1375.9995, 834.0008, "petshop", "DefineSprite_767");
+		petshop_clip_board_button_up_2.setOrigin(0, 0);
+		petshop_clip_board_button_up_2.angle = -0.0009;
+
+		// petshop_clip_board_button_down_over_2
+		const petshop_clip_board_button_down_over_2 = this.add.image(1369.5925, 832.425, "petshop", "DefineSprite_767");
+		petshop_clip_board_button_down_over_2.setOrigin(0, 0);
+		petshop_clip_board_button_down_over_2.scaleX = 1.1;
+		petshop_clip_board_button_down_over_2.scaleY = 1.1;
+		petshop_clip_board_button_down_over_2.angle = -2.0001;
+		petshop_clip_board_button_down_over_2.visible = false;
+
+		// petshop_catalogue_button
+		const petshop_catalogue_button = this.add.image(1329.1, 682, "petshop", "Shape_771");
+		petshop_catalogue_button.setOrigin(0, 0);
+		petshop_catalogue_button.alpha = 0.001;
+
+		// petshop_catalogue_button_down_over
+		const petshop_catalogue_button_down_over = this.add.image(1329.1, 682, "petshop", "Shape_771");
+		petshop_catalogue_button_down_over.setOrigin(0, 0);
+		petshop_catalogue_button_down_over.visible = false;
+
+		// petshop_catalogue_button_up
+		const petshop_catalogue_button_up = this.add.image(1370, 682, "petshop", "Shape_770");
+		petshop_catalogue_button_up.setOrigin(0, 0);
+
+		// petshop_block
+		const petshop_block = this.add.sprite(0, 0, "petshop", "DefineSprite_790/DefineSprite_790_0001");
+		petshop_block.setOrigin(0, 0);
+		petshop_block.visible = false;
+
+		// petshop_plaza_trigger
+		const petshop_plaza_trigger = this.add.image(590, 260, "petshop", "DefineSprite_792");
+		petshop_plaza_trigger.setOrigin(0, 0);
+		petshop_plaza_trigger.visible = false;
+
+		// petshop_park_trigger
+		const petshop_park_trigger = this.add.image(1298, 456, "petshop", "DefineSprite_794");
+		petshop_park_trigger.setOrigin(0, 0);
+		petshop_park_trigger.visible = false;
+
+		// petshop_cannon_trigger
+		const petshop_cannon_trigger = this.add.image(1068, 372, "petshop", "DefineSprite_796");
+		petshop_cannon_trigger.setOrigin(0, 0);
+		petshop_cannon_trigger.visible = false;
+
+		// petshop_adopt_trigger
+		const petshop_adopt_trigger = this.add.image(225, 371, "petshop", "DefineSprite_798");
+		petshop_adopt_trigger.setOrigin(0, 0);
+		petshop_adopt_trigger.visible = false;
+
+		// petshop_hotel
+		const petshop_hotel = this.add.image(-20, 599.4, "petshop", "DefineSprite_800");
+		petshop_hotel.setOrigin(0, 0);
+		petshop_hotel.visible = false;
+
+		// petshop_pufflescape_trigger
+		const petshop_pufflescape_trigger = this.add.image(900, 313.1, "petshop", "DefineSprite_802");
+		petshop_pufflescape_trigger.setOrigin(0, 0);
+		petshop_pufflescape_trigger.visible = false;
+
+		// petshop_gold_berry
+		const petshop_gold_berry = this.add.image(562, 418, "petshop", "DefineSprite_804");
+		petshop_gold_berry.setOrigin(0, 0);
+		petshop_gold_berry.visible = false;
+
+		// petshop_definesprite_272_az_01_puffles
+		const petshop_definesprite_272_az_01_puffles = this.add.image(-60, -88.1, "petshop", "DefineSprite_272_AZ_01_Puffles/DefineSprite_272_AZ_01_Puffles_0001");
+		petshop_definesprite_272_az_01_puffles.setOrigin(0, 0);
+
+		// petshop_definesprite_239_az_02_puffles
+		const petshop_definesprite_239_az_02_puffles = this.add.image(-90.7, -86.6, "petshop", "DefineSprite_239_AZ_02_Puffles/DefineSprite_239_AZ_02_Puffles_0001");
+		petshop_definesprite_239_az_02_puffles.setOrigin(0, 0);
+
+		// petshop_definesprite_191_az_03_puffles
+		const petshop_definesprite_191_az_03_puffles = this.add.image(-60, -60, "petshop", "DefineSprite_191_AZ_03_Puffles/DefineSprite_191_AZ_03_Puffles_0001");
+		petshop_definesprite_191_az_03_puffles.setOrigin(0, 0);
+
+		// petshop_definesprite_125_az_04_puffles
+		const petshop_definesprite_125_az_04_puffles = this.add.image(-60, -122.3, "petshop", "DefineSprite_125_AZ_04_Puffles/DefineSprite_125_AZ_04_Puffles_0001");
+		petshop_definesprite_125_az_04_puffles.setOrigin(0, 0);
+
+		// Creating animations starts here
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_rollerscape_button_down_over_animation",
+			"phaserAnimationKey": "petshop_rollerscape_button_down_over_animation_play",
+			"textureKey": "petshop",
+			"framePrefix": "DefineSprite_316/DefineSprite_316_",
+			"frames": Array.from({ length: 70 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_cannon_button_down_over_animation",
+			"phaserAnimationKey": "petshop_puffle_cannon_button_down_over_animation_play",
+			"textureKey": "petshop",
+			"framePrefix": "DefineSprite_354/DefineSprite_354_",
+			"frames": Array.from({ length: 61 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_cannon_button_down_over_2_animation",
+			"phaserAnimationKey": "petshop_puffle_cannon_button_down_over_2_animation_play",
+			"textureKey": "petshop",
+			"framePrefix": "DefineSprite_412/DefineSprite_412_",
+			"frames": Array.from({ length: 61 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_2_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_2_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_2_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_3_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_3_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_3_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_4_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_4_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_4_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_5_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_5_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_5_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_6_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_6_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_6_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_7_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_7_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_7_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_8_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_8_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_8_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_9_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_9_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_9_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_10_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_10_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_10_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_11_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_11_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_11_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_12_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_12_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_12_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_13_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_13_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_13_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_14_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_14_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_14_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_15_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_15_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_15_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_16_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_16_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_16_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_17_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_17_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_17_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_18_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_18_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_18_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_19_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_19_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_19_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_20_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_20_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_20_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_21_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_21_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_21_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_22_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_22_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_22_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_23_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_23_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_23_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_24_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_24_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_24_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_25_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_25_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_25_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_26_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_26_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_26_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_27_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_27_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_27_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_28_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_28_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_28_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_29_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_29_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_29_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_30_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_30_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_30_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_31_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_31_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_31_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_32_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_32_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_32_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_33_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_33_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_33_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_34_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_34_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_34_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_35_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_35_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_35_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_36_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_36_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_36_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_37_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_37_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_37_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_38_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_38_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_38_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_39_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_39_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_39_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_40_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_40_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_40_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_41_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_41_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_41_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_42_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_42_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_42_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_43_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_43_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_43_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_44_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_44_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_44_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_45_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_45_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_45_idle_",
+			"frames": Array.from({ length: 44 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_47_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_47_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_47_idle_",
+			"frames": Array.from({ length: 350 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_48_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_48_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_48_idle_",
+			"frames": Array.from({ length: 350 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_goldberrymachine_49_idle",
+			"phaserAnimationKey": "petshop_goldberrymachine_49_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_goldberrymachine_49_idle_",
+			"frames": Array.from({ length: 350 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_2_idle",
+			"phaserAnimationKey": "petshop_house_puffles_2_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_2_idle_",
+			"frames": Array.from({ length: 55 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_4_idle",
+			"phaserAnimationKey": "petshop_house_puffles_4_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_4_idle_",
+			"frames": Array.from({ length: 61 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_6_idle",
+			"phaserAnimationKey": "petshop_house_puffles_6_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_6_idle_",
+			"frames": Array.from({ length: 59 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_8_idle",
+			"phaserAnimationKey": "petshop_house_puffles_8_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_8_idle_",
+			"frames": Array.from({ length: 52 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_10_idle",
+			"phaserAnimationKey": "petshop_house_puffles_10_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_10_idle_",
+			"frames": Array.from({ length: 56 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_12_idle",
+			"phaserAnimationKey": "petshop_house_puffles_12_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_12_idle_",
+			"frames": Array.from({ length: 50 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_14_idle",
+			"phaserAnimationKey": "petshop_house_puffles_14_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_14_idle_",
+			"frames": Array.from({ length: 50 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_16_idle",
+			"phaserAnimationKey": "petshop_house_puffles_16_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_16_idle_",
+			"frames": Array.from({ length: 57 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_18_idle",
+			"phaserAnimationKey": "petshop_house_puffles_18_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_18_idle_",
+			"frames": Array.from({ length: 50 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_house_puffles_20_idle",
+			"phaserAnimationKey": "petshop_house_puffles_20_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_house_puffles_20_idle_",
+			"frames": Array.from({ length: 64 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_black_2_idle",
+			"phaserAnimationKey": "petshop_black_2_idle_play",
+			"textureKey": "petshop",
+			"framePrefix": "petshop_black_2_idle_",
+			"frames": Array.from({ length: 67 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_book_down_over_animation",
+			"phaserAnimationKey": "petshop_book_down_over_animation_play",
+			"textureKey": "petshop",
+			"framePrefix": "DefineSprite_720/DefineSprite_720_",
+			"frames": Array.from({ length: 9 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		petshop_goldberrymachine_2.play("petshop_goldberrymachine_2_idle_play");
+		petshop_goldberrymachine_3.play("petshop_goldberrymachine_3_idle_play");
+		petshop_goldberrymachine_4.play("petshop_goldberrymachine_4_idle_play");
+		petshop_goldberrymachine_5.play("petshop_goldberrymachine_5_idle_play");
+		petshop_goldberrymachine_6.play("petshop_goldberrymachine_6_idle_play");
+		petshop_goldberrymachine_7.play("petshop_goldberrymachine_7_idle_play");
+		petshop_goldberrymachine_8.play("petshop_goldberrymachine_8_idle_play");
+		petshop_goldberrymachine_9.play("petshop_goldberrymachine_9_idle_play");
+		petshop_goldberrymachine_10.play("petshop_goldberrymachine_10_idle_play");
+		petshop_goldberrymachine_11.play("petshop_goldberrymachine_11_idle_play");
+		petshop_goldberrymachine_12.play("petshop_goldberrymachine_12_idle_play");
+		petshop_goldberrymachine_13.play("petshop_goldberrymachine_13_idle_play");
+		petshop_goldberrymachine_14.play("petshop_goldberrymachine_14_idle_play");
+		petshop_goldberrymachine_15.play("petshop_goldberrymachine_15_idle_play");
+		petshop_goldberrymachine_16.play("petshop_goldberrymachine_16_idle_play");
+		petshop_goldberrymachine_17.play("petshop_goldberrymachine_17_idle_play");
+		petshop_goldberrymachine_18.play("petshop_goldberrymachine_18_idle_play");
+		petshop_goldberrymachine_19.play("petshop_goldberrymachine_19_idle_play");
+		petshop_goldberrymachine_20.play("petshop_goldberrymachine_20_idle_play");
+		petshop_goldberrymachine_21.play("petshop_goldberrymachine_21_idle_play");
+		petshop_goldberrymachine_22.play("petshop_goldberrymachine_22_idle_play");
+		petshop_goldberrymachine_23.play("petshop_goldberrymachine_23_idle_play");
+		petshop_goldberrymachine_24.play("petshop_goldberrymachine_24_idle_play");
+		petshop_goldberrymachine_25.play("petshop_goldberrymachine_25_idle_play");
+		petshop_goldberrymachine_26.play("petshop_goldberrymachine_26_idle_play");
+		petshop_goldberrymachine_27.play("petshop_goldberrymachine_27_idle_play");
+		petshop_goldberrymachine_28.play("petshop_goldberrymachine_28_idle_play");
+		petshop_goldberrymachine_29.play("petshop_goldberrymachine_29_idle_play");
+		petshop_goldberrymachine_30.play("petshop_goldberrymachine_30_idle_play");
+		petshop_goldberrymachine_31.play("petshop_goldberrymachine_31_idle_play");
+		petshop_goldberrymachine_32.play("petshop_goldberrymachine_32_idle_play");
+		petshop_goldberrymachine_33.play("petshop_goldberrymachine_33_idle_play");
+		petshop_goldberrymachine_34.play("petshop_goldberrymachine_34_idle_play");
+		petshop_goldberrymachine_35.play("petshop_goldberrymachine_35_idle_play");
+		petshop_goldberrymachine_36.play("petshop_goldberrymachine_36_idle_play");
+		petshop_goldberrymachine_37.play("petshop_goldberrymachine_37_idle_play");
+		petshop_goldberrymachine_38.play("petshop_goldberrymachine_38_idle_play");
+		petshop_goldberrymachine_39.play("petshop_goldberrymachine_39_idle_play");
+		petshop_goldberrymachine_40.play("petshop_goldberrymachine_40_idle_play");
+		petshop_goldberrymachine_41.play("petshop_goldberrymachine_41_idle_play");
+		petshop_goldberrymachine_42.play("petshop_goldberrymachine_42_idle_play");
+		petshop_goldberrymachine_43.play("petshop_goldberrymachine_43_idle_play");
+		petshop_goldberrymachine_44.play("petshop_goldberrymachine_44_idle_play");
+		petshop_goldberrymachine_45.play("petshop_goldberrymachine_45_idle_play");
+		petshop_goldberrymachine_47.play("petshop_goldberrymachine_47_idle_play");
+		petshop_goldberrymachine_48.play("petshop_goldberrymachine_48_idle_play");
+		petshop_goldberrymachine_49.play("petshop_goldberrymachine_49_idle_play");
+		petshop_house_puffles_2.play("petshop_house_puffles_2_idle_play");
+		petshop_house_puffles_4.play("petshop_house_puffles_4_idle_play");
+		petshop_house_puffles_6.play("petshop_house_puffles_6_idle_play");
+		petshop_house_puffles_8.play("petshop_house_puffles_8_idle_play");
+		petshop_house_puffles_10.play("petshop_house_puffles_10_idle_play");
+		petshop_house_puffles_12.play("petshop_house_puffles_12_idle_play");
+		petshop_house_puffles_14.play("petshop_house_puffles_14_idle_play");
+		petshop_house_puffles_16.play("petshop_house_puffles_16_idle_play");
+		petshop_house_puffles_18.play("petshop_house_puffles_18_idle_play");
+		petshop_house_puffles_20.play("petshop_house_puffles_20_idle_play");
+		petshop_black_2.play("petshop_black_2_idle_play");
+		// Creating animations ends here
 
 		// pet_shop_walking_trigger
 		const pet_shop_walking_trigger = this.physics.add.sprite(754, 472, "pet_shop_walking_trigger0002");
@@ -331,30 +1561,9 @@ export class PetShopScene extends RoomScene {
 		pet_shop_walking_trigger.alphaBottomLeft = 0.001;
 		pet_shop_walking_trigger.alphaBottomRight = 0.001;
 		pet_shop_walking_trigger.body.setSize(1520, 960, false);
-        this.collisionMap = this.createCollisionMap(this, 754, 472, "pet_shop_walking_trigger0002");
-
-		// pet_shop_puffle_park_trigger_png
-		const pet_shop_puffle_park_trigger_png = this.physics.add.sprite(1468, 433, "petshop", "pet_shop_puffle_park_trigger.png");
-		pet_shop_puffle_park_trigger_png.alpha = 0.001;
-		pet_shop_puffle_park_trigger_png.alphaTopLeft = 0.001;
-		pet_shop_puffle_park_trigger_png.alphaTopRight = 0.001;
-		pet_shop_puffle_park_trigger_png.alphaBottomLeft = 0.001;
-		pet_shop_puffle_park_trigger_png.alphaBottomRight = 0.001;
-		pet_shop_puffle_park_trigger_png.body.setSize(220, 119, false);
-
-		// pet_shop_puffle_hotel_trigger
-		const pet_shop_puffle_hotel_trigger = this.physics.add.sprite(26, 644, "petshop", "pet_shop_puffle_hotel_trigger.png");
-		pet_shop_puffle_hotel_trigger.scaleX = 0.5549829961000735;
-		pet_shop_puffle_hotel_trigger.scaleY = 0.2430630579274894;
-		pet_shop_puffle_hotel_trigger.alpha = 0.001;
-		pet_shop_puffle_hotel_trigger.alphaTopLeft = 0.001;
-		pet_shop_puffle_hotel_trigger.alphaTopRight = 0.001;
-		pet_shop_puffle_hotel_trigger.alphaBottomLeft = 0.001;
-		pet_shop_puffle_hotel_trigger.alphaBottomRight = 0.001;
-		pet_shop_puffle_hotel_trigger.body.setSize(260, 411, false);
 
 		// pet_shop_plaza_trigger
-		const pet_shop_plaza_trigger = this.physics.add.sprite(738, 245, "petshop", "pet_shop_plaza_trigger.png");
+		const pet_shop_plaza_trigger = this.physics.add.sprite(738, 245, "petshop", "Trigger_pet_shop_plaza_trigger");
 		pet_shop_plaza_trigger.scaleX = 0.654237325370535;
 		pet_shop_plaza_trigger.scaleY = 0.7811142450600612;
 		pet_shop_plaza_trigger.alpha = 0.001;
@@ -364,351 +1573,200 @@ export class PetShopScene extends RoomScene {
 		pet_shop_plaza_trigger.alphaBottomRight = 0.001;
 		pet_shop_plaza_trigger.body.setSize(360, 80, false);
 
-        // Setting triggers starts here
-        this.triggers.push([pet_shop_walking_trigger, () => {
-            onWalkingTrigger(this);
-        }]);
+		// pet_shop_puffle_hotel_trigger
+		const pet_shop_puffle_hotel_trigger = this.physics.add.sprite(26, 644, "petshop", "Trigger_pet_shop_puffle_hotel_trigger");
+		pet_shop_puffle_hotel_trigger.scaleX = 0.5549829961000735;
+		pet_shop_puffle_hotel_trigger.scaleY = 0.2430630579274894;
+		pet_shop_puffle_hotel_trigger.alpha = 0.001;
+		pet_shop_puffle_hotel_trigger.alphaTopLeft = 0.001;
+		pet_shop_puffle_hotel_trigger.alphaTopRight = 0.001;
+		pet_shop_puffle_hotel_trigger.alphaBottomLeft = 0.001;
+		pet_shop_puffle_hotel_trigger.alphaBottomRight = 0.001;
+		pet_shop_puffle_hotel_trigger.body.setSize(260, 411, false);
 
-        this.triggers.push([pet_shop_plaza_trigger, () => {
-            onJoinRoomTrigger(SCENE_ROOM_PLAZA);
-        }]);
+		// pet_shop_puffle_park_trigger_png
+		const pet_shop_puffle_park_trigger_png = this.physics.add.sprite(1468, 433, "petshop", "Trigger_pet_shop_puffle_park_trigger");
+		pet_shop_puffle_park_trigger_png.alpha = 0.001;
+		pet_shop_puffle_park_trigger_png.alphaTopLeft = 0.001;
+		pet_shop_puffle_park_trigger_png.alphaTopRight = 0.001;
+		pet_shop_puffle_park_trigger_png.alphaBottomLeft = 0.001;
+		pet_shop_puffle_park_trigger_png.alphaBottomRight = 0.001;
+		pet_shop_puffle_park_trigger_png.body.setSize(220, 119, false);
 
-        this.triggers.push([pet_shop_puffle_hotel_trigger, () => {
-            onJoinRoomTrigger(SCENE_ROOM_PUFFLE_HOTEL_LOBBY);
-        }]);
+		this.collisionMap = this.createCollisionMap(this, 754, 472, "pet_shop_walking_trigger0002");
 
-        this.triggers.push([pet_shop_puffle_park_trigger_png, () => {
-            onJoinRoomTrigger(SCENE_ROOM_PUFFLE_PARK);
-        }]);
-        // Setting triggers ends here
+		// Setting triggers starts here
+		this.triggers.push([pet_shop_walking_trigger, () => {
+			onWalkingTrigger(this);
+		}]);
 
-        // Creating animations starts here
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_black_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_black_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_black_puffle_top_of_adopt_a_puffle",
-            "frames": Array.from({ length: 67 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		this.triggers.push([pet_shop_plaza_trigger, () => {
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+		}]);
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_orange_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_orange_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_orange_puffle_top_of_adopt_a_puffle",
-            "frames": Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		this.triggers.push([pet_shop_puffle_hotel_trigger, () => {
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_HOTEL_LOBBY);
+		}]);
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_pink_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_pink_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_pink_puffle_top_of_adopt_a_puffle",
-            "frames": Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		this.triggers.push([pet_shop_puffle_park_trigger_png, () => {
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_PARK);
+		}]);
+		// Setting triggers ends here
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_blue_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_blue_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_blue_puffle",
-            "frames": Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		// Setting all interactives sprites starts here
+		petshop_rollerscape_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_puffle_cannon_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_plaza_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_door_park_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_gold_berry_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_book.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_hotel_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_adopt_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_clip_board_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		petshop_catalogue_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		// Setting all interactives sprites ends here
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_blue_cat_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_blue_cat_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_blue_cat_puffle",
-            "frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		// All interactive events start here
+		petshop_rollerscape_button.on("pointerover", () => {
+			petshop_rollerscape_button_up.visible = false;
+			petshop_rollerscape_button_down_over.visible = true;
+			petshop_rollerscape_button_down_over.play("petshop_rollerscape_button_down_over_animation_play");
+			this.audioManager.play("petshop_sound_311");
+			this.audioManager.play("petshop_sound_313");
+			this.audioManager.play("petshop_sound_315");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_orange_cat_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_orange_cat_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_orange_cat_puffle",
-            "frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_rollerscape_button.on("pointerout", () => {
+			petshop_rollerscape_button_up.visible = true;
+			petshop_rollerscape_button_down_over.visible = false;
+			petshop_rollerscape_button_down_over.stop();
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_red_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_red_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_red_puffle",
-            "frames": Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_puffle_cannon_button.on("pointerover", () => {
+			petshop_puffle_cannon_button_up.visible = false;
+			petshop_puffle_cannon_button_up_2.visible = false;
+			petshop_puffle_cannon_button_down_over.visible = true;
+			petshop_puffle_cannon_button_down_over.play("petshop_puffle_cannon_button_down_over_animation_play");
+			petshop_puffle_cannon_button_down_over_2.visible = true;
+			petshop_puffle_cannon_button_down_over_2.play("petshop_puffle_cannon_button_down_over_2_animation_play");
+			this.audioManager.play("petshop_sound_411");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_yellow_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_yellow_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_yellow_puffle",
-            "frames": Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_puffle_cannon_button.on("pointerout", () => {
+			petshop_puffle_cannon_button_up.visible = true;
+			petshop_puffle_cannon_button_up_2.visible = true;
+			petshop_puffle_cannon_button_down_over.visible = false;
+			petshop_puffle_cannon_button_down_over.stop();
+			petshop_puffle_cannon_button_down_over_2.visible = false;
+			petshop_puffle_cannon_button_down_over_2.stop();
+			this.audioManager.play("petshop_sfx_cannonend");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_brown_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_brown_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_brown_puffle",
-            "frames": Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_plaza_button.on("pointerover", () => {
+			petshop_plaza_button_up.visible = false;
+			petshop_plaza_button_down_over.visible = true;
+			this.audioManager.play("petshop_sfx_DoorMiddleOpen");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_green_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_green_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_green_puffle",
-            "frames": Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_plaza_button.on("pointerout", () => {
+			petshop_plaza_button_up.visible = true;
+			petshop_plaza_button_down_over.visible = false;
+			this.audioManager.play("petshop_sfx_DoorMiddleClose");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_purple_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_purple_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_purple_puffle",
-            "frames": Array.from({ length: 22 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_door_park_button.on("pointerover", () => {
+			petshop_door_park_button_up.visible = false;
+			petshop_door_park_button_up_2.visible = false;
+			petshop_door_park_button_down_over.visible = true;
+			petshop_door_park_button_down_over_2.visible = true;
+			petshop_door_park_button_down_over_3.visible = true;
+			this.audioManager.play("petshop_sfx_DoorRightOpen");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_adopt_a_puffle_white_puffle_animation",
-            "phaserAnimationKey": "pet_shop_adopt_a_puffle_white_puffle_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_adopt_a_puffle_white_puffle",
-            "frames": Array.from({ length: 67 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_door_park_button.on("pointerout", () => {
+			petshop_door_park_button_up.visible = true;
+			petshop_door_park_button_up_2.visible = true;
+			petshop_door_park_button_down_over.visible = false;
+			petshop_door_park_button_down_over_2.visible = false;
+			petshop_door_park_button_down_over_3.visible = false;
+			this.audioManager.play("petshop_sfx_DoorRightClose");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_top_right_blue_puffle_walking_animation",
-            "phaserAnimationKey": "pet_shop_top_right_blue_puffle_walking_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_blue_puffle_top_right_walk_through_tunnels",
-            "frames": Array.from({ length: 195 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_gold_berry_btn.on("pointerover", () => {
+			petshop_gold_berry_btn_up.visible = false;
+			petshop_gold_berry_btn_down_over.visible = true;
+			petshop_spout.setFrame("DefineSprite_513/DefineSprite_513_0011");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_top_middle_blue_puffle_walking_animation",
-            "phaserAnimationKey": "pet_shop_top_middle_blue_puffle_walking_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_blue_puffle_top_middle_walking",
-            "frames": Array.from({ length: 215 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_gold_berry_btn.on("pointerout", () => {
+			petshop_gold_berry_btn_up.visible = true;
+			petshop_gold_berry_btn_down_over.visible = false;
+			petshop_spout.setFrame("DefineSprite_513/DefineSprite_513_0001");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_top_left_blue_puffle_walking_animation",
-            "phaserAnimationKey": "pet_shop_top_left_blue_puffle_walking_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_blue_puffle_top_left",
-            "frames": Array.from({ length: 240 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_book.on("pointerover", () => {
+			petshop_book_up.visible = false;
+			petshop_book_down_over.visible = true;
+			petshop_book_down_over.play("petshop_book_down_over_animation_play");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_puffle_scape_ball_animation",
-            "phaserAnimationKey": "pet_shop_puffle_scape_ball_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_pufflescape_ball",
-            "frames": Array.from({ length: 70 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_book.on("pointerout", () => {
+			petshop_book_up.visible = true;
+			petshop_book_down_over.visible = false;
+			petshop_book_down_over.stop();
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_puffle_launch_machine_shooting_animation",
-            "phaserAnimationKey": "pet_shop_puffle_launch_machine_shooting_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_puffle_launch_machine",
-            "frames": Array.from({ length: 61 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_hotel_btn.on("pointerover", () => {
+			petshop_hotel_btn_up.visible = false;
+			petshop_hotel_btn_down_over.visible = true;
+			this.audioManager.play("petshop_sfx_DoorPetOpen");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "pet_shop_puffle_launch_machine_shooting_open_window_animation",
-            "phaserAnimationKey": "pet_shop_puffle_launch_machine_shooting_open_window_animation_play",
-            "textureKey": "petshop",
-            "framePrefix": "pet_shop_puffle_launch_window",
-            "frames": Array.from({ length: 61 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		petshop_hotel_btn.on("pointerout", () => {
+			petshop_hotel_btn_up.visible = true;
+			petshop_hotel_btn_down_over.visible = false;
+			this.audioManager.play("petshop_sfx_DoorPetClose");
+		});
 
-        pet_shop_black_puffle_top_of_adopt_a_puffle0001_png.play("pet_shop_adopt_a_puffle_black_puffle_animation_play");
-        pet_shop_orange_puffle_top_of_adopt_a_puffle0001_png.play("pet_shop_adopt_a_puffle_orange_puffle_animation_play");
-        pet_shop_pink_puffle_top_of_adopt_a_puffle0001_png.play("pet_shop_adopt_a_puffle_pink_puffle_animation_play");
-        pet_shop_adopt_a_puffle_blue_puffle0001_png.play("pet_shop_adopt_a_puffle_blue_puffle_animation_play");
-        pet_shop_adopt_a_puffle_blue_cat_puffle0001_png.play("pet_shop_adopt_a_puffle_blue_cat_puffle_animation_play");
-        pet_shop_adopt_a_puffle_orange_cat_puffle0001_png.play("pet_shop_adopt_a_puffle_orange_cat_puffle_animation_play");
-        pet_shop_adopt_a_puffle_red_puffle0001_png.play("pet_shop_adopt_a_puffle_red_puffle_animation_play");
-        pet_shop_adopt_a_puffle_yellow_puffle0001_png.play("pet_shop_adopt_a_puffle_yellow_puffle_animation_play");
-        pet_shop_adopt_a_puffle_brown_puffle0001_png.play("pet_shop_adopt_a_puffle_brown_puffle_animation_play");
-        pet_shop_adopt_a_puffle_green_puffle0001_png.play("pet_shop_adopt_a_puffle_green_puffle_animation_play");
-        pet_shop_adopt_a_puffle_purple_puffle0001_png.play("pet_shop_adopt_a_puffle_purple_puffle_animation_play");
-        pet_shop_adopt_a_puffle_white_puffle0001_png.play("pet_shop_adopt_a_puffle_white_puffle_animation_play");
-        pet_shop_blue_puffle_top_right_walk_through_tunnels0001_png.play("pet_shop_top_right_blue_puffle_walking_animation_play");
-        pet_shop_blue_puffle_top_middle_walking0001_png.play("pet_shop_top_middle_blue_puffle_walking_animation_play");
-        pet_shop_blue_puffle_top_left0001_png.play("pet_shop_top_left_blue_puffle_walking_animation_play");
-        // Creating animations ends here
+		petshop_clip_board_button.on("pointerover", () => {
+			petshop_clip_board_button_up.visible = false;
+			petshop_clip_board_button_up_2.visible = false;
+			petshop_clip_board_button_down_over.visible = true;
+			petshop_clip_board_button_down_over_2.visible = true;
+		});
 
-        // Setting all interactives sprites starts here
-        pet_shop_book0001_png.setInteractive({ useHandCursor: true });
-        pet_shop_book0002_png.setInteractive({ useHandCursor: true });
-        pet_shop_puffle_hotel_door0001_png.setInteractive({ useHandCursor: true });
-        pet_shop_puffle_hotel_door0002_png.setInteractive({ useHandCursor: true });
-        pet_shop_adopt_a_puffle_background_png.setInteractive({ useHandCursor: true });
-        pet_shop_puffle_park_door0001_png.setInteractive({ useHandCursor: true });
-        pet_shop_puffle_park_door0002_png.setInteractive({ useHandCursor: true });
-        pet_shop_plaza_doore0001_png.setInteractive({ useHandCursor: true });
-        pet_shop_plaza_doore0002_png.setInteractive({ useHandCursor: true });
-        pet_shop_pufflescape_ball0001_png.setInteractive({ useHandCursor: true });
-        pet_shop_puffle_launch_machine0001_png.setInteractive({ useHandCursor: true });
-        // Setting all interactives sprites ends here
+		petshop_clip_board_button.on("pointerout", () => {
+			petshop_clip_board_button_up.visible = true;
+			petshop_clip_board_button_up_2.visible = true;
+			petshop_clip_board_button_down_over.visible = false;
+			petshop_clip_board_button_down_over_2.visible = false;
+		});
 
-        // All interactive events start here
-        pet_shop_book0001_png.on("pointerover", () => {
-            pet_shop_book0001_png.visible = false;
-            pet_shop_book0002_png.visible = true;
-        });
+		petshop_catalogue_button.on("pointerover", () => {
+			petshop_catalogue_button_up.visible = false;
+			petshop_catalogue_button_down_over.visible = true;
+		});
 
-        pet_shop_book0002_png.on("pointerout", () => {
-            pet_shop_book0001_png.visible = true;
-            pet_shop_book0002_png.visible = false;
-        });
+		petshop_catalogue_button.on("pointerout", () => {
+			petshop_catalogue_button_up.visible = true;
+			petshop_catalogue_button_down_over.visible = false;
+		});
 
-        pet_shop_book0002_png.on("pointerdown", () => {
-            // fk knows what scene this is
-            console.log("hiiiiii")
-        });
+		petshop_book.on("pointerdown", () => {
+			// TODO: showPuffleManual()
+		});
 
-        pet_shop_puffle_hotel_door0001_png.on("pointerover", () => {
-            pet_shop_puffle_hotel_door0001_png.visible = false;
-            pet_shop_puffle_hotel_door0002_png.visible = true;
-            this.audioManager.play(PET_SHOP_PUFFLE_HOTEL_DOOR_OPEN);
-        });
+		petshop_clip_board_button.on("pointerdown", () => {
+			// TODO: showAdoptCatalogue()
+		});
+		// All interactive events end here
 
-        pet_shop_puffle_hotel_door0002_png.on("pointerout", () => {
-            pet_shop_puffle_hotel_door0001_png.visible = true;
-            pet_shop_puffle_hotel_door0002_png.visible = false;
-            this.audioManager.play(PET_SHOP_PUFFLE_HOTEL_DOOR_CLOSE);
-        });
+		this.audioManager.play(PET_SHOP_ROOM_MUSIC);
 
-        pet_shop_plaza_doore0001_png.on("pointerover", () => {
-            pet_shop_plaza_doore0001_png.visible = false;
-            pet_shop_plaza_doore0002_png.visible = true;
-            this.audioManager.play(PET_SHOP_PLAZA_DOOR_OPEN);
-        });
+		super.createContent(this);
+	}
 
-        pet_shop_plaza_doore0002_png.on("pointerout", () => {
-            pet_shop_plaza_doore0001_png.visible = true;
-            pet_shop_plaza_doore0002_png.visible = false;
-            this.audioManager.play(PET_SHOP_PLAZA_DOOR_CLOSE);
-        });
-
-        pet_shop_puffle_park_door0001_png.on("pointerover", () => {
-            pet_shop_puffle_park_door0001_png.visible = false;
-            pet_shop_puffle_park_door0002_png.visible = true;
-            this.audioManager.play(PET_SHOP_PUFFLE_PARK_DOOR_OPEN);
-        });
-
-        pet_shop_puffle_park_door0002_png.on("pointerout", () => {
-            pet_shop_puffle_park_door0001_png.visible = true;
-            pet_shop_puffle_park_door0002_png.visible = false;
-            this.audioManager.play(PET_SHOP_PUFFLE_PARK_DOOR_CLOSE);
-        });
-
-        pet_shop_pufflescape_ball0001_png.on("pointerover", () => {
-            pet_shop_pufflescape_ball0001_png.play("pet_shop_puffle_scape_ball_animation_play");
-        });
-
-        pet_shop_pufflescape_ball0001_png.on("pointerout", () => {
-            pet_shop_pufflescape_ball0001_png.stop();
-            pet_shop_pufflescape_ball0001_png.setFrame("pet_shop_pufflescape_ball0001.png");
-        });
-
-        pet_shop_puffle_launch_machine0001_png.on("pointerover", () => {
-            pet_shop_puffle_launch_machine0001_png.play("pet_shop_puffle_launch_machine_shooting_animation_play");
-            pet_shop_puffle_launch_window0001_png.play("pet_shop_puffle_launch_machine_shooting_open_window_animation_play");
-        });
-
-        pet_shop_puffle_launch_machine0001_png.on("pointerout", () => {
-            pet_shop_puffle_launch_machine0001_png.stop();
-            pet_shop_puffle_launch_window0001_png.stop();
-            pet_shop_puffle_launch_machine0001_png.setFrame("pet_shop_puffle_launch_machine0001.png");
-            pet_shop_puffle_launch_window0001_png.setFrame("pet_shop_puffle_launch_window0001.png");
-        });
-        // All interactive events start here
-
-        this.audioManager.play(PET_SHOP_ROOM_MUSIC);
-        super.createContent(this);
-    }
-
-    update() {
-        super.update();
-    }
+	update() {
+		super.update();
+	}
 }

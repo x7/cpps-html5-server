@@ -26,7 +26,7 @@ import { IcebergScene } from "./world/rooms/iceberg/iceberg.js";
 import { ForestScene } from "./world/rooms/forest/forest.js";
 import { CoveScene } from "./world/rooms/cove/cove.js";
 import { BoilerRoomScene } from "./world/rooms/boilerroom/boilerroom.js";
-import { PuffleWildScene } from "./world/rooms/puffleWild/puffleWild.js";
+import { PuffleWildScene } from "./world/rooms/pufflewild/pufflewild.js";
 import { DojoScene } from "./world/rooms/dojo/dojo.js";
 import { FireDojoScene } from "./world/rooms/dojo/fire/firedojo.js";
 import { WaterDojoScene } from "./world/rooms/dojo/water/waterdojo.js";

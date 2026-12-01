@@ -1,1417 +1,1993 @@
 {
-	"textures": [
-		{
-			"image": "pufflepark-0.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 2048,
-				"h": 2043
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "puffle_park_background.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1792,
-						"h": 1044
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1792,
-						"h": 1044
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 1792,
-						"h": 1044
-					}
-				},
-				{
-					"filename": "puffle_park_walking_trigger.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1520,
-						"h": 960
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1520,
-						"h": 960
-					},
-					"frame": {
-						"x": 1,
-						"y": 1047,
-						"w": 1520,
-						"h": 960
-					}
-				},
-				{
-					"filename": "Symbol 337.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 333,
-						"h": 533
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 333,
-						"h": 533
-					},
-					"frame": {
-						"x": 1523,
-						"y": 1047,
-						"w": 333,
-						"h": 533
-					}
-				},
-				{
-					"filename": "puffle_park_slide.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 360,
-						"h": 378
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 360,
-						"h": 378
-					},
-					"frame": {
-						"x": 1523,
-						"y": 1582,
-						"w": 360,
-						"h": 378
-					}
-				},
-				{
-					"filename": "puffle_park_tree_stand.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 244,
-						"h": 391
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 244,
-						"h": 391
-					},
-					"frame": {
-						"x": 1795,
-						"y": 1,
-						"w": 244,
-						"h": 391
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_sign_hover_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 241,
-						"h": 304
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 241,
-						"h": 304
-					},
-					"frame": {
-						"x": 1795,
-						"y": 394,
-						"w": 241,
-						"h": 304
-					}
-				},
-				{
-					"filename": "puffle_park_park_sign.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 251,
-						"h": 242
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 251,
-						"h": 242
-					},
-					"frame": {
-						"x": 1795,
-						"y": 700,
-						"w": 251,
-						"h": 242
-					}
-				},
-				{
-					"filename": "puffle_park_bush_behind_bridge.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 223,
-						"h": 90
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 223,
-						"h": 90
-					},
-					"frame": {
-						"x": 1795,
-						"y": 944,
-						"w": 223,
-						"h": 90
-					}
-				},
-				{
-					"filename": "puffle_park_middle_branch.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 180,
-						"h": 236
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 180,
-						"h": 236
-					},
-					"frame": {
-						"x": 1858,
-						"y": 1036,
-						"w": 180,
-						"h": 236
-					}
-				},
-				{
-					"filename": "puffle_park_berries_hover_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 170,
-						"h": 209
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 170,
-						"h": 209
-					},
-					"frame": {
-						"x": 1858,
-						"y": 1274,
-						"w": 170,
-						"h": 209
-					}
-				},
-				{
-					"filename": "puffle_park_purple_puffle_lg.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 135,
-						"h": 225
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 135,
-						"h": 225
-					},
-					"frame": {
-						"x": 1885,
-						"y": 1485,
-						"w": 135,
-						"h": 225
-					}
-				},
-				{
-					"filename": "puffle_park_pet_shop_door0002.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 111,
-						"h": 235
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 111,
-						"h": 235
-					},
-					"frame": {
-						"x": 1885,
-						"y": 1712,
-						"w": 111,
-						"h": 235
-					}
-				},
-				{
-					"filename": "puffle_park_middle_branch_lef0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 49,
-						"h": 164
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 1,
-						"w": 49,
-						"h": 158
-					},
-					"frame": {
-						"x": 1998,
-						"y": 1712,
-						"w": 49,
-						"h": 158
-					}
-				},
-				{
-					"filename": "puffle_park_plaza_trigger.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 200,
-						"h": 80
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 200,
-						"h": 80
-					},
-					"frame": {
-						"x": 1523,
-						"y": 1962,
-						"w": 200,
-						"h": 80
-					}
-				},
-				{
-					"filename": "puffle_park_tree_branch.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 170,
-						"h": 64
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 170,
-						"h": 64
-					},
-					"frame": {
-						"x": 1725,
-						"y": 1962,
-						"w": 170,
-						"h": 64
-					}
-				},
-				{
-					"filename": "puffle_park_bouncy_ball.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 86,
-						"h": 82
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 86,
-						"h": 82
-					},
-					"frame": {
-						"x": 1897,
-						"y": 1949,
-						"w": 86,
-						"h": 82
-					}
-				},
-				{
-					"filename": "puffle_park_blue_rope_thing0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 147,
-						"h": 375
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 300,
-						"w": 38,
-						"h": 75
-					},
-					"frame": {
-						"x": 1998,
-						"y": 1872,
-						"w": 38,
-						"h": 75
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_bottom_right_right_sign.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 39,
-						"h": 60
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 39,
-						"h": 60
-					},
-					"frame": {
-						"x": 1985,
-						"y": 1949,
-						"w": 39,
-						"h": 60
-					}
-				}
-			]
-		},
-		{
-			"image": "pufflepark-1.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 2035,
-				"h": 1391
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "puffle_park_sky.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1788,
-						"h": 210
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1788,
-						"h": 210
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 1788,
-						"h": 210
-					}
-				},
-				{
-					"filename": "puffle_park_bottom_trees.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1496,
-						"h": 314
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1496,
-						"h": 314
-					},
-					"frame": {
-						"x": 1,
-						"y": 213,
-						"w": 1496,
-						"h": 314
-					}
-				},
-				{
-					"filename": "puffle_park_clouds.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1436,
-						"h": 152
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1436,
-						"h": 152
-					},
-					"frame": {
-						"x": 1,
-						"y": 529,
-						"w": 1436,
-						"h": 152
-					}
-				},
-				{
-					"filename": "puffle_park_pet_shop.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 494,
-						"h": 495
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 494,
-						"h": 495
-					},
-					"frame": {
-						"x": 1,
-						"y": 683,
-						"w": 494,
-						"h": 495
-					}
-				},
-				{
-					"filename": "puffle_park_middle_ropes.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 491,
-						"h": 377
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 491,
-						"h": 377
-					},
-					"frame": {
-						"x": 497,
-						"y": 683,
-						"w": 491,
-						"h": 377
-					}
-				},
-				{
-					"filename": "puffle_park_zzz_tree.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 321,
-						"h": 383
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 321,
-						"h": 383
-					},
-					"frame": {
-						"x": 990,
-						"y": 683,
-						"w": 321,
-						"h": 383
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_bottom_right_sign.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 290,
-						"h": 376
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 290,
-						"h": 376
-					},
-					"frame": {
-						"x": 1499,
-						"y": 213,
-						"w": 290,
-						"h": 376
-					}
-				},
-				{
-					"filename": "puffle_park_bridge.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 339,
-						"h": 203
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 339,
-						"h": 203
-					},
-					"frame": {
-						"x": 1,
-						"y": 1180,
-						"w": 339,
-						"h": 203
-					}
-				},
-				{
-					"filename": "puffle_park_tree_line_wheel.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 106,
-						"h": 423
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 106,
-						"h": 423
-					},
-					"frame": {
-						"x": 1791,
-						"y": 1,
-						"w": 106,
-						"h": 423
-					}
-				},
-				{
-					"filename": "puffle_park_bridge_ending.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 345,
-						"h": 163
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 345,
-						"h": 163
-					},
-					"frame": {
-						"x": 497,
-						"y": 1062,
-						"w": 345,
-						"h": 163
-					}
-				},
-				{
-					"filename": "puffle_park_bottom_left_tree.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 217,
-						"h": 264
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 217,
-						"h": 264
-					},
-					"frame": {
-						"x": 1313,
-						"y": 683,
-						"w": 217,
-						"h": 264
-					}
-				},
-				{
-					"filename": "puffle_park_park_sign_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 258,
-						"h": 258
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 258,
-						"h": 258
-					},
-					"frame": {
-						"x": 1532,
-						"y": 591,
-						"w": 258,
-						"h": 258
-					}
-				},
-				{
-					"filename": "puffle_park_rope_down_hover_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 178,
-						"h": 163
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 178,
-						"h": 163
-					},
-					"frame": {
-						"x": 342,
-						"y": 1227,
-						"w": 178,
-						"h": 163
-					}
-				},
-				{
-					"filename": "puffle_park_tree_behind_bridge.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 125,
-						"h": 163
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 125,
-						"h": 163
-					},
-					"frame": {
-						"x": 522,
-						"y": 1227,
-						"w": 125,
-						"h": 163
-					}
-				},
-				{
-					"filename": "puffle_park_slide_hover_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 267,
-						"h": 239
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 267,
-						"h": 239
-					},
-					"frame": {
-						"x": 1532,
-						"y": 851,
-						"w": 267,
-						"h": 239
-					}
-				},
-				{
-					"filename": "puffle_park_berries.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 217,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 217,
-						"h": 86
-					},
-					"frame": {
-						"x": 1313,
-						"y": 949,
-						"w": 217,
-						"h": 86
-					}
-				},
-				{
-					"filename": "puffle_park_pet_shop_door0001.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 111,
-						"h": 235
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 111,
-						"h": 235
-					},
-					"frame": {
-						"x": 1899,
-						"y": 1,
-						"w": 111,
-						"h": 235
-					}
-				},
-				{
-					"filename": "puffle_park_pet_shop_trigger.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 211,
-						"h": 133
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 211,
-						"h": 133
-					},
-					"frame": {
-						"x": 649,
-						"y": 1227,
-						"w": 211,
-						"h": 133
-					}
-				},
-				{
-					"filename": "puffle_park_bridge_down.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 123,
-						"h": 193
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 123,
-						"h": 193
-					},
-					"frame": {
-						"x": 1899,
-						"y": 238,
-						"w": 123,
-						"h": 193
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_park_text0006.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 127,
-						"h": 46
-					},
-					"spriteSourceSize": {
-						"x": 3,
-						"y": 0,
-						"w": 122,
-						"h": 45
-					},
-					"frame": {
-						"x": 342,
-						"y": 1180,
-						"w": 122,
-						"h": 45
-					}
-				},
-				{
-					"filename": "puffle_park_middle_branch_left.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 88,
-						"h": 162
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 88,
-						"h": 162
-					},
-					"frame": {
-						"x": 844,
-						"y": 1062,
-						"w": 88,
-						"h": 162
-					}
-				},
-				{
-					"filename": "puffle_park_ball_sign_hover_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 263,
-						"h": 232
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 263,
-						"h": 232
-					},
-					"frame": {
-						"x": 934,
-						"y": 1068,
-						"w": 263,
-						"h": 232
-					}
-				},
-				{
-					"filename": "puffle_park_bottom_right_tree.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 207,
-						"h": 252
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 207,
-						"h": 252
-					},
-					"frame": {
-						"x": 1199,
-						"y": 1068,
-						"w": 207,
-						"h": 252
-					}
-				},
-				{
-					"filename": "puffle_park_pet_shop_door0004.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 111,
-						"h": 235
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 110,
-						"h": 234
-					},
-					"frame": {
-						"x": 1408,
-						"y": 1037,
-						"w": 110,
-						"h": 234
-					}
-				},
-				{
-					"filename": "puffle_park_bottom_exit_trigger.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 200,
-						"h": 187
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 200,
-						"h": 187
-					},
-					"frame": {
-						"x": 1520,
-						"y": 1092,
-						"w": 200,
-						"h": 187
-					}
-				},
-				{
-					"filename": "puffle_park_green_thing_on_tree_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 200,
-						"h": 184
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 200,
-						"h": 184
-					},
-					"frame": {
-						"x": 1722,
-						"y": 1092,
-						"w": 200,
-						"h": 184
-					}
-				},
-				{
-					"filename": "puffle_park_fire_hydrant_hover_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 241,
-						"h": 118
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 241,
-						"h": 118
-					},
-					"frame": {
-						"x": 1791,
-						"y": 433,
-						"w": 241,
-						"h": 118
-					}
-				},
-				{
-					"filename": "puffle_park_tree_hover_trigger0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 181,
-						"h": 173
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 181,
-						"h": 173
-					},
-					"frame": {
-						"x": 1792,
-						"y": 553,
-						"w": 181,
-						"h": 173
-					}
-				},
-				{
-					"filename": "puffle_park_bridge_rope.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 197,
-						"h": 111
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 197,
-						"h": 111
-					},
-					"frame": {
-						"x": 1792,
-						"y": 728,
-						"w": 197,
-						"h": 111
-					}
-				},
-				{
-					"filename": "puffle_park_go_down_slide_trigger.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 202,
-						"h": 94
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 202,
-						"h": 94
-					},
-					"frame": {
-						"x": 1801,
-						"y": 841,
-						"w": 202,
-						"h": 94
-					}
-				},
-				{
-					"filename": "puffle_park_middle_bottom_branch.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 148,
-						"h": 133
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 148,
-						"h": 133
-					},
-					"frame": {
-						"x": 1801,
-						"y": 937,
-						"w": 148,
-						"h": 133
-					}
-				},
-				{
-					"filename": "puffle_park_ball_sign.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 83,
-						"h": 130
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 83,
-						"h": 130
-					},
-					"frame": {
-						"x": 1951,
-						"y": 937,
-						"w": 83,
-						"h": 130
-					}
-				},
-				{
-					"filename": "puffle_park_purple_puffle_left_logo.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 61,
-						"h": 202
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 61,
-						"h": 202
-					},
-					"frame": {
-						"x": 1924,
-						"y": 1072,
-						"w": 61,
-						"h": 202
-					}
-				},
-				{
-					"filename": "puffle_park_tree_green_thing.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 53,
-						"h": 148
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 53,
-						"h": 148
-					},
-					"frame": {
-						"x": 1439,
-						"y": 529,
-						"w": 53,
-						"h": 148
-					}
-				},
-				{
-					"filename": "puffle_park_middle_branch_right0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 66,
-						"h": 152
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 1,
-						"w": 64,
-						"h": 146
-					},
-					"frame": {
-						"x": 862,
-						"y": 1226,
-						"w": 64,
-						"h": 146
-					}
-				},
-				{
-					"filename": "puffle_park_berries_trigger.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 164,
-						"h": 59
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 164,
-						"h": 59
-					},
-					"frame": {
-						"x": 928,
-						"y": 1302,
-						"w": 164,
-						"h": 59
-					}
-				},
-				{
-					"filename": "puffle_park_bridge_right_log.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 44,
-						"h": 137
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 44,
-						"h": 137
-					},
-					"frame": {
-						"x": 1975,
-						"y": 553,
-						"w": 44,
-						"h": 137
-					}
-				},
-				{
-					"filename": "puffle_park_tree_line_wheel_shadow.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 97,
-						"h": 58
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 97,
-						"h": 58
-					},
-					"frame": {
-						"x": 1094,
-						"y": 1302,
-						"w": 97,
-						"h": 58
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_park_text0002.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 127,
-						"h": 46
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 2,
-						"w": 127,
-						"h": 43
-					},
-					"frame": {
-						"x": 1193,
-						"y": 1322,
-						"w": 127,
-						"h": 43
-					}
-				},
-				{
-					"filename": "puffle_park_purple_puffle_bottom_left_log.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 44,
-						"h": 92
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 44,
-						"h": 92
-					},
-					"frame": {
-						"x": 1987,
-						"y": 1069,
-						"w": 44,
-						"h": 92
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_park_text0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 127,
-						"h": 46
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 126,
-						"h": 46
-					},
-					"frame": {
-						"x": 1722,
-						"y": 1278,
-						"w": 126,
-						"h": 46
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_park_text0005.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 127,
-						"h": 46
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 126,
-						"h": 46
-					},
-					"frame": {
-						"x": 1722,
-						"y": 1278,
-						"w": 126,
-						"h": 46
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_park_text0003.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 127,
-						"h": 46
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 122,
-						"h": 44
-					},
-					"frame": {
-						"x": 1322,
-						"y": 1322,
-						"w": 122,
-						"h": 44
-					}
-				},
-				{
-					"filename": "puffle_park_bottom_middle_bush.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 119,
-						"h": 90
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 119,
-						"h": 90
-					},
-					"frame": {
-						"x": 1850,
-						"y": 1278,
-						"w": 119,
-						"h": 90
-					}
-				},
-				{
-					"filename": "puffle_park_blue_rope_thing0002.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 147,
-						"h": 375
-					},
-					"spriteSourceSize": {
-						"x": 109,
-						"y": 0,
-						"w": 38,
-						"h": 80
-					},
-					"frame": {
-						"x": 1987,
-						"y": 1163,
-						"w": 38,
-						"h": 80
-					}
-				},
-				{
-					"filename": "puffle_park_pink_puffle.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 51,
-						"h": 50
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 51,
-						"h": 50
-					},
-					"frame": {
-						"x": 1971,
-						"y": 1276,
-						"w": 51,
-						"h": 50
-					}
-				},
-				{
-					"filename": "puffle_park_puffle_park_text0004.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 127,
-						"h": 46
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 1,
-						"w": 124,
-						"h": 40
-					},
-					"frame": {
-						"x": 1446,
-						"y": 1281,
-						"w": 124,
-						"h": 40
-					}
-				},
-				{
-					"filename": "puffle_park_fire_hydrant.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 74,
-						"h": 102
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 74,
-						"h": 102
-					},
-					"frame": {
-						"x": 1572,
-						"y": 1281,
-						"w": 74,
-						"h": 102
-					}
-				}
-			]
-		}
-	],
-	"meta": {
-		"app": "https://www.codeandweb.com/texturepacker",
-		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:9d009e194c59c58d80ef333944c15be5:04418d87400a2c8563702a5ca8f2ca8b:89ae9cfa0ddcc84ccdba5cfd64f88c39$"
-	}
+  "textures": [
+    {
+      "image": "pufflepark-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 3436,
+        "h": 3948
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_258",
+          "frame": {
+            "x": 0,
+            "y": 1046,
+            "w": 1790,
+            "h": 402
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1386,
+            "y": 79,
+            "w": 1790,
+            "h": 402
+          },
+          "sourceSize": {
+            "w": 4560,
+            "h": 640
+          }
+        },
+        {
+          "filename": "DefineSprite_288",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1792,
+            "h": 1044
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1792,
+            "h": 1044
+          },
+          "sourceSize": {
+            "w": 1792,
+            "h": 1044
+          }
+        },
+        {
+          "filename": "DefineSprite_290",
+          "frame": {
+            "x": 2727,
+            "y": 2875,
+            "w": 97,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 97,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 97,
+            "h": 57
+          }
+        },
+        {
+          "filename": "DefineSprite_310/DefineSprite_310_0001",
+          "frame": {
+            "x": 1732,
+            "y": 2948,
+            "w": 252,
+            "h": 749
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 252,
+            "h": 749
+          },
+          "sourceSize": {
+            "w": 252,
+            "h": 750
+          }
+        },
+        {
+          "filename": "DefineSprite_310/DefineSprite_310_0002",
+          "frame": {
+            "x": 1844,
+            "y": 2061,
+            "w": 252,
+            "h": 741
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 9,
+            "w": 252,
+            "h": 741
+          },
+          "sourceSize": {
+            "w": 252,
+            "h": 750
+          }
+        },
+        {
+          "filename": "DefineSprite_319/DefineSprite_319_0001",
+          "frame": {
+            "x": 1292,
+            "y": 2948,
+            "w": 225,
+            "h": 588
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 225,
+            "h": 588
+          },
+          "sourceSize": {
+            "w": 226,
+            "h": 590
+          }
+        },
+        {
+          "filename": "DefineSprite_319/DefineSprite_319_0002",
+          "frame": {
+            "x": 2953,
+            "y": 2061,
+            "w": 225,
+            "h": 588
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 225,
+            "h": 588
+          },
+          "sourceSize": {
+            "w": 226,
+            "h": 590
+          }
+        },
+        {
+          "filename": "DefineSprite_326",
+          "frame": {
+            "x": 797,
+            "y": 3163,
+            "w": 493,
+            "h": 494
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 493,
+            "h": 494
+          },
+          "sourceSize": {
+            "w": 493,
+            "h": 494
+          }
+        },
+        {
+          "filename": "DefineSprite_337",
+          "frame": {
+            "x": 1405,
+            "y": 2061,
+            "w": 331,
+            "h": 532
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 331,
+            "h": 532
+          },
+          "sourceSize": {
+            "w": 331,
+            "h": 532
+          }
+        },
+        {
+          "filename": "DefineSprite_352/DefineSprite_352_0001",
+          "frame": {
+            "x": 3262,
+            "y": 3391,
+            "w": 55,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 46,
+            "y": 31,
+            "w": 55,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 155,
+            "h": 73
+          }
+        },
+        {
+          "filename": "DefineSprite_377/DefineSprite_377_0001",
+          "frame": {
+            "x": 3180,
+            "y": 2061,
+            "w": 244,
+            "h": 391
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 5,
+            "w": 244,
+            "h": 391
+          },
+          "sourceSize": {
+            "w": 249,
+            "h": 401
+          }
+        },
+        {
+          "filename": "DefineSprite_377/DefineSprite_377_0002",
+          "frame": {
+            "x": 914,
+            "y": 1840,
+            "w": 249,
+            "h": 401
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 249,
+            "h": 401
+          },
+          "sourceSize": {
+            "w": 249,
+            "h": 401
+          }
+        },
+        {
+          "filename": "DefineSprite_379",
+          "frame": {
+            "x": 2762,
+            "y": 3785,
+            "w": 123,
+            "h": 162
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 123,
+            "h": 162
+          },
+          "sourceSize": {
+            "w": 123,
+            "h": 162
+          }
+        },
+        {
+          "filename": "DefineSprite_381",
+          "frame": {
+            "x": 3081,
+            "y": 3421,
+            "w": 222,
+            "h": 88
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 222,
+            "h": 88
+          },
+          "sourceSize": {
+            "w": 222,
+            "h": 88
+          }
+        },
+        {
+          "filename": "DefineSprite_385",
+          "frame": {
+            "x": 908,
+            "y": 2948,
+            "w": 338,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 338,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 202
+          }
+        },
+        {
+          "filename": "DefineSprite_387",
+          "frame": {
+            "x": 1292,
+            "y": 3538,
+            "w": 195,
+            "h": 109
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 195,
+            "h": 109
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 109
+          }
+        },
+        {
+          "filename": "DefineSprite_389",
+          "frame": {
+            "x": 3290,
+            "y": 962,
+            "w": 122,
+            "h": 191
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 122,
+            "h": 191
+          },
+          "sourceSize": {
+            "w": 122,
+            "h": 191
+          }
+        },
+        {
+          "filename": "DefineSprite_398/DefineSprite_398_0001",
+          "frame": {
+            "x": 2098,
+            "y": 2224,
+            "w": 852,
+            "h": 161
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 0,
+            "w": 852,
+            "h": 161
+          },
+          "sourceSize": {
+            "w": 856,
+            "h": 161
+          }
+        },
+        {
+          "filename": "DefineSprite_398/DefineSprite_398_0002",
+          "frame": {
+            "x": 2098,
+            "y": 2061,
+            "w": 853,
+            "h": 161
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 853,
+            "h": 161
+          },
+          "sourceSize": {
+            "w": 856,
+            "h": 161
+          }
+        },
+        {
+          "filename": "DefineSprite_398/DefineSprite_398_0003",
+          "frame": {
+            "x": 1732,
+            "y": 3699,
+            "w": 855,
+            "h": 161
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 855,
+            "h": 161
+          },
+          "sourceSize": {
+            "w": 856,
+            "h": 161
+          }
+        },
+        {
+          "filename": "DefineSprite_400",
+          "frame": {
+            "x": 2980,
+            "y": 2717,
+            "w": 41,
+            "h": 38
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 41,
+            "h": 38
+          },
+          "sourceSize": {
+            "w": 41,
+            "h": 38
+          }
+        },
+        {
+          "filename": "DefineSprite_405/DefineSprite_405_0001",
+          "frame": {
+            "x": 2292,
+            "y": 1667,
+            "w": 1124,
+            "h": 392
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 0,
+            "w": 1124,
+            "h": 392
+          },
+          "sourceSize": {
+            "w": 1129,
+            "h": 393
+          }
+        },
+        {
+          "filename": "DefineSprite_405/DefineSprite_405_0002",
+          "frame": {
+            "x": 1165,
+            "y": 1667,
+            "w": 1125,
+            "h": 392
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1125,
+            "h": 392
+          },
+          "sourceSize": {
+            "w": 1129,
+            "h": 393
+          }
+        },
+        {
+          "filename": "DefineSprite_419",
+          "frame": {
+            "x": 1165,
+            "y": 1450,
+            "w": 344,
+            "h": 162
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 344,
+            "h": 162
+          },
+          "sourceSize": {
+            "w": 344,
+            "h": 162
+          }
+        },
+        {
+          "filename": "DefineSprite_424/DefineSprite_424_0001",
+          "frame": {
+            "x": 1732,
+            "y": 3862,
+            "w": 974,
+            "h": 70
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 974,
+            "h": 70
+          },
+          "sourceSize": {
+            "w": 974,
+            "h": 70
+          }
+        },
+        {
+          "filename": "DefineSprite_424/DefineSprite_424_0002",
+          "frame": {
+            "x": 1986,
+            "y": 2935,
+            "w": 969,
+            "h": 70
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 969,
+            "h": 70
+          },
+          "sourceSize": {
+            "w": 974,
+            "h": 70
+          }
+        },
+        {
+          "filename": "DefineSprite_427",
+          "frame": {
+            "x": 1165,
+            "y": 1614,
+            "w": 49,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 49,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 49,
+            "h": 48
+          }
+        },
+        {
+          "filename": "DefineSprite_433/DefineSprite_433_0001",
+          "frame": {
+            "x": 0,
+            "y": 2281,
+            "w": 911,
+            "h": 439
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 0,
+            "w": 911,
+            "h": 439
+          },
+          "sourceSize": {
+            "w": 912,
+            "h": 440
+          }
+        },
+        {
+          "filename": "DefineSprite_433/DefineSprite_433_0002",
+          "frame": {
+            "x": 0,
+            "y": 1840,
+            "w": 912,
+            "h": 439
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 912,
+            "h": 439
+          },
+          "sourceSize": {
+            "w": 912,
+            "h": 440
+          }
+        },
+        {
+          "filename": "DefineSprite_433/DefineSprite_433_0003",
+          "frame": {
+            "x": 0,
+            "y": 2722,
+            "w": 906,
+            "h": 439
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 906,
+            "h": 439
+          },
+          "sourceSize": {
+            "w": 912,
+            "h": 440
+          }
+        },
+        {
+          "filename": "DefineSprite_440/DefineSprite_440_0001",
+          "frame": {
+            "x": 1519,
+            "y": 2948,
+            "w": 146,
+            "h": 623
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 146,
+            "h": 623
+          },
+          "sourceSize": {
+            "w": 536,
+            "h": 952
+          }
+        },
+        {
+          "filename": "DefineSprite_442",
+          "frame": {
+            "x": 3249,
+            "y": 2760,
+            "w": 178,
+            "h": 235
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 178,
+            "h": 235
+          },
+          "sourceSize": {
+            "w": 178,
+            "h": 235
+          }
+        },
+        {
+          "filename": "DefineSprite_447/DefineSprite_447_0001",
+          "frame": {
+            "x": 2925,
+            "y": 3236,
+            "w": 76,
+            "h": 704
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 76,
+            "h": 704
+          },
+          "sourceSize": {
+            "w": 77,
+            "h": 705
+          }
+        },
+        {
+          "filename": "DefineSprite_447/DefineSprite_447_0002",
+          "frame": {
+            "x": 3003,
+            "y": 3236,
+            "w": 76,
+            "h": 700
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 76,
+            "h": 700
+          },
+          "sourceSize": {
+            "w": 77,
+            "h": 705
+          }
+        },
+        {
+          "filename": "DefineSprite_484/DefineSprite_484_0001",
+          "frame": {
+            "x": 796,
+            "y": 3659,
+            "w": 934,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 934,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 934,
+            "h": 224
+          }
+        },
+        {
+          "filename": "DefineSprite_484/DefineSprite_484_0002",
+          "frame": {
+            "x": 908,
+            "y": 2722,
+            "w": 934,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 934,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 934,
+            "h": 224
+          }
+        },
+        {
+          "filename": "DefineSprite_486",
+          "frame": {
+            "x": 1079,
+            "y": 2660,
+            "w": 38,
+            "h": 59
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 38,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 38,
+            "h": 59
+          }
+        },
+        {
+          "filename": "DefineSprite_491/DefineSprite_491_0001",
+          "frame": {
+            "x": 1792,
+            "y": 1277,
+            "w": 1165,
+            "h": 388
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1165,
+            "h": 388
+          },
+          "sourceSize": {
+            "w": 1169,
+            "h": 388
+          }
+        },
+        {
+          "filename": "DefineSprite_491/DefineSprite_491_0002",
+          "frame": {
+            "x": 0,
+            "y": 1450,
+            "w": 1163,
+            "h": 388
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 0,
+            "w": 1163,
+            "h": 388
+          },
+          "sourceSize": {
+            "w": 1169,
+            "h": 388
+          }
+        },
+        {
+          "filename": "DefineSprite_493",
+          "frame": {
+            "x": 2708,
+            "y": 3858,
+            "w": 43,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 43,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 43,
+            "h": 90
+          }
+        },
+        {
+          "filename": "DefineSprite_496",
+          "frame": {
+            "x": 1667,
+            "y": 2948,
+            "w": 60,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 60,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 60,
+            "h": 201
+          }
+        },
+        {
+          "filename": "DefineSprite_498",
+          "frame": {
+            "x": 2708,
+            "y": 3007,
+            "w": 215,
+            "h": 263
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 215,
+            "h": 263
+          },
+          "sourceSize": {
+            "w": 215,
+            "h": 263
+          }
+        },
+        {
+          "filename": "DefineSprite_500",
+          "frame": {
+            "x": 3316,
+            "y": 471,
+            "w": 118,
+            "h": 89
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 118,
+            "h": 89
+          },
+          "sourceSize": {
+            "w": 118,
+            "h": 89
+          }
+        },
+        {
+          "filename": "DefineSprite_502",
+          "frame": {
+            "x": 1738,
+            "y": 2225,
+            "w": 85,
+            "h": 81
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 85,
+            "h": 81
+          },
+          "sourceSize": {
+            "w": 85,
+            "h": 81
+          }
+        },
+        {
+          "filename": "DefineSprite_504",
+          "frame": {
+            "x": 3222,
+            "y": 3002,
+            "w": 206,
+            "h": 252
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 206,
+            "h": 252
+          },
+          "sourceSize": {
+            "w": 206,
+            "h": 252
+          }
+        },
+        {
+          "filename": "DefineSprite_509/DefineSprite_509_0001",
+          "frame": {
+            "x": 2959,
+            "y": 1277,
+            "w": 472,
+            "h": 242
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 0,
+            "w": 472,
+            "h": 242
+          },
+          "sourceSize": {
+            "w": 473,
+            "h": 242
+          }
+        },
+        {
+          "filename": "DefineSprite_509/DefineSprite_509_0002",
+          "frame": {
+            "x": 2098,
+            "y": 2387,
+            "w": 472,
+            "h": 242
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 472,
+            "h": 242
+          },
+          "sourceSize": {
+            "w": 473,
+            "h": 242
+          }
+        },
+        {
+          "filename": "DefineSprite_511",
+          "frame": {
+            "x": 1248,
+            "y": 2948,
+            "w": 42,
+            "h": 136
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 42,
+            "h": 136
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 136
+          }
+        },
+        {
+          "filename": "DefineSprite_554",
+          "frame": {
+            "x": 1794,
+            "y": 962,
+            "w": 1494,
+            "h": 313
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1494,
+            "h": 313
+          },
+          "sourceSize": {
+            "w": 1494,
+            "h": 313
+          }
+        },
+        {
+          "filename": "DefineSprite_565/DefineSprite_565_0001",
+          "frame": {
+            "x": 0,
+            "y": 3163,
+            "w": 795,
+            "h": 388
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 0,
+            "w": 795,
+            "h": 388
+          },
+          "sourceSize": {
+            "w": 799,
+            "h": 388
+          }
+        },
+        {
+          "filename": "DefineSprite_565/DefineSprite_565_0002",
+          "frame": {
+            "x": 0,
+            "y": 3553,
+            "w": 794,
+            "h": 388
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 794,
+            "h": 388
+          },
+          "sourceSize": {
+            "w": 799,
+            "h": 388
+          }
+        },
+        {
+          "filename": "DefineSprite_569",
+          "frame": {
+            "x": 1794,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "DefineSprite_571",
+          "frame": {
+            "x": 3172,
+            "y": 1521,
+            "w": 211,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 211,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 211,
+            "h": 132
+          }
+        },
+        {
+          "filename": "DefineSprite_573",
+          "frame": {
+            "x": 3081,
+            "y": 3511,
+            "w": 201,
+            "h": 94
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 201,
+            "h": 94
+          },
+          "sourceSize": {
+            "w": 201,
+            "h": 94
+          }
+        },
+        {
+          "filename": "DefineSprite_575",
+          "frame": {
+            "x": 1648,
+            "y": 2595,
+            "w": 176,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 176,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 80
+          }
+        },
+        {
+          "filename": "DefineSprite_577",
+          "frame": {
+            "x": 2762,
+            "y": 3647,
+            "w": 158,
+            "h": 136
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 136
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 136
+          }
+        },
+        {
+          "filename": "DefineSprite_579",
+          "frame": {
+            "x": 2708,
+            "y": 3272,
+            "w": 200,
+            "h": 187
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 200,
+            "h": 187
+          },
+          "sourceSize": {
+            "w": 200,
+            "h": 187
+          }
+        },
+        {
+          "filename": "DefineSprite_581",
+          "frame": {
+            "x": 3081,
+            "y": 3689,
+            "w": 200,
+            "h": 79
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 200,
+            "h": 79
+          },
+          "sourceSize": {
+            "w": 200,
+            "h": 79
+          }
+        },
+        {
+          "filename": "DefineSprite_583",
+          "frame": {
+            "x": 913,
+            "y": 2660,
+            "w": 164,
+            "h": 59
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 164,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 164,
+            "h": 59
+          }
+        },
+        {
+          "filename": "DefineSprite_584",
+          "frame": {
+            "x": 2727,
+            "y": 2782,
+            "w": 228,
+            "h": 91
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 228,
+            "h": 91
+          },
+          "sourceSize": {
+            "w": 228,
+            "h": 91
+          }
+        },
+        {
+          "filename": "DefineSprite_586",
+          "frame": {
+            "x": 1489,
+            "y": 3573,
+            "w": 237,
+            "h": 81
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 237,
+            "h": 81
+          },
+          "sourceSize": {
+            "w": 237,
+            "h": 81
+          }
+        },
+        {
+          "filename": "DefineSprite_587",
+          "frame": {
+            "x": 2980,
+            "y": 2651,
+            "w": 196,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 196,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 196,
+            "h": 64
+          }
+        },
+        {
+          "filename": "DefineSprite_610",
+          "frame": {
+            "x": 3385,
+            "y": 1601,
+            "w": 42,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 42,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 62
+          }
+        },
+        {
+          "filename": "pufflepark_food_bowl01_idle_0001",
+          "frame": {
+            "x": 1738,
+            "y": 2308,
+            "w": 80,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 80,
+            "h": 72
+          }
+        },
+        {
+          "filename": "pufflepark_food_bowl02_idle_0001",
+          "frame": {
+            "x": 1738,
+            "y": 2308,
+            "w": 80,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 80,
+            "h": 72
+          }
+        },
+        {
+          "filename": "pufflepark_hydrant_water_animation_idle_0001",
+          "frame": {
+            "x": 2826,
+            "y": 2875,
+            "w": 33,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 33,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 33,
+            "h": 58
+          }
+        },
+        {
+          "filename": "pufflepark_play_sign_comp_2_idle_0001",
+          "frame": {
+            "x": 2098,
+            "y": 2651,
+            "w": 880,
+            "h": 129
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 880,
+            "h": 129
+          },
+          "sourceSize": {
+            "w": 882,
+            "h": 129
+          }
+        },
+        {
+          "filename": "pufflepark_play_sign_comp_2_tire_swing_nav_btn_over_0001",
+          "frame": {
+            "x": 1844,
+            "y": 2804,
+            "w": 881,
+            "h": 129
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 881,
+            "h": 129
+          },
+          "sourceSize": {
+            "w": 882,
+            "h": 129
+          }
+        },
+        {
+          "filename": "pufflepark_play_sign_comp_idle_0001",
+          "frame": {
+            "x": 3316,
+            "y": 562,
+            "w": 120,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 120,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 121,
+            "h": 80
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_2_idle_0001",
+          "frame": {
+            "x": 1738,
+            "y": 2061,
+            "w": 88,
+            "h": 162
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 88,
+            "h": 162
+          },
+          "sourceSize": {
+            "w": 91,
+            "h": 170
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_2_zipline_nav_btn_over_0001",
+          "frame": {
+            "x": 3081,
+            "y": 3770,
+            "w": 91,
+            "h": 170
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 91,
+            "h": 170
+          },
+          "sourceSize": {
+            "w": 91,
+            "h": 170
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_3_idle_0001",
+          "frame": {
+            "x": 913,
+            "y": 2281,
+            "w": 490,
+            "h": 377
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 490,
+            "h": 377
+          },
+          "sourceSize": {
+            "w": 490,
+            "h": 377
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_4_idle_0001",
+          "frame": {
+            "x": 1248,
+            "y": 3086,
+            "w": 36,
+            "h": 75
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 2,
+            "w": 36,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 38,
+            "h": 78
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_4_zipline_nav_btn_over_0001",
+          "frame": {
+            "x": 3385,
+            "y": 1521,
+            "w": 37,
+            "h": 78
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 37,
+            "h": 78
+          },
+          "sourceSize": {
+            "w": 38,
+            "h": 78
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_5_idle_0001",
+          "frame": {
+            "x": 1667,
+            "y": 3298,
+            "w": 47,
+            "h": 156
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 2,
+            "w": 47,
+            "h": 156
+          },
+          "sourceSize": {
+            "w": 49,
+            "h": 164
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_5_zipline_nav_btn_over_0001",
+          "frame": {
+            "x": 1349,
+            "y": 2061,
+            "w": 49,
+            "h": 164
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 49,
+            "h": 164
+          },
+          "sourceSize": {
+            "w": 49,
+            "h": 164
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_6_idle_0001",
+          "frame": {
+            "x": 3262,
+            "y": 3256,
+            "w": 147,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 147,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 147,
+            "h": 133
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_idle_0001",
+          "frame": {
+            "x": 1667,
+            "y": 3151,
+            "w": 61,
+            "h": 145
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 61,
+            "h": 145
+          },
+          "sourceSize": {
+            "w": 64,
+            "h": 151
+          }
+        },
+        {
+          "filename": "pufflepark_zipline_comp_zipline_nav_btn_over_0001",
+          "frame": {
+            "x": 3174,
+            "y": 3770,
+            "w": 64,
+            "h": 151
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 151
+          },
+          "sourceSize": {
+            "w": 64,
+            "h": 151
+          }
+        },
+        {
+          "filename": "Shape_327",
+          "frame": {
+            "x": 2833,
+            "y": 2387,
+            "w": 111,
+            "h": 235
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 111,
+            "h": 235
+          },
+          "sourceSize": {
+            "w": 111,
+            "h": 235
+          }
+        },
+        {
+          "filename": "Shape_328",
+          "frame": {
+            "x": 3316,
+            "y": 0,
+            "w": 111,
+            "h": 235
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 111,
+            "h": 235
+          },
+          "sourceSize": {
+            "w": 111,
+            "h": 235
+          }
+        },
+        {
+          "filename": "Shape_329",
+          "frame": {
+            "x": 3316,
+            "y": 237,
+            "w": 107,
+            "h": 232
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 107,
+            "h": 232
+          },
+          "sourceSize": {
+            "w": 108,
+            "h": 232
+          }
+        },
+        {
+          "filename": "Shape_589",
+          "frame": {
+            "x": 2572,
+            "y": 2387,
+            "w": 259,
+            "h": 259
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 259,
+            "h": 259
+          },
+          "sourceSize": {
+            "w": 259,
+            "h": 259
+          }
+        },
+        {
+          "filename": "Shape_591",
+          "frame": {
+            "x": 1511,
+            "y": 1450,
+            "w": 167,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 167,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 167,
+            "h": 195
+          }
+        },
+        {
+          "filename": "Shape_593",
+          "frame": {
+            "x": 2589,
+            "y": 3647,
+            "w": 171,
+            "h": 209
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 171,
+            "h": 209
+          },
+          "sourceSize": {
+            "w": 171,
+            "h": 209
+          }
+        },
+        {
+          "filename": "Shape_595",
+          "frame": {
+            "x": 2980,
+            "y": 2760,
+            "w": 267,
+            "h": 240
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 267,
+            "h": 240
+          },
+          "sourceSize": {
+            "w": 268,
+            "h": 240
+          }
+        },
+        {
+          "filename": "Shape_597",
+          "frame": {
+            "x": 3081,
+            "y": 3256,
+            "w": 179,
+            "h": 163
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 179,
+            "h": 163
+          },
+          "sourceSize": {
+            "w": 179,
+            "h": 163
+          }
+        },
+        {
+          "filename": "Shape_599",
+          "frame": {
+            "x": 1405,
+            "y": 2595,
+            "w": 241,
+            "h": 118
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 241,
+            "h": 118
+          },
+          "sourceSize": {
+            "w": 241,
+            "h": 118
+          }
+        },
+        {
+          "filename": "Shape_601",
+          "frame": {
+            "x": 2708,
+            "y": 3461,
+            "w": 200,
+            "h": 184
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 200,
+            "h": 184
+          },
+          "sourceSize": {
+            "w": 200,
+            "h": 184
+          }
+        },
+        {
+          "filename": "Shape_603",
+          "frame": {
+            "x": 1165,
+            "y": 2061,
+            "w": 182,
+            "h": 173
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 182,
+            "h": 173
+          },
+          "sourceSize": {
+            "w": 182,
+            "h": 173
+          }
+        },
+        {
+          "filename": "Shape_605",
+          "frame": {
+            "x": 2957,
+            "y": 3002,
+            "w": 263,
+            "h": 232
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 263,
+            "h": 232
+          },
+          "sourceSize": {
+            "w": 263,
+            "h": 232
+          }
+        },
+        {
+          "filename": "Shape_607",
+          "frame": {
+            "x": 3180,
+            "y": 2454,
+            "w": 241,
+            "h": 304
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 241,
+            "h": 304
+          },
+          "sourceSize": {
+            "w": 241,
+            "h": 304
+          }
+        },
+        {
+          "filename": "Trigger_puffle_park_pet_shop_trigger",
+          "frame": {
+            "x": 2959,
+            "y": 1521,
+            "w": 211,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 211,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 211,
+            "h": 133
+          }
+        },
+        {
+          "filename": "Trigger_puffle_park_plaza_trigger",
+          "frame": {
+            "x": 3081,
+            "y": 3607,
+            "w": 200,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 200,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 200,
+            "h": 80
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0"
+  }
 }

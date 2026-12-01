@@ -1,308 +1,438 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
-import { BERRY_MALL_CHEST_CLOSE, BERRY_MALL_CHEST_OPEN, BERRY_MALL_PLAZA_DOOR_CLOSE, BERRY_MALL_PLAZA_DOOR_OPEN, BERRY_MALL_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_BERRY_MALL, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { RoomScene } from "../RoomScene";
+import { BERRY_MALL_ROOM_MUSIC } from "../../../../audio/audioConstants";
+
+const ROOM_SOUNDS = [
+	"berrymall_sfx_ChestClose.mp3",
+	"berrymall_sfx_ChestOpen.mp3",
+	"berrymall_sfx_DoorClose.mp3",
+	"berrymall_sfx_DoorOpen.mp3",
+	"berrymall_sfx_coin_1.mp3",
+	"berrymall_sfx_coin_2.mp3",
+	"berrymall_sfx_coin_3.mp3",
+	"berrymall_sfx_coin_water_1.mp3",
+	"berrymall_sfx_coin_water_2.mp3",
+	"berrymall_sfx_coin_water_3.mp3",
+	"berrymall_sfx_collect.mp3"
+];
 
 export class BerryMallScene extends RoomScene {
-    constructor() {
-        super(SCENE_ROOM_BERRY_MALL);
-    }
-
-    init(data) {
-        super.init(data);
-
-        // Globals
-        this.assetPath = "assets/world/rooms/berrymall/";
-        this.textureKey = "berrymall";
-    }
-
-    preloadContent() {
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.PACK,
-            "name": this.textureKey,
-            "paths": [`${this.assetPath}${this.textureKey}-pack.json`]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.IMAGE,
-            "name": "berry_mall_walking_trigger",
-            "paths": [`${this.assetPath}berry_mall_walking_trigger.png`]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": BERRY_MALL_ROOM_MUSIC,
-            "paths": [`${this.assetPath}${BERRY_MALL_ROOM_MUSIC}.mp3`]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": BERRY_MALL_PLAZA_DOOR_OPEN,
-            "paths": [`${this.assetPath}${BERRY_MALL_PLAZA_DOOR_OPEN}.mp3`]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": BERRY_MALL_PLAZA_DOOR_CLOSE,
-            "paths": [`${this.assetPath}${BERRY_MALL_PLAZA_DOOR_CLOSE}.mp3`]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": BERRY_MALL_CHEST_OPEN,
-            "paths": [`${this.assetPath}${BERRY_MALL_CHEST_OPEN}.mp3`]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.AUDIO,
-            "name": BERRY_MALL_CHEST_CLOSE,
-            "paths": [`${this.assetPath}${BERRY_MALL_CHEST_CLOSE}.mp3`]
-        });
-    }
-
-    createContent() {
-		// berry_mall_background_png
-		const berry_mall_background_png = this.add.image(763, 474, "berrymall", "berry_mall_background.png");
-
-		// berry_mall_bottom_right_shop_coffee_table_png
-		const berry_mall_bottom_right_shop_coffee_table_png = this.add.image(1455, 568, "berrymall", "berry_mall_bottom_right_shop_coffee_table.png");
-		berry_mall_bottom_right_shop_coffee_table_png.scaleX = 1.2865112622265786;
-
-		// berry_mall_looking_left_chair_png
-		const berry_mall_looking_left_chair_png = this.add.image(927, 764, "berrymall", "berry_mall_looking_left_chair.png");
-
-		// berry_mall_table_1_png
-		const berry_mall_table_1_png = this.add.image(1005, 783, "berrymall", "berry_mall_table_1.png");
-
-		// berry_mall_top_left_looking_chair_bottom_png
-		const berry_mall_top_left_looking_chair_bottom_png = this.add.image(1061, 855, "berrymall", "berry_mall_top_left_looking_chair_bottom.png");
-
-		// berry_mall_top_left_looking_chair_top_png
-		const berry_mall_top_left_looking_chair_top_png = this.add.image(1073, 858, "berrymall", "berry_mall_top_left_looking_chair_top.png");
-
-		// berry_mall_looking_left_chair_png_1
-		const berry_mall_looking_left_chair_png_1 = this.add.image(1168, 772, "berrymall", "berry_mall_looking_left_chair.png");
-
-		// berry_mall_table_2_png
-		const berry_mall_table_2_png = this.add.image(1258, 802, "berrymall", "berry_mall_table_2.png");
-
-		// berry_mall_top_left_looking_chair_bottom_png_1
-		const berry_mall_top_left_looking_chair_bottom_png_1 = this.add.image(1217, 870, "berrymall", "berry_mall_top_left_looking_chair_bottom.png");
-		berry_mall_top_left_looking_chair_bottom_png_1.flipX = true;
-
-		// berry_mall_top_left_looking_chair_top_png_1
-		const berry_mall_top_left_looking_chair_top_png_1 = this.add.image(1205, 870, "berrymall", "berry_mall_top_left_looking_chair_top.png");
-		berry_mall_top_left_looking_chair_top_png_1.flipX = true;
-
-		// berry_mall_top_left_looking_chair_bottom_png_2
-		const berry_mall_top_left_looking_chair_bottom_png_2 = this.add.image(1331, 856, "berrymall", "berry_mall_top_left_looking_chair_bottom.png");
-
-		// berry_mall_top_left_looking_chair_top_png_2
-		const berry_mall_top_left_looking_chair_top_png_2 = this.add.image(1347, 853, "berrymall", "berry_mall_top_left_looking_chair_top.png");
-
-		// berry_mall_top_left_looking_chair_top_png_3
-		const berry_mall_top_left_looking_chair_top_png_3 = this.add.image(1435, 646, "berrymall", "berry_mall_top_left_looking_chair_top.png");
-
-		// berry_mall_top_left_looking_chair_bottom_png_3
-		const berry_mall_top_left_looking_chair_bottom_png_3 = this.add.image(1449, 681, "berrymall", "berry_mall_top_left_looking_chair_bottom.png");
-
-		// berry_mall_far_right_chair_bottom_png
-		const berry_mall_far_right_chair_bottom_png = this.add.image(1418, 764, "berrymall", "berry_mall_far_right_chair_bottom.png");
-
-		// berry_mall_table_3_png
-		const berry_mall_table_3_png = this.add.image(1501, 725, "berrymall", "berry_mall_table_3.png");
-
-		// berry_mall_far_right_chair_top_png
-		const berry_mall_far_right_chair_top_png = this.add.image(1394, 757, "berrymall", "berry_mall_far_right_chair_top.png");
-
-		// berry_mall_bottom_right_shop_smalL_desk_png
-		const berry_mall_bottom_right_shop_smalL_desk_png = this.add.image(1231, 624, "berrymall", "berry_mall_bottom_right_shop_smalL_desk.png");
-
-		// berry_mall_bottom_right_shop_bigger_food_desk_png
-		const berry_mall_bottom_right_shop_bigger_food_desk_png = this.add.image(1338, 614, "berrymall", "berry_mall_bottom_right_shop_bigger_food_desk.png");
-
-		// berry_mall_plaza_door_closed_png
-		const berry_mall_plaza_door_closed_png = this.add.image(236, 575, "berrymall", "berry_mall_plaza_door_closed.png");
-
-		// berry_mall_plaza_door_opened_png
-		const berry_mall_plaza_door_opened_png = this.add.image(227, 581, "berrymall", "berry_mall_plaza_door_opened.png");
-		berry_mall_plaza_door_opened_png.scaleY = 1.0649184306793793;
-		berry_mall_plaza_door_opened_png.visible = false;
-
-		// berry_mall_plaza_door_right_stand_png
-		const berry_mall_plaza_door_right_stand_png = this.add.image(397, 541, "berrymall", "berry_mall_plaza_door_right_stand.png");
-
-		// berry_mall_green_penguin_stand_png
-		const berry_mall_green_penguin_stand_png = this.add.image(22, 276, "berrymall", "berry_mall_green_penguin_stand.png");
-
-		// berry_mall_top_left_stand_png
-		const berry_mall_top_left_stand_png = this.add.image(-37, 221, "berrymall", "berry_mall_top_left_stand.png");
-
-		// berry_mall_top_floor_clothes_stand_png
-		const berry_mall_top_floor_clothes_stand_png = this.add.image(70, 410, "berrymall", "berry_mall_top_floor_clothes_stand.png");
-
-		// berry_mall_plaza_door_left_stand_png
-		const berry_mall_plaza_door_left_stand_png = this.add.image(128, 646, "berrymall", "berry_mall_plaza_door_left_stand.png");
-
-		// berry_mall_fish_stand_png
-		const berry_mall_fish_stand_png = this.add.image(775, 238, "berrymall", "berry_mall_fish_stand.png");
-
-		// berry_mall_top_wall_left_bottom_png
-		const berry_mall_top_wall_left_bottom_png = this.add.image(172, 520, "berrymall", "berry_mall_top_wall_left_bottom.png");
-
-		// berry_mall_top_wall_left_top_png
-		const berry_mall_top_wall_left_top_png = this.add.image(483, 367, "berrymall", "berry_mall_top_wall_left_top.png");
-
-		// berry_mall_left_escalator_left_side_png
-		const berry_mall_left_escalator_left_side_png = this.add.image(543, 509, "berrymall", "berry_mall_left_escalator_left_side.png");
-		berry_mall_left_escalator_left_side_png.flipX = true;
-
-		// berry_mall_bottom_right_pole_png
-		const berry_mall_bottom_right_pole_png = this.add.image(1143, 531, "berrymall", "berry_mall_bottom_right_pole.png");
-
-		// berry_mall_left_escalator_first_step0001_png
-		const berry_mall_left_escalator_first_step0001_png = this.add.sprite(600, 386, "berrymall", "berry_mall_left_escalator_first_step0001.png");
-		berry_mall_left_escalator_first_step0001_png.flipX = true;
-
-		// berry_mall_top_wall_right_bottom_png
-		const berry_mall_top_wall_right_bottom_png = this.add.image(1370, 518, "berrymall", "berry_mall_top_wall_right_bottom.png");
-
-		// berry_mall_top_wall_right_top_png
-		const berry_mall_top_wall_right_top_png = this.add.image(1059, 365, "berrymall", "berry_mall_top_wall_right_top.png");
-
-		// berry_mall_right_escalator_right_side_png
-		const berry_mall_right_escalator_right_side_png = this.add.image(995, 507, "berrymall", "berry_mall_right_escalator_right_side.png");
-
-		// berry_mall_right_escalator_first_step0001_png
-		const berry_mall_right_escalator_first_step0001_png = this.add.sprite(936, 387, "berrymall", "berry_mall_right_escalator_first_step0001.png");
-
-		// berry_mall_left_escalator_second_step0001_png
-		const berry_mall_left_escalator_second_step0001_png = this.add.sprite(601, 426, "berrymall", "berry_mall_left_escalator_second_step0001.png");
-		berry_mall_left_escalator_second_step0001_png.flipX = true;
-
-		// berry_mall_left_escalator_third_step0001_png
-		const berry_mall_left_escalator_third_step0001_png = this.add.sprite(586, 494, "berrymall", "berry_mall_left_escalator_third_step0001.png");
-		berry_mall_left_escalator_third_step0001_png.flipX = true;
-
-		// berry_mall_left_escalator_fourth_step0001_png
-		const berry_mall_left_escalator_fourth_step0001_png = this.add.sprite(571, 563, "berrymall", "berry_mall_left_escalator_fourth_step0001.png");
-		berry_mall_left_escalator_fourth_step0001_png.flipX = true;
-
-		// berry_mall_left_escalator_fifth_step0001_png_1
-		const berry_mall_left_escalator_fifth_step0001_png_1 = this.add.sprite(557, 625, "berrymall", "berry_mall_left_escalator_fifth_step0001.png");
-		berry_mall_left_escalator_fifth_step0001_png_1.flipX = true;
-
-		// berry_mall_left_escalator_right_side_png
-		const berry_mall_left_escalator_right_side_png = this.add.image(642, 507, "berrymall", "berry_mall_left_escalator_right_side.png");
-		berry_mall_left_escalator_right_side_png.flipX = true;
-
-		// berry_mall_right_escalator_second_floor0001_png
-		const berry_mall_right_escalator_second_floor0001_png = this.add.sprite(939, 427, "berrymall", "berry_mall_right_escalator_second_floor0001.png");
-
-		// berry_mall_right_escalator_third_floor0001_png
-		const berry_mall_right_escalator_third_floor0001_png = this.add.sprite(953, 497, "berrymall", "berry_mall_right_escalator_third_floor0001.png");
-
-		// berry_mall_right_escalator_fourth_floor0001_png
-		const berry_mall_right_escalator_fourth_floor0001_png = this.add.sprite(984, 626, "berrymall", "berry_mall_right_escalator_fourth_floor0001.png");
-
-		// berry_mall_right_escalator_first_floor0001_png
-		const berry_mall_right_escalator_first_floor0001_png = this.add.sprite(968, 564, "berrymall", "berry_mall_right_escalator_first_floor0001.png");
-
-		// berry_mall_right_escalator_left_side_png
-		const berry_mall_right_escalator_left_side_png = this.add.image(903, 507, "berrymall", "berry_mall_right_escalator_left_side.png");
-
-		// berry_mall_actual_water_fountain_png
-		const berry_mall_actual_water_fountain_png = this.add.image(773, 561, "berrymall", "berry_mall_actual_water_fountain.png");
-		berry_mall_actual_water_fountain_png.scaleX = 0.9682407632033543;
-
-		// berry_mall_water_fountain0001_png
-		const berry_mall_water_fountain0001_png = this.add.sprite(765, 552, "berrymall", "berry_mall_water_fountain0001.png");
-
-		// berry_mall_top_left_pole_png
-		const berry_mall_top_left_pole_png = this.add.image(467, 187, "berrymall", "berry_mall_top_left_pole.png");
-
-		// berry_mall_red_cash_register_pole_png
-		const berry_mall_red_cash_register_pole_png = this.add.image(311, 181, "berrymall", "berry_mall_red_cash_register_pole.png");
-
-		// berry_mall_red_cash_register_png
-		const berry_mall_red_cash_register_png = this.add.image(257, 293, "berrymall", "berry_mall_red_cash_register.png");
-
-		// berry_mall_purple_clothes_sign_png
-		const berry_mall_purple_clothes_sign_png = this.add.image(281, 87, "berrymall", "berry_mall_purple_clothes_sign.png");
-
-		// berry_mall_top_right_pole_png
-		const berry_mall_top_right_pole_png = this.add.image(1078, 187, "berrymall", "berry_mall_top_right_pole.png");
-
-		// berry_mall_top_icons_png
-		const berry_mall_top_icons_png = this.add.image(771, 257, "berrymall", "berry_mall_top_icons.png");
-
-		// berry_mall_bottom_floor_circle_png
-		const berry_mall_bottom_floor_circle_png = this.add.image(773, 364, "berrymall", "berry_mall_bottom_floor_circle.png");
-
-		// berry_mall_anvils_and_more_text0001_png
-		const berry_mall_anvils_and_more_text0001_png = this.add.image(531, 112, "berrymall", "berry_mall_anvils_and_more_text0001.png");
-
-		// berry_mall_fragile_things_text0001_png
-		const berry_mall_fragile_things_text0001_png = this.add.image(1039, 111, "berrymall", "berry_mall_fragile_things_text0001.png");
-
-		// berry_mall_pole_next_to_costumes_trunk_png
-		const berry_mall_pole_next_to_costumes_trunk_png = this.add.image(1229, 179, "berrymall", "berry_mall_pole_next_to_costumes_trunk.png");
-
-		// berry_mall_costumes_trunk0001_png
-		const berry_mall_costumes_trunk0001_png = this.add.image(1331, 302, "berrymall", "berry_mall_costumes_trunk0001.png");
-
-		// berry_mall_two_puffle_icons_png
-		const berry_mall_two_puffle_icons_png = this.add.image(1263, 77, "berrymall", "berry_mall_two_puffle_icons.png");
-
-		// berry_mall_costumes_trunk0002_png
-		const berry_mall_costumes_trunk0002_png = this.add.image(1331, 302, "berrymall", "berry_mall_costumes_trunk0002.png");
-		berry_mall_costumes_trunk0002_png.visible = false;
-
-		// berry_mall_top_right_back_pole_png
-		const berry_mall_top_right_back_pole_png = this.add.image(1548, 204, "berrymall", "berry_mall_top_right_back_pole.png");
-
-		// berry_mall_penguin_w_clothes_png
-		const berry_mall_penguin_w_clothes_png = this.add.image(1464, 334, "berrymall", "berry_mall_penguin_w_clothes.png");
-
-		// berry_mall_bottom_left_clothes_rack_png
-		const berry_mall_bottom_left_clothes_rack_png = this.add.image(59, 907, "berrymall", "berry_mall_bottom_left_clothes_rack.png");
-		berry_mall_bottom_left_clothes_rack_png.scaleX = 0.6582088023360082;
-		berry_mall_bottom_left_clothes_rack_png.scaleY = 0.7008025279290343;
-
-		// berry_mall_bottom_left_table_png
-		const berry_mall_bottom_left_table_png = this.add.image(20, 700, "berrymall", "berry_mall_bottom_left_table.png");
-
-		// berry_mall_bottom_left_table_content_png
-		const berry_mall_bottom_left_table_content_png = this.add.image(29, 682, "berrymall", "berry_mall_bottom_left_table_content.png");
-
-		// berry_mall_costume_trunks_hover_trigger
-		const berry_mall_costume_trunks_hover_trigger = this.add.rectangle(1326, 310, 128, 128);
-		berry_mall_costume_trunks_hover_trigger.scaleX = 0.8946400782617894;
-		berry_mall_costume_trunks_hover_trigger.scaleY = 0.8471475189007722;
-		berry_mall_costume_trunks_hover_trigger.alpha = 0.001;
-		berry_mall_costume_trunks_hover_trigger.isFilled = true;
-
-		// berry_mall_plaza_door_hover_trigger_png
-		const berry_mall_plaza_door_hover_trigger_png = this.add.image(231, 574, "berrymall", "berry_mall_plaza_trigger.png");
-		berry_mall_plaza_door_hover_trigger_png.scaleX = 0.9529666019787154;
-		berry_mall_plaza_door_hover_trigger_png.scaleY = 0.7876131487730552;
-		berry_mall_plaza_door_hover_trigger_png.alpha = 0.001;
-		berry_mall_plaza_door_hover_trigger_png.alphaTopLeft = 0.001;
-		berry_mall_plaza_door_hover_trigger_png.alphaTopRight = 0.001;
-		berry_mall_plaza_door_hover_trigger_png.alphaBottomLeft = 0.001;
-		berry_mall_plaza_door_hover_trigger_png.alphaBottomRight = 0.001;
-
-        // berry_mall_walking_trigger_png
+	constructor() {
+		super(SCENE_ROOM_BERRY_MALL);
+	}
+
+	init(data) {
+		super.init(data);
+	}
+
+	preloadContent() {
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "berrymall",
+			paths: ["assets/world/rooms/berrymall/berrymall-pack.json"]
+		});
+
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.IMAGE,
+			"name": "berry_mall_walking_trigger",
+			"paths": ["assets/world/rooms/berrymall/berry_mall_walking_trigger.png"]
+		});
+
+		for(const file of ROOM_SOUNDS) {
+			this.assetManager.load({
+				scene: this,
+				type: ASSET_TYPES.AUDIO,
+				name: file.replace(/\.\w+$/, ""),
+				paths: ["assets/world/rooms/berrymall/" + file]
+			});
+		}
+
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.AUDIO,
+			"name": BERRY_MALL_ROOM_MUSIC,
+			"paths": [`assets/world/rooms/berrymall/${BERRY_MALL_ROOM_MUSIC}.mp3`]
+		});
+	}
+
+	createContent() {
+		// berrymall_background_94
+		const berrymall_background_94 = this.add.image(-126.4, -24.2, "berrymall", "DefineSprite_94");
+		berrymall_background_94.setOrigin(0, 0);
+
+		// berrymall_background_108
+		const berrymall_background_108 = this.add.sprite(432.6, 321.4, "berrymall", "DefineSprite_108/DefineSprite_108_0001");
+		berrymall_background_108.setOrigin(0, 0);
+
+		// berrymall_door
+		const berrymall_door = this.add.sprite(127.5, 450.6, "berrymall", "DefineSprite_113/DefineSprite_113_0001");
+		berrymall_door.setOrigin(0, 0);
+
+		// berrymall_background_123
+		const berrymall_background_123 = this.add.sprite(816.9, 320.8, "berrymall", "DefineSprite_123/DefineSprite_123_0001");
+		berrymall_background_123.setOrigin(0, 0);
+
+		// berrymall_126
+		const berrymall_126 = this.add.image(1394.4, 619.2, "berrymall", "DefineSprite_126");
+		berrymall_126.setOrigin(0, 0);
+		berrymall_126.setTint(0xd9d9d9);
+
+		// berrymall_158
+		const berrymall_158 = this.add.image(1410.5, 664.1, "berrymall", "DefineSprite_158");
+		berrymall_158.setOrigin(0, 0);
+		berrymall_158.setTint(0xd9d9d9);
+
+		// berrymall_132_2
+		const berrymall_132_2 = this.add.image(1423.3003, 706.5002, "berrymall", "DefineSprite_132");
+		berrymall_132_2.setOrigin(0, 0);
+		berrymall_132_2.scaleX = 1.0241;
+		berrymall_132_2.scaleY = 1.04;
+		berrymall_132_2.setTint(0xd9d9d9);
+
+		// berrymall_178
+		const berrymall_178 = this.add.image(315.5, 83.7, "berrymall", "DefineSprite_178");
+		berrymall_178.setOrigin(0, 0);
+
+		// berrymall_180
+		const berrymall_180 = this.add.image(1366.8, 544.2, "berrymall", "DefineSprite_180");
+		berrymall_180.setOrigin(0, 0);
+		berrymall_180.setTint(0xbcbcbc);
+
+		// berrymall_182
+		const berrymall_182 = this.add.image(870, 711.2, "berrymall", "DefineSprite_182");
+		berrymall_182.setOrigin(0, 0);
+
+		// berrymall_128
+		const berrymall_128 = this.add.image(956.8, 823.2, "berrymall", "DefineSprite_128");
+		berrymall_128.setOrigin(0, 0);
+
+		// berrymall_130
+		const berrymall_130 = this.add.image(918.6, 736.5, "berrymall", "DefineSprite_130");
+		berrymall_130.setOrigin(0, 0);
+
+		// berrymall_132
+		const berrymall_132 = this.add.image(949.7003, 736.2002, "berrymall", "DefineSprite_132");
+		berrymall_132.setOrigin(0, 0);
+		berrymall_132.scaleX = 1.0241;
+		berrymall_132.scaleY = 1.04;
+
+		// berrymall_plate02
+		const berrymall_plate02 = this.add.sprite(936.1288, 746.6499, "berrymall", "DefineSprite_154/DefineSprite_154_0001");
+		berrymall_plate02.setOrigin(0, 0);
+
+		// berrymall_184
+		const berrymall_184 = this.add.image(996.7, 781.6, "berrymall", "DefineSprite_184");
+		berrymall_184.setOrigin(0, 0);
+
+		// berrymall_187
+		const berrymall_187 = this.add.image(1003.2, 833.9, "berrymall", "DefineSprite_187");
+		berrymall_187.setOrigin(0, 0);
+
+		// berrymall_182_2
+		const berrymall_182_2 = this.add.image(1111.6, 714.6, "berrymall", "DefineSprite_182");
+		berrymall_182_2.setOrigin(0, 0);
+
+		// berrymall_128_2
+		const berrymall_128_2 = this.add.image(1206.8, 826.2, "berrymall", "DefineSprite_128");
+		berrymall_128_2.setOrigin(0, 0);
+
+		// berrymall_130_2
+		const berrymall_130_2 = this.add.image(1168.8, 739.5, "berrymall", "DefineSprite_130");
+		berrymall_130_2.setOrigin(0, 0);
+
+		// berrymall_190
+		const berrymall_190 = this.add.image(1257.4, 776.8, "berrymall", "DefineSprite_190");
+		berrymall_190.setOrigin(0, 0);
+
+		// berrymall_157
+		const berrymall_157 = this.add.image(1191.9, 751.4, "berrymall", "DefineSprite_157");
+		berrymall_157.setOrigin(0, 0);
+
+		// berrymall_187_2
+		const berrymall_187_2 = this.add.image(1247.6, 840.1, "berrymall", "DefineSprite_187");
+		berrymall_187_2.setOrigin(0, 0);
+		berrymall_187_2.scaleX = 1.008;
+		berrymall_187_2.scaleY = -1.0119;
+		berrymall_187_2.angle = 180;
+
+		// berrymall_194
+		const berrymall_194 = this.add.image(1231.9, 825.1, "berrymall", "DefineSprite_194");
+		berrymall_194.setOrigin(0, 0);
+		berrymall_194.scaleX = 1.0113;
+		berrymall_194.scaleY = -1.002;
+		berrymall_194.angle = 180;
+
+		// berrymall_194_2
+		const berrymall_194_2 = this.add.image(1019.7, 819, "berrymall", "DefineSprite_194");
+		berrymall_194_2.setOrigin(0, 0);
+
+		// berrymall_197
+		const berrymall_197 = this.add.image(1300.3, 258.7, "berrymall", "DefineSprite_197");
+		berrymall_197.setOrigin(0, 0);
+
+		// berrymall_203
+		const berrymall_203 = this.add.image(-75.2, 198.2, "berrymall", "DefineSprite_203");
+		berrymall_203.setOrigin(0, 0);
+
+		// berrymall_206
+		const berrymall_206 = this.add.image(1515.8, -13.5, "berrymall", "DefineSprite_206");
+		berrymall_206.setOrigin(0, 0);
+		berrymall_206.setTint(0xcccccc);
+
+		// berrymall_209
+		const berrymall_209 = this.add.image(1159, 417.1, "berrymall", "DefineSprite_209");
+		berrymall_209.setOrigin(0, 0);
+		berrymall_209.scaleX = 1.0061;
+		berrymall_209.scaleY = -1.0023;
+		berrymall_209.angle = 180;
+
+		// berrymall_213
+		const berrymall_213 = this.add.image(642.9, 413.6, "berrymall", "DefineSprite_213");
+		berrymall_213.setOrigin(0, 0);
+
+		// berrymall_228
+		const berrymall_228 = this.add.sprite(706.524, 490.9428, "berrymall", "DefineSprite_228/DefineSprite_228_0001");
+		berrymall_228.setOrigin(0, 0);
+		berrymall_228.scaleX = 0.6485;
+		berrymall_228.scaleY = 1.0035;
+
+		// berrymall_231
+		const berrymall_231 = this.add.image(1283.5, 831.1, "berrymall", "DefineSprite_231");
+		berrymall_231.setOrigin(0, 0);
+
+		// berrymall_233
+		const berrymall_233 = this.add.image(1312.4, 809.5, "berrymall", "DefineSprite_233");
+		berrymall_233.setOrigin(0, 0);
+
+		// berrymall_237
+		const berrymall_237 = this.add.image(-53.5, 673.2, "berrymall", "DefineSprite_237");
+		berrymall_237.setOrigin(0, 0);
+
+		// berrymall_242
+		const berrymall_242 = this.add.image(-134.1, 641.4, "berrymall", "DefineSprite_242");
+		berrymall_242.setOrigin(0, 0);
+
+		// berrymall_209_2
+		const berrymall_209_2 = this.add.image(360.4, 417.1, "berrymall", "DefineSprite_209");
+		berrymall_209_2.setOrigin(0, 0);
+
+		// berrymall_231_2
+		const berrymall_231_2 = this.add.image(1446.5759, 735.833, "berrymall", "DefineSprite_231");
+		berrymall_231_2.setOrigin(0, 0);
+		berrymall_231_2.scaleX = 1.0043;
+		berrymall_231_2.scaleY = -1.0056;
+		berrymall_231_2.angle = -176.9989;
+
+		// berrymall_245
+		const berrymall_245 = this.add.image(1355.1, 709.3, "berrymall", "DefineSprite_245");
+		berrymall_245.setOrigin(0, 0);
+
+		// berrymall_247
+		const berrymall_247 = this.add.image(100.6, 523.7, "berrymall", "DefineSprite_247");
+		berrymall_247.setOrigin(0, 0);
+
+		// berrymall_249
+		const berrymall_249 = this.add.image(1157.7, 593.1, "berrymall", "DefineSprite_249");
+		berrymall_249.setOrigin(0, 0);
+
+		// berrymall_254
+		const berrymall_254 = this.add.image(1252.8, 552.3, "berrymall", "DefineSprite_254");
+		berrymall_254.setOrigin(0, 0);
+
+		// berrymall_258
+		const berrymall_258 = this.add.image(180.9, 45.5, "berrymall", "DefineSprite_258");
+		berrymall_258.setOrigin(0, 0);
+
+		// berrymall_260
+		const berrymall_260 = this.add.image(-109.2, -13.1, "berrymall", "DefineSprite_260");
+		berrymall_260.setOrigin(0, 0);
+
+		// berrymall_267
+		const berrymall_267 = this.add.image(645.5, 165.2, "berrymall", "DefineSprite_267");
+		berrymall_267.setOrigin(0, 0);
+
+		// berrymall_284
+		const berrymall_284 = this.add.image(925.8, 83.8, "berrymall", "DefineSprite_284");
+		berrymall_284.setOrigin(0, 0);
+
+		// berrymall_256_2
+		const berrymall_256_2 = this.add.image(1266.1, 44.8, "berrymall", "DefineSprite_256");
+		berrymall_256_2.setOrigin(0, 0);
+		berrymall_256_2.scaleX = 1.0058;
+		berrymall_256_2.scaleY = -1.0017;
+		berrymall_256_2.angle = 180;
+
+		// berrymall_247_2
+		const berrymall_247_2 = this.add.image(1570.1, 634.9, "berrymall", "DefineSprite_247");
+		berrymall_247_2.setOrigin(0, 0);
+		berrymall_247_2.scaleX = 1.0013;
+		berrymall_247_2.scaleY = -1.0026;
+		berrymall_247_2.angle = 180;
+
+		// berrymall_costume_trunk
+		const berrymall_costume_trunk = this.add.sprite(1238.5696, 254.8, "berrymall", "berrymall_costume_trunk_idle_0001");
+		berrymall_costume_trunk.setOrigin(0, 0);
+
+		// berrymall_store_glow
+		const berrymall_store_glow = this.add.sprite(1188.9, -40, "berrymall", "DefineSprite_327/DefineSprite_327_0001");
+		berrymall_store_glow.setOrigin(0, 0);
+
+		// berrymall_345
+		const berrymall_345 = this.add.image(1431.9025, 241.2023, "berrymall", "DefineSprite_345");
+		berrymall_345.setOrigin(0, 0);
+		berrymall_345.scaleX = 1.005;
+		berrymall_345.scaleY = 1.0009;
+		berrymall_345.angle = 0.0009;
+
+		// berrymall_plaza_btn
+		const berrymall_plaza_btn = this.add.image(148.8, 466.7, "berrymall", "Shape_346");
+		berrymall_plaza_btn.setOrigin(0, 0);
+		berrymall_plaza_btn.alpha = 0.001;
+
+		// berrymall_costumes_btn
+		const berrymall_costumes_btn = this.add.image(1172, 34, "berrymall", "Shape_348");
+		berrymall_costumes_btn.setOrigin(0, 0);
+		berrymall_costumes_btn.alpha = 0.001;
+
+		// berrymall_foreground_369
+		const berrymall_foreground_369 = this.add.image(-102.3, 35.4, "berrymall", "DefineSprite_369");
+		berrymall_foreground_369.setOrigin(0, 0);
+
+		// berrymall_fountain_collider
+		const berrymall_fountain_collider = this.add.image(668, 479.4, "berrymall", "DefineSprite_371");
+		berrymall_fountain_collider.setOrigin(0, 0);
+		berrymall_fountain_collider.alpha = 0.012;
+
+		// berrymall_lang_anvils
+		const berrymall_lang_anvils = this.add.sprite(470.9, 103.9, "berrymall", "DefineSprite_383/DefineSprite_383_0001");
+		berrymall_lang_anvils.setOrigin(0, 0);
+
+		// berrymall_lang_fragile
+		const berrymall_lang_fragile = this.add.sprite(994.4, 98.2, "berrymall", "DefineSprite_396/DefineSprite_396_0001");
+		berrymall_lang_fragile.setOrigin(0, 0);
+
+		// berrymall_block
+		const berrymall_block = this.add.image(0, 0, "berrymall", "DefineSprite_399");
+		berrymall_block.setOrigin(0, 0);
+		berrymall_block.visible = false;
+
+		// berrymall_plaza
+		const berrymall_plaza = this.add.image(130.8482, 519.5193, "berrymall", "DefineSprite_401");
+		berrymall_plaza.setOrigin(0, 0);
+		berrymall_plaza.scaleX = 0.1999;
+		berrymall_plaza.scaleY = 0.9591;
+		berrymall_plaza.angle = -22.1907;
+		berrymall_plaza.visible = false;
+
+		// berrymall_escalator_trigger_1
+		const berrymall_escalator_trigger_1 = this.add.image(429.9, 652, "berrymall", "DefineSprite_403");
+		berrymall_escalator_trigger_1.setOrigin(0, 0);
+		berrymall_escalator_trigger_1.scaleX = 1.3919;
+		berrymall_escalator_trigger_1.scaleY = 1.398;
+		berrymall_escalator_trigger_1.visible = false;
+
+		// berrymall_escalator_trigger_2
+		const berrymall_escalator_trigger_2 = this.add.image(1018.8512, 344.0003, "berrymall", "DefineSprite_403");
+		berrymall_escalator_trigger_2.setOrigin(0, 0);
+		berrymall_escalator_trigger_2.scaleX = 1.0028;
+		berrymall_escalator_trigger_2.scaleY = -0.7816;
+		berrymall_escalator_trigger_2.angle = 180;
+		berrymall_escalator_trigger_2.visible = false;
+
+		// berrymall_costume
+		const berrymall_costume = this.add.image(1180.3, 324.1, "berrymall", "DefineSprite_405");
+		berrymall_costume.setOrigin(0, 0);
+		berrymall_costume.visible = false;
+
+		// berrymall_costume_btn
+		const berrymall_costume_btn = this.add.zone(1426.65, 883.25, 152.9, 115.3);
+
+		// berrymall_costume_btn_up
+		const berrymall_costume_btn_up = this.add.image(1391.1, 825.6, "berrymall", "Shape_408");
+		berrymall_costume_btn_up.setOrigin(0, 0);
+
+		// berrymall_costume_btn_down_over
+		const berrymall_costume_btn_down_over = this.add.image(1350.2, 825.6, "berrymall", "Shape_410");
+		berrymall_costume_btn_down_over.setOrigin(0, 0);
+		berrymall_costume_btn_down_over.visible = false;
+
+		// berrymall_costume_btn_up_2
+		const berrymall_costume_btn_up_2 = this.add.image(1409.7, 841.5, "berrymall", "Shape_409");
+		berrymall_costume_btn_up_2.setOrigin(0, 0);
+
+		// berrymall_costume_btn_down_over_2
+		const berrymall_costume_btn_down_over_2 = this.add.image(1415.9, 837.6, "berrymall", "Shape_411");
+		berrymall_costume_btn_down_over_2.setOrigin(0, 0);
+		berrymall_costume_btn_down_over_2.visible = false;
+
+		// Creating animations starts here
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "berrymall_background_108_animation",
+			"phaserAnimationKey": "berrymall_background_108_animation_play",
+			"textureKey": "berrymall",
+			"framePrefix": "DefineSprite_108/DefineSprite_108_",
+			"frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "berrymall_background_123_animation",
+			"phaserAnimationKey": "berrymall_background_123_animation_play",
+			"textureKey": "berrymall",
+			"framePrefix": "DefineSprite_123/DefineSprite_123_",
+			"frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "berrymall_228_animation",
+			"phaserAnimationKey": "berrymall_228_animation_play",
+			"textureKey": "berrymall",
+			"framePrefix": "DefineSprite_228/DefineSprite_228_",
+			"frames": Array.from({ length: 14 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "berrymall_costume_trunk_idle",
+			"phaserAnimationKey": "berrymall_costume_trunk_idle_play",
+			"textureKey": "berrymall",
+			"framePrefix": "berrymall_costume_trunk_idle_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "berrymall_costume_trunk_costumes_btn_over",
+			"phaserAnimationKey": "berrymall_costume_trunk_costumes_btn_over_play",
+			"textureKey": "berrymall",
+			"framePrefix": "berrymall_costume_trunk_costumes_btn_over_",
+			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		berrymall_background_108.play("berrymall_background_108_animation_play");
+		berrymall_background_123.play("berrymall_background_123_animation_play");
+		berrymall_228.play("berrymall_228_animation_play");
+		// Creating animations ends here
+
+		// berry_mall_walking_trigger_png
 		const berry_mall_walking_trigger_png = this.physics.add.sprite(761, 481, "berry_mall_walking_trigger");
 		berry_mall_walking_trigger_png.alpha = 0.001;
 		berry_mall_walking_trigger_png.alphaTopLeft = 0.001;
@@ -310,10 +440,9 @@ export class BerryMallScene extends RoomScene {
 		berry_mall_walking_trigger_png.alphaBottomLeft = 0.001;
 		berry_mall_walking_trigger_png.alphaBottomRight = 0.001;
 		berry_mall_walking_trigger_png.body.setSize(1520, 960, false);
-        this.collisionMap = this.createCollisionMap(this, 761, 481, "berry_mall_walking_trigger");
 
 		// berry_mall_plaza_trigger_png
-		const berry_mall_plaza_trigger_png = this.physics.add.sprite(226, 602, "berrymall", "berry_mall_plaza_trigger.png");
+		const berry_mall_plaza_trigger_png = this.physics.add.sprite(226, 602, "berrymall", "Trigger_berry_mall_plaza_trigger");
 		berry_mall_plaza_trigger_png.scaleX = 0.6783849239360802;
 		berry_mall_plaza_trigger_png.scaleY = 0.5574969267340029;
 		berry_mall_plaza_trigger_png.alpha = 0.001;
@@ -323,185 +452,68 @@ export class BerryMallScene extends RoomScene {
 		berry_mall_plaza_trigger_png.alphaBottomRight = 0.001;
 		berry_mall_plaza_trigger_png.body.setSize(200, 300, false);
 
-        // Setting triggers starts here
-        this.triggers.push([berry_mall_walking_trigger_png, () => {
-            onWalkingTrigger(this);
-        }]);
+		this.collisionMap = this.createCollisionMap(this, 761, 481, "berry_mall_walking_trigger");
 
-        this.triggers.push([berry_mall_plaza_trigger_png, () => {
-            onJoinRoomTrigger(SCENE_ROOM_PLAZA);
-        }]);
-        // Setting triggers ends here
+		// Setting triggers starts here
+		this.triggers.push([berry_mall_walking_trigger_png, () => {
+			onWalkingTrigger(this);
+		}]);
 
-        // Creating animations starts here
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_left_escalator_step_one_animation",
-            "phaserAnimationKey": "berry_mall_left_escalator_step_one_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_left_escalator_first_step",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		this.triggers.push([berry_mall_plaza_trigger_png, () => {
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+		}]);
+		// Setting triggers ends here
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_left_escalator_step_two_animation",
-            "phaserAnimationKey": "berry_mall_left_escalator_step_two_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_left_escalator_second_step",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		// Setting all interactives sprites starts here
+		berrymall_plaza_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		berrymall_costumes_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		berrymall_costume_btn.setInteractive({ useHandCursor: true });
+		// Setting all interactives sprites ends here
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_left_escalator_step_third_animation",
-            "phaserAnimationKey": "berry_mall_left_escalator_step_third_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_left_escalator_third_step",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		// All interactive events start here
+		berrymall_plaza_btn.on("pointerout", () => {
+			this.audioManager.play("berrymall_sfx_DoorClose");
+			berrymall_door.setFrame("DefineSprite_113/DefineSprite_113_0001");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_left_escalator_step_fourth_animation",
-            "phaserAnimationKey": "berry_mall_left_escalator_step_fourth_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_left_escalator_fourth_step",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		berrymall_plaza_btn.on("pointerover", () => {
+			this.audioManager.play("berrymall_sfx_DoorOpen");
+			berrymall_door.setFrame("DefineSprite_113/DefineSprite_113_0002");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_left_escalator_step_fifth_animation",
-            "phaserAnimationKey": "berry_mall_left_escalator_step_fifth_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_left_escalator_fifth_step",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		berrymall_costumes_btn.on("pointerout", () => {
+			this.audioManager.play("berrymall_sfx_ChestClose");
+			berrymall_store_glow.setFrame("DefineSprite_327/DefineSprite_327_0001");
+			berrymall_costume_trunk.play({ key: "berrymall_costume_trunk_idle_play", startFrame: 0 });
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_right_escalator_step_one_animation",
-            "phaserAnimationKey": "berry_mall_right_escalator_step_one_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_right_escalator_first_step",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		berrymall_costumes_btn.on("pointerover", () => {
+			this.audioManager.play("berrymall_sfx_ChestOpen");
+			berrymall_store_glow.setFrame("DefineSprite_327/DefineSprite_327_0002");
+			berrymall_costume_trunk.play("berrymall_costume_trunk_costumes_btn_over_play");
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_right_escalator_step_two_animation",
-            "phaserAnimationKey": "berry_mall_right_escalator_step_two_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_right_escalator_second_floor",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		berrymall_costume_btn.on("pointerover", () => {
+			berrymall_costume_btn_up.visible = false;
+			berrymall_costume_btn_up_2.visible = false;
+			berrymall_costume_btn_down_over.visible = true;
+			berrymall_costume_btn_down_over_2.visible = true;
+		});
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_right_escalator_step_third_animation",
-            "phaserAnimationKey": "berry_mall_right_escalator_step_third_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_right_escalator_third_floor",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		berrymall_costume_btn.on("pointerout", () => {
+			berrymall_costume_btn_up.visible = true;
+			berrymall_costume_btn_up_2.visible = true;
+			berrymall_costume_btn_down_over.visible = false;
+			berrymall_costume_btn_down_over_2.visible = false;
+		});
+		// All interactive events end here
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_right_escalator_step_fourth_animation",
-            "phaserAnimationKey": "berry_mall_right_escalator_step_fourth_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_right_escalator_fourth_floor",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		this.audioManager.play(BERRY_MALL_ROOM_MUSIC);
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "berry_mall_right_escalator_step_fifth_animation",
-            "phaserAnimationKey": "berry_mall_right_escalator_step_fifth_animation_play",
-            "textureKey": this.textureKey,
-            "framePrefix": "berry_mall_right_escalator_first_floor",
-            "frames": Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(4, "0")),
-            "framesExtension": ".png",
-            "frameRate": 24,
-            "repeat": -1
-        });
+		super.createContent(this);
+	}
 
-        berry_mall_left_escalator_first_step0001_png.play("berry_mall_left_escalator_step_one_animation_play");
-        berry_mall_left_escalator_second_step0001_png.play("berry_mall_left_escalator_step_two_animation_play");
-        berry_mall_left_escalator_third_step0001_png.play("berry_mall_left_escalator_step_third_animation_play");
-        berry_mall_left_escalator_fourth_step0001_png.play("berry_mall_left_escalator_step_fourth_animation_play");
-        berry_mall_left_escalator_fifth_step0001_png_1.play("berry_mall_left_escalator_step_fifth_animation_play");
-        berry_mall_right_escalator_first_step0001_png.play("berry_mall_right_escalator_step_one_animation_play");
-        berry_mall_right_escalator_second_floor0001_png.play("berry_mall_right_escalator_step_two_animation_play");
-        berry_mall_right_escalator_third_floor0001_png.play("berry_mall_right_escalator_step_third_animation_play");
-        berry_mall_right_escalator_fourth_floor0001_png.play("berry_mall_right_escalator_step_fourth_animation_play");
-        berry_mall_right_escalator_first_floor0001_png.play("berry_mall_right_escalator_step_fifth_animation_play");
-        // Creating animations ends here
-
-        // Setting all interactives sprites starts here
-        berry_mall_costume_trunks_hover_trigger.setInteractive({ useHandCursor: true });
-        berry_mall_plaza_door_hover_trigger_png.setInteractive({ useHandCursor: true });
-        // Setting all interactives sprites ends here
-
-        // All interactive events starts here
-        berry_mall_costume_trunks_hover_trigger.on("pointerover", () => {
-            berry_mall_costumes_trunk0001_png.visible = false;
-            berry_mall_costumes_trunk0002_png.visible = true;
-            this.audioManager.play(BERRY_MALL_CHEST_OPEN);
-        });
-
-        berry_mall_costume_trunks_hover_trigger.on("pointerout", () => {
-            berry_mall_costumes_trunk0001_png.visible = true;
-            berry_mall_costumes_trunk0002_png.visible = false;
-            this.audioManager.play(BERRY_MALL_CHEST_CLOSE);
-        });
-
-        berry_mall_plaza_door_hover_trigger_png.on("pointerover", () => {
-            berry_mall_plaza_door_closed_png.visible = false;
-            berry_mall_plaza_door_opened_png.visible = true;
-            this.audioManager.play(BERRY_MALL_PLAZA_DOOR_OPEN);
-        });
-
-        berry_mall_plaza_door_hover_trigger_png.on("pointerout", () => {
-            berry_mall_plaza_door_closed_png.visible = true;
-            berry_mall_plaza_door_opened_png.visible = false;
-            this.audioManager.play(BERRY_MALL_PLAZA_DOOR_CLOSE);
-        });
-        // All interactive events ends here
-
-        this.audioManager.play(BERRY_MALL_ROOM_MUSIC);
-        super.createContent(this);
-    }
-
-    update() {
-        super.update();
-    }
+	update() {
+		super.update();
+	}
 }

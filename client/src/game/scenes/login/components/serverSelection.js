@@ -1,6 +1,6 @@
 import { BaseScene } from '../../baseScene';
 import { ASSET_TYPES } from '../../../assets/assetTypes';
-import { SCENE_ROOM_TOWN, SCENE_SERVER_SELECTION } from '../../sceneNames';
+import { SCENE_ROOM_PUFFLE_HOTEL_ROOF, SCENE_SERVER_SELECTION } from '../../sceneNames';
 import { displayLoading, removeLoading } from '../../loading/loadingHelper';
 import { connect, getManager } from '../../../../network/network';
 import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_TEST } from '../../../../network/topics';
@@ -181,7 +181,7 @@ export class ServerSelectionScene extends BaseScene {
 			}
 
 			const client = ClientPenguin.getClient();
-			sendJoinRoomPacket("TownScene");
+			sendJoinRoomPacket(SCENE_ROOM_PUFFLE_HOTEL_ROOF);
 			networkManager.subscribe(CLIENT_CHAT);
 			packetRegistry.addPacket(`/user/${client.username}/queue/join_room`, receiveJoinRoomPacket);
 			networkManager.subscribe(`/user/${client.username}/queue/join_room`);

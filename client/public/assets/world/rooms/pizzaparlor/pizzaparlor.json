@@ -1,4900 +1,2687 @@
 {
-	"textures": [
-		{
-			"image": "pizzaparlor-0.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 2047,
-				"h": 2028
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_background.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1644,
-						"h": 981
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1644,
-						"h": 981
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 1644,
-						"h": 981
-					}
-				},
-				{
-					"filename": "pizza_parlor_roof.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1560,
-						"h": 1000
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1560,
-						"h": 1000
-					},
-					"frame": {
-						"x": 1,
-						"y": 984,
-						"w": 1560,
-						"h": 1000
-					}
-				},
-				{
-					"filename": "pizza_parlor_curtain.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 342,
-						"h": 613
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 342,
-						"h": 613
-					},
-					"frame": {
-						"x": 1647,
-						"y": 1,
-						"w": 342,
-						"h": 613
-					}
-				},
-				{
-					"filename": "pizza_parlor_puffle_pizza_1.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 381,
-						"h": 366
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 381,
-						"h": 366
-					},
-					"frame": {
-						"x": 1647,
-						"y": 616,
-						"w": 381,
-						"h": 366
-					}
-				},
-				{
-					"filename": "pizza_parlor_piano.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 313,
-						"h": 515
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 313,
-						"h": 515
-					},
-					"frame": {
-						"x": 1563,
-						"y": 984,
-						"w": 313,
-						"h": 515
-					}
-				},
-				{
-					"filename": "pizza_parlor_left_stand_trophy.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 443,
-						"h": 352
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 443,
-						"h": 352
-					},
-					"frame": {
-						"x": 1563,
-						"y": 1501,
-						"w": 443,
-						"h": 352
-					}
-				},
-				{
-					"filename": "pizza_parlor_top_right_light.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 269,
-						"h": 165
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 269,
-						"h": 165
-					},
-					"frame": {
-						"x": 1563,
-						"y": 1855,
-						"w": 269,
-						"h": 165
-					}
-				},
-				{
-					"filename": "pizza_parlor_plaza_trigger.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 320,
-						"h": 40
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 320,
-						"h": 40
-					},
-					"frame": {
-						"x": 1,
-						"y": 1986,
-						"w": 320,
-						"h": 40
-					}
-				},
-				{
-					"filename": "pizza_parlor_right_green_table.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 175,
-						"h": 172
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 175,
-						"h": 172
-					},
-					"frame": {
-						"x": 1834,
-						"y": 1855,
-						"w": 175,
-						"h": 172
-					}
-				},
-				{
-					"filename": "pizza_parlor_random_thing_left_bottom.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 93,
-						"h": 195
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 93,
-						"h": 195
-					},
-					"frame": {
-						"x": 1878,
-						"y": 984,
-						"w": 93,
-						"h": 195
-					}
-				},
-				{
-					"filename": "pizza_parlor_small_thing.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 66,
-						"h": 205
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 66,
-						"h": 205
-					},
-					"frame": {
-						"x": 1878,
-						"y": 1181,
-						"w": 66,
-						"h": 205
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizza_game_trigger.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 170,
-						"h": 40
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 170,
-						"h": 40
-					},
-					"frame": {
-						"x": 323,
-						"y": 1986,
-						"w": 170,
-						"h": 40
-					}
-				},
-				{
-					"filename": "pizza_parlor_left_table_top_chair.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 100,
-						"h": 170
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 100,
-						"h": 170
-					},
-					"frame": {
-						"x": 1946,
-						"y": 1181,
-						"w": 100,
-						"h": 170
-					}
-				},
-				{
-					"filename": "pizza_parlor_orange_seats.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 81,
-						"h": 103
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 81,
-						"h": 103
-					},
-					"frame": {
-						"x": 1878,
-						"y": 1388,
-						"w": 81,
-						"h": 103
-					}
-				},
-				{
-					"filename": "pizza_parlor_kitchen_text0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 126,
-						"h": 26
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 2,
-						"w": 125,
-						"h": 24
-					},
-					"frame": {
-						"x": 495,
-						"y": 1986,
-						"w": 125,
-						"h": 24
-					}
-				},
-				{
-					"filename": "pizza_parlor_kitchen_text0003.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 126,
-						"h": 26
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 2,
-						"w": 125,
-						"h": 24
-					},
-					"frame": {
-						"x": 622,
-						"y": 1986,
-						"w": 125,
-						"h": 24
-					}
-				},
-				{
-					"filename": "pizza_parlor_kitchen_text0002.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 126,
-						"h": 26
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 2,
-						"w": 124,
-						"h": 24
-					},
-					"frame": {
-						"x": 749,
-						"y": 1986,
-						"w": 124,
-						"h": 24
-					}
-				},
-				{
-					"filename": "pizza_parlor_kitchen_text0004.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 126,
-						"h": 26
-					},
-					"spriteSourceSize": {
-						"x": 3,
-						"y": 2,
-						"w": 118,
-						"h": 24
-					},
-					"frame": {
-						"x": 875,
-						"y": 1986,
-						"w": 118,
-						"h": 24
-					}
-				},
-				{
-					"filename": "pizza_parlor_railing.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 39,
-						"h": 102
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 39,
-						"h": 102
-					},
-					"frame": {
-						"x": 1991,
-						"y": 1,
-						"w": 39,
-						"h": 102
-					}
-				},
-				{
-					"filename": "pizza_parlor_kitchen_text0006.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 126,
-						"h": 26
-					},
-					"spriteSourceSize": {
-						"x": 3,
-						"y": 3,
-						"w": 112,
-						"h": 23
-					},
-					"frame": {
-						"x": 995,
-						"y": 1986,
-						"w": 112,
-						"h": 23
-					}
-				},
-				{
-					"filename": "pizza_parlor_kitchen_text0005.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 126,
-						"h": 26
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 0,
-						"w": 110,
-						"h": 26
-					},
-					"frame": {
-						"x": 1109,
-						"y": 1986,
-						"w": 110,
-						"h": 26
-					}
-				},
-				{
-					"filename": "pizza_parlor_stand.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 78,
-						"h": 75
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 78,
-						"h": 75
-					},
-					"frame": {
-						"x": 1961,
-						"y": 1353,
-						"w": 78,
-						"h": 75
-					}
-				},
-				{
-					"filename": "pizza_parlor_seat_triggers0004.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 80,
-						"h": 68
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 80,
-						"h": 68
-					},
-					"frame": {
-						"x": 1961,
-						"y": 1430,
-						"w": 80,
-						"h": 68
-					}
-				},
-				{
-					"filename": "pizza_parlor_white_puffle_picture.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 63,
-						"h": 59
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 63,
-						"h": 59
-					},
-					"frame": {
-						"x": 1973,
-						"y": 984,
-						"w": 63,
-						"h": 59
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizza_top_left.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 72,
-						"h": 39
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 72,
-						"h": 39
-					},
-					"frame": {
-						"x": 1973,
-						"y": 1045,
-						"w": 72,
-						"h": 39
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-1.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 2043,
-				"h": 2039
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_lights.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1544,
-						"h": 1006
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1544,
-						"h": 1006
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 1544,
-						"h": 1006
-					}
-				},
-				{
-					"filename": "pizza_parlor_window_outside.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 467,
-						"h": 200
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 467,
-						"h": 200
-					},
-					"frame": {
-						"x": 1547,
-						"y": 1,
-						"w": 467,
-						"h": 200
-					}
-				},
-				{
-					"filename": "pizza_parlor_walking_trigger0001.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1520,
-						"h": 960
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1520,
-						"h": 960
-					},
-					"frame": {
-						"x": 1,
-						"y": 1009,
-						"w": 1520,
-						"h": 960
-					}
-				},
-				{
-					"filename": "pizza_parlor_puffle_pizza_carpet_hovered.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 135,
-						"h": 67
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 135,
-						"h": 67
-					},
-					"frame": {
-						"x": 1,
-						"y": 1971,
-						"w": 135,
-						"h": 67
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0002.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 2,
-						"y": 0,
-						"w": 97,
-						"h": 66
-					},
-					"frame": {
-						"x": 138,
-						"y": 1971,
-						"w": 97,
-						"h": 66
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0008.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 0,
-						"w": 94,
-						"h": 66
-					},
-					"frame": {
-						"x": 237,
-						"y": 1971,
-						"w": 94,
-						"h": 66
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0006.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 0,
-						"w": 92,
-						"h": 66
-					},
-					"frame": {
-						"x": 333,
-						"y": 1971,
-						"w": 92,
-						"h": 66
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0005.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 0,
-						"w": 91,
-						"h": 66
-					},
-					"frame": {
-						"x": 427,
-						"y": 1971,
-						"w": 91,
-						"h": 66
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 2,
-						"y": 1,
-						"w": 97,
-						"h": 65
-					},
-					"frame": {
-						"x": 520,
-						"y": 1971,
-						"w": 97,
-						"h": 65
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0009.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 1,
-						"w": 95,
-						"h": 65
-					},
-					"frame": {
-						"x": 619,
-						"y": 1971,
-						"w": 95,
-						"h": 65
-					}
-				},
-				{
-					"filename": "pizza_parlor_pet_puffle_oven_dots.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 183,
-						"h": 64
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 183,
-						"h": 64
-					},
-					"frame": {
-						"x": 716,
-						"y": 1971,
-						"w": 183,
-						"h": 64
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0004.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 2,
-						"y": 2,
-						"w": 96,
-						"h": 64
-					},
-					"frame": {
-						"x": 901,
-						"y": 1971,
-						"w": 96,
-						"h": 64
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0007.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 4,
-						"y": 2,
-						"w": 94,
-						"h": 64
-					},
-					"frame": {
-						"x": 999,
-						"y": 1971,
-						"w": 94,
-						"h": 64
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0003.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 4,
-						"w": 98,
-						"h": 62
-					},
-					"frame": {
-						"x": 1095,
-						"y": 1971,
-						"w": 98,
-						"h": 62
-					}
-				},
-				{
-					"filename": "pizza_parlor_fire0010.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 100,
-						"h": 66
-					},
-					"spriteSourceSize": {
-						"x": 4,
-						"y": 4,
-						"w": 96,
-						"h": 62
-					},
-					"frame": {
-						"x": 1195,
-						"y": 1971,
-						"w": 96,
-						"h": 62
-					}
-				},
-				{
-					"filename": "pizza_parlor_door_stand.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 400,
-						"h": 275
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 400,
-						"h": 275
-					},
-					"frame": {
-						"x": 1547,
-						"y": 203,
-						"w": 400,
-						"h": 275
-					}
-				},
-				{
-					"filename": "pizza_parlor_right_table_top_chair.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 91,
-						"h": 164
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 91,
-						"h": 164
-					},
-					"frame": {
-						"x": 1949,
-						"y": 203,
-						"w": 91,
-						"h": 164
-					}
-				},
-				{
-					"filename": "pizza_parlor_door_register_light.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 86,
-						"h": 89
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 86,
-						"h": 89
-					},
-					"frame": {
-						"x": 1949,
-						"y": 369,
-						"w": 86,
-						"h": 89
-					}
-				},
-				{
-					"filename": "pizza_parlor_counter_stand.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 298,
-						"h": 210
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 298,
-						"h": 210
-					},
-					"frame": {
-						"x": 1547,
-						"y": 480,
-						"w": 298,
-						"h": 210
-					}
-				},
-				{
-					"filename": "pizza_parlor_top_counter_top.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 169,
-						"h": 239
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 169,
-						"h": 236
-					},
-					"frame": {
-						"x": 1847,
-						"y": 480,
-						"w": 169,
-						"h": 236
-					}
-				},
-				{
-					"filename": "pizza_parlor_plaza_door0002.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 283,
-						"h": 244
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 283,
-						"h": 244
-					},
-					"frame": {
-						"x": 1547,
-						"y": 692,
-						"w": 283,
-						"h": 244
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0009.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 6,
-						"y": 57,
-						"w": 210,
-						"h": 234
-					},
-					"frame": {
-						"x": 1832,
-						"y": 718,
-						"w": 210,
-						"h": 234
-					}
-				},
-				{
-					"filename": "pizza_parlor_plaza_door0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 283,
-						"h": 244
-					},
-					"spriteSourceSize": {
-						"x": 14,
-						"y": 11,
-						"w": 269,
-						"h": 233
-					},
-					"frame": {
-						"x": 1547,
-						"y": 938,
-						"w": 269,
-						"h": 233
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0016.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 11,
-						"w": 222,
-						"h": 282
-					},
-					"frame": {
-						"x": 1818,
-						"y": 954,
-						"w": 222,
-						"h": 282
-					}
-				},
-				{
-					"filename": "pizza_parlor_pet_puffle_background.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 230,
-						"h": 311
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 230,
-						"h": 311
-					},
-					"frame": {
-						"x": 1523,
-						"y": 1173,
-						"w": 230,
-						"h": 311
-					}
-				},
-				{
-					"filename": "pizza_parlor_puffle_pizza_oven_layer.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 230,
-						"h": 311
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 230,
-						"h": 311
-					},
-					"frame": {
-						"x": 1523,
-						"y": 1173,
-						"w": 230,
-						"h": 311
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0017.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 21,
-						"w": 222,
-						"h": 272
-					},
-					"frame": {
-						"x": 1755,
-						"y": 1238,
-						"w": 222,
-						"h": 272
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0015.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 22,
-						"w": 222,
-						"h": 271
-					},
-					"frame": {
-						"x": 1523,
-						"y": 1486,
-						"w": 222,
-						"h": 271
-					}
-				},
-				{
-					"filename": "pizza_parlor_milkshake.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 111,
-						"h": 220
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 111,
-						"h": 220
-					},
-					"frame": {
-						"x": 1523,
-						"y": 1759,
-						"w": 111,
-						"h": 220
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0011.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 93,
-						"w": 218,
-						"h": 197
-					},
-					"frame": {
-						"x": 1747,
-						"y": 1512,
-						"w": 218,
-						"h": 197
-					}
-				},
-				{
-					"filename": "pizza_parlor_door_register.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 104,
-						"h": 169
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 104,
-						"h": 169
-					},
-					"frame": {
-						"x": 1636,
-						"y": 1759,
-						"w": 104,
-						"h": 169
-					}
-				},
-				{
-					"filename": "pizza_parlor_puffle_pizza_tube_head0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 120,
-						"h": 125
-					},
-					"spriteSourceSize": {
-						"x": 3,
-						"y": 1,
-						"w": 100,
-						"h": 105
-					},
-					"frame": {
-						"x": 1636,
-						"y": 1930,
-						"w": 100,
-						"h": 105
-					}
-				},
-				{
-					"filename": "pizza_parlor_puffle_pizza_carpet.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 135,
-						"h": 70
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 135,
-						"h": 70
-					},
-					"frame": {
-						"x": 1738,
-						"y": 1930,
-						"w": 135,
-						"h": 70
-					}
-				},
-				{
-					"filename": "pizza_parlor_right_table_bottom_chair.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 107,
-						"h": 163
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 107,
-						"h": 163
-					},
-					"frame": {
-						"x": 1742,
-						"y": 1759,
-						"w": 107,
-						"h": 163
-					}
-				},
-				{
-					"filename": "pizza_parlor_puffle_pizza_tube.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 142,
-						"h": 146
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 142,
-						"h": 146
-					},
-					"frame": {
-						"x": 1875,
-						"y": 1711,
-						"w": 142,
-						"h": 146
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizza_puffle_sign.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 127,
-						"h": 143
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 127,
-						"h": 143
-					},
-					"frame": {
-						"x": 1875,
-						"y": 1859,
-						"w": 127,
-						"h": 143
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-2.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1874,
-				"h": 1937
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_bottom_seats.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1653,
-						"h": 636
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1653,
-						"h": 636
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 1653,
-						"h": 636
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0007.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 10,
-						"w": 216,
-						"h": 244
-					},
-					"frame": {
-						"x": 1656,
-						"y": 1,
-						"w": 216,
-						"h": 244
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0005.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 9,
-						"w": 216,
-						"h": 242
-					},
-					"frame": {
-						"x": 1656,
-						"y": 247,
-						"w": 216,
-						"h": 242
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0002.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 117,
-						"w": 214,
-						"h": 177
-					},
-					"frame": {
-						"x": 1656,
-						"y": 491,
-						"w": 214,
-						"h": 177
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0010.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 117,
-						"w": 214,
-						"h": 177
-					},
-					"frame": {
-						"x": 1656,
-						"y": 491,
-						"w": 214,
-						"h": 177
-					}
-				},
-				{
-					"filename": "pizza_parlor_windows.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1436,
-						"h": 675
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1436,
-						"h": 675
-					},
-					"frame": {
-						"x": 1,
-						"y": 639,
-						"w": 1436,
-						"h": 675
-					}
-				},
-				{
-					"filename": "pizza_parlor_floor_shadows.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1244,
-						"h": 620
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1244,
-						"h": 620
-					},
-					"frame": {
-						"x": 1,
-						"y": 1316,
-						"w": 1244,
-						"h": 620
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0004.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 21,
-						"w": 210,
-						"h": 267
-					},
-					"frame": {
-						"x": 1439,
-						"y": 639,
-						"w": 210,
-						"h": 267
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0008.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 21,
-						"w": 210,
-						"h": 267
-					},
-					"frame": {
-						"x": 1439,
-						"y": 639,
-						"w": 210,
-						"h": 267
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0018.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 29,
-						"w": 222,
-						"h": 264
-					},
-					"frame": {
-						"x": 1651,
-						"y": 670,
-						"w": 222,
-						"h": 264
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizza.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 181,
-						"h": 131
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 181,
-						"h": 131
-					},
-					"frame": {
-						"x": 1439,
-						"y": 908,
-						"w": 181,
-						"h": 131
-					}
-				},
-				{
-					"filename": "pizza_parlor_bread.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 235,
-						"h": 180
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 235,
-						"h": 180
-					},
-					"frame": {
-						"x": 1622,
-						"y": 936,
-						"w": 235,
-						"h": 180
-					}
-				},
-				{
-					"filename": "pizza_parlor_kitchen_door0002.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 167,
-						"h": 221
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 47,
-						"w": 166,
-						"h": 132
-					},
-					"frame": {
-						"x": 1439,
-						"y": 1041,
-						"w": 166,
-						"h": 132
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0014.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 33,
-						"w": 222,
-						"h": 260
-					},
-					"frame": {
-						"x": 1607,
-						"y": 1118,
-						"w": 222,
-						"h": 260
-					}
-				},
-				{
-					"filename": "pizza_parlor_kitchen_door0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 167,
-						"h": 221
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 54,
-						"w": 166,
-						"h": 129
-					},
-					"frame": {
-						"x": 1439,
-						"y": 1175,
-						"w": 166,
-						"h": 129
-					}
-				},
-				{
-					"filename": "pizza_parlor_microphone.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 278,
-						"h": 120
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 278,
-						"h": 120
-					},
-					"frame": {
-						"x": 1247,
-						"y": 1316,
-						"w": 278,
-						"h": 120
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0013.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 56,
-						"w": 222,
-						"h": 233
-					},
-					"frame": {
-						"x": 1527,
-						"y": 1380,
-						"w": 222,
-						"h": 233
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 70,
-						"w": 222,
-						"h": 223
-					},
-					"frame": {
-						"x": 1247,
-						"y": 1438,
-						"w": 222,
-						"h": 223
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0003.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 70,
-						"w": 222,
-						"h": 223
-					},
-					"frame": {
-						"x": 1247,
-						"y": 1438,
-						"w": 222,
-						"h": 223
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0006.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 0,
-						"w": 222,
-						"h": 222
-					},
-					"frame": {
-						"x": 1247,
-						"y": 1663,
-						"w": 222,
-						"h": 222
-					}
-				},
-				{
-					"filename": "pizza_parlor_cash_register0012.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 223,
-						"h": 294
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 78,
-						"w": 222,
-						"h": 208
-					},
-					"frame": {
-						"x": 1471,
-						"y": 1615,
-						"w": 222,
-						"h": 208
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-3.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1888
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0126.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 776
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 776
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0069.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1,
-						"y": 779,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_floor_lgihts.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 810,
-						"h": 163
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 810,
-						"h": 163
-					},
-					"frame": {
-						"x": 1,
-						"y": 1554,
-						"w": 810,
-						"h": 163
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0070.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0071.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 629,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_piano_floor.png",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 952,
-						"h": 336
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 952,
-						"h": 336
-					},
-					"frame": {
-						"x": 813,
-						"y": 1551,
-						"w": 952,
-						"h": 336
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0072.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0073.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-4.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1550
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0074.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0075.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0076.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0077.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0078.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 629,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0079.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-5.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1550
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0080.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0081.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0082.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0083.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0084.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 629,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0085.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0086.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0087.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0088.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0089.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0090.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0091.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-6.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1550
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0092.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0093.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1,
-						"y": 776,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0094.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0095.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 773
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 773
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0125.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 769
-					},
-					"frame": {
-						"x": 629,
-						"y": 776,
-						"w": 626,
-						"h": 769
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0124.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 762
-					},
-					"frame": {
-						"x": 1257,
-						"y": 776,
-						"w": 626,
-						"h": 762
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-7.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1522
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0067.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0068.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0096.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0097.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0098.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0099.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-8.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1522
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0100.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0101.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0102.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0103.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0104.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0105.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-9.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1522
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0106.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0107.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0108.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0109.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0110.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0111.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0112.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0113.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-10.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1522
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0114.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0115.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0116.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0117.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0118.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0119.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-11.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1522
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0120.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0121.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0122.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0123.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0127.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0128.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-12.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1522
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0129.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0130.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0131.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0132.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0133.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 629,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0134.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0135.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0136.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0137.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0138.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0139.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0140.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 759
-					},
-					"frame": {
-						"x": 1257,
-						"y": 762,
-						"w": 626,
-						"h": 759
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-13.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1476
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0051.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0052.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1,
-						"y": 739,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0053.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0056.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0057.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 629,
-						"y": 739,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0058.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1257,
-						"y": 739,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0062.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1257,
-						"y": 739,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0063.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1257,
-						"y": 739,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0064.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1257,
-						"y": 739,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0065.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1257,
-						"y": 739,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0066.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1257,
-						"y": 739,
-						"w": 626,
-						"h": 736
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-14.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 1474
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0059.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0061.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0060.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 736
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 736
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0054.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 735
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 735
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0055.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 735
-					},
-					"frame": {
-						"x": 1257,
-						"y": 738,
-						"w": 626,
-						"h": 735
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0050.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 721
-					},
-					"frame": {
-						"x": 1,
-						"y": 739,
-						"w": 626,
-						"h": 721
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0049.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 710
-					},
-					"frame": {
-						"x": 629,
-						"y": 739,
-						"w": 626,
-						"h": 710
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-15.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 1884,
-				"h": 2044
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0048.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 702
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 702
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0047.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 697
-					},
-					"frame": {
-						"x": 1,
-						"y": 705,
-						"w": 626,
-						"h": 697
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0046.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 696
-					},
-					"frame": {
-						"x": 629,
-						"y": 1,
-						"w": 626,
-						"h": 696
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0001.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0002.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0003.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0004.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0005.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0006.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0007.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0008.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0009.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0010.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0011.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0012.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0013.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0014.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0015.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0016.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0017.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0018.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0019.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0020.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0021.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0022.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0023.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0024.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0025.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0026.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0027.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0028.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0029.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0030.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0031.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0032.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0033.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0034.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0035.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0036.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0037.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0038.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0039.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0040.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0041.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 1257,
-						"y": 677,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0042.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 674
-					},
-					"frame": {
-						"x": 629,
-						"y": 699,
-						"w": 626,
-						"h": 674
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0043.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 671
-					},
-					"frame": {
-						"x": 1257,
-						"y": 1353,
-						"w": 626,
-						"h": 671
-					}
-				},
-				{
-					"filename": "pizza_parlor_pizzas0044.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 668
-					},
-					"frame": {
-						"x": 629,
-						"y": 1375,
-						"w": 626,
-						"h": 668
-					}
-				}
-			]
-		},
-		{
-			"image": "pizzaparlor-16.png",
-			"format": "RGBA8888",
-			"size": {
-				"w": 628,
-				"h": 667
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "pizza_parlor_pizzas0045.png",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 1400,
-						"h": 1252
-					},
-					"spriteSourceSize": {
-						"x": 774,
-						"y": 401,
-						"w": 626,
-						"h": 665
-					},
-					"frame": {
-						"x": 1,
-						"y": 1,
-						"w": 626,
-						"h": 665
-					}
-				}
-			]
-		}
-	],
-	"meta": {
-		"app": "https://www.codeandweb.com/texturepacker",
-		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:87b91e3b3ad8cf38b9c3276190d02165:0373ac42e7d56092d8402855fde7bba7:dcca631bed18221a4337691f0488ea17$"
-	}
+  "textures": [
+    {
+      "image": "pizzaparlor-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2047,
+        "h": 2048
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_45",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1711,
+            "h": 1000
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1711,
+            "h": 1000
+          },
+          "sourceSize": {
+            "w": 1711,
+            "h": 1000
+          }
+        },
+        {
+          "filename": "DefineSprite_91",
+          "frame": {
+            "x": 1653,
+            "y": 1508,
+            "w": 393,
+            "h": 391
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 393,
+            "h": 391
+          },
+          "sourceSize": {
+            "w": 394,
+            "h": 391
+          }
+        },
+        {
+          "filename": "DefineSprite_122/DefineSprite_122_0001",
+          "frame": {
+            "x": 698,
+            "y": 1874,
+            "w": 123,
+            "h": 23
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 123,
+            "h": 23
+          },
+          "sourceSize": {
+            "w": 123,
+            "h": 24
+          }
+        },
+        {
+          "filename": "DefineSprite_136",
+          "frame": {
+            "x": 978,
+            "y": 1874,
+            "w": 195,
+            "h": 170
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 195,
+            "h": 170
+          },
+          "sourceSize": {
+            "w": 195,
+            "h": 170
+          }
+        },
+        {
+          "filename": "DefineSprite_139",
+          "frame": {
+            "x": 698,
+            "y": 1638,
+            "w": 282,
+            "h": 234
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 282,
+            "h": 234
+          },
+          "sourceSize": {
+            "w": 282,
+            "h": 234
+          }
+        },
+        {
+          "filename": "DefineSprite_141",
+          "frame": {
+            "x": 529,
+            "y": 1951,
+            "w": 104,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 104,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 104,
+            "h": 64
+          }
+        },
+        {
+          "filename": "DefineSprite_163",
+          "frame": {
+            "x": 1521,
+            "y": 1638,
+            "w": 107,
+            "h": 196
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 107,
+            "h": 196
+          },
+          "sourceSize": {
+            "w": 107,
+            "h": 196
+          }
+        },
+        {
+          "filename": "DefineSprite_165",
+          "frame": {
+            "x": 1175,
+            "y": 1872,
+            "w": 37,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 37,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 37,
+            "h": 100
+          }
+        },
+        {
+          "filename": "DefineSprite_169",
+          "frame": {
+            "x": 1928,
+            "y": 810,
+            "w": 106,
+            "h": 162
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 106,
+            "h": 162
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 162
+          }
+        },
+        {
+          "filename": "DefineSprite_173",
+          "frame": {
+            "x": 1467,
+            "y": 1871,
+            "w": 174,
+            "h": 171
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 171
+          },
+          "sourceSize": {
+            "w": 174,
+            "h": 171
+          }
+        },
+        {
+          "filename": "DefineSprite_175",
+          "frame": {
+            "x": 635,
+            "y": 1951,
+            "w": 49,
+            "h": 97
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 49,
+            "h": 97
+          },
+          "sourceSize": {
+            "w": 49,
+            "h": 97
+          }
+        },
+        {
+          "filename": "DefineSprite_180",
+          "frame": {
+            "x": 698,
+            "y": 1901,
+            "w": 278,
+            "h": 119
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 278,
+            "h": 119
+          },
+          "sourceSize": {
+            "w": 278,
+            "h": 119
+          }
+        },
+        {
+          "filename": "DefineSprite_182",
+          "frame": {
+            "x": 1713,
+            "y": 294,
+            "w": 312,
+            "h": 514
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 312,
+            "h": 514
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 514
+          }
+        },
+        {
+          "filename": "DefineSprite_184",
+          "frame": {
+            "x": 1971,
+            "y": 1901,
+            "w": 76,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 76,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 76,
+            "h": 73
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0002",
+          "frame": {
+            "x": 1252,
+            "y": 1871,
+            "w": 213,
+            "h": 177
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 117,
+            "w": 213,
+            "h": 177
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0010",
+          "frame": {
+            "x": 1252,
+            "y": 1871,
+            "w": 213,
+            "h": 177
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 117,
+            "w": 213,
+            "h": 177
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0011",
+          "frame": {
+            "x": 1713,
+            "y": 810,
+            "w": 213,
+            "h": 177
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 155,
+            "w": 213,
+            "h": 177
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_216",
+          "frame": {
+            "x": 1713,
+            "y": 42,
+            "w": 316,
+            "h": 250
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 316,
+            "h": 250
+          },
+          "sourceSize": {
+            "w": 316,
+            "h": 251
+          }
+        },
+        {
+          "filename": "DefineSprite_220",
+          "frame": {
+            "x": 0,
+            "y": 1002,
+            "w": 1651,
+            "h": 634
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1651,
+            "h": 634
+          },
+          "sourceSize": {
+            "w": 1651,
+            "h": 634
+          }
+        },
+        {
+          "filename": "DefineSprite_249",
+          "frame": {
+            "x": 357,
+            "y": 1951,
+            "w": 170,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 170,
+            "h": 40
+          }
+        },
+        {
+          "filename": "DefineSprite_250",
+          "frame": {
+            "x": 1713,
+            "y": 0,
+            "w": 320,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 320,
+            "h": 40
+          }
+        },
+        {
+          "filename": "DefineSprite_252",
+          "frame": {
+            "x": 823,
+            "y": 1874,
+            "w": 32,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 32,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 32,
+            "h": 24
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_3_idle_0001",
+          "frame": {
+            "x": 1653,
+            "y": 1002,
+            "w": 393,
+            "h": 504
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 393,
+            "h": 504
+          },
+          "sourceSize": {
+            "w": 394,
+            "h": 504
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_5_idle_0001",
+          "frame": {
+            "x": 1630,
+            "y": 1638,
+            "w": 20,
+            "h": 20
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 20,
+            "h": 20
+          },
+          "sourceSize": {
+            "w": 20,
+            "h": 20
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_idle_0001",
+          "frame": {
+            "x": 357,
+            "y": 1638,
+            "w": 339,
+            "h": 311
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 339,
+            "h": 311
+          },
+          "sourceSize": {
+            "w": 339,
+            "h": 311
+          }
+        },
+        {
+          "filename": "Shape_92",
+          "frame": {
+            "x": 0,
+            "y": 1638,
+            "w": 355,
+            "h": 383
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 355,
+            "h": 383
+          },
+          "sourceSize": {
+            "w": 355,
+            "h": 383
+          }
+        },
+        {
+          "filename": "Shape_123",
+          "frame": {
+            "x": 1807,
+            "y": 1901,
+            "w": 162,
+            "h": 128
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 162,
+            "h": 128
+          },
+          "sourceSize": {
+            "w": 162,
+            "h": 128
+          }
+        },
+        {
+          "filename": "Shape_131",
+          "frame": {
+            "x": 1643,
+            "y": 1901,
+            "w": 162,
+            "h": 130
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 162,
+            "h": 130
+          },
+          "sourceSize": {
+            "w": 162,
+            "h": 130
+          }
+        },
+        {
+          "filename": "Shape_134",
+          "frame": {
+            "x": 1252,
+            "y": 1638,
+            "w": 267,
+            "h": 231
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 267,
+            "h": 231
+          },
+          "sourceSize": {
+            "w": 267,
+            "h": 231
+          }
+        },
+        {
+          "filename": "Shape_150",
+          "frame": {
+            "x": 982,
+            "y": 1638,
+            "w": 268,
+            "h": 232
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 268,
+            "h": 232
+          },
+          "sourceSize": {
+            "w": 268,
+            "h": 232
+          }
+        },
+        {
+          "filename": "Trigger_pizza_parlor_pizza_game_trigger",
+          "frame": {
+            "x": 357,
+            "y": 1993,
+            "w": 170,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 170,
+            "h": 40
+          }
+        }
+      ]
+    },
+    {
+      "image": "pizzaparlor-1.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2048,
+        "h": 2045
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_127",
+          "frame": {
+            "x": 1889,
+            "y": 0,
+            "w": 149,
+            "h": 143
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 143
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 143
+          }
+        },
+        {
+          "filename": "DefineSprite_130",
+          "frame": {
+            "x": 1889,
+            "y": 145,
+            "w": 148,
+            "h": 141
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 148,
+            "h": 141
+          },
+          "sourceSize": {
+            "w": 148,
+            "h": 141
+          }
+        },
+        {
+          "filename": "DefineSprite_146",
+          "frame": {
+            "x": 1546,
+            "y": 859,
+            "w": 236,
+            "h": 435
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 236,
+            "h": 435
+          },
+          "sourceSize": {
+            "w": 236,
+            "h": 435
+          }
+        },
+        {
+          "filename": "DefineSprite_177",
+          "frame": {
+            "x": 1968,
+            "y": 1669,
+            "w": 80,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 80,
+            "h": 58
+          }
+        },
+        {
+          "filename": "DefineSprite_186",
+          "frame": {
+            "x": 1968,
+            "y": 1832,
+            "w": 66,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 66,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 66,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_189",
+          "frame": {
+            "x": 1546,
+            "y": 0,
+            "w": 341,
+            "h": 612
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 341,
+            "h": 612
+          },
+          "sourceSize": {
+            "w": 341,
+            "h": 612
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0012",
+          "frame": {
+            "x": 1522,
+            "y": 1838,
+            "w": 221,
+            "h": 207
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 16,
+            "y": 78,
+            "w": 221,
+            "h": 207
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0015",
+          "frame": {
+            "x": 1745,
+            "y": 1533,
+            "w": 221,
+            "h": 269
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 22,
+            "w": 221,
+            "h": 269
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0016",
+          "frame": {
+            "x": 1784,
+            "y": 1252,
+            "w": 221,
+            "h": 279
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 12,
+            "w": 221,
+            "h": 279
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0017",
+          "frame": {
+            "x": 1522,
+            "y": 1296,
+            "w": 221,
+            "h": 270
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 21,
+            "w": 221,
+            "h": 270
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0004",
+          "frame": {
+            "x": 1522,
+            "y": 1568,
+            "w": 221,
+            "h": 268
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 62,
+            "w": 221,
+            "h": 268
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0015",
+          "frame": {
+            "x": 1745,
+            "y": 1804,
+            "w": 221,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 109,
+            "w": 221,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_207/DefineSprite_207_0001",
+          "frame": {
+            "x": 1889,
+            "y": 500,
+            "w": 98,
+            "h": 99
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 48,
+            "w": 98,
+            "h": 99
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 147
+          }
+        },
+        {
+          "filename": "DefineSprite_207/DefineSprite_207_0002",
+          "frame": {
+            "x": 1889,
+            "y": 500,
+            "w": 98,
+            "h": 99
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 48,
+            "w": 98,
+            "h": 99
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 147
+          }
+        },
+        {
+          "filename": "DefineSprite_212",
+          "frame": {
+            "x": 1968,
+            "y": 1729,
+            "w": 79,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 79,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 79,
+            "h": 101
+          }
+        },
+        {
+          "filename": "DefineSprite_242",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1544,
+            "h": 1006
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 5,
+            "w": 1544,
+            "h": 1006
+          },
+          "sourceSize": {
+            "w": 1557,
+            "h": 1015
+          }
+        },
+        {
+          "filename": "DefineSprite_247/DefineSprite_247_0001",
+          "frame": {
+            "x": 0,
+            "y": 1008,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0001",
+          "frame": {
+            "x": 100,
+            "y": 1970,
+            "w": 96,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 2,
+            "w": 96,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0002",
+          "frame": {
+            "x": 198,
+            "y": 1970,
+            "w": 95,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 0,
+            "w": 95,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0003",
+          "frame": {
+            "x": 0,
+            "y": 1970,
+            "w": 98,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 98,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0004",
+          "frame": {
+            "x": 392,
+            "y": 1970,
+            "w": 95,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 3,
+            "w": 95,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0005",
+          "frame": {
+            "x": 867,
+            "y": 1970,
+            "w": 89,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 89,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0006",
+          "frame": {
+            "x": 775,
+            "y": 1970,
+            "w": 90,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 90,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0007",
+          "frame": {
+            "x": 681,
+            "y": 1970,
+            "w": 92,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 2,
+            "w": 92,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0008",
+          "frame": {
+            "x": 586,
+            "y": 1970,
+            "w": 93,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 1,
+            "w": 93,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0009",
+          "frame": {
+            "x": 295,
+            "y": 1970,
+            "w": 95,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 1,
+            "w": 95,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_care_station_btn_over_0010",
+          "frame": {
+            "x": 489,
+            "y": 1970,
+            "w": 95,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 5,
+            "w": 95,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0001",
+          "frame": {
+            "x": 100,
+            "y": 1970,
+            "w": 96,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 2,
+            "w": 96,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0002",
+          "frame": {
+            "x": 198,
+            "y": 1970,
+            "w": 95,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 0,
+            "w": 95,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0003",
+          "frame": {
+            "x": 0,
+            "y": 1970,
+            "w": 98,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 98,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0004",
+          "frame": {
+            "x": 392,
+            "y": 1970,
+            "w": 95,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 3,
+            "w": 95,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0005",
+          "frame": {
+            "x": 867,
+            "y": 1970,
+            "w": 89,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 89,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0006",
+          "frame": {
+            "x": 775,
+            "y": 1970,
+            "w": 90,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 90,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0007",
+          "frame": {
+            "x": 681,
+            "y": 1970,
+            "w": 92,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 2,
+            "w": 92,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0008",
+          "frame": {
+            "x": 586,
+            "y": 1970,
+            "w": 93,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 1,
+            "w": 93,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0009",
+          "frame": {
+            "x": 295,
+            "y": 1970,
+            "w": 95,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 1,
+            "w": 95,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_2_2_idle_0010",
+          "frame": {
+            "x": 489,
+            "y": 1970,
+            "w": 95,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 5,
+            "w": 95,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 101,
+            "h": 66
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0001",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0002",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0003",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0004",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0005",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0006",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0007",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0008",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0009",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_care_station_btn_over_0010",
+          "frame": {
+            "x": 1889,
+            "y": 288,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0001",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0002",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0003",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0004",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0005",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0006",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0007",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0008",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0009",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "pizzaparlor_care_station_4_idle_0010",
+          "frame": {
+            "x": 1889,
+            "y": 394,
+            "w": 99,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 10,
+            "w": 99,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 130,
+            "h": 136
+          }
+        },
+        {
+          "filename": "Shape_137",
+          "frame": {
+            "x": 1784,
+            "y": 1058,
+            "w": 225,
+            "h": 192
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 225,
+            "h": 192
+          },
+          "sourceSize": {
+            "w": 225,
+            "h": 192
+          }
+        },
+        {
+          "filename": "Shape_142",
+          "frame": {
+            "x": 1546,
+            "y": 614,
+            "w": 261,
+            "h": 243
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 261,
+            "h": 243
+          },
+          "sourceSize": {
+            "w": 261,
+            "h": 243
+          }
+        },
+        {
+          "filename": "Shape_149",
+          "frame": {
+            "x": 1809,
+            "y": 614,
+            "w": 236,
+            "h": 442
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 236,
+            "h": 442
+          },
+          "sourceSize": {
+            "w": 236,
+            "h": 442
+          }
+        },
+        {
+          "filename": "Shape_254",
+          "frame": {
+            "x": 1968,
+            "y": 1533,
+            "w": 80,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 80,
+            "h": 68
+          }
+        },
+        {
+          "filename": "Shape_257",
+          "frame": {
+            "x": 1968,
+            "y": 1603,
+            "w": 80,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 80,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 80,
+            "h": 64
+          }
+        }
+      ]
+    },
+    {
+      "image": "pizzaparlor-2.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1508,
+        "h": 1706
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_148",
+          "frame": {
+            "x": 0,
+            "y": 712,
+            "w": 166,
+            "h": 385
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 166,
+            "h": 385
+          },
+          "sourceSize": {
+            "w": 166,
+            "h": 385
+          }
+        },
+        {
+          "filename": "DefineSprite_157",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1508,
+            "h": 710
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1508,
+            "h": 710
+          },
+          "sourceSize": {
+            "w": 1508,
+            "h": 710
+          }
+        },
+        {
+          "filename": "DefineSprite_167",
+          "frame": {
+            "x": 316,
+            "y": 1535,
+            "w": 90,
+            "h": 163
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 90,
+            "h": 163
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 163
+          }
+        },
+        {
+          "filename": "DefineSprite_171",
+          "frame": {
+            "x": 216,
+            "y": 1535,
+            "w": 98,
+            "h": 168
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 98,
+            "h": 168
+          },
+          "sourceSize": {
+            "w": 98,
+            "h": 168
+          }
+        },
+        {
+          "filename": "DefineSprite_191",
+          "frame": {
+            "x": 1326,
+            "y": 1152,
+            "w": 168,
+            "h": 238
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 168,
+            "h": 238
+          },
+          "sourceSize": {
+            "w": 168,
+            "h": 238
+          }
+        },
+        {
+          "filename": "DefineSprite_196",
+          "frame": {
+            "x": 1044,
+            "y": 712,
+            "w": 220,
+            "h": 220
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 220,
+            "h": 220
+          },
+          "sourceSize": {
+            "w": 220,
+            "h": 220
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0001",
+          "frame": {
+            "x": 661,
+            "y": 1481,
+            "w": 221,
+            "h": 220
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 71,
+            "w": 221,
+            "h": 220
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0003",
+          "frame": {
+            "x": 661,
+            "y": 1481,
+            "w": 221,
+            "h": 220
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 71,
+            "w": 221,
+            "h": 220
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0004",
+          "frame": {
+            "x": 641,
+            "y": 972,
+            "w": 207,
+            "h": 265
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 26,
+            "y": 21,
+            "w": 207,
+            "h": 265
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0005",
+          "frame": {
+            "x": 661,
+            "y": 1239,
+            "w": 215,
+            "h": 240
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 21,
+            "y": 9,
+            "w": 215,
+            "h": 240
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0006",
+          "frame": {
+            "x": 1266,
+            "y": 712,
+            "w": 220,
+            "h": 220
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 18,
+            "y": 0,
+            "w": 220,
+            "h": 220
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0007",
+          "frame": {
+            "x": 828,
+            "y": 712,
+            "w": 214,
+            "h": 243
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 22,
+            "y": 10,
+            "w": 214,
+            "h": 243
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0008",
+          "frame": {
+            "x": 641,
+            "y": 972,
+            "w": 207,
+            "h": 265
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 26,
+            "y": 21,
+            "w": 207,
+            "h": 265
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0009",
+          "frame": {
+            "x": 878,
+            "y": 1190,
+            "w": 208,
+            "h": 232
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 23,
+            "y": 57,
+            "w": 208,
+            "h": 232
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0011",
+          "frame": {
+            "x": 1107,
+            "y": 1368,
+            "w": 217,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 16,
+            "y": 93,
+            "w": 217,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0013",
+          "frame": {
+            "x": 850,
+            "y": 957,
+            "w": 220,
+            "h": 231
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 57,
+            "w": 220,
+            "h": 231
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0014",
+          "frame": {
+            "x": 605,
+            "y": 712,
+            "w": 221,
+            "h": 258
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 33,
+            "w": 221,
+            "h": 258
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_204/DefineSprite_204_0018",
+          "frame": {
+            "x": 216,
+            "y": 1272,
+            "w": 221,
+            "h": 261
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 30,
+            "w": 221,
+            "h": 261
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 294
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0001",
+          "frame": {
+            "x": 209,
+            "y": 1008,
+            "w": 221,
+            "h": 262
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 68,
+            "w": 221,
+            "h": 262
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0002",
+          "frame": {
+            "x": 382,
+            "y": 712,
+            "w": 221,
+            "h": 262
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 68,
+            "w": 221,
+            "h": 262
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0003",
+          "frame": {
+            "x": 1294,
+            "y": 934,
+            "w": 213,
+            "h": 216
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 116,
+            "w": 213,
+            "h": 216
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0005",
+          "frame": {
+            "x": 0,
+            "y": 1099,
+            "w": 207,
+            "h": 318
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 26,
+            "y": 6,
+            "w": 207,
+            "h": 318
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0006",
+          "frame": {
+            "x": 168,
+            "y": 712,
+            "w": 212,
+            "h": 294
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 23,
+            "y": 3,
+            "w": 212,
+            "h": 294
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0007",
+          "frame": {
+            "x": 439,
+            "y": 1253,
+            "w": 220,
+            "h": 259
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 18,
+            "y": 0,
+            "w": 220,
+            "h": 259
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0008",
+          "frame": {
+            "x": 0,
+            "y": 1419,
+            "w": 214,
+            "h": 281
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 22,
+            "y": 10,
+            "w": 214,
+            "h": 281
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0009",
+          "frame": {
+            "x": 432,
+            "y": 976,
+            "w": 207,
+            "h": 275
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 26,
+            "y": 49,
+            "w": 207,
+            "h": 275
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0010",
+          "frame": {
+            "x": 1088,
+            "y": 1152,
+            "w": 210,
+            "h": 214
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 20,
+            "y": 115,
+            "w": 210,
+            "h": 214
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0012",
+          "frame": {
+            "x": 439,
+            "y": 1514,
+            "w": 216,
+            "h": 192
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 16,
+            "y": 136,
+            "w": 216,
+            "h": 192
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0013",
+          "frame": {
+            "x": 884,
+            "y": 1424,
+            "w": 221,
+            "h": 207
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 16,
+            "y": 116,
+            "w": 221,
+            "h": 207
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_206/DefineSprite_206_0014",
+          "frame": {
+            "x": 1072,
+            "y": 934,
+            "w": 220,
+            "h": 213
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 113,
+            "w": 220,
+            "h": 213
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 332
+          }
+        },
+        {
+          "filename": "DefineSprite_207/DefineSprite_207_0003",
+          "frame": {
+            "x": 1107,
+            "y": 1565,
+            "w": 98,
+            "h": 118
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 29,
+            "w": 98,
+            "h": 118
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 147
+          }
+        },
+        {
+          "filename": "Shape_132",
+          "frame": {
+            "x": 1326,
+            "y": 1392,
+            "w": 166,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 166,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 166,
+            "h": 222
+          }
+        },
+        {
+          "filename": "Shape_208",
+          "frame": {
+            "x": 1207,
+            "y": 1565,
+            "w": 98,
+            "h": 99
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 98,
+            "h": 99
+          },
+          "sourceSize": {
+            "w": 98,
+            "h": 99
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0"
+  }
 }
