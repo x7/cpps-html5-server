@@ -39,6 +39,8 @@ import { InterfaceDanceScene } from "./interfaces/dance/dances.js";
 import { InterfaceEmojiScene } from "./interfaces/emojis/emojis.js";
 import { InterfaceQuickChatScene } from "./interfaces/quickChat/quickChat.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
+import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
+import { TelescopeScene } from "./closeups/telescope/telescope.js";
 import { BookRoomScene } from "./world/rooms/bookroom/bookroom.js";
 import { LoungeScene } from "./world/rooms/lounge/lounge.js";
 import { IceRinkScene } from "./world/rooms/icerink/icerink.js";
@@ -111,6 +113,8 @@ export const classScenes = {
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacequickchatscene": InterfaceQuickChatScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
+    "binocularsscene": BinocularsScene,
+    "telescopescene": TelescopeScene,
     "bookroomscene": BookRoomScene,
     "loungescene": LoungeScene,
     "icerinkscene": IceRinkScene,

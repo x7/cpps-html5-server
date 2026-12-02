@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
+import { SCENE_CLOSEUP_TELESCOPE, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { BEACON_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -19,6 +19,7 @@ export class BeaconScene extends RoomScene {
 
 	init(data) {
 		super.init(data);
+		this.lightOn = true;
 	}
 
 	preloadContent() {
@@ -179,11 +180,22 @@ export class BeaconScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "beacon_lightlarge_305_animation",
-			"phaserAnimationKey": "beacon_lightlarge_305_animation_play",
+			"logicalAnimationKey": "beacon_lightlarge_305_off_animation",
+			"phaserAnimationKey": "beacon_lightlarge_305_off_animation_play",
 			"textureKey": "beacon",
 			"framePrefix": "DefineSprite_305/DefineSprite_305_",
-			"frames": Array.from({ length: 14 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frames": Array.from({ length: 15 }, (_, i) => String(i + 5).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "beacon_lightlarge_305_on_animation",
+			"phaserAnimationKey": "beacon_lightlarge_305_on_animation_play",
+			"textureKey": "beacon",
+			"framePrefix": "DefineSprite_305/DefineSprite_305_",
+			"frames": Array.from({ length: 10 }, (_, i) => String(i + 20).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": 0
 		});
@@ -191,7 +203,6 @@ export class BeaconScene extends RoomScene {
 		beacon_lightlarge_264.visible = true;
 		beacon_lightlarge_332.visible = false;
 		beacon_lightlarge_305.visible = true;
-		beacon_lightlarge_305.play("beacon_lightlarge_305_animation_play");
 		beacon_lightlarge_319.visible = true;
 		beacon_lightlarge_336.visible = false;
 		beacon_lightlarge_321.visible = true;
@@ -245,6 +256,25 @@ export class BeaconScene extends RoomScene {
 			beacon_jetpack_btn_down_over.visible = false;
 			beacon_jetpack_btn_down_over.stop();
 			this.audioManager.play("beacon_sfx_PlatformClose");
+		});
+
+		beacon_telescope_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_TELESCOPE);
+		});
+
+		beacon_switch_btn.on("pointerup", () => {
+			this.lightOn = !this.lightOn;
+			beacon_lightlarge_264.visible = this.lightOn;
+			beacon_lightlarge_332.visible = !this.lightOn;
+			beacon_lightlarge_319.visible = this.lightOn;
+			beacon_lightlarge_336.visible = !this.lightOn;
+
+			if(this.lightOn) {
+				beacon_lightlarge_305.play("beacon_lightlarge_305_on_animation_play");
+				return;
+			}
+
+			beacon_lightlarge_305.play("beacon_lightlarge_305_off_animation_play");
 		});
 		// All interactive events end here
 

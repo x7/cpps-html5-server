@@ -3639,6 +3639,10 @@ export class LighthouseScene extends RoomScene {
 		lighthouse_background_65_48.on("pointerover", () => {
 			lighthouse_background_65_48.play("lighthouse_background_65_48_animation_play");
 		});
+
+		lighthouse_background_65_48.on("pointerup", () => {
+			onJoinRoomTrigger(SCENE_ROOM_BEACON);
+		});
 		// All interactive events end here
 
 

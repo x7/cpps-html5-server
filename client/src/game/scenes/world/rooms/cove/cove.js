@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from "../../../sceneNames";
+import { SCENE_CLOSEUP_BINOCULARS, SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { COVE_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -508,6 +508,10 @@ export class CoveScene extends RoomScene {
 
 		cove_binoculars_btn.on("pointerout", () => {
 			cove_binoculars_btn_down_over.visible = false;
+		});
+
+		cove_binoculars_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_BINOCULARS);
 		});
 
 		cove_waves_btn.on("pointerover", () => {
