@@ -11,6 +11,13 @@ import { StompConfig } from "@stomp/stompjs";
     this is the defult penguin class
 */
 
+// speech balloon sizes from the original DefaultBalloon (2x)
+const BALLOON_X = 10;
+const BALLOON_POINTER_Y = -80;
+const BALLOON_TEXT_WIDTH = 242;
+const BALLOON_LINE_HEIGHT = 28.8;
+const BALLOON_FONT = "cpBurbankSmall";
+
 export class Penguin {
     constructor(username, connection = null) {
         this.sceneManager = getSceneManager();
@@ -89,7 +96,7 @@ export class Penguin {
 
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d');
-        context.font = 'bold 18px "Arial Rounded MT Bold", Nunito, "Varela Round", sans-serif';
+        context.font = `24px ${BALLOON_FONT}`;
 
         const stringArray = [];
         let stringIndex = 0;
@@ -105,7 +112,7 @@ export class Penguin {
 
             const width = context.measureText(currentString).width;
 
-            if(width <= 200) {
+            if(width <= BALLOON_TEXT_WIDTH) {
                 continue;
             }
 
@@ -114,31 +121,24 @@ export class Penguin {
             currentString = "";
         }
 
-        this.interface_top_chat_png = this.scene.add.sprite(10, -91.5, "interface", "interface_top_chat.png");
-        this.interface_top_chat_png.scaleX = 0.8668804733866763;
-		this.interface_top_chat_png.scaleY = 0.4364117604157102;
-
-        this.interface_bottom_chat_png = this.scene.add.sprite(10, -60, "interface", "interface_bottom_chat.png");
-        this.interface_bottom_chat_png.scaleX = 0.8668805129470548;
-		this.interface_bottom_chat_png.scaleY = 0.9905622635411576;
-
-        let messageY = -85
         let message = "";
         if(stringArray.length > 1) {
             for(let i = 0; i < stringArray.length; i++) {
                 message = message + stringArray[i] + "\n";
-                messageY = messageY - 5;
-                this.interface_top_chat_png.scaleY = this.interface_top_chat_png.scaleY + 0.2555280085;
-                this.interface_top_chat_png.y = this.interface_top_chat_png.y - 10.5;
             }
         }
 
-        this.chat = this.scene.add.text(10, messageY, text)
-        this.chat.text = (message === "" ? text : message);
-        this.chat.setFontFamily('"Arial Rounded MT Bold", Nunito, "Varela Round", sans-serif');
-        this.chat.setFontSize(18);
+        const lines = Math.max(stringArray.length, 1);
+        const height = BALLOON_LINE_HEIGHT * lines + 16;
+        this.createBalloon(270, height, "interface_bottom_chat.png", 116);
+
+        this.chat = this.scene.add.text(BALLOON_X, BALLOON_POINTER_Y - height + 10, text);
+        this.chat.text = (message === "" ? text : message.trimEnd());
+        this.chat.setFontFamily(BALLOON_FONT);
+        this.chat.setFontSize(24);
         this.chat.setColor("#000000");
-        this.chat.setOrigin(0.5, 0.5);
+        this.chat.setAlign("center");
+        this.chat.setOrigin(0.5, 0);
 
         this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.chat]);
         this.penguinContainer.add(this.currentChat);
@@ -152,21 +152,24 @@ export class Penguin {
             clearTimeout(this.destroyChatInterval);
         }
 
-        this.interface_top_chat_png = this.scene.add.sprite(10, -120.8, "interface", "interface_top_chat.png");
-        this.interface_top_chat_png.scaleX = 0.5068804733866763;
-		this.interface_top_chat_png.scaleY = 0.7564117604157102;
-
-        this.interface_bottom_chat_png = this.scene.add.sprite(10, -72, "interface", "interface_bottom_chat.png");
-        this.interface_bottom_chat_png.scaleX = 0.5068805129470548;
-		this.interface_bottom_chat_png.scaleY = 0.8905622635411576;
+        this.createBalloon(128, 68, "interface_bottom_chat_emote.png", 56);
 
         const emojiData = this.sceneManager.getCurrentScene().cache.json.get("emoji-json");
-        this.emoji = this.scene.add.sprite(10, -117, emojiData[emoji].texture_key, emojiData[emoji].texture_frame);
+        this.emoji = this.scene.add.sprite(BALLOON_X, BALLOON_POINTER_Y - 23.6, emojiData[emoji].texture_key, emojiData[emoji].texture_frame);
 
         this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.emoji]);
         this.penguinContainer.add(this.currentChat);
 
         this.destroyChat(5000);
+    }
+
+    // 9 slice so the corners and tail keep their shape at any size
+    createBalloon(width, height, pointerFrame, pointerRight) {
+        this.interface_bottom_chat_png = this.scene.add.nineslice(BALLOON_X, BALLOON_POINTER_Y, "interface", pointerFrame, width, 40, 21, pointerRight, 0, 0);
+        this.interface_bottom_chat_png.setOrigin(0.5, 0);
+
+        this.interface_top_chat_png = this.scene.add.nineslice(BALLOON_X, BALLOON_POINTER_Y - height, "interface", "interface_top_chat.png", width, height, 33, 48, 18, 0);
+        this.interface_top_chat_png.setOrigin(0.5, 0);
     }
 
     destroyChat(time) {

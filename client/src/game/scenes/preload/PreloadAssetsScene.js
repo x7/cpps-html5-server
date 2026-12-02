@@ -59,6 +59,20 @@ export class PreloadAssetsScene extends BaseScene {
             "name": "emoji-json",
             "paths": ["src/game/gamedata/emojis.json"]
         });
+
+        this.assetManager.load({
+            "scene": this,
+            "type": ASSET_TYPES.FONT,
+            "name": "cpBurbankSmall",
+            "paths": ["assets/fonts/cpBurbankSmall.ttf"]
+        });
+
+        this.assetManager.load({
+            "scene": this,
+            "type": ASSET_TYPES.JSON,
+            "name": "safe-chat-json",
+            "paths": ["src/game/gamedata/safeChatMessages.json"]
+        });
     }
 
     createContent() {

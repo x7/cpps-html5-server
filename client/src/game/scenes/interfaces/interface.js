@@ -2,7 +2,7 @@ import { sendChatPacket } from "../../../network/packets/world/chat";
 import { ASSET_TYPES } from "../../assets/assetTypes";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import { BaseScene } from "../baseScene";
-import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_MAP } from "../sceneNames";
+import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_QUICK_CHAT, SCENE_MAP } from "../sceneNames";
 
 // TODO: Fix chat input
 
@@ -315,6 +315,12 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interface_bottom_bar_chat_button_hovered.on("pointerdown", () => {
+			if(this.sceneManager.isActive(SCENE_INTERFACE_QUICK_CHAT)) {
+				this.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
+				return;
+			}
+
+			this.sceneManager.launch(SCENE_INTERFACE_QUICK_CHAT);
 		});
 
 		interface_bottom_bar_chat_send_button.on("pointerover", () => {

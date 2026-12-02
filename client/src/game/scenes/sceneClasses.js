@@ -13,7 +13,7 @@ import { UnlockItemsEnterCodeScene } from "./unlockitems/entercode/unlockItemsEn
 import { UnlockItemsChooseBookScene } from "./unlockitems/choosebook/unlockItemsChooseBook.js";
 import { UnlockItemsBookQuestionScene } from "./unlockitems/bookquestion/unlockItemsBookQuestion.js";
 import { UnlockItemsErrorScene } from "./unlockitems/error/unlockItemsError.js";
-import { MapScene } from "./interfaces/map.js";
+import { MapScene } from "./interfaces/map/map.js";
 import { InterfaceScene } from "./interfaces/interface";
 import { DanceclubScene } from "./world/rooms/danceclub/danceclub.js";
 import { CoffeeShopScene } from "./world/rooms/coffeeshop/coffeeshop.js";
@@ -36,8 +36,9 @@ import { DojoScene } from "./world/rooms/dojo/dojo.js";
 import { FireDojoScene } from "./world/rooms/dojo/fire/firedojo.js";
 import { WaterDojoScene } from "./world/rooms/dojo/water/waterdojo.js";
 import { SnowDojoScene } from "./world/rooms/dojo/snow/snowdojo.js";
-import { InterfaceDanceScene } from "./interfaces/dances.js";
-import { InterfaceEmojiScene } from "./interfaces/emojis.js";
+import { InterfaceDanceScene } from "./interfaces/dance/dances.js";
+import { InterfaceEmojiScene } from "./interfaces/emojis/emojis.js";
+import { InterfaceQuickChatScene } from "./interfaces/quickChat/quickChat.js";
 import { BookRoomScene } from "./world/rooms/bookroom/bookroom.js";
 import { LoungeScene } from "./world/rooms/lounge/lounge.js";
 import { IceRinkScene } from "./world/rooms/icerink/icerink.js";
@@ -109,6 +110,7 @@ export const classScenes = {
     "underwaterscene": UnderwaterScene,
     "interfacedancescene": InterfaceDanceScene,
     "interfaceemojiscene": InterfaceEmojiScene,
+    "interfacequickchatscene": InterfaceQuickChatScene,
     "bookroomscene": BookRoomScene,
     "loungescene": LoungeScene,
     "icerinkscene": IceRinkScene,

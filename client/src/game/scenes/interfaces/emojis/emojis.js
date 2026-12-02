@@ -1,8 +1,8 @@
-import { sendChatPacket } from "../../../network/packets/world/chat";
-import { EMOJI_ANGRY_FACE, EMOJI_BIRTHDAY_CAKE, EMOJI_COFFEE_CUP, EMOJI_FROWN_FACE, EMOJI_GAME_STICK, EMOJI_GREEN_CLOVER, EMOJI_HAPPY_FACE, EMOJI_LIGHTBULB, EMOJI_LONELY_FACE, EMOJI_PINK_ICECREAM, EMOJI_PIZZA, EMOJI_POPCORN, EMOJI_RED_HEART, EMOJI_SHOCKED_FACE, EMOJI_SMILE_FACE, EMOJI_STRAIGHT_FACE, EMOJI_TOUNGE_OUT_FACE, EMOJI_VOMIT_FACE, EMOJI_WINK_FACE, EMOJI_YELLOW_FLOWER } from "../../gamedata/emojiConstants";
-import { ClientPenguin } from "../../penguin/clientPenguin";
-import { BaseScene } from "../baseScene";
-import { SCENE_INTERFACE_EMOJIS } from "../sceneNames";
+import { sendChatPacket } from "../../../../network/packets/world/chat";
+import { EMOJI_ANGRY_FACE, EMOJI_BIRTHDAY_CAKE, EMOJI_COFFEE_CUP, EMOJI_FROWN_FACE, EMOJI_GAME_STICK, EMOJI_GREEN_CLOVER, EMOJI_HAPPY_FACE, EMOJI_LIGHTBULB, EMOJI_LONELY_FACE, EMOJI_PINK_ICECREAM, EMOJI_PIZZA, EMOJI_POPCORN, EMOJI_RED_HEART, EMOJI_SHOCKED_FACE, EMOJI_SMILE_FACE, EMOJI_STRAIGHT_FACE, EMOJI_TOUNGE_OUT_FACE, EMOJI_VOMIT_FACE, EMOJI_WINK_FACE, EMOJI_YELLOW_FLOWER } from "../../../gamedata/emojiConstants";
+import { ClientPenguin } from "../../../penguin/clientPenguin";
+import { BaseScene } from "../../baseScene";
+import { SCENE_INTERFACE_EMOJIS } from "../../sceneNames";
 
 export class InterfaceEmojiScene extends BaseScene {
     constructor() {

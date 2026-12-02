@@ -1,45 +1,37 @@
+import { showWarningImage, getWarningImages } from './savePasswordPromptHelper.js';
 import { enableRememberMeBoxes } from '../../loginHelper.js';
 import { BaseScene } from '../../../baseScene.js';
 import { ASSET_TYPES } from '../../../../assets/assetTypes.js';
 import { SCENE_LOGIN, SCENE_LOGIN_SHARED_PASSWORD } from '../../../sceneNames.js';
-
-const SLIDE_DELAY = 70 / 24 * 1000;
 
 export class LoginSavePasswordPromptScene extends BaseScene {
 	constructor() {
 		super(SCENE_LOGIN_SHARED_PASSWORD);
 	}
 
-	init(data = {}) {
-		data["launchScene"] = true;
+    init(data = {}) {
+        data["launchScene"] = true;
 		super.init(data);
+        this.warningLoopInterval = 5;
 	}
 
-	preload() {
-		this.assetManager.load({
+    preload() {
+        this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.PACK,
 			name: "savepassword",
 			paths: ["assets/login/savepassword-pack.json"]
 		});
-	}
+    }
 
 	createContent() {
-		// login_save_password_blocker
-		const login_save_password_blocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.25);
-		login_save_password_blocker.setOrigin(0, 0);
-
-		// login_save_password_illustration
-		const login_save_password_illustration = this.add.image(0, 0, "savepassword", "save-password/illustration1");
-		login_save_password_illustration.setOrigin(0, 0);
-
 		// login_save_password_background_gui
 		const login_save_password_background_gui = this.add.image(237.2, 109.3, "savepassword", "save-password/panel");
 		login_save_password_background_gui.setOrigin(0, 0);
 
-		// login_save_password_message
-		const login_save_password_message = this.add.image(357.2, 304.3, "savepassword", "save-password/message1");
-		login_save_password_message.setOrigin(0, 0);
+		// login_save_password_exit_button
+		const login_save_password_exit_button = this.add.image(1216.2, 127.3, "savepassword", "save-password/close");
+		login_save_password_exit_button.setOrigin(0, 0);
 
 		// login_save_password_save_password_button
 		const login_save_password_save_password_button = this.add.image(318.2, 712.3, "savepassword", "save-password/button");
@@ -53,83 +45,142 @@ export class LoginSavePasswordPromptScene extends BaseScene {
 		const login_save_password_learn_more_button = this.add.image(1015.2, 743.3, "savepassword", "save-password/learnButton");
 		login_save_password_learn_more_button.setOrigin(0, 0);
 
-		// login_save_password_exit_button
-		const login_save_password_exit_button = this.add.image(1216.2, 127.3, "savepassword", "save-password/close");
-		login_save_password_exit_button.setOrigin(0, 0);
+		// login_save_password_save_password_button_hover
+		const login_save_password_save_password_button_hover = this.add.image(318.2, 712.3, "savepassword", "save-password/buttonOver");
+		login_save_password_save_password_button_hover.setOrigin(0, 0);
+		login_save_password_save_password_button_hover.visible = false;
+
+		// login_save_password_dont_save_password_button_hover
+		const login_save_password_dont_save_password_button_hover = this.add.image(639.2, 713.3, "savepassword", "save-password/buttonOver");
+		login_save_password_dont_save_password_button_hover.setOrigin(0, 0);
+		login_save_password_dont_save_password_button_hover.visible = false;
+
+		// login_save_password_learn_more_button_hover
+		const login_save_password_learn_more_button_hover = this.add.image(1015.2, 743.3, "savepassword", "save-password/learnButtonOver");
+		login_save_password_learn_more_button_hover.setOrigin(0, 0);
+		login_save_password_learn_more_button_hover.visible = false;
+
+		// login_save_password_exit_button_hover
+		const login_save_password_exit_button_hover = this.add.image(1216.2, 127.3, "savepassword", "save-password/closeOver");
+		login_save_password_exit_button_hover.setOrigin(0, 0);
+		login_save_password_exit_button_hover.visible = false;
 
 		// login_save_password_labels
 		const login_save_password_labels = this.add.image(365.2, 736.3, "savepassword", "save-password/labels");
 		login_save_password_labels.setOrigin(0, 0);
 
-		// Setting all interactives sprites starts here
-		login_save_password_blocker.setInteractive();
-		login_save_password_save_password_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		login_save_password_dont_save_password_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		login_save_password_learn_more_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		login_save_password_exit_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		// Setting all interactives sprites ends here
+        // Setting all interactives sprites starts here
+        login_save_password_save_password_button.setInteractive({ useHandCursor: true });
+        login_save_password_save_password_button_hover.setInteractive({ useHandCursor: true });
+        login_save_password_dont_save_password_button.setInteractive({ useHandCursor: true });
+        login_save_password_dont_save_password_button_hover.setInteractive({ useHandCursor: true });
+        login_save_password_learn_more_button.setInteractive({ useHandCursor: true });
+        login_save_password_learn_more_button_hover.setInteractive({ useHandCursor: true });
+        login_save_password_exit_button.setInteractive({ useHandCursor: true });
+        login_save_password_exit_button_hover.setInteractive({ useHandCursor: true });
+        // Setting all interactives sprites ends here
 
-		// All interactive events start here
-		this.setupButton(login_save_password_save_password_button, "button", () => {
-			enableRememberMeBoxes(this.sceneManager.get("LoginScene"));
-			this.closePrompt();
-		});
+        // All interactive events start here
+        login_save_password_save_password_button.on("pointerover", () => {
+            login_save_password_save_password_button.visible = false;
+            login_save_password_save_password_button_hover.visible = true;
+        });
 
-		this.setupButton(login_save_password_dont_save_password_button, "button", () => {
-			this.closePrompt();
-		});
+        login_save_password_save_password_button_hover.on("pointerout", () => {
+            login_save_password_save_password_button.visible = true;
+            login_save_password_save_password_button_hover.visible = false;
+        });
 
-		this.setupButton(login_save_password_learn_more_button, "learnButton", () => {
-			// TODO: learn more page redirect
-		});
+        login_save_password_save_password_button_hover.on("pointerdown", () => {
+            enableRememberMeBoxes(this.sceneManager.get("LoginScene"));
+            this.sceneManager.resume(SCENE_LOGIN);
+            this.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
+        });
 
-		this.setupButton(login_save_password_exit_button, "close", () => {
-			this.closePrompt();
-		});
-		// All interactive events end here
+        login_save_password_dont_save_password_button.on("pointerover", () => {
+            login_save_password_dont_save_password_button.visible = false;
+            login_save_password_dont_save_password_button_hover.visible = true;
+        });
 
-		const slides = [
-			{ x: 291.2, y: 233.3 },
-			{ x: 272.2, y: 217.3 },
-			{ x: 306.2, y: 255.3 }
-		];
-		let idx = 0;
+        login_save_password_dont_save_password_button_hover.on("pointerout", () => {
+            login_save_password_dont_save_password_button.visible = true;
+            login_save_password_dont_save_password_button_hover.visible = false;
+        });
 
-		const showSlide = () => {
-			const slide = slides[idx];
-			login_save_password_illustration.setFrame(`save-password/illustration${idx + 1}`);
-			login_save_password_illustration.setPosition(slide.x, slide.y);
-			login_save_password_message.setFrame(`save-password/message${idx + 1}`);
-			idx = (idx + 1) % slides.length;
-		};
+        login_save_password_dont_save_password_button_hover.on("pointerdown", () => {
+            this.sceneManager.resume(SCENE_LOGIN);
+            this.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
+        });
 
-		showSlide();
-		this.time.addEvent({ delay: SLIDE_DELAY, callback: showSlide, loop: true });
+        login_save_password_learn_more_button.on("pointerover", () => {
+            login_save_password_learn_more_button.visible = false;
+            login_save_password_learn_more_button_hover.visible = true;
+        });
 
-		this.sceneManager.sendToTop(SCENE_LOGIN_SHARED_PASSWORD);
+        login_save_password_learn_more_button_hover.on("pointerout", () => {
+            login_save_password_learn_more_button.visible = true;
+            login_save_password_learn_more_button_hover.visible = false;
+        });
+
+        login_save_password_learn_more_button_hover.on("pointerdown", () => {
+            // learn more page redirect here + close scene
+        });
+
+        login_save_password_exit_button.on("pointerover", () => {
+            login_save_password_exit_button.visible = false;
+            login_save_password_exit_button_hover.visible = true;
+        });
+
+        login_save_password_exit_button_hover.on("pointerout", () => {
+            login_save_password_exit_button.visible = true;
+            login_save_password_exit_button_hover.visible = false;
+        });
+
+        login_save_password_exit_button_hover.on("pointerdown", () => {
+            this.sceneManager.stop('LoginSavePasswordPromptScene');
+            this.sceneManager.resume('LoginScene');
+        });
+        // All interactive events end here
+
+        const totalWarningImages = Object.entries(getWarningImages()).length;
+        let imageIndex = 0;
+        let lastUsedImage = null;
+        let lastUsedText = null;
+
+        this.warningImageInterval = this.time.addEvent({
+            delay: this.warningLoopInterval * 1000,
+            callback: () => {
+                if(lastUsedImage !== null) {
+                    lastUsedImage.destroy();
+                }
+
+                if(lastUsedText !== null) {
+                    lastUsedText.destroy();
+                }
+
+                const {image, text} = showWarningImage(this, imageIndex);
+                lastUsedImage = image;
+                lastUsedText = text;
+
+                if(imageIndex === totalWarningImages - 1) {
+                    imageIndex = 0;
+                    return;
+                }
+
+                imageIndex = imageIndex + 1;
+            },
+            callbackScope: this,
+            loop: true,
+        });
+        
+        // Instantly start the loop
+        this.warningImageInterval.callback(this.warningImageInterval.callbackScope);
+        this.sceneManager.sendToTop(SCENE_LOGIN_SHARED_PASSWORD);
+
+        this.events.once("shutdown", this.shutdown, this);
 	}
 
-	setupButton(button, frame, onClick) {
-		button.on("pointerover", () => {
-			button.setFrame(`save-password/${frame}Over`);
-		});
-
-		button.on("pointerout", () => {
-			button.setFrame(`save-password/${frame}`);
-		});
-
-		button.on("pointerdown", () => {
-			button.setFrame(`save-password/${frame}Down`);
-		});
-
-		button.on("pointerup", () => {
-			button.setFrame(`save-password/${frame}Over`);
-			onClick();
-		});
-	}
-
-	closePrompt() {
-		this.sceneManager.resume(SCENE_LOGIN);
-		this.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
-	}
+    shutdown() {
+        this.warningImageInterval.destroy();
+    }
 }
