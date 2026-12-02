@@ -1,0 +1,167 @@
+{
+  "textures": [
+    {
+      "image": "moderator-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1404,
+        "h": 1275
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "moderator/background",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1404,
+            "h": 846
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1404,
+            "h": 846
+          },
+          "sourceSize": {
+            "w": 1404,
+            "h": 846
+          }
+        },
+        {
+          "filename": "moderator/badge",
+          "frame": {
+            "x": 580,
+            "y": 848,
+            "w": 174,
+            "h": 173
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 173
+          },
+          "sourceSize": {
+            "w": 174,
+            "h": 173
+          }
+        },
+        {
+          "filename": "moderator/close",
+          "frame": {
+            "x": 373,
+            "y": 1174,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "moderator/info",
+          "frame": {
+            "x": 0,
+            "y": 848,
+            "w": 578,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 578,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 578,
+            "h": 221
+          }
+        },
+        {
+          "filename": "moderator/quizButton",
+          "frame": {
+            "x": 0,
+            "y": 1071,
+            "w": 371,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 371,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 371,
+            "h": 101
+          }
+        },
+        {
+          "filename": "moderator/quizButtonDown",
+          "frame": {
+            "x": 0,
+            "y": 1174,
+            "w": 371,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 371,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 371,
+            "h": 101
+          }
+        },
+        {
+          "filename": "moderator/quizButtonOver",
+          "frame": {
+            "x": 373,
+            "y": 1071,
+            "w": 371,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 371,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 371,
+            "h": 101
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

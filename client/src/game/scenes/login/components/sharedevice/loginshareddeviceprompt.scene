@@ -1,138 +1,117 @@
 {
-    "id": "03c8c3fe-243c-41de-9e9b-736f5c192a2c",
-    "sceneType": "SCENE",
-    "settings": {
-        "preloadPackFiles": [],
-        "createMethodName": "editorCreate",
-        "sceneKey": "LoginSharedDevicePromptScene",
-        "borderWidth": 1520,
-        "borderHeight": 960
-    },
-    "displayList": [
-        {
-            "type": "Image",
-            "id": "36d25cb7-2b62-4a63-b9f7-f02164c68934",
-            "label": "login_shared_device_background",
-            "scope": "METHOD",
-            "texture": {
-                "key": "login",
-                "frame": "login-screen/itembg4"
-            },
-            "x": -37,
-            "y": 87,
-            "scaleX": 1.0529225673113631,
-            "scaleY": 1.2645247416470615,
-            "originX": -0.5,
-            "originY": -0.5
-        },
-        {
-            "type": "Image",
-            "id": "2c2fed9b-e586-457c-af03-5f910ea4ba83",
-            "label": "login_shared_device_no_button",
-            "scope": "METHOD",
-            "texture": {
-                "key": "login",
-                "frame": "login-screen/learnButton"
-            },
-            "x": 840,
-            "y": 555,
-            "scaleX": 0.9009751228615204,
-            "scaleY": 1.275523782595144,
-            "originX": 0,
-            "originY": 0
-        },
-        {
-            "type": "Image",
-            "id": "88c928fa-e125-4dd3-9d7d-c0af17caee26",
-            "label": "login_shared_device_yes_button",
-            "scope": "METHOD",
-            "texture": {
-                "key": "login",
-                "frame": "login-screen/learnButton"
-            },
-            "x": 529,
-            "y": 555,
-            "scaleX": 0.9009751228615204,
-            "scaleY": 1.275523782595144,
-            "originX": 0,
-            "originY": 0
-        },
-        {
-            "type": "Image",
-            "id": "77c33fcf-4221-478a-bdb1-274dd3fb16be",
-            "label": "login_shared_device_no_button_hover",
-            "scope": "METHOD",
-            "texture": {
-                "key": "login",
-                "frame": "login-screen/learnButtonHover"
-            },
-            "x": 841,
-            "y": 556,
-            "scaleX": 0.9009751228615204,
-            "scaleY": 1.275523782595144,
-            "originX": 0,
-            "originY": 0,
-            "visible": false
-        },
-        {
-            "type": "Image",
-            "id": "827be020-ba1f-42d9-b73b-ae9d9d593672",
-            "label": "login_shared_device_yes_button_hover",
-            "scope": "METHOD",
-            "texture": {
-                "key": "login",
-                "frame": "login-screen/learnButtonHover"
-            },
-            "x": 530,
-            "y": 555,
-            "scaleX": 0.9009751228615204,
-            "scaleY": 1.275523782595144,
-            "originX": 0,
-            "originY": 0,
-            "visible": false
-        },
-        {
-            "type": "BitmapText",
-            "id": "9dd70eca-8e76-4400-989d-ff53b1bf7195",
-            "label": "login_shared_device_wait_people_text",
-            "scope": "METHOD",
-            "x": 573,
-            "y": 348,
-            "scaleX": 1.074251717005933,
-            "scaleY": 1.1516731758506966,
-            "text": "                WAIT!\n   Do other people use this\n             computer?",
-            "font": "BurbankSmallBold",
-            "fontSize": 32,
-            "letterSpacing": 1
-        },
-        {
-            "type": "BitmapText",
-            "id": "d8224a1d-2f6b-4afe-af9a-9aaa1170d1c6",
-            "label": "login_shared_device_yes_button_text",
-            "scope": "METHOD",
-            "x": 597,
-            "y": 577,
-            "text": "Yes",
-            "font": "BurbankSmallBold",
-            "fontSize": 36
-        },
-        {
-            "type": "BitmapText",
-            "id": "d3ed6cc8-2f44-4b53-a613-ebfde5ee79a8",
-            "label": "login_shared_device_no_button_text",
-            "scope": "METHOD",
-            "x": 921,
-            "y": 576,
-            "text": "No",
-            "font": "BurbankSmallBold",
-            "fontSize": 36
-        }
-    ],
-    "plainObjects": [],
-    "meta": {
-        "app": "Phaser Editor - Scene Editor",
-        "url": "https://phaser.io/editor",
-        "contentType": "phasereditor2d.core.scene.SceneContentType",
-        "version": 5
-    }
+ "version": 2,
+ "nextId": 6,
+ "objects": [
+  {
+   "id": "o1",
+   "name": "login_shared_device_blocker",
+   "x": 760,
+   "y": 480,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 1520,
+   "height": 960,
+   "type": "rectangle",
+   "fill": "#000000",
+   "fillAlpha": 0.25,
+   "stroke": "#ffffff",
+   "strokeWidth": 0
+  },
+  {
+   "id": "o2",
+   "name": "login_shared_device_background",
+   "x": 398,
+   "y": 276,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/login/sharedevice.json",
+   "frame": "share-device/panel",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o3",
+   "name": "login_shared_device_yes_button",
+   "x": 509.8,
+   "y": 531.5,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/login/sharedevice.json",
+   "frame": "share-device/button",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o4",
+   "name": "login_shared_device_no_button",
+   "x": 789.9,
+   "y": 531.5,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/login/sharedevice.json",
+   "frame": "share-device/button",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o5",
+   "name": "login_shared_device_text",
+   "x": 495.1,
+   "y": 354.5,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/login/sharedevice.json",
+   "frame": "share-device/text",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  }
+ ],
+ "interactions": [],
+ "lists": [],
+ "settings": {},
+ "width": 1520,
+ "height": 960,
+ "background": "#1e2229",
+ "meta": {
+  "app": "Phaser Scene Editor",
+  "version": "1.1.0",
+  "url": "https://github.com/x7/Phaser-Editor",
+  "contentType": "phaser-scene-editor.scene"
+ }
 }

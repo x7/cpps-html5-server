@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../assets/assetTypes.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
-import { SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS_ERROR } from '../sceneNames.js';
+import { SCENE_SERVER_SELECTION } from '../sceneNames.js';
+import { displayError } from '../error/errorHelper.js';
 
 const ATLAS = "unlockitems";
 
@@ -106,8 +107,7 @@ export function closeUnlockItems(scene) {
 }
 
 export function showUnlockItemsError(scene, message) {
-	scene.sceneManager.pause(scene.scene.key);
-	scene.sceneManager.launch(SCENE_UNLOCK_ITEMS_ERROR, { message: message, parentScene: scene.scene.key });
+	displayError({ errorMessage: message });
 }
 
 export function createTextInput(scene, x, y, { maxLength = 16, pattern = null, onSubmit = null } = {}) {
