@@ -52,7 +52,7 @@ export function setupButton(button, name, onClick) {
 		onClick();
 	});
 }
-s
+
 export function createChestBackground(scene, { chestFrame = "chest0026", onBookTab = null, onCodeTab = null } = {}) {
 	addImage(scene, 0, 0, "background");
 	const chest = scene.add.sprite(0, 0, ATLAS, frameName(chestFrame));

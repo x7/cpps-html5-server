@@ -54,7 +54,7 @@ export class LoginSavePasswordPromptScene extends BaseScene {
 		login_save_password_learn_more_button.setOrigin(0, 0);
 
 		// login_save_password_exit_button
-		const login_save_password_exit_button = this.add.image(1208.2, 117.3, "savepassword", "save-password/close");
+		const login_save_password_exit_button = this.add.image(1216.2, 127.3, "savepassword", "save-password/close");
 		login_save_password_exit_button.setOrigin(0, 0);
 
 		// login_save_password_labels

@@ -26,154 +26,142 @@ export class InterfaceScene extends BaseScene {
 
     createContent() {
 		// interface_main_interface_bar_png
-		const interface_main_interface_bar_png = this.add.image(760, 917, "interface", "interface_main_interface_bar.png");
+		const interface_main_interface_bar_png = this.add.image(760, 915, "interface", "interface_main_interface_bar.png");
 
 		// interface_bottom_bar_emoji_button
-		const interface_bottom_bar_emoji_button = this.add.image(318, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_emoji_button = this.add.image(306.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_dance_button
-		const interface_bottom_bar_dance_button = this.add.image(385, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_dance_button = this.add.image(366.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_snowball_button
-		const interface_bottom_bar_snowball_button = this.add.image(452, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_snowball_button = this.add.image(426.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_chat_input
-		const interface_bottom_bar_chat_input = this.add.image(760, 925, "interface", "interface_chat00010001.png");
-		interface_bottom_bar_chat_input.scaleX = 0.8824765692530303;
-		interface_bottom_bar_chat_input.scaleY = 1.0043159291610997;
+		const interface_bottom_bar_chat_input = this.add.image(749, 922.5, "interface", "interface_chat00010001.png");
 
 		// interface_bottom_bar_chat_button
-		const interface_bottom_bar_chat_button = this.add.image(519, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_chat_button = this.add.image(486.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_settings_button
-		const interface_bottom_bar_settings_button = this.add.image(1275, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_settings_button = this.add.image(1266.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_igloo_button
-		const interface_bottom_bar_igloo_button = this.add.image(1208, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_igloo_button = this.add.image(1206.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_friends_button
-		const interface_bottom_bar_friends_button = this.add.image(1141, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_friends_button = this.add.image(1146.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_player_button
-		const interface_bottom_bar_player_button = this.add.image(1074, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_player_button = this.add.image(1086.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_chat_send_button
-		const interface_bottom_bar_chat_send_button = this.add.image(1006, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_chat_send_button = this.add.image(1026.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_puffle_button
-		const interface_bottom_bar_puffle_button = this.add.image(251, 925, "interface", "interface_main_interface_button0001.png");
+		const interface_bottom_bar_puffle_button = this.add.image(246.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
 		// interface_bottom_bar_puffle_button_hovered
-		const interface_bottom_bar_puffle_button_hovered = this.add.image(251, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_puffle_button_hovered = this.add.image(246.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_puffle_button_hovered.visible = false;
 
 		// interface_bottom_bar_emoji_icon_hovered
-		const interface_bottom_bar_emoji_icon_hovered = this.add.image(318, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_emoji_icon_hovered = this.add.image(306.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_emoji_icon_hovered.visible = false;
 
 		// interface_bottom_bar_dance_button_hovered
-		const interface_bottom_bar_dance_button_hovered = this.add.image(385, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_dance_button_hovered = this.add.image(366.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_dance_button_hovered.visible = false;
 
 		// interface_bottom_bar_snowball_button_hovered
-		const interface_bottom_bar_snowball_button_hovered = this.add.image(452, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_snowball_button_hovered = this.add.image(426.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_snowball_button_hovered.visible = false;
 
 		// interface_bottom_bar_chat_send_button_hovered
-		const interface_bottom_bar_chat_send_button_hovered = this.add.image(1006, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_chat_send_button_hovered = this.add.image(1026.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_chat_send_button_hovered.visible = false;
 
 		// interface_bottom_bar_chat_button_hovered
-		const interface_bottom_bar_chat_button_hovered = this.add.image(519, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_chat_button_hovered = this.add.image(486.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_chat_button_hovered.visible = false;
 
 		// interface_bottom_bar_player_button_hovered
-		const interface_bottom_bar_player_button_hovered = this.add.image(1074, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_player_button_hovered = this.add.image(1086.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_player_button_hovered.visible = false;
 
 		// interface_bottom_bar_friends_button_hovered
-		const interface_bottom_bar_friends_button_hovered = this.add.image(1141, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_friends_button_hovered = this.add.image(1146.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_friends_button_hovered.visible = false;
 
 		// interface_bottom_bar_igloo_button_hovered
-		const interface_bottom_bar_igloo_button_hovered = this.add.image(1208, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_igloo_button_hovered = this.add.image(1206.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_igloo_button_hovered.visible = false;
 
 		// interface_bottom_bar_settings_button_hovered
-		const interface_bottom_bar_settings_button_hovered = this.add.image(1275, 925, "interface", "interface_main_interface_button0002.png");
+		const interface_bottom_bar_settings_button_hovered = this.add.image(1266.5, 922.5, "interface", "interface_main_interface_button0002.png");
 		interface_bottom_bar_settings_button_hovered.visible = false;
 
 		// interface_bottom_bar_chat_send_icon
-		const interface_bottom_bar_chat_send_icon = this.add.image(1006, 923, "interface", "interface_send_chat_icon0001.png");
+		const interface_bottom_bar_chat_send_icon = this.add.image(1028.5, 921.5, "interface", "interface_send_chat_icon0001.png");
 
 		// interface_bottom_bar_chat_icon
-		const interface_bottom_bar_chat_icon = this.add.image(519, 923, "interface", "interface_chat_bubble_icon0001.png");
+		const interface_bottom_bar_chat_icon = this.add.image(486.5, 922.5, "interface", "interface_chat_bubble_icon0001.png");
 
 		// interface_bottom_bar_snowball_icon
-		const interface_bottom_bar_snowball_icon = this.add.image(452, 924, "interface", "inteface_snowball_icon.png");
+		const interface_bottom_bar_snowball_icon = this.add.image(426, 920.5, "interface", "inteface_snowball_icon.png");
 
 		// interface_bottom_bar_dance_icon
-		const interface_bottom_bar_dance_icon = this.add.image(383, 921, "interface", "interface_dance_icon.png");
+		const interface_bottom_bar_dance_icon = this.add.image(367, 919, "interface", "interface_dance_icon.png");
 
 		// interface_bottom_bar_puffle_icon
-		const interface_bottom_bar_puffle_icon = this.add.image(250, 923, "interface", "interface_blue_puffle_icon.png");
+		const interface_bottom_bar_puffle_icon = this.add.image(245.5, 920.5, "interface", "interface_blue_puffle_icon.png");
 
 		// interface_bottom_bar_emoji_icon
-		const interface_bottom_bar_emoji_icon = this.add.image(318, 923, "interface", "interface_emojis_icon.png");
+		const interface_bottom_bar_emoji_icon = this.add.image(306, 921, "interface", "interface_emojis_icon.png");
 
 		// interface_bottom_bar_igloo_icon
-		const interface_bottom_bar_igloo_icon = this.add.image(1208, 925, "interface", "interface_igloo_icon.png");
+		const interface_bottom_bar_igloo_icon = this.add.image(1207, 921.5, "interface", "interface_igloo_icon.png");
 
 		// interface_bottom_bar_settings_icon
-		const interface_bottom_bar_settings_icon = this.add.image(1275, 924, "interface", "interface_settings_icono.png");
+		const interface_bottom_bar_settings_icon = this.add.image(1266, 920, "interface", "interface_settings_icono.png");
 
 		// interface_bottom_bar_friends_icon
-		const interface_bottom_bar_friends_icon = this.add.image(1141, 923, "interface", "interface_friends_icon.png");
+		const interface_bottom_bar_friends_icon = this.add.image(1146, 922, "interface", "interface_friends_icon.png");
 
 		// interface_bottom_bar_player_icon
-		const interface_bottom_bar_player_icon = this.add.image(1074, 923, "interface", "interface_player_icon.png");
+		const interface_bottom_bar_player_icon = this.add.image(1085.5, 920.5, "interface", "interface_player_icon.png");
 
 		// interface_map_closed
-		const interface_map_closed = this.add.image(100, 886, "interface", "interface_map0001.png");
-		interface_map_closed.scaleX = 0.976832062717823;
+		const interface_map_closed = this.add.image(96, 880, "interface", "interface_map0001.png");
 
 		// interface_newspaper_not_hover
-		const interface_newspaper_not_hover = this.add.image(91, 74, "interface", "interface_newspaper_icon0001.png");
-		interface_newspaper_not_hover.scaleX = 1.1076317855287052;
-		interface_newspaper_not_hover.scaleY = 1.1009334692128427;
+		const interface_newspaper_not_hover = this.add.image(78, 70.5, "interface", "interface_newspaper_icon0001.png");
 
 		// interface_mail_not_hovered
-		const interface_mail_not_hovered = this.add.image(203, 60, "interface", "interface_mail_icon0001.png");
-		interface_mail_not_hovered.scaleX = 1.1076317855287052;
-		interface_mail_not_hovered.scaleY = 1.1009334692128427;
+		const interface_mail_not_hovered = this.add.image(176, 70, "interface", "interface_mail_icon0001.png");
 
 		// interface_moderator_not_hovered
-		const interface_moderator_not_hovered = this.add.image(1429, 74, "interface", "interface_moderator_icon.png");
+		const interface_moderator_not_hovered = this.add.image(1426, 80, "interface", "interface_moderator_icon.png");
 
 		// interface_map_opened
-		const interface_map_opened = this.add.image(100, 886, "interface", "interface_map0002.png");
-		interface_map_opened.scaleX = 0.976832062717823;
+		const interface_map_opened = this.add.image(96, 880, "interface", "interface_map0002.png");
 		interface_map_opened.visible = false;
 
 		// interface_newspaper_hovered
-		const interface_newspaper_hovered = this.add.image(91, 74, "interface", "interface_newspaper_icon0002.png");
-		interface_newspaper_hovered.scaleX = 1.1076317855287052;
-		interface_newspaper_hovered.scaleY = 1.1009334692128427;
+		const interface_newspaper_hovered = this.add.image(78, 70.5, "interface", "interface_newspaper_icon0002.png");
 		interface_newspaper_hovered.visible = false;
 
 		// interface_mail_hovered
-		const interface_mail_hovered = this.add.image(203, 60, "interface", "interface_mail_icon0002.png");
-		interface_mail_hovered.scaleX = 1.1076317855287052;
-		interface_mail_hovered.scaleY = 1.1009334692128427;
+		const interface_mail_hovered = this.add.image(176, 56.5, "interface", "interface_mail_icon0002.png");
 		interface_mail_hovered.visible = false;
 
 		// interface_moderator_hovered
-		const interface_moderator_hovered = this.add.image(1429, 74, "interface", "interface_moderator_icon_hover.png");
+		const interface_moderator_hovered = this.add.image(1426, 80, "interface", "interface_moderator_icon_hover.png");
 		interface_moderator_hovered.visible = false;
 
         // Dom elements start here
 		const topLeft = interface_bottom_bar_chat_input.getTopLeft();
-		const paddingLeft = 45;
+		const paddingLeft = 60;
 		const paddingRight = 40;
 		const inputX = topLeft.x + paddingLeft;
 		const inputY = interface_bottom_bar_chat_input.y - 27;  

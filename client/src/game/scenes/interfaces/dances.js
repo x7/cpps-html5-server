@@ -11,58 +11,58 @@ export class InterfaceDanceScene extends BaseScene {
     
     createContent() {
         // interface_dance_box_png
-		const interface_dance_box_png = this.add.image(382, 655, "interface", "interface_dance_box.png");
+		const interface_dance_box_png = this.add.image(367, 666, "interface", "interface_dance_box.png");
 
 		// interface_emoji_button_sitting_down_bottom_left
-		const interface_emoji_button_sitting_down_bottom_left = this.add.image(351, 815, "interface", "interface_emoji_button0001.png");
+		const interface_emoji_button_sitting_down_bottom_left = this.add.image(335.1, 826, "interface", "interface_emoji_button0001.png");
 
 		// interface_emoji_button_sitting_down_bottom_right
-		const interface_emoji_button_sitting_down_bottom_right = this.add.image(415, 815, "interface", "interface_emoji_button0001.png");
+		const interface_emoji_button_sitting_down_bottom_right = this.add.image(399, 826, "interface", "interface_emoji_button0001.png");
 
 		// interface_emoji_button_sitting_down_top_left
-		const interface_emoji_button_sitting_down_top_left = this.add.image(351, 751, "interface", "interface_emoji_button0001.png");
+		const interface_emoji_button_sitting_down_top_left = this.add.image(335.1, 762, "interface", "interface_emoji_button0001.png");
 
 		// interface_emoji_button_sitting_down_top_right
-		const interface_emoji_button_sitting_down_top_right = this.add.image(415, 751, "interface", "interface_emoji_button0001.png");
+		const interface_emoji_button_sitting_down_top_right = this.add.image(399, 762, "interface", "interface_emoji_button0001.png");
 
 		// interface_emoji_button_penguin_wave
-		const interface_emoji_button_penguin_wave = this.add.image(382, 656, "interface", "interface_big_white_buttons0001.png");
+		const interface_emoji_button_penguin_wave = this.add.image(367, 666, "interface", "interface_big_white_buttons0001.png");
 
 		// interface_emoji_button_penguin_default_dance
-		const interface_emoji_button_penguin_default_dance = this.add.image(382, 529, "interface", "interface_big_white_buttons0001.png");
+		const interface_emoji_button_penguin_default_dance = this.add.image(367, 538, "interface", "interface_big_white_buttons0001.png");
 
 		// interface_emoji_button_penguin_default_dance_hover
-		const interface_emoji_button_penguin_default_dance_hover = this.add.image(382, 529, "interface", "interface_big_white_buttons0002.png");
+		const interface_emoji_button_penguin_default_dance_hover = this.add.image(367, 538, "interface", "interface_big_white_buttons0002.png");
 		interface_emoji_button_penguin_default_dance_hover.visible = false;
 
 		// interface_emoji_button_penguin_wave_hover
-		const interface_emoji_button_penguin_wave_hover = this.add.image(382, 656, "interface", "interface_big_white_buttons0002.png");
+		const interface_emoji_button_penguin_wave_hover = this.add.image(367, 666, "interface", "interface_big_white_buttons0002.png");
 		interface_emoji_button_penguin_wave_hover.visible = false;
 
 		// interface_emoji_button_sitting_down_top_left_hover
-		const interface_emoji_button_sitting_down_top_left_hover = this.add.image(351, 751, "interface", "interface_emoji_button0002.png");
+		const interface_emoji_button_sitting_down_top_left_hover = this.add.image(335.1, 762, "interface", "interface_emoji_button0002.png");
 		interface_emoji_button_sitting_down_top_left_hover.visible = false;
 
 		// interface_emoji_button_sitting_down_top_right_hover
-		const interface_emoji_button_sitting_down_top_right_hover = this.add.image(415, 751, "interface", "interface_emoji_button0002.png");
+		const interface_emoji_button_sitting_down_top_right_hover = this.add.image(399, 762, "interface", "interface_emoji_button0002.png");
 		interface_emoji_button_sitting_down_top_right_hover.visible = false;
 
 		// interface_emoji_button_sitting_down_bottom_left_hover
-		const interface_emoji_button_sitting_down_bottom_left_hover = this.add.image(351, 815, "interface", "interface_emoji_button0002.png");
+		const interface_emoji_button_sitting_down_bottom_left_hover = this.add.image(335.1, 826, "interface", "interface_emoji_button0002.png");
 		interface_emoji_button_sitting_down_bottom_left_hover.visible = false;
 
 		// interface_emoji_button_sitting_down_bottom_right_hover
-		const interface_emoji_button_sitting_down_bottom_right_hover = this.add.image(415, 815, "interface", "interface_emoji_button0002.png");
+		const interface_emoji_button_sitting_down_bottom_right_hover = this.add.image(399, 826, "interface", "interface_emoji_button0002.png");
 		interface_emoji_button_sitting_down_bottom_right_hover.visible = false;
 
 		// interface_emoji_button_penguin_sat_down_image
-		const interface_emoji_button_penguin_sat_down_image = this.add.image(383, 781, "interface", "interface_dances_penguin_sitting.png");
+		const interface_emoji_button_penguin_sat_down_image = this.add.image(366, 797, "interface", "interface_dances_penguin_sitting.png");
 
 		// interface_emoji_button_penguin_wave_image
-		const interface_emoji_button_penguin_wave_image = this.add.image(383, 653, "interface", "interface_dances_penguin_waving.png");
+		const interface_emoji_button_penguin_wave_image = this.add.image(369, 668.5, "interface", "interface_dances_penguin_waving.png");
 
 		// interface_emoji_button_penguin_dance_image
-		const interface_emoji_button_penguin_dance_image = this.add.image(383, 527, "interface", "interface_dances_penguin_dancing.png");
+		const interface_emoji_button_penguin_dance_image = this.add.image(367, 533, "interface", "interface_dances_penguin_dancing.png");
 
         // Setting all interactives sprites starts here
         interface_emoji_button_sitting_down_bottom_right.setInteractive({ useHandCursor: true });
@@ -188,27 +188,15 @@ export class InterfaceDanceScene extends BaseScene {
             const x = pointer.worldX;
             const y = pointer.worldY;
 
-            if(x < 347 && y > 880) {
+            if(y > 892 && (x < 327 || x > 407)) {
                 this.sceneManager.stop(SCENE_INTERFACE_DANCE);
             }
 
-            if(x > 415 && y > 880) {
+            if(x < 268 || x > 467) {
                 this.sceneManager.stop(SCENE_INTERFACE_DANCE);
             }
 
-            if(x < 314 && y < 880) {
-                this.sceneManager.stop(SCENE_INTERFACE_DANCE);
-            }
-
-            if(x > 450) {
-                this.sceneManager.stop(SCENE_INTERFACE_DANCE);
-            }
-
-            if(y < 450) {
-                this.sceneManager.stop(SCENE_INTERFACE_DANCE);
-            }
-
-            if(y > 935) {
+            if(y < 432 || y > 960) {
                 this.sceneManager.stop(SCENE_INTERFACE_DANCE);
             }
         });
