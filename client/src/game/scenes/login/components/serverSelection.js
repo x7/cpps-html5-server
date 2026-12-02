@@ -1,6 +1,6 @@
 import { BaseScene } from '../../baseScene';
 import { ASSET_TYPES } from '../../../assets/assetTypes';
-import { SCENE_ROOM_TOWN, SCENE_SERVER_SELECTION } from '../../sceneNames';
+import { SCENE_ROOM_TOWN, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS } from '../../sceneNames';
 import { displayLoading, removeLoading } from '../../loading/loadingHelper';
 import { connect, getManager } from '../../../../network/network';
 import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_TEST } from '../../../../network/topics';
@@ -97,9 +97,18 @@ export class ServerSelectionScene extends BaseScene {
 
 		this.suggestedServers.add([server_selection_static, server_selection_unlock_items_button, server_selection_more_servers_button]);
 
-		// TODO: redemption
 		server_selection_unlock_items_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		server_selection_more_servers_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+
+		server_selection_unlock_items_button.on("pointerup", () => {
+			displayLoading(SCENE_SERVER_SELECTION, "Loading Unlock Items");
+			removeLoading({
+				currentScene: SCENE_SERVER_SELECTION,
+				goToScene: SCENE_UNLOCK_ITEMS,
+				goToSceneText: null,
+				callback: null
+			});
+		});
 
 		server_selection_more_servers_button.on("pointerup", () => {
 			this.showMoreServers(true);

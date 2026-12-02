@@ -3,11 +3,16 @@ import { LoadingScene } from "./loading/loading.js";
 import { StartScene } from "./start/start.js";
 import { RegisterScene } from './register/register.js';
 import { LoginScene } from "./login/login.js";
-import { SharedDevicePromptScene } from "./login/components/sharedDevicePrompt.js";
+import { SharedDevicePromptScene } from "./login/components/sharedevice/sharedDevicePrompt.js";
 import { LoginSavePasswordPromptScene } from "./login/components/savepassword/savePasswordPrompt.js";
 import { ErrorScene } from "./error/error.js";
 import { TownScene } from "./world/rooms/town/town.js";
 import { ServerSelectionScene } from "./login/components/serverSelection.js";
+import { UnlockItemsScene } from "./unlockitems/start/unlockItemsStart.js";
+import { UnlockItemsEnterCodeScene } from "./unlockitems/entercode/unlockItemsEnterCode.js";
+import { UnlockItemsChooseBookScene } from "./unlockitems/choosebook/unlockItemsChooseBook.js";
+import { UnlockItemsBookQuestionScene } from "./unlockitems/bookquestion/unlockItemsBookQuestion.js";
+import { UnlockItemsErrorScene } from "./unlockitems/error/unlockItemsError.js";
 import { MapScene } from "./interfaces/map.js";
 import { InterfaceScene } from "./interfaces/interface";
 import { DanceclubScene } from "./world/rooms/danceclub/danceclub.js";
@@ -73,6 +78,11 @@ export const classScenes = {
     "loginsavepasswordpromptscene": LoginSavePasswordPromptScene,
     "errorscene": ErrorScene,
     "serverselectionscene": ServerSelectionScene,
+    "unlockitemsscene": UnlockItemsScene,
+    "unlockitemsentercodescene": UnlockItemsEnterCodeScene,
+    "unlockitemschoosebookscene": UnlockItemsChooseBookScene,
+    "unlockitemsbookquestionscene": UnlockItemsBookQuestionScene,
+    "unlockitemserrorscene": UnlockItemsErrorScene,
     "townscene": TownScene,
     "interfacescene": InterfaceScene,
     "mapscene": MapScene,
