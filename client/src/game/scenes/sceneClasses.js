@@ -41,6 +41,8 @@ import { InterfaceQuickChatScene } from "./interfaces/quickChat/quickChat.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
+import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js";
+import { UnderwaterNoteScene } from "./closeups/underwaternote/underwaternote.js";
 import { BookRoomScene } from "./world/rooms/bookroom/bookroom.js";
 import { LoungeScene } from "./world/rooms/lounge/lounge.js";
 import { IceRinkScene } from "./world/rooms/icerink/icerink.js";
@@ -115,6 +117,8 @@ export const classScenes = {
     "interfacemoderatorscene": InterfaceModeratorScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
+    "rockhoppernotescene": RockhopperNoteScene,
+    "underwaternotescene": UnderwaterNoteScene,
     "bookroomscene": BookRoomScene,
     "loungescene": LoungeScene,
     "icerinkscene": IceRinkScene,

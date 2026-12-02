@@ -1,0 +1,62 @@
+{
+  "textures": [
+    {
+      "image": "underwaternote-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 792,
+        "h": 961
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "underwaternote/close",
+          "frame": {
+            "x": 0,
+            "y": 901,
+            "w": 59,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 59,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 59,
+            "h": 60
+          }
+        },
+        {
+          "filename": "underwaternote/note",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 792,
+            "h": 899
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 792,
+            "h": 899
+          },
+          "sourceSize": {
+            "w": 792,
+            "h": 899
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

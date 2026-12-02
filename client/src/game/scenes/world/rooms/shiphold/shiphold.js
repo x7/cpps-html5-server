@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
+import { SCENE_CLOSEUP_ROCKHOPPER_NOTE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 
@@ -175,6 +175,10 @@ export class ShipHoldScene extends RoomScene {
 
 		shiphold_note_btn.on("pointerout", () => {
 			shiphold_note_btn_down_over.visible = false;
+		});
+
+		shiphold_note_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_ROCKHOPPER_NOTE);
 		});
 		// All interactive events end here
 
