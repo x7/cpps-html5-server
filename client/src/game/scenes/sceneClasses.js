@@ -39,6 +39,7 @@ import { InterfaceDanceScene } from "./interfaces/dance/dances.js";
 import { InterfaceEmojiScene } from "./interfaces/emojis/emojis.js";
 import { InterfaceQuickChatScene } from "./interfaces/quickChat/quickChat.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
+import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
 import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js";
@@ -115,6 +116,7 @@ export const classScenes = {
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacequickchatscene": InterfaceQuickChatScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
+    "interfacesafetyquizscene": InterfaceSafetyQuizScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
     "rockhoppernotescene": RockhopperNoteScene,

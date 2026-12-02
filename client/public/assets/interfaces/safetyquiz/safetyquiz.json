@@ -1,0 +1,6417 @@
+{
+  "textures": [
+    {
+      "image": "safetyquiz-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2043,
+        "h": 2047
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "safetyquiz/answers/q1a1/correct",
+          "frame": {
+            "x": 1406,
+            "y": 1606,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a4/up",
+          "frame": {
+            "x": 1406,
+            "y": 1716,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 711,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a1/correct",
+          "frame": {
+            "x": 0,
+            "y": 1826,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a4/up",
+          "frame": {
+            "x": 0,
+            "y": 1936,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 711,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a1/correct",
+          "frame": {
+            "x": 526,
+            "y": 1826,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a4/up",
+          "frame": {
+            "x": 526,
+            "y": 1936,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 711,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a1/correct",
+          "frame": {
+            "x": 1052,
+            "y": 1826,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a4/up",
+          "frame": {
+            "x": 1052,
+            "y": 1936,
+            "w": 524,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 711,
+            "w": 524,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0001",
+          "frame": {
+            "x": 0,
+            "y": 2046,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 2,
+            "h": 2
+          }
+        },
+        {
+          "filename": "safetyquiz/congrats",
+          "frame": {
+            "x": 0,
+            "y": 917,
+            "w": 1404,
+            "h": 846
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1404,
+            "h": 846
+          },
+          "sourceSize": {
+            "w": 1404,
+            "h": 846
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot1_correct",
+          "frame": {
+            "x": 2012,
+            "y": 1072,
+            "w": 30,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 910,
+            "y": 258,
+            "w": 30,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot1_number",
+          "frame": {
+            "x": 2027,
+            "y": 0,
+            "w": 16,
+            "h": 23
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 916,
+            "y": 261,
+            "w": 16,
+            "h": 23
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot1_wrong",
+          "frame": {
+            "x": 2012,
+            "y": 1339,
+            "w": 25,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 912,
+            "y": 257,
+            "w": 25,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot2_correct",
+          "frame": {
+            "x": 2012,
+            "y": 1177,
+            "w": 29,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 980,
+            "y": 265,
+            "w": 29,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot2_number",
+          "frame": {
+            "x": 2012,
+            "y": 1500,
+            "w": 24,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 981,
+            "y": 267,
+            "w": 24,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot2_wrong",
+          "frame": {
+            "x": 2012,
+            "y": 1283,
+            "w": 25,
+            "h": 26
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 982,
+            "y": 264,
+            "w": 25,
+            "h": 26
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot3_correct",
+          "frame": {
+            "x": 2012,
+            "y": 1098,
+            "w": 30,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1049,
+            "y": 272,
+            "w": 30,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot3_number",
+          "frame": {
+            "x": 2012,
+            "y": 1366,
+            "w": 25,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1051,
+            "y": 274,
+            "w": 25,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot3_wrong",
+          "frame": {
+            "x": 2012,
+            "y": 1229,
+            "w": 26,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1051,
+            "y": 272,
+            "w": 26,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot4_correct",
+          "frame": {
+            "x": 2012,
+            "y": 1150,
+            "w": 29,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1118,
+            "y": 279,
+            "w": 29,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot4_number",
+          "frame": {
+            "x": 2012,
+            "y": 1474,
+            "w": 25,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1119,
+            "y": 282,
+            "w": 25,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot4_wrong",
+          "frame": {
+            "x": 2012,
+            "y": 1393,
+            "w": 25,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1120,
+            "y": 279,
+            "w": 25,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot5_correct",
+          "frame": {
+            "x": 2012,
+            "y": 1203,
+            "w": 29,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1189,
+            "y": 287,
+            "w": 29,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot5_number",
+          "frame": {
+            "x": 2012,
+            "y": 1420,
+            "w": 25,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1190,
+            "y": 289,
+            "w": 25,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot5_wrong",
+          "frame": {
+            "x": 2012,
+            "y": 1256,
+            "w": 26,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1190,
+            "y": 286,
+            "w": 26,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot6_congrats",
+          "frame": {
+            "x": 0,
+            "y": 1765,
+            "w": 49,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1248,
+            "y": 281,
+            "w": 49,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot6_correct",
+          "frame": {
+            "x": 2012,
+            "y": 1124,
+            "w": 30,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1258,
+            "y": 294,
+            "w": 30,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot6_number",
+          "frame": {
+            "x": 2012,
+            "y": 1447,
+            "w": 25,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1260,
+            "y": 296,
+            "w": 25,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot6_tryagain",
+          "frame": {
+            "x": 51,
+            "y": 1765,
+            "w": 49,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1248,
+            "y": 281,
+            "w": 49,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/dot6_wrong",
+          "frame": {
+            "x": 2012,
+            "y": 1311,
+            "w": 25,
+            "h": 26
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1260,
+            "y": 293,
+            "w": 25,
+            "h": 26
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/track1",
+          "frame": {
+            "x": 1578,
+            "y": 1919,
+            "w": 396,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 900,
+            "y": 245,
+            "w": 396,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/track7",
+          "frame": {
+            "x": 1578,
+            "y": 1826,
+            "w": 403,
+            "h": 91
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 900,
+            "y": 245,
+            "w": 403,
+            "h": 91
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0001",
+          "frame": {
+            "x": 0,
+            "y": 2046,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 2,
+            "h": 2
+          }
+        },
+        {
+          "filename": "safetyquiz/question1",
+          "frame": {
+            "x": 1421,
+            "y": 0,
+            "w": 604,
+            "h": 536
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 773,
+            "y": 306,
+            "w": 604,
+            "h": 536
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/question2",
+          "frame": {
+            "x": 1421,
+            "y": 538,
+            "w": 604,
+            "h": 532
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 773,
+            "y": 310,
+            "w": 604,
+            "h": 532
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/question3",
+          "frame": {
+            "x": 1406,
+            "y": 1072,
+            "w": 604,
+            "h": 532
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 773,
+            "y": 310,
+            "w": 604,
+            "h": 532
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/quiz",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1419,
+            "h": 915
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1419,
+            "h": 915
+          },
+          "sourceSize": {
+            "w": 1419,
+            "h": 915
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0001",
+          "frame": {
+            "x": 0,
+            "y": 2046,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 2,
+            "h": 2
+          }
+        }
+      ]
+    },
+    {
+      "image": "safetyquiz-1.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2010,
+        "h": 2036
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "safetyquiz/answers/q1a1/up",
+          "frame": {
+            "x": 1406,
+            "y": 1602,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a2/correct",
+          "frame": {
+            "x": 0,
+            "y": 1711,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 810,
+            "y": 574,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a2/wrong",
+          "frame": {
+            "x": 0,
+            "y": 1820,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 810,
+            "y": 574,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a3/correct",
+          "frame": {
+            "x": 0,
+            "y": 1929,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 643,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a3/up",
+          "frame": {
+            "x": 526,
+            "y": 1711,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 642,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a3/wrong",
+          "frame": {
+            "x": 526,
+            "y": 1820,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 643,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a4/correct",
+          "frame": {
+            "x": 526,
+            "y": 1929,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 712,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a1/up",
+          "frame": {
+            "x": 1052,
+            "y": 1711,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a2/correct",
+          "frame": {
+            "x": 1052,
+            "y": 1820,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 810,
+            "y": 574,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a2/wrong",
+          "frame": {
+            "x": 1052,
+            "y": 1929,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 810,
+            "y": 574,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/intro",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1404,
+            "h": 846
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1404,
+            "h": 846
+          },
+          "sourceSize": {
+            "w": 1404,
+            "h": 846
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/track2",
+          "frame": {
+            "x": 1578,
+            "y": 1711,
+            "w": 396,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 900,
+            "y": 245,
+            "w": 396,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/track3",
+          "frame": {
+            "x": 1578,
+            "y": 1797,
+            "w": 396,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 900,
+            "y": 245,
+            "w": 396,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/track4",
+          "frame": {
+            "x": 1578,
+            "y": 1883,
+            "w": 396,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 900,
+            "y": 245,
+            "w": 396,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/question4",
+          "frame": {
+            "x": 1406,
+            "y": 0,
+            "w": 604,
+            "h": 532
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 773,
+            "y": 310,
+            "w": 604,
+            "h": 532
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/question5",
+          "frame": {
+            "x": 1406,
+            "y": 534,
+            "w": 604,
+            "h": 532
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 773,
+            "y": 310,
+            "w": 604,
+            "h": 532
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/question6",
+          "frame": {
+            "x": 1406,
+            "y": 1068,
+            "w": 604,
+            "h": 532
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 773,
+            "y": 310,
+            "w": 604,
+            "h": 532
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/tryagain",
+          "frame": {
+            "x": 0,
+            "y": 848,
+            "w": 1404,
+            "h": 846
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1404,
+            "h": 846
+          },
+          "sourceSize": {
+            "w": 1404,
+            "h": 846
+          }
+        }
+      ]
+    },
+    {
+      "image": "safetyquiz-2.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2048,
+        "h": 2048
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "safetyquiz/answers/q1a1/wrong",
+          "frame": {
+            "x": 1052,
+            "y": 1291,
+            "w": 523,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 523,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a2/up",
+          "frame": {
+            "x": 1052,
+            "y": 1401,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 811,
+            "y": 573,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q1a4/wrong",
+          "frame": {
+            "x": 1052,
+            "y": 1510,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 712,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a1/wrong",
+          "frame": {
+            "x": 1052,
+            "y": 1619,
+            "w": 523,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 523,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a2/up",
+          "frame": {
+            "x": 1052,
+            "y": 1729,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 811,
+            "y": 573,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a3/correct",
+          "frame": {
+            "x": 0,
+            "y": 1274,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 643,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a3/up",
+          "frame": {
+            "x": 1080,
+            "y": 637,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 642,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a3/wrong",
+          "frame": {
+            "x": 0,
+            "y": 1383,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 643,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a4/correct",
+          "frame": {
+            "x": 1080,
+            "y": 746,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 712,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q2a4/wrong",
+          "frame": {
+            "x": 1052,
+            "y": 1838,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 712,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q3a1/correct",
+          "frame": {
+            "x": 526,
+            "y": 1274,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 812,
+            "y": 558,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q3a1/up",
+          "frame": {
+            "x": 1080,
+            "y": 855,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 812,
+            "y": 558,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a1/up",
+          "frame": {
+            "x": 0,
+            "y": 1492,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a2/correct",
+          "frame": {
+            "x": 1080,
+            "y": 964,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 810,
+            "y": 574,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a2/wrong",
+          "frame": {
+            "x": 526,
+            "y": 1383,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 810,
+            "y": 574,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a3/correct",
+          "frame": {
+            "x": 1080,
+            "y": 1073,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 643,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a3/up",
+          "frame": {
+            "x": 0,
+            "y": 1601,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 642,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a3/wrong",
+          "frame": {
+            "x": 526,
+            "y": 1492,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 643,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a4/correct",
+          "frame": {
+            "x": 0,
+            "y": 1710,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 712,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q5a1/correct",
+          "frame": {
+            "x": 526,
+            "y": 1274,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 812,
+            "y": 558,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q5a1/up",
+          "frame": {
+            "x": 1080,
+            "y": 855,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 812,
+            "y": 558,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a1/up",
+          "frame": {
+            "x": 526,
+            "y": 1601,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a2/correct",
+          "frame": {
+            "x": 526,
+            "y": 1710,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 810,
+            "y": 574,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a2/wrong",
+          "frame": {
+            "x": 0,
+            "y": 1819,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 810,
+            "y": 574,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a3/correct",
+          "frame": {
+            "x": 526,
+            "y": 1819,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 643,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a3/up",
+          "frame": {
+            "x": 0,
+            "y": 1928,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 642,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a3/wrong",
+          "frame": {
+            "x": 526,
+            "y": 1928,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 804,
+            "y": 643,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a4/correct",
+          "frame": {
+            "x": 1080,
+            "y": 1182,
+            "w": 524,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 712,
+            "w": 524,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0002",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0003",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0004",
+          "frame": {
+            "x": 540,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0005",
+          "frame": {
+            "x": 0,
+            "y": 637,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0006",
+          "frame": {
+            "x": 0,
+            "y": 637,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0007",
+          "frame": {
+            "x": 0,
+            "y": 637,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0008",
+          "frame": {
+            "x": 540,
+            "y": 637,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0009",
+          "frame": {
+            "x": 540,
+            "y": 637,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0010",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0011",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0012",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0013",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0014",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0015",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0016",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0017",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0018",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0019",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0020",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0021",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0022",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0023",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0024",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0025",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0026",
+          "frame": {
+            "x": 1080,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0027",
+          "frame": {
+            "x": 1080,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0028",
+          "frame": {
+            "x": 1080,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0029",
+          "frame": {
+            "x": 1080,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0030",
+          "frame": {
+            "x": 1080,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/bigPuffle/0031",
+          "frame": {
+            "x": 1080,
+            "y": 0,
+            "w": 538,
+            "h": 635
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 74,
+            "y": 252,
+            "w": 538,
+            "h": 635
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/collectBtn/Down",
+          "frame": {
+            "x": 1620,
+            "y": 584,
+            "w": 366,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 582,
+            "y": 722,
+            "w": 366,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/collectBtn/Over",
+          "frame": {
+            "x": 1606,
+            "y": 688,
+            "w": 366,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 582,
+            "y": 722,
+            "w": 366,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/collectBtn/Up",
+          "frame": {
+            "x": 1606,
+            "y": 792,
+            "w": 366,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 582,
+            "y": 722,
+            "w": 366,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/doneBtn/Down",
+          "frame": {
+            "x": 1606,
+            "y": 896,
+            "w": 366,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 582,
+            "y": 722,
+            "w": 366,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/doneBtn/Over",
+          "frame": {
+            "x": 1606,
+            "y": 1000,
+            "w": 366,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 582,
+            "y": 722,
+            "w": 366,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/doneBtn/Up",
+          "frame": {
+            "x": 1606,
+            "y": 1104,
+            "w": 366,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 582,
+            "y": 722,
+            "w": 366,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/introQuizBtn/Down",
+          "frame": {
+            "x": 1620,
+            "y": 275,
+            "w": 371,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 845,
+            "y": 644,
+            "w": 371,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/introQuizBtn/Over",
+          "frame": {
+            "x": 1620,
+            "y": 378,
+            "w": 371,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 845,
+            "y": 644,
+            "w": 371,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/introQuizBtn/Up",
+          "frame": {
+            "x": 1620,
+            "y": 481,
+            "w": 371,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 845,
+            "y": 644,
+            "w": 371,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/track5",
+          "frame": {
+            "x": 1620,
+            "y": 0,
+            "w": 396,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 900,
+            "y": 245,
+            "w": 396,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/progress/track6",
+          "frame": {
+            "x": 1620,
+            "y": 86,
+            "w": 396,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 900,
+            "y": 245,
+            "w": 396,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0033",
+          "frame": {
+            "x": 1850,
+            "y": 1573,
+            "w": 154,
+            "h": 220
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 285,
+            "y": 408,
+            "w": 154,
+            "h": 220
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0034",
+          "frame": {
+            "x": 1850,
+            "y": 1795,
+            "w": 154,
+            "h": 220
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 285,
+            "y": 408,
+            "w": 154,
+            "h": 220
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0035",
+          "frame": {
+            "x": 1577,
+            "y": 1291,
+            "w": 154,
+            "h": 220
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 285,
+            "y": 408,
+            "w": 154,
+            "h": 220
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0038",
+          "frame": {
+            "x": 1800,
+            "y": 1208,
+            "w": 248,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 248,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0039",
+          "frame": {
+            "x": 1577,
+            "y": 1573,
+            "w": 271,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 271,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/tryQuizBtn/Down",
+          "frame": {
+            "x": 1052,
+            "y": 1947,
+            "w": 372,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 648,
+            "y": 601,
+            "w": 372,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/tryQuizBtn/Over",
+          "frame": {
+            "x": 1426,
+            "y": 1947,
+            "w": 372,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 648,
+            "y": 601,
+            "w": 372,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/tryQuizBtn/Up",
+          "frame": {
+            "x": 1620,
+            "y": 172,
+            "w": 372,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 648,
+            "y": 601,
+            "w": 372,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    },
+    {
+      "image": "safetyquiz-3.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2037,
+        "h": 2043
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "safetyquiz/answers/q3a1/wrong",
+          "frame": {
+            "x": 829,
+            "y": 1825,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 812,
+            "y": 558,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q3a2/correct",
+          "frame": {
+            "x": 829,
+            "y": 1934,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 806,
+            "y": 627,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q3a2/up",
+          "frame": {
+            "x": 1354,
+            "y": 1825,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 806,
+            "y": 627,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q3a2/wrong",
+          "frame": {
+            "x": 1354,
+            "y": 1934,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 806,
+            "y": 627,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a1/wrong",
+          "frame": {
+            "x": 304,
+            "y": 1825,
+            "w": 523,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 523,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q5a1/wrong",
+          "frame": {
+            "x": 829,
+            "y": 1825,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 812,
+            "y": 558,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q5a2/correct",
+          "frame": {
+            "x": 829,
+            "y": 1934,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 806,
+            "y": 627,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q5a2/up",
+          "frame": {
+            "x": 1354,
+            "y": 1825,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 806,
+            "y": 627,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q5a2/wrong",
+          "frame": {
+            "x": 1354,
+            "y": 1934,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 806,
+            "y": 627,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a1/wrong",
+          "frame": {
+            "x": 304,
+            "y": 1935,
+            "w": 523,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 817,
+            "y": 504,
+            "w": 523,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0002",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0003",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0004",
+          "frame": {
+            "x": 1879,
+            "y": 1006,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0005",
+          "frame": {
+            "x": 1879,
+            "y": 1152,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0006",
+          "frame": {
+            "x": 1879,
+            "y": 1152,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0007",
+          "frame": {
+            "x": 1879,
+            "y": 1152,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0008",
+          "frame": {
+            "x": 1879,
+            "y": 1298,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0009",
+          "frame": {
+            "x": 1879,
+            "y": 1298,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0010",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0011",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0012",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0013",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0014",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0015",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0016",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0017",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0018",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0019",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0020",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0021",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0022",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0023",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0024",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0025",
+          "frame": {
+            "x": 1879,
+            "y": 860,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0026",
+          "frame": {
+            "x": 1879,
+            "y": 1444,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0027",
+          "frame": {
+            "x": 1879,
+            "y": 1444,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0028",
+          "frame": {
+            "x": 1879,
+            "y": 1444,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0029",
+          "frame": {
+            "x": 1879,
+            "y": 1444,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0030",
+          "frame": {
+            "x": 1879,
+            "y": 1444,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0031",
+          "frame": {
+            "x": 1879,
+            "y": 1444,
+            "w": 153,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 291,
+            "y": 483,
+            "w": 153,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0032",
+          "frame": {
+            "x": 1879,
+            "y": 677,
+            "w": 154,
+            "h": 181
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 285,
+            "y": 447,
+            "w": 154,
+            "h": 181
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0040",
+          "frame": {
+            "x": 492,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0041",
+          "frame": {
+            "x": 0,
+            "y": 197,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0042",
+          "frame": {
+            "x": 0,
+            "y": 197,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0043",
+          "frame": {
+            "x": 796,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0044",
+          "frame": {
+            "x": 796,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0045",
+          "frame": {
+            "x": 1100,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0046",
+          "frame": {
+            "x": 1100,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0047",
+          "frame": {
+            "x": 1404,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0048",
+          "frame": {
+            "x": 1708,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0049",
+          "frame": {
+            "x": 0,
+            "y": 562,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0050",
+          "frame": {
+            "x": 0,
+            "y": 562,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0051",
+          "frame": {
+            "x": 0,
+            "y": 927,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0052",
+          "frame": {
+            "x": 0,
+            "y": 927,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0053",
+          "frame": {
+            "x": 0,
+            "y": 1292,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0054",
+          "frame": {
+            "x": 0,
+            "y": 1657,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0055",
+          "frame": {
+            "x": 304,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0056",
+          "frame": {
+            "x": 304,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0057",
+          "frame": {
+            "x": 304,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0058",
+          "frame": {
+            "x": 304,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0059",
+          "frame": {
+            "x": 608,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0060",
+          "frame": {
+            "x": 608,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0061",
+          "frame": {
+            "x": 912,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0062",
+          "frame": {
+            "x": 912,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0063",
+          "frame": {
+            "x": 1216,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0064",
+          "frame": {
+            "x": 1216,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0065",
+          "frame": {
+            "x": 1520,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0066",
+          "frame": {
+            "x": 608,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0067",
+          "frame": {
+            "x": 608,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0068",
+          "frame": {
+            "x": 608,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0069",
+          "frame": {
+            "x": 912,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0070",
+          "frame": {
+            "x": 1216,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0071",
+          "frame": {
+            "x": 1520,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0072",
+          "frame": {
+            "x": 912,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0073",
+          "frame": {
+            "x": 912,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0074",
+          "frame": {
+            "x": 1216,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0075",
+          "frame": {
+            "x": 1216,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0076",
+          "frame": {
+            "x": 1520,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0077",
+          "frame": {
+            "x": 1520,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/quizReward",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 490,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 100,
+            "y": 651,
+            "w": 490,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0002",
+          "frame": {
+            "x": 1824,
+            "y": 525,
+            "w": 200,
+            "h": 150
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 100,
+            "y": 651,
+            "w": 200,
+            "h": 150
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0003",
+          "frame": {
+            "x": 1824,
+            "y": 365,
+            "w": 213,
+            "h": 158
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 165,
+            "y": 627,
+            "w": 213,
+            "h": 158
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    },
+    {
+      "image": "safetyquiz-4.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1991,
+        "h": 2041
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "safetyquiz/answers/q4a2/up",
+          "frame": {
+            "x": 943,
+            "y": 1825,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 811,
+            "y": 573,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q4a4/wrong",
+          "frame": {
+            "x": 943,
+            "y": 1934,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 712,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a2/up",
+          "frame": {
+            "x": 1468,
+            "y": 1825,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 811,
+            "y": 573,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/answers/q6a4/wrong",
+          "frame": {
+            "x": 1468,
+            "y": 1934,
+            "w": 523,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 798,
+            "y": 712,
+            "w": 523,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0078",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0079",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0080",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0081",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0082",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0083",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0084",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0085",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0086",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0087",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0088",
+          "frame": {
+            "x": 0,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0089",
+          "frame": {
+            "x": 0,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0090",
+          "frame": {
+            "x": 0,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0091",
+          "frame": {
+            "x": 0,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0092",
+          "frame": {
+            "x": 0,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0093",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0094",
+          "frame": {
+            "x": 0,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0095",
+          "frame": {
+            "x": 0,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0096",
+          "frame": {
+            "x": 0,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0097",
+          "frame": {
+            "x": 304,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0098",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0099",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0100",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0101",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0102",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0103",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0104",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0105",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0106",
+          "frame": {
+            "x": 608,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0107",
+          "frame": {
+            "x": 912,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0108",
+          "frame": {
+            "x": 1216,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0109",
+          "frame": {
+            "x": 1520,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0110",
+          "frame": {
+            "x": 304,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0111",
+          "frame": {
+            "x": 304,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0112",
+          "frame": {
+            "x": 304,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0113",
+          "frame": {
+            "x": 304,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0114",
+          "frame": {
+            "x": 608,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0115",
+          "frame": {
+            "x": 912,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0116",
+          "frame": {
+            "x": 1216,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0117",
+          "frame": {
+            "x": 1520,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0118",
+          "frame": {
+            "x": 608,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0119",
+          "frame": {
+            "x": 608,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0120",
+          "frame": {
+            "x": 608,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0121",
+          "frame": {
+            "x": 608,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0122",
+          "frame": {
+            "x": 608,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0123",
+          "frame": {
+            "x": 608,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0124",
+          "frame": {
+            "x": 608,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0125",
+          "frame": {
+            "x": 608,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0126",
+          "frame": {
+            "x": 608,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0127",
+          "frame": {
+            "x": 608,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0128",
+          "frame": {
+            "x": 912,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0129",
+          "frame": {
+            "x": 1216,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0130",
+          "frame": {
+            "x": 1520,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0131",
+          "frame": {
+            "x": 912,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0132",
+          "frame": {
+            "x": 912,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0133",
+          "frame": {
+            "x": 912,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0134",
+          "frame": {
+            "x": 1216,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0135",
+          "frame": {
+            "x": 1216,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0136",
+          "frame": {
+            "x": 1520,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0137",
+          "frame": {
+            "x": 1520,
+            "y": 1095,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0138",
+          "frame": {
+            "x": 1520,
+            "y": 1460,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0009",
+          "frame": {
+            "x": 638,
+            "y": 1825,
+            "w": 303,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 547,
+            "y": 493,
+            "w": 303,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0010",
+          "frame": {
+            "x": 0,
+            "y": 1825,
+            "w": 317,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 611,
+            "y": 472,
+            "w": 317,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/rewardCheck",
+          "frame": {
+            "x": 319,
+            "y": 1825,
+            "w": 317,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 611,
+            "y": 472,
+            "w": 317,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    },
+    {
+      "image": "safetyquiz-5.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1087,
+        "h": 1093
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "safetyquiz/modInfoBtn/Down",
+          "frame": {
+            "x": 554,
+            "y": 365,
+            "w": 336,
+            "h": 93
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1042,
+            "y": 608,
+            "w": 336,
+            "h": 93
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/modInfoBtn/Over",
+          "frame": {
+            "x": 554,
+            "y": 460,
+            "w": 336,
+            "h": 93
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1042,
+            "y": 608,
+            "w": 336,
+            "h": 93
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/modInfoBtn/Up",
+          "frame": {
+            "x": 554,
+            "y": 555,
+            "w": 336,
+            "h": 93
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1042,
+            "y": 608,
+            "w": 336,
+            "h": 93
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0036",
+          "frame": {
+            "x": 841,
+            "y": 650,
+            "w": 246,
+            "h": 247
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 193,
+            "y": 381,
+            "w": 246,
+            "h": 247
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0037",
+          "frame": {
+            "x": 304,
+            "y": 365,
+            "w": 248,
+            "h": 337
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 291,
+            "w": 248,
+            "h": 337
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0139",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0140",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0141",
+          "frame": {
+            "x": 0,
+            "y": 365,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0142",
+          "frame": {
+            "x": 0,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0143",
+          "frame": {
+            "x": 0,
+            "y": 730,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0144",
+          "frame": {
+            "x": 304,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0145",
+          "frame": {
+            "x": 304,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0146",
+          "frame": {
+            "x": 608,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/puffle/0147",
+          "frame": {
+            "x": 608,
+            "y": 0,
+            "w": 302,
+            "h": 363
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 265,
+            "w": 302,
+            "h": 363
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0004",
+          "frame": {
+            "x": 841,
+            "y": 899,
+            "w": 229,
+            "h": 164
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 228,
+            "y": 604,
+            "w": 229,
+            "h": 164
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0005",
+          "frame": {
+            "x": 594,
+            "y": 650,
+            "w": 244,
+            "h": 169
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 292,
+            "y": 582,
+            "w": 244,
+            "h": 169
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0006",
+          "frame": {
+            "x": 580,
+            "y": 890,
+            "w": 259,
+            "h": 175
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 356,
+            "y": 559,
+            "w": 259,
+            "h": 175
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0007",
+          "frame": {
+            "x": 304,
+            "y": 890,
+            "w": 274,
+            "h": 179
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 420,
+            "y": 537,
+            "w": 274,
+            "h": 179
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "safetyquiz/reward/0008",
+          "frame": {
+            "x": 304,
+            "y": 704,
+            "w": 288,
+            "h": 184
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 484,
+            "y": 515,
+            "w": 288,
+            "h": 184
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}
