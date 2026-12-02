@@ -1,7 +1,6 @@
-import { sendChatPacket } from "../../../network/packets/world/chat";
 import { ASSET_TYPES } from "../../assets/assetTypes";
-import { ClientPenguin } from "../../penguin/clientPenguin";
 import { BaseScene } from "../baseScene";
+import { sendChatMessage } from "./interfaceHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_QUICK_CHAT, SCENE_MAP } from "../sceneNames";
 
 // TODO: Fix chat input
@@ -160,42 +159,42 @@ export class InterfaceScene extends BaseScene {
 		interface_moderator_hovered.visible = false;
 
         // Dom elements start here
-		const topLeft = interface_bottom_bar_chat_input.getTopLeft();
-		const paddingLeft = 60;
-		const paddingRight = 40;
-		const inputX = topLeft.x + paddingLeft;
-		const inputY = interface_bottom_bar_chat_input.y - 27;  
-		const inputWidth = interface_bottom_bar_chat_input.displayWidth - paddingLeft - paddingRight;
-
-		this.chatInput = this.add.dom(inputX, inputY, 'input', {
+		this.chatInput = this.add.dom(521, 904, 'input', {
 			position: 'absolute',
-			width: `${inputWidth}px`,
-			height: '50px',
+			width: '476px',
+			height: '38px',
 			background: 'transparent',
 			border: 'none',
 			outline: 'none',
 			color: '#FFFFFF',
-			fontFamily: '"Arial Rounded MT Bold", Nunito, "Varela Round", sans-serif',
-			fontSize: '23px',
-			fontWeight: '700',
+			fontFamily: 'cpBurbankSmall',
+			fontSize: '24px',
 			textAlign: 'left',
 			caretColor: '#FFFFFF',
 			padding: '0',
 			margin: '0',
-			lineHeight: '30px',
+			lineHeight: '38px',
 			pointerEvents: 'auto'
 		});
 
 		this.chatInput.setOrigin(0, 0.5);
-		this.chatInput.setPosition(inputX, inputY);
 		this.chatInput.setDepth(9999);
 
 		this.chatInput.node.autocomplete = "off";
 		this.chatInput.node.spellcheck = false;
+		this.chatInput.node.maxLength = 48;
 		this.chatInput.node.value = "";
 
 		this.chatInput.node.addEventListener('mousedown', () => {
 			this.chatInput.node.focus();
+		});
+
+		this.chatInput.node.addEventListener('keydown', (event) => {
+			if(event.key !== "Enter") {
+				return;
+			}
+
+			sendChatMessage(this.chatInput);
 		});
 
 		this.sys.game.domContainer.style.display = 'block';
@@ -334,9 +333,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interface_bottom_bar_chat_send_button_hovered.on("pointerdown", () => {
-			const client = ClientPenguin.getClient();
-			client.sendChat(this.chatInput.node.value)
-			sendChatPacket(this.chatInput.node.value);
+			sendChatMessage(this.chatInput);
 		});
 
 		interface_bottom_bar_player_button.on("pointerover", () => {

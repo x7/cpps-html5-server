@@ -526,7 +526,7 @@ export class MapScene extends BaseScene {
             padding: { top: 1 }  
         });
 
-        this.map_pets_show_games_text = this.add.text(864.7, 139.4, "Show Games", {
+        this.map_pets_show_games_text = this.add.text(866.5, 134.5, "Show Games", {
             fontFamily: "cpBurbankSmallBold",
             fontSize: "20px",
             fontStyle: "normal",

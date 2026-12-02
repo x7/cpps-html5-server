@@ -149,7 +149,6 @@ export class Penguin {
     sendChatEmoji(emoji) {
         if(this.currentChat != null) {
             this.currentChat.destroy();
-            clearTimeout(this.destroyChatInterval);
         }
 
         this.createBalloon(128, 68, "interface_bottom_chat_emote.png", 56);
@@ -173,11 +172,12 @@ export class Penguin {
     }
 
     destroyChat(time) {
-        if(typeof time != Number) {
+        if(typeof time != "number") {
             console.log("Invalid number provided setting default to 5 seconds (5000)");
             time = 5000; // set default
         }
 
+        clearTimeout(this.destroyChatInterval);
         this.destroyChatInterval = setTimeout(() => {
             this.currentChat.destroy()
         }, time);
