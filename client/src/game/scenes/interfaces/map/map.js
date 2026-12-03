@@ -11,6 +11,7 @@ export class MapScene extends BaseScene {
 
     init(data = {}) {
         super.init(data);
+        this.stadium = false;
         this.places = [];
         this.rooms = [];
         this.games = [];
@@ -43,7 +44,7 @@ export class MapScene extends BaseScene {
         const map_main_background_png = this.add.image(760, 480.5, "map", "background");
 
         // map_soccer_stadium_location_png
-        const map_soccer_stadium_location_png = this.add.image(656, 429.5, "map", "room8");
+        const map_soccer_stadium_location_png = this.add.image(656, 429.5, "map", this.stadium ? "room8" : "room8_rink");
 
         // map_own_igloo_location_png
         const map_own_igloo_location_png = this.add.image(732.5, 660, "map", "room15");
@@ -76,7 +77,7 @@ export class MapScene extends BaseScene {
         const map_snow_forts_location_png = this.add.image(778.5, 520, "map", "room4");
 
         // map_soccer_stadium_location_normal_hovered
-        const map_soccer_stadium_location_normal_hovered = this.add.image(656.5, 429, "map", "room8Hover");
+        const map_soccer_stadium_location_normal_hovered = this.add.image(656.5, 429, "map", this.stadium ? "room8Hover" : "room8_rinkHover");
         map_soccer_stadium_location_normal_hovered.visible = false;
 
         // map_mine_location_png
@@ -197,7 +198,7 @@ export class MapScene extends BaseScene {
         map_mine_location_highlighted0001_png.visible = false;
 
         // map_soccer_stadium_location_highlighted0001_png
-        const map_soccer_stadium_location_highlighted0001_png = this.add.image(656, 429.5, "map", "cat4_8");
+        const map_soccer_stadium_location_highlighted0001_png = this.add.image(656, 429.5, "map", this.stadium ? "cat4_8" : "cat4_8_rink");
         map_soccer_stadium_location_highlighted0001_png.visible = false;
 
         // map_exit_button0001_png
