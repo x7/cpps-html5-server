@@ -9,6 +9,7 @@ import { StompConfig } from "@stomp/stompjs";
 import snowBallManager from "./snowBallManager";
 import { addChatLogMessage } from "../scenes/interfaces/interfaceHelper";
 import { SCENE_INTERFACE } from "../scenes/sceneNames";
+import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper";
 
 /*
     this is the defult penguin class
@@ -65,6 +66,11 @@ export class Penguin {
         this.overlay.setCollideWorldBounds(true);
 
         this.body.setTint(0xff0000);
+        this.body.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        this.body.on("pointerup", () => {
+            showPlayerCard(this.username, this.isLocalPlayer());
+        });
+
         this.body.setScale(0.87);
         this.overlay.setScale(0.87);
         

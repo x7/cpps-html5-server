@@ -1,0 +1,545 @@
+{
+    "textures": [
+        {
+            "image": "playercard-0.png",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1282,
+                "h": 1477
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "playercard/body",
+                    "frame": {
+                        "x": 1001,
+                        "y": 317,
+                        "w": 270,
+                        "h": 259
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 270,
+                        "h": 259
+                    },
+                    "sourceSize": {
+                        "w": 270,
+                        "h": 259
+                    }
+                },
+                {
+                    "filename": "playercard/cardInventory",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 999,
+                        "h": 670
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 999,
+                        "h": 670
+                    },
+                    "sourceSize": {
+                        "w": 999,
+                        "h": 670
+                    }
+                },
+                {
+                    "filename": "playercard/cardMine",
+                    "frame": {
+                        "x": 0,
+                        "y": 672,
+                        "w": 501,
+                        "h": 670
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 501,
+                        "h": 670
+                    },
+                    "sourceSize": {
+                        "w": 501,
+                        "h": 670
+                    }
+                },
+                {
+                    "filename": "playercard/cardOther",
+                    "frame": {
+                        "x": 503,
+                        "y": 672,
+                        "w": 468,
+                        "h": 670
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 468,
+                        "h": 670
+                    },
+                    "sourceSize": {
+                        "w": 468,
+                        "h": 670
+                    }
+                },
+                {
+                    "filename": "playercard/close",
+                    "frame": {
+                        "x": 334,
+                        "y": 1344,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/closeDown",
+                    "frame": {
+                        "x": 398,
+                        "y": 1344,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/closeOver",
+                    "frame": {
+                        "x": 462,
+                        "y": 1344,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/menuItem",
+                    "frame": {
+                        "x": 1001,
+                        "y": 578,
+                        "w": 266,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 266,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 266,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "playercard/menuItemOver",
+                    "frame": {
+                        "x": 1001,
+                        "y": 645,
+                        "w": 266,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 266,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 266,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "playercard/menuOther",
+                    "frame": {
+                        "x": 973,
+                        "y": 712,
+                        "w": 266,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 266,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 266,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "playercard/menuOtherOver",
+                    "frame": {
+                        "x": 973,
+                        "y": 779,
+                        "w": 266,
+                        "h": 65
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 266,
+                        "h": 65
+                    },
+                    "sourceSize": {
+                        "w": 266,
+                        "h": 65
+                    }
+                },
+                {
+                    "filename": "playercard/outline",
+                    "frame": {
+                        "x": 1001,
+                        "y": 0,
+                        "w": 281,
+                        "h": 315
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 281,
+                        "h": 315
+                    },
+                    "sourceSize": {
+                        "w": 281,
+                        "h": 315
+                    }
+                },
+                {
+                    "filename": "playercard/pageNext",
+                    "frame": {
+                        "x": 526,
+                        "y": 1344,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/pageNextDown",
+                    "frame": {
+                        "x": 590,
+                        "y": 1344,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/pageNextOver",
+                    "frame": {
+                        "x": 604,
+                        "y": 1408,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/pagePrev",
+                    "frame": {
+                        "x": 654,
+                        "y": 1344,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/pagePrevDown",
+                    "frame": {
+                        "x": 668,
+                        "y": 1408,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/pagePrevOver",
+                    "frame": {
+                        "x": 718,
+                        "y": 1344,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/sortBar",
+                    "frame": {
+                        "x": 0,
+                        "y": 1344,
+                        "w": 332,
+                        "h": 77
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 332,
+                        "h": 77
+                    },
+                    "sourceSize": {
+                        "w": 332,
+                        "h": 77
+                    }
+                },
+                {
+                    "filename": "playercard/sortButton",
+                    "frame": {
+                        "x": 0,
+                        "y": 1423,
+                        "w": 300,
+                        "h": 54
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 54
+                    },
+                    "sourceSize": {
+                        "w": 300,
+                        "h": 54
+                    }
+                },
+                {
+                    "filename": "playercard/sortButtonDown",
+                    "frame": {
+                        "x": 302,
+                        "y": 1423,
+                        "w": 300,
+                        "h": 54
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 54
+                    },
+                    "sourceSize": {
+                        "w": 300,
+                        "h": 54
+                    }
+                },
+                {
+                    "filename": "playercard/sortButtonOver",
+                    "frame": {
+                        "x": 302,
+                        "y": 1423,
+                        "w": 300,
+                        "h": 54
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 300,
+                        "h": 54
+                    },
+                    "sourceSize": {
+                        "w": 300,
+                        "h": 54
+                    }
+                },
+                {
+                    "filename": "playercard/stamps",
+                    "frame": {
+                        "x": 732,
+                        "y": 1408,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/stampsDown",
+                    "frame": {
+                        "x": 782,
+                        "y": 1344,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "playercard/stampsOver",
+                    "frame": {
+                        "x": 796,
+                        "y": 1408,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/Atlas-Packer"
+    }
+}

@@ -580,10 +580,8 @@
             "animation_key": "penguin_dance_wave_body",
             "parent_key": "penguin",
             "frame_parent": "penguin/body/",
-            "frames": [24],
-            "frame_ranges": true,
-            "frame_ranges_start": 1,
-            "frame_ranges_end": 12,
+            "frames": ["24;1", "24;2", "24;3", "24;4", "24;5", "24;6", "24;7", "24;8", "24;9", "24;10", "24;11", "24;12", "24;5", "24;6", "24;7", "24;8", "24;9", "24;10", "24;11", "24;12", "24;5", "24;6", "24;7", "24;8", "24;9", "24;10", "24;11", "24;12", "24;5", "24;6", "24;7", "24;8", "24;9", "24;10", "24;11", "24;12"],
+            "frame_ranges": false,
             "frame_rate": 24,
             "repeat": 0
         },
@@ -591,10 +589,8 @@
             "animation_key": "penguin_dance_wave_overlay",
             "parent_key": "penguin",
             "frame_parent": "penguin/overlay/",
-            "frames": [24],
-            "frame_ranges": true,
-            "frame_ranges_start": 1,
-            "frame_ranges_end": 12,
+            "frames": ["24;1", "24;2", "24;3", "24;4", "24;5", "24;6", "24;7", "24;8", "24;9", "24;10", "24;11", "24;12", "24;5", "24;6", "24;7", "24;8", "24;9", "24;10", "24;11", "24;12", "24;5", "24;6", "24;7", "24;8", "24;9", "24;10", "24;11", "24;12", "24;5", "24;6", "24;7", "24;8", "24;9", "24;10", "24;11", "24;12"],
+            "frame_ranges": false,
             "frame_rate": 24,
             "repeat": 0
         }

@@ -2,6 +2,8 @@ import { ASSET_TYPES } from "../../assets/assetTypes";
 import { addHint } from "../hintHelper";
 import { BaseScene } from "../baseScene";
 import { createChatLogLines, dragChatLog, moveSnowballCrosshair, releaseChatLog, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
+import { ClientPenguin } from "../../penguin/clientPenguin";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
 
@@ -431,6 +433,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interface_bottom_bar_player_button.on("pointerdown", () => {
+			toggleMyPlayerCard(ClientPenguin.getClient().getUsername());
 		});
 
 		interface_bottom_bar_friends_button.on("pointerover", () => {

@@ -42,6 +42,7 @@ import { InterfaceQuickChatScene } from "./interfaces/quickChat/quickChat.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
 import { InterfaceNinjaProgressScene } from "./interfaces/ninjaprogress/ninjaProgress.js";
+import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
@@ -142,6 +143,7 @@ export const classScenes = {
     "interfacemoderatorscene": InterfaceModeratorScene,
     "interfacesettingsscene": InterfaceSettingsScene,
     "interfaceninjaprogressscene": InterfaceNinjaProgressScene,
+    "interfaceplayercardscene": InterfacePlayerCardScene,
     "interfacesafetyquizscene": InterfaceSafetyQuizScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
