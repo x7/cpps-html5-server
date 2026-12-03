@@ -72,6 +72,7 @@ import { NinjaCatalogScene } from "./catalogs/ninja/ninjacatalog.js";
 import { CostumeCatalogScene } from "./catalogs/costume/costumecatalog.js";
 import { PetShopCatalogScene } from "./catalogs/petshop/petshopcatalog.js";
 import { AdoptCatalogScene } from "./catalogs/adopt/adoptcatalog.js";
+import { TreasureBookScene } from "./catalogs/treasurebook/treasurebook.js";
 import { BookRoomScene } from "./world/rooms/bookroom/bookroom.js";
 import { LoungeScene } from "./world/rooms/lounge/lounge.js";
 import { IceRinkScene } from "./world/rooms/icerink/icerink.js";
@@ -177,6 +178,7 @@ export const classScenes = {
     "costumecatalogscene": CostumeCatalogScene,
     "petshopcatalogscene": PetShopCatalogScene,
     "adoptcatalogscene": AdoptCatalogScene,
+    "treasurebookscene": TreasureBookScene,
     "bookroomscene": BookRoomScene,
     "loungescene": LoungeScene,
     "icerinkscene": IceRinkScene,

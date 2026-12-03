@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CATALOG_GIFT_SHOP, SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
+import { SCENE_CATALOG_GIFT_SHOP, SCENE_CATALOG_TREASURE_BOOK, SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { GIFT_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -456,7 +456,7 @@ export class GiftshopScene extends RoomScene {
 		});
 
 		giftshopRedemptionBtn.on("pointerup", () => {
-			// TODO: showContent("treasure_book")
+			this.sceneManager.launch(SCENE_CATALOG_TREASURE_BOOK);
 		});
 
 		giftshopClothingBtn.on("pointerup", () => {

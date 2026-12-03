@@ -49,16 +49,6 @@ export class ErrorScene extends BaseScene {
 		const errorOkayButton = this.add.image(595.3, 517.7, "error", "app/button");
 		errorOkayButton.setOrigin(0, 0);
 
-		// errorOkayButtonHover
-		const errorOkayButtonHover = this.add.image(595.3, 517.7, "error", "app/buttonHover");
-		errorOkayButtonHover.setOrigin(0, 0);
-		errorOkayButtonHover.visible = false;
-
-		// errorOkayButtonClicked
-		const errorOkayButtonClicked = this.add.image(595.3, 517.7, "error", "app/buttonDown");
-		errorOkayButtonClicked.setOrigin(0, 0);
-		errorOkayButtonClicked.visible = false;
-
 		// errorOkayButtonText
 		const errorOkayButtonText = this.add.text(756.8, 572.7, "Okay", { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: "#ffffff" });
 		errorOkayButtonText.setOrigin(0.5, 0.5);
@@ -67,34 +57,28 @@ export class ErrorScene extends BaseScene {
 		const buttonText = this.add.text(760, 425, this.errorMessage, { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#ffffff", align: "center", wordWrap: { width: 628 } });
 		buttonText.setOrigin(0.5, 0.5);
 
-		// interactives
+		// Setting all interactives sprites starts here
+		errorCover.setInteractive();
 		errorOkayButton.setInteractive({ useHandCursor: true });
-		errorOkayButtonHover.setInteractive({ useHandCursor: true });
-		errorOkayButtonClicked.setInteractive({ useHandCursor: true });
+		// Setting all interactives sprites ends here
 
+		// All interactive events start here
 		errorOkayButton.on("pointerover", () => {
-			errorOkayButton.visible = false;
-			errorOkayButtonHover.visible = true;
+			errorOkayButton.setFrame("app/buttonHover");
 		});
 
-		errorOkayButtonHover.on("pointerout", () => {
-			errorOkayButton.visible = true;
-			errorOkayButtonHover.visible = false;
+		errorOkayButton.on("pointerout", () => {
+			errorOkayButton.setFrame("app/button");
 		});
 
-		errorOkayButtonHover.on("pointerdown", () => {
-			errorOkayButtonHover.visible = false;
-			errorOkayButtonClicked.visible = true;
+		errorOkayButton.on("pointerdown", () => {
+			errorOkayButton.setFrame("app/buttonDown");
 		});
 
-		errorOkayButtonClicked.on("pointerup", () => {
-			removeError();
+		errorOkayButton.on("pointerup", () => {
+			this.time.delayedCall(0, removeError);
 		});
-
-		errorOkayButtonClicked.on("pointerout", () => {
-			errorOkayButton.visible = true;
-			errorOkayButtonClicked.visible = false;
-		});
+		// All interactive events end here
 
 		this.sceneManager.sendToTop(SCENE_ERROR);
 	}
