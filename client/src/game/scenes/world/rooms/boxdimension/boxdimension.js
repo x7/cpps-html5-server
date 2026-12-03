@@ -3,6 +3,7 @@ import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_MAP, SCENE_ROOM_BOX_DIMENSION } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 
 export class BoxDimensionScene extends RoomScene {
 	constructor() {
@@ -250,7 +251,7 @@ export class BoxDimensionScene extends RoomScene {
 		boxdimensionPortalTrigger.setOrigin(0, 0);
 		boxdimensionPortalTrigger.alpha = 0.001;
 		this.triggers.push([boxdimensionPortalTrigger, () => {
-			if(this.scene.isActive(SCENE_MAP)) {
+			if(!isNewTriggerEntry(this, "boxdimensionPortalTrigger")) {
 				return;
 			}
 
