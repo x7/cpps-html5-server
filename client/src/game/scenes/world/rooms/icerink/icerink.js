@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_SCHOOL, SCENE_ROOM_SNOW_FORTS } from "../../../sceneNames";
+import { SCENE_CATALOG_SKATE_PARK, SCENE_ROOM_ICE_RINK, SCENE_ROOM_SCHOOL, SCENE_ROOM_SNOW_FORTS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 
@@ -36,8 +36,9 @@ export class IceRinkScene extends RoomScene {
 		icerinkBoundingBox.setOrigin(0, 0);
 
 		// icerinkPuck
-		const icerinkPuck = this.add.image(746, 523, "icerink", "DefineSprite_91");
+		const icerinkPuck = this.add.image(734, 532, "icerink", "DefineSprite_91");
 		icerinkPuck.setOrigin(0, 0);
+		icerinkPuck.setDepth(523);
 
 		// icerinkP9
 		const icerinkP9 = this.add.image(296, 396, "icerink", "DefineSprite_93");
@@ -410,17 +411,16 @@ export class IceRinkScene extends RoomScene {
 		icerinkDoorBtn2Up.scaleX = 1.1059;
 
 		// icerinkDoorBtn2DownOver
-		const icerinkDoorBtn2DownOver = this.add.image(712.9065, 287.3, "icerink", "Shape_323");
+		const icerinkDoorBtn2DownOver = this.add.image(708, 287.3, "icerink", "icerink_door2_open");
 		icerinkDoorBtn2DownOver.setOrigin(0, 0);
-		icerinkDoorBtn2DownOver.scaleX = 1.1059;
 		icerinkDoorBtn2DownOver.visible = false;
 
 		// icerinkDoorBtn2DownOver2
-		const icerinkDoorBtn2DownOver2 = this.add.image(710.9225, 288.6941, "icerink", "Shape_320");
+		const icerinkDoorBtn2DownOver2 = this.add.image(716, 288, "icerink", "Shape_320");
 		icerinkDoorBtn2DownOver2.setOrigin(0, 0);
-		icerinkDoorBtn2DownOver2.scaleX = 0.8067;
-		icerinkDoorBtn2DownOver2.scaleY = 0.9083;
-		icerinkDoorBtn2DownOver2.angle = 24.7267;
+		icerinkDoorBtn2DownOver2.scaleX = 0.78;
+		icerinkDoorBtn2DownOver2.scaleY = 0.92;
+		icerinkDoorBtn2DownOver2.angle = -20;
 		icerinkDoorBtn2DownOver2.visible = false;
 
 		// icerinkDoorBtn2Up2
@@ -467,18 +467,22 @@ export class IceRinkScene extends RoomScene {
 		// icerinkInterface358
 		const icerinkInterface358 = this.add.sprite(1329.1, 808, "icerink", "DefineSprite_358/DefineSprite_358_0001");
 		icerinkInterface358.setOrigin(0, 0);
+		icerinkInterface358.setDepth(1000);
 
 		// icerinkSportsBtn
 		const icerinkSportsBtn = this.add.zone(1405.55, 865.65, 152.9, 115.3);
+		icerinkSportsBtn.setDepth(1000);
 
 		// icerinkSportsBtnDownOver
 		const icerinkSportsBtnDownOver = this.add.image(1329.1, 808, "icerink", "Shape_343");
 		icerinkSportsBtnDownOver.setOrigin(0, 0);
+		icerinkSportsBtnDownOver.setDepth(1000);
 		icerinkSportsBtnDownOver.visible = false;
 
 		// icerinkSportsBtnDownOver2
 		const icerinkSportsBtnDownOver2 = this.add.image(1394.8, 820, "icerink", "Shape_344");
 		icerinkSportsBtnDownOver2.setOrigin(0, 0);
+		icerinkSportsBtnDownOver2.setDepth(1000);
 		icerinkSportsBtnDownOver2.visible = false;
 
 		// icerinkInterface359
@@ -509,22 +513,8 @@ export class IceRinkScene extends RoomScene {
 		icerinkBlock.setOrigin(0, 0);
 		icerinkBlock.visible = false;
 
-		// Creating animations starts here
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "icerink_interface_358_animation",
-			"phaserAnimationKey": "icerink_interface_358_animation_play",
-			"textureKey": "icerink",
-			"framePrefix": "DefineSprite_358/DefineSprite_358_",
-			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
 		icerinkInterface358.visible = true;
-		icerinkInterface358.play("icerink_interface_358_animation_play");
 		icerinkInterface359.visible = true;
-		// Creating animations ends here
 
 		// iceHockeyWalkTrigger
 		const iceHockeyWalkTrigger = this.physics.add.sprite(750, 477, "ice_hockey_walk_trigger");
@@ -618,7 +608,6 @@ export class IceRinkScene extends RoomScene {
 			icerinkDoorBtn2Up2.visible = false;
 			icerinkDoorBtn2Up3.visible = false;
 			icerinkDoorBtn2DownOver.visible = true;
-			icerinkDoorBtn2DownOver2.visible = true;
 		});
 
 		icerinkDoorBtn2.on("pointerout", () => {
@@ -626,7 +615,6 @@ export class IceRinkScene extends RoomScene {
 			icerinkDoorBtn2Up2.visible = true;
 			icerinkDoorBtn2Up3.visible = true;
 			icerinkDoorBtn2DownOver.visible = false;
-			icerinkDoorBtn2DownOver2.visible = false;
 		});
 
 		icerinkSportsBtn.on("pointerover", () => {
@@ -637,6 +625,10 @@ export class IceRinkScene extends RoomScene {
 		icerinkSportsBtn.on("pointerout", () => {
 			icerinkSportsBtnDownOver.visible = false;
 			icerinkSportsBtnDownOver2.visible = false;
+		});
+
+		icerinkSportsBtn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_SKATE_PARK);
 		});
 		// All interactive events end here
 

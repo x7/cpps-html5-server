@@ -1,8 +1,24 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
-import { SCENE_CATALOG_ADOPT } from "../../sceneNames";
-import { turnCatalogPage } from "../catalogHelper";
+import { addButtonStates } from "../../buttonHelper";
 import { showFeatureNotAdded } from "../../error/errorHelper";
+import { SCENE_CATALOG_ADOPT, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../sceneNames";
+import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
+import adoptData from "../../../gamedata/catalogs/adopt.json";
+import { clearSelection, createPuffleAnimations, queueAmbient, selectPuffle } from "./adoptcatalogHelper";
+
+const ADOPT_FONTS = [
+	"cpBurbankSmall",
+	"cpBurbankSmallBold"
+];
+
+const SPARKLE_SPOTS = [
+	{ x: 54, y: 496 },
+	{ x: 168, y: 492 },
+	{ x: 298, y: 506 },
+	{ x: 102, y: 572 }
+];
 
 export class AdoptCatalogScene extends BaseScene {
 	constructor() {
@@ -19,253 +35,378 @@ export class AdoptCatalogScene extends BaseScene {
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.FONT,
-			name: "cpBurbankSmallBold",
-			paths: ["assets/fonts/cpBurbankSmallBold.ttf"]
+			type: ASSET_TYPES.JSON,
+			name: "adoptanims",
+			paths: ["assets/catalogs/adopt/adopt_anims.json"]
 		});
+
+		for(const font of ADOPT_FONTS) {
+			this.assetManager.load({
+				scene: this,
+				type: ASSET_TYPES.FONT,
+				name: font,
+				paths: [`assets/fonts/${font}.ttf`]
+			});
+		}
 	}
 
 	createContent() {
-		this.catalogPage = 0;
+		const labelStyle = { fontFamily: "cpBurbankSmallBold", fontSize: "21px", color: "#1a1a1a" };
+		const factStyle = { fontFamily: "cpBurbankSmall", fontSize: "20px", color: "#333333", wordWrap: { width: 320 } };
 
-		// adoptcatalogOverlay
-		const adoptcatalogOverlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
-		adoptcatalogOverlay.setOrigin(0, 0);
+		this.selectedPuffle = null;
+		this.penSprites = {};
+		createPuffleAnimations(this, this.cache.json.get("adoptanims"));
 
-		// adoptcatalogPage1
-		const adoptcatalogPage1 = this.add.image(477, 32, "adoptcatalog", "adoptcatalog/page1");
-		adoptcatalogPage1.setOrigin(0, 0);
+		// adoptBlocker
+		const adoptBlocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
+		adoptBlocker.setOrigin(0, 0);
 
-		// adoptcatalogNextButton1
-		const adoptcatalogNextButton1 = this.add.zone(766.5, 429.5, 575, 793);
+		// adoptPenBg
+		const adoptPenBg = this.add.image(0, 0, "adoptcatalog", "pen_bg");
+		adoptPenBg.setOrigin(0, 0);
 
-		// adoptcatalogCloseButton1
-		const adoptcatalogCloseButton1 = this.add.zone(988.5, 148.5, 133, 223);
+		// adoptRainbowPoster
+		const adoptRainbowPoster = this.add.image(375, 0, "adoptcatalog", "poster_rainbow");
+		adoptRainbowPoster.setOrigin(0, 0);
 
-		// adoptcatalogPage2
-		const adoptcatalogPage2 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page2");
-		adoptcatalogPage2.setOrigin(0, 0);
-		adoptcatalogPage2.visible = false;
+		// adoptGoldPoster
+		const adoptGoldPoster = this.add.image(590, 0, "adoptcatalog", "poster_gold");
+		adoptGoldPoster.setOrigin(0, 0);
 
-		// adoptcatalogCloseButton2
-		const adoptcatalogCloseButton2 = this.add.zone(1267.5, 151.5, 133, 225);
-		adoptcatalogCloseButton2.visible = false;
+		// adoptFoodBowl
+		const adoptFoodBowl = this.add.image(646, 76, "adoptcatalog", "food_bowl");
+		adoptFoodBowl.setOrigin(0, 0);
 
-		// adoptcatalogPreviousButton1
-		const adoptcatalogPreviousButton1 = this.add.zone(256, 702, 134, 224);
-		adoptcatalogPreviousButton1.visible = false;
+		// adoptSpotlight
+		const adoptSpotlight = this.add.graphics();
+		adoptSpotlight.visible = false;
 
-		// adoptcatalogNextButton2
-		const adoptcatalogNextButton2 = this.add.zone(1266, 702, 134, 224);
-		adoptcatalogNextButton2.visible = false;
+		// adoptPenPuffles
+		const penPuffles = adoptData.puffles.slice().sort((first, second) => first.penY - second.penY);
+		for(const puffle of penPuffles) {
+			const penPuffle = this.add.sprite(puffle.penX, puffle.penY, "adoptcatalog", `puffle_${puffle.key}_amb_0`);
+			penPuffle.setOrigin(0.5, 0.95);
+			penPuffle.setScale(1.32);
+			this.penSprites[puffle.key] = penPuffle;
+		}
 
-		// adoptcatalogPage3
-		const adoptcatalogPage3 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page3");
-		adoptcatalogPage3.setOrigin(0, 0);
-		adoptcatalogPage3.visible = false;
+		// adoptClipboard
+		const adoptClipboard = this.add.image(1080, 70, "adoptcatalog", "clipboard");
+		adoptClipboard.setOrigin(0, 0);
 
-		// adoptcatalogPage3AdoptPuffle5Button
-		const adoptcatalogPage3AdoptPuffle5Button = this.add.zone(940.5, 533.5, 217, 91);
-		adoptcatalogPage3AdoptPuffle5Button.visible = false;
+		// defaultGroup
+		const defaultGroup = this.add.container(1134, 162);
+		defaultGroup.setAngle(2.2);
 
-		// adoptcatalogPage3AdoptPuffle0Button
-		const adoptcatalogPage3AdoptPuffle0Button = this.add.zone(356.5, 562, 215, 90);
-		adoptcatalogPage3AdoptPuffle0Button.visible = false;
+		// adoptEveryoneText
+		const adoptEveryoneText = this.add.text(176, 26, "Puffles for everyone", { fontFamily: "cpBurbankSmallBold", fontSize: "24px", color: "#222222" });
+		adoptEveryoneText.setOrigin(0.5, 0.5);
 
-		// adoptcatalogPage4
-		const adoptcatalogPage4 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page4");
-		adoptcatalogPage4.setOrigin(0, 0);
-		adoptcatalogPage4.visible = false;
+		// adoptCountText
+		const adoptCountText = this.add.text(22, 634, "Your puffles: 0", { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#222222" });
+		adoptCountText.setOrigin(0, 0.5);
+		defaultGroup.add([adoptEveryoneText, adoptCountText]);
 
-		// adoptcatalogPage4AdoptPuffle1Button
-		const adoptcatalogPage4AdoptPuffle1Button = this.add.zone(597.5, 503.5, 217, 91);
-		adoptcatalogPage4AdoptPuffle1Button.visible = false;
+		// adoptPuffleButtons
+		const adoptPuffleButtons = [];
+		for(const puffle of adoptData.puffles) {
+			const puffleButton = this.add.image(puffle.gridX, puffle.gridY, "adoptcatalog", `btn_${puffle.key}_up`);
+			puffleButton.setOrigin(0, 0);
+			puffleButton.setScale(1.1);
+			defaultGroup.add(puffleButton);
+			adoptPuffleButtons.push(puffleButton);
+		}
 
-		// adoptcatalogPage4AdoptPuffle2Button
-		const adoptcatalogPage4AdoptPuffle2Button = this.add.zone(1157, 539.5, 216, 91);
-		adoptcatalogPage4AdoptPuffle2Button.visible = false;
+		// factsGroup
+		const factsGroup = this.add.container(1138, 158);
+		factsGroup.setAngle(2.2);
+		factsGroup.visible = false;
 
-		// adoptcatalogPage5
-		const adoptcatalogPage5 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page5");
-		adoptcatalogPage5.setOrigin(0, 0);
-		adoptcatalogPage5.visible = false;
+		// adoptFactIcon
+		const adoptFactIcon = this.add.image(16, 18, "adoptcatalog", "icon_blue");
+		adoptFactIcon.setOrigin(0, 0);
 
-		// adoptcatalogPage5AdoptPuffle3Button
-		const adoptcatalogPage5AdoptPuffle3Button = this.add.zone(353.5, 534.5, 217, 91);
-		adoptcatalogPage5AdoptPuffle3Button.visible = false;
+		// adoptFactTitle
+		const adoptFactTitle = this.add.text(114, 50, "", { fontFamily: "cpBurbankSmallBold", fontSize: "34px", color: "#1e2228", wordWrap: { width: 230 } });
+		adoptFactTitle.setOrigin(0, 0.5);
 
-		// adoptcatalogPage5AdoptPuffle6Button
-		const adoptcatalogPage5AdoptPuffle6Button = this.add.zone(913, 526.5, 216, 91);
-		adoptcatalogPage5AdoptPuffle6Button.visible = false;
+		// adoptFactLine
+		const adoptFactLine = this.add.rectangle(176, 96, 315, 3, 0xd8cfd6);
 
-		// adoptcatalogPage6
-		const adoptcatalogPage6 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page6");
-		adoptcatalogPage6.setOrigin(0, 0);
-		adoptcatalogPage6.visible = false;
+		// adoptAttitudeLabel
+		const adoptAttitudeLabel = this.add.text(16, 112, "Personality", labelStyle);
 
-		// adoptcatalogPage6AdoptPuffle7Button
-		const adoptcatalogPage6AdoptPuffle7Button = this.add.zone(1166.5, 531.5, 217, 91);
-		adoptcatalogPage6AdoptPuffle7Button.visible = false;
+		// adoptAttitudeText
+		const adoptAttitudeText = this.add.text(16, 142, "", factStyle);
 
-		// adoptcatalogPage6AdoptPuffle4Button
-		const adoptcatalogPage6AdoptPuffle4Button = this.add.zone(587, 532.5, 216, 91);
-		adoptcatalogPage6AdoptPuffle4Button.visible = false;
+		// adoptSnackLabel
+		const adoptSnackLabel = this.add.text(16, 206, "Favorite Snack", labelStyle);
 
-		// adoptcatalogPage7
-		const adoptcatalogPage7 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page7");
-		adoptcatalogPage7.setOrigin(0, 0);
-		adoptcatalogPage7.visible = false;
+		// adoptSnackText
+		const adoptSnackText = this.add.text(16, 236, "", factStyle);
 
-		// adoptcatalogPage7AdoptPuffle8Button
-		const adoptcatalogPage7AdoptPuffle8Button = this.add.zone(362.5, 513.5, 217, 91);
-		adoptcatalogPage7AdoptPuffle8Button.visible = false;
+		// adoptCoolLabel
+		const adoptCoolLabel = this.add.text(16, 300, "Cool Fact", labelStyle);
 
-		// adoptcatalogPage7AdoptPuffle9Button
-		const adoptcatalogPage7AdoptPuffle9Button = this.add.zone(911, 542.5, 216, 91);
-		adoptcatalogPage7AdoptPuffle9Button.visible = false;
+		// adoptCoolText
+		const adoptCoolText = this.add.text(16, 330, "", factStyle);
 
-		// adoptcatalogPage8
-		const adoptcatalogPage8 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page8");
-		adoptcatalogPage8.setOrigin(0, 0);
-		adoptcatalogPage8.visible = false;
+		// adoptButton
+		const adoptButton = this.add.image(176, 534, "adoptcatalog", "adopt_up");
+		adoptButton.setScale(0.84);
 
-		// adoptcatalogPage9
-		const adoptcatalogPage9 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page9");
-		adoptcatalogPage9.setOrigin(0, 0);
-		adoptcatalogPage9.visible = false;
+		// adoptButtonText
+		const adoptButtonText = this.add.text(176, 534, "Adopt", { fontFamily: "cpBurbankSmallBold", fontSize: "36px", color: "#4a2d00" });
+		adoptButtonText.setOrigin(0.5, 0.5);
 
-		// adoptcatalogPage10
-		const adoptcatalogPage10 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page10");
-		adoptcatalogPage10.setOrigin(0, 0);
-		adoptcatalogPage10.visible = false;
+		// adoptSparkles
+		const adoptSparkles = [];
+		for(const spot of SPARKLE_SPOTS) {
+			const sparkle = this.add.text(spot.x, spot.y, "✦", { fontFamily: "Arial", fontSize: "22px", color: "#ffffff" });
+			sparkle.setOrigin(0.5, 0.5);
+			sparkle.setAlpha(0.2);
+			sparkle.setScale(0.5);
+			adoptSparkles.push(sparkle);
+		}
 
-		// adoptcatalogPage11
-		const adoptcatalogPage11 = this.add.image(477, 32, "adoptcatalog", "adoptcatalog/page11");
-		adoptcatalogPage11.setOrigin(0, 0);
-		adoptcatalogPage11.visible = false;
+		// adoptCoinIcon
+		const adoptCoinIcon = this.add.image(238, 604, "adoptcatalog", "coin_icon");
+		adoptCoinIcon.setOrigin(0, 0);
 
-		// adoptcatalogCloseButton3
-		const adoptcatalogCloseButton3 = this.add.zone(556, 149.5, 134, 225);
-		adoptcatalogCloseButton3.visible = false;
+		// adoptPrice
+		const adoptPrice = this.add.text(276, 624, "", { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#2d241c" });
+		adoptPrice.setOrigin(0, 0.5);
 
-		// adoptcatalogPreviousButton2
-		const adoptcatalogPreviousButton2 = this.add.zone(556.5, 701, 133, 224);
-		adoptcatalogPreviousButton2.visible = false;
+		// adoptBackText
+		const adoptBackText = this.add.text(16, 624, "< Back", { fontFamily: "cpBurbankSmall", fontSize: "19px", color: "#4d6b8a" });
+		adoptBackText.setOrigin(0, 0.5);
+		factsGroup.add([adoptFactIcon, adoptFactTitle, adoptFactLine, adoptAttitudeLabel, adoptAttitudeText, adoptSnackLabel, adoptSnackText, adoptCoolLabel, adoptCoolText, adoptButton, adoptButtonText, ...adoptSparkles, adoptCoinIcon, adoptPrice, adoptBackText]);
 
-		const pages = [
-			[adoptcatalogPage1, adoptcatalogNextButton1, adoptcatalogCloseButton1],
-			[adoptcatalogPage2, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2],
-			[adoptcatalogPage3, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage3AdoptPuffle5Button, adoptcatalogPage3AdoptPuffle0Button],
-			[adoptcatalogPage4, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage4AdoptPuffle1Button, adoptcatalogPage4AdoptPuffle2Button],
-			[adoptcatalogPage5, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage5AdoptPuffle3Button, adoptcatalogPage5AdoptPuffle6Button],
-			[adoptcatalogPage6, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage6AdoptPuffle7Button, adoptcatalogPage6AdoptPuffle4Button],
-			[adoptcatalogPage7, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage7AdoptPuffle8Button, adoptcatalogPage7AdoptPuffle9Button],
-			[adoptcatalogPage8, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2],
-			[adoptcatalogPage9, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2],
-			[adoptcatalogPage10, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2],
-			[adoptcatalogPage11, adoptcatalogCloseButton3, adoptcatalogPreviousButton2]
-		];
+		// adoptCoins
+		const adoptCoins = this.add.text(1202, 878, `Your coins:\n${ClientPenguin.getClient().getCoins()}`, { fontFamily: "cpBurbankSmall", fontSize: "20px", color: "#1e2a0c", align: "center" });
+		adoptCoins.setOrigin(0.5, 0.5);
+		adoptCoins.setAngle(-2);
+
+		// adoptClose
+		const adoptClose = this.add.image(1470, 44, "adoptcatalog", "close_btn");
+
+		// goldPopup
+		const goldPopup = this.add.container(0, 0);
+		goldPopup.visible = false;
+
+		// goldPopupDim
+		const goldPopupDim = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.45);
+		goldPopupDim.setOrigin(0, 0);
+
+		// goldPopupPoster
+		const goldPopupPoster = this.add.container(183.84, 97.6);
+		goldPopupPoster.setScale(0.88);
+
+		// goldPopupImage
+		const goldPopupImage = this.add.image(0, 0, "adoptcatalog", "gold_poster");
+		goldPopupImage.setOrigin(0, 0);
+
+		// goldPopupOk
+		const goldPopupOk = this.add.image(491, 690, "adoptcatalog", "ok_btn");
+		goldPopupOk.setOrigin(0, 0);
+		goldPopupPoster.add([goldPopupImage, goldPopupOk]);
+
+		// goldPopupClose
+		const goldPopupClose = this.add.image(1284, 112, "adoptcatalog", "close_btn");
+		goldPopup.add([goldPopupDim, goldPopupPoster, goldPopupClose]);
+
+		// rainbowPopup
+		const rainbowPopup = this.add.container(0, 0);
+		rainbowPopup.visible = false;
+
+		// rainbowPopupDim
+		const rainbowPopupDim = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.45);
+		rainbowPopupDim.setOrigin(0, 0);
+
+		// rainbowPopupPoster
+		const rainbowPopupPoster = this.add.container(183.84, 97.6);
+		rainbowPopupPoster.setScale(0.88);
+
+		// rainbowPopupImage
+		const rainbowPopupImage = this.add.image(0, 0, "adoptcatalog", "rainbow_poster");
+		rainbowPopupImage.setOrigin(0, 0);
+
+		// rainbowPopupHotel
+		const rainbowPopupHotel = this.add.image(416, 701, "adoptcatalog", "hotel_btn");
+		rainbowPopupHotel.setOrigin(0, 0);
+		rainbowPopupPoster.add([rainbowPopupImage, rainbowPopupHotel]);
+
+		// rainbowPopupClose
+		const rainbowPopupClose = this.add.image(1284, 112, "adoptcatalog", "close_btn");
+		rainbowPopup.add([rainbowPopupDim, rainbowPopupPoster, rainbowPopupClose]);
+
+		const closeButtons = [adoptClose, goldPopupClose, rainbowPopupClose];
 
 		// Setting all interactives sprites starts here
-		adoptcatalogOverlay.setInteractive();
-		adoptcatalogNextButton1.setInteractive({ useHandCursor: true });
-		adoptcatalogCloseButton1.setInteractive({ useHandCursor: true });
-		adoptcatalogCloseButton2.setInteractive({ useHandCursor: true });
-		adoptcatalogPreviousButton1.setInteractive({ useHandCursor: true });
-		adoptcatalogNextButton2.setInteractive({ useHandCursor: true });
-		adoptcatalogPage3AdoptPuffle5Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage3AdoptPuffle0Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage4AdoptPuffle1Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage4AdoptPuffle2Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage5AdoptPuffle3Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage5AdoptPuffle6Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage6AdoptPuffle7Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage6AdoptPuffle4Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage7AdoptPuffle8Button.setInteractive({ useHandCursor: true });
-		adoptcatalogPage7AdoptPuffle9Button.setInteractive({ useHandCursor: true });
-		adoptcatalogCloseButton3.setInteractive({ useHandCursor: true });
-		adoptcatalogPreviousButton2.setInteractive({ useHandCursor: true });
+		adoptBlocker.setInteractive();
+		adoptRainbowPoster.setInteractive({ useHandCursor: true });
+		adoptGoldPoster.setInteractive({ useHandCursor: true });
+		adoptButton.setInteractive({ useHandCursor: true });
+		adoptBackText.setInteractive({ useHandCursor: true });
+		goldPopupDim.setInteractive();
+		goldPopupOk.setInteractive({ useHandCursor: true });
+		rainbowPopupDim.setInteractive();
+		rainbowPopupHotel.setInteractive({ useHandCursor: true });
+
+		for(const penPuffle of Object.values(this.penSprites)) {
+			penPuffle.setInteractive({ useHandCursor: true });
+		}
+
+		for(const puffleButton of adoptPuffleButtons) {
+			puffleButton.setInteractive({ useHandCursor: true });
+		}
+
+		for(const closeButton of closeButtons) {
+			closeButton.setInteractive({ useHandCursor: true });
+		}
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		adoptcatalogPage3AdoptPuffle5Button.on("pointerup", () => {
-			// TODO: adopt puffle 5
-			showFeatureNotAdded();
+		addButtonStates(adoptRainbowPoster, "poster_rainbow");
+		addButtonStates(adoptGoldPoster, "poster_gold");
+		addButtonStates(goldPopupOk, "ok_btn");
+		addButtonStates(rainbowPopupHotel, "hotel_btn");
+
+		adoptRainbowPoster.on("pointerup", () => {
+			rainbowPopup.visible = true;
 		});
 
-		adoptcatalogPage3AdoptPuffle0Button.on("pointerup", () => {
-			// TODO: adopt puffle 0
-			showFeatureNotAdded();
+		adoptGoldPoster.on("pointerup", () => {
+			goldPopup.visible = true;
 		});
 
-		adoptcatalogPage4AdoptPuffle1Button.on("pointerup", () => {
-			// TODO: adopt puffle 1
-			showFeatureNotAdded();
+		goldPopupOk.on("pointerup", () => {
+			goldPopup.visible = false;
 		});
 
-		adoptcatalogPage4AdoptPuffle2Button.on("pointerup", () => {
-			// TODO: adopt puffle 2
-			showFeatureNotAdded();
+		goldPopupClose.on("pointerup", () => {
+			goldPopup.visible = false;
 		});
 
-		adoptcatalogPage5AdoptPuffle3Button.on("pointerup", () => {
-			// TODO: adopt puffle 3
-			showFeatureNotAdded();
+		rainbowPopupClose.on("pointerup", () => {
+			rainbowPopup.visible = false;
 		});
 
-		adoptcatalogPage5AdoptPuffle6Button.on("pointerup", () => {
-			// TODO: adopt puffle 6
-			showFeatureNotAdded();
+		rainbowPopupHotel.on("pointerup", () => {
+			this.sceneManager.stop(SCENE_CATALOG_ADOPT);
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_HOTEL_LOBBY);
 		});
 
-		adoptcatalogPage6AdoptPuffle7Button.on("pointerup", () => {
-			// TODO: adopt puffle 7
-			showFeatureNotAdded();
-		});
-
-		adoptcatalogPage6AdoptPuffle4Button.on("pointerup", () => {
-			// TODO: adopt puffle 4
-			showFeatureNotAdded();
-		});
-
-		adoptcatalogPage7AdoptPuffle8Button.on("pointerup", () => {
-			// TODO: adopt puffle 8
-			showFeatureNotAdded();
-		});
-
-		adoptcatalogPage7AdoptPuffle9Button.on("pointerup", () => {
-			// TODO: adopt puffle 9
-			showFeatureNotAdded();
-		});
-
-		adoptcatalogNextButton1.on("pointerup", () => {
-			turnCatalogPage(this, pages, 1);
-		});
-
-		adoptcatalogCloseButton1.on("pointerup", () => {
+		adoptClose.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_ADOPT);
 		});
 
-		adoptcatalogCloseButton2.on("pointerup", () => {
-			this.sceneManager.stop(SCENE_CATALOG_ADOPT);
+		for(const closeButton of closeButtons) {
+			closeButton.on("pointerover", () => {
+				closeButton.setScale(1.1);
+			});
+
+			closeButton.on("pointerout", () => {
+				closeButton.setScale(1);
+			});
+
+			closeButton.on("pointerdown", () => {
+				closeButton.setScale(0.95);
+			});
+		}
+
+		adoptButton.on("pointerover", () => {
+			adoptButton.setFrame("adopt_over");
 		});
 
-		adoptcatalogPreviousButton1.on("pointerup", () => {
-			turnCatalogPage(this, pages, -1);
+		adoptButton.on("pointerout", () => {
+			adoptButton.setFrame("adopt_up");
 		});
 
-		adoptcatalogNextButton2.on("pointerup", () => {
-			turnCatalogPage(this, pages, 1);
+		adoptButton.on("pointerdown", () => {
+			adoptButton.setFrame("adopt_down");
 		});
 
-		adoptcatalogCloseButton3.on("pointerup", () => {
-			this.sceneManager.stop(SCENE_CATALOG_ADOPT);
+		adoptButton.on("pointerup", () => {
+			adoptButton.setFrame("adopt_over");
+			showFeatureNotAdded();
 		});
 
-		adoptcatalogPreviousButton2.on("pointerup", () => {
-			turnCatalogPage(this, pages, -1);
+		adoptBackText.on("pointerover", () => {
+			adoptBackText.setColor("#114488");
 		});
+
+		adoptBackText.on("pointerout", () => {
+			adoptBackText.setColor("#4d6b8a");
+		});
+
+		adoptBackText.on("pointerup", () => {
+			clearSelection(this);
+		});
+
+		for(let i = 0; i < adoptData.puffles.length; i++) {
+			const puffle = adoptData.puffles[i];
+			const penPuffle = this.penSprites[puffle.key];
+			const puffleButton = adoptPuffleButtons[i];
+
+			penPuffle.on("pointerover", () => {
+				if(this.selectedPuffle !== puffle) {
+					penPuffle.setScale(1.38);
+				}
+			});
+
+			penPuffle.on("pointerout", () => {
+				if(this.selectedPuffle !== puffle) {
+					penPuffle.setScale(1.32);
+				}
+			});
+
+			penPuffle.on("pointerup", () => {
+				selectPuffle(this, puffle);
+			});
+
+			penPuffle.on("animationcomplete", () => {
+				queueAmbient(this, puffle, 400, 1800);
+			});
+
+			puffleButton.on("pointerover", () => {
+				puffleButton.setFrame(`btn_${puffle.key}_over`);
+			});
+
+			puffleButton.on("pointerout", () => {
+				puffleButton.setFrame(`btn_${puffle.key}_up`);
+			});
+
+			puffleButton.on("pointerup", () => {
+				selectPuffle(this, puffle);
+			});
+
+			queueAmbient(this, puffle, 0, 1400);
+		}
 		// All interactive events end here
+
+		for(let i = 0; i < adoptSparkles.length; i++) {
+			this.tweens.add({
+				targets: adoptSparkles[i],
+				alpha: { from: 0.15, to: 1 },
+				scale: { from: 0.45, to: 1.15 },
+				duration: 650,
+				delay: i * 260,
+				yoyo: true,
+				repeat: -1
+			});
+		}
+
+		this.spotlight = adoptSpotlight;
+		this.defaultGroup = defaultGroup;
+		this.factsGroup = factsGroup;
+		this.factIcon = adoptFactIcon;
+		this.factTitle = adoptFactTitle;
+		this.factAttitude = adoptAttitudeText;
+		this.factSnacks = adoptSnackText;
+		this.factCool = adoptCoolText;
+		this.factPrice = adoptPrice;
 
 		this.sceneManager.sendToTop(SCENE_CATALOG_ADOPT);
 	}

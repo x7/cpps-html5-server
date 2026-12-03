@@ -426,14 +426,6 @@ export class PetShopScene extends RoomScene {
 		const petshopHousePuffles = this.add.image(185.28, 179.4, "petshop", "petshop_house_puffles_idle_0001");
 		petshopHousePuffles.setOrigin(0, 0);
 
-		// petshopBackground619
-		const petshopBackground619 = this.add.image(-21.5, -21.5, "petshop", "DefineSprite_619");
-		petshopBackground619.setOrigin(0, 0);
-
-		// petshopBackground621
-		const petshopBackground621 = this.add.image(174.7, 396.8, "petshop", "DefineSprite_621");
-		petshopBackground621.setOrigin(0, 0);
-
 		// petshopPuffleWhite
 		const petshopPuffleWhite = this.add.sprite(351.5, 253.5, "petshoppuffles", "petshoppuffles/white/white0001");
 		petshopPuffleWhite.setOrigin(0, 0);
@@ -513,6 +505,14 @@ export class PetShopScene extends RoomScene {
 		// petshopHouseLight
 		const petshopHouseLight = this.add.sprite(-270.0, 189.5, "petshoppuffles", "petshoppuffles/houseLight/houseLight0001");
 		petshopHouseLight.setOrigin(0, 0);
+
+		// petshopBackground619
+		const petshopBackground619 = this.add.image(-21.5, -21.5, "petshop", "DefineSprite_619");
+		petshopBackground619.setOrigin(0, 0);
+
+		// petshopBackground621
+		const petshopBackground621 = this.add.image(174.7, 396.8, "petshop", "DefineSprite_621");
+		petshopBackground621.setOrigin(0, 0);
 
 		// petshopSignAdopt
 		const petshopSignAdopt = this.add.sprite(225.6, 81.9, "petshop", "DefineSprite_629/DefineSprite_629_0001");
@@ -2188,8 +2188,8 @@ export class PetShopScene extends RoomScene {
 			// TODO: showPuffleManual()
 		});
 
-		petshopClipBoardButton.on("pointerdown", () => {
-			// TODO: showAdoptCatalogue()
+		petshopClipBoardButton.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_ADOPT);
 		});
 		// All interactive events end here
 
