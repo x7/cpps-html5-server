@@ -3,6 +3,8 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_INTERFACE_QUICK_CHAT } from "../../sceneNames";
+import jokes from "../../../gamedata/jokes.json";
+import tourMessages from "../../../gamedata/tourMessages.json";
 
 export class InterfaceQuickChatScene extends BaseScene {
     constructor() {
@@ -26,6 +28,40 @@ export class InterfaceQuickChatScene extends BaseScene {
         this.buttonBottomY = 834;
 
         this.showMenu(messages, 240, 86, 0);
+
+        this.input.on("pointermove", (pointer) => {
+            if(!this.isOverQuickChat(pointer.worldX, pointer.worldY)) {
+                this.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
+            }
+        });
+    }
+
+    isOverQuickChat(x, y) {
+        const mainMenu = this.menus[0].filter((object) => object.type === "Image");
+        const menuLeft = mainMenu[0].getBounds().left;
+        const menuBottom = mainMenu[mainMenu.length - 1].getBounds().bottom;
+
+        if(x > menuLeft && x < 515 && y > menuBottom - 200) {
+            return true;
+        }
+
+        for(const menu of this.menus) {
+            if(this.isOverMenu(menu, x, y)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    isOverMenu(menu, x, y) {
+        const buttons = menu.filter((object) => object.type === "Image");
+        const first = buttons[0].getBounds();
+        const last = buttons[buttons.length - 1].getBounds();
+
+        const pad = 12;
+
+        return x > first.left - pad && x < first.right + pad && y > first.top - pad && y < last.bottom + pad;
     }
 
     showMenu(messages, x, startY, depth) {
@@ -39,8 +75,12 @@ export class InterfaceQuickChatScene extends BaseScene {
         const chatButton = this.add.image(x, y, "interface", `${frame}0001.png`);
         chatButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 
-        const text = this.add.text(x, y, message.message, { fontFamily: "cpBurbankSmall", fontSize: "20px", color: "#000000" });
+        const text = this.add.text(x, y, message.message, { fontFamily: "cpBurbankSmall", fontSize: "28px", color: "#000000" });
         text.setOrigin(0.5, 0.5);
+
+        if(text.width > 233) {
+            text.setFontSize(20);
+        }
 
         chatButton.on("pointerover", () => {
             chatButton.setFrame(`${frame}0002.png`);
@@ -74,8 +114,22 @@ export class InterfaceQuickChatScene extends BaseScene {
             return;
         }
 
-        ClientPenguin.getClient().sendChat(message.message);
-        sendChatPacket(message.message);
+        let text = message.message;
+        if(message.action === "joke") {
+            text = jokes[Math.floor(Math.random() * jokes.length)];
+        }
+
+        if(message.action === "tour") {
+            // TODO: the original only lets you do this while wearing the tour guide hat (428)
+            text = tourMessages[ClientPenguin.getClient().getCurrentRoom()];
+        }
+
+        if(text == null) {
+            return;
+        }
+
+        ClientPenguin.getClient().sendChat(text);
+        sendChatPacket(text);
         this.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
     }
 }

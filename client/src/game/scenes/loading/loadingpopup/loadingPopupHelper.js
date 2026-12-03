@@ -15,8 +15,7 @@ const PERSISTENT_INTERFACE_SCENES = [
 ];
 
 const EXTRA_POPUP_SCENES = [
-    sceneNames.SCENE_MAP,
-    sceneNames.SCENE_BOOK_ROOM
+    sceneNames.SCENE_MAP
 ];
 
 export function needsLoadingPopup(sceneId) {

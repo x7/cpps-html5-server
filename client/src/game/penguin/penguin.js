@@ -68,18 +68,30 @@ export class Penguin {
         this.body.setScale(0.87);
         this.overlay.setScale(0.87);
         
+        if(this.isLocalPlayer()) {
+            const ring = scene.add.graphics();
+            ring.lineStyle(4, 0x3399ff, 1);
+            ring.strokeEllipse(0, 0, 64, 44);
+            this.penguinContainer.add(ring);
+        }
+
         this.penguinContainer.add(this.body);
         this.penguinContainer.add(this.overlay);
-        
-        this.playersUsername = this.scene.add.text(0, 20, this.username)
-        this.playersUsername.setFontFamily("Arial");
-        this.playersUsername.setFontSize(22);
-        this.playersUsername.setFontStyle("bold");
-        this.playersUsername.setColor("#000000");
+
+        this.playersUsername = this.scene.add.text(0, 20, this.username, { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#000000" });
         this.playersUsername.setOrigin(0.5, 0);
         this.penguinContainer.add(this.playersUsername);
 
+        if(this.isLocalPlayer()) {
+            this.playersUsername.setColor("#eeeeee");
+            this.playersUsername.setStroke("#333333", 6);
+        }
+
         this.snowBallManager = new snowBallManager(scene, this);
+    }
+
+    isLocalPlayer() {
+        return false;
     }
 
     deletePenguin() {
@@ -101,8 +113,27 @@ export class Penguin {
     }
 
     sendChat(text) {
-        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE), this.username, text);
+        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE), this.username, text.split("|").join(" "));
 
+        this.chatParts = text.split("|");
+        this.showChatPart(0);
+    }
+
+    showChatPart(idx) {
+        this.showChatBubble(this.chatParts[idx]);
+
+        if(idx < this.chatParts.length - 1) {
+            clearTimeout(this.destroyChatInterval);
+            this.destroyChatInterval = setTimeout(() => {
+                this.showChatPart(idx + 1);
+            }, 5000);
+            return;
+        }
+
+        this.destroyChat(5000);
+    }
+
+    showChatBubble(text) {
         if(this.currentChat != null) {
             this.currentChat.destroy();
         }
@@ -155,8 +186,6 @@ export class Penguin {
 
         this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.chat]);
         this.penguinContainer.add(this.currentChat);
-
-        this.destroyChat(5000);
     }
 
     sendChatEmoji(emoji) {

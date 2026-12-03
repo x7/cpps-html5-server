@@ -87,6 +87,10 @@ export class ClientPenguin extends Penguin {
         this.setPose(pose, false, true);
     }
 
+    isLocalPlayer() {
+        return true;
+    }
+
     getCoins() {
         return this.coins;
     }

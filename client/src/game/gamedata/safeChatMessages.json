@@ -1054,10 +1054,12 @@
     "message": "Activities",
     "menu": [
       {
-        "message": "Tell a joke"
+        "message": "Tell a joke",
+        "action": "joke"
       },
       {
-        "message": "Give a tour"
+        "message": "Give a tour",
+        "action": "tour"
       },
       {
         "message": "Contest",
