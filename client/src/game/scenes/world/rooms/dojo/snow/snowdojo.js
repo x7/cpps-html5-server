@@ -57,162 +57,162 @@ export class SnowDojoScene extends RoomScene {
 	}
 
 	createContent() {
-		// snowdojo_weather_effects
-		const snowdojo_weather_effects = this.add.image(-1532.1, -145.1, "snowdojo", "DefineSprite_118");
-		snowdojo_weather_effects.setOrigin(0, 0);
+		// snowdojoWeatherEffects
+		const snowdojoWeatherEffects = this.add.image(-1532.1, -145.1, "snowdojo", "DefineSprite_118");
+		snowdojoWeatherEffects.setOrigin(0, 0);
 
-		// snowdojo_background_128
-		const snowdojo_background_128 = this.add.image(-36, -58.7, "snowdojo", "DefineSprite_128");
-		snowdojo_background_128.setOrigin(0, 0);
+		// snowdojoBackground128
+		const snowdojoBackground128 = this.add.image(-36, -58.7, "snowdojo", "DefineSprite_128");
+		snowdojoBackground128.setOrigin(0, 0);
 
-		// snowdojo_bridge
-		const snowdojo_bridge = this.add.sprite(842.3, 266.5, "snowdojo", "snowdojo_bridge_idle_0001");
-		snowdojo_bridge.setOrigin(0, 0);
+		// snowdojoBridge
+		const snowdojoBridge = this.add.sprite(842.3, 266.5, "snowdojo", "snowdojo_bridge_idle_0001");
+		snowdojoBridge.setOrigin(0, 0);
 
-		// snowdojo_background_259
-		const snowdojo_background_259 = this.add.image(-27.2, -7.2, "snowdojo", "DefineSprite_259");
-		snowdojo_background_259.setOrigin(0, 0);
+		// snowdojoBackground259
+		const snowdojoBackground259 = this.add.image(-27.2, -7.2, "snowdojo", "DefineSprite_259");
+		snowdojoBackground259.setOrigin(0, 0);
 
-		// snowdojo_tusk_door
-		const snowdojo_tusk_door = this.add.sprite(-604.2, -221.6, "snowdojo", "DefineSprite_305/DefineSprite_305_0001");
-		snowdojo_tusk_door.setOrigin(0, 0);
-		snowdojo_tusk_door.visible = false;
+		// snowdojoTuskDoor
+		const snowdojoTuskDoor = this.add.sprite(-604.2, -221.6, "snowdojo", "DefineSprite_305/DefineSprite_305_0001");
+		snowdojoTuskDoor.setOrigin(0, 0);
+		snowdojoTuskDoor.visible = false;
 
-		// snowdojo_tusk_door_261
-		const snowdojo_tusk_door_261 = this.add.image(114.4, 142.5, "snowdojo", "DefineSprite_261");
-		snowdojo_tusk_door_261.setOrigin(0, 0);
+		// snowdojoTuskDoor261
+		const snowdojoTuskDoor261 = this.add.image(114.4, 142.5, "snowdojo", "DefineSprite_261");
+		snowdojoTuskDoor261.setOrigin(0, 0);
 
-		// snowdojo_tusk_door_304
-		const snowdojo_tusk_door_304 = this.add.sprite(114.4, 142.5, "snowdojo", "DefineSprite_304/DefineSprite_304_0001");
-		snowdojo_tusk_door_304.setOrigin(0, 0);
-		snowdojo_tusk_door_304.visible = false;
+		// snowdojoTuskDoor304
+		const snowdojoTuskDoor304 = this.add.sprite(114.4, 142.5, "snowdojo", "DefineSprite_304/DefineSprite_304_0001");
+		snowdojoTuskDoor304.setOrigin(0, 0);
+		snowdojoTuskDoor304.visible = false;
 
-		// snowdojo_tusk_btn
-		const snowdojo_tusk_btn = this.add.image(-604.2, -215.3, "snowdojo", "Shape_264");
-		snowdojo_tusk_btn.setOrigin(0, 0);
-		snowdojo_tusk_btn.alpha = 0.001;
+		// snowdojoTuskBtn
+		const snowdojoTuskBtn = this.add.image(-604.2, -215.3, "snowdojo", "Shape_264");
+		snowdojoTuskBtn.setOrigin(0, 0);
+		snowdojoTuskBtn.alpha = 0.001;
 
-		// snowdojo_tusk_btn_down_over
-		const snowdojo_tusk_btn_down_over = this.add.image(-596.9, -221.6, "snowdojo", "DefineSprite_263");
-		snowdojo_tusk_btn_down_over.setOrigin(0, 0);
-		snowdojo_tusk_btn_down_over.visible = false;
+		// snowdojoTuskBtnDownOver
+		const snowdojoTuskBtnDownOver = this.add.image(-596.9, -221.6, "snowdojo", "DefineSprite_263");
+		snowdojoTuskBtnDownOver.setOrigin(0, 0);
+		snowdojoTuskBtnDownOver.visible = false;
 
-		// snowdojo_tusk_door_303
-		const snowdojo_tusk_door_303 = this.add.image(-58.3, 26.5, "snowdojo", "DefineSprite_303");
-		snowdojo_tusk_door_303.setOrigin(0, 0);
+		// snowdojoTuskDoor303
+		const snowdojoTuskDoor303 = this.add.image(-58.3, 26.5, "snowdojo", "DefineSprite_303");
+		snowdojoTuskDoor303.setOrigin(0, 0);
 
-		// snowdojo_mound_309
-		const snowdojo_mound_309 = this.add.image(-44.9, 302.5, "snowdojo", "DefineSprite_309");
-		snowdojo_mound_309.setOrigin(0, 0);
+		// snowdojoMound309
+		const snowdojoMound309 = this.add.image(-44.9, 302.5, "snowdojo", "DefineSprite_309");
+		snowdojoMound309.setOrigin(0, 0);
 
-		// snowdojo_dojo_btn
-		const snowdojo_dojo_btn = this.add.image(-28.7, 508.7, "snowdojo", "Shape_312");
-		snowdojo_dojo_btn.setOrigin(0, 0);
-		snowdojo_dojo_btn.alpha = 0.001;
+		// snowdojoDojoBtn
+		const snowdojoDojoBtn = this.add.image(-28.7, 508.7, "snowdojo", "Shape_312");
+		snowdojoDojoBtn.setOrigin(0, 0);
+		snowdojoDojoBtn.alpha = 0.001;
 
-		// snowdojo_dojo_btn_down_over
-		const snowdojo_dojo_btn_down_over = this.add.image(23.5, 551.4, "snowdojo", "DefineSprite_311");
-		snowdojo_dojo_btn_down_over.setOrigin(0, 0);
-		snowdojo_dojo_btn_down_over.visible = false;
+		// snowdojoDojoBtnDownOver
+		const snowdojoDojoBtnDownOver = this.add.image(23.5, 551.4, "snowdojo", "DefineSprite_311");
+		snowdojoDojoBtnDownOver.setOrigin(0, 0);
+		snowdojoDojoBtnDownOver.visible = false;
 
-		// snowdojo_mound_318
-		const snowdojo_mound_318 = this.add.image(145, 623, "snowdojo", "DefineSprite_318");
-		snowdojo_mound_318.setOrigin(0, 0);
+		// snowdojoMound318
+		const snowdojoMound318 = this.add.image(145, 623, "snowdojo", "DefineSprite_318");
+		snowdojoMound318.setOrigin(0, 0);
 
-		// snowdojo_321
-		const snowdojo_321 = this.add.image(668.4, 445.8, "snowdojo", "DefineSprite_321");
-		snowdojo_321.setOrigin(0, 0);
+		// snowdojo321
+		const snowdojo321 = this.add.image(668.4, 445.8, "snowdojo", "DefineSprite_321");
+		snowdojo321.setOrigin(0, 0);
 
-		// snowdojo_323
-		const snowdojo_323 = this.add.image(885.3, 546.1, "snowdojo", "DefineSprite_323");
-		snowdojo_323.setOrigin(0, 0);
+		// snowdojo323
+		const snowdojo323 = this.add.image(885.3, 546.1, "snowdojo", "DefineSprite_323");
+		snowdojo323.setOrigin(0, 0);
 
-		// snowdojo_game_btn
-		const snowdojo_game_btn = this.add.image(1055.2, 364.7, "snowdojo", "Shape_326");
-		snowdojo_game_btn.setOrigin(0, 0);
-		snowdojo_game_btn.alpha = 0.001;
+		// snowdojoGameBtn
+		const snowdojoGameBtn = this.add.image(1055.2, 364.7, "snowdojo", "Shape_326");
+		snowdojoGameBtn.setOrigin(0, 0);
+		snowdojoGameBtn.alpha = 0.001;
 
-		// snowdojo_game_btn_up
-		const snowdojo_game_btn_up = this.add.image(1097.3, 406.2, "snowdojo", "Shape_324");
-		snowdojo_game_btn_up.setOrigin(0, 0);
+		// snowdojoGameBtnUp
+		const snowdojoGameBtnUp = this.add.image(1097.3, 406.2, "snowdojo", "Shape_324");
+		snowdojoGameBtnUp.setOrigin(0, 0);
 
-		// snowdojo_game_btn_down_over
-		const snowdojo_game_btn_down_over = this.add.image(1089.7, 392.6, "snowdojo", "Shape_325");
-		snowdojo_game_btn_down_over.setOrigin(0, 0);
-		snowdojo_game_btn_down_over.visible = false;
+		// snowdojoGameBtnDownOver
+		const snowdojoGameBtnDownOver = this.add.image(1089.7, 392.6, "snowdojo", "Shape_325");
+		snowdojoGameBtnDownOver.setOrigin(0, 0);
+		snowdojoGameBtnDownOver.visible = false;
 
-		// snowdojo_foreground
-		const snowdojo_foreground = this.add.image(-38.7, 624.9, "snowdojo", "DefineSprite_335");
-		snowdojo_foreground.setOrigin(0, 0);
+		// snowdojoForeground
+		const snowdojoForeground = this.add.image(-38.7, 624.9, "snowdojo", "DefineSprite_335");
+		snowdojoForeground.setOrigin(0, 0);
 
-		// snowdojo_game_btn_2
-		const snowdojo_game_btn_2 = this.add.image(820.4, 230.1, "snowdojo", "Shape_336");
-		snowdojo_game_btn_2.setOrigin(0, 0);
-		snowdojo_game_btn_2.alpha = 0.001;
+		// snowdojoGameBtn2
+		const snowdojoGameBtn2 = this.add.image(820.4, 230.1, "snowdojo", "Shape_336");
+		snowdojoGameBtn2.setOrigin(0, 0);
+		snowdojoGameBtn2.alpha = 0.001;
 
-		// snowdojo_cardicon_btn
-		const snowdojo_cardicon_btn = this.add.image(1342.4, 820.3003, "snowdojo", "Shape_364");
-		snowdojo_cardicon_btn.setOrigin(0, 0);
-		snowdojo_cardicon_btn.scaleY = 1.001;
-		snowdojo_cardicon_btn.alpha = 0.001;
+		// snowdojoCardiconBtn
+		const snowdojoCardiconBtn = this.add.image(1342.4, 820.3003, "snowdojo", "Shape_364");
+		snowdojoCardiconBtn.setOrigin(0, 0);
+		snowdojoCardiconBtn.scaleY = 1.001;
+		snowdojoCardiconBtn.alpha = 0.001;
 
-		// snowdojo_cardicon_btn_up
-		const snowdojo_cardicon_btn_up = this.add.image(1350.9, 821.7017, "snowdojo", "DefineSprite_361");
-		snowdojo_cardicon_btn_up.setOrigin(0, 0);
-		snowdojo_cardicon_btn_up.scaleX = 0.7;
-		snowdojo_cardicon_btn_up.scaleY = 0.7007;
+		// snowdojoCardiconBtnUp
+		const snowdojoCardiconBtnUp = this.add.image(1350.9, 821.7017, "snowdojo", "DefineSprite_361");
+		snowdojoCardiconBtnUp.setOrigin(0, 0);
+		snowdojoCardiconBtnUp.scaleX = 0.7;
+		snowdojoCardiconBtnUp.scaleY = 0.7007;
 
-		// snowdojo_cardicon_btn_down_over
-		const snowdojo_cardicon_btn_down_over = this.add.image(1344.67, 819.2493, "snowdojo", "DefineSprite_363");
-		snowdojo_cardicon_btn_down_over.setOrigin(0, 0);
-		snowdojo_cardicon_btn_down_over.scaleX = 0.7;
-		snowdojo_cardicon_btn_down_over.scaleY = 0.7007;
-		snowdojo_cardicon_btn_down_over.visible = false;
+		// snowdojoCardiconBtnDownOver
+		const snowdojoCardiconBtnDownOver = this.add.image(1344.67, 819.2493, "snowdojo", "DefineSprite_363");
+		snowdojoCardiconBtnDownOver.setOrigin(0, 0);
+		snowdojoCardiconBtnDownOver.scaleX = 0.7;
+		snowdojoCardiconBtnDownOver.scaleY = 0.7007;
+		snowdojoCardiconBtnDownOver.visible = false;
 
-		// snowdojo_ninja_btn
-		const snowdojo_ninja_btn = this.add.image(1319.3, 687.4707, "snowdojo", "Shape_372");
-		snowdojo_ninja_btn.setOrigin(0, 0);
-		snowdojo_ninja_btn.scaleY = 1.001;
-		snowdojo_ninja_btn.alpha = 0.001;
+		// snowdojoNinjaBtn
+		const snowdojoNinjaBtn = this.add.image(1319.3, 687.4707, "snowdojo", "Shape_372");
+		snowdojoNinjaBtn.setOrigin(0, 0);
+		snowdojoNinjaBtn.scaleY = 1.001;
+		snowdojoNinjaBtn.alpha = 0.001;
 
-		// snowdojo_ninja_btn_up
-		const snowdojo_ninja_btn_up = this.add.image(1360.2, 687.2705, "snowdojo", "DefineSprite_367");
-		snowdojo_ninja_btn_up.setOrigin(0, 0);
-		snowdojo_ninja_btn_up.scaleY = 1.001;
+		// snowdojoNinjaBtnUp
+		const snowdojoNinjaBtnUp = this.add.image(1360.2, 687.2705, "snowdojo", "DefineSprite_367");
+		snowdojoNinjaBtnUp.setOrigin(0, 0);
+		snowdojoNinjaBtnUp.scaleY = 1.001;
 
-		// snowdojo_ninja_btn_down_over
-		const snowdojo_ninja_btn_down_over = this.add.image(1319.3, 687.2705, "snowdojo", "DefineSprite_371");
-		snowdojo_ninja_btn_down_over.setOrigin(0, 0);
-		snowdojo_ninja_btn_down_over.scaleY = 1.001;
-		snowdojo_ninja_btn_down_over.visible = false;
+		// snowdojoNinjaBtnDownOver
+		const snowdojoNinjaBtnDownOver = this.add.image(1319.3, 687.2705, "snowdojo", "DefineSprite_371");
+		snowdojoNinjaBtnDownOver.setOrigin(0, 0);
+		snowdojoNinjaBtnDownOver.scaleY = 1.001;
+		snowdojoNinjaBtnDownOver.visible = false;
 
-		// snowdojo_ninja_btn_up_2
-		const snowdojo_ninja_btn_up_2 = this.add.image(1379.7672, 695.5527, "snowdojo", "Text_369");
-		snowdojo_ninja_btn_up_2.setOrigin(0, 0);
+		// snowdojoNinjaBtnUp2
+		const snowdojoNinjaBtnUp2 = this.add.image(1379.7672, 695.5527, "snowdojo", "Text_369");
+		snowdojoNinjaBtnUp2.setOrigin(0, 0);
 
-		// snowdojo_bridge_director
-		const snowdojo_bridge_director = this.add.sprite(858.5, -101.5, "snowdojo", "snowdojo_bridge_director_idle_0001");
-		snowdojo_bridge_director.setOrigin(0, 0);
+		// snowdojoBridgeDirector
+		const snowdojoBridgeDirector = this.add.sprite(858.5, -101.5, "snowdojo", "snowdojo_bridge_director_idle_0001");
+		snowdojoBridgeDirector.setOrigin(0, 0);
 
-		// snowdojo_tusk
-		const snowdojo_tusk = this.add.image(185.5, 374.8, "snowdojo", "DefineSprite_390");
-		snowdojo_tusk.setOrigin(0, 0);
-		snowdojo_tusk.visible = false;
+		// snowdojoTusk
+		const snowdojoTusk = this.add.image(185.5, 374.8, "snowdojo", "DefineSprite_390");
+		snowdojoTusk.setOrigin(0, 0);
+		snowdojoTusk.visible = false;
 
-		// snowdojo_dojo
-		const snowdojo_dojo = this.add.image(3.4, 686.6, "snowdojo", "DefineSprite_392");
-		snowdojo_dojo.setOrigin(0, 0);
-		snowdojo_dojo.visible = false;
+		// snowdojoDojo
+		const snowdojoDojo = this.add.image(3.4, 686.6, "snowdojo", "DefineSprite_392");
+		snowdojoDojo.setOrigin(0, 0);
+		snowdojoDojo.visible = false;
 
-		// snowdojo_game
-		const snowdojo_game = this.add.image(832.7, 360, "snowdojo", "DefineSprite_394");
-		snowdojo_game.setOrigin(0, 0);
-		snowdojo_game.visible = false;
+		// snowdojoGame
+		const snowdojoGame = this.add.image(832.7, 360, "snowdojo", "DefineSprite_394");
+		snowdojoGame.setOrigin(0, 0);
+		snowdojoGame.visible = false;
 
-		// snowdojo_block
-		const snowdojo_block = this.add.image(0, 0, "snowdojo", "DefineSprite_397");
-		snowdojo_block.setOrigin(0, 0);
-		snowdojo_block.visible = false;
+		// snowdojoBlock
+		const snowdojoBlock = this.add.image(0, 0, "snowdojo", "DefineSprite_397");
+		snowdojoBlock.setOrigin(0, 0);
+		snowdojoBlock.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -259,145 +259,145 @@ export class SnowDojoScene extends RoomScene {
 			"repeat": 0
 		});
 
-		snowdojo_bridge.play("snowdojo_bridge_idle_play");
-		snowdojo_tusk_door_261.visible = true;
-		snowdojo_tusk_door_304.visible = false;
-		snowdojo_tusk_door_303.visible = true;
+		snowdojoBridge.play("snowdojo_bridge_idle_play");
+		snowdojoTuskDoor261.visible = true;
+		snowdojoTuskDoor304.visible = false;
+		snowdojoTuskDoor303.visible = true;
 		// Creating animations ends here
 
-		// snow_dojo_walking_trigger_png
-		const snow_dojo_walking_trigger_png = this.physics.add.sprite(759, 481, "snow_dojo_walking_trigger");
-		snow_dojo_walking_trigger_png.alpha = 0.001;
-		snow_dojo_walking_trigger_png.alphaTopLeft = 0.001;
-		snow_dojo_walking_trigger_png.alphaTopRight = 0.001;
-		snow_dojo_walking_trigger_png.alphaBottomLeft = 0.001;
-		snow_dojo_walking_trigger_png.alphaBottomRight = 0.001;
-		snow_dojo_walking_trigger_png.body.setSize(1520, 960, false);
+		// snowDojoWalkingTriggerPng
+		const snowDojoWalkingTriggerPng = this.physics.add.sprite(759, 481, "snow_dojo_walking_trigger");
+		snowDojoWalkingTriggerPng.alpha = 0.001;
+		snowDojoWalkingTriggerPng.alphaTopLeft = 0.001;
+		snowDojoWalkingTriggerPng.alphaTopRight = 0.001;
+		snowDojoWalkingTriggerPng.alphaBottomLeft = 0.001;
+		snowDojoWalkingTriggerPng.alphaBottomRight = 0.001;
+		snowDojoWalkingTriggerPng.body.setSize(1520, 960, false);
 
-		// snow_dojo_dojo_trigger
-		const snow_dojo_dojo_trigger = this.physics.add.sprite(40, 663, "snowdojo", "Trigger_snow_dojo_dojo_trigger");
-		snow_dojo_dojo_trigger.alpha = 0.001;
-		snow_dojo_dojo_trigger.alphaTopLeft = 0.001;
-		snow_dojo_dojo_trigger.alphaTopRight = 0.001;
-		snow_dojo_dojo_trigger.alphaBottomLeft = 0.001;
-		snow_dojo_dojo_trigger.alphaBottomRight = 0.001;
-		snow_dojo_dojo_trigger.body.setSize(248, 147, false);
+		// snowDojoDojoTrigger
+		const snowDojoDojoTrigger = this.physics.add.sprite(40, 663, "snowdojo", "Trigger_snow_dojo_dojo_trigger");
+		snowDojoDojoTrigger.alpha = 0.001;
+		snowDojoDojoTrigger.alphaTopLeft = 0.001;
+		snowDojoDojoTrigger.alphaTopRight = 0.001;
+		snowDojoDojoTrigger.alphaBottomLeft = 0.001;
+		snowDojoDojoTrigger.alphaBottomRight = 0.001;
+		snowDojoDojoTrigger.body.setSize(248, 147, false);
 
 		this.collisionMap = this.createCollisionMap(this, 759, 481, "snow_dojo_walking_trigger");
 
-		// snowdojo_card_jitsu_snow_game_trigger
-		const snowdojo_card_jitsu_snow_game_trigger = this.add.rectangle(949.5, 410.4, 233.6, 100.7);
-		snowdojo_card_jitsu_snow_game_trigger.alpha = 0.001;
-		snowdojo_card_jitsu_snow_game_trigger.isFilled = true;
-		this.physics.add.existing(snowdojo_card_jitsu_snow_game_trigger);
+		// snowdojoCardJitsuSnowGameTrigger
+		const snowdojoCardJitsuSnowGameTrigger = this.add.rectangle(949.5, 410.4, 233.6, 100.7);
+		snowdojoCardJitsuSnowGameTrigger.alpha = 0.001;
+		snowdojoCardJitsuSnowGameTrigger.isFilled = true;
+		this.physics.add.existing(snowdojoCardJitsuSnowGameTrigger);
 
-		// snowdojo_tusk_battle_game_trigger
-		const snowdojo_tusk_battle_game_trigger = this.add.rectangle(295.7, 437.9, 220.4, 126.1);
-		snowdojo_tusk_battle_game_trigger.alpha = 0.001;
-		snowdojo_tusk_battle_game_trigger.isFilled = true;
-		this.physics.add.existing(snowdojo_tusk_battle_game_trigger);
+		// snowdojoTuskBattleGameTrigger
+		const snowdojoTuskBattleGameTrigger = this.add.rectangle(295.7, 437.9, 220.4, 126.1);
+		snowdojoTuskBattleGameTrigger.alpha = 0.001;
+		snowdojoTuskBattleGameTrigger.isFilled = true;
+		this.physics.add.existing(snowdojoTuskBattleGameTrigger);
 
 		// Setting triggers starts here
-		this.triggers.push([snow_dojo_walking_trigger_png, () => {
+		this.triggers.push([snowDojoWalkingTriggerPng, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([snow_dojo_dojo_trigger, () => {
+		this.triggers.push([snowDojoDojoTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO);
 		}]);
-		this.triggers.push([snowdojo_card_jitsu_snow_game_trigger, () => {
+		this.triggers.push([snowdojoCardJitsuSnowGameTrigger, () => {
 			onGameTrigger(this, "snowdojo_card_jitsu_snow_game_trigger");
 		}]);
 
-		this.triggers.push([snowdojo_tusk_battle_game_trigger, () => {
+		this.triggers.push([snowdojoTuskBattleGameTrigger, () => {
 			onGameTrigger(this, "snowdojo_tusk_battle_game_trigger");
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		snowdojo_tusk_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		snowdojo_dojo_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		snowdojo_game_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		snowdojo_game_btn_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		snowdojo_cardicon_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		snowdojo_ninja_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		snowdojoTuskBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		snowdojoDojoBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		snowdojoGameBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		snowdojoGameBtn2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		snowdojoCardiconBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		snowdojoNinjaBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addHint(this, snowdojo_game_btn_2, "w.app.hint.cjsnow", 952.4, 279.9);
-		addHint(this, snowdojo_tusk_btn, "w.app.hint.cjsnowtusk", 216, 260);
+		addHint(this, snowdojoGameBtn2, "w.app.hint.cjsnow", 952.4, 279.9);
+		addHint(this, snowdojoTuskBtn, "w.app.hint.cjsnowtusk", 216, 260);
 
-		snowdojo_tusk_btn.on("pointerover", () => {
-			snowdojo_tusk_btn_down_over.visible = true;
+		snowdojoTuskBtn.on("pointerover", () => {
+			snowdojoTuskBtnDownOver.visible = true;
 		});
 
-		snowdojo_tusk_btn.on("pointerout", () => {
-			snowdojo_tusk_btn_down_over.visible = false;
+		snowdojoTuskBtn.on("pointerout", () => {
+			snowdojoTuskBtnDownOver.visible = false;
 		});
 
-		snowdojo_dojo_btn.on("pointerover", () => {
-			snowdojo_dojo_btn_down_over.visible = true;
+		snowdojoDojoBtn.on("pointerover", () => {
+			snowdojoDojoBtnDownOver.visible = true;
 			this.audioManager.play("snowdojo_sfx_LightOn");
 		});
 
-		snowdojo_dojo_btn.on("pointerout", () => {
-			snowdojo_dojo_btn_down_over.visible = false;
+		snowdojoDojoBtn.on("pointerout", () => {
+			snowdojoDojoBtnDownOver.visible = false;
 			this.audioManager.play("snowdojo_sfx_LightOff");
 		});
 
-		snowdojo_game_btn.on("pointerover", () => {
-			snowdojo_game_btn_up.visible = false;
-			snowdojo_game_btn_down_over.visible = true;
+		snowdojoGameBtn.on("pointerover", () => {
+			snowdojoGameBtnUp.visible = false;
+			snowdojoGameBtnDownOver.visible = true;
 		});
 
-		snowdojo_game_btn.on("pointerout", () => {
-			snowdojo_game_btn_up.visible = true;
-			snowdojo_game_btn_down_over.visible = false;
+		snowdojoGameBtn.on("pointerout", () => {
+			snowdojoGameBtnUp.visible = true;
+			snowdojoGameBtnDownOver.visible = false;
 		});
 
-		snowdojo_game_btn_2.on("pointerover", () => {
+		snowdojoGameBtn2.on("pointerover", () => {
 			this.audioManager.play("snowdojo_sfx_BridgeBounce");
-			snowdojo_bridge.chain();
-			snowdojo_bridge.play("snowdojo_bridge_game_btn_over_play");
-			snowdojo_bridge.chain({ key: "snowdojo_bridge_idle_play", startFrame: 36 });
-			snowdojo_bridge_director.chain();
-			snowdojo_bridge_director.play("snowdojo_bridge_director_game_btn_over_play");
-			snowdojo_bridge_director.chain({ key: "snowdojo_bridge_director_idle_play", startFrame: 0 });
+			snowdojoBridge.chain();
+			snowdojoBridge.play("snowdojo_bridge_game_btn_over_play");
+			snowdojoBridge.chain({ key: "snowdojo_bridge_idle_play", startFrame: 36 });
+			snowdojoBridgeDirector.chain();
+			snowdojoBridgeDirector.play("snowdojo_bridge_director_game_btn_over_play");
+			snowdojoBridgeDirector.chain({ key: "snowdojo_bridge_director_idle_play", startFrame: 0 });
 		});
 
-		snowdojo_cardicon_btn.on("pointerover", () => {
-			snowdojo_cardicon_btn_up.visible = false;
-			snowdojo_cardicon_btn_down_over.visible = true;
+		snowdojoCardiconBtn.on("pointerover", () => {
+			snowdojoCardiconBtnUp.visible = false;
+			snowdojoCardiconBtnDownOver.visible = true;
 		});
 
-		snowdojo_cardicon_btn.on("pointerout", () => {
-			snowdojo_cardicon_btn_up.visible = true;
-			snowdojo_cardicon_btn_down_over.visible = false;
+		snowdojoCardiconBtn.on("pointerout", () => {
+			snowdojoCardiconBtnUp.visible = true;
+			snowdojoCardiconBtnDownOver.visible = false;
 		});
 
-		snowdojo_ninja_btn.on("pointerover", () => {
-			snowdojo_ninja_btn_up.visible = false;
-			snowdojo_ninja_btn_up_2.visible = false;
-			snowdojo_ninja_btn_down_over.visible = true;
+		snowdojoNinjaBtn.on("pointerover", () => {
+			snowdojoNinjaBtnUp.visible = false;
+			snowdojoNinjaBtnUp2.visible = false;
+			snowdojoNinjaBtnDownOver.visible = true;
 		});
 
-		snowdojo_ninja_btn.on("pointerout", () => {
-			snowdojo_ninja_btn_up.visible = true;
-			snowdojo_ninja_btn_up_2.visible = true;
-			snowdojo_ninja_btn_down_over.visible = false;
+		snowdojoNinjaBtn.on("pointerout", () => {
+			snowdojoNinjaBtnUp.visible = true;
+			snowdojoNinjaBtnUp2.visible = true;
+			snowdojoNinjaBtnDownOver.visible = false;
 		});
 
-		snowdojo_game_btn_2.on("pointerout", () => {
+		snowdojoGameBtn2.on("pointerout", () => {
 			// TODO: bridgeRollOut()
 		});
-		snowdojo_game_btn.on("pointerup", () => {
+		snowdojoGameBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_NINJA);
 		});
 
-		snowdojo_ninja_btn.on("pointerup", () => {
+		snowdojoNinjaBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_NINJA);
 		});
-		snowdojo_cardicon_btn.on("pointerup", () => {
+		snowdojoCardiconBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 		// All interactive events end here

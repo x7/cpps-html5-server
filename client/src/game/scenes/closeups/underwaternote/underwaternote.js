@@ -24,81 +24,81 @@ export class UnderwaterNoteScene extends BaseScene {
 	}
 
 	createContent() {
-		// underwaternote_blocker
-		const underwaternote_blocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
-		underwaternote_blocker.setOrigin(0, 0);
+		// underwaternoteBlocker
+		const underwaternoteBlocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
+		underwaternoteBlocker.setOrigin(0, 0);
 
-		// underwaternote_note
-		const underwaternote_note = this.add.image(396, 58, "underwaternote", "underwaternote/note");
-		underwaternote_note.setOrigin(0, 0);
+		// underwaternoteNote
+		const underwaternoteNote = this.add.image(396, 58, "underwaternote", "underwaternote/note");
+		underwaternoteNote.setOrigin(0, 0);
 
-		// underwaternote_line_1
-		const underwaternote_line_1 = this.add.text(785, 139.5, "TO FIND THE KEY", {
+		// underwaternoteLine1
+		const underwaternoteLine1 = this.add.text(785, 139.5, "TO FIND THE KEY", {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "36px",
 			color: "#333333"
 		});
-		underwaternote_line_1.setOrigin(0.5, 0.5);
+		underwaternoteLine1.setOrigin(0.5, 0.5);
 
-		// underwaternote_line_2
-		const underwaternote_line_2 = this.add.text(785, 186.5, "TO THIS DOOR", {
+		// underwaternoteLine2
+		const underwaternoteLine2 = this.add.text(785, 186.5, "TO THIS DOOR", {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "36px",
 			color: "#333333"
 		});
-		underwaternote_line_2.setOrigin(0.5, 0.5);
+		underwaternoteLine2.setOrigin(0.5, 0.5);
 
-		// underwaternote_line_3
-		const underwaternote_line_3 = this.add.text(785, 475, "GO SEARCH FOR", {
+		// underwaternoteLine3
+		const underwaternoteLine3 = this.add.text(785, 475, "GO SEARCH FOR", {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "36px",
 			color: "#333333"
 		});
-		underwaternote_line_3.setOrigin(0.5, 0.5);
+		underwaternoteLine3.setOrigin(0.5, 0.5);
 
-		// underwaternote_line_4
-		const underwaternote_line_4 = this.add.text(785, 524.5, "THE BLACK PUFFLES", {
+		// underwaternoteLine4
+		const underwaternoteLine4 = this.add.text(785, 524.5, "THE BLACK PUFFLES", {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "36px",
 			color: "#333333"
 		});
-		underwaternote_line_4.setOrigin(0.5, 0.5);
+		underwaternoteLine4.setOrigin(0.5, 0.5);
 
-		// underwaternote_line_5
-		const underwaternote_line_5 = this.add.text(785, 574, "IN PUFFLE RESCUE", {
+		// underwaternoteLine5
+		const underwaternoteLine5 = this.add.text(785, 574, "IN PUFFLE RESCUE", {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "36px",
 			color: "#333333"
 		});
-		underwaternote_line_5.setOrigin(0.5, 0.5);
+		underwaternoteLine5.setOrigin(0.5, 0.5);
 
-		// underwaternote_line_6
-		const underwaternote_line_6 = this.add.text(785, 649, "AND FOLLOW THE SHADOW...", {
+		// underwaternoteLine6
+		const underwaternoteLine6 = this.add.text(785, 649, "AND FOLLOW THE SHADOW...", {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "36px",
 			color: "#333333"
 		});
-		underwaternote_line_6.setOrigin(0.5, 0.5);
+		underwaternoteLine6.setOrigin(0.5, 0.5);
 
-		// underwaternote_line_7
-		const underwaternote_line_7 = this.add.text(785, 728.5, "BUT BEWARE OF", {
+		// underwaternoteLine7
+		const underwaternoteLine7 = this.add.text(785, 728.5, "BUT BEWARE OF", {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "36px",
 			color: "#333333"
 		});
-		underwaternote_line_7.setOrigin(0.5, 0.5);
+		underwaternoteLine7.setOrigin(0.5, 0.5);
 
-		// underwaternote_close_button
-		const underwaternote_close_button = this.add.image(1094, 93, "underwaternote", "underwaternote/close");
-		underwaternote_close_button.setOrigin(0, 0);
+		// underwaternoteCloseButton
+		const underwaternoteCloseButton = this.add.image(1094, 93, "underwaternote", "underwaternote/close");
+		underwaternoteCloseButton.setOrigin(0, 0);
 
 		// Setting all interactives sprites starts here
-		underwaternote_blocker.setInteractive();
-		underwaternote_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		underwaternoteBlocker.setInteractive();
+		underwaternoteCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		underwaternote_close_button.on("pointerup", () => {
+		underwaternoteCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_UNDERWATER_NOTE);
 		});
 		// All interactive events end here

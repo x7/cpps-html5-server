@@ -51,739 +51,739 @@ export class WaterDojoScene extends RoomScene {
 	}
 
 	createContent() {
-		// waterdojo_background_28
-		const waterdojo_background_28 = this.add.image(-20, -20, "waterdojo", "DefineSprite_28");
-		waterdojo_background_28.setOrigin(0, 0);
-
-		// waterdojo_background_32
-		const waterdojo_background_32 = this.add.sprite(218.5, 135.1, "waterdojo", "DefineSprite_32/DefineSprite_32_0001");
-		waterdojo_background_32.setOrigin(0, 0);
-
-		// waterdojo_background_36
-		const waterdojo_background_36 = this.add.sprite(367.4, 422.8, "waterdojo", "DefineSprite_36/DefineSprite_36_0001");
-		waterdojo_background_36.setOrigin(0, 0);
-
-		// waterdojo_background_36_2
-		const waterdojo_background_36_2 = this.add.sprite(1172.4, 422.8, "waterdojo", "DefineSprite_36/DefineSprite_36_0001");
-		waterdojo_background_36_2.setOrigin(0, 0);
-		waterdojo_background_36_2.scaleX = 1.0088;
-		waterdojo_background_36_2.scaleY = -1.0029;
-		waterdojo_background_36_2.angle = 180;
-
-		// waterdojo_background_48
-		const waterdojo_background_48 = this.add.sprite(580.2, 123.6, "waterdojo", "waterdojo_background_48_idle_0001");
-		waterdojo_background_48.setOrigin(0, 0);
-
-		// waterdojo_sensei_btn_down_over
-		const waterdojo_sensei_btn_down_over = this.add.image(633.2, 54.7, "waterdojo", "Shape_55");
-		waterdojo_sensei_btn_down_over.setOrigin(0, 0);
-		waterdojo_sensei_btn_down_over.visible = false;
-
-		// waterdojo_sensei
-		const waterdojo_sensei = this.add.sprite(633.2, 51.3, "waterdojo", "DefineSprite_67/DefineSprite_67_0001");
-		waterdojo_sensei.setOrigin(0, 0);
-
-		// waterdojo_sensei_btn
-		const waterdojo_sensei_btn = this.add.image(633.9, 51.3, "waterdojo", "Shape_56");
-		waterdojo_sensei_btn.setOrigin(0, 0);
-		waterdojo_sensei_btn.alpha = 0.001;
-
-		// waterdojo_background_78
-		const waterdojo_background_78 = this.add.image(300.6, 12, "waterdojo", "DefineSprite_78");
-		waterdojo_background_78.setOrigin(0, 0);
-
-		// waterdojo_background_81
-		const waterdojo_background_81 = this.add.sprite(395.9, 102.4, "waterdojo", "DefineSprite_81/DefineSprite_81_0001");
-		waterdojo_background_81.setOrigin(0, 0);
-
-		// waterdojo_background_83
-		const waterdojo_background_83 = this.add.image(291.2, 50.5, "waterdojo", "DefineSprite_83");
-		waterdojo_background_83.setOrigin(0, 0);
-
-		// waterdojo_86
-		const waterdojo_86 = this.add.image(577.8, 396.7, "waterdojo", "DefineSprite_86");
-		waterdojo_86.setOrigin(0, 0);
-
-		// waterdojo_88
-		const waterdojo_88 = this.add.image(617.5, 397, "waterdojo", "DefineSprite_88");
-		waterdojo_88.setOrigin(0, 0);
-
-		// waterdojo_91
-		const waterdojo_91 = this.add.image(760, 400, "waterdojo", "DefineSprite_91");
-		waterdojo_91.setOrigin(0, 0);
-
-		// waterdojo_94
-		const waterdojo_94 = this.add.image(563.9, 414, "waterdojo", "DefineSprite_94");
-		waterdojo_94.setOrigin(0, 0);
-
-		// waterdojo_97
-		const waterdojo_97 = this.add.image(760, 414, "waterdojo", "DefineSprite_97");
-		waterdojo_97.setOrigin(0, 0);
-
-		// waterdojo_99
-		const waterdojo_99 = this.add.image(895.8, 414, "waterdojo", "DefineSprite_99");
-		waterdojo_99.setOrigin(0, 0);
-
-		// waterdojo_water_a03_102
-		const waterdojo_water_a03_102 = this.add.image(563.8, 434, "waterdojo", "DefineSprite_102");
-		waterdojo_water_a03_102.setOrigin(0, 0);
-
-		// waterdojo_water_a03_106
-		const waterdojo_water_a03_106 = this.add.image(52.5, 232.2, "waterdojo", "DefineSprite_106");
-		waterdojo_water_a03_106.setOrigin(0, 0);
-
-		// waterdojo_poster_btn_down_over
-		const waterdojo_poster_btn_down_over = this.add.image(133.9, 297.9, "waterdojo", "Shape_107");
-		waterdojo_poster_btn_down_over.setOrigin(0, 0);
-		waterdojo_poster_btn_down_over.visible = false;
-
-		// waterdojo_poster_legend
-		const waterdojo_poster_legend = this.add.sprite(132.3, 294.8, "waterdojo", "DefineSprite_124/DefineSprite_124_0001");
-		waterdojo_poster_legend.setOrigin(0, 0);
-
-		// waterdojo_poster_btn
-		const waterdojo_poster_btn = this.add.image(132.3, 294.8, "waterdojo", "Shape_108");
-		waterdojo_poster_btn.setOrigin(0, 0);
-		waterdojo_poster_btn.alpha = 0.001;
-
-		// waterdojo_127
-		const waterdojo_127 = this.add.image(760, 434, "waterdojo", "DefineSprite_127");
-		waterdojo_127.setOrigin(0, 0);
-
-		// waterdojo_130
-		const waterdojo_130 = this.add.image(222.9, 454, "waterdojo", "DefineSprite_130");
-		waterdojo_130.setOrigin(0, 0);
-
-		// waterdojo_132
-		const waterdojo_132 = this.add.image(426, 449.5, "waterdojo", "DefineSprite_132");
-		waterdojo_132.setOrigin(0, 0);
-
-		// waterdojo_water_a04_135
-		const waterdojo_water_a04_135 = this.add.image(760, 454, "waterdojo", "DefineSprite_135");
-		waterdojo_water_a04_135.setOrigin(0, 0);
-
-		// waterdojo_water_a04_137
-		const waterdojo_water_a04_137 = this.add.image(1038.4, 449.5, "waterdojo", "DefineSprite_137");
-		waterdojo_water_a04_137.setOrigin(0, 0);
-
-		// waterdojo_water_a04_143
-		const waterdojo_water_a04_143 = this.add.image(1108.2, 269.2, "waterdojo", "DefineSprite_143");
-		waterdojo_water_a04_143.setOrigin(0, 0);
-
-		// waterdojo_poster_btn_2_down_over
-		const waterdojo_poster_btn_2_down_over = this.add.image(1242.4, 297.5, "waterdojo", "Shape_144");
-		waterdojo_poster_btn_2_down_over.setOrigin(0, 0);
-		waterdojo_poster_btn_2_down_over.visible = false;
-
-		// waterdojo_poster_instructions
-		const waterdojo_poster_instructions = this.add.sprite(1242.4, 297.5, "waterdojo", "DefineSprite_160/DefineSprite_160_0001");
-		waterdojo_poster_instructions.setOrigin(0, 0);
-		waterdojo_poster_instructions.scaleX = 0.9741;
-		waterdojo_poster_instructions.scaleY = 0.9691;
-
-		// waterdojo_poster_btn_2
-		const waterdojo_poster_btn_2 = this.add.image(1242, 294.4, "waterdojo", "Shape_145");
-		waterdojo_poster_btn_2.setOrigin(0, 0);
-		waterdojo_poster_btn_2.alpha = 0.001;
-
-		// waterdojo_water_a05_163
-		const waterdojo_water_a05_163 = this.add.image(174.8, 474, "waterdojo", "DefineSprite_163");
-		waterdojo_water_a05_163.setOrigin(0, 0);
-
-		// waterdojo_water_a05_165
-		const waterdojo_water_a05_165 = this.add.image(395.2, 469, "waterdojo", "DefineSprite_165");
-		waterdojo_water_a05_165.setOrigin(0, 0);
-		waterdojo_water_a05_165.scaleX = 1.0171;
-		waterdojo_water_a05_165.scaleY = 1.0444;
-
-		// waterdojo_water_a05_169
-		const waterdojo_water_a05_169 = this.add.image(269.1, 445, "waterdojo", "DefineSprite_169");
-		waterdojo_water_a05_169.setOrigin(0, 0);
-
-		// waterdojo_game_btn
-		const waterdojo_game_btn = this.add.image(194.9, 496, "waterdojo", "Shape_188");
-		waterdojo_game_btn.setOrigin(0, 0);
-		waterdojo_game_btn.alpha = 0.001;
-
-		// waterdojo_game_btn_up
-		const waterdojo_game_btn_up = this.add.image(188.7, 497.3, "waterdojo", "DefineSprite_171");
-		waterdojo_game_btn_up.setOrigin(0, 0);
-
-		// waterdojo_game_btn_down_over
-		const waterdojo_game_btn_down_over = this.add.image(181.8086, 494.4301, "waterdojo", "DefineSprite_171");
-		waterdojo_game_btn_down_over.setOrigin(0, 0);
-		waterdojo_game_btn_down_over.scaleX = 1.045;
-		waterdojo_game_btn_down_over.scaleY = 1.045;
-		waterdojo_game_btn_down_over.visible = false;
-
-		// waterdojo_game_btn_up_2
-		const waterdojo_game_btn_up_2 = this.add.image(310.9, 523.9, "waterdojo", "DefineSprite_173");
-		waterdojo_game_btn_up_2.setOrigin(0, 0);
-
-		// waterdojo_game_btn_down_over_2
-		const waterdojo_game_btn_down_over_2 = this.add.image(309.5055, 522.2266, "waterdojo", "DefineSprite_173");
-		waterdojo_game_btn_down_over_2.setOrigin(0, 0);
-		waterdojo_game_btn_down_over_2.scaleX = 1.045;
-		waterdojo_game_btn_down_over_2.scaleY = 1.045;
-		waterdojo_game_btn_down_over_2.visible = false;
-
-		// waterdojo_game_btn_down_over_3
-		const waterdojo_game_btn_down_over_3 = this.add.image(343.5187, 555.3196, "waterdojo", "DefineSprite_177");
-		waterdojo_game_btn_down_over_3.setOrigin(0, 0);
-		waterdojo_game_btn_down_over_3.scaleX = 0.8601;
-		waterdojo_game_btn_down_over_3.scaleY = 1.0085;
-		waterdojo_game_btn_down_over_3.angle = 60.254;
-		waterdojo_game_btn_down_over_3.visible = false;
-
-		// waterdojo_game_btn_down_over_4
-		const waterdojo_game_btn_down_over_4 = this.add.image(340.2321, 534.738, "waterdojo", "DefineSprite_179");
-		waterdojo_game_btn_down_over_4.setOrigin(0, 0);
-		waterdojo_game_btn_down_over_4.scaleX = 0.6449;
-		waterdojo_game_btn_down_over_4.scaleY = 0.9581;
-		waterdojo_game_btn_down_over_4.angle = -117.5484;
-		waterdojo_game_btn_down_over_4.visible = false;
-
-		// waterdojo_game_btn_down_over_5
-		const waterdojo_game_btn_down_over_5 = this.add.image(362.4377, 550.6055, "waterdojo", "DefineSprite_181");
-		waterdojo_game_btn_down_over_5.setOrigin(0, 0);
-		waterdojo_game_btn_down_over_5.scaleX = 0.923;
-		waterdojo_game_btn_down_over_5.scaleY = 0.7142;
-		waterdojo_game_btn_down_over_5.angle = -149.1436;
-		waterdojo_game_btn_down_over_5.visible = false;
-
-		// waterdojo_game_btn_down_over_6
-		const waterdojo_game_btn_down_over_6 = this.add.image(391.8194, 562.9107, "waterdojo", "DefineSprite_183");
-		waterdojo_game_btn_down_over_6.setOrigin(0, 0);
-		waterdojo_game_btn_down_over_6.scaleX = 1.038;
-		waterdojo_game_btn_down_over_6.scaleY = 0.6504;
-		waterdojo_game_btn_down_over_6.angle = -163.0765;
-		waterdojo_game_btn_down_over_6.visible = false;
-
-		// waterdojo_game_btn_down_over_7
-		const waterdojo_game_btn_down_over_7 = this.add.image(314.8934, 538.1342, "waterdojo", "DefineSprite_185");
-		waterdojo_game_btn_down_over_7.setOrigin(0, 0);
-		waterdojo_game_btn_down_over_7.scaleX = 0.9312;
-		waterdojo_game_btn_down_over_7.scaleY = 0.7978;
-		waterdojo_game_btn_down_over_7.angle = 35.0317;
-		waterdojo_game_btn_down_over_7.visible = false;
-
-		// waterdojo_game_btn_down_over_8
-		const waterdojo_game_btn_down_over_8 = this.add.image(293.8812, 529.557, "waterdojo", "DefineSprite_187");
-		waterdojo_game_btn_down_over_8.setOrigin(0, 0);
-		waterdojo_game_btn_down_over_8.scaleX = 0.8741;
-		waterdojo_game_btn_down_over_8.scaleY = 0.6913;
-		waterdojo_game_btn_down_over_8.angle = 20.4117;
-		waterdojo_game_btn_down_over_8.visible = false;
-
-		// waterdojo_water_b05_193
-		const waterdojo_water_b05_193 = this.add.image(760, 474, "waterdojo", "DefineSprite_193");
-		waterdojo_water_b05_193.setOrigin(0, 0);
-
-		// waterdojo_water_b05_195
-		const waterdojo_water_b05_195 = this.add.image(1090.1, 459.1, "waterdojo", "DefineSprite_195");
-		waterdojo_water_b05_195.setOrigin(0, 0);
-
-		// waterdojo_game_btn_2
-		const waterdojo_game_btn_2 = this.add.image(1035.1, 496, "waterdojo", "Shape_199");
-		waterdojo_game_btn_2.setOrigin(0, 0);
-		waterdojo_game_btn_2.alpha = 0.001;
-
-		// waterdojo_game_btn_2_up
-		const waterdojo_game_btn_2_up = this.add.image(1335.3, 497.3, "waterdojo", "DefineSprite_171");
-		waterdojo_game_btn_2_up.setOrigin(0, 0);
-		waterdojo_game_btn_2_up.scaleY = -1;
-		waterdojo_game_btn_2_up.angle = 180;
-
-		// waterdojo_game_btn_2_down_over
-		const waterdojo_game_btn_2_down_over = this.add.image(1342.1914, 494.4301, "waterdojo", "DefineSprite_171");
-		waterdojo_game_btn_2_down_over.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over.scaleX = 1.045;
-		waterdojo_game_btn_2_down_over.scaleY = -1.045;
-		waterdojo_game_btn_2_down_over.angle = 180;
-		waterdojo_game_btn_2_down_over.visible = false;
-
-		// waterdojo_game_btn_2_up_2
-		const waterdojo_game_btn_2_up_2 = this.add.image(1090.1, 521.8, "waterdojo", "DefineSprite_197");
-		waterdojo_game_btn_2_up_2.setOrigin(0, 0);
-
-		// waterdojo_game_btn_2_down_over_2
-		const waterdojo_game_btn_2_down_over_2 = this.add.image(1085.9616, 520.0322, "waterdojo", "DefineSprite_197");
-		waterdojo_game_btn_2_down_over_2.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_2.scaleX = 1.045;
-		waterdojo_game_btn_2_down_over_2.scaleY = 1.045;
-		waterdojo_game_btn_2_down_over_2.visible = false;
-
-		// waterdojo_game_btn_2_down_over_3
-		const waterdojo_game_btn_2_down_over_3 = this.add.image(1078.4, 506.8, "waterdojo", "Shape_198");
-		waterdojo_game_btn_2_down_over_3.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_3.visible = false;
-
-		// waterdojo_game_btn_2_down_over_4
-		const waterdojo_game_btn_2_down_over_4 = this.add.image(1140.4226, 531.1787, "waterdojo", "DefineSprite_177");
-		waterdojo_game_btn_2_down_over_4.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_4.scaleX = 0.9565;
-		waterdojo_game_btn_2_down_over_4.scaleY = 0.6208;
-		waterdojo_game_btn_2_down_over_4.angle = -166.9059;
-		waterdojo_game_btn_2_down_over_4.visible = false;
-
-		// waterdojo_game_btn_2_down_over_5
-		const waterdojo_game_btn_2_down_over_5 = this.add.image(1217.9921, 547.1441, "waterdojo", "DefineSprite_185");
-		waterdojo_game_btn_2_down_over_5.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_5.scaleX = 0.8282;
-		waterdojo_game_btn_2_down_over_5.scaleY = 0.7022;
-		waterdojo_game_btn_2_down_over_5.angle = -144.8682;
-		waterdojo_game_btn_2_down_over_5.visible = false;
-
-		// waterdojo_game_btn_2_down_over_6
-		const waterdojo_game_btn_2_down_over_6 = this.add.image(1239.3193, 560.8943, "waterdojo", "DefineSprite_181");
-		waterdojo_game_btn_2_down_over_6.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_6.scaleX = 0.9397;
-		waterdojo_game_btn_2_down_over_6.scaleY = 0.7153;
-		waterdojo_game_btn_2_down_over_6.angle = -155.0766;
-		waterdojo_game_btn_2_down_over_6.visible = false;
-
-		// waterdojo_game_btn_2_down_over_7
-		const waterdojo_game_btn_2_down_over_7 = this.add.image(1203.8503, 559.4999, "waterdojo", "DefineSprite_183");
-		waterdojo_game_btn_2_down_over_7.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_7.scaleX = 0.9882;
-		waterdojo_game_btn_2_down_over_7.scaleY = 0.7428;
-		waterdojo_game_btn_2_down_over_7.angle = 9.1296;
-		waterdojo_game_btn_2_down_over_7.visible = false;
-
-		// waterdojo_game_btn_2_down_over_8
-		const waterdojo_game_btn_2_down_over_8 = this.add.image(1268.8098, 566.7165, "waterdojo", "DefineSprite_187");
-		waterdojo_game_btn_2_down_over_8.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_8.scaleX = 0.9727;
-		waterdojo_game_btn_2_down_over_8.scaleY = 0.6994;
-		waterdojo_game_btn_2_down_over_8.angle = -175.2244;
-		waterdojo_game_btn_2_down_over_8.visible = false;
-
-		// waterdojo_game_btn_2_down_over_9
-		const waterdojo_game_btn_2_down_over_9 = this.add.image(1185.5712, 525.854, "waterdojo", "DefineSprite_187");
-		waterdojo_game_btn_2_down_over_9.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_9.scaleX = 0.9246;
-		waterdojo_game_btn_2_down_over_9.scaleY = 0.6031;
-		waterdojo_game_btn_2_down_over_9.angle = 164.2197;
-		waterdojo_game_btn_2_down_over_9.visible = false;
-
-		// waterdojo_game_btn_2_down_over_10
-		const waterdojo_game_btn_2_down_over_10 = this.add.image(1159.9996, 533.107, "waterdojo", "DefineSprite_179");
-		waterdojo_game_btn_2_down_over_10.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_10.scaleX = 0.8961;
-		waterdojo_game_btn_2_down_over_10.scaleY = 0.6361;
-		waterdojo_game_btn_2_down_over_10.angle = -176.1395;
-		waterdojo_game_btn_2_down_over_10.visible = false;
-
-		// waterdojo_game_btn_2_down_over_11
-		const waterdojo_game_btn_2_down_over_11 = this.add.image(1158.0908, 571.1001, "waterdojo", "DefineSprite_177");
-		waterdojo_game_btn_2_down_over_11.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_11.scaleX = 0.918;
-		waterdojo_game_btn_2_down_over_11.scaleY = 0.6726;
-		waterdojo_game_btn_2_down_over_11.angle = -28.7632;
-		waterdojo_game_btn_2_down_over_11.visible = false;
-
-		// waterdojo_game_btn_2_down_over_12
-		const waterdojo_game_btn_2_down_over_12 = this.add.image(1133.0173, 546.6752, "waterdojo", "DefineSprite_181");
-		waterdojo_game_btn_2_down_over_12.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_12.scaleX = 0.9014;
-		waterdojo_game_btn_2_down_over_12.scaleY = 0.754;
-		waterdojo_game_btn_2_down_over_12.angle = 41.4402;
-		waterdojo_game_btn_2_down_over_12.visible = false;
-
-		// waterdojo_game_btn_2_down_over_13
-		const waterdojo_game_btn_2_down_over_13 = this.add.image(1098.9726, 529.1501, "waterdojo", "DefineSprite_185");
-		waterdojo_game_btn_2_down_over_13.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_13.scaleX = 0.9376;
-		waterdojo_game_btn_2_down_over_13.scaleY = 0.5997;
-		waterdojo_game_btn_2_down_over_13.angle = 22.0644;
-		waterdojo_game_btn_2_down_over_13.visible = false;
-
-		// waterdojo_game_btn_2_down_over_14
-		const waterdojo_game_btn_2_down_over_14 = this.add.image(1122.5313, 536.3353, "waterdojo", "DefineSprite_183");
-		waterdojo_game_btn_2_down_over_14.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_14.scaleX = 0.8469;
-		waterdojo_game_btn_2_down_over_14.scaleY = 0.6673;
-		waterdojo_game_btn_2_down_over_14.angle = 33.9787;
-		waterdojo_game_btn_2_down_over_14.visible = false;
-
-		// waterdojo_game_btn_2_down_over_15
-		const waterdojo_game_btn_2_down_over_15 = this.add.image(1180.5789, 560.1417, "waterdojo", "DefineSprite_179");
-		waterdojo_game_btn_2_down_over_15.setOrigin(0, 0);
-		waterdojo_game_btn_2_down_over_15.scaleX = 0.9389;
-		waterdojo_game_btn_2_down_over_15.scaleY = 0.7005;
-		waterdojo_game_btn_2_down_over_15.angle = -9.5675;
-		waterdojo_game_btn_2_down_over_15.visible = false;
-
-		// waterdojo_water_a06
-		const waterdojo_water_a06 = this.add.sprite(130.4, 494, "waterdojo", "DefineSprite_207/DefineSprite_207_0001");
-		waterdojo_water_a06.setOrigin(0, 0);
-
-		// waterdojo_water_b06
-		const waterdojo_water_b06 = this.add.sprite(760, 494, "waterdojo", "DefineSprite_212/DefineSprite_212_0001");
-		waterdojo_water_b06.setOrigin(0, 0);
-
-		// waterdojo_water_a07
-		const waterdojo_water_a07 = this.add.sprite(128, 514, "waterdojo", "DefineSprite_217/DefineSprite_217_0001");
-		waterdojo_water_a07.setOrigin(0, 0);
-
-		// waterdojo_water_b07
-		const waterdojo_water_b07 = this.add.sprite(760, 514, "waterdojo", "DefineSprite_222/DefineSprite_222_0001");
-		waterdojo_water_b07.setOrigin(0, 0);
-
-		// waterdojo_water_a08
-		const waterdojo_water_a08 = this.add.sprite(128, 534, "waterdojo", "DefineSprite_234/DefineSprite_234_0001");
-		waterdojo_water_a08.setOrigin(0, 0);
-
-		// waterdojo_game_btn_3
-		const waterdojo_game_btn_3 = this.add.image(385.4, 555.7, "waterdojo", "Shape_231");
-		waterdojo_game_btn_3.setOrigin(0, 0);
-		waterdojo_game_btn_3.alpha = 0.001;
-
-		// waterdojo_game_btn_3_down_over
-		const waterdojo_game_btn_3_down_over = this.add.image(372.9709, 554.0819, "waterdojo", "DefineSprite_228");
-		waterdojo_game_btn_3_down_over.setOrigin(0, 0);
-		waterdojo_game_btn_3_down_over.scaleX = 1.04;
-		waterdojo_game_btn_3_down_over.scaleY = 1.04;
-		waterdojo_game_btn_3_down_over.visible = false;
-
-		// waterdojo_game_btn_3_down_over_2
-		const waterdojo_game_btn_3_down_over_2 = this.add.image(464.073, 609.2008, "waterdojo", "DefineSprite_230");
-		waterdojo_game_btn_3_down_over_2.setOrigin(0, 0);
-		waterdojo_game_btn_3_down_over_2.scaleX = 1.04;
-		waterdojo_game_btn_3_down_over_2.scaleY = 1.04;
-		waterdojo_game_btn_3_down_over_2.visible = false;
-
-		// waterdojo_game_btn_3_down_over_3
-		const waterdojo_game_btn_3_down_over_3 = this.add.image(446.499, 634.631, "waterdojo", "DefineSprite_177");
-		waterdojo_game_btn_3_down_over_3.setOrigin(0, 0);
-		waterdojo_game_btn_3_down_over_3.scaleX = 1.1237;
-		waterdojo_game_btn_3_down_over_3.scaleY = 0.8807;
-		waterdojo_game_btn_3_down_over_3.angle = -10.63;
-		waterdojo_game_btn_3_down_over_3.visible = false;
-
-		// waterdojo_game_btn_3_down_over_4
-		const waterdojo_game_btn_3_down_over_4 = this.add.image(517.6469, 604.9046, "waterdojo", "DefineSprite_181");
-		waterdojo_game_btn_3_down_over_4.setOrigin(0, 0);
-		waterdojo_game_btn_3_down_over_4.scaleX = 0.8991;
-		waterdojo_game_btn_3_down_over_4.scaleY = 0.926;
-		waterdojo_game_btn_3_down_over_4.angle = -134.3894;
-		waterdojo_game_btn_3_down_over_4.visible = false;
-
-		// waterdojo_game_btn_3_down_over_5
-		const waterdojo_game_btn_3_down_over_5 = this.add.image(544.8656, 617.0547, "waterdojo", "DefineSprite_187");
-		waterdojo_game_btn_3_down_over_5.setOrigin(0, 0);
-		waterdojo_game_btn_3_down_over_5.scaleX = 1.0536;
-		waterdojo_game_btn_3_down_over_5.scaleY = 0.819;
-		waterdojo_game_btn_3_down_over_5.angle = -157.2603;
-		waterdojo_game_btn_3_down_over_5.visible = false;
-
-		// waterdojo_game_btn_3_down_over_6
-		const waterdojo_game_btn_3_down_over_6 = this.add.image(472.3691, 627.293, "waterdojo", "DefineSprite_179");
-		waterdojo_game_btn_3_down_over_6.setOrigin(0, 0);
-		waterdojo_game_btn_3_down_over_6.scaleX = 1.0968;
-		waterdojo_game_btn_3_down_over_6.scaleY = 0.8828;
-		waterdojo_game_btn_3_down_over_6.angle = -3.889;
-		waterdojo_game_btn_3_down_over_6.visible = false;
-
-		// waterdojo_game_btn_3_down_over_7
-		const waterdojo_game_btn_3_down_over_7 = this.add.image(501.8771, 627.7471, "waterdojo", "DefineSprite_183");
-		waterdojo_game_btn_3_down_over_7.setOrigin(0, 0);
-		waterdojo_game_btn_3_down_over_7.scaleX = 1.1049;
-		waterdojo_game_btn_3_down_over_7.scaleY = 0.8882;
-		waterdojo_game_btn_3_down_over_7.angle = 6.5897;
-		waterdojo_game_btn_3_down_over_7.visible = false;
-
-		// waterdojo_game_btn_3_down_over_8
-		const waterdojo_game_btn_3_down_over_8 = this.add.image(582.4908, 620.101, "waterdojo", "DefineSprite_185");
-		waterdojo_game_btn_3_down_over_8.setOrigin(0, 0);
-		waterdojo_game_btn_3_down_over_8.scaleX = 1.0989;
-		waterdojo_game_btn_3_down_over_8.scaleY = 0.8042;
-		waterdojo_game_btn_3_down_over_8.angle = -178.9212;
-		waterdojo_game_btn_3_down_over_8.visible = false;
-
-		// waterdojo_water_b08
-		const waterdojo_water_b08 = this.add.sprite(760, 534, "waterdojo", "DefineSprite_244/DefineSprite_244_0001");
-		waterdojo_water_b08.setOrigin(0, 0);
-
-		// waterdojo_game_btn_4
-		const waterdojo_game_btn_4 = this.add.image(886.3, 555.7, "waterdojo", "Shape_241");
-		waterdojo_game_btn_4.setOrigin(0, 0);
-		waterdojo_game_btn_4.alpha = 0.001;
-
-		// waterdojo_game_btn_4_down_over
-		const waterdojo_game_btn_4_down_over = this.add.image(1151.0291, 554.0819, "waterdojo", "DefineSprite_228");
-		waterdojo_game_btn_4_down_over.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over.scaleX = 1.04;
-		waterdojo_game_btn_4_down_over.scaleY = -1.04;
-		waterdojo_game_btn_4_down_over.angle = 180;
-		waterdojo_game_btn_4_down_over.visible = false;
-
-		// waterdojo_game_btn_4_down_over_2
-		const waterdojo_game_btn_4_down_over_2 = this.add.image(923.8979, 594.2251, "waterdojo", "DefineSprite_240");
-		waterdojo_game_btn_4_down_over_2.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_2.scaleX = 1.04;
-		waterdojo_game_btn_4_down_over_2.scaleY = 1.04;
-		waterdojo_game_btn_4_down_over_2.visible = false;
-
-		// waterdojo_game_btn_4_down_over_3
-		const waterdojo_game_btn_4_down_over_3 = this.add.image(1051.8056, 633.8071, "waterdojo", "DefineSprite_179");
-		waterdojo_game_btn_4_down_over_3.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_3.scaleX = 1.0159;
-		waterdojo_game_btn_4_down_over_3.scaleY = 0.688;
-		waterdojo_game_btn_4_down_over_3.angle = -172.722;
-		waterdojo_game_btn_4_down_over_3.visible = false;
-
-		// waterdojo_game_btn_4_down_over_4
-		const waterdojo_game_btn_4_down_over_4 = this.add.image(998.5207, 615.2148, "waterdojo", "DefineSprite_187");
-		waterdojo_game_btn_4_down_over_4.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_4.scaleX = 0.9752;
-		waterdojo_game_btn_4_down_over_4.scaleY = 0.7322;
-		waterdojo_game_btn_4_down_over_4.angle = -19.5906;
-		waterdojo_game_btn_4_down_over_4.visible = false;
-
-		// waterdojo_game_btn_4_down_over_5
-		const waterdojo_game_btn_4_down_over_5 = this.add.image(980.9507, 627.9147, "waterdojo", "DefineSprite_177");
-		waterdojo_game_btn_4_down_over_5.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_5.scaleX = 0.9655;
-		waterdojo_game_btn_4_down_over_5.scaleY = 0.7668;
-		waterdojo_game_btn_4_down_over_5.angle = -25.1387;
-		waterdojo_game_btn_4_down_over_5.visible = false;
-
-		// waterdojo_game_btn_4_down_over_6
-		const waterdojo_game_btn_4_down_over_6 = this.add.image(995.3128, 574.68, "waterdojo", "DefineSprite_185");
-		waterdojo_game_btn_4_down_over_6.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_6.scaleX = 0.7983;
-		waterdojo_game_btn_4_down_over_6.scaleY = 0.855;
-		waterdojo_game_btn_4_down_over_6.angle = 121.2541;
-		waterdojo_game_btn_4_down_over_6.visible = false;
-
-		// waterdojo_game_btn_4_down_over_7
-		const waterdojo_game_btn_4_down_over_7 = this.add.image(964.991, 607.4116, "waterdojo", "DefineSprite_183");
-		waterdojo_game_btn_4_down_over_7.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_7.scaleX = 1.0966;
-		waterdojo_game_btn_4_down_over_7.scaleY = 0.7579;
-		waterdojo_game_btn_4_down_over_7.angle = 164.3792;
-		waterdojo_game_btn_4_down_over_7.visible = false;
-
-		// waterdojo_game_btn_4_down_over_8
-		const waterdojo_game_btn_4_down_over_8 = this.add.image(985.7506, 593.0162, "waterdojo", "DefineSprite_181");
-		waterdojo_game_btn_4_down_over_8.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_8.scaleX = 0.9065;
-		waterdojo_game_btn_4_down_over_8.scaleY = 0.819;
-		waterdojo_game_btn_4_down_over_8.angle = 142.9013;
-		waterdojo_game_btn_4_down_over_8.visible = false;
-
-		// waterdojo_game_btn_4_down_over_9
-		const waterdojo_game_btn_4_down_over_9 = this.add.image(1013.4993, 676.5685, "waterdojo", "DefineSprite_183");
-		waterdojo_game_btn_4_down_over_9.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_9.scaleX = 0.9577;
-		waterdojo_game_btn_4_down_over_9.scaleY = 1.0046;
-		waterdojo_game_btn_4_down_over_9.angle = -48.0753;
-		waterdojo_game_btn_4_down_over_9.visible = false;
-
-		// waterdojo_game_btn_4_down_over_10
-		const waterdojo_game_btn_4_down_over_10 = this.add.image(1026.9739, 660.1615, "waterdojo", "DefineSprite_179");
-		waterdojo_game_btn_4_down_over_10.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_10.scaleX = 1.0846;
-		waterdojo_game_btn_4_down_over_10.scaleY = 0.7731;
-		waterdojo_game_btn_4_down_over_10.angle = -24.1995;
-		waterdojo_game_btn_4_down_over_10.visible = false;
-
-		// waterdojo_game_btn_4_down_over_11
-		const waterdojo_game_btn_4_down_over_11 = this.add.image(1051.868, 647.897, "waterdojo", "DefineSprite_181");
-		waterdojo_game_btn_4_down_over_11.setOrigin(0, 0);
-		waterdojo_game_btn_4_down_over_11.scaleX = 1.0772;
-		waterdojo_game_btn_4_down_over_11.scaleY = 0.722;
-		waterdojo_game_btn_4_down_over_11.angle = -14.7756;
-		waterdojo_game_btn_4_down_over_11.visible = false;
-
-		// waterdojo_water_a09
-		const waterdojo_water_a09 = this.add.sprite(128, 554, "waterdojo", "DefineSprite_251/DefineSprite_251_0001");
-		waterdojo_water_a09.setOrigin(0, 0);
-
-		// waterdojo_water_b09
-		const waterdojo_water_b09 = this.add.sprite(760, 554, "waterdojo", "DefineSprite_258/DefineSprite_258_0001");
-		waterdojo_water_b09.setOrigin(0, 0);
-
-		// waterdojo_water_a10
-		const waterdojo_water_a10 = this.add.sprite(128, 574, "waterdojo", "DefineSprite_265/DefineSprite_265_0001");
-		waterdojo_water_a10.setOrigin(0, 0);
-
-		// waterdojo_water_b10
-		const waterdojo_water_b10 = this.add.sprite(760, 574, "waterdojo", "DefineSprite_272/DefineSprite_272_0001");
-		waterdojo_water_b10.setOrigin(0, 0);
-
-		// waterdojo_water_a11
-		const waterdojo_water_a11 = this.add.sprite(128, 594, "waterdojo", "DefineSprite_279/DefineSprite_279_0001");
-		waterdojo_water_a11.setOrigin(0, 0);
-
-		// waterdojo_water_b11
-		const waterdojo_water_b11 = this.add.sprite(760, 594, "waterdojo", "DefineSprite_286/DefineSprite_286_0001");
-		waterdojo_water_b11.setOrigin(0, 0);
-
-		// waterdojo_water_a12
-		const waterdojo_water_a12 = this.add.sprite(128, 614, "waterdojo", "DefineSprite_293/DefineSprite_293_0001");
-		waterdojo_water_a12.setOrigin(0, 0);
-
-		// waterdojo_water_b12
-		const waterdojo_water_b12 = this.add.sprite(760, 614, "waterdojo", "DefineSprite_300/DefineSprite_300_0001");
-		waterdojo_water_b12.setOrigin(0, 0);
-
-		// waterdojo_water_a13
-		const waterdojo_water_a13 = this.add.sprite(168, 634, "waterdojo", "DefineSprite_305/DefineSprite_305_0001");
-		waterdojo_water_a13.setOrigin(0, 0);
-
-		// waterdojo_water_b13
-		const waterdojo_water_b13 = this.add.sprite(760, 634, "waterdojo", "DefineSprite_310/DefineSprite_310_0001");
-		waterdojo_water_b13.setOrigin(0, 0);
-
-		// waterdojo_water_a14
-		const waterdojo_water_a14 = this.add.sprite(208, 654, "waterdojo", "DefineSprite_315/DefineSprite_315_0001");
-		waterdojo_water_a14.setOrigin(0, 0);
-
-		// waterdojo_water_b14
-		const waterdojo_water_b14 = this.add.sprite(760, 654, "waterdojo", "DefineSprite_320/DefineSprite_320_0001");
-		waterdojo_water_b14.setOrigin(0, 0);
-
-		// waterdojo_water_a15
-		const waterdojo_water_a15 = this.add.sprite(248, 674, "waterdojo", "DefineSprite_325/DefineSprite_325_0001");
-		waterdojo_water_a15.setOrigin(0, 0);
-
-		// waterdojo_water_b15
-		const waterdojo_water_b15 = this.add.sprite(760, 674, "waterdojo", "DefineSprite_330/DefineSprite_330_0001");
-		waterdojo_water_b15.setOrigin(0, 0);
-
-		// waterdojo_water_a16
-		const waterdojo_water_a16 = this.add.sprite(288, 694, "waterdojo", "DefineSprite_335/DefineSprite_335_0001");
-		waterdojo_water_a16.setOrigin(0, 0);
-
-		// waterdojo_water_b16
-		const waterdojo_water_b16 = this.add.sprite(760, 694, "waterdojo", "DefineSprite_340/DefineSprite_340_0001");
-		waterdojo_water_b16.setOrigin(0, 0);
-
-		// waterdojo_water_b17
-		const waterdojo_water_b17 = this.add.sprite(760, 714, "waterdojo", "DefineSprite_345/DefineSprite_345_0001");
-		waterdojo_water_b17.setOrigin(0, 0);
-
-		// waterdojo_water_a17
-		const waterdojo_water_a17 = this.add.sprite(328, 714, "waterdojo", "DefineSprite_350/DefineSprite_350_0001");
-		waterdojo_water_a17.setOrigin(0, 0);
-
-		// waterdojo_front_384
-		const waterdojo_front_384 = this.add.image(-27.7, 393.8, "waterdojo", "DefineSprite_384");
-		waterdojo_front_384.setOrigin(0, 0);
-
-		// waterdojo_front_388
-		const waterdojo_front_388 = this.add.sprite(235.6, 744.1, "waterdojo", "DefineSprite_388/DefineSprite_388_0001");
-		waterdojo_front_388.setOrigin(0, 0);
-
-		// waterdojo_front_388_2
-		const waterdojo_front_388_2 = this.add.sprite(1294.8, 744.1, "waterdojo", "DefineSprite_388/DefineSprite_388_0001");
-		waterdojo_front_388_2.setOrigin(0, 0);
-		waterdojo_front_388_2.scaleX = 1.0035;
-		waterdojo_front_388_2.scaleY = -1.0021;
-		waterdojo_front_388_2.angle = 180;
-
-		// waterdojo_dojohide_btn
-		const waterdojo_dojohide_btn = this.add.image(426.7, 740, "waterdojo", "Shape_389");
-		waterdojo_dojohide_btn.setOrigin(0, 0);
-		waterdojo_dojohide_btn.alpha = 0.001;
-
-		// waterdojo_foreground_393
-		const waterdojo_foreground_393 = this.add.image(400, -20, "waterdojo", "DefineSprite_393");
-		waterdojo_foreground_393.setOrigin(0, 0);
-
-		// waterdojo_cards_btn
-		const waterdojo_cards_btn = this.add.image(1343.9, 815.3, "waterdojo", "Shape_403");
-		waterdojo_cards_btn.setOrigin(0, 0);
-		waterdojo_cards_btn.alpha = 0.001;
-
-		// waterdojo_cards_btn_up
-		const waterdojo_cards_btn_up = this.add.image(1351.5, 821, "waterdojo", "Shape_395");
-		waterdojo_cards_btn_up.setOrigin(0, 0);
-
-		// waterdojo_cards_btn_down_over
-		const waterdojo_cards_btn_down_over = this.add.image(1345.2, 818.6, "waterdojo", "Shape_402");
-		waterdojo_cards_btn_down_over.setOrigin(0, 0);
-		waterdojo_cards_btn_down_over.visible = false;
-
-		// waterdojo_cards_btn_up_2
-		const waterdojo_cards_btn_up_2 = this.add.image(1358.5, 833.8, "waterdojo", "DefineSprite_397");
-		waterdojo_cards_btn_up_2.setOrigin(0, 0);
-
-		// waterdojo_cards_btn_down_over_2
-		const waterdojo_cards_btn_down_over_2 = this.add.image(1352.1868, 831.7356, "waterdojo", "DefineSprite_397");
-		waterdojo_cards_btn_down_over_2.setOrigin(0, 0);
-		waterdojo_cards_btn_down_over_2.scaleX = 1.05;
-		waterdojo_cards_btn_down_over_2.scaleY = 1.05;
-		waterdojo_cards_btn_down_over_2.angle = 0.0008;
-		waterdojo_cards_btn_down_over_2.visible = false;
-
-		// waterdojo_cards_btn_up_3
-		const waterdojo_cards_btn_up_3 = this.add.image(1394, 828, "waterdojo", "DefineSprite_399");
-		waterdojo_cards_btn_up_3.setOrigin(0, 0);
-
-		// waterdojo_cards_btn_down_over_3
-		const waterdojo_cards_btn_down_over_3 = this.add.image(1392.6403, 825.5904, "waterdojo", "DefineSprite_399");
-		waterdojo_cards_btn_down_over_3.setOrigin(0, 0);
-		waterdojo_cards_btn_down_over_3.scaleX = 1.05;
-		waterdojo_cards_btn_down_over_3.scaleY = 1.05;
-		waterdojo_cards_btn_down_over_3.visible = false;
-
-		// waterdojo_cards_btn_up_4
-		const waterdojo_cards_btn_up_4 = this.add.image(1410.4, 835.9, "waterdojo", "DefineSprite_401");
-		waterdojo_cards_btn_up_4.setOrigin(0, 0);
-
-		// waterdojo_cards_btn_down_over_4
-		const waterdojo_cards_btn_down_over_4 = this.add.image(1413.031, 833.8812, "waterdojo", "DefineSprite_401");
-		waterdojo_cards_btn_down_over_4.setOrigin(0, 0);
-		waterdojo_cards_btn_down_over_4.scaleX = 1.05;
-		waterdojo_cards_btn_down_over_4.scaleY = 1.05;
-		waterdojo_cards_btn_down_over_4.visible = false;
-
-		// waterdojo_sound
-		const waterdojo_sound = this.add.sprite(-200, -75.7, "waterdojo", "waterdojo_sound_idle_0001");
-		waterdojo_sound.setOrigin(0, 0);
-
-		// waterdojo_waddle400_2
-		const waterdojo_waddle400_2 = this.add.image(195.2, 492.4, "waterdojo", "DefineSprite_431");
-		waterdojo_waddle400_2.setOrigin(0, 0);
-		waterdojo_waddle400_2.visible = false;
-
-		// waterdojo_waddle401
-		const waterdojo_waddle401 = this.add.image(383.9, 552.6, "waterdojo", "DefineSprite_433");
-		waterdojo_waddle401.setOrigin(0, 0);
-		waterdojo_waddle401.visible = false;
-
-		// waterdojo_waddle403_2
-		const waterdojo_waddle403_2 = this.add.image(1328.7, 492.4, "waterdojo", "DefineSprite_431");
-		waterdojo_waddle403_2.setOrigin(0, 0);
-		waterdojo_waddle403_2.scaleX = 1.0027;
-		waterdojo_waddle403_2.scaleY = -1;
-		waterdojo_waddle403_2.angle = 180;
-		waterdojo_waddle403_2.visible = false;
-
-		// waterdojo_waddle402
-		const waterdojo_waddle402 = this.add.image(1140.2, 552.6, "waterdojo", "DefineSprite_433");
-		waterdojo_waddle402.setOrigin(0, 0);
-		waterdojo_waddle402.scaleY = -1.0048;
-		waterdojo_waddle402.angle = 180;
-		waterdojo_waddle402.visible = false;
-
-		// waterdojo_dojohide
-		const waterdojo_dojohide = this.add.image(560, 740, "waterdojo", "DefineSprite_435");
-		waterdojo_dojohide.setOrigin(0, 0);
-		waterdojo_dojohide.visible = false;
-
-		// waterdojo_sensei_2
-		const waterdojo_sensei_2 = this.add.image(620, 250, "waterdojo", "DefineSprite_436");
-		waterdojo_sensei_2.setOrigin(0, 0);
-		waterdojo_sensei_2.visible = false;
-
-		// waterdojo_block
-		const waterdojo_block = this.add.image(0, 0, "waterdojo", "DefineSprite_439");
-		waterdojo_block.setOrigin(0, 0);
-		waterdojo_block.visible = false;
+		// waterdojoBackground28
+		const waterdojoBackground28 = this.add.image(-20, -20, "waterdojo", "DefineSprite_28");
+		waterdojoBackground28.setOrigin(0, 0);
+
+		// waterdojoBackground32
+		const waterdojoBackground32 = this.add.sprite(218.5, 135.1, "waterdojo", "DefineSprite_32/DefineSprite_32_0001");
+		waterdojoBackground32.setOrigin(0, 0);
+
+		// waterdojoBackground36
+		const waterdojoBackground36 = this.add.sprite(367.4, 422.8, "waterdojo", "DefineSprite_36/DefineSprite_36_0001");
+		waterdojoBackground36.setOrigin(0, 0);
+
+		// waterdojoBackground362
+		const waterdojoBackground362 = this.add.sprite(1172.4, 422.8, "waterdojo", "DefineSprite_36/DefineSprite_36_0001");
+		waterdojoBackground362.setOrigin(0, 0);
+		waterdojoBackground362.scaleX = 1.0088;
+		waterdojoBackground362.scaleY = -1.0029;
+		waterdojoBackground362.angle = 180;
+
+		// waterdojoBackground48
+		const waterdojoBackground48 = this.add.sprite(580.2, 123.6, "waterdojo", "waterdojo_background_48_idle_0001");
+		waterdojoBackground48.setOrigin(0, 0);
+
+		// waterdojoSenseiBtnDownOver
+		const waterdojoSenseiBtnDownOver = this.add.image(633.2, 54.7, "waterdojo", "Shape_55");
+		waterdojoSenseiBtnDownOver.setOrigin(0, 0);
+		waterdojoSenseiBtnDownOver.visible = false;
+
+		// waterdojoSensei
+		const waterdojoSensei = this.add.sprite(633.2, 51.3, "waterdojo", "DefineSprite_67/DefineSprite_67_0001");
+		waterdojoSensei.setOrigin(0, 0);
+
+		// waterdojoSenseiBtn
+		const waterdojoSenseiBtn = this.add.image(633.9, 51.3, "waterdojo", "Shape_56");
+		waterdojoSenseiBtn.setOrigin(0, 0);
+		waterdojoSenseiBtn.alpha = 0.001;
+
+		// waterdojoBackground78
+		const waterdojoBackground78 = this.add.image(300.6, 12, "waterdojo", "DefineSprite_78");
+		waterdojoBackground78.setOrigin(0, 0);
+
+		// waterdojoBackground81
+		const waterdojoBackground81 = this.add.sprite(395.9, 102.4, "waterdojo", "DefineSprite_81/DefineSprite_81_0001");
+		waterdojoBackground81.setOrigin(0, 0);
+
+		// waterdojoBackground83
+		const waterdojoBackground83 = this.add.image(291.2, 50.5, "waterdojo", "DefineSprite_83");
+		waterdojoBackground83.setOrigin(0, 0);
+
+		// waterdojo86
+		const waterdojo86 = this.add.image(577.8, 396.7, "waterdojo", "DefineSprite_86");
+		waterdojo86.setOrigin(0, 0);
+
+		// waterdojo88
+		const waterdojo88 = this.add.image(617.5, 397, "waterdojo", "DefineSprite_88");
+		waterdojo88.setOrigin(0, 0);
+
+		// waterdojo91
+		const waterdojo91 = this.add.image(760, 400, "waterdojo", "DefineSprite_91");
+		waterdojo91.setOrigin(0, 0);
+
+		// waterdojo94
+		const waterdojo94 = this.add.image(563.9, 414, "waterdojo", "DefineSprite_94");
+		waterdojo94.setOrigin(0, 0);
+
+		// waterdojo97
+		const waterdojo97 = this.add.image(760, 414, "waterdojo", "DefineSprite_97");
+		waterdojo97.setOrigin(0, 0);
+
+		// waterdojo99
+		const waterdojo99 = this.add.image(895.8, 414, "waterdojo", "DefineSprite_99");
+		waterdojo99.setOrigin(0, 0);
+
+		// waterdojoWaterA03102
+		const waterdojoWaterA03102 = this.add.image(563.8, 434, "waterdojo", "DefineSprite_102");
+		waterdojoWaterA03102.setOrigin(0, 0);
+
+		// waterdojoWaterA03106
+		const waterdojoWaterA03106 = this.add.image(52.5, 232.2, "waterdojo", "DefineSprite_106");
+		waterdojoWaterA03106.setOrigin(0, 0);
+
+		// waterdojoPosterBtnDownOver
+		const waterdojoPosterBtnDownOver = this.add.image(133.9, 297.9, "waterdojo", "Shape_107");
+		waterdojoPosterBtnDownOver.setOrigin(0, 0);
+		waterdojoPosterBtnDownOver.visible = false;
+
+		// waterdojoPosterLegend
+		const waterdojoPosterLegend = this.add.sprite(132.3, 294.8, "waterdojo", "DefineSprite_124/DefineSprite_124_0001");
+		waterdojoPosterLegend.setOrigin(0, 0);
+
+		// waterdojoPosterBtn
+		const waterdojoPosterBtn = this.add.image(132.3, 294.8, "waterdojo", "Shape_108");
+		waterdojoPosterBtn.setOrigin(0, 0);
+		waterdojoPosterBtn.alpha = 0.001;
+
+		// waterdojo127
+		const waterdojo127 = this.add.image(760, 434, "waterdojo", "DefineSprite_127");
+		waterdojo127.setOrigin(0, 0);
+
+		// waterdojo130
+		const waterdojo130 = this.add.image(222.9, 454, "waterdojo", "DefineSprite_130");
+		waterdojo130.setOrigin(0, 0);
+
+		// waterdojo132
+		const waterdojo132 = this.add.image(426, 449.5, "waterdojo", "DefineSprite_132");
+		waterdojo132.setOrigin(0, 0);
+
+		// waterdojoWaterA04135
+		const waterdojoWaterA04135 = this.add.image(760, 454, "waterdojo", "DefineSprite_135");
+		waterdojoWaterA04135.setOrigin(0, 0);
+
+		// waterdojoWaterA04137
+		const waterdojoWaterA04137 = this.add.image(1038.4, 449.5, "waterdojo", "DefineSprite_137");
+		waterdojoWaterA04137.setOrigin(0, 0);
+
+		// waterdojoWaterA04143
+		const waterdojoWaterA04143 = this.add.image(1108.2, 269.2, "waterdojo", "DefineSprite_143");
+		waterdojoWaterA04143.setOrigin(0, 0);
+
+		// waterdojoPosterBtn2DownOver
+		const waterdojoPosterBtn2DownOver = this.add.image(1242.4, 297.5, "waterdojo", "Shape_144");
+		waterdojoPosterBtn2DownOver.setOrigin(0, 0);
+		waterdojoPosterBtn2DownOver.visible = false;
+
+		// waterdojoPosterInstructions
+		const waterdojoPosterInstructions = this.add.sprite(1242.4, 297.5, "waterdojo", "DefineSprite_160/DefineSprite_160_0001");
+		waterdojoPosterInstructions.setOrigin(0, 0);
+		waterdojoPosterInstructions.scaleX = 0.9741;
+		waterdojoPosterInstructions.scaleY = 0.9691;
+
+		// waterdojoPosterBtn2
+		const waterdojoPosterBtn2 = this.add.image(1242, 294.4, "waterdojo", "Shape_145");
+		waterdojoPosterBtn2.setOrigin(0, 0);
+		waterdojoPosterBtn2.alpha = 0.001;
+
+		// waterdojoWaterA05163
+		const waterdojoWaterA05163 = this.add.image(174.8, 474, "waterdojo", "DefineSprite_163");
+		waterdojoWaterA05163.setOrigin(0, 0);
+
+		// waterdojoWaterA05165
+		const waterdojoWaterA05165 = this.add.image(395.2, 469, "waterdojo", "DefineSprite_165");
+		waterdojoWaterA05165.setOrigin(0, 0);
+		waterdojoWaterA05165.scaleX = 1.0171;
+		waterdojoWaterA05165.scaleY = 1.0444;
+
+		// waterdojoWaterA05169
+		const waterdojoWaterA05169 = this.add.image(269.1, 445, "waterdojo", "DefineSprite_169");
+		waterdojoWaterA05169.setOrigin(0, 0);
+
+		// waterdojoGameBtn
+		const waterdojoGameBtn = this.add.image(194.9, 496, "waterdojo", "Shape_188");
+		waterdojoGameBtn.setOrigin(0, 0);
+		waterdojoGameBtn.alpha = 0.001;
+
+		// waterdojoGameBtnUp
+		const waterdojoGameBtnUp = this.add.image(188.7, 497.3, "waterdojo", "DefineSprite_171");
+		waterdojoGameBtnUp.setOrigin(0, 0);
+
+		// waterdojoGameBtnDownOver
+		const waterdojoGameBtnDownOver = this.add.image(181.8086, 494.4301, "waterdojo", "DefineSprite_171");
+		waterdojoGameBtnDownOver.setOrigin(0, 0);
+		waterdojoGameBtnDownOver.scaleX = 1.045;
+		waterdojoGameBtnDownOver.scaleY = 1.045;
+		waterdojoGameBtnDownOver.visible = false;
+
+		// waterdojoGameBtnUp2
+		const waterdojoGameBtnUp2 = this.add.image(310.9, 523.9, "waterdojo", "DefineSprite_173");
+		waterdojoGameBtnUp2.setOrigin(0, 0);
+
+		// waterdojoGameBtnDownOver2
+		const waterdojoGameBtnDownOver2 = this.add.image(309.5055, 522.2266, "waterdojo", "DefineSprite_173");
+		waterdojoGameBtnDownOver2.setOrigin(0, 0);
+		waterdojoGameBtnDownOver2.scaleX = 1.045;
+		waterdojoGameBtnDownOver2.scaleY = 1.045;
+		waterdojoGameBtnDownOver2.visible = false;
+
+		// waterdojoGameBtnDownOver3
+		const waterdojoGameBtnDownOver3 = this.add.image(343.5187, 555.3196, "waterdojo", "DefineSprite_177");
+		waterdojoGameBtnDownOver3.setOrigin(0, 0);
+		waterdojoGameBtnDownOver3.scaleX = 0.8601;
+		waterdojoGameBtnDownOver3.scaleY = 1.0085;
+		waterdojoGameBtnDownOver3.angle = 60.254;
+		waterdojoGameBtnDownOver3.visible = false;
+
+		// waterdojoGameBtnDownOver4
+		const waterdojoGameBtnDownOver4 = this.add.image(340.2321, 534.738, "waterdojo", "DefineSprite_179");
+		waterdojoGameBtnDownOver4.setOrigin(0, 0);
+		waterdojoGameBtnDownOver4.scaleX = 0.6449;
+		waterdojoGameBtnDownOver4.scaleY = 0.9581;
+		waterdojoGameBtnDownOver4.angle = -117.5484;
+		waterdojoGameBtnDownOver4.visible = false;
+
+		// waterdojoGameBtnDownOver5
+		const waterdojoGameBtnDownOver5 = this.add.image(362.4377, 550.6055, "waterdojo", "DefineSprite_181");
+		waterdojoGameBtnDownOver5.setOrigin(0, 0);
+		waterdojoGameBtnDownOver5.scaleX = 0.923;
+		waterdojoGameBtnDownOver5.scaleY = 0.7142;
+		waterdojoGameBtnDownOver5.angle = -149.1436;
+		waterdojoGameBtnDownOver5.visible = false;
+
+		// waterdojoGameBtnDownOver6
+		const waterdojoGameBtnDownOver6 = this.add.image(391.8194, 562.9107, "waterdojo", "DefineSprite_183");
+		waterdojoGameBtnDownOver6.setOrigin(0, 0);
+		waterdojoGameBtnDownOver6.scaleX = 1.038;
+		waterdojoGameBtnDownOver6.scaleY = 0.6504;
+		waterdojoGameBtnDownOver6.angle = -163.0765;
+		waterdojoGameBtnDownOver6.visible = false;
+
+		// waterdojoGameBtnDownOver7
+		const waterdojoGameBtnDownOver7 = this.add.image(314.8934, 538.1342, "waterdojo", "DefineSprite_185");
+		waterdojoGameBtnDownOver7.setOrigin(0, 0);
+		waterdojoGameBtnDownOver7.scaleX = 0.9312;
+		waterdojoGameBtnDownOver7.scaleY = 0.7978;
+		waterdojoGameBtnDownOver7.angle = 35.0317;
+		waterdojoGameBtnDownOver7.visible = false;
+
+		// waterdojoGameBtnDownOver8
+		const waterdojoGameBtnDownOver8 = this.add.image(293.8812, 529.557, "waterdojo", "DefineSprite_187");
+		waterdojoGameBtnDownOver8.setOrigin(0, 0);
+		waterdojoGameBtnDownOver8.scaleX = 0.8741;
+		waterdojoGameBtnDownOver8.scaleY = 0.6913;
+		waterdojoGameBtnDownOver8.angle = 20.4117;
+		waterdojoGameBtnDownOver8.visible = false;
+
+		// waterdojoWaterB05193
+		const waterdojoWaterB05193 = this.add.image(760, 474, "waterdojo", "DefineSprite_193");
+		waterdojoWaterB05193.setOrigin(0, 0);
+
+		// waterdojoWaterB05195
+		const waterdojoWaterB05195 = this.add.image(1090.1, 459.1, "waterdojo", "DefineSprite_195");
+		waterdojoWaterB05195.setOrigin(0, 0);
+
+		// waterdojoGameBtn2
+		const waterdojoGameBtn2 = this.add.image(1035.1, 496, "waterdojo", "Shape_199");
+		waterdojoGameBtn2.setOrigin(0, 0);
+		waterdojoGameBtn2.alpha = 0.001;
+
+		// waterdojoGameBtn2Up
+		const waterdojoGameBtn2Up = this.add.image(1335.3, 497.3, "waterdojo", "DefineSprite_171");
+		waterdojoGameBtn2Up.setOrigin(0, 0);
+		waterdojoGameBtn2Up.scaleY = -1;
+		waterdojoGameBtn2Up.angle = 180;
+
+		// waterdojoGameBtn2DownOver
+		const waterdojoGameBtn2DownOver = this.add.image(1342.1914, 494.4301, "waterdojo", "DefineSprite_171");
+		waterdojoGameBtn2DownOver.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver.scaleX = 1.045;
+		waterdojoGameBtn2DownOver.scaleY = -1.045;
+		waterdojoGameBtn2DownOver.angle = 180;
+		waterdojoGameBtn2DownOver.visible = false;
+
+		// waterdojoGameBtn2Up2
+		const waterdojoGameBtn2Up2 = this.add.image(1090.1, 521.8, "waterdojo", "DefineSprite_197");
+		waterdojoGameBtn2Up2.setOrigin(0, 0);
+
+		// waterdojoGameBtn2DownOver2
+		const waterdojoGameBtn2DownOver2 = this.add.image(1085.9616, 520.0322, "waterdojo", "DefineSprite_197");
+		waterdojoGameBtn2DownOver2.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver2.scaleX = 1.045;
+		waterdojoGameBtn2DownOver2.scaleY = 1.045;
+		waterdojoGameBtn2DownOver2.visible = false;
+
+		// waterdojoGameBtn2DownOver3
+		const waterdojoGameBtn2DownOver3 = this.add.image(1078.4, 506.8, "waterdojo", "Shape_198");
+		waterdojoGameBtn2DownOver3.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver3.visible = false;
+
+		// waterdojoGameBtn2DownOver4
+		const waterdojoGameBtn2DownOver4 = this.add.image(1140.4226, 531.1787, "waterdojo", "DefineSprite_177");
+		waterdojoGameBtn2DownOver4.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver4.scaleX = 0.9565;
+		waterdojoGameBtn2DownOver4.scaleY = 0.6208;
+		waterdojoGameBtn2DownOver4.angle = -166.9059;
+		waterdojoGameBtn2DownOver4.visible = false;
+
+		// waterdojoGameBtn2DownOver5
+		const waterdojoGameBtn2DownOver5 = this.add.image(1217.9921, 547.1441, "waterdojo", "DefineSprite_185");
+		waterdojoGameBtn2DownOver5.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver5.scaleX = 0.8282;
+		waterdojoGameBtn2DownOver5.scaleY = 0.7022;
+		waterdojoGameBtn2DownOver5.angle = -144.8682;
+		waterdojoGameBtn2DownOver5.visible = false;
+
+		// waterdojoGameBtn2DownOver6
+		const waterdojoGameBtn2DownOver6 = this.add.image(1239.3193, 560.8943, "waterdojo", "DefineSprite_181");
+		waterdojoGameBtn2DownOver6.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver6.scaleX = 0.9397;
+		waterdojoGameBtn2DownOver6.scaleY = 0.7153;
+		waterdojoGameBtn2DownOver6.angle = -155.0766;
+		waterdojoGameBtn2DownOver6.visible = false;
+
+		// waterdojoGameBtn2DownOver7
+		const waterdojoGameBtn2DownOver7 = this.add.image(1203.8503, 559.4999, "waterdojo", "DefineSprite_183");
+		waterdojoGameBtn2DownOver7.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver7.scaleX = 0.9882;
+		waterdojoGameBtn2DownOver7.scaleY = 0.7428;
+		waterdojoGameBtn2DownOver7.angle = 9.1296;
+		waterdojoGameBtn2DownOver7.visible = false;
+
+		// waterdojoGameBtn2DownOver8
+		const waterdojoGameBtn2DownOver8 = this.add.image(1268.8098, 566.7165, "waterdojo", "DefineSprite_187");
+		waterdojoGameBtn2DownOver8.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver8.scaleX = 0.9727;
+		waterdojoGameBtn2DownOver8.scaleY = 0.6994;
+		waterdojoGameBtn2DownOver8.angle = -175.2244;
+		waterdojoGameBtn2DownOver8.visible = false;
+
+		// waterdojoGameBtn2DownOver9
+		const waterdojoGameBtn2DownOver9 = this.add.image(1185.5712, 525.854, "waterdojo", "DefineSprite_187");
+		waterdojoGameBtn2DownOver9.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver9.scaleX = 0.9246;
+		waterdojoGameBtn2DownOver9.scaleY = 0.6031;
+		waterdojoGameBtn2DownOver9.angle = 164.2197;
+		waterdojoGameBtn2DownOver9.visible = false;
+
+		// waterdojoGameBtn2DownOver10
+		const waterdojoGameBtn2DownOver10 = this.add.image(1159.9996, 533.107, "waterdojo", "DefineSprite_179");
+		waterdojoGameBtn2DownOver10.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver10.scaleX = 0.8961;
+		waterdojoGameBtn2DownOver10.scaleY = 0.6361;
+		waterdojoGameBtn2DownOver10.angle = -176.1395;
+		waterdojoGameBtn2DownOver10.visible = false;
+
+		// waterdojoGameBtn2DownOver11
+		const waterdojoGameBtn2DownOver11 = this.add.image(1158.0908, 571.1001, "waterdojo", "DefineSprite_177");
+		waterdojoGameBtn2DownOver11.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver11.scaleX = 0.918;
+		waterdojoGameBtn2DownOver11.scaleY = 0.6726;
+		waterdojoGameBtn2DownOver11.angle = -28.7632;
+		waterdojoGameBtn2DownOver11.visible = false;
+
+		// waterdojoGameBtn2DownOver12
+		const waterdojoGameBtn2DownOver12 = this.add.image(1133.0173, 546.6752, "waterdojo", "DefineSprite_181");
+		waterdojoGameBtn2DownOver12.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver12.scaleX = 0.9014;
+		waterdojoGameBtn2DownOver12.scaleY = 0.754;
+		waterdojoGameBtn2DownOver12.angle = 41.4402;
+		waterdojoGameBtn2DownOver12.visible = false;
+
+		// waterdojoGameBtn2DownOver13
+		const waterdojoGameBtn2DownOver13 = this.add.image(1098.9726, 529.1501, "waterdojo", "DefineSprite_185");
+		waterdojoGameBtn2DownOver13.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver13.scaleX = 0.9376;
+		waterdojoGameBtn2DownOver13.scaleY = 0.5997;
+		waterdojoGameBtn2DownOver13.angle = 22.0644;
+		waterdojoGameBtn2DownOver13.visible = false;
+
+		// waterdojoGameBtn2DownOver14
+		const waterdojoGameBtn2DownOver14 = this.add.image(1122.5313, 536.3353, "waterdojo", "DefineSprite_183");
+		waterdojoGameBtn2DownOver14.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver14.scaleX = 0.8469;
+		waterdojoGameBtn2DownOver14.scaleY = 0.6673;
+		waterdojoGameBtn2DownOver14.angle = 33.9787;
+		waterdojoGameBtn2DownOver14.visible = false;
+
+		// waterdojoGameBtn2DownOver15
+		const waterdojoGameBtn2DownOver15 = this.add.image(1180.5789, 560.1417, "waterdojo", "DefineSprite_179");
+		waterdojoGameBtn2DownOver15.setOrigin(0, 0);
+		waterdojoGameBtn2DownOver15.scaleX = 0.9389;
+		waterdojoGameBtn2DownOver15.scaleY = 0.7005;
+		waterdojoGameBtn2DownOver15.angle = -9.5675;
+		waterdojoGameBtn2DownOver15.visible = false;
+
+		// waterdojoWaterA06
+		const waterdojoWaterA06 = this.add.sprite(130.4, 494, "waterdojo", "DefineSprite_207/DefineSprite_207_0001");
+		waterdojoWaterA06.setOrigin(0, 0);
+
+		// waterdojoWaterB06
+		const waterdojoWaterB06 = this.add.sprite(760, 494, "waterdojo", "DefineSprite_212/DefineSprite_212_0001");
+		waterdojoWaterB06.setOrigin(0, 0);
+
+		// waterdojoWaterA07
+		const waterdojoWaterA07 = this.add.sprite(128, 514, "waterdojo", "DefineSprite_217/DefineSprite_217_0001");
+		waterdojoWaterA07.setOrigin(0, 0);
+
+		// waterdojoWaterB07
+		const waterdojoWaterB07 = this.add.sprite(760, 514, "waterdojo", "DefineSprite_222/DefineSprite_222_0001");
+		waterdojoWaterB07.setOrigin(0, 0);
+
+		// waterdojoWaterA08
+		const waterdojoWaterA08 = this.add.sprite(128, 534, "waterdojo", "DefineSprite_234/DefineSprite_234_0001");
+		waterdojoWaterA08.setOrigin(0, 0);
+
+		// waterdojoGameBtn3
+		const waterdojoGameBtn3 = this.add.image(385.4, 555.7, "waterdojo", "Shape_231");
+		waterdojoGameBtn3.setOrigin(0, 0);
+		waterdojoGameBtn3.alpha = 0.001;
+
+		// waterdojoGameBtn3DownOver
+		const waterdojoGameBtn3DownOver = this.add.image(372.9709, 554.0819, "waterdojo", "DefineSprite_228");
+		waterdojoGameBtn3DownOver.setOrigin(0, 0);
+		waterdojoGameBtn3DownOver.scaleX = 1.04;
+		waterdojoGameBtn3DownOver.scaleY = 1.04;
+		waterdojoGameBtn3DownOver.visible = false;
+
+		// waterdojoGameBtn3DownOver2
+		const waterdojoGameBtn3DownOver2 = this.add.image(464.073, 609.2008, "waterdojo", "DefineSprite_230");
+		waterdojoGameBtn3DownOver2.setOrigin(0, 0);
+		waterdojoGameBtn3DownOver2.scaleX = 1.04;
+		waterdojoGameBtn3DownOver2.scaleY = 1.04;
+		waterdojoGameBtn3DownOver2.visible = false;
+
+		// waterdojoGameBtn3DownOver3
+		const waterdojoGameBtn3DownOver3 = this.add.image(446.499, 634.631, "waterdojo", "DefineSprite_177");
+		waterdojoGameBtn3DownOver3.setOrigin(0, 0);
+		waterdojoGameBtn3DownOver3.scaleX = 1.1237;
+		waterdojoGameBtn3DownOver3.scaleY = 0.8807;
+		waterdojoGameBtn3DownOver3.angle = -10.63;
+		waterdojoGameBtn3DownOver3.visible = false;
+
+		// waterdojoGameBtn3DownOver4
+		const waterdojoGameBtn3DownOver4 = this.add.image(517.6469, 604.9046, "waterdojo", "DefineSprite_181");
+		waterdojoGameBtn3DownOver4.setOrigin(0, 0);
+		waterdojoGameBtn3DownOver4.scaleX = 0.8991;
+		waterdojoGameBtn3DownOver4.scaleY = 0.926;
+		waterdojoGameBtn3DownOver4.angle = -134.3894;
+		waterdojoGameBtn3DownOver4.visible = false;
+
+		// waterdojoGameBtn3DownOver5
+		const waterdojoGameBtn3DownOver5 = this.add.image(544.8656, 617.0547, "waterdojo", "DefineSprite_187");
+		waterdojoGameBtn3DownOver5.setOrigin(0, 0);
+		waterdojoGameBtn3DownOver5.scaleX = 1.0536;
+		waterdojoGameBtn3DownOver5.scaleY = 0.819;
+		waterdojoGameBtn3DownOver5.angle = -157.2603;
+		waterdojoGameBtn3DownOver5.visible = false;
+
+		// waterdojoGameBtn3DownOver6
+		const waterdojoGameBtn3DownOver6 = this.add.image(472.3691, 627.293, "waterdojo", "DefineSprite_179");
+		waterdojoGameBtn3DownOver6.setOrigin(0, 0);
+		waterdojoGameBtn3DownOver6.scaleX = 1.0968;
+		waterdojoGameBtn3DownOver6.scaleY = 0.8828;
+		waterdojoGameBtn3DownOver6.angle = -3.889;
+		waterdojoGameBtn3DownOver6.visible = false;
+
+		// waterdojoGameBtn3DownOver7
+		const waterdojoGameBtn3DownOver7 = this.add.image(501.8771, 627.7471, "waterdojo", "DefineSprite_183");
+		waterdojoGameBtn3DownOver7.setOrigin(0, 0);
+		waterdojoGameBtn3DownOver7.scaleX = 1.1049;
+		waterdojoGameBtn3DownOver7.scaleY = 0.8882;
+		waterdojoGameBtn3DownOver7.angle = 6.5897;
+		waterdojoGameBtn3DownOver7.visible = false;
+
+		// waterdojoGameBtn3DownOver8
+		const waterdojoGameBtn3DownOver8 = this.add.image(582.4908, 620.101, "waterdojo", "DefineSprite_185");
+		waterdojoGameBtn3DownOver8.setOrigin(0, 0);
+		waterdojoGameBtn3DownOver8.scaleX = 1.0989;
+		waterdojoGameBtn3DownOver8.scaleY = 0.8042;
+		waterdojoGameBtn3DownOver8.angle = -178.9212;
+		waterdojoGameBtn3DownOver8.visible = false;
+
+		// waterdojoWaterB08
+		const waterdojoWaterB08 = this.add.sprite(760, 534, "waterdojo", "DefineSprite_244/DefineSprite_244_0001");
+		waterdojoWaterB08.setOrigin(0, 0);
+
+		// waterdojoGameBtn4
+		const waterdojoGameBtn4 = this.add.image(886.3, 555.7, "waterdojo", "Shape_241");
+		waterdojoGameBtn4.setOrigin(0, 0);
+		waterdojoGameBtn4.alpha = 0.001;
+
+		// waterdojoGameBtn4DownOver
+		const waterdojoGameBtn4DownOver = this.add.image(1151.0291, 554.0819, "waterdojo", "DefineSprite_228");
+		waterdojoGameBtn4DownOver.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver.scaleX = 1.04;
+		waterdojoGameBtn4DownOver.scaleY = -1.04;
+		waterdojoGameBtn4DownOver.angle = 180;
+		waterdojoGameBtn4DownOver.visible = false;
+
+		// waterdojoGameBtn4DownOver2
+		const waterdojoGameBtn4DownOver2 = this.add.image(923.8979, 594.2251, "waterdojo", "DefineSprite_240");
+		waterdojoGameBtn4DownOver2.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver2.scaleX = 1.04;
+		waterdojoGameBtn4DownOver2.scaleY = 1.04;
+		waterdojoGameBtn4DownOver2.visible = false;
+
+		// waterdojoGameBtn4DownOver3
+		const waterdojoGameBtn4DownOver3 = this.add.image(1051.8056, 633.8071, "waterdojo", "DefineSprite_179");
+		waterdojoGameBtn4DownOver3.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver3.scaleX = 1.0159;
+		waterdojoGameBtn4DownOver3.scaleY = 0.688;
+		waterdojoGameBtn4DownOver3.angle = -172.722;
+		waterdojoGameBtn4DownOver3.visible = false;
+
+		// waterdojoGameBtn4DownOver4
+		const waterdojoGameBtn4DownOver4 = this.add.image(998.5207, 615.2148, "waterdojo", "DefineSprite_187");
+		waterdojoGameBtn4DownOver4.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver4.scaleX = 0.9752;
+		waterdojoGameBtn4DownOver4.scaleY = 0.7322;
+		waterdojoGameBtn4DownOver4.angle = -19.5906;
+		waterdojoGameBtn4DownOver4.visible = false;
+
+		// waterdojoGameBtn4DownOver5
+		const waterdojoGameBtn4DownOver5 = this.add.image(980.9507, 627.9147, "waterdojo", "DefineSprite_177");
+		waterdojoGameBtn4DownOver5.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver5.scaleX = 0.9655;
+		waterdojoGameBtn4DownOver5.scaleY = 0.7668;
+		waterdojoGameBtn4DownOver5.angle = -25.1387;
+		waterdojoGameBtn4DownOver5.visible = false;
+
+		// waterdojoGameBtn4DownOver6
+		const waterdojoGameBtn4DownOver6 = this.add.image(995.3128, 574.68, "waterdojo", "DefineSprite_185");
+		waterdojoGameBtn4DownOver6.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver6.scaleX = 0.7983;
+		waterdojoGameBtn4DownOver6.scaleY = 0.855;
+		waterdojoGameBtn4DownOver6.angle = 121.2541;
+		waterdojoGameBtn4DownOver6.visible = false;
+
+		// waterdojoGameBtn4DownOver7
+		const waterdojoGameBtn4DownOver7 = this.add.image(964.991, 607.4116, "waterdojo", "DefineSprite_183");
+		waterdojoGameBtn4DownOver7.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver7.scaleX = 1.0966;
+		waterdojoGameBtn4DownOver7.scaleY = 0.7579;
+		waterdojoGameBtn4DownOver7.angle = 164.3792;
+		waterdojoGameBtn4DownOver7.visible = false;
+
+		// waterdojoGameBtn4DownOver8
+		const waterdojoGameBtn4DownOver8 = this.add.image(985.7506, 593.0162, "waterdojo", "DefineSprite_181");
+		waterdojoGameBtn4DownOver8.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver8.scaleX = 0.9065;
+		waterdojoGameBtn4DownOver8.scaleY = 0.819;
+		waterdojoGameBtn4DownOver8.angle = 142.9013;
+		waterdojoGameBtn4DownOver8.visible = false;
+
+		// waterdojoGameBtn4DownOver9
+		const waterdojoGameBtn4DownOver9 = this.add.image(1013.4993, 676.5685, "waterdojo", "DefineSprite_183");
+		waterdojoGameBtn4DownOver9.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver9.scaleX = 0.9577;
+		waterdojoGameBtn4DownOver9.scaleY = 1.0046;
+		waterdojoGameBtn4DownOver9.angle = -48.0753;
+		waterdojoGameBtn4DownOver9.visible = false;
+
+		// waterdojoGameBtn4DownOver10
+		const waterdojoGameBtn4DownOver10 = this.add.image(1026.9739, 660.1615, "waterdojo", "DefineSprite_179");
+		waterdojoGameBtn4DownOver10.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver10.scaleX = 1.0846;
+		waterdojoGameBtn4DownOver10.scaleY = 0.7731;
+		waterdojoGameBtn4DownOver10.angle = -24.1995;
+		waterdojoGameBtn4DownOver10.visible = false;
+
+		// waterdojoGameBtn4DownOver11
+		const waterdojoGameBtn4DownOver11 = this.add.image(1051.868, 647.897, "waterdojo", "DefineSprite_181");
+		waterdojoGameBtn4DownOver11.setOrigin(0, 0);
+		waterdojoGameBtn4DownOver11.scaleX = 1.0772;
+		waterdojoGameBtn4DownOver11.scaleY = 0.722;
+		waterdojoGameBtn4DownOver11.angle = -14.7756;
+		waterdojoGameBtn4DownOver11.visible = false;
+
+		// waterdojoWaterA09
+		const waterdojoWaterA09 = this.add.sprite(128, 554, "waterdojo", "DefineSprite_251/DefineSprite_251_0001");
+		waterdojoWaterA09.setOrigin(0, 0);
+
+		// waterdojoWaterB09
+		const waterdojoWaterB09 = this.add.sprite(760, 554, "waterdojo", "DefineSprite_258/DefineSprite_258_0001");
+		waterdojoWaterB09.setOrigin(0, 0);
+
+		// waterdojoWaterA10
+		const waterdojoWaterA10 = this.add.sprite(128, 574, "waterdojo", "DefineSprite_265/DefineSprite_265_0001");
+		waterdojoWaterA10.setOrigin(0, 0);
+
+		// waterdojoWaterB10
+		const waterdojoWaterB10 = this.add.sprite(760, 574, "waterdojo", "DefineSprite_272/DefineSprite_272_0001");
+		waterdojoWaterB10.setOrigin(0, 0);
+
+		// waterdojoWaterA11
+		const waterdojoWaterA11 = this.add.sprite(128, 594, "waterdojo", "DefineSprite_279/DefineSprite_279_0001");
+		waterdojoWaterA11.setOrigin(0, 0);
+
+		// waterdojoWaterB11
+		const waterdojoWaterB11 = this.add.sprite(760, 594, "waterdojo", "DefineSprite_286/DefineSprite_286_0001");
+		waterdojoWaterB11.setOrigin(0, 0);
+
+		// waterdojoWaterA12
+		const waterdojoWaterA12 = this.add.sprite(128, 614, "waterdojo", "DefineSprite_293/DefineSprite_293_0001");
+		waterdojoWaterA12.setOrigin(0, 0);
+
+		// waterdojoWaterB12
+		const waterdojoWaterB12 = this.add.sprite(760, 614, "waterdojo", "DefineSprite_300/DefineSprite_300_0001");
+		waterdojoWaterB12.setOrigin(0, 0);
+
+		// waterdojoWaterA13
+		const waterdojoWaterA13 = this.add.sprite(168, 634, "waterdojo", "DefineSprite_305/DefineSprite_305_0001");
+		waterdojoWaterA13.setOrigin(0, 0);
+
+		// waterdojoWaterB13
+		const waterdojoWaterB13 = this.add.sprite(760, 634, "waterdojo", "DefineSprite_310/DefineSprite_310_0001");
+		waterdojoWaterB13.setOrigin(0, 0);
+
+		// waterdojoWaterA14
+		const waterdojoWaterA14 = this.add.sprite(208, 654, "waterdojo", "DefineSprite_315/DefineSprite_315_0001");
+		waterdojoWaterA14.setOrigin(0, 0);
+
+		// waterdojoWaterB14
+		const waterdojoWaterB14 = this.add.sprite(760, 654, "waterdojo", "DefineSprite_320/DefineSprite_320_0001");
+		waterdojoWaterB14.setOrigin(0, 0);
+
+		// waterdojoWaterA15
+		const waterdojoWaterA15 = this.add.sprite(248, 674, "waterdojo", "DefineSprite_325/DefineSprite_325_0001");
+		waterdojoWaterA15.setOrigin(0, 0);
+
+		// waterdojoWaterB15
+		const waterdojoWaterB15 = this.add.sprite(760, 674, "waterdojo", "DefineSprite_330/DefineSprite_330_0001");
+		waterdojoWaterB15.setOrigin(0, 0);
+
+		// waterdojoWaterA16
+		const waterdojoWaterA16 = this.add.sprite(288, 694, "waterdojo", "DefineSprite_335/DefineSprite_335_0001");
+		waterdojoWaterA16.setOrigin(0, 0);
+
+		// waterdojoWaterB16
+		const waterdojoWaterB16 = this.add.sprite(760, 694, "waterdojo", "DefineSprite_340/DefineSprite_340_0001");
+		waterdojoWaterB16.setOrigin(0, 0);
+
+		// waterdojoWaterB17
+		const waterdojoWaterB17 = this.add.sprite(760, 714, "waterdojo", "DefineSprite_345/DefineSprite_345_0001");
+		waterdojoWaterB17.setOrigin(0, 0);
+
+		// waterdojoWaterA17
+		const waterdojoWaterA17 = this.add.sprite(328, 714, "waterdojo", "DefineSprite_350/DefineSprite_350_0001");
+		waterdojoWaterA17.setOrigin(0, 0);
+
+		// waterdojoFront384
+		const waterdojoFront384 = this.add.image(-27.7, 393.8, "waterdojo", "DefineSprite_384");
+		waterdojoFront384.setOrigin(0, 0);
+
+		// waterdojoFront388
+		const waterdojoFront388 = this.add.sprite(235.6, 744.1, "waterdojo", "DefineSprite_388/DefineSprite_388_0001");
+		waterdojoFront388.setOrigin(0, 0);
+
+		// waterdojoFront3882
+		const waterdojoFront3882 = this.add.sprite(1294.8, 744.1, "waterdojo", "DefineSprite_388/DefineSprite_388_0001");
+		waterdojoFront3882.setOrigin(0, 0);
+		waterdojoFront3882.scaleX = 1.0035;
+		waterdojoFront3882.scaleY = -1.0021;
+		waterdojoFront3882.angle = 180;
+
+		// waterdojoDojohideBtn
+		const waterdojoDojohideBtn = this.add.image(426.7, 740, "waterdojo", "Shape_389");
+		waterdojoDojohideBtn.setOrigin(0, 0);
+		waterdojoDojohideBtn.alpha = 0.001;
+
+		// waterdojoForeground393
+		const waterdojoForeground393 = this.add.image(400, -20, "waterdojo", "DefineSprite_393");
+		waterdojoForeground393.setOrigin(0, 0);
+
+		// waterdojoCardsBtn
+		const waterdojoCardsBtn = this.add.image(1343.9, 815.3, "waterdojo", "Shape_403");
+		waterdojoCardsBtn.setOrigin(0, 0);
+		waterdojoCardsBtn.alpha = 0.001;
+
+		// waterdojoCardsBtnUp
+		const waterdojoCardsBtnUp = this.add.image(1351.5, 821, "waterdojo", "Shape_395");
+		waterdojoCardsBtnUp.setOrigin(0, 0);
+
+		// waterdojoCardsBtnDownOver
+		const waterdojoCardsBtnDownOver = this.add.image(1345.2, 818.6, "waterdojo", "Shape_402");
+		waterdojoCardsBtnDownOver.setOrigin(0, 0);
+		waterdojoCardsBtnDownOver.visible = false;
+
+		// waterdojoCardsBtnUp2
+		const waterdojoCardsBtnUp2 = this.add.image(1358.5, 833.8, "waterdojo", "DefineSprite_397");
+		waterdojoCardsBtnUp2.setOrigin(0, 0);
+
+		// waterdojoCardsBtnDownOver2
+		const waterdojoCardsBtnDownOver2 = this.add.image(1352.1868, 831.7356, "waterdojo", "DefineSprite_397");
+		waterdojoCardsBtnDownOver2.setOrigin(0, 0);
+		waterdojoCardsBtnDownOver2.scaleX = 1.05;
+		waterdojoCardsBtnDownOver2.scaleY = 1.05;
+		waterdojoCardsBtnDownOver2.angle = 0.0008;
+		waterdojoCardsBtnDownOver2.visible = false;
+
+		// waterdojoCardsBtnUp3
+		const waterdojoCardsBtnUp3 = this.add.image(1394, 828, "waterdojo", "DefineSprite_399");
+		waterdojoCardsBtnUp3.setOrigin(0, 0);
+
+		// waterdojoCardsBtnDownOver3
+		const waterdojoCardsBtnDownOver3 = this.add.image(1392.6403, 825.5904, "waterdojo", "DefineSprite_399");
+		waterdojoCardsBtnDownOver3.setOrigin(0, 0);
+		waterdojoCardsBtnDownOver3.scaleX = 1.05;
+		waterdojoCardsBtnDownOver3.scaleY = 1.05;
+		waterdojoCardsBtnDownOver3.visible = false;
+
+		// waterdojoCardsBtnUp4
+		const waterdojoCardsBtnUp4 = this.add.image(1410.4, 835.9, "waterdojo", "DefineSprite_401");
+		waterdojoCardsBtnUp4.setOrigin(0, 0);
+
+		// waterdojoCardsBtnDownOver4
+		const waterdojoCardsBtnDownOver4 = this.add.image(1413.031, 833.8812, "waterdojo", "DefineSprite_401");
+		waterdojoCardsBtnDownOver4.setOrigin(0, 0);
+		waterdojoCardsBtnDownOver4.scaleX = 1.05;
+		waterdojoCardsBtnDownOver4.scaleY = 1.05;
+		waterdojoCardsBtnDownOver4.visible = false;
+
+		// waterdojoSound
+		const waterdojoSound = this.add.sprite(-200, -75.7, "waterdojo", "waterdojo_sound_idle_0001");
+		waterdojoSound.setOrigin(0, 0);
+
+		// waterdojoWaddle4002
+		const waterdojoWaddle4002 = this.add.image(195.2, 492.4, "waterdojo", "DefineSprite_431");
+		waterdojoWaddle4002.setOrigin(0, 0);
+		waterdojoWaddle4002.visible = false;
+
+		// waterdojoWaddle401
+		const waterdojoWaddle401 = this.add.image(383.9, 552.6, "waterdojo", "DefineSprite_433");
+		waterdojoWaddle401.setOrigin(0, 0);
+		waterdojoWaddle401.visible = false;
+
+		// waterdojoWaddle4032
+		const waterdojoWaddle4032 = this.add.image(1328.7, 492.4, "waterdojo", "DefineSprite_431");
+		waterdojoWaddle4032.setOrigin(0, 0);
+		waterdojoWaddle4032.scaleX = 1.0027;
+		waterdojoWaddle4032.scaleY = -1;
+		waterdojoWaddle4032.angle = 180;
+		waterdojoWaddle4032.visible = false;
+
+		// waterdojoWaddle402
+		const waterdojoWaddle402 = this.add.image(1140.2, 552.6, "waterdojo", "DefineSprite_433");
+		waterdojoWaddle402.setOrigin(0, 0);
+		waterdojoWaddle402.scaleY = -1.0048;
+		waterdojoWaddle402.angle = 180;
+		waterdojoWaddle402.visible = false;
+
+		// waterdojoDojohide
+		const waterdojoDojohide = this.add.image(560, 740, "waterdojo", "DefineSprite_435");
+		waterdojoDojohide.setOrigin(0, 0);
+		waterdojoDojohide.visible = false;
+
+		// waterdojoSensei2
+		const waterdojoSensei2 = this.add.image(620, 250, "waterdojo", "DefineSprite_436");
+		waterdojoSensei2.setOrigin(0, 0);
+		waterdojoSensei2.visible = false;
+
+		// waterdojoBlock
+		const waterdojoBlock = this.add.image(0, 0, "waterdojo", "DefineSprite_439");
+		waterdojoBlock.setOrigin(0, 0);
+		waterdojoBlock.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -896,283 +896,283 @@ export class WaterDojoScene extends RoomScene {
 			"repeat": -1
 		});
 
-		waterdojo_background_32.play("waterdojo_background_32_animation_play");
-		waterdojo_background_36.play("waterdojo_background_36_animation_play");
-		waterdojo_background_36_2.play("waterdojo_background_36_2_animation_play");
-		waterdojo_background_48.play("waterdojo_background_48_idle_play");
-		waterdojo_background_81.play("waterdojo_background_81_animation_play");
-		waterdojo_front_388.play("waterdojo_front_388_animation_play");
-		waterdojo_front_388_2.play("waterdojo_front_388_2_animation_play");
-		waterdojo_sound.play("waterdojo_sound_idle_play");
+		waterdojoBackground32.play("waterdojo_background_32_animation_play");
+		waterdojoBackground36.play("waterdojo_background_36_animation_play");
+		waterdojoBackground362.play("waterdojo_background_36_2_animation_play");
+		waterdojoBackground48.play("waterdojo_background_48_idle_play");
+		waterdojoBackground81.play("waterdojo_background_81_animation_play");
+		waterdojoFront388.play("waterdojo_front_388_animation_play");
+		waterdojoFront3882.play("waterdojo_front_388_2_animation_play");
+		waterdojoSound.play("waterdojo_sound_idle_play");
 
 		this.snowballStyle = WATER_BALL_STYLE;
 		// Creating animations ends here
 
-		// water_dojo_walking_trigger_png
-		const water_dojo_walking_trigger_png = this.physics.add.sprite(774, 475, "water_dojo_walking_trigger");
-		water_dojo_walking_trigger_png.alpha = 0.001;
-		water_dojo_walking_trigger_png.alphaTopLeft = 0.001;
-		water_dojo_walking_trigger_png.alphaTopRight = 0.001;
-		water_dojo_walking_trigger_png.alphaBottomLeft = 0.001;
-		water_dojo_walking_trigger_png.alphaBottomRight = 0.001;
-		water_dojo_walking_trigger_png.body.setSize(1520, 960, false);
+		// waterDojoWalkingTriggerPng
+		const waterDojoWalkingTriggerPng = this.physics.add.sprite(774, 475, "water_dojo_walking_trigger");
+		waterDojoWalkingTriggerPng.alpha = 0.001;
+		waterDojoWalkingTriggerPng.alphaTopLeft = 0.001;
+		waterDojoWalkingTriggerPng.alphaTopRight = 0.001;
+		waterDojoWalkingTriggerPng.alphaBottomLeft = 0.001;
+		waterDojoWalkingTriggerPng.alphaBottomRight = 0.001;
+		waterDojoWalkingTriggerPng.body.setSize(1520, 960, false);
 
-		// water_dojo_dojo_trigger
-		const water_dojo_dojo_trigger = this.physics.add.sprite(776, 828, "waterdojo", "Trigger_water_dojo_first_match_mat0004");
-		water_dojo_dojo_trigger.alpha = 0.001;
-		water_dojo_dojo_trigger.alphaTopLeft = 0.001;
-		water_dojo_dojo_trigger.alphaTopRight = 0.001;
-		water_dojo_dojo_trigger.alphaBottomLeft = 0.001;
-		water_dojo_dojo_trigger.alphaBottomRight = 0.001;
-		water_dojo_dojo_trigger.body.setSize(320, 140, false);
+		// waterDojoDojoTrigger
+		const waterDojoDojoTrigger = this.physics.add.sprite(776, 828, "waterdojo", "Trigger_water_dojo_first_match_mat0004");
+		waterDojoDojoTrigger.alpha = 0.001;
+		waterDojoDojoTrigger.alphaTopLeft = 0.001;
+		waterDojoDojoTrigger.alphaTopRight = 0.001;
+		waterDojoDojoTrigger.alphaBottomLeft = 0.001;
+		waterDojoDojoTrigger.alphaBottomRight = 0.001;
+		waterDojoDojoTrigger.body.setSize(320, 140, false);
 
 		this.collisionMap = this.createCollisionMap(this, 774, 475, "water_dojo_walking_trigger");
 
-		// waterdojo_waddle400_game_trigger
-		const waterdojo_waddle400_game_trigger = this.add.rectangle(342.1, 561.4, 293.8, 138);
-		waterdojo_waddle400_game_trigger.alpha = 0.001;
-		waterdojo_waddle400_game_trigger.isFilled = true;
-		this.physics.add.existing(waterdojo_waddle400_game_trigger);
+		// waterdojoWaddle400GameTrigger
+		const waterdojoWaddle400GameTrigger = this.add.rectangle(342.1, 561.4, 293.8, 138);
+		waterdojoWaddle400GameTrigger.alpha = 0.001;
+		waterdojoWaddle400GameTrigger.isFilled = true;
+		this.physics.add.existing(waterdojoWaddle400GameTrigger);
 
-		// waterdojo_waddle401_game_trigger
-		const waterdojo_waddle401_game_trigger = this.add.rectangle(511.4, 646, 255, 186.9);
-		waterdojo_waddle401_game_trigger.alpha = 0.001;
-		waterdojo_waddle401_game_trigger.isFilled = true;
-		this.physics.add.existing(waterdojo_waddle401_game_trigger);
+		// waterdojoWaddle401GameTrigger
+		const waterdojoWaddle401GameTrigger = this.add.rectangle(511.4, 646, 255, 186.9);
+		waterdojoWaddle401GameTrigger.alpha = 0.001;
+		waterdojoWaddle401GameTrigger.isFilled = true;
+		this.physics.add.existing(waterdojoWaddle401GameTrigger);
 
-		// waterdojo_waddle402_game_trigger
-		const waterdojo_waddle402_game_trigger = this.add.rectangle(1012.7, 646, 255, 186.9);
-		waterdojo_waddle402_game_trigger.alpha = 0.001;
-		waterdojo_waddle402_game_trigger.isFilled = true;
-		this.physics.add.existing(waterdojo_waddle402_game_trigger);
+		// waterdojoWaddle402GameTrigger
+		const waterdojoWaddle402GameTrigger = this.add.rectangle(1012.7, 646, 255, 186.9);
+		waterdojoWaddle402GameTrigger.alpha = 0.001;
+		waterdojoWaddle402GameTrigger.isFilled = true;
+		this.physics.add.existing(waterdojoWaddle402GameTrigger);
 
-		// waterdojo_waddle403_game_trigger
-		const waterdojo_waddle403_game_trigger = this.add.rectangle(1181.8, 561.4, 293.8, 138);
-		waterdojo_waddle403_game_trigger.alpha = 0.001;
-		waterdojo_waddle403_game_trigger.isFilled = true;
-		this.physics.add.existing(waterdojo_waddle403_game_trigger);
+		// waterdojoWaddle403GameTrigger
+		const waterdojoWaddle403GameTrigger = this.add.rectangle(1181.8, 561.4, 293.8, 138);
+		waterdojoWaddle403GameTrigger.alpha = 0.001;
+		waterdojoWaddle403GameTrigger.isFilled = true;
+		this.physics.add.existing(waterdojoWaddle403GameTrigger);
 
 		// Setting triggers starts here
-		this.triggers.push([water_dojo_walking_trigger_png, () => {
+		this.triggers.push([waterDojoWalkingTriggerPng, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([water_dojo_dojo_trigger, () => {
+		this.triggers.push([waterDojoDojoTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO);
 		}]);
-		this.triggers.push([waterdojo_waddle400_game_trigger, () => {
+		this.triggers.push([waterdojoWaddle400GameTrigger, () => {
 			onGameTrigger(this, "waterdojo_waddle400_game_trigger");
 		}]);
 
-		this.triggers.push([waterdojo_waddle401_game_trigger, () => {
+		this.triggers.push([waterdojoWaddle401GameTrigger, () => {
 			onGameTrigger(this, "waterdojo_waddle401_game_trigger");
 		}]);
 
-		this.triggers.push([waterdojo_waddle402_game_trigger, () => {
+		this.triggers.push([waterdojoWaddle402GameTrigger, () => {
 			onGameTrigger(this, "waterdojo_waddle402_game_trigger");
 		}]);
 
-		this.triggers.push([waterdojo_waddle403_game_trigger, () => {
+		this.triggers.push([waterdojoWaddle403GameTrigger, () => {
 			onGameTrigger(this, "waterdojo_waddle403_game_trigger");
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		waterdojo_sensei_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		waterdojo_poster_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		waterdojo_poster_btn_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		waterdojo_game_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		waterdojo_game_btn_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		waterdojo_game_btn_3.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		waterdojo_game_btn_4.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		waterdojo_dojohide_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
-		waterdojo_cards_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterdojoSenseiBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterdojoPosterBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterdojoPosterBtn2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterdojoGameBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterdojoGameBtn2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterdojoGameBtn3.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterdojoGameBtn4.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterdojoDojohideBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		waterdojoCardsBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addHint(this, waterdojo_game_btn, "w.app.hint.cjwater", 349.9, 483.1);
-		addHint(this, waterdojo_game_btn_3, "w.app.hint.cjwater", 529.6, 543.6);
-		addHint(this, waterdojo_game_btn_4, "w.app.hint.cjwater", 992.4, 543.6);
-		addHint(this, waterdojo_game_btn_2, "w.app.hint.cjwater", 1170.1, 483.1);
+		addHint(this, waterdojoGameBtn, "w.app.hint.cjwater", 349.9, 483.1);
+		addHint(this, waterdojoGameBtn3, "w.app.hint.cjwater", 529.6, 543.6);
+		addHint(this, waterdojoGameBtn4, "w.app.hint.cjwater", 992.4, 543.6);
+		addHint(this, waterdojoGameBtn2, "w.app.hint.cjwater", 1170.1, 483.1);
 
-		waterdojo_sensei_btn.on("pointerover", () => {
-			waterdojo_sensei_btn_down_over.visible = true;
+		waterdojoSenseiBtn.on("pointerover", () => {
+			waterdojoSenseiBtnDownOver.visible = true;
 		});
 
-		waterdojo_sensei_btn.on("pointerout", () => {
-			waterdojo_sensei_btn_down_over.visible = false;
+		waterdojoSenseiBtn.on("pointerout", () => {
+			waterdojoSenseiBtnDownOver.visible = false;
 		});
 
-		waterdojo_poster_btn.on("pointerup", () => {
+		waterdojoPosterBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CLOSEUP_WATER_LEGEND);
 		});
 
-		waterdojo_poster_btn_2.on("pointerup", () => {
+		waterdojoPosterBtn2.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CLOSEUP_WATER_INSTRUCTIONS);
 		});
 
-		waterdojo_poster_btn.on("pointerover", () => {
-			waterdojo_poster_btn_down_over.visible = true;
+		waterdojoPosterBtn.on("pointerover", () => {
+			waterdojoPosterBtnDownOver.visible = true;
 		});
 
-		waterdojo_poster_btn.on("pointerout", () => {
-			waterdojo_poster_btn_down_over.visible = false;
+		waterdojoPosterBtn.on("pointerout", () => {
+			waterdojoPosterBtnDownOver.visible = false;
 		});
 
-		waterdojo_poster_btn_2.on("pointerover", () => {
-			waterdojo_poster_btn_2_down_over.visible = true;
+		waterdojoPosterBtn2.on("pointerover", () => {
+			waterdojoPosterBtn2DownOver.visible = true;
 		});
 
-		waterdojo_poster_btn_2.on("pointerout", () => {
-			waterdojo_poster_btn_2_down_over.visible = false;
+		waterdojoPosterBtn2.on("pointerout", () => {
+			waterdojoPosterBtn2DownOver.visible = false;
 		});
 
-		waterdojo_game_btn.on("pointerover", () => {
-			waterdojo_game_btn_up.visible = false;
-			waterdojo_game_btn_up_2.visible = false;
-			waterdojo_game_btn_down_over.visible = true;
-			waterdojo_game_btn_down_over_2.visible = true;
-			waterdojo_game_btn_down_over_3.visible = true;
-			waterdojo_game_btn_down_over_4.visible = true;
-			waterdojo_game_btn_down_over_5.visible = true;
-			waterdojo_game_btn_down_over_6.visible = true;
-			waterdojo_game_btn_down_over_7.visible = true;
-			waterdojo_game_btn_down_over_8.visible = true;
+		waterdojoGameBtn.on("pointerover", () => {
+			waterdojoGameBtnUp.visible = false;
+			waterdojoGameBtnUp2.visible = false;
+			waterdojoGameBtnDownOver.visible = true;
+			waterdojoGameBtnDownOver2.visible = true;
+			waterdojoGameBtnDownOver3.visible = true;
+			waterdojoGameBtnDownOver4.visible = true;
+			waterdojoGameBtnDownOver5.visible = true;
+			waterdojoGameBtnDownOver6.visible = true;
+			waterdojoGameBtnDownOver7.visible = true;
+			waterdojoGameBtnDownOver8.visible = true;
 		});
 
-		waterdojo_game_btn.on("pointerout", () => {
-			waterdojo_game_btn_up.visible = true;
-			waterdojo_game_btn_up_2.visible = true;
-			waterdojo_game_btn_down_over.visible = false;
-			waterdojo_game_btn_down_over_2.visible = false;
-			waterdojo_game_btn_down_over_3.visible = false;
-			waterdojo_game_btn_down_over_4.visible = false;
-			waterdojo_game_btn_down_over_5.visible = false;
-			waterdojo_game_btn_down_over_6.visible = false;
-			waterdojo_game_btn_down_over_7.visible = false;
-			waterdojo_game_btn_down_over_8.visible = false;
+		waterdojoGameBtn.on("pointerout", () => {
+			waterdojoGameBtnUp.visible = true;
+			waterdojoGameBtnUp2.visible = true;
+			waterdojoGameBtnDownOver.visible = false;
+			waterdojoGameBtnDownOver2.visible = false;
+			waterdojoGameBtnDownOver3.visible = false;
+			waterdojoGameBtnDownOver4.visible = false;
+			waterdojoGameBtnDownOver5.visible = false;
+			waterdojoGameBtnDownOver6.visible = false;
+			waterdojoGameBtnDownOver7.visible = false;
+			waterdojoGameBtnDownOver8.visible = false;
 		});
 
-		waterdojo_game_btn_2.on("pointerover", () => {
-			waterdojo_game_btn_2_up.visible = false;
-			waterdojo_game_btn_2_up_2.visible = false;
-			waterdojo_game_btn_2_down_over.visible = true;
-			waterdojo_game_btn_2_down_over_2.visible = true;
-			waterdojo_game_btn_2_down_over_3.visible = true;
-			waterdojo_game_btn_2_down_over_4.visible = true;
-			waterdojo_game_btn_2_down_over_5.visible = true;
-			waterdojo_game_btn_2_down_over_6.visible = true;
-			waterdojo_game_btn_2_down_over_7.visible = true;
-			waterdojo_game_btn_2_down_over_8.visible = true;
-			waterdojo_game_btn_2_down_over_9.visible = true;
-			waterdojo_game_btn_2_down_over_10.visible = true;
-			waterdojo_game_btn_2_down_over_11.visible = true;
-			waterdojo_game_btn_2_down_over_12.visible = true;
-			waterdojo_game_btn_2_down_over_13.visible = true;
-			waterdojo_game_btn_2_down_over_14.visible = true;
-			waterdojo_game_btn_2_down_over_15.visible = true;
+		waterdojoGameBtn2.on("pointerover", () => {
+			waterdojoGameBtn2Up.visible = false;
+			waterdojoGameBtn2Up2.visible = false;
+			waterdojoGameBtn2DownOver.visible = true;
+			waterdojoGameBtn2DownOver2.visible = true;
+			waterdojoGameBtn2DownOver3.visible = true;
+			waterdojoGameBtn2DownOver4.visible = true;
+			waterdojoGameBtn2DownOver5.visible = true;
+			waterdojoGameBtn2DownOver6.visible = true;
+			waterdojoGameBtn2DownOver7.visible = true;
+			waterdojoGameBtn2DownOver8.visible = true;
+			waterdojoGameBtn2DownOver9.visible = true;
+			waterdojoGameBtn2DownOver10.visible = true;
+			waterdojoGameBtn2DownOver11.visible = true;
+			waterdojoGameBtn2DownOver12.visible = true;
+			waterdojoGameBtn2DownOver13.visible = true;
+			waterdojoGameBtn2DownOver14.visible = true;
+			waterdojoGameBtn2DownOver15.visible = true;
 		});
 
-		waterdojo_game_btn_2.on("pointerout", () => {
-			waterdojo_game_btn_2_up.visible = true;
-			waterdojo_game_btn_2_up_2.visible = true;
-			waterdojo_game_btn_2_down_over.visible = false;
-			waterdojo_game_btn_2_down_over_2.visible = false;
-			waterdojo_game_btn_2_down_over_3.visible = false;
-			waterdojo_game_btn_2_down_over_4.visible = false;
-			waterdojo_game_btn_2_down_over_5.visible = false;
-			waterdojo_game_btn_2_down_over_6.visible = false;
-			waterdojo_game_btn_2_down_over_7.visible = false;
-			waterdojo_game_btn_2_down_over_8.visible = false;
-			waterdojo_game_btn_2_down_over_9.visible = false;
-			waterdojo_game_btn_2_down_over_10.visible = false;
-			waterdojo_game_btn_2_down_over_11.visible = false;
-			waterdojo_game_btn_2_down_over_12.visible = false;
-			waterdojo_game_btn_2_down_over_13.visible = false;
-			waterdojo_game_btn_2_down_over_14.visible = false;
-			waterdojo_game_btn_2_down_over_15.visible = false;
+		waterdojoGameBtn2.on("pointerout", () => {
+			waterdojoGameBtn2Up.visible = true;
+			waterdojoGameBtn2Up2.visible = true;
+			waterdojoGameBtn2DownOver.visible = false;
+			waterdojoGameBtn2DownOver2.visible = false;
+			waterdojoGameBtn2DownOver3.visible = false;
+			waterdojoGameBtn2DownOver4.visible = false;
+			waterdojoGameBtn2DownOver5.visible = false;
+			waterdojoGameBtn2DownOver6.visible = false;
+			waterdojoGameBtn2DownOver7.visible = false;
+			waterdojoGameBtn2DownOver8.visible = false;
+			waterdojoGameBtn2DownOver9.visible = false;
+			waterdojoGameBtn2DownOver10.visible = false;
+			waterdojoGameBtn2DownOver11.visible = false;
+			waterdojoGameBtn2DownOver12.visible = false;
+			waterdojoGameBtn2DownOver13.visible = false;
+			waterdojoGameBtn2DownOver14.visible = false;
+			waterdojoGameBtn2DownOver15.visible = false;
 		});
 
-		waterdojo_game_btn_3.on("pointerover", () => {
-			waterdojo_game_btn_3_down_over.visible = true;
-			waterdojo_game_btn_3_down_over_2.visible = true;
-			waterdojo_game_btn_3_down_over_3.visible = true;
-			waterdojo_game_btn_3_down_over_4.visible = true;
-			waterdojo_game_btn_3_down_over_5.visible = true;
-			waterdojo_game_btn_3_down_over_6.visible = true;
-			waterdojo_game_btn_3_down_over_7.visible = true;
-			waterdojo_game_btn_3_down_over_8.visible = true;
+		waterdojoGameBtn3.on("pointerover", () => {
+			waterdojoGameBtn3DownOver.visible = true;
+			waterdojoGameBtn3DownOver2.visible = true;
+			waterdojoGameBtn3DownOver3.visible = true;
+			waterdojoGameBtn3DownOver4.visible = true;
+			waterdojoGameBtn3DownOver5.visible = true;
+			waterdojoGameBtn3DownOver6.visible = true;
+			waterdojoGameBtn3DownOver7.visible = true;
+			waterdojoGameBtn3DownOver8.visible = true;
 		});
 
-		waterdojo_game_btn_3.on("pointerout", () => {
-			waterdojo_game_btn_3_down_over.visible = false;
-			waterdojo_game_btn_3_down_over_2.visible = false;
-			waterdojo_game_btn_3_down_over_3.visible = false;
-			waterdojo_game_btn_3_down_over_4.visible = false;
-			waterdojo_game_btn_3_down_over_5.visible = false;
-			waterdojo_game_btn_3_down_over_6.visible = false;
-			waterdojo_game_btn_3_down_over_7.visible = false;
-			waterdojo_game_btn_3_down_over_8.visible = false;
+		waterdojoGameBtn3.on("pointerout", () => {
+			waterdojoGameBtn3DownOver.visible = false;
+			waterdojoGameBtn3DownOver2.visible = false;
+			waterdojoGameBtn3DownOver3.visible = false;
+			waterdojoGameBtn3DownOver4.visible = false;
+			waterdojoGameBtn3DownOver5.visible = false;
+			waterdojoGameBtn3DownOver6.visible = false;
+			waterdojoGameBtn3DownOver7.visible = false;
+			waterdojoGameBtn3DownOver8.visible = false;
 		});
 
-		waterdojo_game_btn_4.on("pointerover", () => {
-			waterdojo_game_btn_4_down_over.visible = true;
-			waterdojo_game_btn_4_down_over_2.visible = true;
-			waterdojo_game_btn_4_down_over_3.visible = true;
-			waterdojo_game_btn_4_down_over_4.visible = true;
-			waterdojo_game_btn_4_down_over_5.visible = true;
-			waterdojo_game_btn_4_down_over_6.visible = true;
-			waterdojo_game_btn_4_down_over_7.visible = true;
-			waterdojo_game_btn_4_down_over_8.visible = true;
-			waterdojo_game_btn_4_down_over_9.visible = true;
-			waterdojo_game_btn_4_down_over_10.visible = true;
-			waterdojo_game_btn_4_down_over_11.visible = true;
+		waterdojoGameBtn4.on("pointerover", () => {
+			waterdojoGameBtn4DownOver.visible = true;
+			waterdojoGameBtn4DownOver2.visible = true;
+			waterdojoGameBtn4DownOver3.visible = true;
+			waterdojoGameBtn4DownOver4.visible = true;
+			waterdojoGameBtn4DownOver5.visible = true;
+			waterdojoGameBtn4DownOver6.visible = true;
+			waterdojoGameBtn4DownOver7.visible = true;
+			waterdojoGameBtn4DownOver8.visible = true;
+			waterdojoGameBtn4DownOver9.visible = true;
+			waterdojoGameBtn4DownOver10.visible = true;
+			waterdojoGameBtn4DownOver11.visible = true;
 			// TODO: waterMatRollOver()
 			// TODO: waterMatRollOver()
 			// TODO: waterMatRollOver()
 			// TODO: waterMatRollOver()
 		});
 
-		waterdojo_game_btn_4.on("pointerout", () => {
-			waterdojo_game_btn_4_down_over.visible = false;
-			waterdojo_game_btn_4_down_over_2.visible = false;
-			waterdojo_game_btn_4_down_over_3.visible = false;
-			waterdojo_game_btn_4_down_over_4.visible = false;
-			waterdojo_game_btn_4_down_over_5.visible = false;
-			waterdojo_game_btn_4_down_over_6.visible = false;
-			waterdojo_game_btn_4_down_over_7.visible = false;
-			waterdojo_game_btn_4_down_over_8.visible = false;
-			waterdojo_game_btn_4_down_over_9.visible = false;
-			waterdojo_game_btn_4_down_over_10.visible = false;
-			waterdojo_game_btn_4_down_over_11.visible = false;
+		waterdojoGameBtn4.on("pointerout", () => {
+			waterdojoGameBtn4DownOver.visible = false;
+			waterdojoGameBtn4DownOver2.visible = false;
+			waterdojoGameBtn4DownOver3.visible = false;
+			waterdojoGameBtn4DownOver4.visible = false;
+			waterdojoGameBtn4DownOver5.visible = false;
+			waterdojoGameBtn4DownOver6.visible = false;
+			waterdojoGameBtn4DownOver7.visible = false;
+			waterdojoGameBtn4DownOver8.visible = false;
+			waterdojoGameBtn4DownOver9.visible = false;
+			waterdojoGameBtn4DownOver10.visible = false;
+			waterdojoGameBtn4DownOver11.visible = false;
 			// TODO: waterMatRollOut()
 			// TODO: waterMatRollOut()
 			// TODO: waterMatRollOut()
 			// TODO: waterMatRollOut()
 		});
 
-		waterdojo_cards_btn.on("pointerover", () => {
-			waterdojo_cards_btn_up.visible = false;
-			waterdojo_cards_btn_up_2.visible = false;
-			waterdojo_cards_btn_up_3.visible = false;
-			waterdojo_cards_btn_up_4.visible = false;
-			waterdojo_cards_btn_down_over.visible = true;
-			waterdojo_cards_btn_down_over_2.visible = true;
-			waterdojo_cards_btn_down_over_3.visible = true;
-			waterdojo_cards_btn_down_over_4.visible = true;
+		waterdojoCardsBtn.on("pointerover", () => {
+			waterdojoCardsBtnUp.visible = false;
+			waterdojoCardsBtnUp2.visible = false;
+			waterdojoCardsBtnUp3.visible = false;
+			waterdojoCardsBtnUp4.visible = false;
+			waterdojoCardsBtnDownOver.visible = true;
+			waterdojoCardsBtnDownOver2.visible = true;
+			waterdojoCardsBtnDownOver3.visible = true;
+			waterdojoCardsBtnDownOver4.visible = true;
 		});
 
-		waterdojo_cards_btn.on("pointerout", () => {
-			waterdojo_cards_btn_up.visible = true;
-			waterdojo_cards_btn_up_2.visible = true;
-			waterdojo_cards_btn_up_3.visible = true;
-			waterdojo_cards_btn_up_4.visible = true;
-			waterdojo_cards_btn_down_over.visible = false;
-			waterdojo_cards_btn_down_over_2.visible = false;
-			waterdojo_cards_btn_down_over_3.visible = false;
-			waterdojo_cards_btn_down_over_4.visible = false;
+		waterdojoCardsBtn.on("pointerout", () => {
+			waterdojoCardsBtnUp.visible = true;
+			waterdojoCardsBtnUp2.visible = true;
+			waterdojoCardsBtnUp3.visible = true;
+			waterdojoCardsBtnUp4.visible = true;
+			waterdojoCardsBtnDownOver.visible = false;
+			waterdojoCardsBtnDownOver2.visible = false;
+			waterdojoCardsBtnDownOver3.visible = false;
+			waterdojoCardsBtnDownOver4.visible = false;
 		});
-		waterdojo_cards_btn.on("pointerup", () => {
+		waterdojoCardsBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 		// All interactive events end here

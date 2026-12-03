@@ -62,230 +62,230 @@ export class GiftshopScene extends RoomScene {
 	}
 
 	createContent() {
-		// giftshop_background_61
-		const giftshop_background_61 = this.add.image(-111.6, -48.3, "gift_shop", "DefineSprite_61");
-		giftshop_background_61.setOrigin(0, 0);
+		// giftshopBackground61
+		const giftshopBackground61 = this.add.image(-111.6, -48.3, "gift_shop", "DefineSprite_61");
+		giftshopBackground61.setOrigin(0, 0);
 
-		// giftshop_background_70
-		const giftshop_background_70 = this.add.sprite(539.6, 130.7, "gift_shop", "DefineSprite_70/DefineSprite_70_0001");
-		giftshop_background_70.setOrigin(0, 0);
+		// giftshopBackground70
+		const giftshopBackground70 = this.add.sprite(539.6, 130.7, "gift_shop", "DefineSprite_70/DefineSprite_70_0001");
+		giftshopBackground70.setOrigin(0, 0);
 
-		// giftshop_changeroom_btn
-		const giftshop_changeroom_btn = this.add.image(418.5, 149.7, "gift_shop", "Shape_74");
-		giftshop_changeroom_btn.setOrigin(0, 0);
-		giftshop_changeroom_btn.alpha = 0.001;
+		// giftshopChangeroomBtn
+		const giftshopChangeroomBtn = this.add.image(418.5, 149.7, "gift_shop", "Shape_74");
+		giftshopChangeroomBtn.setOrigin(0, 0);
+		giftshopChangeroomBtn.alpha = 0.001;
 
-		// giftshop_changeroom_btn_down_over_up
-		const giftshop_changeroom_btn_down_over_up = this.add.image(420.1, 150.4, "gift_shop", "Shape_71");
-		giftshop_changeroom_btn_down_over_up.setOrigin(0, 0);
+		// giftshopChangeroomBtnDownOverUp
+		const giftshopChangeroomBtnDownOverUp = this.add.image(420.1, 150.4, "gift_shop", "Shape_71");
+		giftshopChangeroomBtnDownOverUp.setOrigin(0, 0);
 
-		// giftshop_changeroom_btn_up
-		const giftshop_changeroom_btn_up = this.add.image(420.5, 172, "gift_shop", "Shape_72");
-		giftshop_changeroom_btn_up.setOrigin(0, 0);
+		// giftshopChangeroomBtnUp
+		const giftshopChangeroomBtnUp = this.add.image(420.5, 172, "gift_shop", "Shape_72");
+		giftshopChangeroomBtnUp.setOrigin(0, 0);
 
-		// giftshop_changeroom_btn_down_over
-		const giftshop_changeroom_btn_down_over = this.add.image(420.5, 174.2, "gift_shop", "Shape_73");
-		giftshop_changeroom_btn_down_over.setOrigin(0, 0);
-		giftshop_changeroom_btn_down_over.visible = false;
+		// giftshopChangeroomBtnDownOver
+		const giftshopChangeroomBtnDownOver = this.add.image(420.5, 174.2, "gift_shop", "Shape_73");
+		giftshopChangeroomBtnDownOver.setOrigin(0, 0);
+		giftshopChangeroomBtnDownOver.visible = false;
 
-		// giftshop_town_btn
-		const giftshop_town_btn = this.add.image(1012, 120.5, "gift_shop", "Shape_78");
-		giftshop_town_btn.setOrigin(0, 0);
-		giftshop_town_btn.alpha = 0.001;
+		// giftshopTownBtn
+		const giftshopTownBtn = this.add.image(1012, 120.5, "gift_shop", "Shape_78");
+		giftshopTownBtn.setOrigin(0, 0);
+		giftshopTownBtn.alpha = 0.001;
 
-		// giftshop_town_btn_up
-		const giftshop_town_btn_up = this.add.image(1039.1, 144, "gift_shop", "Shape_76");
-		giftshop_town_btn_up.setOrigin(0, 0);
+		// giftshopTownBtnUp
+		const giftshopTownBtnUp = this.add.image(1039.1, 144, "gift_shop", "Shape_76");
+		giftshopTownBtnUp.setOrigin(0, 0);
 
-		// giftshop_town_btn_down_over
-		const giftshop_town_btn_down_over = this.add.image(1039.1, 144, "gift_shop", "Shape_77");
-		giftshop_town_btn_down_over.setOrigin(0, 0);
-		giftshop_town_btn_down_over.visible = false;
+		// giftshopTownBtnDownOver
+		const giftshopTownBtnDownOver = this.add.image(1039.1, 144, "gift_shop", "Shape_77");
+		giftshopTownBtnDownOver.setOrigin(0, 0);
+		giftshopTownBtnDownOver.visible = false;
 
-		// giftshop_background_81
-		const giftshop_background_81 = this.add.image(360.1, -48.2, "gift_shop", "DefineSprite_81");
-		giftshop_background_81.setOrigin(0, 0);
+		// giftshopBackground81
+		const giftshopBackground81 = this.add.image(360.1, -48.2, "gift_shop", "DefineSprite_81");
+		giftshopBackground81.setOrigin(0, 0);
 
-		// giftshop_84
-		const giftshop_84 = this.add.image(271.8, 376.2, "gift_shop", "DefineSprite_84");
-		giftshop_84.setOrigin(0, 0);
+		// giftshop84
+		const giftshop84 = this.add.image(271.8, 376.2, "gift_shop", "DefineSprite_84");
+		giftshop84.setOrigin(0, 0);
 
-		// giftshop_86
-		const giftshop_86 = this.add.image(217.3, 526.2, "gift_shop", "DefineSprite_86");
-		giftshop_86.setOrigin(0, 0);
+		// giftshop86
+		const giftshop86 = this.add.image(217.3, 526.2, "gift_shop", "DefineSprite_86");
+		giftshop86.setOrigin(0, 0);
 
-		// giftshop_88
-		const giftshop_88 = this.add.image(263.1, 660, "gift_shop", "DefineSprite_88");
-		giftshop_88.setOrigin(0, 0);
+		// giftshop88
+		const giftshop88 = this.add.image(263.1, 660, "gift_shop", "DefineSprite_88");
+		giftshop88.setOrigin(0, 0);
 
-		// giftshop_90
-		const giftshop_90 = this.add.image(253.3, 634.8, "gift_shop", "DefineSprite_90");
-		giftshop_90.setOrigin(0, 0);
+		// giftshop90
+		const giftshop90 = this.add.image(253.3, 634.8, "gift_shop", "DefineSprite_90");
+		giftshop90.setOrigin(0, 0);
 
-		// giftshop_92
-		const giftshop_92 = this.add.image(303.3, 780.8, "gift_shop", "DefineSprite_92");
-		giftshop_92.setOrigin(0, 0);
+		// giftshop92
+		const giftshop92 = this.add.image(303.3, 780.8, "gift_shop", "DefineSprite_92");
+		giftshop92.setOrigin(0, 0);
 
-		// giftshop_94
-		const giftshop_94 = this.add.image(1040.7, 566.3, "gift_shop", "DefineSprite_94");
-		giftshop_94.setOrigin(0, 0);
+		// giftshop94
+		const giftshop94 = this.add.image(1040.7, 566.3, "gift_shop", "DefineSprite_94");
+		giftshop94.setOrigin(0, 0);
 
-		// giftshop_96
-		const giftshop_96 = this.add.image(976.6, 628.7, "gift_shop", "DefineSprite_96");
-		giftshop_96.setOrigin(0, 0);
+		// giftshop96
+		const giftshop96 = this.add.image(976.6, 628.7, "gift_shop", "DefineSprite_96");
+		giftshop96.setOrigin(0, 0);
 
-		// giftshop_98
-		const giftshop_98 = this.add.image(1298.1, 279.6, "gift_shop", "DefineSprite_98");
-		giftshop_98.setOrigin(0, 0);
+		// giftshop98
+		const giftshop98 = this.add.image(1298.1, 279.6, "gift_shop", "DefineSprite_98");
+		giftshop98.setOrigin(0, 0);
 
-		// giftshop_desk_100
-		const giftshop_desk_100 = this.add.image(1210.1, 359.5, "gift_shop", "DefineSprite_100");
-		giftshop_desk_100.setOrigin(0, 0);
+		// giftshopDesk100
+		const giftshopDesk100 = this.add.image(1210.1, 359.5, "gift_shop", "DefineSprite_100");
+		giftshopDesk100.setOrigin(0, 0);
 
-		// giftshop_register
-		const giftshop_register = this.add.sprite(1217.7, 265.8, "gift_shop", "DefineSprite_120/DefineSprite_120_0001");
-		giftshop_register.setOrigin(0, 0);
-		giftshop_register.visible = false;
+		// giftshopRegister
+		const giftshopRegister = this.add.sprite(1217.7, 265.8, "gift_shop", "DefineSprite_120/DefineSprite_120_0001");
+		giftshopRegister.setOrigin(0, 0);
+		giftshopRegister.visible = false;
 
-		// giftshop_register_105
-		const giftshop_register_105 = this.add.image(1223.4819, 287.3812, "gift_shop", "DefineSprite_105");
-		giftshop_register_105.setOrigin(0, 0);
-		giftshop_register_105.scaleX = 0.444;
-		giftshop_register_105.scaleY = 0.444;
+		// giftshopRegister105
+		const giftshopRegister105 = this.add.image(1223.4819, 287.3812, "gift_shop", "DefineSprite_105");
+		giftshopRegister105.setOrigin(0, 0);
+		giftshopRegister105.scaleX = 0.444;
+		giftshopRegister105.scaleY = 0.444;
 
-		// giftshop_register_117
-		const giftshop_register_117 = this.add.sprite(1217.691, 265.846, "gift_shop", "DefineSprite_117/DefineSprite_117_0001");
-		giftshop_register_117.setOrigin(0, 0);
-		giftshop_register_117.scaleX = 0.444;
-		giftshop_register_117.scaleY = 0.444;
-		giftshop_register_117.visible = false;
+		// giftshopRegister117
+		const giftshopRegister117 = this.add.sprite(1217.691, 265.846, "gift_shop", "DefineSprite_117/DefineSprite_117_0001");
+		giftshopRegister117.setOrigin(0, 0);
+		giftshopRegister117.scaleX = 0.444;
+		giftshopRegister117.scaleY = 0.444;
+		giftshopRegister117.visible = false;
 
-		// giftshop_register_119
-		const giftshop_register_119 = this.add.sprite(1217.691, 265.846, "gift_shop", "DefineSprite_119/DefineSprite_119_0001");
-		giftshop_register_119.setOrigin(0, 0);
-		giftshop_register_119.scaleX = 0.444;
-		giftshop_register_119.scaleY = 0.444;
-		giftshop_register_119.visible = false;
+		// giftshopRegister119
+		const giftshopRegister119 = this.add.sprite(1217.691, 265.846, "gift_shop", "DefineSprite_119/DefineSprite_119_0001");
+		giftshopRegister119.setOrigin(0, 0);
+		giftshopRegister119.scaleX = 0.444;
+		giftshopRegister119.scaleY = 0.444;
+		giftshopRegister119.visible = false;
 
-		// giftshop_display
-		const giftshop_display = this.add.sprite(1348.5365, 373.2663, "gift_shop", "DefineSprite_154/DefineSprite_154_0001");
-		giftshop_display.setOrigin(0, 0);
+		// giftshopDisplay
+		const giftshopDisplay = this.add.sprite(1348.5365, 373.2663, "gift_shop", "DefineSprite_154/DefineSprite_154_0001");
+		giftshopDisplay.setOrigin(0, 0);
 
-		// giftshop_display_btn
-		const giftshop_display_btn = this.add.image(1372.3, 370.9, "gift_shop", "Shape_155");
-		giftshop_display_btn.setOrigin(0, 0);
-		giftshop_display_btn.alpha = 0.001;
+		// giftshopDisplayBtn
+		const giftshopDisplayBtn = this.add.image(1372.3, 370.9, "gift_shop", "Shape_155");
+		giftshopDisplayBtn.setOrigin(0, 0);
+		giftshopDisplayBtn.alpha = 0.001;
 
-		// giftshop_register_btn
-		const giftshop_register_btn = this.add.image(1224, 318, "gift_shop", "Shape_157");
-		giftshop_register_btn.setOrigin(0, 0);
-		giftshop_register_btn.alpha = 0.001;
+		// giftshopRegisterBtn
+		const giftshopRegisterBtn = this.add.image(1224, 318, "gift_shop", "Shape_157");
+		giftshopRegisterBtn.setOrigin(0, 0);
+		giftshopRegisterBtn.alpha = 0.001;
 
-		// giftshop_chest_btn
-		const giftshop_chest_btn = this.add.image(1283.9, 468.7, "gift_shop", "Shape_162");
-		giftshop_chest_btn.setOrigin(0, 0);
-		giftshop_chest_btn.alpha = 0.001;
+		// giftshopChestBtn
+		const giftshopChestBtn = this.add.image(1283.9, 468.7, "gift_shop", "Shape_162");
+		giftshopChestBtn.setOrigin(0, 0);
+		giftshopChestBtn.alpha = 0.001;
 
-		// giftshop_chest_btn_up
-		const giftshop_chest_btn_up = this.add.image(1288.7, 497.9, "gift_shop", "Shape_160");
-		giftshop_chest_btn_up.setOrigin(0, 0);
+		// giftshopChestBtnUp
+		const giftshopChestBtnUp = this.add.image(1288.7, 497.9, "gift_shop", "Shape_160");
+		giftshopChestBtnUp.setOrigin(0, 0);
 
-		// giftshop_chest_btn_down_over
-		const giftshop_chest_btn_down_over = this.add.image(1290, 471, "gift_shop", "Shape_161");
-		giftshop_chest_btn_down_over.setOrigin(0, 0);
-		giftshop_chest_btn_down_over.visible = false;
+		// giftshopChestBtnDownOver
+		const giftshopChestBtnDownOver = this.add.image(1290, 471, "gift_shop", "Shape_161");
+		giftshopChestBtnDownOver.setOrigin(0, 0);
+		giftshopChestBtnDownOver.visible = false;
 
-		// giftshop_foreground_166
-		const giftshop_foreground_166 = this.add.image(-68, -19.6, "gift_shop", "DefineSprite_166");
-		giftshop_foreground_166.setOrigin(0, 0);
+		// giftshopForeground166
+		const giftshopForeground166 = this.add.image(-68, -19.6, "gift_shop", "DefineSprite_166");
+		giftshopForeground166.setOrigin(0, 0);
 
-		// giftshop_clothing_btn
-		const giftshop_clothing_btn = this.add.zone(1405.55, 873.65, 152.9, 115.3);
+		// giftshopClothingBtn
+		const giftshopClothingBtn = this.add.zone(1405.55, 873.65, 152.9, 115.3);
 
-		// giftshop_clothing_btn_up
-		const giftshop_clothing_btn_up = this.add.image(1370, 816, "gift_shop", "Shape_168");
-		giftshop_clothing_btn_up.setOrigin(0, 0);
+		// giftshopClothingBtnUp
+		const giftshopClothingBtnUp = this.add.image(1370, 816, "gift_shop", "Shape_168");
+		giftshopClothingBtnUp.setOrigin(0, 0);
 
-		// giftshop_clothing_btn_down_over
-		const giftshop_clothing_btn_down_over = this.add.image(1329.1, 816, "gift_shop", "Shape_172");
-		giftshop_clothing_btn_down_over.setOrigin(0, 0);
-		giftshop_clothing_btn_down_over.visible = false;
+		// giftshopClothingBtnDownOver
+		const giftshopClothingBtnDownOver = this.add.image(1329.1, 816, "gift_shop", "Shape_172");
+		giftshopClothingBtnDownOver.setOrigin(0, 0);
+		giftshopClothingBtnDownOver.visible = false;
 
-		// giftshop_clothing_btn_up_2
-		const giftshop_clothing_btn_up_2 = this.add.image(1399.4, 856, "gift_shop", "Shape_169");
-		giftshop_clothing_btn_up_2.setOrigin(0, 0);
+		// giftshopClothingBtnUp2
+		const giftshopClothingBtnUp2 = this.add.image(1399.4, 856, "gift_shop", "Shape_169");
+		giftshopClothingBtnUp2.setOrigin(0, 0);
 
-		// giftshop_clothing_btn_down_over_2
-		const giftshop_clothing_btn_down_over_2 = this.add.image(1394.8, 828, "gift_shop", "Shape_173");
-		giftshop_clothing_btn_down_over_2.setOrigin(0, 0);
-		giftshop_clothing_btn_down_over_2.visible = false;
+		// giftshopClothingBtnDownOver2
+		const giftshopClothingBtnDownOver2 = this.add.image(1394.8, 828, "gift_shop", "Shape_173");
+		giftshopClothingBtnDownOver2.setOrigin(0, 0);
+		giftshopClothingBtnDownOver2.visible = false;
 
-		// giftshop_clothing_btn_up_3
-		const giftshop_clothing_btn_up_3 = this.add.image(1385.1782, 822.8334, "gift_shop", "Text_171");
-		giftshop_clothing_btn_up_3.setOrigin(0, 0);
+		// giftshopClothingBtnUp3
+		const giftshopClothingBtnUp3 = this.add.image(1385.1782, 822.8334, "gift_shop", "Text_171");
+		giftshopClothingBtnUp3.setOrigin(0, 0);
 
-		// giftshop_redemption_btn
-		const giftshop_redemption_btn = this.add.zone(1397.8758, 763.0076, 148.9688, 112.3355);
+		// giftshopRedemptionBtn
+		const giftshopRedemptionBtn = this.add.zone(1397.8758, 763.0076, 148.9688, 112.3355);
 
-		// giftshop_redemption_btn_down_over
-		const giftshop_redemption_btn_down_over = this.add.image(1323.3914, 706.8398, "gift_shop", "Shape_194");
-		giftshop_redemption_btn_down_over.setOrigin(0, 0);
-		giftshop_redemption_btn_down_over.scaleX = 0.9743;
-		giftshop_redemption_btn_down_over.scaleY = 0.9743;
-		giftshop_redemption_btn_down_over.visible = false;
+		// giftshopRedemptionBtnDownOver
+		const giftshopRedemptionBtnDownOver = this.add.image(1323.3914, 706.8398, "gift_shop", "Shape_194");
+		giftshopRedemptionBtnDownOver.setOrigin(0, 0);
+		giftshopRedemptionBtnDownOver.scaleX = 0.9743;
+		giftshopRedemptionBtnDownOver.scaleY = 0.9743;
+		giftshopRedemptionBtnDownOver.visible = false;
 
-		// giftshop_redemption_btn_down_over_2
-		const giftshop_redemption_btn_down_over_2 = this.add.image(1388.1816, 719.3107, "gift_shop", "Shape_195");
-		giftshop_redemption_btn_down_over_2.setOrigin(0, 0);
-		giftshop_redemption_btn_down_over_2.scaleX = 0.9743;
-		giftshop_redemption_btn_down_over_2.scaleY = 0.9743;
-		giftshop_redemption_btn_down_over_2.visible = false;
+		// giftshopRedemptionBtnDownOver2
+		const giftshopRedemptionBtnDownOver2 = this.add.image(1388.1816, 719.3107, "gift_shop", "Shape_195");
+		giftshopRedemptionBtnDownOver2.setOrigin(0, 0);
+		giftshopRedemptionBtnDownOver2.scaleX = 0.9743;
+		giftshopRedemptionBtnDownOver2.scaleY = 0.9743;
+		giftshopRedemptionBtnDownOver2.visible = false;
 
-		// giftshop_redemption_btn_up
-		const giftshop_redemption_btn_up = this.add.image(1363.2398, 705.7681, "gift_shop", "Shape_186");
-		giftshop_redemption_btn_up.setOrigin(0, 0);
-		giftshop_redemption_btn_up.scaleX = 0.9743;
-		giftshop_redemption_btn_up.scaleY = 0.9743;
+		// giftshopRedemptionBtnUp
+		const giftshopRedemptionBtnUp = this.add.image(1363.2398, 705.7681, "gift_shop", "Shape_186");
+		giftshopRedemptionBtnUp.setOrigin(0, 0);
+		giftshopRedemptionBtnUp.scaleX = 0.9743;
+		giftshopRedemptionBtnUp.scaleY = 0.9743;
 
-		// giftshop_redemption_btn_up_2
-		const giftshop_redemption_btn_up_2 = this.add.image(1420.0409, 709.1781, "gift_shop", "Shape_187");
-		giftshop_redemption_btn_up_2.setOrigin(0, 0);
-		giftshop_redemption_btn_up_2.scaleX = 0.9743;
-		giftshop_redemption_btn_up_2.scaleY = 0.9743;
+		// giftshopRedemptionBtnUp2
+		const giftshopRedemptionBtnUp2 = this.add.image(1420.0409, 709.1781, "gift_shop", "Shape_187");
+		giftshopRedemptionBtnUp2.setOrigin(0, 0);
+		giftshopRedemptionBtnUp2.scaleX = 0.9743;
+		giftshopRedemptionBtnUp2.scaleY = 0.9743;
 
-		// giftshop_redemption_btn_up_3
-		const giftshop_redemption_btn_up_3 = this.add.image(1389.0309, 722.2193, "gift_shop", "DefineSprite_191");
-		giftshop_redemption_btn_up_3.setOrigin(0, 0);
-		giftshop_redemption_btn_up_3.scaleX = 0.3089;
-		giftshop_redemption_btn_up_3.scaleY = 0.3032;
-		giftshop_redemption_btn_up_3.angle = 7.8271;
+		// giftshopRedemptionBtnUp3
+		const giftshopRedemptionBtnUp3 = this.add.image(1389.0309, 722.2193, "gift_shop", "DefineSprite_191");
+		giftshopRedemptionBtnUp3.setOrigin(0, 0);
+		giftshopRedemptionBtnUp3.scaleX = 0.3089;
+		giftshopRedemptionBtnUp3.scaleY = 0.3032;
+		giftshopRedemptionBtnUp3.angle = 7.8271;
 
-		// giftshop_redemption_btn_up_4
-		const giftshop_redemption_btn_up_4 = this.add.image(1387.2512, 735.6688, "gift_shop", "Shape_192");
-		giftshop_redemption_btn_up_4.setOrigin(0, 0);
-		giftshop_redemption_btn_up_4.scaleX = 0.0327;
-		giftshop_redemption_btn_up_4.scaleY = 0.0348;
-		giftshop_redemption_btn_up_4.angle = -11.315;
+		// giftshopRedemptionBtnUp4
+		const giftshopRedemptionBtnUp4 = this.add.image(1387.2512, 735.6688, "gift_shop", "Shape_192");
+		giftshopRedemptionBtnUp4.setOrigin(0, 0);
+		giftshopRedemptionBtnUp4.scaleX = 0.0327;
+		giftshopRedemptionBtnUp4.scaleY = 0.0348;
+		giftshopRedemptionBtnUp4.angle = -11.315;
 
-		// giftshop_block
-		const giftshop_block = this.add.image(0, 0, "gift_shop", "DefineSprite_199");
-		giftshop_block.setOrigin(0, 0);
-		giftshop_block.visible = false;
+		// giftshopBlock
+		const giftshopBlock = this.add.image(0, 0, "gift_shop", "DefineSprite_199");
+		giftshopBlock.setOrigin(0, 0);
+		giftshopBlock.visible = false;
 
-		// giftshop_changeroom
-		const giftshop_changeroom = this.add.image(379.8, 340, "gift_shop", "DefineSprite_201");
-		giftshop_changeroom.setOrigin(0, 0);
-		giftshop_changeroom.visible = false;
+		// giftshopChangeroom
+		const giftshopChangeroom = this.add.image(379.8, 340, "gift_shop", "DefineSprite_201");
+		giftshopChangeroom.setOrigin(0, 0);
+		giftshopChangeroom.visible = false;
 
-		// giftshop_town
-		const giftshop_town = this.add.image(1010, 340, "gift_shop", "DefineSprite_203");
-		giftshop_town.setOrigin(0, 0);
-		giftshop_town.visible = false;
+		// giftshopTown
+		const giftshopTown = this.add.image(1010, 340, "gift_shop", "DefineSprite_203");
+		giftshopTown.setOrigin(0, 0);
+		giftshopTown.visible = false;
 
-		// giftshop_redemption
-		const giftshop_redemption = this.add.image(1254, 530, "gift_shop", "DefineSprite_205");
-		giftshop_redemption.setOrigin(0, 0);
-		giftshop_redemption.visible = false;
+		// giftshopRedemption
+		const giftshopRedemption = this.add.image(1254, 530, "gift_shop", "DefineSprite_205");
+		giftshopRedemption.setOrigin(0, 0);
+		giftshopRedemption.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -332,159 +332,159 @@ export class GiftshopScene extends RoomScene {
 			"repeat": 0
 		});
 
-		giftshop_background_70.play("giftshop_background_70_animation_play");
-		giftshop_register_105.visible = true;
-		giftshop_register_117.visible = false;
-		giftshop_register_119.visible = false;
+		giftshopBackground70.play("giftshop_background_70_animation_play");
+		giftshopRegister105.visible = true;
+		giftshopRegister117.visible = false;
+		giftshopRegister119.visible = false;
 		// Creating animations ends here
 
-		// giftshop_walking_trigger_png
-		const giftshop_walking_trigger_png = this.physics.add.sprite(762, 489, "giftshop-triggers", "giftshop_walking_trigger.png");
-		giftshop_walking_trigger_png.alpha = 0.001;
-		giftshop_walking_trigger_png.alphaTopLeft = 0.001;
-		giftshop_walking_trigger_png.alphaTopRight = 0.001;
-		giftshop_walking_trigger_png.alphaBottomLeft = 0.001;
-		giftshop_walking_trigger_png.alphaBottomRight = 0.001;
-		giftshop_walking_trigger_png.body.setSize(1520, 960, false);
+		// giftshopWalkingTriggerPng
+		const giftshopWalkingTriggerPng = this.physics.add.sprite(762, 489, "giftshop-triggers", "giftshop_walking_trigger.png");
+		giftshopWalkingTriggerPng.alpha = 0.001;
+		giftshopWalkingTriggerPng.alphaTopLeft = 0.001;
+		giftshopWalkingTriggerPng.alphaTopRight = 0.001;
+		giftshopWalkingTriggerPng.alphaBottomLeft = 0.001;
+		giftshopWalkingTriggerPng.alphaBottomRight = 0.001;
+		giftshopWalkingTriggerPng.body.setSize(1520, 960, false);
 
-		// giftshop_town_trigger
-		const giftshop_town_trigger = this.physics.add.sprite(1097, 254, "giftshop-triggers", "giftshop_door0004.png");
-		giftshop_town_trigger.scaleX = 0.7637955002265135;
-		giftshop_town_trigger.scaleY = 0.9004847400713745;
-		giftshop_town_trigger.alpha = 0.001;
-		giftshop_town_trigger.alphaTopLeft = 0.001;
-		giftshop_town_trigger.alphaTopRight = 0.001;
-		giftshop_town_trigger.alphaBottomLeft = 0.001;
-		giftshop_town_trigger.alphaBottomRight = 0.001;
-		giftshop_town_trigger.body.setSize(173, 224, false);
+		// giftshopTownTrigger
+		const giftshopTownTrigger = this.physics.add.sprite(1097, 254, "giftshop-triggers", "giftshop_door0004.png");
+		giftshopTownTrigger.scaleX = 0.7637955002265135;
+		giftshopTownTrigger.scaleY = 0.9004847400713745;
+		giftshopTownTrigger.alpha = 0.001;
+		giftshopTownTrigger.alphaTopLeft = 0.001;
+		giftshopTownTrigger.alphaTopRight = 0.001;
+		giftshopTownTrigger.alphaBottomLeft = 0.001;
+		giftshopTownTrigger.alphaBottomRight = 0.001;
+		giftshopTownTrigger.body.setSize(173, 224, false);
 
 		this.collisionMap = this.createCollisionMap(this, 762, 489, "giftshop-triggers", "giftshop_walking_trigger.png");
 
 		// Setting triggers starts here
-		this.triggers.push([giftshop_walking_trigger_png, () => {
+		this.triggers.push([giftshopWalkingTriggerPng, () => {
 			onWalkingTrigger(this);
 		}]);
 		
-		this.triggers.push([giftshop_town_trigger, () => {
+		this.triggers.push([giftshopTownTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_TOWN);
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		giftshop_changeroom_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		giftshop_town_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		giftshop_display_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
-		giftshop_register_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
-		giftshop_chest_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		giftshop_clothing_btn.setInteractive({ useHandCursor: true });
-		giftshop_redemption_btn.setInteractive({ useHandCursor: true });
+		giftshopChangeroomBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		giftshopTownBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		giftshopDisplayBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		giftshopRegisterBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		giftshopChestBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		giftshopClothingBtn.setInteractive({ useHandCursor: true });
+		giftshopRedemptionBtn.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		giftshop_changeroom_btn.on("pointerover", () => {
-			giftshop_changeroom_btn_up.visible = false;
-			giftshop_changeroom_btn_down_over.visible = true;
+		giftshopChangeroomBtn.on("pointerover", () => {
+			giftshopChangeroomBtnUp.visible = false;
+			giftshopChangeroomBtnDownOver.visible = true;
 			this.audioManager.play("gift_shop_sfx_CurtainOpen");
 		});
 
-		giftshop_changeroom_btn.on("pointerout", () => {
-			giftshop_changeroom_btn_up.visible = true;
-			giftshop_changeroom_btn_down_over.visible = false;
+		giftshopChangeroomBtn.on("pointerout", () => {
+			giftshopChangeroomBtnUp.visible = true;
+			giftshopChangeroomBtnDownOver.visible = false;
 			this.audioManager.play("gift_shop_sfx_CurtainClose");
 		});
 
-		giftshop_town_btn.on("pointerover", () => {
-			giftshop_town_btn_up.visible = false;
-			giftshop_town_btn_down_over.visible = true;
+		giftshopTownBtn.on("pointerover", () => {
+			giftshopTownBtnUp.visible = false;
+			giftshopTownBtnDownOver.visible = true;
 			this.audioManager.play("gift_shop_sfx_DoorOpen");
 		});
 
-		giftshop_town_btn.on("pointerout", () => {
-			giftshop_town_btn_up.visible = true;
-			giftshop_town_btn_down_over.visible = false;
+		giftshopTownBtn.on("pointerout", () => {
+			giftshopTownBtnUp.visible = true;
+			giftshopTownBtnDownOver.visible = false;
 			this.audioManager.play("gift_shop_sfx_DoorClose");
 		});
 
-		giftshop_chest_btn.on("pointerover", () => {
-			giftshop_chest_btn_up.visible = false;
-			giftshop_chest_btn_down_over.visible = true;
+		giftshopChestBtn.on("pointerover", () => {
+			giftshopChestBtnUp.visible = false;
+			giftshopChestBtnDownOver.visible = true;
 			this.audioManager.play("gift_shop_sfx_ChestOpen");
 		});
 
-		giftshop_chest_btn.on("pointerout", () => {
-			giftshop_chest_btn_up.visible = true;
-			giftshop_chest_btn_down_over.visible = false;
+		giftshopChestBtn.on("pointerout", () => {
+			giftshopChestBtnUp.visible = true;
+			giftshopChestBtnDownOver.visible = false;
 			this.audioManager.play("gift_shop_sfx_ChestClose");
 		});
 
-		giftshop_clothing_btn.on("pointerover", () => {
-			giftshop_clothing_btn_up.visible = false;
-			giftshop_clothing_btn_up_2.visible = false;
-			giftshop_clothing_btn_up_3.visible = false;
-			giftshop_clothing_btn_down_over.visible = true;
-			giftshop_clothing_btn_down_over_2.visible = true;
+		giftshopClothingBtn.on("pointerover", () => {
+			giftshopClothingBtnUp.visible = false;
+			giftshopClothingBtnUp2.visible = false;
+			giftshopClothingBtnUp3.visible = false;
+			giftshopClothingBtnDownOver.visible = true;
+			giftshopClothingBtnDownOver2.visible = true;
 			this.audioManager.play("gift_shop_sfx_BookOpen");
 		});
 
-		giftshop_clothing_btn.on("pointerout", () => {
-			giftshop_clothing_btn_up.visible = true;
-			giftshop_clothing_btn_up_2.visible = true;
-			giftshop_clothing_btn_up_3.visible = true;
-			giftshop_clothing_btn_down_over.visible = false;
-			giftshop_clothing_btn_down_over_2.visible = false;
+		giftshopClothingBtn.on("pointerout", () => {
+			giftshopClothingBtnUp.visible = true;
+			giftshopClothingBtnUp2.visible = true;
+			giftshopClothingBtnUp3.visible = true;
+			giftshopClothingBtnDownOver.visible = false;
+			giftshopClothingBtnDownOver2.visible = false;
 			this.audioManager.play("gift_shop_sfx_BookClose");
 		});
 
-		giftshop_redemption_btn.on("pointerover", () => {
-			giftshop_redemption_btn_up.visible = false;
-			giftshop_redemption_btn_up_2.visible = false;
-			giftshop_redemption_btn_up_3.visible = false;
-			giftshop_redemption_btn_up_4.visible = false;
-			giftshop_redemption_btn_down_over.visible = true;
-			giftshop_redemption_btn_down_over_2.visible = true;
+		giftshopRedemptionBtn.on("pointerover", () => {
+			giftshopRedemptionBtnUp.visible = false;
+			giftshopRedemptionBtnUp2.visible = false;
+			giftshopRedemptionBtnUp3.visible = false;
+			giftshopRedemptionBtnUp4.visible = false;
+			giftshopRedemptionBtnDownOver.visible = true;
+			giftshopRedemptionBtnDownOver2.visible = true;
 			this.audioManager.play("gift_shop_sfx_BookOpen");
 		});
 
-		giftshop_redemption_btn.on("pointerout", () => {
-			giftshop_redemption_btn_up.visible = true;
-			giftshop_redemption_btn_up_2.visible = true;
-			giftshop_redemption_btn_up_3.visible = true;
-			giftshop_redemption_btn_up_4.visible = true;
-			giftshop_redemption_btn_down_over.visible = false;
-			giftshop_redemption_btn_down_over_2.visible = false;
+		giftshopRedemptionBtn.on("pointerout", () => {
+			giftshopRedemptionBtnUp.visible = true;
+			giftshopRedemptionBtnUp2.visible = true;
+			giftshopRedemptionBtnUp3.visible = true;
+			giftshopRedemptionBtnUp4.visible = true;
+			giftshopRedemptionBtnDownOver.visible = false;
+			giftshopRedemptionBtnDownOver2.visible = false;
 			this.audioManager.play("gift_shop_sfx_BookClose");
 		});
 
-		giftshop_redemption_btn.on("pointerup", () => {
+		giftshopRedemptionBtn.on("pointerup", () => {
 			// TODO: showContent("treasure_book")
 		});
 
-		giftshop_clothing_btn.on("pointerup", () => {
+		giftshopClothingBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_GIFT_SHOP);
 		});
 
-		giftshop_display_btn.on("pointerover", () => {
-			giftshop_display.play("giftshop_display_animation_play");
+		giftshopDisplayBtn.on("pointerover", () => {
+			giftshopDisplay.play("giftshop_display_animation_play");
 			this.audioManager.play("gift_shop_sound_127");
 		});
 
-		giftshop_register_btn.on("pointerover", () => {
-			giftshop_register.setFrame("DefineSprite_120/DefineSprite_120_0002");
-			giftshop_register_105.visible = false;
-			giftshop_register_117.visible = true;
-			giftshop_register_117.play("giftshop_register_117_animation_play");
+		giftshopRegisterBtn.on("pointerover", () => {
+			giftshopRegister.setFrame("DefineSprite_120/DefineSprite_120_0002");
+			giftshopRegister105.visible = false;
+			giftshopRegister117.visible = true;
+			giftshopRegister117.play("giftshop_register_117_animation_play");
 			this.audioManager.play("gift_shop_sound_106");
-			giftshop_register_119.visible = false;
-			giftshop_register_119.stop();
+			giftshopRegister119.visible = false;
+			giftshopRegister119.stop();
 		});
 
-		giftshop_register_btn.on("pointerout", () => {
-			giftshop_register.setFrame("DefineSprite_120/DefineSprite_120_0003");
-			giftshop_register_105.visible = false;
-			giftshop_register_117.visible = false;
-			giftshop_register_117.stop();
-			giftshop_register_119.visible = true;
-			giftshop_register_119.play("giftshop_register_119_animation_play");
+		giftshopRegisterBtn.on("pointerout", () => {
+			giftshopRegister.setFrame("DefineSprite_120/DefineSprite_120_0003");
+			giftshopRegister105.visible = false;
+			giftshopRegister117.visible = false;
+			giftshopRegister117.stop();
+			giftshopRegister119.visible = true;
+			giftshopRegister119.play("giftshop_register_119_animation_play");
 			this.audioManager.play("gift_shop_sound_118");
 		});
 		// All interactive events end here

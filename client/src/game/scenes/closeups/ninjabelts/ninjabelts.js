@@ -18,27 +18,27 @@ export class NinjaBeltsScene extends BaseScene {
 	}
 
 	createContent() {
-		// ninjabelts_blocker
-		const ninjabelts_blocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
-		ninjabelts_blocker.setOrigin(0, 0);
+		// ninjabeltsBlocker
+		const ninjabeltsBlocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
+		ninjabeltsBlocker.setOrigin(0, 0);
 
-		// ninjabelts_legend
-		const ninjabelts_legend = this.add.image(494, 35, "ninjabelts", "ninjabelts/legend");
-		ninjabelts_legend.setOrigin(0, 0);
+		// ninjabeltsLegend
+		const ninjabeltsLegend = this.add.image(494, 35, "ninjabelts", "ninjabelts/legend");
+		ninjabeltsLegend.setOrigin(0, 0);
 
-		// ninjabelts_close_button
-		const ninjabelts_close_button = this.add.image(945, 48, "ninjabelts", "ninjabelts/close");
-		ninjabelts_close_button.setOrigin(0, 0);
+		// ninjabeltsCloseButton
+		const ninjabeltsCloseButton = this.add.image(945, 48, "ninjabelts", "ninjabelts/close");
+		ninjabeltsCloseButton.setOrigin(0, 0);
 
 		// Setting all interactives sprites starts here
-		ninjabelts_blocker.setInteractive();
-		ninjabelts_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		ninjabeltsBlocker.setInteractive();
+		ninjabeltsCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addButtonStates(ninjabelts_close_button, "ninjabelts/close");
+		addButtonStates(ninjabeltsCloseButton, "ninjabelts/close");
 
-		ninjabelts_close_button.on("pointerup", () => {
+		ninjabeltsCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_NINJA_BELTS);
 		});
 		// All interactive events end here

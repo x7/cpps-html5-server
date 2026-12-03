@@ -1,0 +1,109 @@
+{
+    "questionsPerQuiz": 8,
+    "passingScore": 7,
+    "minimumAge": 45,
+    "screens": {
+        "intro": {
+            "title": "TOUR GUIDES",
+            "text": "Would you like to become a tour guide, showing\nnew visitors to Club Penguin how to get around?\n\nHere's how it works. We'll give you a quiz of eight\nquestions about Club Penguin. If you get at least\nseven questions correct, you'll get to become a\ntour guide!",
+            "button": "Take the Quiz"
+        },
+        "tooYoung": {
+            "title": "TOUR GUIDES",
+            "text": "To ensure experienced tour guides, your penguin\nmust be more than 45 days old before you can\napply to become a tour guide.\n\nYour penguin is {age} days old.",
+            "button": "Ok"
+        },
+        "already": {
+            "title": "PSSST!",
+            "text": "Check your inventory, you already\nare a Tour Guide. Look for the Tour Guide Hat.",
+            "button": "Ok"
+        },
+        "success": {
+            "title": "CONGRATULATIONS!",
+            "text": "You have passed the test! You have proven your\nknowledge about Club Penguin.\n\nClick the button below to receive your free Tour\nGuide Hat. Then, be sure to read the manual on\nhow to give good tours.",
+            "button": "Receive the Tour Guide Hat"
+        },
+        "failure": {
+            "title": "SORRY",
+            "text": "We're sorry, but you answered too many questions\nincorrectly.\n\nThank you for your interest in becoming a tour\nguide! You can retake the test at any time.",
+            "button": "Done"
+        },
+        "quiz": {
+            "title": "TOUR GUIDE QUIZ",
+            "text": "",
+            "button": ""
+        }
+    },
+    "questions": [
+        {
+            "question": "Which of these games has a shark in it?",
+            "choices": ["Jetpack Adventure", "Cart Surfer", "Mancala", "Sled Racing"],
+            "answer": 0
+        },
+        {
+            "question": "What item is always hidden in a different place in\nthe clothing catalog every month?",
+            "choices": ["The chef hat", "The Viking helmet", "The green running shoes", "The red scarf"],
+            "answer": 1
+        },
+        {
+            "question": "Which of these rooms doesn't have music playing\nin the background?",
+            "choices": ["Pet Shop", "Pizza Shop", "Dance Club", "Coffee Shop"],
+            "answer": 0
+        },
+        {
+            "question": "What item is thrown out of the truck in Level 4 of\nBean Counters?",
+            "choices": ["A teapot", "A brick", "A flower pot", "A candlestick"],
+            "answer": 2
+        },
+        {
+            "question": "How does the pink puffle play?",
+            "choices": ["Rolls a ball around", "Flies around wearing a propeller cap", "Skips with a skipping rope", "Blows bubbles"],
+            "answer": 2
+        },
+        {
+            "question": "Which room has a cuckoo clock?",
+            "choices": ["Cave", "Pet Shop", "Ski Lodge", "Pizza Shop"],
+            "answer": 2
+        },
+        {
+            "question": "How many Sled Racing tracks are there?",
+            "choices": ["6", "4", "3", "2"],
+            "answer": 1
+        },
+        {
+            "question": "What is the name of Captain Rockhopper's ship?",
+            "choices": ["The Migrator", "The Icebreaker", "The Voyager", "The Swift Swimmer"],
+            "answer": 0
+        },
+        {
+            "question": "What is the name of the big fish in Ice Fishing?",
+            "choices": ["Blub", "Mullet", "Fluffy", "Guppy"],
+            "answer": 1
+        },
+        {
+            "question": "In what room can you find old copies of the\nPenguin Times?",
+            "choices": ["Mine", "Boiler Room", "Book Room", "Coffee Shop"],
+            "answer": 1
+        },
+        {
+            "question": "How do you get a pin?",
+            "choices": ["Walk on top of it", "Throw a snowball at it", "Click on it", "Buy it in the Gift Shop"],
+            "answer": 0
+        },
+        {
+            "question": "Which of these rooms does NOT have a game in it?",
+            "choices": ["Beach", "Lodge Attic", "Pizza Shop", "Pet Shop"],
+            "answer": 0
+        },
+        {
+            "question": "Which color of puffle can catch on fire?",
+            "choices": ["Red", "Green", "Black", "Blue"],
+            "answer": 2
+        },
+        {
+            "question": "How many coins does it cost to buy a player card\nbackground?",
+            "choices": ["80", "60", "50", "20"],
+            "answer": 1
+        }
+    ]
+}

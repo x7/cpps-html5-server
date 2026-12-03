@@ -61,372 +61,372 @@ export class CaveMineScene extends RoomScene {
 	}
 
 	createContent() {
-		// cavemine_background_26
-		const cavemine_background_26 = this.add.image(-141.5, -50, "cavemine", "DefineSprite_26");
-		cavemine_background_26.setOrigin(0, 0);
-
-		// cavemine_dig_sign_btn_down_over
-		const cavemine_dig_sign_btn_down_over = this.add.image(609, 204.9, "cavemine", "Shape_27");
-		cavemine_dig_sign_btn_down_over.setOrigin(0, 0);
-		cavemine_dig_sign_btn_down_over.visible = false;
-
-		// cavemine_dig_sign
-		const cavemine_dig_sign = this.add.image(612.5, 208.4, "cavemine", "cavemine_dig_sign_idle_0001");
-		cavemine_dig_sign.setOrigin(0, 0);
-
-		// cavemine_dig_sign_btn
-		const cavemine_dig_sign_btn = this.add.image(612.1, 207.9, "cavemine", "Shape_28");
-		cavemine_dig_sign_btn.setOrigin(0, 0);
-		cavemine_dig_sign_btn.alpha = 0.001;
-
-		// cavemine_background_63
-		const cavemine_background_63 = this.add.image(736.1, 286.2, "cavemine", "DefineSprite_63");
-		cavemine_background_63.setOrigin(0, 0);
-
-		// cavemine_enter_lake_btn
-		const cavemine_enter_lake_btn = this.add.image(854, 222, "cavemine", "Shape_67");
-		cavemine_enter_lake_btn.setOrigin(0, 0);
-		cavemine_enter_lake_btn.alpha = 0.001;
-
-		// cavemine_enter_lake_btn_up
-		const cavemine_enter_lake_btn_up = this.add.image(818, -316.9, "cavemine", "DefineSprite_66");
-		cavemine_enter_lake_btn_up.setOrigin(0, 0);
-
-		// cavemine_enter_lake_btn_down_over
-		const cavemine_enter_lake_btn_down_over = this.add.image(818, 223.1, "cavemine", "DefineSprite_66");
-		cavemine_enter_lake_btn_down_over.setOrigin(0, 0);
-		cavemine_enter_lake_btn_down_over.visible = false;
-
-		// cavemine_item_box_btn
-		const cavemine_item_box_btn = this.add.image(589, 369.9, "cavemine", "Shape_77");
-		cavemine_item_box_btn.setOrigin(0, 0);
-		cavemine_item_box_btn.alpha = 0.001;
-
-		// cavemine_item_box_btn_up
-		const cavemine_item_box_btn_up = this.add.image(589.9, 365.7488, "cavemine", "DefineSprite_71");
-		cavemine_item_box_btn_up.setOrigin(0, 0);
-
-		// cavemine_item_box_btn_down_over
-		const cavemine_item_box_btn_down_over = this.add.image(582.701, 363.4423, "cavemine", "DefineSprite_71");
-		cavemine_item_box_btn_down_over.setOrigin(0, 0);
-		cavemine_item_box_btn_down_over.scaleX = 1.05;
-		cavemine_item_box_btn_down_over.scaleY = 1.05;
-		cavemine_item_box_btn_down_over.angle = -0.5004;
-		cavemine_item_box_btn_down_over.visible = false;
-
-		// cavemine_item_box_btn_up_2
-		const cavemine_item_box_btn_up_2 = this.add.image(746.8, 395.2, "cavemine", "Shape_72");
-		cavemine_item_box_btn_up_2.setOrigin(0, 0);
-
-		// cavemine_item_box_btn_down_over_2
-		const cavemine_item_box_btn_down_over_2 = this.add.image(748.5, 393.2, "cavemine", "Shape_75");
-		cavemine_item_box_btn_down_over_2.setOrigin(0, 0);
-		cavemine_item_box_btn_down_over_2.visible = false;
-
-		// cavemine_item_box_btn_down_over_up
-		const cavemine_item_box_btn_down_over_up = this.add.image(792.8, 396.7, "cavemine", "Shape_73");
-		cavemine_item_box_btn_down_over_up.setOrigin(0, 0);
-
-		// cavemine_item_box_btn_up_3
-		const cavemine_item_box_btn_up_3 = this.add.image(822.9, 413.9, "cavemine", "Shape_74");
-		cavemine_item_box_btn_up_3.setOrigin(0, 0);
-
-		// cavemine_item_box_btn_down_over_3
-		const cavemine_item_box_btn_down_over_3 = this.add.image(828.2, 413.3, "cavemine", "Shape_76");
-		cavemine_item_box_btn_down_over_3.setOrigin(0, 0);
-		cavemine_item_box_btn_down_over_3.visible = false;
-
-		// cavemine_background_84
-		const cavemine_background_84 = this.add.image(228.6328, -21.9808, "cavemine", "cavemine_background_84_idle_0001");
-		cavemine_background_84.setOrigin(0, 0);
-		cavemine_background_84.angle = -5.0001;
-
-		// cavemine_background_84_2
-		const cavemine_background_84_2 = this.add.sprite(240.8511, 14.0619, "cavemine", "cavemine_background_84_2_idle_0001");
-		cavemine_background_84_2.setOrigin(0, 0);
-		cavemine_background_84_2.angle = -5.0001;
-
-		// cavemine_background_84_3
-		const cavemine_background_84_3 = this.add.sprite(264.7599, 11.9701, "cavemine", "cavemine_background_84_3_idle_0001");
-		cavemine_background_84_3.setOrigin(0, 0);
-		cavemine_background_84_3.angle = -5.0001;
-
-		// cavemine_background_84_4
-		const cavemine_background_84_4 = this.add.sprite(288.6687, 9.8783, "cavemine", "cavemine_background_84_4_idle_0001");
-		cavemine_background_84_4.setOrigin(0, 0);
-		cavemine_background_84_4.angle = -5.0001;
-
-		// cavemine_background_84_5
-		const cavemine_background_84_5 = this.add.sprite(313.5737, 7.6994, "cavemine", "cavemine_background_84_5_idle_0001");
-		cavemine_background_84_5.setOrigin(0, 0);
-		cavemine_background_84_5.angle = -5.0001;
-
-		// cavemine_background_84_6
-		const cavemine_background_84_6 = this.add.sprite(336.4863, 5.6948, "cavemine", "cavemine_background_84_6_idle_0001");
-		cavemine_background_84_6.setOrigin(0, 0);
-		cavemine_background_84_6.angle = -5.0001;
-
-		// cavemine_background_84_7
-		const cavemine_background_84_7 = this.add.sprite(145.2158, 22.4291, "cavemine", "cavemine_background_84_7_idle_0001");
-		cavemine_background_84_7.setOrigin(0, 0);
-		cavemine_background_84_7.angle = -5.0001;
-
-		// cavemine_background_84_8
-		const cavemine_background_84_8 = this.add.sprite(169.1246, 20.3373, "cavemine", "cavemine_background_84_8_idle_0001");
-		cavemine_background_84_8.setOrigin(0, 0);
-		cavemine_background_84_8.angle = -5.0001;
-
-		// cavemine_background_84_9
-		const cavemine_background_84_9 = this.add.sprite(194.0296, 18.1584, "cavemine", "cavemine_background_84_9_idle_0001");
-		cavemine_background_84_9.setOrigin(0, 0);
-		cavemine_background_84_9.angle = -5.0001;
-
-		// cavemine_background_84_10
-		const cavemine_background_84_10 = this.add.sprite(216.9423, 16.1537, "cavemine", "cavemine_background_84_10_idle_0001");
-		cavemine_background_84_10.setOrigin(0, 0);
-		cavemine_background_84_10.angle = -5.0001;
-
-		// cavemine_background_84_11
-		const cavemine_background_84_11 = this.add.sprite(255.1131, 2.0156, "cavemine", "cavemine_background_84_11_idle_0001");
-		cavemine_background_84_11.setOrigin(0, 0);
-		cavemine_background_84_11.angle = -5.0001;
-
-		// cavemine_background_84_12
-		const cavemine_background_84_12 = this.add.sprite(279.0219, -0.0762, "cavemine", "cavemine_background_84_12_idle_0001");
-		cavemine_background_84_12.setOrigin(0, 0);
-		cavemine_background_84_12.angle = -5.0001;
-
-		// cavemine_background_84_13
-		const cavemine_background_84_13 = this.add.sprite(303.9269, -2.2552, "cavemine", "cavemine_background_84_13_idle_0001");
-		cavemine_background_84_13.setOrigin(0, 0);
-		cavemine_background_84_13.angle = -5.0001;
-
-		// cavemine_background_84_14
-		const cavemine_background_84_14 = this.add.sprite(326.8395, -4.2598, "cavemine", "cavemine_background_84_14_idle_0001");
-		cavemine_background_84_14.setOrigin(0, 0);
-		cavemine_background_84_14.angle = -5.0001;
-
-		// cavemine_background_84_15
-		const cavemine_background_84_15 = this.add.sprite(350.7483, -6.3516, "cavemine", "cavemine_background_84_15_idle_0001");
-		cavemine_background_84_15.setOrigin(0, 0);
-		cavemine_background_84_15.angle = -5.0001;
-
-		// cavemine_background_84_16
-		const cavemine_background_84_16 = this.add.sprite(159.4778, 10.3828, "cavemine", "cavemine_background_84_16_idle_0001");
-		cavemine_background_84_16.setOrigin(0, 0);
-		cavemine_background_84_16.angle = -5.0001;
-
-		// cavemine_background_84_17
-		const cavemine_background_84_17 = this.add.sprite(184.3828, 8.2038, "cavemine", "cavemine_background_84_17_idle_0001");
-		cavemine_background_84_17.setOrigin(0, 0);
-		cavemine_background_84_17.angle = -5.0001;
-
-		// cavemine_background_84_18
-		const cavemine_background_84_18 = this.add.sprite(207.2954, 6.1992, "cavemine", "cavemine_background_84_18_idle_0001");
-		cavemine_background_84_18.setOrigin(0, 0);
-		cavemine_background_84_18.angle = -5.0001;
-
-		// cavemine_background_84_19
-		const cavemine_background_84_19 = this.add.sprite(231.2043, 4.1074, "cavemine", "cavemine_background_84_19_idle_0001");
-		cavemine_background_84_19.setOrigin(0, 0);
-		cavemine_background_84_19.angle = -5.0001;
-
-		// cavemine_background_84_20
-		const cavemine_background_84_20 = this.add.sprite(135.569, 12.4746, "cavemine", "cavemine_background_84_20_idle_0001");
-		cavemine_background_84_20.setOrigin(0, 0);
-		cavemine_background_84_20.angle = -5.0001;
-
-		// cavemine_background_84_21
-		const cavemine_background_84_21 = this.add.sprite(274.2456, 21.7868, "cavemine", "cavemine_background_84_21_idle_0001");
-		cavemine_background_84_21.setOrigin(0, 0);
-		cavemine_background_84_21.angle = -5.0001;
-
-		// cavemine_background_84_22
-		const cavemine_background_84_22 = this.add.sprite(298.1544, 19.695, "cavemine", "cavemine_background_84_22_idle_0001");
-		cavemine_background_84_22.setOrigin(0, 0);
-		cavemine_background_84_22.angle = -5.0001;
-
-		// cavemine_background_84_23
-		const cavemine_background_84_23 = this.add.sprite(323.0594, 17.516, "cavemine", "cavemine_background_84_23_idle_0001");
-		cavemine_background_84_23.setOrigin(0, 0);
-		cavemine_background_84_23.angle = -5.0001;
-
-		// cavemine_background_84_24
-		const cavemine_background_84_24 = this.add.sprite(345.972, 15.5114, "cavemine", "cavemine_background_84_24_idle_0001");
-		cavemine_background_84_24.setOrigin(0, 0);
-		cavemine_background_84_24.angle = -5.0001;
-
-		// cavemine_background_84_25
-		const cavemine_background_84_25 = this.add.sprite(369.8809, 13.4196, "cavemine", "cavemine_background_84_25_idle_0001");
-		cavemine_background_84_25.setOrigin(0, 0);
-		cavemine_background_84_25.angle = -5.0001;
-
-		// cavemine_background_84_26
-		const cavemine_background_84_26 = this.add.sprite(178.6104, 30.154, "cavemine", "cavemine_background_84_26_idle_0001");
-		cavemine_background_84_26.setOrigin(0, 0);
-		cavemine_background_84_26.angle = -5.0001;
-
-		// cavemine_background_84_27
-		const cavemine_background_84_27 = this.add.sprite(203.5154, 27.975, "cavemine", "cavemine_background_84_27_idle_0001");
-		cavemine_background_84_27.setOrigin(0, 0);
-		cavemine_background_84_27.angle = -5.0001;
-
-		// cavemine_background_84_28
-		const cavemine_background_84_28 = this.add.sprite(226.428, 25.9704, "cavemine", "cavemine_background_84_28_idle_0001");
-		cavemine_background_84_28.setOrigin(0, 0);
-		cavemine_background_84_28.angle = -5.0001;
-
-		// cavemine_background_84_29
-		const cavemine_background_84_29 = this.add.sprite(250.3368, 23.8786, "cavemine", "cavemine_background_84_29_idle_0001");
-		cavemine_background_84_29.setOrigin(0, 0);
-		cavemine_background_84_29.angle = -5.0001;
-
-		// cavemine_background_84_30
-		const cavemine_background_84_30 = this.add.sprite(154.7015, 32.2458, "cavemine", "cavemine_background_84_30_idle_0001");
-		cavemine_background_84_30.setOrigin(0, 0);
-		cavemine_background_84_30.angle = -5.0001;
-
-		// cavemine_background_84_31
-		const cavemine_background_84_31 = this.add.sprite(360.3951, 3.603, "cavemine", "cavemine_background_84_31_idle_0001");
-		cavemine_background_84_31.setOrigin(0, 0);
-		cavemine_background_84_31.angle = -5.0001;
-
-		// cavemine_gold_reveal_bg
-		const cavemine_gold_reveal_bg = this.add.image(-1, -81, "cavemine", "cavemine_gold_reveal_bg_idle_0001");
-		cavemine_gold_reveal_bg.setOrigin(0, 0);
-
-		// cavemine_gold_reveal_bg_btn
-		const cavemine_gold_reveal_bg_btn = this.add.image(87.5, -40, "cavemine", "Shape_94");
-		cavemine_gold_reveal_bg_btn.setOrigin(0, 0);
-		cavemine_gold_reveal_bg_btn.alpha = 0.001;
-
-		// cavemine_gold_reveal_bg_btn_up
-		const cavemine_gold_reveal_bg_btn_up = this.add.image(88, -440, "cavemine", "DefineSprite_93");
-		cavemine_gold_reveal_bg_btn_up.setOrigin(0, 0);
-
-		// cavemine_gold_reveal_bg_btn_down_over
-		const cavemine_gold_reveal_bg_btn_down_over = this.add.image(88, -40, "cavemine", "DefineSprite_93");
-		cavemine_gold_reveal_bg_btn_down_over.setOrigin(0, 0);
-		cavemine_gold_reveal_bg_btn_down_over.visible = false;
-
-		// cavemine_499
-		const cavemine_499 = this.add.image(282.3, 284.2, "cavemine", "DefineSprite_499");
-		cavemine_499.setOrigin(0, 0);
-
-		// cavemine_501
-		const cavemine_501 = this.add.image(231.4, 292.9, "cavemine", "DefineSprite_501");
-		cavemine_501.setOrigin(0, 0);
-
-		// cavemine_503
-		const cavemine_503 = this.add.image(485.8, 294, "cavemine", "DefineSprite_503");
-		cavemine_503.setOrigin(0, 0);
-
-		// cavemine_505
-		const cavemine_505 = this.add.image(266.8, 303.6, "cavemine", "DefineSprite_505");
-		cavemine_505.setOrigin(0, 0);
-
-		// cavemine_507
-		const cavemine_507 = this.add.image(208, 398.5, "cavemine", "DefineSprite_507");
-		cavemine_507.setOrigin(0, 0);
-
-		// cavemine_enter_mine_509
-		const cavemine_enter_mine_509 = this.add.image(-72.3, 360, "cavemine", "DefineSprite_509");
-		cavemine_enter_mine_509.setOrigin(0, 0);
-
-		// cavemine_enter_mine_btn
-		const cavemine_enter_mine_btn = this.add.image(-49, 319, "cavemine", "Shape_513");
-		cavemine_enter_mine_btn.setOrigin(0, 0);
-		cavemine_enter_mine_btn.alpha = 0.001;
-
-		// cavemine_enter_mine_btn_up
-		const cavemine_enter_mine_btn_up = this.add.image(-321.2, 384.4, "cavemine", "DefineSprite_512");
-		cavemine_enter_mine_btn_up.setOrigin(0, 0);
-
-		// cavemine_enter_mine_btn_down_over
-		const cavemine_enter_mine_btn_down_over = this.add.image(38.8, 384.4, "cavemine", "DefineSprite_512");
-		cavemine_enter_mine_btn_down_over.setOrigin(0, 0);
-		cavemine_enter_mine_btn_down_over.visible = false;
-
-		// cavemine_517
-		const cavemine_517 = this.add.image(-141.5, -41.5, "cavemine", "DefineSprite_517");
-		cavemine_517.setOrigin(0, 0);
-
-		// cavemine_519
-		const cavemine_519 = this.add.image(220.5, 715.9, "cavemine", "DefineSprite_519");
-		cavemine_519.setOrigin(0, 0);
-
-		// cavemine_521
-		const cavemine_521 = this.add.image(341.5, 763.8, "cavemine", "DefineSprite_521");
-		cavemine_521.setOrigin(0, 0);
-
-		// cavemine_523
-		const cavemine_523 = this.add.image(44.7, 709.4, "cavemine", "DefineSprite_523");
-		cavemine_523.setOrigin(0, 0);
-
-		// cavemine_525
-		const cavemine_525 = this.add.image(343.2, 510.2, "cavemine", "DefineSprite_525");
-		cavemine_525.setOrigin(0, 0);
-
-		// cavemine_537
-		const cavemine_537 = this.add.image(249.1, -42, "cavemine", "DefineSprite_537");
-		cavemine_537.setOrigin(0, 0);
-
-		// cavemine_gold_reveal_obj
-		const cavemine_gold_reveal_obj = this.add.image(59, -81, "cavemine", "cavemine_gold_reveal_obj_idle_0001");
-		cavemine_gold_reveal_obj.setOrigin(0, 0);
-
-		// cavemine_foreground_590
-		const cavemine_foreground_590 = this.add.image(-142.5, -42.5, "cavemine", "DefineSprite_590");
-		cavemine_foreground_590.setOrigin(0, 0);
-
-		// cavemine_stool02_btn
-		const cavemine_stool02_btn = this.add.image(340, 760, "cavemine", "Shape_592");
-		cavemine_stool02_btn.setOrigin(0, 0);
-		cavemine_stool02_btn.alpha = 0.001;
-
-		// cavemine_stool01_btn
-		const cavemine_stool01_btn = this.add.image(218, 714.0003, "cavemine", "Shape_592");
-		cavemine_stool01_btn.setOrigin(0, 0);
-		cavemine_stool01_btn.scaleY = 0.9;
-		cavemine_stool01_btn.alpha = 0.001;
-
-		// cavemine_dig_area
-		const cavemine_dig_area = this.add.image(199.5, 478, "cavemine", "DefineSprite_595");
-		cavemine_dig_area.setOrigin(0, 0);
-		cavemine_dig_area.visible = false;
-
-		// cavemine_block
-		const cavemine_block = this.add.image(0, 0, "cavemine", "DefineSprite_597");
-		cavemine_block.setOrigin(0, 0);
-		cavemine_block.visible = false;
-
-		// cavemine_mine
-		const cavemine_mine = this.add.image(0, 542, "cavemine", "DefineSprite_599");
-		cavemine_mine.setOrigin(0, 0);
-		cavemine_mine.visible = false;
-
-		// cavemine_lake
-		const cavemine_lake = this.add.image(855.6, 366, "cavemine", "DefineSprite_601");
-		cavemine_lake.setOrigin(0, 0);
-		cavemine_lake.visible = false;
-
-		// cavemine_free_item
-		const cavemine_free_item = this.add.image(576.7, 415, "cavemine", "DefineSprite_603");
-		cavemine_free_item.setOrigin(0, 0);
-		cavemine_free_item.visible = false;
-
-		// cavemine_gold_puffle
-		const cavemine_gold_puffle = this.add.image(288, 334, "cavemine", "DefineSprite_605");
-		cavemine_gold_puffle.setOrigin(0, 0);
-		cavemine_gold_puffle.visible = false;
-
-		// cavemine_super_coin_reward_anim_clip
-		const cavemine_super_coin_reward_anim_clip = this.add.sprite(-18.9844, -89.638, "cavemine", "DefineSprite_614/DefineSprite_614_0001");
-		cavemine_super_coin_reward_anim_clip.setOrigin(0, 0);
-
-		// cavemine_coin_reward_anim_clip
-		const cavemine_coin_reward_anim_clip = this.add.sprite(-46.717, -159.3504, "cavemine", "DefineSprite_631/DefineSprite_631_0001");
-		cavemine_coin_reward_anim_clip.setOrigin(0, 0);
+		// cavemineBackground26
+		const cavemineBackground26 = this.add.image(-141.5, -50, "cavemine", "DefineSprite_26");
+		cavemineBackground26.setOrigin(0, 0);
+
+		// cavemineDigSignBtnDownOver
+		const cavemineDigSignBtnDownOver = this.add.image(609, 204.9, "cavemine", "Shape_27");
+		cavemineDigSignBtnDownOver.setOrigin(0, 0);
+		cavemineDigSignBtnDownOver.visible = false;
+
+		// cavemineDigSign
+		const cavemineDigSign = this.add.image(612.5, 208.4, "cavemine", "cavemine_dig_sign_idle_0001");
+		cavemineDigSign.setOrigin(0, 0);
+
+		// cavemineDigSignBtn
+		const cavemineDigSignBtn = this.add.image(612.1, 207.9, "cavemine", "Shape_28");
+		cavemineDigSignBtn.setOrigin(0, 0);
+		cavemineDigSignBtn.alpha = 0.001;
+
+		// cavemineBackground63
+		const cavemineBackground63 = this.add.image(736.1, 286.2, "cavemine", "DefineSprite_63");
+		cavemineBackground63.setOrigin(0, 0);
+
+		// cavemineEnterLakeBtn
+		const cavemineEnterLakeBtn = this.add.image(854, 222, "cavemine", "Shape_67");
+		cavemineEnterLakeBtn.setOrigin(0, 0);
+		cavemineEnterLakeBtn.alpha = 0.001;
+
+		// cavemineEnterLakeBtnUp
+		const cavemineEnterLakeBtnUp = this.add.image(818, -316.9, "cavemine", "DefineSprite_66");
+		cavemineEnterLakeBtnUp.setOrigin(0, 0);
+
+		// cavemineEnterLakeBtnDownOver
+		const cavemineEnterLakeBtnDownOver = this.add.image(818, 223.1, "cavemine", "DefineSprite_66");
+		cavemineEnterLakeBtnDownOver.setOrigin(0, 0);
+		cavemineEnterLakeBtnDownOver.visible = false;
+
+		// cavemineItemBoxBtn
+		const cavemineItemBoxBtn = this.add.image(589, 369.9, "cavemine", "Shape_77");
+		cavemineItemBoxBtn.setOrigin(0, 0);
+		cavemineItemBoxBtn.alpha = 0.001;
+
+		// cavemineItemBoxBtnUp
+		const cavemineItemBoxBtnUp = this.add.image(589.9, 365.7488, "cavemine", "DefineSprite_71");
+		cavemineItemBoxBtnUp.setOrigin(0, 0);
+
+		// cavemineItemBoxBtnDownOver
+		const cavemineItemBoxBtnDownOver = this.add.image(582.701, 363.4423, "cavemine", "DefineSprite_71");
+		cavemineItemBoxBtnDownOver.setOrigin(0, 0);
+		cavemineItemBoxBtnDownOver.scaleX = 1.05;
+		cavemineItemBoxBtnDownOver.scaleY = 1.05;
+		cavemineItemBoxBtnDownOver.angle = -0.5004;
+		cavemineItemBoxBtnDownOver.visible = false;
+
+		// cavemineItemBoxBtnUp2
+		const cavemineItemBoxBtnUp2 = this.add.image(746.8, 395.2, "cavemine", "Shape_72");
+		cavemineItemBoxBtnUp2.setOrigin(0, 0);
+
+		// cavemineItemBoxBtnDownOver2
+		const cavemineItemBoxBtnDownOver2 = this.add.image(748.5, 393.2, "cavemine", "Shape_75");
+		cavemineItemBoxBtnDownOver2.setOrigin(0, 0);
+		cavemineItemBoxBtnDownOver2.visible = false;
+
+		// cavemineItemBoxBtnDownOverUp
+		const cavemineItemBoxBtnDownOverUp = this.add.image(792.8, 396.7, "cavemine", "Shape_73");
+		cavemineItemBoxBtnDownOverUp.setOrigin(0, 0);
+
+		// cavemineItemBoxBtnUp3
+		const cavemineItemBoxBtnUp3 = this.add.image(822.9, 413.9, "cavemine", "Shape_74");
+		cavemineItemBoxBtnUp3.setOrigin(0, 0);
+
+		// cavemineItemBoxBtnDownOver3
+		const cavemineItemBoxBtnDownOver3 = this.add.image(828.2, 413.3, "cavemine", "Shape_76");
+		cavemineItemBoxBtnDownOver3.setOrigin(0, 0);
+		cavemineItemBoxBtnDownOver3.visible = false;
+
+		// cavemineBackground84
+		const cavemineBackground84 = this.add.image(228.6328, -21.9808, "cavemine", "cavemine_background_84_idle_0001");
+		cavemineBackground84.setOrigin(0, 0);
+		cavemineBackground84.angle = -5.0001;
+
+		// cavemineBackground842
+		const cavemineBackground842 = this.add.sprite(240.8511, 14.0619, "cavemine", "cavemine_background_84_2_idle_0001");
+		cavemineBackground842.setOrigin(0, 0);
+		cavemineBackground842.angle = -5.0001;
+
+		// cavemineBackground843
+		const cavemineBackground843 = this.add.sprite(264.7599, 11.9701, "cavemine", "cavemine_background_84_3_idle_0001");
+		cavemineBackground843.setOrigin(0, 0);
+		cavemineBackground843.angle = -5.0001;
+
+		// cavemineBackground844
+		const cavemineBackground844 = this.add.sprite(288.6687, 9.8783, "cavemine", "cavemine_background_84_4_idle_0001");
+		cavemineBackground844.setOrigin(0, 0);
+		cavemineBackground844.angle = -5.0001;
+
+		// cavemineBackground845
+		const cavemineBackground845 = this.add.sprite(313.5737, 7.6994, "cavemine", "cavemine_background_84_5_idle_0001");
+		cavemineBackground845.setOrigin(0, 0);
+		cavemineBackground845.angle = -5.0001;
+
+		// cavemineBackground846
+		const cavemineBackground846 = this.add.sprite(336.4863, 5.6948, "cavemine", "cavemine_background_84_6_idle_0001");
+		cavemineBackground846.setOrigin(0, 0);
+		cavemineBackground846.angle = -5.0001;
+
+		// cavemineBackground847
+		const cavemineBackground847 = this.add.sprite(145.2158, 22.4291, "cavemine", "cavemine_background_84_7_idle_0001");
+		cavemineBackground847.setOrigin(0, 0);
+		cavemineBackground847.angle = -5.0001;
+
+		// cavemineBackground848
+		const cavemineBackground848 = this.add.sprite(169.1246, 20.3373, "cavemine", "cavemine_background_84_8_idle_0001");
+		cavemineBackground848.setOrigin(0, 0);
+		cavemineBackground848.angle = -5.0001;
+
+		// cavemineBackground849
+		const cavemineBackground849 = this.add.sprite(194.0296, 18.1584, "cavemine", "cavemine_background_84_9_idle_0001");
+		cavemineBackground849.setOrigin(0, 0);
+		cavemineBackground849.angle = -5.0001;
+
+		// cavemineBackground8410
+		const cavemineBackground8410 = this.add.sprite(216.9423, 16.1537, "cavemine", "cavemine_background_84_10_idle_0001");
+		cavemineBackground8410.setOrigin(0, 0);
+		cavemineBackground8410.angle = -5.0001;
+
+		// cavemineBackground8411
+		const cavemineBackground8411 = this.add.sprite(255.1131, 2.0156, "cavemine", "cavemine_background_84_11_idle_0001");
+		cavemineBackground8411.setOrigin(0, 0);
+		cavemineBackground8411.angle = -5.0001;
+
+		// cavemineBackground8412
+		const cavemineBackground8412 = this.add.sprite(279.0219, -0.0762, "cavemine", "cavemine_background_84_12_idle_0001");
+		cavemineBackground8412.setOrigin(0, 0);
+		cavemineBackground8412.angle = -5.0001;
+
+		// cavemineBackground8413
+		const cavemineBackground8413 = this.add.sprite(303.9269, -2.2552, "cavemine", "cavemine_background_84_13_idle_0001");
+		cavemineBackground8413.setOrigin(0, 0);
+		cavemineBackground8413.angle = -5.0001;
+
+		// cavemineBackground8414
+		const cavemineBackground8414 = this.add.sprite(326.8395, -4.2598, "cavemine", "cavemine_background_84_14_idle_0001");
+		cavemineBackground8414.setOrigin(0, 0);
+		cavemineBackground8414.angle = -5.0001;
+
+		// cavemineBackground8415
+		const cavemineBackground8415 = this.add.sprite(350.7483, -6.3516, "cavemine", "cavemine_background_84_15_idle_0001");
+		cavemineBackground8415.setOrigin(0, 0);
+		cavemineBackground8415.angle = -5.0001;
+
+		// cavemineBackground8416
+		const cavemineBackground8416 = this.add.sprite(159.4778, 10.3828, "cavemine", "cavemine_background_84_16_idle_0001");
+		cavemineBackground8416.setOrigin(0, 0);
+		cavemineBackground8416.angle = -5.0001;
+
+		// cavemineBackground8417
+		const cavemineBackground8417 = this.add.sprite(184.3828, 8.2038, "cavemine", "cavemine_background_84_17_idle_0001");
+		cavemineBackground8417.setOrigin(0, 0);
+		cavemineBackground8417.angle = -5.0001;
+
+		// cavemineBackground8418
+		const cavemineBackground8418 = this.add.sprite(207.2954, 6.1992, "cavemine", "cavemine_background_84_18_idle_0001");
+		cavemineBackground8418.setOrigin(0, 0);
+		cavemineBackground8418.angle = -5.0001;
+
+		// cavemineBackground8419
+		const cavemineBackground8419 = this.add.sprite(231.2043, 4.1074, "cavemine", "cavemine_background_84_19_idle_0001");
+		cavemineBackground8419.setOrigin(0, 0);
+		cavemineBackground8419.angle = -5.0001;
+
+		// cavemineBackground8420
+		const cavemineBackground8420 = this.add.sprite(135.569, 12.4746, "cavemine", "cavemine_background_84_20_idle_0001");
+		cavemineBackground8420.setOrigin(0, 0);
+		cavemineBackground8420.angle = -5.0001;
+
+		// cavemineBackground8421
+		const cavemineBackground8421 = this.add.sprite(274.2456, 21.7868, "cavemine", "cavemine_background_84_21_idle_0001");
+		cavemineBackground8421.setOrigin(0, 0);
+		cavemineBackground8421.angle = -5.0001;
+
+		// cavemineBackground8422
+		const cavemineBackground8422 = this.add.sprite(298.1544, 19.695, "cavemine", "cavemine_background_84_22_idle_0001");
+		cavemineBackground8422.setOrigin(0, 0);
+		cavemineBackground8422.angle = -5.0001;
+
+		// cavemineBackground8423
+		const cavemineBackground8423 = this.add.sprite(323.0594, 17.516, "cavemine", "cavemine_background_84_23_idle_0001");
+		cavemineBackground8423.setOrigin(0, 0);
+		cavemineBackground8423.angle = -5.0001;
+
+		// cavemineBackground8424
+		const cavemineBackground8424 = this.add.sprite(345.972, 15.5114, "cavemine", "cavemine_background_84_24_idle_0001");
+		cavemineBackground8424.setOrigin(0, 0);
+		cavemineBackground8424.angle = -5.0001;
+
+		// cavemineBackground8425
+		const cavemineBackground8425 = this.add.sprite(369.8809, 13.4196, "cavemine", "cavemine_background_84_25_idle_0001");
+		cavemineBackground8425.setOrigin(0, 0);
+		cavemineBackground8425.angle = -5.0001;
+
+		// cavemineBackground8426
+		const cavemineBackground8426 = this.add.sprite(178.6104, 30.154, "cavemine", "cavemine_background_84_26_idle_0001");
+		cavemineBackground8426.setOrigin(0, 0);
+		cavemineBackground8426.angle = -5.0001;
+
+		// cavemineBackground8427
+		const cavemineBackground8427 = this.add.sprite(203.5154, 27.975, "cavemine", "cavemine_background_84_27_idle_0001");
+		cavemineBackground8427.setOrigin(0, 0);
+		cavemineBackground8427.angle = -5.0001;
+
+		// cavemineBackground8428
+		const cavemineBackground8428 = this.add.sprite(226.428, 25.9704, "cavemine", "cavemine_background_84_28_idle_0001");
+		cavemineBackground8428.setOrigin(0, 0);
+		cavemineBackground8428.angle = -5.0001;
+
+		// cavemineBackground8429
+		const cavemineBackground8429 = this.add.sprite(250.3368, 23.8786, "cavemine", "cavemine_background_84_29_idle_0001");
+		cavemineBackground8429.setOrigin(0, 0);
+		cavemineBackground8429.angle = -5.0001;
+
+		// cavemineBackground8430
+		const cavemineBackground8430 = this.add.sprite(154.7015, 32.2458, "cavemine", "cavemine_background_84_30_idle_0001");
+		cavemineBackground8430.setOrigin(0, 0);
+		cavemineBackground8430.angle = -5.0001;
+
+		// cavemineBackground8431
+		const cavemineBackground8431 = this.add.sprite(360.3951, 3.603, "cavemine", "cavemine_background_84_31_idle_0001");
+		cavemineBackground8431.setOrigin(0, 0);
+		cavemineBackground8431.angle = -5.0001;
+
+		// cavemineGoldRevealBg
+		const cavemineGoldRevealBg = this.add.image(-1, -81, "cavemine", "cavemine_gold_reveal_bg_idle_0001");
+		cavemineGoldRevealBg.setOrigin(0, 0);
+
+		// cavemineGoldRevealBgBtn
+		const cavemineGoldRevealBgBtn = this.add.image(87.5, -40, "cavemine", "Shape_94");
+		cavemineGoldRevealBgBtn.setOrigin(0, 0);
+		cavemineGoldRevealBgBtn.alpha = 0.001;
+
+		// cavemineGoldRevealBgBtnUp
+		const cavemineGoldRevealBgBtnUp = this.add.image(88, -440, "cavemine", "DefineSprite_93");
+		cavemineGoldRevealBgBtnUp.setOrigin(0, 0);
+
+		// cavemineGoldRevealBgBtnDownOver
+		const cavemineGoldRevealBgBtnDownOver = this.add.image(88, -40, "cavemine", "DefineSprite_93");
+		cavemineGoldRevealBgBtnDownOver.setOrigin(0, 0);
+		cavemineGoldRevealBgBtnDownOver.visible = false;
+
+		// cavemine499
+		const cavemine499 = this.add.image(282.3, 284.2, "cavemine", "DefineSprite_499");
+		cavemine499.setOrigin(0, 0);
+
+		// cavemine501
+		const cavemine501 = this.add.image(231.4, 292.9, "cavemine", "DefineSprite_501");
+		cavemine501.setOrigin(0, 0);
+
+		// cavemine503
+		const cavemine503 = this.add.image(485.8, 294, "cavemine", "DefineSprite_503");
+		cavemine503.setOrigin(0, 0);
+
+		// cavemine505
+		const cavemine505 = this.add.image(266.8, 303.6, "cavemine", "DefineSprite_505");
+		cavemine505.setOrigin(0, 0);
+
+		// cavemine507
+		const cavemine507 = this.add.image(208, 398.5, "cavemine", "DefineSprite_507");
+		cavemine507.setOrigin(0, 0);
+
+		// cavemineEnterMine509
+		const cavemineEnterMine509 = this.add.image(-72.3, 360, "cavemine", "DefineSprite_509");
+		cavemineEnterMine509.setOrigin(0, 0);
+
+		// cavemineEnterMineBtn
+		const cavemineEnterMineBtn = this.add.image(-49, 319, "cavemine", "Shape_513");
+		cavemineEnterMineBtn.setOrigin(0, 0);
+		cavemineEnterMineBtn.alpha = 0.001;
+
+		// cavemineEnterMineBtnUp
+		const cavemineEnterMineBtnUp = this.add.image(-321.2, 384.4, "cavemine", "DefineSprite_512");
+		cavemineEnterMineBtnUp.setOrigin(0, 0);
+
+		// cavemineEnterMineBtnDownOver
+		const cavemineEnterMineBtnDownOver = this.add.image(38.8, 384.4, "cavemine", "DefineSprite_512");
+		cavemineEnterMineBtnDownOver.setOrigin(0, 0);
+		cavemineEnterMineBtnDownOver.visible = false;
+
+		// cavemine517
+		const cavemine517 = this.add.image(-141.5, -41.5, "cavemine", "DefineSprite_517");
+		cavemine517.setOrigin(0, 0);
+
+		// cavemine519
+		const cavemine519 = this.add.image(220.5, 715.9, "cavemine", "DefineSprite_519");
+		cavemine519.setOrigin(0, 0);
+
+		// cavemine521
+		const cavemine521 = this.add.image(341.5, 763.8, "cavemine", "DefineSprite_521");
+		cavemine521.setOrigin(0, 0);
+
+		// cavemine523
+		const cavemine523 = this.add.image(44.7, 709.4, "cavemine", "DefineSprite_523");
+		cavemine523.setOrigin(0, 0);
+
+		// cavemine525
+		const cavemine525 = this.add.image(343.2, 510.2, "cavemine", "DefineSprite_525");
+		cavemine525.setOrigin(0, 0);
+
+		// cavemine537
+		const cavemine537 = this.add.image(249.1, -42, "cavemine", "DefineSprite_537");
+		cavemine537.setOrigin(0, 0);
+
+		// cavemineGoldRevealObj
+		const cavemineGoldRevealObj = this.add.image(59, -81, "cavemine", "cavemine_gold_reveal_obj_idle_0001");
+		cavemineGoldRevealObj.setOrigin(0, 0);
+
+		// cavemineForeground590
+		const cavemineForeground590 = this.add.image(-142.5, -42.5, "cavemine", "DefineSprite_590");
+		cavemineForeground590.setOrigin(0, 0);
+
+		// cavemineStool02Btn
+		const cavemineStool02Btn = this.add.image(340, 760, "cavemine", "Shape_592");
+		cavemineStool02Btn.setOrigin(0, 0);
+		cavemineStool02Btn.alpha = 0.001;
+
+		// cavemineStool01Btn
+		const cavemineStool01Btn = this.add.image(218, 714.0003, "cavemine", "Shape_592");
+		cavemineStool01Btn.setOrigin(0, 0);
+		cavemineStool01Btn.scaleY = 0.9;
+		cavemineStool01Btn.alpha = 0.001;
+
+		// cavemineDigArea
+		const cavemineDigArea = this.add.image(199.5, 478, "cavemine", "DefineSprite_595");
+		cavemineDigArea.setOrigin(0, 0);
+		cavemineDigArea.visible = false;
+
+		// cavemineBlock
+		const cavemineBlock = this.add.image(0, 0, "cavemine", "DefineSprite_597");
+		cavemineBlock.setOrigin(0, 0);
+		cavemineBlock.visible = false;
+
+		// cavemineMine
+		const cavemineMine = this.add.image(0, 542, "cavemine", "DefineSprite_599");
+		cavemineMine.setOrigin(0, 0);
+		cavemineMine.visible = false;
+
+		// cavemineLake
+		const cavemineLake = this.add.image(855.6, 366, "cavemine", "DefineSprite_601");
+		cavemineLake.setOrigin(0, 0);
+		cavemineLake.visible = false;
+
+		// cavemineFreeItem
+		const cavemineFreeItem = this.add.image(576.7, 415, "cavemine", "DefineSprite_603");
+		cavemineFreeItem.setOrigin(0, 0);
+		cavemineFreeItem.visible = false;
+
+		// cavemineGoldPuffle
+		const cavemineGoldPuffle = this.add.image(288, 334, "cavemine", "DefineSprite_605");
+		cavemineGoldPuffle.setOrigin(0, 0);
+		cavemineGoldPuffle.visible = false;
+
+		// cavemineSuperCoinRewardAnimClip
+		const cavemineSuperCoinRewardAnimClip = this.add.sprite(-18.9844, -89.638, "cavemine", "DefineSprite_614/DefineSprite_614_0001");
+		cavemineSuperCoinRewardAnimClip.setOrigin(0, 0);
+
+		// cavemineCoinRewardAnimClip
+		const cavemineCoinRewardAnimClip = this.add.sprite(-46.717, -159.3504, "cavemine", "DefineSprite_631/DefineSprite_631_0001");
+		cavemineCoinRewardAnimClip.setOrigin(0, 0);
 
 		// Creating animations starts here
 		createAnimation({
@@ -770,157 +770,157 @@ export class CaveMineScene extends RoomScene {
 			"repeat": 0
 		});
 
-		cavemine_background_84_2.play("cavemine_background_84_2_idle_play");
-		cavemine_background_84_3.play("cavemine_background_84_3_idle_play");
-		cavemine_background_84_4.play("cavemine_background_84_4_idle_play");
-		cavemine_background_84_5.play("cavemine_background_84_5_idle_play");
-		cavemine_background_84_6.play("cavemine_background_84_6_idle_play");
-		cavemine_background_84_7.play("cavemine_background_84_7_idle_play");
-		cavemine_background_84_8.play("cavemine_background_84_8_idle_play");
-		cavemine_background_84_9.play("cavemine_background_84_9_idle_play");
-		cavemine_background_84_10.play("cavemine_background_84_10_idle_play");
-		cavemine_background_84_11.play("cavemine_background_84_11_idle_play");
-		cavemine_background_84_12.play("cavemine_background_84_12_idle_play");
-		cavemine_background_84_13.play("cavemine_background_84_13_idle_play");
-		cavemine_background_84_14.play("cavemine_background_84_14_idle_play");
-		cavemine_background_84_15.play("cavemine_background_84_15_idle_play");
-		cavemine_background_84_16.play("cavemine_background_84_16_idle_play");
-		cavemine_background_84_17.play("cavemine_background_84_17_idle_play");
-		cavemine_background_84_18.play("cavemine_background_84_18_idle_play");
-		cavemine_background_84_19.play("cavemine_background_84_19_idle_play");
-		cavemine_background_84_20.play("cavemine_background_84_20_idle_play");
-		cavemine_background_84_21.play("cavemine_background_84_21_idle_play");
-		cavemine_background_84_22.play("cavemine_background_84_22_idle_play");
-		cavemine_background_84_23.play("cavemine_background_84_23_idle_play");
-		cavemine_background_84_24.play("cavemine_background_84_24_idle_play");
-		cavemine_background_84_25.play("cavemine_background_84_25_idle_play");
-		cavemine_background_84_26.play("cavemine_background_84_26_idle_play");
-		cavemine_background_84_27.play("cavemine_background_84_27_idle_play");
-		cavemine_background_84_28.play("cavemine_background_84_28_idle_play");
-		cavemine_background_84_29.play("cavemine_background_84_29_idle_play");
-		cavemine_background_84_30.play("cavemine_background_84_30_idle_play");
-		cavemine_background_84_31.play("cavemine_background_84_31_idle_play");
-		cavemine_super_coin_reward_anim_clip.play("cavemine_super_coin_reward_anim_clip_animation_play");
+		cavemineBackground842.play("cavemine_background_84_2_idle_play");
+		cavemineBackground843.play("cavemine_background_84_3_idle_play");
+		cavemineBackground844.play("cavemine_background_84_4_idle_play");
+		cavemineBackground845.play("cavemine_background_84_5_idle_play");
+		cavemineBackground846.play("cavemine_background_84_6_idle_play");
+		cavemineBackground847.play("cavemine_background_84_7_idle_play");
+		cavemineBackground848.play("cavemine_background_84_8_idle_play");
+		cavemineBackground849.play("cavemine_background_84_9_idle_play");
+		cavemineBackground8410.play("cavemine_background_84_10_idle_play");
+		cavemineBackground8411.play("cavemine_background_84_11_idle_play");
+		cavemineBackground8412.play("cavemine_background_84_12_idle_play");
+		cavemineBackground8413.play("cavemine_background_84_13_idle_play");
+		cavemineBackground8414.play("cavemine_background_84_14_idle_play");
+		cavemineBackground8415.play("cavemine_background_84_15_idle_play");
+		cavemineBackground8416.play("cavemine_background_84_16_idle_play");
+		cavemineBackground8417.play("cavemine_background_84_17_idle_play");
+		cavemineBackground8418.play("cavemine_background_84_18_idle_play");
+		cavemineBackground8419.play("cavemine_background_84_19_idle_play");
+		cavemineBackground8420.play("cavemine_background_84_20_idle_play");
+		cavemineBackground8421.play("cavemine_background_84_21_idle_play");
+		cavemineBackground8422.play("cavemine_background_84_22_idle_play");
+		cavemineBackground8423.play("cavemine_background_84_23_idle_play");
+		cavemineBackground8424.play("cavemine_background_84_24_idle_play");
+		cavemineBackground8425.play("cavemine_background_84_25_idle_play");
+		cavemineBackground8426.play("cavemine_background_84_26_idle_play");
+		cavemineBackground8427.play("cavemine_background_84_27_idle_play");
+		cavemineBackground8428.play("cavemine_background_84_28_idle_play");
+		cavemineBackground8429.play("cavemine_background_84_29_idle_play");
+		cavemineBackground8430.play("cavemine_background_84_30_idle_play");
+		cavemineBackground8431.play("cavemine_background_84_31_idle_play");
+		cavemineSuperCoinRewardAnimClip.play("cavemine_super_coin_reward_anim_clip_animation_play");
 		// Creating animations ends here
 
-		// cave_mine_walking_trigger_png
-		const cave_mine_walking_trigger_png = this.physics.add.sprite(894, 485, "cave_mine_walking_trigger");
-		cave_mine_walking_trigger_png.scaleX = 1.0181200530604542;
-		cave_mine_walking_trigger_png.alpha = 0.001;
-		cave_mine_walking_trigger_png.alphaTopLeft = 0.001;
-		cave_mine_walking_trigger_png.alphaTopRight = 0.001;
-		cave_mine_walking_trigger_png.alphaBottomLeft = 0.001;
-		cave_mine_walking_trigger_png.alphaBottomRight = 0.001;
-		cave_mine_walking_trigger_png.body.setSize(1520, 960, false);
+		// caveMineWalkingTriggerPng
+		const caveMineWalkingTriggerPng = this.physics.add.sprite(894, 485, "cave_mine_walking_trigger");
+		caveMineWalkingTriggerPng.scaleX = 1.0181200530604542;
+		caveMineWalkingTriggerPng.alpha = 0.001;
+		caveMineWalkingTriggerPng.alphaTopLeft = 0.001;
+		caveMineWalkingTriggerPng.alphaTopRight = 0.001;
+		caveMineWalkingTriggerPng.alphaBottomLeft = 0.001;
+		caveMineWalkingTriggerPng.alphaBottomRight = 0.001;
+		caveMineWalkingTriggerPng.body.setSize(1520, 960, false);
 
-		// cave_mine_mine_trigger
-		const cave_mine_mine_trigger = this.physics.add.sprite(195, 558, "cavemine", "Trigger_cave_mine_left_exit_trigger");
-		cave_mine_mine_trigger.alpha = 0.001;
-		cave_mine_mine_trigger.alphaTopLeft = 0.001;
-		cave_mine_mine_trigger.alphaTopRight = 0.001;
-		cave_mine_mine_trigger.alphaBottomLeft = 0.001;
-		cave_mine_mine_trigger.alphaBottomRight = 0.001;
-		cave_mine_mine_trigger.body.setSize(220, 152, false);
+		// caveMineMineTrigger
+		const caveMineMineTrigger = this.physics.add.sprite(195, 558, "cavemine", "Trigger_cave_mine_left_exit_trigger");
+		caveMineMineTrigger.alpha = 0.001;
+		caveMineMineTrigger.alphaTopLeft = 0.001;
+		caveMineMineTrigger.alphaTopRight = 0.001;
+		caveMineMineTrigger.alphaBottomLeft = 0.001;
+		caveMineMineTrigger.alphaBottomRight = 0.001;
+		caveMineMineTrigger.body.setSize(220, 152, false);
 
-		// cave_mine_hiddenroom_trigger
-		const cave_mine_hiddenroom_trigger = this.physics.add.sprite(1138, 408, "cavemine", "Trigger_cave_mine_right_exit_trigger");
-		cave_mine_hiddenroom_trigger.scaleX = 0.7274113698215946;
-		cave_mine_hiddenroom_trigger.scaleY = 0.8533975564124291;
-		cave_mine_hiddenroom_trigger.alpha = 0.001;
-		cave_mine_hiddenroom_trigger.alphaTopLeft = 0.001;
-		cave_mine_hiddenroom_trigger.alphaTopRight = 0.001;
-		cave_mine_hiddenroom_trigger.alphaBottomLeft = 0.001;
-		cave_mine_hiddenroom_trigger.alphaBottomRight = 0.001;
-		cave_mine_hiddenroom_trigger.body.setSize(215, 100, false);
+		// caveMineHiddenroomTrigger
+		const caveMineHiddenroomTrigger = this.physics.add.sprite(1138, 408, "cavemine", "Trigger_cave_mine_right_exit_trigger");
+		caveMineHiddenroomTrigger.scaleX = 0.7274113698215946;
+		caveMineHiddenroomTrigger.scaleY = 0.8533975564124291;
+		caveMineHiddenroomTrigger.alpha = 0.001;
+		caveMineHiddenroomTrigger.alphaTopLeft = 0.001;
+		caveMineHiddenroomTrigger.alphaTopRight = 0.001;
+		caveMineHiddenroomTrigger.alphaBottomLeft = 0.001;
+		caveMineHiddenroomTrigger.alphaBottomRight = 0.001;
+		caveMineHiddenroomTrigger.body.setSize(215, 100, false);
 
 		this.collisionMap = this.createCollisionMap(this, 894, 485, "cave_mine_walking_trigger");
 
 		// Setting triggers starts here
-		this.triggers.push([cave_mine_walking_trigger_png, () => {
+		this.triggers.push([caveMineWalkingTriggerPng, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([cave_mine_mine_trigger, () => {
+		this.triggers.push([caveMineMineTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_MINE);
 		}]);
 
-		this.triggers.push([cave_mine_hiddenroom_trigger, () => {
+		this.triggers.push([caveMineHiddenroomTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_HIDDEN_LAKE);
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		cavemine_dig_sign_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		cavemine_enter_lake_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		cavemine_item_box_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		cavemine_gold_reveal_bg_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		cavemine_enter_mine_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		cavemine_stool02_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
-		cavemine_stool01_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		cavemineDigSignBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		cavemineEnterLakeBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		cavemineItemBoxBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		cavemineGoldRevealBgBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		cavemineEnterMineBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		cavemineStool02Btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		cavemineStool01Btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		cavemine_dig_sign_btn.on("pointerover", () => {
-			cavemine_dig_sign_btn_down_over.visible = true;
+		cavemineDigSignBtn.on("pointerover", () => {
+			cavemineDigSignBtnDownOver.visible = true;
 		});
 
-		cavemine_dig_sign_btn.on("pointerout", () => {
-			cavemine_dig_sign_btn_down_over.visible = false;
+		cavemineDigSignBtn.on("pointerout", () => {
+			cavemineDigSignBtnDownOver.visible = false;
 		});
 
-		cavemine_enter_lake_btn.on("pointerover", () => {
-			cavemine_enter_lake_btn_up.visible = false;
-			cavemine_enter_lake_btn_down_over.visible = true;
+		cavemineEnterLakeBtn.on("pointerover", () => {
+			cavemineEnterLakeBtnUp.visible = false;
+			cavemineEnterLakeBtnDownOver.visible = true;
 			this.audioManager.play("cavemine_sfx_LightOn");
 		});
 
-		cavemine_enter_lake_btn.on("pointerout", () => {
-			cavemine_enter_lake_btn_up.visible = true;
-			cavemine_enter_lake_btn_down_over.visible = false;
+		cavemineEnterLakeBtn.on("pointerout", () => {
+			cavemineEnterLakeBtnUp.visible = true;
+			cavemineEnterLakeBtnDownOver.visible = false;
 			this.audioManager.play("cavemine_sfx_LightOff");
 		});
 
-		cavemine_item_box_btn.on("pointerover", () => {
-			cavemine_item_box_btn_up.visible = false;
-			cavemine_item_box_btn_up_2.visible = false;
-			cavemine_item_box_btn_up_3.visible = false;
-			cavemine_item_box_btn_down_over.visible = true;
-			cavemine_item_box_btn_down_over_2.visible = true;
-			cavemine_item_box_btn_down_over_3.visible = true;
+		cavemineItemBoxBtn.on("pointerover", () => {
+			cavemineItemBoxBtnUp.visible = false;
+			cavemineItemBoxBtnUp2.visible = false;
+			cavemineItemBoxBtnUp3.visible = false;
+			cavemineItemBoxBtnDownOver.visible = true;
+			cavemineItemBoxBtnDownOver2.visible = true;
+			cavemineItemBoxBtnDownOver3.visible = true;
 		});
 
-		cavemine_item_box_btn.on("pointerout", () => {
-			cavemine_item_box_btn_up.visible = true;
-			cavemine_item_box_btn_up_2.visible = true;
-			cavemine_item_box_btn_up_3.visible = true;
-			cavemine_item_box_btn_down_over.visible = false;
-			cavemine_item_box_btn_down_over_2.visible = false;
-			cavemine_item_box_btn_down_over_3.visible = false;
+		cavemineItemBoxBtn.on("pointerout", () => {
+			cavemineItemBoxBtnUp.visible = true;
+			cavemineItemBoxBtnUp2.visible = true;
+			cavemineItemBoxBtnUp3.visible = true;
+			cavemineItemBoxBtnDownOver.visible = false;
+			cavemineItemBoxBtnDownOver2.visible = false;
+			cavemineItemBoxBtnDownOver3.visible = false;
 		});
 
-		cavemine_gold_reveal_bg_btn.on("pointerover", () => {
-			cavemine_gold_reveal_bg_btn_up.visible = false;
-			cavemine_gold_reveal_bg_btn_down_over.visible = true;
+		cavemineGoldRevealBgBtn.on("pointerover", () => {
+			cavemineGoldRevealBgBtnUp.visible = false;
+			cavemineGoldRevealBgBtnDownOver.visible = true;
 		});
 
-		cavemine_gold_reveal_bg_btn.on("pointerout", () => {
-			cavemine_gold_reveal_bg_btn_up.visible = true;
-			cavemine_gold_reveal_bg_btn_down_over.visible = false;
+		cavemineGoldRevealBgBtn.on("pointerout", () => {
+			cavemineGoldRevealBgBtnUp.visible = true;
+			cavemineGoldRevealBgBtnDownOver.visible = false;
 		});
 
-		cavemine_enter_mine_btn.on("pointerover", () => {
-			cavemine_enter_mine_btn_up.visible = false;
-			cavemine_enter_mine_btn_down_over.visible = true;
+		cavemineEnterMineBtn.on("pointerover", () => {
+			cavemineEnterMineBtnUp.visible = false;
+			cavemineEnterMineBtnDownOver.visible = true;
 			this.audioManager.play("cavemine_sfx_LightOn");
 		});
 
-		cavemine_enter_mine_btn.on("pointerout", () => {
-			cavemine_enter_mine_btn_up.visible = true;
-			cavemine_enter_mine_btn_down_over.visible = false;
+		cavemineEnterMineBtn.on("pointerout", () => {
+			cavemineEnterMineBtnUp.visible = true;
+			cavemineEnterMineBtnDownOver.visible = false;
 			this.audioManager.play("cavemine_sfx_LightOff");
 		});
 
-		cavemine_dig_sign_btn.on("pointerup", () => {
+		cavemineDigSignBtn.on("pointerup", () => {
 			// TODO: showContent("splunkposter2")
 		});
 		// All interactive events end here

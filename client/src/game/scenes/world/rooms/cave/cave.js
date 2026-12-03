@@ -46,186 +46,186 @@ export class CaveScene extends RoomScene {
 	}
 
 	createContent() {
-		// cave_block
-		const cave_block = this.add.image(0, 0, "cave", "DefineSprite_23");
-		cave_block.setOrigin(0, 0);
-		cave_block.visible = false;
+		// caveBlock
+		const caveBlock = this.add.image(0, 0, "cave", "DefineSprite_23");
+		caveBlock.setOrigin(0, 0);
+		caveBlock.visible = false;
 
-		// cave_background
-		const cave_background = this.add.image(-7.9, -20.4, "cave", "cave_background_idle_0001");
-		cave_background.setOrigin(0, 0);
+		// caveBackground
+		const caveBackground = this.add.image(-7.9, -20.4, "cave", "cave_background_idle_0001");
+		caveBackground.setOrigin(0, 0);
 
-		// cave_background_2
-		const cave_background_2 = this.add.sprite(340.9772, 335.4, "cave", "cave_background_2_idle_0001");
-		cave_background_2.setOrigin(0, 0);
+		// caveBackground2
+		const caveBackground2 = this.add.sprite(340.9772, 335.4, "cave", "cave_background_2_idle_0001");
+		caveBackground2.setOrigin(0, 0);
 
-		// cave_background_2_cover
-		const cave_background_2_cover = this.add.image(510.9, 335.6, "cave", "cave_background_2_cover_idle_0001");
-		cave_background_2_cover.setOrigin(0, 0);
+		// caveBackground2Cover
+		const caveBackground2Cover = this.add.image(510.9, 335.6, "cave", "cave_background_2_cover_idle_0001");
+		caveBackground2Cover.setOrigin(0, 0);
 
-		// cave_background_3
-		const cave_background_3 = this.add.sprite(409.1386, 266.4, "cave", "cave_background_3_idle_0001");
-		cave_background_3.setOrigin(0, 0);
+		// caveBackground3
+		const caveBackground3 = this.add.sprite(409.1386, 266.4, "cave", "cave_background_3_idle_0001");
+		caveBackground3.setOrigin(0, 0);
 
-		// cave_background_3_cover
-		const cave_background_3_cover = this.add.image(510.9, 266.6, "cave", "cave_background_3_cover_idle_0001");
-		cave_background_3_cover.setOrigin(0, 0);
+		// caveBackground3Cover
+		const caveBackground3Cover = this.add.image(510.9, 266.6, "cave", "cave_background_3_cover_idle_0001");
+		caveBackground3Cover.setOrigin(0, 0);
 
-		// cave_background_4
-		const cave_background_4 = this.add.sprite(395.931, 363.4, "cave", "cave_background_4_idle_0001");
-		cave_background_4.setOrigin(0, 0);
+		// caveBackground4
+		const caveBackground4 = this.add.sprite(395.931, 363.4, "cave", "cave_background_4_idle_0001");
+		caveBackground4.setOrigin(0, 0);
 
-		// cave_background_4_cover
-		const cave_background_4_cover = this.add.image(510.9, 362.6, "cave", "cave_background_4_cover_idle_0001");
-		cave_background_4_cover.setOrigin(0, 0);
+		// caveBackground4Cover
+		const caveBackground4Cover = this.add.image(510.9, 362.6, "cave", "cave_background_4_cover_idle_0001");
+		caveBackground4Cover.setOrigin(0, 0);
 
-		// cave_background_5
-		const cave_background_5 = this.add.sprite(558, 220.3699, "cave", "cave_background_5_idle_0001");
-		cave_background_5.setOrigin(0, 0);
+		// caveBackground5
+		const caveBackground5 = this.add.sprite(558, 220.3699, "cave", "cave_background_5_idle_0001");
+		caveBackground5.setOrigin(0, 0);
 
-		// cave_background_5_cover
-		const cave_background_5_cover = this.add.image(557.9, 259.6, "cave", "cave_background_5_cover_idle_0001");
-		cave_background_5_cover.setOrigin(0, 0);
+		// caveBackground5Cover
+		const caveBackground5Cover = this.add.image(557.9, 259.6, "cave", "cave_background_5_cover_idle_0001");
+		caveBackground5Cover.setOrigin(0, 0);
 
-		// cave_background_6
-		const cave_background_6 = this.add.sprite(786, 220.3699, "cave", "cave_background_6_idle_0001");
-		cave_background_6.setOrigin(0, 0);
+		// caveBackground6
+		const caveBackground6 = this.add.sprite(786, 220.3699, "cave", "cave_background_6_idle_0001");
+		caveBackground6.setOrigin(0, 0);
 
-		// cave_background_6_cover
-		const cave_background_6_cover = this.add.image(785.9, 259.6, "cave", "cave_background_6_cover_idle_0001");
-		cave_background_6_cover.setOrigin(0, 0);
+		// caveBackground6Cover
+		const caveBackground6Cover = this.add.image(785.9, 259.6, "cave", "cave_background_6_cover_idle_0001");
+		caveBackground6Cover.setOrigin(0, 0);
 
-		// cave_background_7
-		const cave_background_7 = this.add.sprite(1034, 220.3699, "cave", "cave_background_7_idle_0001");
-		cave_background_7.setOrigin(0, 0);
+		// caveBackground7
+		const caveBackground7 = this.add.sprite(1034, 220.3699, "cave", "cave_background_7_idle_0001");
+		caveBackground7.setOrigin(0, 0);
 
-		// cave_background_7_cover
-		const cave_background_7_cover = this.add.image(1033.9, 259.6, "cave", "cave_background_7_cover_idle_0001");
-		cave_background_7_cover.setOrigin(0, 0);
+		// caveBackground7Cover
+		const caveBackground7Cover = this.add.image(1033.9, 259.6, "cave", "cave_background_7_cover_idle_0001");
+		caveBackground7Cover.setOrigin(0, 0);
 
-		// cave_background_8
-		const cave_background_8 = this.add.sprite(364.0198, 207.9217, "cave", "cave_background_8_idle_0001");
-		cave_background_8.setOrigin(0, 0);
+		// caveBackground8
+		const caveBackground8 = this.add.sprite(364.0198, 207.9217, "cave", "cave_background_8_idle_0001");
+		caveBackground8.setOrigin(0, 0);
 
-		// cave_background_8_cover
-		const cave_background_8_cover = this.add.image(510.9, 259.6, "cave", "cave_background_8_cover_idle_0001");
-		cave_background_8_cover.setOrigin(0, 0);
+		// caveBackground8Cover
+		const caveBackground8Cover = this.add.image(510.9, 259.6, "cave", "cave_background_8_cover_idle_0001");
+		caveBackground8Cover.setOrigin(0, 0);
 
-		// cave_74
-		const cave_74 = this.add.image(662.4654, 451.2, "cave", "DefineSprite_74");
-		cave_74.setOrigin(0, 0);
-		cave_74.scaleX = 1.0268;
-		cave_74.scaleY = 1.031;
-		cave_74.setTint(0xff8000);
+		// cave74
+		const cave74 = this.add.image(662.4654, 451.2, "cave", "DefineSprite_74");
+		cave74.setOrigin(0, 0);
+		cave74.scaleX = 1.0268;
+		cave74.scaleY = 1.031;
+		cave74.setTint(0xff8000);
 
-		// cave_74_2
-		const cave_74_2 = this.add.image(699.2578, 448.4425, "cave", "DefineSprite_74");
-		cave_74_2.setOrigin(0, 0);
-		cave_74_2.scaleX = 1.026;
-		cave_74_2.scaleY = 1.0302;
-		cave_74_2.angle = 14.7917;
-		cave_74_2.setTint(0xffff00);
+		// cave742
+		const cave742 = this.add.image(699.2578, 448.4425, "cave", "DefineSprite_74");
+		cave742.setOrigin(0, 0);
+		cave742.scaleX = 1.026;
+		cave742.scaleY = 1.0302;
+		cave742.angle = 14.7917;
+		cave742.setTint(0xffff00);
 
-		// cave_74_3
-		const cave_74_3 = this.add.image(929.2132, 435.7254, "cave", "DefineSprite_74");
-		cave_74_3.setOrigin(0, 0);
-		cave_74_3.scaleX = 1.0261;
-		cave_74_3.scaleY = 1.0303;
-		cave_74_3.angle = 12.8049;
-		cave_74_3.setTint(0xff8000);
+		// cave743
+		const cave743 = this.add.image(929.2132, 435.7254, "cave", "DefineSprite_74");
+		cave743.setOrigin(0, 0);
+		cave743.scaleX = 1.0261;
+		cave743.scaleY = 1.0303;
+		cave743.angle = 12.8049;
+		cave743.setTint(0xff8000);
 
-		// cave_76
-		const cave_76 = this.add.image(371.2, 282.3, "cave", "DefineSprite_76");
-		cave_76.setOrigin(0, 0);
+		// cave76
+		const cave76 = this.add.image(371.2, 282.3, "cave", "DefineSprite_76");
+		cave76.setOrigin(0, 0);
 
-		// cave_78
-		const cave_78 = this.add.image(307.4, 698.1, "cave", "DefineSprite_78");
-		cave_78.setOrigin(0, 0);
+		// cave78
+		const cave78 = this.add.image(307.4, 698.1, "cave", "DefineSprite_78");
+		cave78.setOrigin(0, 0);
 
-		// cave_80
-		const cave_80 = this.add.image(280, 730.9, "cave", "DefineSprite_80");
-		cave_80.setOrigin(0, 0);
+		// cave80
+		const cave80 = this.add.image(280, 730.9, "cave", "DefineSprite_80");
+		cave80.setOrigin(0, 0);
 
-		// cave_82
-		const cave_82 = this.add.image(-22.4, -4.8, "cave", "DefineSprite_82");
-		cave_82.setOrigin(0, 0);
+		// cave82
+		const cave82 = this.add.image(-22.4, -4.8, "cave", "DefineSprite_82");
+		cave82.setOrigin(0, 0);
 
-		// cave_84
-		const cave_84 = this.add.image(1367.8, 706.6, "cave", "DefineSprite_84");
-		cave_84.setOrigin(0, 0);
+		// cave84
+		const cave84 = this.add.image(1367.8, 706.6, "cave", "DefineSprite_84");
+		cave84.setOrigin(0, 0);
 
-		// cave_85
-		const cave_85 = this.add.image(350.0336, 396.7688, "cave", "DefineShape_85");
-		cave_85.setOrigin(0, 0);
-		cave_85.scaleX = 0.9949;
-		cave_85.scaleY = 0.9961;
-		cave_85.angle = -1.0545;
+		// cave85
+		const cave85 = this.add.image(350.0336, 396.7688, "cave", "DefineShape_85");
+		cave85.setOrigin(0, 0);
+		cave85.scaleX = 0.9949;
+		cave85.scaleY = 0.9961;
+		cave85.angle = -1.0545;
 
-		// cave_87
-		const cave_87 = this.add.image(345.7, 450.5, "cave", "DefineSprite_87");
-		cave_87.setOrigin(0, 0);
+		// cave87
+		const cave87 = this.add.image(345.7, 450.5, "cave", "DefineSprite_87");
+		cave87.setOrigin(0, 0);
 
-		// cave_boiler_btn
-		const cave_boiler_btn = this.add.zone(169.05, 459, 142.5, 346.2);
+		// caveBoilerBtn
+		const caveBoilerBtn = this.add.zone(169.05, 459, 142.5, 346.2);
 
-		// cave_boiler_btn_down_over_up
-		const cave_boiler_btn_down_over_up = this.add.image(106.3, 310.2, "cave", "Shape_88");
-		cave_boiler_btn_down_over_up.setOrigin(0, 0);
+		// caveBoilerBtnDownOverUp
+		const caveBoilerBtnDownOverUp = this.add.image(106.3, 310.2, "cave", "Shape_88");
+		caveBoilerBtnDownOverUp.setOrigin(0, 0);
 
-		// cave_boiler_btn_up
-		const cave_boiler_btn_up = this.add.image(125.5, 314.8, "cave", "Shape_89");
-		cave_boiler_btn_up.setOrigin(0, 0);
+		// caveBoilerBtnUp
+		const caveBoilerBtnUp = this.add.image(125.5, 314.8, "cave", "Shape_89");
+		caveBoilerBtnUp.setOrigin(0, 0);
 
-		// cave_boiler_btn_down_over
-		const cave_boiler_btn_down_over = this.add.image(112.2, 326.7, "cave", "Shape_91");
-		cave_boiler_btn_down_over.setOrigin(0, 0);
-		cave_boiler_btn_down_over.visible = false;
+		// caveBoilerBtnDownOver
+		const caveBoilerBtnDownOver = this.add.image(112.2, 326.7, "cave", "Shape_91");
+		caveBoilerBtnDownOver.setOrigin(0, 0);
+		caveBoilerBtnDownOver.visible = false;
 
-		// cave_boiler_btn_down_over_up_2
-		const cave_boiler_btn_down_over_up_2 = this.add.image(97.8, 285.9, "cave", "Shape_90");
-		cave_boiler_btn_down_over_up_2.setOrigin(0, 0);
+		// caveBoilerBtnDownOverUp2
+		const caveBoilerBtnDownOverUp2 = this.add.image(97.8, 285.9, "cave", "Shape_90");
+		caveBoilerBtnDownOverUp2.setOrigin(0, 0);
 
-		// cave_plaza_btn
-		const cave_plaza_btn = this.add.image(1263.9, 96, "cave", "Shape_38");
-		cave_plaza_btn.setOrigin(0, 0);
-		cave_plaza_btn.alpha = 0.001;
+		// cavePlazaBtn
+		const cavePlazaBtn = this.add.image(1263.9, 96, "cave", "Shape_38");
+		cavePlazaBtn.setOrigin(0, 0);
+		cavePlazaBtn.alpha = 0.001;
 
-		// cave_95
-		const cave_95 = this.add.image(310.6, 698.5, "cave", "Merged_95");
-		cave_95.setOrigin(0, 0);
+		// cave95
+		const cave95 = this.add.image(310.6, 698.5, "cave", "Merged_95");
+		cave95.setOrigin(0, 0);
 
-		// cave_107
-		const cave_107 = this.add.image(408.9, 599.7, "cave", "Merged_107");
-		cave_107.setOrigin(0, 0);
+		// cave107
+		const cave107 = this.add.image(408.9, 599.7, "cave", "Merged_107");
+		cave107.setOrigin(0, 0);
 
-		// cave_119
-		const cave_119 = this.add.image(408.4, 686.6, "cave", "DefineSprite_119");
-		cave_119.setOrigin(0, 0);
+		// cave119
+		const cave119 = this.add.image(408.4, 686.6, "cave", "DefineSprite_119");
+		cave119.setOrigin(0, 0);
 
-		// cave_121
-		const cave_121 = this.add.image(310.3, 819.1, "cave", "DefineSprite_121");
-		cave_121.setOrigin(0, 0);
+		// cave121
+		const cave121 = this.add.image(310.3, 819.1, "cave", "DefineSprite_121");
+		cave121.setOrigin(0, 0);
 
-		// cave_foreground
-		const cave_foreground = this.add.image(-22.4, 141.8, "cave", "DefineSprite_123");
-		cave_foreground.setOrigin(0, 0);
+		// caveForeground
+		const caveForeground = this.add.image(-22.4, 141.8, "cave", "DefineSprite_123");
+		caveForeground.setOrigin(0, 0);
 
-		// cave_mine
-		const cave_mine = this.add.image(1341.2124, 579.5983, "cave", "DefineSprite_125");
-		cave_mine.setOrigin(0, 0);
-		cave_mine.scaleX = 3.9996;
-		cave_mine.scaleY = 0.4285;
-		cave_mine.visible = false;
+		// caveMine
+		const caveMine = this.add.image(1341.2124, 579.5983, "cave", "DefineSprite_125");
+		caveMine.setOrigin(0, 0);
+		caveMine.scaleX = 3.9996;
+		caveMine.scaleY = 0.4285;
+		caveMine.visible = false;
 
-		// cave_boiler
-		const cave_boiler = this.add.image(87.0089, 537.8391, "cave", "DefineSprite_127");
-		cave_boiler.setOrigin(0, 0);
-		cave_boiler.visible = false;
+		// caveBoiler
+		const caveBoiler = this.add.image(87.0089, 537.8391, "cave", "DefineSprite_127");
+		caveBoiler.setOrigin(0, 0);
+		caveBoiler.visible = false;
 
-		// cave_plaza
-		const cave_plaza = this.add.image(1167.3095, 515.157, "cave", "DefineSprite_129");
-		cave_plaza.setOrigin(0, 0);
-		cave_plaza.visible = false;
+		// cavePlaza
+		const cavePlaza = this.add.image(1167.3095, 515.157, "cave", "DefineSprite_129");
+		cavePlaza.setOrigin(0, 0);
+		cavePlaza.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -382,129 +382,129 @@ export class CaveScene extends RoomScene {
 			"repeat": 0
 		});
 
-		cave_background_2.play("cave_background_2_idle_play");
-		cave_background_3.play("cave_background_3_idle_play");
-		cave_background_4.play("cave_background_4_idle_play");
-		cave_background_5.play("cave_background_5_idle_play");
-		cave_background_6.play("cave_background_6_idle_play");
-		cave_background_7.play("cave_background_7_idle_play");
-		cave_background_8.play("cave_background_8_idle_play");
+		caveBackground2.play("cave_background_2_idle_play");
+		caveBackground3.play("cave_background_3_idle_play");
+		caveBackground4.play("cave_background_4_idle_play");
+		caveBackground5.play("cave_background_5_idle_play");
+		caveBackground6.play("cave_background_6_idle_play");
+		caveBackground7.play("cave_background_7_idle_play");
+		caveBackground8.play("cave_background_8_idle_play");
 
-		const cave_random_69 = [
+		const caveRandom69 = [
 			() => {
-				cave_background_2.chain();
-				cave_background_2.play("cave_background_2_random69_fish1_play");
-				cave_background_2.chain({ key: "cave_background_2_idle_play", startFrame: 4 });
+				caveBackground2.chain();
+				caveBackground2.play("cave_background_2_random69_fish1_play");
+				caveBackground2.chain({ key: "cave_background_2_idle_play", startFrame: 4 });
 			},
 			() => {
-				cave_background_3.chain();
-				cave_background_3.play("cave_background_3_random69_fish2_play");
-				cave_background_3.chain({ key: "cave_background_3_idle_play", startFrame: 4 });
+				caveBackground3.chain();
+				caveBackground3.play("cave_background_3_random69_fish2_play");
+				caveBackground3.chain({ key: "cave_background_3_idle_play", startFrame: 4 });
 			},
 			() => {
-				cave_background_4.chain();
-				cave_background_4.play("cave_background_4_random69_crab1_play");
-				cave_background_4.chain({ key: "cave_background_4_idle_play", startFrame: 2 });
+				caveBackground4.chain();
+				caveBackground4.play("cave_background_4_random69_crab1_play");
+				caveBackground4.chain({ key: "cave_background_4_idle_play", startFrame: 2 });
 			},
 			() => {
-				cave_background_5.chain();
-				cave_background_5.play("cave_background_5_random69_bubble1_play");
-				cave_background_5.chain({ key: "cave_background_5_idle_play", startFrame: 0 });
+				caveBackground5.chain();
+				caveBackground5.play("cave_background_5_random69_bubble1_play");
+				caveBackground5.chain({ key: "cave_background_5_idle_play", startFrame: 0 });
 			},
 			() => {
-				cave_background_6.chain();
-				cave_background_6.play("cave_background_6_random69_bubble2_play");
-				cave_background_6.chain({ key: "cave_background_6_idle_play", startFrame: 0 });
+				caveBackground6.chain();
+				caveBackground6.play("cave_background_6_random69_bubble2_play");
+				caveBackground6.chain({ key: "cave_background_6_idle_play", startFrame: 0 });
 			},
 			() => {
-				cave_background_7.chain();
-				cave_background_7.play("cave_background_7_random69_bubble3_play");
-				cave_background_7.chain({ key: "cave_background_7_idle_play", startFrame: 0 });
+				caveBackground7.chain();
+				caveBackground7.play("cave_background_7_random69_bubble3_play");
+				caveBackground7.chain({ key: "cave_background_7_idle_play", startFrame: 0 });
 			},
 			() => {
-				cave_background_8.chain();
-				cave_background_8.play("cave_background_8_random69_crab2_play");
-				cave_background_8.chain({ key: "cave_background_8_idle_play", startFrame: 2 });
+				caveBackground8.chain();
+				caveBackground8.play("cave_background_8_random69_crab2_play");
+				caveBackground8.chain({ key: "cave_background_8_idle_play", startFrame: 2 });
 			},
 		];
 		this.time.addEvent({ delay: 9500, loop: true, callback: () => {
-			cave_random_69[Math.floor(Math.random() * cave_random_69.length)]();
+			caveRandom69[Math.floor(Math.random() * caveRandom69.length)]();
 		} });
 		// Creating animations ends here
 
-		// cave_walking_trigger
-		const cave_walking_trigger = this.physics.add.sprite(755, 485, "cave_walking_trigger");
-		cave_walking_trigger.alpha = 0.001;
-		cave_walking_trigger.alphaTopLeft = 0.001;
-		cave_walking_trigger.alphaTopRight = 0.001;
-		cave_walking_trigger.alphaBottomLeft = 0.001;
-		cave_walking_trigger.alphaBottomRight = 0.001;
-		cave_walking_trigger.body.setSize(1520, 960, false);
+		// caveWalkingTrigger
+		const caveWalkingTrigger = this.physics.add.sprite(755, 485, "cave_walking_trigger");
+		caveWalkingTrigger.alpha = 0.001;
+		caveWalkingTrigger.alphaTopLeft = 0.001;
+		caveWalkingTrigger.alphaTopRight = 0.001;
+		caveWalkingTrigger.alphaBottomLeft = 0.001;
+		caveWalkingTrigger.alphaBottomRight = 0.001;
+		caveWalkingTrigger.body.setSize(1520, 960, false);
 
-		// cave_plaza_trigger_png
-		const cave_plaza_trigger_png = this.physics.add.sprite(1303, 522, "cave", "Trigger_cave_plaza_trigger");
-		cave_plaza_trigger_png.scaleX = 0.4624061075359891;
-		cave_plaza_trigger_png.scaleY = 0.8209719436704068;
-		cave_plaza_trigger_png.alpha = 0.001;
-		cave_plaza_trigger_png.alphaTopLeft = 0.001;
-		cave_plaza_trigger_png.alphaTopRight = 0.001;
-		cave_plaza_trigger_png.alphaBottomLeft = 0.001;
-		cave_plaza_trigger_png.alphaBottomRight = 0.001;
-		cave_plaza_trigger_png.body.setSize(208, 101, false);
+		// cavePlazaTriggerPng
+		const cavePlazaTriggerPng = this.physics.add.sprite(1303, 522, "cave", "Trigger_cave_plaza_trigger");
+		cavePlazaTriggerPng.scaleX = 0.4624061075359891;
+		cavePlazaTriggerPng.scaleY = 0.8209719436704068;
+		cavePlazaTriggerPng.alpha = 0.001;
+		cavePlazaTriggerPng.alphaTopLeft = 0.001;
+		cavePlazaTriggerPng.alphaTopRight = 0.001;
+		cavePlazaTriggerPng.alphaBottomLeft = 0.001;
+		cavePlazaTriggerPng.alphaBottomRight = 0.001;
+		cavePlazaTriggerPng.body.setSize(208, 101, false);
 
-		// cave_cavemine_trigger_png
-		const cave_cavemine_trigger_png = this.physics.add.sprite(1506, 628, "cave", "Trigger_cave_cavemine_trigger");
-		cave_cavemine_trigger_png.alpha = 0.001;
-		cave_cavemine_trigger_png.alphaTopLeft = 0.001;
-		cave_cavemine_trigger_png.alphaTopRight = 0.001;
-		cave_cavemine_trigger_png.alphaBottomLeft = 0.001;
-		cave_cavemine_trigger_png.alphaBottomRight = 0.001;
-		cave_cavemine_trigger_png.body.setSize(151, 223, false);
+		// caveCavemineTriggerPng
+		const caveCavemineTriggerPng = this.physics.add.sprite(1506, 628, "cave", "Trigger_cave_cavemine_trigger");
+		caveCavemineTriggerPng.alpha = 0.001;
+		caveCavemineTriggerPng.alphaTopLeft = 0.001;
+		caveCavemineTriggerPng.alphaTopRight = 0.001;
+		caveCavemineTriggerPng.alphaBottomLeft = 0.001;
+		caveCavemineTriggerPng.alphaBottomRight = 0.001;
+		caveCavemineTriggerPng.body.setSize(151, 223, false);
 
-		// cave_boilerroom_trigger
-		const cave_boilerroom_trigger = this.physics.add.sprite(106, 554, "cave", "Trigger_cave_boilerroom_trigger");
-		cave_boilerroom_trigger.alpha = 0.001;
-		cave_boilerroom_trigger.alphaTopLeft = 0.001;
-		cave_boilerroom_trigger.alphaTopRight = 0.001;
-		cave_boilerroom_trigger.alphaBottomLeft = 0.001;
-		cave_boilerroom_trigger.alphaBottomRight = 0.001;
-		cave_boilerroom_trigger.body.setSize(226, 129, false);
+		// caveBoilerroomTrigger
+		const caveBoilerroomTrigger = this.physics.add.sprite(106, 554, "cave", "Trigger_cave_boilerroom_trigger");
+		caveBoilerroomTrigger.alpha = 0.001;
+		caveBoilerroomTrigger.alphaTopLeft = 0.001;
+		caveBoilerroomTrigger.alphaTopRight = 0.001;
+		caveBoilerroomTrigger.alphaBottomLeft = 0.001;
+		caveBoilerroomTrigger.alphaBottomRight = 0.001;
+		caveBoilerroomTrigger.body.setSize(226, 129, false);
 
 		this.collisionMap = this.createCollisionMap(this, 755, 485, "cave_walking_trigger");
 
 		// Setting triggers starts here
-		this.triggers.push([cave_walking_trigger, () => {
+		this.triggers.push([caveWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([cave_plaza_trigger_png, () => {
+		this.triggers.push([cavePlazaTriggerPng, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
 		}]);
 
-		this.triggers.push([cave_cavemine_trigger_png, () => {
+		this.triggers.push([caveCavemineTriggerPng, () => {
 			onJoinRoomTrigger(SCENE_ROOM_MINE);
 		}]);
 
-		this.triggers.push([cave_boilerroom_trigger, () => {
+		this.triggers.push([caveBoilerroomTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM);
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		cave_boiler_btn.setInteractive({ useHandCursor: true });
-		cave_plaza_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		caveBoilerBtn.setInteractive({ useHandCursor: true });
+		cavePlazaBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		cave_boiler_btn.on("pointerover", () => {
-			cave_boiler_btn_up.visible = false;
-			cave_boiler_btn_down_over.visible = true;
+		caveBoilerBtn.on("pointerover", () => {
+			caveBoilerBtnUp.visible = false;
+			caveBoilerBtnDownOver.visible = true;
 			this.audioManager.play("cave_sfx_DoorOpen");
 		});
 
-		cave_boiler_btn.on("pointerout", () => {
-			cave_boiler_btn_up.visible = true;
-			cave_boiler_btn_down_over.visible = false;
+		caveBoilerBtn.on("pointerout", () => {
+			caveBoilerBtnUp.visible = true;
+			caveBoilerBtnDownOver.visible = false;
 			this.audioManager.play("cave_sfx_DoorClose");
 		});
 		// All interactive events end here

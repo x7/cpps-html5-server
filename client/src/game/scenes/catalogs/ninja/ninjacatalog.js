@@ -30,223 +30,223 @@ export class NinjaCatalogScene extends BaseScene {
 	createContent() {
 		this.catalogPage = 0;
 
-		// ninjacatalog_overlay
-		const ninjacatalog_overlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
-		ninjacatalog_overlay.setOrigin(0, 0);
+		// ninjacatalogOverlay
+		const ninjacatalogOverlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
+		ninjacatalogOverlay.setOrigin(0, 0);
 
-		// ninjacatalog_page_1
-		const ninjacatalog_page_1 = this.add.image(449, 61, "ninjacatalog", "ninjacatalog/page1");
-		ninjacatalog_page_1.setOrigin(0, 0);
+		// ninjacatalogPage1
+		const ninjacatalogPage1 = this.add.image(449, 61, "ninjacatalog", "ninjacatalog/page1");
+		ninjacatalogPage1.setOrigin(0, 0);
 
-		// ninjacatalog_cover_button_1
-		const ninjacatalog_cover_button_1 = this.add.zone(768.5, 459.5, 639, 797);
+		// ninjacatalogCoverButton1
+		const ninjacatalogCoverButton1 = this.add.zone(768.5, 459.5, 639, 797);
 
-		// ninjacatalog_close_button_1
-		const ninjacatalog_close_button_1 = this.add.zone(1063.5, 85.5, 49, 49);
+		// ninjacatalogCloseButton1
+		const ninjacatalogCloseButton1 = this.add.zone(1063.5, 85.5, 49, 49);
 
-		// ninjacatalog_next_button_1
-		const ninjacatalog_next_button_1 = this.add.zone(1031.5, 778, 49, 122);
+		// ninjacatalogNextButton1
+		const ninjacatalogNextButton1 = this.add.zone(1031.5, 778, 49, 122);
 
-		// ninjacatalog_page_2
-		const ninjacatalog_page_2 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page2");
-		ninjacatalog_page_2.setOrigin(0, 0);
-		ninjacatalog_page_2.visible = false;
+		// ninjacatalogPage2
+		const ninjacatalogPage2 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page2");
+		ninjacatalogPage2.setOrigin(0, 0);
+		ninjacatalogPage2.visible = false;
 
-		// ninjacatalog_close_button_2
-		const ninjacatalog_close_button_2 = this.add.zone(1338.5, 91, 49, 50);
-		ninjacatalog_close_button_2.visible = false;
+		// ninjacatalogCloseButton2
+		const ninjacatalogCloseButton2 = this.add.zone(1338.5, 91, 49, 50);
+		ninjacatalogCloseButton2.visible = false;
 
-		// ninjacatalog_cards_button_1
-		const ninjacatalog_cards_button_1 = this.add.zone(1110, 841.5, 158, 117);
-		ninjacatalog_cards_button_1.visible = false;
+		// ninjacatalogCardsButton1
+		const ninjacatalogCardsButton1 = this.add.zone(1110, 841.5, 158, 117);
+		ninjacatalogCardsButton1.visible = false;
 
-		// ninjacatalog_buy_cards_button_1
-		const ninjacatalog_buy_cards_button_1 = this.add.zone(1053, 702.5, 204, 99);
-		ninjacatalog_buy_cards_button_1.visible = false;
+		// ninjacatalogBuyCardsButton1
+		const ninjacatalogBuyCardsButton1 = this.add.zone(1053, 702.5, 204, 99);
+		ninjacatalogBuyCardsButton1.visible = false;
 
-		// ninjacatalog_next_button_2
-		const ninjacatalog_next_button_2 = this.add.zone(1319, 748, 50, 122);
-		ninjacatalog_next_button_2.visible = false;
+		// ninjacatalogNextButton2
+		const ninjacatalogNextButton2 = this.add.zone(1319, 748, 50, 122);
+		ninjacatalogNextButton2.visible = false;
 
-		// ninjacatalog_previous_button_1
-		const ninjacatalog_previous_button_1 = this.add.zone(197, 747, 50, 122);
-		ninjacatalog_previous_button_1.visible = false;
+		// ninjacatalogPreviousButton1
+		const ninjacatalogPreviousButton1 = this.add.zone(197, 747, 50, 122);
+		ninjacatalogPreviousButton1.visible = false;
 
-		// ninjacatalog_card_glow
-		const ninjacatalog_card_glow = this.add.sprite(793, 314, "ninjacatalog", "ninjacatalog/cardglow/cardglow0001");
-		ninjacatalog_card_glow.setOrigin(0, 0);
-		ninjacatalog_card_glow.visible = false;
+		// ninjacatalogCardGlow
+		const ninjacatalogCardGlow = this.add.sprite(793, 314, "ninjacatalog", "ninjacatalog/cardglow/cardglow0001");
+		ninjacatalogCardGlow.setOrigin(0, 0);
+		ninjacatalogCardGlow.visible = false;
 
-		// ninjacatalog_page_3
-		const ninjacatalog_page_3 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page3");
-		ninjacatalog_page_3.setOrigin(0, 0);
-		ninjacatalog_page_3.visible = false;
+		// ninjacatalogPage3
+		const ninjacatalogPage3 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page3");
+		ninjacatalogPage3.setOrigin(0, 0);
+		ninjacatalogPage3.visible = false;
 
-		// ninjacatalog_page_3_item_5040_buy_button
-		const ninjacatalog_page_3_item_5040_buy_button = this.add.zone(1059, 724.5, 204, 99);
-		ninjacatalog_page_3_item_5040_buy_button.visible = false;
+		// ninjacatalogPage3Item5040BuyButton
+		const ninjacatalogPage3Item5040BuyButton = this.add.zone(1059, 724.5, 204, 99);
+		ninjacatalogPage3Item5040BuyButton.visible = false;
 
-		// ninjacatalog_page_3_item_4034_buy_button
-		const ninjacatalog_page_3_item_4034_buy_button = this.add.zone(463, 724.5, 204, 99);
-		ninjacatalog_page_3_item_4034_buy_button.visible = false;
+		// ninjacatalogPage3Item4034BuyButton
+		const ninjacatalogPage3Item4034BuyButton = this.add.zone(463, 724.5, 204, 99);
+		ninjacatalogPage3Item4034BuyButton.visible = false;
 
-		// ninjacatalog_page_4
-		const ninjacatalog_page_4 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page4");
-		ninjacatalog_page_4.setOrigin(0, 0);
-		ninjacatalog_page_4.visible = false;
+		// ninjacatalogPage4
+		const ninjacatalogPage4 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page4");
+		ninjacatalogPage4.setOrigin(0, 0);
+		ninjacatalogPage4.visible = false;
 
-		// ninjacatalog_page_4_item_1230_buy_button
-		const ninjacatalog_page_4_item_1230_buy_button = this.add.zone(1200.5, 315.5, 203, 99);
-		ninjacatalog_page_4_item_1230_buy_button.visible = false;
+		// ninjacatalogPage4Item1230BuyButton
+		const ninjacatalogPage4Item1230BuyButton = this.add.zone(1200.5, 315.5, 203, 99);
+		ninjacatalogPage4Item1230BuyButton.visible = false;
 
-		// ninjacatalog_page_4_item_4332_buy_button
-		const ninjacatalog_page_4_item_4332_buy_button = this.add.zone(1200.5, 612.5, 203, 99);
-		ninjacatalog_page_4_item_4332_buy_button.visible = false;
+		// ninjacatalogPage4Item4332BuyButton
+		const ninjacatalogPage4Item4332BuyButton = this.add.zone(1200.5, 612.5, 203, 99);
+		ninjacatalogPage4Item4332BuyButton.visible = false;
 
-		// ninjacatalog_page_4_item_4132_buy_button
-		const ninjacatalog_page_4_item_4132_buy_button = this.add.zone(581, 370.5, 204, 99);
-		ninjacatalog_page_4_item_4132_buy_button.visible = false;
+		// ninjacatalogPage4Item4132BuyButton
+		const ninjacatalogPage4Item4132BuyButton = this.add.zone(581, 370.5, 204, 99);
+		ninjacatalogPage4Item4132BuyButton.visible = false;
 
-		// ninjacatalog_page_4_item_5012_buy_button
-		const ninjacatalog_page_4_item_5012_buy_button = this.add.zone(581, 651, 204, 100);
-		ninjacatalog_page_4_item_5012_buy_button.visible = false;
+		// ninjacatalogPage4Item5012BuyButton
+		const ninjacatalogPage4Item5012BuyButton = this.add.zone(581, 651, 204, 100);
+		ninjacatalogPage4Item5012BuyButton.visible = false;
 
-		// ninjacatalog_page_4_secret_885_button
-		const ninjacatalog_page_4_secret_885_button = this.add.zone(714, 130.5, 102, 101);
-		ninjacatalog_page_4_secret_885_button.visible = false;
+		// ninjacatalogPage4Secret885Button
+		const ninjacatalogPage4Secret885Button = this.add.zone(714, 130.5, 102, 101);
+		ninjacatalogPage4Secret885Button.visible = false;
 
-		// ninjacatalog_page_5
-		const ninjacatalog_page_5 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page5");
-		ninjacatalog_page_5.setOrigin(0, 0);
-		ninjacatalog_page_5.visible = false;
+		// ninjacatalogPage5
+		const ninjacatalogPage5 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page5");
+		ninjacatalogPage5.setOrigin(0, 0);
+		ninjacatalogPage5.visible = false;
 
-		// ninjacatalog_page_5_secret_979_button
-		const ninjacatalog_page_5_secret_979_button = this.add.zone(824.5, 130.5, 105, 101);
-		ninjacatalog_page_5_secret_979_button.visible = false;
+		// ninjacatalogPage5Secret979Button
+		const ninjacatalogPage5Secret979Button = this.add.zone(824.5, 130.5, 105, 101);
+		ninjacatalogPage5Secret979Button.visible = false;
 
-		// ninjacatalog_page_5_item_4337_buy_button
-		const ninjacatalog_page_5_item_4337_buy_button = this.add.zone(338, 630, 204, 100);
-		ninjacatalog_page_5_item_4337_buy_button.visible = false;
+		// ninjacatalogPage5Item4337BuyButton
+		const ninjacatalogPage5Item4337BuyButton = this.add.zone(338, 630, 204, 100);
+		ninjacatalogPage5Item4337BuyButton.visible = false;
 
-		// ninjacatalog_page_5_item_1232_buy_button
-		const ninjacatalog_page_5_item_1232_buy_button = this.add.zone(338, 333.5, 204, 99);
-		ninjacatalog_page_5_item_1232_buy_button.visible = false;
+		// ninjacatalogPage5Item1232BuyButton
+		const ninjacatalogPage5Item1232BuyButton = this.add.zone(338, 333.5, 204, 99);
+		ninjacatalogPage5Item1232BuyButton.visible = false;
 
-		// ninjacatalog_page_5_item_4335_buy_button
-		const ninjacatalog_page_5_item_4335_buy_button = this.add.zone(1196.5, 356.5, 203, 99);
-		ninjacatalog_page_5_item_4335_buy_button.visible = false;
+		// ninjacatalogPage5Item4335BuyButton
+		const ninjacatalogPage5Item4335BuyButton = this.add.zone(1196.5, 356.5, 203, 99);
+		ninjacatalogPage5Item4335BuyButton.visible = false;
 
-		// ninjacatalog_page_5_item_4075_buy_button
-		const ninjacatalog_page_5_item_4075_buy_button = this.add.zone(1196, 622.5, 204, 99);
-		ninjacatalog_page_5_item_4075_buy_button.visible = false;
+		// ninjacatalogPage5Item4075BuyButton
+		const ninjacatalogPage5Item4075BuyButton = this.add.zone(1196, 622.5, 204, 99);
+		ninjacatalogPage5Item4075BuyButton.visible = false;
 
-		// ninjacatalog_page_5_secret_887_button
-		const ninjacatalog_page_5_secret_887_button = this.add.zone(714, 734, 102, 100);
-		ninjacatalog_page_5_secret_887_button.visible = false;
+		// ninjacatalogPage5Secret887Button
+		const ninjacatalogPage5Secret887Button = this.add.zone(714, 734, 102, 100);
+		ninjacatalogPage5Secret887Button.visible = false;
 
-		// ninjacatalog_page_6
-		const ninjacatalog_page_6 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page6");
-		ninjacatalog_page_6.setOrigin(0, 0);
-		ninjacatalog_page_6.visible = false;
+		// ninjacatalogPage6
+		const ninjacatalogPage6 = this.add.image(122, 66, "ninjacatalog", "ninjacatalog/page6");
+		ninjacatalogPage6.setOrigin(0, 0);
+		ninjacatalogPage6.visible = false;
 
-		// ninjacatalog_page_6_furniture_786_buy_button
-		const ninjacatalog_page_6_furniture_786_buy_button = this.add.zone(1171.5, 364, 131, 66);
-		ninjacatalog_page_6_furniture_786_buy_button.visible = false;
+		// ninjacatalogPage6Furniture786BuyButton
+		const ninjacatalogPage6Furniture786BuyButton = this.add.zone(1171.5, 364, 131, 66);
+		ninjacatalogPage6Furniture786BuyButton.visible = false;
 
-		// ninjacatalog_page_6_furniture_525_buy_button
-		const ninjacatalog_page_6_furniture_525_buy_button = this.add.zone(903, 692, 132, 66);
-		ninjacatalog_page_6_furniture_525_buy_button.visible = false;
+		// ninjacatalogPage6Furniture525BuyButton
+		const ninjacatalogPage6Furniture525BuyButton = this.add.zone(903, 692, 132, 66);
+		ninjacatalogPage6Furniture525BuyButton.visible = false;
 
-		// ninjacatalog_page_7
-		const ninjacatalog_page_7 = this.add.image(450, 61, "ninjacatalog", "ninjacatalog/page7");
-		ninjacatalog_page_7.setOrigin(0, 0);
-		ninjacatalog_page_7.visible = false;
+		// ninjacatalogPage7
+		const ninjacatalogPage7 = this.add.image(450, 61, "ninjacatalog", "ninjacatalog/page7");
+		ninjacatalogPage7.setOrigin(0, 0);
+		ninjacatalogPage7.visible = false;
 
-		// ninjacatalog_previous_button_2
-		const ninjacatalog_previous_button_2 = this.add.zone(492, 773, 50, 122);
-		ninjacatalog_previous_button_2.visible = false;
+		// ninjacatalogPreviousButton2
+		const ninjacatalogPreviousButton2 = this.add.zone(492, 773, 50, 122);
+		ninjacatalogPreviousButton2.visible = false;
 
-		// ninjacatalog_close_button_3
-		const ninjacatalog_close_button_3 = this.add.zone(1073.5, 85.5, 49, 49);
-		ninjacatalog_close_button_3.visible = false;
+		// ninjacatalogCloseButton3
+		const ninjacatalogCloseButton3 = this.add.zone(1073.5, 85.5, 49, 49);
+		ninjacatalogCloseButton3.visible = false;
 
-		// ninjacatalog_coins_text
-		const ninjacatalog_coins_text = this.add.text(936, 837, ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		// ninjacatalogCoinsText
+		const ninjacatalogCoinsText = this.add.text(936, 837, ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontStyle: "italic",
 			fontSize: "22px",
 			color: "#312412"
 		});
-		ninjacatalog_coins_text.setOrigin(0.5, 0.5);
-		ninjacatalog_coins_text.angle = 0.7;
-		ninjacatalog_coins_text.visible = false;
+		ninjacatalogCoinsText.setOrigin(0.5, 0.5);
+		ninjacatalogCoinsText.angle = 0.7;
+		ninjacatalogCoinsText.visible = false;
 
-		// ninjacatalog_secret_overlay
-		const ninjacatalog_secret_overlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
-		ninjacatalog_secret_overlay.setOrigin(0, 0);
-		ninjacatalog_secret_overlay.visible = false;
+		// ninjacatalogSecretOverlay
+		const ninjacatalogSecretOverlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
+		ninjacatalogSecretOverlay.setOrigin(0, 0);
+		ninjacatalogSecretOverlay.visible = false;
 
-		// ninjacatalog_secret_4_8
-		const ninjacatalog_secret_4_8 = this.add.image(528, 116, "ninjacatalog", "ninjacatalog/secret_4_8");
-		ninjacatalog_secret_4_8.setOrigin(0, 0);
-		ninjacatalog_secret_4_8.visible = false;
+		// ninjacatalogSecret48
+		const ninjacatalogSecret48 = this.add.image(528, 116, "ninjacatalog", "ninjacatalog/secret_4_8");
+		ninjacatalogSecret48.setOrigin(0, 0);
+		ninjacatalogSecret48.visible = false;
 
-		// ninjacatalog_secret_4_8_close_button
-		const ninjacatalog_secret_4_8_close_button = this.add.zone(1004, 139, 46, 46);
-		ninjacatalog_secret_4_8_close_button.visible = false;
+		// ninjacatalogSecret48CloseButton
+		const ninjacatalogSecret48CloseButton = this.add.zone(1004, 139, 46, 46);
+		ninjacatalogSecret48CloseButton.visible = false;
 
-		// ninjacatalog_secret_4_8_item_1231_buy_button
-		const ninjacatalog_secret_4_8_item_1231_buy_button = this.add.zone(671.5, 317.5, 187, 91);
-		ninjacatalog_secret_4_8_item_1231_buy_button.visible = false;
+		// ninjacatalogSecret48Item1231BuyButton
+		const ninjacatalogSecret48Item1231BuyButton = this.add.zone(671.5, 317.5, 187, 91);
+		ninjacatalogSecret48Item1231BuyButton.visible = false;
 
-		// ninjacatalog_secret_4_8_item_4333_buy_button
-		const ninjacatalog_secret_4_8_item_4333_buy_button = this.add.zone(672, 612.5, 186, 91);
-		ninjacatalog_secret_4_8_item_4333_buy_button.visible = false;
+		// ninjacatalogSecret48Item4333BuyButton
+		const ninjacatalogSecret48Item4333BuyButton = this.add.zone(672, 612.5, 186, 91);
+		ninjacatalogSecret48Item4333BuyButton.visible = false;
 
-		// ninjacatalog_secret_5_9
-		const ninjacatalog_secret_5_9 = this.add.image(526, 123, "ninjacatalog", "ninjacatalog/secret_5_9");
-		ninjacatalog_secret_5_9.setOrigin(0, 0);
-		ninjacatalog_secret_5_9.visible = false;
+		// ninjacatalogSecret59
+		const ninjacatalogSecret59 = this.add.image(526, 123, "ninjacatalog", "ninjacatalog/secret_5_9");
+		ninjacatalogSecret59.setOrigin(0, 0);
+		ninjacatalogSecret59.visible = false;
 
-		// ninjacatalog_secret_5_9_item_4334_buy_button
-		const ninjacatalog_secret_5_9_item_4334_buy_button = this.add.zone(773, 619.5, 186, 91);
-		ninjacatalog_secret_5_9_item_4334_buy_button.visible = false;
+		// ninjacatalogSecret59Item4334BuyButton
+		const ninjacatalogSecret59Item4334BuyButton = this.add.zone(773, 619.5, 186, 91);
+		ninjacatalogSecret59Item4334BuyButton.visible = false;
 
-		// ninjacatalog_secret_5_9_close_button
-		const ninjacatalog_secret_5_9_close_button = this.add.zone(1003, 146, 46, 46);
-		ninjacatalog_secret_5_9_close_button.visible = false;
+		// ninjacatalogSecret59CloseButton
+		const ninjacatalogSecret59CloseButton = this.add.zone(1003, 146, 46, 46);
+		ninjacatalogSecret59CloseButton.visible = false;
 
-		// ninjacatalog_secret_5_8
-		const ninjacatalog_secret_5_8 = this.add.image(525, 124, "ninjacatalog", "ninjacatalog/secret_5_8");
-		ninjacatalog_secret_5_8.setOrigin(0, 0);
-		ninjacatalog_secret_5_8.visible = false;
+		// ninjacatalogSecret58
+		const ninjacatalogSecret58 = this.add.image(525, 124, "ninjacatalog", "ninjacatalog/secret_5_8");
+		ninjacatalogSecret58.setOrigin(0, 0);
+		ninjacatalogSecret58.visible = false;
 
-		// ninjacatalog_secret_5_8_close_button
-		const ninjacatalog_secret_5_8_close_button = this.add.zone(1001, 147, 46, 46);
-		ninjacatalog_secret_5_8_close_button.visible = false;
+		// ninjacatalogSecret58CloseButton
+		const ninjacatalogSecret58CloseButton = this.add.zone(1001, 147, 46, 46);
+		ninjacatalogSecret58CloseButton.visible = false;
 
-		// ninjacatalog_secret_5_8_item_1233_buy_button
-		const ninjacatalog_secret_5_8_item_1233_buy_button = this.add.zone(660.5, 325.5, 187, 91);
-		ninjacatalog_secret_5_8_item_1233_buy_button.visible = false;
+		// ninjacatalogSecret58Item1233BuyButton
+		const ninjacatalogSecret58Item1233BuyButton = this.add.zone(660.5, 325.5, 187, 91);
+		ninjacatalogSecret58Item1233BuyButton.visible = false;
 
-		// ninjacatalog_secret_5_8_item_4336_buy_button
-		const ninjacatalog_secret_5_8_item_4336_buy_button = this.add.zone(660.5, 620.5, 187, 91);
-		ninjacatalog_secret_5_8_item_4336_buy_button.visible = false;
+		// ninjacatalogSecret58Item4336BuyButton
+		const ninjacatalogSecret58Item4336BuyButton = this.add.zone(660.5, 620.5, 187, 91);
+		ninjacatalogSecret58Item4336BuyButton.visible = false;
 
 		const pages = [
-			[ninjacatalog_page_1, ninjacatalog_cover_button_1, ninjacatalog_close_button_1, ninjacatalog_next_button_1],
-			[ninjacatalog_page_2, ninjacatalog_card_glow, ninjacatalog_close_button_2, ninjacatalog_cards_button_1, ninjacatalog_buy_cards_button_1, ninjacatalog_next_button_2, ninjacatalog_previous_button_1, ninjacatalog_coins_text],
-			[ninjacatalog_page_3, ninjacatalog_close_button_2, ninjacatalog_next_button_2, ninjacatalog_previous_button_1, ninjacatalog_page_3_item_5040_buy_button, ninjacatalog_page_3_item_4034_buy_button, ninjacatalog_coins_text],
-			[ninjacatalog_page_4, ninjacatalog_close_button_2, ninjacatalog_next_button_2, ninjacatalog_previous_button_1, ninjacatalog_page_4_item_1230_buy_button, ninjacatalog_page_4_item_4332_buy_button, ninjacatalog_page_4_item_4132_buy_button, ninjacatalog_page_4_item_5012_buy_button, ninjacatalog_page_4_secret_885_button, ninjacatalog_coins_text],
-			[ninjacatalog_page_5, ninjacatalog_close_button_2, ninjacatalog_next_button_2, ninjacatalog_previous_button_1, ninjacatalog_page_5_secret_979_button, ninjacatalog_page_5_item_4337_buy_button, ninjacatalog_page_5_item_1232_buy_button, ninjacatalog_page_5_item_4335_buy_button, ninjacatalog_page_5_item_4075_buy_button, ninjacatalog_page_5_secret_887_button, ninjacatalog_coins_text],
-			[ninjacatalog_page_6, ninjacatalog_close_button_2, ninjacatalog_next_button_2, ninjacatalog_previous_button_1, ninjacatalog_page_6_furniture_786_buy_button, ninjacatalog_page_6_furniture_525_buy_button, ninjacatalog_coins_text],
-			[ninjacatalog_page_7, ninjacatalog_previous_button_2, ninjacatalog_close_button_3]
+			[ninjacatalogPage1, ninjacatalogCoverButton1, ninjacatalogCloseButton1, ninjacatalogNextButton1],
+			[ninjacatalogPage2, ninjacatalogCardGlow, ninjacatalogCloseButton2, ninjacatalogCardsButton1, ninjacatalogBuyCardsButton1, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogCoinsText],
+			[ninjacatalogPage3, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage3Item5040BuyButton, ninjacatalogPage3Item4034BuyButton, ninjacatalogCoinsText],
+			[ninjacatalogPage4, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage4Item1230BuyButton, ninjacatalogPage4Item4332BuyButton, ninjacatalogPage4Item4132BuyButton, ninjacatalogPage4Item5012BuyButton, ninjacatalogPage4Secret885Button, ninjacatalogCoinsText],
+			[ninjacatalogPage5, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage5Secret979Button, ninjacatalogPage5Item4337BuyButton, ninjacatalogPage5Item1232BuyButton, ninjacatalogPage5Item4335BuyButton, ninjacatalogPage5Item4075BuyButton, ninjacatalogPage5Secret887Button, ninjacatalogCoinsText],
+			[ninjacatalogPage6, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage6Furniture786BuyButton, ninjacatalogPage6Furniture525BuyButton, ninjacatalogCoinsText],
+			[ninjacatalogPage7, ninjacatalogPreviousButton2, ninjacatalogCloseButton3]
 		];
 
 		const secrets = {
-			"4_8": [ninjacatalog_secret_overlay, ninjacatalog_secret_4_8, ninjacatalog_secret_4_8_close_button, ninjacatalog_secret_4_8_item_1231_buy_button, ninjacatalog_secret_4_8_item_4333_buy_button],
-			"5_9": [ninjacatalog_secret_overlay, ninjacatalog_secret_5_9, ninjacatalog_secret_5_9_item_4334_buy_button, ninjacatalog_secret_5_9_close_button],
-			"5_8": [ninjacatalog_secret_overlay, ninjacatalog_secret_5_8, ninjacatalog_secret_5_8_close_button, ninjacatalog_secret_5_8_item_1233_buy_button, ninjacatalog_secret_5_8_item_4336_buy_button]
+			"4_8": [ninjacatalogSecretOverlay, ninjacatalogSecret48, ninjacatalogSecret48CloseButton, ninjacatalogSecret48Item1231BuyButton, ninjacatalogSecret48Item4333BuyButton],
+			"5_9": [ninjacatalogSecretOverlay, ninjacatalogSecret59, ninjacatalogSecret59Item4334BuyButton, ninjacatalogSecret59CloseButton],
+			"5_8": [ninjacatalogSecretOverlay, ninjacatalogSecret58, ninjacatalogSecret58CloseButton, ninjacatalogSecret58Item1233BuyButton, ninjacatalogSecret58Item4336BuyButton]
 		};
 
 		// Creating animations starts here
@@ -261,192 +261,192 @@ export class NinjaCatalogScene extends BaseScene {
 			"repeat": -1
 		});
 
-		ninjacatalog_card_glow.play("ninjacatalog_card_glow_animation_play");
+		ninjacatalogCardGlow.play("ninjacatalog_card_glow_animation_play");
 		// Creating animations ends here
 
 		// Setting all interactives sprites starts here
-		ninjacatalog_overlay.setInteractive();
-		ninjacatalog_secret_overlay.setInteractive();
-		ninjacatalog_cover_button_1.setInteractive({ useHandCursor: true });
-		ninjacatalog_close_button_1.setInteractive({ useHandCursor: true });
-		ninjacatalog_next_button_1.setInteractive({ useHandCursor: true });
-		ninjacatalog_close_button_2.setInteractive({ useHandCursor: true });
-		ninjacatalog_cards_button_1.setInteractive({ useHandCursor: true });
-		ninjacatalog_buy_cards_button_1.setInteractive({ useHandCursor: true });
-		ninjacatalog_next_button_2.setInteractive({ useHandCursor: true });
-		ninjacatalog_previous_button_1.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_3_item_5040_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_3_item_4034_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_4_item_1230_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_4_item_4332_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_4_item_4132_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_4_item_5012_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_4_secret_885_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_5_secret_979_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_5_item_4337_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_5_item_1232_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_5_item_4335_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_5_item_4075_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_5_secret_887_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_6_furniture_786_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_page_6_furniture_525_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_previous_button_2.setInteractive({ useHandCursor: true });
-		ninjacatalog_close_button_3.setInteractive({ useHandCursor: true });
-		ninjacatalog_secret_4_8_close_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_secret_4_8_item_1231_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_secret_4_8_item_4333_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_secret_5_9_item_4334_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_secret_5_9_close_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_secret_5_8_close_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_secret_5_8_item_1233_buy_button.setInteractive({ useHandCursor: true });
-		ninjacatalog_secret_5_8_item_4336_buy_button.setInteractive({ useHandCursor: true });
+		ninjacatalogOverlay.setInteractive();
+		ninjacatalogSecretOverlay.setInteractive();
+		ninjacatalogCoverButton1.setInteractive({ useHandCursor: true });
+		ninjacatalogCloseButton1.setInteractive({ useHandCursor: true });
+		ninjacatalogNextButton1.setInteractive({ useHandCursor: true });
+		ninjacatalogCloseButton2.setInteractive({ useHandCursor: true });
+		ninjacatalogCardsButton1.setInteractive({ useHandCursor: true });
+		ninjacatalogBuyCardsButton1.setInteractive({ useHandCursor: true });
+		ninjacatalogNextButton2.setInteractive({ useHandCursor: true });
+		ninjacatalogPreviousButton1.setInteractive({ useHandCursor: true });
+		ninjacatalogPage3Item5040BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage3Item4034BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage4Item1230BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage4Item4332BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage4Item4132BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage4Item5012BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage4Secret885Button.setInteractive({ useHandCursor: true });
+		ninjacatalogPage5Secret979Button.setInteractive({ useHandCursor: true });
+		ninjacatalogPage5Item4337BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage5Item1232BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage5Item4335BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage5Item4075BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage5Secret887Button.setInteractive({ useHandCursor: true });
+		ninjacatalogPage6Furniture786BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage6Furniture525BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPreviousButton2.setInteractive({ useHandCursor: true });
+		ninjacatalogCloseButton3.setInteractive({ useHandCursor: true });
+		ninjacatalogSecret48CloseButton.setInteractive({ useHandCursor: true });
+		ninjacatalogSecret48Item1231BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogSecret48Item4333BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogSecret59Item4334BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogSecret59CloseButton.setInteractive({ useHandCursor: true });
+		ninjacatalogSecret58CloseButton.setInteractive({ useHandCursor: true });
+		ninjacatalogSecret58Item1233BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogSecret58Item4336BuyButton.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		ninjacatalog_page_3_item_5040_buy_button.on("pointerup", () => {
+		ninjacatalogPage3Item5040BuyButton.on("pointerup", () => {
 			// TODO: buy item 5040
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_3_item_4034_buy_button.on("pointerup", () => {
+		ninjacatalogPage3Item4034BuyButton.on("pointerup", () => {
 			// TODO: buy item 4034
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_4_item_1230_buy_button.on("pointerup", () => {
+		ninjacatalogPage4Item1230BuyButton.on("pointerup", () => {
 			// TODO: buy item 1230
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_4_item_4332_buy_button.on("pointerup", () => {
+		ninjacatalogPage4Item4332BuyButton.on("pointerup", () => {
 			// TODO: buy item 4332
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_4_item_4132_buy_button.on("pointerup", () => {
+		ninjacatalogPage4Item4132BuyButton.on("pointerup", () => {
 			// TODO: buy item 4132
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_4_item_5012_buy_button.on("pointerup", () => {
+		ninjacatalogPage4Item5012BuyButton.on("pointerup", () => {
 			// TODO: buy item 5012
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_5_item_4337_buy_button.on("pointerup", () => {
+		ninjacatalogPage5Item4337BuyButton.on("pointerup", () => {
 			// TODO: buy item 4337
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_5_item_1232_buy_button.on("pointerup", () => {
+		ninjacatalogPage5Item1232BuyButton.on("pointerup", () => {
 			// TODO: buy item 1232
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_5_item_4335_buy_button.on("pointerup", () => {
+		ninjacatalogPage5Item4335BuyButton.on("pointerup", () => {
 			// TODO: buy item 4335
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_5_item_4075_buy_button.on("pointerup", () => {
+		ninjacatalogPage5Item4075BuyButton.on("pointerup", () => {
 			// TODO: buy item 4075
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_6_furniture_786_buy_button.on("pointerup", () => {
+		ninjacatalogPage6Furniture786BuyButton.on("pointerup", () => {
 			// TODO: buy furniture 786
 		});
 
-		ninjacatalog_page_6_furniture_525_buy_button.on("pointerup", () => {
+		ninjacatalogPage6Furniture525BuyButton.on("pointerup", () => {
 			// TODO: buy furniture 525
 		});
 
-		ninjacatalog_secret_4_8_close_button.on("pointerup", () => {
+		ninjacatalogSecret48CloseButton.on("pointerup", () => {
 			hideCatalogSecrets(secrets);
 		});
 
-		ninjacatalog_secret_4_8_item_1231_buy_button.on("pointerup", () => {
+		ninjacatalogSecret48Item1231BuyButton.on("pointerup", () => {
 			// TODO: buy item 1231
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_secret_4_8_item_4333_buy_button.on("pointerup", () => {
+		ninjacatalogSecret48Item4333BuyButton.on("pointerup", () => {
 			// TODO: buy item 4333
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_secret_5_9_item_4334_buy_button.on("pointerup", () => {
+		ninjacatalogSecret59Item4334BuyButton.on("pointerup", () => {
 			// TODO: buy item 4334
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_secret_5_9_close_button.on("pointerup", () => {
+		ninjacatalogSecret59CloseButton.on("pointerup", () => {
 			hideCatalogSecrets(secrets);
 		});
 
-		ninjacatalog_secret_5_8_close_button.on("pointerup", () => {
+		ninjacatalogSecret58CloseButton.on("pointerup", () => {
 			hideCatalogSecrets(secrets);
 		});
 
-		ninjacatalog_secret_5_8_item_1233_buy_button.on("pointerup", () => {
+		ninjacatalogSecret58Item1233BuyButton.on("pointerup", () => {
 			// TODO: buy item 1233
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_secret_5_8_item_4336_buy_button.on("pointerup", () => {
+		ninjacatalogSecret58Item4336BuyButton.on("pointerup", () => {
 			// TODO: buy item 4336
 			showFeatureNotAdded();
 		});
 
-		ninjacatalog_page_4_secret_885_button.on("pointerup", () => {
+		ninjacatalogPage4Secret885Button.on("pointerup", () => {
 			showCatalogSecret(secrets, "4_885");
 		});
 
-		ninjacatalog_page_5_secret_979_button.on("pointerup", () => {
+		ninjacatalogPage5Secret979Button.on("pointerup", () => {
 			showCatalogSecret(secrets, "5_979");
 		});
 
-		ninjacatalog_page_5_secret_887_button.on("pointerup", () => {
+		ninjacatalogPage5Secret887Button.on("pointerup", () => {
 			showCatalogSecret(secrets, "5_887");
 		});
 
-		ninjacatalog_cover_button_1.on("pointerup", () => {
+		ninjacatalogCoverButton1.on("pointerup", () => {
 			turnCatalogPage(this, pages, 1);
 		});
 
-		ninjacatalog_close_button_1.on("pointerup", () => {
+		ninjacatalogCloseButton1.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_NINJA);
 		});
 
-		ninjacatalog_next_button_1.on("pointerup", () => {
+		ninjacatalogNextButton1.on("pointerup", () => {
 			turnCatalogPage(this, pages, 1);
 		});
 
-		ninjacatalog_close_button_2.on("pointerup", () => {
+		ninjacatalogCloseButton2.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_NINJA);
 		});
 
-		ninjacatalog_cards_button_1.on("pointerup", () => {
+		ninjacatalogCardsButton1.on("pointerup", () => {
 			// TODO: show ninja progress cards
 		});
 
-		ninjacatalog_buy_cards_button_1.on("pointerup", () => {
+		ninjacatalogBuyCardsButton1.on("pointerup", () => {
 			// TODO: buy power cards
 		});
 
-		ninjacatalog_next_button_2.on("pointerup", () => {
+		ninjacatalogNextButton2.on("pointerup", () => {
 			turnCatalogPage(this, pages, 1);
 		});
 
-		ninjacatalog_previous_button_1.on("pointerup", () => {
+		ninjacatalogPreviousButton1.on("pointerup", () => {
 			turnCatalogPage(this, pages, -1);
 		});
 
-		ninjacatalog_previous_button_2.on("pointerup", () => {
+		ninjacatalogPreviousButton2.on("pointerup", () => {
 			turnCatalogPage(this, pages, -1);
 		});
 
-		ninjacatalog_close_button_3.on("pointerup", () => {
+		ninjacatalogCloseButton3.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_NINJA);
 		});
 		// All interactive events end here

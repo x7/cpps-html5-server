@@ -47,101 +47,101 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         }
 
         // ninjaprogress_snow_panel
-        const ninjaprogress_snow_content = this.createPanelContent(SNOW_PANEL, "snowContentBase");
+        const ninjaprogressSnowContent = this.createPanelContent(SNOW_PANEL, "snowContentBase");
 
-        const ninjaprogress_saga_frame = this.add.image(146, 269, "ninjaprogress", "ninjaprogress/sagaFrame");
-        ninjaprogress_saga_frame.setOrigin(0, 0);
-        ninjaprogress_snow_content.add(ninjaprogress_saga_frame);
+        const ninjaprogressSagaFrame = this.add.image(146, 269, "ninjaprogress", "ninjaprogress/sagaFrame");
+        ninjaprogressSagaFrame.setOrigin(0, 0);
+        ninjaprogressSnowContent.add(ninjaprogressSagaFrame);
 
-        createScrollList(this, ninjaprogress_snow_content, SCROLL_LISTS.saga);
-        addBoxText(this, ninjaprogress_snow_content, SNOW_SUBTITLE.box, SNOW_SUBTITLE.text, { font: "cpBurbankSmall", size: 28, color: "#240a03" });
+        createScrollList(this, ninjaprogressSnowContent, SCROLL_LISTS.saga);
+        addBoxText(this, ninjaprogressSnowContent, SNOW_SUBTITLE.box, SNOW_SUBTITLE.text, { font: "cpBurbankSmall", size: 28, color: "#240a03" });
         this.createPanelScroll(SNOW_PANEL, "snowScroll");
 
         // ninjaprogress_card_panel
-        const ninjaprogress_card_content = this.createPanelContent(CARD_PANEL, "cardContent");
+        const ninjaprogressCardContent = this.createPanelContent(CARD_PANEL, "cardContent");
 
-        const ninjaprogress_card_frame = this.add.image(248, 265, "ninjaprogress", "ninjaprogress/cardFrame");
-        ninjaprogress_card_frame.setOrigin(0, 0);
-        ninjaprogress_card_content.add(ninjaprogress_card_frame);
+        const ninjaprogressCardFrame = this.add.image(248, 265, "ninjaprogress", "ninjaprogress/cardFrame");
+        ninjaprogressCardFrame.setOrigin(0, 0);
+        ninjaprogressCardContent.add(ninjaprogressCardFrame);
 
-        createCardSlots(this, ninjaprogress_card_content);
+        createCardSlots(this, ninjaprogressCardContent);
 
-        const ninjaprogress_page_prev = this.add.image(251, 405, "ninjaprogress", "ninjaprogress/pagePrev");
-        ninjaprogress_page_prev.setOrigin(0, 0);
-        ninjaprogress_card_content.add(ninjaprogress_page_prev);
+        const ninjaprogressPagePrev = this.add.image(251, 405, "ninjaprogress", "ninjaprogress/pagePrev");
+        ninjaprogressPagePrev.setOrigin(0, 0);
+        ninjaprogressCardContent.add(ninjaprogressPagePrev);
 
-        const ninjaprogress_page_next = this.add.image(1236, 405, "ninjaprogress", "ninjaprogress/pageNext");
-        ninjaprogress_page_next.setOrigin(0, 0);
-        ninjaprogress_card_content.add(ninjaprogress_page_next);
+        const ninjaprogressPageNext = this.add.image(1236, 405, "ninjaprogress", "ninjaprogress/pageNext");
+        ninjaprogressPageNext.setOrigin(0, 0);
+        ninjaprogressCardContent.add(ninjaprogressPageNext);
 
-        const ninjaprogress_code_button = this.add.image(316, 700, "ninjaprogress", "ninjaprogress/cardCodeBtn");
-        ninjaprogress_code_button.setOrigin(0, 0);
-        ninjaprogress_card_content.add(ninjaprogress_code_button);
+        const ninjaprogressCodeButton = this.add.image(316, 700, "ninjaprogress", "ninjaprogress/cardCodeBtn");
+        ninjaprogressCodeButton.setOrigin(0, 0);
+        ninjaprogressCardContent.add(ninjaprogressCodeButton);
 
-        const ninjaprogress_buy_button = this.add.image(840, 700, "ninjaprogress", "ninjaprogress/cardBuyBtn");
-        ninjaprogress_buy_button.setOrigin(0, 0);
-        ninjaprogress_card_content.add(ninjaprogress_buy_button);
+        const ninjaprogressBuyButton = this.add.image(840, 700, "ninjaprogress", "ninjaprogress/cardBuyBtn");
+        ninjaprogressBuyButton.setOrigin(0, 0);
+        ninjaprogressCardContent.add(ninjaprogressBuyButton);
 
-        addBoxText(this, ninjaprogress_card_content, CARD_TEXTS.code.box, CARD_TEXTS.code.text, { font: "cpBurbankSmallBold", size: 24, color: "#f8d4ba" });
-        addBoxText(this, ninjaprogress_card_content, CARD_TEXTS.buy.box, CARD_TEXTS.buy.text, { font: "cpBurbankSmallBold", size: 24, color: "#ffffff" });
-        addBoxText(this, ninjaprogress_card_content, CARD_TEXTS.members.box, CARD_TEXTS.members.text, { font: "cpBurbankSmall", size: 20, color: "#42220f" }, "right");
-        addBoxText(this, ninjaprogress_card_content, CARD_TEXTS.count.box, `${getStarterDeckSize()}`, { font: "cpBurbankSmallBold", size: 32, color: "#ffffff" });
-        this.pageCounter = addBoxText(this, ninjaprogress_card_content, CARD_TEXTS.page.box, "", { font: "cpBurbankSmallBold", size: 28, color: "#442612" });
-        this.pagePrev = ninjaprogress_page_prev;
-        this.pageNext = ninjaprogress_page_next;
+        addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.code.box, CARD_TEXTS.code.text, { font: "cpBurbankSmallBold", size: 24, color: "#f8d4ba" });
+        addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.buy.box, CARD_TEXTS.buy.text, { font: "cpBurbankSmallBold", size: 24, color: "#ffffff" });
+        addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.members.box, CARD_TEXTS.members.text, { font: "cpBurbankSmall", size: 20, color: "#42220f" }, "right");
+        addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.count.box, `${getStarterDeckSize()}`, { font: "cpBurbankSmallBold", size: 32, color: "#ffffff" });
+        this.pageCounter = addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.page.box, "", { font: "cpBurbankSmallBold", size: 28, color: "#442612" });
+        this.pagePrev = ninjaprogressPagePrev;
+        this.pageNext = ninjaprogressPageNext;
 
         this.createPanelScroll(CARD_PANEL, "cardScroll");
 
         // ninjaprogress_progress_panel
-        const ninjaprogress_progress_content = this.createPanelContent(PROGRESS_PANEL, "progressContent");
+        const ninjaprogressProgressContent = this.createPanelContent(PROGRESS_PANEL, "progressContent");
 
         for(const data of WINDOWS) {
-            createProgressWindow(this, ninjaprogress_progress_content, data);
+            createProgressWindow(this, ninjaprogressProgressContent, data);
         }
 
-        const ninjaprogress_amulet = this.add.image(1192, 112, "ninjaprogress", "ninjaprogress/amulet");
-        ninjaprogress_amulet.setOrigin(0, 0);
-        ninjaprogress_progress_content.add(ninjaprogress_amulet);
+        const ninjaprogressAmulet = this.add.image(1192, 112, "ninjaprogress", "ninjaprogress/amulet");
+        ninjaprogressAmulet.setOrigin(0, 0);
+        ninjaprogressProgressContent.add(ninjaprogressAmulet);
 
         this.createPanelScroll(PROGRESS_PANEL, "progressScroll");
 
-        // ninjaprogress_close_button
-        const ninjaprogress_close_button = this.add.image(1442, 14, "ninjaprogress", "ninjaprogress/close");
-        ninjaprogress_close_button.setOrigin(0, 0);
+        // ninjaprogressCloseButton
+        const ninjaprogressCloseButton = this.add.image(1442, 14, "ninjaprogress", "ninjaprogress/close");
+        ninjaprogressCloseButton.setOrigin(0, 0);
 
         // Setting all interactives sprites starts here
-        ninjaprogress_page_prev.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        ninjaprogress_page_next.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        ninjaprogress_code_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        ninjaprogress_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        ninjaprogress_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        ninjaprogressPagePrev.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        ninjaprogressPageNext.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        ninjaprogressCodeButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        ninjaprogressBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        ninjaprogressCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
         // Setting all interactives sprites ends here
 
         // All interactive events start here
-        addButtonStates(ninjaprogress_page_prev, "ninjaprogress/pagePrev");
-        addButtonStates(ninjaprogress_page_next, "ninjaprogress/pageNext");
-        addButtonStates(ninjaprogress_code_button, "ninjaprogress/cardCodeBtn");
-        addButtonStates(ninjaprogress_buy_button, "ninjaprogress/cardBuyBtn");
+        addButtonStates(ninjaprogressPagePrev, "ninjaprogress/pagePrev");
+        addButtonStates(ninjaprogressPageNext, "ninjaprogress/pageNext");
+        addButtonStates(ninjaprogressCodeButton, "ninjaprogress/cardCodeBtn");
+        addButtonStates(ninjaprogressBuyButton, "ninjaprogress/cardBuyBtn");
 
-        ninjaprogress_page_prev.on("pointerup", () => {
+        ninjaprogressPagePrev.on("pointerup", () => {
             turnCardPage(this, -1);
         });
 
-        ninjaprogress_page_next.on("pointerup", () => {
+        ninjaprogressPageNext.on("pointerup", () => {
             turnCardPage(this, 1);
         });
 
-        ninjaprogress_code_button.on("pointerup", () => {
+        ninjaprogressCodeButton.on("pointerup", () => {
             // TODO: redeem code prompt
             showFeatureNotAdded();
         });
 
-        ninjaprogress_buy_button.on("pointerup", () => {
+        ninjaprogressBuyButton.on("pointerup", () => {
             // TODO: power cards shop
             showFeatureNotAdded();
         });
 
-        ninjaprogress_close_button.on("pointerup", () => {
+        ninjaprogressCloseButton.on("pointerup", () => {
             this.sceneManager.stop(SCENE_INTERFACE_NINJA_PROGRESS);
         });
         // All interactive events end here
@@ -158,18 +158,18 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         const contentX = layout.content.x;
         const contentY = layout.content.y;
 
-        // panel_content
-        const panel_content = this.add.container(0, 0);
+        // panelContent
+        const panelContent = this.add.container(0, 0);
 
-        // panel_background
-        const panel_background = this.add.image(contentX, contentY, "ninjaprogress", `ninjaprogress/${frame}`);
-        panel_background.setOrigin(0, 0);
-        panel_content.add(panel_background);
+        // panelBackground
+        const panelBackground = this.add.image(contentX, contentY, "ninjaprogress", `ninjaprogress/${frame}`);
+        panelBackground.setOrigin(0, 0);
+        panelContent.add(panelBackground);
 
-        addPanelTitle(this, panel_content, title.box, layout.title, title.size);
-        this.panels[panel] = { name: panel, content: panel_content };
+        addPanelTitle(this, panelContent, title.box, layout.title, title.size);
+        this.panels[panel] = { name: panel, content: panelContent };
 
-        return panel_content;
+        return panelContent;
     }
 
     createPanelScroll(panel, frame) {
@@ -178,13 +178,13 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         const scrollY = layout.scroll.y;
         const titleBox = layout.scrollTitle;
 
-        // panel_scroll
-        const panel_scroll = this.add.container(scrollX, scrollY);
+        // panelScroll
+        const panelScroll = this.add.container(scrollX, scrollY);
 
-        // panel_scroll_button
-        const panel_scroll_button = this.add.image(0, 0, "ninjaprogress", `ninjaprogress/${frame}`);
-        panel_scroll_button.setOrigin(0, 0);
-        panel_scroll.add(panel_scroll_button);
+        // panelScrollButton
+        const panelScrollButton = this.add.image(0, 0, "ninjaprogress", `ninjaprogress/${frame}`);
+        panelScrollButton.setOrigin(0, 0);
+        panelScroll.add(panelScrollButton);
 
         const scrollTitleBox = {
             left: titleBox.left - scrollX,
@@ -192,14 +192,14 @@ export class InterfaceNinjaProgressScene extends BaseScene {
             right: titleBox.right - scrollX,
             bottom: titleBox.bottom - scrollY
         };
-        addScrollTitle(this, panel_scroll, scrollTitleBox, layout.title);
+        addScrollTitle(this, panelScroll, scrollTitleBox, layout.title);
 
-        panel_scroll_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        panel_scroll_button.on("pointerup", () => {
+        panelScrollButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        panelScrollButton.on("pointerup", () => {
             setPanel(this, panel);
         });
 
-        this.panels[panel].scroll = panel_scroll;
-        this.panels[panel].scrollButton = panel_scroll_button;
+        this.panels[panel].scroll = panelScroll;
+        this.panels[panel].scrollButton = panelScrollButton;
     }
 }

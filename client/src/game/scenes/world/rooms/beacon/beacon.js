@@ -57,116 +57,116 @@ export class BeaconScene extends RoomScene {
 	}
 
 	createContent() {
-		// beacon_weather_effects
-		const beacon_weather_effects = this.add.image(-1520, -160, "beacon", "DefineSprite_187");
-		beacon_weather_effects.setOrigin(0, 0);
+		// beaconWeatherEffects
+		const beaconWeatherEffects = this.add.image(-1520, -160, "beacon", "DefineSprite_187");
+		beaconWeatherEffects.setOrigin(0, 0);
 
-		// beacon_background_188
-		const beacon_background_188 = this.add.image(-22.2, 425.8, "beacon", "Shape_188");
-		beacon_background_188.setOrigin(0, 0);
+		// beaconBackground188
+		const beaconBackground188 = this.add.image(-22.2, 425.8, "beacon", "Shape_188");
+		beaconBackground188.setOrigin(0, 0);
 
-		// beacon_background_193
-		const beacon_background_193 = this.add.sprite(32.9, 346.4, "beacon", "DefineSprite_193/DefineSprite_193_0001");
-		beacon_background_193.setOrigin(0, 0);
+		// beaconBackground193
+		const beaconBackground193 = this.add.sprite(32.9, 346.4, "beacon", "DefineSprite_193/DefineSprite_193_0001");
+		beaconBackground193.setOrigin(0, 0);
 
-		// beacon_background_220
-		const beacon_background_220 = this.add.image(24.4, 268, "beacon", "DefineSprite_220");
-		beacon_background_220.setOrigin(0, 0);
+		// beaconBackground220
+		const beaconBackground220 = this.add.image(24.4, 268, "beacon", "DefineSprite_220");
+		beaconBackground220.setOrigin(0, 0);
 
-		// beacon_background_223
-		const beacon_background_223 = this.add.sprite(50.8, 566.7, "beacon", "DefineSprite_223/DefineSprite_223_0001");
-		beacon_background_223.setOrigin(0, 0);
+		// beaconBackground223
+		const beaconBackground223 = this.add.sprite(50.8, 566.7, "beacon", "DefineSprite_223/DefineSprite_223_0001");
+		beaconBackground223.setOrigin(0, 0);
 
-		// beacon_jetpack_btn
-		const beacon_jetpack_btn = this.add.image(1184, 526.2, "beacon", "Shape_239");
-		beacon_jetpack_btn.setOrigin(0, 0);
-		beacon_jetpack_btn.alpha = 0.001;
+		// beaconJetpackBtn
+		const beaconJetpackBtn = this.add.image(1184, 526.2, "beacon", "Shape_239");
+		beaconJetpackBtn.setOrigin(0, 0);
+		beaconJetpackBtn.alpha = 0.001;
 
-		// beacon_jetpack_btn_up
-		const beacon_jetpack_btn_up = this.add.image(1173.2, 503, "beacon", "DefineSprite_229");
-		beacon_jetpack_btn_up.setOrigin(0, 0);
+		// beaconJetpackBtnUp
+		const beaconJetpackBtnUp = this.add.image(1173.2, 503, "beacon", "DefineSprite_229");
+		beaconJetpackBtnUp.setOrigin(0, 0);
 
-		// beacon_jetpack_btn_down_over
-		const beacon_jetpack_btn_down_over = this.add.sprite(1173.2, 468.7, "beacon", "DefineSprite_238/DefineSprite_238_0001");
-		beacon_jetpack_btn_down_over.setOrigin(0, 0);
-		beacon_jetpack_btn_down_over.visible = false;
+		// beaconJetpackBtnDownOver
+		const beaconJetpackBtnDownOver = this.add.sprite(1173.2, 468.7, "beacon", "DefineSprite_238/DefineSprite_238_0001");
+		beaconJetpackBtnDownOver.setOrigin(0, 0);
+		beaconJetpackBtnDownOver.visible = false;
 
-		// beacon_background_246
-		const beacon_background_246 = this.add.image(161.3, 202.8, "beacon", "DefineSprite_246");
-		beacon_background_246.setOrigin(0, 0);
+		// beaconBackground246
+		const beaconBackground246 = this.add.image(161.3, 202.8, "beacon", "DefineSprite_246");
+		beaconBackground246.setOrigin(0, 0);
 
-		// beacon_telescope_btn
-		const beacon_telescope_btn = this.add.image(161.3, 203, "beacon", "Shape_244");
-		beacon_telescope_btn.setOrigin(0, 0);
-		beacon_telescope_btn.alpha = 0.001;
+		// beaconTelescopeBtn
+		const beaconTelescopeBtn = this.add.image(161.3, 203, "beacon", "Shape_244");
+		beaconTelescopeBtn.setOrigin(0, 0);
+		beaconTelescopeBtn.alpha = 0.001;
 
-		// beacon_lightlarge
-		const beacon_lightlarge = this.add.sprite(337.3, -29, "beacon", "DefineSprite_337/DefineSprite_337_0001");
-		beacon_lightlarge.setOrigin(0, 0);
-		beacon_lightlarge.visible = false;
+		// beaconLightlarge
+		const beaconLightlarge = this.add.sprite(337.3, -29, "beacon", "DefineSprite_337/DefineSprite_337_0001");
+		beaconLightlarge.setOrigin(0, 0);
+		beaconLightlarge.visible = false;
 
-		// beacon_lightlarge_264
-		const beacon_lightlarge_264 = this.add.image(398.1, 176.4, "beacon", "DefineSprite_264");
-		beacon_lightlarge_264.setOrigin(0, 0);
+		// beaconLightlarge264
+		const beaconLightlarge264 = this.add.image(398.1, 176.4, "beacon", "DefineSprite_264");
+		beaconLightlarge264.setOrigin(0, 0);
 
-		// beacon_lightlarge_332
-		const beacon_lightlarge_332 = this.add.image(398.1, 176.4, "beacon", "DefineSprite_332");
-		beacon_lightlarge_332.setOrigin(0, 0);
-		beacon_lightlarge_332.visible = false;
+		// beaconLightlarge332
+		const beaconLightlarge332 = this.add.image(398.1, 176.4, "beacon", "DefineSprite_332");
+		beaconLightlarge332.setOrigin(0, 0);
+		beaconLightlarge332.visible = false;
 
-		// beacon_lightlarge_305
-		const beacon_lightlarge_305 = this.add.sprite(423.9, 409.2671, "beacon", "DefineSprite_305/DefineSprite_305_0001");
-		beacon_lightlarge_305.setOrigin(0, 0);
+		// beaconLightlarge305
+		const beaconLightlarge305 = this.add.sprite(423.9, 409.2671, "beacon", "DefineSprite_305/DefineSprite_305_0001");
+		beaconLightlarge305.setOrigin(0, 0);
 
-		// beacon_switch_btn
-		const beacon_switch_btn = this.add.image(425.3, 428.9, "beacon", "Shape_279");
-		beacon_switch_btn.setOrigin(0, 0);
-		beacon_switch_btn.alpha = 0.001;
+		// beaconSwitchBtn
+		const beaconSwitchBtn = this.add.image(425.3, 428.9, "beacon", "Shape_279");
+		beaconSwitchBtn.setOrigin(0, 0);
+		beaconSwitchBtn.alpha = 0.001;
 
-		// beacon_lightlarge_319
-		const beacon_lightlarge_319 = this.add.image(372.9, 165.4, "beacon", "DefineSprite_319");
-		beacon_lightlarge_319.setOrigin(0, 0);
+		// beaconLightlarge319
+		const beaconLightlarge319 = this.add.image(372.9, 165.4, "beacon", "DefineSprite_319");
+		beaconLightlarge319.setOrigin(0, 0);
 
-		// beacon_lightlarge_336
-		const beacon_lightlarge_336 = this.add.image(372.9, 165.4, "beacon", "DefineSprite_336");
-		beacon_lightlarge_336.setOrigin(0, 0);
-		beacon_lightlarge_336.visible = false;
+		// beaconLightlarge336
+		const beaconLightlarge336 = this.add.image(372.9, 165.4, "beacon", "DefineSprite_336");
+		beaconLightlarge336.setOrigin(0, 0);
+		beaconLightlarge336.visible = false;
 
-		// beacon_lightlarge_321
-		const beacon_lightlarge_321 = this.add.image(337.3, -29, "beacon", "DefineSprite_321");
-		beacon_lightlarge_321.setOrigin(0, 0);
+		// beaconLightlarge321
+		const beaconLightlarge321 = this.add.image(337.3, -29, "beacon", "DefineSprite_321");
+		beaconLightlarge321.setOrigin(0, 0);
 
-		// beacon_339
-		const beacon_339 = this.add.image(106, 497.2, "beacon", "DefineSprite_339");
-		beacon_339.setOrigin(0, 0);
+		// beacon339
+		const beacon339 = this.add.image(106, 497.2, "beacon", "DefineSprite_339");
+		beacon339.setOrigin(0, 0);
 
-		// beacon_348
-		const beacon_348 = this.add.image(20.3, 604.5, "beacon", "DefineSprite_348");
-		beacon_348.setOrigin(0, 0);
+		// beacon348
+		const beacon348 = this.add.image(20.3, 604.5, "beacon", "DefineSprite_348");
+		beacon348.setOrigin(0, 0);
 
-		// beacon_interface
-		const beacon_interface = this.add.image(239, -81, "beacon", "DefineSprite_350");
-		beacon_interface.setOrigin(0, 0);
+		// beaconInterface
+		const beaconInterface = this.add.image(239, -81, "beacon", "DefineSprite_350");
+		beaconInterface.setOrigin(0, 0);
 
-		// beacon_telescope
-		const beacon_telescope = this.add.image(213.9, 387.9, "beacon", "DefineSprite_352");
-		beacon_telescope.setOrigin(0, 0);
-		beacon_telescope.visible = false;
+		// beaconTelescope
+		const beaconTelescope = this.add.image(213.9, 387.9, "beacon", "DefineSprite_352");
+		beaconTelescope.setOrigin(0, 0);
+		beaconTelescope.visible = false;
 
-		// beacon_light
-		const beacon_light = this.add.image(52.3, 566.9, "beacon", "DefineSprite_354");
-		beacon_light.setOrigin(0, 0);
-		beacon_light.visible = false;
+		// beaconLight
+		const beaconLight = this.add.image(52.3, 566.9, "beacon", "DefineSprite_354");
+		beaconLight.setOrigin(0, 0);
+		beaconLight.visible = false;
 
-		// beacon_jetpack
-		const beacon_jetpack = this.add.image(1185.1, 524.8, "beacon", "DefineSprite_356");
-		beacon_jetpack.setOrigin(0, 0);
-		beacon_jetpack.visible = false;
+		// beaconJetpack
+		const beaconJetpack = this.add.image(1185.1, 524.8, "beacon", "DefineSprite_356");
+		beaconJetpack.setOrigin(0, 0);
+		beaconJetpack.visible = false;
 
-		// beacon_block
-		const beacon_block = this.add.image(0, 0, "beacon", "DefineSprite_359");
-		beacon_block.setOrigin(0, 0);
-		beacon_block.visible = false;
+		// beaconBlock
+		const beaconBlock = this.add.image(0, 0, "beacon", "DefineSprite_359");
+		beaconBlock.setOrigin(0, 0);
+		beaconBlock.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -202,92 +202,92 @@ export class BeaconScene extends RoomScene {
 			"repeat": 0
 		});
 
-		beacon_lightlarge_264.visible = true;
-		beacon_lightlarge_332.visible = false;
-		beacon_lightlarge_305.visible = true;
-		beacon_lightlarge_319.visible = true;
-		beacon_lightlarge_336.visible = false;
-		beacon_lightlarge_321.visible = true;
+		beaconLightlarge264.visible = true;
+		beaconLightlarge332.visible = false;
+		beaconLightlarge305.visible = true;
+		beaconLightlarge319.visible = true;
+		beaconLightlarge336.visible = false;
+		beaconLightlarge321.visible = true;
 		// Creating animations ends here
 
-		// beacon_walking_trigger
-		const beacon_walking_trigger = this.physics.add.sprite(774, 449, "beacon_walking_trigger");
-		beacon_walking_trigger.alpha = 0.001;
-		beacon_walking_trigger.alphaTopLeft = 0.001;
-		beacon_walking_trigger.alphaTopRight = 0.001;
-		beacon_walking_trigger.alphaBottomLeft = 0.001;
-		beacon_walking_trigger.alphaBottomRight = 0.001;
-		beacon_walking_trigger.body.setSize(1520, 960, false);
+		// beaconWalkingTrigger
+		const beaconWalkingTrigger = this.physics.add.sprite(774, 449, "beacon_walking_trigger");
+		beaconWalkingTrigger.alpha = 0.001;
+		beaconWalkingTrigger.alphaTopLeft = 0.001;
+		beaconWalkingTrigger.alphaTopRight = 0.001;
+		beaconWalkingTrigger.alphaBottomLeft = 0.001;
+		beaconWalkingTrigger.alphaBottomRight = 0.001;
+		beaconWalkingTrigger.body.setSize(1520, 960, false);
 
-		// beacon_light_house_trigger
-		const beacon_light_house_trigger = this.add.rectangle(169, 567, 128, 128);
-		beacon_light_house_trigger.scaleX = 0.861041044414108;
-		beacon_light_house_trigger.scaleY = 0.7708025147089017;
-		beacon_light_house_trigger.alpha = 0.001;
-		beacon_light_house_trigger.isFilled = true;
-		this.physics.add.existing(beacon_light_house_trigger);
+		// beaconLightHouseTrigger
+		const beaconLightHouseTrigger = this.add.rectangle(169, 567, 128, 128);
+		beaconLightHouseTrigger.scaleX = 0.861041044414108;
+		beaconLightHouseTrigger.scaleY = 0.7708025147089017;
+		beaconLightHouseTrigger.alpha = 0.001;
+		beaconLightHouseTrigger.isFilled = true;
+		this.physics.add.existing(beaconLightHouseTrigger);
 
 		this.collisionMap = this.createCollisionMap(this, 774, 449, "beacon_walking_trigger");
 
-		// beacon_jetpack_game_trigger
-		const beacon_jetpack_game_trigger = this.add.rectangle(1328.1, 591, 286, 132.4);
-		beacon_jetpack_game_trigger.alpha = 0.001;
-		beacon_jetpack_game_trigger.isFilled = true;
-		this.physics.add.existing(beacon_jetpack_game_trigger);
+		// beaconJetpackGameTrigger
+		const beaconJetpackGameTrigger = this.add.rectangle(1328.1, 591, 286, 132.4);
+		beaconJetpackGameTrigger.alpha = 0.001;
+		beaconJetpackGameTrigger.isFilled = true;
+		this.physics.add.existing(beaconJetpackGameTrigger);
 
 		// Setting triggers starts here
-		this.triggers.push([beacon_walking_trigger, () => {
+		this.triggers.push([beaconWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 		
-		this.triggers.push([beacon_light_house_trigger, () => {
+		this.triggers.push([beaconLightHouseTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_LIGHT_HOUSE);
 		}]);
-		this.triggers.push([beacon_jetpack_game_trigger, () => {
+		this.triggers.push([beaconJetpackGameTrigger, () => {
 			onGameTrigger(this, "beacon_jetpack_game_trigger");
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		beacon_jetpack_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		beacon_telescope_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		beacon_switch_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		beaconJetpackBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		beaconTelescopeBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		beaconSwitchBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addHint(this, beacon_jetpack_btn, "jetpack_hint", 1326.9, 535.7);
+		addHint(this, beaconJetpackBtn, "jetpack_hint", 1326.9, 535.7);
 
-		beacon_jetpack_btn.on("pointerover", () => {
-			beacon_jetpack_btn_up.visible = false;
-			beacon_jetpack_btn_down_over.visible = true;
-			beacon_jetpack_btn_down_over.play("beacon_jetpack_btn_down_over_animation_play");
+		beaconJetpackBtn.on("pointerover", () => {
+			beaconJetpackBtnUp.visible = false;
+			beaconJetpackBtnDownOver.visible = true;
+			beaconJetpackBtnDownOver.play("beacon_jetpack_btn_down_over_animation_play");
 			this.audioManager.play("beacon_sfx_PlatformOpen");
 		});
 
-		beacon_jetpack_btn.on("pointerout", () => {
-			beacon_jetpack_btn_up.visible = true;
-			beacon_jetpack_btn_down_over.visible = false;
-			beacon_jetpack_btn_down_over.stop();
+		beaconJetpackBtn.on("pointerout", () => {
+			beaconJetpackBtnUp.visible = true;
+			beaconJetpackBtnDownOver.visible = false;
+			beaconJetpackBtnDownOver.stop();
 			this.audioManager.play("beacon_sfx_PlatformClose");
 		});
 
-		beacon_telescope_btn.on("pointerup", () => {
+		beaconTelescopeBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CLOSEUP_TELESCOPE);
 		});
 
-		beacon_switch_btn.on("pointerup", () => {
+		beaconSwitchBtn.on("pointerup", () => {
 			this.lightOn = !this.lightOn;
-			beacon_lightlarge_264.visible = this.lightOn;
-			beacon_lightlarge_332.visible = !this.lightOn;
-			beacon_lightlarge_319.visible = this.lightOn;
-			beacon_lightlarge_336.visible = !this.lightOn;
+			beaconLightlarge264.visible = this.lightOn;
+			beaconLightlarge332.visible = !this.lightOn;
+			beaconLightlarge319.visible = this.lightOn;
+			beaconLightlarge336.visible = !this.lightOn;
 
 			if(this.lightOn) {
-				beacon_lightlarge_305.play("beacon_lightlarge_305_on_animation_play");
+				beaconLightlarge305.play("beacon_lightlarge_305_on_animation_play");
 				return;
 			}
 
-			beacon_lightlarge_305.play("beacon_lightlarge_305_off_animation_play");
+			beaconLightlarge305.play("beacon_lightlarge_305_off_animation_play");
 		});
 		// All interactive events end here
 

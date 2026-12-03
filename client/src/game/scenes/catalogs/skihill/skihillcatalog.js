@@ -26,63 +26,63 @@ export class SkiHillCatalogScene extends BaseScene {
 	}
 
 	createContent() {
-		// skihillcatalog_overlay
-		const skihillcatalog_overlay = this.add.rectangle(0, 0, 1520, 960, 0xffffff, 0.4);
-		skihillcatalog_overlay.setOrigin(0, 0);
+		// skihillcatalogOverlay
+		const skihillcatalogOverlay = this.add.rectangle(0, 0, 1520, 960, 0xffffff, 0.4);
+		skihillcatalogOverlay.setOrigin(0, 0);
 
-		// skihillcatalog_catalog
-		const skihillcatalog_catalog = this.add.image(412, 4, "skihillcatalog", "skihillcatalog/catalog");
-		skihillcatalog_catalog.setOrigin(0, 0);
+		// skihillcatalogCatalog
+		const skihillcatalogCatalog = this.add.image(412, 4, "skihillcatalog", "skihillcatalog/catalog");
+		skihillcatalogCatalog.setOrigin(0, 0);
 
-		// skihillcatalog_toboggan_buy_button
-		const skihillcatalog_toboggan_buy_button = this.add.image(895, 537, "skihillcatalog", "skihillcatalog/tobogganBuy");
-		skihillcatalog_toboggan_buy_button.setOrigin(0, 0);
+		// skihillcatalogTobogganBuyButton
+		const skihillcatalogTobogganBuyButton = this.add.image(895, 537, "skihillcatalog", "skihillcatalog/tobogganBuy");
+		skihillcatalogTobogganBuyButton.setOrigin(0, 0);
 
-		// skihillcatalog_pink_sled_buy_button
-		const skihillcatalog_pink_sled_buy_button = this.add.image(577, 598, "skihillcatalog", "skihillcatalog/pinkSledBuy");
-		skihillcatalog_pink_sled_buy_button.setOrigin(0, 0);
+		// skihillcatalogPinkSledBuyButton
+		const skihillcatalogPinkSledBuyButton = this.add.image(577, 598, "skihillcatalog", "skihillcatalog/pinkSledBuy");
+		skihillcatalogPinkSledBuyButton.setOrigin(0, 0);
 
-		// skihillcatalog_green_sled_buy_button
-		const skihillcatalog_green_sled_buy_button = this.add.image(754, 774, "skihillcatalog", "skihillcatalog/greenSledBuy");
-		skihillcatalog_green_sled_buy_button.setOrigin(0, 0);
+		// skihillcatalogGreenSledBuyButton
+		const skihillcatalogGreenSledBuyButton = this.add.image(754, 774, "skihillcatalog", "skihillcatalog/greenSledBuy");
+		skihillcatalogGreenSledBuyButton.setOrigin(0, 0);
 
-		// skihillcatalog_close_button
-		const skihillcatalog_close_button = this.add.image(1060, 0, "skihillcatalog", "skihillcatalog/close");
-		skihillcatalog_close_button.setOrigin(0, 0);
+		// skihillcatalogCloseButton
+		const skihillcatalogCloseButton = this.add.image(1060, 0, "skihillcatalog", "skihillcatalog/close");
+		skihillcatalogCloseButton.setOrigin(0, 0);
 
-		// skihillcatalog_coins_text
-		const skihillcatalog_coins_text = this.add.text(770, 923, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		// skihillcatalogCoinsText
+		const skihillcatalogCoinsText = this.add.text(770, 923, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "28px",
 			color: "#000000"
 		});
-		skihillcatalog_coins_text.setOrigin(0.5, 0.5);
+		skihillcatalogCoinsText.setOrigin(0.5, 0.5);
 
 		// Setting all interactives sprites starts here
-		skihillcatalog_overlay.setInteractive();
-		skihillcatalog_toboggan_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skihillcatalog_pink_sled_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skihillcatalog_green_sled_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skihillcatalog_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skihillcatalogOverlay.setInteractive();
+		skihillcatalogTobogganBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skihillcatalogPinkSledBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skihillcatalogGreenSledBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skihillcatalogCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		skihillcatalog_toboggan_buy_button.on("pointerup", () => {
+		skihillcatalogTobogganBuyButton.on("pointerup", () => {
 			// TODO: buy item 5021 (toboggan)
 			showFeatureNotAdded();
 		});
 
-		skihillcatalog_pink_sled_buy_button.on("pointerup", () => {
+		skihillcatalogPinkSledBuyButton.on("pointerup", () => {
 			// TODO: buy item 5047 (pink racing sled)
 			showFeatureNotAdded();
 		});
 
-		skihillcatalog_green_sled_buy_button.on("pointerup", () => {
+		skihillcatalogGreenSledBuyButton.on("pointerup", () => {
 			// TODO: buy item 5046 (green racing sled)
 			showFeatureNotAdded();
 		});
 
-		skihillcatalog_close_button.on("pointerup", () => {
+		skihillcatalogCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_SKI_HILL);
 		});
 		// All interactive events end here

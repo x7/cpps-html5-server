@@ -74,154 +74,154 @@ export class SnowFortsScene extends RoomScene {
 	}
 
 	createContent() {
-		// snowforts_weather_effects
-		const snowforts_weather_effects = this.add.image(-1520, -160, "snowforts", "DefineSprite_174");
-		snowforts_weather_effects.setOrigin(0, 0);
+		// snowfortsWeatherEffects
+		const snowfortsWeatherEffects = this.add.image(-1520, -160, "snowforts", "DefineSprite_174");
+		snowfortsWeatherEffects.setOrigin(0, 0);
 
-		// snowforts_background_179
-		const snowforts_background_179 = this.add.image(-139.9, 90.9, "snowforts", "DefineSprite_179");
-		snowforts_background_179.setOrigin(0, 0);
+		// snowfortsBackground179
+		const snowfortsBackground179 = this.add.image(-139.9, 90.9, "snowforts", "DefineSprite_179");
+		snowfortsBackground179.setOrigin(0, 0);
 
-		// snowforts_town_btn
-		const snowforts_town_btn = this.add.image(-20, 90, "snowforts", "Shape_180");
-		snowforts_town_btn.setOrigin(0, 0);
-		snowforts_town_btn.alpha = 0.001;
+		// snowfortsTownBtn
+		const snowfortsTownBtn = this.add.image(-20, 90, "snowforts", "Shape_180");
+		snowfortsTownBtn.setOrigin(0, 0);
+		snowfortsTownBtn.alpha = 0.001;
 
-		// snowforts_rink_btn
-		const snowforts_rink_btn = this.add.image(250, 90, "snowforts", "Shape_182");
-		snowforts_rink_btn.setOrigin(0, 0);
-		snowforts_rink_btn.alpha = 0.001;
+		// snowfortsRinkBtn
+		const snowfortsRinkBtn = this.add.image(250, 90, "snowforts", "Shape_182");
+		snowfortsRinkBtn.setOrigin(0, 0);
+		snowfortsRinkBtn.alpha = 0.001;
 
-		// snowforts_plaza_btn
-		const snowforts_plaza_btn = this.add.image(1280, 90, "snowforts", "Shape_184");
-		snowforts_plaza_btn.setOrigin(0, 0);
-		snowforts_plaza_btn.alpha = 0.001;
+		// snowfortsPlazaBtn
+		const snowfortsPlazaBtn = this.add.image(1280, 90, "snowforts", "Shape_184");
+		snowfortsPlazaBtn.setOrigin(0, 0);
+		snowfortsPlazaBtn.alpha = 0.001;
 
-		// snowforts_clocktower
-		const snowforts_clocktower = this.add.sprite(954, -17, "snowfortsclock", "clocktower/clocktower0001");
-		snowforts_clocktower.setOrigin(0, 0);
+		// snowfortsClocktower
+		const snowfortsClocktower = this.add.sprite(954, -17, "snowfortsclock", "clocktower/clocktower0001");
+		snowfortsClocktower.setOrigin(0, 0);
 
-		// snowforts_clocktower_time_text
-		const snowforts_clocktower_time_text = this.add.text(1099, 174, "", {
+		// snowfortsClocktowerTimeText
+		const snowfortsClocktowerTimeText = this.add.text(1099, 174, "", {
 			fontFamily: "cplcd",
 			fontSize: "56px",
 			color: "#dbedf0",
 			align: "center"
 		});
-		snowforts_clocktower_time_text.setOrigin(0.5, 0.5);
-		snowforts_clocktower_time_text.scaleY = 1.514;
-		snowforts_clocktower_time_text.angle = 1.05;
+		snowfortsClocktowerTimeText.setOrigin(0.5, 0.5);
+		snowfortsClocktowerTimeText.scaleY = 1.514;
+		snowfortsClocktowerTimeText.angle = 1.05;
 
-		// snowforts_clocktower_meridiem_text
-		const snowforts_clocktower_meridiem_text = this.add.text(1159, 160, "", {
+		// snowfortsClocktowerMeridiemText
+		const snowfortsClocktowerMeridiemText = this.add.text(1159, 160, "", {
 			fontFamily: "cplcd",
 			fontSize: "36px",
 			color: "#dbedf0"
 		});
-		snowforts_clocktower_meridiem_text.setOrigin(0, 0.5);
-		snowforts_clocktower_meridiem_text.angle = -1;
+		snowfortsClocktowerMeridiemText.setOrigin(0, 0.5);
+		snowfortsClocktowerMeridiemText.angle = -1;
 
-		// snowforts_clocktower_day_text
-		const snowforts_clocktower_day_text = this.add.text(1116, 234, "", {
+		// snowfortsClocktowerDayText
+		const snowfortsClocktowerDayText = this.add.text(1116, 234, "", {
 			fontFamily: "cpCCComicrazyBoldItal",
 			fontSize: "16px",
 			color: "#ffffff",
 			align: "center"
 		});
-		snowforts_clocktower_day_text.setOrigin(0.5, 0.5);
-		snowforts_clocktower_day_text.scaleX = 0.91;
-		snowforts_clocktower_day_text.angle = 4.3;
+		snowfortsClocktowerDayText.setOrigin(0.5, 0.5);
+		snowfortsClocktowerDayText.scaleX = 0.91;
+		snowfortsClocktowerDayText.angle = 4.3;
 
-		// snowforts_254
-		const snowforts_254 = this.add.image(1284.6, 576.4, "snowforts", "DefineSprite_254");
-		snowforts_254.setOrigin(0, 0);
+		// snowforts254
+		const snowforts254 = this.add.image(1284.6, 576.4, "snowforts", "DefineSprite_254");
+		snowforts254.setOrigin(0, 0);
 
-		// snowforts_256
-		const snowforts_256 = this.add.image(813.7, 637.7, "snowforts", "DefineSprite_256");
-		snowforts_256.setOrigin(0, 0);
+		// snowforts256
+		const snowforts256 = this.add.image(813.7, 637.7, "snowforts", "DefineSprite_256");
+		snowforts256.setOrigin(0, 0);
 
-		// snowforts_258
-		const snowforts_258 = this.add.image(294.4, 403.4, "snowforts", "DefineSprite_258");
-		snowforts_258.setOrigin(0, 0);
+		// snowforts258
+		const snowforts258 = this.add.image(294.4, 403.4, "snowforts", "DefineSprite_258");
+		snowforts258.setOrigin(0, 0);
 
-		// snowforts_orangeflag
-		const snowforts_orangeflag = this.add.sprite(386.648, 422.161, "snowforts", "DefineSprite_278/DefineSprite_278_0001");
-		snowforts_orangeflag.setOrigin(0, 0);
-		snowforts_orangeflag.scaleX = 1.4689;
-		snowforts_orangeflag.scaleY = 1.4936;
+		// snowfortsOrangeflag
+		const snowfortsOrangeflag = this.add.sprite(386.648, 422.161, "snowforts", "DefineSprite_278/DefineSprite_278_0001");
+		snowfortsOrangeflag.setOrigin(0, 0);
+		snowfortsOrangeflag.scaleX = 1.4689;
+		snowfortsOrangeflag.scaleY = 1.4936;
 
-		// snowforts_281
-		const snowforts_281 = this.add.image(613.9, 571.8, "snowforts", "DefineSprite_281");
-		snowforts_281.setOrigin(0, 0);
+		// snowforts281
+		const snowforts281 = this.add.image(613.9, 571.8, "snowforts", "DefineSprite_281");
+		snowforts281.setOrigin(0, 0);
 
-		// snowforts_283
-		const snowforts_283 = this.add.image(515.8, 701.7, "snowforts", "DefineSprite_283");
-		snowforts_283.setOrigin(0, 0);
+		// snowforts283
+		const snowforts283 = this.add.image(515.8, 701.7, "snowforts", "DefineSprite_283");
+		snowforts283.setOrigin(0, 0);
 
-		// snowforts_285
-		const snowforts_285 = this.add.image(1026.1, 387.7, "snowforts", "DefineSprite_285");
-		snowforts_285.setOrigin(0, 0);
+		// snowforts285
+		const snowforts285 = this.add.image(1026.1, 387.7, "snowforts", "DefineSprite_285");
+		snowforts285.setOrigin(0, 0);
 
-		// snowforts_287
-		const snowforts_287 = this.add.image(716.9, 412.9, "snowforts", "DefineSprite_287");
-		snowforts_287.setOrigin(0, 0);
+		// snowforts287
+		const snowforts287 = this.add.image(716.9, 412.9, "snowforts", "DefineSprite_287");
+		snowforts287.setOrigin(0, 0);
 
-		// snowforts_289
-		const snowforts_289 = this.add.image(850, 380.5, "snowforts", "DefineSprite_289");
-		snowforts_289.setOrigin(0, 0);
+		// snowforts289
+		const snowforts289 = this.add.image(850, 380.5, "snowforts", "DefineSprite_289");
+		snowforts289.setOrigin(0, 0);
 
-		// snowforts_291
-		const snowforts_291 = this.add.image(707.2, 299.9, "snowforts", "DefineSprite_291");
-		snowforts_291.setOrigin(0, 0);
+		// snowforts291
+		const snowforts291 = this.add.image(707.2, 299.9, "snowforts", "DefineSprite_291");
+		snowforts291.setOrigin(0, 0);
 
-		// snowforts_orangeflag_2
-		const snowforts_orangeflag_2 = this.add.sprite(756.0207, 297.9188, "snowforts", "DefineSprite_278/DefineSprite_278_0001");
-		snowforts_orangeflag_2.setOrigin(0, 0);
-		snowforts_orangeflag_2.scaleX = 1.0396;
-		snowforts_orangeflag_2.scaleY = 1.0571;
-		snowforts_orangeflag_2.angle = 15.0005;
-		snowforts_orangeflag_2.setTint(0x385cff);
+		// snowfortsOrangeflag2
+		const snowfortsOrangeflag2 = this.add.sprite(756.0207, 297.9188, "snowforts", "DefineSprite_278/DefineSprite_278_0001");
+		snowfortsOrangeflag2.setOrigin(0, 0);
+		snowfortsOrangeflag2.scaleX = 1.0396;
+		snowfortsOrangeflag2.scaleY = 1.0571;
+		snowfortsOrangeflag2.angle = 15.0005;
+		snowfortsOrangeflag2.setTint(0x385cff);
 
-		// snowforts_294
-		const snowforts_294 = this.add.image(1144, 478.9, "snowforts", "DefineSprite_294");
-		snowforts_294.setOrigin(0, 0);
+		// snowforts294
+		const snowforts294 = this.add.image(1144, 478.9, "snowforts", "DefineSprite_294");
+		snowforts294.setOrigin(0, 0);
 
-		// snowforts_296
-		const snowforts_296 = this.add.image(965.8, 415.3, "snowforts", "DefineSprite_296");
-		snowforts_296.setOrigin(0, 0);
+		// snowforts296
+		const snowforts296 = this.add.image(965.8, 415.3, "snowforts", "DefineSprite_296");
+		snowforts296.setOrigin(0, 0);
 
-		// snowforts_interface
-		const snowforts_interface = this.add.image(239, -81, "snowforts", "DefineSprite_298");
-		snowforts_interface.setOrigin(0, 0);
+		// snowfortsInterface
+		const snowfortsInterface = this.add.image(239, -81, "snowforts", "DefineSprite_298");
+		snowfortsInterface.setOrigin(0, 0);
 
-		// snowforts_block
-		const snowforts_block = this.add.image(0, 0, "snowforts", "DefineSprite_300");
-		snowforts_block.setOrigin(0, 0);
-		snowforts_block.visible = false;
+		// snowfortsBlock
+		const snowfortsBlock = this.add.image(0, 0, "snowforts", "DefineSprite_300");
+		snowfortsBlock.setOrigin(0, 0);
+		snowfortsBlock.visible = false;
 
-		// snowforts_town
-		const snowforts_town = this.add.image(-1.5449, 475.1836, "snowforts", "DefineSprite_302");
-		snowforts_town.setOrigin(0, 0);
-		snowforts_town.scaleX = 1.4342;
-		snowforts_town.scaleY = 1.4385;
-		snowforts_town.angle = -29.5;
-		snowforts_town.visible = false;
+		// snowfortsTown
+		const snowfortsTown = this.add.image(-1.5449, 475.1836, "snowforts", "DefineSprite_302");
+		snowfortsTown.setOrigin(0, 0);
+		snowfortsTown.scaleX = 1.4342;
+		snowfortsTown.scaleY = 1.4385;
+		snowfortsTown.angle = -29.5;
+		snowfortsTown.visible = false;
 
-		// snowforts_rink
-		const snowforts_rink = this.add.image(391.8296, 283.0813, "snowforts", "DefineSprite_302");
-		snowforts_rink.setOrigin(0, 0);
-		snowforts_rink.scaleX = 1.4328;
-		snowforts_rink.scaleY = 1.4371;
-		snowforts_rink.angle = -10.5009;
-		snowforts_rink.visible = false;
+		// snowfortsRink
+		const snowfortsRink = this.add.image(391.8296, 283.0813, "snowforts", "DefineSprite_302");
+		snowfortsRink.setOrigin(0, 0);
+		snowfortsRink.scaleX = 1.4328;
+		snowfortsRink.scaleY = 1.4371;
+		snowfortsRink.angle = -10.5009;
+		snowfortsRink.visible = false;
 
-		// snowforts_plaza
-		const snowforts_plaza = this.add.image(1368.9226, 262.9017, "snowforts", "DefineSprite_302");
-		snowforts_plaza.setOrigin(0, 0);
-		snowforts_plaza.scaleX = 1.4283;
-		snowforts_plaza.scaleY = 1.4326;
-		snowforts_plaza.angle = 45.5026;
-		snowforts_plaza.visible = false;
+		// snowfortsPlaza
+		const snowfortsPlaza = this.add.image(1368.9226, 262.9017, "snowforts", "DefineSprite_302");
+		snowfortsPlaza.setOrigin(0, 0);
+		snowfortsPlaza.scaleX = 1.4283;
+		snowfortsPlaza.scaleY = 1.4326;
+		snowfortsPlaza.angle = 45.5026;
+		snowfortsPlaza.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -257,80 +257,80 @@ export class SnowFortsScene extends RoomScene {
 			"repeat": 0
 		});
 
-		snowforts_orangeflag.play("snowforts_orangeflag_animation_play");
-		snowforts_orangeflag_2.play("snowforts_orangeflag_2_animation_play");
+		snowfortsOrangeflag.play("snowforts_orangeflag_animation_play");
+		snowfortsOrangeflag2.play("snowforts_orangeflag_2_animation_play");
 		// Creating animations ends here
 
-		// snow_forts_walking_trigger
-		const snow_forts_walking_trigger = this.physics.add.sprite(752, 480, "snow_forts_walking_trigger");
-		snow_forts_walking_trigger.alpha = 0.001;
-		snow_forts_walking_trigger.alphaTopLeft = 0.001;
-		snow_forts_walking_trigger.alphaTopRight = 0.001;
-		snow_forts_walking_trigger.alphaBottomLeft = 0.001;
-		snow_forts_walking_trigger.alphaBottomRight = 0.001;
-		snow_forts_walking_trigger.body.setSize(1520, 960, false);
+		// snowFortsWalkingTrigger
+		const snowFortsWalkingTrigger = this.physics.add.sprite(752, 480, "snow_forts_walking_trigger");
+		snowFortsWalkingTrigger.alpha = 0.001;
+		snowFortsWalkingTrigger.alphaTopLeft = 0.001;
+		snowFortsWalkingTrigger.alphaTopRight = 0.001;
+		snowFortsWalkingTrigger.alphaBottomLeft = 0.001;
+		snowFortsWalkingTrigger.alphaBottomRight = 0.001;
+		snowFortsWalkingTrigger.body.setSize(1520, 960, false);
 
-		// snow_forts_plaza_trigger
-		const snow_forts_plaza_trigger = this.add.rectangle(1454, 440, 128, 128);
-		snow_forts_plaza_trigger.scaleX = 1.3915072266485704;
-		snow_forts_plaza_trigger.scaleY = 0.44837313355325203;
-		snow_forts_plaza_trigger.alpha = 0.001;
-		snow_forts_plaza_trigger.isFilled = true;
-		this.physics.add.existing(snow_forts_plaza_trigger);
+		// snowFortsPlazaTrigger
+		const snowFortsPlazaTrigger = this.add.rectangle(1454, 440, 128, 128);
+		snowFortsPlazaTrigger.scaleX = 1.3915072266485704;
+		snowFortsPlazaTrigger.scaleY = 0.44837313355325203;
+		snowFortsPlazaTrigger.alpha = 0.001;
+		snowFortsPlazaTrigger.isFilled = true;
+		this.physics.add.existing(snowFortsPlazaTrigger);
 
-		// snow_forts_town_trigger
-		const snow_forts_town_trigger = this.add.rectangle(167, 471, 128, 128);
-		snow_forts_town_trigger.scaleX = 2.3324957018156485;
-		snow_forts_town_trigger.scaleY = 0.44837313355325203;
-		snow_forts_town_trigger.alpha = 0.001;
-		snow_forts_town_trigger.isFilled = true;
-		this.physics.add.existing(snow_forts_town_trigger);
+		// snowFortsTownTrigger
+		const snowFortsTownTrigger = this.add.rectangle(167, 471, 128, 128);
+		snowFortsTownTrigger.scaleX = 2.3324957018156485;
+		snowFortsTownTrigger.scaleY = 0.44837313355325203;
+		snowFortsTownTrigger.alpha = 0.001;
+		snowFortsTownTrigger.isFilled = true;
+		this.physics.add.existing(snowFortsTownTrigger);
 
-		// snow_forts_stadium_trigger
-		const snow_forts_stadium_trigger = this.add.rectangle(550, 366, 128, 128);
-		snow_forts_stadium_trigger.scaleX = 1.3915072266485704;
-		snow_forts_stadium_trigger.scaleY = 0.44837313355325203;
-		snow_forts_stadium_trigger.alpha = 0.001;
-		snow_forts_stadium_trigger.isFilled = true;
-		this.physics.add.existing(snow_forts_stadium_trigger);
+		// snowFortsStadiumTrigger
+		const snowFortsStadiumTrigger = this.add.rectangle(550, 366, 128, 128);
+		snowFortsStadiumTrigger.scaleX = 1.3915072266485704;
+		snowFortsStadiumTrigger.scaleY = 0.44837313355325203;
+		snowFortsStadiumTrigger.alpha = 0.001;
+		snowFortsStadiumTrigger.isFilled = true;
+		this.physics.add.existing(snowFortsStadiumTrigger);
 
 		this.collisionMap = this.createCollisionMap(this, 752, 480, "snow_forts_walking_trigger");
 
 		// Setting triggers starts here
-		this.triggers.push([snow_forts_walking_trigger, () => {
+		this.triggers.push([snowFortsWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([snow_forts_plaza_trigger, () => {
+		this.triggers.push([snowFortsPlazaTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
 		}]);
 
-		this.triggers.push([snow_forts_town_trigger, () => {
+		this.triggers.push([snowFortsTownTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_TOWN);
 		}]);
 
-		this.triggers.push([snow_forts_stadium_trigger, () => {
+		this.triggers.push([snowFortsStadiumTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_ICE_RINK);
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		snowforts_town_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
-		snowforts_rink_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
-		snowforts_plaza_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		snowfortsTownBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		snowfortsRinkBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		snowfortsPlazaBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		// Setting all interactives sprites ends here
 
-		updateClockTower(snowforts_clocktower_time_text, snowforts_clocktower_meridiem_text, snowforts_clocktower_day_text);
+		updateClockTower(snowfortsClocktowerTimeText, snowfortsClocktowerMeridiemText, snowfortsClocktowerDayText);
 		this.time.addEvent({
 			delay: 1000,
 			loop: true,
 			callback: () => {
-				updateClockTower(snowforts_clocktower_time_text, snowforts_clocktower_meridiem_text, snowforts_clocktower_day_text);
+				updateClockTower(snowfortsClocktowerTimeText, snowfortsClocktowerMeridiemText, snowfortsClocktowerDayText);
 			}
 		});
 
 		this.events.on("snowball-land", (snowBallManager, snowball, x, y) => {
-			hitClockTarget(snowforts_clocktower, snowBallManager, snowball, x, y);
+			hitClockTarget(snowfortsClocktower, snowBallManager, snowball, x, y);
 		});
 
 		this.events.once("shutdown", () => {

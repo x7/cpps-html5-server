@@ -26,43 +26,43 @@ export class SkiLodgeCatalogScene extends BaseScene {
 	}
 
 	createContent() {
-		// skilodgecatalog_overlay
-		const skilodgecatalog_overlay = this.add.rectangle(0, 0, 1520, 960, 0xffffff, 0.4);
-		skilodgecatalog_overlay.setOrigin(0, 0);
+		// skilodgecatalogOverlay
+		const skilodgecatalogOverlay = this.add.rectangle(0, 0, 1520, 960, 0xffffff, 0.4);
+		skilodgecatalogOverlay.setOrigin(0, 0);
 
-		// skilodgecatalog_catalog
-		const skilodgecatalog_catalog = this.add.image(413, 2, "skilodgecatalog", "skilodgecatalog/catalog");
-		skilodgecatalog_catalog.setOrigin(0, 0);
+		// skilodgecatalogCatalog
+		const skilodgecatalogCatalog = this.add.image(413, 2, "skilodgecatalog", "skilodgecatalog/catalog");
+		skilodgecatalogCatalog.setOrigin(0, 0);
 
-		// skilodgecatalog_rod_buy_button
-		const skilodgecatalog_rod_buy_button = this.add.image(629, 473, "skilodgecatalog", "skilodgecatalog/rodBuy");
-		skilodgecatalog_rod_buy_button.setOrigin(0, 0);
+		// skilodgecatalogRodBuyButton
+		const skilodgecatalogRodBuyButton = this.add.image(629, 473, "skilodgecatalog", "skilodgecatalog/rodBuy");
+		skilodgecatalogRodBuyButton.setOrigin(0, 0);
 
-		// skilodgecatalog_close_button
-		const skilodgecatalog_close_button = this.add.image(1060, 0, "skilodgecatalog", "skilodgecatalog/close");
-		skilodgecatalog_close_button.setOrigin(0, 0);
+		// skilodgecatalogCloseButton
+		const skilodgecatalogCloseButton = this.add.image(1060, 0, "skilodgecatalog", "skilodgecatalog/close");
+		skilodgecatalogCloseButton.setOrigin(0, 0);
 
-		// skilodgecatalog_coins_text
-		const skilodgecatalog_coins_text = this.add.text(770, 923, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		// skilodgecatalogCoinsText
+		const skilodgecatalogCoinsText = this.add.text(770, 923, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "28px",
 			color: "#000000"
 		});
-		skilodgecatalog_coins_text.setOrigin(0.5, 0.5);
+		skilodgecatalogCoinsText.setOrigin(0.5, 0.5);
 
 		// Setting all interactives sprites starts here
-		skilodgecatalog_overlay.setInteractive();
-		skilodgecatalog_rod_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodgecatalog_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgecatalogOverlay.setInteractive();
+		skilodgecatalogRodBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgecatalogCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		skilodgecatalog_rod_buy_button.on("pointerup", () => {
+		skilodgecatalogRodBuyButton.on("pointerup", () => {
 			// TODO: buy item 321 (flashing lure fishing rod)
 			showFeatureNotAdded();
 		});
 
-		skilodgecatalog_close_button.on("pointerup", () => {
+		skilodgecatalogCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_SKI_LODGE);
 		});
 		// All interactive events end here

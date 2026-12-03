@@ -35,62 +35,62 @@ export class InterfacePlayerCardScene extends BaseScene {
     createContent() {
         const textStyle = { fontFamily: "cpBurbankSmall", fontSize: "20px", color: "#000000" };
 
-        // playercard_container
-        const playercard_container = this.add.container(0, 0);
+        // playercardContainer
+        const playercardContainer = this.add.container(0, 0);
 
-        // playercard_background
+        // playercardBackground
         let backgroundFrame = "playercard/cardOther";
         if(this.isMine) {
             backgroundFrame = "playercard/cardMine";
         }
 
-        const playercard_background = this.add.image(210, 111, "playercard", backgroundFrame);
-        playercard_background.setOrigin(0, 0);
-        playercard_container.add(playercard_background);
+        const playercardBackground = this.add.image(210, 111, "playercard", backgroundFrame);
+        playercardBackground.setOrigin(0, 0);
+        playercardContainer.add(playercardBackground);
 
-        // playercard_body
-        const playercard_body = this.add.image(307, 317, "playercard", "playercard/body");
-        playercard_body.setOrigin(0, 0);
-        playercard_body.setTint(parseInt(playerColors[DEFAULT_COLOUR], 16));
-        playercard_body.setTintMode(Phaser.TintModes.FILL);
-        playercard_container.add(playercard_body);
+        // playercardBody
+        const playercardBody = this.add.image(307, 317, "playercard", "playercard/body");
+        playercardBody.setOrigin(0, 0);
+        playercardBody.setTint(parseInt(playerColors[DEFAULT_COLOUR], 16));
+        playercardBody.setTintMode(Phaser.TintModes.FILL);
+        playercardContainer.add(playercardBody);
 
-        // playercard_outline
-        const playercard_outline = this.add.image(301, 314, "playercard", "playercard/outline");
-        playercard_outline.setOrigin(0, 0);
-        playercard_container.add(playercard_outline);
+        // playercardOutline
+        const playercardOutline = this.add.image(301, 314, "playercard", "playercard/outline");
+        playercardOutline.setOrigin(0, 0);
+        playercardContainer.add(playercardOutline);
 
-        // playercard_name
-        const playercard_name = this.add.text(443.5, 190, this.username, { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#000000" });
-        playercard_name.setOrigin(0.5, 0);
-        playercard_container.add(playercard_name);
+        // playercardName
+        const playercardName = this.add.text(443.5, 190, this.username, { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#000000" });
+        playercardName.setOrigin(0.5, 0);
+        playercardContainer.add(playercardName);
 
-        // playercard_close_button
-        const playercard_close_button = this.add.image(589, 177, "playercard", "playercard/close");
-        playercard_close_button.setOrigin(0, 0);
-        playercard_container.add(playercard_close_button);
+        // playercardCloseButton
+        const playercardCloseButton = this.add.image(589, 177, "playercard", "playercard/close");
+        playercardCloseButton.setOrigin(0, 0);
+        playercardContainer.add(playercardCloseButton);
 
-        this.background = playercard_background;
+        this.background = playercardBackground;
         if(this.isMine) {
-            this.createMyCard(playercard_container, textStyle);
+            this.createMyCard(playercardContainer, textStyle);
         }
 
         // Setting all interactives sprites starts here
-        playercard_background.setInteractive({ pixelPerfect: true });
-        playercard_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        playercardBackground.setInteractive({ pixelPerfect: true });
+        playercardCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
         // Setting all interactives sprites ends here
 
         // All interactive events start here
-        addButtonStates(playercard_close_button, "playercard/close");
+        addButtonStates(playercardCloseButton, "playercard/close");
 
-        playercard_close_button.on("pointerup", () => {
+        playercardCloseButton.on("pointerup", () => {
             this.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
         });
 
-        playercard_background.on("pointerdown", (pointer) => {
+        playercardBackground.on("pointerdown", (pointer) => {
             this.drag = {
-                x: pointer.x - playercard_container.x,
-                y: pointer.y - playercard_container.y
+                x: pointer.x - playercardContainer.x,
+                y: pointer.y - playercardContainer.y
             };
         });
 
@@ -99,8 +99,8 @@ export class InterfacePlayerCardScene extends BaseScene {
                 return;
             }
 
-            playercard_container.x = pointer.x - this.drag.x;
-            playercard_container.y = pointer.y - this.drag.y;
+            playercardContainer.x = pointer.x - this.drag.x;
+            playercardContainer.y = pointer.y - this.drag.y;
         });
 
         this.input.on("pointerup", () => {
@@ -114,91 +114,91 @@ export class InterfacePlayerCardScene extends BaseScene {
     createMyCard(container, textStyle) {
         const client = ClientPenguin.getClient();
 
-        // playercard_stamps_button
-        const playercard_stamps_button = this.add.image(232.4, 696.8, "playercard", "playercard/stamps");
-        playercard_stamps_button.setOrigin(0, 0);
-        container.add(playercard_stamps_button);
+        // playercardStampsButton
+        const playercardStampsButton = this.add.image(232.4, 696.8, "playercard", "playercard/stamps");
+        playercardStampsButton.setOrigin(0, 0);
+        container.add(playercardStampsButton);
 
-        // playercard_coins
-        const playercard_coins = this.add.text(298, 667, `Your Coins: ${client.getCoins()}`, textStyle);
-        container.add(playercard_coins);
+        // playercardCoins
+        const playercardCoins = this.add.text(298, 667, `Your Coins: ${client.getCoins()}`, textStyle);
+        container.add(playercardCoins);
 
-        // playercard_stamps
-        const playercard_stamps = this.add.text(298, 714, "Your Stamps: 0/355", textStyle);
-        container.add(playercard_stamps);
+        // playercardStamps
+        const playercardStamps = this.add.text(298, 714, "Your Stamps: 0/355", textStyle);
+        container.add(playercardStamps);
 
-        // playercard_inventory
-        const playercard_inventory = this.add.container(0, 0);
-        playercard_inventory.visible = false;
-        container.add(playercard_inventory);
+        // playercardInventory
+        const playercardInventory = this.add.container(0, 0);
+        playercardInventory.visible = false;
+        container.add(playercardInventory);
 
-        // playercard_page_prev
-        const playercard_page_prev = this.add.image(1089, 178, "playercard", "playercard/pagePrev");
-        playercard_page_prev.setOrigin(0, 0);
+        // playercardPagePrev
+        const playercardPagePrev = this.add.image(1089, 178, "playercard", "playercard/pagePrev");
+        playercardPagePrev.setOrigin(0, 0);
 
-        // playercard_page_next
-        const playercard_page_next = this.add.image(1089, 648, "playercard", "playercard/pageNext");
-        playercard_page_next.setOrigin(0, 0);
+        // playercardPageNext
+        const playercardPageNext = this.add.image(1089, 648, "playercard", "playercard/pageNext");
+        playercardPageNext.setOrigin(0, 0);
 
-        // playercard_sort_bar
-        const playercard_sort_bar = this.add.image(736, 725, "playercard", "playercard/sortBar");
-        playercard_sort_bar.setOrigin(0, 0);
+        // playercardSortBar
+        const playercardSortBar = this.add.image(736, 725, "playercard", "playercard/sortBar");
+        playercardSortBar.setOrigin(0, 0);
 
-        playercard_inventory.add([playercard_page_prev, playercard_page_next, playercard_sort_bar]);
+        playercardInventory.add([playercardPagePrev, playercardPageNext, playercardSortBar]);
 
-        // playercard_sort_label
-        const playercard_sort_label = this.add.text(902, 746, "Head Items", { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#000000" });
-        playercard_sort_label.setOrigin(0.5, 0);
+        // playercardSortLabel
+        const playercardSortLabel = this.add.text(902, 746, "Head Items", { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#000000" });
+        playercardSortLabel.setOrigin(0.5, 0);
 
-        this.sortLabel = playercard_sort_label;
-        createSortMenu(this, playercard_inventory);
+        this.sortLabel = playercardSortLabel;
+        createSortMenu(this, playercardInventory);
 
-        // playercard_sort_button
-        const playercard_sort_button = this.add.image(752, 733, "playercard", "playercard/sortButton");
-        playercard_sort_button.setOrigin(0, 0);
-        playercard_inventory.add([playercard_sort_button, playercard_sort_label]);
+        // playercardSortButton
+        const playercardSortButton = this.add.image(752, 733, "playercard", "playercard/sortButton");
+        playercardSortButton.setOrigin(0, 0);
+        playercardInventory.add([playercardSortButton, playercardSortLabel]);
 
-        // playercard_tab_open
-        const playercard_tab_open = this.add.zone(671, 214, 40, 212);
-        playercard_tab_open.setOrigin(0, 0);
-        container.add(playercard_tab_open);
+        // playercardTabOpen
+        const playercardTabOpen = this.add.zone(671, 214, 40, 212);
+        playercardTabOpen.setOrigin(0, 0);
+        container.add(playercardTabOpen);
 
-        // playercard_tab_close
-        const playercard_tab_close = this.add.zone(1162, 214, 47, 212);
-        playercard_tab_close.setOrigin(0, 0);
-        container.add(playercard_tab_close);
+        // playercardTabClose
+        const playercardTabClose = this.add.zone(1162, 214, 47, 212);
+        playercardTabClose.setOrigin(0, 0);
+        container.add(playercardTabClose);
 
-        this.inventory = playercard_inventory;
-        this.tabs = { open: playercard_tab_open, close: playercard_tab_close };
+        this.inventory = playercardInventory;
+        this.tabs = { open: playercardTabOpen, close: playercardTabClose };
 
         // Setting all interactives sprites starts here
-        playercard_stamps_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        playercard_page_prev.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        playercard_page_next.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        playercard_sort_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        playercard_tab_open.setInteractive({ useHandCursor: true });
-        playercard_tab_close.setInteractive({ useHandCursor: true });
+        playercardStampsButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        playercardPagePrev.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        playercardPageNext.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        playercardSortButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        playercardTabOpen.setInteractive({ useHandCursor: true });
+        playercardTabClose.setInteractive({ useHandCursor: true });
         // Setting all interactives sprites ends here
 
         // All interactive events start here
-        addButtonStates(playercard_stamps_button, "playercard/stamps");
-        addButtonStates(playercard_page_prev, "playercard/pagePrev");
-        addButtonStates(playercard_page_next, "playercard/pageNext");
-        addButtonStates(playercard_sort_button, "playercard/sortButton");
+        addButtonStates(playercardStampsButton, "playercard/stamps");
+        addButtonStates(playercardPagePrev, "playercard/pagePrev");
+        addButtonStates(playercardPageNext, "playercard/pageNext");
+        addButtonStates(playercardSortButton, "playercard/sortButton");
 
-        playercard_stamps_button.on("pointerup", () => {
+        playercardStampsButton.on("pointerup", () => {
             showFeatureNotAdded();
         });
 
-        playercard_sort_button.on("pointerup", () => {
+        playercardSortButton.on("pointerup", () => {
             toggleSortMenu(this);
         });
 
-        playercard_tab_open.on("pointerup", () => {
+        playercardTabOpen.on("pointerup", () => {
             this.setInventoryOpen(true);
         });
 
-        playercard_tab_close.on("pointerup", () => {
+        playercardTabClose.on("pointerup", () => {
             this.setInventoryOpen(false);
         });
         // All interactive events end here

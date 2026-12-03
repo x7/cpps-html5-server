@@ -39,128 +39,128 @@ export class DojoCourtYardScene extends RoomScene {
 	}
 
 	createContent() {
-		// dojocourtyard_dojo_trigger
-		const dojocourtyard_dojo_trigger = this.add.image(628.5, 533.8, "dojocourtyard", "DefineSprite_87");
-		dojocourtyard_dojo_trigger.setOrigin(0, 0);
-		dojocourtyard_dojo_trigger.visible = false;
+		// dojocourtyardDojoTrigger
+		const dojocourtyardDojoTrigger = this.add.image(628.5, 533.8, "dojocourtyard", "DefineSprite_87");
+		dojocourtyardDojoTrigger.setOrigin(0, 0);
+		dojocourtyardDojoTrigger.visible = false;
 
-		// dojocourtyard_exit_trigger
-		const dojocourtyard_exit_trigger = this.add.image(523.9, 804.5, "dojocourtyard", "DefineSprite_89");
-		dojocourtyard_exit_trigger.setOrigin(0, 0);
-		dojocourtyard_exit_trigger.visible = false;
+		// dojocourtyardExitTrigger
+		const dojocourtyardExitTrigger = this.add.image(523.9, 804.5, "dojocourtyard", "DefineSprite_89");
+		dojocourtyardExitTrigger.setOrigin(0, 0);
+		dojocourtyardExitTrigger.visible = false;
 
-		// dojocourtyard_block
-		const dojocourtyard_block = this.add.image(-40, -40, "dojocourtyard", "DefineSprite_92");
-		dojocourtyard_block.setOrigin(0, 0);
-		dojocourtyard_block.visible = false;
+		// dojocourtyardBlock
+		const dojocourtyardBlock = this.add.image(-40, -40, "dojocourtyard", "DefineSprite_92");
+		dojocourtyardBlock.setOrigin(0, 0);
+		dojocourtyardBlock.visible = false;
 
-		// dojocourtyard_weather_effects
-		const dojocourtyard_weather_effects = this.add.image(-1520, -160, "dojocourtyard", "DefineSprite_182");
-		dojocourtyard_weather_effects.setOrigin(0, 0);
+		// dojocourtyardWeatherEffects
+		const dojocourtyardWeatherEffects = this.add.image(-1520, -160, "dojocourtyard", "DefineSprite_182");
+		dojocourtyardWeatherEffects.setOrigin(0, 0);
 
-		// dojocourtyard_cache_bitmap_background
-		const dojocourtyard_cache_bitmap_background = this.add.image(-116, -19, "dojocourtyard", "dojocourtyard_cache_bitmap_background_idle_0001");
-		dojocourtyard_cache_bitmap_background.setOrigin(0, 0);
+		// dojocourtyardCacheBitmapBackground
+		const dojocourtyardCacheBitmapBackground = this.add.image(-116, -19, "dojocourtyard", "dojocourtyard_cache_bitmap_background_idle_0001");
+		dojocourtyardCacheBitmapBackground.setOrigin(0, 0);
 
-		// dojocourtyard_cache_bitmap_background_animated
-		const dojocourtyard_cache_bitmap_background_animated = this.add.sprite(237, 73, "dojocourtyard", "dojocourtyard_cache_bitmap_background_anim_0001");
-		dojocourtyard_cache_bitmap_background_animated.setOrigin(0, 0);
+		// dojocourtyardCacheBitmapBackgroundAnimated
+		const dojocourtyardCacheBitmapBackgroundAnimated = this.add.sprite(237, 73, "dojocourtyard", "dojocourtyard_cache_bitmap_background_anim_0001");
+		dojocourtyardCacheBitmapBackgroundAnimated.setOrigin(0, 0);
 
-		// dojocourtyard_background_333
-		const dojocourtyard_background_333 = this.add.image(-89.0328, -81.0748, "dojocourtyard", "DefineSprite_333");
-		dojocourtyard_background_333.setOrigin(0, 0);
-		dojocourtyard_background_333.scaleX = 0.4444;
-		dojocourtyard_background_333.scaleY = 0.996;
-		dojocourtyard_background_333.visible = false;
+		// dojocourtyardBackground333
+		const dojocourtyardBackground333 = this.add.image(-89.0328, -81.0748, "dojocourtyard", "DefineSprite_333");
+		dojocourtyardBackground333.setOrigin(0, 0);
+		dojocourtyardBackground333.scaleX = 0.4444;
+		dojocourtyardBackground333.scaleY = 0.996;
+		dojocourtyardBackground333.visible = false;
 
-		// dojocourtyard_background_333_332
-		const dojocourtyard_background_333_332 = this.add.sprite(-89.0328, -81.0747, "dojocourtyard", "DefineSprite_332/DefineSprite_332_0001");
-		dojocourtyard_background_333_332.setOrigin(0, 0);
-		dojocourtyard_background_333_332.scaleX = 0.4444;
-		dojocourtyard_background_333_332.scaleY = 0.4427;
+		// dojocourtyardBackground333332
+		const dojocourtyardBackground333332 = this.add.sprite(-89.0328, -81.0747, "dojocourtyard", "DefineSprite_332/DefineSprite_332_0001");
+		dojocourtyardBackground333332.setOrigin(0, 0);
+		dojocourtyardBackground333332.scaleX = 0.4444;
+		dojocourtyardBackground333332.scaleY = 0.4427;
 
-		// dojocourtyard_dojo_btn
-		const dojocourtyard_dojo_btn = this.add.zone(776.0444, 497.6222, 189.6437, 167.2438);
+		// dojocourtyardDojoBtn
+		const dojocourtyardDojoBtn = this.add.zone(776.0444, 497.6222, 189.6437, 167.2438);
 
-		// dojocourtyard_dojo_btn_up
-		const dojocourtyard_dojo_btn_up = this.add.image(694.5559, 421.9559, "dojocourtyard", "Shape_334");
-		dojocourtyard_dojo_btn_up.setOrigin(0, 0);
-		dojocourtyard_dojo_btn_up.scaleX = 0.4444;
-		dojocourtyard_dojo_btn_up.scaleY = 0.4444;
+		// dojocourtyardDojoBtnUp
+		const dojocourtyardDojoBtnUp = this.add.image(694.5559, 421.9559, "dojocourtyard", "Shape_334");
+		dojocourtyardDojoBtnUp.setOrigin(0, 0);
+		dojocourtyardDojoBtnUp.scaleX = 0.4444;
+		dojocourtyardDojoBtnUp.scaleY = 0.4444;
 
-		// dojocourtyard_dojo_btn_down_over
-		const dojocourtyard_dojo_btn_down_over = this.add.image(699.3114, 425.2892, "dojocourtyard", "Shape_336");
-		dojocourtyard_dojo_btn_down_over.setOrigin(0, 0);
-		dojocourtyard_dojo_btn_down_over.scaleX = 0.4444;
-		dojocourtyard_dojo_btn_down_over.scaleY = 0.4444;
-		dojocourtyard_dojo_btn_down_over.visible = false;
+		// dojocourtyardDojoBtnDownOver
+		const dojocourtyardDojoBtnDownOver = this.add.image(699.3114, 425.2892, "dojocourtyard", "Shape_336");
+		dojocourtyardDojoBtnDownOver.setOrigin(0, 0);
+		dojocourtyardDojoBtnDownOver.scaleX = 0.4444;
+		dojocourtyardDojoBtnDownOver.scaleY = 0.4444;
+		dojocourtyardDojoBtnDownOver.visible = false;
 
-		// dojocourtyard_dojo_btn_down_over_2
-		const dojocourtyard_dojo_btn_down_over_2 = this.add.image(694.5633, 438.3744, "dojocourtyard", "DefineSprite_338");
-		dojocourtyard_dojo_btn_down_over_2.setOrigin(0, 0);
-		dojocourtyard_dojo_btn_down_over_2.scaleX = 0.9955;
-		dojocourtyard_dojo_btn_down_over_2.scaleY = 0.9955;
-		dojocourtyard_dojo_btn_down_over_2.visible = false;
+		// dojocourtyardDojoBtnDownOver2
+		const dojocourtyardDojoBtnDownOver2 = this.add.image(694.5633, 438.3744, "dojocourtyard", "DefineSprite_338");
+		dojocourtyardDojoBtnDownOver2.setOrigin(0, 0);
+		dojocourtyardDojoBtnDownOver2.scaleX = 0.9955;
+		dojocourtyardDojoBtnDownOver2.scaleY = 0.9955;
+		dojocourtyardDojoBtnDownOver2.visible = false;
 
-		// dojocourtyard_dojo_btn_down_over_3
-		const dojocourtyard_dojo_btn_down_over_3 = this.add.image(857.6145, 438.3744, "dojocourtyard", "DefineSprite_338");
-		dojocourtyard_dojo_btn_down_over_3.setOrigin(0, 0);
-		dojocourtyard_dojo_btn_down_over_3.scaleX = 0.9955;
-		dojocourtyard_dojo_btn_down_over_3.scaleY = -0.9955;
-		dojocourtyard_dojo_btn_down_over_3.angle = 180;
-		dojocourtyard_dojo_btn_down_over_3.visible = false;
+		// dojocourtyardDojoBtnDownOver3
+		const dojocourtyardDojoBtnDownOver3 = this.add.image(857.6145, 438.3744, "dojocourtyard", "DefineSprite_338");
+		dojocourtyardDojoBtnDownOver3.setOrigin(0, 0);
+		dojocourtyardDojoBtnDownOver3.scaleX = 0.9955;
+		dojocourtyardDojoBtnDownOver3.scaleY = -0.9955;
+		dojocourtyardDojoBtnDownOver3.angle = 180;
+		dojocourtyardDojoBtnDownOver3.visible = false;
 
-		// dojocourtyard_dojo_btn_down_over_up
-		const dojocourtyard_dojo_btn_down_over_up = this.add.image(698.2447, 478.3112, "dojocourtyard", "Shape_335");
-		dojocourtyard_dojo_btn_down_over_up.setOrigin(0, 0);
-		dojocourtyard_dojo_btn_down_over_up.scaleX = 0.4444;
-		dojocourtyard_dojo_btn_down_over_up.scaleY = 0.4444;
+		// dojocourtyardDojoBtnDownOverUp
+		const dojocourtyardDojoBtnDownOverUp = this.add.image(698.2447, 478.3112, "dojocourtyard", "Shape_335");
+		dojocourtyardDojoBtnDownOverUp.setOrigin(0, 0);
+		dojocourtyardDojoBtnDownOverUp.scaleX = 0.4444;
+		dojocourtyardDojoBtnDownOverUp.scaleY = 0.4444;
 
-		// dojocourtyard_cache_bitmap_background01
-		const dojocourtyard_cache_bitmap_background01 = this.add.image(28.4, -12.2, "dojocourtyard", "DefineSprite_370");
-		dojocourtyard_cache_bitmap_background01.setOrigin(0, 0);
+		// dojocourtyardCacheBitmapBackground01
+		const dojocourtyardCacheBitmapBackground01 = this.add.image(28.4, -12.2, "dojocourtyard", "DefineSprite_370");
+		dojocourtyardCacheBitmapBackground01.setOrigin(0, 0);
 
-		// dojocourtyard_373
-		const dojocourtyard_373 = this.add.image(1284.9, 591.8, "dojocourtyard", "DefineSprite_373");
-		dojocourtyard_373.setOrigin(0, 0);
+		// dojocourtyard373
+		const dojocourtyard373 = this.add.image(1284.9, 591.8, "dojocourtyard", "DefineSprite_373");
+		dojocourtyard373.setOrigin(0, 0);
 
-		// dojocourtyard_375
-		const dojocourtyard_375 = this.add.image(1204.1, 660.7, "dojocourtyard", "DefineSprite_375");
-		dojocourtyard_375.setOrigin(0, 0);
+		// dojocourtyard375
+		const dojocourtyard375 = this.add.image(1204.1, 660.7, "dojocourtyard", "DefineSprite_375");
+		dojocourtyard375.setOrigin(0, 0);
 
-		// dojocourtyard_377
-		const dojocourtyard_377 = this.add.image(345.7, 702.6, "dojocourtyard", "DefineSprite_377");
-		dojocourtyard_377.setOrigin(0, 0);
+		// dojocourtyard377
+		const dojocourtyard377 = this.add.image(345.7, 702.6, "dojocourtyard", "DefineSprite_377");
+		dojocourtyard377.setOrigin(0, 0);
 
-		// dojocourtyard_379
-		const dojocourtyard_379 = this.add.image(985.4, 694.3, "dojocourtyard", "DefineSprite_379");
-		dojocourtyard_379.setOrigin(0, 0);
+		// dojocourtyard379
+		const dojocourtyard379 = this.add.image(985.4, 694.3, "dojocourtyard", "DefineSprite_379");
+		dojocourtyard379.setOrigin(0, 0);
 
-		// dojocourtyard_foreground
-		const dojocourtyard_foreground = this.add.image(1387.5, 717.2, "dojocourtyard", "DefineSprite_381");
-		dojocourtyard_foreground.setOrigin(0, 0);
+		// dojocourtyardForeground
+		const dojocourtyardForeground = this.add.image(1387.5, 717.2, "dojocourtyard", "DefineSprite_381");
+		dojocourtyardForeground.setOrigin(0, 0);
 
-		// dojocourtyard_card_icon_btn
-		const dojocourtyard_card_icon_btn = this.add.image(1342.4, 819.5, "dojocourtyard", "Shape_408");
-		dojocourtyard_card_icon_btn.setOrigin(0, 0);
-		dojocourtyard_card_icon_btn.alpha = 0.001;
+		// dojocourtyardCardIconBtn
+		const dojocourtyardCardIconBtn = this.add.image(1342.4, 819.5, "dojocourtyard", "Shape_408");
+		dojocourtyardCardIconBtn.setOrigin(0, 0);
+		dojocourtyardCardIconBtn.alpha = 0.001;
 
-		// dojocourtyard_card_icon_btn_up
-		const dojocourtyard_card_icon_btn_up = this.add.image(1350.9, 820.9, "dojocourtyard", "DefineSprite_405");
-		dojocourtyard_card_icon_btn_up.setOrigin(0, 0);
-		dojocourtyard_card_icon_btn_up.scaleX = 0.7;
-		dojocourtyard_card_icon_btn_up.scaleY = 0.7;
+		// dojocourtyardCardIconBtnUp
+		const dojocourtyardCardIconBtnUp = this.add.image(1350.9, 820.9, "dojocourtyard", "DefineSprite_405");
+		dojocourtyardCardIconBtnUp.setOrigin(0, 0);
+		dojocourtyardCardIconBtnUp.scaleX = 0.7;
+		dojocourtyardCardIconBtnUp.scaleY = 0.7;
 
-		// dojocourtyard_card_icon_btn_down_over
-		const dojocourtyard_card_icon_btn_down_over = this.add.image(1344.67, 818.45, "dojocourtyard", "DefineSprite_407");
-		dojocourtyard_card_icon_btn_down_over.setOrigin(0, 0);
-		dojocourtyard_card_icon_btn_down_over.scaleX = 0.7;
-		dojocourtyard_card_icon_btn_down_over.scaleY = 0.7;
-		dojocourtyard_card_icon_btn_down_over.visible = false;
+		// dojocourtyardCardIconBtnDownOver
+		const dojocourtyardCardIconBtnDownOver = this.add.image(1344.67, 818.45, "dojocourtyard", "DefineSprite_407");
+		dojocourtyardCardIconBtnDownOver.setOrigin(0, 0);
+		dojocourtyardCardIconBtnDownOver.scaleX = 0.7;
+		dojocourtyardCardIconBtnDownOver.scaleY = 0.7;
+		dojocourtyardCardIconBtnDownOver.visible = false;
 
-		// dojocourtyard_interface_410
-		const dojocourtyard_interface_410 = this.add.image(239, -81, "dojocourtyard", "Shape_410");
-		dojocourtyard_interface_410.setOrigin(0, 0);
+		// dojocourtyardInterface410
+		const dojocourtyardInterface410 = this.add.image(239, -81, "dojocourtyard", "Shape_410");
+		dojocourtyardInterface410.setOrigin(0, 0);
 
 		// Creating animations starts here
 		createAnimation({
@@ -185,89 +185,89 @@ export class DojoCourtYardScene extends RoomScene {
 			"repeat": -1
 		});
 
-		dojocourtyard_cache_bitmap_background_animated.play("dojocourtyard_cache_bitmap_background_idle_play");
-		dojocourtyard_background_333_332.visible = true;
-		dojocourtyard_background_333_332.play("dojocourtyard_background_333_332_animation_play");
+		dojocourtyardCacheBitmapBackgroundAnimated.play("dojocourtyard_cache_bitmap_background_idle_play");
+		dojocourtyardBackground333332.visible = true;
+		dojocourtyardBackground333332.play("dojocourtyard_background_333_332_animation_play");
 		// Creating animations ends here
 
-		// dojo_courtyard_walking_triggerr_png
-		const dojo_courtyard_walking_triggerr_png = this.physics.add.sprite(733, 452, "dojo_courtyard_walking_triggerr");
-		dojo_courtyard_walking_triggerr_png.scaleX = 0.9301640891465893;
-		dojo_courtyard_walking_triggerr_png.alpha = 0.001;
-		dojo_courtyard_walking_triggerr_png.alphaTopLeft = 0.001;
-		dojo_courtyard_walking_triggerr_png.alphaTopRight = 0.001;
-		dojo_courtyard_walking_triggerr_png.alphaBottomLeft = 0.001;
-		dojo_courtyard_walking_triggerr_png.alphaBottomRight = 0.001;
-		dojo_courtyard_walking_triggerr_png.body.setSize(1600, 1040, false);
+		// dojoCourtyardWalkingTriggerrPng
+		const dojoCourtyardWalkingTriggerrPng = this.physics.add.sprite(733, 452, "dojo_courtyard_walking_triggerr");
+		dojoCourtyardWalkingTriggerrPng.scaleX = 0.9301640891465893;
+		dojoCourtyardWalkingTriggerrPng.alpha = 0.001;
+		dojoCourtyardWalkingTriggerrPng.alphaTopLeft = 0.001;
+		dojoCourtyardWalkingTriggerrPng.alphaTopRight = 0.001;
+		dojoCourtyardWalkingTriggerrPng.alphaBottomLeft = 0.001;
+		dojoCourtyardWalkingTriggerrPng.alphaBottomRight = 0.001;
+		dojoCourtyardWalkingTriggerrPng.body.setSize(1600, 1040, false);
 
-		// dojo_courtyard_dojo_trigger
-		const dojo_courtyard_dojo_trigger = this.physics.add.sprite(766, 545, "dojocourtyard", "Trigger_dojo_courtyard_dojo_trigger");
-		dojo_courtyard_dojo_trigger.scaleX = 0.6815906689265991;
-		dojo_courtyard_dojo_trigger.scaleY = 0.6965954702206402;
-		dojo_courtyard_dojo_trigger.alpha = 0.001;
-		dojo_courtyard_dojo_trigger.alphaTopLeft = 0.001;
-		dojo_courtyard_dojo_trigger.alphaTopRight = 0.001;
-		dojo_courtyard_dojo_trigger.alphaBottomLeft = 0.001;
-		dojo_courtyard_dojo_trigger.alphaBottomRight = 0.001;
-		dojo_courtyard_dojo_trigger.body.setSize(296, 111, false);
+		// dojoCourtyardDojoTrigger
+		const dojoCourtyardDojoTrigger = this.physics.add.sprite(766, 545, "dojocourtyard", "Trigger_dojo_courtyard_dojo_trigger");
+		dojoCourtyardDojoTrigger.scaleX = 0.6815906689265991;
+		dojoCourtyardDojoTrigger.scaleY = 0.6965954702206402;
+		dojoCourtyardDojoTrigger.alpha = 0.001;
+		dojoCourtyardDojoTrigger.alphaTopLeft = 0.001;
+		dojoCourtyardDojoTrigger.alphaTopRight = 0.001;
+		dojoCourtyardDojoTrigger.alphaBottomLeft = 0.001;
+		dojoCourtyardDojoTrigger.alphaBottomRight = 0.001;
+		dojoCourtyardDojoTrigger.body.setSize(296, 111, false);
 
-		// dojo_courtyard_mine_shack_trigger
-		const dojo_courtyard_mine_shack_trigger = this.physics.add.sprite(769, 879, "dojocourtyard", "Trigger_dojo_courtyard_mine_shack_trigger");
-		dojo_courtyard_mine_shack_trigger.scaleX = 0.9730218092242524;
-		dojo_courtyard_mine_shack_trigger.scaleY = 0.8342724400324608;
-		dojo_courtyard_mine_shack_trigger.alpha = 0.001;
-		dojo_courtyard_mine_shack_trigger.alphaTopLeft = 0.001;
-		dojo_courtyard_mine_shack_trigger.alphaTopRight = 0.001;
-		dojo_courtyard_mine_shack_trigger.alphaBottomLeft = 0.001;
-		dojo_courtyard_mine_shack_trigger.alphaBottomRight = 0.001;
-		dojo_courtyard_mine_shack_trigger.body.setSize(516, 168, false);
+		// dojoCourtyardMineShackTrigger
+		const dojoCourtyardMineShackTrigger = this.physics.add.sprite(769, 879, "dojocourtyard", "Trigger_dojo_courtyard_mine_shack_trigger");
+		dojoCourtyardMineShackTrigger.scaleX = 0.9730218092242524;
+		dojoCourtyardMineShackTrigger.scaleY = 0.8342724400324608;
+		dojoCourtyardMineShackTrigger.alpha = 0.001;
+		dojoCourtyardMineShackTrigger.alphaTopLeft = 0.001;
+		dojoCourtyardMineShackTrigger.alphaTopRight = 0.001;
+		dojoCourtyardMineShackTrigger.alphaBottomLeft = 0.001;
+		dojoCourtyardMineShackTrigger.alphaBottomRight = 0.001;
+		dojoCourtyardMineShackTrigger.body.setSize(516, 168, false);
 
 		this.collisionMap = this.createCollisionMap(this, 733, 452, "dojo_courtyard_walking_triggerr");
 
 		// Setting triggers starts here
-		this.triggers.push([dojo_courtyard_walking_triggerr_png, () => {
+		this.triggers.push([dojoCourtyardWalkingTriggerrPng, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([dojo_courtyard_dojo_trigger, () => {
+		this.triggers.push([dojoCourtyardDojoTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO);
 		}]);
 
-		this.triggers.push([dojo_courtyard_mine_shack_trigger, () => {
+		this.triggers.push([dojoCourtyardMineShackTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK);
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		dojocourtyard_dojo_btn.setInteractive({ useHandCursor: true });
-		dojocourtyard_card_icon_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		dojocourtyardDojoBtn.setInteractive({ useHandCursor: true });
+		dojocourtyardCardIconBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		dojocourtyard_dojo_btn.on("pointerover", () => {
-			dojocourtyard_dojo_btn_up.visible = false;
-			dojocourtyard_dojo_btn_down_over.visible = true;
-			dojocourtyard_dojo_btn_down_over_2.visible = true;
-			dojocourtyard_dojo_btn_down_over_3.visible = true;
+		dojocourtyardDojoBtn.on("pointerover", () => {
+			dojocourtyardDojoBtnUp.visible = false;
+			dojocourtyardDojoBtnDownOver.visible = true;
+			dojocourtyardDojoBtnDownOver2.visible = true;
+			dojocourtyardDojoBtnDownOver3.visible = true;
 		});
 
-		dojocourtyard_dojo_btn.on("pointerout", () => {
-			dojocourtyard_dojo_btn_up.visible = true;
-			dojocourtyard_dojo_btn_down_over.visible = false;
-			dojocourtyard_dojo_btn_down_over_2.visible = false;
-			dojocourtyard_dojo_btn_down_over_3.visible = false;
+		dojocourtyardDojoBtn.on("pointerout", () => {
+			dojocourtyardDojoBtnUp.visible = true;
+			dojocourtyardDojoBtnDownOver.visible = false;
+			dojocourtyardDojoBtnDownOver2.visible = false;
+			dojocourtyardDojoBtnDownOver3.visible = false;
 		});
 
-		dojocourtyard_card_icon_btn.on("pointerover", () => {
-			dojocourtyard_card_icon_btn_up.visible = false;
-			dojocourtyard_card_icon_btn_down_over.visible = true;
+		dojocourtyardCardIconBtn.on("pointerover", () => {
+			dojocourtyardCardIconBtnUp.visible = false;
+			dojocourtyardCardIconBtnDownOver.visible = true;
 		});
 
-		dojocourtyard_card_icon_btn.on("pointerout", () => {
-			dojocourtyard_card_icon_btn_up.visible = true;
-			dojocourtyard_card_icon_btn_down_over.visible = false;
+		dojocourtyardCardIconBtn.on("pointerout", () => {
+			dojocourtyardCardIconBtnUp.visible = true;
+			dojocourtyardCardIconBtnDownOver.visible = false;
 		});
-		dojocourtyard_card_icon_btn.on("pointerup", () => {
+		dojocourtyardCardIconBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 		// All interactive events end here

@@ -68,286 +68,286 @@ export class SkateParkScene extends RoomScene {
 	}
 
 	createContent() {
-		// skatepark_weather_effects
-		const skatepark_weather_effects = this.add.image(-1520, -160, "skatepark", "DefineSprite_256");
-		skatepark_weather_effects.setOrigin(0, 0);
+		// skateparkWeatherEffects
+		const skateparkWeatherEffects = this.add.image(-1520, -160, "skatepark", "DefineSprite_256");
+		skateparkWeatherEffects.setOrigin(0, 0);
 
-		// skatepark_block
-		const skatepark_block = this.add.image(-145.2, 24.7, "skatepark", "DefineSprite_309");
-		skatepark_block.setOrigin(0, 0);
+		// skateparkBlock
+		const skateparkBlock = this.add.image(-145.2, 24.7, "skatepark", "DefineSprite_309");
+		skateparkBlock.setOrigin(0, 0);
 
-		// skatepark_bench
-		const skatepark_bench = this.add.image(1098.5, 125, "skatepark", "DefineSprite_317");
-		skatepark_bench.setOrigin(0, 0);
+		// skateparkBench
+		const skateparkBench = this.add.image(1098.5, 125, "skatepark", "DefineSprite_317");
+		skateparkBench.setOrigin(0, 0);
 
-		// skatepark_320
-		const skatepark_320 = this.add.image(-102.8, 168.4, "skatepark", "DefineSprite_320");
-		skatepark_320.setOrigin(0, 0);
+		// skatepark320
+		const skatepark320 = this.add.image(-102.8, 168.4, "skatepark", "DefineSprite_320");
+		skatepark320.setOrigin(0, 0);
 
-		// skatepark_bench_rail
-		const skatepark_bench_rail = this.add.image(1229.1, 210, "skatepark", "DefineSprite_322");
-		skatepark_bench_rail.setOrigin(0, 0);
+		// skateparkBenchRail
+		const skateparkBenchRail = this.add.image(1229.1, 210, "skatepark", "DefineSprite_322");
+		skateparkBenchRail.setOrigin(0, 0);
 
-		// skatepark_rail_a
-		const skatepark_rail_a = this.add.image(1210.8, 343, "skatepark", "DefineSprite_327");
-		skatepark_rail_a.setOrigin(0, 0);
-		skatepark_rail_a.scaleX = 0.9681;
-		skatepark_rail_a.scaleY = 0.9554;
+		// skateparkRailA
+		const skateparkRailA = this.add.image(1210.8, 343, "skatepark", "DefineSprite_327");
+		skateparkRailA.setOrigin(0, 0);
+		skateparkRailA.scaleX = 0.9681;
+		skateparkRailA.scaleY = 0.9554;
 
-		// skatepark_rail_c
-		const skatepark_rail_c = this.add.image(1105.7, 621.5, "skatepark", "DefineSprite_330");
-		skatepark_rail_c.setOrigin(0, 0);
+		// skateparkRailC
+		const skateparkRailC = this.add.image(1105.7, 621.5, "skatepark", "DefineSprite_330");
+		skateparkRailC.setOrigin(0, 0);
 
-		// skatepark_ramp
-		const skatepark_ramp = this.add.image(374.4, 636.9, "skatepark", "DefineSprite_332");
-		skatepark_ramp.setOrigin(0, 0);
+		// skateparkRamp
+		const skateparkRamp = this.add.image(374.4, 636.9, "skatepark", "DefineSprite_332");
+		skateparkRamp.setOrigin(0, 0);
 
-		// skatepark_rail_b
-		const skatepark_rail_b = this.add.image(1246.4451, 457.8252, "skatepark", "DefineSprite_327");
-		skatepark_rail_b.setOrigin(0, 0);
+		// skateparkRailB
+		const skateparkRailB = this.add.image(1246.4451, 457.8252, "skatepark", "DefineSprite_327");
+		skateparkRailB.setOrigin(0, 0);
 
-		// skatepark_catalog
-		const skatepark_catalog = this.add.sprite(237.1, 80.8, "skatepark", "DefineSprite_352/DefineSprite_352_0001");
-		skatepark_catalog.setOrigin(0, 0);
+		// skateparkCatalog
+		const skateparkCatalog = this.add.sprite(237.1, 80.8, "skatepark", "DefineSprite_352/DefineSprite_352_0001");
+		skateparkCatalog.setOrigin(0, 0);
 
-		// skatepark_foreground_358
-		const skatepark_foreground_358 = this.add.image(-201.9, 566.9, "skatepark", "DefineSprite_358");
-		skatepark_foreground_358.setOrigin(0, 0);
+		// skateparkForeground358
+		const skateparkForeground358 = this.add.image(-201.9, 566.9, "skatepark", "DefineSprite_358");
+		skateparkForeground358.setOrigin(0, 0);
 
-		// skatepark_foreground_367
-		const skatepark_foreground_367 = this.add.image(830.2, 577.7, "skatepark", "DefineSprite_367");
-		skatepark_foreground_367.setOrigin(0, 0);
+		// skateparkForeground367
+		const skateparkForeground367 = this.add.image(830.2, 577.7, "skatepark", "DefineSprite_367");
+		skateparkForeground367.setOrigin(0, 0);
 
-		// skatepark_block_sky_button
-		const skatepark_block_sky_button = this.add.image(182, -2, "skatepark", "Shape_378");
-		skatepark_block_sky_button.setOrigin(0, 0);
-		skatepark_block_sky_button.alpha = 0.001;
+		// skateparkBlockSkyButton
+		const skateparkBlockSkyButton = this.add.image(182, -2, "skatepark", "Shape_378");
+		skateparkBlockSkyButton.setOrigin(0, 0);
+		skateparkBlockSkyButton.alpha = 0.001;
 
-		// skatepark_381
-		const skatepark_381 = this.add.image(-414, 426, "skatepark", "DefineShape_381");
-		skatepark_381.setOrigin(0, 0);
+		// skatepark381
+		const skatepark381 = this.add.image(-414, 426, "skatepark", "DefineShape_381");
+		skatepark381.setOrigin(0, 0);
 
-		// skatepark_block_2
-		const skatepark_block_2 = this.add.sprite(0, 0, "skatepark", "DefineSprite_384/DefineSprite_384_0001");
-		skatepark_block_2.setOrigin(0, 0);
-		skatepark_block_2.visible = false;
+		// skateparkBlock2
+		const skateparkBlock2 = this.add.sprite(0, 0, "skatepark", "DefineSprite_384/DefineSprite_384_0001");
+		skateparkBlock2.setOrigin(0, 0);
+		skateparkBlock2.visible = false;
 
-		// skatepark_touch_triggers_386
-		const skatepark_touch_triggers_386 = this.add.image(-131.3, -38, "skatepark", "DefineSprite_386");
-		skatepark_touch_triggers_386.setOrigin(0, 0);
-		skatepark_touch_triggers_386.visible = false;
+		// skateparkTouchTriggers386
+		const skateparkTouchTriggers386 = this.add.image(-131.3, -38, "skatepark", "DefineSprite_386");
+		skateparkTouchTriggers386.setOrigin(0, 0);
+		skateparkTouchTriggers386.visible = false;
 
-		// skatepark_touch_triggers_388
-		const skatepark_touch_triggers_388 = this.add.image(226.7, 389.1, "skatepark", "DefineSprite_388");
-		skatepark_touch_triggers_388.setOrigin(0, 0);
-		skatepark_touch_triggers_388.visible = false;
+		// skateparkTouchTriggers388
+		const skateparkTouchTriggers388 = this.add.image(226.7, 389.1, "skatepark", "DefineSprite_388");
+		skateparkTouchTriggers388.setOrigin(0, 0);
+		skateparkTouchTriggers388.visible = false;
 
-		// skatepark_touch_triggers_390
-		const skatepark_touch_triggers_390 = this.add.image(-104.1, 500, "skatepark", "DefineSprite_390");
-		skatepark_touch_triggers_390.setOrigin(0, 0);
-		skatepark_touch_triggers_390.visible = false;
+		// skateparkTouchTriggers390
+		const skateparkTouchTriggers390 = this.add.image(-104.1, 500, "skatepark", "DefineSprite_390");
+		skateparkTouchTriggers390.setOrigin(0, 0);
+		skateparkTouchTriggers390.visible = false;
 
-		// skatepark_touch_triggers_392
-		const skatepark_touch_triggers_392 = this.add.image(985.1, 389.1, "skatepark", "DefineSprite_392");
-		skatepark_touch_triggers_392.setOrigin(0, 0);
-		skatepark_touch_triggers_392.visible = false;
+		// skateparkTouchTriggers392
+		const skateparkTouchTriggers392 = this.add.image(985.1, 389.1, "skatepark", "DefineSprite_392");
+		skateparkTouchTriggers392.setOrigin(0, 0);
+		skateparkTouchTriggers392.visible = false;
 
-		// skatepark_touch_triggers_394
-		const skatepark_touch_triggers_394 = this.add.image(1099.8, 97.3, "skatepark", "DefineSprite_394");
-		skatepark_touch_triggers_394.setOrigin(0, 0);
-		skatepark_touch_triggers_394.visible = false;
+		// skateparkTouchTriggers394
+		const skateparkTouchTriggers394 = this.add.image(1099.8, 97.3, "skatepark", "DefineSprite_394");
+		skateparkTouchTriggers394.setOrigin(0, 0);
+		skateparkTouchTriggers394.visible = false;
 
-		// skatepark_touch_triggers_396
-		const skatepark_touch_triggers_396 = this.add.image(975.5, 682.6, "skatepark", "DefineSprite_396");
-		skatepark_touch_triggers_396.setOrigin(0, 0);
-		skatepark_touch_triggers_396.visible = false;
+		// skateparkTouchTriggers396
+		const skateparkTouchTriggers396 = this.add.image(975.5, 682.6, "skatepark", "DefineSprite_396");
+		skateparkTouchTriggers396.setOrigin(0, 0);
+		skateparkTouchTriggers396.visible = false;
 
-		// skatepark_touch_triggers_398
-		const skatepark_touch_triggers_398 = this.add.image(1094.5, 305.7, "skatepark", "DefineSprite_398");
-		skatepark_touch_triggers_398.setOrigin(0, 0);
-		skatepark_touch_triggers_398.visible = false;
+		// skateparkTouchTriggers398
+		const skateparkTouchTriggers398 = this.add.image(1094.5, 305.7, "skatepark", "DefineSprite_398");
+		skateparkTouchTriggers398.setOrigin(0, 0);
+		skateparkTouchTriggers398.visible = false;
 
-		// skatepark_touch_triggers_400
-		const skatepark_touch_triggers_400 = this.add.image(501, 634.6, "skatepark", "DefineSprite_400");
-		skatepark_touch_triggers_400.setOrigin(0, 0);
-		skatepark_touch_triggers_400.visible = false;
+		// skateparkTouchTriggers400
+		const skateparkTouchTriggers400 = this.add.image(501, 634.6, "skatepark", "DefineSprite_400");
+		skateparkTouchTriggers400.setOrigin(0, 0);
+		skateparkTouchTriggers400.visible = false;
 
-		// skatepark_touch_triggers_402
-		const skatepark_touch_triggers_402 = this.add.image(237.4, -38, "skatepark", "DefineSprite_402");
-		skatepark_touch_triggers_402.setOrigin(0, 0);
-		skatepark_touch_triggers_402.visible = false;
+		// skateparkTouchTriggers402
+		const skateparkTouchTriggers402 = this.add.image(237.4, -38, "skatepark", "DefineSprite_402");
+		skateparkTouchTriggers402.setOrigin(0, 0);
+		skateparkTouchTriggers402.visible = false;
 
-		// skatepark_touch_triggers_404
-		const skatepark_touch_triggers_404 = this.add.image(285.2, 320.1, "skatepark", "DefineSprite_404");
-		skatepark_touch_triggers_404.setOrigin(0, 0);
-		skatepark_touch_triggers_404.visible = false;
+		// skateparkTouchTriggers404
+		const skateparkTouchTriggers404 = this.add.image(285.2, 320.1, "skatepark", "DefineSprite_404");
+		skateparkTouchTriggers404.setOrigin(0, 0);
+		skateparkTouchTriggers404.visible = false;
 
-		// skatepark_touch_triggers_406
-		const skatepark_touch_triggers_406 = this.add.image(957.5, 320.1, "skatepark", "DefineSprite_406");
-		skatepark_touch_triggers_406.setOrigin(0, 0);
-		skatepark_touch_triggers_406.visible = false;
+		// skateparkTouchTriggers406
+		const skateparkTouchTriggers406 = this.add.image(957.5, 320.1, "skatepark", "DefineSprite_406");
+		skateparkTouchTriggers406.setOrigin(0, 0);
+		skateparkTouchTriggers406.visible = false;
 
-		// skatepark_touch_triggers_408
-		const skatepark_touch_triggers_408 = this.add.image(322.2, 267.1, "skatepark", "DefineSprite_408");
-		skatepark_touch_triggers_408.setOrigin(0, 0);
-		skatepark_touch_triggers_408.visible = false;
+		// skateparkTouchTriggers408
+		const skateparkTouchTriggers408 = this.add.image(322.2, 267.1, "skatepark", "DefineSprite_408");
+		skateparkTouchTriggers408.setOrigin(0, 0);
+		skateparkTouchTriggers408.visible = false;
 
-		// skatepark_touch_triggers_410
-		const skatepark_touch_triggers_410 = this.add.image(936.4, 267, "skatepark", "DefineSprite_410");
-		skatepark_touch_triggers_410.setOrigin(0, 0);
-		skatepark_touch_triggers_410.visible = false;
+		// skateparkTouchTriggers410
+		const skateparkTouchTriggers410 = this.add.image(936.4, 267, "skatepark", "DefineSprite_410");
+		skateparkTouchTriggers410.setOrigin(0, 0);
+		skateparkTouchTriggers410.visible = false;
 
-		// skatepark_touch_triggers_412
-		const skatepark_touch_triggers_412 = this.add.image(350.6, 211.5, "skatepark", "DefineSprite_412");
-		skatepark_touch_triggers_412.setOrigin(0, 0);
-		skatepark_touch_triggers_412.visible = false;
+		// skateparkTouchTriggers412
+		const skateparkTouchTriggers412 = this.add.image(350.6, 211.5, "skatepark", "DefineSprite_412");
+		skateparkTouchTriggers412.setOrigin(0, 0);
+		skateparkTouchTriggers412.visible = false;
 
-		// skatepark_touch_triggers_414
-		const skatepark_touch_triggers_414 = this.add.image(912.8, 208, "skatepark", "DefineSprite_414");
-		skatepark_touch_triggers_414.setOrigin(0, 0);
-		skatepark_touch_triggers_414.visible = false;
+		// skateparkTouchTriggers414
+		const skateparkTouchTriggers414 = this.add.image(912.8, 208, "skatepark", "DefineSprite_414");
+		skateparkTouchTriggers414.setOrigin(0, 0);
+		skateparkTouchTriggers414.visible = false;
 
-		// skatepark_shack
-		const skatepark_shack = this.add.image(-131.3, 210, "skatepark", "DefineSprite_417");
-		skatepark_shack.setOrigin(0, 0);
-		skatepark_shack.visible = false;
+		// skateparkShack
+		const skateparkShack = this.add.image(-131.3, 210, "skatepark", "DefineSprite_417");
+		skateparkShack.setOrigin(0, 0);
+		skateparkShack.visible = false;
 
-		// skatepark_trigger_halfpipe_4l
-		const skatepark_trigger_halfpipe_4l = this.add.image(244.7, 388, "skatepark", "DefineSprite_419");
-		skatepark_trigger_halfpipe_4l.setOrigin(0, 0);
-		skatepark_trigger_halfpipe_4l.visible = false;
+		// skateparkTriggerHalfpipe4l
+		const skateparkTriggerHalfpipe4l = this.add.image(244.7, 388, "skatepark", "DefineSprite_419");
+		skateparkTriggerHalfpipe4l.setOrigin(0, 0);
+		skateparkTriggerHalfpipe4l.visible = false;
 
-		// skatepark_trigger_halfpipe_3l
-		const skatepark_trigger_halfpipe_3l = this.add.image(296.5, 320, "skatepark", "DefineSprite_421");
-		skatepark_trigger_halfpipe_3l.setOrigin(0, 0);
-		skatepark_trigger_halfpipe_3l.visible = false;
+		// skateparkTriggerHalfpipe3l
+		const skateparkTriggerHalfpipe3l = this.add.image(296.5, 320, "skatepark", "DefineSprite_421");
+		skateparkTriggerHalfpipe3l.setOrigin(0, 0);
+		skateparkTriggerHalfpipe3l.visible = false;
 
-		// skatepark_trigger_halfpipe_2l
-		const skatepark_trigger_halfpipe_2l = this.add.image(331, 266, "skatepark", "DefineSprite_423");
-		skatepark_trigger_halfpipe_2l.setOrigin(0, 0);
-		skatepark_trigger_halfpipe_2l.visible = false;
+		// skateparkTriggerHalfpipe2l
+		const skateparkTriggerHalfpipe2l = this.add.image(331, 266, "skatepark", "DefineSprite_423");
+		skateparkTriggerHalfpipe2l.setOrigin(0, 0);
+		skateparkTriggerHalfpipe2l.visible = false;
 
-		// skatepark_trigger_halfpipe_1l
-		const skatepark_trigger_halfpipe_1l = this.add.image(358.4, 214, "skatepark", "DefineSprite_425");
-		skatepark_trigger_halfpipe_1l.setOrigin(0, 0);
-		skatepark_trigger_halfpipe_1l.visible = false;
+		// skateparkTriggerHalfpipe1l
+		const skateparkTriggerHalfpipe1l = this.add.image(358.4, 214, "skatepark", "DefineSprite_425");
+		skateparkTriggerHalfpipe1l.setOrigin(0, 0);
+		skateparkTriggerHalfpipe1l.visible = false;
 
-		// skatepark__lower_skate_trigger
-		const skatepark__lower_skate_trigger = this.add.image(-83.3, 492, "skatepark", "DefineSprite_427");
-		skatepark__lower_skate_trigger.setOrigin(0, 0);
-		skatepark__lower_skate_trigger.visible = false;
+		// skateparkLowerSkateTrigger
+		const skateparkLowerSkateTrigger = this.add.image(-83.3, 492, "skatepark", "DefineSprite_427");
+		skateparkLowerSkateTrigger.setOrigin(0, 0);
+		skateparkLowerSkateTrigger.visible = false;
 
-		// skatepark_trigger_halfpipe_4r
-		const skatepark_trigger_halfpipe_4r = this.add.image(990.2, 388, "skatepark", "DefineSprite_429");
-		skatepark_trigger_halfpipe_4r.setOrigin(0, 0);
-		skatepark_trigger_halfpipe_4r.visible = false;
+		// skateparkTriggerHalfpipe4r
+		const skateparkTriggerHalfpipe4r = this.add.image(990.2, 388, "skatepark", "DefineSprite_429");
+		skateparkTriggerHalfpipe4r.setOrigin(0, 0);
+		skateparkTriggerHalfpipe4r.visible = false;
 
-		// skatepark_trigger_halfpipe_3r
-		const skatepark_trigger_halfpipe_3r = this.add.image(963, 318, "skatepark", "DefineSprite_431");
-		skatepark_trigger_halfpipe_3r.setOrigin(0, 0);
-		skatepark_trigger_halfpipe_3r.visible = false;
+		// skateparkTriggerHalfpipe3r
+		const skateparkTriggerHalfpipe3r = this.add.image(963, 318, "skatepark", "DefineSprite_431");
+		skateparkTriggerHalfpipe3r.setOrigin(0, 0);
+		skateparkTriggerHalfpipe3r.visible = false;
 
-		// skatepark_trigger_halfpipe_2r
-		const skatepark_trigger_halfpipe_2r = this.add.image(942.8, 266, "skatepark", "DefineSprite_433");
-		skatepark_trigger_halfpipe_2r.setOrigin(0, 0);
-		skatepark_trigger_halfpipe_2r.visible = false;
+		// skateparkTriggerHalfpipe2r
+		const skateparkTriggerHalfpipe2r = this.add.image(942.8, 266, "skatepark", "DefineSprite_433");
+		skateparkTriggerHalfpipe2r.setOrigin(0, 0);
+		skateparkTriggerHalfpipe2r.visible = false;
 
-		// skatepark_trigger_halfpipe_1r
-		const skatepark_trigger_halfpipe_1r = this.add.image(922.6, 214.1, "skatepark", "DefineSprite_435");
-		skatepark_trigger_halfpipe_1r.setOrigin(0, 0);
-		skatepark_trigger_halfpipe_1r.visible = false;
+		// skateparkTriggerHalfpipe1r
+		const skateparkTriggerHalfpipe1r = this.add.image(922.6, 214.1, "skatepark", "DefineSprite_435");
+		skateparkTriggerHalfpipe1r.setOrigin(0, 0);
+		skateparkTriggerHalfpipe1r.visible = false;
 
-		// skatepark__rail_bench_trigger
-		const skatepark__rail_bench_trigger = this.add.image(1066.6, 180.1, "skatepark", "DefineSprite_437");
-		skatepark__rail_bench_trigger.setOrigin(0, 0);
-		skatepark__rail_bench_trigger.visible = false;
+		// skateparkRailBenchTrigger
+		const skateparkRailBenchTrigger = this.add.image(1066.6, 180.1, "skatepark", "DefineSprite_437");
+		skateparkRailBenchTrigger.setOrigin(0, 0);
+		skateparkRailBenchTrigger.visible = false;
 
-		// skatepark__rail_low_trigger
-		const skatepark__rail_low_trigger = this.add.image(1000.6, 722, "skatepark", "DefineSprite_439");
-		skatepark__rail_low_trigger.setOrigin(0, 0);
-		skatepark__rail_low_trigger.visible = false;
+		// skateparkRailLowTrigger
+		const skateparkRailLowTrigger = this.add.image(1000.6, 722, "skatepark", "DefineSprite_439");
+		skateparkRailLowTrigger.setOrigin(0, 0);
+		skateparkRailLowTrigger.visible = false;
 
-		// skatepark__rail_skate_trigger
-		const skatepark__rail_skate_trigger = this.add.image(1118.6, 336.1, "skatepark", "DefineSprite_441");
-		skatepark__rail_skate_trigger.setOrigin(0, 0);
-		skatepark__rail_skate_trigger.scaleX = 1.4224;
-		skatepark__rail_skate_trigger.scaleY = 1.4468;
-		skatepark__rail_skate_trigger.visible = false;
+		// skateparkRailSkateTrigger
+		const skateparkRailSkateTrigger = this.add.image(1118.6, 336.1, "skatepark", "DefineSprite_441");
+		skateparkRailSkateTrigger.setOrigin(0, 0);
+		skateparkRailSkateTrigger.scaleX = 1.4224;
+		skateparkRailSkateTrigger.scaleY = 1.4468;
+		skateparkRailSkateTrigger.visible = false;
 
-		// skatepark_sample
-		const skatepark_sample = this.add.image(526.6, 638, "skatepark", "DefineSprite_443");
-		skatepark_sample.setOrigin(0, 0);
-		skatepark_sample.visible = false;
+		// skateparkSample
+		const skateparkSample = this.add.image(526.6, 638, "skatepark", "DefineSprite_443");
+		skateparkSample.setOrigin(0, 0);
+		skateparkSample.visible = false;
 
-		// skatepark_catalogue_trigger
-		const skatepark_catalogue_trigger = this.add.image(247.2323, 231.9673, "skatepark", "DefineSprite_441");
-		skatepark_catalogue_trigger.setOrigin(0, 0);
-		skatepark_catalogue_trigger.scaleX = 1.0012;
-		skatepark_catalogue_trigger.scaleY = 1.0184;
-		skatepark_catalogue_trigger.visible = false;
-		this.physics.add.existing(skatepark_catalogue_trigger);
+		// skateparkCatalogueTrigger
+		const skateparkCatalogueTrigger = this.add.image(247.2323, 231.9673, "skatepark", "DefineSprite_441");
+		skateparkCatalogueTrigger.setOrigin(0, 0);
+		skateparkCatalogueTrigger.scaleX = 1.0012;
+		skateparkCatalogueTrigger.scaleY = 1.0184;
+		skateparkCatalogueTrigger.visible = false;
+		this.physics.add.existing(skateparkCatalogueTrigger);
 
-		// skatepark_catalog_btn
-		const skatepark_catalog_btn = this.add.image(240.1, 6.1, "skatepark", "Shape_445");
-		skatepark_catalog_btn.setOrigin(0, 0);
-		skatepark_catalog_btn.alpha = 0.001;
+		// skateparkCatalogBtn
+		const skateparkCatalogBtn = this.add.image(240.1, 6.1, "skatepark", "Shape_445");
+		skateparkCatalogBtn.setOrigin(0, 0);
+		skateparkCatalogBtn.alpha = 0.001;
 
-		// skatepark_shack_exit_btn
-		const skatepark_shack_exit_btn = this.add.image(-128.1, -8, "skatepark", "Shape_447");
-		skatepark_shack_exit_btn.setOrigin(0, 0);
-		skatepark_shack_exit_btn.alpha = 0.001;
+		// skateparkShackExitBtn
+		const skateparkShackExitBtn = this.add.image(-128.1, -8, "skatepark", "Shape_447");
+		skateparkShackExitBtn.setOrigin(0, 0);
+		skateparkShackExitBtn.alpha = 0.001;
 
 		// Creating animations starts here
-		skatepark_block_2.setFrame("DefineSprite_384/DefineSprite_384_0002");
+		skateparkBlock2.setFrame("DefineSprite_384/DefineSprite_384_0002");
 		// Creating animations ends here
 
-		// skate_park_walking_trigger0002_png
-		const skate_park_walking_trigger0002_png = this.physics.add.sprite(760, 478, "skate_park_walking_trigger0002");
-		skate_park_walking_trigger0002_png.alpha = 0.001;
-		skate_park_walking_trigger0002_png.alphaTopLeft = 0.001;
-		skate_park_walking_trigger0002_png.alphaTopRight = 0.001;
-		skate_park_walking_trigger0002_png.alphaBottomLeft = 0.001;
-		skate_park_walking_trigger0002_png.alphaBottomRight = 0.001;
-		skate_park_walking_trigger0002_png.body.setSize(1520, 960, false);
+		// skateParkWalkingTrigger0002Png
+		const skateParkWalkingTrigger0002Png = this.physics.add.sprite(760, 478, "skate_park_walking_trigger0002");
+		skateParkWalkingTrigger0002Png.alpha = 0.001;
+		skateParkWalkingTrigger0002Png.alphaTopLeft = 0.001;
+		skateParkWalkingTrigger0002Png.alphaTopRight = 0.001;
+		skateParkWalkingTrigger0002Png.alphaBottomLeft = 0.001;
+		skateParkWalkingTrigger0002Png.alphaBottomRight = 0.001;
+		skateParkWalkingTrigger0002Png.body.setSize(1520, 960, false);
 
-		// skate_park_exit_trigger_png
-		const skate_park_exit_trigger_png = this.physics.add.sprite(-2, 170, "skatepark", "Trigger_skate_park_exit_trigger");
-		skate_park_exit_trigger_png.alpha = 0.001;
-		skate_park_exit_trigger_png.alphaTopLeft = 0.001;
-		skate_park_exit_trigger_png.alphaTopRight = 0.001;
-		skate_park_exit_trigger_png.alphaBottomLeft = 0.001;
-		skate_park_exit_trigger_png.alphaBottomRight = 0.001;
-		skate_park_exit_trigger_png.body.setSize(383, 305, false);
+		// skateParkExitTriggerPng
+		const skateParkExitTriggerPng = this.physics.add.sprite(-2, 170, "skatepark", "Trigger_skate_park_exit_trigger");
+		skateParkExitTriggerPng.alpha = 0.001;
+		skateParkExitTriggerPng.alphaTopLeft = 0.001;
+		skateParkExitTriggerPng.alphaTopRight = 0.001;
+		skateParkExitTriggerPng.alphaBottomLeft = 0.001;
+		skateParkExitTriggerPng.alphaBottomRight = 0.001;
+		skateParkExitTriggerPng.body.setSize(383, 305, false);
 
 		this.collisionMap = this.createCollisionMap(this, 760, 478, "skate_park_walking_trigger0002");
 
 		// Setting triggers starts here
-		this.triggers.push([skate_park_walking_trigger0002_png, () => {
+		this.triggers.push([skateParkWalkingTrigger0002Png, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([skate_park_exit_trigger_png, () => {
+		this.triggers.push([skateParkExitTriggerPng, () => {
 			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK);
 		}]);
 
-		this.triggers.push([skatepark_catalogue_trigger, () => {
+		this.triggers.push([skateparkCatalogueTrigger, () => {
 			onCatalogTrigger(this, SCENE_CATALOG_SKATE_PARK);
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		skatepark_block_sky_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skatepark_catalog_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skatepark_shack_exit_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
+		skateparkBlockSkyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skateparkCatalogBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skateparkShackExitBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		skatepark_catalog_btn.on("pointerover", () => {
-			skatepark_catalog.setFrame("DefineSprite_352/DefineSprite_352_0002");
+		skateparkCatalogBtn.on("pointerover", () => {
+			skateparkCatalog.setFrame("DefineSprite_352/DefineSprite_352_0002");
 		});
 
-		skatepark_catalog_btn.on("pointerout", () => {
-			skatepark_catalog.setFrame("DefineSprite_352/DefineSprite_352_0001");
+		skateparkCatalogBtn.on("pointerout", () => {
+			skateparkCatalog.setFrame("DefineSprite_352/DefineSprite_352_0001");
 		});
 		// All interactive events end here
 

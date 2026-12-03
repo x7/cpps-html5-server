@@ -29,313 +29,313 @@ export class LighthouseCatalogScene extends BaseScene {
 	createContent() {
 		this.catalogPage = 0;
 
-		// lighthousecatalog_overlay
-		const lighthousecatalog_overlay = this.add.rectangle(0, 0, 1520, 960, 0x323232, 0.4);
-		lighthousecatalog_overlay.setOrigin(0, 0);
+		// lighthousecatalogOverlay
+		const lighthousecatalogOverlay = this.add.rectangle(0, 0, 1520, 960, 0x323232, 0.4);
+		lighthousecatalogOverlay.setOrigin(0, 0);
 
-		// lighthousecatalog_cover
-		const lighthousecatalog_cover = this.add.image(433, 26, "lighthousecatalog", "lighthousecatalog/page1");
-		lighthousecatalog_cover.setOrigin(0, 0);
+		// lighthousecatalogCover
+		const lighthousecatalogCover = this.add.image(433, 26, "lighthousecatalog", "lighthousecatalog/page1");
+		lighthousecatalogCover.setOrigin(0, 0);
 
-		// lighthousecatalog_page_one
-		const lighthousecatalog_page_one = this.add.image(39, 26, "lighthousecatalog", "lighthousecatalog/page2");
-		lighthousecatalog_page_one.setOrigin(0, 0);
-		lighthousecatalog_page_one.visible = false;
+		// lighthousecatalogPageOne
+		const lighthousecatalogPageOne = this.add.image(39, 26, "lighthousecatalog", "lighthousecatalog/page2");
+		lighthousecatalogPageOne.setOrigin(0, 0);
+		lighthousecatalogPageOne.visible = false;
 
-		// lighthousecatalog_page_two
-		const lighthousecatalog_page_two = this.add.image(39, 26, "lighthousecatalog", "lighthousecatalog/page3");
-		lighthousecatalog_page_two.setOrigin(0, 0);
-		lighthousecatalog_page_two.visible = false;
+		// lighthousecatalogPageTwo
+		const lighthousecatalogPageTwo = this.add.image(39, 26, "lighthousecatalog", "lighthousecatalog/page3");
+		lighthousecatalogPageTwo.setOrigin(0, 0);
+		lighthousecatalogPageTwo.visible = false;
 
-		// lighthousecatalog_back_cover
-		const lighthousecatalog_back_cover = this.add.image(422, 30, "lighthousecatalog", "lighthousecatalog/page4");
-		lighthousecatalog_back_cover.setOrigin(0, 0);
-		lighthousecatalog_back_cover.visible = false;
+		// lighthousecatalogBackCover
+		const lighthousecatalogBackCover = this.add.image(422, 30, "lighthousecatalog", "lighthousecatalog/page4");
+		lighthousecatalogBackCover.setOrigin(0, 0);
+		lighthousecatalogBackCover.visible = false;
 
-		// lighthousecatalog_tuba_buy_button
-		const lighthousecatalog_tuba_buy_button = this.add.image(184, 157, "lighthousecatalog", "lighthousecatalog/tubaBuy");
-		lighthousecatalog_tuba_buy_button.setOrigin(0, 0);
-		lighthousecatalog_tuba_buy_button.visible = false;
+		// lighthousecatalogTubaBuyButton
+		const lighthousecatalogTubaBuyButton = this.add.image(184, 157, "lighthousecatalog", "lighthousecatalog/tubaBuy");
+		lighthousecatalogTubaBuyButton.setOrigin(0, 0);
+		lighthousecatalogTubaBuyButton.visible = false;
 
-		// lighthousecatalog_red_guitar_buy_button
-		const lighthousecatalog_red_guitar_buy_button = this.add.image(180, 413, "lighthousecatalog", "lighthousecatalog/redGuitarBuy");
-		lighthousecatalog_red_guitar_buy_button.setOrigin(0, 0);
-		lighthousecatalog_red_guitar_buy_button.visible = false;
+		// lighthousecatalogRedGuitarBuyButton
+		const lighthousecatalogRedGuitarBuyButton = this.add.image(180, 413, "lighthousecatalog", "lighthousecatalog/redGuitarBuy");
+		lighthousecatalogRedGuitarBuyButton.setOrigin(0, 0);
+		lighthousecatalogRedGuitarBuyButton.visible = false;
 
-		// lighthousecatalog_blue_guitar_buy_button
-		const lighthousecatalog_blue_guitar_buy_button = this.add.image(350, 647, "lighthousecatalog", "lighthousecatalog/blueGuitarBuy");
-		lighthousecatalog_blue_guitar_buy_button.setOrigin(0, 0);
-		lighthousecatalog_blue_guitar_buy_button.visible = false;
+		// lighthousecatalogBlueGuitarBuyButton
+		const lighthousecatalogBlueGuitarBuyButton = this.add.image(350, 647, "lighthousecatalog", "lighthousecatalog/blueGuitarBuy");
+		lighthousecatalogBlueGuitarBuyButton.setOrigin(0, 0);
+		lighthousecatalogBlueGuitarBuyButton.visible = false;
 
-		// lighthousecatalog_blue_bass_buy_button
-		const lighthousecatalog_blue_bass_buy_button = this.add.image(242, 197, "lighthousecatalog", "lighthousecatalog/blueBassBuy");
-		lighthousecatalog_blue_bass_buy_button.setOrigin(0, 0);
-		lighthousecatalog_blue_bass_buy_button.visible = false;
+		// lighthousecatalogBlueBassBuyButton
+		const lighthousecatalogBlueBassBuyButton = this.add.image(242, 197, "lighthousecatalog", "lighthousecatalog/blueBassBuy");
+		lighthousecatalogBlueBassBuyButton.setOrigin(0, 0);
+		lighthousecatalogBlueBassBuyButton.visible = false;
 
-		// lighthousecatalog_keytar_buy_button
-		const lighthousecatalog_keytar_buy_button = this.add.image(776, 157, "lighthousecatalog", "lighthousecatalog/keytarBuy");
-		lighthousecatalog_keytar_buy_button.setOrigin(0, 0);
-		lighthousecatalog_keytar_buy_button.visible = false;
+		// lighthousecatalogKeytarBuyButton
+		const lighthousecatalogKeytarBuyButton = this.add.image(776, 157, "lighthousecatalog", "lighthousecatalog/keytarBuy");
+		lighthousecatalogKeytarBuyButton.setOrigin(0, 0);
+		lighthousecatalogKeytarBuyButton.visible = false;
 
-		// lighthousecatalog_drumsticks_buy_button
-		const lighthousecatalog_drumsticks_buy_button = this.add.image(988, 189, "lighthousecatalog", "lighthousecatalog/drumsticksBuy");
-		lighthousecatalog_drumsticks_buy_button.setOrigin(0, 0);
-		lighthousecatalog_drumsticks_buy_button.visible = false;
+		// lighthousecatalogDrumsticksBuyButton
+		const lighthousecatalogDrumsticksBuyButton = this.add.image(988, 189, "lighthousecatalog", "lighthousecatalog/drumsticksBuy");
+		lighthousecatalogDrumsticksBuyButton.setOrigin(0, 0);
+		lighthousecatalogDrumsticksBuyButton.visible = false;
 
-		// lighthousecatalog_snare_drum_buy_button
-		const lighthousecatalog_snare_drum_buy_button = this.add.image(1184, 121, "lighthousecatalog", "lighthousecatalog/snareDrumBuy");
-		lighthousecatalog_snare_drum_buy_button.setOrigin(0, 0);
-		lighthousecatalog_snare_drum_buy_button.visible = false;
+		// lighthousecatalogSnareDrumBuyButton
+		const lighthousecatalogSnareDrumBuyButton = this.add.image(1184, 121, "lighthousecatalog", "lighthousecatalog/snareDrumBuy");
+		lighthousecatalogSnareDrumBuyButton.setOrigin(0, 0);
+		lighthousecatalogSnareDrumBuyButton.visible = false;
 
-		// lighthousecatalog_trumpet_buy_button
-		const lighthousecatalog_trumpet_buy_button = this.add.image(1066, 399, "lighthousecatalog", "lighthousecatalog/trumpetBuy");
-		lighthousecatalog_trumpet_buy_button.setOrigin(0, 0);
-		lighthousecatalog_trumpet_buy_button.visible = false;
+		// lighthousecatalogTrumpetBuyButton
+		const lighthousecatalogTrumpetBuyButton = this.add.image(1066, 399, "lighthousecatalog", "lighthousecatalog/trumpetBuy");
+		lighthousecatalogTrumpetBuyButton.setOrigin(0, 0);
+		lighthousecatalogTrumpetBuyButton.visible = false;
 
-		// lighthousecatalog_orange_guitar_buy_button
-		const lighthousecatalog_orange_guitar_buy_button = this.add.image(404, 745, "lighthousecatalog", "lighthousecatalog/orangeGuitarBuy");
-		lighthousecatalog_orange_guitar_buy_button.setOrigin(0, 0);
-		lighthousecatalog_orange_guitar_buy_button.visible = false;
+		// lighthousecatalogOrangeGuitarBuyButton
+		const lighthousecatalogOrangeGuitarBuyButton = this.add.image(404, 745, "lighthousecatalog", "lighthousecatalog/orangeGuitarBuy");
+		lighthousecatalogOrangeGuitarBuyButton.setOrigin(0, 0);
+		lighthousecatalogOrangeGuitarBuyButton.visible = false;
 
-		// lighthousecatalog_acoustic_guitar_buy_button
-		const lighthousecatalog_acoustic_guitar_buy_button = this.add.image(988, 735, "lighthousecatalog", "lighthousecatalog/acousticGuitarBuy");
-		lighthousecatalog_acoustic_guitar_buy_button.setOrigin(0, 0);
-		lighthousecatalog_acoustic_guitar_buy_button.visible = false;
+		// lighthousecatalogAcousticGuitarBuyButton
+		const lighthousecatalogAcousticGuitarBuyButton = this.add.image(988, 735, "lighthousecatalog", "lighthousecatalog/acousticGuitarBuy");
+		lighthousecatalogAcousticGuitarBuyButton.setOrigin(0, 0);
+		lighthousecatalogAcousticGuitarBuyButton.visible = false;
 
-		// lighthousecatalog_microphone_secret_button
-		const lighthousecatalog_microphone_secret_button = this.add.zone(480, 135, 100, 104);
-		lighthousecatalog_microphone_secret_button.visible = false;
+		// lighthousecatalogMicrophoneSecretButton
+		const lighthousecatalogMicrophoneSecretButton = this.add.zone(480, 135, 100, 104);
+		lighthousecatalogMicrophoneSecretButton.visible = false;
 
-		// lighthousecatalog_violin_secret_button
-		const lighthousecatalog_violin_secret_button = this.add.zone(606, 107, 100, 104);
-		lighthousecatalog_violin_secret_button.visible = false;
+		// lighthousecatalogViolinSecretButton
+		const lighthousecatalogViolinSecretButton = this.add.zone(606, 107, 100, 104);
+		lighthousecatalogViolinSecretButton.visible = false;
 
-		// lighthousecatalog_cover_next_button
-		const lighthousecatalog_cover_next_button = this.add.image(1032, 655, "lighthousecatalog", "lighthousecatalog/nextPage");
-		lighthousecatalog_cover_next_button.setOrigin(0, 0);
+		// lighthousecatalogCoverNextButton
+		const lighthousecatalogCoverNextButton = this.add.image(1032, 655, "lighthousecatalog", "lighthousecatalog/nextPage");
+		lighthousecatalogCoverNextButton.setOrigin(0, 0);
 
-		// lighthousecatalog_cover_close_button
-		const lighthousecatalog_cover_close_button = this.add.image(1095, 20, "lighthousecatalog", "lighthousecatalog/close");
-		lighthousecatalog_cover_close_button.setOrigin(0, 0);
+		// lighthousecatalogCoverCloseButton
+		const lighthousecatalogCoverCloseButton = this.add.image(1095, 20, "lighthousecatalog", "lighthousecatalog/close");
+		lighthousecatalogCoverCloseButton.setOrigin(0, 0);
 
-		// lighthousecatalog_next_button
-		const lighthousecatalog_next_button = this.add.image(1352, 656, "lighthousecatalog", "lighthousecatalog/nextPage");
-		lighthousecatalog_next_button.setOrigin(0, 0);
-		lighthousecatalog_next_button.visible = false;
+		// lighthousecatalogNextButton
+		const lighthousecatalogNextButton = this.add.image(1352, 656, "lighthousecatalog", "lighthousecatalog/nextPage");
+		lighthousecatalogNextButton.setOrigin(0, 0);
+		lighthousecatalogNextButton.visible = false;
 
-		// lighthousecatalog_previous_button
-		const lighthousecatalog_previous_button = this.add.image(74, 655, "lighthousecatalog", "lighthousecatalog/previousPage");
-		lighthousecatalog_previous_button.setOrigin(0, 0);
-		lighthousecatalog_previous_button.visible = false;
+		// lighthousecatalogPreviousButton
+		const lighthousecatalogPreviousButton = this.add.image(74, 655, "lighthousecatalog", "lighthousecatalog/previousPage");
+		lighthousecatalogPreviousButton.setOrigin(0, 0);
+		lighthousecatalogPreviousButton.visible = false;
 
-		// lighthousecatalog_close_button
-		const lighthousecatalog_close_button = this.add.image(1407, 18, "lighthousecatalog", "lighthousecatalog/close");
-		lighthousecatalog_close_button.setOrigin(0, 0);
-		lighthousecatalog_close_button.visible = false;
+		// lighthousecatalogCloseButton
+		const lighthousecatalogCloseButton = this.add.image(1407, 18, "lighthousecatalog", "lighthousecatalog/close");
+		lighthousecatalogCloseButton.setOrigin(0, 0);
+		lighthousecatalogCloseButton.visible = false;
 
-		// lighthousecatalog_back_cover_previous_button
-		const lighthousecatalog_back_cover_previous_button = this.add.image(461, 659, "lighthousecatalog", "lighthousecatalog/previousPage");
-		lighthousecatalog_back_cover_previous_button.setOrigin(0, 0);
-		lighthousecatalog_back_cover_previous_button.visible = false;
+		// lighthousecatalogBackCoverPreviousButton
+		const lighthousecatalogBackCoverPreviousButton = this.add.image(461, 659, "lighthousecatalog", "lighthousecatalog/previousPage");
+		lighthousecatalogBackCoverPreviousButton.setOrigin(0, 0);
+		lighthousecatalogBackCoverPreviousButton.visible = false;
 
-		// lighthousecatalog_back_cover_close_button
-		const lighthousecatalog_back_cover_close_button = this.add.image(1117, 40, "lighthousecatalog", "lighthousecatalog/close");
-		lighthousecatalog_back_cover_close_button.setOrigin(0, 0);
-		lighthousecatalog_back_cover_close_button.visible = false;
+		// lighthousecatalogBackCoverCloseButton
+		const lighthousecatalogBackCoverCloseButton = this.add.image(1117, 40, "lighthousecatalog", "lighthousecatalog/close");
+		lighthousecatalogBackCoverCloseButton.setOrigin(0, 0);
+		lighthousecatalogBackCoverCloseButton.visible = false;
 
-		// lighthousecatalog_coins
-		const lighthousecatalog_coins = this.add.image(776, 832, "lighthousecatalog", "lighthousecatalog/coins");
-		lighthousecatalog_coins.setOrigin(0, 0);
-		lighthousecatalog_coins.visible = false;
+		// lighthousecatalogCoins
+		const lighthousecatalogCoins = this.add.image(776, 832, "lighthousecatalog", "lighthousecatalog/coins");
+		lighthousecatalogCoins.setOrigin(0, 0);
+		lighthousecatalogCoins.visible = false;
 
-		// lighthousecatalog_coins_text
-		const lighthousecatalog_coins_text = this.add.text(881, 888, "Your Coins:\n" + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		// lighthousecatalogCoinsText
+		const lighthousecatalogCoinsText = this.add.text(881, 888, "Your Coins:\n" + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "26px",
 			color: "#332611",
 			align: "center"
 		});
-		lighthousecatalog_coins_text.setOrigin(0.5, 0.5);
-		lighthousecatalog_coins_text.angle = -6.4;
-		lighthousecatalog_coins_text.visible = false;
+		lighthousecatalogCoinsText.setOrigin(0.5, 0.5);
+		lighthousecatalogCoinsText.angle = -6.4;
+		lighthousecatalogCoinsText.visible = false;
 
-		// lighthousecatalog_secret_overlay
-		const lighthousecatalog_secret_overlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
-		lighthousecatalog_secret_overlay.setOrigin(0, 0);
-		lighthousecatalog_secret_overlay.visible = false;
+		// lighthousecatalogSecretOverlay
+		const lighthousecatalogSecretOverlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
+		lighthousecatalogSecretOverlay.setOrigin(0, 0);
+		lighthousecatalogSecretOverlay.visible = false;
 
-		// lighthousecatalog_secret_violin
-		const lighthousecatalog_secret_violin = this.add.image(508, 179, "lighthousecatalog", "lighthousecatalog/secretViolin");
-		lighthousecatalog_secret_violin.setOrigin(0, 0);
-		lighthousecatalog_secret_violin.visible = false;
+		// lighthousecatalogSecretViolin
+		const lighthousecatalogSecretViolin = this.add.image(508, 179, "lighthousecatalog", "lighthousecatalog/secretViolin");
+		lighthousecatalogSecretViolin.setOrigin(0, 0);
+		lighthousecatalogSecretViolin.visible = false;
 
-		// lighthousecatalog_secret_microphone
-		const lighthousecatalog_secret_microphone = this.add.image(508, 179, "lighthousecatalog", "lighthousecatalog/secretMicrophone");
-		lighthousecatalog_secret_microphone.setOrigin(0, 0);
-		lighthousecatalog_secret_microphone.visible = false;
+		// lighthousecatalogSecretMicrophone
+		const lighthousecatalogSecretMicrophone = this.add.image(508, 179, "lighthousecatalog", "lighthousecatalog/secretMicrophone");
+		lighthousecatalogSecretMicrophone.setOrigin(0, 0);
+		lighthousecatalogSecretMicrophone.visible = false;
 
-		// lighthousecatalog_violin_buy_button
-		const lighthousecatalog_violin_buy_button = this.add.image(697, 573, "lighthousecatalog", "lighthousecatalog/violinBuy");
-		lighthousecatalog_violin_buy_button.setOrigin(0, 0);
-		lighthousecatalog_violin_buy_button.visible = false;
+		// lighthousecatalogViolinBuyButton
+		const lighthousecatalogViolinBuyButton = this.add.image(697, 573, "lighthousecatalog", "lighthousecatalog/violinBuy");
+		lighthousecatalogViolinBuyButton.setOrigin(0, 0);
+		lighthousecatalogViolinBuyButton.visible = false;
 
-		// lighthousecatalog_microphone_buy_button
-		const lighthousecatalog_microphone_buy_button = this.add.image(689, 575, "lighthousecatalog", "lighthousecatalog/microphoneBuy");
-		lighthousecatalog_microphone_buy_button.setOrigin(0, 0);
-		lighthousecatalog_microphone_buy_button.visible = false;
+		// lighthousecatalogMicrophoneBuyButton
+		const lighthousecatalogMicrophoneBuyButton = this.add.image(689, 575, "lighthousecatalog", "lighthousecatalog/microphoneBuy");
+		lighthousecatalogMicrophoneBuyButton.setOrigin(0, 0);
+		lighthousecatalogMicrophoneBuyButton.visible = false;
 
-		// lighthousecatalog_secret_close_button
-		const lighthousecatalog_secret_close_button = this.add.image(994, 170, "lighthousecatalog", "lighthousecatalog/secretClose");
-		lighthousecatalog_secret_close_button.setOrigin(0, 0);
-		lighthousecatalog_secret_close_button.visible = false;
+		// lighthousecatalogSecretCloseButton
+		const lighthousecatalogSecretCloseButton = this.add.image(994, 170, "lighthousecatalog", "lighthousecatalog/secretClose");
+		lighthousecatalogSecretCloseButton.setOrigin(0, 0);
+		lighthousecatalogSecretCloseButton.visible = false;
 
 		const pages = [
-			[lighthousecatalog_cover, lighthousecatalog_cover_next_button, lighthousecatalog_cover_close_button],
-			[lighthousecatalog_page_one, lighthousecatalog_tuba_buy_button, lighthousecatalog_red_guitar_buy_button, lighthousecatalog_blue_guitar_buy_button, lighthousecatalog_microphone_secret_button, lighthousecatalog_next_button, lighthousecatalog_previous_button, lighthousecatalog_close_button, lighthousecatalog_coins, lighthousecatalog_coins_text],
-			[lighthousecatalog_page_two, lighthousecatalog_blue_bass_buy_button, lighthousecatalog_keytar_buy_button, lighthousecatalog_drumsticks_buy_button, lighthousecatalog_snare_drum_buy_button, lighthousecatalog_trumpet_buy_button, lighthousecatalog_orange_guitar_buy_button, lighthousecatalog_acoustic_guitar_buy_button, lighthousecatalog_violin_secret_button, lighthousecatalog_next_button, lighthousecatalog_previous_button, lighthousecatalog_close_button, lighthousecatalog_coins, lighthousecatalog_coins_text],
-			[lighthousecatalog_back_cover, lighthousecatalog_back_cover_previous_button, lighthousecatalog_back_cover_close_button]
+			[lighthousecatalogCover, lighthousecatalogCoverNextButton, lighthousecatalogCoverCloseButton],
+			[lighthousecatalogPageOne, lighthousecatalogTubaBuyButton, lighthousecatalogRedGuitarBuyButton, lighthousecatalogBlueGuitarBuyButton, lighthousecatalogMicrophoneSecretButton, lighthousecatalogNextButton, lighthousecatalogPreviousButton, lighthousecatalogCloseButton, lighthousecatalogCoins, lighthousecatalogCoinsText],
+			[lighthousecatalogPageTwo, lighthousecatalogBlueBassBuyButton, lighthousecatalogKeytarBuyButton, lighthousecatalogDrumsticksBuyButton, lighthousecatalogSnareDrumBuyButton, lighthousecatalogTrumpetBuyButton, lighthousecatalogOrangeGuitarBuyButton, lighthousecatalogAcousticGuitarBuyButton, lighthousecatalogViolinSecretButton, lighthousecatalogNextButton, lighthousecatalogPreviousButton, lighthousecatalogCloseButton, lighthousecatalogCoins, lighthousecatalogCoinsText],
+			[lighthousecatalogBackCover, lighthousecatalogBackCoverPreviousButton, lighthousecatalogBackCoverCloseButton]
 		];
 
-		const violinSecret = [lighthousecatalog_secret_overlay, lighthousecatalog_secret_violin, lighthousecatalog_violin_buy_button, lighthousecatalog_secret_close_button];
-		const microphoneSecret = [lighthousecatalog_secret_overlay, lighthousecatalog_secret_microphone, lighthousecatalog_microphone_buy_button, lighthousecatalog_secret_close_button];
+		const violinSecret = [lighthousecatalogSecretOverlay, lighthousecatalogSecretViolin, lighthousecatalogViolinBuyButton, lighthousecatalogSecretCloseButton];
+		const microphoneSecret = [lighthousecatalogSecretOverlay, lighthousecatalogSecretMicrophone, lighthousecatalogMicrophoneBuyButton, lighthousecatalogSecretCloseButton];
 
 		// Setting all interactives sprites starts here
-		lighthousecatalog_overlay.setInteractive();
-		lighthousecatalog_tuba_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_red_guitar_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_blue_guitar_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_blue_bass_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_keytar_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_drumsticks_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_snare_drum_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_trumpet_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_orange_guitar_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_acoustic_guitar_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_microphone_secret_button.setInteractive({ useHandCursor: true });
-		lighthousecatalog_violin_secret_button.setInteractive({ useHandCursor: true });
-		lighthousecatalog_cover_next_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_cover_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_next_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_previous_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_back_cover_previous_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_back_cover_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_secret_overlay.setInteractive();
-		lighthousecatalog_violin_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_microphone_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		lighthousecatalog_secret_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogOverlay.setInteractive();
+		lighthousecatalogTubaBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogRedGuitarBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogBlueGuitarBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogBlueBassBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogKeytarBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogDrumsticksBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogSnareDrumBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogTrumpetBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogOrangeGuitarBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogAcousticGuitarBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogMicrophoneSecretButton.setInteractive({ useHandCursor: true });
+		lighthousecatalogViolinSecretButton.setInteractive({ useHandCursor: true });
+		lighthousecatalogCoverNextButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogCoverCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogNextButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogPreviousButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogBackCoverPreviousButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogBackCoverCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogSecretOverlay.setInteractive();
+		lighthousecatalogViolinBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogMicrophoneBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		lighthousecatalogSecretCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		lighthousecatalog_tuba_buy_button.on("pointerup", () => {
+		lighthousecatalogTubaBuyButton.on("pointerup", () => {
 			// TODO: buy item 293 (tuba)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_red_guitar_buy_button.on("pointerup", () => {
+		lighthousecatalogRedGuitarBuyButton.on("pointerup", () => {
 			// TODO: buy item 233 (red electric guitar)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_blue_guitar_buy_button.on("pointerup", () => {
+		lighthousecatalogBlueGuitarBuyButton.on("pointerup", () => {
 			// TODO: buy item 5063 (blue electric guitar)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_blue_bass_buy_button.on("pointerup", () => {
+		lighthousecatalogBlueBassBuyButton.on("pointerup", () => {
 			// TODO: buy item 729 (blue electric bass)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_keytar_buy_button.on("pointerup", () => {
+		lighthousecatalogKeytarBuyButton.on("pointerup", () => {
 			// TODO: buy item 5066 (green keytar)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_drumsticks_buy_button.on("pointerup", () => {
+		lighthousecatalogDrumsticksBuyButton.on("pointerup", () => {
 			// TODO: buy item 340 (drumsticks)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_snare_drum_buy_button.on("pointerup", () => {
+		lighthousecatalogSnareDrumBuyButton.on("pointerup", () => {
 			// TODO: buy item 180 (snare drum)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_trumpet_buy_button.on("pointerup", () => {
+		lighthousecatalogTrumpetBuyButton.on("pointerup", () => {
 			// TODO: buy item 5014 (trumpet)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_orange_guitar_buy_button.on("pointerup", () => {
+		lighthousecatalogOrangeGuitarBuyButton.on("pointerup", () => {
 			// TODO: buy item 5064 (orange double necked guitar)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_acoustic_guitar_buy_button.on("pointerup", () => {
+		lighthousecatalogAcousticGuitarBuyButton.on("pointerup", () => {
 			// TODO: buy item 234 (acoustic guitar)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_violin_buy_button.on("pointerup", () => {
+		lighthousecatalogViolinBuyButton.on("pointerup", () => {
 			// TODO: buy item 343 (violin)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_microphone_buy_button.on("pointerup", () => {
+		lighthousecatalogMicrophoneBuyButton.on("pointerup", () => {
 			// TODO: buy item 732 (microphone)
 			showFeatureNotAdded();
 		});
 
-		lighthousecatalog_cover_next_button.on("pointerup", () => {
+		lighthousecatalogCoverNextButton.on("pointerup", () => {
 			turnCatalogPage(this, pages, 1);
 		});
 
-		lighthousecatalog_next_button.on("pointerup", () => {
+		lighthousecatalogNextButton.on("pointerup", () => {
 			turnCatalogPage(this, pages, 1);
 		});
 
-		lighthousecatalog_previous_button.on("pointerup", () => {
+		lighthousecatalogPreviousButton.on("pointerup", () => {
 			turnCatalogPage(this, pages, -1);
 		});
 
-		lighthousecatalog_back_cover_previous_button.on("pointerup", () => {
+		lighthousecatalogBackCoverPreviousButton.on("pointerup", () => {
 			turnCatalogPage(this, pages, -1);
 		});
 
-		lighthousecatalog_violin_secret_button.on("pointerup", () => {
+		lighthousecatalogViolinSecretButton.on("pointerup", () => {
 			for(const object of violinSecret) {
 				object.visible = true;
 			}
 		});
 
-		lighthousecatalog_microphone_secret_button.on("pointerup", () => {
+		lighthousecatalogMicrophoneSecretButton.on("pointerup", () => {
 			for(const object of microphoneSecret) {
 				object.visible = true;
 			}
 		});
 
-		lighthousecatalog_secret_overlay.on("pointerup", () => {
+		lighthousecatalogSecretOverlay.on("pointerup", () => {
 			for(const object of [...violinSecret, ...microphoneSecret]) {
 				object.visible = false;
 			}
 		});
 
-		lighthousecatalog_secret_close_button.on("pointerup", () => {
+		lighthousecatalogSecretCloseButton.on("pointerup", () => {
 			for(const object of [...violinSecret, ...microphoneSecret]) {
 				object.visible = false;
 			}
 		});
 
-		lighthousecatalog_cover_close_button.on("pointerup", () => {
+		lighthousecatalogCoverCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_LIGHTHOUSE);
 		});
 
-		lighthousecatalog_close_button.on("pointerup", () => {
+		lighthousecatalogCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_LIGHTHOUSE);
 		});
 
-		lighthousecatalog_back_cover_close_button.on("pointerup", () => {
+		lighthousecatalogBackCoverCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_LIGHTHOUSE);
 		});
 		// All interactive events end here

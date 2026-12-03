@@ -62,251 +62,251 @@ export class SkiLodgeScene extends RoomScene {
 	}
 
 	createContent() {
-		// skilodge_background
-		const skilodge_background = this.add.image(-256.6, -355.5, "skilodge", "skilodge_background_idle_0001");
-		skilodge_background.setOrigin(0, 0);
+		// skilodgeBackground
+		const skilodgeBackground = this.add.image(-256.6, -355.5, "skilodge", "skilodge_background_idle_0001");
+		skilodgeBackground.setOrigin(0, 0);
 
-		// skilodge_background_2
-		const skilodge_background_2 = this.add.sprite(388.1, 125.4, "skilodge", "skilodge_background_2_idle_0001");
-		skilodge_background_2.setOrigin(0, 0);
+		// skilodgeBackground2
+		const skilodgeBackground2 = this.add.sprite(388.1, 125.4, "skilodge", "skilodge_background_2_idle_0001");
+		skilodgeBackground2.setOrigin(0, 0);
 
-		// skilodge_background_2_cover
-		const skilodge_background_2_cover = this.add.image(383.8, 121, "skilodge", "skilodge_background_2_cover_idle_0001");
-		skilodge_background_2_cover.setOrigin(0, 0);
+		// skilodgeBackground2Cover
+		const skilodgeBackground2Cover = this.add.image(383.8, 121, "skilodge", "skilodge_background_2_cover_idle_0001");
+		skilodgeBackground2Cover.setOrigin(0, 0);
 
-		// skilodge_puffle_btn
-		const skilodge_puffle_btn = this.add.image(356.3, 62, "skilodge", "Shape_82");
-		skilodge_puffle_btn.setOrigin(0, 0);
-		skilodge_puffle_btn.alpha = 0.001;
+		// skilodgePuffleBtn
+		const skilodgePuffleBtn = this.add.image(356.3, 62, "skilodge", "Shape_82");
+		skilodgePuffleBtn.setOrigin(0, 0);
+		skilodgePuffleBtn.alpha = 0.001;
 
-		// skilodge_attic_btn
-		const skilodge_attic_btn = this.add.image(1153.4927, 41.0727, "skilodge", "Shape_82");
-		skilodge_attic_btn.setOrigin(0, 0);
-		skilodge_attic_btn.scaleX = 1.3268;
-		skilodge_attic_btn.scaleY = 1.3548;
-		skilodge_attic_btn.alpha = 0.001;
+		// skilodgeAtticBtn
+		const skilodgeAtticBtn = this.add.image(1153.4927, 41.0727, "skilodge", "Shape_82");
+		skilodgeAtticBtn.setOrigin(0, 0);
+		skilodgeAtticBtn.scaleX = 1.3268;
+		skilodgeAtticBtn.scaleY = 1.3548;
+		skilodgeAtticBtn.alpha = 0.001;
 
-		// skilodge_village_btn
-		const skilodge_village_btn = this.add.image(30.5647, 322.4563, "skilodge", "Shape_82");
-		skilodge_village_btn.setOrigin(0, 0);
-		skilodge_village_btn.scaleX = 0.9945;
-		skilodge_village_btn.scaleY = 0.9246;
-		skilodge_village_btn.angle = -38.3377;
-		skilodge_village_btn.alpha = 0.001;
+		// skilodgeVillageBtn
+		const skilodgeVillageBtn = this.add.image(30.5647, 322.4563, "skilodge", "Shape_82");
+		skilodgeVillageBtn.setOrigin(0, 0);
+		skilodgeVillageBtn.scaleX = 0.9945;
+		skilodgeVillageBtn.scaleY = 0.9246;
+		skilodgeVillageBtn.angle = -38.3377;
+		skilodgeVillageBtn.alpha = 0.001;
 
-		// skilodge_fish_btn
-		const skilodge_fish_btn = this.add.image(918.2, 60, "skilodge", "Shape_82");
-		skilodge_fish_btn.setOrigin(0, 0);
-		skilodge_fish_btn.alpha = 0.001;
+		// skilodgeFishBtn
+		const skilodgeFishBtn = this.add.image(918.2, 60, "skilodge", "Shape_82");
+		skilodgeFishBtn.setOrigin(0, 0);
+		skilodgeFishBtn.alpha = 0.001;
 
-		// skilodge_132
-		const skilodge_132 = this.add.image(1214, 414, "skilodge", "DefineSprite_132");
-		skilodge_132.setOrigin(0, 0);
+		// skilodge132
+		const skilodge132 = this.add.image(1214, 414, "skilodge", "DefineSprite_132");
+		skilodge132.setOrigin(0, 0);
 
-		// skilodge_134
-		const skilodge_134 = this.add.image(684.7, 413.9, "skilodge", "DefineSprite_134");
-		skilodge_134.setOrigin(0, 0);
+		// skilodge134
+		const skilodge134 = this.add.image(684.7, 413.9, "skilodge", "DefineSprite_134");
+		skilodge134.setOrigin(0, 0);
 
-		// skilodge_136
-		const skilodge_136 = this.add.image(547.1, 441.9, "skilodge", "DefineSprite_136");
-		skilodge_136.setOrigin(0, 0);
+		// skilodge136
+		const skilodge136 = this.add.image(547.1, 441.9, "skilodge", "DefineSprite_136");
+		skilodge136.setOrigin(0, 0);
 
-		// skilodge_138
-		const skilodge_138 = this.add.image(576.6, 362.7, "skilodge", "DefineSprite_138");
-		skilodge_138.setOrigin(0, 0);
+		// skilodge138
+		const skilodge138 = this.add.image(576.6, 362.7, "skilodge", "DefineSprite_138");
+		skilodge138.setOrigin(0, 0);
 
-		// skilodge_140
-		const skilodge_140 = this.add.image(594.7, 519.9, "skilodge", "DefineSprite_140");
-		skilodge_140.setOrigin(0, 0);
+		// skilodge140
+		const skilodge140 = this.add.image(594.7, 519.9, "skilodge", "DefineSprite_140");
+		skilodge140.setOrigin(0, 0);
 
-		// skilodge_142
-		const skilodge_142 = this.add.image(1011.6, 478.2, "skilodge", "DefineSprite_142");
-		skilodge_142.setOrigin(0, 0);
+		// skilodge142
+		const skilodge142 = this.add.image(1011.6, 478.2, "skilodge", "DefineSprite_142");
+		skilodge142.setOrigin(0, 0);
 
-		// skilodge_145
-		const skilodge_145 = this.add.image(619.7, 718, "skilodge", "DefineSprite_145");
-		skilodge_145.setOrigin(0, 0);
+		// skilodge145
+		const skilodge145 = this.add.image(619.7, 718, "skilodge", "DefineSprite_145");
+		skilodge145.setOrigin(0, 0);
 
-		// skilodge_147
-		const skilodge_147 = this.add.image(503.8, 687.9, "skilodge", "DefineSprite_147");
-		skilodge_147.setOrigin(0, 0);
+		// skilodge147
+		const skilodge147 = this.add.image(503.8, 687.9, "skilodge", "DefineSprite_147");
+		skilodge147.setOrigin(0, 0);
 
-		// skilodge_village
-		const skilodge_village = this.add.sprite(28.1, 272.7, "skilodge", "DefineSprite_158/DefineSprite_158_0001");
-		skilodge_village.setOrigin(0, 0);
+		// skilodgeVillage
+		const skilodgeVillage = this.add.sprite(28.1, 272.7, "skilodge", "DefineSprite_158/DefineSprite_158_0001");
+		skilodgeVillage.setOrigin(0, 0);
 
-		// skilodge_159
-		const skilodge_159 = this.add.image(857.6, 541.7, "skilodge", "DefineSprite_159");
-		skilodge_159.setOrigin(0, 0);
+		// skilodge159
+		const skilodge159 = this.add.image(857.6, 541.7, "skilodge", "DefineSprite_159");
+		skilodge159.setOrigin(0, 0);
 
-		// skilodge_161
-		const skilodge_161 = this.add.image(179.5, 359.8, "skilodge", "DefineSprite_161");
-		skilodge_161.setOrigin(0, 0);
+		// skilodge161
+		const skilodge161 = this.add.image(179.5, 359.8, "skilodge", "DefineSprite_161");
+		skilodge161.setOrigin(0, 0);
 
-		// skilodge_178
-		const skilodge_178 = this.add.image(-40.8, 462.1, "skilodge", "DefineSprite_178");
-		skilodge_178.setOrigin(0, 0);
+		// skilodge178
+		const skilodge178 = this.add.image(-40.8, 462.1, "skilodge", "DefineSprite_178");
+		skilodge178.setOrigin(0, 0);
 
-		// skilodge_180
-		const skilodge_180 = this.add.image(75.6, 585.4, "skilodge", "DefineSprite_180");
-		skilodge_180.setOrigin(0, 0);
+		// skilodge180
+		const skilodge180 = this.add.image(75.6, 585.4, "skilodge", "DefineSprite_180");
+		skilodge180.setOrigin(0, 0);
 
-		// skilodge_182
-		const skilodge_182 = this.add.image(-141.5, 508.1, "skilodge", "DefineSprite_182");
-		skilodge_182.setOrigin(0, 0);
+		// skilodge182
+		const skilodge182 = this.add.image(-141.5, 508.1, "skilodge", "DefineSprite_182");
+		skilodge182.setOrigin(0, 0);
 
-		// skilodge_339
-		const skilodge_339 = this.add.image(1234.9, -48.9, "skilodge", "skilodge_339_idle_0001");
-		skilodge_339.setOrigin(0, 0);
+		// skilodge339
+		const skilodge339 = this.add.image(1234.9, -48.9, "skilodge", "skilodge_339_idle_0001");
+		skilodge339.setOrigin(0, 0);
 
-		// skilodge_339_2
-		const skilodge_339_2 = this.add.sprite(1330.6432, 493.0196, "skilodge", "skilodge_339_2_idle_0001");
-		skilodge_339_2.setOrigin(0, 0);
+		// skilodge3392
+		const skilodge3392 = this.add.sprite(1330.6432, 493.0196, "skilodge", "skilodge_339_2_idle_0001");
+		skilodge3392.setOrigin(0, 0);
 
-		// skilodge_339_2_cover
-		const skilodge_339_2_cover = this.add.image(1325.7, 488.9, "skilodge", "skilodge_339_2_cover_idle_0001");
-		skilodge_339_2_cover.setOrigin(0, 0);
+		// skilodge3392Cover
+		const skilodge3392Cover = this.add.image(1325.7, 488.9, "skilodge", "skilodge_339_2_cover_idle_0001");
+		skilodge3392Cover.setOrigin(0, 0);
 
-		// skilodge_341
-		const skilodge_341 = this.add.image(1231.5, 729.8, "skilodge", "DefineSprite_341");
-		skilodge_341.setOrigin(0, 0);
+		// skilodge341
+		const skilodge341 = this.add.image(1231.5, 729.8, "skilodge", "DefineSprite_341");
+		skilodge341.setOrigin(0, 0);
 
-		// skilodge_343
-		const skilodge_343 = this.add.image(815.4, 264.1, "skilodge", "DefineSprite_343");
-		skilodge_343.setOrigin(0, 0);
+		// skilodge343
+		const skilodge343 = this.add.image(815.4, 264.1, "skilodge", "DefineSprite_343");
+		skilodge343.setOrigin(0, 0);
 
-		// skilodge_fish_door
-		const skilodge_fish_door = this.add.sprite(859.4, 55.7, "skilodge", "DefineSprite_352/DefineSprite_352_0001");
-		skilodge_fish_door.setOrigin(0, 0);
+		// skilodgeFishDoor
+		const skilodgeFishDoor = this.add.sprite(859.4, 55.7, "skilodge", "DefineSprite_352/DefineSprite_352_0001");
+		skilodgeFishDoor.setOrigin(0, 0);
 
-		// skilodge_attic
-		const skilodge_attic = this.add.sprite(1163.2, -15.5, "skilodge", "DefineSprite_355/DefineSprite_355_0001");
-		skilodge_attic.setOrigin(0, 0);
+		// skilodgeAttic
+		const skilodgeAttic = this.add.sprite(1163.2, -15.5, "skilodge", "DefineSprite_355/DefineSprite_355_0001");
+		skilodgeAttic.setOrigin(0, 0);
 
-		// skilodge_village_2
-		const skilodge_village_2 = this.add.image(314.8, 422.1, "skilodge", "DefineSprite_357");
-		skilodge_village_2.setOrigin(0, 0);
-		skilodge_village_2.scaleY = -1;
-		skilodge_village_2.angle = 180;
-		skilodge_village_2.visible = false;
+		// skilodgeVillage2
+		const skilodgeVillage2 = this.add.image(314.8, 422.1, "skilodge", "DefineSprite_357");
+		skilodgeVillage2.setOrigin(0, 0);
+		skilodgeVillage2.scaleY = -1;
+		skilodgeVillage2.angle = 180;
+		skilodgeVillage2.visible = false;
 
-		// skilodge_fish
-		const skilodge_fish = this.add.image(898.8, 260, "skilodge", "DefineSprite_359");
-		skilodge_fish.setOrigin(0, 0);
-		skilodge_fish.visible = false;
+		// skilodgeFish
+		const skilodgeFish = this.add.image(898.8, 260, "skilodge", "DefineSprite_359");
+		skilodgeFish.setOrigin(0, 0);
+		skilodgeFish.visible = false;
 
-		// skilodge_attic_2
-		const skilodge_attic_2 = this.add.image(1181.9, 176.9, "skilodge", "DefineSprite_360");
-		skilodge_attic_2.setOrigin(0, 0);
-		skilodge_attic_2.visible = false;
+		// skilodgeAttic2
+		const skilodgeAttic2 = this.add.image(1181.9, 176.9, "skilodge", "DefineSprite_360");
+		skilodgeAttic2.setOrigin(0, 0);
+		skilodgeAttic2.visible = false;
 
-		// skilodge_table205
-		const skilodge_table205 = this.add.image(878.602, 533.2112, "skilodge", "DefineSprite_362");
-		skilodge_table205.setOrigin(0, 0);
-		skilodge_table205.visible = false;
+		// skilodgeTable205
+		const skilodgeTable205 = this.add.image(878.602, 533.2112, "skilodge", "DefineSprite_362");
+		skilodgeTable205.setOrigin(0, 0);
+		skilodgeTable205.visible = false;
 
-		// skilodge_table206
-		const skilodge_table206 = this.add.image(748.702, 671.1112, "skilodge", "DefineSprite_362");
-		skilodge_table206.setOrigin(0, 0);
-		skilodge_table206.visible = false;
+		// skilodgeTable206
+		const skilodgeTable206 = this.add.image(748.702, 671.1112, "skilodge", "DefineSprite_362");
+		skilodgeTable206.setOrigin(0, 0);
+		skilodgeTable206.visible = false;
 
-		// skilodge_table207
-		const skilodge_table207 = this.add.image(1036.702, 667.1112, "skilodge", "DefineSprite_362");
-		skilodge_table207.setOrigin(0, 0);
-		skilodge_table207.visible = false;
+		// skilodgeTable207
+		const skilodgeTable207 = this.add.image(1036.702, 667.1112, "skilodge", "DefineSprite_362");
+		skilodgeTable207.setOrigin(0, 0);
+		skilodgeTable207.visible = false;
 
-		// skilodge_pufflewild
-		const skilodge_pufflewild = this.add.image(359.1, 260, "skilodge", "DefineSprite_359");
-		skilodge_pufflewild.setOrigin(0, 0);
-		skilodge_pufflewild.visible = false;
+		// skilodgePufflewild
+		const skilodgePufflewild = this.add.image(359.1, 260, "skilodge", "DefineSprite_359");
+		skilodgePufflewild.setOrigin(0, 0);
+		skilodgePufflewild.visible = false;
 
-		// skilodge_table206_2
-		const skilodge_table206_2 = this.add.image(914.7, 601.6, "skilodge", "skilodge_table206_2_idle_0001");
-		skilodge_table206_2.setOrigin(0, 0);
-		skilodge_table206_2.scaleY = -1;
-		skilodge_table206_2.angle = 180;
+		// skilodgeTable2062
+		const skilodgeTable2062 = this.add.image(914.7, 601.6, "skilodge", "skilodge_table206_2_idle_0001");
+		skilodgeTable2062.setOrigin(0, 0);
+		skilodgeTable2062.scaleY = -1;
+		skilodgeTable2062.angle = 180;
 
-		// skilodge_table206_2_2
-		const skilodge_table206_2_2 = this.add.sprite(908.3, 553.1, "skilodge", "skilodge_table206_2_2_idle_0001");
-		skilodge_table206_2_2.setOrigin(0, 0);
-		skilodge_table206_2_2.scaleY = -1;
-		skilodge_table206_2_2.angle = 180;
+		// skilodgeTable20622
+		const skilodgeTable20622 = this.add.sprite(908.3, 553.1, "skilodge", "skilodge_table206_2_2_idle_0001");
+		skilodgeTable20622.setOrigin(0, 0);
+		skilodgeTable20622.scaleY = -1;
+		skilodgeTable20622.angle = 180;
 
-		// skilodge_game_btn
-		const skilodge_game_btn = this.add.image(888.6, 554.9, "skilodge", "Shape_367");
-		skilodge_game_btn.setOrigin(0, 0);
-		skilodge_game_btn.scaleX = 2;
-		skilodge_game_btn.scaleY = -2;
-		skilodge_game_btn.angle = 180;
-		skilodge_game_btn.alpha = 0.001;
+		// skilodgeGameBtn
+		const skilodgeGameBtn = this.add.image(888.6, 554.9, "skilodge", "Shape_367");
+		skilodgeGameBtn.setOrigin(0, 0);
+		skilodgeGameBtn.scaleX = 2;
+		skilodgeGameBtn.scaleY = -2;
+		skilodgeGameBtn.angle = 180;
+		skilodgeGameBtn.alpha = 0.001;
 
-		// skilodge_table207_2
-		const skilodge_table207_2 = this.add.image(1043.6, 643.1, "skilodge", "skilodge_table207_2_idle_0001");
-		skilodge_table207_2.setOrigin(0, 0);
+		// skilodgeTable2072
+		const skilodgeTable2072 = this.add.image(1043.6, 643.1, "skilodge", "skilodge_table207_2_idle_0001");
+		skilodgeTable2072.setOrigin(0, 0);
 
-		// skilodge_table207_2_2
-		const skilodge_table207_2_2 = this.add.sprite(1050, 594.6, "skilodge", "skilodge_table207_2_2_idle_0001");
-		skilodge_table207_2_2.setOrigin(0, 0);
+		// skilodgeTable20722
+		const skilodgeTable20722 = this.add.sprite(1050, 594.6, "skilodge", "skilodge_table207_2_2_idle_0001");
+		skilodgeTable20722.setOrigin(0, 0);
 
-		// skilodge_game_btn_2
-		const skilodge_game_btn_2 = this.add.image(1069.7, 596.4, "skilodge", "Shape_367");
-		skilodge_game_btn_2.setOrigin(0, 0);
-		skilodge_game_btn_2.scaleX = 2;
-		skilodge_game_btn_2.scaleY = 2;
-		skilodge_game_btn_2.alpha = 0.001;
+		// skilodgeGameBtn2
+		const skilodgeGameBtn2 = this.add.image(1069.7, 596.4, "skilodge", "Shape_367");
+		skilodgeGameBtn2.setOrigin(0, 0);
+		skilodgeGameBtn2.scaleX = 2;
+		skilodgeGameBtn2.scaleY = 2;
+		skilodgeGameBtn2.alpha = 0.001;
 
-		// skilodge_table205_2
-		const skilodge_table205_2 = this.add.image(1072.7, 493.6, "skilodge", "skilodge_table205_2_idle_0001");
-		skilodge_table205_2.setOrigin(0, 0);
-		skilodge_table205_2.scaleY = -1;
-		skilodge_table205_2.angle = 180;
+		// skilodgeTable2052
+		const skilodgeTable2052 = this.add.image(1072.7, 493.6, "skilodge", "skilodge_table205_2_idle_0001");
+		skilodgeTable2052.setOrigin(0, 0);
+		skilodgeTable2052.scaleY = -1;
+		skilodgeTable2052.angle = 180;
 
-		// skilodge_table205_2_2
-		const skilodge_table205_2_2 = this.add.sprite(1066.3, 445.1, "skilodge", "skilodge_table205_2_2_idle_0001");
-		skilodge_table205_2_2.setOrigin(0, 0);
-		skilodge_table205_2_2.scaleY = -1;
-		skilodge_table205_2_2.angle = 180;
+		// skilodgeTable20522
+		const skilodgeTable20522 = this.add.sprite(1066.3, 445.1, "skilodge", "skilodge_table205_2_2_idle_0001");
+		skilodgeTable20522.setOrigin(0, 0);
+		skilodgeTable20522.scaleY = -1;
+		skilodgeTable20522.angle = 180;
 
-		// skilodge_game_btn_3
-		const skilodge_game_btn_3 = this.add.image(1046.6, 446.9, "skilodge", "Shape_367");
-		skilodge_game_btn_3.setOrigin(0, 0);
-		skilodge_game_btn_3.scaleX = 2;
-		skilodge_game_btn_3.scaleY = -2;
-		skilodge_game_btn_3.angle = 180;
-		skilodge_game_btn_3.alpha = 0.001;
+		// skilodgeGameBtn3
+		const skilodgeGameBtn3 = this.add.image(1046.6, 446.9, "skilodge", "Shape_367");
+		skilodgeGameBtn3.setOrigin(0, 0);
+		skilodgeGameBtn3.scaleX = 2;
+		skilodgeGameBtn3.scaleY = -2;
+		skilodgeGameBtn3.angle = 180;
+		skilodgeGameBtn3.alpha = 0.001;
 
-		// skilodge_foreground_391
-		const skilodge_foreground_391 = this.add.image(-145.6, 459.3, "skilodge", "DefineSprite_391");
-		skilodge_foreground_391.setOrigin(0, 0);
+		// skilodgeForeground391
+		const skilodgeForeground391 = this.add.image(-145.6, 459.3, "skilodge", "DefineSprite_391");
+		skilodgeForeground391.setOrigin(0, 0);
 
-		// skilodge_foreground_394
-		const skilodge_foreground_394 = this.add.image(728.5, 458, "skilodge", "DefineSprite_394");
-		skilodge_foreground_394.setOrigin(0, 0);
+		// skilodgeForeground394
+		const skilodgeForeground394 = this.add.image(728.5, 458, "skilodge", "DefineSprite_394");
+		skilodgeForeground394.setOrigin(0, 0);
 
-		// skilodge_foreground_396
-		const skilodge_foreground_396 = this.add.image(1239.1, -64.3, "skilodge", "DefineSprite_396");
-		skilodge_foreground_396.setOrigin(0, 0);
+		// skilodgeForeground396
+		const skilodgeForeground396 = this.add.image(1239.1, -64.3, "skilodge", "DefineSprite_396");
+		skilodgeForeground396.setOrigin(0, 0);
 
-		// skilodge_foreground_398
-		const skilodge_foreground_398 = this.add.image(-161, -64.3, "skilodge", "DefineSprite_398");
-		skilodge_foreground_398.setOrigin(0, 0);
+		// skilodgeForeground398
+		const skilodgeForeground398 = this.add.image(-161, -64.3, "skilodge", "DefineSprite_398");
+		skilodgeForeground398.setOrigin(0, 0);
 
-		// skilodge_lodge_cat_btn
-		const skilodge_lodge_cat_btn = this.add.zone(1446.25, 897, 125.3, 107.8);
+		// skilodgeLodgeCatBtn
+		const skilodgeLodgeCatBtn = this.add.zone(1446.25, 897, 125.3, 107.8);
 
-		// skilodge_lodge_cat_btn_up
-		const skilodge_lodge_cat_btn_up = this.add.image(1388.9, 848.7, "skilodge", "Shape_400");
-		skilodge_lodge_cat_btn_up.setOrigin(0, 0);
+		// skilodgeLodgeCatBtnUp
+		const skilodgeLodgeCatBtnUp = this.add.image(1388.9, 848.7, "skilodge", "Shape_400");
+		skilodgeLodgeCatBtnUp.setOrigin(0, 0);
 
-		// skilodge_lodge_cat_btn_down_over
-		const skilodge_lodge_cat_btn_down_over = this.add.image(1383.6, 844.2, "skilodge", "Shape_401");
-		skilodge_lodge_cat_btn_down_over.setOrigin(0, 0);
-		skilodge_lodge_cat_btn_down_over.visible = false;
+		// skilodgeLodgeCatBtnDownOver
+		const skilodgeLodgeCatBtnDownOver = this.add.image(1383.6, 844.2, "skilodge", "Shape_401");
+		skilodgeLodgeCatBtnDownOver.setOrigin(0, 0);
+		skilodgeLodgeCatBtnDownOver.visible = false;
 
-		// skilodge_block
-		const skilodge_block = this.add.image(0, 0, "skilodge", "DefineSprite_406");
-		skilodge_block.setOrigin(0, 0);
-		skilodge_block.visible = false;
+		// skilodgeBlock
+		const skilodgeBlock = this.add.image(0, 0, "skilodge", "DefineSprite_406");
+		skilodgeBlock.setOrigin(0, 0);
+		skilodgeBlock.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -408,232 +408,232 @@ export class SkiLodgeScene extends RoomScene {
 			"repeat": -1
 		});
 
-		skilodge_339_2.play("skilodge_339_2_idle_play");
+		skilodge3392.play("skilodge_339_2_idle_play");
 		// Creating animations ends here
 
-		// ski_lodge_walking_trigger
-		const ski_lodge_walking_trigger = this.physics.add.sprite(764, 474, "ski_lodge_walking_trigger");
-		ski_lodge_walking_trigger.alpha = 0.001;
-		ski_lodge_walking_trigger.alphaTopLeft = 0.001;
-		ski_lodge_walking_trigger.alphaTopRight = 0.001;
-		ski_lodge_walking_trigger.alphaBottomLeft = 0.001;
-		ski_lodge_walking_trigger.alphaBottomRight = 0.001;
-		ski_lodge_walking_trigger.body.setSize(1520, 960, false);
+		// skiLodgeWalkingTrigger
+		const skiLodgeWalkingTrigger = this.physics.add.sprite(764, 474, "ski_lodge_walking_trigger");
+		skiLodgeWalkingTrigger.alpha = 0.001;
+		skiLodgeWalkingTrigger.alphaTopLeft = 0.001;
+		skiLodgeWalkingTrigger.alphaTopRight = 0.001;
+		skiLodgeWalkingTrigger.alphaBottomLeft = 0.001;
+		skiLodgeWalkingTrigger.alphaBottomRight = 0.001;
+		skiLodgeWalkingTrigger.body.setSize(1520, 960, false);
 
-		// skI_lodge_attic_trigger
-		const skI_lodge_attic_trigger = this.physics.add.sprite(1272, 255, "skilodge", "Trigger_skI_lodge_attic_trigger");
-		skI_lodge_attic_trigger.alpha = 0.001;
-		skI_lodge_attic_trigger.alphaTopLeft = 0.001;
-		skI_lodge_attic_trigger.alphaTopRight = 0.001;
-		skI_lodge_attic_trigger.alphaBottomLeft = 0.001;
-		skI_lodge_attic_trigger.alphaBottomRight = 0.001;
-		skI_lodge_attic_trigger.body.setSize(176, 183, false);
+		// skILodgeAtticTrigger
+		const skILodgeAtticTrigger = this.physics.add.sprite(1272, 255, "skilodge", "Trigger_skI_lodge_attic_trigger");
+		skILodgeAtticTrigger.alpha = 0.001;
+		skILodgeAtticTrigger.alphaTopLeft = 0.001;
+		skILodgeAtticTrigger.alphaTopRight = 0.001;
+		skILodgeAtticTrigger.alphaBottomLeft = 0.001;
+		skILodgeAtticTrigger.alphaBottomRight = 0.001;
+		skILodgeAtticTrigger.body.setSize(176, 183, false);
 
-		// ski_lodge_ski_village_trigger
-		const ski_lodge_ski_village_trigger = this.physics.add.sprite(60, 506, "skilodge", "Trigger_ski_lodge_ski_village_trigger");
-		ski_lodge_ski_village_trigger.scaleY = 0.6364569419401336;
-		ski_lodge_ski_village_trigger.alpha = 0.001;
-		ski_lodge_ski_village_trigger.alphaTopLeft = 0.001;
-		ski_lodge_ski_village_trigger.alphaTopRight = 0.001;
-		ski_lodge_ski_village_trigger.alphaBottomLeft = 0.001;
-		ski_lodge_ski_village_trigger.alphaBottomRight = 0.001;
+		// skiLodgeSkiVillageTrigger
+		const skiLodgeSkiVillageTrigger = this.physics.add.sprite(60, 506, "skilodge", "Trigger_ski_lodge_ski_village_trigger");
+		skiLodgeSkiVillageTrigger.scaleY = 0.6364569419401336;
+		skiLodgeSkiVillageTrigger.alpha = 0.001;
+		skiLodgeSkiVillageTrigger.alphaTopLeft = 0.001;
+		skiLodgeSkiVillageTrigger.alphaTopRight = 0.001;
+		skiLodgeSkiVillageTrigger.alphaBottomLeft = 0.001;
+		skiLodgeSkiVillageTrigger.alphaBottomRight = 0.001;
 
-		// ski_lodge_puffle_wild_trigger
-		const ski_lodge_puffle_wild_trigger = this.physics.add.sprite(440, 280, "skilodge", "Trigger_ski_lodge_puffle_wild_trigger");
-		ski_lodge_puffle_wild_trigger.scaleX = 0.6117869784785134;
-		ski_lodge_puffle_wild_trigger.alpha = 0.001;
-		ski_lodge_puffle_wild_trigger.alphaTopLeft = 0.001;
-		ski_lodge_puffle_wild_trigger.alphaTopRight = 0.001;
-		ski_lodge_puffle_wild_trigger.alphaBottomLeft = 0.001;
-		ski_lodge_puffle_wild_trigger.alphaBottomRight = 0.001;
-		ski_lodge_puffle_wild_trigger.body.setSize(189, 74, false);
+		// skiLodgePuffleWildTrigger
+		const skiLodgePuffleWildTrigger = this.physics.add.sprite(440, 280, "skilodge", "Trigger_ski_lodge_puffle_wild_trigger");
+		skiLodgePuffleWildTrigger.scaleX = 0.6117869784785134;
+		skiLodgePuffleWildTrigger.alpha = 0.001;
+		skiLodgePuffleWildTrigger.alphaTopLeft = 0.001;
+		skiLodgePuffleWildTrigger.alphaTopRight = 0.001;
+		skiLodgePuffleWildTrigger.alphaBottomLeft = 0.001;
+		skiLodgePuffleWildTrigger.alphaBottomRight = 0.001;
+		skiLodgePuffleWildTrigger.body.setSize(189, 74, false);
 
 		this.collisionMap = this.createCollisionMap(this, 764, 474, "ski_lodge_walking_trigger");
 
-		// skilodge_fish_game_trigger
-		const skilodge_fish_game_trigger = this.add.rectangle(993.1, 297, 188.6, 74);
-		skilodge_fish_game_trigger.alpha = 0.001;
-		skilodge_fish_game_trigger.isFilled = true;
-		this.physics.add.existing(skilodge_fish_game_trigger);
+		// skilodgeFishGameTrigger
+		const skilodgeFishGameTrigger = this.add.rectangle(993.1, 297, 188.6, 74);
+		skilodgeFishGameTrigger.alpha = 0.001;
+		skilodgeFishGameTrigger.isFilled = true;
+		this.physics.add.existing(skilodgeFishGameTrigger);
 
-		// skilodge_table205_game_trigger
-		const skilodge_table205_game_trigger = this.add.rectangle(968.8, 587.1, 180.4, 107.7);
-		skilodge_table205_game_trigger.alpha = 0.001;
-		skilodge_table205_game_trigger.isFilled = true;
-		this.physics.add.existing(skilodge_table205_game_trigger);
+		// skilodgeTable205GameTrigger
+		const skilodgeTable205GameTrigger = this.add.rectangle(968.8, 587.1, 180.4, 107.7);
+		skilodgeTable205GameTrigger.alpha = 0.001;
+		skilodgeTable205GameTrigger.isFilled = true;
+		this.physics.add.existing(skilodgeTable205GameTrigger);
 
-		// skilodge_table206_game_trigger
-		const skilodge_table206_game_trigger = this.add.rectangle(838.9, 725, 180.4, 107.7);
-		skilodge_table206_game_trigger.alpha = 0.001;
-		skilodge_table206_game_trigger.isFilled = true;
-		this.physics.add.existing(skilodge_table206_game_trigger);
+		// skilodgeTable206GameTrigger
+		const skilodgeTable206GameTrigger = this.add.rectangle(838.9, 725, 180.4, 107.7);
+		skilodgeTable206GameTrigger.alpha = 0.001;
+		skilodgeTable206GameTrigger.isFilled = true;
+		this.physics.add.existing(skilodgeTable206GameTrigger);
 
-		// skilodge_table207_game_trigger
-		const skilodge_table207_game_trigger = this.add.rectangle(1126.9, 721, 180.4, 107.7);
-		skilodge_table207_game_trigger.alpha = 0.001;
-		skilodge_table207_game_trigger.isFilled = true;
-		this.physics.add.existing(skilodge_table207_game_trigger);
+		// skilodgeTable207GameTrigger
+		const skilodgeTable207GameTrigger = this.add.rectangle(1126.9, 721, 180.4, 107.7);
+		skilodgeTable207GameTrigger.alpha = 0.001;
+		skilodgeTable207GameTrigger.isFilled = true;
+		this.physics.add.existing(skilodgeTable207GameTrigger);
 
 		// Setting triggers starts here
-		this.triggers.push([ski_lodge_walking_trigger, () => {
+		this.triggers.push([skiLodgeWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([skI_lodge_attic_trigger, () => {
+		this.triggers.push([skILodgeAtticTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_ATTIC);
 		}]);
 
-		this.triggers.push([ski_lodge_ski_village_trigger, () => {
+		this.triggers.push([skiLodgeSkiVillageTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
 		}]);
 
-		this.triggers.push([ski_lodge_puffle_wild_trigger, () => {
+		this.triggers.push([skiLodgePuffleWildTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_WILD);
 		}]);
 
-		this.triggers.push([ski_lodge_ski_village_trigger, () => {
+		this.triggers.push([skiLodgeSkiVillageTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
 		}]);
-		this.triggers.push([skilodge_fish_game_trigger, () => {
+		this.triggers.push([skilodgeFishGameTrigger, () => {
 			onGameTrigger(this, "skilodge_fish_game_trigger");
 		}]);
 
-		this.triggers.push([skilodge_table205_game_trigger, () => {
+		this.triggers.push([skilodgeTable205GameTrigger, () => {
 			onGameTrigger(this, "skilodge_table205_game_trigger");
 		}]);
 
-		this.triggers.push([skilodge_table206_game_trigger, () => {
+		this.triggers.push([skilodgeTable206GameTrigger, () => {
 			onGameTrigger(this, "skilodge_table206_game_trigger");
 		}]);
 
-		this.triggers.push([skilodge_table207_game_trigger, () => {
+		this.triggers.push([skilodgeTable207GameTrigger, () => {
 			onGameTrigger(this, "skilodge_table207_game_trigger");
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		skilodge_puffle_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_attic_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_village_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_fish_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_game_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_game_btn_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_game_btn_3.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_lodge_cat_btn.setInteractive({ useHandCursor: true });
-		skilodge_table205_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_table206_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		skilodge_table207_2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgePuffleBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeAtticBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeVillageBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeFishBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeGameBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeGameBtn2.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeGameBtn3.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeLodgeCatBtn.setInteractive({ useHandCursor: true });
+		skilodgeTable2052.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeTable2062.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		skilodgeTable2072.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addHint(this, skilodge_fish_btn, "fish_hint", 1019.1, 190);
-		addHint(this, skilodge_table205_2, "four_hint", 1026.2, 441.7);
-		addHint(this, skilodge_game_btn_3, "four_hint", 1026.2, 441.7);
-		addHint(this, skilodge_table206_2, "four_hint", 868.2, 549.7);
-		addHint(this, skilodge_game_btn, "four_hint", 868.2, 549.7);
-		addHint(this, skilodge_table207_2, "four_hint", 1090.1, 591.2);
-		addHint(this, skilodge_game_btn_2, "four_hint", 1090.1, 591.2);
+		addHint(this, skilodgeFishBtn, "fish_hint", 1019.1, 190);
+		addHint(this, skilodgeTable2052, "four_hint", 1026.2, 441.7);
+		addHint(this, skilodgeGameBtn3, "four_hint", 1026.2, 441.7);
+		addHint(this, skilodgeTable2062, "four_hint", 868.2, 549.7);
+		addHint(this, skilodgeGameBtn, "four_hint", 868.2, 549.7);
+		addHint(this, skilodgeTable2072, "four_hint", 1090.1, 591.2);
+		addHint(this, skilodgeGameBtn2, "four_hint", 1090.1, 591.2);
 
-		skilodge_puffle_btn.on("pointerout", () => {
+		skilodgePuffleBtn.on("pointerout", () => {
 			this.audioManager.play("skilodge_sfx_DoorRClose");
-			skilodge_background_2.play({ key: "skilodge_background_2_idle_play", startFrame: 0 });
+			skilodgeBackground2.play({ key: "skilodge_background_2_idle_play", startFrame: 0 });
 		});
 
-		skilodge_puffle_btn.on("pointerover", () => {
+		skilodgePuffleBtn.on("pointerover", () => {
 			this.audioManager.play("skilodge_sfx_DoorROpen");
-			skilodge_background_2.play("skilodge_background_2_puffle_btn_over_play");
+			skilodgeBackground2.play("skilodge_background_2_puffle_btn_over_play");
 		});
 
-		skilodge_attic_btn.on("pointerout", () => {
+		skilodgeAtticBtn.on("pointerout", () => {
 			this.audioManager.play("skilodge_sfx_LightOff");
-			skilodge_attic.setFrame("DefineSprite_355/DefineSprite_355_0001");
+			skilodgeAttic.setFrame("DefineSprite_355/DefineSprite_355_0001");
 		});
 
-		skilodge_attic_btn.on("pointerover", () => {
+		skilodgeAtticBtn.on("pointerover", () => {
 			this.audioManager.play("skilodge_sfx_LightOn");
-			skilodge_attic.setFrame("DefineSprite_355/DefineSprite_355_0002");
+			skilodgeAttic.setFrame("DefineSprite_355/DefineSprite_355_0002");
 		});
 
-		skilodge_village_btn.on("pointerout", () => {
+		skilodgeVillageBtn.on("pointerout", () => {
 			this.audioManager.play("skilodge_sfx_DoorLClose");
-			skilodge_village.setFrame("DefineSprite_158/DefineSprite_158_0001");
+			skilodgeVillage.setFrame("DefineSprite_158/DefineSprite_158_0001");
 		});
 
-		skilodge_village_btn.on("pointerover", () => {
+		skilodgeVillageBtn.on("pointerover", () => {
 			this.audioManager.play("skilodge_sfx_DoorLOpen");
-			skilodge_village.setFrame("DefineSprite_158/DefineSprite_158_0002");
+			skilodgeVillage.setFrame("DefineSprite_158/DefineSprite_158_0002");
 		});
 
-		skilodge_fish_btn.on("pointerout", () => {
+		skilodgeFishBtn.on("pointerout", () => {
 			this.audioManager.play("skilodge_sfx_DoorRClose");
-			skilodge_fish_door.setFrame("DefineSprite_352/DefineSprite_352_0001");
+			skilodgeFishDoor.setFrame("DefineSprite_352/DefineSprite_352_0001");
 		});
 
-		skilodge_fish_btn.on("pointerover", () => {
+		skilodgeFishBtn.on("pointerover", () => {
 			this.audioManager.play("skilodge_sfx_DoorROpen");
-			skilodge_fish_door.setFrame("DefineSprite_352/DefineSprite_352_0002");
+			skilodgeFishDoor.setFrame("DefineSprite_352/DefineSprite_352_0002");
 		});
 
-		skilodge_lodge_cat_btn.on("pointerover", () => {
-			skilodge_lodge_cat_btn_up.visible = false;
-			skilodge_lodge_cat_btn_down_over.visible = true;
+		skilodgeLodgeCatBtn.on("pointerover", () => {
+			skilodgeLodgeCatBtnUp.visible = false;
+			skilodgeLodgeCatBtnDownOver.visible = true;
 		});
 
-		skilodge_lodge_cat_btn.on("pointerout", () => {
-			skilodge_lodge_cat_btn_up.visible = true;
-			skilodge_lodge_cat_btn_down_over.visible = false;
+		skilodgeLodgeCatBtn.on("pointerout", () => {
+			skilodgeLodgeCatBtnUp.visible = true;
+			skilodgeLodgeCatBtnDownOver.visible = false;
 		});
 
-		skilodge_table205_2.on("pointerover", () => {
-			skilodge_table205_2_2.play("skilodge_table205_2_2_table205_over_play");
+		skilodgeTable2052.on("pointerover", () => {
+			skilodgeTable20522.play("skilodge_table205_2_2_table205_over_play");
 		});
 
-		skilodge_table205_2.on("pointerout", () => {
-			skilodge_table205_2_2.play({ key: "skilodge_table205_2_2_idle_play", startFrame: 0 });
+		skilodgeTable2052.on("pointerout", () => {
+			skilodgeTable20522.play({ key: "skilodge_table205_2_2_idle_play", startFrame: 0 });
 		});
 
-		skilodge_table206_2.on("pointerover", () => {
-			skilodge_table206_2_2.play("skilodge_table206_2_2_table206_over_play");
+		skilodgeTable2062.on("pointerover", () => {
+			skilodgeTable20622.play("skilodge_table206_2_2_table206_over_play");
 		});
 
-		skilodge_table206_2.on("pointerout", () => {
-			skilodge_table206_2_2.play({ key: "skilodge_table206_2_2_idle_play", startFrame: 0 });
+		skilodgeTable2062.on("pointerout", () => {
+			skilodgeTable20622.play({ key: "skilodge_table206_2_2_idle_play", startFrame: 0 });
 		});
 
-		skilodge_table207_2.on("pointerover", () => {
-			skilodge_table207_2_2.play("skilodge_table207_2_2_table207_over_play");
+		skilodgeTable2072.on("pointerover", () => {
+			skilodgeTable20722.play("skilodge_table207_2_2_table207_over_play");
 		});
 
-		skilodge_table207_2.on("pointerout", () => {
-			skilodge_table207_2_2.play({ key: "skilodge_table207_2_2_idle_play", startFrame: 0 });
+		skilodgeTable2072.on("pointerout", () => {
+			skilodgeTable20722.play({ key: "skilodge_table207_2_2_idle_play", startFrame: 0 });
 		});
 
-		skilodge_lodge_cat_btn.on("pointerup", () => {
+		skilodgeLodgeCatBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_SKI_LODGE);
 		});
 
-		skilodge_game_btn_3.on("pointerover", () => {
-			skilodge_table205_2_2.play("skilodge_table205_2_2_table205_over_play");
+		skilodgeGameBtn3.on("pointerover", () => {
+			skilodgeTable20522.play("skilodge_table205_2_2_table205_over_play");
 		});
 
-		skilodge_game_btn_3.on("pointerout", () => {
-			skilodge_table205_2_2.play({ key: "skilodge_table205_2_2_idle_play", startFrame: 0 });
+		skilodgeGameBtn3.on("pointerout", () => {
+			skilodgeTable20522.play({ key: "skilodge_table205_2_2_idle_play", startFrame: 0 });
 		});
 
-		skilodge_game_btn.on("pointerover", () => {
-			skilodge_table206_2_2.play("skilodge_table206_2_2_table206_over_play");
+		skilodgeGameBtn.on("pointerover", () => {
+			skilodgeTable20622.play("skilodge_table206_2_2_table206_over_play");
 		});
 
-		skilodge_game_btn.on("pointerout", () => {
-			skilodge_table206_2_2.play({ key: "skilodge_table206_2_2_idle_play", startFrame: 0 });
+		skilodgeGameBtn.on("pointerout", () => {
+			skilodgeTable20622.play({ key: "skilodge_table206_2_2_idle_play", startFrame: 0 });
 		});
 
-		skilodge_game_btn_2.on("pointerover", () => {
-			skilodge_table207_2_2.play("skilodge_table207_2_2_table207_over_play");
+		skilodgeGameBtn2.on("pointerover", () => {
+			skilodgeTable20722.play("skilodge_table207_2_2_table207_over_play");
 		});
 
-		skilodge_game_btn_2.on("pointerout", () => {
-			skilodge_table207_2_2.play({ key: "skilodge_table207_2_2_idle_play", startFrame: 0 });
+		skilodgeGameBtn2.on("pointerout", () => {
+			skilodgeTable20722.play({ key: "skilodge_table207_2_2_idle_play", startFrame: 0 });
 		});
 		// All interactive events end here
 

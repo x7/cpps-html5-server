@@ -34,54 +34,54 @@ export class LoginScene extends BaseScene {
 	}
 
 	async createContent() {
-		// login_background
-		const login_background = this.add.image(0, 0, "loginscreen", "login-screen/background");
-		login_background.setOrigin(0, 0);
+		// loginBackground
+		const loginBackground = this.add.image(0, 0, "loginscreen", "login-screen/background");
+		loginBackground.setOrigin(0, 0);
 
-		// login_forgot_password_hover
-		const login_forgot_password_hover = this.add.image(538.9, 551.6, "loginscreen", "login-screen/linkOver");
-		login_forgot_password_hover.setOrigin(0, 0);
-		login_forgot_password_hover.alpha = 0.001;
+		// loginForgotPasswordHover
+		const loginForgotPasswordHover = this.add.image(538.9, 551.6, "loginscreen", "login-screen/linkOver");
+		loginForgotPasswordHover.setOrigin(0, 0);
+		loginForgotPasswordHover.alpha = 0.001;
 
-		// login_create_penguin_hover
-		const login_create_penguin_hover = this.add.image(453.7, 624, "loginscreen", "login-screen/createOver");
-		login_create_penguin_hover.setOrigin(0, 0);
-		login_create_penguin_hover.alpha = 0.001;
+		// loginCreatePenguinHover
+		const loginCreatePenguinHover = this.add.image(453.7, 624, "loginscreen", "login-screen/createOver");
+		loginCreatePenguinHover.setOrigin(0, 0);
+		loginCreatePenguinHover.alpha = 0.001;
 
-		// login_back_button_hover
-		const login_back_button_hover = this.add.image(538.9, 840.9, "loginscreen", "login-screen/linkOver");
-		login_back_button_hover.setOrigin(0, 0);
-		login_back_button_hover.alpha = 0.001;
+		// loginBackButtonHover
+		const loginBackButtonHover = this.add.image(538.9, 840.9, "loginscreen", "login-screen/linkOver");
+		loginBackButtonHover.setOrigin(0, 0);
+		loginBackButtonHover.alpha = 0.001;
 
-		// login_login_button
-		const login_login_button = this.add.image(604.5, 417.6, "loginscreen", "login-screen/button");
-		login_login_button.setOrigin(0, 0);
+		// loginLoginButton
+		const loginLoginButton = this.add.image(604.5, 417.6, "loginscreen", "login-screen/button");
+		loginLoginButton.setOrigin(0, 0);
 
-		// login_static
-		const login_static = this.add.image(260, 160, "loginscreen", "login-screen/static");
-		login_static.setOrigin(0, 0);
+		// loginStatic
+		const loginStatic = this.add.image(260, 160, "loginscreen", "login-screen/static");
+		loginStatic.setOrigin(0, 0);
 
-		// login_back_text
-		const login_back_text = this.add.image(614, 858.9, "loginscreen", "login-screen/backText");
-		login_back_text.setOrigin(0, 0);
+		// loginBackText
+		const loginBackText = this.add.image(614, 858.9, "loginscreen", "login-screen/backText");
+		loginBackText.setOrigin(0, 0);
 
-		// login_remember_me_computer_checkbox
-		const login_remember_me_computer_checkbox = this.add.image(544.5, 278.4, "loginscreen", "login-screen/checkbox");
-		login_remember_me_computer_checkbox.setOrigin(0, 0);
+		// loginRememberMeComputerCheckbox
+		const loginRememberMeComputerCheckbox = this.add.image(544.5, 278.4, "loginscreen", "login-screen/checkbox");
+		loginRememberMeComputerCheckbox.setOrigin(0, 0);
 
-		// login_remember_me_computer_checkbox_ticked
-		const login_remember_me_computer_checkbox_ticked = this.add.image(544.5, 278.4, "loginscreen", "login-screen/checkboxChecked");
-		login_remember_me_computer_checkbox_ticked.setOrigin(0, 0);
-		login_remember_me_computer_checkbox_ticked.visible = false;
+		// loginRememberMeComputerCheckboxTicked
+		const loginRememberMeComputerCheckboxTicked = this.add.image(544.5, 278.4, "loginscreen", "login-screen/checkboxChecked");
+		loginRememberMeComputerCheckboxTicked.setOrigin(0, 0);
+		loginRememberMeComputerCheckboxTicked.visible = false;
 
-		// login_remember_password_checkbox
-		const login_remember_password_checkbox = this.add.image(544.5, 334.4, "loginscreen", "login-screen/checkbox");
-		login_remember_password_checkbox.setOrigin(0, 0);
+		// loginRememberPasswordCheckbox
+		const loginRememberPasswordCheckbox = this.add.image(544.5, 334.4, "loginscreen", "login-screen/checkbox");
+		loginRememberPasswordCheckbox.setOrigin(0, 0);
 
-		// login_remember_password_checkbox_ticked
-		const login_remember_password_checkbox_ticked = this.add.image(544.5, 334.4, "loginscreen", "login-screen/checkboxChecked");
-		login_remember_password_checkbox_ticked.setOrigin(0, 0);
-		login_remember_password_checkbox_ticked.visible = false;
+		// loginRememberPasswordCheckboxTicked
+		const loginRememberPasswordCheckboxTicked = this.add.image(544.5, 334.4, "loginscreen", "login-screen/checkboxChecked");
+		loginRememberPasswordCheckboxTicked.setOrigin(0, 0);
+		loginRememberPasswordCheckboxTicked.visible = false;
 
 		// Dom elements start here
 		const inputStyle = `
@@ -178,39 +178,39 @@ export class LoginScene extends BaseScene {
 		// Dom elements events end here
 
 		// Setting global instances start here
-		this.login_remember_me_computer_checkbox_ticked = login_remember_me_computer_checkbox_ticked;
-		this.login_remember_password_checkbox_ticked = login_remember_password_checkbox_ticked;
+		this.login_remember_me_computer_checkbox_ticked = loginRememberMeComputerCheckboxTicked;
+		this.login_remember_password_checkbox_ticked = loginRememberPasswordCheckboxTicked;
 		// Setting global instances end here
 
 		// Setting all interactives sprites starts here
-		login_forgot_password_hover.setInteractive({ useHandCursor: true });
-		login_create_penguin_hover.setInteractive({ useHandCursor: true });
-		login_back_button_hover.setInteractive({ useHandCursor: true });
-		login_login_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		login_remember_me_computer_checkbox.setInteractive({ useHandCursor: true });
-		login_remember_password_checkbox.setInteractive({ useHandCursor: true });
+		loginForgotPasswordHover.setInteractive({ useHandCursor: true });
+		loginCreatePenguinHover.setInteractive({ useHandCursor: true });
+		loginBackButtonHover.setInteractive({ useHandCursor: true });
+		loginLoginButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		loginRememberMeComputerCheckbox.setInteractive({ useHandCursor: true });
+		loginRememberPasswordCheckbox.setInteractive({ useHandCursor: true });
 		this.login_remember_me_computer_checkbox_ticked.setInteractive({ useHandCursor: true });
 		this.login_remember_password_checkbox_ticked.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		login_forgot_password_hover.on("pointerover", () => {
-			login_forgot_password_hover.alpha = 1;
+		loginForgotPasswordHover.on("pointerover", () => {
+			loginForgotPasswordHover.alpha = 1;
 		});
 
-		login_forgot_password_hover.on("pointerout", () => {
-			login_forgot_password_hover.alpha = 0.001;
+		loginForgotPasswordHover.on("pointerout", () => {
+			loginForgotPasswordHover.alpha = 0.001;
 		});
 
-		login_create_penguin_hover.on("pointerover", () => {
-			login_create_penguin_hover.alpha = 1;
+		loginCreatePenguinHover.on("pointerover", () => {
+			loginCreatePenguinHover.alpha = 1;
 		});
 
-		login_create_penguin_hover.on("pointerout", () => {
-			login_create_penguin_hover.alpha = 0.001;
+		loginCreatePenguinHover.on("pointerout", () => {
+			loginCreatePenguinHover.alpha = 0.001;
 		});
 
-		login_create_penguin_hover.on("pointerup", () => {
+		loginCreatePenguinHover.on("pointerup", () => {
 			displayLoading(SCENE_LOGIN, "Loading Register");
 			removeLoading({
 				currentScene: SCENE_LOGIN,
@@ -220,15 +220,15 @@ export class LoginScene extends BaseScene {
 			});
 		});
 
-		login_back_button_hover.on("pointerover", () => {
-			login_back_button_hover.alpha = 1;
+		loginBackButtonHover.on("pointerover", () => {
+			loginBackButtonHover.alpha = 1;
 		});
 
-		login_back_button_hover.on("pointerout", () => {
-			login_back_button_hover.alpha = 0.001;
+		loginBackButtonHover.on("pointerout", () => {
+			loginBackButtonHover.alpha = 0.001;
 		});
 
-		login_back_button_hover.on("pointerup", () => {
+		loginBackButtonHover.on("pointerup", () => {
 			displayLoading(SCENE_LOGIN, "Loading Start");
 			removeLoading({
 				currentScene: SCENE_LOGIN,
@@ -238,40 +238,40 @@ export class LoginScene extends BaseScene {
 			});
 		});
 
-		login_login_button.on("pointerover", () => {
-			login_login_button.setFrame("login-screen/buttonOver");
+		loginLoginButton.on("pointerover", () => {
+			loginLoginButton.setFrame("login-screen/buttonOver");
 		});
 
-		login_login_button.on("pointerout", () => {
-			login_login_button.setFrame("login-screen/button");
+		loginLoginButton.on("pointerout", () => {
+			loginLoginButton.setFrame("login-screen/button");
 		});
 
-		login_login_button.on("pointerdown", () => {
-			login_login_button.setFrame("login-screen/buttonDown");
+		loginLoginButton.on("pointerdown", () => {
+			loginLoginButton.setFrame("login-screen/buttonDown");
 		});
 
-		login_login_button.on("pointerup", async () => {
-			login_login_button.setFrame("login-screen/buttonOver");
+		loginLoginButton.on("pointerup", async () => {
+			loginLoginButton.setFrame("login-screen/buttonOver");
 			await login({ username: this.username, password: this.password, scene: this });
 		});
 
-		login_remember_me_computer_checkbox.on("pointerdown", () => {
-			login_remember_me_computer_checkbox.visible = false;
+		loginRememberMeComputerCheckbox.on("pointerdown", () => {
+			loginRememberMeComputerCheckbox.visible = false;
 			this.login_remember_me_computer_checkbox_ticked.visible = true;
 		});
 
 		this.login_remember_me_computer_checkbox_ticked.on("pointerdown", () => {
-			login_remember_me_computer_checkbox.visible = true;
+			loginRememberMeComputerCheckbox.visible = true;
 			this.login_remember_me_computer_checkbox_ticked.visible = false;
 		});
 
-		login_remember_password_checkbox.on("pointerdown", () => {
+		loginRememberPasswordCheckbox.on("pointerdown", () => {
 			this.sceneManager.pause(SCENE_LOGIN);
 			this.sceneManager.launch(SCENE_LOGIN_SHARED_DEVICE);
 		});
 
 		this.login_remember_password_checkbox_ticked.on("pointerdown", () => {
-			login_remember_password_checkbox.visible = true;
+			loginRememberPasswordCheckbox.visible = true;
 			this.login_remember_password_checkbox_ticked.visible = false;
 		});
 		// All interactive events end here

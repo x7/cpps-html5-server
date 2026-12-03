@@ -23,9 +23,9 @@ export function createAnimation({
     framePrefix,
     frames,
     framesExtension = null,
-    frame_ranges = false,
-    frame_ranges_start = 0,
-    frame_ranges_end = 0,
+    frame_ranges: frameRanges = false,
+    frame_ranges_start: frameRangesStart = 0,
+    frame_ranges_end: frameRangesEnd = 0,
     frameRate,
     repeat
 }) {
@@ -34,11 +34,11 @@ export function createAnimation({
         return;
     }
 
-    if(frame_ranges) {
+    if(frameRanges) {
         const frameNumber = frames[0];
         frames = [];
 
-        for(let i = frame_ranges_start; i < frame_ranges_end + 1; i++) {
+        for(let i = frameRangesStart; i < frameRangesEnd + 1; i++) {
             frames.push(`${frameNumber};${i}`);
         }
     }

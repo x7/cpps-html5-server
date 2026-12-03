@@ -17,25 +17,25 @@ export class CorkboardScene extends BaseScene {
 	}
 
 	createContent() {
-		// corkboard_blocker
-		const corkboard_blocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
-		corkboard_blocker.setOrigin(0, 0);
+		// corkboardBlocker
+		const corkboardBlocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
+		corkboardBlocker.setOrigin(0, 0);
 
-		// corkboard_board
-		const corkboard_board = this.add.image(0, 0, "corkboard", "corkboard/board");
-		corkboard_board.setOrigin(0, 0);
+		// corkboardBoard
+		const corkboardBoard = this.add.image(0, 0, "corkboard", "corkboard/board");
+		corkboardBoard.setOrigin(0, 0);
 
-		// corkboard_close_button
-		const corkboard_close_button = this.add.image(1455, 47, "corkboard", "corkboard/close");
-		corkboard_close_button.setOrigin(0, 0);
+		// corkboardCloseButton
+		const corkboardCloseButton = this.add.image(1455, 47, "corkboard", "corkboard/close");
+		corkboardCloseButton.setOrigin(0, 0);
 
 		// Setting all interactives sprites starts here
-		corkboard_blocker.setInteractive();
-		corkboard_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		corkboardBlocker.setInteractive();
+		corkboardCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		corkboard_close_button.on("pointerup", () => {
+		corkboardCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_CORKBOARD);
 		});
 		// All interactive events end here

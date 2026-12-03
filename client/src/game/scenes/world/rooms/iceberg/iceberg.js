@@ -40,24 +40,24 @@ export class IcebergScene extends RoomScene {
 	}
 
 	createContent() {
-		// iceberg_block
-		const iceberg_block = this.add.image(0, 0, "iceberg", "DefineSprite_7");
-		iceberg_block.setOrigin(0, 0);
-		iceberg_block.visible = false;
+		// icebergBlock
+		const icebergBlock = this.add.image(0, 0, "iceberg", "DefineSprite_7");
+		icebergBlock.setOrigin(0, 0);
+		icebergBlock.visible = false;
 
-		// iceberg_background
-		const iceberg_background = this.add.image(-9.9, 0.3012, "iceberg", "DefineSprite_17");
-		iceberg_background.setOrigin(0, 0);
-		iceberg_background.scaleY = 0.9999;
+		// icebergBackground
+		const icebergBackground = this.add.image(-9.9, 0.3012, "iceberg", "DefineSprite_17");
+		icebergBackground.setOrigin(0, 0);
+		icebergBackground.scaleY = 0.9999;
 
-		// iceberg_aqua
-		const iceberg_aqua = this.add.sprite(1046.5, 212, "iceberg", "iceberg_aqua_idle_0001");
-		iceberg_aqua.setOrigin(0, 0);
+		// icebergAqua
+		const icebergAqua = this.add.sprite(1046.5, 212, "iceberg", "iceberg_aqua_idle_0001");
+		icebergAqua.setOrigin(0, 0);
 
-		// iceberg_aqua_2
-		const iceberg_aqua_2 = this.add.image(1033.9, 270.6, "iceberg", "DefineSprite_57");
-		iceberg_aqua_2.setOrigin(0, 0);
-		iceberg_aqua_2.visible = false;
+		// icebergAqua2
+		const icebergAqua2 = this.add.image(1033.9, 270.6, "iceberg", "DefineSprite_57");
+		icebergAqua2.setOrigin(0, 0);
+		icebergAqua2.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -115,52 +115,52 @@ export class IcebergScene extends RoomScene {
 			"repeat": -1
 		});
 
-		iceberg_aqua.play("iceberg_aqua_idle_play");
+		icebergAqua.play("iceberg_aqua_idle_play");
 		// Creating animations ends here
 
-		// iceberg_walking_trigger
-		const iceberg_walking_trigger = this.physics.add.sprite(759, 475, "iceberg_walking_trigger");
-		iceberg_walking_trigger.alpha = 0.001;
-		iceberg_walking_trigger.alphaTopLeft = 0.001;
-		iceberg_walking_trigger.alphaTopRight = 0.001;
-		iceberg_walking_trigger.alphaBottomLeft = 0.001;
-		iceberg_walking_trigger.alphaBottomRight = 0.001;
-		iceberg_walking_trigger.body.setSize(1520, 960, false);
+		// icebergWalkingTrigger
+		const icebergWalkingTrigger = this.physics.add.sprite(759, 475, "iceberg_walking_trigger");
+		icebergWalkingTrigger.alpha = 0.001;
+		icebergWalkingTrigger.alphaTopLeft = 0.001;
+		icebergWalkingTrigger.alphaTopRight = 0.001;
+		icebergWalkingTrigger.alphaBottomLeft = 0.001;
+		icebergWalkingTrigger.alphaBottomRight = 0.001;
+		icebergWalkingTrigger.body.setSize(1520, 960, false);
 
 		this.collisionMap = this.createCollisionMap(this, 759, 475, "iceberg_walking_trigger");
 
-		// iceberg_aqua_game_trigger
-		const iceberg_aqua_game_trigger = this.add.rectangle(1228.1, 393.9, 388.3, 246.5);
-		iceberg_aqua_game_trigger.alpha = 0.001;
-		iceberg_aqua_game_trigger.isFilled = true;
-		this.physics.add.existing(iceberg_aqua_game_trigger);
+		// icebergAquaGameTrigger
+		const icebergAquaGameTrigger = this.add.rectangle(1228.1, 393.9, 388.3, 246.5);
+		icebergAquaGameTrigger.alpha = 0.001;
+		icebergAquaGameTrigger.isFilled = true;
+		this.physics.add.existing(icebergAquaGameTrigger);
 
 		// Setting triggers starts here
-		this.triggers.push([iceberg_walking_trigger, () => {
+		this.triggers.push([icebergWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
-		this.triggers.push([iceberg_aqua_game_trigger, () => {
+		this.triggers.push([icebergAquaGameTrigger, () => {
 			onGameTrigger(this, "iceberg_aqua_game_trigger");
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		iceberg_aqua.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		icebergAqua.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addHint(this, iceberg_aqua, "aqua_hint", 1270, 234);
+		addHint(this, icebergAqua, "aqua_hint", 1270, 234);
 
-		iceberg_aqua.on("pointerover", () => {
-			iceberg_aqua.chain();
-			iceberg_aqua.play("iceberg_aqua_aqua_over_in_play");
-			iceberg_aqua.chain({ key: "iceberg_aqua_aqua_over_play", startFrame: 0 });
+		icebergAqua.on("pointerover", () => {
+			icebergAqua.chain();
+			icebergAqua.play("iceberg_aqua_aqua_over_in_play");
+			icebergAqua.chain({ key: "iceberg_aqua_aqua_over_play", startFrame: 0 });
 		});
 
-		iceberg_aqua.on("pointerup", () => {
-			iceberg_aqua.chain();
-			iceberg_aqua.play("iceberg_aqua_aqua_up_in_play");
-			iceberg_aqua.chain({ key: "iceberg_aqua_aqua_up_play", startFrame: 0 });
+		icebergAqua.on("pointerup", () => {
+			icebergAqua.chain();
+			icebergAqua.play("iceberg_aqua_aqua_up_in_play");
+			icebergAqua.chain({ key: "iceberg_aqua_aqua_up_play", startFrame: 0 });
 		});
 		// All interactive events end here
 

@@ -28,20 +28,20 @@ export class InterfaceNewspaperScene extends BaseScene {
         createPaper(this);
         showPage(this, "front");
 
-        // newspaper_scroll_up_button
-        const newspaper_scroll_up_button = this.add.image(0, 0, "newspaper", "newspaper/scrollButton");
-        newspaper_scroll_up_button.setOrigin(0, 1);
-        newspaper_scroll_up_button.setScale(1, -1);
+        // newspaperScrollUpButton
+        const newspaperScrollUpButton = this.add.image(0, 0, "newspaper", "newspaper/scrollButton");
+        newspaperScrollUpButton.setOrigin(0, 1);
+        newspaperScrollUpButton.setScale(1, -1);
 
-        // newspaper_scroll_down_button
-        const newspaper_scroll_down_button = this.add.image(0, 960, "newspaper", "newspaper/scrollButton");
-        newspaper_scroll_down_button.setOrigin(0, 1);
+        // newspaperScrollDownButton
+        const newspaperScrollDownButton = this.add.image(0, 960, "newspaper", "newspaper/scrollButton");
+        newspaperScrollDownButton.setOrigin(0, 1);
 
-        // newspaper_close_button
-        const newspaper_close_button = this.add.image(newspaperData.closeButton.x, newspaperData.closeButton.y, "newspaper", "newspaper/close");
+        // newspaperCloseButton
+        const newspaperCloseButton = this.add.image(newspaperData.closeButton.x, newspaperData.closeButton.y, "newspaper", "newspaper/close");
 
-        this.scrollUpButton = newspaper_scroll_up_button;
-        this.scrollDownButton = newspaper_scroll_down_button;
+        this.scrollUpButton = newspaperScrollUpButton;
+        this.scrollDownButton = newspaperScrollDownButton;
         this.scrollUpButton.alpha = 1;
         this.scrollDownButton.alpha = 1;
         this.time.delayedCall(500, () => {
@@ -49,25 +49,25 @@ export class InterfaceNewspaperScene extends BaseScene {
         });
 
         // Setting all interactives sprites starts here
-        newspaper_scroll_up_button.setInteractive({ useHandCursor: true });
-        newspaper_scroll_down_button.setInteractive({ useHandCursor: true });
-        newspaper_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        newspaper_scroll_up_button.input.enabled = false;
-        newspaper_scroll_down_button.input.enabled = false;
+        newspaperScrollUpButton.setInteractive({ useHandCursor: true });
+        newspaperScrollDownButton.setInteractive({ useHandCursor: true });
+        newspaperCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        newspaperScrollUpButton.input.enabled = false;
+        newspaperScrollDownButton.input.enabled = false;
         // Setting all interactives sprites ends here
 
         // All interactive events start here
-        addButtonStates(newspaper_close_button, "newspaper/close");
+        addButtonStates(newspaperCloseButton, "newspaper/close");
 
-        newspaper_close_button.on("pointerup", () => {
+        newspaperCloseButton.on("pointerup", () => {
             this.sceneManager.stop(SCENE_INTERFACE_NEWSPAPER);
         });
 
-        newspaper_scroll_up_button.on("pointerdown", () => {
+        newspaperScrollUpButton.on("pointerdown", () => {
             scrollTo(this, getScrollTarget(this, "up"), 4, null);
         });
 
-        newspaper_scroll_down_button.on("pointerdown", () => {
+        newspaperScrollDownButton.on("pointerdown", () => {
             scrollTo(this, getScrollTarget(this, "down"), 4, null);
         });
         // All interactive events end here

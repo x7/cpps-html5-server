@@ -38,38 +38,38 @@ export class LoadingPopupScene extends BaseScene {
             return;
         }
 
-        // loadingpopup_window
-        const loadingpopup_window = this.add.image(404, 145, "loadingpopup", "loadingpopup/window");
-        loadingpopup_window.setOrigin(0, 0);
+        // loadingpopupWindow
+        const loadingpopupWindow = this.add.image(404, 145, "loadingpopup", "loadingpopup/window");
+        loadingpopupWindow.setOrigin(0, 0);
 
-        // loadingpopup_bar
-        const loadingpopup_bar = this.add.image(649, 419.3, "load", "load/bar");
-        loadingpopup_bar.setOrigin(0, 0);
+        // loadingpopupBar
+        const loadingpopupBar = this.add.image(649, 419.3, "load", "load/bar");
+        loadingpopupBar.setOrigin(0, 0);
 
-        // loadingpopup_progress
-        const loadingpopup_progress = this.add.image(696, 433.3, "load", "load/progress");
-        loadingpopup_progress.setOrigin(0, 0);
+        // loadingpopupProgress
+        const loadingpopupProgress = this.add.image(696, 433.3, "load", "load/progress");
+        loadingpopupProgress.setOrigin(0, 0);
 
-        // loadingpopup_spinner
-        const loadingpopup_spinner = this.add.sprite(656, 425.3, "load", "load/spinner0001");
-        loadingpopup_spinner.setOrigin(0, 0);
-        loadingpopup_spinner.play("load_spinner_animation");
+        // loadingpopupSpinner
+        const loadingpopupSpinner = this.add.sprite(656, 425.3, "load", "load/spinner0001");
+        loadingpopupSpinner.setOrigin(0, 0);
+        loadingpopupSpinner.play("load_spinner_animation");
 
-        // loadingpopup_close_button
-        const loadingpopup_close_button = this.add.image(1025, 175, "loadingpopup", "loadingpopup/close");
-        loadingpopup_close_button.setOrigin(0, 0);
+        // loadingpopupCloseButton
+        const loadingpopupCloseButton = this.add.image(1025, 175, "loadingpopup", "loadingpopup/close");
+        loadingpopupCloseButton.setOrigin(0, 0);
 
-        this.load_progress = loadingpopup_progress;
+        this.load_progress = loadingpopupProgress;
         updateProgress(this);
 
         // Setting all interactives sprites starts here
-        loadingpopup_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        loadingpopupCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
         // Setting all interactives sprites ends here
 
         // All interactive events start here
-        addButtonStates(loadingpopup_close_button, "loadingpopup/close");
+        addButtonStates(loadingpopupCloseButton, "loadingpopup/close");
 
-        loadingpopup_close_button.on("pointerup", () => {
+        loadingpopupCloseButton.on("pointerup", () => {
             this.sceneManager.stop(this.target);
             this.sceneManager.stop(SCENE_LOADING_POPUP);
         });

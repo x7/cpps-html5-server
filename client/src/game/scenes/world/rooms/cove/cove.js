@@ -41,404 +41,404 @@ export class CoveScene extends RoomScene {
 	}
 
 	createContent() {
-		// cove_block
-		const cove_block = this.add.image(0, 0, "cove", "DefineSprite_87");
-		cove_block.setOrigin(0, 0);
-		cove_block.visible = false;
-
-		// cove_weather_effects
-		const cove_weather_effects = this.add.image(-1520, -160, "cove", "DefineSprite_176");
-		cove_weather_effects.setOrigin(0, 0);
-
-		// cove_background_285
-		const cove_background_285 = this.add.image(-79.2, -107.7, "cove", "DefineSprite_285");
-		cove_background_285.setOrigin(0, 0);
-
-		// cove_290
-		const cove_290 = this.add.image(83.6, 311.5, "cove", "DefineSprite_290");
-		cove_290.setOrigin(0, 0);
-
-		// cove_cove_cat_obj_btn
-		const cove_cove_cat_obj_btn = this.add.image(1039.1003, 243.7684, "cove", "Shape_299");
-		cove_cove_cat_obj_btn.setOrigin(0, 0);
-		cove_cove_cat_obj_btn.scaleX = 0.9989;
-		cove_cove_cat_obj_btn.scaleY = -0.9989;
-		cove_cove_cat_obj_btn.angle = -171.2508;
-		cove_cove_cat_obj_btn.alpha = 0.001;
-
-		// cove_cove_cat_obj_btn_up
-		const cove_cove_cat_obj_btn_up = this.add.image(1033.3739, 242.8872, "cove", "Shape_291");
-		cove_cove_cat_obj_btn_up.setOrigin(0, 0);
-		cove_cove_cat_obj_btn_up.scaleX = 0.9989;
-		cove_cove_cat_obj_btn_up.scaleY = -0.9989;
-		cove_cove_cat_obj_btn_up.angle = -171.2508;
-
-		// cove_cove_cat_obj_btn_down_over
-		const cove_cove_cat_obj_btn_down_over = this.add.sprite(1033.7538, 240.4189, "cove", "DefineSprite_298/DefineSprite_298_0001");
-		cove_cove_cat_obj_btn_down_over.setOrigin(0, 0);
-		cove_cove_cat_obj_btn_down_over.scaleX = 0.9989;
-		cove_cove_cat_obj_btn_down_over.scaleY = -0.9989;
-		cove_cove_cat_obj_btn_down_over.angle = -171.2508;
-		cove_cove_cat_obj_btn_down_over.visible = false;
-
-		// cove_cove_cat_obj_btn_down_over_up
-		const cove_cove_cat_obj_btn_down_over_up = this.add.image(1016.6204, 236.1649, "cove", "Shape_292");
-		cove_cove_cat_obj_btn_down_over_up.setOrigin(0, 0);
-		cove_cove_cat_obj_btn_down_over_up.scaleX = 0.9989;
-		cove_cove_cat_obj_btn_down_over_up.scaleY = -0.9989;
-		cove_cove_cat_obj_btn_down_over_up.angle = -171.2508;
-
-		// cove_306
-		const cove_306 = this.add.image(1242.9704, 490.8591, "cove", "DefineSprite_306");
-		cove_306.setOrigin(0, 0);
-
-		// cove_310
-		const cove_310 = this.add.image(1298.7369, 440.2513, "cove", "DefineSprite_310");
-		cove_310.setOrigin(0, 0);
-
-		// cove_308
-		const cove_308 = this.add.image(1349.7402, 440.2513, "cove", "DefineSprite_308");
-		cove_308.setOrigin(0, 0);
-		cove_308.scaleX = 1.084;
-		cove_308.scaleY = 1.0833;
-
-		// cove_314
-		const cove_314 = this.add.image(999.2, 446.1, "cove", "DefineSprite_314");
-		cove_314.setOrigin(0, 0);
-
-		// cove_312
-		const cove_312 = this.add.image(1006.9, 468.7, "cove", "DefineSprite_312");
-		cove_312.setOrigin(0, 0);
-
-		// cove_444
-		const cove_444 = this.add.sprite(270.5, 518.4856, "cove", "cove_444_idle_0001");
-		cove_444.setOrigin(0, 0);
-
-		// cove_446
-		const cove_446 = this.add.image(1118.2, 514.5, "cove", "DefineSprite_446");
-		cove_446.setOrigin(0, 0);
-		cove_446.scaleX = 1.0382;
-		cove_446.scaleY = 1.0579;
-
-		// cove_314_2
-		const cove_314_2 = this.add.image(1218.1, 509.7, "cove", "DefineSprite_314");
-		cove_314_2.setOrigin(0, 0);
-
-		// cove_446_2
-		const cove_446_2 = this.add.image(1265.663, 549.5875, "cove", "DefineSprite_446");
-		cove_446_2.setOrigin(0, 0);
-		cove_446_2.scaleX = 1.0382;
-		cove_446_2.scaleY = 1.0579;
-		cove_446_2.angle = -15.2155;
-
-		// cove_448
-		const cove_448 = this.add.image(1418.5, 522.6, "cove", "DefineSprite_448");
-		cove_448.setOrigin(0, 0);
-		cove_448.scaleX = 1.0093;
-		cove_448.scaleY = -1.0122;
-		cove_448.angle = 180;
-
-		// cove_451
-		const cove_451 = this.add.image(1053.3544, 372.7179, "cove", "DefineSprite_451");
-		cove_451.setOrigin(0, 0);
-		cove_451.scaleX = 1.005;
-		cove_451.scaleY = 1.0018;
-		cove_451.angle = -1.5219;
-
-		// cove_454
-		const cove_454 = this.add.image(1049.0015, 445.3354, "cove", "DefineSprite_454");
-		cove_454.setOrigin(0, 0);
-		cove_454.scaleX = 1.0028;
-		cove_454.scaleY = 1.0129;
-		cove_454.angle = -3.6975;
-
-		// cove_457
-		const cove_457 = this.add.image(1038.4081, 488.446, "cove", "DefineSprite_457");
-		cove_457.setOrigin(0, 0);
-		cove_457.scaleX = 1.0059;
-		cove_457.scaleY = 1.02;
-		cove_457.angle = -5.9575;
-
-		// cove_448_2
-		const cove_448_2 = this.add.image(1083.5, 491.6, "cove", "DefineSprite_448");
-		cove_448_2.setOrigin(0, 0);
-
-		// cove_460
-		const cove_460 = this.add.image(147.2181, 555.8282, "cove", "DefineSprite_460");
-		cove_460.setOrigin(0, 0);
-		cove_460.scaleX = 1.0054;
-		cove_460.scaleY = -1.0061;
-		cove_460.angle = -175.2912;
-
-		// cove_465
-		const cove_465 = this.add.image(353.3, 782.1, "cove", "DefineSprite_465");
-		cove_465.setOrigin(0, 0);
-
-		// cove_468
-		const cove_468 = this.add.image(1367, 377, "cove", "DefineSprite_468");
-		cove_468.setOrigin(0, 0);
-
-		// cove_470
-		const cove_470 = this.add.image(895.5481, 476.2043, "cove", "DefineSprite_470");
-		cove_470.setOrigin(0, 0);
-		cove_470.scaleX = 1.0243;
-		cove_470.scaleY = 1.0127;
-		cove_470.angle = 6.4429;
-
-		// cove_472
-		const cove_472 = this.add.image(35.8, 461.6, "cove", "DefineSprite_472");
-		cove_472.setOrigin(0, 0);
-
-		// cove_474
-		const cove_474 = this.add.image(816.9, 89.4, "cove", "DefineSprite_474");
-		cove_474.setOrigin(0, 0);
-
-		// cove_476
-		const cove_476 = this.add.image(785.2, 233.3, "cove", "DefineSprite_476");
-		cove_476.setOrigin(0, 0);
-
-		// cove_478
-		const cove_478 = this.add.image(869.8, 104.7, "cove", "DefineSprite_478");
-		cove_478.setOrigin(0, 0);
-
-		// cove_481
-		const cove_481 = this.add.image(417.9, 276.6, "cove", "DefineSprite_481");
-		cove_481.setOrigin(0, 0);
-
-		// cove_chair_front_483
-		const cove_chair_front_483 = this.add.image(434.9567, 213.7631, "cove", "DefineSprite_483");
-		cove_chair_front_483.setOrigin(0, 0);
-		cove_chair_front_483.scaleX = 1.0086;
-		cove_chair_front_483.scaleY = 1.0179;
-		cove_chair_front_483.angle = -0.2282;
-
-		// cove_binoculars_btn
-		const cove_binoculars_btn = this.add.image(406.1111, 194.9489, "cove", "Shape_488");
-		cove_binoculars_btn.setOrigin(0, 0);
-		cove_binoculars_btn.angle = -7.223;
-		cove_binoculars_btn.alpha = 0.001;
-
-		// cove_binoculars_btn_down_over
-		const cove_binoculars_btn_down_over = this.add.image(404.2737, 193.9722, "cove", "Shape_487");
-		cove_binoculars_btn_down_over.setOrigin(0, 0);
-		cove_binoculars_btn_down_over.angle = -7.223;
-		cove_binoculars_btn_down_over.visible = false;
-
-		// cove_binoculars_btn_down_over_up
-		const cove_binoculars_btn_down_over_up = this.add.image(407.6271, 196.5712, "cove", "Shape_484");
-		cove_binoculars_btn_down_over_up.setOrigin(0, 0);
-		cove_binoculars_btn_down_over_up.angle = -7.223;
-
-		// cove_binoculars_btn_down_over_up_2
-		const cove_binoculars_btn_down_over_up_2 = this.add.image(409.3038, 197.8707, "cove", "Shape_485");
-		cove_binoculars_btn_down_over_up_2.setOrigin(0, 0);
-		cove_binoculars_btn_down_over_up_2.angle = -7.223;
-
-		// cove_binoculars_btn_down_over_up_3
-		const cove_binoculars_btn_down_over_up_3 = this.add.image(429.662, 200.2297, "cove", "Shape_485");
-		cove_binoculars_btn_down_over_up_3.setOrigin(0, 0);
-		cove_binoculars_btn_down_over_up_3.angle = -7.223;
-
-		// cove_binoculars_btn_down_over_up_4
-		const cove_binoculars_btn_down_over_up_4 = this.add.image(430.3928, 199.6331, "cove", "Shape_486");
-		cove_binoculars_btn_down_over_up_4.setOrigin(0, 0);
-		cove_binoculars_btn_down_over_up_4.angle = -7.223;
-
-		// cove_surf_shack_493
-		const cove_surf_shack_493 = this.add.image(1032, 276.6, "cove", "DefineSprite_493");
-		cove_surf_shack_493.setOrigin(0, 0);
-
-		// cove_surf_shack_495
-		const cove_surf_shack_495 = this.add.image(1179.7984, 13.571, "cove", "DefineSprite_495");
-		cove_surf_shack_495.setOrigin(0, 0);
-		cove_surf_shack_495.scaleX = 20.2553;
-		cove_surf_shack_495.scaleY = 19.2664;
-		cove_surf_shack_495.angle = -62.2985;
-
-		// cove_surf_shack_495_2
-		const cove_surf_shack_495_2 = this.add.image(1176.5773, 42.5774, "cove", "DefineSprite_495");
-		cove_surf_shack_495_2.setOrigin(0, 0);
-		cove_surf_shack_495_2.scaleX = 20.2544;
-		cove_surf_shack_495_2.scaleY = 19.2658;
-		cove_surf_shack_495_2.angle = -86.2964;
-		cove_surf_shack_495_2.setTint(0xb7b7b7);
-
-		// cove_surf_shack_497
-		const cove_surf_shack_497 = this.add.image(1129.9, 294, "cove", "DefineSprite_497");
-		cove_surf_shack_497.setOrigin(0, 0);
-
-		// cove_surf_shack_499
-		const cove_surf_shack_499 = this.add.image(1145.3, 124.5, "cove", "DefineSprite_499");
-		cove_surf_shack_499.setOrigin(0, 0);
-		cove_surf_shack_499.scaleX = 0.9583;
-		cove_surf_shack_499.scaleY = 0.9497;
-
-		// cove_surf_shack_499_2
-		const cove_surf_shack_499_2 = this.add.image(1184.5158, 127.7054, "cove", "DefineSprite_499");
-		cove_surf_shack_499_2.setOrigin(0, 0);
-		cove_surf_shack_499_2.scaleX = 0.8705;
-		cove_surf_shack_499_2.scaleY = 0.9196;
-		cove_surf_shack_499_2.setTint(0xb7b7b7);
-
-		// cove_surf_shack_499_3
-		const cove_surf_shack_499_3 = this.add.image(1395.0076, 146.8705, "cove", "DefineSprite_499");
-		cove_surf_shack_499_3.setOrigin(0, 0);
-		cove_surf_shack_499_3.scaleX = 1.0843;
-		cove_surf_shack_499_3.scaleY = 1.0746;
-
-		// cove_surf_shack_499_4
-		const cove_surf_shack_499_4 = this.add.image(1434.1709, 149.0844, "cove", "DefineSprite_499");
-		cove_surf_shack_499_4.setOrigin(0, 0);
-		cove_surf_shack_499_4.scaleX = 0.9493;
-		cove_surf_shack_499_4.scaleY = 1.0028;
-		cove_surf_shack_499_4.setTint(0xb7b7b7);
-
-		// cove_surf_shack_roof
-		const cove_surf_shack_roof = this.add.image(1109.1, -4.4, "cove", "cove_surf_shack_roof_idle_0001");
-		cove_surf_shack_roof.setOrigin(0, 0);
-
-		// cove_surf_shack_522
-		const cove_surf_shack_522 = this.add.image(1330.8265, 266.6236, "cove", "DefineSprite_522");
-		cove_surf_shack_522.setOrigin(0, 0);
-		cove_surf_shack_522.scaleX = 1.0561;
-		cove_surf_shack_522.scaleY = 1.0573;
-		cove_surf_shack_522.angle = 16.708;
-
-		// cove_surf_shack_524
-		const cove_surf_shack_524 = this.add.image(1196.0568, 269.8498, "cove", "DefineSprite_524");
-		cove_surf_shack_524.setOrigin(0, 0);
-		cove_surf_shack_524.scaleX = 1.0199;
-		cove_surf_shack_524.scaleY = 1.0299;
-		cove_surf_shack_524.angle = -9.7239;
-
-		// cove_527
-		const cove_527 = this.add.image(1117.3, 422.8, "cove", "DefineSprite_527");
-		cove_527.setOrigin(0, 0);
-
-		// cove_522
-		const cove_522 = this.add.image(1184.1735, 397.7236, "cove", "DefineSprite_522");
-		cove_522.setOrigin(0, 0);
-		cove_522.scaleX = 1.0561;
-		cove_522.scaleY = -1.0573;
-		cove_522.angle = 163.292;
-
-		// cove_533
-		const cove_533 = this.add.image(1284.0638, 358.0154, "cove", "DefineSprite_533");
-		cove_533.setOrigin(0, 0);
-		cove_533.scaleX = 1.002;
-		cove_533.scaleY = -1.0046;
-		cove_533.angle = 178.3968;
-
-		// cove_536
-		const cove_536 = this.add.image(1065.8, 629.7, "cove", "DefineSprite_536");
-		cove_536.setOrigin(0, 0);
-
-		// cove_538
-		const cove_538 = this.add.image(697.2, 652, "cove", "DefineSprite_538");
-		cove_538.setOrigin(0, 0);
-
-		// cove_540
-		const cove_540 = this.add.image(582.2, 673.9, "cove", "DefineSprite_540");
-		cove_540.setOrigin(0, 0);
-
-		// cove_542
-		const cove_542 = this.add.image(514.7, 695.9, "cove", "DefineSprite_542");
-		cove_542.setOrigin(0, 0);
-
-		// cove_544
-		const cove_544 = this.add.image(484.7, 718, "cove", "DefineSprite_544");
-		cove_544.setOrigin(0, 0);
-
-		// cove_546
-		const cove_546 = this.add.image(477, 739.9, "cove", "DefineSprite_546");
-		cove_546.setOrigin(0, 0);
-
-		// cove_548
-		const cove_548 = this.add.image(476.7, 762, "cove", "DefineSprite_548");
-		cove_548.setOrigin(0, 0);
-
-		// cove_550
-		const cove_550 = this.add.image(478.5, 784, "cove", "DefineSprite_550");
-		cove_550.setOrigin(0, 0);
-
-		// cove_552
-		const cove_552 = this.add.image(587.2, 806, "cove", "DefineSprite_552");
-		cove_552.setOrigin(0, 0);
-
-		// cove_554
-		const cove_554 = this.add.image(633.9, 828, "cove", "DefineSprite_554");
-		cove_554.setOrigin(0, 0);
-
-		// cove_556
-		const cove_556 = this.add.image(652, 850, "cove", "DefineSprite_556");
-		cove_556.setOrigin(0, 0);
-
-		// cove_558
-		const cove_558 = this.add.image(538.9, 872, "cove", "DefineSprite_558");
-		cove_558.setOrigin(0, 0);
-
-		// cove_560
-		const cove_560 = this.add.image(652, 894, "cove", "DefineSprite_560");
-		cove_560.setOrigin(0, 0);
-
-		// cove_562
-		const cove_562 = this.add.image(655.7, 916, "cove", "DefineSprite_562");
-		cove_562.setOrigin(0, 0);
-
-		// cove_foreground
-		const cove_foreground = this.add.image(657.6, 938, "cove", "DefineSprite_564");
-		cove_foreground.setOrigin(0, 0);
-
-		// cove_waves_btn
-		const cove_waves_btn = this.add.zone(1194.15, 661.75, 308.3, 224.1);
-
-		// cove_waves_btn_down_over
-		const cove_waves_btn_down_over = this.add.image(1131.5, 547.4, "cove", "Shape_571");
-		cove_waves_btn_down_over.setOrigin(0, 0);
-		cove_waves_btn_down_over.visible = false;
-
-		// cove_waves_btn_down_over_up
-		const cove_waves_btn_down_over_up = this.add.image(1133.8, 549.7, "cove", "DefineSprite_570");
-		cove_waves_btn_down_over_up.setOrigin(0, 0);
-
-		// cove_ocean_water
-		const cove_ocean_water = this.add.image(476.3, 631.2, "cove", "DefineSprite_577");
-		cove_ocean_water.setOrigin(0, 0);
-		cove_ocean_water.visible = false;
-
-		// cove_foreground_580
-		const cove_foreground_580 = this.add.image(-82.8, 731.4, "cove", "DefineSprite_580");
-		cove_foreground_580.setOrigin(0, 0);
-
-		// cove_foreground_588
-		const cove_foreground_588 = this.add.image(1182, 787.6, "cove", "DefineSprite_588");
-		cove_foreground_588.setOrigin(0, 0);
-
-		// cove_cove_cat_btn
-		const cove_cove_cat_btn = this.add.zone(1440.35, 890.5, 125.3, 107.8);
-
-		// cove_cove_cat_btn_up
-		const cove_cove_cat_btn_up = this.add.image(1383, 842.2, "cove", "Shape_590");
-		cove_cove_cat_btn_up.setOrigin(0, 0);
-
-		// cove_cove_cat_btn_down_over
-		const cove_cove_cat_btn_down_over = this.add.image(1377.7, 837.7, "cove", "Shape_591");
-		cove_cove_cat_btn_down_over.setOrigin(0, 0);
-		cove_cove_cat_btn_down_over.visible = false;
-
-		// cove_interface_594
-		const cove_interface_594 = this.add.image(239, -81, "cove", "Shape_594");
-		cove_interface_594.setOrigin(0, 0);
-
-		// cove_forest
-		const cove_forest = this.add.image(195.3, 235.8, "cove", "DefineSprite_597");
-		cove_forest.setOrigin(0, 0);
-		cove_forest.visible = false;
-
-		// cove_waves
-		const cove_waves = this.add.image(1134.9, 566.3, "cove", "DefineSprite_599");
-		cove_waves.setOrigin(0, 0);
-		cove_waves.visible = false;
+		// coveBlock
+		const coveBlock = this.add.image(0, 0, "cove", "DefineSprite_87");
+		coveBlock.setOrigin(0, 0);
+		coveBlock.visible = false;
+
+		// coveWeatherEffects
+		const coveWeatherEffects = this.add.image(-1520, -160, "cove", "DefineSprite_176");
+		coveWeatherEffects.setOrigin(0, 0);
+
+		// coveBackground285
+		const coveBackground285 = this.add.image(-79.2, -107.7, "cove", "DefineSprite_285");
+		coveBackground285.setOrigin(0, 0);
+
+		// cove290
+		const cove290 = this.add.image(83.6, 311.5, "cove", "DefineSprite_290");
+		cove290.setOrigin(0, 0);
+
+		// coveCoveCatObjBtn
+		const coveCoveCatObjBtn = this.add.image(1039.1003, 243.7684, "cove", "Shape_299");
+		coveCoveCatObjBtn.setOrigin(0, 0);
+		coveCoveCatObjBtn.scaleX = 0.9989;
+		coveCoveCatObjBtn.scaleY = -0.9989;
+		coveCoveCatObjBtn.angle = -171.2508;
+		coveCoveCatObjBtn.alpha = 0.001;
+
+		// coveCoveCatObjBtnUp
+		const coveCoveCatObjBtnUp = this.add.image(1033.3739, 242.8872, "cove", "Shape_291");
+		coveCoveCatObjBtnUp.setOrigin(0, 0);
+		coveCoveCatObjBtnUp.scaleX = 0.9989;
+		coveCoveCatObjBtnUp.scaleY = -0.9989;
+		coveCoveCatObjBtnUp.angle = -171.2508;
+
+		// coveCoveCatObjBtnDownOver
+		const coveCoveCatObjBtnDownOver = this.add.sprite(1033.7538, 240.4189, "cove", "DefineSprite_298/DefineSprite_298_0001");
+		coveCoveCatObjBtnDownOver.setOrigin(0, 0);
+		coveCoveCatObjBtnDownOver.scaleX = 0.9989;
+		coveCoveCatObjBtnDownOver.scaleY = -0.9989;
+		coveCoveCatObjBtnDownOver.angle = -171.2508;
+		coveCoveCatObjBtnDownOver.visible = false;
+
+		// coveCoveCatObjBtnDownOverUp
+		const coveCoveCatObjBtnDownOverUp = this.add.image(1016.6204, 236.1649, "cove", "Shape_292");
+		coveCoveCatObjBtnDownOverUp.setOrigin(0, 0);
+		coveCoveCatObjBtnDownOverUp.scaleX = 0.9989;
+		coveCoveCatObjBtnDownOverUp.scaleY = -0.9989;
+		coveCoveCatObjBtnDownOverUp.angle = -171.2508;
+
+		// cove306
+		const cove306 = this.add.image(1242.9704, 490.8591, "cove", "DefineSprite_306");
+		cove306.setOrigin(0, 0);
+
+		// cove310
+		const cove310 = this.add.image(1298.7369, 440.2513, "cove", "DefineSprite_310");
+		cove310.setOrigin(0, 0);
+
+		// cove308
+		const cove308 = this.add.image(1349.7402, 440.2513, "cove", "DefineSprite_308");
+		cove308.setOrigin(0, 0);
+		cove308.scaleX = 1.084;
+		cove308.scaleY = 1.0833;
+
+		// cove314
+		const cove314 = this.add.image(999.2, 446.1, "cove", "DefineSprite_314");
+		cove314.setOrigin(0, 0);
+
+		// cove312
+		const cove312 = this.add.image(1006.9, 468.7, "cove", "DefineSprite_312");
+		cove312.setOrigin(0, 0);
+
+		// cove444
+		const cove444 = this.add.sprite(270.5, 518.4856, "cove", "cove_444_idle_0001");
+		cove444.setOrigin(0, 0);
+
+		// cove446
+		const cove446 = this.add.image(1118.2, 514.5, "cove", "DefineSprite_446");
+		cove446.setOrigin(0, 0);
+		cove446.scaleX = 1.0382;
+		cove446.scaleY = 1.0579;
+
+		// cove3142
+		const cove3142 = this.add.image(1218.1, 509.7, "cove", "DefineSprite_314");
+		cove3142.setOrigin(0, 0);
+
+		// cove4462
+		const cove4462 = this.add.image(1265.663, 549.5875, "cove", "DefineSprite_446");
+		cove4462.setOrigin(0, 0);
+		cove4462.scaleX = 1.0382;
+		cove4462.scaleY = 1.0579;
+		cove4462.angle = -15.2155;
+
+		// cove448
+		const cove448 = this.add.image(1418.5, 522.6, "cove", "DefineSprite_448");
+		cove448.setOrigin(0, 0);
+		cove448.scaleX = 1.0093;
+		cove448.scaleY = -1.0122;
+		cove448.angle = 180;
+
+		// cove451
+		const cove451 = this.add.image(1053.3544, 372.7179, "cove", "DefineSprite_451");
+		cove451.setOrigin(0, 0);
+		cove451.scaleX = 1.005;
+		cove451.scaleY = 1.0018;
+		cove451.angle = -1.5219;
+
+		// cove454
+		const cove454 = this.add.image(1049.0015, 445.3354, "cove", "DefineSprite_454");
+		cove454.setOrigin(0, 0);
+		cove454.scaleX = 1.0028;
+		cove454.scaleY = 1.0129;
+		cove454.angle = -3.6975;
+
+		// cove457
+		const cove457 = this.add.image(1038.4081, 488.446, "cove", "DefineSprite_457");
+		cove457.setOrigin(0, 0);
+		cove457.scaleX = 1.0059;
+		cove457.scaleY = 1.02;
+		cove457.angle = -5.9575;
+
+		// cove4482
+		const cove4482 = this.add.image(1083.5, 491.6, "cove", "DefineSprite_448");
+		cove4482.setOrigin(0, 0);
+
+		// cove460
+		const cove460 = this.add.image(147.2181, 555.8282, "cove", "DefineSprite_460");
+		cove460.setOrigin(0, 0);
+		cove460.scaleX = 1.0054;
+		cove460.scaleY = -1.0061;
+		cove460.angle = -175.2912;
+
+		// cove465
+		const cove465 = this.add.image(353.3, 782.1, "cove", "DefineSprite_465");
+		cove465.setOrigin(0, 0);
+
+		// cove468
+		const cove468 = this.add.image(1367, 377, "cove", "DefineSprite_468");
+		cove468.setOrigin(0, 0);
+
+		// cove470
+		const cove470 = this.add.image(895.5481, 476.2043, "cove", "DefineSprite_470");
+		cove470.setOrigin(0, 0);
+		cove470.scaleX = 1.0243;
+		cove470.scaleY = 1.0127;
+		cove470.angle = 6.4429;
+
+		// cove472
+		const cove472 = this.add.image(35.8, 461.6, "cove", "DefineSprite_472");
+		cove472.setOrigin(0, 0);
+
+		// cove474
+		const cove474 = this.add.image(816.9, 89.4, "cove", "DefineSprite_474");
+		cove474.setOrigin(0, 0);
+
+		// cove476
+		const cove476 = this.add.image(785.2, 233.3, "cove", "DefineSprite_476");
+		cove476.setOrigin(0, 0);
+
+		// cove478
+		const cove478 = this.add.image(869.8, 104.7, "cove", "DefineSprite_478");
+		cove478.setOrigin(0, 0);
+
+		// cove481
+		const cove481 = this.add.image(417.9, 276.6, "cove", "DefineSprite_481");
+		cove481.setOrigin(0, 0);
+
+		// coveChairFront483
+		const coveChairFront483 = this.add.image(434.9567, 213.7631, "cove", "DefineSprite_483");
+		coveChairFront483.setOrigin(0, 0);
+		coveChairFront483.scaleX = 1.0086;
+		coveChairFront483.scaleY = 1.0179;
+		coveChairFront483.angle = -0.2282;
+
+		// coveBinocularsBtn
+		const coveBinocularsBtn = this.add.image(406.1111, 194.9489, "cove", "Shape_488");
+		coveBinocularsBtn.setOrigin(0, 0);
+		coveBinocularsBtn.angle = -7.223;
+		coveBinocularsBtn.alpha = 0.001;
+
+		// coveBinocularsBtnDownOver
+		const coveBinocularsBtnDownOver = this.add.image(404.2737, 193.9722, "cove", "Shape_487");
+		coveBinocularsBtnDownOver.setOrigin(0, 0);
+		coveBinocularsBtnDownOver.angle = -7.223;
+		coveBinocularsBtnDownOver.visible = false;
+
+		// coveBinocularsBtnDownOverUp
+		const coveBinocularsBtnDownOverUp = this.add.image(407.6271, 196.5712, "cove", "Shape_484");
+		coveBinocularsBtnDownOverUp.setOrigin(0, 0);
+		coveBinocularsBtnDownOverUp.angle = -7.223;
+
+		// coveBinocularsBtnDownOverUp2
+		const coveBinocularsBtnDownOverUp2 = this.add.image(409.3038, 197.8707, "cove", "Shape_485");
+		coveBinocularsBtnDownOverUp2.setOrigin(0, 0);
+		coveBinocularsBtnDownOverUp2.angle = -7.223;
+
+		// coveBinocularsBtnDownOverUp3
+		const coveBinocularsBtnDownOverUp3 = this.add.image(429.662, 200.2297, "cove", "Shape_485");
+		coveBinocularsBtnDownOverUp3.setOrigin(0, 0);
+		coveBinocularsBtnDownOverUp3.angle = -7.223;
+
+		// coveBinocularsBtnDownOverUp4
+		const coveBinocularsBtnDownOverUp4 = this.add.image(430.3928, 199.6331, "cove", "Shape_486");
+		coveBinocularsBtnDownOverUp4.setOrigin(0, 0);
+		coveBinocularsBtnDownOverUp4.angle = -7.223;
+
+		// coveSurfShack493
+		const coveSurfShack493 = this.add.image(1032, 276.6, "cove", "DefineSprite_493");
+		coveSurfShack493.setOrigin(0, 0);
+
+		// coveSurfShack495
+		const coveSurfShack495 = this.add.image(1179.7984, 13.571, "cove", "DefineSprite_495");
+		coveSurfShack495.setOrigin(0, 0);
+		coveSurfShack495.scaleX = 20.2553;
+		coveSurfShack495.scaleY = 19.2664;
+		coveSurfShack495.angle = -62.2985;
+
+		// coveSurfShack4952
+		const coveSurfShack4952 = this.add.image(1176.5773, 42.5774, "cove", "DefineSprite_495");
+		coveSurfShack4952.setOrigin(0, 0);
+		coveSurfShack4952.scaleX = 20.2544;
+		coveSurfShack4952.scaleY = 19.2658;
+		coveSurfShack4952.angle = -86.2964;
+		coveSurfShack4952.setTint(0xb7b7b7);
+
+		// coveSurfShack497
+		const coveSurfShack497 = this.add.image(1129.9, 294, "cove", "DefineSprite_497");
+		coveSurfShack497.setOrigin(0, 0);
+
+		// coveSurfShack499
+		const coveSurfShack499 = this.add.image(1145.3, 124.5, "cove", "DefineSprite_499");
+		coveSurfShack499.setOrigin(0, 0);
+		coveSurfShack499.scaleX = 0.9583;
+		coveSurfShack499.scaleY = 0.9497;
+
+		// coveSurfShack4992
+		const coveSurfShack4992 = this.add.image(1184.5158, 127.7054, "cove", "DefineSprite_499");
+		coveSurfShack4992.setOrigin(0, 0);
+		coveSurfShack4992.scaleX = 0.8705;
+		coveSurfShack4992.scaleY = 0.9196;
+		coveSurfShack4992.setTint(0xb7b7b7);
+
+		// coveSurfShack4993
+		const coveSurfShack4993 = this.add.image(1395.0076, 146.8705, "cove", "DefineSprite_499");
+		coveSurfShack4993.setOrigin(0, 0);
+		coveSurfShack4993.scaleX = 1.0843;
+		coveSurfShack4993.scaleY = 1.0746;
+
+		// coveSurfShack4994
+		const coveSurfShack4994 = this.add.image(1434.1709, 149.0844, "cove", "DefineSprite_499");
+		coveSurfShack4994.setOrigin(0, 0);
+		coveSurfShack4994.scaleX = 0.9493;
+		coveSurfShack4994.scaleY = 1.0028;
+		coveSurfShack4994.setTint(0xb7b7b7);
+
+		// coveSurfShackRoof
+		const coveSurfShackRoof = this.add.image(1109.1, -4.4, "cove", "cove_surf_shack_roof_idle_0001");
+		coveSurfShackRoof.setOrigin(0, 0);
+
+		// coveSurfShack522
+		const coveSurfShack522 = this.add.image(1330.8265, 266.6236, "cove", "DefineSprite_522");
+		coveSurfShack522.setOrigin(0, 0);
+		coveSurfShack522.scaleX = 1.0561;
+		coveSurfShack522.scaleY = 1.0573;
+		coveSurfShack522.angle = 16.708;
+
+		// coveSurfShack524
+		const coveSurfShack524 = this.add.image(1196.0568, 269.8498, "cove", "DefineSprite_524");
+		coveSurfShack524.setOrigin(0, 0);
+		coveSurfShack524.scaleX = 1.0199;
+		coveSurfShack524.scaleY = 1.0299;
+		coveSurfShack524.angle = -9.7239;
+
+		// cove527
+		const cove527 = this.add.image(1117.3, 422.8, "cove", "DefineSprite_527");
+		cove527.setOrigin(0, 0);
+
+		// cove522
+		const cove522 = this.add.image(1184.1735, 397.7236, "cove", "DefineSprite_522");
+		cove522.setOrigin(0, 0);
+		cove522.scaleX = 1.0561;
+		cove522.scaleY = -1.0573;
+		cove522.angle = 163.292;
+
+		// cove533
+		const cove533 = this.add.image(1284.0638, 358.0154, "cove", "DefineSprite_533");
+		cove533.setOrigin(0, 0);
+		cove533.scaleX = 1.002;
+		cove533.scaleY = -1.0046;
+		cove533.angle = 178.3968;
+
+		// cove536
+		const cove536 = this.add.image(1065.8, 629.7, "cove", "DefineSprite_536");
+		cove536.setOrigin(0, 0);
+
+		// cove538
+		const cove538 = this.add.image(697.2, 652, "cove", "DefineSprite_538");
+		cove538.setOrigin(0, 0);
+
+		// cove540
+		const cove540 = this.add.image(582.2, 673.9, "cove", "DefineSprite_540");
+		cove540.setOrigin(0, 0);
+
+		// cove542
+		const cove542 = this.add.image(514.7, 695.9, "cove", "DefineSprite_542");
+		cove542.setOrigin(0, 0);
+
+		// cove544
+		const cove544 = this.add.image(484.7, 718, "cove", "DefineSprite_544");
+		cove544.setOrigin(0, 0);
+
+		// cove546
+		const cove546 = this.add.image(477, 739.9, "cove", "DefineSprite_546");
+		cove546.setOrigin(0, 0);
+
+		// cove548
+		const cove548 = this.add.image(476.7, 762, "cove", "DefineSprite_548");
+		cove548.setOrigin(0, 0);
+
+		// cove550
+		const cove550 = this.add.image(478.5, 784, "cove", "DefineSprite_550");
+		cove550.setOrigin(0, 0);
+
+		// cove552
+		const cove552 = this.add.image(587.2, 806, "cove", "DefineSprite_552");
+		cove552.setOrigin(0, 0);
+
+		// cove554
+		const cove554 = this.add.image(633.9, 828, "cove", "DefineSprite_554");
+		cove554.setOrigin(0, 0);
+
+		// cove556
+		const cove556 = this.add.image(652, 850, "cove", "DefineSprite_556");
+		cove556.setOrigin(0, 0);
+
+		// cove558
+		const cove558 = this.add.image(538.9, 872, "cove", "DefineSprite_558");
+		cove558.setOrigin(0, 0);
+
+		// cove560
+		const cove560 = this.add.image(652, 894, "cove", "DefineSprite_560");
+		cove560.setOrigin(0, 0);
+
+		// cove562
+		const cove562 = this.add.image(655.7, 916, "cove", "DefineSprite_562");
+		cove562.setOrigin(0, 0);
+
+		// coveForeground
+		const coveForeground = this.add.image(657.6, 938, "cove", "DefineSprite_564");
+		coveForeground.setOrigin(0, 0);
+
+		// coveWavesBtn
+		const coveWavesBtn = this.add.zone(1194.15, 661.75, 308.3, 224.1);
+
+		// coveWavesBtnDownOver
+		const coveWavesBtnDownOver = this.add.image(1131.5, 547.4, "cove", "Shape_571");
+		coveWavesBtnDownOver.setOrigin(0, 0);
+		coveWavesBtnDownOver.visible = false;
+
+		// coveWavesBtnDownOverUp
+		const coveWavesBtnDownOverUp = this.add.image(1133.8, 549.7, "cove", "DefineSprite_570");
+		coveWavesBtnDownOverUp.setOrigin(0, 0);
+
+		// coveOceanWater
+		const coveOceanWater = this.add.image(476.3, 631.2, "cove", "DefineSprite_577");
+		coveOceanWater.setOrigin(0, 0);
+		coveOceanWater.visible = false;
+
+		// coveForeground580
+		const coveForeground580 = this.add.image(-82.8, 731.4, "cove", "DefineSprite_580");
+		coveForeground580.setOrigin(0, 0);
+
+		// coveForeground588
+		const coveForeground588 = this.add.image(1182, 787.6, "cove", "DefineSprite_588");
+		coveForeground588.setOrigin(0, 0);
+
+		// coveCoveCatBtn
+		const coveCoveCatBtn = this.add.zone(1440.35, 890.5, 125.3, 107.8);
+
+		// coveCoveCatBtnUp
+		const coveCoveCatBtnUp = this.add.image(1383, 842.2, "cove", "Shape_590");
+		coveCoveCatBtnUp.setOrigin(0, 0);
+
+		// coveCoveCatBtnDownOver
+		const coveCoveCatBtnDownOver = this.add.image(1377.7, 837.7, "cove", "Shape_591");
+		coveCoveCatBtnDownOver.setOrigin(0, 0);
+		coveCoveCatBtnDownOver.visible = false;
+
+		// coveInterface594
+		const coveInterface594 = this.add.image(239, -81, "cove", "Shape_594");
+		coveInterface594.setOrigin(0, 0);
+
+		// coveForest
+		const coveForest = this.add.image(195.3, 235.8, "cove", "DefineSprite_597");
+		coveForest.setOrigin(0, 0);
+		coveForest.visible = false;
+
+		// coveWaves
+		const coveWaves = this.add.image(1134.9, 566.3, "cove", "DefineSprite_599");
+		coveWaves.setOrigin(0, 0);
+		coveWaves.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -463,94 +463,94 @@ export class CoveScene extends RoomScene {
 			"repeat": -1
 		});
 
-		cove_444.play("cove_444_idle_play");
+		cove444.play("cove_444_idle_play");
 		// Creating animations ends here
 
-		// cove_walking_trigger
-		const cove_walking_trigger = this.physics.add.sprite(760, 480, "cove_walking_trigger");
-		cove_walking_trigger.alpha = 0.001;
+		// coveWalkingTrigger
+		const coveWalkingTrigger = this.physics.add.sprite(760, 480, "cove_walking_trigger");
+		coveWalkingTrigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "cove_walking_trigger");
-		// cove_waves_game_trigger
-		const cove_waves_game_trigger = this.add.rectangle(1239.9, 666.9, 210, 201.2);
-		cove_waves_game_trigger.alpha = 0.001;
-		cove_waves_game_trigger.isFilled = true;
-		this.physics.add.existing(cove_waves_game_trigger);
+		// coveWavesGameTrigger
+		const coveWavesGameTrigger = this.add.rectangle(1239.9, 666.9, 210, 201.2);
+		coveWavesGameTrigger.alpha = 0.001;
+		coveWavesGameTrigger.isFilled = true;
+		this.physics.add.existing(coveWavesGameTrigger);
 
-		this.triggers.push([cove_walking_trigger, () => {
+		this.triggers.push([coveWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		// cove_forest_exit
-		const cove_forest_exit = this.physics.add.sprite(195.3, 235.8, "cove", "DefineSprite_597");
-		cove_forest_exit.setOrigin(0, 0);
-		cove_forest_exit.alpha = 0.001;
-		this.triggers.push([cove_forest_exit, () => {
+		// coveForestExit
+		const coveForestExit = this.physics.add.sprite(195.3, 235.8, "cove", "DefineSprite_597");
+		coveForestExit.setOrigin(0, 0);
+		coveForestExit.alpha = 0.001;
+		this.triggers.push([coveForestExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_FOREST);
 		}]);
 
-		this.triggers.push([cove_waves_game_trigger, () => {
+		this.triggers.push([coveWavesGameTrigger, () => {
 			onGameTrigger(this, "cove_waves_game_trigger");
 		}]);
 
 		// TODO: waves_mc doesn't go anywhere yet
 
 		// Setting all interactives sprites starts here
-		cove_cove_cat_obj_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		cove_binoculars_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		cove_waves_btn.setInteractive({ useHandCursor: true });
-		cove_cove_cat_btn.setInteractive({ useHandCursor: true });
+		coveCoveCatObjBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		coveBinocularsBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		coveWavesBtn.setInteractive({ useHandCursor: true });
+		coveCoveCatBtn.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addHint(this, cove_waves_btn, "waves_hint", 1235.4, 611.8);
+		addHint(this, coveWavesBtn, "waves_hint", 1235.4, 611.8);
 
-		cove_cove_cat_obj_btn.on("pointerover", () => {
-			cove_cove_cat_obj_btn_up.visible = false;
-			cove_cove_cat_obj_btn_down_over.visible = true;
-			cove_cove_cat_obj_btn_down_over.play("cove_cove_cat_obj_btn_down_over_animation_play");
+		coveCoveCatObjBtn.on("pointerover", () => {
+			coveCoveCatObjBtnUp.visible = false;
+			coveCoveCatObjBtnDownOver.visible = true;
+			coveCoveCatObjBtnDownOver.play("cove_cove_cat_obj_btn_down_over_animation_play");
 		});
 
-		cove_cove_cat_obj_btn.on("pointerout", () => {
-			cove_cove_cat_obj_btn_up.visible = true;
-			cove_cove_cat_obj_btn_down_over.visible = false;
-			cove_cove_cat_obj_btn_down_over.stop();
+		coveCoveCatObjBtn.on("pointerout", () => {
+			coveCoveCatObjBtnUp.visible = true;
+			coveCoveCatObjBtnDownOver.visible = false;
+			coveCoveCatObjBtnDownOver.stop();
 		});
 
-		cove_binoculars_btn.on("pointerover", () => {
-			cove_binoculars_btn_down_over.visible = true;
+		coveBinocularsBtn.on("pointerover", () => {
+			coveBinocularsBtnDownOver.visible = true;
 		});
 
-		cove_binoculars_btn.on("pointerout", () => {
-			cove_binoculars_btn_down_over.visible = false;
+		coveBinocularsBtn.on("pointerout", () => {
+			coveBinocularsBtnDownOver.visible = false;
 		});
 
-		cove_binoculars_btn.on("pointerup", () => {
+		coveBinocularsBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CLOSEUP_BINOCULARS);
 		});
 
-		cove_waves_btn.on("pointerover", () => {
-			cove_waves_btn_down_over.visible = true;
+		coveWavesBtn.on("pointerover", () => {
+			coveWavesBtnDownOver.visible = true;
 		});
 
-		cove_waves_btn.on("pointerout", () => {
-			cove_waves_btn_down_over.visible = false;
+		coveWavesBtn.on("pointerout", () => {
+			coveWavesBtnDownOver.visible = false;
 		});
 
-		cove_cove_cat_btn.on("pointerover", () => {
-			cove_cove_cat_btn_up.visible = false;
-			cove_cove_cat_btn_down_over.visible = true;
+		coveCoveCatBtn.on("pointerover", () => {
+			coveCoveCatBtnUp.visible = false;
+			coveCoveCatBtnDownOver.visible = true;
 		});
 
-		cove_cove_cat_btn.on("pointerout", () => {
-			cove_cove_cat_btn_up.visible = true;
-			cove_cove_cat_btn_down_over.visible = false;
+		coveCoveCatBtn.on("pointerout", () => {
+			coveCoveCatBtnUp.visible = true;
+			coveCoveCatBtnDownOver.visible = false;
 		});
 
-		cove_cove_cat_btn.on("pointerup", () => {
+		coveCoveCatBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_COVE);
 		});
 
-		cove_cove_cat_obj_btn.on("pointerup", () => {
+		coveCoveCatObjBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_COVE);
 		});
 		// All interactive events end here

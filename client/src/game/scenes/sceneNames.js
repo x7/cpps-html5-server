@@ -59,6 +59,7 @@ export const SCENE_CLOSEUP_FIRE_INSTRUCTIONS = "FireInstructionsScene";
 export const SCENE_CLOSEUP_NINJA_BELTS = "NinjaBeltsScene";
 export const SCENE_CLOSEUP_DOJO_INSTRUCTIONS = "DojoInstructionsScene";
 export const SCENE_CLOSEUP_HOTEL_ELEVATOR = "HotelElevatorScene";
+export const SCENE_CLOSEUP_TOUR_GUIDE = "TourGuideScene";
 export const SCENE_CATALOG_COVE = "CoveCatalogScene";
 export const SCENE_CATALOG_SKI_HILL = "SkiHillCatalogScene";
 export const SCENE_CATALOG_SKI_LODGE = "SkiLodgeCatalogScene";

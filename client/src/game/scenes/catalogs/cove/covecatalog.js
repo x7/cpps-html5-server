@@ -26,105 +26,105 @@ export class CoveCatalogScene extends BaseScene {
 	}
 
 	createContent() {
-		// covecatalog_overlay
-		const covecatalog_overlay = this.add.rectangle(0, 0, 1520, 960, 0xffffff, 0.4);
-		covecatalog_overlay.setOrigin(0, 0);
+		// covecatalogOverlay
+		const covecatalogOverlay = this.add.rectangle(0, 0, 1520, 960, 0xffffff, 0.4);
+		covecatalogOverlay.setOrigin(0, 0);
 
-		// covecatalog_catalog
-		const covecatalog_catalog = this.add.image(413, 10, "covecatalog", "covecatalog/catalog");
-		covecatalog_catalog.setOrigin(0, 0);
+		// covecatalogCatalog
+		const covecatalogCatalog = this.add.image(413, 10, "covecatalog", "covecatalog/catalog");
+		covecatalogCatalog.setOrigin(0, 0);
 
-		// covecatalog_daisy_buy_button
-		const covecatalog_daisy_buy_button = this.add.image(723, 499, "covecatalog", "covecatalog/daisyBuy");
-		covecatalog_daisy_buy_button.setOrigin(0, 0);
+		// covecatalogDaisyBuyButton
+		const covecatalogDaisyBuyButton = this.add.image(723, 499, "covecatalog", "covecatalog/daisyBuy");
+		covecatalogDaisyBuyButton.setOrigin(0, 0);
 
-		// covecatalog_flame_buy_button
-		const covecatalog_flame_buy_button = this.add.image(889, 499, "covecatalog", "covecatalog/flameBuy");
-		covecatalog_flame_buy_button.setOrigin(0, 0);
+		// covecatalogFlameBuyButton
+		const covecatalogFlameBuyButton = this.add.image(889, 499, "covecatalog", "covecatalog/flameBuy");
+		covecatalogFlameBuyButton.setOrigin(0, 0);
 
-		// covecatalog_secret_button
-		const covecatalog_secret_button = this.add.zone(838.5, 98.5, 101, 105);
+		// covecatalogSecretButton
+		const covecatalogSecretButton = this.add.zone(838.5, 98.5, 101, 105);
 
-		// covecatalog_close_button
-		const covecatalog_close_button = this.add.image(1060, 0, "covecatalog", "covecatalog/close");
-		covecatalog_close_button.setOrigin(0, 0);
+		// covecatalogCloseButton
+		const covecatalogCloseButton = this.add.image(1060, 0, "covecatalog", "covecatalog/close");
+		covecatalogCloseButton.setOrigin(0, 0);
 
-		// covecatalog_coins_text
-		const covecatalog_coins_text = this.add.text(770, 923, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		// covecatalogCoinsText
+		const covecatalogCoinsText = this.add.text(770, 923, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontSize: "28px",
 			color: "#000000"
 		});
-		covecatalog_coins_text.setOrigin(0.5, 0.5);
+		covecatalogCoinsText.setOrigin(0.5, 0.5);
 
-		// covecatalog_secret_overlay
-		const covecatalog_secret_overlay = this.add.rectangle(0, 0, 1520, 960, 0xffffff, 0.4);
-		covecatalog_secret_overlay.setOrigin(0, 0);
-		covecatalog_secret_overlay.visible = false;
+		// covecatalogSecretOverlay
+		const covecatalogSecretOverlay = this.add.rectangle(0, 0, 1520, 960, 0xffffff, 0.4);
+		covecatalogSecretOverlay.setOrigin(0, 0);
+		covecatalogSecretOverlay.visible = false;
 
-		// covecatalog_secret_panel
-		const covecatalog_secret_panel = this.add.image(563, 214, "covecatalog", "covecatalog/secretPanel");
-		covecatalog_secret_panel.setOrigin(0, 0);
-		covecatalog_secret_panel.visible = false;
+		// covecatalogSecretPanel
+		const covecatalogSecretPanel = this.add.image(563, 214, "covecatalog", "covecatalog/secretPanel");
+		covecatalogSecretPanel.setOrigin(0, 0);
+		covecatalogSecretPanel.visible = false;
 
-		// covecatalog_secret_buy_button
-		const covecatalog_secret_buy_button = this.add.image(647, 638, "covecatalog", "covecatalog/secretBuy");
-		covecatalog_secret_buy_button.setOrigin(0, 0);
-		covecatalog_secret_buy_button.visible = false;
+		// covecatalogSecretBuyButton
+		const covecatalogSecretBuyButton = this.add.image(647, 638, "covecatalog", "covecatalog/secretBuy");
+		covecatalogSecretBuyButton.setOrigin(0, 0);
+		covecatalogSecretBuyButton.visible = false;
 
-		// covecatalog_secret_close_button
-		const covecatalog_secret_close_button = this.add.image(917, 222, "covecatalog", "covecatalog/secretX");
-		covecatalog_secret_close_button.setOrigin(0, 0);
-		covecatalog_secret_close_button.visible = false;
+		// covecatalogSecretCloseButton
+		const covecatalogSecretCloseButton = this.add.image(917, 222, "covecatalog", "covecatalog/secretX");
+		covecatalogSecretCloseButton.setOrigin(0, 0);
+		covecatalogSecretCloseButton.visible = false;
 
-		const secret = [covecatalog_secret_overlay, covecatalog_secret_panel, covecatalog_secret_buy_button, covecatalog_secret_close_button];
+		const secret = [covecatalogSecretOverlay, covecatalogSecretPanel, covecatalogSecretBuyButton, covecatalogSecretCloseButton];
 
 		// Setting all interactives sprites starts here
-		covecatalog_overlay.setInteractive();
-		covecatalog_daisy_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		covecatalog_flame_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		covecatalog_secret_button.setInteractive({ useHandCursor: true });
-		covecatalog_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		covecatalog_secret_overlay.setInteractive();
-		covecatalog_secret_buy_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		covecatalog_secret_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		covecatalogOverlay.setInteractive();
+		covecatalogDaisyBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		covecatalogFlameBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		covecatalogSecretButton.setInteractive({ useHandCursor: true });
+		covecatalogCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		covecatalogSecretOverlay.setInteractive();
+		covecatalogSecretBuyButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		covecatalogSecretCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		covecatalog_daisy_buy_button.on("pointerup", () => {
+		covecatalogDaisyBuyButton.on("pointerup", () => {
 			// TODO: buy item 701 (daisy surfboard)
 			showFeatureNotAdded();
 		});
 
-		covecatalog_flame_buy_button.on("pointerup", () => {
+		covecatalogFlameBuyButton.on("pointerup", () => {
 			// TODO: buy item 702 (flame surfboard)
 			showFeatureNotAdded();
 		});
 
-		covecatalog_secret_buy_button.on("pointerup", () => {
+		covecatalogSecretBuyButton.on("pointerup", () => {
 			// TODO: buy item 703 (silver surfboard)
 			showFeatureNotAdded();
 		});
 
-		covecatalog_secret_button.on("pointerup", () => {
+		covecatalogSecretButton.on("pointerup", () => {
 			for(const object of secret) {
 				object.visible = true;
 			}
 		});
 
-		covecatalog_secret_overlay.on("pointerup", () => {
+		covecatalogSecretOverlay.on("pointerup", () => {
 			for(const object of secret) {
 				object.visible = false;
 			}
 		});
 
-		covecatalog_secret_close_button.on("pointerup", () => {
+		covecatalogSecretCloseButton.on("pointerup", () => {
 			for(const object of secret) {
 				object.visible = false;
 			}
 		});
 
-		covecatalog_close_button.on("pointerup", () => {
+		covecatalogCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_COVE);
 		});
 		// All interactive events end here

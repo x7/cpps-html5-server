@@ -62,384 +62,384 @@ export class StadiumScene extends RoomScene {
 	}
 
 	createContent() {
-		// stadium_bounding_box
-		const stadium_bounding_box = this.add.image(90, 234, "stadium", "DefineSprite_53");
-		stadium_bounding_box.setOrigin(0, 0);
-
-		// stadium_puck
-		const stadium_puck = this.add.image(745.2, 511.7, "stadium", "DefineSprite_56");
-		stadium_puck.setOrigin(0, 0);
-
-		// stadium_p9
-		const stadium_p9 = this.add.image(296, 396, "stadium", "DefineSprite_58");
-		stadium_p9.setOrigin(0, 0);
-
-		// stadium_p1
-		const stadium_p1 = this.add.image(1242, 482, "stadium", "DefineSprite_58");
-		stadium_p1.setOrigin(0, 0);
-
-		// stadium_p8
-		const stadium_p8 = this.add.image(254, 486, "stadium", "DefineSprite_58");
-		stadium_p8.setOrigin(0, 0);
-
-		// stadium_p7
-		const stadium_p7 = this.add.image(138, 662, "stadium", "DefineSprite_58");
-		stadium_p7.setOrigin(0, 0);
-
-		// stadium_p6
-		const stadium_p6 = this.add.image(198, 770, "stadium", "DefineSprite_58");
-		stadium_p6.setOrigin(0, 0);
-
-		// stadium_p5
-		const stadium_p5 = this.add.image(420, 806, "stadium", "DefineSprite_58");
-		stadium_p5.setOrigin(0, 0);
-
-		// stadium_p4
-		const stadium_p4 = this.add.image(1112, 802, "stadium", "DefineSprite_58");
-		stadium_p4.setOrigin(0, 0);
-
-		// stadium_p3
-		const stadium_p3 = this.add.image(1378, 776, "stadium", "DefineSprite_58");
-		stadium_p3.setOrigin(0, 0);
-
-		// stadium_p2
-		const stadium_p2 = this.add.image(1350, 668, "stadium", "DefineSprite_58");
-		stadium_p2.setOrigin(0, 0);
-
-		// stadium_p10
-		const stadium_p10 = this.add.image(474, 356, "stadium", "DefineSprite_58");
-		stadium_p10.setOrigin(0, 0);
-
-		// stadium_p0
-		const stadium_p0 = this.add.image(1200, 400, "stadium", "DefineSprite_58");
-		stadium_p0.setOrigin(0, 0);
-
-		// stadium_p11
-		const stadium_p11 = this.add.image(1044, 357, "stadium", "DefineSprite_58");
-		stadium_p11.setOrigin(0, 0);
-
-		// stadium_net_block_left
-		const stadium_net_block_left = this.add.image(139.1013, 449.0279, "stadium", "DefineSprite_59");
-		stadium_net_block_left.setOrigin(0, 0);
-		stadium_net_block_left.scaleX = 1.0062;
-		stadium_net_block_left.scaleY = 0.7431;
-
-		// stadium_net_block_right
-		const stadium_net_block_right = this.add.image(1217.1235, 458.9892, "stadium", "DefineSprite_59");
-		stadium_net_block_right.setOrigin(0, 0);
-		stadium_net_block_right.scaleX = 1.006;
-		stadium_net_block_right.scaleY = 0.7434;
-
-		// stadium_background
-		const stadium_background = this.add.image(-172.9, -26.1, "stadium", "stadium_background_idle_0001");
-		stadium_background.setOrigin(0, 0);
-
-		// stadium_soccer_igloos_wall_103
-		const stadium_soccer_igloos_wall_103 = this.add.image(1322, 186.9, "stadium", "DefineSprite_103");
-		stadium_soccer_igloos_wall_103.setOrigin(0, 0);
-
-		// stadium_igloo_exit_btn
-		const stadium_igloo_exit_btn = this.add.image(1349.1, 116.3, "stadium", "Shape_107");
-		stadium_igloo_exit_btn.setOrigin(0, 0);
-		stadium_igloo_exit_btn.alpha = 0.001;
-
-		// stadium_igloo_exit_btn_up
-		const stadium_igloo_exit_btn_up = this.add.image(1674.7, 211, "stadium", "DefineSprite_106");
-		stadium_igloo_exit_btn_up.setOrigin(0, 0);
-
-		// stadium_igloo_exit_btn_down_over
-		const stadium_igloo_exit_btn_down_over = this.add.image(1354.7, 211, "stadium", "DefineSprite_106");
-		stadium_igloo_exit_btn_down_over.setOrigin(0, 0);
-		stadium_igloo_exit_btn_down_over.visible = false;
-
-		// stadium_bitmap_art
-		const stadium_bitmap_art = this.add.image(1182.6, -4.1, "stadium", "DefineSprite_125");
-		stadium_bitmap_art.setOrigin(0, 0);
-
-		// stadium_stands_exit_128
-		const stadium_stands_exit_128 = this.add.image(657.4, 159.6, "stadium", "DefineSprite_128");
-		stadium_stands_exit_128.setOrigin(0, 0);
-
-		// stadium_forts_door_btn
-		const stadium_forts_door_btn = this.add.image(699.2, 197.6, "stadium", "Shape_137");
-		stadium_forts_door_btn.setOrigin(0, 0);
-		stadium_forts_door_btn.alpha = 0.001;
-
-		// stadium_forts_door_btn_up
-		const stadium_forts_door_btn_up = this.add.image(706.3, 180.3, "stadium", "Shape_129");
-		stadium_forts_door_btn_up.setOrigin(0, 0);
-
-		// stadium_forts_door_btn_down_over
-		const stadium_forts_door_btn_down_over = this.add.image(708, 181.5, "stadium", "Shape_136");
-		stadium_forts_door_btn_down_over.setOrigin(0, 0);
-		stadium_forts_door_btn_down_over.visible = false;
-
-		// stadium_forts_door_btn_up_2
-		const stadium_forts_door_btn_up_2 = this.add.image(747.1, 230.7, "stadium", "DefineSprite_131");
-		stadium_forts_door_btn_up_2.setOrigin(0, 0);
-
-		// stadium_forts_door_btn_down_over_2
-		const stadium_forts_door_btn_down_over_2 = this.add.image(736.7594, 217.949, "stadium", "DefineSprite_131");
-		stadium_forts_door_btn_down_over_2.setOrigin(0, 0);
-		stadium_forts_door_btn_down_over_2.scaleX = 0.9992;
-		stadium_forts_door_btn_down_over_2.scaleY = 0.9992;
-		stadium_forts_door_btn_down_over_2.angle = -15.2748;
-		stadium_forts_door_btn_down_over_2.visible = false;
-
-		// stadium_forts_door_btn_up_3
-		const stadium_forts_door_btn_up_3 = this.add.image(788.8, 230.6, "stadium", "DefineSprite_133");
-		stadium_forts_door_btn_up_3.setOrigin(0, 0);
-
-		// stadium_forts_door_btn_down_over_3
-		const stadium_forts_door_btn_down_over_3 = this.add.image(795.6957, 213.3282, "stadium", "DefineSprite_133");
-		stadium_forts_door_btn_down_over_3.setOrigin(0, 0);
-		stadium_forts_door_btn_down_over_3.scaleX = 0.9996;
-		stadium_forts_door_btn_down_over_3.scaleY = 0.9996;
-		stadium_forts_door_btn_down_over_3.angle = 7.0393;
-		stadium_forts_door_btn_down_over_3.visible = false;
-
-		// stadium_forts_door_btn_down_over_up
-		const stadium_forts_door_btn_down_over_up = this.add.image(835.4, 236.3, "stadium", "DefineSprite_135");
-		stadium_forts_door_btn_down_over_up.setOrigin(0, 0);
-
-		// stadium_forts_door_btn_down_over_up_2
-		const stadium_forts_door_btn_down_over_up_2 = this.add.image(717.6, 236, "stadium", "DefineSprite_135");
-		stadium_forts_door_btn_down_over_up_2.setOrigin(0, 0);
-		stadium_forts_door_btn_down_over_up_2.scaleX = -1;
-
-		// stadium_play_sign
-		const stadium_play_sign = this.add.image(690.9, 169.8, "stadium", "DefineSprite_158");
-		stadium_play_sign.setOrigin(0, 0);
-
-		// stadium_art
-		const stadium_art = this.add.image(-83.7, 156, "stadium", "DefineSprite_179");
-		stadium_art.setOrigin(0, 0);
-
-		// stadium_team1_bench
-		const stadium_team1_bench = this.add.sprite(313.4, 273.2, "stadium", "DefineSprite_195/DefineSprite_195_0001");
-		stadium_team1_bench.setOrigin(0, 0);
-
-		// stadium_team2_bench
-		const stadium_team2_bench = this.add.sprite(894.7, 272.6, "stadium", "DefineSprite_205/DefineSprite_205_0001");
-		stadium_team2_bench.setOrigin(0, 0);
-
-		// stadium_arena_wall_210
-		const stadium_arena_wall_210 = this.add.image(649.6, 280.6, "stadium", "DefineSprite_210");
-		stadium_arena_wall_210.setOrigin(0, 0);
-
-		// stadium_team1_goal_back
-		const stadium_team1_goal_back = this.add.sprite(140.2, 385.8, "stadium", "DefineSprite_218/DefineSprite_218_0001");
-		stadium_team1_goal_back.setOrigin(0, 0);
-
-		// stadium_team2_goal_back
-		const stadium_team2_goal_back = this.add.sprite(1373.7874, 385.7869, "stadium", "DefineSprite_221/DefineSprite_221_0001");
-		stadium_team2_goal_back.setOrigin(0, 0);
-		stadium_team2_goal_back.scaleX = -1.0006;
-		stadium_team2_goal_back.scaleY = 1.0008;
-
-		// stadium_team1_goal_front
-		const stadium_team1_goal_front = this.add.sprite(134.7, 385.9, "stadium", "DefineSprite_228/DefineSprite_228_0001");
-		stadium_team1_goal_front.setOrigin(0, 0);
-
-		// stadium_team2_goal_front
-		const stadium_team2_goal_front = this.add.sprite(1596.5, 338.4, "stadium", "DefineSprite_241/DefineSprite_241_0001");
-		stadium_team2_goal_front.setOrigin(0, 0);
-		stadium_team2_goal_front.scaleX = -1.0003;
-		stadium_team2_goal_front.scaleY = 1.0004;
-
-		// stadium_243
-		const stadium_243 = this.add.image(1438.2, 356.3, "stadium", "DefineSprite_243");
-		stadium_243.setOrigin(0, 0);
-
-		// stadium_245
-		const stadium_245 = this.add.image(1401.9, 370.2, "stadium", "DefineSprite_245");
-		stadium_245.setOrigin(0, 0);
-
-		// stadium_247
-		const stadium_247 = this.add.image(1456.5, 428.6, "stadium", "DefineSprite_247");
-		stadium_247.setOrigin(0, 0);
-
-		// stadium_249
-		const stadium_249 = this.add.image(343.1901, 149.0326, "stadium", "DefineSprite_249");
-		stadium_249.setOrigin(0, 0);
-		stadium_249.scaleX = -1.0172;
-		stadium_249.scaleY = 1.0077;
-
-		// stadium_251
-		const stadium_251 = this.add.image(503.1, 191.8, "stadium", "DefineSprite_251");
-		stadium_251.setOrigin(0, 0);
-
-		// stadium_249_2
-		const stadium_249_2 = this.add.image(1076.7935, 104.6005, "stadium", "DefineSprite_249");
-		stadium_249_2.setOrigin(0, 0);
-		stadium_249_2.scaleX = 1.0169;
-		stadium_249_2.scaleY = 1.0074;
-		stadium_249_2.angle = -1.9919;
-
-		// stadium_257
-		const stadium_257 = this.add.image(1187.6, 176.8, "stadium", "DefineSprite_257");
-		stadium_257.setOrigin(0, 0);
-
-		// stadium_261
-		const stadium_261 = this.add.image(937.8, 195.1, "stadium", "DefineSprite_261");
-		stadium_261.setOrigin(0, 0);
-
-		// stadium_261_2
-		const stadium_261_2 = this.add.image(641.4, 131.9, "stadium", "DefineSprite_261");
-		stadium_261_2.setOrigin(0, 0);
-
-		// stadium_foreground_277
-		const stadium_foreground_277 = this.add.image(-4, 496, "stadium", "DefineSprite_277");
-		stadium_foreground_277.setOrigin(0, 0);
-
-		// stadium_score_board
-		const stadium_score_board = this.add.image(-344.7, 46.6, "stadium", "stadium_score_board_idle_0001");
-		stadium_score_board.setOrigin(0, 0);
-
-		// stadium_confetti
-		const stadium_confetti = this.add.image(-25.8, -43.4, "stadium", "stadium_confetti_idle_0001");
-		stadium_confetti.setOrigin(0, 0);
-
-		// stadium_code_art_team1
-		const stadium_code_art_team1 = this.add.sprite(39.3, -93, "stadium", "DefineSprite_739/DefineSprite_739_0001");
-		stadium_code_art_team1.setOrigin(0, 0);
-
-		// stadium_code_art_team2
-		const stadium_code_art_team2 = this.add.sprite(117.3, -93, "stadium", "DefineSprite_741/DefineSprite_741_0001");
-		stadium_code_art_team2.setOrigin(0, 0);
-
-		// stadium_block
-		const stadium_block = this.add.image(0, 0, "stadium", "DefineSprite_743");
-		stadium_block.setOrigin(0, 0);
-		stadium_block.visible = false;
-
-		// stadium_forts
-		const stadium_forts = this.add.image(695.6, 235.9, "stadium", "DefineSprite_745");
-		stadium_forts.setOrigin(0, 0);
-		stadium_forts.visible = false;
-
-		// stadium_igloos
-		const stadium_igloos = this.add.image(1364.3, 271.8, "stadium", "DefineSprite_747");
-		stadium_igloos.setOrigin(0, 0);
-		stadium_igloos.visible = false;
-
-		// stadium_team1_banner_spot
-		const stadium_team1_banner_spot = this.add.image(269.3, 120.1, "stadium", "DefineSprite_749");
-		stadium_team1_banner_spot.setOrigin(0, 0);
-		stadium_team1_banner_spot.visible = false;
-
-		// stadium_team2_banner_spot
-		const stadium_team2_banner_spot = this.add.image(779.8, 120.5, "stadium", "DefineSprite_751");
-		stadium_team2_banner_spot.setOrigin(0, 0);
-		stadium_team2_banner_spot.visible = false;
-
-		// stadium_interface
-		const stadium_interface = this.add.image(239, -81, "stadium", "DefineSprite_774");
-		stadium_interface.setOrigin(0, 0);
-
-		// stadium_sports_btn
-		const stadium_sports_btn = this.add.zone(1405.55, 865.65, 152.9, 115.3);
-
-		// stadium_sports_btn_up
-		const stadium_sports_btn_up = this.add.image(1370, 808, "stadium", "Shape_753");
-		stadium_sports_btn_up.setOrigin(0, 0);
-
-		// stadium_sports_btn_down_over
-		const stadium_sports_btn_down_over = this.add.image(1329.1, 808, "stadium", "Shape_757");
-		stadium_sports_btn_down_over.setOrigin(0, 0);
-		stadium_sports_btn_down_over.visible = false;
-
-		// stadium_sports_btn_up_2
-		const stadium_sports_btn_up_2 = this.add.image(1400, 849.4, "stadium", "Shape_754");
-		stadium_sports_btn_up_2.setOrigin(0, 0);
-
-		// stadium_sports_btn_down_over_2
-		const stadium_sports_btn_down_over_2 = this.add.image(1394.8, 820, "stadium", "Shape_758");
-		stadium_sports_btn_down_over_2.setOrigin(0, 0);
-		stadium_sports_btn_down_over_2.visible = false;
-
-		// stadium_sports_btn_up_3
-		const stadium_sports_btn_up_3 = this.add.image(1385.0509, 815.7823, "stadium", "Text_756");
-		stadium_sports_btn_up_3.setOrigin(0, 0);
-
-
-		// stadium_walking_trigger
-		const stadium_walking_trigger = this.physics.add.sprite(760, 480, "stadium_walking_trigger");
-		stadium_walking_trigger.alpha = 0.001;
+		// stadiumBoundingBox
+		const stadiumBoundingBox = this.add.image(90, 234, "stadium", "DefineSprite_53");
+		stadiumBoundingBox.setOrigin(0, 0);
+
+		// stadiumPuck
+		const stadiumPuck = this.add.image(745.2, 511.7, "stadium", "DefineSprite_56");
+		stadiumPuck.setOrigin(0, 0);
+
+		// stadiumP9
+		const stadiumP9 = this.add.image(296, 396, "stadium", "DefineSprite_58");
+		stadiumP9.setOrigin(0, 0);
+
+		// stadiumP1
+		const stadiumP1 = this.add.image(1242, 482, "stadium", "DefineSprite_58");
+		stadiumP1.setOrigin(0, 0);
+
+		// stadiumP8
+		const stadiumP8 = this.add.image(254, 486, "stadium", "DefineSprite_58");
+		stadiumP8.setOrigin(0, 0);
+
+		// stadiumP7
+		const stadiumP7 = this.add.image(138, 662, "stadium", "DefineSprite_58");
+		stadiumP7.setOrigin(0, 0);
+
+		// stadiumP6
+		const stadiumP6 = this.add.image(198, 770, "stadium", "DefineSprite_58");
+		stadiumP6.setOrigin(0, 0);
+
+		// stadiumP5
+		const stadiumP5 = this.add.image(420, 806, "stadium", "DefineSprite_58");
+		stadiumP5.setOrigin(0, 0);
+
+		// stadiumP4
+		const stadiumP4 = this.add.image(1112, 802, "stadium", "DefineSprite_58");
+		stadiumP4.setOrigin(0, 0);
+
+		// stadiumP3
+		const stadiumP3 = this.add.image(1378, 776, "stadium", "DefineSprite_58");
+		stadiumP3.setOrigin(0, 0);
+
+		// stadiumP2
+		const stadiumP2 = this.add.image(1350, 668, "stadium", "DefineSprite_58");
+		stadiumP2.setOrigin(0, 0);
+
+		// stadiumP10
+		const stadiumP10 = this.add.image(474, 356, "stadium", "DefineSprite_58");
+		stadiumP10.setOrigin(0, 0);
+
+		// stadiumP0
+		const stadiumP0 = this.add.image(1200, 400, "stadium", "DefineSprite_58");
+		stadiumP0.setOrigin(0, 0);
+
+		// stadiumP11
+		const stadiumP11 = this.add.image(1044, 357, "stadium", "DefineSprite_58");
+		stadiumP11.setOrigin(0, 0);
+
+		// stadiumNetBlockLeft
+		const stadiumNetBlockLeft = this.add.image(139.1013, 449.0279, "stadium", "DefineSprite_59");
+		stadiumNetBlockLeft.setOrigin(0, 0);
+		stadiumNetBlockLeft.scaleX = 1.0062;
+		stadiumNetBlockLeft.scaleY = 0.7431;
+
+		// stadiumNetBlockRight
+		const stadiumNetBlockRight = this.add.image(1217.1235, 458.9892, "stadium", "DefineSprite_59");
+		stadiumNetBlockRight.setOrigin(0, 0);
+		stadiumNetBlockRight.scaleX = 1.006;
+		stadiumNetBlockRight.scaleY = 0.7434;
+
+		// stadiumBackground
+		const stadiumBackground = this.add.image(-172.9, -26.1, "stadium", "stadium_background_idle_0001");
+		stadiumBackground.setOrigin(0, 0);
+
+		// stadiumSoccerIgloosWall103
+		const stadiumSoccerIgloosWall103 = this.add.image(1322, 186.9, "stadium", "DefineSprite_103");
+		stadiumSoccerIgloosWall103.setOrigin(0, 0);
+
+		// stadiumIglooExitBtn
+		const stadiumIglooExitBtn = this.add.image(1349.1, 116.3, "stadium", "Shape_107");
+		stadiumIglooExitBtn.setOrigin(0, 0);
+		stadiumIglooExitBtn.alpha = 0.001;
+
+		// stadiumIglooExitBtnUp
+		const stadiumIglooExitBtnUp = this.add.image(1674.7, 211, "stadium", "DefineSprite_106");
+		stadiumIglooExitBtnUp.setOrigin(0, 0);
+
+		// stadiumIglooExitBtnDownOver
+		const stadiumIglooExitBtnDownOver = this.add.image(1354.7, 211, "stadium", "DefineSprite_106");
+		stadiumIglooExitBtnDownOver.setOrigin(0, 0);
+		stadiumIglooExitBtnDownOver.visible = false;
+
+		// stadiumBitmapArt
+		const stadiumBitmapArt = this.add.image(1182.6, -4.1, "stadium", "DefineSprite_125");
+		stadiumBitmapArt.setOrigin(0, 0);
+
+		// stadiumStandsExit128
+		const stadiumStandsExit128 = this.add.image(657.4, 159.6, "stadium", "DefineSprite_128");
+		stadiumStandsExit128.setOrigin(0, 0);
+
+		// stadiumFortsDoorBtn
+		const stadiumFortsDoorBtn = this.add.image(699.2, 197.6, "stadium", "Shape_137");
+		stadiumFortsDoorBtn.setOrigin(0, 0);
+		stadiumFortsDoorBtn.alpha = 0.001;
+
+		// stadiumFortsDoorBtnUp
+		const stadiumFortsDoorBtnUp = this.add.image(706.3, 180.3, "stadium", "Shape_129");
+		stadiumFortsDoorBtnUp.setOrigin(0, 0);
+
+		// stadiumFortsDoorBtnDownOver
+		const stadiumFortsDoorBtnDownOver = this.add.image(708, 181.5, "stadium", "Shape_136");
+		stadiumFortsDoorBtnDownOver.setOrigin(0, 0);
+		stadiumFortsDoorBtnDownOver.visible = false;
+
+		// stadiumFortsDoorBtnUp2
+		const stadiumFortsDoorBtnUp2 = this.add.image(747.1, 230.7, "stadium", "DefineSprite_131");
+		stadiumFortsDoorBtnUp2.setOrigin(0, 0);
+
+		// stadiumFortsDoorBtnDownOver2
+		const stadiumFortsDoorBtnDownOver2 = this.add.image(736.7594, 217.949, "stadium", "DefineSprite_131");
+		stadiumFortsDoorBtnDownOver2.setOrigin(0, 0);
+		stadiumFortsDoorBtnDownOver2.scaleX = 0.9992;
+		stadiumFortsDoorBtnDownOver2.scaleY = 0.9992;
+		stadiumFortsDoorBtnDownOver2.angle = -15.2748;
+		stadiumFortsDoorBtnDownOver2.visible = false;
+
+		// stadiumFortsDoorBtnUp3
+		const stadiumFortsDoorBtnUp3 = this.add.image(788.8, 230.6, "stadium", "DefineSprite_133");
+		stadiumFortsDoorBtnUp3.setOrigin(0, 0);
+
+		// stadiumFortsDoorBtnDownOver3
+		const stadiumFortsDoorBtnDownOver3 = this.add.image(795.6957, 213.3282, "stadium", "DefineSprite_133");
+		stadiumFortsDoorBtnDownOver3.setOrigin(0, 0);
+		stadiumFortsDoorBtnDownOver3.scaleX = 0.9996;
+		stadiumFortsDoorBtnDownOver3.scaleY = 0.9996;
+		stadiumFortsDoorBtnDownOver3.angle = 7.0393;
+		stadiumFortsDoorBtnDownOver3.visible = false;
+
+		// stadiumFortsDoorBtnDownOverUp
+		const stadiumFortsDoorBtnDownOverUp = this.add.image(835.4, 236.3, "stadium", "DefineSprite_135");
+		stadiumFortsDoorBtnDownOverUp.setOrigin(0, 0);
+
+		// stadiumFortsDoorBtnDownOverUp2
+		const stadiumFortsDoorBtnDownOverUp2 = this.add.image(717.6, 236, "stadium", "DefineSprite_135");
+		stadiumFortsDoorBtnDownOverUp2.setOrigin(0, 0);
+		stadiumFortsDoorBtnDownOverUp2.scaleX = -1;
+
+		// stadiumPlaySign
+		const stadiumPlaySign = this.add.image(690.9, 169.8, "stadium", "DefineSprite_158");
+		stadiumPlaySign.setOrigin(0, 0);
+
+		// stadiumArt
+		const stadiumArt = this.add.image(-83.7, 156, "stadium", "DefineSprite_179");
+		stadiumArt.setOrigin(0, 0);
+
+		// stadiumTeam1Bench
+		const stadiumTeam1Bench = this.add.sprite(313.4, 273.2, "stadium", "DefineSprite_195/DefineSprite_195_0001");
+		stadiumTeam1Bench.setOrigin(0, 0);
+
+		// stadiumTeam2Bench
+		const stadiumTeam2Bench = this.add.sprite(894.7, 272.6, "stadium", "DefineSprite_205/DefineSprite_205_0001");
+		stadiumTeam2Bench.setOrigin(0, 0);
+
+		// stadiumArenaWall210
+		const stadiumArenaWall210 = this.add.image(649.6, 280.6, "stadium", "DefineSprite_210");
+		stadiumArenaWall210.setOrigin(0, 0);
+
+		// stadiumTeam1GoalBack
+		const stadiumTeam1GoalBack = this.add.sprite(140.2, 385.8, "stadium", "DefineSprite_218/DefineSprite_218_0001");
+		stadiumTeam1GoalBack.setOrigin(0, 0);
+
+		// stadiumTeam2GoalBack
+		const stadiumTeam2GoalBack = this.add.sprite(1373.7874, 385.7869, "stadium", "DefineSprite_221/DefineSprite_221_0001");
+		stadiumTeam2GoalBack.setOrigin(0, 0);
+		stadiumTeam2GoalBack.scaleX = -1.0006;
+		stadiumTeam2GoalBack.scaleY = 1.0008;
+
+		// stadiumTeam1GoalFront
+		const stadiumTeam1GoalFront = this.add.sprite(134.7, 385.9, "stadium", "DefineSprite_228/DefineSprite_228_0001");
+		stadiumTeam1GoalFront.setOrigin(0, 0);
+
+		// stadiumTeam2GoalFront
+		const stadiumTeam2GoalFront = this.add.sprite(1596.5, 338.4, "stadium", "DefineSprite_241/DefineSprite_241_0001");
+		stadiumTeam2GoalFront.setOrigin(0, 0);
+		stadiumTeam2GoalFront.scaleX = -1.0003;
+		stadiumTeam2GoalFront.scaleY = 1.0004;
+
+		// stadium243
+		const stadium243 = this.add.image(1438.2, 356.3, "stadium", "DefineSprite_243");
+		stadium243.setOrigin(0, 0);
+
+		// stadium245
+		const stadium245 = this.add.image(1401.9, 370.2, "stadium", "DefineSprite_245");
+		stadium245.setOrigin(0, 0);
+
+		// stadium247
+		const stadium247 = this.add.image(1456.5, 428.6, "stadium", "DefineSprite_247");
+		stadium247.setOrigin(0, 0);
+
+		// stadium249
+		const stadium249 = this.add.image(343.1901, 149.0326, "stadium", "DefineSprite_249");
+		stadium249.setOrigin(0, 0);
+		stadium249.scaleX = -1.0172;
+		stadium249.scaleY = 1.0077;
+
+		// stadium251
+		const stadium251 = this.add.image(503.1, 191.8, "stadium", "DefineSprite_251");
+		stadium251.setOrigin(0, 0);
+
+		// stadium2492
+		const stadium2492 = this.add.image(1076.7935, 104.6005, "stadium", "DefineSprite_249");
+		stadium2492.setOrigin(0, 0);
+		stadium2492.scaleX = 1.0169;
+		stadium2492.scaleY = 1.0074;
+		stadium2492.angle = -1.9919;
+
+		// stadium257
+		const stadium257 = this.add.image(1187.6, 176.8, "stadium", "DefineSprite_257");
+		stadium257.setOrigin(0, 0);
+
+		// stadium261
+		const stadium261 = this.add.image(937.8, 195.1, "stadium", "DefineSprite_261");
+		stadium261.setOrigin(0, 0);
+
+		// stadium2612
+		const stadium2612 = this.add.image(641.4, 131.9, "stadium", "DefineSprite_261");
+		stadium2612.setOrigin(0, 0);
+
+		// stadiumForeground277
+		const stadiumForeground277 = this.add.image(-4, 496, "stadium", "DefineSprite_277");
+		stadiumForeground277.setOrigin(0, 0);
+
+		// stadiumScoreBoard
+		const stadiumScoreBoard = this.add.image(-344.7, 46.6, "stadium", "stadium_score_board_idle_0001");
+		stadiumScoreBoard.setOrigin(0, 0);
+
+		// stadiumConfetti
+		const stadiumConfetti = this.add.image(-25.8, -43.4, "stadium", "stadium_confetti_idle_0001");
+		stadiumConfetti.setOrigin(0, 0);
+
+		// stadiumCodeArtTeam1
+		const stadiumCodeArtTeam1 = this.add.sprite(39.3, -93, "stadium", "DefineSprite_739/DefineSprite_739_0001");
+		stadiumCodeArtTeam1.setOrigin(0, 0);
+
+		// stadiumCodeArtTeam2
+		const stadiumCodeArtTeam2 = this.add.sprite(117.3, -93, "stadium", "DefineSprite_741/DefineSprite_741_0001");
+		stadiumCodeArtTeam2.setOrigin(0, 0);
+
+		// stadiumBlock
+		const stadiumBlock = this.add.image(0, 0, "stadium", "DefineSprite_743");
+		stadiumBlock.setOrigin(0, 0);
+		stadiumBlock.visible = false;
+
+		// stadiumForts
+		const stadiumForts = this.add.image(695.6, 235.9, "stadium", "DefineSprite_745");
+		stadiumForts.setOrigin(0, 0);
+		stadiumForts.visible = false;
+
+		// stadiumIgloos
+		const stadiumIgloos = this.add.image(1364.3, 271.8, "stadium", "DefineSprite_747");
+		stadiumIgloos.setOrigin(0, 0);
+		stadiumIgloos.visible = false;
+
+		// stadiumTeam1BannerSpot
+		const stadiumTeam1BannerSpot = this.add.image(269.3, 120.1, "stadium", "DefineSprite_749");
+		stadiumTeam1BannerSpot.setOrigin(0, 0);
+		stadiumTeam1BannerSpot.visible = false;
+
+		// stadiumTeam2BannerSpot
+		const stadiumTeam2BannerSpot = this.add.image(779.8, 120.5, "stadium", "DefineSprite_751");
+		stadiumTeam2BannerSpot.setOrigin(0, 0);
+		stadiumTeam2BannerSpot.visible = false;
+
+		// stadiumInterface
+		const stadiumInterface = this.add.image(239, -81, "stadium", "DefineSprite_774");
+		stadiumInterface.setOrigin(0, 0);
+
+		// stadiumSportsBtn
+		const stadiumSportsBtn = this.add.zone(1405.55, 865.65, 152.9, 115.3);
+
+		// stadiumSportsBtnUp
+		const stadiumSportsBtnUp = this.add.image(1370, 808, "stadium", "Shape_753");
+		stadiumSportsBtnUp.setOrigin(0, 0);
+
+		// stadiumSportsBtnDownOver
+		const stadiumSportsBtnDownOver = this.add.image(1329.1, 808, "stadium", "Shape_757");
+		stadiumSportsBtnDownOver.setOrigin(0, 0);
+		stadiumSportsBtnDownOver.visible = false;
+
+		// stadiumSportsBtnUp2
+		const stadiumSportsBtnUp2 = this.add.image(1400, 849.4, "stadium", "Shape_754");
+		stadiumSportsBtnUp2.setOrigin(0, 0);
+
+		// stadiumSportsBtnDownOver2
+		const stadiumSportsBtnDownOver2 = this.add.image(1394.8, 820, "stadium", "Shape_758");
+		stadiumSportsBtnDownOver2.setOrigin(0, 0);
+		stadiumSportsBtnDownOver2.visible = false;
+
+		// stadiumSportsBtnUp3
+		const stadiumSportsBtnUp3 = this.add.image(1385.0509, 815.7823, "stadium", "Text_756");
+		stadiumSportsBtnUp3.setOrigin(0, 0);
+
+
+		// stadiumWalkingTrigger
+		const stadiumWalkingTrigger = this.physics.add.sprite(760, 480, "stadium_walking_trigger");
+		stadiumWalkingTrigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "stadium_walking_trigger");
-		this.triggers.push([stadium_walking_trigger, () => {
+		this.triggers.push([stadiumWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		// stadium_forts_exit
-		const stadium_forts_exit = this.physics.add.sprite(695.6, 235.9, "stadium", "DefineSprite_745");
-		stadium_forts_exit.setOrigin(0, 0);
-		stadium_forts_exit.alpha = 0.001;
-		this.triggers.push([stadium_forts_exit, () => {
+		// stadiumFortsExit
+		const stadiumFortsExit = this.physics.add.sprite(695.6, 235.9, "stadium", "DefineSprite_745");
+		stadiumFortsExit.setOrigin(0, 0);
+		stadiumFortsExit.alpha = 0.001;
+		this.triggers.push([stadiumFortsExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS);
 		}]);
 
 		// TODO: sports_mc doesn't go anywhere yet
 		// TODO: shack_mc doesn't go anywhere yet
-		// stadium_igloos_exit
-		const stadium_igloos_exit = this.physics.add.sprite(1364.3, 271.8, "stadium", "DefineSprite_747");
-		stadium_igloos_exit.setOrigin(0, 0);
-		stadium_igloos_exit.alpha = 0.001;
-		this.triggers.push([stadium_igloos_exit, () => {
+		// stadiumIgloosExit
+		const stadiumIgloosExit = this.physics.add.sprite(1364.3, 271.8, "stadium", "DefineSprite_747");
+		stadiumIgloosExit.setOrigin(0, 0);
+		stadiumIgloosExit.alpha = 0.001;
+		this.triggers.push([stadiumIgloosExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SCHOOL);
 		}]);
 
 		// Setting all interactives sprites starts here
-		stadium_igloo_exit_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		stadium_forts_door_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		stadium_sports_btn.setInteractive({ useHandCursor: true });
+		stadiumIglooExitBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		stadiumFortsDoorBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		stadiumSportsBtn.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		stadium_igloo_exit_btn.on("pointerover", () => {
-			stadium_igloo_exit_btn_up.visible = false;
-			stadium_igloo_exit_btn_down_over.visible = true;
+		stadiumIglooExitBtn.on("pointerover", () => {
+			stadiumIglooExitBtnUp.visible = false;
+			stadiumIglooExitBtnDownOver.visible = true;
 		});
 
-		stadium_igloo_exit_btn.on("pointerout", () => {
-			stadium_igloo_exit_btn_up.visible = true;
-			stadium_igloo_exit_btn_down_over.visible = false;
+		stadiumIglooExitBtn.on("pointerout", () => {
+			stadiumIglooExitBtnUp.visible = true;
+			stadiumIglooExitBtnDownOver.visible = false;
 		});
 
-		stadium_forts_door_btn.on("pointerover", () => {
-			stadium_forts_door_btn_up.visible = false;
-			stadium_forts_door_btn_up_2.visible = false;
-			stadium_forts_door_btn_up_3.visible = false;
-			stadium_forts_door_btn_down_over.visible = true;
-			stadium_forts_door_btn_down_over_2.visible = true;
-			stadium_forts_door_btn_down_over_3.visible = true;
+		stadiumFortsDoorBtn.on("pointerover", () => {
+			stadiumFortsDoorBtnUp.visible = false;
+			stadiumFortsDoorBtnUp2.visible = false;
+			stadiumFortsDoorBtnUp3.visible = false;
+			stadiumFortsDoorBtnDownOver.visible = true;
+			stadiumFortsDoorBtnDownOver2.visible = true;
+			stadiumFortsDoorBtnDownOver3.visible = true;
 			this.audioManager.play("stadium_sfx_DoorOpen");
 		});
 
-		stadium_forts_door_btn.on("pointerout", () => {
-			stadium_forts_door_btn_up.visible = true;
-			stadium_forts_door_btn_up_2.visible = true;
-			stadium_forts_door_btn_up_3.visible = true;
-			stadium_forts_door_btn_down_over.visible = false;
-			stadium_forts_door_btn_down_over_2.visible = false;
-			stadium_forts_door_btn_down_over_3.visible = false;
+		stadiumFortsDoorBtn.on("pointerout", () => {
+			stadiumFortsDoorBtnUp.visible = true;
+			stadiumFortsDoorBtnUp2.visible = true;
+			stadiumFortsDoorBtnUp3.visible = true;
+			stadiumFortsDoorBtnDownOver.visible = false;
+			stadiumFortsDoorBtnDownOver2.visible = false;
+			stadiumFortsDoorBtnDownOver3.visible = false;
 			this.audioManager.play("stadium_sfx_DoorClose");
 		});
 
-		stadium_sports_btn.on("pointerover", () => {
-			stadium_sports_btn_up.visible = false;
-			stadium_sports_btn_up_2.visible = false;
-			stadium_sports_btn_up_3.visible = false;
-			stadium_sports_btn_down_over.visible = true;
-			stadium_sports_btn_down_over_2.visible = true;
+		stadiumSportsBtn.on("pointerover", () => {
+			stadiumSportsBtnUp.visible = false;
+			stadiumSportsBtnUp2.visible = false;
+			stadiumSportsBtnUp3.visible = false;
+			stadiumSportsBtnDownOver.visible = true;
+			stadiumSportsBtnDownOver2.visible = true;
 		});
 
-		stadium_sports_btn.on("pointerout", () => {
-			stadium_sports_btn_up.visible = true;
-			stadium_sports_btn_up_2.visible = true;
-			stadium_sports_btn_up_3.visible = true;
-			stadium_sports_btn_down_over.visible = false;
-			stadium_sports_btn_down_over_2.visible = false;
+		stadiumSportsBtn.on("pointerout", () => {
+			stadiumSportsBtnUp.visible = true;
+			stadiumSportsBtnUp2.visible = true;
+			stadiumSportsBtnUp3.visible = true;
+			stadiumSportsBtnDownOver.visible = false;
+			stadiumSportsBtnDownOver2.visible = false;
 		});
 		// All interactive events end here
 

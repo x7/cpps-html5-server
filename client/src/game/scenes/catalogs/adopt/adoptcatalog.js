@@ -28,241 +28,241 @@ export class AdoptCatalogScene extends BaseScene {
 	createContent() {
 		this.catalogPage = 0;
 
-		// adoptcatalog_overlay
-		const adoptcatalog_overlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
-		adoptcatalog_overlay.setOrigin(0, 0);
+		// adoptcatalogOverlay
+		const adoptcatalogOverlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
+		adoptcatalogOverlay.setOrigin(0, 0);
 
-		// adoptcatalog_page_1
-		const adoptcatalog_page_1 = this.add.image(477, 32, "adoptcatalog", "adoptcatalog/page1");
-		adoptcatalog_page_1.setOrigin(0, 0);
+		// adoptcatalogPage1
+		const adoptcatalogPage1 = this.add.image(477, 32, "adoptcatalog", "adoptcatalog/page1");
+		adoptcatalogPage1.setOrigin(0, 0);
 
-		// adoptcatalog_next_button_1
-		const adoptcatalog_next_button_1 = this.add.zone(766.5, 429.5, 575, 793);
+		// adoptcatalogNextButton1
+		const adoptcatalogNextButton1 = this.add.zone(766.5, 429.5, 575, 793);
 
-		// adoptcatalog_close_button_1
-		const adoptcatalog_close_button_1 = this.add.zone(988.5, 148.5, 133, 223);
+		// adoptcatalogCloseButton1
+		const adoptcatalogCloseButton1 = this.add.zone(988.5, 148.5, 133, 223);
 
-		// adoptcatalog_page_2
-		const adoptcatalog_page_2 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page2");
-		adoptcatalog_page_2.setOrigin(0, 0);
-		adoptcatalog_page_2.visible = false;
+		// adoptcatalogPage2
+		const adoptcatalogPage2 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page2");
+		adoptcatalogPage2.setOrigin(0, 0);
+		adoptcatalogPage2.visible = false;
 
-		// adoptcatalog_close_button_2
-		const adoptcatalog_close_button_2 = this.add.zone(1267.5, 151.5, 133, 225);
-		adoptcatalog_close_button_2.visible = false;
+		// adoptcatalogCloseButton2
+		const adoptcatalogCloseButton2 = this.add.zone(1267.5, 151.5, 133, 225);
+		adoptcatalogCloseButton2.visible = false;
 
-		// adoptcatalog_previous_button_1
-		const adoptcatalog_previous_button_1 = this.add.zone(256, 702, 134, 224);
-		adoptcatalog_previous_button_1.visible = false;
+		// adoptcatalogPreviousButton1
+		const adoptcatalogPreviousButton1 = this.add.zone(256, 702, 134, 224);
+		adoptcatalogPreviousButton1.visible = false;
 
-		// adoptcatalog_next_button_2
-		const adoptcatalog_next_button_2 = this.add.zone(1266, 702, 134, 224);
-		adoptcatalog_next_button_2.visible = false;
+		// adoptcatalogNextButton2
+		const adoptcatalogNextButton2 = this.add.zone(1266, 702, 134, 224);
+		adoptcatalogNextButton2.visible = false;
 
-		// adoptcatalog_page_3
-		const adoptcatalog_page_3 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page3");
-		adoptcatalog_page_3.setOrigin(0, 0);
-		adoptcatalog_page_3.visible = false;
+		// adoptcatalogPage3
+		const adoptcatalogPage3 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page3");
+		adoptcatalogPage3.setOrigin(0, 0);
+		adoptcatalogPage3.visible = false;
 
-		// adoptcatalog_page_3_adopt_puffle_5_button
-		const adoptcatalog_page_3_adopt_puffle_5_button = this.add.zone(940.5, 533.5, 217, 91);
-		adoptcatalog_page_3_adopt_puffle_5_button.visible = false;
+		// adoptcatalogPage3AdoptPuffle5Button
+		const adoptcatalogPage3AdoptPuffle5Button = this.add.zone(940.5, 533.5, 217, 91);
+		adoptcatalogPage3AdoptPuffle5Button.visible = false;
 
-		// adoptcatalog_page_3_adopt_puffle_0_button
-		const adoptcatalog_page_3_adopt_puffle_0_button = this.add.zone(356.5, 562, 215, 90);
-		adoptcatalog_page_3_adopt_puffle_0_button.visible = false;
+		// adoptcatalogPage3AdoptPuffle0Button
+		const adoptcatalogPage3AdoptPuffle0Button = this.add.zone(356.5, 562, 215, 90);
+		adoptcatalogPage3AdoptPuffle0Button.visible = false;
 
-		// adoptcatalog_page_4
-		const adoptcatalog_page_4 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page4");
-		adoptcatalog_page_4.setOrigin(0, 0);
-		adoptcatalog_page_4.visible = false;
+		// adoptcatalogPage4
+		const adoptcatalogPage4 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page4");
+		adoptcatalogPage4.setOrigin(0, 0);
+		adoptcatalogPage4.visible = false;
 
-		// adoptcatalog_page_4_adopt_puffle_1_button
-		const adoptcatalog_page_4_adopt_puffle_1_button = this.add.zone(597.5, 503.5, 217, 91);
-		adoptcatalog_page_4_adopt_puffle_1_button.visible = false;
+		// adoptcatalogPage4AdoptPuffle1Button
+		const adoptcatalogPage4AdoptPuffle1Button = this.add.zone(597.5, 503.5, 217, 91);
+		adoptcatalogPage4AdoptPuffle1Button.visible = false;
 
-		// adoptcatalog_page_4_adopt_puffle_2_button
-		const adoptcatalog_page_4_adopt_puffle_2_button = this.add.zone(1157, 539.5, 216, 91);
-		adoptcatalog_page_4_adopt_puffle_2_button.visible = false;
+		// adoptcatalogPage4AdoptPuffle2Button
+		const adoptcatalogPage4AdoptPuffle2Button = this.add.zone(1157, 539.5, 216, 91);
+		adoptcatalogPage4AdoptPuffle2Button.visible = false;
 
-		// adoptcatalog_page_5
-		const adoptcatalog_page_5 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page5");
-		adoptcatalog_page_5.setOrigin(0, 0);
-		adoptcatalog_page_5.visible = false;
+		// adoptcatalogPage5
+		const adoptcatalogPage5 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page5");
+		adoptcatalogPage5.setOrigin(0, 0);
+		adoptcatalogPage5.visible = false;
 
-		// adoptcatalog_page_5_adopt_puffle_3_button
-		const adoptcatalog_page_5_adopt_puffle_3_button = this.add.zone(353.5, 534.5, 217, 91);
-		adoptcatalog_page_5_adopt_puffle_3_button.visible = false;
+		// adoptcatalogPage5AdoptPuffle3Button
+		const adoptcatalogPage5AdoptPuffle3Button = this.add.zone(353.5, 534.5, 217, 91);
+		adoptcatalogPage5AdoptPuffle3Button.visible = false;
 
-		// adoptcatalog_page_5_adopt_puffle_6_button
-		const adoptcatalog_page_5_adopt_puffle_6_button = this.add.zone(913, 526.5, 216, 91);
-		adoptcatalog_page_5_adopt_puffle_6_button.visible = false;
+		// adoptcatalogPage5AdoptPuffle6Button
+		const adoptcatalogPage5AdoptPuffle6Button = this.add.zone(913, 526.5, 216, 91);
+		adoptcatalogPage5AdoptPuffle6Button.visible = false;
 
-		// adoptcatalog_page_6
-		const adoptcatalog_page_6 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page6");
-		adoptcatalog_page_6.setOrigin(0, 0);
-		adoptcatalog_page_6.visible = false;
+		// adoptcatalogPage6
+		const adoptcatalogPage6 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page6");
+		adoptcatalogPage6.setOrigin(0, 0);
+		adoptcatalogPage6.visible = false;
 
-		// adoptcatalog_page_6_adopt_puffle_7_button
-		const adoptcatalog_page_6_adopt_puffle_7_button = this.add.zone(1166.5, 531.5, 217, 91);
-		adoptcatalog_page_6_adopt_puffle_7_button.visible = false;
+		// adoptcatalogPage6AdoptPuffle7Button
+		const adoptcatalogPage6AdoptPuffle7Button = this.add.zone(1166.5, 531.5, 217, 91);
+		adoptcatalogPage6AdoptPuffle7Button.visible = false;
 
-		// adoptcatalog_page_6_adopt_puffle_4_button
-		const adoptcatalog_page_6_adopt_puffle_4_button = this.add.zone(587, 532.5, 216, 91);
-		adoptcatalog_page_6_adopt_puffle_4_button.visible = false;
+		// adoptcatalogPage6AdoptPuffle4Button
+		const adoptcatalogPage6AdoptPuffle4Button = this.add.zone(587, 532.5, 216, 91);
+		adoptcatalogPage6AdoptPuffle4Button.visible = false;
 
-		// adoptcatalog_page_7
-		const adoptcatalog_page_7 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page7");
-		adoptcatalog_page_7.setOrigin(0, 0);
-		adoptcatalog_page_7.visible = false;
+		// adoptcatalogPage7
+		const adoptcatalogPage7 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page7");
+		adoptcatalogPage7.setOrigin(0, 0);
+		adoptcatalogPage7.visible = false;
 
-		// adoptcatalog_page_7_adopt_puffle_8_button
-		const adoptcatalog_page_7_adopt_puffle_8_button = this.add.zone(362.5, 513.5, 217, 91);
-		adoptcatalog_page_7_adopt_puffle_8_button.visible = false;
+		// adoptcatalogPage7AdoptPuffle8Button
+		const adoptcatalogPage7AdoptPuffle8Button = this.add.zone(362.5, 513.5, 217, 91);
+		adoptcatalogPage7AdoptPuffle8Button.visible = false;
 
-		// adoptcatalog_page_7_adopt_puffle_9_button
-		const adoptcatalog_page_7_adopt_puffle_9_button = this.add.zone(911, 542.5, 216, 91);
-		adoptcatalog_page_7_adopt_puffle_9_button.visible = false;
+		// adoptcatalogPage7AdoptPuffle9Button
+		const adoptcatalogPage7AdoptPuffle9Button = this.add.zone(911, 542.5, 216, 91);
+		adoptcatalogPage7AdoptPuffle9Button.visible = false;
 
-		// adoptcatalog_page_8
-		const adoptcatalog_page_8 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page8");
-		adoptcatalog_page_8.setOrigin(0, 0);
-		adoptcatalog_page_8.visible = false;
+		// adoptcatalogPage8
+		const adoptcatalogPage8 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page8");
+		adoptcatalogPage8.setOrigin(0, 0);
+		adoptcatalogPage8.visible = false;
 
-		// adoptcatalog_page_9
-		const adoptcatalog_page_9 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page9");
-		adoptcatalog_page_9.setOrigin(0, 0);
-		adoptcatalog_page_9.visible = false;
+		// adoptcatalogPage9
+		const adoptcatalogPage9 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page9");
+		adoptcatalogPage9.setOrigin(0, 0);
+		adoptcatalogPage9.visible = false;
 
-		// adoptcatalog_page_10
-		const adoptcatalog_page_10 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page10");
-		adoptcatalog_page_10.setOrigin(0, 0);
-		adoptcatalog_page_10.visible = false;
+		// adoptcatalogPage10
+		const adoptcatalogPage10 = this.add.image(176, 34, "adoptcatalog", "adoptcatalog/page10");
+		adoptcatalogPage10.setOrigin(0, 0);
+		adoptcatalogPage10.visible = false;
 
-		// adoptcatalog_page_11
-		const adoptcatalog_page_11 = this.add.image(477, 32, "adoptcatalog", "adoptcatalog/page11");
-		adoptcatalog_page_11.setOrigin(0, 0);
-		adoptcatalog_page_11.visible = false;
+		// adoptcatalogPage11
+		const adoptcatalogPage11 = this.add.image(477, 32, "adoptcatalog", "adoptcatalog/page11");
+		adoptcatalogPage11.setOrigin(0, 0);
+		adoptcatalogPage11.visible = false;
 
-		// adoptcatalog_close_button_3
-		const adoptcatalog_close_button_3 = this.add.zone(556, 149.5, 134, 225);
-		adoptcatalog_close_button_3.visible = false;
+		// adoptcatalogCloseButton3
+		const adoptcatalogCloseButton3 = this.add.zone(556, 149.5, 134, 225);
+		adoptcatalogCloseButton3.visible = false;
 
-		// adoptcatalog_previous_button_2
-		const adoptcatalog_previous_button_2 = this.add.zone(556.5, 701, 133, 224);
-		adoptcatalog_previous_button_2.visible = false;
+		// adoptcatalogPreviousButton2
+		const adoptcatalogPreviousButton2 = this.add.zone(556.5, 701, 133, 224);
+		adoptcatalogPreviousButton2.visible = false;
 
 		const pages = [
-			[adoptcatalog_page_1, adoptcatalog_next_button_1, adoptcatalog_close_button_1],
-			[adoptcatalog_page_2, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2],
-			[adoptcatalog_page_3, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2, adoptcatalog_page_3_adopt_puffle_5_button, adoptcatalog_page_3_adopt_puffle_0_button],
-			[adoptcatalog_page_4, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2, adoptcatalog_page_4_adopt_puffle_1_button, adoptcatalog_page_4_adopt_puffle_2_button],
-			[adoptcatalog_page_5, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2, adoptcatalog_page_5_adopt_puffle_3_button, adoptcatalog_page_5_adopt_puffle_6_button],
-			[adoptcatalog_page_6, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2, adoptcatalog_page_6_adopt_puffle_7_button, adoptcatalog_page_6_adopt_puffle_4_button],
-			[adoptcatalog_page_7, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2, adoptcatalog_page_7_adopt_puffle_8_button, adoptcatalog_page_7_adopt_puffle_9_button],
-			[adoptcatalog_page_8, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2],
-			[adoptcatalog_page_9, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2],
-			[adoptcatalog_page_10, adoptcatalog_close_button_2, adoptcatalog_previous_button_1, adoptcatalog_next_button_2],
-			[adoptcatalog_page_11, adoptcatalog_close_button_3, adoptcatalog_previous_button_2]
+			[adoptcatalogPage1, adoptcatalogNextButton1, adoptcatalogCloseButton1],
+			[adoptcatalogPage2, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2],
+			[adoptcatalogPage3, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage3AdoptPuffle5Button, adoptcatalogPage3AdoptPuffle0Button],
+			[adoptcatalogPage4, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage4AdoptPuffle1Button, adoptcatalogPage4AdoptPuffle2Button],
+			[adoptcatalogPage5, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage5AdoptPuffle3Button, adoptcatalogPage5AdoptPuffle6Button],
+			[adoptcatalogPage6, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage6AdoptPuffle7Button, adoptcatalogPage6AdoptPuffle4Button],
+			[adoptcatalogPage7, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2, adoptcatalogPage7AdoptPuffle8Button, adoptcatalogPage7AdoptPuffle9Button],
+			[adoptcatalogPage8, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2],
+			[adoptcatalogPage9, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2],
+			[adoptcatalogPage10, adoptcatalogCloseButton2, adoptcatalogPreviousButton1, adoptcatalogNextButton2],
+			[adoptcatalogPage11, adoptcatalogCloseButton3, adoptcatalogPreviousButton2]
 		];
 
 		// Setting all interactives sprites starts here
-		adoptcatalog_overlay.setInteractive();
-		adoptcatalog_next_button_1.setInteractive({ useHandCursor: true });
-		adoptcatalog_close_button_1.setInteractive({ useHandCursor: true });
-		adoptcatalog_close_button_2.setInteractive({ useHandCursor: true });
-		adoptcatalog_previous_button_1.setInteractive({ useHandCursor: true });
-		adoptcatalog_next_button_2.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_3_adopt_puffle_5_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_3_adopt_puffle_0_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_4_adopt_puffle_1_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_4_adopt_puffle_2_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_5_adopt_puffle_3_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_5_adopt_puffle_6_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_6_adopt_puffle_7_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_6_adopt_puffle_4_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_7_adopt_puffle_8_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_page_7_adopt_puffle_9_button.setInteractive({ useHandCursor: true });
-		adoptcatalog_close_button_3.setInteractive({ useHandCursor: true });
-		adoptcatalog_previous_button_2.setInteractive({ useHandCursor: true });
+		adoptcatalogOverlay.setInteractive();
+		adoptcatalogNextButton1.setInteractive({ useHandCursor: true });
+		adoptcatalogCloseButton1.setInteractive({ useHandCursor: true });
+		adoptcatalogCloseButton2.setInteractive({ useHandCursor: true });
+		adoptcatalogPreviousButton1.setInteractive({ useHandCursor: true });
+		adoptcatalogNextButton2.setInteractive({ useHandCursor: true });
+		adoptcatalogPage3AdoptPuffle5Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage3AdoptPuffle0Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage4AdoptPuffle1Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage4AdoptPuffle2Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage5AdoptPuffle3Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage5AdoptPuffle6Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage6AdoptPuffle7Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage6AdoptPuffle4Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage7AdoptPuffle8Button.setInteractive({ useHandCursor: true });
+		adoptcatalogPage7AdoptPuffle9Button.setInteractive({ useHandCursor: true });
+		adoptcatalogCloseButton3.setInteractive({ useHandCursor: true });
+		adoptcatalogPreviousButton2.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		adoptcatalog_page_3_adopt_puffle_5_button.on("pointerup", () => {
+		adoptcatalogPage3AdoptPuffle5Button.on("pointerup", () => {
 			// TODO: adopt puffle 5
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_3_adopt_puffle_0_button.on("pointerup", () => {
+		adoptcatalogPage3AdoptPuffle0Button.on("pointerup", () => {
 			// TODO: adopt puffle 0
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_4_adopt_puffle_1_button.on("pointerup", () => {
+		adoptcatalogPage4AdoptPuffle1Button.on("pointerup", () => {
 			// TODO: adopt puffle 1
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_4_adopt_puffle_2_button.on("pointerup", () => {
+		adoptcatalogPage4AdoptPuffle2Button.on("pointerup", () => {
 			// TODO: adopt puffle 2
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_5_adopt_puffle_3_button.on("pointerup", () => {
+		adoptcatalogPage5AdoptPuffle3Button.on("pointerup", () => {
 			// TODO: adopt puffle 3
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_5_adopt_puffle_6_button.on("pointerup", () => {
+		adoptcatalogPage5AdoptPuffle6Button.on("pointerup", () => {
 			// TODO: adopt puffle 6
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_6_adopt_puffle_7_button.on("pointerup", () => {
+		adoptcatalogPage6AdoptPuffle7Button.on("pointerup", () => {
 			// TODO: adopt puffle 7
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_6_adopt_puffle_4_button.on("pointerup", () => {
+		adoptcatalogPage6AdoptPuffle4Button.on("pointerup", () => {
 			// TODO: adopt puffle 4
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_7_adopt_puffle_8_button.on("pointerup", () => {
+		adoptcatalogPage7AdoptPuffle8Button.on("pointerup", () => {
 			// TODO: adopt puffle 8
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_page_7_adopt_puffle_9_button.on("pointerup", () => {
+		adoptcatalogPage7AdoptPuffle9Button.on("pointerup", () => {
 			// TODO: adopt puffle 9
 			showFeatureNotAdded();
 		});
 
-		adoptcatalog_next_button_1.on("pointerup", () => {
+		adoptcatalogNextButton1.on("pointerup", () => {
 			turnCatalogPage(this, pages, 1);
 		});
 
-		adoptcatalog_close_button_1.on("pointerup", () => {
+		adoptcatalogCloseButton1.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_ADOPT);
 		});
 
-		adoptcatalog_close_button_2.on("pointerup", () => {
+		adoptcatalogCloseButton2.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_ADOPT);
 		});
 
-		adoptcatalog_previous_button_1.on("pointerup", () => {
+		adoptcatalogPreviousButton1.on("pointerup", () => {
 			turnCatalogPage(this, pages, -1);
 		});
 
-		adoptcatalog_next_button_2.on("pointerup", () => {
+		adoptcatalogNextButton2.on("pointerup", () => {
 			turnCatalogPage(this, pages, 1);
 		});
 
-		adoptcatalog_close_button_3.on("pointerup", () => {
+		adoptcatalogCloseButton3.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_ADOPT);
 		});
 
-		adoptcatalog_previous_button_2.on("pointerup", () => {
+		adoptcatalogPreviousButton2.on("pointerup", () => {
 			turnCatalogPage(this, pages, -1);
 		});
 		// All interactive events end here

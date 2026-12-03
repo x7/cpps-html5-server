@@ -59,477 +59,477 @@ export class PuffleHotelLobby extends RoomScene {
 	}
 
 	createContent() {
-		// pufflehotellobby_background_26
-		const pufflehotellobby_background_26 = this.add.image(-104, 66.8, "pufflehotellobby", "DefineSprite_26");
-		pufflehotellobby_background_26.setOrigin(0, 0);
-
-		// pufflehotellobby_plaza_btn
-		const pufflehotellobby_plaza_btn = this.add.image(675.4, 58.4, "pufflehotellobby", "Shape_40");
-		pufflehotellobby_plaza_btn.setOrigin(0, 0);
-		pufflehotellobby_plaza_btn.alpha = 0.001;
-
-		// pufflehotellobby_plaza_btn_up
-		const pufflehotellobby_plaza_btn_up = this.add.image(777.5, 75.3, "pufflehotellobby", "DefineSprite_28");
-		pufflehotellobby_plaza_btn_up.setOrigin(0, 0);
-
-		// pufflehotellobby_plaza_btn_up_2
-		const pufflehotellobby_plaza_btn_up_2 = this.add.image(697.8, 75.3, "pufflehotellobby", "DefineSprite_30");
-		pufflehotellobby_plaza_btn_up_2.setOrigin(0, 0);
-
-		// pufflehotellobby_plaza_btn_down_over
-		const pufflehotellobby_plaza_btn_down_over = this.add.image(697.8, 72.1, "pufflehotellobby", "Shape_39");
-		pufflehotellobby_plaza_btn_down_over.setOrigin(0, 0);
-		pufflehotellobby_plaza_btn_down_over.visible = false;
-
-		// pufflehotellobby_plaza_btn_up_3
-		const pufflehotellobby_plaza_btn_up_3 = this.add.image(726.9673, 172.9116, "pufflehotellobby", "DefineSprite_32");
-		pufflehotellobby_plaza_btn_up_3.setOrigin(0, 0);
-		pufflehotellobby_plaza_btn_up_3.scaleX = 0.9551;
-		pufflehotellobby_plaza_btn_up_3.scaleY = 0.9917;
-
-		// pufflehotellobby_plaza_btn_up_4
-		const pufflehotellobby_plaza_btn_up_4 = this.add.image(777.0673, 172.6125, "pufflehotellobby", "DefineSprite_34");
-		pufflehotellobby_plaza_btn_up_4.setOrigin(0, 0);
-		pufflehotellobby_plaza_btn_up_4.scaleX = 0.9551;
-		pufflehotellobby_plaza_btn_up_4.scaleY = 0.9917;
-
-		// pufflehotellobby_plaza_btn_up_5
-		const pufflehotellobby_plaza_btn_up_5 = this.add.image(776.9, 174.9, "pufflehotellobby", "DefineSprite_36");
-		pufflehotellobby_plaza_btn_up_5.setOrigin(0, 0);
-
-		// pufflehotellobby_plaza_btn_up_6
-		const pufflehotellobby_plaza_btn_up_6 = this.add.image(724.5, 175.2, "pufflehotellobby", "DefineSprite_38");
-		pufflehotellobby_plaza_btn_up_6.setOrigin(0, 0);
-
-		// pufflehotellobby_background_98
-		const pufflehotellobby_background_98 = this.add.image(-121.5, -63.2, "pufflehotellobby", "DefineSprite_98");
-		pufflehotellobby_background_98.setOrigin(0, 0);
-
-		// pufflehotellobby_101
-		const pufflehotellobby_101 = this.add.image(940.7, -53.5, "pufflehotellobby", "DefineSprite_101");
-		pufflehotellobby_101.setOrigin(0, 0);
-
-		// pufflehotellobby_103
-		const pufflehotellobby_103 = this.add.image(508.1, 72.5, "pufflehotellobby", "DefineSprite_103");
-		pufflehotellobby_103.setOrigin(0, 0);
-
-		// pufflehotellobby_107
-		const pufflehotellobby_107 = this.add.image(1235.2, 121.7, "pufflehotellobby", "DefineSprite_107");
-		pufflehotellobby_107.setOrigin(0, 0);
-
-		// pufflehotellobby_109
-		const pufflehotellobby_109 = this.add.image(931.3, 460.7441, "pufflehotellobby", "DefineSprite_109");
-		pufflehotellobby_109.setOrigin(0, 0);
-		pufflehotellobby_109.scaleX = 1.0231;
-		pufflehotellobby_109.scaleY = 0.8508;
-
-		// pufflehotellobby_109_2
-		const pufflehotellobby_109_2 = this.add.image(872.1, 447.1441, "pufflehotellobby", "DefineSprite_109");
-		pufflehotellobby_109_2.setOrigin(0, 0);
-		pufflehotellobby_109_2.scaleX = 1.0231;
-		pufflehotellobby_109_2.scaleY = 0.8508;
-
-		// pufflehotellobby_109_3
-		const pufflehotellobby_109_3 = this.add.image(990.6, 483.7441, "pufflehotellobby", "DefineSprite_109");
-		pufflehotellobby_109_3.setOrigin(0, 0);
-		pufflehotellobby_109_3.scaleX = 1.0231;
-		pufflehotellobby_109_3.scaleY = 0.8508;
-
-		// pufflehotellobby_109_4
-		const pufflehotellobby_109_4 = this.add.image(640.7, 460.7441, "pufflehotellobby", "DefineSprite_109");
-		pufflehotellobby_109_4.setOrigin(0, 0);
-		pufflehotellobby_109_4.scaleX = 1.0231;
-		pufflehotellobby_109_4.scaleY = -0.8508;
-		pufflehotellobby_109_4.angle = 180;
-
-		// pufflehotellobby_109_5
-		const pufflehotellobby_109_5 = this.add.image(699.9, 447.1441, "pufflehotellobby", "DefineSprite_109");
-		pufflehotellobby_109_5.setOrigin(0, 0);
-		pufflehotellobby_109_5.scaleX = 1.0231;
-		pufflehotellobby_109_5.scaleY = -0.8508;
-		pufflehotellobby_109_5.angle = 180;
-
-		// pufflehotellobby_109_6
-		const pufflehotellobby_109_6 = this.add.image(581.4, 483.7441, "pufflehotellobby", "DefineSprite_109");
-		pufflehotellobby_109_6.setOrigin(0, 0);
-		pufflehotellobby_109_6.scaleX = 1.0231;
-		pufflehotellobby_109_6.scaleY = -0.8508;
-		pufflehotellobby_109_6.angle = 180;
-
-		// pufflehotellobby_117
-		const pufflehotellobby_117 = this.add.image(512, 433.7, "pufflehotellobby", "DefineSprite_117");
-		pufflehotellobby_117.setOrigin(0, 0);
-
-		// pufflehotellobby_149_static
-		const pufflehotellobby_149_static = this.add.image(682.3, 403.5, "pufflehotellobby", "DefineSprite_149/DefineSprite_149_static");
-		pufflehotellobby_149_static.setOrigin(0, 0);
-
-		// pufflehotellobby_149
-		const pufflehotellobby_149 = this.add.sprite(682.3, 403.5, "pufflehotellobby", "DefineSprite_149/DefineSprite_149_0001");
-		pufflehotellobby_149.setOrigin(0, 0);
-
-		// pufflehotellobby_quest_board
-		const pufflehotellobby_quest_board = this.add.sprite(629.2, 415.9, "pufflehotellobby", "DefineSprite_187/DefineSprite_187_0001");
-		pufflehotellobby_quest_board.setOrigin(0, 0);
-
-		// pufflehotellobby_quest_btn
-		const pufflehotellobby_quest_btn = this.add.image(635.6, 415.9, "pufflehotellobby", "Shape_178");
-		pufflehotellobby_quest_btn.setOrigin(0, 0);
-		pufflehotellobby_quest_btn.alpha = 0.001;
-
-		// pufflehotellobby_189
-		const pufflehotellobby_189 = this.add.image(628.6, 280.3, "pufflehotellobby", "DefineSprite_189");
-		pufflehotellobby_189.setOrigin(0, 0);
-
-		// pufflehotellobby_191
-		const pufflehotellobby_191 = this.add.image(626.3, 101.3, "pufflehotellobby", "DefineSprite_191");
-		pufflehotellobby_191.setOrigin(0, 0);
-
-		// pufflehotellobby_194
-		const pufflehotellobby_194 = this.add.image(866, 280.3, "pufflehotellobby", "DefineSprite_194");
-		pufflehotellobby_194.setOrigin(0, 0);
-
-		// pufflehotellobby_196
-		const pufflehotellobby_196 = this.add.image(863.3, 98.9, "pufflehotellobby", "DefineSprite_196");
-		pufflehotellobby_196.setOrigin(0, 0);
-
-		// pufflehotellobby_right_wall
-		const pufflehotellobby_right_wall = this.add.image(962.6, -13.3, "pufflehotellobby", "pufflehotellobby_right_wall_idle_0001");
-		pufflehotellobby_right_wall.setOrigin(0, 0);
-
-		// pufflehotellobby_pet_pillar1_241
-		const pufflehotellobby_pet_pillar1_241 = this.add.image(1342.5, 191.2, "pufflehotellobby", "DefineSprite_241");
-		pufflehotellobby_pet_pillar1_241.setOrigin(0, 0);
-		pufflehotellobby_pet_pillar1_241.setTint(0xebf0eb);
-
-		// pufflehotellobby_pet_btn
-		const pufflehotellobby_pet_btn = this.add.image(1403.7, 204.3, "pufflehotellobby", "Shape_246");
-		pufflehotellobby_pet_btn.setOrigin(0, 0);
-		pufflehotellobby_pet_btn.alpha = 0.001;
-
-		// pufflehotellobby_pet_btn_down_over_up
-		const pufflehotellobby_pet_btn_down_over_up = this.add.image(1413, 218.6, "pufflehotellobby", "DefineSprite_243");
-		pufflehotellobby_pet_btn_down_over_up.setOrigin(0, 0);
-		pufflehotellobby_pet_btn_down_over_up.setTint(0xebf0eb);
-
-		// pufflehotellobby_pet_btn_up
-		const pufflehotellobby_pet_btn_up = this.add.image(1410, 218.6, "pufflehotellobby", "Shape_244");
-		pufflehotellobby_pet_btn_up.setOrigin(0, 0);
-		pufflehotellobby_pet_btn_up.setTint(0xebf0eb);
-
-		// pufflehotellobby_pet_btn_down_over
-		const pufflehotellobby_pet_btn_down_over = this.add.image(1413.2, 219.6, "pufflehotellobby", "Shape_245");
-		pufflehotellobby_pet_btn_down_over.setOrigin(0, 0);
-		pufflehotellobby_pet_btn_down_over.setTint(0xebf0eb);
-		pufflehotellobby_pet_btn_down_over.visible = false;
-
-		// pufflehotellobby_250
-		const pufflehotellobby_250 = this.add.image(332.5008, 221.675, "pufflehotellobby", "DefineSprite_250");
-		pufflehotellobby_250.setOrigin(0, 0);
-		pufflehotellobby_250.scaleX = 1.0084;
-		pufflehotellobby_250.scaleY = 0.9427;
-
-		// pufflehotellobby_left_wall
-		const pufflehotellobby_left_wall = this.add.image(-101.2, -16.6, "pufflehotellobby", "pufflehotellobby_left_wall_idle_0001");
-		pufflehotellobby_left_wall.setOrigin(0, 0);
-
-		// pufflehotellobby_elevator
-		const pufflehotellobby_elevator = this.add.sprite(-113.7, 56, "pufflehotellobby", "DefineSprite_293/DefineSprite_293_0001");
-		pufflehotellobby_elevator.setOrigin(0, 0);
-
-		// pufflehotellobby_elevator_btn
-		const pufflehotellobby_elevator_btn = this.add.image(-78.9, 166.7, "pufflehotellobby", "Shape_287");
-		pufflehotellobby_elevator_btn.setOrigin(0, 0);
-		pufflehotellobby_elevator_btn.alpha = 0.001;
-
-		// pufflehotellobby_pet_shop_entrance
-		const pufflehotellobby_pet_shop_entrance = this.add.sprite(1295.1, 4.6, "pufflehotellobby", "DefineSprite_308/DefineSprite_308_0001");
-		pufflehotellobby_pet_shop_entrance.setOrigin(0, 0);
-
-		// pufflehotellobby_321
-		const pufflehotellobby_321 = this.add.image(280.3, 182.6, "pufflehotellobby", "DefineSprite_321");
-		pufflehotellobby_321.setOrigin(0, 0);
-
-		// pufflehotellobby_323
-		const pufflehotellobby_323 = this.add.image(880.5, -20.2, "pufflehotellobby", "DefineSprite_323");
-		pufflehotellobby_323.setOrigin(0, 0);
-
-		// pufflehotellobby_325
-		const pufflehotellobby_325 = this.add.image(909.4, 88.1, "pufflehotellobby", "DefineSprite_325");
-		pufflehotellobby_325.setOrigin(0, 0);
-
-		// pufflehotellobby_323_2
-		const pufflehotellobby_323_2 = this.add.image(670.7, -20.2, "pufflehotellobby", "DefineSprite_323");
-		pufflehotellobby_323_2.setOrigin(0, 0);
-		pufflehotellobby_323_2.scaleX = 1.0022;
-		pufflehotellobby_323_2.scaleY = -1.0005;
-		pufflehotellobby_323_2.angle = 180;
-
-		// pufflehotellobby_328
-		const pufflehotellobby_328 = this.add.image(640, 88.1, "pufflehotellobby", "DefineSprite_328");
-		pufflehotellobby_328.setOrigin(0, 0);
-		pufflehotellobby_328.scaleX = 1.0119;
-		pufflehotellobby_328.scaleY = -1.0008;
-		pufflehotellobby_328.angle = 180;
-
-		// pufflehotellobby_336
-		const pufflehotellobby_336 = this.add.image(1402.5, 732.5, "pufflehotellobby", "DefineSprite_336");
-		pufflehotellobby_336.setOrigin(0, 0);
-
-		// pufflehotellobby_bed02_btn
-		const pufflehotellobby_bed02_btn = this.add.image(1292.9, 631, "pufflehotellobby", "Shape_346");
-		pufflehotellobby_bed02_btn.setOrigin(0, 0);
-		pufflehotellobby_bed02_btn.alpha = 0.001;
-
-		// pufflehotellobby_bed02_btn_up
-		const pufflehotellobby_bed02_btn_up = this.add.image(1628.2702, 626.5308, "pufflehotellobby", "DefineSprite_344");
-		pufflehotellobby_bed02_btn_up.setOrigin(0, 0);
-
-		// pufflehotellobby_bed02_btn_down_over
-		const pufflehotellobby_bed02_btn_down_over = this.add.image(1288.2702, 626.5308, "pufflehotellobby", "DefineSprite_344");
-		pufflehotellobby_bed02_btn_down_over.setOrigin(0, 0);
-		pufflehotellobby_bed02_btn_down_over.visible = false;
-
-		// pufflehotellobby_bed02_btn_up_2
-		const pufflehotellobby_bed02_btn_up_2 = this.add.image(1292.7801, 629.7, "pufflehotellobby", "DefineSprite_345");
-		pufflehotellobby_bed02_btn_up_2.setOrigin(0, 0);
-
-		// pufflehotellobby_bed02_btn_down_over_2
-		const pufflehotellobby_bed02_btn_down_over_2 = this.add.image(1632.7801, 629.7, "pufflehotellobby", "DefineSprite_345");
-		pufflehotellobby_bed02_btn_down_over_2.setOrigin(0, 0);
-		pufflehotellobby_bed02_btn_down_over_2.visible = false;
-
-		// pufflehotellobby_bed01_btn
-		const pufflehotellobby_bed01_btn = this.add.image(1142.5, 735.3, "pufflehotellobby", "Shape_353");
-		pufflehotellobby_bed01_btn.setOrigin(0, 0);
-		pufflehotellobby_bed01_btn.alpha = 0.001;
-
-		// pufflehotellobby_bed01_btn_up
-		const pufflehotellobby_bed01_btn_up = this.add.image(1636.4462, 732.7559, "pufflehotellobby", "DefineSprite_351");
-		pufflehotellobby_bed01_btn_up.setOrigin(0, 0);
-
-		// pufflehotellobby_bed01_btn_down_over
-		const pufflehotellobby_bed01_btn_down_over = this.add.image(1136.4462, 732.7559, "pufflehotellobby", "DefineSprite_351");
-		pufflehotellobby_bed01_btn_down_over.setOrigin(0, 0);
-		pufflehotellobby_bed01_btn_down_over.visible = false;
-
-		// pufflehotellobby_bed01_btn_up_2
-		const pufflehotellobby_bed01_btn_up_2 = this.add.image(1141.4, 736.4, "pufflehotellobby", "DefineSprite_352");
-		pufflehotellobby_bed01_btn_up_2.setOrigin(0, 0);
-
-		// pufflehotellobby_bed01_btn_down_over_2
-		const pufflehotellobby_bed01_btn_down_over_2 = this.add.image(1641.4, 736.4, "pufflehotellobby", "DefineSprite_352");
-		pufflehotellobby_bed01_btn_down_over_2.setOrigin(0, 0);
-		pufflehotellobby_bed01_btn_down_over_2.visible = false;
-
-		// pufflehotellobby_357
-		const pufflehotellobby_357 = this.add.image(120.6, 504.5, "pufflehotellobby", "DefineSprite_357");
-		pufflehotellobby_357.setOrigin(0, 0);
-
-		// pufflehotellobby_359
-		const pufflehotellobby_359 = this.add.image(130.3, 620.4, "pufflehotellobby", "DefineSprite_359");
-		pufflehotellobby_359.setOrigin(0, 0);
-
-		// pufflehotellobby_374
-		const pufflehotellobby_374 = this.add.image(-121.5, 505.7, "pufflehotellobby", "DefineSprite_374");
-		pufflehotellobby_374.setOrigin(0, 0);
-
-		// pufflehotellobby_377
-		const pufflehotellobby_377 = this.add.image(-43.2, 730, "pufflehotellobby", "DefineSprite_377");
-		pufflehotellobby_377.setOrigin(0, 0);
-
-		// pufflehotellobby_379
-		const pufflehotellobby_379 = this.add.image(-16.1, 852, "pufflehotellobby", "DefineSprite_379");
-		pufflehotellobby_379.setOrigin(0, 0);
-
-		// pufflehotellobby_381
-		const pufflehotellobby_381 = this.add.image(28.3, 898.8, "pufflehotellobby", "DefineSprite_381");
-		pufflehotellobby_381.setOrigin(0, 0);
-
-		// pufflehotellobby_383
-		const pufflehotellobby_383 = this.add.image(563, 783.7, "pufflehotellobby", "DefineSprite_383");
-		pufflehotellobby_383.setOrigin(0, 0);
-
-		// pufflehotellobby_smoothie_chair01_385
-		const pufflehotellobby_smoothie_chair01_385 = this.add.image(342.6, 594.7, "pufflehotellobby", "DefineSprite_385");
-		pufflehotellobby_smoothie_chair01_385.setOrigin(0, 0);
-
-		// pufflehotellobby_chair01_btn
-		const pufflehotellobby_chair01_btn = this.add.image(246, 598.5, "pufflehotellobby", "Shape_390");
-		pufflehotellobby_chair01_btn.setOrigin(0, 0);
-		pufflehotellobby_chair01_btn.alpha = 0.001;
-
-		// pufflehotellobby_chair01_btn_up
-		const pufflehotellobby_chair01_btn_up = this.add.image(-262.4593, 596.6906, "pufflehotellobby", "DefineSprite_388");
-		pufflehotellobby_chair01_btn_up.setOrigin(0, 0);
-
-		// pufflehotellobby_chair01_btn_down_over
-		const pufflehotellobby_chair01_btn_down_over = this.add.image(257.5407, 596.6906, "pufflehotellobby", "DefineSprite_388");
-		pufflehotellobby_chair01_btn_down_over.setOrigin(0, 0);
-		pufflehotellobby_chair01_btn_down_over.visible = false;
-
-		// pufflehotellobby_chair01_btn_up_2
-		const pufflehotellobby_chair01_btn_up_2 = this.add.image(260.6, 599, "pufflehotellobby", "DefineSprite_389");
-		pufflehotellobby_chair01_btn_up_2.setOrigin(0, 0);
-
-		// pufflehotellobby_chair01_btn_down_over_2
-		const pufflehotellobby_chair01_btn_down_over_2 = this.add.image(-259.4, 599, "pufflehotellobby", "DefineSprite_389");
-		pufflehotellobby_chair01_btn_down_over_2.setOrigin(0, 0);
-		pufflehotellobby_chair01_btn_down_over_2.visible = false;
-
-		// pufflehotellobby_394
-		const pufflehotellobby_394 = this.add.image(388, 640, "pufflehotellobby", "DefineSprite_394");
-		pufflehotellobby_394.setOrigin(0, 0);
-
-		// pufflehotellobby_table01
-		const pufflehotellobby_table01 = this.add.sprite(-435.8639, 662.1241, "pufflehotellobby", "DefineSprite_428/DefineSprite_428_0001");
-		pufflehotellobby_table01.setOrigin(0, 0);
-		pufflehotellobby_table01.scaleY = 0.8522;
-
-		// pufflehotellobby_chair02_btn
-		const pufflehotellobby_chair02_btn = this.add.image(301, 709, "pufflehotellobby", "Shape_433");
-		pufflehotellobby_chair02_btn.setOrigin(0, 0);
-		pufflehotellobby_chair02_btn.alpha = 0.001;
-
-		// pufflehotellobby_chair02_btn_up
-		const pufflehotellobby_chair02_btn_up = this.add.image(-278.7142, 707.5806, "pufflehotellobby", "DefineSprite_431");
-		pufflehotellobby_chair02_btn_up.setOrigin(0, 0);
-
-		// pufflehotellobby_chair02_btn_down_over
-		const pufflehotellobby_chair02_btn_down_over = this.add.image(321.2858, 707.5806, "pufflehotellobby", "DefineSprite_431");
-		pufflehotellobby_chair02_btn_down_over.setOrigin(0, 0);
-		pufflehotellobby_chair02_btn_down_over.visible = false;
-
-		// pufflehotellobby_chair02_btn_up_2
-		const pufflehotellobby_chair02_btn_up_2 = this.add.image(324.6, 710.1, "pufflehotellobby", "DefineSprite_432");
-		pufflehotellobby_chair02_btn_up_2.setOrigin(0, 0);
-
-		// pufflehotellobby_chair02_btn_down_over_2
-		const pufflehotellobby_chair02_btn_down_over_2 = this.add.image(-275.4, 710.1, "pufflehotellobby", "DefineSprite_432");
-		pufflehotellobby_chair02_btn_down_over_2.setOrigin(0, 0);
-		pufflehotellobby_chair02_btn_down_over_2.visible = false;
-
-		// pufflehotellobby_table02
-		const pufflehotellobby_table02 = this.add.sprite(-461.2749, 777.0331, "pufflehotellobby", "DefineSprite_444/DefineSprite_444_0001");
-		pufflehotellobby_table02.setOrigin(0, 0);
-		pufflehotellobby_table02.scaleX = 1.0008;
-		pufflehotellobby_table02.scaleY = 0.9634;
-
-		// pufflehotellobby_446
-		const pufflehotellobby_446 = this.add.image(393.7, 680, "pufflehotellobby", "DefineSprite_446");
-		pufflehotellobby_446.setOrigin(0, 0);
-
-		// pufflehotellobby_450
-		const pufflehotellobby_450 = this.add.image(452.8, 651.8, "pufflehotellobby", "DefineSprite_450");
-		pufflehotellobby_450.setOrigin(0, 0);
-
-		// pufflehotellobby_452
-		const pufflehotellobby_452 = this.add.image(503.3, 760, "pufflehotellobby", "DefineSprite_452");
-		pufflehotellobby_452.setOrigin(0, 0);
-
-		// pufflehotellobby_454
-		const pufflehotellobby_454 = this.add.image(1154.9, 594.7, "pufflehotellobby", "DefineSprite_454");
-		pufflehotellobby_454.setOrigin(0, 0);
-
-		// pufflehotellobby_456
-		const pufflehotellobby_456 = this.add.image(1096.5, 640, "pufflehotellobby", "DefineSprite_456");
-		pufflehotellobby_456.setOrigin(0, 0);
-
-		// pufflehotellobby_458
-		const pufflehotellobby_458 = this.add.image(1037.3, 680, "pufflehotellobby", "DefineSprite_458");
-		pufflehotellobby_458.setOrigin(0, 0);
-
-		// pufflehotellobby_460
-		const pufflehotellobby_460 = this.add.image(1013, 720, "pufflehotellobby", "DefineSprite_460");
-		pufflehotellobby_460.setOrigin(0, 0);
-
-		// pufflehotellobby_462
-		const pufflehotellobby_462 = this.add.image(1011, 760, "pufflehotellobby", "DefineSprite_462");
-		pufflehotellobby_462.setOrigin(0, 0);
-
-		// pufflehotellobby_464
-		const pufflehotellobby_464 = this.add.image(1459.4, 439.5, "pufflehotellobby", "DefineSprite_464");
-		pufflehotellobby_464.setOrigin(0, 0);
-
-		// pufflehotellobby_foreground_472
-		const pufflehotellobby_foreground_472 = this.add.image(-107.3, -11.4, "pufflehotellobby", "DefineSprite_472");
-		pufflehotellobby_foreground_472.setOrigin(0, 0);
-
-		// pufflehotellobby_quest_button
-		const pufflehotellobby_quest_button = this.add.image(1366.8101, 801.02, "pufflehotellobby", "Shape_478");
-		pufflehotellobby_quest_button.setOrigin(0, 0);
-		pufflehotellobby_quest_button.scaleX = 0.9;
-		pufflehotellobby_quest_button.scaleY = 0.9;
-		pufflehotellobby_quest_button.alpha = 0.001;
-
-		// pufflehotellobby_quest_button_up
-		const pufflehotellobby_quest_button_up = this.add.image(1371.4, 813.1699, "pufflehotellobby", "Shape_474");
-		pufflehotellobby_quest_button_up.setOrigin(0, 0);
-		pufflehotellobby_quest_button_up.scaleX = 0.9;
-		pufflehotellobby_quest_button_up.scaleY = 0.9;
-
-		// pufflehotellobby_quest_button_down_over
-		const pufflehotellobby_quest_button_down_over = this.add.image(1391.7057, 808.2818, "pufflehotellobby", "Shape_474");
-		pufflehotellobby_quest_button_down_over.setOrigin(0, 0);
-		pufflehotellobby_quest_button_down_over.scaleX = 0.9444;
-		pufflehotellobby_quest_button_down_over.scaleY = 0.9444;
-		pufflehotellobby_quest_button_down_over.angle = 10.5537;
-		pufflehotellobby_quest_button_down_over.visible = false;
-
-		// pufflehotellobby_quest_button_up_2
-		const pufflehotellobby_quest_button_up_2 = this.add.image(1389.5799, 816.4999, "pufflehotellobby", "DefineSprite_477");
-		pufflehotellobby_quest_button_up_2.setOrigin(0, 0);
-		pufflehotellobby_quest_button_up_2.scaleX = 0.9;
-		pufflehotellobby_quest_button_up_2.scaleY = 0.9;
-		pufflehotellobby_quest_button_up_2.angle = -9.7195;
-
-		// pufflehotellobby_quest_button_down_over_2
-		const pufflehotellobby_quest_button_down_over_2 = this.add.image(1409.8298, 815.1499, "pufflehotellobby", "DefineSprite_477");
-		pufflehotellobby_quest_button_down_over_2.setOrigin(0, 0);
-		pufflehotellobby_quest_button_down_over_2.scaleX = 0.9444;
-		pufflehotellobby_quest_button_down_over_2.scaleY = 0.9444;
-		pufflehotellobby_quest_button_down_over_2.angle = 0.834;
-		pufflehotellobby_quest_button_down_over_2.visible = false;
-
-		// pufflehotellobby_block
-		const pufflehotellobby_block = this.add.image(-96, 0, "pufflehotellobby", "DefineSprite_482");
-		pufflehotellobby_block.setOrigin(0, 0);
-		pufflehotellobby_block.visible = false;
-
-		// pufflehotellobby_plaza
-		const pufflehotellobby_plaza = this.add.image(676, 279.9, "pufflehotellobby", "DefineSprite_484");
-		pufflehotellobby_plaza.setOrigin(0, 0);
-		pufflehotellobby_plaza.visible = false;
-
-		// pufflehotellobby_elevator_2
-		const pufflehotellobby_elevator_2 = this.add.image(-37.7, 475.4, "pufflehotellobby", "DefineSprite_486");
-		pufflehotellobby_elevator_2.setOrigin(0, 0);
-		pufflehotellobby_elevator_2.visible = false;
-
-		// pufflehotellobby_pet
-		const pufflehotellobby_pet = this.add.image(1361.4, 430.4, "pufflehotellobby", "DefineSprite_488");
-		pufflehotellobby_pet.setOrigin(0, 0);
-		pufflehotellobby_pet.visible = false;
-
-		// pufflehotellobby_smoothie_chair01
-		const pufflehotellobby_smoothie_chair01 = this.add.image(266, 638, "pufflehotellobby", "DefineSprite_490");
-		pufflehotellobby_smoothie_chair01.setOrigin(0, 0);
-		pufflehotellobby_smoothie_chair01.visible = false;
-
-		// pufflehotellobby_smoothie_chair02
-		const pufflehotellobby_smoothie_chair02 = this.add.image(334, 754, "pufflehotellobby", "DefineSprite_490");
-		pufflehotellobby_smoothie_chair02.setOrigin(0, 0);
-		pufflehotellobby_smoothie_chair02.visible = false;
-
-		// pufflehotellobby_bed_station01
-		const pufflehotellobby_bed_station01 = this.add.image(1186, 772, "pufflehotellobby", "DefineSprite_490");
-		pufflehotellobby_bed_station01.setOrigin(0, 0);
-		pufflehotellobby_bed_station01.visible = false;
-
-		// pufflehotellobby_bed_station02
-		const pufflehotellobby_bed_station02 = this.add.image(1330, 658, "pufflehotellobby", "DefineSprite_490");
-		pufflehotellobby_bed_station02.setOrigin(0, 0);
-		pufflehotellobby_bed_station02.visible = false;
+		// pufflehotellobbyBackground26
+		const pufflehotellobbyBackground26 = this.add.image(-104, 66.8, "pufflehotellobby", "DefineSprite_26");
+		pufflehotellobbyBackground26.setOrigin(0, 0);
+
+		// pufflehotellobbyPlazaBtn
+		const pufflehotellobbyPlazaBtn = this.add.image(675.4, 58.4, "pufflehotellobby", "Shape_40");
+		pufflehotellobbyPlazaBtn.setOrigin(0, 0);
+		pufflehotellobbyPlazaBtn.alpha = 0.001;
+
+		// pufflehotellobbyPlazaBtnUp
+		const pufflehotellobbyPlazaBtnUp = this.add.image(777.5, 75.3, "pufflehotellobby", "DefineSprite_28");
+		pufflehotellobbyPlazaBtnUp.setOrigin(0, 0);
+
+		// pufflehotellobbyPlazaBtnUp2
+		const pufflehotellobbyPlazaBtnUp2 = this.add.image(697.8, 75.3, "pufflehotellobby", "DefineSprite_30");
+		pufflehotellobbyPlazaBtnUp2.setOrigin(0, 0);
+
+		// pufflehotellobbyPlazaBtnDownOver
+		const pufflehotellobbyPlazaBtnDownOver = this.add.image(697.8, 72.1, "pufflehotellobby", "Shape_39");
+		pufflehotellobbyPlazaBtnDownOver.setOrigin(0, 0);
+		pufflehotellobbyPlazaBtnDownOver.visible = false;
+
+		// pufflehotellobbyPlazaBtnUp3
+		const pufflehotellobbyPlazaBtnUp3 = this.add.image(726.9673, 172.9116, "pufflehotellobby", "DefineSprite_32");
+		pufflehotellobbyPlazaBtnUp3.setOrigin(0, 0);
+		pufflehotellobbyPlazaBtnUp3.scaleX = 0.9551;
+		pufflehotellobbyPlazaBtnUp3.scaleY = 0.9917;
+
+		// pufflehotellobbyPlazaBtnUp4
+		const pufflehotellobbyPlazaBtnUp4 = this.add.image(777.0673, 172.6125, "pufflehotellobby", "DefineSprite_34");
+		pufflehotellobbyPlazaBtnUp4.setOrigin(0, 0);
+		pufflehotellobbyPlazaBtnUp4.scaleX = 0.9551;
+		pufflehotellobbyPlazaBtnUp4.scaleY = 0.9917;
+
+		// pufflehotellobbyPlazaBtnUp5
+		const pufflehotellobbyPlazaBtnUp5 = this.add.image(776.9, 174.9, "pufflehotellobby", "DefineSprite_36");
+		pufflehotellobbyPlazaBtnUp5.setOrigin(0, 0);
+
+		// pufflehotellobbyPlazaBtnUp6
+		const pufflehotellobbyPlazaBtnUp6 = this.add.image(724.5, 175.2, "pufflehotellobby", "DefineSprite_38");
+		pufflehotellobbyPlazaBtnUp6.setOrigin(0, 0);
+
+		// pufflehotellobbyBackground98
+		const pufflehotellobbyBackground98 = this.add.image(-121.5, -63.2, "pufflehotellobby", "DefineSprite_98");
+		pufflehotellobbyBackground98.setOrigin(0, 0);
+
+		// pufflehotellobby101
+		const pufflehotellobby101 = this.add.image(940.7, -53.5, "pufflehotellobby", "DefineSprite_101");
+		pufflehotellobby101.setOrigin(0, 0);
+
+		// pufflehotellobby103
+		const pufflehotellobby103 = this.add.image(508.1, 72.5, "pufflehotellobby", "DefineSprite_103");
+		pufflehotellobby103.setOrigin(0, 0);
+
+		// pufflehotellobby107
+		const pufflehotellobby107 = this.add.image(1235.2, 121.7, "pufflehotellobby", "DefineSprite_107");
+		pufflehotellobby107.setOrigin(0, 0);
+
+		// pufflehotellobby109
+		const pufflehotellobby109 = this.add.image(931.3, 460.7441, "pufflehotellobby", "DefineSprite_109");
+		pufflehotellobby109.setOrigin(0, 0);
+		pufflehotellobby109.scaleX = 1.0231;
+		pufflehotellobby109.scaleY = 0.8508;
+
+		// pufflehotellobby1092
+		const pufflehotellobby1092 = this.add.image(872.1, 447.1441, "pufflehotellobby", "DefineSprite_109");
+		pufflehotellobby1092.setOrigin(0, 0);
+		pufflehotellobby1092.scaleX = 1.0231;
+		pufflehotellobby1092.scaleY = 0.8508;
+
+		// pufflehotellobby1093
+		const pufflehotellobby1093 = this.add.image(990.6, 483.7441, "pufflehotellobby", "DefineSprite_109");
+		pufflehotellobby1093.setOrigin(0, 0);
+		pufflehotellobby1093.scaleX = 1.0231;
+		pufflehotellobby1093.scaleY = 0.8508;
+
+		// pufflehotellobby1094
+		const pufflehotellobby1094 = this.add.image(640.7, 460.7441, "pufflehotellobby", "DefineSprite_109");
+		pufflehotellobby1094.setOrigin(0, 0);
+		pufflehotellobby1094.scaleX = 1.0231;
+		pufflehotellobby1094.scaleY = -0.8508;
+		pufflehotellobby1094.angle = 180;
+
+		// pufflehotellobby1095
+		const pufflehotellobby1095 = this.add.image(699.9, 447.1441, "pufflehotellobby", "DefineSprite_109");
+		pufflehotellobby1095.setOrigin(0, 0);
+		pufflehotellobby1095.scaleX = 1.0231;
+		pufflehotellobby1095.scaleY = -0.8508;
+		pufflehotellobby1095.angle = 180;
+
+		// pufflehotellobby1096
+		const pufflehotellobby1096 = this.add.image(581.4, 483.7441, "pufflehotellobby", "DefineSprite_109");
+		pufflehotellobby1096.setOrigin(0, 0);
+		pufflehotellobby1096.scaleX = 1.0231;
+		pufflehotellobby1096.scaleY = -0.8508;
+		pufflehotellobby1096.angle = 180;
+
+		// pufflehotellobby117
+		const pufflehotellobby117 = this.add.image(512, 433.7, "pufflehotellobby", "DefineSprite_117");
+		pufflehotellobby117.setOrigin(0, 0);
+
+		// pufflehotellobby149Static
+		const pufflehotellobby149Static = this.add.image(682.3, 403.5, "pufflehotellobby", "DefineSprite_149/DefineSprite_149_static");
+		pufflehotellobby149Static.setOrigin(0, 0);
+
+		// pufflehotellobby149
+		const pufflehotellobby149 = this.add.sprite(682.3, 403.5, "pufflehotellobby", "DefineSprite_149/DefineSprite_149_0001");
+		pufflehotellobby149.setOrigin(0, 0);
+
+		// pufflehotellobbyQuestBoard
+		const pufflehotellobbyQuestBoard = this.add.sprite(629.2, 415.9, "pufflehotellobby", "DefineSprite_187/DefineSprite_187_0001");
+		pufflehotellobbyQuestBoard.setOrigin(0, 0);
+
+		// pufflehotellobbyQuestBtn
+		const pufflehotellobbyQuestBtn = this.add.image(635.6, 415.9, "pufflehotellobby", "Shape_178");
+		pufflehotellobbyQuestBtn.setOrigin(0, 0);
+		pufflehotellobbyQuestBtn.alpha = 0.001;
+
+		// pufflehotellobby189
+		const pufflehotellobby189 = this.add.image(628.6, 280.3, "pufflehotellobby", "DefineSprite_189");
+		pufflehotellobby189.setOrigin(0, 0);
+
+		// pufflehotellobby191
+		const pufflehotellobby191 = this.add.image(626.3, 101.3, "pufflehotellobby", "DefineSprite_191");
+		pufflehotellobby191.setOrigin(0, 0);
+
+		// pufflehotellobby194
+		const pufflehotellobby194 = this.add.image(866, 280.3, "pufflehotellobby", "DefineSprite_194");
+		pufflehotellobby194.setOrigin(0, 0);
+
+		// pufflehotellobby196
+		const pufflehotellobby196 = this.add.image(863.3, 98.9, "pufflehotellobby", "DefineSprite_196");
+		pufflehotellobby196.setOrigin(0, 0);
+
+		// pufflehotellobbyRightWall
+		const pufflehotellobbyRightWall = this.add.image(962.6, -13.3, "pufflehotellobby", "pufflehotellobby_right_wall_idle_0001");
+		pufflehotellobbyRightWall.setOrigin(0, 0);
+
+		// pufflehotellobbyPetPillar1241
+		const pufflehotellobbyPetPillar1241 = this.add.image(1342.5, 191.2, "pufflehotellobby", "DefineSprite_241");
+		pufflehotellobbyPetPillar1241.setOrigin(0, 0);
+		pufflehotellobbyPetPillar1241.setTint(0xebf0eb);
+
+		// pufflehotellobbyPetBtn
+		const pufflehotellobbyPetBtn = this.add.image(1403.7, 204.3, "pufflehotellobby", "Shape_246");
+		pufflehotellobbyPetBtn.setOrigin(0, 0);
+		pufflehotellobbyPetBtn.alpha = 0.001;
+
+		// pufflehotellobbyPetBtnDownOverUp
+		const pufflehotellobbyPetBtnDownOverUp = this.add.image(1413, 218.6, "pufflehotellobby", "DefineSprite_243");
+		pufflehotellobbyPetBtnDownOverUp.setOrigin(0, 0);
+		pufflehotellobbyPetBtnDownOverUp.setTint(0xebf0eb);
+
+		// pufflehotellobbyPetBtnUp
+		const pufflehotellobbyPetBtnUp = this.add.image(1410, 218.6, "pufflehotellobby", "Shape_244");
+		pufflehotellobbyPetBtnUp.setOrigin(0, 0);
+		pufflehotellobbyPetBtnUp.setTint(0xebf0eb);
+
+		// pufflehotellobbyPetBtnDownOver
+		const pufflehotellobbyPetBtnDownOver = this.add.image(1413.2, 219.6, "pufflehotellobby", "Shape_245");
+		pufflehotellobbyPetBtnDownOver.setOrigin(0, 0);
+		pufflehotellobbyPetBtnDownOver.setTint(0xebf0eb);
+		pufflehotellobbyPetBtnDownOver.visible = false;
+
+		// pufflehotellobby250
+		const pufflehotellobby250 = this.add.image(332.5008, 221.675, "pufflehotellobby", "DefineSprite_250");
+		pufflehotellobby250.setOrigin(0, 0);
+		pufflehotellobby250.scaleX = 1.0084;
+		pufflehotellobby250.scaleY = 0.9427;
+
+		// pufflehotellobbyLeftWall
+		const pufflehotellobbyLeftWall = this.add.image(-101.2, -16.6, "pufflehotellobby", "pufflehotellobby_left_wall_idle_0001");
+		pufflehotellobbyLeftWall.setOrigin(0, 0);
+
+		// pufflehotellobbyElevator
+		const pufflehotellobbyElevator = this.add.sprite(-113.7, 56, "pufflehotellobby", "DefineSprite_293/DefineSprite_293_0001");
+		pufflehotellobbyElevator.setOrigin(0, 0);
+
+		// pufflehotellobbyElevatorBtn
+		const pufflehotellobbyElevatorBtn = this.add.image(-78.9, 166.7, "pufflehotellobby", "Shape_287");
+		pufflehotellobbyElevatorBtn.setOrigin(0, 0);
+		pufflehotellobbyElevatorBtn.alpha = 0.001;
+
+		// pufflehotellobbyPetShopEntrance
+		const pufflehotellobbyPetShopEntrance = this.add.sprite(1295.1, 4.6, "pufflehotellobby", "DefineSprite_308/DefineSprite_308_0001");
+		pufflehotellobbyPetShopEntrance.setOrigin(0, 0);
+
+		// pufflehotellobby321
+		const pufflehotellobby321 = this.add.image(280.3, 182.6, "pufflehotellobby", "DefineSprite_321");
+		pufflehotellobby321.setOrigin(0, 0);
+
+		// pufflehotellobby323
+		const pufflehotellobby323 = this.add.image(880.5, -20.2, "pufflehotellobby", "DefineSprite_323");
+		pufflehotellobby323.setOrigin(0, 0);
+
+		// pufflehotellobby325
+		const pufflehotellobby325 = this.add.image(909.4, 88.1, "pufflehotellobby", "DefineSprite_325");
+		pufflehotellobby325.setOrigin(0, 0);
+
+		// pufflehotellobby3232
+		const pufflehotellobby3232 = this.add.image(670.7, -20.2, "pufflehotellobby", "DefineSprite_323");
+		pufflehotellobby3232.setOrigin(0, 0);
+		pufflehotellobby3232.scaleX = 1.0022;
+		pufflehotellobby3232.scaleY = -1.0005;
+		pufflehotellobby3232.angle = 180;
+
+		// pufflehotellobby328
+		const pufflehotellobby328 = this.add.image(640, 88.1, "pufflehotellobby", "DefineSprite_328");
+		pufflehotellobby328.setOrigin(0, 0);
+		pufflehotellobby328.scaleX = 1.0119;
+		pufflehotellobby328.scaleY = -1.0008;
+		pufflehotellobby328.angle = 180;
+
+		// pufflehotellobby336
+		const pufflehotellobby336 = this.add.image(1402.5, 732.5, "pufflehotellobby", "DefineSprite_336");
+		pufflehotellobby336.setOrigin(0, 0);
+
+		// pufflehotellobbyBed02Btn
+		const pufflehotellobbyBed02Btn = this.add.image(1292.9, 631, "pufflehotellobby", "Shape_346");
+		pufflehotellobbyBed02Btn.setOrigin(0, 0);
+		pufflehotellobbyBed02Btn.alpha = 0.001;
+
+		// pufflehotellobbyBed02BtnUp
+		const pufflehotellobbyBed02BtnUp = this.add.image(1628.2702, 626.5308, "pufflehotellobby", "DefineSprite_344");
+		pufflehotellobbyBed02BtnUp.setOrigin(0, 0);
+
+		// pufflehotellobbyBed02BtnDownOver
+		const pufflehotellobbyBed02BtnDownOver = this.add.image(1288.2702, 626.5308, "pufflehotellobby", "DefineSprite_344");
+		pufflehotellobbyBed02BtnDownOver.setOrigin(0, 0);
+		pufflehotellobbyBed02BtnDownOver.visible = false;
+
+		// pufflehotellobbyBed02BtnUp2
+		const pufflehotellobbyBed02BtnUp2 = this.add.image(1292.7801, 629.7, "pufflehotellobby", "DefineSprite_345");
+		pufflehotellobbyBed02BtnUp2.setOrigin(0, 0);
+
+		// pufflehotellobbyBed02BtnDownOver2
+		const pufflehotellobbyBed02BtnDownOver2 = this.add.image(1632.7801, 629.7, "pufflehotellobby", "DefineSprite_345");
+		pufflehotellobbyBed02BtnDownOver2.setOrigin(0, 0);
+		pufflehotellobbyBed02BtnDownOver2.visible = false;
+
+		// pufflehotellobbyBed01Btn
+		const pufflehotellobbyBed01Btn = this.add.image(1142.5, 735.3, "pufflehotellobby", "Shape_353");
+		pufflehotellobbyBed01Btn.setOrigin(0, 0);
+		pufflehotellobbyBed01Btn.alpha = 0.001;
+
+		// pufflehotellobbyBed01BtnUp
+		const pufflehotellobbyBed01BtnUp = this.add.image(1636.4462, 732.7559, "pufflehotellobby", "DefineSprite_351");
+		pufflehotellobbyBed01BtnUp.setOrigin(0, 0);
+
+		// pufflehotellobbyBed01BtnDownOver
+		const pufflehotellobbyBed01BtnDownOver = this.add.image(1136.4462, 732.7559, "pufflehotellobby", "DefineSprite_351");
+		pufflehotellobbyBed01BtnDownOver.setOrigin(0, 0);
+		pufflehotellobbyBed01BtnDownOver.visible = false;
+
+		// pufflehotellobbyBed01BtnUp2
+		const pufflehotellobbyBed01BtnUp2 = this.add.image(1141.4, 736.4, "pufflehotellobby", "DefineSprite_352");
+		pufflehotellobbyBed01BtnUp2.setOrigin(0, 0);
+
+		// pufflehotellobbyBed01BtnDownOver2
+		const pufflehotellobbyBed01BtnDownOver2 = this.add.image(1641.4, 736.4, "pufflehotellobby", "DefineSprite_352");
+		pufflehotellobbyBed01BtnDownOver2.setOrigin(0, 0);
+		pufflehotellobbyBed01BtnDownOver2.visible = false;
+
+		// pufflehotellobby357
+		const pufflehotellobby357 = this.add.image(120.6, 504.5, "pufflehotellobby", "DefineSprite_357");
+		pufflehotellobby357.setOrigin(0, 0);
+
+		// pufflehotellobby359
+		const pufflehotellobby359 = this.add.image(130.3, 620.4, "pufflehotellobby", "DefineSprite_359");
+		pufflehotellobby359.setOrigin(0, 0);
+
+		// pufflehotellobby374
+		const pufflehotellobby374 = this.add.image(-121.5, 505.7, "pufflehotellobby", "DefineSprite_374");
+		pufflehotellobby374.setOrigin(0, 0);
+
+		// pufflehotellobby377
+		const pufflehotellobby377 = this.add.image(-43.2, 730, "pufflehotellobby", "DefineSprite_377");
+		pufflehotellobby377.setOrigin(0, 0);
+
+		// pufflehotellobby379
+		const pufflehotellobby379 = this.add.image(-16.1, 852, "pufflehotellobby", "DefineSprite_379");
+		pufflehotellobby379.setOrigin(0, 0);
+
+		// pufflehotellobby381
+		const pufflehotellobby381 = this.add.image(28.3, 898.8, "pufflehotellobby", "DefineSprite_381");
+		pufflehotellobby381.setOrigin(0, 0);
+
+		// pufflehotellobby383
+		const pufflehotellobby383 = this.add.image(563, 783.7, "pufflehotellobby", "DefineSprite_383");
+		pufflehotellobby383.setOrigin(0, 0);
+
+		// pufflehotellobbySmoothieChair01385
+		const pufflehotellobbySmoothieChair01385 = this.add.image(342.6, 594.7, "pufflehotellobby", "DefineSprite_385");
+		pufflehotellobbySmoothieChair01385.setOrigin(0, 0);
+
+		// pufflehotellobbyChair01Btn
+		const pufflehotellobbyChair01Btn = this.add.image(246, 598.5, "pufflehotellobby", "Shape_390");
+		pufflehotellobbyChair01Btn.setOrigin(0, 0);
+		pufflehotellobbyChair01Btn.alpha = 0.001;
+
+		// pufflehotellobbyChair01BtnUp
+		const pufflehotellobbyChair01BtnUp = this.add.image(-262.4593, 596.6906, "pufflehotellobby", "DefineSprite_388");
+		pufflehotellobbyChair01BtnUp.setOrigin(0, 0);
+
+		// pufflehotellobbyChair01BtnDownOver
+		const pufflehotellobbyChair01BtnDownOver = this.add.image(257.5407, 596.6906, "pufflehotellobby", "DefineSprite_388");
+		pufflehotellobbyChair01BtnDownOver.setOrigin(0, 0);
+		pufflehotellobbyChair01BtnDownOver.visible = false;
+
+		// pufflehotellobbyChair01BtnUp2
+		const pufflehotellobbyChair01BtnUp2 = this.add.image(260.6, 599, "pufflehotellobby", "DefineSprite_389");
+		pufflehotellobbyChair01BtnUp2.setOrigin(0, 0);
+
+		// pufflehotellobbyChair01BtnDownOver2
+		const pufflehotellobbyChair01BtnDownOver2 = this.add.image(-259.4, 599, "pufflehotellobby", "DefineSprite_389");
+		pufflehotellobbyChair01BtnDownOver2.setOrigin(0, 0);
+		pufflehotellobbyChair01BtnDownOver2.visible = false;
+
+		// pufflehotellobby394
+		const pufflehotellobby394 = this.add.image(388, 640, "pufflehotellobby", "DefineSprite_394");
+		pufflehotellobby394.setOrigin(0, 0);
+
+		// pufflehotellobbyTable01
+		const pufflehotellobbyTable01 = this.add.sprite(-435.8639, 662.1241, "pufflehotellobby", "DefineSprite_428/DefineSprite_428_0001");
+		pufflehotellobbyTable01.setOrigin(0, 0);
+		pufflehotellobbyTable01.scaleY = 0.8522;
+
+		// pufflehotellobbyChair02Btn
+		const pufflehotellobbyChair02Btn = this.add.image(301, 709, "pufflehotellobby", "Shape_433");
+		pufflehotellobbyChair02Btn.setOrigin(0, 0);
+		pufflehotellobbyChair02Btn.alpha = 0.001;
+
+		// pufflehotellobbyChair02BtnUp
+		const pufflehotellobbyChair02BtnUp = this.add.image(-278.7142, 707.5806, "pufflehotellobby", "DefineSprite_431");
+		pufflehotellobbyChair02BtnUp.setOrigin(0, 0);
+
+		// pufflehotellobbyChair02BtnDownOver
+		const pufflehotellobbyChair02BtnDownOver = this.add.image(321.2858, 707.5806, "pufflehotellobby", "DefineSprite_431");
+		pufflehotellobbyChair02BtnDownOver.setOrigin(0, 0);
+		pufflehotellobbyChair02BtnDownOver.visible = false;
+
+		// pufflehotellobbyChair02BtnUp2
+		const pufflehotellobbyChair02BtnUp2 = this.add.image(324.6, 710.1, "pufflehotellobby", "DefineSprite_432");
+		pufflehotellobbyChair02BtnUp2.setOrigin(0, 0);
+
+		// pufflehotellobbyChair02BtnDownOver2
+		const pufflehotellobbyChair02BtnDownOver2 = this.add.image(-275.4, 710.1, "pufflehotellobby", "DefineSprite_432");
+		pufflehotellobbyChair02BtnDownOver2.setOrigin(0, 0);
+		pufflehotellobbyChair02BtnDownOver2.visible = false;
+
+		// pufflehotellobbyTable02
+		const pufflehotellobbyTable02 = this.add.sprite(-461.2749, 777.0331, "pufflehotellobby", "DefineSprite_444/DefineSprite_444_0001");
+		pufflehotellobbyTable02.setOrigin(0, 0);
+		pufflehotellobbyTable02.scaleX = 1.0008;
+		pufflehotellobbyTable02.scaleY = 0.9634;
+
+		// pufflehotellobby446
+		const pufflehotellobby446 = this.add.image(393.7, 680, "pufflehotellobby", "DefineSprite_446");
+		pufflehotellobby446.setOrigin(0, 0);
+
+		// pufflehotellobby450
+		const pufflehotellobby450 = this.add.image(452.8, 651.8, "pufflehotellobby", "DefineSprite_450");
+		pufflehotellobby450.setOrigin(0, 0);
+
+		// pufflehotellobby452
+		const pufflehotellobby452 = this.add.image(503.3, 760, "pufflehotellobby", "DefineSprite_452");
+		pufflehotellobby452.setOrigin(0, 0);
+
+		// pufflehotellobby454
+		const pufflehotellobby454 = this.add.image(1154.9, 594.7, "pufflehotellobby", "DefineSprite_454");
+		pufflehotellobby454.setOrigin(0, 0);
+
+		// pufflehotellobby456
+		const pufflehotellobby456 = this.add.image(1096.5, 640, "pufflehotellobby", "DefineSprite_456");
+		pufflehotellobby456.setOrigin(0, 0);
+
+		// pufflehotellobby458
+		const pufflehotellobby458 = this.add.image(1037.3, 680, "pufflehotellobby", "DefineSprite_458");
+		pufflehotellobby458.setOrigin(0, 0);
+
+		// pufflehotellobby460
+		const pufflehotellobby460 = this.add.image(1013, 720, "pufflehotellobby", "DefineSprite_460");
+		pufflehotellobby460.setOrigin(0, 0);
+
+		// pufflehotellobby462
+		const pufflehotellobby462 = this.add.image(1011, 760, "pufflehotellobby", "DefineSprite_462");
+		pufflehotellobby462.setOrigin(0, 0);
+
+		// pufflehotellobby464
+		const pufflehotellobby464 = this.add.image(1459.4, 439.5, "pufflehotellobby", "DefineSprite_464");
+		pufflehotellobby464.setOrigin(0, 0);
+
+		// pufflehotellobbyForeground472
+		const pufflehotellobbyForeground472 = this.add.image(-107.3, -11.4, "pufflehotellobby", "DefineSprite_472");
+		pufflehotellobbyForeground472.setOrigin(0, 0);
+
+		// pufflehotellobbyQuestButton
+		const pufflehotellobbyQuestButton = this.add.image(1366.8101, 801.02, "pufflehotellobby", "Shape_478");
+		pufflehotellobbyQuestButton.setOrigin(0, 0);
+		pufflehotellobbyQuestButton.scaleX = 0.9;
+		pufflehotellobbyQuestButton.scaleY = 0.9;
+		pufflehotellobbyQuestButton.alpha = 0.001;
+
+		// pufflehotellobbyQuestButtonUp
+		const pufflehotellobbyQuestButtonUp = this.add.image(1371.4, 813.1699, "pufflehotellobby", "Shape_474");
+		pufflehotellobbyQuestButtonUp.setOrigin(0, 0);
+		pufflehotellobbyQuestButtonUp.scaleX = 0.9;
+		pufflehotellobbyQuestButtonUp.scaleY = 0.9;
+
+		// pufflehotellobbyQuestButtonDownOver
+		const pufflehotellobbyQuestButtonDownOver = this.add.image(1391.7057, 808.2818, "pufflehotellobby", "Shape_474");
+		pufflehotellobbyQuestButtonDownOver.setOrigin(0, 0);
+		pufflehotellobbyQuestButtonDownOver.scaleX = 0.9444;
+		pufflehotellobbyQuestButtonDownOver.scaleY = 0.9444;
+		pufflehotellobbyQuestButtonDownOver.angle = 10.5537;
+		pufflehotellobbyQuestButtonDownOver.visible = false;
+
+		// pufflehotellobbyQuestButtonUp2
+		const pufflehotellobbyQuestButtonUp2 = this.add.image(1389.5799, 816.4999, "pufflehotellobby", "DefineSprite_477");
+		pufflehotellobbyQuestButtonUp2.setOrigin(0, 0);
+		pufflehotellobbyQuestButtonUp2.scaleX = 0.9;
+		pufflehotellobbyQuestButtonUp2.scaleY = 0.9;
+		pufflehotellobbyQuestButtonUp2.angle = -9.7195;
+
+		// pufflehotellobbyQuestButtonDownOver2
+		const pufflehotellobbyQuestButtonDownOver2 = this.add.image(1409.8298, 815.1499, "pufflehotellobby", "DefineSprite_477");
+		pufflehotellobbyQuestButtonDownOver2.setOrigin(0, 0);
+		pufflehotellobbyQuestButtonDownOver2.scaleX = 0.9444;
+		pufflehotellobbyQuestButtonDownOver2.scaleY = 0.9444;
+		pufflehotellobbyQuestButtonDownOver2.angle = 0.834;
+		pufflehotellobbyQuestButtonDownOver2.visible = false;
+
+		// pufflehotellobbyBlock
+		const pufflehotellobbyBlock = this.add.image(-96, 0, "pufflehotellobby", "DefineSprite_482");
+		pufflehotellobbyBlock.setOrigin(0, 0);
+		pufflehotellobbyBlock.visible = false;
+
+		// pufflehotellobbyPlaza
+		const pufflehotellobbyPlaza = this.add.image(676, 279.9, "pufflehotellobby", "DefineSprite_484");
+		pufflehotellobbyPlaza.setOrigin(0, 0);
+		pufflehotellobbyPlaza.visible = false;
+
+		// pufflehotellobbyElevator2
+		const pufflehotellobbyElevator2 = this.add.image(-37.7, 475.4, "pufflehotellobby", "DefineSprite_486");
+		pufflehotellobbyElevator2.setOrigin(0, 0);
+		pufflehotellobbyElevator2.visible = false;
+
+		// pufflehotellobbyPet
+		const pufflehotellobbyPet = this.add.image(1361.4, 430.4, "pufflehotellobby", "DefineSprite_488");
+		pufflehotellobbyPet.setOrigin(0, 0);
+		pufflehotellobbyPet.visible = false;
+
+		// pufflehotellobbySmoothieChair01
+		const pufflehotellobbySmoothieChair01 = this.add.image(266, 638, "pufflehotellobby", "DefineSprite_490");
+		pufflehotellobbySmoothieChair01.setOrigin(0, 0);
+		pufflehotellobbySmoothieChair01.visible = false;
+
+		// pufflehotellobbySmoothieChair02
+		const pufflehotellobbySmoothieChair02 = this.add.image(334, 754, "pufflehotellobby", "DefineSprite_490");
+		pufflehotellobbySmoothieChair02.setOrigin(0, 0);
+		pufflehotellobbySmoothieChair02.visible = false;
+
+		// pufflehotellobbyBedStation01
+		const pufflehotellobbyBedStation01 = this.add.image(1186, 772, "pufflehotellobby", "DefineSprite_490");
+		pufflehotellobbyBedStation01.setOrigin(0, 0);
+		pufflehotellobbyBedStation01.visible = false;
+
+		// pufflehotellobbyBedStation02
+		const pufflehotellobbyBedStation02 = this.add.image(1330, 658, "pufflehotellobby", "DefineSprite_490");
+		pufflehotellobbyBedStation02.setOrigin(0, 0);
+		pufflehotellobbyBedStation02.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -576,204 +576,204 @@ export class PuffleHotelLobby extends RoomScene {
 			"repeat": 0
 		});
 
-		pufflehotellobby_149.play("pufflehotellobby_149_animation_play");
+		pufflehotellobby149.play("pufflehotellobby_149_animation_play");
 		// Creating animations ends here
 
-		// puffle_hotel_lobby_walking_trigger
-		const puffle_hotel_lobby_walking_trigger = this.physics.add.sprite(801, 477, "puffle_hotel_lobby_walking_trigger");
-		puffle_hotel_lobby_walking_trigger.alpha = 0.001;
-		puffle_hotel_lobby_walking_trigger.alphaTopLeft = 0.001;
-		puffle_hotel_lobby_walking_trigger.alphaTopRight = 0.001;
-		puffle_hotel_lobby_walking_trigger.alphaBottomLeft = 0.001;
-		puffle_hotel_lobby_walking_trigger.alphaBottomRight = 0.001;
-		puffle_hotel_lobby_walking_trigger.body.setSize(1710, 960, false);
+		// puffleHotelLobbyWalkingTrigger
+		const puffleHotelLobbyWalkingTrigger = this.physics.add.sprite(801, 477, "puffle_hotel_lobby_walking_trigger");
+		puffleHotelLobbyWalkingTrigger.alpha = 0.001;
+		puffleHotelLobbyWalkingTrigger.alphaTopLeft = 0.001;
+		puffleHotelLobbyWalkingTrigger.alphaTopRight = 0.001;
+		puffleHotelLobbyWalkingTrigger.alphaBottomLeft = 0.001;
+		puffleHotelLobbyWalkingTrigger.alphaBottomRight = 0.001;
+		puffleHotelLobbyWalkingTrigger.body.setSize(1710, 960, false);
 
-		// puffle_hotel_lobby_pet_shop_trigger
-		const puffle_hotel_lobby_pet_shop_trigger = this.physics.add.sprite(1501, 422, "pufflehotellobby", "Trigger_puffle_hotel_lobby_pet_shop_trigger");
-		puffle_hotel_lobby_pet_shop_trigger.alpha = 0.001;
-		puffle_hotel_lobby_pet_shop_trigger.alphaTopLeft = 0.001;
-		puffle_hotel_lobby_pet_shop_trigger.alphaTopRight = 0.001;
-		puffle_hotel_lobby_pet_shop_trigger.alphaBottomLeft = 0.001;
-		puffle_hotel_lobby_pet_shop_trigger.alphaBottomRight = 0.001;
-		puffle_hotel_lobby_pet_shop_trigger.body.setSize(162, 73, false);
+		// puffleHotelLobbyPetShopTrigger
+		const puffleHotelLobbyPetShopTrigger = this.physics.add.sprite(1501, 422, "pufflehotellobby", "Trigger_puffle_hotel_lobby_pet_shop_trigger");
+		puffleHotelLobbyPetShopTrigger.alpha = 0.001;
+		puffleHotelLobbyPetShopTrigger.alphaTopLeft = 0.001;
+		puffleHotelLobbyPetShopTrigger.alphaTopRight = 0.001;
+		puffleHotelLobbyPetShopTrigger.alphaBottomLeft = 0.001;
+		puffleHotelLobbyPetShopTrigger.alphaBottomRight = 0.001;
+		puffleHotelLobbyPetShopTrigger.body.setSize(162, 73, false);
 
-		// puffle_hotel_lobby_plaza_trigger_png
-		const puffle_hotel_lobby_plaza_trigger_png = this.physics.add.sprite(806, 273, "pufflehotellobby", "Trigger_puffle_hotel_lobby_plaza_trigger");
-		puffle_hotel_lobby_plaza_trigger_png.alpha = 0.001;
-		puffle_hotel_lobby_plaza_trigger_png.alphaTopLeft = 0.001;
-		puffle_hotel_lobby_plaza_trigger_png.alphaTopRight = 0.001;
-		puffle_hotel_lobby_plaza_trigger_png.alphaBottomLeft = 0.001;
-		puffle_hotel_lobby_plaza_trigger_png.alphaBottomRight = 0.001;
-		puffle_hotel_lobby_plaza_trigger_png.body.setSize(200, 29, false);
+		// puffleHotelLobbyPlazaTriggerPng
+		const puffleHotelLobbyPlazaTriggerPng = this.physics.add.sprite(806, 273, "pufflehotellobby", "Trigger_puffle_hotel_lobby_plaza_trigger");
+		puffleHotelLobbyPlazaTriggerPng.alpha = 0.001;
+		puffleHotelLobbyPlazaTriggerPng.alphaTopLeft = 0.001;
+		puffleHotelLobbyPlazaTriggerPng.alphaTopRight = 0.001;
+		puffleHotelLobbyPlazaTriggerPng.alphaBottomLeft = 0.001;
+		puffleHotelLobbyPlazaTriggerPng.alphaBottomRight = 0.001;
+		puffleHotelLobbyPlazaTriggerPng.body.setSize(200, 29, false);
 
-		// pufflehotellobby_elevator_trigger
-		const pufflehotellobby_elevator_trigger = this.add.rectangle(84, 523.5, 168, 97);
-		pufflehotellobby_elevator_trigger.alpha = 0.001;
-		pufflehotellobby_elevator_trigger.isFilled = true;
-		this.physics.add.existing(pufflehotellobby_elevator_trigger);
+		// pufflehotellobbyElevatorTrigger
+		const pufflehotellobbyElevatorTrigger = this.add.rectangle(84, 523.5, 168, 97);
+		pufflehotellobbyElevatorTrigger.alpha = 0.001;
+		pufflehotellobbyElevatorTrigger.isFilled = true;
+		this.physics.add.existing(pufflehotellobbyElevatorTrigger);
 
 		this.collisionMap = this.createCollisionMap(this, 801, 477, "puffle_hotel_lobby_walking_trigger");
 
 		// Setting triggers starts here
-		this.triggers.push([puffle_hotel_lobby_walking_trigger, () => {
+		this.triggers.push([puffleHotelLobbyWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([puffle_hotel_lobby_pet_shop_trigger, () => {
+		this.triggers.push([puffleHotelLobbyPetShopTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP);
 		}]);
 
-		this.triggers.push([puffle_hotel_lobby_plaza_trigger_png, () => {
+		this.triggers.push([puffleHotelLobbyPlazaTriggerPng, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
 		}]);
 
-		this.triggers.push([pufflehotellobby_elevator_trigger, () => {
+		this.triggers.push([pufflehotellobbyElevatorTrigger, () => {
 			onCatalogTrigger(this, SCENE_CLOSEUP_HOTEL_ELEVATOR);
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		pufflehotellobby_plaza_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		pufflehotellobby_quest_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		pufflehotellobby_pet_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		pufflehotellobby_elevator_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		pufflehotellobby_bed02_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		pufflehotellobby_bed01_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		pufflehotellobby_chair01_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		pufflehotellobby_chair02_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		pufflehotellobby_quest_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyPlazaBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyQuestBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyPetBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyElevatorBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyBed02Btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyBed01Btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyChair01Btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyChair02Btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		pufflehotellobbyQuestButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		pufflehotellobby_plaza_btn.on("pointerover", () => {
-			pufflehotellobby_plaza_btn_up.visible = false;
-			pufflehotellobby_plaza_btn_up_2.visible = false;
-			pufflehotellobby_plaza_btn_up_3.visible = false;
-			pufflehotellobby_plaza_btn_up_4.visible = false;
-			pufflehotellobby_plaza_btn_up_5.visible = false;
-			pufflehotellobby_plaza_btn_up_6.visible = false;
-			pufflehotellobby_plaza_btn_down_over.visible = true;
+		pufflehotellobbyPlazaBtn.on("pointerover", () => {
+			pufflehotellobbyPlazaBtnUp.visible = false;
+			pufflehotellobbyPlazaBtnUp2.visible = false;
+			pufflehotellobbyPlazaBtnUp3.visible = false;
+			pufflehotellobbyPlazaBtnUp4.visible = false;
+			pufflehotellobbyPlazaBtnUp5.visible = false;
+			pufflehotellobbyPlazaBtnUp6.visible = false;
+			pufflehotellobbyPlazaBtnDownOver.visible = true;
 			// TODO: plazaDoorRollOver()
 		});
 
-		pufflehotellobby_plaza_btn.on("pointerout", () => {
-			pufflehotellobby_plaza_btn_up.visible = true;
-			pufflehotellobby_plaza_btn_up_2.visible = true;
-			pufflehotellobby_plaza_btn_up_3.visible = true;
-			pufflehotellobby_plaza_btn_up_4.visible = true;
-			pufflehotellobby_plaza_btn_up_5.visible = true;
-			pufflehotellobby_plaza_btn_up_6.visible = true;
-			pufflehotellobby_plaza_btn_down_over.visible = false;
+		pufflehotellobbyPlazaBtn.on("pointerout", () => {
+			pufflehotellobbyPlazaBtnUp.visible = true;
+			pufflehotellobbyPlazaBtnUp2.visible = true;
+			pufflehotellobbyPlazaBtnUp3.visible = true;
+			pufflehotellobbyPlazaBtnUp4.visible = true;
+			pufflehotellobbyPlazaBtnUp5.visible = true;
+			pufflehotellobbyPlazaBtnUp6.visible = true;
+			pufflehotellobbyPlazaBtnDownOver.visible = false;
 			// TODO: plazaDoorRollOut()
 		});
 
-		pufflehotellobby_pet_btn.on("pointerover", () => {
-			pufflehotellobby_pet_btn_up.visible = false;
-			pufflehotellobby_pet_btn_down_over.visible = true;
+		pufflehotellobbyPetBtn.on("pointerover", () => {
+			pufflehotellobbyPetBtnUp.visible = false;
+			pufflehotellobbyPetBtnDownOver.visible = true;
 			// TODO: petDoorRollOver()
 		});
 
-		pufflehotellobby_pet_btn.on("pointerout", () => {
-			pufflehotellobby_pet_btn_up.visible = true;
-			pufflehotellobby_pet_btn_down_over.visible = false;
+		pufflehotellobbyPetBtn.on("pointerout", () => {
+			pufflehotellobbyPetBtnUp.visible = true;
+			pufflehotellobbyPetBtnDownOver.visible = false;
 			// TODO: petDoorRollOut()
 		});
 
-		pufflehotellobby_bed02_btn.on("pointerover", () => {
-			pufflehotellobby_bed02_btn_up.visible = false;
-			pufflehotellobby_bed02_btn_up_2.visible = false;
-			pufflehotellobby_bed02_btn_down_over.visible = true;
-			pufflehotellobby_bed02_btn_down_over_2.visible = true;
+		pufflehotellobbyBed02Btn.on("pointerover", () => {
+			pufflehotellobbyBed02BtnUp.visible = false;
+			pufflehotellobbyBed02BtnUp2.visible = false;
+			pufflehotellobbyBed02BtnDownOver.visible = true;
+			pufflehotellobbyBed02BtnDownOver2.visible = true;
 		});
 
-		pufflehotellobby_bed02_btn.on("pointerout", () => {
-			pufflehotellobby_bed02_btn_up.visible = true;
-			pufflehotellobby_bed02_btn_up_2.visible = true;
-			pufflehotellobby_bed02_btn_down_over.visible = false;
-			pufflehotellobby_bed02_btn_down_over_2.visible = false;
+		pufflehotellobbyBed02Btn.on("pointerout", () => {
+			pufflehotellobbyBed02BtnUp.visible = true;
+			pufflehotellobbyBed02BtnUp2.visible = true;
+			pufflehotellobbyBed02BtnDownOver.visible = false;
+			pufflehotellobbyBed02BtnDownOver2.visible = false;
 		});
 
-		pufflehotellobby_bed01_btn.on("pointerover", () => {
-			pufflehotellobby_bed01_btn_up.visible = false;
-			pufflehotellobby_bed01_btn_up_2.visible = false;
-			pufflehotellobby_bed01_btn_down_over.visible = true;
-			pufflehotellobby_bed01_btn_down_over_2.visible = true;
+		pufflehotellobbyBed01Btn.on("pointerover", () => {
+			pufflehotellobbyBed01BtnUp.visible = false;
+			pufflehotellobbyBed01BtnUp2.visible = false;
+			pufflehotellobbyBed01BtnDownOver.visible = true;
+			pufflehotellobbyBed01BtnDownOver2.visible = true;
 		});
 
-		pufflehotellobby_bed01_btn.on("pointerout", () => {
-			pufflehotellobby_bed01_btn_up.visible = true;
-			pufflehotellobby_bed01_btn_up_2.visible = true;
-			pufflehotellobby_bed01_btn_down_over.visible = false;
-			pufflehotellobby_bed01_btn_down_over_2.visible = false;
+		pufflehotellobbyBed01Btn.on("pointerout", () => {
+			pufflehotellobbyBed01BtnUp.visible = true;
+			pufflehotellobbyBed01BtnUp2.visible = true;
+			pufflehotellobbyBed01BtnDownOver.visible = false;
+			pufflehotellobbyBed01BtnDownOver2.visible = false;
 		});
 
-		pufflehotellobby_chair01_btn.on("pointerover", () => {
-			pufflehotellobby_chair01_btn_up.visible = false;
-			pufflehotellobby_chair01_btn_up_2.visible = false;
-			pufflehotellobby_chair01_btn_down_over.visible = true;
-			pufflehotellobby_chair01_btn_down_over_2.visible = true;
+		pufflehotellobbyChair01Btn.on("pointerover", () => {
+			pufflehotellobbyChair01BtnUp.visible = false;
+			pufflehotellobbyChair01BtnUp2.visible = false;
+			pufflehotellobbyChair01BtnDownOver.visible = true;
+			pufflehotellobbyChair01BtnDownOver2.visible = true;
 		});
 
-		pufflehotellobby_chair01_btn.on("pointerout", () => {
-			pufflehotellobby_chair01_btn_up.visible = true;
-			pufflehotellobby_chair01_btn_up_2.visible = true;
-			pufflehotellobby_chair01_btn_down_over.visible = false;
-			pufflehotellobby_chair01_btn_down_over_2.visible = false;
+		pufflehotellobbyChair01Btn.on("pointerout", () => {
+			pufflehotellobbyChair01BtnUp.visible = true;
+			pufflehotellobbyChair01BtnUp2.visible = true;
+			pufflehotellobbyChair01BtnDownOver.visible = false;
+			pufflehotellobbyChair01BtnDownOver2.visible = false;
 		});
 
-		pufflehotellobby_chair02_btn.on("pointerover", () => {
-			pufflehotellobby_chair02_btn_up.visible = false;
-			pufflehotellobby_chair02_btn_up_2.visible = false;
-			pufflehotellobby_chair02_btn_down_over.visible = true;
-			pufflehotellobby_chair02_btn_down_over_2.visible = true;
+		pufflehotellobbyChair02Btn.on("pointerover", () => {
+			pufflehotellobbyChair02BtnUp.visible = false;
+			pufflehotellobbyChair02BtnUp2.visible = false;
+			pufflehotellobbyChair02BtnDownOver.visible = true;
+			pufflehotellobbyChair02BtnDownOver2.visible = true;
 		});
 
-		pufflehotellobby_chair02_btn.on("pointerout", () => {
-			pufflehotellobby_chair02_btn_up.visible = true;
-			pufflehotellobby_chair02_btn_up_2.visible = true;
-			pufflehotellobby_chair02_btn_down_over.visible = false;
-			pufflehotellobby_chair02_btn_down_over_2.visible = false;
+		pufflehotellobbyChair02Btn.on("pointerout", () => {
+			pufflehotellobbyChair02BtnUp.visible = true;
+			pufflehotellobbyChair02BtnUp2.visible = true;
+			pufflehotellobbyChair02BtnDownOver.visible = false;
+			pufflehotellobbyChair02BtnDownOver2.visible = false;
 		});
 
-		pufflehotellobby_quest_button.on("pointerover", () => {
-			pufflehotellobby_quest_button_up.visible = false;
-			pufflehotellobby_quest_button_up_2.visible = false;
-			pufflehotellobby_quest_button_down_over.visible = true;
-			pufflehotellobby_quest_button_down_over_2.visible = true;
+		pufflehotellobbyQuestButton.on("pointerover", () => {
+			pufflehotellobbyQuestButtonUp.visible = false;
+			pufflehotellobbyQuestButtonUp2.visible = false;
+			pufflehotellobbyQuestButtonDownOver.visible = true;
+			pufflehotellobbyQuestButtonDownOver2.visible = true;
 		});
 
-		pufflehotellobby_quest_button.on("pointerout", () => {
-			pufflehotellobby_quest_button_up.visible = true;
-			pufflehotellobby_quest_button_up_2.visible = true;
-			pufflehotellobby_quest_button_down_over.visible = false;
-			pufflehotellobby_quest_button_down_over_2.visible = false;
+		pufflehotellobbyQuestButton.on("pointerout", () => {
+			pufflehotellobbyQuestButtonUp.visible = true;
+			pufflehotellobbyQuestButtonUp2.visible = true;
+			pufflehotellobbyQuestButtonDownOver.visible = false;
+			pufflehotellobbyQuestButtonDownOver2.visible = false;
 		});
 
-		pufflehotellobby_quest_button.on("pointerup", () => {
+		pufflehotellobbyQuestButton.on("pointerup", () => {
 			// TODO: showContentPopup()
 		});
 
-		pufflehotellobby_elevator_btn.on("pointerover", () => {
-			pufflehotellobby_elevator.play("pufflehotellobby_elevator_animation_play");
+		pufflehotellobbyElevatorBtn.on("pointerover", () => {
+			pufflehotellobbyElevator.play("pufflehotellobby_elevator_animation_play");
 			this.audioManager.play("pufflehotellobby_sound_291");
 		});
 
-		pufflehotellobby_elevator_btn.on("pointerout", () => {
-			pufflehotellobby_elevator.play("pufflehotellobby_elevator_animation_2_play");
+		pufflehotellobbyElevatorBtn.on("pointerout", () => {
+			pufflehotellobbyElevator.play("pufflehotellobby_elevator_animation_2_play");
 			this.audioManager.play("pufflehotellobby_sound_292");
 		});
 
-		pufflehotellobby_quest_btn.on("pointerover", () => {
-			pufflehotellobby_quest_board.play("pufflehotellobby_quest_board_animation_play");
+		pufflehotellobbyQuestBtn.on("pointerover", () => {
+			pufflehotellobbyQuestBoard.play("pufflehotellobby_quest_board_animation_play");
 			this.audioManager.play("pufflehotellobby_sound_186");
 		});
 
-		pufflehotellobby_quest_btn.on("pointerout", () => {
-			pufflehotellobby_quest_board.stop();
-			pufflehotellobby_quest_board.setFrame("DefineSprite_187/DefineSprite_187_0001");
+		pufflehotellobbyQuestBtn.on("pointerout", () => {
+			pufflehotellobbyQuestBoard.stop();
+			pufflehotellobbyQuestBoard.setFrame("DefineSprite_187/DefineSprite_187_0001");
 		});
 
-		pufflehotellobby_quest_btn.on("pointerup", () => {
+		pufflehotellobbyQuestBtn.on("pointerup", () => {
 			// TODO: showContentPopup()
 		});
 		// All interactive events end here

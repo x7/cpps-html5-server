@@ -18,27 +18,27 @@ export class WaterLegendScene extends BaseScene {
 	}
 
 	createContent() {
-		// waterlegend_blocker
-		const waterlegend_blocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
-		waterlegend_blocker.setOrigin(0, 0);
+		// waterlegendBlocker
+		const waterlegendBlocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
+		waterlegendBlocker.setOrigin(0, 0);
 
-		// waterlegend_legend
-		const waterlegend_legend = this.add.image(495, 43, "waterlegend", "waterlegend/legend");
-		waterlegend_legend.setOrigin(0, 0);
+		// waterlegendLegend
+		const waterlegendLegend = this.add.image(495, 43, "waterlegend", "waterlegend/legend");
+		waterlegendLegend.setOrigin(0, 0);
 
-		// waterlegend_close_button
-		const waterlegend_close_button = this.add.image(945, 56, "waterlegend", "waterlegend/close");
-		waterlegend_close_button.setOrigin(0, 0);
+		// waterlegendCloseButton
+		const waterlegendCloseButton = this.add.image(945, 56, "waterlegend", "waterlegend/close");
+		waterlegendCloseButton.setOrigin(0, 0);
 
 		// Setting all interactives sprites starts here
-		waterlegend_blocker.setInteractive();
-		waterlegend_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		waterlegendBlocker.setInteractive();
+		waterlegendCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addButtonStates(waterlegend_close_button, "waterlegend/close");
+		addButtonStates(waterlegendCloseButton, "waterlegend/close");
 
-		waterlegend_close_button.on("pointerup", () => {
+		waterlegendCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_WATER_LEGEND);
 		});
 		// All interactive events end here

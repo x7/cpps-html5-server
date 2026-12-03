@@ -44,42 +44,42 @@ export class LoadingScene extends BaseScene {
 	}
 
 	createContent() {
-		// load_background
-		const load_background = this.add.image(0, 0, "load", "load/background");
-		load_background.setOrigin(0, 0);
+		// loadBackground
+		const loadBackground = this.add.image(0, 0, "load", "load/background");
+		loadBackground.setOrigin(0, 0);
 
-		// load_bar
-		const load_bar = this.add.image(649, 571, "load", "load/bar");
-		load_bar.setOrigin(0, 0);
+		// loadBar
+		const loadBar = this.add.image(649, 571, "load", "load/bar");
+		loadBar.setOrigin(0, 0);
 
-		// load_progress
-		const load_progress = this.add.image(696, 585, "load", "load/progress");
-		load_progress.setOrigin(0, 0);
-		load_progress.setCrop(0, 0, 0, load_progress.height);
+		// loadProgress
+		const loadProgress = this.add.image(696, 585, "load", "load/progress");
+		loadProgress.setOrigin(0, 0);
+		loadProgress.setCrop(0, 0, 0, loadProgress.height);
 
-		// load_spinner
-		const load_spinner = this.add.sprite(656, 577, "load", "load/spinner0001");
-		load_spinner.setOrigin(0, 0);
-		load_spinner.play("load_spinner_animation");
+		// loadSpinner
+		const loadSpinner = this.add.sprite(656, 577, "load", "load/spinner0001");
+		loadSpinner.setOrigin(0, 0);
+		loadSpinner.play("load_spinner_animation");
 
-		// load_text
-		const load_text = this.add.text(760, 632, this.text, {
+		// loadText
+		const loadText = this.add.text(760, 632, this.text, {
 			fontFamily: "cpBurbankSmall",
 			fontSize: "32px",
 			color: "#ffffff",
 			align: "center"
 		});
-		load_text.setOrigin(0.5, 0);
+		loadText.setOrigin(0.5, 0);
 
-		// load_character
+		// loadCharacter
 		const animation = pickLoadingAnimation();
-		const load_character = this.add.sprite(animation.x, animation.y, "load", `load/${animation.name}0001`);
-		load_character.setOrigin(0, 0);
-		load_character.play(`load_${animation.name}_animation`);
+		const loadCharacter = this.add.sprite(animation.x, animation.y, "load", `load/${animation.name}0001`);
+		loadCharacter.setOrigin(0, 0);
+		loadCharacter.play(`load_${animation.name}_animation`);
 
 		// Setting global instances starts here
-		this.load_progress = load_progress;
-		this.load_text = load_text;
+		this.load_progress = loadProgress;
+		this.load_text = loadText;
 		// Setting global instances ends here
 
 		this.tweens.add({

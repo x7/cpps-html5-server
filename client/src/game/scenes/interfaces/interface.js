@@ -61,167 +61,167 @@ export class InterfaceScene extends BaseScene {
 		this.chatLogOpen = false;
 		this.chatLogDragged = false;
 
-		// interface_chat_log
-		const interface_chat_log = this.add.container(760, 12);
+		// interfaceChatLog
+		const interfaceChatLog = this.add.container(760, 12);
 
-		// interface_chat_log_panel
-		const interface_chat_log_panel = this.add.image(0, 0, "chatlog", "chatlog/panel");
-		interface_chat_log_panel.setOrigin(412 / 824, 880 / 876);
-		interface_chat_log_panel.visible = false;
-		interface_chat_log.add(interface_chat_log_panel);
+		// interfaceChatLogPanel
+		const interfaceChatLogPanel = this.add.image(0, 0, "chatlog", "chatlog/panel");
+		interfaceChatLogPanel.setOrigin(412 / 824, 880 / 876);
+		interfaceChatLogPanel.visible = false;
+		interfaceChatLog.add(interfaceChatLogPanel);
 
-		// interface_chat_log_tab_image
-		const interface_chat_log_tab_image = this.add.image(0, 0, "chatlog", "chatlog/tabclosed");
-		interface_chat_log_tab_image.setOrigin(112 / 224, 16 / 46);
-		interface_chat_log.add(interface_chat_log_tab_image);
+		// interfaceChatLogTabImage
+		const interfaceChatLogTabImage = this.add.image(0, 0, "chatlog", "chatlog/tabclosed");
+		interfaceChatLogTabImage.setOrigin(112 / 224, 16 / 46);
+		interfaceChatLog.add(interfaceChatLogTabImage);
 
-		// interface_chat_log_tab
-		const interface_chat_log_tab = this.add.zone(0, 13, 204, 34);
-		interface_chat_log.add(interface_chat_log_tab);
+		// interfaceChatLogTab
+		const interfaceChatLogTab = this.add.zone(0, 13, 204, 34);
+		interfaceChatLog.add(interfaceChatLogTab);
 
-		this.chatLog = interface_chat_log;
-		this.chatLogPanel = interface_chat_log_panel;
-		this.chatLogTab = interface_chat_log_tab_image;
+		this.chatLog = interfaceChatLog;
+		this.chatLogPanel = interfaceChatLogPanel;
+		this.chatLogTab = interfaceChatLogTabImage;
 		createChatLogLines(this);
 
-		// interface_main_interface_bar_png
-		const interface_main_interface_bar_png = this.add.image(760, 915, "interface", "interface_main_interface_bar.png");
+		// interfaceMainInterfaceBarPng
+		const interfaceMainInterfaceBarPng = this.add.image(760, 915, "interface", "interface_main_interface_bar.png");
 
-		// interface_bottom_bar_emoji_button
-		const interface_bottom_bar_emoji_button = this.add.image(306.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarEmojiButton
+		const interfaceBottomBarEmojiButton = this.add.image(306.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_dance_button
-		const interface_bottom_bar_dance_button = this.add.image(366.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarDanceButton
+		const interfaceBottomBarDanceButton = this.add.image(366.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_snowball_button
-		const interface_bottom_bar_snowball_button = this.add.image(426.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarSnowballButton
+		const interfaceBottomBarSnowballButton = this.add.image(426.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_chat_input
-		const interface_bottom_bar_chat_input = this.add.image(749, 922.5, "interface", "interface_chat00010001.png");
+		// interfaceBottomBarChatInput
+		const interfaceBottomBarChatInput = this.add.image(749, 922.5, "interface", "interface_chat00010001.png");
 
-		// interface_bottom_bar_chat_button
-		const interface_bottom_bar_chat_button = this.add.image(486.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarChatButton
+		const interfaceBottomBarChatButton = this.add.image(486.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_settings_button
-		const interface_bottom_bar_settings_button = this.add.image(1266.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarSettingsButton
+		const interfaceBottomBarSettingsButton = this.add.image(1266.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_igloo_button
-		const interface_bottom_bar_igloo_button = this.add.image(1206.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarIglooButton
+		const interfaceBottomBarIglooButton = this.add.image(1206.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_friends_button
-		const interface_bottom_bar_friends_button = this.add.image(1146.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarFriendsButton
+		const interfaceBottomBarFriendsButton = this.add.image(1146.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_player_button
-		const interface_bottom_bar_player_button = this.add.image(1086.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarPlayerButton
+		const interfaceBottomBarPlayerButton = this.add.image(1086.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_chat_send_button
-		const interface_bottom_bar_chat_send_button = this.add.image(1026.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarChatSendButton
+		const interfaceBottomBarChatSendButton = this.add.image(1026.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_puffle_button
-		const interface_bottom_bar_puffle_button = this.add.image(246.5, 922.5, "interface", "interface_main_interface_button0001.png");
+		// interfaceBottomBarPuffleButton
+		const interfaceBottomBarPuffleButton = this.add.image(246.5, 922.5, "interface", "interface_main_interface_button0001.png");
 
-		// interface_bottom_bar_puffle_button_hovered
-		const interface_bottom_bar_puffle_button_hovered = this.add.image(246.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_puffle_button_hovered.visible = false;
+		// interfaceBottomBarPuffleButtonHovered
+		const interfaceBottomBarPuffleButtonHovered = this.add.image(246.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarPuffleButtonHovered.visible = false;
 
-		// interface_bottom_bar_emoji_icon_hovered
-		const interface_bottom_bar_emoji_icon_hovered = this.add.image(306.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_emoji_icon_hovered.visible = false;
+		// interfaceBottomBarEmojiIconHovered
+		const interfaceBottomBarEmojiIconHovered = this.add.image(306.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarEmojiIconHovered.visible = false;
 
-		// interface_bottom_bar_dance_button_hovered
-		const interface_bottom_bar_dance_button_hovered = this.add.image(366.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_dance_button_hovered.visible = false;
+		// interfaceBottomBarDanceButtonHovered
+		const interfaceBottomBarDanceButtonHovered = this.add.image(366.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarDanceButtonHovered.visible = false;
 
-		// interface_bottom_bar_snowball_button_hovered
-		const interface_bottom_bar_snowball_button_hovered = this.add.image(426.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_snowball_button_hovered.visible = false;
+		// interfaceBottomBarSnowballButtonHovered
+		const interfaceBottomBarSnowballButtonHovered = this.add.image(426.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarSnowballButtonHovered.visible = false;
 
-		// interface_bottom_bar_chat_send_button_hovered
-		const interface_bottom_bar_chat_send_button_hovered = this.add.image(1026.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_chat_send_button_hovered.visible = false;
+		// interfaceBottomBarChatSendButtonHovered
+		const interfaceBottomBarChatSendButtonHovered = this.add.image(1026.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarChatSendButtonHovered.visible = false;
 
-		// interface_bottom_bar_chat_button_hovered
-		const interface_bottom_bar_chat_button_hovered = this.add.image(486.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_chat_button_hovered.visible = false;
+		// interfaceBottomBarChatButtonHovered
+		const interfaceBottomBarChatButtonHovered = this.add.image(486.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarChatButtonHovered.visible = false;
 
-		// interface_bottom_bar_player_button_hovered
-		const interface_bottom_bar_player_button_hovered = this.add.image(1086.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_player_button_hovered.visible = false;
+		// interfaceBottomBarPlayerButtonHovered
+		const interfaceBottomBarPlayerButtonHovered = this.add.image(1086.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarPlayerButtonHovered.visible = false;
 
-		// interface_bottom_bar_friends_button_hovered
-		const interface_bottom_bar_friends_button_hovered = this.add.image(1146.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_friends_button_hovered.visible = false;
+		// interfaceBottomBarFriendsButtonHovered
+		const interfaceBottomBarFriendsButtonHovered = this.add.image(1146.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarFriendsButtonHovered.visible = false;
 
-		// interface_bottom_bar_igloo_button_hovered
-		const interface_bottom_bar_igloo_button_hovered = this.add.image(1206.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_igloo_button_hovered.visible = false;
+		// interfaceBottomBarIglooButtonHovered
+		const interfaceBottomBarIglooButtonHovered = this.add.image(1206.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarIglooButtonHovered.visible = false;
 
-		// interface_bottom_bar_settings_button_hovered
-		const interface_bottom_bar_settings_button_hovered = this.add.image(1266.5, 922.5, "interface", "interface_main_interface_button0002.png");
-		interface_bottom_bar_settings_button_hovered.visible = false;
+		// interfaceBottomBarSettingsButtonHovered
+		const interfaceBottomBarSettingsButtonHovered = this.add.image(1266.5, 922.5, "interface", "interface_main_interface_button0002.png");
+		interfaceBottomBarSettingsButtonHovered.visible = false;
 
-		// interface_bottom_bar_chat_send_icon
-		const interface_bottom_bar_chat_send_icon = this.add.image(1028.5, 921.5, "interface", "interface_send_chat_icon0001.png");
+		// interfaceBottomBarChatSendIcon
+		const interfaceBottomBarChatSendIcon = this.add.image(1028.5, 921.5, "interface", "interface_send_chat_icon0001.png");
 
-		// interface_bottom_bar_chat_icon
-		const interface_bottom_bar_chat_icon = this.add.image(486.5, 922.5, "interface", "interface_chat_bubble_icon0001.png");
+		// interfaceBottomBarChatIcon
+		const interfaceBottomBarChatIcon = this.add.image(486.5, 922.5, "interface", "interface_chat_bubble_icon0001.png");
 
-		// interface_bottom_bar_snowball_icon
-		const interface_bottom_bar_snowball_icon = this.add.image(426, 920.5, "interface", "inteface_snowball_icon.png");
+		// interfaceBottomBarSnowballIcon
+		const interfaceBottomBarSnowballIcon = this.add.image(426, 920.5, "interface", "inteface_snowball_icon.png");
 
-		// interface_bottom_bar_dance_icon
-		const interface_bottom_bar_dance_icon = this.add.image(367, 919, "interface", "interface_dance_icon.png");
+		// interfaceBottomBarDanceIcon
+		const interfaceBottomBarDanceIcon = this.add.image(367, 919, "interface", "interface_dance_icon.png");
 
-		// interface_bottom_bar_puffle_icon
-		const interface_bottom_bar_puffle_icon = this.add.image(245.5, 920.5, "interface", "interface_blue_puffle_icon.png");
+		// interfaceBottomBarPuffleIcon
+		const interfaceBottomBarPuffleIcon = this.add.image(245.5, 920.5, "interface", "interface_blue_puffle_icon.png");
 
-		// interface_bottom_bar_emoji_icon
-		const interface_bottom_bar_emoji_icon = this.add.image(306, 921, "interface", "interface_emojis_icon.png");
+		// interfaceBottomBarEmojiIcon
+		const interfaceBottomBarEmojiIcon = this.add.image(306, 921, "interface", "interface_emojis_icon.png");
 
-		// interface_bottom_bar_igloo_icon
-		const interface_bottom_bar_igloo_icon = this.add.image(1207, 921.5, "interface", "interface_igloo_icon.png");
+		// interfaceBottomBarIglooIcon
+		const interfaceBottomBarIglooIcon = this.add.image(1207, 921.5, "interface", "interface_igloo_icon.png");
 
-		// interface_bottom_bar_settings_icon
-		const interface_bottom_bar_settings_icon = this.add.image(1266, 920, "interface", "interface_settings_icono.png");
+		// interfaceBottomBarSettingsIcon
+		const interfaceBottomBarSettingsIcon = this.add.image(1266, 920, "interface", "interface_settings_icono.png");
 
-		// interface_bottom_bar_friends_icon
-		const interface_bottom_bar_friends_icon = this.add.image(1146, 922, "interface", "interface_friends_icon.png");
+		// interfaceBottomBarFriendsIcon
+		const interfaceBottomBarFriendsIcon = this.add.image(1146, 922, "interface", "interface_friends_icon.png");
 
-		// interface_bottom_bar_player_icon
-		const interface_bottom_bar_player_icon = this.add.image(1085.5, 920.5, "interface", "interface_player_icon.png");
+		// interfaceBottomBarPlayerIcon
+		const interfaceBottomBarPlayerIcon = this.add.image(1085.5, 920.5, "interface", "interface_player_icon.png");
 
-		// interface_map_closed
-		const interface_map_closed = this.add.image(96, 880, "interface", "interface_map0001.png");
+		// interfaceMapClosed
+		const interfaceMapClosed = this.add.image(96, 880, "interface", "interface_map0001.png");
 
-		// interface_newspaper_not_hover
-		const interface_newspaper_not_hover = this.add.image(78, 70.5, "interface", "interface_newspaper_icon0001.png");
+		// interfaceNewspaperNotHover
+		const interfaceNewspaperNotHover = this.add.image(78, 70.5, "interface", "interface_newspaper_icon0001.png");
 
-		// interface_mail_not_hovered
-		const interface_mail_not_hovered = this.add.image(176, 70, "interface", "interface_mail_icon0001.png");
+		// interfaceMailNotHovered
+		const interfaceMailNotHovered = this.add.image(176, 70, "interface", "interface_mail_icon0001.png");
 
-		// interface_moderator_not_hovered
-		const interface_moderator_not_hovered = this.add.image(1426, 80, "interface", "interface_moderator_icon.png");
+		// interfaceModeratorNotHovered
+		const interfaceModeratorNotHovered = this.add.image(1426, 80, "interface", "interface_moderator_icon.png");
 
-		// interface_map_opened
-		const interface_map_opened = this.add.image(96, 880, "interface", "interface_map0002.png");
-		interface_map_opened.visible = false;
+		// interfaceMapOpened
+		const interfaceMapOpened = this.add.image(96, 880, "interface", "interface_map0002.png");
+		interfaceMapOpened.visible = false;
 
-		// interface_newspaper_hovered
-		const interface_newspaper_hovered = this.add.image(78, 70.5, "interface", "interface_newspaper_icon0002.png");
-		interface_newspaper_hovered.visible = false;
+		// interfaceNewspaperHovered
+		const interfaceNewspaperHovered = this.add.image(78, 70.5, "interface", "interface_newspaper_icon0002.png");
+		interfaceNewspaperHovered.visible = false;
 
-		// interface_mail_hovered
-		const interface_mail_hovered = this.add.image(176, 56.5, "interface", "interface_mail_icon0002.png");
-		interface_mail_hovered.visible = false;
+		// interfaceMailHovered
+		const interfaceMailHovered = this.add.image(176, 56.5, "interface", "interface_mail_icon0002.png");
+		interfaceMailHovered.visible = false;
 
-		// interface_moderator_hovered
-		const interface_moderator_hovered = this.add.image(1426, 80, "interface", "interface_moderator_icon_hover.png");
-		interface_moderator_hovered.visible = false;
+		// interfaceModeratorHovered
+		const interfaceModeratorHovered = this.add.image(1426, 80, "interface", "interface_moderator_icon_hover.png");
+		interfaceModeratorHovered.visible = false;
 
-		// interface_crosshair
-		const interface_crosshair = this.add.image(760, 480, "crosshair", "crosshair/crosshair");
-		interface_crosshair.visible = false;
-		this.crosshair = interface_crosshair;
+		// interfaceCrosshair
+		const interfaceCrosshair = this.add.image(760, 480, "crosshair", "crosshair/crosshair");
+		interfaceCrosshair.visible = false;
+		this.crosshair = interfaceCrosshair;
 
         // Dom elements start here
 		this.chatInput = this.add.dom(521, 903, 'input', {
@@ -275,133 +275,133 @@ export class InterfaceScene extends BaseScene {
 		// Dom elements end here
 
         // Setting all interactives sprites starts here
-        interface_chat_log_panel.setInteractive();
-        interface_chat_log_tab.setInteractive({ draggable: true, useHandCursor: true });
-		interface_main_interface_bar_png.setInteractive({ useHandCursor: false });
-		interface_bottom_bar_chat_input.setInteractive({ useHandCursor: false });
-        interface_map_closed.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_puffle_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_emoji_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_dance_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_snowball_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_chat_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_settings_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_igloo_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_friends_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_player_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_chat_send_button.setInteractive({ useHandCursor: true });
-		interface_newspaper_not_hover.setInteractive({ useHandCursor: true });
-		interface_mail_not_hovered.setInteractive({ useHandCursor: true });
-		interface_moderator_not_hovered.setInteractive({ useHandCursor: true });
-		interface_crosshair.setInteractive({ useHandCursor: true });
+        interfaceChatLogPanel.setInteractive();
+        interfaceChatLogTab.setInteractive({ draggable: true, useHandCursor: true });
+		interfaceMainInterfaceBarPng.setInteractive({ useHandCursor: false });
+		interfaceBottomBarChatInput.setInteractive({ useHandCursor: false });
+        interfaceMapClosed.setInteractive({ useHandCursor: true });
+		interfaceBottomBarPuffleButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarEmojiButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarDanceButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarSnowballButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarChatButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarSettingsButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarIglooButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarFriendsButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarPlayerButton.setInteractive({ useHandCursor: true });
+		interfaceBottomBarChatSendButton.setInteractive({ useHandCursor: true });
+		interfaceNewspaperNotHover.setInteractive({ useHandCursor: true });
+		interfaceMailNotHovered.setInteractive({ useHandCursor: true });
+		interfaceModeratorNotHovered.setInteractive({ useHandCursor: true });
+		interfaceCrosshair.setInteractive({ useHandCursor: true });
         // Setting all interactives sprites ends here
 
         // All interactive events start here
-        addHint(this, interface_bottom_bar_puffle_button, "w.app.hud.tooltip.puffletricks", 246.5, 866.5);
-        addHint(this, interface_bottom_bar_emoji_button, "emote_hint", 306.5, 866.5);
-        addHint(this, interface_bottom_bar_dance_button, "action_hint", 366.5, 866.5);
-        addHint(this, interface_bottom_bar_snowball_button, "throw_hint", 426.5, 866.5);
-        addHint(this, interface_bottom_bar_chat_button, "safe_hint", 486.5, 866.5);
-        addHint(this, interface_bottom_bar_chat_send_button, "send_hint", 1026.5, 866.5);
-        addHint(this, interface_bottom_bar_player_button, "player_hint", 1086.5, 866.5);
-        addHint(this, interface_bottom_bar_friends_button, "friend_hint", 1146.5, 866.5);
-        addHint(this, interface_bottom_bar_igloo_button, "home_hint", 1206.5, 866.5);
-        addHint(this, interface_bottom_bar_settings_button, "help_hint", 1266.5, 866.5);
+        addHint(this, interfaceBottomBarPuffleButton, "w.app.hud.tooltip.puffletricks", 246.5, 866.5);
+        addHint(this, interfaceBottomBarEmojiButton, "emote_hint", 306.5, 866.5);
+        addHint(this, interfaceBottomBarDanceButton, "action_hint", 366.5, 866.5);
+        addHint(this, interfaceBottomBarSnowballButton, "throw_hint", 426.5, 866.5);
+        addHint(this, interfaceBottomBarChatButton, "safe_hint", 486.5, 866.5);
+        addHint(this, interfaceBottomBarChatSendButton, "send_hint", 1026.5, 866.5);
+        addHint(this, interfaceBottomBarPlayerButton, "player_hint", 1086.5, 866.5);
+        addHint(this, interfaceBottomBarFriendsButton, "friend_hint", 1146.5, 866.5);
+        addHint(this, interfaceBottomBarIglooButton, "home_hint", 1206.5, 866.5);
+        addHint(this, interfaceBottomBarSettingsButton, "help_hint", 1266.5, 866.5);
 
-		interface_bottom_bar_chat_input.on("pointerdown", () => {
+		interfaceBottomBarChatInput.on("pointerdown", () => {
 			this.chatInput.node.focus();
 		});
 
-        interface_chat_log_tab.on("drag", (pointer) => {
+        interfaceChatLogTab.on("drag", (pointer) => {
             dragChatLog(this, pointer.worldY - 13);
         });
 
-        interface_chat_log_tab.on("pointerup", () => {
+        interfaceChatLogTab.on("pointerup", () => {
             releaseChatLog(this);
         });
 
-        interface_map_closed.on("pointerover", () => {
-			interface_map_closed.alpha = 0.001;
-			interface_map_opened.visible = true;
+        interfaceMapClosed.on("pointerover", () => {
+			interfaceMapClosed.alpha = 0.001;
+			interfaceMapOpened.visible = true;
 		});
 
-		interface_map_closed.on("pointerout", () => {
-			interface_map_closed.alpha = 1;
-			interface_map_opened.visible = false;
+		interfaceMapClosed.on("pointerout", () => {
+			interfaceMapClosed.alpha = 1;
+			interfaceMapOpened.visible = false;
 		});
 
-		interface_map_closed.on("pointerdown", () => {
+		interfaceMapClosed.on("pointerdown", () => {
 			this.sceneManager.launch(SCENE_MAP);
 			this.sceneManager.sendToTop(SCENE_MAP);
 		});
 
-		interface_bottom_bar_puffle_button.on("pointerover", () => {
-			interface_bottom_bar_puffle_button.alpha = 0.001;
-			interface_bottom_bar_puffle_button_hovered.visible = true;
+		interfaceBottomBarPuffleButton.on("pointerover", () => {
+			interfaceBottomBarPuffleButton.alpha = 0.001;
+			interfaceBottomBarPuffleButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_puffle_button.on("pointerout", () => {
-			interface_bottom_bar_puffle_button.alpha = 1;
-			interface_bottom_bar_puffle_button_hovered.visible = false;
+		interfaceBottomBarPuffleButton.on("pointerout", () => {
+			interfaceBottomBarPuffleButton.alpha = 1;
+			interfaceBottomBarPuffleButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_puffle_button.on("pointerup", () => {
+		interfaceBottomBarPuffleButton.on("pointerup", () => {
 			showFeatureNotAdded();
 		});
 
-		interface_bottom_bar_emoji_button.on("pointerover", () => {
-			interface_bottom_bar_emoji_button.alpha = 0.001;
-			interface_bottom_bar_emoji_icon_hovered.visible = true;
+		interfaceBottomBarEmojiButton.on("pointerover", () => {
+			interfaceBottomBarEmojiButton.alpha = 0.001;
+			interfaceBottomBarEmojiIconHovered.visible = true;
 		});
 
-		interface_bottom_bar_emoji_button.on("pointerout", () => {
-			interface_bottom_bar_emoji_button.alpha = 1;
-			interface_bottom_bar_emoji_icon_hovered.visible = false;
+		interfaceBottomBarEmojiButton.on("pointerout", () => {
+			interfaceBottomBarEmojiButton.alpha = 1;
+			interfaceBottomBarEmojiIconHovered.visible = false;
 		});
 
-		interface_bottom_bar_emoji_button.on("pointerdown", () => {
+		interfaceBottomBarEmojiButton.on("pointerdown", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_EMOJIS);
 		});
 
-		interface_bottom_bar_dance_button.on("pointerover", () => {
-			interface_bottom_bar_dance_button.alpha = 0.001;
-			interface_bottom_bar_dance_button_hovered.visible = true;
+		interfaceBottomBarDanceButton.on("pointerover", () => {
+			interfaceBottomBarDanceButton.alpha = 0.001;
+			interfaceBottomBarDanceButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_dance_button.on("pointerout", () => {
-			interface_bottom_bar_dance_button.alpha = 1;
-			interface_bottom_bar_dance_button_hovered.visible = false;
+		interfaceBottomBarDanceButton.on("pointerout", () => {
+			interfaceBottomBarDanceButton.alpha = 1;
+			interfaceBottomBarDanceButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_dance_button.on("pointerdown", () => {
+		interfaceBottomBarDanceButton.on("pointerdown", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_DANCE);
 		});
 
-		interface_bottom_bar_snowball_button.on("pointerover", () => {
-			interface_bottom_bar_snowball_button.alpha = 0.001;
-			interface_bottom_bar_snowball_button_hovered.visible = true;
+		interfaceBottomBarSnowballButton.on("pointerover", () => {
+			interfaceBottomBarSnowballButton.alpha = 0.001;
+			interfaceBottomBarSnowballButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_snowball_button.on("pointerout", () => {
-			interface_bottom_bar_snowball_button.alpha = 1;
-			interface_bottom_bar_snowball_button_hovered.visible = false;
+		interfaceBottomBarSnowballButton.on("pointerout", () => {
+			interfaceBottomBarSnowballButton.alpha = 1;
+			interfaceBottomBarSnowballButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_snowball_button.on("pointerdown", () => {
+		interfaceBottomBarSnowballButton.on("pointerdown", () => {
 			toggleSnowballCrosshair(this);
 		});
 
-		interface_bottom_bar_chat_button.on("pointerover", () => {
-			interface_bottom_bar_chat_button.alpha = 0.001;
-			interface_bottom_bar_chat_button_hovered.visible = true;
+		interfaceBottomBarChatButton.on("pointerover", () => {
+			interfaceBottomBarChatButton.alpha = 0.001;
+			interfaceBottomBarChatButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_chat_button.on("pointerout", () => {
-			interface_bottom_bar_chat_button.alpha = 1;
-			interface_bottom_bar_chat_button_hovered.visible = false;
+		interfaceBottomBarChatButton.on("pointerout", () => {
+			interfaceBottomBarChatButton.alpha = 1;
+			interfaceBottomBarChatButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_chat_button.on("pointerdown", () => {
+		interfaceBottomBarChatButton.on("pointerdown", () => {
 			if(this.sceneManager.isActive(SCENE_INTERFACE_QUICK_CHAT)) {
 				this.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
 				return;
@@ -410,115 +410,115 @@ export class InterfaceScene extends BaseScene {
 			this.sceneManager.launch(SCENE_INTERFACE_QUICK_CHAT);
 		});
 
-		interface_bottom_bar_chat_send_button.on("pointerover", () => {
-			interface_bottom_bar_chat_send_button.alpha = 0.001;
-			interface_bottom_bar_chat_send_button_hovered.visible = true;
+		interfaceBottomBarChatSendButton.on("pointerover", () => {
+			interfaceBottomBarChatSendButton.alpha = 0.001;
+			interfaceBottomBarChatSendButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_chat_send_button.on("pointerout", () => {
-			interface_bottom_bar_chat_send_button.alpha = 1;
-			interface_bottom_bar_chat_send_button_hovered.visible = false;
+		interfaceBottomBarChatSendButton.on("pointerout", () => {
+			interfaceBottomBarChatSendButton.alpha = 1;
+			interfaceBottomBarChatSendButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_chat_send_button.on("pointerdown", () => {
+		interfaceBottomBarChatSendButton.on("pointerdown", () => {
 			sendChatMessage(this.chatInput);
 		});
 
-		interface_bottom_bar_player_button.on("pointerover", () => {
-			interface_bottom_bar_player_button.alpha = 0.001;
-			interface_bottom_bar_player_button_hovered.visible = true;
+		interfaceBottomBarPlayerButton.on("pointerover", () => {
+			interfaceBottomBarPlayerButton.alpha = 0.001;
+			interfaceBottomBarPlayerButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_player_button.on("pointerout", () => {
-			interface_bottom_bar_player_button.alpha = 1;
-			interface_bottom_bar_player_button_hovered.visible = false;
+		interfaceBottomBarPlayerButton.on("pointerout", () => {
+			interfaceBottomBarPlayerButton.alpha = 1;
+			interfaceBottomBarPlayerButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_player_button.on("pointerdown", () => {
+		interfaceBottomBarPlayerButton.on("pointerdown", () => {
 			toggleMyPlayerCard(ClientPenguin.getClient().getUsername());
 		});
 
-		interface_bottom_bar_friends_button.on("pointerover", () => {
-			interface_bottom_bar_friends_button.alpha = 0.001;
-			interface_bottom_bar_friends_button_hovered.visible = true;
+		interfaceBottomBarFriendsButton.on("pointerover", () => {
+			interfaceBottomBarFriendsButton.alpha = 0.001;
+			interfaceBottomBarFriendsButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_friends_button.on("pointerout", () => {
-			interface_bottom_bar_friends_button.alpha = 1;
-			interface_bottom_bar_friends_button_hovered.visible = false;
+		interfaceBottomBarFriendsButton.on("pointerout", () => {
+			interfaceBottomBarFriendsButton.alpha = 1;
+			interfaceBottomBarFriendsButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_friends_button.on("pointerup", () => {
+		interfaceBottomBarFriendsButton.on("pointerup", () => {
 			showFeatureNotAdded();
 		});
 
-		interface_bottom_bar_igloo_button.on("pointerover", () => {
-			interface_bottom_bar_igloo_button.alpha = 0.001;
-			interface_bottom_bar_igloo_button_hovered.visible = true;
+		interfaceBottomBarIglooButton.on("pointerover", () => {
+			interfaceBottomBarIglooButton.alpha = 0.001;
+			interfaceBottomBarIglooButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_igloo_button.on("pointerout", () => {
-			interface_bottom_bar_igloo_button.alpha = 1;
-			interface_bottom_bar_igloo_button_hovered.visible = false;
+		interfaceBottomBarIglooButton.on("pointerout", () => {
+			interfaceBottomBarIglooButton.alpha = 1;
+			interfaceBottomBarIglooButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_igloo_button.on("pointerup", () => {
+		interfaceBottomBarIglooButton.on("pointerup", () => {
 			showFeatureNotAdded();
 		});
 
-		interface_bottom_bar_settings_button.on("pointerover", () => {
-			interface_bottom_bar_settings_button.alpha = 0.001;
-			interface_bottom_bar_settings_button_hovered.visible = true;
+		interfaceBottomBarSettingsButton.on("pointerover", () => {
+			interfaceBottomBarSettingsButton.alpha = 0.001;
+			interfaceBottomBarSettingsButtonHovered.visible = true;
 		});
 
-		interface_bottom_bar_settings_button.on("pointerout", () => {
-			interface_bottom_bar_settings_button.alpha = 1;
-			interface_bottom_bar_settings_button_hovered.visible = false;
+		interfaceBottomBarSettingsButton.on("pointerout", () => {
+			interfaceBottomBarSettingsButton.alpha = 1;
+			interfaceBottomBarSettingsButtonHovered.visible = false;
 		});
 
-		interface_bottom_bar_settings_button.on("pointerdown", () => {
+		interfaceBottomBarSettingsButton.on("pointerdown", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_SETTINGS);
 		});
 
-		interface_newspaper_not_hover.on("pointerover", () => {
-			interface_newspaper_not_hover.alpha = 0.001;
-			interface_newspaper_hovered.visible = true;
+		interfaceNewspaperNotHover.on("pointerover", () => {
+			interfaceNewspaperNotHover.alpha = 0.001;
+			interfaceNewspaperHovered.visible = true;
 		});
 
-		interface_newspaper_not_hover.on("pointerout", () => {
-			interface_newspaper_not_hover.alpha = 1;
-			interface_newspaper_hovered.visible = false;
+		interfaceNewspaperNotHover.on("pointerout", () => {
+			interfaceNewspaperNotHover.alpha = 1;
+			interfaceNewspaperHovered.visible = false;
 		});
 
-		interface_newspaper_not_hover.on("pointerdown", () => {
+		interfaceNewspaperNotHover.on("pointerdown", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NEWSPAPER);
 		});
 
-		interface_mail_not_hovered.on("pointerover", () => {
-			interface_mail_not_hovered.alpha = 0.001;
-			interface_mail_hovered.visible = true;
+		interfaceMailNotHovered.on("pointerover", () => {
+			interfaceMailNotHovered.alpha = 0.001;
+			interfaceMailHovered.visible = true;
 		});
 
-		interface_mail_not_hovered.on("pointerout", () => {
-			interface_mail_not_hovered.alpha = 1;
-			interface_mail_hovered.visible = false;
+		interfaceMailNotHovered.on("pointerout", () => {
+			interfaceMailNotHovered.alpha = 1;
+			interfaceMailHovered.visible = false;
 		});
 
-		interface_mail_not_hovered.on("pointerup", () => {
+		interfaceMailNotHovered.on("pointerup", () => {
 			showFeatureNotAdded();
 		});
 
-		interface_moderator_not_hovered.on("pointerover", () => {
-			interface_moderator_not_hovered.alpha = 0.001;
-			interface_moderator_hovered.visible = true;
+		interfaceModeratorNotHovered.on("pointerover", () => {
+			interfaceModeratorNotHovered.alpha = 0.001;
+			interfaceModeratorHovered.visible = true;
 		});
 
-		interface_moderator_not_hovered.on("pointerout", () => {
-			interface_moderator_not_hovered.alpha = 1;
-			interface_moderator_hovered.visible = false;
+		interfaceModeratorNotHovered.on("pointerout", () => {
+			interfaceModeratorNotHovered.alpha = 1;
+			interfaceModeratorHovered.visible = false;
 		});
 
-		interface_moderator_not_hovered.on("pointerup", () => {
+		interfaceModeratorNotHovered.on("pointerup", () => {
 			if(getHasSafetyQuizReward()) {
 				this.sceneManager.launch(SCENE_INTERFACE_MODERATOR);
 				return;
@@ -526,17 +526,17 @@ export class InterfaceScene extends BaseScene {
 
 			this.sceneManager.launch(SCENE_INTERFACE_SAFETY_QUIZ);
 		});
-		interface_crosshair.on("pointerdown", () => {
+		interfaceCrosshair.on("pointerdown", () => {
 			this.crosshairPressed = true;
-			interface_crosshair.setFrame("crosshair/crosshairDown");
+			interfaceCrosshair.setFrame("crosshair/crosshairDown");
 		});
 
-		interface_crosshair.on("pointerup", () => {
+		interfaceCrosshair.on("pointerup", () => {
 			throwSnowballAtCrosshair(this);
 		});
 
 		this.input.on("pointermove", (pointer) => {
-			if(!interface_crosshair.visible) {
+			if(!interfaceCrosshair.visible) {
 				return;
 			}
 

@@ -48,127 +48,127 @@ export class BoilerRoomScene extends RoomScene {
 	}
 
 	createContent() {
-		// boilerroom_block
-		const boilerroom_block = this.add.image(0, 0, "boilerroom", "DefineSprite_23");
-		boilerroom_block.setOrigin(0, 0);
-		boilerroom_block.visible = false;
+		// boilerroomBlock
+		const boilerroomBlock = this.add.image(0, 0, "boilerroom", "DefineSprite_23");
+		boilerroomBlock.setOrigin(0, 0);
+		boilerroomBlock.visible = false;
 
-		// boilerroom_background
-		const boilerroom_background = this.add.image(-4.0002, -6.9991, "boilerroom", "DefineSprite_40");
-		boilerroom_background.setOrigin(0, 0);
-		boilerroom_background.scaleY = 0.9998;
+		// boilerroomBackground
+		const boilerroomBackground = this.add.image(-4.0002, -6.9991, "boilerroom", "DefineSprite_40");
+		boilerroomBackground.setOrigin(0, 0);
+		boilerroomBackground.scaleY = 0.9998;
 
-		// boilerroom_dance
-		const boilerroom_dance = this.add.image(937.2131, 499.5983, "boilerroom", "DefineSprite_42");
-		boilerroom_dance.setOrigin(0, 0);
-		boilerroom_dance.scaleX = 3.9996;
-		boilerroom_dance.scaleY = 0.4285;
-		boilerroom_dance.visible = false;
+		// boilerroomDance
+		const boilerroomDance = this.add.image(937.2131, 499.5983, "boilerroom", "DefineSprite_42");
+		boilerroomDance.setOrigin(0, 0);
+		boilerroomDance.scaleX = 3.9996;
+		boilerroomDance.scaleY = 0.4285;
+		boilerroomDance.visible = false;
 
-		// boilerroom_cave
-		const boilerroom_cave = this.add.image(469.0124, 493.9597, "boilerroom", "DefineSprite_44");
-		boilerroom_cave.setOrigin(0, 0);
-		boilerroom_cave.visible = false;
+		// boilerroomCave
+		const boilerroomCave = this.add.image(469.0124, 493.9597, "boilerroom", "DefineSprite_44");
+		boilerroomCave.setOrigin(0, 0);
+		boilerroomCave.visible = false;
 
-		// boilerroom_51
-		const boilerroom_51 = this.add.sprite(239.9, 126.9, "boilerroom", "DefineSprite_51/DefineSprite_51_0001");
-		boilerroom_51.setOrigin(0, 0);
+		// boilerroom51
+		const boilerroom51 = this.add.sprite(239.9, 126.9, "boilerroom", "DefineSprite_51/DefineSprite_51_0001");
+		boilerroom51.setOrigin(0, 0);
 
-		// boilerroom_cab3
-		const boilerroom_cab3 = this.add.sprite(735.1926, 479.3111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
-		boilerroom_cab3.setOrigin(0, 0);
+		// boilerroomCab3
+		const boilerroomCab3 = this.add.sprite(735.1926, 479.3111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
+		boilerroomCab3.setOrigin(0, 0);
 
-		// boilerroom_cab2
-		const boilerroom_cab2 = this.add.sprite(738.2926, 404.6111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
-		boilerroom_cab2.setOrigin(0, 0);
+		// boilerroomCab2
+		const boilerroomCab2 = this.add.sprite(738.2926, 404.6111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
+		boilerroomCab2.setOrigin(0, 0);
 
-		// boilerroom_cab1
-		const boilerroom_cab1 = this.add.sprite(740.9926, 329.8111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
-		boilerroom_cab1.setOrigin(0, 0);
+		// boilerroomCab1
+		const boilerroomCab1 = this.add.sprite(740.9926, 329.8111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
+		boilerroomCab1.setOrigin(0, 0);
 
-		// boilerroom_cab6
-		const boilerroom_cab6 = this.add.sprite(851.1926, 479.3111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
-		boilerroom_cab6.setOrigin(0, 0);
+		// boilerroomCab6
+		const boilerroomCab6 = this.add.sprite(851.1926, 479.3111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
+		boilerroomCab6.setOrigin(0, 0);
 
-		// boilerroom_cab5
-		const boilerroom_cab5 = this.add.sprite(854.2926, 404.6111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
-		boilerroom_cab5.setOrigin(0, 0);
+		// boilerroomCab5
+		const boilerroomCab5 = this.add.sprite(854.2926, 404.6111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
+		boilerroomCab5.setOrigin(0, 0);
 
-		// boilerroom_cab4
-		const boilerroom_cab4 = this.add.sprite(856.9926, 329.8111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
-		boilerroom_cab4.setOrigin(0, 0);
+		// boilerroomCab4
+		const boilerroomCab4 = this.add.sprite(856.9926, 329.8111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
+		boilerroomCab4.setOrigin(0, 0);
 
-		// boilerroom_dance_btn
-		const boilerroom_dance_btn = this.add.image(965.9, -1.1, "boilerroom", "Shape_64");
-		boilerroom_dance_btn.setOrigin(0, 0);
-		boilerroom_dance_btn.alpha = 0.001;
+		// boilerroomDanceBtn
+		const boilerroomDanceBtn = this.add.image(965.9, -1.1, "boilerroom", "Shape_64");
+		boilerroomDanceBtn.setOrigin(0, 0);
+		boilerroomDanceBtn.alpha = 0.001;
 
-		// boilerroom_cave_btn
-		const boilerroom_cave_btn = this.add.image(511.1789, 166.4673, "boilerroom", "Shape_75");
-		boilerroom_cave_btn.setOrigin(0, 0);
-		boilerroom_cave_btn.scaleX = 0.408;
-		boilerroom_cave_btn.scaleY = 0.408;
-		boilerroom_cave_btn.alpha = 0.001;
+		// boilerroomCaveBtn
+		const boilerroomCaveBtn = this.add.image(511.1789, 166.4673, "boilerroom", "Shape_75");
+		boilerroomCaveBtn.setOrigin(0, 0);
+		boilerroomCaveBtn.scaleX = 0.408;
+		boilerroomCaveBtn.scaleY = 0.408;
+		boilerroomCaveBtn.alpha = 0.001;
 
-		// boilerroom_cave_btn_down_over_up
-		const boilerroom_cave_btn_down_over_up = this.add.image(502.8151, 165.0393, "boilerroom", "Shape_66");
-		boilerroom_cave_btn_down_over_up.setOrigin(0, 0);
-		boilerroom_cave_btn_down_over_up.scaleX = 0.408;
-		boilerroom_cave_btn_down_over_up.scaleY = 0.408;
+		// boilerroomCaveBtnDownOverUp
+		const boilerroomCaveBtnDownOverUp = this.add.image(502.8151, 165.0393, "boilerroom", "Shape_66");
+		boilerroomCaveBtnDownOverUp.setOrigin(0, 0);
+		boilerroomCaveBtnDownOverUp.scaleX = 0.408;
+		boilerroomCaveBtnDownOverUp.scaleY = 0.408;
 
-		// boilerroom_cave_btn_up
-		const boilerroom_cave_btn_up = this.add.image(524.1937, 189.1515, "boilerroom", "Shape_67");
-		boilerroom_cave_btn_up.setOrigin(0, 0);
-		boilerroom_cave_btn_up.scaleX = 0.408;
-		boilerroom_cave_btn_up.scaleY = 0.408;
+		// boilerroomCaveBtnUp
+		const boilerroomCaveBtnUp = this.add.image(524.1937, 189.1515, "boilerroom", "Shape_67");
+		boilerroomCaveBtnUp.setOrigin(0, 0);
+		boilerroomCaveBtnUp.scaleX = 0.408;
+		boilerroomCaveBtnUp.scaleY = 0.408;
 
-		// boilerroom_cave_btn_down_over
-		const boilerroom_cave_btn_down_over = this.add.image(526.7233, 195.5569, "boilerroom", "Shape_72");
-		boilerroom_cave_btn_down_over.setOrigin(0, 0);
-		boilerroom_cave_btn_down_over.scaleX = 0.408;
-		boilerroom_cave_btn_down_over.scaleY = 0.408;
-		boilerroom_cave_btn_down_over.visible = false;
+		// boilerroomCaveBtnDownOver
+		const boilerroomCaveBtnDownOver = this.add.image(526.7233, 195.5569, "boilerroom", "Shape_72");
+		boilerroomCaveBtnDownOver.setOrigin(0, 0);
+		boilerroomCaveBtnDownOver.scaleX = 0.408;
+		boilerroomCaveBtnDownOver.scaleY = 0.408;
+		boilerroomCaveBtnDownOver.visible = false;
 
-		// boilerroom_cave_btn_down_over_2
-		const boilerroom_cave_btn_down_over_2 = this.add.image(565.4256, 364.1261, "boilerroom", "DefineSprite_74");
-		boilerroom_cave_btn_down_over_2.setOrigin(0, 0);
-		boilerroom_cave_btn_down_over_2.scaleX = 0.1703;
-		boilerroom_cave_btn_down_over_2.scaleY = 0.1735;
-		boilerroom_cave_btn_down_over_2.angle = 32.2108;
-		boilerroom_cave_btn_down_over_2.visible = false;
+		// boilerroomCaveBtnDownOver2
+		const boilerroomCaveBtnDownOver2 = this.add.image(565.4256, 364.1261, "boilerroom", "DefineSprite_74");
+		boilerroomCaveBtnDownOver2.setOrigin(0, 0);
+		boilerroomCaveBtnDownOver2.scaleX = 0.1703;
+		boilerroomCaveBtnDownOver2.scaleY = 0.1735;
+		boilerroomCaveBtnDownOver2.angle = 32.2108;
+		boilerroomCaveBtnDownOver2.visible = false;
 
-		// boilerroom_cave_btn_down_over_up_2
-		const boilerroom_cave_btn_down_over_up_2 = this.add.image(525.5605, 219.8323, "boilerroom", "DefineSprite_69");
-		boilerroom_cave_btn_down_over_up_2.setOrigin(0, 0);
-		boilerroom_cave_btn_down_over_up_2.scaleX = 0.204;
-		boilerroom_cave_btn_down_over_up_2.scaleY = 0.204;
+		// boilerroomCaveBtnDownOverUp2
+		const boilerroomCaveBtnDownOverUp2 = this.add.image(525.5605, 219.8323, "boilerroom", "DefineSprite_69");
+		boilerroomCaveBtnDownOverUp2.setOrigin(0, 0);
+		boilerroomCaveBtnDownOverUp2.scaleX = 0.204;
+		boilerroomCaveBtnDownOverUp2.scaleY = 0.204;
 
-		// boilerroom_cave_btn_up_2
-		const boilerroom_cave_btn_up_2 = this.add.image(599.0802, 358.2631, "boilerroom", "DefineSprite_71");
-		boilerroom_cave_btn_up_2.setOrigin(0, 0);
-		boilerroom_cave_btn_up_2.scaleX = 0.204;
-		boilerroom_cave_btn_up_2.scaleY = 0.204;
+		// boilerroomCaveBtnUp2
+		const boilerroomCaveBtnUp2 = this.add.image(599.0802, 358.2631, "boilerroom", "DefineSprite_71");
+		boilerroomCaveBtnUp2.setOrigin(0, 0);
+		boilerroomCaveBtnUp2.scaleX = 0.204;
+		boilerroomCaveBtnUp2.scaleY = 0.204;
 
-		// boilerroom_archives_btn
-		const boilerroom_archives_btn = this.add.zone(1427.5, 853.75, 96, 107.5);
+		// boilerroomArchivesBtn
+		const boilerroomArchivesBtn = this.add.zone(1427.5, 853.75, 96, 107.5);
 
-		// boilerroom_archives_btn_up
-		const boilerroom_archives_btn_up = this.add.image(1379.5, 810.2, "boilerroom", "Shape_77");
-		boilerroom_archives_btn_up.setOrigin(0, 0);
+		// boilerroomArchivesBtnUp
+		const boilerroomArchivesBtnUp = this.add.image(1379.5, 810.2, "boilerroom", "Shape_77");
+		boilerroomArchivesBtnUp.setOrigin(0, 0);
 
-		// boilerroom_archives_btn_down_over
-		const boilerroom_archives_btn_down_over = this.add.image(1379.5, 800, "boilerroom", "Shape_79");
-		boilerroom_archives_btn_down_over.setOrigin(0, 0);
-		boilerroom_archives_btn_down_over.visible = false;
+		// boilerroomArchivesBtnDownOver
+		const boilerroomArchivesBtnDownOver = this.add.image(1379.5, 800, "boilerroom", "Shape_79");
+		boilerroomArchivesBtnDownOver.setOrigin(0, 0);
+		boilerroomArchivesBtnDownOver.visible = false;
 
-		// boilerroom_archives_btn_down_over_up
-		const boilerroom_archives_btn_down_over_up = this.add.image(1383.5, 814.2, "boilerroom", "Shape_78");
-		boilerroom_archives_btn_down_over_up.setOrigin(0, 0);
+		// boilerroomArchivesBtnDownOverUp
+		const boilerroomArchivesBtnDownOverUp = this.add.image(1383.5, 814.2, "boilerroom", "Shape_78");
+		boilerroomArchivesBtnDownOverUp.setOrigin(0, 0);
 
-		// boilerroom_archives_btn_down_over_2
-		const boilerroom_archives_btn_down_over_2 = this.add.image(1395.8, 804, "boilerroom", "Shape_80");
-		boilerroom_archives_btn_down_over_2.setOrigin(0, 0);
-		boilerroom_archives_btn_down_over_2.visible = false;
+		// boilerroomArchivesBtnDownOver2
+		const boilerroomArchivesBtnDownOver2 = this.add.image(1395.8, 804, "boilerroom", "Shape_80");
+		boilerroomArchivesBtnDownOver2.setOrigin(0, 0);
+		boilerroomArchivesBtnDownOver2.visible = false;
 
 		// Creating animations starts here
 		createAnimation({
@@ -204,95 +204,95 @@ export class BoilerRoomScene extends RoomScene {
 			"repeat": 0
 		});
 
-		boilerroom_51.play("boilerroom_51_animation_play");
+		boilerroom51.play("boilerroom_51_animation_play");
 		// Creating animations ends here
 
-		// boiler_room_walking_trigger
-		const boiler_room_walking_trigger = this.physics.add.sprite(762, 453, "boiler_room_walking_trigger");
-		boiler_room_walking_trigger.alpha = 0.001;
-		boiler_room_walking_trigger.alphaTopLeft = 0.001;
-		boiler_room_walking_trigger.alphaTopRight = 0.001;
-		boiler_room_walking_trigger.alphaBottomLeft = 0.001;
-		boiler_room_walking_trigger.alphaBottomRight = 0.001;
-		boiler_room_walking_trigger.body.setSize(1520, 917, false);
+		// boilerRoomWalkingTrigger
+		const boilerRoomWalkingTrigger = this.physics.add.sprite(762, 453, "boiler_room_walking_trigger");
+		boilerRoomWalkingTrigger.alpha = 0.001;
+		boilerRoomWalkingTrigger.alphaTopLeft = 0.001;
+		boilerRoomWalkingTrigger.alphaTopRight = 0.001;
+		boilerRoomWalkingTrigger.alphaBottomLeft = 0.001;
+		boilerRoomWalkingTrigger.alphaBottomRight = 0.001;
+		boilerRoomWalkingTrigger.body.setSize(1520, 917, false);
 
-		// boiler_room_dance_club_trigger
-		const boiler_room_dance_club_trigger = this.add.ellipse(1037, 497, 128, 128);
-		boiler_room_dance_club_trigger.scaleX = 0.7584106997209328;
-		boiler_room_dance_club_trigger.scaleY = 0.516698858554303;
-		boiler_room_dance_club_trigger.alpha = 0.001;
-		boiler_room_dance_club_trigger.isFilled = true;
-		this.physics.add.existing(boiler_room_dance_club_trigger);
+		// boilerRoomDanceClubTrigger
+		const boilerRoomDanceClubTrigger = this.add.ellipse(1037, 497, 128, 128);
+		boilerRoomDanceClubTrigger.scaleX = 0.7584106997209328;
+		boilerRoomDanceClubTrigger.scaleY = 0.516698858554303;
+		boilerRoomDanceClubTrigger.alpha = 0.001;
+		boilerRoomDanceClubTrigger.isFilled = true;
+		this.physics.add.existing(boilerRoomDanceClubTrigger);
 
-		// boiler_room_cave_trigger
-		const boiler_room_cave_trigger = this.add.ellipse(593, 484, 128, 128);
-		boiler_room_cave_trigger.scaleX = 1.042483966965941;
-		boiler_room_cave_trigger.scaleY = 0.516698858554303;
-		boiler_room_cave_trigger.alpha = 0.001;
-		boiler_room_cave_trigger.isFilled = true;
-		this.physics.add.existing(boiler_room_cave_trigger);
+		// boilerRoomCaveTrigger
+		const boilerRoomCaveTrigger = this.add.ellipse(593, 484, 128, 128);
+		boilerRoomCaveTrigger.scaleX = 1.042483966965941;
+		boilerRoomCaveTrigger.scaleY = 0.516698858554303;
+		boilerRoomCaveTrigger.alpha = 0.001;
+		boilerRoomCaveTrigger.isFilled = true;
+		this.physics.add.existing(boilerRoomCaveTrigger);
 
 		this.collisionMap = this.createCollisionMap(this, 762, 453, "boiler_room_walking_trigger");
 
 		// Setting triggers starts here
-		this.triggers.push([boiler_room_walking_trigger, () => {
+		this.triggers.push([boilerRoomWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
-		this.triggers.push([boiler_room_dance_club_trigger, () => {
+		this.triggers.push([boilerRoomDanceClubTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB);
 		}]);
 
-		this.triggers.push([boiler_room_cave_trigger, () => {
+		this.triggers.push([boilerRoomCaveTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_CAVE);
 		}]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here
-		boilerroom_dance_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		boilerroom_cave_btn.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		boilerroom_archives_btn.setInteractive({ useHandCursor: true });
-		boilerroom_cab1.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		boilerroomDanceBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		boilerroomCaveBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		boilerroomArchivesBtn.setInteractive({ useHandCursor: true });
+		boilerroomCab1.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		addHint(this, boilerroom_cab1, "archives_hint", 807.2, 320.6);
+		addHint(this, boilerroomCab1, "archives_hint", 807.2, 320.6);
 
-		boilerroom_cave_btn.on("pointerover", () => {
-			boilerroom_cave_btn_up.visible = false;
-			boilerroom_cave_btn_up_2.visible = false;
-			boilerroom_cave_btn_down_over.visible = true;
-			boilerroom_cave_btn_down_over_2.visible = true;
+		boilerroomCaveBtn.on("pointerover", () => {
+			boilerroomCaveBtnUp.visible = false;
+			boilerroomCaveBtnUp2.visible = false;
+			boilerroomCaveBtnDownOver.visible = true;
+			boilerroomCaveBtnDownOver2.visible = true;
 			this.audioManager.play("boilerroom_sfx_DoorOpen");
 		});
 
-		boilerroom_cave_btn.on("pointerout", () => {
-			boilerroom_cave_btn_up.visible = true;
-			boilerroom_cave_btn_up_2.visible = true;
-			boilerroom_cave_btn_down_over.visible = false;
-			boilerroom_cave_btn_down_over_2.visible = false;
+		boilerroomCaveBtn.on("pointerout", () => {
+			boilerroomCaveBtnUp.visible = true;
+			boilerroomCaveBtnUp2.visible = true;
+			boilerroomCaveBtnDownOver.visible = false;
+			boilerroomCaveBtnDownOver2.visible = false;
 			this.audioManager.play("boilerroom_sfx_DoorClose");
 		});
 
-		boilerroom_archives_btn.on("pointerover", () => {
-			boilerroom_archives_btn_up.visible = false;
-			boilerroom_archives_btn_down_over.visible = true;
-			boilerroom_archives_btn_down_over_2.visible = true;
+		boilerroomArchivesBtn.on("pointerover", () => {
+			boilerroomArchivesBtnUp.visible = false;
+			boilerroomArchivesBtnDownOver.visible = true;
+			boilerroomArchivesBtnDownOver2.visible = true;
 		});
 
-		boilerroom_archives_btn.on("pointerout", () => {
-			boilerroom_archives_btn_up.visible = true;
-			boilerroom_archives_btn_down_over.visible = false;
-			boilerroom_archives_btn_down_over_2.visible = false;
+		boilerroomArchivesBtn.on("pointerout", () => {
+			boilerroomArchivesBtnUp.visible = true;
+			boilerroomArchivesBtnDownOver.visible = false;
+			boilerroomArchivesBtnDownOver2.visible = false;
 		});
 
-		boilerroom_cab1.on("pointerover", () => {
-			boilerroom_cab1.play("boilerroom_cab1_animation_play");
+		boilerroomCab1.on("pointerover", () => {
+			boilerroomCab1.play("boilerroom_cab1_animation_play");
 			this.audioManager.play("boilerroom_sound_60");
 		});
 
-		boilerroom_cab1.on("pointerout", () => {
-			boilerroom_cab1.play("boilerroom_cab1_animation_2_play");
+		boilerroomCab1.on("pointerout", () => {
+			boilerroomCab1.play("boilerroom_cab1_animation_2_play");
 			this.audioManager.play("boilerroom_sound_61");
 		});
 		// All interactive events end here
