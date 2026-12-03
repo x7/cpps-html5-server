@@ -24,6 +24,13 @@ export class LoginScene extends BaseScene {
 			name: "loginscreen",
 			paths: ["assets/login/loginscreen-pack.json"]
 		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.FONT,
+			name: "cpBurbankSmall",
+			paths: ["assets/fonts/cpBurbankSmall.ttf"]
+		});
 	}
 
 	async createContent() {
@@ -81,11 +88,11 @@ export class LoginScene extends BaseScene {
 			box-sizing: border-box;
 			width: 400px;
 			height: 46px;
-			font-size: 30px;
+			font-size: 40px;
 			line-height: 46px;
 			border: none;
 			padding: 0 4px;
-			font-family: Arial, sans-serif;
+			font-family: cpBurbankSmall, Arial, sans-serif;
 			background: transparent;
 			color: #000000;
 			caret-color: #000000;

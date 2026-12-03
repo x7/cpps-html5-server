@@ -5,6 +5,7 @@ import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_PLAZA, SCENE_ROOM_SNOW_FORTS, SCENE_ROO
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SNOW_FORTS_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { hitClockTarget, updateClockTower } from "./snowfortsHelper";
 
 const ROOM_SOUNDS = [
 	"snowforts_sound_203.mp3"
@@ -25,6 +26,27 @@ export class SnowFortsScene extends RoomScene {
 			type: ASSET_TYPES.PACK,
 			name: "snowforts",
 			paths: ["assets/world/rooms/snowforts/snowforts-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "snowfortsclock",
+			paths: ["assets/world/rooms/snowforts/snowfortsclock-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.FONT,
+			name: "cplcd",
+			paths: ["assets/fonts/cplcd.ttf"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.FONT,
+			name: "cpCCComicrazyBoldItal",
+			paths: ["assets/fonts/cpCCComicrazyBoldItal.ttf"]
 		});
 
 		this.assetManager.load({
@@ -76,8 +98,39 @@ export class SnowFortsScene extends RoomScene {
 		snowforts_plaza_btn.alpha = 0.001;
 
 		// snowforts_clocktower
-		const snowforts_clocktower = this.add.image(956.8, -13.9, "snowforts", "snowforts_clocktower_idle_0001");
+		const snowforts_clocktower = this.add.sprite(954, -17, "snowfortsclock", "clocktower/clocktower0001");
 		snowforts_clocktower.setOrigin(0, 0);
+
+		// snowforts_clocktower_time_text
+		const snowforts_clocktower_time_text = this.add.text(1099, 174, "", {
+			fontFamily: "cplcd",
+			fontSize: "56px",
+			color: "#dbedf0",
+			align: "center"
+		});
+		snowforts_clocktower_time_text.setOrigin(0.5, 0.5);
+		snowforts_clocktower_time_text.scaleY = 1.514;
+		snowforts_clocktower_time_text.angle = 1.05;
+
+		// snowforts_clocktower_meridiem_text
+		const snowforts_clocktower_meridiem_text = this.add.text(1159, 160, "", {
+			fontFamily: "cplcd",
+			fontSize: "36px",
+			color: "#dbedf0"
+		});
+		snowforts_clocktower_meridiem_text.setOrigin(0, 0.5);
+		snowforts_clocktower_meridiem_text.angle = -1;
+
+		// snowforts_clocktower_day_text
+		const snowforts_clocktower_day_text = this.add.text(1116, 234, "", {
+			fontFamily: "cpCCComicrazyBoldItal",
+			fontSize: "16px",
+			color: "#ffffff",
+			align: "center"
+		});
+		snowforts_clocktower_day_text.setOrigin(0.5, 0.5);
+		snowforts_clocktower_day_text.scaleX = 0.91;
+		snowforts_clocktower_day_text.angle = 4.3;
 
 		// snowforts_254
 		const snowforts_254 = this.add.image(1284.6, 576.4, "snowforts", "DefineSprite_254");
@@ -193,6 +246,17 @@ export class SnowFortsScene extends RoomScene {
 			"repeat": -1
 		});
 
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "snowforts_clocktower_hit_animation",
+			"phaserAnimationKey": "snowforts_clocktower_hit_animation_play",
+			"textureKey": "snowfortsclock",
+			"framePrefix": "clocktower/clocktower",
+			"frames": [...Array.from({ length: 11 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
 		snowforts_orangeflag.play("snowforts_orangeflag_animation_play");
 		snowforts_orangeflag_2.play("snowforts_orangeflag_2_animation_play");
 		// Creating animations ends here
@@ -255,6 +319,23 @@ export class SnowFortsScene extends RoomScene {
 		snowforts_rink_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		snowforts_plaza_btn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		// Setting all interactives sprites ends here
+
+		updateClockTower(snowforts_clocktower_time_text, snowforts_clocktower_meridiem_text, snowforts_clocktower_day_text);
+		this.time.addEvent({
+			delay: 1000,
+			loop: true,
+			callback: () => {
+				updateClockTower(snowforts_clocktower_time_text, snowforts_clocktower_meridiem_text, snowforts_clocktower_day_text);
+			}
+		});
+
+		this.events.on("snowball-land", (snowBallManager, snowball, x, y) => {
+			hitClockTarget(snowforts_clocktower, snowBallManager, snowball, x, y);
+		});
+
+		this.events.once("shutdown", () => {
+			this.events.off("snowball-land");
+		});
 
 		this.audioManager.play(SNOW_FORTS_ROOM_MUSIC);
 

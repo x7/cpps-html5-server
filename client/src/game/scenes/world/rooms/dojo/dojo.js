@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../sceneNames";
+import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_DOJO_INSTRUCTIONS, SCENE_CLOSEUP_NINJA_BELTS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -887,6 +887,14 @@ export class DojoScene extends RoomScene {
 			dojo_game_btn_4_down_over_7.visible = false;
 		});
 
+		dojo_poster_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_NINJA_BELTS);
+		});
+
+		dojo_instructions_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_DOJO_INSTRUCTIONS);
+		});
+
 		dojo_poster_btn.on("pointerover", () => {
 			dojo_poster_btn_down_over.visible = true;
 		});
@@ -919,6 +927,10 @@ export class DojoScene extends RoomScene {
 		dojo_card_icon_btn.on("pointerout", () => {
 			dojo_card_icon_btn_up.visible = true;
 			dojo_card_icon_btn_down_over.visible = false;
+		});
+
+		dojo_ninja_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_NINJA);
 		});
 
 		dojo_ninja_btn.on("pointerover", () => {

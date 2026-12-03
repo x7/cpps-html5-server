@@ -65,3 +65,94 @@ export function throwSnowballAtCrosshair(scene) {
     client.throwSnowball(x, y);
     throwSnowballPacket(x, y);
 }
+export function createChatLogLines(scene) {
+    const maxLines = 19;
+    scene.chatLogLines = [];
+
+    for(let i = 0; i < maxLines; i++) {
+        const line = scene.add.text(-357, -68 - i * 40, "", {
+            fontFamily: "cpBurbankSmall",
+            fontSize: "24px",
+            color: "#000000"
+        });
+        line.visible = false;
+        scene.chatLog.add(line);
+        scene.chatLogLines.push(line);
+    }
+}
+
+export function addChatLogMessage(scene, username, message) {
+    if(scene == null || scene.chatLogMessages == null) {
+        return;
+    }
+
+    scene.chatLogMessages.push(`${username}: ${message}`);
+    updateChatLog(scene);
+}
+
+export function clearChatLog(scene) {
+    if(scene == null || scene.chatLogMessages == null) {
+        return;
+    }
+
+    scene.chatLogMessages = [];
+    updateChatLog(scene);
+}
+
+export function updateChatLog(scene) {
+    if(scene.chatLog == null || !scene.chatLog.active) {
+        return;
+    }
+
+    const visibleLines = Math.floor((scene.chatLog.y / 2 - 30) / 20);
+    const messages = scene.chatLogMessages;
+    scene.chatLogPanel.visible = scene.chatLogOpen;
+
+    for(const [index, line] of scene.chatLogLines.entries()) {
+        line.text = messages[messages.length - 1 - index] ?? "";
+        line.visible = scene.chatLogOpen && index < visibleLines;
+    }
+}
+
+export function dragChatLog(scene, y) {
+    const top = 12;
+    const bottom = 840;
+
+    scene.chatLog.y = Math.min(Math.max(y, top), bottom);
+    scene.chatLogDragged = true;
+    scene.chatLogOpen = true;
+    updateChatLog(scene);
+}
+
+export function releaseChatLog(scene) {
+    const closedY = 12;
+    const openY = 220;
+
+    if(scene.chatLogDragged) {
+        scene.chatLogDragged = false;
+        setChatLogArrow(scene);
+        return;
+    }
+
+    if(scene.chatLog.y > 80) {
+        scene.chatLog.y = closedY;
+        scene.chatLogOpen = false;
+        setChatLogArrow(scene);
+        updateChatLog(scene);
+        return;
+    }
+
+    scene.chatLog.y = openY;
+    scene.chatLogOpen = true;
+    setChatLogArrow(scene);
+    updateChatLog(scene);
+}
+
+function setChatLogArrow(scene) {
+    if(scene.chatLog.y > 80) {
+        scene.chatLogTab.setFrame("chatlog/tabopen");
+        return;
+    }
+
+    scene.chatLogTab.setFrame("chatlog/tabclosed");
+}

@@ -59,8 +59,12 @@ export class DojoCourtYardScene extends RoomScene {
 		dojocourtyard_weather_effects.setOrigin(0, 0);
 
 		// dojocourtyard_cache_bitmap_background
-		const dojocourtyard_cache_bitmap_background = this.add.sprite(-116, -19, "dojocourtyard", "dojocourtyard_cache_bitmap_background_idle_0001");
+		const dojocourtyard_cache_bitmap_background = this.add.image(-116, -19, "dojocourtyard", "dojocourtyard_cache_bitmap_background_idle_0001");
 		dojocourtyard_cache_bitmap_background.setOrigin(0, 0);
+
+		// dojocourtyard_cache_bitmap_background_animated
+		const dojocourtyard_cache_bitmap_background_animated = this.add.sprite(237, 73, "dojocourtyard", "dojocourtyard_cache_bitmap_background_anim_0001");
+		dojocourtyard_cache_bitmap_background_animated.setOrigin(0, 0);
 
 		// dojocourtyard_background_333
 		const dojocourtyard_background_333 = this.add.image(-89.0328, -81.0748, "dojocourtyard", "DefineSprite_333");
@@ -164,7 +168,7 @@ export class DojoCourtYardScene extends RoomScene {
 			"logicalAnimationKey": "dojocourtyard_cache_bitmap_background_idle",
 			"phaserAnimationKey": "dojocourtyard_cache_bitmap_background_idle_play",
 			"textureKey": "dojocourtyard",
-			"framePrefix": "dojocourtyard_cache_bitmap_background_idle_",
+			"framePrefix": "dojocourtyard_cache_bitmap_background_anim_",
 			"frames": Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": -1
@@ -181,7 +185,7 @@ export class DojoCourtYardScene extends RoomScene {
 			"repeat": -1
 		});
 
-		dojocourtyard_cache_bitmap_background.play("dojocourtyard_cache_bitmap_background_idle_play");
+		dojocourtyard_cache_bitmap_background_animated.play("dojocourtyard_cache_bitmap_background_idle_play");
 		dojocourtyard_background_333_332.visible = true;
 		dojocourtyard_background_333_332.play("dojocourtyard_background_333_332_animation_play");
 		// Creating animations ends here

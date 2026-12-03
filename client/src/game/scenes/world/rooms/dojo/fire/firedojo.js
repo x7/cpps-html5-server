@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../../assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
-import { SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO } from "../../../../sceneNames";
+import { SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND, SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_FIRE_ROOM_MUSIC } from "../../../../../audio/audioConstants";
@@ -725,6 +725,14 @@ export class FireDojoScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		firedojo_poster_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_FIRE_LEGEND);
+		});
+
+		firedojo_poster_btn_2.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_FIRE_INSTRUCTIONS);
+		});
+
 		firedojo_poster_btn.on("pointerover", () => {
 			firedojo_poster_btn_down_over.visible = true;
 		});

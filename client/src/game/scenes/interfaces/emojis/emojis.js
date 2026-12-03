@@ -267,47 +267,26 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Setting all interactives sprites starts here
         interface_emoji_happy_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_happy_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_smile_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_smile_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_coffee_cup_button.setInteractive({ useHandCursor: true });
-        interface_emoji_coffee_cup_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_straight_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_straight_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_sad_frown_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_sad_frown_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_gaming_button.setInteractive({ useHandCursor: true });
-        interface_emoji_gaming_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_shocked_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_shocked_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_tongue_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_tongue_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_popcorn_button.setInteractive({ useHandCursor: true });
-        interface_emoji_popcorn_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_wink_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_wink_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_vomit_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_vomit_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_pizza_button.setInteractive({ useHandCursor: true });
-        interface_emoji_pizza_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_angry_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_angry_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_lonely_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_lonely_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_pink_ice_cream_button.setInteractive({ useHandCursor: true });
-        interface_emoji_pink_ice_cream_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_sidewards_straight_face_button.setInteractive({ useHandCursor: true });
-        interface_emoji_sidewards_straight_face_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_birthday_cake_button.setInteractive({ useHandCursor: true });
-        interface_emoji_birthday_cake_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_green_leaf_button.setInteractive({ useHandCursor: true });
-        interface_emoji_green_leaf_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_red_heart_button.setInteractive({ useHandCursor: true });
-        interface_emoji_red_heart_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_lightbulb_button.setInteractive({ useHandCursor: true });
-        interface_emoji_lightbulb_button_hover.setInteractive({ useHandCursor: true });
         interface_emoji_yellow_flower_button.setInteractive({ useHandCursor: true });
-        interface_emoji_yellow_flower_button_hover.setInteractive({ useHandCursor: true });
         // Setting all interactives sprites ends here
 
         const client = ClientPenguin.getClient();
@@ -315,16 +294,16 @@ export class InterfaceEmojiScene extends BaseScene {
         // All interactive events start here
         // Happy Face
         interface_emoji_happy_face_button.on("pointerover", () => {
-            interface_emoji_happy_face_button.visible = false;
+            interface_emoji_happy_face_button.alpha = 0.001;
             interface_emoji_happy_face_button_hover.visible = true;
         });
 
-        interface_emoji_happy_face_button_hover.on("pointerout", () => {
-            interface_emoji_happy_face_button.visible = true;
+        interface_emoji_happy_face_button.on("pointerout", () => {
+            interface_emoji_happy_face_button.alpha = 1;
             interface_emoji_happy_face_button_hover.visible = false;
         });
 
-        interface_emoji_happy_face_button_hover.on("pointerdown", () => {
+        interface_emoji_happy_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_HAPPY_FACE);
             sendChatPacket("", EMOJI_HAPPY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -332,16 +311,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Smile Face
         interface_emoji_smile_face_button.on("pointerover", () => {
-            interface_emoji_smile_face_button.visible = false;
+            interface_emoji_smile_face_button.alpha = 0.001;
             interface_emoji_smile_face_button_hover.visible = true;
         });
 
-        interface_emoji_smile_face_button_hover.on("pointerout", () => {
-            interface_emoji_smile_face_button.visible = true;
+        interface_emoji_smile_face_button.on("pointerout", () => {
+            interface_emoji_smile_face_button.alpha = 1;
             interface_emoji_smile_face_button_hover.visible = false;
         });
 
-        interface_emoji_smile_face_button_hover.on("pointerdown", () => {
+        interface_emoji_smile_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_SMILE_FACE);
             sendChatPacket("", EMOJI_SMILE_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -349,16 +328,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Coffee Cup
         interface_emoji_coffee_cup_button.on("pointerover", () => {
-            interface_emoji_coffee_cup_button.visible = false;
+            interface_emoji_coffee_cup_button.alpha = 0.001;
             interface_emoji_coffee_cup_button_hover.visible = true;
         });
 
-        interface_emoji_coffee_cup_button_hover.on("pointerout", () => {
-            interface_emoji_coffee_cup_button.visible = true;
+        interface_emoji_coffee_cup_button.on("pointerout", () => {
+            interface_emoji_coffee_cup_button.alpha = 1;
             interface_emoji_coffee_cup_button_hover.visible = false;
         });
 
-        interface_emoji_coffee_cup_button_hover.on("pointerdown", () => {
+        interface_emoji_coffee_cup_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_COFFEE_CUP);
             sendChatPacket("", EMOJI_COFFEE_CUP);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -366,16 +345,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Straight Face
         interface_emoji_straight_face_button.on("pointerover", () => {
-            interface_emoji_straight_face_button.visible = false;
+            interface_emoji_straight_face_button.alpha = 0.001;
             interface_emoji_straight_face_button_hover.visible = true;
         });
 
-        interface_emoji_straight_face_button_hover.on("pointerout", () => {
-            interface_emoji_straight_face_button.visible = true;
+        interface_emoji_straight_face_button.on("pointerout", () => {
+            interface_emoji_straight_face_button.alpha = 1;
             interface_emoji_straight_face_button_hover.visible = false;
         });
 
-        interface_emoji_straight_face_button_hover.on("pointerdown", () => {
+        interface_emoji_straight_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_STRAIGHT_FACE);
             sendChatPacket("", EMOJI_STRAIGHT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -383,16 +362,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Sad Frown Face
         interface_emoji_sad_frown_face_button.on("pointerover", () => {
-            interface_emoji_sad_frown_face_button.visible = false;
+            interface_emoji_sad_frown_face_button.alpha = 0.001;
             interface_emoji_sad_frown_face_button_hover.visible = true;
         });
 
-        interface_emoji_sad_frown_face_button_hover.on("pointerout", () => {
-            interface_emoji_sad_frown_face_button.visible = true;
+        interface_emoji_sad_frown_face_button.on("pointerout", () => {
+            interface_emoji_sad_frown_face_button.alpha = 1;
             interface_emoji_sad_frown_face_button_hover.visible = false;
         });
 
-        interface_emoji_sad_frown_face_button_hover.on("pointerdown", () => {
+        interface_emoji_sad_frown_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_FROWN_FACE);
             sendChatPacket("", EMOJI_FROWN_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -400,16 +379,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Gaming
         interface_emoji_gaming_button.on("pointerover", () => {
-            interface_emoji_gaming_button.visible = false;
+            interface_emoji_gaming_button.alpha = 0.001;
             interface_emoji_gaming_button_hover.visible = true;
         });
 
-        interface_emoji_gaming_button_hover.on("pointerout", () => {
-            interface_emoji_gaming_button.visible = true;
+        interface_emoji_gaming_button.on("pointerout", () => {
+            interface_emoji_gaming_button.alpha = 1;
             interface_emoji_gaming_button_hover.visible = false;
         });
 
-        interface_emoji_gaming_button_hover.on("pointerdown", () => {
+        interface_emoji_gaming_button.on("pointerdown", () => {
            client.sendChatEmoji(EMOJI_GAME_STICK);
            sendChatPacket("", EMOJI_GAME_STICK);
            this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -417,16 +396,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Shocked Face
         interface_emoji_shocked_face_button.on("pointerover", () => {
-            interface_emoji_shocked_face_button.visible = false;
+            interface_emoji_shocked_face_button.alpha = 0.001;
             interface_emoji_shocked_face_button_hover.visible = true;
         });
 
-        interface_emoji_shocked_face_button_hover.on("pointerout", () => {
-            interface_emoji_shocked_face_button.visible = true;
+        interface_emoji_shocked_face_button.on("pointerout", () => {
+            interface_emoji_shocked_face_button.alpha = 1;
             interface_emoji_shocked_face_button_hover.visible = false;
         });
 
-        interface_emoji_shocked_face_button_hover.on("pointerdown", () => {
+        interface_emoji_shocked_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_SHOCKED_FACE);
             sendChatPacket("", EMOJI_SHOCKED_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -434,16 +413,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Tongue Face
         interface_emoji_tongue_face_button.on("pointerover", () => {
-            interface_emoji_tongue_face_button.visible = false;
+            interface_emoji_tongue_face_button.alpha = 0.001;
             interface_emoji_tongue_face_button_hover.visible = true;
         });
 
-        interface_emoji_tongue_face_button_hover.on("pointerout", () => {
-            interface_emoji_tongue_face_button.visible = true;
+        interface_emoji_tongue_face_button.on("pointerout", () => {
+            interface_emoji_tongue_face_button.alpha = 1;
             interface_emoji_tongue_face_button_hover.visible = false;
         });
 
-        interface_emoji_tongue_face_button_hover.on("pointerdown", () => {
+        interface_emoji_tongue_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_TOUNGE_OUT_FACE);
             sendChatPacket("", EMOJI_TOUNGE_OUT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -451,16 +430,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Popcorn
         interface_emoji_popcorn_button.on("pointerover", () => {
-            interface_emoji_popcorn_button.visible = false;
+            interface_emoji_popcorn_button.alpha = 0.001;
             interface_emoji_popcorn_button_hover.visible = true;
         });
 
-        interface_emoji_popcorn_button_hover.on("pointerout", () => {
-            interface_emoji_popcorn_button.visible = true;
+        interface_emoji_popcorn_button.on("pointerout", () => {
+            interface_emoji_popcorn_button.alpha = 1;
             interface_emoji_popcorn_button_hover.visible = false;
         });
 
-        interface_emoji_popcorn_button_hover.on("pointerdown", () => {
+        interface_emoji_popcorn_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_POPCORN);
             sendChatPacket("", EMOJI_POPCORN);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -468,16 +447,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Wink Face
         interface_emoji_wink_face_button.on("pointerover", () => {
-            interface_emoji_wink_face_button.visible = false;
+            interface_emoji_wink_face_button.alpha = 0.001;
             interface_emoji_wink_face_button_hover.visible = true;
         });
 
-        interface_emoji_wink_face_button_hover.on("pointerout", () => {
-            interface_emoji_wink_face_button.visible = true;
+        interface_emoji_wink_face_button.on("pointerout", () => {
+            interface_emoji_wink_face_button.alpha = 1;
             interface_emoji_wink_face_button_hover.visible = false;
         });
 
-        interface_emoji_wink_face_button_hover.on("pointerdown", () => {
+        interface_emoji_wink_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_WINK_FACE);
             sendChatPacket("", EMOJI_WINK_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -485,16 +464,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Vomit Face
         interface_emoji_vomit_face_button.on("pointerover", () => {
-            interface_emoji_vomit_face_button.visible = false;
+            interface_emoji_vomit_face_button.alpha = 0.001;
             interface_emoji_vomit_face_button_hover.visible = true;
         });
 
-        interface_emoji_vomit_face_button_hover.on("pointerout", () => {
-            interface_emoji_vomit_face_button.visible = true;
+        interface_emoji_vomit_face_button.on("pointerout", () => {
+            interface_emoji_vomit_face_button.alpha = 1;
             interface_emoji_vomit_face_button_hover.visible = false;
         });
 
-        interface_emoji_vomit_face_button_hover.on("pointerdown", () => {
+        interface_emoji_vomit_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_VOMIT_FACE);
             sendChatPacket("", EMOJI_VOMIT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -502,16 +481,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Pizza
         interface_emoji_pizza_button.on("pointerover", () => {
-            interface_emoji_pizza_button.visible = false;
+            interface_emoji_pizza_button.alpha = 0.001;
             interface_emoji_pizza_button_hover.visible = true;
         });
 
-        interface_emoji_pizza_button_hover.on("pointerout", () => {
-            interface_emoji_pizza_button.visible = true;
+        interface_emoji_pizza_button.on("pointerout", () => {
+            interface_emoji_pizza_button.alpha = 1;
             interface_emoji_pizza_button_hover.visible = false;
         });
 
-        interface_emoji_pizza_button_hover.on("pointerdown", () => {
+        interface_emoji_pizza_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_PIZZA);
             sendChatPacket("", EMOJI_PIZZA);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -519,16 +498,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Angry Face
         interface_emoji_angry_face_button.on("pointerover", () => {
-            interface_emoji_angry_face_button.visible = false;
+            interface_emoji_angry_face_button.alpha = 0.001;
             interface_emoji_angry_face_button_hover.visible = true;
         });
 
-        interface_emoji_angry_face_button_hover.on("pointerout", () => {
-            interface_emoji_angry_face_button.visible = true;
+        interface_emoji_angry_face_button.on("pointerout", () => {
+            interface_emoji_angry_face_button.alpha = 1;
             interface_emoji_angry_face_button_hover.visible = false;
         });
 
-        interface_emoji_angry_face_button_hover.on("pointerdown", () => {
+        interface_emoji_angry_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_ANGRY_FACE);
             sendChatPacket("", EMOJI_ANGRY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -536,16 +515,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Lonely Face
         interface_emoji_lonely_face_button.on("pointerover", () => {
-            interface_emoji_lonely_face_button.visible = false;
+            interface_emoji_lonely_face_button.alpha = 0.001;
             interface_emoji_lonely_face_button_hover.visible = true;
         });
 
-        interface_emoji_lonely_face_button_hover.on("pointerout", () => {
-            interface_emoji_lonely_face_button.visible = true;
+        interface_emoji_lonely_face_button.on("pointerout", () => {
+            interface_emoji_lonely_face_button.alpha = 1;
             interface_emoji_lonely_face_button_hover.visible = false;
         });
 
-        interface_emoji_lonely_face_button_hover.on("pointerdown", () => {
+        interface_emoji_lonely_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_LONELY_FACE);
             sendChatPacket("", EMOJI_LONELY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -553,16 +532,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Pink Ice Cream
         interface_emoji_pink_ice_cream_button.on("pointerover", () => {
-            interface_emoji_pink_ice_cream_button.visible = false;
+            interface_emoji_pink_ice_cream_button.alpha = 0.001;
             interface_emoji_pink_ice_cream_button_hover.visible = true;
         });
 
-        interface_emoji_pink_ice_cream_button_hover.on("pointerout", () => {
-            interface_emoji_pink_ice_cream_button.visible = true;
+        interface_emoji_pink_ice_cream_button.on("pointerout", () => {
+            interface_emoji_pink_ice_cream_button.alpha = 1;
             interface_emoji_pink_ice_cream_button_hover.visible = false;
         });
 
-        interface_emoji_pink_ice_cream_button_hover.on("pointerdown", () => {
+        interface_emoji_pink_ice_cream_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_PINK_ICECREAM);
             sendChatPacket("", EMOJI_PINK_ICECREAM);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -570,16 +549,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Sidewards Straight Face
         interface_emoji_sidewards_straight_face_button.on("pointerover", () => {
-            interface_emoji_sidewards_straight_face_button.visible = false;
+            interface_emoji_sidewards_straight_face_button.alpha = 0.001;
             interface_emoji_sidewards_straight_face_button_hover.visible = true;
         });
 
-        interface_emoji_sidewards_straight_face_button_hover.on("pointerout", () => {
-            interface_emoji_sidewards_straight_face_button.visible = true;
+        interface_emoji_sidewards_straight_face_button.on("pointerout", () => {
+            interface_emoji_sidewards_straight_face_button.alpha = 1;
             interface_emoji_sidewards_straight_face_button_hover.visible = false;
         });
 
-        interface_emoji_sidewards_straight_face_button_hover.on("pointerdown", () => {
+        interface_emoji_sidewards_straight_face_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_STRAIGHT_FACE);
             sendChatPacket("", EMOJI_STRAIGHT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -587,16 +566,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Birthday Cake
         interface_emoji_birthday_cake_button.on("pointerover", () => {
-            interface_emoji_birthday_cake_button.visible = false;
+            interface_emoji_birthday_cake_button.alpha = 0.001;
             interface_emoji_birthday_cake_button_hover.visible = true;
         });
 
-        interface_emoji_birthday_cake_button_hover.on("pointerout", () => {
-            interface_emoji_birthday_cake_button.visible = true;
+        interface_emoji_birthday_cake_button.on("pointerout", () => {
+            interface_emoji_birthday_cake_button.alpha = 1;
             interface_emoji_birthday_cake_button_hover.visible = false;
         });
 
-        interface_emoji_birthday_cake_button_hover.on("pointerdown", () => {
+        interface_emoji_birthday_cake_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_BIRTHDAY_CAKE);
             sendChatPacket("", EMOJI_BIRTHDAY_CAKE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -604,16 +583,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Green Leaf
         interface_emoji_green_leaf_button.on("pointerover", () => {
-            interface_emoji_green_leaf_button.visible = false;
+            interface_emoji_green_leaf_button.alpha = 0.001;
             interface_emoji_green_leaf_button_hover.visible = true;
         });
 
-        interface_emoji_green_leaf_button_hover.on("pointerout", () => {
-            interface_emoji_green_leaf_button.visible = true;
+        interface_emoji_green_leaf_button.on("pointerout", () => {
+            interface_emoji_green_leaf_button.alpha = 1;
             interface_emoji_green_leaf_button_hover.visible = false;
         });
 
-        interface_emoji_green_leaf_button_hover.on("pointerdown", () => {
+        interface_emoji_green_leaf_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_GREEN_CLOVER);
             sendChatPacket("", EMOJI_GREEN_CLOVER);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -621,16 +600,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Red Heart
         interface_emoji_red_heart_button.on("pointerover", () => {
-            interface_emoji_red_heart_button.visible = false;
+            interface_emoji_red_heart_button.alpha = 0.001;
             interface_emoji_red_heart_button_hover.visible = true;
         });
 
-        interface_emoji_red_heart_button_hover.on("pointerout", () => {
-            interface_emoji_red_heart_button.visible = true;
+        interface_emoji_red_heart_button.on("pointerout", () => {
+            interface_emoji_red_heart_button.alpha = 1;
             interface_emoji_red_heart_button_hover.visible = false;
         });
 
-        interface_emoji_red_heart_button_hover.on("pointerdown", () => {
+        interface_emoji_red_heart_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_RED_HEART);
             sendChatPacket("", EMOJI_RED_HEART);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -638,16 +617,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Lightbulb
         interface_emoji_lightbulb_button.on("pointerover", () => {
-            interface_emoji_lightbulb_button.visible = false;
+            interface_emoji_lightbulb_button.alpha = 0.001;
             interface_emoji_lightbulb_button_hover.visible = true;
         });
 
-        interface_emoji_lightbulb_button_hover.on("pointerout", () => {
-            interface_emoji_lightbulb_button.visible = true;
+        interface_emoji_lightbulb_button.on("pointerout", () => {
+            interface_emoji_lightbulb_button.alpha = 1;
             interface_emoji_lightbulb_button_hover.visible = false;
         });
 
-        interface_emoji_lightbulb_button_hover.on("pointerdown", () => {
+        interface_emoji_lightbulb_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_LIGHTBULB);
             sendChatPacket("", EMOJI_LIGHTBULB);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
@@ -655,16 +634,16 @@ export class InterfaceEmojiScene extends BaseScene {
 
         // Yellow Flower
         interface_emoji_yellow_flower_button.on("pointerover", () => {
-            interface_emoji_yellow_flower_button.visible = false;
+            interface_emoji_yellow_flower_button.alpha = 0.001;
             interface_emoji_yellow_flower_button_hover.visible = true;
         });
 
-        interface_emoji_yellow_flower_button_hover.on("pointerout", () => {
-            interface_emoji_yellow_flower_button.visible = true;
+        interface_emoji_yellow_flower_button.on("pointerout", () => {
+            interface_emoji_yellow_flower_button.alpha = 1;
             interface_emoji_yellow_flower_button_hover.visible = false;
         });
 
-        interface_emoji_yellow_flower_button_hover.on("pointerdown", () => {
+        interface_emoji_yellow_flower_button.on("pointerdown", () => {
             client.sendChatEmoji(EMOJI_YELLOW_FLOWER);
             sendChatPacket("", EMOJI_YELLOW_FLOWER);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);

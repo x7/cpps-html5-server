@@ -1,9 +1,11 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
+import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onCatalogTrigger } from "../../triggers/catalogTrigger";
+import { startPuffleBounce, stopPuffleBounce } from "./petshopHelper";
 import { PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
 const ROOM_SOUNDS = [
@@ -41,6 +43,13 @@ export class PetShopScene extends RoomScene {
 			type: ASSET_TYPES.PACK,
 			name: "petshop",
 			paths: ["assets/world/rooms/petshop/petshop-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "petshoppuffles",
+			paths: ["assets/world/rooms/petshop/petshoppuffles-pack.json"]
 		});
 
 		this.assetManager.load({
@@ -415,86 +424,6 @@ export class PetShopScene extends RoomScene {
 		const petshop_house_puffles = this.add.image(185.28, 179.4, "petshop", "petshop_house_puffles_idle_0001");
 		petshop_house_puffles.setOrigin(0, 0);
 
-		// petshop_house_puffles_2
-		const petshop_house_puffles_2 = this.add.sprite(356.7, 267.5, "petshop", "petshop_house_puffles_2_idle_0001");
-		petshop_house_puffles_2.setOrigin(0, 0);
-
-		// petshop_house_puffles_3
-		const petshop_house_puffles_3 = this.add.image(256.5, 184.2, "petshop", "petshop_house_puffles_3_idle_0001");
-		petshop_house_puffles_3.setOrigin(0, 0);
-
-		// petshop_house_puffles_4
-		const petshop_house_puffles_4 = this.add.sprite(267, 269.2, "petshop", "petshop_house_puffles_4_idle_0001");
-		petshop_house_puffles_4.setOrigin(0, 0);
-
-		// petshop_house_puffles_5
-		const petshop_house_puffles_5 = this.add.image(275.9, 294, "petshop", "petshop_house_puffles_5_idle_0001");
-		petshop_house_puffles_5.setOrigin(0, 0);
-
-		// petshop_house_puffles_6
-		const petshop_house_puffles_6 = this.add.sprite(335.1, 328.3, "petshop", "petshop_house_puffles_6_idle_0001");
-		petshop_house_puffles_6.setOrigin(0, 0);
-
-		// petshop_house_puffles_7
-		const petshop_house_puffles_7 = this.add.image(261.6, 314.3, "petshop", "petshop_house_puffles_7_idle_0001");
-		petshop_house_puffles_7.setOrigin(0, 0);
-
-		// petshop_house_puffles_8
-		const petshop_house_puffles_8 = this.add.sprite(278.6, 330.4, "petshop", "petshop_house_puffles_8_idle_0001");
-		petshop_house_puffles_8.setOrigin(0, 0);
-
-		// petshop_house_puffles_9
-		const petshop_house_puffles_9 = this.add.image(201.7, 326.9, "petshop", "petshop_house_puffles_9_idle_0001");
-		petshop_house_puffles_9.setOrigin(0, 0);
-
-		// petshop_house_puffles_10
-		const petshop_house_puffles_10 = this.add.sprite(212.2, 342.4, "petshop", "petshop_house_puffles_10_idle_0001");
-		petshop_house_puffles_10.setOrigin(0, 0);
-
-		// petshop_house_puffles_11
-		const petshop_house_puffles_11 = this.add.image(221.1, 360.0329, "petshop", "petshop_house_puffles_11_idle_0001");
-		petshop_house_puffles_11.setOrigin(0, 0);
-
-		// petshop_house_puffles_12
-		const petshop_house_puffles_12 = this.add.sprite(250.3561, 374.3, "petshop", "petshop_house_puffles_12_idle_0001");
-		petshop_house_puffles_12.setOrigin(0, 0);
-
-		// petshop_house_puffles_13
-		const petshop_house_puffles_13 = this.add.image(243.3117, 357.3839, "petshop", "petshop_house_puffles_13_idle_0001");
-		petshop_house_puffles_13.setOrigin(0, 0);
-
-		// petshop_house_puffles_14
-		const petshop_house_puffles_14 = this.add.sprite(255.0852, 372.2652, "petshop", "petshop_house_puffles_14_idle_0001");
-		petshop_house_puffles_14.setOrigin(0, 0);
-
-		// petshop_house_puffles_15
-		const petshop_house_puffles_15 = this.add.image(198.9, 382.9, "petshop", "petshop_house_puffles_15_idle_0001");
-		petshop_house_puffles_15.setOrigin(0, 0);
-
-		// petshop_house_puffles_16
-		const petshop_house_puffles_16 = this.add.sprite(215.9, 399, "petshop", "petshop_house_puffles_16_idle_0001");
-		petshop_house_puffles_16.setOrigin(0, 0);
-
-		// petshop_house_puffles_17
-		const petshop_house_puffles_17 = this.add.image(227.3, 367.7529, "petshop", "petshop_house_puffles_17_idle_0001");
-		petshop_house_puffles_17.setOrigin(0, 0);
-
-		// petshop_house_puffles_18
-		const petshop_house_puffles_18 = this.add.sprite(310.9756, 380.9, "petshop", "petshop_house_puffles_18_idle_0001");
-		petshop_house_puffles_18.setOrigin(0, 0);
-
-		// petshop_house_puffles_19
-		const petshop_house_puffles_19 = this.add.image(306.9761, 347.5, "petshop", "petshop_house_puffles_19_idle_0001");
-		petshop_house_puffles_19.setOrigin(0, 0);
-
-		// petshop_house_puffles_20
-		const petshop_house_puffles_20 = this.add.sprite(363.8, 363, "petshop", "petshop_house_puffles_20_idle_0001");
-		petshop_house_puffles_20.setOrigin(0, 0);
-
-		// petshop_house_puffles_21
-		const petshop_house_puffles_21 = this.add.image(-270, 190, "petshop", "petshop_house_puffles_21_idle_0001");
-		petshop_house_puffles_21.setOrigin(0, 0);
-
 		// petshop_background_619
 		const petshop_background_619 = this.add.image(-21.5, -21.5, "petshop", "DefineSprite_619");
 		petshop_background_619.setOrigin(0, 0);
@@ -503,17 +432,101 @@ export class PetShopScene extends RoomScene {
 		const petshop_background_621 = this.add.image(174.7, 396.8, "petshop", "DefineSprite_621");
 		petshop_background_621.setOrigin(0, 0);
 
+		// petshop_puffle_white
+		const petshop_puffle_white = this.add.sprite(351.5, 253.5, "petshoppuffles", "petshoppuffles/white/white0001");
+		petshop_puffle_white.setOrigin(0, 0);
+
+		// petshop_puffle_white_eyes
+		const petshop_puffle_white_eyes = this.add.sprite(356.5, 267.5, "petshoppuffles", "petshoppuffles/white_eyes/white_eyes0001");
+		petshop_puffle_white_eyes.setOrigin(0, 0);
+
+		// petshop_house_window
+		const petshop_house_window = this.add.image(393.5, 183.5, "petshoppuffles", "petshoppuffles/static_116/static_1160001");
+		petshop_house_window.setOrigin(0, 0);
+
+		// petshop_puffle_purple
+		const petshop_puffle_purple = this.add.sprite(248.5, 203.5, "petshoppuffles", "petshoppuffles/purple/purple0001");
+		petshop_puffle_purple.setOrigin(0, 0);
+
+		// petshop_puffle_purple_eyes
+		const petshop_puffle_purple_eyes = this.add.sprite(267.5, 269.5, "petshoppuffles", "petshoppuffles/purple_eyes/purple_eyes0001");
+		petshop_puffle_purple_eyes.setOrigin(0, 0);
+
+		// petshop_puffle_yellow
+		const petshop_puffle_yellow = this.add.sprite(313.5, 262.0, "petshoppuffles", "petshoppuffles/yellow/yellow0001");
+		petshop_puffle_yellow.setOrigin(0, 0);
+
+		// petshop_puffle_yellow_eyes
+		const petshop_puffle_yellow_eyes = this.add.sprite(334.5, 328.0, "petshoppuffles", "petshoppuffles/yellow_eyes/yellow_eyes0001");
+		petshop_puffle_yellow_eyes.setOrigin(0, 0);
+
+		// petshop_puffle_brown
+		const petshop_puffle_brown = this.add.sprite(257.5, 264.0, "petshoppuffles", "petshoppuffles/brown/brown0001");
+		petshop_puffle_brown.setOrigin(0, 0);
+
+		// petshop_puffle_brown_eyes
+		const petshop_puffle_brown_eyes = this.add.sprite(278.5, 330.0, "petshoppuffles", "petshoppuffles/brown_eyes/brown_eyes0001");
+		petshop_puffle_brown_eyes.setOrigin(0, 0);
+
+		// petshop_puffle_green
+		const petshop_puffle_green = this.add.sprite(193.5, 276.5, "petshoppuffles", "petshoppuffles/green/green0001");
+		petshop_puffle_green.setOrigin(0, 0);
+
+		// petshop_puffle_green_eyes
+		const petshop_puffle_green_eyes = this.add.sprite(212.5, 342.5, "petshoppuffles", "petshoppuffles/green_eyes/green_eyes0001");
+		petshop_puffle_green_eyes.setOrigin(0, 0);
+
+		// petshop_puffle_bluedog
+		const petshop_puffle_bluedog = this.add.sprite(235.0, 292.0, "petshoppuffles", "petshoppuffles/bluedog/bluedog0001");
+		petshop_puffle_bluedog.setOrigin(0, 0);
+
+		// petshop_puffle_bluedog_eyes
+		const petshop_puffle_bluedog_eyes = this.add.sprite(242.0, 357.0, "petshoppuffles", "petshoppuffles/bluedog_eyes/bluedog_eyes0001");
+		petshop_puffle_bluedog_eyes.setOrigin(0, 0);
+
+		// petshop_puffle_blue
+		const petshop_puffle_blue = this.add.sprite(194.5, 332.5, "petshoppuffles", "petshoppuffles/blue/blue0001");
+		petshop_puffle_blue.setOrigin(0, 0);
+
+		// petshop_puffle_blue_eyes
+		const petshop_puffle_blue_eyes = this.add.sprite(215.5, 398.5, "petshoppuffles", "petshoppuffles/blue_eyes/blue_eyes0001");
+		petshop_puffle_blue_eyes.setOrigin(0, 0);
+
+		// petshop_puffle_orangecat
+		const petshop_puffle_orangecat = this.add.sprite(298.5, 301.0, "petshoppuffles", "petshoppuffles/orangecat/orangecat0001");
+		petshop_puffle_orangecat.setOrigin(0, 0);
+
+		// petshop_puffle_orangecat_eyes
+		const petshop_puffle_orangecat_eyes = this.add.sprite(303.5, 367.0, "petshoppuffles", "petshoppuffles/orangecat_eyes/orangecat_eyes0001");
+		petshop_puffle_orangecat_eyes.setOrigin(0, 0);
+
+		// petshop_puffle_red
+		const petshop_puffle_red = this.add.sprite(345.0, 297.5, "petshoppuffles", "petshoppuffles/red/red0001");
+		petshop_puffle_red.setOrigin(0, 0);
+
+		// petshop_puffle_red_eyes
+		const petshop_puffle_red_eyes = this.add.sprite(364.0, 363.5, "petshoppuffles", "petshoppuffles/red_eyes/red_eyes0001");
+		petshop_puffle_red_eyes.setOrigin(0, 0);
+
+		// petshop_house_light
+		const petshop_house_light = this.add.sprite(-270.0, 189.5, "petshoppuffles", "petshoppuffles/houseLight/houseLight0001");
+		petshop_house_light.setOrigin(0, 0);
+
 		// petshop_sign_adopt
 		const petshop_sign_adopt = this.add.sprite(225.6, 81.9, "petshop", "DefineSprite_629/DefineSprite_629_0001");
 		petshop_sign_adopt.setOrigin(0, 0);
 
-		// petshop_orange
-		const petshop_orange = this.add.sprite(302.3, 93.6, "petshop", "DefineSprite_638/DefineSprite_638_0001");
-		petshop_orange.setOrigin(0, 0);
+		// petshop_puffle_orange
+		const petshop_puffle_orange = this.add.sprite(302.5, 93.0, "petshoppuffles", "petshoppuffles/orange/orange0001");
+		petshop_puffle_orange.setOrigin(0, 0);
 
-		// petshop_pink
-		const petshop_pink = this.add.sprite(219.3, 109.5, "petshop", "DefineSprite_640/DefineSprite_640_0001");
-		petshop_pink.setOrigin(0, 0);
+		// petshop_puffle_pink
+		const petshop_puffle_pink = this.add.sprite(219.5, 109.5, "petshoppuffles", "petshoppuffles/pink/pink0001");
+		petshop_puffle_pink.setOrigin(0, 0);
+
+		// petshop_puffle_pink_eyes
+		const petshop_puffle_pink_eyes = this.add.sprite(247.5, 175.5, "petshoppuffles", "petshoppuffles/pink_eyes/pink_eyes0001");
+		petshop_puffle_pink_eyes.setOrigin(0, 0);
 
 		// petshop_black
 		const petshop_black = this.add.image(386.4, 132.7, "petshop", "petshop_black_idle_0001");
@@ -778,6 +791,7 @@ export class PetShopScene extends RoomScene {
 		const petshop_adopt_trigger = this.add.image(225, 371, "petshop", "DefineSprite_798");
 		petshop_adopt_trigger.setOrigin(0, 0);
 		petshop_adopt_trigger.visible = false;
+		this.physics.add.existing(petshop_adopt_trigger);
 
 		// petshop_hotel
 		const petshop_hotel = this.add.image(-20, 599.4, "petshop", "DefineSprite_800");
@@ -1363,116 +1377,6 @@ export class PetShopScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_2_idle",
-			"phaserAnimationKey": "petshop_house_puffles_2_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_2_idle_",
-			"frames": Array.from({ length: 55 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_4_idle",
-			"phaserAnimationKey": "petshop_house_puffles_4_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_4_idle_",
-			"frames": Array.from({ length: 61 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_6_idle",
-			"phaserAnimationKey": "petshop_house_puffles_6_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_6_idle_",
-			"frames": Array.from({ length: 59 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_8_idle",
-			"phaserAnimationKey": "petshop_house_puffles_8_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_8_idle_",
-			"frames": Array.from({ length: 52 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_10_idle",
-			"phaserAnimationKey": "petshop_house_puffles_10_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_10_idle_",
-			"frames": Array.from({ length: 56 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_12_idle",
-			"phaserAnimationKey": "petshop_house_puffles_12_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_12_idle_",
-			"frames": Array.from({ length: 50 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_14_idle",
-			"phaserAnimationKey": "petshop_house_puffles_14_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_14_idle_",
-			"frames": Array.from({ length: 50 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_16_idle",
-			"phaserAnimationKey": "petshop_house_puffles_16_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_16_idle_",
-			"frames": Array.from({ length: 57 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_18_idle",
-			"phaserAnimationKey": "petshop_house_puffles_18_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_18_idle_",
-			"frames": Array.from({ length: 50 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "petshop_house_puffles_20_idle",
-			"phaserAnimationKey": "petshop_house_puffles_20_idle_play",
-			"textureKey": "petshop",
-			"framePrefix": "petshop_house_puffles_20_idle_",
-			"frames": Array.from({ length: 64 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "petshop_black_2_idle",
 			"phaserAnimationKey": "petshop_black_2_idle_play",
 			"textureKey": "petshop",
@@ -1540,17 +1444,490 @@ export class PetShopScene extends RoomScene {
 		petshop_goldberrymachine_47.play("petshop_goldberrymachine_47_idle_play");
 		petshop_goldberrymachine_48.play("petshop_goldberrymachine_48_idle_play");
 		petshop_goldberrymachine_49.play("petshop_goldberrymachine_49_idle_play");
-		petshop_house_puffles_2.play("petshop_house_puffles_2_idle_play");
-		petshop_house_puffles_4.play("petshop_house_puffles_4_idle_play");
-		petshop_house_puffles_6.play("petshop_house_puffles_6_idle_play");
-		petshop_house_puffles_8.play("petshop_house_puffles_8_idle_play");
-		petshop_house_puffles_10.play("petshop_house_puffles_10_idle_play");
-		petshop_house_puffles_12.play("petshop_house_puffles_12_idle_play");
-		petshop_house_puffles_14.play("petshop_house_puffles_14_idle_play");
-		petshop_house_puffles_16.play("petshop_house_puffles_16_idle_play");
-		petshop_house_puffles_18.play("petshop_house_puffles_18_idle_play");
-		petshop_house_puffles_20.play("petshop_house_puffles_20_idle_play");
 		petshop_black_2.play("petshop_black_2_idle_play");
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_white_bounce",
+			"phaserAnimationKey": "petshop_puffle_white_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/white/white",
+			"frames": Array.from({ length: 60 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_white_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_white_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/white/white",
+			"frames": Array.from({ length: 3 }, (_, i) => String(i + 59).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_white_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_white_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/white/white",
+			"frames": Array.from({ length: 6 }, (_, i) => String(i + 62).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_white_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_white_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/white_eyes/white_eyes",
+			"frames": Array.from({ length: 55 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_purple_bounce",
+			"phaserAnimationKey": "petshop_puffle_purple_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/purple/purple",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_purple_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_purple_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/purple/purple",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_purple_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_purple_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/purple/purple",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_purple_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_purple_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/purple_eyes/purple_eyes",
+			"frames": Array.from({ length: 61 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_yellow_bounce",
+			"phaserAnimationKey": "petshop_puffle_yellow_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/yellow/yellow",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_yellow_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_yellow_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/yellow/yellow",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_yellow_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_yellow_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/yellow/yellow",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_yellow_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_yellow_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/yellow_eyes/yellow_eyes",
+			"frames": Array.from({ length: 59 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_brown_bounce",
+			"phaserAnimationKey": "petshop_puffle_brown_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/brown/brown",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_brown_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_brown_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/brown/brown",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_brown_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_brown_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/brown/brown",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_brown_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_brown_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/brown_eyes/brown_eyes",
+			"frames": Array.from({ length: 52 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_green_bounce",
+			"phaserAnimationKey": "petshop_puffle_green_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/green/green",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_green_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_green_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/green/green",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_green_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_green_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/green/green",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_green_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_green_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/green_eyes/green_eyes",
+			"frames": Array.from({ length: 56 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_bluedog_bounce",
+			"phaserAnimationKey": "petshop_puffle_bluedog_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/bluedog/bluedog",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_bluedog_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_bluedog_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/bluedog/bluedog",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_bluedog_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_bluedog_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/bluedog/bluedog",
+			"frames": Array.from({ length: 26 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_bluedog_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_bluedog_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/bluedog_eyes/bluedog_eyes",
+			"frames": Array.from({ length: 50 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_blue_bounce",
+			"phaserAnimationKey": "petshop_puffle_blue_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/blue/blue",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_blue_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_blue_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/blue/blue",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_blue_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_blue_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/blue/blue",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_blue_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_blue_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/blue_eyes/blue_eyes",
+			"frames": Array.from({ length: 57 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_orangecat_bounce",
+			"phaserAnimationKey": "petshop_puffle_orangecat_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/orangecat/orangecat",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_orangecat_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_orangecat_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/orangecat/orangecat",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_orangecat_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_orangecat_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/orangecat/orangecat",
+			"frames": Array.from({ length: 26 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_orangecat_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_orangecat_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/orangecat_eyes/orangecat_eyes",
+			"frames": Array.from({ length: 50 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_red_bounce",
+			"phaserAnimationKey": "petshop_puffle_red_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/red/red",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_red_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_red_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/red/red",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_red_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_red_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/red/red",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_red_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_red_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/red_eyes/red_eyes",
+			"frames": Array.from({ length: 64 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_orange_bounce",
+			"phaserAnimationKey": "petshop_puffle_orange_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/orange/orange",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_orange_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_orange_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/orange/orange",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_orange_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_orange_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/orange/orange",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_pink_bounce",
+			"phaserAnimationKey": "petshop_puffle_pink_bounce_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/pink/pink",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_pink_bounce_loop",
+			"phaserAnimationKey": "petshop_puffle_pink_bounce_loop_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/pink/pink",
+			"frames": Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_pink_bounce_end",
+			"phaserAnimationKey": "petshop_puffle_pink_bounce_end_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/pink/pink",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 15).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "petshop_puffle_pink_eyes_idle",
+			"phaserAnimationKey": "petshop_puffle_pink_eyes_idle_play",
+			"textureKey": "petshoppuffles",
+			"framePrefix": "petshoppuffles/pink_eyes/pink_eyes",
+			"frames": Array.from({ length: 62 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		petshop_puffle_white_eyes.play("petshop_puffle_white_eyes_idle_play");
+		petshop_puffle_purple_eyes.play("petshop_puffle_purple_eyes_idle_play");
+		petshop_puffle_yellow_eyes.play("petshop_puffle_yellow_eyes_idle_play");
+		petshop_puffle_brown_eyes.play("petshop_puffle_brown_eyes_idle_play");
+		petshop_puffle_green_eyes.play("petshop_puffle_green_eyes_idle_play");
+		petshop_puffle_bluedog_eyes.play("petshop_puffle_bluedog_eyes_idle_play");
+		petshop_puffle_blue_eyes.play("petshop_puffle_blue_eyes_idle_play");
+		petshop_puffle_orangecat_eyes.play("petshop_puffle_orangecat_eyes_idle_play");
+		petshop_puffle_red_eyes.play("petshop_puffle_red_eyes_idle_play");
+		petshop_puffle_pink_eyes.play("petshop_puffle_pink_eyes_idle_play");
 		// Creating animations ends here
 
 		// pet_shop_walking_trigger
@@ -1595,6 +1972,21 @@ export class PetShopScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 754, 472, "pet_shop_walking_trigger0002");
 
+		this.houseLight = petshop_house_light;
+		this.puffles = {
+			white: { sprite: petshop_puffle_white, eyes: petshop_puffle_white_eyes },
+			purple: { sprite: petshop_puffle_purple, eyes: petshop_puffle_purple_eyes },
+			yellow: { sprite: petshop_puffle_yellow, eyes: petshop_puffle_yellow_eyes },
+			brown: { sprite: petshop_puffle_brown, eyes: petshop_puffle_brown_eyes },
+			green: { sprite: petshop_puffle_green, eyes: petshop_puffle_green_eyes },
+			bluedog: { sprite: petshop_puffle_bluedog, eyes: petshop_puffle_bluedog_eyes },
+			blue: { sprite: petshop_puffle_blue, eyes: petshop_puffle_blue_eyes },
+			orangecat: { sprite: petshop_puffle_orangecat, eyes: petshop_puffle_orangecat_eyes },
+			red: { sprite: petshop_puffle_red, eyes: petshop_puffle_red_eyes },
+			orange: { sprite: petshop_puffle_orange, eyes: null },
+			pink: { sprite: petshop_puffle_pink, eyes: petshop_puffle_pink_eyes }
+		};
+
 		// Setting triggers starts here
 		this.triggers.push([pet_shop_walking_trigger, () => {
 			onWalkingTrigger(this);
@@ -1610,6 +2002,10 @@ export class PetShopScene extends RoomScene {
 
 		this.triggers.push([pet_shop_puffle_park_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_PARK);
+		}]);
+
+		this.triggers.push([petshop_adopt_trigger, () => {
+			onCatalogTrigger(this, SCENE_CATALOG_ADOPT);
 		}]);
 		// Setting triggers ends here
 
@@ -1627,6 +2023,14 @@ export class PetShopScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		petshop_adopt_button.on("pointerover", () => {
+			startPuffleBounce(this);
+		});
+
+		petshop_adopt_button.on("pointerout", () => {
+			stopPuffleBounce(this);
+		});
+
 		petshop_rollerscape_button.on("pointerover", () => {
 			petshop_rollerscape_button_up.visible = false;
 			petshop_rollerscape_button_down_over.visible = true;
@@ -1740,6 +2144,10 @@ export class PetShopScene extends RoomScene {
 			petshop_clip_board_button_up_2.visible = true;
 			petshop_clip_board_button_down_over.visible = false;
 			petshop_clip_board_button_down_over_2.visible = false;
+		});
+
+		petshop_catalogue_button.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_PET_SHOP);
 		});
 
 		petshop_catalogue_button.on("pointerover", () => {

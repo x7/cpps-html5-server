@@ -1,0 +1,125 @@
+{
+  "textures": [
+    {
+      "image": "hotelelevator-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1520,
+        "h": 1679
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "hotelelevator/close",
+          "frame": {
+            "x": 0,
+            "y": 1622,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "hotelelevator/gym_up",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 1174,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1174,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1174,
+            "h": 218
+          }
+        },
+        {
+          "filename": "hotelelevator/lobby_up",
+          "frame": {
+            "x": 0,
+            "y": 1182,
+            "w": 1174,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1174,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1174,
+            "h": 218
+          }
+        },
+        {
+          "filename": "hotelelevator/panel",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "hotelelevator/roof_up",
+          "frame": {
+            "x": 0,
+            "y": 1402,
+            "w": 1173,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1173,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1173,
+            "h": 218
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

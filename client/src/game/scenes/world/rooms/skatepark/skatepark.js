@@ -1,10 +1,11 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_MINE_SHACK, SCENE_ROOM_SKATE_PARK } from "../../../sceneNames";
+import { SCENE_CATALOG_SKATE_PARK, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_SKATE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKATE_PARK_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 
 const ROOM_SOUNDS = [
 	"skatepark_sfx_bench.mp3",
@@ -284,6 +285,7 @@ export class SkateParkScene extends RoomScene {
 		skatepark_catalogue_trigger.scaleX = 1.0012;
 		skatepark_catalogue_trigger.scaleY = 1.0184;
 		skatepark_catalogue_trigger.visible = false;
+		this.physics.add.existing(skatepark_catalogue_trigger);
 
 		// skatepark_catalog_btn
 		const skatepark_catalog_btn = this.add.image(240.1, 6.1, "skatepark", "Shape_445");
@@ -326,6 +328,10 @@ export class SkateParkScene extends RoomScene {
 
 		this.triggers.push([skate_park_exit_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK);
+		}]);
+
+		this.triggers.push([skatepark_catalogue_trigger, () => {
+			onCatalogTrigger(this, SCENE_CATALOG_SKATE_PARK);
 		}]);
 		// Setting triggers ends here
 

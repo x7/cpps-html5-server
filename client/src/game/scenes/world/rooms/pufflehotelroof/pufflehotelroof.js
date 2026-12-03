@@ -1,8 +1,9 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_PUFFLE_HOTEL_ROOF } from "../../../sceneNames";
+import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_ROOM_PUFFLE_HOTEL_ROOF } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { PUFFLE_HOTEL_ROOF_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
 const ROOM_SOUNDS = [
@@ -582,11 +583,21 @@ export class PuffleHotelRoof extends RoomScene {
 		puffle_hotel_roof_walking_trigger_png.alphaBottomRight = 0.001;
 		puffle_hotel_roof_walking_trigger_png.body.setSize(1600, 1040, false);
 
+		// pufflehotelroof_elevator_trigger
+		const pufflehotelroof_elevator_trigger = this.add.rectangle(85.5, 567, 171, 96);
+		pufflehotelroof_elevator_trigger.alpha = 0.001;
+		pufflehotelroof_elevator_trigger.isFilled = true;
+		this.physics.add.existing(pufflehotelroof_elevator_trigger);
+
 		this.collisionMap = this.createCollisionMap(this, 806, 463, "puffle_hotel_roof_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([puffle_hotel_roof_walking_trigger_png, () => {
 			onWalkingTrigger(this);
+		}]);
+
+		this.triggers.push([pufflehotelroof_elevator_trigger, () => {
+			onCatalogTrigger(this, SCENE_CLOSEUP_HOTEL_ELEVATOR);
 		}]);
 		// Setting triggers ends here
 

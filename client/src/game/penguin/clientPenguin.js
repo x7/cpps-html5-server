@@ -61,6 +61,12 @@ export class ClientPenguin extends Penguin {
     }
 
     onAnimationComplete() {
+        const animation = this.getCurrentAnimation();
+        if(animation == null || !animation.startsWith("penguin_throw_snowball")) {
+            super.onAnimationComplete();
+            return;
+        }
+
         this.stopAnimation();
 
         const pointer = this.getPenguinContainer().scene.input.activePointer;

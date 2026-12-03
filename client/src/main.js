@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import './game/assets/decodeImages.js';
 import { SceneManager } from './game/scenes/sceneManager.js';
 import { onGameReady } from './events/gameReady.js';
 import { AssetManager } from './game/assets/assetManager.js';

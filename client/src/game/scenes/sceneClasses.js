@@ -46,11 +46,24 @@ import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js
 import { UnderwaterNoteScene } from "./closeups/underwaternote/underwaternote.js";
 import { TreasureHuntHelpScene } from "./closeups/treasurehunthelp/treasurehunthelp.js";
 import { CorkboardScene } from "./closeups/corkboard/corkboard.js";
+import { WaterLegendScene } from "./closeups/waterlegend/waterlegend.js";
+import { WaterInstructionsScene } from "./closeups/waterinstructions/waterinstructions.js";
+import { FireLegendScene } from "./closeups/firelegend/firelegend.js";
+import { FireInstructionsScene } from "./closeups/fireinstructions/fireinstructions.js";
+import { NinjaBeltsScene } from "./closeups/ninjabelts/ninjabelts.js";
+import { DojoInstructionsScene } from "./closeups/dojoinstructions/dojoinstructions.js";
+import { HotelElevatorScene } from "./closeups/hotelelevator/hotelelevator.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
 import { SkiHillCatalogScene } from "./catalogs/skihill/skihillcatalog.js";
 import { SkiLodgeCatalogScene } from "./catalogs/skilodge/skilodgecatalog.js";
 import { DocksCatalogScene } from "./catalogs/docks/dockscatalog.js";
 import { LighthouseCatalogScene } from "./catalogs/lighthouse/lighthousecatalog.js";
+import { SkateParkCatalogScene } from "./catalogs/skatepark/skateparkcatalog.js";
+import { GiftShopCatalogScene } from "./catalogs/giftshop/giftshopcatalog.js";
+import { NinjaCatalogScene } from "./catalogs/ninja/ninjacatalog.js";
+import { CostumeCatalogScene } from "./catalogs/costume/costumecatalog.js";
+import { PetShopCatalogScene } from "./catalogs/petshop/petshopcatalog.js";
+import { AdoptCatalogScene } from "./catalogs/adopt/adoptcatalog.js";
 import { BookRoomScene } from "./world/rooms/bookroom/bookroom.js";
 import { LoungeScene } from "./world/rooms/lounge/lounge.js";
 import { IceRinkScene } from "./world/rooms/icerink/icerink.js";
@@ -130,11 +143,24 @@ export const classScenes = {
     "underwaternotescene": UnderwaterNoteScene,
     "treasurehunthelpscene": TreasureHuntHelpScene,
     "corkboardscene": CorkboardScene,
+    "waterlegendscene": WaterLegendScene,
+    "waterinstructionsscene": WaterInstructionsScene,
+    "firelegendscene": FireLegendScene,
+    "fireinstructionsscene": FireInstructionsScene,
+    "ninjabeltsscene": NinjaBeltsScene,
+    "dojoinstructionsscene": DojoInstructionsScene,
+    "hotelelevatorscene": HotelElevatorScene,
     "covecatalogscene": CoveCatalogScene,
     "skihillcatalogscene": SkiHillCatalogScene,
     "skilodgecatalogscene": SkiLodgeCatalogScene,
     "dockscatalogscene": DocksCatalogScene,
     "lighthousecatalogscene": LighthouseCatalogScene,
+    "skateparkcatalogscene": SkateParkCatalogScene,
+    "giftshopcatalogscene": GiftShopCatalogScene,
+    "ninjacatalogscene": NinjaCatalogScene,
+    "costumecatalogscene": CostumeCatalogScene,
+    "petshopcatalogscene": PetShopCatalogScene,
+    "adoptcatalogscene": AdoptCatalogScene,
     "bookroomscene": BookRoomScene,
     "loungescene": LoungeScene,
     "icerinkscene": IceRinkScene,

@@ -100,6 +100,8 @@ export default class snowBallManager {
         snowball.timer = this.scene.time.delayedCall(this.landedTime, () => {
             this.removeSnowball(snowball);
         });
+
+        this.scene.events.emit("snowball-land", this, snowball, x, y);
     }
 
     removeSnowball(snowball) {

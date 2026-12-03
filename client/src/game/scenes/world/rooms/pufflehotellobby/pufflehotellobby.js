@@ -1,9 +1,10 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../../sceneNames";
+import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { PUFFLE_HOTEL_LOBBY_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
 const ROOM_SOUNDS = [
@@ -601,6 +602,12 @@ export class PuffleHotelLobby extends RoomScene {
 		puffle_hotel_lobby_plaza_trigger_png.alphaBottomRight = 0.001;
 		puffle_hotel_lobby_plaza_trigger_png.body.setSize(200, 29, false);
 
+		// pufflehotellobby_elevator_trigger
+		const pufflehotellobby_elevator_trigger = this.add.rectangle(84, 523.5, 168, 97);
+		pufflehotellobby_elevator_trigger.alpha = 0.001;
+		pufflehotellobby_elevator_trigger.isFilled = true;
+		this.physics.add.existing(pufflehotellobby_elevator_trigger);
+
 		this.collisionMap = this.createCollisionMap(this, 801, 477, "puffle_hotel_lobby_walking_trigger");
 
 		// Setting triggers starts here
@@ -614,6 +621,10 @@ export class PuffleHotelLobby extends RoomScene {
 
 		this.triggers.push([puffle_hotel_lobby_plaza_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+		}]);
+
+		this.triggers.push([pufflehotellobby_elevator_trigger, () => {
+			onCatalogTrigger(this, SCENE_CLOSEUP_HOTEL_ELEVATOR);
 		}]);
 		// Setting triggers ends here
 

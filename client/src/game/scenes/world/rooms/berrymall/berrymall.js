@@ -1,9 +1,10 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_BERRY_MALL, SCENE_ROOM_PLAZA } from "../../../sceneNames";
+import { SCENE_CATALOG_COSTUME, SCENE_ROOM_BERRY_MALL, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { BERRY_MALL_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
 const ROOM_SOUNDS = [
@@ -452,6 +453,12 @@ export class BerryMallScene extends RoomScene {
 		berry_mall_plaza_trigger_png.alphaBottomRight = 0.001;
 		berry_mall_plaza_trigger_png.body.setSize(200, 300, false);
 
+		// berry_mall_costume_trunk_trigger
+		const berry_mall_costume_trunk_trigger = this.add.rectangle(1310, 530, 160, 60);
+		berry_mall_costume_trunk_trigger.alpha = 0.001;
+		berry_mall_costume_trunk_trigger.isFilled = true;
+		this.physics.add.existing(berry_mall_costume_trunk_trigger);
+
 		this.collisionMap = this.createCollisionMap(this, 761, 481, "berry_mall_walking_trigger");
 
 		// Setting triggers starts here
@@ -461,6 +468,10 @@ export class BerryMallScene extends RoomScene {
 
 		this.triggers.push([berry_mall_plaza_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+		}]);
+
+		this.triggers.push([berry_mall_costume_trunk_trigger, () => {
+			onCatalogTrigger(this, SCENE_CATALOG_COSTUME);
 		}]);
 		// Setting triggers ends here
 
@@ -481,6 +492,10 @@ export class BerryMallScene extends RoomScene {
 			berrymall_door.setFrame("DefineSprite_113/DefineSprite_113_0002");
 		});
 
+		berrymall_costumes_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_COSTUME);
+		});
+
 		berrymall_costumes_btn.on("pointerout", () => {
 			this.audioManager.play("berrymall_sfx_ChestClose");
 			berrymall_store_glow.setFrame("DefineSprite_327/DefineSprite_327_0001");
@@ -491,6 +506,10 @@ export class BerryMallScene extends RoomScene {
 			this.audioManager.play("berrymall_sfx_ChestOpen");
 			berrymall_store_glow.setFrame("DefineSprite_327/DefineSprite_327_0002");
 			berrymall_costume_trunk.play("berrymall_costume_trunk_costumes_btn_over_play");
+		});
+
+		berrymall_costume_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_COSTUME);
 		});
 
 		berrymall_costume_btn.on("pointerover", () => {

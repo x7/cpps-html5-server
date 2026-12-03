@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../../assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
-import { SCENE_ROOM_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../../sceneNames";
+import { SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND, SCENE_ROOM_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_WATER_ROOM_MUSIC } from "../../../../../audio/audioConstants";
@@ -921,6 +921,14 @@ export class WaterDojoScene extends RoomScene {
 
 		waterdojo_sensei_btn.on("pointerout", () => {
 			waterdojo_sensei_btn_down_over.visible = false;
+		});
+
+		waterdojo_poster_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_WATER_LEGEND);
+		});
+
+		waterdojo_poster_btn_2.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_WATER_INSTRUCTIONS);
 		});
 
 		waterdojo_poster_btn.on("pointerover", () => {

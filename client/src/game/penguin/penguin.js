@@ -7,6 +7,8 @@ import { CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, SERVER_VERIFY_PACKET } fr
 import { PACKET_PLAY_ANIMATION, PACKET_PLAYER_CHAT, PACKET_PLAYER_MOVEMENT, PACKET_STOP_ANIMATION } from "../../network/types/packetTypes";
 import { StompConfig } from "@stomp/stompjs";
 import snowBallManager from "./snowBallManager";
+import { addChatLogMessage } from "../scenes/interfaces/interfaceHelper";
+import { SCENE_INTERFACE } from "../scenes/sceneNames";
 
 /*
     this is the defult penguin class
@@ -99,6 +101,8 @@ export class Penguin {
     }
 
     sendChat(text) {
+        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE), this.username, text);
+
         if(this.currentChat != null) {
             this.currentChat.destroy();
         }

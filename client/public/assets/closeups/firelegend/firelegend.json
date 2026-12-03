@@ -1,0 +1,62 @@
+{
+  "textures": [
+    {
+      "image": "firelegend-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 594,
+        "h": 841
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "firelegend/close",
+          "frame": {
+            "x": 532,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "firelegend/legend",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 530,
+            "h": 841
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 530,
+            "h": 841
+          },
+          "sourceSize": {
+            "w": 530,
+            "h": 841
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

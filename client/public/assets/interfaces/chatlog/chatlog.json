@@ -1,0 +1,83 @@
+{
+  "textures": [
+    {
+      "image": "chatlog-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 824,
+        "h": 970
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "chatlog/panel",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 824,
+            "h": 876
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 824,
+            "h": 876
+          },
+          "sourceSize": {
+            "w": 824,
+            "h": 876
+          }
+        },
+        {
+          "filename": "chatlog/tabclosed",
+          "frame": {
+            "x": 0,
+            "y": 878,
+            "w": 208,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 0,
+            "w": 208,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 224,
+            "h": 46
+          }
+        },
+        {
+          "filename": "chatlog/tabopen",
+          "frame": {
+            "x": 0,
+            "y": 925,
+            "w": 208,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 0,
+            "w": 208,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 224,
+            "h": 46
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

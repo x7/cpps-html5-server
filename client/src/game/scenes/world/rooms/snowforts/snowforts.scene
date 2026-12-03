@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 28,
+ "nextId": 31,
  "objects": [
   {
    "id": "o1",
@@ -105,8 +105,8 @@
   {
    "id": "o6",
    "name": "snowforts_clocktower",
-   "x": 956.8,
-   "y": -13.9,
+   "x": 954,
+   "y": -17,
    "angle": 0,
    "alpha": 1,
    "visible": true,
@@ -114,8 +114,8 @@
    "scaleX": 1,
    "scaleY": 1,
    "type": "image",
-   "asset": "assets/world/rooms/snowforts/snowforts.json",
-   "frame": "snowforts_clocktower_idle_0001",
+   "asset": "assets/world/rooms/snowforts/snowfortsclock.json",
+   "frame": "clocktower/clocktower0001",
    "originX": 0,
    "originY": 0,
    "flipX": false,
@@ -124,6 +124,72 @@
   },
   {
    "id": "o7",
+   "name": "snowforts_clocktower_time_text",
+   "x": 1099,
+   "y": 174,
+   "angle": 1.05,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1.514,
+   "type": "text",
+   "text": "12:00",
+   "font": "cplcd",
+   "fontSize": 56,
+   "color": "#dbedf0",
+   "stroke": "#000000",
+   "strokeThickness": 0,
+   "align": "center",
+   "originX": 0.5,
+   "originY": 0.5
+  },
+  {
+   "id": "o8",
+   "name": "snowforts_clocktower_meridiem_text",
+   "x": 1159,
+   "y": 160,
+   "angle": -1,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "text",
+   "text": "PM",
+   "font": "cplcd",
+   "fontSize": 36,
+   "color": "#dbedf0",
+   "stroke": "#000000",
+   "strokeThickness": 0,
+   "align": "left",
+   "originX": 0,
+   "originY": 0.5
+  },
+  {
+   "id": "o9",
+   "name": "snowforts_clocktower_day_text",
+   "x": 1116,
+   "y": 234,
+   "angle": 4.3,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 0.91,
+   "scaleY": 1,
+   "type": "text",
+   "text": "MONDAY",
+   "font": "cpCCComicrazyBoldItal",
+   "fontSize": 16,
+   "color": "#ffffff",
+   "stroke": "#000000",
+   "strokeThickness": 0,
+   "align": "center",
+   "originX": 0.5,
+   "originY": 0.5
+  },
+  {
+   "id": "o10",
    "name": "snowforts_254",
    "x": 1284.6,
    "y": 576.4,
@@ -143,7 +209,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o8",
+   "id": "o11",
    "name": "snowforts_256",
    "x": 813.7,
    "y": 637.7,
@@ -163,7 +229,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o9",
+   "id": "o12",
    "name": "snowforts_258",
    "x": 294.4,
    "y": 403.4,
@@ -183,7 +249,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o10",
+   "id": "o13",
    "name": "snowforts_orangeflag",
    "x": 386.648,
    "y": 422.161,
@@ -203,7 +269,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o11",
+   "id": "o14",
    "name": "snowforts_281",
    "x": 613.9,
    "y": 571.8,
@@ -223,7 +289,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o12",
+   "id": "o15",
    "name": "snowforts_283",
    "x": 515.8,
    "y": 701.7,
@@ -243,7 +309,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o13",
+   "id": "o16",
    "name": "snowforts_285",
    "x": 1026.1,
    "y": 387.7,
@@ -263,7 +329,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o14",
+   "id": "o17",
    "name": "snowforts_287",
    "x": 716.9,
    "y": 412.9,
@@ -283,7 +349,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o15",
+   "id": "o18",
    "name": "snowforts_289",
    "x": 850,
    "y": 380.5,
@@ -303,7 +369,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o16",
+   "id": "o19",
    "name": "snowforts_291",
    "x": 707.2,
    "y": 299.9,
@@ -323,7 +389,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o17",
+   "id": "o20",
    "name": "snowforts_orangeflag_2",
    "x": 756.0207,
    "y": 297.9188,
@@ -343,7 +409,7 @@
    "tint": "#385cff"
   },
   {
-   "id": "o18",
+   "id": "o21",
    "name": "snowforts_294",
    "x": 1144,
    "y": 478.9,
@@ -363,7 +429,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o19",
+   "id": "o22",
    "name": "snowforts_296",
    "x": 965.8,
    "y": 415.3,
@@ -383,7 +449,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o20",
+   "id": "o23",
    "name": "snowforts_interface",
    "x": 239,
    "y": -81,
@@ -403,7 +469,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o21",
+   "id": "o24",
    "name": "snowforts_block",
    "x": 0,
    "y": 0,
@@ -423,7 +489,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o22",
+   "id": "o25",
    "name": "snowforts_town",
    "x": -1.5449,
    "y": 475.1836,
@@ -443,7 +509,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o23",
+   "id": "o26",
    "name": "snowforts_rink",
    "x": 391.8296,
    "y": 283.0813,
@@ -463,7 +529,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o24",
+   "id": "o27",
    "name": "snowforts_plaza",
    "x": 1368.9226,
    "y": 262.9017,
@@ -483,7 +549,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o25",
+   "id": "o28",
    "name": "snow_forts_plaza_trigger",
    "x": 1454,
    "y": 440,
@@ -502,7 +568,7 @@
    "strokeWidth": 0
   },
   {
-   "id": "o26",
+   "id": "o29",
    "name": "snow_forts_town_trigger",
    "x": 167,
    "y": 471,
@@ -521,7 +587,7 @@
    "strokeWidth": 0
   },
   {
-   "id": "o27",
+   "id": "o30",
    "name": "snow_forts_stadium_trigger",
    "x": 550,
    "y": 366,

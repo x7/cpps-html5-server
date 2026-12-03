@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 24,
+ "nextId": 25,
  "objects": [
   {
    "id": "o1",
@@ -96,6 +96,26 @@
    "type": "image",
    "asset": "assets/world/rooms/dojocourtyard/dojocourtyard.json",
    "frame": "dojocourtyard_cache_bitmap_background_idle_0001",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o24",
+   "name": "dojocourtyard_cache_bitmap_background_animated",
+   "x": 237,
+   "y": 73,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/world/rooms/dojocourtyard/dojocourtyard.json",
+   "frame": "dojocourtyard_cache_bitmap_background_anim_0001",
    "originX": 0,
    "originY": 0,
    "flipX": false,

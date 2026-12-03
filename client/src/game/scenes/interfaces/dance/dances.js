@@ -71,26 +71,20 @@ export class InterfaceDanceScene extends BaseScene {
         interface_emoji_button_sitting_down_top_right.setInteractive({ useHandCursor: true });
         interface_emoji_button_penguin_wave.setInteractive({ useHandCursor: true });
         interface_emoji_button_penguin_default_dance.setInteractive({ useHandCursor: true });
-        interface_emoji_button_penguin_default_dance_hover.setInteractive({ useHandCursor: true });
-        interface_emoji_button_penguin_wave_hover.setInteractive({ useHandCursor: true });
-        interface_emoji_button_sitting_down_top_right_hover.setInteractive({ useHandCursor: true });
-        interface_emoji_button_sitting_down_top_left_hover.setInteractive({ useHandCursor: true });
-        interface_emoji_button_sitting_down_bottom_left_hover.setInteractive({ useHandCursor: true });
-        interface_emoji_button_sitting_down_bottom_right_hover.setInteractive({ useHandCursor: true });
         // Setting all interactives sprites ends here
 
         // All interactive events start here
         interface_emoji_button_sitting_down_bottom_right.on("pointerover", () => {
-            interface_emoji_button_sitting_down_bottom_right.visible = false;
+            interface_emoji_button_sitting_down_bottom_right.alpha = 0.001;
             interface_emoji_button_sitting_down_bottom_right_hover.visible = true;
         });
 
-        interface_emoji_button_sitting_down_bottom_right_hover.on("pointerout", () => {
-            interface_emoji_button_sitting_down_bottom_right.visible = true;
+        interface_emoji_button_sitting_down_bottom_right.on("pointerout", () => {
+            interface_emoji_button_sitting_down_bottom_right.alpha = 1;
             interface_emoji_button_sitting_down_bottom_right_hover.visible = false;
         });
 
-        interface_emoji_button_sitting_down_bottom_right_hover.on("pointerdown", () => {   
+        interface_emoji_button_sitting_down_bottom_right.on("pointerdown", () => {   
             const client = ClientPenguin.getClient();
             const animation = getAnimation(PENGUIN_SITTING_LOOK_BOTTOM_RIGHT);
             client.playAnimation(PENGUIN_SITTING_LOOK_BOTTOM_RIGHT, animation[0], animation[1]);
@@ -98,16 +92,16 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interface_emoji_button_sitting_down_bottom_left.on("pointerover", () => {
-            interface_emoji_button_sitting_down_bottom_left.visible = false;
+            interface_emoji_button_sitting_down_bottom_left.alpha = 0.001;
             interface_emoji_button_sitting_down_bottom_left_hover.visible = true;
         });
 
-        interface_emoji_button_sitting_down_bottom_left_hover.on("pointerout", () => {
-            interface_emoji_button_sitting_down_bottom_left.visible = true;
+        interface_emoji_button_sitting_down_bottom_left.on("pointerout", () => {
+            interface_emoji_button_sitting_down_bottom_left.alpha = 1;
             interface_emoji_button_sitting_down_bottom_left_hover.visible = false;
         });
 
-        interface_emoji_button_sitting_down_bottom_left_hover.on("pointerdown", () => {   
+        interface_emoji_button_sitting_down_bottom_left.on("pointerdown", () => {   
             const client = ClientPenguin.getClient();
             const animation = getAnimation(PENGUIN_SITTING_LOOK_BOTTOM_LEFT);
             client.playAnimation(PENGUIN_SITTING_LOOK_BOTTOM_LEFT, animation[0], animation[1]);
@@ -115,16 +109,16 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interface_emoji_button_sitting_down_top_right.on("pointerover", () => {
-            interface_emoji_button_sitting_down_top_right.visible = false;
+            interface_emoji_button_sitting_down_top_right.alpha = 0.001;
             interface_emoji_button_sitting_down_top_right_hover.visible = true;
         });
 
-        interface_emoji_button_sitting_down_top_right_hover.on("pointerout", () => {
-            interface_emoji_button_sitting_down_top_right.visible = true;
+        interface_emoji_button_sitting_down_top_right.on("pointerout", () => {
+            interface_emoji_button_sitting_down_top_right.alpha = 1;
             interface_emoji_button_sitting_down_top_right_hover.visible = false;
         });
 
-        interface_emoji_button_sitting_down_top_right_hover.on("pointerdown", () => {   
+        interface_emoji_button_sitting_down_top_right.on("pointerdown", () => {   
             const client = ClientPenguin.getClient();
             const animation = getAnimation(PENGUIN_SITTING_LOOK_TOP_RIGHT);
             client.playAnimation(PENGUIN_SITTING_LOOK_TOP_RIGHT, animation[0], animation[1]);
@@ -132,16 +126,16 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interface_emoji_button_sitting_down_top_left.on("pointerover", () => {
-            interface_emoji_button_sitting_down_top_left.visible = false;
+            interface_emoji_button_sitting_down_top_left.alpha = 0.001;
             interface_emoji_button_sitting_down_top_left_hover.visible = true;
         });
 
-        interface_emoji_button_sitting_down_top_left_hover.on("pointerout", () => {
-            interface_emoji_button_sitting_down_top_left.visible = true;
+        interface_emoji_button_sitting_down_top_left.on("pointerout", () => {
+            interface_emoji_button_sitting_down_top_left.alpha = 1;
             interface_emoji_button_sitting_down_top_left_hover.visible = false;
         });
 
-        interface_emoji_button_sitting_down_top_left_hover.on("pointerdown", () => {   
+        interface_emoji_button_sitting_down_top_left.on("pointerdown", () => {   
             const client = ClientPenguin.getClient();
             const animation = getAnimation(PENGUIN_SITTING_LOOK_TOP_LEFT);
             client.playAnimation(PENGUIN_SITTING_LOOK_TOP_LEFT, animation[0], animation[1]);
@@ -149,16 +143,16 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interface_emoji_button_penguin_wave.on("pointerover", () => {
-            interface_emoji_button_penguin_wave.visible = false;
+            interface_emoji_button_penguin_wave.alpha = 0.001;
             interface_emoji_button_penguin_wave_hover.visible = true;
         });
 
-        interface_emoji_button_penguin_wave_hover.on("pointerout", () => {
-            interface_emoji_button_penguin_wave.visible = true;
+        interface_emoji_button_penguin_wave.on("pointerout", () => {
+            interface_emoji_button_penguin_wave.alpha = 1;
             interface_emoji_button_penguin_wave_hover.visible = false;
         });
 
-        interface_emoji_button_penguin_wave_hover.on("pointerdown", () => {   
+        interface_emoji_button_penguin_wave.on("pointerdown", () => {   
             const client = ClientPenguin.getClient();
             const animation = getAnimation(PENGUIN_DANCE_WAVE);
             client.playAnimation(PENGUIN_DANCE_WAVE, animation[0], animation[1]);
@@ -166,16 +160,16 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interface_emoji_button_penguin_default_dance.on("pointerover", () => {
-            interface_emoji_button_penguin_default_dance.visible = false;
+            interface_emoji_button_penguin_default_dance.alpha = 0.001;
             interface_emoji_button_penguin_default_dance_hover.visible = true;
         });
 
-        interface_emoji_button_penguin_default_dance_hover.on("pointerout", () => {
-            interface_emoji_button_penguin_default_dance.visible = true;
+        interface_emoji_button_penguin_default_dance.on("pointerout", () => {
+            interface_emoji_button_penguin_default_dance.alpha = 1;
             interface_emoji_button_penguin_default_dance_hover.visible = false;
         });
 
-        interface_emoji_button_penguin_default_dance_hover.on("pointerdown", () => {   
+        interface_emoji_button_penguin_default_dance.on("pointerdown", () => {   
             const client = ClientPenguin.getClient();
             const animation = getAnimation(PENGUIN_DANCE_DEFAULT);
             client.playAnimation(PENGUIN_DANCE_DEFAULT, animation[0], animation[1]);

@@ -1,6 +1,6 @@
 import { ASSET_TYPES } from "../../assets/assetTypes";
 import { BaseScene } from "../baseScene";
-import { moveSnowballCrosshair, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { createChatLogLines, dragChatLog, moveSnowballCrosshair, releaseChatLog, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_MAP } from "../sceneNames";
 
@@ -29,9 +29,50 @@ export class InterfaceScene extends BaseScene {
             name: "crosshair",
             paths: ["assets/interfaces/crosshair/crosshair-pack.json"]
         });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.PACK,
+            name: "chatlog",
+            paths: ["assets/interfaces/chatlog/chatlog-pack.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.FONT,
+            name: "cpBurbankSmall",
+            paths: ["assets/fonts/cpBurbankSmall.ttf"]
+        });
     }
 
     createContent() {
+		this.chatLogMessages = [];
+		this.chatLogOpen = false;
+		this.chatLogDragged = false;
+
+		// interface_chat_log
+		const interface_chat_log = this.add.container(760, 12);
+
+		// interface_chat_log_panel
+		const interface_chat_log_panel = this.add.image(0, 0, "chatlog", "chatlog/panel");
+		interface_chat_log_panel.setOrigin(412 / 824, 880 / 876);
+		interface_chat_log_panel.visible = false;
+		interface_chat_log.add(interface_chat_log_panel);
+
+		// interface_chat_log_tab_image
+		const interface_chat_log_tab_image = this.add.image(0, 0, "chatlog", "chatlog/tabclosed");
+		interface_chat_log_tab_image.setOrigin(112 / 224, 16 / 46);
+		interface_chat_log.add(interface_chat_log_tab_image);
+
+		// interface_chat_log_tab
+		const interface_chat_log_tab = this.add.zone(0, 13, 204, 34);
+		interface_chat_log.add(interface_chat_log_tab);
+
+		this.chatLog = interface_chat_log;
+		this.chatLogPanel = interface_chat_log_panel;
+		this.chatLogTab = interface_chat_log_tab_image;
+		createChatLogLines(this);
+
 		// interface_main_interface_bar_png
 		const interface_main_interface_bar_png = this.add.image(760, 915, "interface", "interface_main_interface_bar.png");
 
@@ -214,10 +255,11 @@ export class InterfaceScene extends BaseScene {
 		// Dom elements end here
 
         // Setting all interactives sprites starts here
+        interface_chat_log_panel.setInteractive();
+        interface_chat_log_tab.setInteractive({ draggable: true, useHandCursor: true });
 		interface_main_interface_bar_png.setInteractive({ useHandCursor: false });
 		interface_bottom_bar_chat_input.setInteractive({ useHandCursor: false });
         interface_map_closed.setInteractive({ useHandCursor: true });
-		interface_map_opened.setInteractive({ useHandCursor: true });
 		interface_bottom_bar_puffle_button.setInteractive({ useHandCursor: true });
 		interface_bottom_bar_emoji_button.setInteractive({ useHandCursor: true });
 		interface_bottom_bar_dance_button.setInteractive({ useHandCursor: true });
@@ -228,107 +270,102 @@ export class InterfaceScene extends BaseScene {
 		interface_bottom_bar_friends_button.setInteractive({ useHandCursor: true });
 		interface_bottom_bar_player_button.setInteractive({ useHandCursor: true });
 		interface_bottom_bar_chat_send_button.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_puffle_button_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_emoji_icon_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_dance_button_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_snowball_button_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_chat_button_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_player_button_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_friends_button_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_igloo_button_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_settings_button_hovered.setInteractive({ useHandCursor: true });
 		interface_newspaper_not_hover.setInteractive({ useHandCursor: true });
 		interface_mail_not_hovered.setInteractive({ useHandCursor: true });
 		interface_moderator_not_hovered.setInteractive({ useHandCursor: true });
-		interface_newspaper_hovered.setInteractive({ useHandCursor: true });
-		interface_mail_hovered.setInteractive({ useHandCursor: true });
-		interface_moderator_hovered.setInteractive({ useHandCursor: true });
-		interface_bottom_bar_chat_send_button_hovered.setInteractive({ useHandCursor: true });
 		interface_crosshair.setInteractive({ useHandCursor: true });
         // Setting all interactives sprites ends here
 
         // All interactive events start here
+        interface_chat_log_tab.on("drag", (pointer) => {
+            dragChatLog(this, pointer.worldY - 13);
+        });
+
+        interface_chat_log_tab.on("pointerup", () => {
+            releaseChatLog(this);
+        });
+
         interface_map_closed.on("pointerover", () => {
-			interface_map_closed.visible = false;
+			interface_map_closed.alpha = 0.001;
 			interface_map_opened.visible = true;
 		});
 
-		interface_map_opened.on("pointerout", () => {
-			interface_map_closed.visible = true;
+		interface_map_closed.on("pointerout", () => {
+			interface_map_closed.alpha = 1;
 			interface_map_opened.visible = false;
 		});
 
-		interface_map_opened.on("pointerdown", () => {
+		interface_map_closed.on("pointerdown", () => {
 			this.sceneManager.launch(SCENE_MAP);
 			this.sceneManager.sendToTop(SCENE_MAP);
 		});
 
 		interface_bottom_bar_puffle_button.on("pointerover", () => {
-			interface_bottom_bar_puffle_button.visible = false;
+			interface_bottom_bar_puffle_button.alpha = 0.001;
 			interface_bottom_bar_puffle_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_puffle_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_puffle_button.visible = true;
+		interface_bottom_bar_puffle_button.on("pointerout", () => {
+			interface_bottom_bar_puffle_button.alpha = 1;
 			interface_bottom_bar_puffle_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_puffle_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_puffle_button.on("pointerdown", () => {
 		});
 
 		interface_bottom_bar_emoji_button.on("pointerover", () => {
-			interface_bottom_bar_emoji_button.visible = false;
+			interface_bottom_bar_emoji_button.alpha = 0.001;
 			interface_bottom_bar_emoji_icon_hovered.visible = true;
 		});
 
-		interface_bottom_bar_emoji_icon_hovered.on("pointerout", () => {
-			interface_bottom_bar_emoji_button.visible = true;
+		interface_bottom_bar_emoji_button.on("pointerout", () => {
+			interface_bottom_bar_emoji_button.alpha = 1;
 			interface_bottom_bar_emoji_icon_hovered.visible = false;
 		});
 
-		interface_bottom_bar_emoji_icon_hovered.on("pointerdown", () => {
+		interface_bottom_bar_emoji_button.on("pointerdown", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_EMOJIS);
 		});
 
 		interface_bottom_bar_dance_button.on("pointerover", () => {
-			interface_bottom_bar_dance_button.visible = false;
+			interface_bottom_bar_dance_button.alpha = 0.001;
 			interface_bottom_bar_dance_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_dance_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_dance_button.visible = true;
+		interface_bottom_bar_dance_button.on("pointerout", () => {
+			interface_bottom_bar_dance_button.alpha = 1;
 			interface_bottom_bar_dance_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_dance_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_dance_button.on("pointerdown", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_DANCE);
 		});
 
 		interface_bottom_bar_snowball_button.on("pointerover", () => {
-			interface_bottom_bar_snowball_button.visible = false;
+			interface_bottom_bar_snowball_button.alpha = 0.001;
 			interface_bottom_bar_snowball_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_snowball_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_snowball_button.visible = true;
+		interface_bottom_bar_snowball_button.on("pointerout", () => {
+			interface_bottom_bar_snowball_button.alpha = 1;
 			interface_bottom_bar_snowball_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_snowball_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_snowball_button.on("pointerdown", () => {
 			toggleSnowballCrosshair(this);
 		});
 
 		interface_bottom_bar_chat_button.on("pointerover", () => {
-			interface_bottom_bar_chat_button.visible = false;
+			interface_bottom_bar_chat_button.alpha = 0.001;
 			interface_bottom_bar_chat_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_chat_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_chat_button.visible = true;
+		interface_bottom_bar_chat_button.on("pointerout", () => {
+			interface_bottom_bar_chat_button.alpha = 1;
 			interface_bottom_bar_chat_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_chat_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_chat_button.on("pointerdown", () => {
 			if(this.sceneManager.isActive(SCENE_INTERFACE_QUICK_CHAT)) {
 				this.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
 				return;
@@ -338,108 +375,108 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interface_bottom_bar_chat_send_button.on("pointerover", () => {
-			interface_bottom_bar_chat_send_button.visible = false;
+			interface_bottom_bar_chat_send_button.alpha = 0.001;
 			interface_bottom_bar_chat_send_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_chat_send_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_chat_send_button.visible = true;
+		interface_bottom_bar_chat_send_button.on("pointerout", () => {
+			interface_bottom_bar_chat_send_button.alpha = 1;
 			interface_bottom_bar_chat_send_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_chat_send_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_chat_send_button.on("pointerdown", () => {
 			sendChatMessage(this.chatInput);
 		});
 
 		interface_bottom_bar_player_button.on("pointerover", () => {
-			interface_bottom_bar_player_button.visible = false;
+			interface_bottom_bar_player_button.alpha = 0.001;
 			interface_bottom_bar_player_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_player_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_player_button.visible = true;
+		interface_bottom_bar_player_button.on("pointerout", () => {
+			interface_bottom_bar_player_button.alpha = 1;
 			interface_bottom_bar_player_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_player_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_player_button.on("pointerdown", () => {
 		});
 
 		interface_bottom_bar_friends_button.on("pointerover", () => {
-			interface_bottom_bar_friends_button.visible = false;
+			interface_bottom_bar_friends_button.alpha = 0.001;
 			interface_bottom_bar_friends_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_friends_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_friends_button.visible = true;
+		interface_bottom_bar_friends_button.on("pointerout", () => {
+			interface_bottom_bar_friends_button.alpha = 1;
 			interface_bottom_bar_friends_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_friends_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_friends_button.on("pointerdown", () => {
 		});
 
 		interface_bottom_bar_igloo_button.on("pointerover", () => {
-			interface_bottom_bar_igloo_button.visible = false;
+			interface_bottom_bar_igloo_button.alpha = 0.001;
 			interface_bottom_bar_igloo_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_igloo_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_igloo_button.visible = true;
+		interface_bottom_bar_igloo_button.on("pointerout", () => {
+			interface_bottom_bar_igloo_button.alpha = 1;
 			interface_bottom_bar_igloo_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_igloo_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_igloo_button.on("pointerdown", () => {
 		});
 
 		interface_bottom_bar_settings_button.on("pointerover", () => {
-			interface_bottom_bar_settings_button.visible = false;
+			interface_bottom_bar_settings_button.alpha = 0.001;
 			interface_bottom_bar_settings_button_hovered.visible = true;
 		});
 
-		interface_bottom_bar_settings_button_hovered.on("pointerout", () => {
-			interface_bottom_bar_settings_button.visible = true;
+		interface_bottom_bar_settings_button.on("pointerout", () => {
+			interface_bottom_bar_settings_button.alpha = 1;
 			interface_bottom_bar_settings_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_settings_button_hovered.on("pointerdown", () => {
+		interface_bottom_bar_settings_button.on("pointerdown", () => {
 		});
 
 		interface_newspaper_not_hover.on("pointerover", () => {
-			interface_newspaper_not_hover.visible = false;
+			interface_newspaper_not_hover.alpha = 0.001;
 			interface_newspaper_hovered.visible = true;
 		});
 
-		interface_newspaper_hovered.on("pointerout", () => {
-			interface_newspaper_not_hover.visible = true;
+		interface_newspaper_not_hover.on("pointerout", () => {
+			interface_newspaper_not_hover.alpha = 1;
 			interface_newspaper_hovered.visible = false;
 		});
 
-		interface_newspaper_hovered.on("pointerdown", () => {
+		interface_newspaper_not_hover.on("pointerdown", () => {
 		});
 
 		interface_mail_not_hovered.on("pointerover", () => {
-			interface_mail_not_hovered.visible = false;
+			interface_mail_not_hovered.alpha = 0.001;
 			interface_mail_hovered.visible = true;
 		});
 
-		interface_mail_hovered.on("pointerout", () => {
-			interface_mail_not_hovered.visible = true;
+		interface_mail_not_hovered.on("pointerout", () => {
+			interface_mail_not_hovered.alpha = 1;
 			interface_mail_hovered.visible = false;
 		});
 
-		interface_mail_hovered.on("pointerdown", () => {
+		interface_mail_not_hovered.on("pointerdown", () => {
 		});
 
 		interface_moderator_not_hovered.on("pointerover", () => {
-			interface_moderator_not_hovered.visible = false;
+			interface_moderator_not_hovered.alpha = 0.001;
 			interface_moderator_hovered.visible = true;
 		});
 
-		interface_moderator_hovered.on("pointerout", () => {
-			interface_moderator_not_hovered.visible = true;
+		interface_moderator_not_hovered.on("pointerout", () => {
+			interface_moderator_not_hovered.alpha = 1;
 			interface_moderator_hovered.visible = false;
 		});
 
-		interface_moderator_hovered.on("pointerdown", () => {
+		interface_moderator_not_hovered.on("pointerdown", () => {
 			if(getHasSafetyQuizReward()) {
 				this.sceneManager.launch(SCENE_INTERFACE_MODERATOR);
 				return;

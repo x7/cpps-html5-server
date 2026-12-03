@@ -2,7 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_LIGHTHOUSE } from "../../sceneNames";
-import { turnCatalogPage } from "./lighthousecatalogHelper";
+import { turnCatalogPage } from "../catalogHelper";
 
 export class LighthouseCatalogScene extends BaseScene {
 	constructor() {
