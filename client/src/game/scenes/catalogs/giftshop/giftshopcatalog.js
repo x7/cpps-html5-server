@@ -292,6 +292,87 @@ export class GiftShopCatalogScene extends BaseScene {
 		giftshopcatalog_page_4.setOrigin(0, 0);
 		giftshopcatalog_page_4.visible = false;
 
+		// giftshopcatalog_green_previews
+		const giftshopcatalog_green_previews = this.add.container(0, 0);
+		giftshopcatalog_green_previews.visible = false;
+		giftshopcatalog_green_previews.colour = "1";
+
+		// giftshopcatalog_green_preview_1
+		const giftshopcatalog_green_preview_1 = this.add.image(795, 344, "giftcatalog", "giftcatalog/green1");
+		giftshopcatalog_green_preview_1.setOrigin(0, 0);
+		giftshopcatalog_green_preview_1.name = "1";
+		giftshopcatalog_green_previews.add(giftshopcatalog_green_preview_1);
+
+		// giftshopcatalog_green_preview_2
+		const giftshopcatalog_green_preview_2 = this.add.image(795, 329, "giftcatalog", "giftcatalog/green2");
+		giftshopcatalog_green_preview_2.setOrigin(0, 0);
+		giftshopcatalog_green_preview_2.name = "2";
+		giftshopcatalog_green_preview_2.visible = false;
+		giftshopcatalog_green_previews.add(giftshopcatalog_green_preview_2);
+
+		// giftshopcatalog_green_preview_3
+		const giftshopcatalog_green_preview_3 = this.add.image(795, 344, "giftcatalog", "giftcatalog/green3");
+		giftshopcatalog_green_preview_3.setOrigin(0, 0);
+		giftshopcatalog_green_preview_3.name = "3";
+		giftshopcatalog_green_preview_3.visible = false;
+		giftshopcatalog_green_previews.add(giftshopcatalog_green_preview_3);
+
+		// giftshopcatalog_green_preview_4
+		const giftshopcatalog_green_preview_4 = this.add.image(795, 344, "giftcatalog", "giftcatalog/green4");
+		giftshopcatalog_green_preview_4.setOrigin(0, 0);
+		giftshopcatalog_green_preview_4.name = "4";
+		giftshopcatalog_green_preview_4.visible = false;
+		giftshopcatalog_green_previews.add(giftshopcatalog_green_preview_4);
+
+		// giftshopcatalog_green_preview_5
+		const giftshopcatalog_green_preview_5 = this.add.image(795, 344, "giftcatalog", "giftcatalog/green5");
+		giftshopcatalog_green_preview_5.setOrigin(0, 0);
+		giftshopcatalog_green_preview_5.name = "5";
+		giftshopcatalog_green_preview_5.visible = false;
+		giftshopcatalog_green_previews.add(giftshopcatalog_green_preview_5);
+
+		// giftshopcatalog_green_preview_6
+		const giftshopcatalog_green_preview_6 = this.add.image(795, 344, "giftcatalog", "giftcatalog/green6");
+		giftshopcatalog_green_preview_6.setOrigin(0, 0);
+		giftshopcatalog_green_preview_6.name = "6";
+		giftshopcatalog_green_preview_6.visible = false;
+		giftshopcatalog_green_previews.add(giftshopcatalog_green_preview_6);
+
+		// giftshopcatalog_green_preview_7
+		const giftshopcatalog_green_preview_7 = this.add.image(795, 327, "giftcatalog", "giftcatalog/green7");
+		giftshopcatalog_green_preview_7.setOrigin(0, 0);
+		giftshopcatalog_green_preview_7.name = "7";
+		giftshopcatalog_green_preview_7.visible = false;
+		giftshopcatalog_green_previews.add(giftshopcatalog_green_preview_7);
+
+		// giftshopcatalog_page_4_preview_1_button
+		const giftshopcatalog_page_4_preview_1_button = this.add.zone(1345.5, 617.5, 127, 111);
+		giftshopcatalog_page_4_preview_1_button.visible = false;
+
+		// giftshopcatalog_page_4_preview_2_button
+		const giftshopcatalog_page_4_preview_2_button = this.add.zone(1166.5, 617.5, 127, 111);
+		giftshopcatalog_page_4_preview_2_button.visible = false;
+
+		// giftshopcatalog_page_4_preview_3_button
+		const giftshopcatalog_page_4_preview_3_button = this.add.zone(1337.5, 173, 127, 108);
+		giftshopcatalog_page_4_preview_3_button.visible = false;
+
+		// giftshopcatalog_page_4_preview_4_button
+		const giftshopcatalog_page_4_preview_4_button = this.add.zone(1337.5, 392.5, 127, 111);
+		giftshopcatalog_page_4_preview_4_button.visible = false;
+
+		// giftshopcatalog_page_4_preview_5_button
+		const giftshopcatalog_page_4_preview_5_button = this.add.zone(1166.5, 392.5, 127, 111);
+		giftshopcatalog_page_4_preview_5_button.visible = false;
+
+		// giftshopcatalog_page_4_preview_6_button
+		const giftshopcatalog_page_4_preview_6_button = this.add.zone(1002, 177, 126, 108);
+		giftshopcatalog_page_4_preview_6_button.visible = false;
+
+		// giftshopcatalog_page_4_preview_7_button
+		const giftshopcatalog_page_4_preview_7_button = this.add.zone(1170.5, 181, 127, 108);
+		giftshopcatalog_page_4_preview_7_button.visible = false;
+
 		// giftshopcatalog_page_4_item_210_buy_button
 		const giftshopcatalog_page_4_item_210_buy_button = this.add.zone(1002.5, 283.5, 127, 43);
 		giftshopcatalog_page_4_item_210_buy_button.visible = false;
@@ -1585,7 +1666,7 @@ export class GiftShopCatalogScene extends BaseScene {
 			[giftshopcatalog_page_1, giftshopcatalog_next_button_1, giftshopcatalog_close_button_1, giftshopcatalog_cover_coins, giftshopcatalog_cover_coins_text],
 			[giftshopcatalog_page_2, giftshopcatalog_penguin_colours, giftshopcatalog_close_button_2, giftshopcatalog_page_2_item_1_buy_button, giftshopcatalog_page_2_item_2_buy_button, giftshopcatalog_page_2_item_3_buy_button, giftshopcatalog_page_2_item_4_buy_button, giftshopcatalog_page_2_item_5_buy_button, giftshopcatalog_page_2_item_6_buy_button, giftshopcatalog_page_2_item_7_buy_button, giftshopcatalog_page_2_item_8_buy_button, giftshopcatalog_page_2_item_9_buy_button, giftshopcatalog_page_2_item_10_buy_button, giftshopcatalog_page_2_item_11_buy_button, giftshopcatalog_page_2_item_12_buy_button, giftshopcatalog_page_2_item_13_buy_button, giftshopcatalog_page_2_item_15_buy_button, giftshopcatalog_page_2_item_16_buy_button, giftshopcatalog_previous_button_1, giftshopcatalog_next_button_2, giftshopcatalog_coins, giftshopcatalog_coins_text],
 			[giftshopcatalog_page_3, giftshopcatalog_close_button_2, giftshopcatalog_previous_button_1, giftshopcatalog_next_button_2, giftshopcatalog_page_3_item_9300_buy_button, giftshopcatalog_page_3_item_9301_buy_button, giftshopcatalog_page_3_item_9129_buy_button, giftshopcatalog_page_3_item_9148_buy_button, giftshopcatalog_page_3_item_9298_buy_button, giftshopcatalog_page_3_item_9299_buy_button, giftshopcatalog_page_3_item_9248_buy_button, giftshopcatalog_page_3_item_9264_buy_button, giftshopcatalog_coins, giftshopcatalog_coins_text],
-			[giftshopcatalog_page_4, giftshopcatalog_close_button_2, giftshopcatalog_previous_button_1, giftshopcatalog_next_button_2, giftshopcatalog_page_4_item_210_buy_button, giftshopcatalog_page_4_item_1539_buy_button, giftshopcatalog_page_4_item_717_buy_button, giftshopcatalog_page_4_item_3154_buy_button, giftshopcatalog_page_4_item_713_buy_button, giftshopcatalog_page_4_item_653_buy_button, giftshopcatalog_page_4_item_203_buy_button, giftshopcatalog_coins, giftshopcatalog_coins_text],
+			[giftshopcatalog_page_4, giftshopcatalog_green_previews, giftshopcatalog_page_4_preview_1_button, giftshopcatalog_page_4_preview_2_button, giftshopcatalog_page_4_preview_3_button, giftshopcatalog_page_4_preview_4_button, giftshopcatalog_page_4_preview_5_button, giftshopcatalog_page_4_preview_6_button, giftshopcatalog_page_4_preview_7_button, giftshopcatalog_close_button_2, giftshopcatalog_previous_button_1, giftshopcatalog_next_button_2, giftshopcatalog_page_4_item_210_buy_button, giftshopcatalog_page_4_item_1539_buy_button, giftshopcatalog_page_4_item_717_buy_button, giftshopcatalog_page_4_item_3154_buy_button, giftshopcatalog_page_4_item_713_buy_button, giftshopcatalog_page_4_item_653_buy_button, giftshopcatalog_page_4_item_203_buy_button, giftshopcatalog_coins, giftshopcatalog_coins_text],
 			[giftshopcatalog_page_5, giftshopcatalog_close_button_2, giftshopcatalog_previous_button_1, giftshopcatalog_next_button_2, giftshopcatalog_page_5_item_21020_buy_button, giftshopcatalog_page_5_item_24303_buy_button, giftshopcatalog_page_5_item_5527_buy_button, giftshopcatalog_page_5_secret_button, giftshopcatalog_coins, giftshopcatalog_coins_text],
 			[giftshopcatalog_page_6, giftshopcatalog_close_button_2, giftshopcatalog_previous_button_1, giftshopcatalog_next_button_2, giftshopcatalog_page_6_item_21016_buy_button, giftshopcatalog_page_6_item_24300_buy_button, giftshopcatalog_page_6_item_5528_buy_button, giftshopcatalog_page_6_secret_button, giftshopcatalog_coins, giftshopcatalog_coins_text],
 			[giftshopcatalog_page_7, giftshopcatalog_close_button_2, giftshopcatalog_previous_button_1, giftshopcatalog_next_button_2, giftshopcatalog_page_7_item_21019_buy_button, giftshopcatalog_page_7_item_24304_buy_button, giftshopcatalog_page_7_item_6262_buy_button, giftshopcatalog_page_7_item_5526_buy_button, giftshopcatalog_page_7_item_6261_buy_button, giftshopcatalog_page_7_item_21017_buy_button, giftshopcatalog_page_7_item_24302_buy_button, giftshopcatalog_page_7_secret_button, giftshopcatalog_coins, giftshopcatalog_coins_text],
@@ -1658,6 +1739,13 @@ export class GiftShopCatalogScene extends BaseScene {
 		giftshopcatalog_page_3_item_9299_buy_button.setInteractive({ useHandCursor: true });
 		giftshopcatalog_page_3_item_9248_buy_button.setInteractive({ useHandCursor: true });
 		giftshopcatalog_page_3_item_9264_buy_button.setInteractive({ useHandCursor: true });
+		giftshopcatalog_page_4_preview_1_button.setInteractive({ useHandCursor: true });
+		giftshopcatalog_page_4_preview_2_button.setInteractive({ useHandCursor: true });
+		giftshopcatalog_page_4_preview_3_button.setInteractive({ useHandCursor: true });
+		giftshopcatalog_page_4_preview_4_button.setInteractive({ useHandCursor: true });
+		giftshopcatalog_page_4_preview_5_button.setInteractive({ useHandCursor: true });
+		giftshopcatalog_page_4_preview_6_button.setInteractive({ useHandCursor: true });
+		giftshopcatalog_page_4_preview_7_button.setInteractive({ useHandCursor: true });
 		giftshopcatalog_page_4_item_210_buy_button.setInteractive({ useHandCursor: true });
 		giftshopcatalog_page_4_item_1539_buy_button.setInteractive({ useHandCursor: true });
 		giftshopcatalog_page_4_item_717_buy_button.setInteractive({ useHandCursor: true });
@@ -2910,6 +2998,34 @@ export class GiftShopCatalogScene extends BaseScene {
 
 		giftshopcatalog_page_2_item_16_buy_button.on("pointerover", () => {
 			selectCatalogColour(giftshopcatalog_penguin_colours, "16");
+		});
+
+		giftshopcatalog_page_4_preview_1_button.on("pointerover", () => {
+			selectCatalogColour(giftshopcatalog_green_previews, "1");
+		});
+
+		giftshopcatalog_page_4_preview_2_button.on("pointerover", () => {
+			selectCatalogColour(giftshopcatalog_green_previews, "2");
+		});
+
+		giftshopcatalog_page_4_preview_3_button.on("pointerover", () => {
+			selectCatalogColour(giftshopcatalog_green_previews, "3");
+		});
+
+		giftshopcatalog_page_4_preview_4_button.on("pointerover", () => {
+			selectCatalogColour(giftshopcatalog_green_previews, "4");
+		});
+
+		giftshopcatalog_page_4_preview_5_button.on("pointerover", () => {
+			selectCatalogColour(giftshopcatalog_green_previews, "5");
+		});
+
+		giftshopcatalog_page_4_preview_6_button.on("pointerover", () => {
+			selectCatalogColour(giftshopcatalog_green_previews, "6");
+		});
+
+		giftshopcatalog_page_4_preview_7_button.on("pointerover", () => {
+			selectCatalogColour(giftshopcatalog_green_previews, "7");
 		});
 
 		// All interactive events end here

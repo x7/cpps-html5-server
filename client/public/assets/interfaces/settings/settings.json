@@ -1,0 +1,314 @@
+{
+  "textures": [
+    {
+      "image": "settings-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 973,
+        "h": 942
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "settings/background",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 712,
+            "h": 606
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 712,
+            "h": 606
+          },
+          "sourceSize": {
+            "w": 712,
+            "h": 606
+          }
+        },
+        {
+          "filename": "settings/checkbox",
+          "frame": {
+            "x": 886,
+            "y": 444,
+            "w": 49,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 49,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 49,
+            "h": 49
+          }
+        },
+        {
+          "filename": "settings/checkboxChecked",
+          "frame": {
+            "x": 886,
+            "y": 384,
+            "w": 58,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 58,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 58,
+            "h": 58
+          }
+        },
+        {
+          "filename": "settings/close",
+          "frame": {
+            "x": 886,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "settings/closeDown",
+          "frame": {
+            "x": 886,
+            "y": 64,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "settings/closeOver",
+          "frame": {
+            "x": 886,
+            "y": 128,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "settings/ignore",
+          "frame": {
+            "x": 886,
+            "y": 192,
+            "w": 61,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 62
+          }
+        },
+        {
+          "filename": "settings/ignoreDown",
+          "frame": {
+            "x": 886,
+            "y": 256,
+            "w": 61,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 62
+          }
+        },
+        {
+          "filename": "settings/ignoreOver",
+          "frame": {
+            "x": 886,
+            "y": 320,
+            "w": 61,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 62
+          }
+        },
+        {
+          "filename": "settings/manage",
+          "frame": {
+            "x": 0,
+            "y": 608,
+            "w": 563,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 563,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 563,
+            "h": 110
+          }
+        },
+        {
+          "filename": "settings/manageDown",
+          "frame": {
+            "x": 0,
+            "y": 720,
+            "w": 563,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 563,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 563,
+            "h": 110
+          }
+        },
+        {
+          "filename": "settings/manageOver",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 563,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 563,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 563,
+            "h": 110
+          }
+        },
+        {
+          "filename": "settings/manageText",
+          "frame": {
+            "x": 565,
+            "y": 608,
+            "w": 319,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 319,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 319,
+            "h": 45
+          }
+        },
+        {
+          "filename": "settings/skull",
+          "frame": {
+            "x": 937,
+            "y": 444,
+            "w": 36,
+            "h": 36
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 36,
+            "h": 36
+          },
+          "sourceSize": {
+            "w": 36,
+            "h": 36
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

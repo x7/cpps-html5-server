@@ -2,7 +2,7 @@ import { ASSET_TYPES } from "../../assets/assetTypes";
 import { BaseScene } from "../baseScene";
 import { createChatLogLines, dragChatLog, moveSnowballCrosshair, releaseChatLog, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
-import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_MAP } from "../sceneNames";
+import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
 
 // TODO: Fix chat input
 
@@ -438,6 +438,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interface_bottom_bar_settings_button.on("pointerdown", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_SETTINGS);
 		});
 
 		interface_newspaper_not_hover.on("pointerover", () => {

@@ -41,6 +41,7 @@ export const SCENE_INTERFACE_EMOJIS = "InterfaceEmojiScene";
 export const SCENE_INTERFACE_QUICK_CHAT = "InterfaceQuickChatScene";
 export const SCENE_INTERFACE_MODERATOR = "InterfaceModeratorScene";
 export const SCENE_INTERFACE_SAFETY_QUIZ = "InterfaceSafetyQuizScene";
+export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
 export const SCENE_CLOSEUP_BINOCULARS = "BinocularsScene";
 export const SCENE_CLOSEUP_TELESCOPE = "TelescopeScene";
 export const SCENE_CLOSEUP_ROCKHOPPER_NOTE = "RockhopperNoteScene";

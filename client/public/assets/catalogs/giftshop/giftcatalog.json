@@ -4,8 +4,8 @@
       "image": "giftcatalog-0.png",
       "format": "RGBA8888",
       "size": {
-        "w": 1815,
-        "h": 2046
+        "w": 1834,
+        "h": 1949
       },
       "scale": 1,
       "frames": [
@@ -31,10 +31,73 @@
           }
         },
         {
-          "filename": "giftcatalog/hoodie1",
+          "filename": "giftcatalog/green2",
+          "frame": {
+            "x": 1507,
+            "y": 609,
+            "w": 271,
+            "h": 309
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 271,
+            "h": 309
+          },
+          "sourceSize": {
+            "w": 271,
+            "h": 309
+          }
+        },
+        {
+          "filename": "giftcatalog/green3",
           "frame": {
             "x": 1507,
             "y": 0,
+            "w": 327,
+            "h": 294
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 327,
+            "h": 294
+          },
+          "sourceSize": {
+            "w": 327,
+            "h": 294
+          }
+        },
+        {
+          "filename": "giftcatalog/green7",
+          "frame": {
+            "x": 1507,
+            "y": 296,
+            "w": 271,
+            "h": 311
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 271,
+            "h": 311
+          },
+          "sourceSize": {
+            "w": 271,
+            "h": 311
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie1",
+          "frame": {
+            "x": 1507,
+            "y": 920,
             "w": 308,
             "h": 254
           },
@@ -55,7 +118,7 @@
           "filename": "giftcatalog/hoodie10",
           "frame": {
             "x": 1507,
-            "y": 256,
+            "y": 1176,
             "w": 308,
             "h": 254
           },
@@ -76,7 +139,7 @@
           "filename": "giftcatalog/hoodie11",
           "frame": {
             "x": 1507,
-            "y": 512,
+            "y": 1432,
             "w": 308,
             "h": 254
           },
@@ -97,91 +160,7 @@
           "filename": "giftcatalog/hoodie12",
           "frame": {
             "x": 1507,
-            "y": 768,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie13",
-          "frame": {
-            "x": 1507,
-            "y": 1024,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie14",
-          "frame": {
-            "x": 1507,
-            "y": 1280,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie15",
-          "frame": {
-            "x": 1507,
-            "y": 1536,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie16",
-          "frame": {
-            "x": 1507,
-            "y": 1792,
+            "y": 1688,
             "w": 308,
             "h": 254
           },
@@ -255,6 +234,90 @@
           "filename": "giftcatalog/hoodie2",
           "frame": {
             "x": 1507,
+            "y": 1792,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie13",
+          "frame": {
+            "x": 1507,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie14",
+          "frame": {
+            "x": 1507,
+            "y": 256,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie15",
+          "frame": {
+            "x": 1507,
+            "y": 512,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie16",
+          "frame": {
+            "x": 1507,
             "y": 768,
             "w": 308,
             "h": 254
@@ -276,7 +339,7 @@
           "filename": "giftcatalog/hoodie17",
           "frame": {
             "x": 1507,
-            "y": 0,
+            "y": 1024,
             "w": 308,
             "h": 254
           },
@@ -297,7 +360,7 @@
           "filename": "giftcatalog/hoodie18",
           "frame": {
             "x": 1507,
-            "y": 256,
+            "y": 1280,
             "w": 308,
             "h": 254
           },
@@ -318,91 +381,7 @@
           "filename": "giftcatalog/hoodie19",
           "frame": {
             "x": 1507,
-            "y": 512,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie20",
-          "frame": {
-            "x": 1507,
-            "y": 1024,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie21",
-          "frame": {
-            "x": 1507,
-            "y": 1280,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie22",
-          "frame": {
-            "x": 1507,
             "y": 1536,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie23",
-          "frame": {
-            "x": 1507,
-            "y": 1792,
             "w": 308,
             "h": 254
           },
@@ -476,7 +455,7 @@
           "filename": "giftcatalog/hoodie3",
           "frame": {
             "x": 1507,
-            "y": 512,
+            "y": 1536,
             "w": 308,
             "h": 254
           },
@@ -497,91 +476,91 @@
           "filename": "giftcatalog/hoodie4",
           "frame": {
             "x": 1507,
-            "y": 768,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie5",
-          "frame": {
-            "x": 1507,
-            "y": 1024,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie6",
-          "frame": {
-            "x": 1507,
-            "y": 1280,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie7",
-          "frame": {
-            "x": 1507,
-            "y": 1536,
-            "w": 308,
-            "h": 254
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 254
-          },
-          "sourceSize": {
-            "w": 308,
-            "h": 254
-          }
-        },
-        {
-          "filename": "giftcatalog/hoodie8",
-          "frame": {
-            "x": 1507,
             "y": 1792,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie20",
+          "frame": {
+            "x": 1507,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie21",
+          "frame": {
+            "x": 1507,
+            "y": 256,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie22",
+          "frame": {
+            "x": 1507,
+            "y": 512,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie23",
+          "frame": {
+            "x": 1507,
+            "y": 768,
             "w": 308,
             "h": 254
           },
@@ -602,7 +581,7 @@
           "filename": "giftcatalog/hoodie24",
           "frame": {
             "x": 1507,
-            "y": 0,
+            "y": 1024,
             "w": 308,
             "h": 254
           },
@@ -623,7 +602,7 @@
           "filename": "giftcatalog/hoodie25",
           "frame": {
             "x": 1507,
-            "y": 256,
+            "y": 1280,
             "w": 308,
             "h": 254
           },
@@ -689,15 +668,141 @@
       "format": "RGBA8888",
       "size": {
         "w": 1815,
-        "h": 1874
+        "h": 1950
       },
       "scale": 1,
       "frames": [
         {
-          "filename": "giftcatalog/hoodie9",
+          "filename": "giftcatalog/green1",
+          "frame": {
+            "x": 1507,
+            "y": 296,
+            "w": 271,
+            "h": 294
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 271,
+            "h": 294
+          },
+          "sourceSize": {
+            "w": 271,
+            "h": 294
+          }
+        },
+        {
+          "filename": "giftcatalog/green4",
           "frame": {
             "x": 1507,
             "y": 0,
+            "w": 274,
+            "h": 294
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 274,
+            "h": 294
+          },
+          "sourceSize": {
+            "w": 274,
+            "h": 294
+          }
+        },
+        {
+          "filename": "giftcatalog/green5",
+          "frame": {
+            "x": 1507,
+            "y": 592,
+            "w": 271,
+            "h": 294
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 271,
+            "h": 294
+          },
+          "sourceSize": {
+            "w": 271,
+            "h": 294
+          }
+        },
+        {
+          "filename": "giftcatalog/green6",
+          "frame": {
+            "x": 1507,
+            "y": 888,
+            "w": 271,
+            "h": 294
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 271,
+            "h": 294
+          },
+          "sourceSize": {
+            "w": 271,
+            "h": 294
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie5",
+          "frame": {
+            "x": 1507,
+            "y": 1184,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie6",
+          "frame": {
+            "x": 1507,
+            "y": 1440,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie7",
+          "frame": {
+            "x": 1507,
+            "y": 1696,
             "w": 308,
             "h": 254
           },
@@ -762,11 +867,53 @@
       "image": "giftcatalog-4.png",
       "format": "RGBA8888",
       "size": {
-        "w": 1505,
+        "w": 1815,
         "h": 1874
       },
       "scale": 1,
       "frames": [
+        {
+          "filename": "giftcatalog/hoodie8",
+          "frame": {
+            "x": 1507,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
+        {
+          "filename": "giftcatalog/hoodie9",
+          "frame": {
+            "x": 1507,
+            "y": 256,
+            "w": 308,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 254
+          }
+        },
         {
           "filename": "giftcatalog/page18",
           "frame": {

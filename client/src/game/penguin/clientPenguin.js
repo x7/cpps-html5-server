@@ -19,6 +19,14 @@ export class ClientPenguin extends Penguin {
         this.refreshToken = null;
         this.tokenExpire = null;
         this.coins = 500;
+
+        // TODO: load these from the server
+        this.age = 252;
+        this.serverName = "Blizzard";
+        this.buddyCount = 20;
+        this.maxBuddies = 100;
+        this.musicMuted = false;
+        this.soundMuted = false;
     }
 
     getPose(mouseX, mouseY) {
@@ -81,6 +89,22 @@ export class ClientPenguin extends Penguin {
 
     getCoins() {
         return this.coins;
+    }
+
+    getAge() {
+        return this.age;
+    }
+
+    getServerName() {
+        return this.serverName;
+    }
+
+    getBuddyCount() {
+        return this.buddyCount;
+    }
+
+    getMaxBuddies() {
+        return this.maxBuddies;
     }
 
     getCurrentRoom() {
