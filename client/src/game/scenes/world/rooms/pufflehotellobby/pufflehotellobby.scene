@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 99,
+ "nextId": 100,
  "objects": [
   {
    "id": "o1",
@@ -1961,6 +1961,25 @@
    "flipX": false,
    "flipY": false,
    "tint": "#ffffff"
+  },
+  {
+   "id": "o99",
+   "name": "pufflehotellobby_elevator_trigger",
+   "x": 84.0,
+   "y": 523.5,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 168,
+   "height": 97,
+   "type": "rectangle",
+   "fill": "#ffffff",
+   "fillAlpha": 1,
+   "stroke": "#ffffff",
+   "strokeWidth": 0
   }
  ],
  "interactions": [],

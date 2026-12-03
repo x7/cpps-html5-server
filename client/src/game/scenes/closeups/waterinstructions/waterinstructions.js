@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { BaseScene } from "../../baseScene";
+import { addButtonStates } from "../../buttonHelper";
 import { SCENE_CLOSEUP_WATER_INSTRUCTIONS } from "../../sceneNames";
 
 export class WaterInstructionsScene extends BaseScene {
@@ -90,6 +91,8 @@ export class WaterInstructionsScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addButtonStates(waterinstructions_close_button, "waterinstructions/close");
+
 		waterinstructions_close_button.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_WATER_INSTRUCTIONS);
 		});

@@ -213,9 +213,9 @@ export class InterfaceScene extends BaseScene {
 		this.crosshair = interface_crosshair;
 
         // Dom elements start here
-		this.chatInput = this.add.dom(521, 904, 'input', {
+		this.chatInput = this.add.dom(521, 903, 'input', {
 			position: 'absolute',
-			width: '476px',
+			width: '479px',
 			height: '38px',
 			background: 'transparent',
 			border: 'none',
@@ -225,7 +225,7 @@ export class InterfaceScene extends BaseScene {
 			fontSize: '24px',
 			textAlign: 'left',
 			caretColor: '#FFFFFF',
-			padding: '0',
+			padding: '0 0 0 4px',
 			margin: '0',
 			lineHeight: '38px',
 			pointerEvents: 'auto'
@@ -250,6 +250,15 @@ export class InterfaceScene extends BaseScene {
 
 			sendChatMessage(this.chatInput);
 		});
+
+		this.blurChatInput = (event) => {
+			if(event.target === this.chatInput.node) {
+				return;
+			}
+
+			this.chatInput.node.blur();
+		};
+		document.addEventListener("pointerdown", this.blurChatInput);
 
 		this.sys.game.domContainer.style.display = 'block';
 		// Dom elements end here
@@ -277,6 +286,10 @@ export class InterfaceScene extends BaseScene {
         // Setting all interactives sprites ends here
 
         // All interactive events start here
+		interface_bottom_bar_chat_input.on("pointerdown", () => {
+			this.chatInput.node.focus();
+		});
+
         interface_chat_log_tab.on("drag", (pointer) => {
             dragChatLog(this, pointer.worldY - 13);
         });
@@ -508,6 +521,7 @@ export class InterfaceScene extends BaseScene {
     }
 
     shutdown() {
+        document.removeEventListener("pointerdown", this.blurChatInput);
         this.chatInput.destroy();
     }
 }

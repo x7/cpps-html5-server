@@ -5,6 +5,19 @@ export class AudioManager {
         this.assetManager = assetManager;
         this.musicPlaying = new Map();
         this.pausedMusic = new Map();
+        this.keepLoopingWhileHidden();
+    }
+
+    keepLoopingWhileHidden() {
+        const interval = 1000;
+
+        setInterval(() => {
+            if(!document.hidden) {
+                return;
+            }
+
+            this.game.sound.update(0, 0);
+        }, interval);
     }
 
     play(key) {

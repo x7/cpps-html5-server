@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { BaseScene } from "../../baseScene";
+import { addButtonStates } from "../../buttonHelper";
 import { SCENE_CLOSEUP_WATER_LEGEND } from "../../sceneNames";
 
 export class WaterLegendScene extends BaseScene {
@@ -35,6 +36,8 @@ export class WaterLegendScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addButtonStates(waterlegend_close_button, "waterlegend/close");
+
 		waterlegend_close_button.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_WATER_LEGEND);
 		});

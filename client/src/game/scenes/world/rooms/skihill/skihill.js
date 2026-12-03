@@ -56,6 +56,10 @@ export class SkihillScene extends RoomScene {
 		const skihill_background_202 = this.add.image(943.8, 87.4, "skihill", "skihill_background_202_idle_0001");
 		skihill_background_202.setOrigin(0, 0);
 
+		// skihill_background_202_2_static
+		const skihill_background_202_2_static = this.add.image(1065.8, 156.4, "skihill", "skihill_background_202_2_static");
+		skihill_background_202_2_static.setOrigin(0, 0);
+
 		// skihill_background_202_2
 		const skihill_background_202_2 = this.add.sprite(1065.8, 156.4, "skihill", "skihill_background_202_2_idle_0001");
 		skihill_background_202_2.setOrigin(0, 0);
@@ -63,6 +67,10 @@ export class SkihillScene extends RoomScene {
 		// skihill_background_259
 		const skihill_background_259 = this.add.image(-120, -80, "skihill", "skihill_background_259_idle_0001");
 		skihill_background_259.setOrigin(0, 0);
+
+		// skihill_background_259_2_static
+		const skihill_background_259_2_static = this.add.image(655.7, 10, "skihill", "skihill_background_259_2_static");
+		skihill_background_259_2_static.setOrigin(0, 0);
 
 		// skihill_background_259_2
 		const skihill_background_259_2 = this.add.sprite(655.7, 10, "skihill", "skihill_background_259_2_idle_0001");

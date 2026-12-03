@@ -5,7 +5,7 @@
       "format": "RGBA8888",
       "size": {
         "w": 1520,
-        "h": 1679
+        "h": 1899
       },
       "scale": 1,
       "frames": [
@@ -13,7 +13,7 @@
           "filename": "hotelelevator/close",
           "frame": {
             "x": 0,
-            "y": 1622,
+            "y": 1842,
             "w": 57,
             "h": 57
           },
@@ -31,7 +31,7 @@
           }
         },
         {
-          "filename": "hotelelevator/gym_up",
+          "filename": "hotelelevator/gym",
           "frame": {
             "x": 0,
             "y": 962,
@@ -52,10 +52,94 @@
           }
         },
         {
-          "filename": "hotelelevator/lobby_up",
+          "filename": "hotelelevator/gymDown",
           "frame": {
             "x": 0,
             "y": 1182,
+            "w": 1174,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1174,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1174,
+            "h": 218
+          }
+        },
+        {
+          "filename": "hotelelevator/gymOver",
+          "frame": {
+            "x": 0,
+            "y": 1182,
+            "w": 1174,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1174,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1174,
+            "h": 218
+          }
+        },
+        {
+          "filename": "hotelelevator/lobby",
+          "frame": {
+            "x": 0,
+            "y": 1402,
+            "w": 1174,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1174,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1174,
+            "h": 218
+          }
+        },
+        {
+          "filename": "hotelelevator/lobbyDown",
+          "frame": {
+            "x": 0,
+            "y": 1622,
+            "w": 1174,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1174,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1174,
+            "h": 218
+          }
+        },
+        {
+          "filename": "hotelelevator/lobbyOver",
+          "frame": {
+            "x": 0,
+            "y": 1622,
             "w": 1174,
             "h": 218
           },
@@ -92,12 +176,65 @@
             "w": 1520,
             "h": 960
           }
-        },
+        }
+      ]
+    },
+    {
+      "image": "hotelelevator-1.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1173,
+        "h": 438
+      },
+      "scale": 1,
+      "frames": [
         {
-          "filename": "hotelelevator/roof_up",
+          "filename": "hotelelevator/roof",
           "frame": {
             "x": 0,
-            "y": 1402,
+            "y": 0,
+            "w": 1173,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1173,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1173,
+            "h": 218
+          }
+        },
+        {
+          "filename": "hotelelevator/roofDown",
+          "frame": {
+            "x": 0,
+            "y": 220,
+            "w": 1173,
+            "h": 218
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1173,
+            "h": 218
+          },
+          "sourceSize": {
+            "w": 1173,
+            "h": 218
+          }
+        },
+        {
+          "filename": "hotelelevator/roofOver",
+          "frame": {
+            "x": 0,
+            "y": 220,
             "w": 1173,
             "h": 218
           },

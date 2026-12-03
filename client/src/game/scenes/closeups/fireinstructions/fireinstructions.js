@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { BaseScene } from "../../baseScene";
+import { addButtonStates } from "../../buttonHelper";
 import { SCENE_CLOSEUP_FIRE_INSTRUCTIONS } from "../../sceneNames";
 
 export class FireInstructionsScene extends BaseScene {
@@ -90,6 +91,8 @@ export class FireInstructionsScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addButtonStates(fireinstructions_close_button, "fireinstructions/close");
+
 		fireinstructions_close_button.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_FIRE_INSTRUCTIONS);
 		});

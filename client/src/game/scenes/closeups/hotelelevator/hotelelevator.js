@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { BaseScene } from "../../baseScene";
+import { addButtonStates } from "../../buttonHelper";
 import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_HOTEL_ROOF, SCENE_ROOM_PUFFLE_HOTEL_SPA } from "../../sceneNames";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 
@@ -23,15 +24,15 @@ export class HotelElevatorScene extends BaseScene {
 		hotelelevator_panel.setOrigin(0, 0);
 
 		// hotelelevator_roof_button
-		const hotelelevator_roof_button = this.add.image(138, 212, "hotelelevator", "hotelelevator/roof_up");
+		const hotelelevator_roof_button = this.add.image(138, 212, "hotelelevator", "hotelelevator/roof");
 		hotelelevator_roof_button.setOrigin(0, 0);
 
 		// hotelelevator_gym_button
-		const hotelelevator_gym_button = this.add.image(138, 428, "hotelelevator", "hotelelevator/gym_up");
+		const hotelelevator_gym_button = this.add.image(138, 428, "hotelelevator", "hotelelevator/gym");
 		hotelelevator_gym_button.setOrigin(0, 0);
 
 		// hotelelevator_lobby_button
-		const hotelelevator_lobby_button = this.add.image(138, 644, "hotelelevator", "hotelelevator/lobby_up");
+		const hotelelevator_lobby_button = this.add.image(138, 644, "hotelelevator", "hotelelevator/lobby");
 		hotelelevator_lobby_button.setOrigin(0, 0);
 
 		// hotelelevator_close_button
@@ -40,13 +41,17 @@ export class HotelElevatorScene extends BaseScene {
 
 		// Setting all interactives sprites starts here
 		hotelelevator_panel.setInteractive();
-		hotelelevator_roof_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		hotelelevator_gym_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		hotelelevator_lobby_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		hotelelevator_roof_button.setInteractive({ useHandCursor: true });
+		hotelelevator_gym_button.setInteractive({ useHandCursor: true });
+		hotelelevator_lobby_button.setInteractive({ useHandCursor: true });
 		hotelelevator_close_button.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addButtonStates(hotelelevator_roof_button, "hotelelevator/roof");
+		addButtonStates(hotelelevator_gym_button, "hotelelevator/gym");
+		addButtonStates(hotelelevator_lobby_button, "hotelelevator/lobby");
+
 		hotelelevator_roof_button.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_HOTEL_ELEVATOR);
 			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_HOTEL_ROOF);

@@ -1,8 +1,10 @@
 import Phaser from "phaser";
 import { returnSceneClass } from "./sceneUtil.js";
-import { SCENE_LOADING } from "./sceneNames.js";
+import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_QUICK_CHAT, SCENE_LOADING } from "./sceneNames.js";
 import eventEmitter from "../../util/eventEmitter.js";
 import { RoomScene } from "./world/rooms/RoomScene.js";
+
+const PASS_THROUGH_SCENES = [SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_QUICK_CHAT];
 
 export class SceneManager {
     game = null;
@@ -197,7 +199,31 @@ export class SceneManager {
         }
 
         this.game.scene.bringToTop(sceneId);
+        this.blockInputBelow(scene);
         console.log(`sendtop good ${sceneId}`)
+    }
+
+    blockInputBelow(scene) {
+        if(PASS_THROUGH_SCENES.includes(scene.sys.settings.key)) {
+            return;
+        }
+
+        if(scene.inputBlocker != null && scene.inputBlocker.active) {
+            return;
+        }
+
+        if(!scene.sys.isActive()) {
+            scene.events.once("create", () => {
+                this.blockInputBelow(scene);
+            });
+            return;
+        }
+
+        const blocker = scene.add.rectangle(0, 0, this.game.config.width, this.game.config.height, 0x000000, 0.001);
+        blocker.setOrigin(0, 0);
+        blocker.setInteractive();
+        scene.children.sendToBack(blocker);
+        scene.inputBlocker = blocker;
     }
 
     sendToBack(sceneId) {

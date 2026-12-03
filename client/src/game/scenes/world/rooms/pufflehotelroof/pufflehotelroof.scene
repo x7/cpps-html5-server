@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 101,
+ "nextId": 102,
  "objects": [
   {
    "id": "o1",
@@ -2001,6 +2001,25 @@
    "flipX": false,
    "flipY": false,
    "tint": "#ffffff"
+  },
+  {
+   "id": "o101",
+   "name": "pufflehotelroof_elevator_trigger",
+   "x": 85.5,
+   "y": 567.0,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 171,
+   "height": 96,
+   "type": "rectangle",
+   "fill": "#ffffff",
+   "fillAlpha": 1,
+   "stroke": "#ffffff",
+   "strokeWidth": 0
   }
  ],
  "interactions": [],

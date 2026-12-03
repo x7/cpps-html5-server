@@ -160,6 +160,10 @@ export class PuffleHotelLobby extends RoomScene {
 		const pufflehotellobby_117 = this.add.image(512, 433.7, "pufflehotellobby", "DefineSprite_117");
 		pufflehotellobby_117.setOrigin(0, 0);
 
+		// pufflehotellobby_149_static
+		const pufflehotellobby_149_static = this.add.image(682.3, 403.5, "pufflehotellobby", "DefineSprite_149/DefineSprite_149_static");
+		pufflehotellobby_149_static.setOrigin(0, 0);
+
 		// pufflehotellobby_149
 		const pufflehotellobby_149 = this.add.sprite(682.3, 403.5, "pufflehotellobby", "DefineSprite_149/DefineSprite_149_0001");
 		pufflehotellobby_149.setOrigin(0, 0);

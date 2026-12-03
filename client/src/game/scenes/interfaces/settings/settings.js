@@ -1,8 +1,9 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
+import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_SETTINGS } from "../../sceneNames";
-import { addSettingsButtonStates, getPenguinAgeText, toggleMuteMusic, toggleMuteSound, updateSettingsCheckboxes } from "./settingsHelper";
+import { getPenguinAgeText, toggleMuteMusic, toggleMuteSound, updateSettingsCheckboxes } from "./settingsHelper";
 
 export class InterfaceSettingsScene extends BaseScene {
     constructor() {
@@ -88,9 +89,9 @@ export class InterfaceSettingsScene extends BaseScene {
         // Setting all interactives sprites ends here
 
         // All interactive events start here
-        addSettingsButtonStates(settings_manage_button, "settings/manage");
-        addSettingsButtonStates(settings_ignore_button, "settings/ignore");
-        addSettingsButtonStates(settings_close_button, "settings/close");
+        addButtonStates(settings_manage_button, "settings/manage");
+        addButtonStates(settings_ignore_button, "settings/ignore");
+        addButtonStates(settings_close_button, "settings/close");
 
         settings_mute_music_button.on("pointerup", () => {
             toggleMuteMusic(this);

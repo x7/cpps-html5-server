@@ -94,9 +94,6 @@ export class MapScene extends BaseScene {
         const map_ski_hill_location_highlighted0001_png = this.add.image(326, 364.5, "map", "cat4_7");
         map_ski_hill_location_highlighted0001_png.visible = false;
 
-        // map_light_house_location_png
-        const map_light_house_location_png = this.add.image(68, 600, "map", "room5");
-
         // map_puffle_wild_location_png_1
         const map_puffle_wild_location_png_1 = this.add.image(521, 382, "map", "room18");
 
@@ -106,6 +103,13 @@ export class MapScene extends BaseScene {
         // map_ski_hill_location_normal_hovered
         const map_ski_hill_location_normal_hovered = this.add.image(326.5, 364.5, "map", "room7Hover");
         map_ski_hill_location_normal_hovered.visible = false;
+
+        // map_ski_hill_trees
+        const map_ski_hill_trees = this.add.image(56, 447, "map", "skihillTrees");
+        map_ski_hill_trees.setOrigin(0, 0);
+
+        // map_light_house_location_png
+        const map_light_house_location_png = this.add.image(68, 600, "map", "room5");
 
         // map_ski_lodge_location_png
         const map_ski_lodge_location_png = this.add.image(445.5, 466.5, "map", "room6");

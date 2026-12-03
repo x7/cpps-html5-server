@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { BaseScene } from "../../baseScene";
+import { addButtonStates } from "../../buttonHelper";
 import { SCENE_CLOSEUP_DOJO_INSTRUCTIONS } from "../../sceneNames";
 
 export class DojoInstructionsScene extends BaseScene {
@@ -90,6 +91,8 @@ export class DojoInstructionsScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addButtonStates(dojoinstructions_close_button, "dojoinstructions/close");
+
 		dojoinstructions_close_button.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_DOJO_INSTRUCTIONS);
 		});

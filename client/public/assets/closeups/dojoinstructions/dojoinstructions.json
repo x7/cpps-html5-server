@@ -1,62 +1,104 @@
 {
-  "textures": [
-    {
-      "image": "dojoinstructions-0.png",
-      "format": "RGBA8888",
-      "size": {
-        "w": 595,
-        "h": 841
-      },
-      "scale": 1,
-      "frames": [
+    "textures": [
         {
-          "filename": "dojoinstructions/close",
-          "frame": {
-            "x": 533,
-            "y": 0,
-            "w": 62,
-            "h": 62
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 62,
-            "h": 62
-          },
-          "sourceSize": {
-            "w": 62,
-            "h": 62
-          }
-        },
-        {
-          "filename": "dojoinstructions/paper",
-          "frame": {
-            "x": 0,
-            "y": 0,
-            "w": 531,
-            "h": 841
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 531,
-            "h": 841
-          },
-          "sourceSize": {
-            "w": 531,
-            "h": 841
-          }
+            "image": "dojoinstructions-0.png",
+            "format": "RGBA8888",
+            "size": {
+                "w": 595,
+                "h": 841
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "dojoinstructions/close",
+                    "frame": {
+                        "x": 533,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "dojoinstructions/paper",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 531,
+                        "h": 841
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 531,
+                        "h": 841
+                    },
+                    "sourceSize": {
+                        "w": 531,
+                        "h": 841
+                    }
+                },
+                {
+                    "filename": "dojoinstructions/closeOver",
+                    "frame": {
+                        "x": 533,
+                        "y": 128,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "dojoinstructions/closeDown",
+                    "frame": {
+                        "x": 533,
+                        "y": 64,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                }
+            ]
         }
-      ]
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/Atlas-Packer"
     }
-  ],
-  "meta": {
-    "app": "Atlas Packer",
-    "version": "1.0.0",
-    "url": "https://github.com/x7/Atlas-Packer"
-  }
 }

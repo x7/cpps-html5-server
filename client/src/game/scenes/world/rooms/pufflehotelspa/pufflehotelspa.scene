@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 92,
+ "nextId": 93,
  "objects": [
   {
    "id": "o1",
@@ -1821,6 +1821,25 @@
    "flipX": false,
    "flipY": false,
    "tint": "#ffffff"
+  },
+  {
+   "id": "o92",
+   "name": "pufflehotelspa_elevator_trigger",
+   "x": 87.5,
+   "y": 422.0,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 175,
+   "height": 174,
+   "type": "rectangle",
+   "fill": "#ffffff",
+   "fillAlpha": 1,
+   "stroke": "#ffffff",
+   "strokeWidth": 0
   }
  ],
  "interactions": [],

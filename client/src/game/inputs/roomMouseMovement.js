@@ -11,7 +11,7 @@ export class RoomMouseMovemenet {
 
         this.scene.input.on("pointerdown", (pointer, clickedObjects) => {
             const clickedButton = clickedObjects.some((object) => object.listenerCount("pointerup") > 0 || object.listenerCount("pointerdown") > 0);
-            if(clickedButton) {
+            if(clickedButton || this.penguin.movementLocked) {
                 return;
             }
 

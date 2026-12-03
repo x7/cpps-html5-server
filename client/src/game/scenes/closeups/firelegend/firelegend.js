@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { BaseScene } from "../../baseScene";
+import { addButtonStates } from "../../buttonHelper";
 import { SCENE_CLOSEUP_FIRE_LEGEND } from "../../sceneNames";
 
 export class FireLegendScene extends BaseScene {
@@ -35,6 +36,8 @@ export class FireLegendScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addButtonStates(firelegend_close_button, "firelegend/close");
+
 		firelegend_close_button.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CLOSEUP_FIRE_LEGEND);
 		});

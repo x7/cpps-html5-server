@@ -6,6 +6,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { BERRY_MALL_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { rideEscalator, walkToPoint } from "./berrymallHelper";
 
 const ROOM_SOUNDS = [
 	"berrymall_sfx_ChestClose.mp3",
@@ -454,10 +455,22 @@ export class BerryMallScene extends RoomScene {
 		berry_mall_plaza_trigger_png.body.setSize(200, 300, false);
 
 		// berry_mall_costume_trunk_trigger
-		const berry_mall_costume_trunk_trigger = this.add.rectangle(1310, 530, 160, 60);
+		const berry_mall_costume_trunk_trigger = this.add.rectangle(1269.5, 355.5, 179, 63);
 		berry_mall_costume_trunk_trigger.alpha = 0.001;
 		berry_mall_costume_trunk_trigger.isFilled = true;
 		this.physics.add.existing(berry_mall_costume_trunk_trigger);
+
+		// berry_mall_escalator_up_trigger
+		const berry_mall_escalator_up_trigger = this.add.rectangle(550, 670, 130, 30);
+		berry_mall_escalator_up_trigger.alpha = 0.001;
+		berry_mall_escalator_up_trigger.isFilled = true;
+		this.physics.add.existing(berry_mall_escalator_up_trigger);
+
+		// berry_mall_escalator_down_trigger
+		const berry_mall_escalator_down_trigger = this.add.rectangle(935, 368, 90, 22);
+		berry_mall_escalator_down_trigger.alpha = 0.001;
+		berry_mall_escalator_down_trigger.isFilled = true;
+		this.physics.add.existing(berry_mall_escalator_down_trigger);
 
 		this.collisionMap = this.createCollisionMap(this, 761, 481, "berry_mall_walking_trigger");
 
@@ -472,6 +485,14 @@ export class BerryMallScene extends RoomScene {
 
 		this.triggers.push([berry_mall_costume_trunk_trigger, () => {
 			onCatalogTrigger(this, SCENE_CATALOG_COSTUME);
+		}]);
+
+		this.triggers.push([berry_mall_escalator_up_trigger, () => {
+			rideEscalator(this, 0);
+		}]);
+
+		this.triggers.push([berry_mall_escalator_down_trigger, () => {
+			rideEscalator(this, 1);
 		}]);
 		// Setting triggers ends here
 
@@ -493,7 +514,7 @@ export class BerryMallScene extends RoomScene {
 		});
 
 		berrymall_costumes_btn.on("pointerup", () => {
-			this.sceneManager.launch(SCENE_CATALOG_COSTUME);
+			walkToPoint(this, 1250, 360);
 		});
 
 		berrymall_costumes_btn.on("pointerout", () => {
