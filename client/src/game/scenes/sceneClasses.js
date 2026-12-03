@@ -44,6 +44,8 @@ import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
 import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js";
 import { UnderwaterNoteScene } from "./closeups/underwaternote/underwaternote.js";
+import { TreasureHuntHelpScene } from "./closeups/treasurehunthelp/treasurehunthelp.js";
+import { CorkboardScene } from "./closeups/corkboard/corkboard.js";
 import { BookRoomScene } from "./world/rooms/bookroom/bookroom.js";
 import { LoungeScene } from "./world/rooms/lounge/lounge.js";
 import { IceRinkScene } from "./world/rooms/icerink/icerink.js";
@@ -121,6 +123,8 @@ export const classScenes = {
     "telescopescene": TelescopeScene,
     "rockhoppernotescene": RockhopperNoteScene,
     "underwaternotescene": UnderwaterNoteScene,
+    "treasurehunthelpscene": TreasureHuntHelpScene,
+    "corkboardscene": CorkboardScene,
     "bookroomscene": BookRoomScene,
     "loungescene": LoungeScene,
     "icerinkscene": IceRinkScene,

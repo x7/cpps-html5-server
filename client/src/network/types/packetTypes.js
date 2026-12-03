@@ -6,3 +6,4 @@ export const PACKET_PLAYER_MOVEMENT = "player_movement";
 export const PACKET_PLAY_ANIMATION = "play_animation";
 export const PACKET_STOP_ANIMATION = "stop_animation";
 export const PACKET_PLAYER_CHAT = "player_chat";
+export const PACKET_THROW_SNOWBALL = "throw_snowball";

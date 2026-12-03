@@ -632,7 +632,7 @@
             "frame_ranges": true,
             "frame_ranges_start": 1,
             "frame_ranges_end": 28,
-            "frame_rate": 20,
+            "frame_rate": 24,
             "repeat": 0
         },
         {
@@ -643,7 +643,79 @@
             "frame_ranges": true,
             "frame_ranges_start": 1,
             "frame_ranges_end": 28,
-            "frame_rate": 20,
+            "frame_rate": 24,
+            "repeat": 0
+        }
+    ],
+    "penguin_throw_snowball_bottom_left": [
+        {
+            "animation_key": "penguin_throw_snowball_bottom_left_body",
+            "parent_key": "penguin",
+            "frame_parent": "penguin/body/",
+            "frames": [26],
+            "frame_ranges": true,
+            "frame_ranges_start": 1,
+            "frame_ranges_end": 28,
+            "frame_rate": 24,
+            "repeat": 0
+        },
+        {
+            "animation_key": "penguin_throw_snowball_bottom_left_overlay",
+            "parent_key": "penguin",
+            "frame_parent": "penguin/overlay/",
+            "frames": [26],
+            "frame_ranges": true,
+            "frame_ranges_start": 1,
+            "frame_ranges_end": 28,
+            "frame_rate": 24,
+            "repeat": 0
+        }
+    ],
+    "penguin_throw_snowball_top_right": [
+        {
+            "animation_key": "penguin_throw_snowball_top_right_body",
+            "parent_key": "penguin",
+            "frame_parent": "penguin/body/",
+            "frames": [28],
+            "frame_ranges": true,
+            "frame_ranges_start": 1,
+            "frame_ranges_end": 28,
+            "frame_rate": 24,
+            "repeat": 0
+        },
+        {
+            "animation_key": "penguin_throw_snowball_top_right_overlay",
+            "parent_key": "penguin",
+            "frame_parent": "penguin/overlay/",
+            "frames": [28],
+            "frame_ranges": true,
+            "frame_ranges_start": 1,
+            "frame_ranges_end": 28,
+            "frame_rate": 24,
+            "repeat": 0
+        }
+    ],
+    "penguin_throw_snowball_bottom_right": [
+        {
+            "animation_key": "penguin_throw_snowball_bottom_right_body",
+            "parent_key": "penguin",
+            "frame_parent": "penguin/body/",
+            "frames": [29],
+            "frame_ranges": true,
+            "frame_ranges_start": 1,
+            "frame_ranges_end": 28,
+            "frame_rate": 24,
+            "repeat": 0
+        },
+        {
+            "animation_key": "penguin_throw_snowball_bottom_right_overlay",
+            "parent_key": "penguin",
+            "frame_parent": "penguin/overlay/",
+            "frames": [29],
+            "frame_ranges": true,
+            "frame_ranges_start": 1,
+            "frame_ranges_end": 28,
+            "frame_rate": 24,
             "repeat": 0
         }
     ]

@@ -7,7 +7,8 @@ public enum PacketTypes {
     PLAY_ANIMATION("play_animation"),
     STOP_ANIMATION("stop_animation"),
     PLAYER_CHAT("player_chat"),
-    PLAYER_CHAT_DESTROY("player_chat_destroy");
+    PLAYER_CHAT_DESTROY("player_chat_destroy"),
+    THROW_SNOWBALL("throw_snowball");
 
     private final String packetName;
 

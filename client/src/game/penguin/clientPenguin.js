@@ -59,6 +59,19 @@ export class ClientPenguin extends Penguin {
         return "unknown_pose";
     }
 
+    onAnimationComplete() {
+        this.stopAnimation();
+
+        const pointer = this.getPenguinContainer().scene.input.activePointer;
+        const pose = this.getPose(pointer.worldX, pointer.worldY);
+        if(pose == "unknown_pose") {
+            this.setPose("down", false, true);
+            return;
+        }
+
+        this.setPose(pose, false, true);
+    }
+
     getCurrentRoom() {
         return this.currentRoom;
     }

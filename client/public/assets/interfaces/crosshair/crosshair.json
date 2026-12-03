@@ -1,0 +1,62 @@
+{
+  "textures": [
+    {
+      "image": "crosshair-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 168,
+        "h": 264
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "crosshair/crosshair",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 168,
+            "h": 168
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 168,
+            "h": 168
+          },
+          "sourceSize": {
+            "w": 168,
+            "h": 168
+          }
+        },
+        {
+          "filename": "crosshair/crosshairDown",
+          "frame": {
+            "x": 0,
+            "y": 170,
+            "w": 94,
+            "h": 94
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 37,
+            "y": 37,
+            "w": 94,
+            "h": 94
+          },
+          "sourceSize": {
+            "w": 168,
+            "h": 168
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

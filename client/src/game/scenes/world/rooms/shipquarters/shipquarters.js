@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
+import { SCENE_CLOSEUP_CORKBOARD, SCENE_CLOSEUP_TREASURE_HUNT_HELP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 
@@ -4529,6 +4529,14 @@ export class ShipQuartersScene extends RoomScene {
 
 		shipquarters_paper_btn.on("pointerout", () => {
 			shipquarters_paper_btn_down_over.visible = false;
+		});
+
+		shipquarters_paper_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_TREASURE_HUNT_HELP);
+		});
+
+		shipquarters_pinboard_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_CORKBOARD);
 		});
 
 		shipquarters_pinboard_btn.on("pointerover", () => {

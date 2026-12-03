@@ -1,6 +1,6 @@
 import { ASSET_TYPES } from "../../assets/assetTypes";
 import { BaseScene } from "../baseScene";
-import { sendChatMessage } from "./interfaceHelper";
+import { moveCrosshair, sendChatMessage, throwAtCrosshair, toggleCrosshair } from "./interfaceHelper";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_MAP } from "../sceneNames";
 
@@ -21,6 +21,13 @@ export class InterfaceScene extends BaseScene {
             type: ASSET_TYPES.PACK,
             name: "interface",
             paths: ["assets/interfaces/ui/interface-pack.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.PACK,
+            name: "crosshair",
+            paths: ["assets/interfaces/crosshair/crosshair-pack.json"]
         });
     }
 
@@ -159,6 +166,11 @@ export class InterfaceScene extends BaseScene {
 		const interface_moderator_hovered = this.add.image(1426, 80, "interface", "interface_moderator_icon_hover.png");
 		interface_moderator_hovered.visible = false;
 
+		// interface_crosshair
+		const interface_crosshair = this.add.image(760, 480, "crosshair", "crosshair/crosshair");
+		interface_crosshair.visible = false;
+		this.crosshair = interface_crosshair;
+
         // Dom elements start here
 		this.chatInput = this.add.dom(521, 904, 'input', {
 			position: 'absolute',
@@ -232,6 +244,7 @@ export class InterfaceScene extends BaseScene {
 		interface_mail_hovered.setInteractive({ useHandCursor: true });
 		interface_moderator_hovered.setInteractive({ useHandCursor: true });
 		interface_bottom_bar_chat_send_button_hovered.setInteractive({ useHandCursor: true });
+		interface_crosshair.setInteractive({ useHandCursor: true });
         // Setting all interactives sprites ends here
 
         // All interactive events start here
@@ -302,6 +315,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interface_bottom_bar_snowball_button_hovered.on("pointerdown", () => {
+			toggleCrosshair(this);
 		});
 
 		interface_bottom_bar_chat_button.on("pointerover", () => {
@@ -432,6 +446,22 @@ export class InterfaceScene extends BaseScene {
 			}
 
 			this.sceneManager.launch(SCENE_INTERFACE_SAFETY_QUIZ);
+		});
+		interface_crosshair.on("pointerdown", () => {
+			this.crosshairPressed = true;
+			interface_crosshair.setFrame("crosshair/crosshairDown");
+		});
+
+		interface_crosshair.on("pointerup", () => {
+			throwAtCrosshair(this);
+		});
+
+		this.input.on("pointermove", (pointer) => {
+			if(!interface_crosshair.visible) {
+				return;
+			}
+
+			moveCrosshair(this, pointer.worldX, pointer.worldY);
 		});
         // All interactive events ends here
 

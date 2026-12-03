@@ -6,18 +6,11 @@ import { getManager } from "../../network/network";
 import { CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, SERVER_VERIFY_PACKET } from "../../network/topics";
 import { PACKET_PLAY_ANIMATION, PACKET_PLAYER_CHAT, PACKET_PLAYER_MOVEMENT, PACKET_STOP_ANIMATION } from "../../network/types/packetTypes";
 import { StompConfig } from "@stomp/stompjs";
+import snowBallManager from "./snowBallManager";
 
 /*
     this is the defult penguin class
 */
-
-// speech balloon sizes from the original DefaultBalloon (2x)
-const BALLOON_X = 10;
-const BALLOON_POINTER_Y = -80;
-const BALLOON_TEXT_WIDTH = 242;
-const BALLOON_LINE_HEIGHT = 28.8;
-const BALLOON_FONT = "cpBurbankSmall";
-
 export class Penguin {
     constructor(username, connection = null) {
         this.sceneManager = getSceneManager();
@@ -35,6 +28,14 @@ export class Penguin {
         this.currentAnimation = null;
         this.currentChat = null;
         this.destroyChatInterval = null;
+
+        // chat bubble config
+        this.chatBubbleX = 10;
+        this.chatBubblePointerY = -80;
+        this.chatBubbleTextWidth = 242;
+        this.chatBubbleFontSize = 21;
+        this.chatBubbleLineHeight = 25.2;
+        this.chatBubbleFont = "cpBurbankSmall";
     }
 
     createPenguin(scene, x, y) {
@@ -73,6 +74,8 @@ export class Penguin {
         this.playersUsername.setColor("#000000");
         this.playersUsername.setOrigin(0.5, 0);
         this.penguinContainer.add(this.playersUsername);
+
+        this.snowBallManager = new snowBallManager(scene, this);
     }
 
     deletePenguin() {
@@ -83,6 +86,10 @@ export class Penguin {
         console.log(`deleted ${this.username}`)
         this.penguinContainer.destroy();
         this.penguinContainer = null;
+    }
+
+    throwSnowball(x, y) {
+        this.snowBallManager.throwSnowball(x, y);
     }
 
     getPenguinContainer() {
@@ -96,7 +103,7 @@ export class Penguin {
 
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d');
-        context.font = `24px ${BALLOON_FONT}`;
+        context.font = `${this.chatBubbleFontSize}px ${this.chatBubbleFont}`;
 
         const stringArray = [];
         let stringIndex = 0;
@@ -112,7 +119,7 @@ export class Penguin {
 
             const width = context.measureText(currentString).width;
 
-            if(width <= BALLOON_TEXT_WIDTH) {
+            if(width <= this.chatBubbleTextWidth) {
                 continue;
             }
 
@@ -129,13 +136,13 @@ export class Penguin {
         }
 
         const lines = Math.max(stringArray.length, 1);
-        const height = BALLOON_LINE_HEIGHT * lines + 16;
-        this.createBalloon(270, height, "interface_bottom_chat.png", 116);
+        const height = this.chatBubbleLineHeight * lines + 16;
+        this.createChatBubble(270, height, "interface_bottom_chat.png", 116);
 
-        this.chat = this.scene.add.text(BALLOON_X, BALLOON_POINTER_Y - height + 10, text);
+        this.chat = this.scene.add.text(this.chatBubbleX, this.chatBubblePointerY - height + 10, text);
         this.chat.text = (message === "" ? text : message.trimEnd());
-        this.chat.setFontFamily(BALLOON_FONT);
-        this.chat.setFontSize(24);
+        this.chat.setFontFamily(this.chatBubbleFont);
+        this.chat.setFontSize(this.chatBubbleFontSize);
         this.chat.setColor("#000000");
         this.chat.setAlign("center");
         this.chat.setOrigin(0.5, 0);
@@ -151,10 +158,10 @@ export class Penguin {
             this.currentChat.destroy();
         }
 
-        this.createBalloon(128, 68, "interface_bottom_chat_emote.png", 56);
+        this.createChatBubble(128, 68, "interface_bottom_chat_emote.png", 56);
 
         const emojiData = this.sceneManager.getCurrentScene().cache.json.get("emoji-json");
-        this.emoji = this.scene.add.sprite(BALLOON_X, BALLOON_POINTER_Y - 23.6, emojiData[emoji].texture_key, emojiData[emoji].texture_frame);
+        this.emoji = this.scene.add.sprite(this.chatBubbleX, this.chatBubblePointerY - 23.6, emojiData[emoji].texture_key, emojiData[emoji].texture_frame);
 
         this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.emoji]);
         this.penguinContainer.add(this.currentChat);
@@ -162,12 +169,11 @@ export class Penguin {
         this.destroyChat(5000);
     }
 
-    // 9 slice so the corners and tail keep their shape at any size
-    createBalloon(width, height, pointerFrame, pointerRight) {
-        this.interface_bottom_chat_png = this.scene.add.nineslice(BALLOON_X, BALLOON_POINTER_Y, "interface", pointerFrame, width, 40, 21, pointerRight, 0, 0);
+    createChatBubble(width, height, pointerFrame, pointerRight) {
+        this.interface_bottom_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY, "interface", pointerFrame, width, 40, 21, pointerRight, 0, 0);
         this.interface_bottom_chat_png.setOrigin(0.5, 0);
 
-        this.interface_top_chat_png = this.scene.add.nineslice(BALLOON_X, BALLOON_POINTER_Y - height, "interface", "interface_top_chat.png", width, height, 33, 48, 18, 0);
+        this.interface_top_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY - height, "interface", "interface_top_chat.png", width, height, 33, 48, 18, 0);
         this.interface_top_chat_png.setOrigin(0.5, 0);
     }
 
@@ -345,13 +351,18 @@ export class Penguin {
         this.overlay.play(overlayAnimationKey);
         this.setCurrentAnimation(phaserAnimationKey);
 
+        // only one listener at a time, spamming used to stack them up
+        this.body.off("animationcomplete", this.onAnimationComplete, this);
+
         const repeatDance = this.scene.anims.anims.entries[bodyAnimationKey]?.repeat;
         if(repeatDance == 0) {
-            this.body.once("animationcomplete", () => {
-                this.stopAnimation();
-                this.setPose("down", false, true);
-            });
+            this.body.once("animationcomplete", this.onAnimationComplete, this);
         }
+    }
+
+    onAnimationComplete() {
+        this.stopAnimation();
+        this.setPose("down", false, true);
     }
 
     stopAnimation() {
@@ -377,5 +388,4 @@ export class Penguin {
     setCurrentAnimation(animation) {
         this.animation = animation;
     }
-
 }

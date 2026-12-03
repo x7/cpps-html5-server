@@ -1,0 +1,220 @@
+{
+  "textures": [
+    {
+      "image": "treasurehunthelp-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1332,
+        "h": 2011
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "treasurehunthelp/close",
+          "frame": {
+            "x": 1142,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "treasurehunthelp/closeOver",
+          "frame": {
+            "x": 0,
+            "y": 2010,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "treasurehunthelp/next",
+          "frame": {
+            "x": 1206,
+            "y": 0,
+            "w": 62,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 61
+          }
+        },
+        {
+          "filename": "treasurehunthelp/page1",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1140,
+            "h": 668
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1140,
+            "h": 668
+          },
+          "sourceSize": {
+            "w": 1140,
+            "h": 668
+          }
+        },
+        {
+          "filename": "treasurehunthelp/page2",
+          "frame": {
+            "x": 0,
+            "y": 670,
+            "w": 1140,
+            "h": 668
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1140,
+            "h": 668
+          },
+          "sourceSize": {
+            "w": 1140,
+            "h": 668
+          }
+        },
+        {
+          "filename": "treasurehunthelp/page3",
+          "frame": {
+            "x": 0,
+            "y": 1340,
+            "w": 1140,
+            "h": 668
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1140,
+            "h": 668
+          },
+          "sourceSize": {
+            "w": 1140,
+            "h": 668
+          }
+        },
+        {
+          "filename": "treasurehunthelp/prev",
+          "frame": {
+            "x": 1270,
+            "y": 0,
+            "w": 62,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 61
+          }
+        }
+      ]
+    },
+    {
+      "image": "treasurehunthelp-1.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1140,
+        "h": 1338
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "treasurehunthelp/page4",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1140,
+            "h": 668
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1140,
+            "h": 668
+          },
+          "sourceSize": {
+            "w": 1140,
+            "h": 668
+          }
+        },
+        {
+          "filename": "treasurehunthelp/page5",
+          "frame": {
+            "x": 0,
+            "y": 670,
+            "w": 1140,
+            "h": 668
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1140,
+            "h": 668
+          },
+          "sourceSize": {
+            "w": 1140,
+            "h": 668
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

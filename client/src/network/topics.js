@@ -9,6 +9,7 @@ export const CLIENT_ADD_PLAYER = `${clientName}/add_player`;
 export const CLIENT_CHAT = `${clientName}/player_chat`;
 export const CLIENT_PLAY_ANIMATION = `${clientName}/play_animation`;
 export const CLIENT_STOP_ANIMATION = `${clientName}/stop_animation`;
+export const CLIENT_THROW_SNOWBALL = `${clientName}/throw_snowball`;
 export const CLIENT_DISCONNECT = `${clientName}/disconnect`;
 export const CLIENT_CONNECTION_DISCONNECTED = `/user/client_disconnected`;
 // Client Side Packets end here
