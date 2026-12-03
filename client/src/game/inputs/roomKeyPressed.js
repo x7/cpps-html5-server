@@ -7,6 +7,10 @@ export class RoomKeyPressed {
         this.penguin = penguin;
 
         scene.input.keyboard.on('keydown-S', (event) => {
+            if(document.activeElement != null && document.activeElement.tagName == "INPUT") {
+                return;
+            }
+
             const pointer = scene.input.activePointer;
             const penguinPose = penguin.getPose(pointer.worldX, pointer.worldY);
             penguin.setPose(penguinPose, true);
