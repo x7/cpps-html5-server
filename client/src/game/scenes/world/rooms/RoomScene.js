@@ -17,6 +17,8 @@ export class RoomScene extends BaseScene {
 
         // Triggers
         this.triggers = [];
+        this.triggerSteps = {};
+        this.physicsSteps = 0;
         this.startUpdate = false;
     }
 
@@ -42,6 +44,10 @@ export class RoomScene extends BaseScene {
                 this.physics.add.overlap(this.client.body, triggerImage, callback);
             }
         }
+
+        this.physics.world.on("worldstep", () => {
+            this.physicsSteps += 1;
+        });
 
         // Load interface
         this.sceneManager.launch(SCENE_INTERFACE);

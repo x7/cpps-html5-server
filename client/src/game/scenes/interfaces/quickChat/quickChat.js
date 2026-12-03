@@ -3,8 +3,8 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_INTERFACE_QUICK_CHAT } from "../../sceneNames";
-import jokes from "../../../gamedata/jokes.json";
-import tourMessages from "../../../gamedata/tourMessages.json";
+import jokes from "../../../gamedata/chat/jokes.json";
+import tourMessages from "../../../gamedata/chat/tourMessages.json";
 
 export class InterfaceQuickChatScene extends BaseScene {
     constructor() {

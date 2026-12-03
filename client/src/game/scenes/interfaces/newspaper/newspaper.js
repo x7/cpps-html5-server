@@ -2,7 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { BaseScene } from "../../baseScene";
 import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_NEWSPAPER } from "../../sceneNames";
-import newspaperData from "../../../gamedata/newspaper.json";
+import newspaperData from "../../../gamedata/interfaces/newspaper.json";
 import { canScroll, createPaper, getScrollTarget, getScrollZone, hideScrollButtons, scrollTo, scrollToTopAndFlip, showPage, showScrollButton, stopScrolling } from "./newspaperHelper";
 
 export class InterfaceNewspaperScene extends BaseScene {

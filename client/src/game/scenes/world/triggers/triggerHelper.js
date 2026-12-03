@@ -1,11 +1,6 @@
 export function isNewTriggerEntry(scene, name) {
-    if(scene.triggerTimes == null) {
-        scene.triggerTimes = {};
-    }
+    const lastStep = scene.triggerSteps[name];
+    scene.triggerSteps[name] = scene.physicsSteps;
 
-    const now = scene.time.now;
-    const lastTime = scene.triggerTimes[name] ?? 0;
-    scene.triggerTimes[name] = now;
-
-    return now - lastTime > 200;
+    return lastStep == null || scene.physicsSteps - lastStep > 1;
 }

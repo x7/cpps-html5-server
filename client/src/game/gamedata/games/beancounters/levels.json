@@ -1,0 +1,77 @@
+{
+    "normal": [
+        {"bagCaught": 2, "bagStacked": 3, "bagsToUnload": 20},
+        {"bagCaught": 4, "bagStacked": 6, "bagsToUnload": 30},
+        {"bagCaught": 6, "bagStacked": 9, "bagsToUnload": 40},
+        {"bagCaught": 8, "bagStacked": 12, "bagsToUnload": 50},
+        {"bagCaught": 10, "bagStacked": 15, "bagsToUnload": 60}
+    ],
+    "hard": [
+        {"colors": "monochrome", "bagCaught": 4, "bagStacked": 10.5, "wrongBagReturned": 2.5, "wrongBagStacked": -2.5, "bagsToUnload": 20, "shields": 0},
+        {"colors": "monochrome", "bagCaught": 10, "bagStacked": 15, "wrongBagReturned": 5, "wrongBagStacked": -5, "bagsToUnload": 30, "shields": 1},
+        {"colors": "complementary", "bagCaught": 15, "bagStacked": 22.5, "wrongBagReturned": 7.5, "wrongBagStacked": -7.5, "bagsToUnload": 40, "shields": 1},
+        {"colors": "complementary", "bagCaught": 20, "bagStacked": 30, "wrongBagReturned": 10, "wrongBagStacked": -10, "bagsToUnload": 50, "shields": 2},
+        {"colors": "complementary", "bagCaught": 25, "bagStacked": 37.5, "wrongBagReturned": 12.5, "wrongBagStacked": -12.5, "bagsToUnload": 60, "shields": 2}
+    ],
+    "expert": [
+        {"colors": "complementary", "bagCaught": 6, "bagStacked": 9, "wrongBagReturned": 3, "wrongBagStacked": -3, "bagsToUnload": 20, "shields": 0},
+        {"colors": "complementary", "bagCaught": 12, "bagStacked": 18, "wrongBagReturned": 6, "wrongBagStacked": -6, "bagsToUnload": 30, "shields": 1},
+        {"colors": "analogous", "bagCaught": 18, "bagStacked": 27, "wrongBagReturned": 9, "wrongBagStacked": -9, "bagsToUnload": 40, "shields": 2},
+        {"colors": "analogous", "bagCaught": 24, "bagStacked": 36, "wrongBagReturned": 12, "wrongBagStacked": -12, "bagsToUnload": 50, "shields": 2},
+        {"colors": "analogous", "bagCaught": 30, "bagStacked": 45, "wrongBagReturned": 15, "wrongBagStacked": -15, "bagsToUnload": 60, "shields": 2}
+    ],
+    "extreme": [
+        {"colors": "primary", "bagCaught": 10, "bagStacked": 15, "wrongBagReturned": 5, "wrongBagStacked": -5, "bagsToUnload": 20, "shields": 0},
+        {"colors": "secondary", "bagCaught": 20, "bagStacked": 30, "wrongBagReturned": 10, "wrongBagStacked": -10, "bagsToUnload": 30, "shields": 1},
+        {"colors": "cool", "bagCaught": 30, "bagStacked": 45, "wrongBagReturned": 15, "wrongBagStacked": -15, "bagsToUnload": 40, "shields": 2},
+        {"colors": "warm", "bagCaught": 40, "bagStacked": 60, "wrongBagReturned": 20, "wrongBagStacked": -20, "bagsToUnload": 50, "shields": 3},
+        {"colors": "tertiary", "bagCaught": 50, "bagStacked": 75, "wrongBagReturned": 25, "wrongBagStacked": -25, "bagsToUnload": 60, "shields": 3}
+    ],
+    "hazards": [
+        {"type": "anvil", "level": 2, "pengFrame": 8, "sound": "sound_anvil"},
+        {"type": "fish", "level": 3, "pengFrame": 9, "sound": "sound_fish"},
+        {"type": "flower", "level": 4, "pengFrame": 10, "sound": "sound_vase"}
+    ],
+    "startState": {
+        "level": 1,
+        "score": 0,
+        "lives": 3,
+        "heldColors": [],
+        "rightStacked": 0,
+        "wrongStacked": 0,
+        "stackX": 0,
+        "stackY": 0,
+        "bagDropsLeft": 10,
+        "maxBagDrops": 10,
+        "bagActivity": 10,
+        "maxAirborne": 1,
+        "airborne": 0,
+        "spawnCount": 1,
+        "oneUpReady": true,
+        "shieldReady": true,
+        "shieldCount": 0,
+        "shieldMax": 0,
+        "shieldActive": false,
+        "shieldTime": 0,
+        "fishCount": 0,
+        "fishMax": 2,
+        "hazardsOut": {},
+        "lostLife": false,
+        "truckUnloaded": false,
+        "tickTime": 0,
+        "levelUpFrame": 0,
+        "tryAgainFrame": 0,
+        "matchColorsFrame": 0,
+        "truckFrame": 0,
+        "returnFrame": 0,
+        "pengFrame": 1,
+        "cryTick": 0,
+        "pengX": 783,
+        "stackFrame": 1,
+        "effects": {},
+        "targetColors": [],
+        "otherColors": [],
+        "items": [],
+        "stackBags": []
+    }
+}

@@ -5,7 +5,7 @@ import { BaseScene } from "../../baseScene";
 import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { createSortMenu, toggleSortMenu, closeSortMenu } from "./playerCardHelper";
-import playerColors from "../../../gamedata/playerColors.json";
+import playerColors from "../../../gamedata/interfaces/playerColors.json";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 
 const DEFAULT_COLOUR = 5;

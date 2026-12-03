@@ -43,21 +43,21 @@ export class PreloadAssetsScene extends BaseScene {
             "scene": this,
             "type": ASSET_TYPES.JSON,
             "name": "error-json",
-            "paths": ["src/game/gamedata/errors.json"]
+            "paths": ["src/game/gamedata/interfaces/errors.json"]
         });
 
         this.assetManager.load({
             "scene": this,
             "type": ASSET_TYPES.JSON,
             "name": "audio-json",
-            "paths": ["src/game/gamedata/audio.json"]
+            "paths": ["src/game/gamedata/audio/audio.json"]
         });
 
         this.assetManager.load({
             "scene": this,
             "type": ASSET_TYPES.JSON,
             "name": "emoji-json",
-            "paths": ["src/game/gamedata/emojis.json"]
+            "paths": ["src/game/gamedata/chat/emojis.json"]
         });
 
         this.assetManager.load({
@@ -71,7 +71,7 @@ export class PreloadAssetsScene extends BaseScene {
             "scene": this,
             "type": ASSET_TYPES.JSON,
             "name": "safe-chat-json",
-            "paths": ["src/game/gamedata/safeChatMessages.json"]
+            "paths": ["src/game/gamedata/chat/safeChatMessages.json"]
         });
     }
 

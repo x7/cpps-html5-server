@@ -2,10 +2,10 @@ import { createAnimation } from "../../../../../animations/animations";
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
+import { SCENE_BOOK_ROOM, SCENE_GAME_BEAN_COUNTERS, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"coffeeshop_sfx_DoorClose.mp3",
@@ -600,7 +600,7 @@ export class CoffeeShopScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_TOWN);
 		}]);
 		this.triggers.push([coffeeshop_beans_game_trigger, () => {
-			onGameTrigger(this, "coffeeshop_beans_game_trigger");
+			onGamePromptTrigger(this, "coffeeshop_beans_game_trigger", "Would you like to play Bean Counters?", SCENE_GAME_BEAN_COUNTERS);
 		}]);
 
 		this.triggers.push([coffeeshop_smoothie_game_trigger, () => {

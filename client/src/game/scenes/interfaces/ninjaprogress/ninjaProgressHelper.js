@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import cardsData from "../../../gamedata/cards.json";
+import cardsData from "../../../gamedata/interfaces/cards.json";
 import { CARD_SLOTS, CARDS_PER_PAGE, PANEL_STATES, PANELS, SCROLL_LISTS } from "./ninjaProgressData";
 
 const ORIGINS = { left: 0, center: 0.5, right: 1 };

@@ -1,4 +1,4 @@
-import hints from "../gamedata/hints.json";
+import hints from "../gamedata/world/hints.json";
 
 export function addHint(scene, button, key, x, y) {
     button.on("pointerover", () => {

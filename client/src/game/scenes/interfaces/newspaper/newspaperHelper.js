@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { addButtonStates } from "../../buttonHelper";
-import newspaperData from "../../../gamedata/newspaper.json";
+import newspaperData from "../../../gamedata/interfaces/newspaper.json";
 
 const paperData = newspaperData.paper;
 const pageData = newspaperData.pages;

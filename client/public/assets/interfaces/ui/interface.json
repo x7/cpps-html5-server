@@ -5,7 +5,7 @@
       "format": "RGBA8888",
       "size": {
         "w": 1146,
-        "h": 845
+        "h": 1185
       },
       "scale": 1,
       "frames": [
@@ -1939,6 +1939,90 @@
           "sourceSize": {
             "w": 176,
             "h": 44
+          }
+        },
+        {
+          "filename": "prompt_bg",
+          "frame": {
+            "x": 0,
+            "y": 849,
+            "w": 712,
+            "h": 330
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 712,
+            "h": 330
+          },
+          "sourceSize": {
+            "w": 712,
+            "h": 330
+          }
+        },
+        {
+          "filename": "prompt_btn",
+          "frame": {
+            "x": 716,
+            "y": 849,
+            "w": 203,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 203,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 203,
+            "h": 110
+          }
+        },
+        {
+          "filename": "prompt_btnOver",
+          "frame": {
+            "x": 923,
+            "y": 849,
+            "w": 203,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 203,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 203,
+            "h": 110
+          }
+        },
+        {
+          "filename": "prompt_btnDown",
+          "frame": {
+            "x": 716,
+            "y": 963,
+            "w": 203,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 203,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 203,
+            "h": 110
           }
         }
       ]

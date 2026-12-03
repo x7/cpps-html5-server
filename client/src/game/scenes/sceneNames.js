@@ -99,4 +99,6 @@ export const SCENE_ROOM_EVERYDAY_PHONING_FACILITY = "EverydayPhoningFacilityScen
 export const SCENE_ROOM_CLOUD_FOREST = "CloudForestScene";
 export const SCENE_ROOM_SHIP_QUARTERS = "ShipQuartersScene";
 export const SCENE_ROOM_STADIUM = "StadiumScene";
+export const SCENE_GAME_PROMPT = "GamePromptScene";
+export const SCENE_GAME_BEAN_COUNTERS = "BeanCountersScene";
 // Scene names end here

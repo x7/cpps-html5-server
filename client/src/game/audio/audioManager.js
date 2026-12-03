@@ -114,12 +114,8 @@ export class AudioManager {
     }
 
     resume(key) {
-        if(!this.isPlaying(key)) {
-            return;
-        }
-
-        const audio = this.get(key);
-        if(audio === null) {
+        const audio = this.pausedMusic.get(key);
+        if(audio == null) {
             return;
         }
 
