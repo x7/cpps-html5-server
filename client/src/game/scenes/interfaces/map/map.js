@@ -1,6 +1,6 @@
 import { BaseScene } from "../../baseScene";
 import { ASSET_TYPES } from "../../../assets/assetTypes";
-import { addMapHints, exitMenu, switchMenu, togglePetGames } from "./mapHelper";
+import { addMapHints, addMapNavigation, exitMenu, switchMenu, togglePetGames } from "./mapHelper";
 import { SCENE_MAP, SCENE_ROOM_BEACH, SCENE_ROOM_COVE, SCENE_ROOM_DOCKS, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FOREST, SCENE_ROOM_ICE_BERG, SCENE_ROOM_ICE_RINK, SCENE_ROOM_LIGHT_HOUSE, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_PARK, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKATE_PARK, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from "../../sceneNames";
 import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket";
 
@@ -1272,6 +1272,7 @@ export class MapScene extends BaseScene {
         });
         // All interactive events end here
 
+        addMapNavigation(this);
         addMapHints(this);
     }   
 }

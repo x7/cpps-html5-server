@@ -437,10 +437,6 @@ export class PlazaScene extends RoomScene {
 		}]);
 
 		this.triggers.push([plaza_cave_trigger, () => {
-			if(!this.canGoUnderground) {
-				return;
-			}
-
 			onJoinRoomTrigger(SCENE_ROOM_CAVE);
 		}]);
 

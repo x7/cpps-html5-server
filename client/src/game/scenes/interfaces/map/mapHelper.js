@@ -1,4 +1,35 @@
 import { addHint } from "../../hintHelper";
+import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket";
+import {
+    SCENE_ROOM_BEACH,
+    SCENE_ROOM_BEACON,
+    SCENE_ROOM_BERRY_MALL,
+    SCENE_ROOM_CLOTHES_SHOP,
+    SCENE_ROOM_COFFEE_SHOP,
+    SCENE_ROOM_COVE,
+    SCENE_ROOM_DANCE_CLUB,
+    SCENE_ROOM_DOCKS,
+    SCENE_ROOM_DOJO_COURTYARD,
+    SCENE_ROOM_FOREST,
+    SCENE_ROOM_ICE_BERG,
+    SCENE_ROOM_ICE_RINK,
+    SCENE_ROOM_LIGHT_HOUSE,
+    SCENE_ROOM_LOUNGE,
+    SCENE_ROOM_MINE,
+    SCENE_ROOM_MINE_SHACK,
+    SCENE_ROOM_PET_SHOP,
+    SCENE_ROOM_PIZZA_PARLOR,
+    SCENE_ROOM_PLAZA,
+    SCENE_ROOM_PUFFLE_HOTEL_LOBBY,
+    SCENE_ROOM_PUFFLE_PARK,
+    SCENE_ROOM_PUFFLE_WILD,
+    SCENE_ROOM_SKATE_PARK,
+    SCENE_ROOM_SKI_HILL,
+    SCENE_ROOM_SKI_LODGE,
+    SCENE_ROOM_SKI_VILLAGE,
+    SCENE_ROOM_SNOW_FORTS,
+    SCENE_ROOM_TOWN
+} from "../../sceneNames";
 
 const MAP_HINTS = {
     "room1": "w.map.town",
@@ -84,6 +115,70 @@ const MAP_HINTS = {
     "cat4_14": "w.map.igloos"
 };
 
+const MAP_DESTINATIONS = {
+    "cat1_1": SCENE_ROOM_SKI_HILL,
+    "cat1_2": SCENE_ROOM_SKI_LODGE,
+    "cat1_3": SCENE_ROOM_BEACON,
+    "cat1_4": SCENE_ROOM_DOCKS,
+    "cat1_5": SCENE_ROOM_COFFEE_SHOP,
+    "cat1_6": SCENE_ROOM_LOUNGE,
+    "cat1_7": SCENE_ROOM_DANCE_CLUB,
+    "cat1_8": SCENE_ROOM_DANCE_CLUB,
+    "cat1_9": SCENE_ROOM_PET_SHOP,
+    "cat1_10": SCENE_ROOM_PIZZA_PARLOR,
+    "cat1_11": SCENE_ROOM_PET_SHOP,
+    "cat1_12": SCENE_ROOM_MINE,
+    "cat1_13": SCENE_ROOM_MINE,
+    "cat1_14": SCENE_ROOM_COVE,
+    "cat1_15": SCENE_ROOM_ICE_BERG,
+    "cat1_16": SCENE_ROOM_DOJO_COURTYARD,
+    "cat1_17": SCENE_ROOM_PET_SHOP,
+    "cat1_18": SCENE_ROOM_COFFEE_SHOP,
+    "cat2_1": SCENE_ROOM_CLOTHES_SHOP,
+    "cat2_2": SCENE_ROOM_BERRY_MALL,
+    "cat2_3": SCENE_ROOM_PET_SHOP,
+    "cat2_4": SCENE_ROOM_DOCKS,
+    "cat2_5": SCENE_ROOM_LIGHT_HOUSE,
+    "cat2_6": SCENE_ROOM_DANCE_CLUB,
+    "cat2_7": SCENE_ROOM_SKI_LODGE,
+    "cat2_8": SCENE_ROOM_SKI_HILL,
+    "cat2_9": SCENE_ROOM_ICE_RINK,
+    "cat2_10": SCENE_ROOM_COVE,
+    "cat2_11": SCENE_ROOM_DOJO_COURTYARD,
+    "cat3_1": SCENE_ROOM_BEACON,
+    "cat3_2": SCENE_ROOM_DANCE_CLUB,
+    "cat3_3": SCENE_ROOM_LOUNGE,
+    "cat3_4": SCENE_ROOM_DANCE_CLUB,
+    "cat3_5": SCENE_ROOM_PUFFLE_PARK,
+    "cat3_6": SCENE_ROOM_PET_SHOP,
+    "cat3_7": SCENE_ROOM_PET_SHOP,
+    "cat3_8": SCENE_ROOM_PET_SHOP,
+    "cat3_9": SCENE_ROOM_PET_SHOP,
+    "cat3_10": SCENE_ROOM_PET_SHOP,
+    "cat3_11": SCENE_ROOM_MINE,
+    "cat3_12": SCENE_ROOM_MINE,
+    "cat3_13": SCENE_ROOM_COVE,
+    "cat3_14": SCENE_ROOM_ICE_BERG,
+    "cat3_15": SCENE_ROOM_PUFFLE_HOTEL_LOBBY,
+    "cat3_16": SCENE_ROOM_PUFFLE_WILD,
+    "cat4_1": SCENE_ROOM_TOWN,
+    "cat4_2": SCENE_ROOM_PLAZA,
+    "cat4_3": SCENE_ROOM_DOCKS,
+    "cat4_4": SCENE_ROOM_SNOW_FORTS,
+    "cat4_5": SCENE_ROOM_BEACH,
+    "cat4_6": SCENE_ROOM_SKI_VILLAGE,
+    "cat4_7": SCENE_ROOM_SKI_HILL,
+    "cat4_8": SCENE_ROOM_ICE_RINK,
+    "cat4_8_rink": SCENE_ROOM_ICE_RINK,
+    "cat4_9": SCENE_ROOM_DOJO_COURTYARD,
+    "cat4_10": SCENE_ROOM_MINE_SHACK,
+    "cat4_11": SCENE_ROOM_FOREST,
+    "cat4_12": SCENE_ROOM_COVE,
+    "cat4_16": SCENE_ROOM_PUFFLE_PARK,
+    "cat4_17": SCENE_ROOM_SKATE_PARK,
+    "cat4_18": SCENE_ROOM_PUFFLE_WILD
+};
+
 export function switchMenu(scene, newMenu) {
     // disables all open menus (if any)
     if(scene.currentMenu.length > 0) {
@@ -162,6 +257,24 @@ function toggleRoomEvents(scene, freeze) {
         }
 
         room.setInteractive({ useHandCursor: true });
+    }
+}
+
+export function addMapNavigation(scene) {
+    for(const object of scene.children.list) {
+        if(object.frame == null) {
+            continue;
+        }
+
+        const destination = MAP_DESTINATIONS[object.frame.name];
+        if(destination == null) {
+            continue;
+        }
+
+        object.setInteractive({ useHandCursor: true });
+        object.on("pointerdown", () => {
+            sendJoinRoomPacket(destination);
+        });
     }
 }
 
