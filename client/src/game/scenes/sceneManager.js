@@ -216,6 +216,17 @@ export class SceneManager {
         console.log(`sendtop good ${sceneId}`)
     }
 
+    hasBlockingScene() {
+        for(const scene of this.launchedScenes) {
+            const sceneKey = scene.sys.settings.key;
+            if(this.isActive(sceneKey) && !PASS_THROUGH_SCENES.includes(sceneKey)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     blockInputBelow(scene) {
         if(PASS_THROUGH_SCENES.includes(scene.sys.settings.key)) {
             return;

@@ -1,0 +1,384 @@
+{
+    "background": {
+        "x": -599,
+        "y": -2,
+        "width": 1198,
+        "insets": {
+            "left": 20,
+            "right": 54,
+            "top": 20,
+            "bottom": 22
+        }
+    },
+    "border": {
+        "x": -599,
+        "y": -2,
+        "width": 1198,
+        "insets": {
+            "left": 22,
+            "right": 22,
+            "top": 22,
+            "bottom": 32
+        }
+    },
+    "closeButton": {
+        "x": 1470,
+        "y": 44
+    },
+    "curl": {
+        "x": 597.7,
+        "originY": 400
+    },
+    "defaultHeader": {
+        "x": -597,
+        "y": 142
+    },
+    "form": {
+        "comments": {
+            "frame": "formComments",
+            "x": 408,
+            "y": 152
+        },
+        "commentsTop": {
+            "frame": "formCommentsTop",
+            "x": 502,
+            "y": 194
+        },
+        "close": {
+            "frame": "formClose",
+            "x": 1028,
+            "y": 178
+        },
+        "send": {
+            "frame": "formSend",
+            "x": 481,
+            "y": 583
+        },
+        "done": {
+            "frame": "formDone",
+            "x": 408,
+            "y": 272
+        },
+        "doneTop": {
+            "frame": "formDoneTop",
+            "x": 739,
+            "y": 485
+        },
+        "ok": {
+            "frame": "formOk",
+            "x": 597,
+            "y": 446
+        },
+        "input": {
+            "x": 475,
+            "y": 342.5,
+            "width": 569,
+            "height": 219.5,
+            "maxLength": 800
+        }
+    },
+    "overlays": {
+        "featureMore": {
+            "image": {
+                "frame": "featureMore",
+                "x": 239,
+                "y": 135
+            },
+            "closeButton": {
+                "frame": "featureMore_closeButton2",
+                "x": 1232,
+                "y": 148
+            },
+            "closeArea": {
+                "x": 239,
+                "y": 133,
+                "width": 1047,
+                "height": 589
+            }
+        },
+        "secretOverlay": {
+            "image": {
+                "frame": "secretOverlay",
+                "x": 424,
+                "y": 48
+            },
+            "closeButton": {
+                "frame": "secretOverlay_closeButton2",
+                "x": 990,
+                "y": 62
+            },
+            "closeArea": {
+                "x": 421,
+                "y": 86,
+                "width": 627,
+                "height": 830
+            }
+        }
+    },
+    "pages": {
+        "front": {
+            "height": 2233.3,
+            "sections": [
+                {
+                    "name": "headerFront",
+                    "x": 0,
+                    "y": 0,
+                    "width": 1194,
+                    "height": 188,
+                    "imageX": 62,
+                    "imageY": 39,
+                    "top": true
+                },
+                {
+                    "name": "featureStory",
+                    "x": 0,
+                    "y": 188,
+                    "width": 876,
+                    "height": 656.4,
+                    "imageX": 19,
+                    "imageY": 202,
+                    "top": true
+                },
+                {
+                    "name": "supportStory",
+                    "x": 0,
+                    "y": 844.4,
+                    "width": 876,
+                    "height": 746,
+                    "imageX": 26,
+                    "imageY": 874.4,
+                    "top": false
+                },
+                {
+                    "name": "upcomingEvents",
+                    "x": 0,
+                    "y": 1590.4,
+                    "width": 876,
+                    "height": 639.1,
+                    "imageX": 32,
+                    "imageY": 1615.4,
+                    "top": false
+                },
+                {
+                    "name": "newsFlash",
+                    "x": 876,
+                    "y": 188,
+                    "width": 318,
+                    "height": 241,
+                    "imageX": 898,
+                    "imageY": 209,
+                    "top": false
+                },
+                {
+                    "name": "navigationFront",
+                    "x": 876,
+                    "y": 429,
+                    "width": 318,
+                    "height": 200,
+                    "imageX": 894,
+                    "imageY": 435,
+                    "top": true
+                },
+                {
+                    "name": "askAuntArctic",
+                    "x": 876,
+                    "y": 629,
+                    "width": 318.5,
+                    "height": 1604.3,
+                    "imageX": 891,
+                    "imageY": 649,
+                    "top": true
+                }
+            ],
+            "buttons": [
+                {
+                    "frame": "headerFront_weNeedYouButton",
+                    "x": 30,
+                    "y": 40,
+                    "action": "linkTo",
+                    "target": "submitYourContent"
+                },
+                {
+                    "frame": "featureStory_readMoreButton",
+                    "x": 488,
+                    "y": 777,
+                    "action": "showOverlay",
+                    "target": "featureMore"
+                },
+                {
+                    "frame": "navigationFront_secretsButton",
+                    "x": 894,
+                    "y": 435,
+                    "action": "linkTo",
+                    "target": "secrets"
+                },
+                {
+                    "frame": "navigationFront_jokesAndRiddlesButton",
+                    "x": 894,
+                    "y": 481,
+                    "action": "linkTo",
+                    "target": "jokesAndRiddles"
+                },
+                {
+                    "frame": "navigationFront_submitYourContentButton",
+                    "x": 894,
+                    "y": 527,
+                    "action": "linkTo",
+                    "target": "submitYourContent"
+                },
+                {
+                    "frame": "navigationFront_upcomingEventsButton",
+                    "x": 894,
+                    "y": 573,
+                    "action": "linkTo",
+                    "target": "upcomingEvents"
+                },
+                {
+                    "frame": "askAuntArctic_continuedButton",
+                    "x": 896,
+                    "y": 1737,
+                    "action": "linkTo",
+                    "target": "askAuntArcticContinued"
+                }
+            ],
+            "dividers": {
+                "frame": "dividersFront",
+                "x": 20,
+                "y": 183
+            }
+        },
+        "back": {
+            "height": 1388.5,
+            "sections": [
+                {
+                    "name": "headerBack",
+                    "x": 0,
+                    "y": 0,
+                    "width": 1194,
+                    "height": 98,
+                    "imageX": 0,
+                    "imageY": 52,
+                    "top": false
+                },
+                {
+                    "name": "askAuntArcticContinued",
+                    "x": 0,
+                    "y": 98,
+                    "width": 876,
+                    "height": 637,
+                    "imageX": 27,
+                    "imageY": 101,
+                    "top": false
+                },
+                {
+                    "name": "secrets",
+                    "x": 0,
+                    "y": 735,
+                    "width": 876,
+                    "height": 400,
+                    "imageX": 30,
+                    "imageY": 755,
+                    "top": true
+                },
+                {
+                    "name": "submitYourContent",
+                    "x": 0,
+                    "y": 1135,
+                    "width": 876,
+                    "height": 253.5,
+                    "imageX": 30,
+                    "imageY": 1159,
+                    "top": true
+                },
+                {
+                    "name": "navigationBack",
+                    "x": 876,
+                    "y": 98,
+                    "width": 318,
+                    "height": 200,
+                    "imageX": 894,
+                    "imageY": 104,
+                    "top": true
+                },
+                {
+                    "name": "jokesAndRiddles",
+                    "x": 876,
+                    "y": 298,
+                    "width": 318.6,
+                    "height": 1088.2,
+                    "imageX": 898,
+                    "imageY": 334,
+                    "top": false
+                }
+            ],
+            "buttons": [
+                {
+                    "frame": "secrets_secretsButton",
+                    "x": 95,
+                    "y": 996,
+                    "action": "showOverlay",
+                    "target": "secretOverlay"
+                },
+                {
+                    "frame": "submitYourContent_sendAJokeOrRiddleButton",
+                    "x": 269,
+                    "y": 1250,
+                    "action": "showOverlay",
+                    "target": "submitYourContentForm"
+                },
+                {
+                    "frame": "submitYourContent_sendAQuestionButton",
+                    "x": 583,
+                    "y": 1250,
+                    "action": "showOverlay",
+                    "target": "submitYourContentForm"
+                },
+                {
+                    "frame": "navigationBack_secretsButton",
+                    "x": 894,
+                    "y": 104,
+                    "action": "linkTo",
+                    "target": "secrets"
+                },
+                {
+                    "frame": "navigationBack_featureStoryButton",
+                    "x": 894,
+                    "y": 150,
+                    "action": "linkTo",
+                    "target": "featureStory"
+                },
+                {
+                    "frame": "navigationBack_submitYourContentButton",
+                    "x": 894,
+                    "y": 196,
+                    "action": "linkTo",
+                    "target": "submitYourContent"
+                },
+                {
+                    "frame": "navigationBack_upcomingEventsButton",
+                    "x": 894,
+                    "y": 242,
+                    "action": "linkTo",
+                    "target": "upcomingEvents"
+                }
+            ],
+            "dividers": {
+                "frame": "dividersBack",
+                "x": 22,
+                "y": 99
+            }
+        }
+    },
+    "paper": {
+        "x": 760,
+        "y": 16,
+        "pageX": -597,
+        "scrollSpeed": 200,
+        "hotspot": 80,
+        "flipDuration": 250
+    },
+    "shadow": {
+        "x": 593,
+        "height": 734
+    }
+}

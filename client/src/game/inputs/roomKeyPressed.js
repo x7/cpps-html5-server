@@ -7,7 +7,7 @@ export class RoomKeyPressed {
         this.penguin = penguin;
 
         scene.input.keyboard.on('keydown-S', (event) => {
-            if(document.activeElement != null && document.activeElement.tagName == "INPUT") {
+            if(!this.canUseShortcuts()) {
                 return;
             }
 
@@ -22,7 +22,7 @@ export class RoomKeyPressed {
                 return;
             }
 
-            if(document.activeElement != null && document.activeElement.tagName == "INPUT") {
+            if(!this.canUseShortcuts()) {
                 return;
             }
 
@@ -33,5 +33,14 @@ export class RoomKeyPressed {
 
             toggleSnowballCrosshair(interfaceScene);
         });
+    }
+
+    canUseShortcuts() {
+        const focused = document.activeElement;
+        if(focused != null && (focused.tagName == "INPUT" || focused.tagName == "TEXTAREA")) {
+            return false;
+        }
+
+        return !this.scene.sceneManager.hasBlockingScene();
     }
 }

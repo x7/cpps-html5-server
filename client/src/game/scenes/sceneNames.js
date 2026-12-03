@@ -45,6 +45,7 @@ export const SCENE_INTERFACE_SAFETY_QUIZ = "InterfaceSafetyQuizScene";
 export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
 export const SCENE_INTERFACE_NINJA_PROGRESS = "InterfaceNinjaProgressScene";
 export const SCENE_INTERFACE_PLAYER_CARD = "InterfacePlayerCardScene";
+export const SCENE_INTERFACE_NEWSPAPER = "InterfaceNewspaperScene";
 export const SCENE_CLOSEUP_BINOCULARS = "BinocularsScene";
 export const SCENE_CLOSEUP_TELESCOPE = "TelescopeScene";
 export const SCENE_CLOSEUP_ROCKHOPPER_NOTE = "RockhopperNoteScene";

@@ -43,6 +43,7 @@ import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
 import { InterfaceNinjaProgressScene } from "./interfaces/ninjaprogress/ninjaProgress.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
+import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
 import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
@@ -144,6 +145,7 @@ export const classScenes = {
     "interfacesettingsscene": InterfaceSettingsScene,
     "interfaceninjaprogressscene": InterfaceNinjaProgressScene,
     "interfaceplayercardscene": InterfacePlayerCardScene,
+    "interfacenewspaperscene": InterfaceNewspaperScene,
     "interfacesafetyquizscene": InterfaceSafetyQuizScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
