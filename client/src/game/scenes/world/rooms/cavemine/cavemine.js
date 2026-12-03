@@ -1,7 +1,9 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
+import { SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
+import { showFeatureNotAdded } from "../../../error/errorHelper";
+import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { CAVE_MINE_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -833,6 +835,12 @@ export class CaveMineScene extends RoomScene {
 		caveMineHiddenroomTrigger.alphaBottomRight = 0.001;
 		caveMineHiddenroomTrigger.body.setSize(215, 100, false);
 
+		// cavemineHardHatTrigger
+		const cavemineHardHatTrigger = this.add.ellipse(660, 445, 160, 90);
+		cavemineHardHatTrigger.alpha = 0.001;
+		cavemineHardHatTrigger.isFilled = true;
+		this.physics.add.existing(cavemineHardHatTrigger);
+
 		this.collisionMap = this.createCollisionMap(this, 894, 485, "cave_mine_walking_trigger");
 
 		// Setting triggers starts here
@@ -846,6 +854,12 @@ export class CaveMineScene extends RoomScene {
 
 		this.triggers.push([caveMineHiddenroomTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_HIDDEN_LAKE);
+		}]);
+
+		this.triggers.push([cavemineHardHatTrigger, () => {
+			if(isNewTriggerEntry(this, "cavemine_hardhat")) {
+				showFeatureNotAdded();
+			}
 		}]);
 		// Setting triggers ends here
 
@@ -921,7 +935,7 @@ export class CaveMineScene extends RoomScene {
 		});
 
 		cavemineDigSignBtn.on("pointerup", () => {
-			// TODO: showContent("splunkposter2")
+			this.sceneManager.launch(SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER);
 		});
 		// All interactive events end here
 

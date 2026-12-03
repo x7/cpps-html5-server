@@ -1,0 +1,103 @@
+{
+    "textures": [
+        {
+            "image": "caveminedigposter-0.png",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1024,
+                "h": 1024
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "caveminedigposter/poster",
+                    "rotated": false,
+                    "trimmed": false,
+                    "sourceSize": {
+                        "w": 784,
+                        "h": 903
+                    },
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 784,
+                        "h": 903
+                    },
+                    "frame": {
+                        "x": 2,
+                        "y": 2,
+                        "w": 784,
+                        "h": 903
+                    }
+                },
+                {
+                    "filename": "caveminedigposter/close_up",
+                    "rotated": false,
+                    "trimmed": false,
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    },
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "frame": {
+                        "x": 788,
+                        "y": 2,
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "caveminedigposter/close_over",
+                    "rotated": false,
+                    "trimmed": false,
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    },
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "frame": {
+                        "x": 846,
+                        "y": 2,
+                        "w": 56,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "caveminedigposter/close_down",
+                    "rotated": false,
+                    "trimmed": false,
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 56
+                    },
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 56
+                    },
+                    "frame": {
+                        "x": 904,
+                        "y": 2,
+                        "w": 56,
+                        "h": 56
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "https://www.codeandweb.com/texturepacker",
+        "version": "3.0"
+    }
+}

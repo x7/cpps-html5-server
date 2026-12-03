@@ -61,6 +61,7 @@ import { NinjaBeltsScene } from "./closeups/ninjabelts/ninjabelts.js";
 import { DojoInstructionsScene } from "./closeups/dojoinstructions/dojoinstructions.js";
 import { HotelElevatorScene } from "./closeups/hotelelevator/hotelelevator.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
+import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
 import { SkiHillCatalogScene } from "./catalogs/skihill/skihillcatalog.js";
 import { SkiLodgeCatalogScene } from "./catalogs/skilodge/skilodgecatalog.js";
@@ -167,6 +168,7 @@ export const classScenes = {
     "dojoinstructionsscene": DojoInstructionsScene,
     "hotelelevatorscene": HotelElevatorScene,
     "tourguidescene": TourGuideScene,
+    "caveminedigposterscene": CaveMineDigPosterScene,
     "covecatalogscene": CoveCatalogScene,
     "skihillcatalogscene": SkiHillCatalogScene,
     "skilodgecatalogscene": SkiLodgeCatalogScene,
