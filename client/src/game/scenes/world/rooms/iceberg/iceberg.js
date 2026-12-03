@@ -5,6 +5,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_ICE_BERG } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { ICE_BERG_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 export class IcebergScene extends RoomScene {
 	constructor() {
@@ -128,9 +129,18 @@ export class IcebergScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 759, 475, "iceberg_walking_trigger");
 
+		// iceberg_aqua_game_trigger
+		const iceberg_aqua_game_trigger = this.add.rectangle(1228.1, 393.9, 388.3, 246.5);
+		iceberg_aqua_game_trigger.alpha = 0.001;
+		iceberg_aqua_game_trigger.isFilled = true;
+		this.physics.add.existing(iceberg_aqua_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([iceberg_walking_trigger, () => {
 			onWalkingTrigger(this);
+		}]);
+		this.triggers.push([iceberg_aqua_game_trigger, () => {
+			onGameTrigger(this, "iceberg_aqua_game_trigger");
 		}]);
 		// Setting triggers ends here
 

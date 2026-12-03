@@ -6,6 +6,7 @@ import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_DOJO_INSTRUCTIONS, SCENE_CLOSEUP_NIN
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"dojo_sfx_DoorFireClose.mp3",
@@ -713,6 +714,30 @@ export class DojoScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 772, 480, "dojo_walking_trigger");
 
+		// dojo_waddle200_game_trigger
+		const dojo_waddle200_game_trigger = this.add.rectangle(451.9, 666.2, 191.2, 67.3);
+		dojo_waddle200_game_trigger.alpha = 0.001;
+		dojo_waddle200_game_trigger.isFilled = true;
+		this.physics.add.existing(dojo_waddle200_game_trigger);
+
+		// dojo_waddle201_game_trigger
+		const dojo_waddle201_game_trigger = this.add.rectangle(1064.5, 665.4, 191.1, 68.2);
+		dojo_waddle201_game_trigger.alpha = 0.001;
+		dojo_waddle201_game_trigger.isFilled = true;
+		this.physics.add.existing(dojo_waddle201_game_trigger);
+
+		// dojo_waddle202_game_trigger
+		const dojo_waddle202_game_trigger = this.add.rectangle(418.8, 754.2, 203.9, 72.3);
+		dojo_waddle202_game_trigger.alpha = 0.001;
+		dojo_waddle202_game_trigger.isFilled = true;
+		this.physics.add.existing(dojo_waddle202_game_trigger);
+
+		// dojo_waddle203_game_trigger
+		const dojo_waddle203_game_trigger = this.add.rectangle(1097.9, 754.2, 202.2, 71.7);
+		dojo_waddle203_game_trigger.alpha = 0.001;
+		dojo_waddle203_game_trigger.isFilled = true;
+		this.physics.add.existing(dojo_waddle203_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([dojo_walking_trigger, () => {
 			onWalkingTrigger(this);
@@ -732,6 +757,21 @@ export class DojoScene extends RoomScene {
 
 		this.triggers.push([dojo_dojo_courtyard_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO_COURTYARD);
+		}]);
+		this.triggers.push([dojo_waddle200_game_trigger, () => {
+			onGameTrigger(this, "dojo_waddle200_game_trigger");
+		}]);
+
+		this.triggers.push([dojo_waddle201_game_trigger, () => {
+			onGameTrigger(this, "dojo_waddle201_game_trigger");
+		}]);
+
+		this.triggers.push([dojo_waddle202_game_trigger, () => {
+			onGameTrigger(this, "dojo_waddle202_game_trigger");
+		}]);
+
+		this.triggers.push([dojo_waddle203_game_trigger, () => {
+			onGameTrigger(this, "dojo_waddle203_game_trigger");
 		}]);
 		// Setting triggers ends here
 

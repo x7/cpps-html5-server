@@ -2,6 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_DOCKS } from "../../sceneNames";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class DocksCatalogScene extends BaseScene {
 	constructor() {
@@ -63,10 +64,12 @@ export class DocksCatalogScene extends BaseScene {
 		// All interactive events start here
 		dockscatalog_yellow_board_buy_button.on("pointerup", () => {
 			// TODO: buy item 711 (yellow arrow wakeboard)
+			showFeatureNotAdded();
 		});
 
 		dockscatalog_pink_board_buy_button.on("pointerup", () => {
 			// TODO: buy item 712 (pink striped wakeboard)
+			showFeatureNotAdded();
 		});
 
 		dockscatalog_close_button.on("pointerup", () => {

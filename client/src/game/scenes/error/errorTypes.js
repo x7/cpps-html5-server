@@ -12,3 +12,7 @@ export const LOGIN_INVALID_PASSWORD_LENGTH = "login_password_invalid_length";
 export const LOGIN_USERNAME_NOT_FOUND = "login_username_not_found";
 export const LOGIN_INFORMATION_DOESNT_MATCH = "login_information_doesnt_match";
 // Login related errors end here
+
+// Feature errors start here
+export const FEATURE_NOT_ADDED = "feature_not_added";
+// Feature errors end here

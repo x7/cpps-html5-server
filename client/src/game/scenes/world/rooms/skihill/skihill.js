@@ -6,6 +6,7 @@ import { SCENE_CATALOG_SKI_HILL, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } f
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_HILL_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 export class SkihillScene extends RoomScene {
 	constructor() {
@@ -335,6 +336,30 @@ export class SkihillScene extends RoomScene {
 		const skihill_walking_trigger = this.physics.add.sprite(760, 480, "skihill_walking_trigger");
 		skihill_walking_trigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "skihill_walking_trigger");
+		// skihill_waddle100_game_trigger
+		const skihill_waddle100_game_trigger = this.add.rectangle(313, 558.4, 340, 239.8);
+		skihill_waddle100_game_trigger.alpha = 0.001;
+		skihill_waddle100_game_trigger.isFilled = true;
+		this.physics.add.existing(skihill_waddle100_game_trigger);
+
+		// skihill_waddle101_game_trigger
+		const skihill_waddle101_game_trigger = this.add.rectangle(621.2, 652.3, 300.1, 132.8);
+		skihill_waddle101_game_trigger.alpha = 0.001;
+		skihill_waddle101_game_trigger.isFilled = true;
+		this.physics.add.existing(skihill_waddle101_game_trigger);
+
+		// skihill_waddle102_game_trigger
+		const skihill_waddle102_game_trigger = this.add.rectangle(891.3, 654.2, 232, 130.7);
+		skihill_waddle102_game_trigger.alpha = 0.001;
+		skihill_waddle102_game_trigger.isFilled = true;
+		this.physics.add.existing(skihill_waddle102_game_trigger);
+
+		// skihill_waddle103_game_trigger
+		const skihill_waddle103_game_trigger = this.add.rectangle(1110.3, 619.8, 238, 138);
+		skihill_waddle103_game_trigger.alpha = 0.001;
+		skihill_waddle103_game_trigger.isFilled = true;
+		this.physics.add.existing(skihill_waddle103_game_trigger);
+
 		this.triggers.push([skihill_walking_trigger, () => {
 			onWalkingTrigger(this);
 		}]);
@@ -353,6 +378,22 @@ export class SkihillScene extends RoomScene {
 		skihill_village_exit.alpha = 0.001;
 		this.triggers.push([skihill_village_exit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+		}]);
+
+		this.triggers.push([skihill_waddle100_game_trigger, () => {
+			onGameTrigger(this, "skihill_waddle100_game_trigger");
+		}]);
+
+		this.triggers.push([skihill_waddle101_game_trigger, () => {
+			onGameTrigger(this, "skihill_waddle101_game_trigger");
+		}]);
+
+		this.triggers.push([skihill_waddle102_game_trigger, () => {
+			onGameTrigger(this, "skihill_waddle102_game_trigger");
+		}]);
+
+		this.triggers.push([skihill_waddle103_game_trigger, () => {
+			onGameTrigger(this, "skihill_waddle103_game_trigger");
 		}]);
 
 		// TODO: waddle100_mc doesn't go anywhere yet

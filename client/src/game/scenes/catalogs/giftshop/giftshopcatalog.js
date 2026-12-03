@@ -3,6 +3,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_GIFT_SHOP } from "../../sceneNames";
 import { hideCatalogSecrets, selectCatalogColour, selectCatalogHoodie, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 const EYES_ITEMS = {
 	1: 2109,
@@ -1967,238 +1968,297 @@ export class GiftShopCatalogScene extends BaseScene {
 		// All interactive events start here
 		giftshopcatalog_page_2_item_1_buy_button.on("pointerup", () => {
 			// TODO: buy item 1
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_2_buy_button.on("pointerup", () => {
 			// TODO: buy item 2
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_3_buy_button.on("pointerup", () => {
 			// TODO: buy item 3
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_4_buy_button.on("pointerup", () => {
 			// TODO: buy item 4
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_5_buy_button.on("pointerup", () => {
 			// TODO: buy item 5
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_6_buy_button.on("pointerup", () => {
 			// TODO: buy item 6
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_7_buy_button.on("pointerup", () => {
 			// TODO: buy item 7
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_8_buy_button.on("pointerup", () => {
 			// TODO: buy item 8
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_9_buy_button.on("pointerup", () => {
 			// TODO: buy item 9
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_10_buy_button.on("pointerup", () => {
 			// TODO: buy item 10
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_11_buy_button.on("pointerup", () => {
 			// TODO: buy item 11
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_12_buy_button.on("pointerup", () => {
 			// TODO: buy item 12
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_13_buy_button.on("pointerup", () => {
 			// TODO: buy item 13
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_15_buy_button.on("pointerup", () => {
 			// TODO: buy item 15
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_2_item_16_buy_button.on("pointerup", () => {
 			// TODO: buy item 16
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_3_item_9300_buy_button.on("pointerup", () => {
 			// TODO: buy item 9300
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_3_item_9301_buy_button.on("pointerup", () => {
 			// TODO: buy item 9301
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_3_item_9129_buy_button.on("pointerup", () => {
 			// TODO: buy item 9129
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_3_item_9148_buy_button.on("pointerup", () => {
 			// TODO: buy item 9148
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_3_item_9298_buy_button.on("pointerup", () => {
 			// TODO: buy item 9298
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_3_item_9299_buy_button.on("pointerup", () => {
 			// TODO: buy item 9299
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_3_item_9248_buy_button.on("pointerup", () => {
 			// TODO: buy item 9248
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_3_item_9264_buy_button.on("pointerup", () => {
 			// TODO: buy item 9264
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_4_item_210_buy_button.on("pointerup", () => {
 			// TODO: buy item 210
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_4_item_1539_buy_button.on("pointerup", () => {
 			// TODO: buy item 1539
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_4_item_717_buy_button.on("pointerup", () => {
 			// TODO: buy item 717
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_4_item_3154_buy_button.on("pointerup", () => {
 			// TODO: buy item 3154
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_4_item_713_buy_button.on("pointerup", () => {
 			// TODO: buy item 713
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_4_item_653_buy_button.on("pointerup", () => {
 			// TODO: buy item 653
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_4_item_203_buy_button.on("pointerup", () => {
 			// TODO: buy item 203
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_5_item_21020_buy_button.on("pointerup", () => {
 			// TODO: buy item 21020
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_5_item_24303_buy_button.on("pointerup", () => {
 			// TODO: buy item 24303
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_5_item_5527_buy_button.on("pointerup", () => {
 			// TODO: buy item 5527
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_6_item_21016_buy_button.on("pointerup", () => {
 			// TODO: buy item 21016
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_6_item_24300_buy_button.on("pointerup", () => {
 			// TODO: buy item 24300
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_6_item_5528_buy_button.on("pointerup", () => {
 			// TODO: buy item 5528
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_7_item_21019_buy_button.on("pointerup", () => {
 			// TODO: buy item 21019
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_7_item_24304_buy_button.on("pointerup", () => {
 			// TODO: buy item 24304
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_7_item_6262_buy_button.on("pointerup", () => {
 			// TODO: buy item 6262
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_7_item_5526_buy_button.on("pointerup", () => {
 			// TODO: buy item 5526
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_7_item_6261_buy_button.on("pointerup", () => {
 			// TODO: buy item 6261
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_7_item_21017_buy_button.on("pointerup", () => {
 			// TODO: buy item 21017
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_7_item_24302_buy_button.on("pointerup", () => {
 			// TODO: buy item 24302
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_24044_buy_button.on("pointerup", () => {
 			// TODO: buy item 24044
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_1786_buy_button.on("pointerup", () => {
 			// TODO: buy item 1786
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_376_buy_button.on("pointerup", () => {
 			// TODO: buy item 376
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_5205_buy_button.on("pointerup", () => {
 			// TODO: buy item 5205
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_2075_buy_button.on("pointerup", () => {
 			// TODO: buy item 2075
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_4914_buy_button.on("pointerup", () => {
 			// TODO: buy item 4914
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_3217_buy_button.on("pointerup", () => {
 			// TODO: buy item 3217
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_6150_buy_button.on("pointerup", () => {
 			// TODO: buy item 6150
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_2125_buy_button.on("pointerup", () => {
 			// TODO: buy item 2125
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_8_item_1836_buy_button.on("pointerup", () => {
 			// TODO: buy item 1836
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_9_item_1139_buy_button.on("pointerup", () => {
 			// TODO: buy item 1139
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_9_item_4738_buy_button.on("pointerup", () => {
 			// TODO: buy item 4738
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_9_item_358_buy_button.on("pointerup", () => {
 			// TODO: buy item 358
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_9_item_1497_buy_button.on("pointerup", () => {
 			// TODO: buy item 1497
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_9_item_4739_buy_button.on("pointerup", () => {
 			// TODO: buy item 4739
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_9_item_6208_buy_button.on("pointerup", () => {
 			// TODO: buy item 6208
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_10_eyes_buy_button.on("pointerup", () => {
@@ -2207,606 +2267,757 @@ export class GiftShopCatalogScene extends BaseScene {
 
 		giftshopcatalog_page_10_item_4011_buy_button.on("pointerup", () => {
 			// TODO: buy item 4011
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_12_item_21002_buy_button.on("pointerup", () => {
 			// TODO: buy item 21002
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_12_item_24279_buy_button.on("pointerup", () => {
 			// TODO: buy item 24279
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_13_item_24280_buy_button.on("pointerup", () => {
 			// TODO: buy item 24280
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_13_item_1725_buy_button.on("pointerup", () => {
 			// TODO: buy item 1725
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_14_item_21007_buy_button.on("pointerup", () => {
 			// TODO: buy item 21007
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_14_item_21006_buy_button.on("pointerup", () => {
 			// TODO: buy item 21006
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_14_item_21008_buy_button.on("pointerup", () => {
 			// TODO: buy item 21008
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_14_item_24293_buy_button.on("pointerup", () => {
 			// TODO: buy item 24293
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_14_item_1722_buy_button.on("pointerup", () => {
 			// TODO: buy item 1722
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_15_item_21004_buy_button.on("pointerup", () => {
 			// TODO: buy item 21004
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_15_item_21003_buy_button.on("pointerup", () => {
 			// TODO: buy item 21003
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_15_item_21005_buy_button.on("pointerup", () => {
 			// TODO: buy item 21005
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_15_item_24294_buy_button.on("pointerup", () => {
 			// TODO: buy item 24294
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_15_item_1721_buy_button.on("pointerup", () => {
 			// TODO: buy item 1721
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_16_item_21009_buy_button.on("pointerup", () => {
 			// TODO: buy item 21009
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_16_item_21010_buy_button.on("pointerup", () => {
 			// TODO: buy item 21010
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_16_item_24291_buy_button.on("pointerup", () => {
 			// TODO: buy item 24291
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_16_item_24292_buy_button.on("pointerup", () => {
 			// TODO: buy item 24292
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24281_buy_button.on("pointerup", () => {
 			// TODO: buy item 24281
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24282_buy_button.on("pointerup", () => {
 			// TODO: buy item 24282
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24283_buy_button.on("pointerup", () => {
 			// TODO: buy item 24283
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24284_buy_button.on("pointerup", () => {
 			// TODO: buy item 24284
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24285_buy_button.on("pointerup", () => {
 			// TODO: buy item 24285
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24286_buy_button.on("pointerup", () => {
 			// TODO: buy item 24286
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24287_buy_button.on("pointerup", () => {
 			// TODO: buy item 24287
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24288_buy_button.on("pointerup", () => {
 			// TODO: buy item 24288
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24289_buy_button.on("pointerup", () => {
 			// TODO: buy item 24289
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_17_item_24290_buy_button.on("pointerup", () => {
 			// TODO: buy item 24290
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_18_item_1239_buy_button.on("pointerup", () => {
 			// TODO: buy item 1239
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_18_item_1759_buy_button.on("pointerup", () => {
 			// TODO: buy item 1759
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_18_item_1259_buy_button.on("pointerup", () => {
 			// TODO: buy item 1259
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_18_item_5229_buy_button.on("pointerup", () => {
 			// TODO: buy item 5229
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_18_item_5197_buy_button.on("pointerup", () => {
 			// TODO: buy item 5197
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_18_item_5110_buy_button.on("pointerup", () => {
 			// TODO: buy item 5110
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_18_item_6171_buy_button.on("pointerup", () => {
 			// TODO: buy item 6171
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_18_item_6204_buy_button.on("pointerup", () => {
 			// TODO: buy item 6204
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_19_item_1774_buy_button.on("pointerup", () => {
 			// TODO: buy item 1774
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_19_item_1775_buy_button.on("pointerup", () => {
 			// TODO: buy item 1775
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_19_item_1782_buy_button.on("pointerup", () => {
 			// TODO: buy item 1782
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_19_item_24036_buy_button.on("pointerup", () => {
 			// TODO: buy item 24036
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_19_item_24039_buy_button.on("pointerup", () => {
 			// TODO: buy item 24039
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_20_item_1083_buy_button.on("pointerup", () => {
 			// TODO: buy item 1083
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_20_item_1776_buy_button.on("pointerup", () => {
 			// TODO: buy item 1776
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_20_item_4119_buy_button.on("pointerup", () => {
 			// TODO: buy item 4119
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_20_item_6035_buy_button.on("pointerup", () => {
 			// TODO: buy item 6035
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_20_item_5423_buy_button.on("pointerup", () => {
 			// TODO: buy item 5423
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_20_item_6260_buy_button.on("pointerup", () => {
 			// TODO: buy item 6260
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_20_item_4660_buy_button.on("pointerup", () => {
 			// TODO: buy item 4660
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_20_item_24299_buy_button.on("pointerup", () => {
 			// TODO: buy item 24299
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_21_item_1154_buy_button.on("pointerup", () => {
 			// TODO: buy item 1154
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_21_item_1157_buy_button.on("pointerup", () => {
 			// TODO: buy item 1157
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_21_item_4231_buy_button.on("pointerup", () => {
 			// TODO: buy item 4231
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_21_item_6216_buy_button.on("pointerup", () => {
 			// TODO: buy item 6216
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_21_item_24040_buy_button.on("pointerup", () => {
 			// TODO: buy item 24040
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_22_item_1153_buy_button.on("pointerup", () => {
 			// TODO: buy item 1153
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_22_item_4388_buy_button.on("pointerup", () => {
 			// TODO: buy item 4388
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_22_item_4228_buy_button.on("pointerup", () => {
 			// TODO: buy item 4228
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_22_item_5109_buy_button.on("pointerup", () => {
 			// TODO: buy item 5109
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_22_item_5108_buy_button.on("pointerup", () => {
 			// TODO: buy item 5108
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_23_item_1420_buy_button.on("pointerup", () => {
 			// TODO: buy item 1420
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_23_item_4634_buy_button.on("pointerup", () => {
 			// TODO: buy item 4634
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_23_item_1417_buy_button.on("pointerup", () => {
 			// TODO: buy item 1417
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_23_item_2065_buy_button.on("pointerup", () => {
 			// TODO: buy item 2065
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_23_item_4630_buy_button.on("pointerup", () => {
 			// TODO: buy item 4630
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_23_item_3125_buy_button.on("pointerup", () => {
 			// TODO: buy item 3125
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_24_item_1418_buy_button.on("pointerup", () => {
 			// TODO: buy item 1418
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_24_item_4631_buy_button.on("pointerup", () => {
 			// TODO: buy item 4631
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_24_item_5155_buy_button.on("pointerup", () => {
 			// TODO: buy item 5155
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_24_item_1416_buy_button.on("pointerup", () => {
 			// TODO: buy item 1416
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_24_item_4628_buy_button.on("pointerup", () => {
 			// TODO: buy item 4628
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_24_item_5154_buy_button.on("pointerup", () => {
 			// TODO: buy item 5154
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_25_item_4632_buy_button.on("pointerup", () => {
 			// TODO: buy item 4632
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_25_item_1419_buy_button.on("pointerup", () => {
 			// TODO: buy item 1419
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_25_item_2066_buy_button.on("pointerup", () => {
 			// TODO: buy item 2066
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_25_item_4633_buy_button.on("pointerup", () => {
 			// TODO: buy item 4633
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_26_item_1576_buy_button.on("pointerup", () => {
 			// TODO: buy item 1576
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_26_item_4830_buy_button.on("pointerup", () => {
 			// TODO: buy item 4830
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_26_item_1578_buy_button.on("pointerup", () => {
 			// TODO: buy item 1578
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_26_item_4832_buy_button.on("pointerup", () => {
 			// TODO: buy item 4832
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7188_buy_button.on("pointerup", () => {
 			// TODO: buy item 7188
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7148_buy_button.on("pointerup", () => {
 			// TODO: buy item 7148
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_514_buy_button.on("pointerup", () => {
 			// TODO: buy item 514
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_533_buy_button.on("pointerup", () => {
 			// TODO: buy item 533
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_502_buy_button.on("pointerup", () => {
 			// TODO: buy item 502
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7096_buy_button.on("pointerup", () => {
 			// TODO: buy item 7096
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_504_buy_button.on("pointerup", () => {
 			// TODO: buy item 504
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_538_buy_button.on("pointerup", () => {
 			// TODO: buy item 538
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_529_buy_button.on("pointerup", () => {
 			// TODO: buy item 529
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_505_buy_button.on("pointerup", () => {
 			// TODO: buy item 505
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_500_buy_button.on("pointerup", () => {
 			// TODO: buy item 500
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_535_buy_button.on("pointerup", () => {
 			// TODO: buy item 535
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_525_buy_button.on("pointerup", () => {
 			// TODO: buy item 525
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_506_buy_button.on("pointerup", () => {
 			// TODO: buy item 506
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_536_buy_button.on("pointerup", () => {
 			// TODO: buy item 536
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_540_buy_button.on("pointerup", () => {
 			// TODO: buy item 540
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_507_buy_button.on("pointerup", () => {
 			// TODO: buy item 507
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_542_buy_button.on("pointerup", () => {
 			// TODO: buy item 542
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_546_buy_button.on("pointerup", () => {
 			// TODO: buy item 546
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_548_buy_button.on("pointerup", () => {
 			// TODO: buy item 548
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_530_buy_button.on("pointerup", () => {
 			// TODO: buy item 530
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_508_buy_button.on("pointerup", () => {
 			// TODO: buy item 508
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_521_buy_button.on("pointerup", () => {
 			// TODO: buy item 521
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_516_buy_button.on("pointerup", () => {
 			// TODO: buy item 516
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_544_buy_button.on("pointerup", () => {
 			// TODO: buy item 544
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_515_buy_button.on("pointerup", () => {
 			// TODO: buy item 515
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_523_buy_button.on("pointerup", () => {
 			// TODO: buy item 523
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_519_buy_button.on("pointerup", () => {
 			// TODO: buy item 519
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_541_buy_button.on("pointerup", () => {
 			// TODO: buy item 541
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_503_buy_button.on("pointerup", () => {
 			// TODO: buy item 503
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_510_buy_button.on("pointerup", () => {
 			// TODO: buy item 510
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_509_buy_button.on("pointerup", () => {
 			// TODO: buy item 509
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_545_buy_button.on("pointerup", () => {
 			// TODO: buy item 545
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_531_buy_button.on("pointerup", () => {
 			// TODO: buy item 531
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_527_buy_button.on("pointerup", () => {
 			// TODO: buy item 527
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_524_buy_button.on("pointerup", () => {
 			// TODO: buy item 524
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_501_buy_button.on("pointerup", () => {
 			// TODO: buy item 501
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_511_buy_button.on("pointerup", () => {
 			// TODO: buy item 511
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_528_buy_button.on("pointerup", () => {
 			// TODO: buy item 528
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_534_buy_button.on("pointerup", () => {
 			// TODO: buy item 534
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_512_buy_button.on("pointerup", () => {
 			// TODO: buy item 512
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_520_buy_button.on("pointerup", () => {
 			// TODO: buy item 520
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_547_buy_button.on("pointerup", () => {
 			// TODO: buy item 547
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_522_buy_button.on("pointerup", () => {
 			// TODO: buy item 522
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_543_buy_button.on("pointerup", () => {
 			// TODO: buy item 543
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7095_buy_button.on("pointerup", () => {
 			// TODO: buy item 7095
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_513_buy_button.on("pointerup", () => {
 			// TODO: buy item 513
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_537_buy_button.on("pointerup", () => {
 			// TODO: buy item 537
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_517_buy_button.on("pointerup", () => {
 			// TODO: buy item 517
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_526_buy_button.on("pointerup", () => {
 			// TODO: buy item 526
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_518_buy_button.on("pointerup", () => {
 			// TODO: buy item 518
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_539_buy_button.on("pointerup", () => {
 			// TODO: buy item 539
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7182_buy_button.on("pointerup", () => {
 			// TODO: buy item 7182
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7183_buy_button.on("pointerup", () => {
 			// TODO: buy item 7183
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7184_buy_button.on("pointerup", () => {
 			// TODO: buy item 7184
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7185_buy_button.on("pointerup", () => {
 			// TODO: buy item 7185
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7187_buy_button.on("pointerup", () => {
 			// TODO: buy item 7187
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7186_buy_button.on("pointerup", () => {
 			// TODO: buy item 7186
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_27_item_7189_buy_button.on("pointerup", () => {
 			// TODO: buy item 7189
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_2_item_5132_buy_button.on("pointerup", () => {
 			// TODO: buy item 5132
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_3_item_5196_buy_button.on("pointerup", () => {
 			// TODO: buy item 5196
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_4_item_368_buy_button.on("pointerup", () => {
 			// TODO: buy item 368
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_5_item_4638_buy_button.on("pointerup", () => {
 			// TODO: buy item 4638
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_6_item_3229_buy_button.on("pointerup", () => {
 			// TODO: buy item 3229
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_7_item_6256_buy_button.on("pointerup", () => {
 			// TODO: buy item 6256
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_8_item_6257_buy_button.on("pointerup", () => {
 			// TODO: buy item 6257
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_9_item_24277_buy_button.on("pointerup", () => {
 			// TODO: buy item 24277
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_10_item_24278_buy_button.on("pointerup", () => {
 			// TODO: buy item 24278
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_11_item_21001_buy_button.on("pointerup", () => {
 			// TODO: buy item 21001
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_12_item_21000_buy_button.on("pointerup", () => {
 			// TODO: buy item 21000
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_secret_13_item_21015_buy_button.on("pointerup", () => {
 			// TODO: buy item 21015
+			showFeatureNotAdded();
 		});
 
 		giftshopcatalog_page_5_secret_button.on("pointerup", () => {

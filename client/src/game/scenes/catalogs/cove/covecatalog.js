@@ -2,6 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_COVE } from "../../sceneNames";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class CoveCatalogScene extends BaseScene {
 	constructor() {
@@ -92,14 +93,17 @@ export class CoveCatalogScene extends BaseScene {
 		// All interactive events start here
 		covecatalog_daisy_buy_button.on("pointerup", () => {
 			// TODO: buy item 701 (daisy surfboard)
+			showFeatureNotAdded();
 		});
 
 		covecatalog_flame_buy_button.on("pointerup", () => {
 			// TODO: buy item 702 (flame surfboard)
+			showFeatureNotAdded();
 		});
 
 		covecatalog_secret_buy_button.on("pointerup", () => {
 			// TODO: buy item 703 (silver surfboard)
+			showFeatureNotAdded();
 		});
 
 		covecatalog_secret_button.on("pointerup", () => {

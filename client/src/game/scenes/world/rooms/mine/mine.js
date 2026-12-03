@@ -5,6 +5,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"mine_sfx_LightOff.mp3",
@@ -313,6 +314,18 @@ export class MineScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 753, 471, "mine_walking_trigger");
 
+		// mine_puffle_rescue_game_trigger
+		const mine_puffle_rescue_game_trigger = this.add.rectangle(512, 387, 228, 110);
+		mine_puffle_rescue_game_trigger.alpha = 0.001;
+		mine_puffle_rescue_game_trigger.isFilled = true;
+		this.physics.add.existing(mine_puffle_rescue_game_trigger);
+
+		// mine_cart_surfer_game_trigger
+		const mine_cart_surfer_game_trigger = this.add.rectangle(1287, 472, 206, 104);
+		mine_cart_surfer_game_trigger.alpha = 0.001;
+		mine_cart_surfer_game_trigger.isFilled = true;
+		this.physics.add.existing(mine_cart_surfer_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([mine_walking_trigger_png, () => {
 			onWalkingTrigger(this);
@@ -328,6 +341,13 @@ export class MineScene extends RoomScene {
 
 		this.triggers.push([mine_cavemine_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_CAVE_MINE);
+		}]);
+		this.triggers.push([mine_puffle_rescue_game_trigger, () => {
+			onGameTrigger(this, "mine_puffle_rescue_game_trigger");
+		}]);
+
+		this.triggers.push([mine_cart_surfer_game_trigger, () => {
+			onGameTrigger(this, "mine_cart_surfer_game_trigger");
 		}]);
 		// Setting triggers ends here
 

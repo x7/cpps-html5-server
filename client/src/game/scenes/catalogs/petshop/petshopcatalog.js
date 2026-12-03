@@ -3,6 +3,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_PET_SHOP } from "../../sceneNames";
 import { hideCatalogSecrets, selectCatalogColour, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 const PUFFLE_HOUSE_ITEMS = {
 	red: 223,
@@ -916,98 +917,122 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_page_2_item_0_26_buy_button.on("pointerup", () => {
 			// TODO: buy item 26 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_10_buy_button.on("pointerup", () => {
 			// TODO: buy item 10 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_76_buy_button.on("pointerup", () => {
 			// TODO: buy item 76 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_75_buy_button.on("pointerup", () => {
 			// TODO: buy item 75 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_138_buy_button.on("pointerup", () => {
 			// TODO: buy item 138 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_136_buy_button.on("pointerup", () => {
 			// TODO: buy item 136 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_137_buy_button.on("pointerup", () => {
 			// TODO: buy item 137 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_135_buy_button.on("pointerup", () => {
 			// TODO: buy item 135 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_154_buy_button.on("pointerup", () => {
 			// TODO: buy item 154 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_12_buy_button.on("pointerup", () => {
 			// TODO: buy item 12 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_74_buy_button.on("pointerup", () => {
 			// TODO: buy item 74 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_2_item_0_156_buy_button.on("pointerup", () => {
 			// TODO: buy item 156 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_3_item_4_71_buy_button.on("pointerup", () => {
 			// TODO: buy item 71 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_3_item_4_73_buy_button.on("pointerup", () => {
 			// TODO: buy item 73 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_3_item_4_72_buy_button.on("pointerup", () => {
 			// TODO: buy item 72 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_3_item_4_47_buy_button.on("pointerup", () => {
 			// TODO: buy item 47 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_4_item_4_48_buy_button.on("pointerup", () => {
 			// TODO: buy item 48 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_4_item_4_68_buy_button.on("pointerup", () => {
 			// TODO: buy item 68 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_4_item_4_49_buy_button.on("pointerup", () => {
 			// TODO: buy item 49 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_4_item_4_51_buy_button.on("pointerup", () => {
 			// TODO: buy item 51 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_4_item_4_52_buy_button.on("pointerup", () => {
 			// TODO: buy item 52 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_4_item_4_54_buy_button.on("pointerup", () => {
 			// TODO: buy item 54 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_4_item_4_53_buy_button.on("pointerup", () => {
 			// TODO: buy item 53 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_4_item_4_55_buy_button.on("pointerup", () => {
 			// TODO: buy item 55 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_5_secret_0_button.on("pointerup", () => {
@@ -1016,66 +1041,82 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_page_5_item_4_56_buy_button.on("pointerup", () => {
 			// TODO: buy item 56 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_5_item_4_141_buy_button.on("pointerup", () => {
 			// TODO: buy item 141 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_5_item_4_140_buy_button.on("pointerup", () => {
 			// TODO: buy item 140 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_5_item_4_139_buy_button.on("pointerup", () => {
 			// TODO: buy item 139 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_5_item_4_102_buy_button.on("pointerup", () => {
 			// TODO: buy item 102 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_5_item_4_101_buy_button.on("pointerup", () => {
 			// TODO: buy item 101 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_6_item_4_149_buy_button.on("pointerup", () => {
 			// TODO: buy item 149 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_6_item_4_152_buy_button.on("pointerup", () => {
 			// TODO: buy item 152 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_6_item_4_151_buy_button.on("pointerup", () => {
 			// TODO: buy item 151 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_6_item_4_150_buy_button.on("pointerup", () => {
 			// TODO: buy item 150 (catalog type 4)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_7_item_0_14_buy_button.on("pointerup", () => {
 			// TODO: buy item 14 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_7_item_0_15_buy_button.on("pointerup", () => {
 			// TODO: buy item 15 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_7_item_0_16_buy_button.on("pointerup", () => {
 			// TODO: buy item 16 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_7_item_0_18_buy_button.on("pointerup", () => {
 			// TODO: buy item 18 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_7_item_0_20_buy_button.on("pointerup", () => {
 			// TODO: buy item 20 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_7_item_0_17_buy_button.on("pointerup", () => {
 			// TODO: buy item 17 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_8_secret_1_button.on("pointerup", () => {
@@ -1084,26 +1125,32 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_page_8_item_0_19_buy_button.on("pointerup", () => {
 			// TODO: buy item 19 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_8_item_0_22_buy_button.on("pointerup", () => {
 			// TODO: buy item 22 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_8_item_0_23_buy_button.on("pointerup", () => {
 			// TODO: buy item 23 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_8_item_0_21_buy_button.on("pointerup", () => {
 			// TODO: buy item 21 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_8_item_0_134_buy_button.on("pointerup", () => {
 			// TODO: buy item 134 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_8_item_0_133_buy_button.on("pointerup", () => {
 			// TODO: buy item 133 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_9_secret_0_button.on("pointerup", () => {
@@ -1116,10 +1163,12 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_page_9_item_1_225_buy_button.on("pointerup", () => {
 			// TODO: buy item 225 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_9_item_1_214_buy_button.on("pointerup", () => {
 			// TODO: buy item 214 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_10_secret_0_button.on("pointerup", () => {
@@ -1132,22 +1181,27 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_page_10_item_1_617_buy_button.on("pointerup", () => {
 			// TODO: buy item 617 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_10_item_1_211_buy_button.on("pointerup", () => {
 			// TODO: buy item 211 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_page_10_item_1_226_buy_button.on("pointerup", () => {
 			// TODO: buy item 226 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_secret_2_secret_0_item_0_24_buy_button.on("pointerup", () => {
 			// TODO: buy item 24 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_secret_2_secret_0_item_0_25_buy_button.on("pointerup", () => {
 			// TODO: buy item 25 (catalog type 0)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_secret_2_secret_0_close_button.on("pointerup", () => {
@@ -1156,6 +1210,7 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_secret_5_secret_0_item_1_220_buy_button.on("pointerup", () => {
 			// TODO: buy item 220 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_secret_5_secret_0_close_button.on("pointerup", () => {
@@ -1164,6 +1219,7 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_secret_8_secret_1_item_1_212_buy_button.on("pointerup", () => {
 			// TODO: buy item 212 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_secret_8_secret_1_close_button.on("pointerup", () => {
@@ -1172,6 +1228,7 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_secret_9_secret_0_item_1_204_buy_button.on("pointerup", () => {
 			// TODO: buy item 204 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_secret_9_secret_0_close_button.on("pointerup", () => {
@@ -1180,6 +1237,7 @@ export class PetShopCatalogScene extends BaseScene {
 
 		petshopcatalog_secret_10_secret_0_item_1_202_buy_button.on("pointerup", () => {
 			// TODO: buy item 202 (catalog type 1)
+			showFeatureNotAdded();
 		});
 
 		petshopcatalog_secret_10_secret_0_close_button.on("pointerup", () => {

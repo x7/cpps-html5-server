@@ -6,6 +6,7 @@ import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
+import { showFeatureNotAdded } from "../error/errorHelper";
 
 // TODO: Fix chat input
 
@@ -344,7 +345,8 @@ export class InterfaceScene extends BaseScene {
 			interface_bottom_bar_puffle_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_puffle_button.on("pointerdown", () => {
+		interface_bottom_bar_puffle_button.on("pointerup", () => {
+			showFeatureNotAdded();
 		});
 
 		interface_bottom_bar_emoji_button.on("pointerover", () => {
@@ -446,7 +448,8 @@ export class InterfaceScene extends BaseScene {
 			interface_bottom_bar_friends_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_friends_button.on("pointerdown", () => {
+		interface_bottom_bar_friends_button.on("pointerup", () => {
+			showFeatureNotAdded();
 		});
 
 		interface_bottom_bar_igloo_button.on("pointerover", () => {
@@ -459,7 +462,8 @@ export class InterfaceScene extends BaseScene {
 			interface_bottom_bar_igloo_button_hovered.visible = false;
 		});
 
-		interface_bottom_bar_igloo_button.on("pointerdown", () => {
+		interface_bottom_bar_igloo_button.on("pointerup", () => {
+			showFeatureNotAdded();
 		});
 
 		interface_bottom_bar_settings_button.on("pointerover", () => {
@@ -500,7 +504,8 @@ export class InterfaceScene extends BaseScene {
 			interface_mail_hovered.visible = false;
 		});
 
-		interface_mail_not_hovered.on("pointerdown", () => {
+		interface_mail_not_hovered.on("pointerup", () => {
+			showFeatureNotAdded();
 		});
 
 		interface_moderator_not_hovered.on("pointerover", () => {

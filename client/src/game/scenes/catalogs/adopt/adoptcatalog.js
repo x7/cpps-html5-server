@@ -2,6 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_ADOPT } from "../../sceneNames";
 import { turnCatalogPage } from "../catalogHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class AdoptCatalogScene extends BaseScene {
 	constructor() {
@@ -189,42 +190,52 @@ export class AdoptCatalogScene extends BaseScene {
 		// All interactive events start here
 		adoptcatalog_page_3_adopt_puffle_5_button.on("pointerup", () => {
 			// TODO: adopt puffle 5
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_3_adopt_puffle_0_button.on("pointerup", () => {
 			// TODO: adopt puffle 0
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_4_adopt_puffle_1_button.on("pointerup", () => {
 			// TODO: adopt puffle 1
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_4_adopt_puffle_2_button.on("pointerup", () => {
 			// TODO: adopt puffle 2
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_5_adopt_puffle_3_button.on("pointerup", () => {
 			// TODO: adopt puffle 3
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_5_adopt_puffle_6_button.on("pointerup", () => {
 			// TODO: adopt puffle 6
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_6_adopt_puffle_7_button.on("pointerup", () => {
 			// TODO: adopt puffle 7
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_6_adopt_puffle_4_button.on("pointerup", () => {
 			// TODO: adopt puffle 4
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_7_adopt_puffle_8_button.on("pointerup", () => {
 			// TODO: adopt puffle 8
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_page_7_adopt_puffle_9_button.on("pointerup", () => {
 			// TODO: adopt puffle 9
+			showFeatureNotAdded();
 		});
 
 		adoptcatalog_next_button_1.on("pointerup", () => {

@@ -6,6 +6,7 @@ import { SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_PARK } from ".
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PUFFLE_PARK_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"pufflepark_slideCatPuffle.mp3",
@@ -530,6 +531,12 @@ export class PuffleParkScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 753, 486, "puffle_park_walking_trigger");
 
+		// pufflepark_puffle_roundup_game_trigger
+		const pufflepark_puffle_roundup_game_trigger = this.add.rectangle(1410.4, 848.8, 200, 187.2);
+		pufflepark_puffle_roundup_game_trigger.alpha = 0.001;
+		pufflepark_puffle_roundup_game_trigger.isFilled = true;
+		this.physics.add.existing(pufflepark_puffle_roundup_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([puffle_park_walking_trigger_png, () => {
 			onWalkingTrigger(this);
@@ -541,6 +548,9 @@ export class PuffleParkScene extends RoomScene {
 
 		this.triggers.push([puffle_park_pet_shop_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP);
+		}]);
+		this.triggers.push([pufflepark_puffle_roundup_game_trigger, () => {
+			onGameTrigger(this, "pufflepark_puffle_roundup_game_trigger");
 		}]);
 		// Setting triggers ends here
 

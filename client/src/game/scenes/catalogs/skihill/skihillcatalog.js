@@ -2,6 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_SKI_HILL } from "../../sceneNames";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class SkiHillCatalogScene extends BaseScene {
 	constructor() {
@@ -68,14 +69,17 @@ export class SkiHillCatalogScene extends BaseScene {
 		// All interactive events start here
 		skihillcatalog_toboggan_buy_button.on("pointerup", () => {
 			// TODO: buy item 5021 (toboggan)
+			showFeatureNotAdded();
 		});
 
 		skihillcatalog_pink_sled_buy_button.on("pointerup", () => {
 			// TODO: buy item 5047 (pink racing sled)
+			showFeatureNotAdded();
 		});
 
 		skihillcatalog_green_sled_buy_button.on("pointerup", () => {
 			// TODO: buy item 5046 (green racing sled)
+			showFeatureNotAdded();
 		});
 
 		skihillcatalog_close_button.on("pointerup", () => {

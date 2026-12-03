@@ -6,6 +6,7 @@ import { SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { LOUNGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 export class LoungeScene extends RoomScene {
 	constructor() {
@@ -2108,6 +2109,24 @@ export class LoungeScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 762, 382, "lounge_walk_trigger");
 
+		// lounge_thin_ice_game_trigger
+		const lounge_thin_ice_game_trigger = this.add.rectangle(1130.9, 385.1, 141.8, 133.2);
+		lounge_thin_ice_game_trigger.alpha = 0.001;
+		lounge_thin_ice_game_trigger.isFilled = true;
+		this.physics.add.existing(lounge_thin_ice_game_trigger);
+
+		// lounge_astro_game_trigger
+		const lounge_astro_game_trigger = this.add.rectangle(1229.7, 461.6, 151.9, 147.1);
+		lounge_astro_game_trigger.alpha = 0.001;
+		lounge_astro_game_trigger.isFilled = true;
+		this.physics.add.existing(lounge_astro_game_trigger);
+
+		// lounge_bits_game_trigger
+		const lounge_bits_game_trigger = this.add.rectangle(292.4, 498.6, 152.1, 153.9);
+		lounge_bits_game_trigger.alpha = 0.001;
+		lounge_bits_game_trigger.isFilled = true;
+		this.physics.add.existing(lounge_bits_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([lounge_walking_trigger_png_1, () => {
 			onWalkingTrigger(this);
@@ -2115,6 +2134,17 @@ export class LoungeScene extends RoomScene {
 		
 		this.triggers.push([lounge_exit_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB);
+		}]);
+		this.triggers.push([lounge_thin_ice_game_trigger, () => {
+			onGameTrigger(this, "lounge_thin_ice_game_trigger");
+		}]);
+
+		this.triggers.push([lounge_astro_game_trigger, () => {
+			onGameTrigger(this, "lounge_astro_game_trigger");
+		}]);
+
+		this.triggers.push([lounge_bits_game_trigger, () => {
+			onGameTrigger(this, "lounge_bits_game_trigger");
 		}]);
 		// Setting triggers ends here
 

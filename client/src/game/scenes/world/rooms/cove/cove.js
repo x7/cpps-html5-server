@@ -6,6 +6,7 @@ import { SCENE_CATALOG_COVE, SCENE_CLOSEUP_BINOCULARS, SCENE_ROOM_COVE, SCENE_RO
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { COVE_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 export class CoveScene extends RoomScene {
 	constructor() {
@@ -469,6 +470,12 @@ export class CoveScene extends RoomScene {
 		const cove_walking_trigger = this.physics.add.sprite(760, 480, "cove_walking_trigger");
 		cove_walking_trigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "cove_walking_trigger");
+		// cove_waves_game_trigger
+		const cove_waves_game_trigger = this.add.rectangle(1239.9, 666.9, 210, 201.2);
+		cove_waves_game_trigger.alpha = 0.001;
+		cove_waves_game_trigger.isFilled = true;
+		this.physics.add.existing(cove_waves_game_trigger);
+
 		this.triggers.push([cove_walking_trigger, () => {
 			onWalkingTrigger(this);
 		}]);
@@ -479,6 +486,10 @@ export class CoveScene extends RoomScene {
 		cove_forest_exit.alpha = 0.001;
 		this.triggers.push([cove_forest_exit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_FOREST);
+		}]);
+
+		this.triggers.push([cove_waves_game_trigger, () => {
+			onGameTrigger(this, "cove_waves_game_trigger");
 		}]);
 
 		// TODO: waves_mc doesn't go anywhere yet

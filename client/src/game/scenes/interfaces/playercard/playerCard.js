@@ -6,6 +6,7 @@ import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { createSortMenu, toggleSortMenu, closeSortMenu } from "./playerCardHelper";
 import playerColors from "../../../gamedata/playerColors.json";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 const DEFAULT_COLOUR = 5;
 
@@ -184,6 +185,10 @@ export class InterfacePlayerCardScene extends BaseScene {
         addButtonStates(playercard_page_prev, "playercard/pagePrev");
         addButtonStates(playercard_page_next, "playercard/pageNext");
         addButtonStates(playercard_sort_button, "playercard/sortButton");
+
+        playercard_stamps_button.on("pointerup", () => {
+            showFeatureNotAdded();
+        });
 
         playercard_sort_button.on("pointerup", () => {
             toggleSortMenu(this);

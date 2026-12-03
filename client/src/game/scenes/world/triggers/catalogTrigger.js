@@ -1,9 +1,7 @@
-export function onCatalogTrigger(scene, catalog) {
-    const now = scene.time.now;
-    const justWalkedOn = now - (scene.catalogTriggerTime ?? 0) > 200;
-    scene.catalogTriggerTime = now;
+import { isNewTriggerEntry } from "./triggerHelper";
 
-    if(!justWalkedOn) {
+export function onCatalogTrigger(scene, catalog) {
+    if(!isNewTriggerEntry(scene, catalog)) {
         return;
     }
 

@@ -5,6 +5,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"bookroom_sfx_BookClose.mp3",
@@ -505,6 +506,30 @@ export class BookRoomScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 738, 477, "bookroom_walk_trigger", null);
 
+		// bookroom_table100_game_trigger
+		const bookroom_table100_game_trigger = this.add.rectangle(1118.5, 645.3, 160, 120);
+		bookroom_table100_game_trigger.alpha = 0.001;
+		bookroom_table100_game_trigger.isFilled = true;
+		this.physics.add.existing(bookroom_table100_game_trigger);
+
+		// bookroom_table101_game_trigger
+		const bookroom_table101_game_trigger = this.add.rectangle(1242.8, 560.1, 160, 120);
+		bookroom_table101_game_trigger.alpha = 0.001;
+		bookroom_table101_game_trigger.isFilled = true;
+		this.physics.add.existing(bookroom_table101_game_trigger);
+
+		// bookroom_table103_game_trigger
+		const bookroom_table103_game_trigger = this.add.rectangle(1285.6, 678.9, 160, 120);
+		bookroom_table103_game_trigger.alpha = 0.001;
+		bookroom_table103_game_trigger.isFilled = true;
+		this.physics.add.existing(bookroom_table103_game_trigger);
+
+		// bookroom_table104_game_trigger
+		const bookroom_table104_game_trigger = this.add.rectangle(1170.7, 793.3, 160, 120);
+		bookroom_table104_game_trigger.alpha = 0.001;
+		bookroom_table104_game_trigger.isFilled = true;
+		this.physics.add.existing(bookroom_table104_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([book_room_walk_trigger_png, () => {
 			onWalkingTrigger(this);
@@ -512,6 +537,21 @@ export class BookRoomScene extends RoomScene {
 
 		this.triggers.push([book_room_exit_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_COFFEE_SHOP);
+		}]);
+		this.triggers.push([bookroom_table100_game_trigger, () => {
+			onGameTrigger(this, "bookroom_table100_game_trigger");
+		}]);
+
+		this.triggers.push([bookroom_table101_game_trigger, () => {
+			onGameTrigger(this, "bookroom_table101_game_trigger");
+		}]);
+
+		this.triggers.push([bookroom_table103_game_trigger, () => {
+			onGameTrigger(this, "bookroom_table103_game_trigger");
+		}]);
+
+		this.triggers.push([bookroom_table104_game_trigger, () => {
+			onGameTrigger(this, "bookroom_table104_game_trigger");
 		}]);
 		// Setting triggers ends here
 

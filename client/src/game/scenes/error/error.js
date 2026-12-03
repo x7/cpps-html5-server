@@ -85,7 +85,15 @@ export class ErrorScene extends BaseScene {
 		error_okay_button_hover.on("pointerdown", () => {
 			error_okay_button_hover.visible = false;
 			error_okay_button_clicked.visible = true;
+		});
+
+		error_okay_button_clicked.on("pointerup", () => {
 			removeError();
+		});
+
+		error_okay_button_clicked.on("pointerout", () => {
+			error_okay_button.visible = true;
+			error_okay_button_clicked.visible = false;
 		});
 
 		this.sceneManager.sendToTop(SCENE_ERROR);

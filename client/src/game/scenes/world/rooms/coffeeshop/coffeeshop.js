@@ -5,6 +5,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"coffeeshop_sfx_DoorClose.mp3",
@@ -574,6 +575,18 @@ export class CoffeeShopScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 678, 415, "coffeeshop_walking_trigger", null);
 
+		// coffeeshop_beans_game_trigger
+		const coffeeshop_beans_game_trigger = this.add.rectangle(1414.4, 774.8, 236.1, 319.8);
+		coffeeshop_beans_game_trigger.alpha = 0.001;
+		coffeeshop_beans_game_trigger.isFilled = true;
+		this.physics.add.existing(coffeeshop_beans_game_trigger);
+
+		// coffeeshop_smoothie_game_trigger
+		const coffeeshop_smoothie_game_trigger = this.add.rectangle(136, 650, 24, 27);
+		coffeeshop_smoothie_game_trigger.alpha = 0.001;
+		coffeeshop_smoothie_game_trigger.isFilled = true;
+		this.physics.add.existing(coffeeshop_smoothie_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([coffee_shop_walking_trigger_png_1, () => {
 			onWalkingTrigger(this);
@@ -585,6 +598,13 @@ export class CoffeeShopScene extends RoomScene {
 
 		this.triggers.push([coffee_shop_town_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_TOWN);
+		}]);
+		this.triggers.push([coffeeshop_beans_game_trigger, () => {
+			onGameTrigger(this, "coffeeshop_beans_game_trigger");
+		}]);
+
+		this.triggers.push([coffeeshop_smoothie_game_trigger, () => {
+			onGameTrigger(this, "coffeeshop_smoothie_game_trigger");
 		}]);
 		// Setting triggers ends here
 

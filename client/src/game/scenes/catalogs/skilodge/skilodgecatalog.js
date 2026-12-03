@@ -2,6 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_SKI_LODGE } from "../../sceneNames";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class SkiLodgeCatalogScene extends BaseScene {
 	constructor() {
@@ -58,6 +59,7 @@ export class SkiLodgeCatalogScene extends BaseScene {
 		// All interactive events start here
 		skilodgecatalog_rod_buy_button.on("pointerup", () => {
 			// TODO: buy item 321 (flashing lure fishing rod)
+			showFeatureNotAdded();
 		});
 
 		skilodgecatalog_close_button.on("pointerup", () => {

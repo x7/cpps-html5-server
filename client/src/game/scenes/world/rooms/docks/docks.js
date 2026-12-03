@@ -6,6 +6,7 @@ import { SCENE_CATALOG_DOCKS, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOCKS_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 export class DocksScene extends RoomScene {
 	constructor() {
@@ -270,6 +271,12 @@ export class DocksScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 767, 422, "docks_walking_trigger");
 
+		// docks_hydro_game_trigger
+		const docks_hydro_game_trigger = this.add.rectangle(100.6, 656.5, 231.4, 243.2);
+		docks_hydro_game_trigger.alpha = 0.001;
+		docks_hydro_game_trigger.isFilled = true;
+		this.physics.add.existing(docks_hydro_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([docks_walking_trigger, () => {
 			onWalkingTrigger(this);
@@ -285,6 +292,9 @@ export class DocksScene extends RoomScene {
 
 		this.triggers.push([docks_town_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_TOWN);
+		}]);
+		this.triggers.push([docks_hydro_game_trigger, () => {
+			onGameTrigger(this, "docks_hydro_game_trigger");
 		}]);
 		// Setting triggers ends here
 

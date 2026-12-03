@@ -3,6 +3,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_LIGHTHOUSE } from "../../sceneNames";
 import { turnCatalogPage } from "../catalogHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class LighthouseCatalogScene extends BaseScene {
 	constructor() {
@@ -228,50 +229,62 @@ export class LighthouseCatalogScene extends BaseScene {
 		// All interactive events start here
 		lighthousecatalog_tuba_buy_button.on("pointerup", () => {
 			// TODO: buy item 293 (tuba)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_red_guitar_buy_button.on("pointerup", () => {
 			// TODO: buy item 233 (red electric guitar)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_blue_guitar_buy_button.on("pointerup", () => {
 			// TODO: buy item 5063 (blue electric guitar)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_blue_bass_buy_button.on("pointerup", () => {
 			// TODO: buy item 729 (blue electric bass)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_keytar_buy_button.on("pointerup", () => {
 			// TODO: buy item 5066 (green keytar)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_drumsticks_buy_button.on("pointerup", () => {
 			// TODO: buy item 340 (drumsticks)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_snare_drum_buy_button.on("pointerup", () => {
 			// TODO: buy item 180 (snare drum)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_trumpet_buy_button.on("pointerup", () => {
 			// TODO: buy item 5014 (trumpet)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_orange_guitar_buy_button.on("pointerup", () => {
 			// TODO: buy item 5064 (orange double necked guitar)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_acoustic_guitar_buy_button.on("pointerup", () => {
 			// TODO: buy item 234 (acoustic guitar)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_violin_buy_button.on("pointerup", () => {
 			// TODO: buy item 343 (violin)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_microphone_buy_button.on("pointerup", () => {
 			// TODO: buy item 732 (microphone)
+			showFeatureNotAdded();
 		});
 
 		lighthousecatalog_cover_next_button.on("pointerup", () => {

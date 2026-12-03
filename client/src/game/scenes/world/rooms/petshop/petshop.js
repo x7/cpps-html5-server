@@ -8,6 +8,7 @@ import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { startPuffleBounce, stopPuffleBounce } from "./petshopHelper";
 import { PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"petshop_sfx_DoorMiddleClose.mp3",
@@ -1988,6 +1989,18 @@ export class PetShopScene extends RoomScene {
 			pink: { sprite: petshop_puffle_pink, eyes: petshop_puffle_pink_eyes }
 		};
 
+		// petshop_cannon_game_trigger
+		const petshop_cannon_game_trigger = this.add.rectangle(1231.1, 436, 326.2, 128);
+		petshop_cannon_game_trigger.alpha = 0.001;
+		petshop_cannon_game_trigger.isFilled = true;
+		this.physics.add.existing(petshop_cannon_game_trigger);
+
+		// petshop_pufflescape_game_trigger
+		const petshop_pufflescape_game_trigger = this.add.rectangle(1012.5, 379.2, 225.1, 132.3);
+		petshop_pufflescape_game_trigger.alpha = 0.001;
+		petshop_pufflescape_game_trigger.isFilled = true;
+		this.physics.add.existing(petshop_pufflescape_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([pet_shop_walking_trigger, () => {
 			onWalkingTrigger(this);
@@ -2007,6 +2020,13 @@ export class PetShopScene extends RoomScene {
 
 		this.triggers.push([petshop_adopt_trigger, () => {
 			onCatalogTrigger(this, SCENE_CATALOG_ADOPT);
+		}]);
+		this.triggers.push([petshop_cannon_game_trigger, () => {
+			onGameTrigger(this, "petshop_cannon_game_trigger");
+		}]);
+
+		this.triggers.push([petshop_pufflescape_game_trigger, () => {
+			onGameTrigger(this, "petshop_pufflescape_game_trigger");
 		}]);
 		// Setting triggers ends here
 

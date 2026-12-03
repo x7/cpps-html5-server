@@ -3,6 +3,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_COSTUME } from "../../sceneNames";
 import { goToCatalogPage, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class CostumeCatalogScene extends BaseScene {
 	constructor() {
@@ -1253,622 +1254,777 @@ export class CostumeCatalogScene extends BaseScene {
 		// All interactive events start here
 		costumecatalog_page_3_item_987_buy_button.on("pointerup", () => {
 			// TODO: buy item 987
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_995_buy_button.on("pointerup", () => {
 			// TODO: buy item 995
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_9120_buy_button.on("pointerup", () => {
 			// TODO: buy item 9120
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_9047_buy_button.on("pointerup", () => {
 			// TODO: buy item 9047
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_9056_buy_button.on("pointerup", () => {
 			// TODO: buy item 9056
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_9039_buy_button.on("pointerup", () => {
 			// TODO: buy item 9039
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_9027_buy_button.on("pointerup", () => {
 			// TODO: buy item 9027
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_9002_buy_button.on("pointerup", () => {
 			// TODO: buy item 9002
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_998_buy_button.on("pointerup", () => {
 			// TODO: buy item 998
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_3_item_9005_buy_button.on("pointerup", () => {
 			// TODO: buy item 9005
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_4_item_489_buy_button.on("pointerup", () => {
 			// TODO: buy item 489
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_4_item_5031_buy_button.on("pointerup", () => {
 			// TODO: buy item 5031
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_5_item_834_buy_button.on("pointerup", () => {
 			// TODO: buy item 834
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_5_item_835_buy_button.on("pointerup", () => {
 			// TODO: buy item 835
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_5_item_190_buy_button.on("pointerup", () => {
 			// TODO: buy item 190
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_5_item_126_buy_button.on("pointerup", () => {
 			// TODO: buy item 126
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_5_item_675_buy_button.on("pointerup", () => {
 			// TODO: buy item 675
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_6_item_127_buy_button.on("pointerup", () => {
 			// TODO: buy item 127
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_6_item_128_buy_button.on("pointerup", () => {
 			// TODO: buy item 128
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_6_item_676_buy_button.on("pointerup", () => {
 			// TODO: buy item 676
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_7_item_665_buy_button.on("pointerup", () => {
 			// TODO: buy item 665
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_7_item_786_buy_button.on("pointerup", () => {
 			// TODO: buy item 786
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_7_item_327_buy_button.on("pointerup", () => {
 			// TODO: buy item 327
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_7_item_787_buy_button.on("pointerup", () => {
 			// TODO: buy item 787
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_7_item_316_buy_button.on("pointerup", () => {
 			// TODO: buy item 316
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_7_item_432_buy_button.on("pointerup", () => {
 			// TODO: buy item 432
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_8_item_789_buy_button.on("pointerup", () => {
 			// TODO: buy item 789
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_8_item_788_buy_button.on("pointerup", () => {
 			// TODO: buy item 788
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_8_item_666_buy_button.on("pointerup", () => {
 			// TODO: buy item 666
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_8_item_715_buy_button.on("pointerup", () => {
 			// TODO: buy item 715
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_9_item_123_buy_button.on("pointerup", () => {
 			// TODO: buy item 123
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_9_item_302_buy_button.on("pointerup", () => {
 			// TODO: buy item 302
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_9_item_765_buy_button.on("pointerup", () => {
 			// TODO: buy item 765
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_9_item_124_buy_button.on("pointerup", () => {
 			// TODO: buy item 124
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_9_item_315_buy_button.on("pointerup", () => {
 			// TODO: buy item 315
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_9_item_766_buy_button.on("pointerup", () => {
 			// TODO: buy item 766
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_10_item_767_buy_button.on("pointerup", () => {
 			// TODO: buy item 767
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_10_item_113_buy_button.on("pointerup", () => {
 			// TODO: buy item 113
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_10_item_195_buy_button.on("pointerup", () => {
 			// TODO: buy item 195
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_11_item_4455_buy_button.on("pointerup", () => {
 			// TODO: buy item 4455
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_11_item_4456_buy_button.on("pointerup", () => {
 			// TODO: buy item 4456
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_11_item_6095_buy_button.on("pointerup", () => {
 			// TODO: buy item 6095
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_11_item_4457_buy_button.on("pointerup", () => {
 			// TODO: buy item 4457
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_11_item_6096_buy_button.on("pointerup", () => {
 			// TODO: buy item 6096
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_12_item_2003_buy_button.on("pointerup", () => {
 			// TODO: buy item 2003
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_12_item_308_buy_button.on("pointerup", () => {
 			// TODO: buy item 308
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_12_item_4114_buy_button.on("pointerup", () => {
 			// TODO: buy item 4114
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_12_item_367_buy_button.on("pointerup", () => {
 			// TODO: buy item 367
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_12_item_132_buy_button.on("pointerup", () => {
 			// TODO: buy item 132
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_12_item_4113_buy_button.on("pointerup", () => {
 			// TODO: buy item 4113
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_12_item_364_buy_button.on("pointerup", () => {
 			// TODO: buy item 364
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_13_item_1076_buy_button.on("pointerup", () => {
 			// TODO: buy item 1076
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_13_item_768_buy_button.on("pointerup", () => {
 			// TODO: buy item 768
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_13_item_1077_buy_button.on("pointerup", () => {
 			// TODO: buy item 1077
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_13_item_3029_buy_button.on("pointerup", () => {
 			// TODO: buy item 3029
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_13_item_5044_buy_button.on("pointerup", () => {
 			// TODO: buy item 5044
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_13_item_4110_buy_button.on("pointerup", () => {
 			// TODO: buy item 4110
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_14_item_4112_buy_button.on("pointerup", () => {
 			// TODO: buy item 4112
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_14_item_4111_buy_button.on("pointerup", () => {
 			// TODO: buy item 4111
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_15_item_1056_buy_button.on("pointerup", () => {
 			// TODO: buy item 1056
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_15_item_4086_buy_button.on("pointerup", () => {
 			// TODO: buy item 4086
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_15_item_4085_buy_button.on("pointerup", () => {
 			// TODO: buy item 4085
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_15_item_1057_buy_button.on("pointerup", () => {
 			// TODO: buy item 1057
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_16_item_4015_buy_button.on("pointerup", () => {
 			// TODO: buy item 4015
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_16_item_347_buy_button.on("pointerup", () => {
 			// TODO: buy item 347
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_16_item_244_buy_button.on("pointerup", () => {
 			// TODO: buy item 244
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_17_item_1010_buy_button.on("pointerup", () => {
 			// TODO: buy item 1010
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_17_item_181_buy_button.on("pointerup", () => {
 			// TODO: buy item 181
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_17_item_842_buy_button.on("pointerup", () => {
 			// TODO: buy item 842
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_17_item_1009_buy_button.on("pointerup", () => {
 			// TODO: buy item 1009
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_17_item_4012_buy_button.on("pointerup", () => {
 			// TODO: buy item 4012
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_17_item_5003_buy_button.on("pointerup", () => {
 			// TODO: buy item 5003
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_18_item_1011_buy_button.on("pointerup", () => {
 			// TODO: buy item 1011
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_18_item_3005_buy_button.on("pointerup", () => {
 			// TODO: buy item 3005
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_18_item_4013_buy_button.on("pointerup", () => {
 			// TODO: buy item 4013
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_18_item_6008_buy_button.on("pointerup", () => {
 			// TODO: buy item 6008
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_18_item_1012_buy_button.on("pointerup", () => {
 			// TODO: buy item 1012
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_18_item_4014_buy_button.on("pointerup", () => {
 			// TODO: buy item 4014
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_19_item_1023_buy_button.on("pointerup", () => {
 			// TODO: buy item 1023
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_19_item_4036_buy_button.on("pointerup", () => {
 			// TODO: buy item 4036
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_19_item_301_buy_button.on("pointerup", () => {
 			// TODO: buy item 301
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_19_item_1025_buy_button.on("pointerup", () => {
 			// TODO: buy item 1025
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_19_item_4038_buy_button.on("pointerup", () => {
 			// TODO: buy item 4038
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_19_item_3008_buy_button.on("pointerup", () => {
 			// TODO: buy item 3008
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_20_item_4039_buy_button.on("pointerup", () => {
 			// TODO: buy item 4039
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_20_item_6010_buy_button.on("pointerup", () => {
 			// TODO: buy item 6010
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_20_item_1024_buy_button.on("pointerup", () => {
 			// TODO: buy item 1024
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_20_item_4037_buy_button.on("pointerup", () => {
 			// TODO: buy item 4037
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_21_item_1015_buy_button.on("pointerup", () => {
 			// TODO: buy item 1015
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_21_item_4018_buy_button.on("pointerup", () => {
 			// TODO: buy item 4018
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_21_item_4426_buy_button.on("pointerup", () => {
 			// TODO: buy item 4426
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_22_item_479_buy_button.on("pointerup", () => {
 			// TODO: buy item 479
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_22_item_771_buy_button.on("pointerup", () => {
 			// TODO: buy item 771
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_22_item_658_buy_button.on("pointerup", () => {
 			// TODO: buy item 658
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_22_item_254_buy_button.on("pointerup", () => {
 			// TODO: buy item 254
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_22_item_110_buy_button.on("pointerup", () => {
 			// TODO: buy item 110
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_22_item_4004_buy_button.on("pointerup", () => {
 			// TODO: buy item 4004
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_23_item_722_buy_button.on("pointerup", () => {
 			// TODO: buy item 722
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_23_item_3002_buy_button.on("pointerup", () => {
 			// TODO: buy item 3002
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_23_item_659_buy_button.on("pointerup", () => {
 			// TODO: buy item 659
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_23_item_772_buy_button.on("pointerup", () => {
 			// TODO: buy item 772
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_1199_buy_button.on("pointerup", () => {
 			// TODO: buy item 1199
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_4280_buy_button.on("pointerup", () => {
 			// TODO: buy item 4280
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_122_buy_button.on("pointerup", () => {
 			// TODO: buy item 122
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_276_buy_button.on("pointerup", () => {
 			// TODO: buy item 276
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_120_buy_button.on("pointerup", () => {
 			// TODO: buy item 120
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_266_buy_button.on("pointerup", () => {
 			// TODO: buy item 266
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_1016_buy_button.on("pointerup", () => {
 			// TODO: buy item 1016
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_4021_buy_button.on("pointerup", () => {
 			// TODO: buy item 4021
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_2004_buy_button.on("pointerup", () => {
 			// TODO: buy item 2004
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_458_buy_button.on("pointerup", () => {
 			// TODO: buy item 458
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_245_buy_button.on("pointerup", () => {
 			// TODO: buy item 245
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_25_item_268_buy_button.on("pointerup", () => {
 			// TODO: buy item 268
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_26_item_1116_buy_button.on("pointerup", () => {
 			// TODO: buy item 1116
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_26_item_2016_buy_button.on("pointerup", () => {
 			// TODO: buy item 2016
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_26_item_4192_buy_button.on("pointerup", () => {
 			// TODO: buy item 4192
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_26_item_1114_buy_button.on("pointerup", () => {
 			// TODO: buy item 1114
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_26_item_4190_buy_button.on("pointerup", () => {
 			// TODO: buy item 4190
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_26_item_6033_buy_button.on("pointerup", () => {
 			// TODO: buy item 6033
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_27_item_1115_buy_button.on("pointerup", () => {
 			// TODO: buy item 1115
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_27_item_3041_buy_button.on("pointerup", () => {
 			// TODO: buy item 3041
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_27_item_1117_buy_button.on("pointerup", () => {
 			// TODO: buy item 1117
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_27_item_2017_buy_button.on("pointerup", () => {
 			// TODO: buy item 2017
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_27_item_4194_buy_button.on("pointerup", () => {
 			// TODO: buy item 4194
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_27_item_4191_buy_button.on("pointerup", () => {
 			// TODO: buy item 4191
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_27_item_6034_buy_button.on("pointerup", () => {
 			// TODO: buy item 6034
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_28_item_477_buy_button.on("pointerup", () => {
 			// TODO: buy item 477
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_28_item_762_buy_button.on("pointerup", () => {
 			// TODO: buy item 762
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_28_item_763_buy_button.on("pointerup", () => {
 			// TODO: buy item 763
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_28_item_367_buy_button.on("pointerup", () => {
 			// TODO: buy item 367
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_29_item_475_buy_button.on("pointerup", () => {
 			// TODO: buy item 475
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_29_item_760_buy_button.on("pointerup", () => {
 			// TODO: buy item 760
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_29_item_476_buy_button.on("pointerup", () => {
 			// TODO: buy item 476
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_29_item_761_buy_button.on("pointerup", () => {
 			// TODO: buy item 761
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_4138_buy_button.on("pointerup", () => {
 			// TODO: buy item 4138
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_1102_buy_button.on("pointerup", () => {
 			// TODO: buy item 1102
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_3037_buy_button.on("pointerup", () => {
 			// TODO: buy item 3037
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_4136_buy_button.on("pointerup", () => {
 			// TODO: buy item 4136
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_1101_buy_button.on("pointerup", () => {
 			// TODO: buy item 1101
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_3036_buy_button.on("pointerup", () => {
 			// TODO: buy item 3036
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_4137_buy_button.on("pointerup", () => {
 			// TODO: buy item 4137
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_4135_buy_button.on("pointerup", () => {
 			// TODO: buy item 4135
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_472_buy_button.on("pointerup", () => {
 			// TODO: buy item 472
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_309_buy_button.on("pointerup", () => {
 			// TODO: buy item 309
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_31_item_227_buy_button.on("pointerup", () => {
 			// TODO: buy item 227
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_32_item_2043_buy_button.on("pointerup", () => {
 			// TODO: buy item 2043
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_32_item_4467_buy_button.on("pointerup", () => {
 			// TODO: buy item 4467
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_32_item_4466_buy_button.on("pointerup", () => {
 			// TODO: buy item 4466
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_32_item_4468_buy_button.on("pointerup", () => {
 			// TODO: buy item 4468
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_33_item_1106_buy_button.on("pointerup", () => {
 			// TODO: buy item 1106
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_33_item_119_buy_button.on("pointerup", () => {
 			// TODO: buy item 119
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_33_item_3038_buy_button.on("pointerup", () => {
 			// TODO: buy item 3038
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_33_item_5131_buy_button.on("pointerup", () => {
 			// TODO: buy item 5131
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_33_item_4146_buy_button.on("pointerup", () => {
 			// TODO: buy item 4146
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_secret_2_item_212_buy_button.on("pointerup", () => {
 			// TODO: buy item 212
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_secret_2_close_button.on("pointerup", () => {
@@ -1881,10 +2037,12 @@ export class CostumeCatalogScene extends BaseScene {
 
 		costumecatalog_secret_3_item_716_buy_button.on("pointerup", () => {
 			// TODO: buy item 716
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_secret_4_item_186_buy_button.on("pointerup", () => {
 			// TODO: buy item 186
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_secret_4_close_button.on("pointerup", () => {
@@ -1897,6 +2055,7 @@ export class CostumeCatalogScene extends BaseScene {
 
 		costumecatalog_secret_5_item_6020_buy_button.on("pointerup", () => {
 			// TODO: buy item 6020
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_secret_6_close_button.on("pointerup", () => {
@@ -1905,6 +2064,7 @@ export class CostumeCatalogScene extends BaseScene {
 
 		costumecatalog_secret_6_item_1272_buy_button.on("pointerup", () => {
 			// TODO: buy item 1272
+			showFeatureNotAdded();
 		});
 
 		costumecatalog_page_5_secret_button.on("pointerup", () => {

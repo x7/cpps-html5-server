@@ -6,6 +6,7 @@ import { SCENE_CATALOG_NINJA, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, S
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_SNOW_ROOM_MUSIC } from "../../../../../audio/audioConstants";
+import { onGameTrigger } from "../../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"snowdojo_sfx_BridgeBounce.mp3",
@@ -284,6 +285,18 @@ export class SnowDojoScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 759, 481, "snow_dojo_walking_trigger");
 
+		// snowdojo_card_jitsu_snow_game_trigger
+		const snowdojo_card_jitsu_snow_game_trigger = this.add.rectangle(949.5, 410.4, 233.6, 100.7);
+		snowdojo_card_jitsu_snow_game_trigger.alpha = 0.001;
+		snowdojo_card_jitsu_snow_game_trigger.isFilled = true;
+		this.physics.add.existing(snowdojo_card_jitsu_snow_game_trigger);
+
+		// snowdojo_tusk_battle_game_trigger
+		const snowdojo_tusk_battle_game_trigger = this.add.rectangle(295.7, 437.9, 220.4, 126.1);
+		snowdojo_tusk_battle_game_trigger.alpha = 0.001;
+		snowdojo_tusk_battle_game_trigger.isFilled = true;
+		this.physics.add.existing(snowdojo_tusk_battle_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([snow_dojo_walking_trigger_png, () => {
 			onWalkingTrigger(this);
@@ -291,6 +304,13 @@ export class SnowDojoScene extends RoomScene {
 
 		this.triggers.push([snow_dojo_dojo_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO);
+		}]);
+		this.triggers.push([snowdojo_card_jitsu_snow_game_trigger, () => {
+			onGameTrigger(this, "snowdojo_card_jitsu_snow_game_trigger");
+		}]);
+
+		this.triggers.push([snowdojo_tusk_battle_game_trigger, () => {
+			onGameTrigger(this, "snowdojo_tusk_battle_game_trigger");
 		}]);
 		// Setting triggers ends here
 

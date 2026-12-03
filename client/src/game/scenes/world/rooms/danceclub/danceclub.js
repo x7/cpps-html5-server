@@ -6,6 +6,7 @@ import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB, SCENE_R
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DANCE_CLUB_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"dance_club_sfx_LightOff.mp3",
@@ -464,6 +465,18 @@ export class DanceclubScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 758, 479, "danceclub_walking_trigger", null);
 
+		// danceclub_mixmaster_game_trigger
+		const danceclub_mixmaster_game_trigger = this.add.rectangle(695, 350, 190, 60);
+		danceclub_mixmaster_game_trigger.alpha = 0.001;
+		danceclub_mixmaster_game_trigger.isFilled = true;
+		this.physics.add.existing(danceclub_mixmaster_game_trigger);
+
+		// danceclub_dancing_game_trigger
+		const danceclub_dancing_game_trigger = this.add.rectangle(1135.4, 423.2, 174.3, 133.5);
+		danceclub_dancing_game_trigger.alpha = 0.001;
+		danceclub_dancing_game_trigger.isFilled = true;
+		this.physics.add.existing(danceclub_dancing_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([danceclub_walking_trigger_png, () => {
 			onWalkingTrigger(this);
@@ -479,6 +492,13 @@ export class DanceclubScene extends RoomScene {
 
 		this.triggers.push([danceclub_cave_trigger_png, () => {
 			onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM);
+		}]);
+		this.triggers.push([danceclub_mixmaster_game_trigger, () => {
+			onGameTrigger(this, "danceclub_mixmaster_game_trigger");
+		}]);
+
+		this.triggers.push([danceclub_dancing_game_trigger, () => {
+			onGameTrigger(this, "danceclub_dancing_game_trigger");
 		}]);
 		// Setting triggers ends here
 

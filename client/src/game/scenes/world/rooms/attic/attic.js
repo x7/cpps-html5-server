@@ -6,6 +6,7 @@ import { SCENE_ROOM_ATTIC, SCENE_ROOM_BOX_DIMENSION, SCENE_ROOM_SKI_LODGE } from
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { ATTIC_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"attic_sfx_BoxClose.mp3",
@@ -472,6 +473,30 @@ export class AtticScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 759, 482, "attic_walking_trigger");
 
+		// attic_table200_game_trigger
+		const attic_table200_game_trigger = this.add.rectangle(233.3, 658, 173.5, 119.2);
+		attic_table200_game_trigger.alpha = 0.001;
+		attic_table200_game_trigger.isFilled = true;
+		this.physics.add.existing(attic_table200_game_trigger);
+
+		// attic_table201_game_trigger
+		const attic_table201_game_trigger = this.add.rectangle(345.4, 754, 173.5, 119.2);
+		attic_table201_game_trigger.alpha = 0.001;
+		attic_table201_game_trigger.isFilled = true;
+		this.physics.add.existing(attic_table201_game_trigger);
+
+		// attic_table202_game_trigger
+		const attic_table202_game_trigger = this.add.rectangle(585.3, 756, 173.5, 119.2);
+		attic_table202_game_trigger.alpha = 0.001;
+		attic_table202_game_trigger.isFilled = true;
+		this.physics.add.existing(attic_table202_game_trigger);
+
+		// attic_table203_game_trigger
+		const attic_table203_game_trigger = this.add.rectangle(694.3, 683, 173.5, 119.2);
+		attic_table203_game_trigger.alpha = 0.001;
+		attic_table203_game_trigger.isFilled = true;
+		this.physics.add.existing(attic_table203_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([attic_walking_trigger, () => {
 			onWalkingTrigger(this);
@@ -479,6 +504,21 @@ export class AtticScene extends RoomScene {
 
 		this.triggers.push([attic_ski_lodge_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_LODGE);
+		}]);
+		this.triggers.push([attic_table200_game_trigger, () => {
+			onGameTrigger(this, "attic_table200_game_trigger");
+		}]);
+
+		this.triggers.push([attic_table201_game_trigger, () => {
+			onGameTrigger(this, "attic_table201_game_trigger");
+		}]);
+
+		this.triggers.push([attic_table202_game_trigger, () => {
+			onGameTrigger(this, "attic_table202_game_trigger");
+		}]);
+
+		this.triggers.push([attic_table203_game_trigger, () => {
+			onGameTrigger(this, "attic_table203_game_trigger");
 		}]);
 		// Setting triggers ends here
 

@@ -6,6 +6,7 @@ import { SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PIZZA_PARLOR_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"pizzaparlor_sfx_DoorFrontClose.mp3",
@@ -504,6 +505,12 @@ export class PizzaParlorScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 750, 481, "pizza_parlor_walking_trigger0001");
 
+		// pizzaparlor_pizzatron_game_trigger
+		const pizzaparlor_pizzatron_game_trigger = this.add.rectangle(335, 310, 170, 40);
+		pizzaparlor_pizzatron_game_trigger.alpha = 0.001;
+		pizzaparlor_pizzatron_game_trigger.isFilled = true;
+		this.physics.add.existing(pizzaparlor_pizzatron_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([pizza_parlor_walking_trigger0001_png, () => {
 			onWalkingTrigger(this);
@@ -511,6 +518,9 @@ export class PizzaParlorScene extends RoomScene {
 
 		this.triggers.push([pizza_parlor_plaza_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+		}]);
+		this.triggers.push([pizzaparlor_pizzatron_game_trigger, () => {
+			onGameTrigger(this, "pizzaparlor_pizzatron_game_trigger");
 		}]);
 		// Setting triggers ends here
 

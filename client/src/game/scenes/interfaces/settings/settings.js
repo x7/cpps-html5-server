@@ -4,6 +4,7 @@ import { BaseScene } from "../../baseScene";
 import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_SETTINGS } from "../../sceneNames";
 import { getPenguinAgeText, toggleMuteMusic, toggleMuteSound, updateSettingsCheckboxes } from "./settingsHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class InterfaceSettingsScene extends BaseScene {
     constructor() {
@@ -103,11 +104,12 @@ export class InterfaceSettingsScene extends BaseScene {
 
         settings_manage_button.on("pointerup", () => {
             // TODO: open manage account
+            showFeatureNotAdded();
         });
 
         settings_ignore_button.on("pointerup", () => {
             // TODO: open ignore list
-            this.sceneManager.stop(SCENE_INTERFACE_SETTINGS);
+            showFeatureNotAdded();
         });
 
         settings_close_button.on("pointerup", () => {

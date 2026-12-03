@@ -4,6 +4,7 @@ import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
 import { CARD_PANEL, CARD_TEXTS, PANEL_TITLES, PANELS, PROGRESS_PANEL, SCROLL_LISTS, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
 import { addBoxText, addPanelTitle, addScrollTitle, createCardSlots, createProgressWindow, createScrollList, getStarterDeckSize, setPanel, showCardPage, turnCardPage } from "./ninjaProgressHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class InterfaceNinjaProgressScene extends BaseScene {
     constructor() {
@@ -132,10 +133,12 @@ export class InterfaceNinjaProgressScene extends BaseScene {
 
         ninjaprogress_code_button.on("pointerup", () => {
             // TODO: redeem code prompt
+            showFeatureNotAdded();
         });
 
         ninjaprogress_buy_button.on("pointerup", () => {
             // TODO: power cards shop
+            showFeatureNotAdded();
         });
 
         ninjaprogress_close_button.on("pointerup", () => {

@@ -6,6 +6,7 @@ import { SCENE_CATALOG_SKI_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_PUFFLE_WILD, SCEN
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_LODGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"skilodge_sfx_DoorLClose.mp3",
@@ -449,6 +450,30 @@ export class SkiLodgeScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 764, 474, "ski_lodge_walking_trigger");
 
+		// skilodge_fish_game_trigger
+		const skilodge_fish_game_trigger = this.add.rectangle(993.1, 297, 188.6, 74);
+		skilodge_fish_game_trigger.alpha = 0.001;
+		skilodge_fish_game_trigger.isFilled = true;
+		this.physics.add.existing(skilodge_fish_game_trigger);
+
+		// skilodge_table205_game_trigger
+		const skilodge_table205_game_trigger = this.add.rectangle(968.8, 587.1, 180.4, 107.7);
+		skilodge_table205_game_trigger.alpha = 0.001;
+		skilodge_table205_game_trigger.isFilled = true;
+		this.physics.add.existing(skilodge_table205_game_trigger);
+
+		// skilodge_table206_game_trigger
+		const skilodge_table206_game_trigger = this.add.rectangle(838.9, 725, 180.4, 107.7);
+		skilodge_table206_game_trigger.alpha = 0.001;
+		skilodge_table206_game_trigger.isFilled = true;
+		this.physics.add.existing(skilodge_table206_game_trigger);
+
+		// skilodge_table207_game_trigger
+		const skilodge_table207_game_trigger = this.add.rectangle(1126.9, 721, 180.4, 107.7);
+		skilodge_table207_game_trigger.alpha = 0.001;
+		skilodge_table207_game_trigger.isFilled = true;
+		this.physics.add.existing(skilodge_table207_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([ski_lodge_walking_trigger, () => {
 			onWalkingTrigger(this);
@@ -468,6 +493,21 @@ export class SkiLodgeScene extends RoomScene {
 
 		this.triggers.push([ski_lodge_ski_village_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+		}]);
+		this.triggers.push([skilodge_fish_game_trigger, () => {
+			onGameTrigger(this, "skilodge_fish_game_trigger");
+		}]);
+
+		this.triggers.push([skilodge_table205_game_trigger, () => {
+			onGameTrigger(this, "skilodge_table205_game_trigger");
+		}]);
+
+		this.triggers.push([skilodge_table206_game_trigger, () => {
+			onGameTrigger(this, "skilodge_table206_game_trigger");
+		}]);
+
+		this.triggers.push([skilodge_table207_game_trigger, () => {
+			onGameTrigger(this, "skilodge_table207_game_trigger");
 		}]);
 		// Setting triggers ends here
 

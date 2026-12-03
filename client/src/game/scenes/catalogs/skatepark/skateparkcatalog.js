@@ -3,6 +3,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_SKATE_PARK } from "../../sceneNames";
 import { turnCatalogPage } from "../catalogHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class SkateParkCatalogScene extends BaseScene {
 	constructor() {
@@ -400,178 +401,222 @@ export class SkateParkCatalogScene extends BaseScene {
 		// All interactive events start here
 		skateparkcatalog_item_958_buy_button.on("pointerup", () => {
 			// TODO: buy item 958
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_993_buy_button.on("pointerup", () => {
 			// TODO: buy item 993
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_918_buy_button.on("pointerup", () => {
 			// TODO: buy item 918
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_920_buy_button.on("pointerup", () => {
 			// TODO: buy item 920
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_3002_buy_button.on("pointerup", () => {
 			// TODO: buy item 3002
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_722_buy_button.on("pointerup", () => {
 			// TODO: buy item 722
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_1907_buy_button.on("pointerup", () => {
 			// TODO: buy item 1907
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_1906_buy_button.on("pointerup", () => {
 			// TODO: buy item 1906
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5472_buy_button.on("pointerup", () => {
 			// TODO: buy item 5472
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5473_buy_button.on("pointerup", () => {
 			// TODO: buy item 5473
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5474_buy_button.on("pointerup", () => {
 			// TODO: buy item 5474
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5471_buy_button.on("pointerup", () => {
 			// TODO: buy item 5471
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_24204_buy_button.on("pointerup", () => {
 			// TODO: buy item 24204
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_24191_buy_button.on("pointerup", () => {
 			// TODO: buy item 24191
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4347_buy_button.on("pointerup", () => {
 			// TODO: buy item 4347
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4348_buy_button.on("pointerup", () => {
 			// TODO: buy item 4348
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4349_buy_button.on("pointerup", () => {
 			// TODO: buy item 4349
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4350_buy_button.on("pointerup", () => {
 			// TODO: buy item 4350
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4091_buy_button.on("pointerup", () => {
 			// TODO: buy item 4091
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_727_buy_button.on("pointerup", () => {
 			// TODO: buy item 727
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_255_buy_button.on("pointerup", () => {
 			// TODO: buy item 255
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_254_buy_button.on("pointerup", () => {
 			// TODO: buy item 254
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4116_buy_button.on("pointerup", () => {
 			// TODO: buy item 4116
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_658_buy_button.on("pointerup", () => {
 			// TODO: buy item 658
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_671_buy_button.on("pointerup", () => {
 			// TODO: buy item 671
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_1079_buy_button.on("pointerup", () => {
 			// TODO: buy item 1079
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5136_buy_button.on("pointerup", () => {
 			// TODO: buy item 5136
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_329_buy_button.on("pointerup", () => {
 			// TODO: buy item 329
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5048_buy_button.on("pointerup", () => {
 			// TODO: buy item 5048
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_462_buy_button.on("pointerup", () => {
 			// TODO: buy item 462
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_721_buy_button.on("pointerup", () => {
 			// TODO: buy item 721
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_1078_buy_button.on("pointerup", () => {
 			// TODO: buy item 1078
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4115_buy_button.on("pointerup", () => {
 			// TODO: buy item 4115
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_720_buy_button.on("pointerup", () => {
 			// TODO: buy item 720
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_463_buy_button.on("pointerup", () => {
 			// TODO: buy item 463
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_726_buy_button.on("pointerup", () => {
 			// TODO: buy item 726
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5091_buy_button.on("pointerup", () => {
 			// TODO: buy item 5091
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5093_buy_button.on("pointerup", () => {
 			// TODO: buy item 5093
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5094_buy_button.on("pointerup", () => {
 			// TODO: buy item 5094
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_5092_buy_button.on("pointerup", () => {
 			// TODO: buy item 5092
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4090_buy_button.on("pointerup", () => {
 			// TODO: buy item 4090
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_4089_buy_button.on("pointerup", () => {
 			// TODO: buy item 4089
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_313_buy_button.on("pointerup", () => {
 			// TODO: buy item 313
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_item_372_buy_button.on("pointerup", () => {
 			// TODO: buy item 372
+			showFeatureNotAdded();
 		});
 
 		skateparkcatalog_cover_next_button.on("pointerup", () => {

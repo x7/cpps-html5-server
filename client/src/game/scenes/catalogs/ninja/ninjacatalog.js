@@ -4,6 +4,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_NINJA } from "../../sceneNames";
 import { hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class NinjaCatalogScene extends BaseScene {
 	constructor() {
@@ -304,42 +305,52 @@ export class NinjaCatalogScene extends BaseScene {
 		// All interactive events start here
 		ninjacatalog_page_3_item_5040_buy_button.on("pointerup", () => {
 			// TODO: buy item 5040
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_3_item_4034_buy_button.on("pointerup", () => {
 			// TODO: buy item 4034
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_4_item_1230_buy_button.on("pointerup", () => {
 			// TODO: buy item 1230
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_4_item_4332_buy_button.on("pointerup", () => {
 			// TODO: buy item 4332
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_4_item_4132_buy_button.on("pointerup", () => {
 			// TODO: buy item 4132
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_4_item_5012_buy_button.on("pointerup", () => {
 			// TODO: buy item 5012
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_5_item_4337_buy_button.on("pointerup", () => {
 			// TODO: buy item 4337
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_5_item_1232_buy_button.on("pointerup", () => {
 			// TODO: buy item 1232
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_5_item_4335_buy_button.on("pointerup", () => {
 			// TODO: buy item 4335
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_5_item_4075_buy_button.on("pointerup", () => {
 			// TODO: buy item 4075
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_6_furniture_786_buy_button.on("pointerup", () => {
@@ -356,14 +367,17 @@ export class NinjaCatalogScene extends BaseScene {
 
 		ninjacatalog_secret_4_8_item_1231_buy_button.on("pointerup", () => {
 			// TODO: buy item 1231
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_secret_4_8_item_4333_buy_button.on("pointerup", () => {
 			// TODO: buy item 4333
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_secret_5_9_item_4334_buy_button.on("pointerup", () => {
 			// TODO: buy item 4334
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_secret_5_9_close_button.on("pointerup", () => {
@@ -376,10 +390,12 @@ export class NinjaCatalogScene extends BaseScene {
 
 		ninjacatalog_secret_5_8_item_1233_buy_button.on("pointerup", () => {
 			// TODO: buy item 1233
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_secret_5_8_item_4336_buy_button.on("pointerup", () => {
 			// TODO: buy item 4336
+			showFeatureNotAdded();
 		});
 
 		ninjacatalog_page_4_secret_885_button.on("pointerup", () => {

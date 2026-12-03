@@ -6,6 +6,7 @@ import { SCENE_CLOSEUP_TELESCOPE, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } fr
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { BEACON_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"beacon_sfx_PlatformClose.mp3",
@@ -228,6 +229,12 @@ export class BeaconScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 774, 449, "beacon_walking_trigger");
 
+		// beacon_jetpack_game_trigger
+		const beacon_jetpack_game_trigger = this.add.rectangle(1328.1, 591, 286, 132.4);
+		beacon_jetpack_game_trigger.alpha = 0.001;
+		beacon_jetpack_game_trigger.isFilled = true;
+		this.physics.add.existing(beacon_jetpack_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([beacon_walking_trigger, () => {
 			onWalkingTrigger(this);
@@ -235,6 +242,9 @@ export class BeaconScene extends RoomScene {
 		
 		this.triggers.push([beacon_light_house_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_LIGHT_HOUSE);
+		}]);
+		this.triggers.push([beacon_jetpack_game_trigger, () => {
+			onGameTrigger(this, "beacon_jetpack_game_trigger");
 		}]);
 		// Setting triggers ends here
 

@@ -6,6 +6,7 @@ import { SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND, SCENE_INT
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_WATER_ROOM_MUSIC } from "../../../../../audio/audioConstants";
+import { onGameTrigger } from "../../../triggers/gameTrigger";
 
 const WATER_BALL_STYLE = {
 	texture: "waterdojo",
@@ -927,6 +928,30 @@ export class WaterDojoScene extends RoomScene {
 
 		this.collisionMap = this.createCollisionMap(this, 774, 475, "water_dojo_walking_trigger");
 
+		// waterdojo_waddle400_game_trigger
+		const waterdojo_waddle400_game_trigger = this.add.rectangle(342.1, 561.4, 293.8, 138);
+		waterdojo_waddle400_game_trigger.alpha = 0.001;
+		waterdojo_waddle400_game_trigger.isFilled = true;
+		this.physics.add.existing(waterdojo_waddle400_game_trigger);
+
+		// waterdojo_waddle401_game_trigger
+		const waterdojo_waddle401_game_trigger = this.add.rectangle(511.4, 646, 255, 186.9);
+		waterdojo_waddle401_game_trigger.alpha = 0.001;
+		waterdojo_waddle401_game_trigger.isFilled = true;
+		this.physics.add.existing(waterdojo_waddle401_game_trigger);
+
+		// waterdojo_waddle402_game_trigger
+		const waterdojo_waddle402_game_trigger = this.add.rectangle(1012.7, 646, 255, 186.9);
+		waterdojo_waddle402_game_trigger.alpha = 0.001;
+		waterdojo_waddle402_game_trigger.isFilled = true;
+		this.physics.add.existing(waterdojo_waddle402_game_trigger);
+
+		// waterdojo_waddle403_game_trigger
+		const waterdojo_waddle403_game_trigger = this.add.rectangle(1181.8, 561.4, 293.8, 138);
+		waterdojo_waddle403_game_trigger.alpha = 0.001;
+		waterdojo_waddle403_game_trigger.isFilled = true;
+		this.physics.add.existing(waterdojo_waddle403_game_trigger);
+
 		// Setting triggers starts here
 		this.triggers.push([water_dojo_walking_trigger_png, () => {
 			onWalkingTrigger(this);
@@ -934,6 +959,21 @@ export class WaterDojoScene extends RoomScene {
 
 		this.triggers.push([water_dojo_dojo_trigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO);
+		}]);
+		this.triggers.push([waterdojo_waddle400_game_trigger, () => {
+			onGameTrigger(this, "waterdojo_waddle400_game_trigger");
+		}]);
+
+		this.triggers.push([waterdojo_waddle401_game_trigger, () => {
+			onGameTrigger(this, "waterdojo_waddle401_game_trigger");
+		}]);
+
+		this.triggers.push([waterdojo_waddle402_game_trigger, () => {
+			onGameTrigger(this, "waterdojo_waddle402_game_trigger");
+		}]);
+
+		this.triggers.push([waterdojo_waddle403_game_trigger, () => {
+			onGameTrigger(this, "waterdojo_waddle403_game_trigger");
 		}]);
 		// Setting triggers ends here
 

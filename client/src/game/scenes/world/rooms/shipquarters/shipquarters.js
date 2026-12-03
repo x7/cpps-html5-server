@@ -5,6 +5,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_CLOSEUP_CORKBOARD, SCENE_CLOSEUP_TREASURE_HUNT_HELP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"shipquarters_sfx_DoorClose.mp3",
@@ -4466,6 +4467,54 @@ export class ShipQuartersScene extends RoomScene {
 		const shipquarters_walking_trigger = this.physics.add.sprite(760, 480, "shipquarters_walking_trigger");
 		shipquarters_walking_trigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "shipquarters_walking_trigger");
+		// shipquarters_table300_game_trigger
+		const shipquarters_table300_game_trigger = this.add.rectangle(519.5, 632.9, 180.4, 107.7);
+		shipquarters_table300_game_trigger.alpha = 0.001;
+		shipquarters_table300_game_trigger.isFilled = true;
+		this.physics.add.existing(shipquarters_table300_game_trigger);
+
+		// shipquarters_table301_game_trigger
+		const shipquarters_table301_game_trigger = this.add.rectangle(761.5, 666.9, 180.4, 107.7);
+		shipquarters_table301_game_trigger.alpha = 0.001;
+		shipquarters_table301_game_trigger.isFilled = true;
+		this.physics.add.existing(shipquarters_table301_game_trigger);
+
+		// shipquarters_table302_game_trigger
+		const shipquarters_table302_game_trigger = this.add.rectangle(997.5, 650.9, 180.4, 107.7);
+		shipquarters_table302_game_trigger.alpha = 0.001;
+		shipquarters_table302_game_trigger.isFilled = true;
+		this.physics.add.existing(shipquarters_table302_game_trigger);
+
+		// shipquarters_table303_game_trigger
+		const shipquarters_table303_game_trigger = this.add.rectangle(239.6, 758.8, 180.4, 107.7);
+		shipquarters_table303_game_trigger.alpha = 0.001;
+		shipquarters_table303_game_trigger.isFilled = true;
+		this.physics.add.existing(shipquarters_table303_game_trigger);
+
+		// shipquarters_table304_game_trigger
+		const shipquarters_table304_game_trigger = this.add.rectangle(486.5, 801.7, 210.3, 117.7);
+		shipquarters_table304_game_trigger.alpha = 0.001;
+		shipquarters_table304_game_trigger.isFilled = true;
+		this.physics.add.existing(shipquarters_table304_game_trigger);
+
+		// shipquarters_table305_game_trigger
+		const shipquarters_table305_game_trigger = this.add.rectangle(763.6, 824.8, 212.4, 107.7);
+		shipquarters_table305_game_trigger.alpha = 0.001;
+		shipquarters_table305_game_trigger.isFilled = true;
+		this.physics.add.existing(shipquarters_table305_game_trigger);
+
+		// shipquarters_table306_game_trigger
+		const shipquarters_table306_game_trigger = this.add.rectangle(1055.4, 802.8, 196.3, 111.6);
+		shipquarters_table306_game_trigger.alpha = 0.001;
+		shipquarters_table306_game_trigger.isFilled = true;
+		this.physics.add.existing(shipquarters_table306_game_trigger);
+
+		// shipquarters_table307_game_trigger
+		const shipquarters_table307_game_trigger = this.add.rectangle(1261.5, 728.9, 180.4, 107.7);
+		shipquarters_table307_game_trigger.alpha = 0.001;
+		shipquarters_table307_game_trigger.isFilled = true;
+		this.physics.add.existing(shipquarters_table307_game_trigger);
+
 		this.triggers.push([shipquarters_walking_trigger, () => {
 			onWalkingTrigger(this);
 		}]);
@@ -4476,6 +4525,38 @@ export class ShipQuartersScene extends RoomScene {
 		shipquarters_shiphold_exit.alpha = 0.001;
 		this.triggers.push([shipquarters_shiphold_exit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SHIP_HOLD);
+		}]);
+
+		this.triggers.push([shipquarters_table300_game_trigger, () => {
+			onGameTrigger(this, "shipquarters_table300_game_trigger");
+		}]);
+
+		this.triggers.push([shipquarters_table301_game_trigger, () => {
+			onGameTrigger(this, "shipquarters_table301_game_trigger");
+		}]);
+
+		this.triggers.push([shipquarters_table302_game_trigger, () => {
+			onGameTrigger(this, "shipquarters_table302_game_trigger");
+		}]);
+
+		this.triggers.push([shipquarters_table303_game_trigger, () => {
+			onGameTrigger(this, "shipquarters_table303_game_trigger");
+		}]);
+
+		this.triggers.push([shipquarters_table304_game_trigger, () => {
+			onGameTrigger(this, "shipquarters_table304_game_trigger");
+		}]);
+
+		this.triggers.push([shipquarters_table305_game_trigger, () => {
+			onGameTrigger(this, "shipquarters_table305_game_trigger");
+		}]);
+
+		this.triggers.push([shipquarters_table306_game_trigger, () => {
+			onGameTrigger(this, "shipquarters_table306_game_trigger");
+		}]);
+
+		this.triggers.push([shipquarters_table307_game_trigger, () => {
+			onGameTrigger(this, "shipquarters_table307_game_trigger");
 		}]);
 
 		// Setting all interactives sprites starts here
