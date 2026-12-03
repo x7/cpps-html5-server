@@ -6,7 +6,9 @@
       "warn" : true,
       "error" : true,
       "default" : true,
-      "database" : true
+      "database" : true,
+      "api" : true,
+      "websocket" : true
     },
     "database" : {
       "host" : "localhost",
@@ -24,7 +26,9 @@
       "warn" : true,
       "error" : true,
       "default" : true,
-      "database" : true
+      "database" : true,
+      "api" : true,
+      "websocket" : true
     },
     "database" : {
       "host" : "",

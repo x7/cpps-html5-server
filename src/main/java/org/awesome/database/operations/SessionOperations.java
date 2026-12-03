@@ -1,6 +1,8 @@
 package org.awesome.database.operations;
 
 import org.awesome.database.Database;
+import org.awesome.database.modals.SessionModal;
+import org.awesome.util.PasswordHelper;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -16,17 +18,16 @@ public class SessionOperations {
         """;
 
         Connection connection = Database.getDatabase();
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, userId);
             statement.setString(2, username);
-            statement.setString(3, refreshToken);
+            statement.setString(3, PasswordHelper.hashToken(refreshToken));
             statement.executeUpdate();
-            System.out.println("Successfully added a new session");
 
             return true;
         } catch (Exception error) {
             System.out.println(error);
-            System.out.println("Error adding a value to penguins table");
+            System.out.println("Error adding a value to sessions table");
 
             return false;
         }
@@ -34,34 +35,31 @@ public class SessionOperations {
 
     public static Map<String, Object> getSession(String refreshToken) {
         String sql = """
-            SELECT user_id, username, refresh_token
+            SELECT user_id, username
             FROM sessions
-            WHERE refresh_token = ?;
+            WHERE refresh_token = ? AND created_at > NOW() - make_interval(days => ?);
         """;
 
         Connection connection = Database.getDatabase();
         try(PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.setString(1, refreshToken);
+            preparedStatement.setString(1, PasswordHelper.hashToken(refreshToken));
+            preparedStatement.setInt(2, SessionModal.SESSION_DAYS);
 
             try(ResultSet resultSet = preparedStatement.executeQuery()) {
-                if(resultSet == null || !resultSet.next()) {
-                    System.out.println("No session found with refresh token " + refreshToken);
+                if(!resultSet.next()) {
+                    System.out.println("No session found for the given refresh token");
                     return null;
                 }
 
-                int userId = resultSet.getInt(1);
-                String username = resultSet.getString(2);
-
                 Map<String, Object> result = new HashMap<>();
-                result.put("user_id", userId);
-                result.put("username", username);
-                result.put("refresh_token", refreshToken);
+                result.put("user_id", resultSet.getInt(1));
+                result.put("username", resultSet.getString(2));
 
                 return result;
             }
         } catch (Exception error) {
             System.out.println(error);
-            System.out.println("Error pulling session data for refresh token " + refreshToken);
+            System.out.println("Error pulling session data");
             return null;
         }
     }
@@ -71,19 +69,12 @@ public class SessionOperations {
 
         Connection connection = Database.getDatabase();
         try(PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.setString(1, refreshToken);
-            int rowsAffected = preparedStatement.executeUpdate();
+            preparedStatement.setString(1, PasswordHelper.hashToken(refreshToken));
 
-            if(rowsAffected < 1) {
-                System.out.println("No session was deleted as it wasnt found");
-                return false;
-            }
-
-            System.out.println("Session was deleted");
-            return true;
+            return preparedStatement.executeUpdate() > 0;
         } catch (Exception error) {
             System.out.println(error);
-            System.out.println("Error deleting session with refresh token " + refreshToken);
+            System.out.println("Error deleting session");
             return false;
         }
     }

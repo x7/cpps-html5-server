@@ -8,29 +8,21 @@ import org.awesome.util.file.FileCache;
 import org.awesome.util.file.FileHelper;
 
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.util.ArrayList;
 import java.util.List;
 
 /*
     create - create a basic config if 1 isnt setup (if fails to create it exit program)
     load - this will read the configuration and store it into the local cache on start (based on the environment mode)
-    get - this will get a value from a key (returns null if not found) make sure to loop constantly til its a key not a object (return object)
-    then do getString(which calls get and cast to a string if possible)
-    getInt
-    getDouble
-    getBoolean
-    getLong
-    getFloat
-    add - adds a key + value (support adding like this.is.the.key: value)
-    delete
-
-    everytime we edit the config we need to resave it in the local cache as the ccache will beb used after loading it
+    getValue - gets a value from a key like database.host (returns null if its missing or an object)
+    addValue - adds or replaces a value (supports keys like this.is.the.key) and saves it
+    save - writes the whole config back to the file and the cache
 */
 
 public class ConfigHelper {
     private static final String configurationFileName = "config.json";
-    private static final Path configurationPath = Main.root.resolve(configurationFileName);
+    private static final Path configurationPath = Path.of("").toAbsolutePath().resolve(configurationFileName);
+    private static ObjectNode rootConfig = null;
+
     public static final String defaultConfig =
             "{"
             + "\"development\":{"
@@ -40,11 +32,13 @@ public class ConfigHelper {
             +     "\"warn\":true,"
             +     "\"error\":true,"
             +     "\"default\":true,"
-            +     "\"database\":true"
+            +     "\"database\":true,"
+            +     "\"api\":true,"
+            +     "\"websocket\":true"
             +   "},"
             +   "\"database\":{"
             +     "\"host\":\"\","
-            +     "\"port\":\"\","
+            +     "\"port\":5432,"
             +     "\"username\":\"\","
             +     "\"password\":\"\","
             +     "\"database_name\":\"\""
@@ -58,11 +52,13 @@ public class ConfigHelper {
             +     "\"warn\":true,"
             +     "\"error\":true,"
             +     "\"default\":true,"
-            +     "\"database\":true"
+            +     "\"database\":true,"
+            +     "\"api\":true,"
+            +     "\"websocket\":true"
             +   "},"
             +   "\"database\":{"
             +     "\"host\":\"\","
-            +     "\"port\":\"\","
+            +     "\"port\":5432,"
             +     "\"username\":\"\","
             +     "\"password\":\"\","
             +     "\"database_name\":\"\""
@@ -71,48 +67,37 @@ public class ConfigHelper {
             + "}"
             + "}";
 
-    // done
     public static boolean create() {
-        boolean doesConfigExist = FileHelper.doesFileExist(configurationPath);
-        if(doesConfigExist) {
+        if(FileHelper.doesFileExist(configurationPath)) {
             return true;
         }
 
-        boolean success = FileHelper.createFile(configurationPath, true);
+        boolean success = FileHelper.createFile(configurationPath, false);
         if(!success) {
             System.out.println("Failed to create file!!!!");
             return false;
         }
 
-        try {
-            JsonNode jsonNode = JsonUtil.readJsonString(defaultConfig);
-            String json = JsonUtil.writeJsonAsString(jsonNode, true);
-
-            List<StandardOpenOption> standardOpenOptionList = new ArrayList<>();
-            standardOpenOptionList.add(StandardOpenOption.WRITE);
-
-            FileHelper.writeFile(configurationPath, json, standardOpenOptionList);
-            return true;
-        } catch (Exception error) {
+        JsonNode jsonNode = JsonUtil.readJsonString(defaultConfig);
+        String json = JsonUtil.writeJsonAsString(jsonNode, true);
+        if(json == null) {
             System.out.println("Error writing json");
-            error.printStackTrace();
             return false;
         }
+
+        if(!FileHelper.writeFile(configurationPath, json, null)) {
+            return false;
+        }
+
+        System.out.println("Created a new config at " + configurationPath + " fill it in before starting again");
+
+        return true;
     }
 
-    /*
-        Loads the config and stores the json into the cache in a List of strings
-        use read() to get it into a json node
-        done
-    */
     public static boolean load() {
-        boolean doesConfigExist = FileHelper.doesFileExist(configurationPath);
-        if(!doesConfigExist) {
-            boolean createConfig = create();
-            if(!createConfig) {
-                System.out.println("Failed to create config exiting program");
-                return false;
-            }
+        if(!create()) {
+            System.out.println("Failed to create config exiting program");
+            return false;
         }
 
         List<String> lines = FileHelper.readFile(configurationPath);
@@ -121,129 +106,105 @@ public class ConfigHelper {
             return false;
         }
 
-        FileCache.getInstance().add(configurationFileName, lines);
         return read();
     }
 
-    /*
-        Returns the config as a Json Node and stores it inside the Config instance
-        done
-    */
     public static boolean read() {
-        List<String> lines = FileCache.getInstance().get(configurationFileName);
+        List<String> lines = FileCache.getInstance().get(FileHelper.getCacheKey(configurationPath));
         if(lines == null) {
             return false;
         }
 
-        StringBuilder stringBuilder = new StringBuilder();
-        for(String line : lines) {
-            stringBuilder.append(line);
-        }
-
-        String finalString = stringBuilder.toString();
-        JsonNode jsonNode = JsonUtil.readJsonString(finalString);
-        if(jsonNode == null) {
+        JsonNode jsonNode = JsonUtil.readJsonString(String.join("\n", lines));
+        if(jsonNode == null || !jsonNode.isObject()) {
             System.out.println("Failed to convert config file to a json node");
             return false;
         }
 
         JsonNode environmentNode = jsonNode.get(Main.environment);
-        if(environmentNode == null) {
+        if(environmentNode == null || !environmentNode.isObject()) {
             System.out.println("Node did not exist in the config " + Main.environment);
             return false;
         }
 
+        rootConfig = (ObjectNode) jsonNode;
         Config.getInstance().set(environmentNode);
+
         return true;
     }
 
-    public static void addValue(String key, Object value, boolean replaceIfExist) {
-        JsonNode config = Config.getInstance().get();
-
-        if(!key.contains(".")) {
-            boolean doesKeyExist = keyExist(key);
-            if(doesKeyExist && !replaceIfExist) {
-                return;
-            }
-
-            ObjectNode objectNode = (ObjectNode) config;
-            objectNode.set(key, JsonUtil.valueAsNode(value));
-            return;
-        }
-
-        String[] keys = key.split("\\.");
-        JsonNode lastNode = null;
-        for(int i = 0; i < keys.length; i++) {
-            JsonNode valueNode = (lastNode == null ? config : lastNode).get(keys[i]);
-            if(valueNode == null) {
-                return;
-            }
-
-            // if its not an object and its last break
-            if(!valueNode.isObject() && i == keys.length - 1) {
-                break;
-            }
-
-            if(valueNode.isObject()) {
-                lastNode = valueNode;
-                continue;
-            }
-
-            return;
-        }
-
-
-        ObjectNode objectNode = (ObjectNode) lastNode;
-        if(keyExist(String.join(".", keys)) && !replaceIfExist) {
-            return;
-        }
-
-        String lastKeyName = keys[keys.length - 1];
-        objectNode.set(lastKeyName, JsonUtil.valueAsNode(value));
-    }
-
-    public static JsonNode getValue(String key) {
-        JsonNode config = Config.getInstance().get();
-
-        if(!key.contains(".")) {
-            JsonNode value = config.get(key);
-            if(value == null || value.isObject()) {
-                return null;
-            }
-
-            return value;
-        }
-
-        String[] keys = key.split("\\.");
-        JsonNode lastNode = null;
-        for(String key1 : keys) {
-            System.out.println(lastNode);
-            JsonNode valueNode = (lastNode == null ? config : lastNode).get(key1);
-            if(valueNode == null) {
-                return null;
-            }
-
-            lastNode = valueNode;
-
-            if(valueNode.isObject()) {
-                continue;
-            }
-
-            break;
-        }
-
-        return lastNode;
-    }
-
-    public static boolean keyExist(String key) {
-        JsonNode value = getValue(key);
-
-        if(value == null) {
+    public static boolean save() {
+        if(rootConfig == null) {
             return false;
         }
 
-        return true;
+        String json = JsonUtil.writeJsonAsString(rootConfig, true);
+        if(json == null) {
+            return false;
+        }
+
+        return FileHelper.writeFile(configurationPath, json, null);
     }
 
+    public static boolean addValue(String key, Object value, boolean replaceIfExist) {
+        JsonNode config = Config.getInstance().get();
+        if(config == null) {
+            return false;
+        }
 
+        if(keyExist(key) && !replaceIfExist) {
+            return false;
+        }
+
+        String[] keys = key.split("\\.");
+        ObjectNode parent = (ObjectNode) config;
+
+        for(int i = 0; i < keys.length - 1; i++) {
+            parent = getOrCreateObject(parent, keys[i]);
+            if(parent == null) {
+                return false;
+            }
+        }
+
+        parent.set(keys[keys.length - 1], JsonUtil.valueAsNode(value));
+
+        return save();
+    }
+
+    private static ObjectNode getOrCreateObject(ObjectNode parent, String key) {
+        JsonNode child = parent.get(key);
+        if(child == null) {
+            return parent.putObject(key);
+        }
+
+        if(!child.isObject()) {
+            return null;
+        }
+
+        return (ObjectNode) child;
+    }
+
+    public static JsonNode getValue(String key) {
+        JsonNode node = Config.getInstance().get();
+        if(node == null) {
+            return null;
+        }
+
+        for(String part : key.split("\\.")) {
+            node = node.get(part);
+            if(node == null) {
+                return null;
+            }
+        }
+
+        if(node.isObject()) {
+            return null;
+        }
+
+        return node;
+    }
+
+    public static boolean keyExist(String key) {
+        return getValue(key) != null;
+    }
 }

@@ -6,27 +6,28 @@ import org.awesome.websocket.packets.PacketRegistry;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import java.nio.file.Path;
-
 @SpringBootApplication
 public class Main {
-    public static Path root = Path.of("").toAbsolutePath().resolve("src").resolve("main").resolve("java").resolve("org").resolve("awesome");
     public static String environment = "development";
 
     public static void main(String[] args) {
         // first check config
-        ConfigCheck.checkConfig();
+        if(!ConfigCheck.checkConfig()) {
+            System.exit(1);
+        }
 
         // second check database
-        DatabaseCheck.checkDatabase();
+        if(!DatabaseCheck.checkDatabase()) {
+            System.exit(1);
+        }
 
         // third load all game data
 
+        // register packets before anyone can connect
+        PacketRegistry.registerPackets();
+
         // start application
         startSpringApplication(args);
-
-        // Register packets
-        PacketRegistry.registerPackets();
     }
 
     public static void startSpringApplication(String[] args) {

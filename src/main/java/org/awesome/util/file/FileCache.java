@@ -1,35 +1,23 @@
 package org.awesome.util.file;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class FileCache {
     private static final FileCache instance = new FileCache();
-    private final Map<String, List<String>> fileContent = new HashMap<>();
+    private final Map<String, List<String>> fileContent = new ConcurrentHashMap<>();
 
     private FileCache() {}
 
     public void add(String key, List<String> value) {
-        if(contains(key)) {
-            this.fileContent.replace(key, value);
-            return;
-        }
-
-        this.fileContent.put(key, value);
+        this.fileContent.put(key, List.copyOf(value));
     }
 
     public void remove(String key) {
-        if(!contains(key)) {
-            return;
-        }
-
         this.fileContent.remove(key);
     }
 
     public List<String> get(String key) {
-        if(!contains(key)) {
-            return null;
-        }
-
         return this.fileContent.get(key);
     }
 
@@ -42,16 +30,7 @@ public class FileCache {
     }
 
     public Map<String, List<String>> getAll() {
-        Map<String, List<String>> copy = new HashMap<>();
-
-        for(Map.Entry<String, List<String>> entry : this.fileContent.entrySet()) {
-            String key = entry.getKey();
-            List<String> value = entry.getValue();
-
-            copy.put(key, Collections.unmodifiableList(value));
-        }
-
-        return Collections.unmodifiableMap(copy);
+        return Collections.unmodifiableMap(new HashMap<>(this.fileContent));
     }
 
     public static FileCache getInstance() {

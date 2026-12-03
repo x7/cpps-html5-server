@@ -5,50 +5,55 @@ import org.awesome.annotations.DatabaseModal;
 import org.awesome.database.Database;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.sql.Statement;
 
 @DatabaseModal
 public class SessionModal {
-    @DatabaseInit
-    public static void createSessionTable() {
+    public static final int SESSION_DAYS = 7;
+
+    @DatabaseInit(order = 1)
+    public static void createSessionTable() throws SQLException {
         String sql = """
             CREATE TABLE IF NOT EXISTS sessions (
                 id SERIAL PRIMARY KEY,
-                user_id TEXT NOT NULL,
+                user_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
                 username TEXT NOT NULL,
-                refresh_token TEXT NOT NULL
+                refresh_token TEXT NOT NULL,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
         """;
 
         Connection connection = Database.getDatabase();
+        try(Statement statement = connection.createStatement()) {
+            statement.execute(sql);
+            statement.execute(migrateOldTable());
+            statement.execute("CREATE UNIQUE INDEX IF NOT EXISTS sessions_refresh_token_unique ON sessions (refresh_token)");
 
-        try (Statement stmt = connection.createStatement()) {
-            stmt.execute(sql);
-            System.out.println("Table 'sessions' created successfully.");
-        } catch (Exception error) {
-            error.printStackTrace();
+            int removed = statement.executeUpdate("DELETE FROM sessions WHERE created_at < NOW() - INTERVAL '" + SESSION_DAYS + " days'");
+            System.out.println("Table 'sessions' is ready. Removed " + removed + " expired sessions");
         }
     }
 
-    public static boolean createSession(String penguinId, String username, String session) {
-        String sql = """
-            INSERT INTO sessions (user_id, username, refresh_token)
-            VALUES (?, ?, ?);
+    private static String migrateOldTable() {
+        return """
+            DO $$
+            BEGIN
+                IF (SELECT data_type FROM information_schema.columns WHERE table_name = 'sessions' AND column_name = 'user_id') = 'text' THEN
+                    DELETE FROM sessions WHERE user_id !~ '^[0-9]+$';
+                    ALTER TABLE sessions ALTER COLUMN user_id TYPE INTEGER USING user_id::INTEGER;
+                END IF;
+
+                ALTER TABLE sessions ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+                IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conrelid = 'sessions'::regclass AND contype = 'f') THEN
+                    DELETE FROM sessions WHERE user_id NOT IN (SELECT id FROM penguins);
+                    ALTER TABLE sessions ADD FOREIGN KEY (user_id) REFERENCES penguins(id) ON DELETE CASCADE;
+                END IF;
+
+                UPDATE sessions SET refresh_token = encode(sha256(refresh_token::bytea), 'hex') WHERE refresh_token LIKE '%.%';
+                DELETE FROM sessions a USING sessions b WHERE a.id > b.id AND a.refresh_token = b.refresh_token;
+            END $$;
         """;
-
-        Connection connection = Database.getDatabase();
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, penguinId);
-            statement.setString(2, username);
-            statement.setString(3, session);
-            statement.executeUpdate();
-
-            return true;
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error adding a value to sessions table");
-            return false;
-        }
     }
 }

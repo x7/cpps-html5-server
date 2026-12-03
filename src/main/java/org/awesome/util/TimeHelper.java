@@ -15,7 +15,7 @@ public class TimeHelper {
     public static String getShortDate(boolean includeTime) {
         String pattern = "yyyy-MM-dd";
         if(includeTime) {
-            pattern = pattern + " HH:MM:ss";
+            pattern = pattern + " HH:mm:ss";
         }
 
         DateTimeFormatter format = DateTimeFormatter.ofPattern(pattern);

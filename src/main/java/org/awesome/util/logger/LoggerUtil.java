@@ -5,23 +5,14 @@ import org.awesome.util.constants.Colors;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.Arrays;
 import java.util.concurrent.ThreadLocalRandom;
 
-import static java.util.Arrays.stream;
-
 public class LoggerUtil {
-    public static boolean isValidLogType(LoggerType loggerType) {
-        LoggerType[] loggerTypes = LoggerType.values();
-        return Arrays.stream(loggerTypes).anyMatch(type -> type == loggerType);
-    }
-
     public static long generateReferenceId() {
         long seconds = System.currentTimeMillis() / 1000L;
-        int random = ThreadLocalRandom.current().nextInt(1000, 1000000);
-        long id = seconds * 100000L + random;
+        int random = ThreadLocalRandom.current().nextInt(0, 1_000_000);
 
-        return id % 1_000_000_000L * 100000;
+        return seconds * 1_000_000L + random;
     }
 
     public static String errorToString(Exception error) {

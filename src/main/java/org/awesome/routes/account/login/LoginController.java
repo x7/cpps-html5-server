@@ -4,6 +4,7 @@ import org.awesome.dto.ApiResponse;
 import org.awesome.dto.PenguinData;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.util.JwtUtil;
+import org.awesome.util.PasswordHelper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -22,23 +23,20 @@ public class LoginController {
         String username = (String) body.get("username");
         String password = (String) body.get("password");
 
-        System.out.println(password);
-
         PenguinData penguinData = PenguinOperations.getPenguinByUsername(username);
         if(penguinData == null) {
             ApiResponse apiResponse = new ApiResponse("No penguin found with this username", HttpStatus.BAD_REQUEST);
             return ResponseEntity.badRequest().body(apiResponse);
         }
 
-        if(!username.equalsIgnoreCase(penguinData.getUsername()) || !penguinData.getPassword().equals(password)) {
+        if(!PasswordHelper.checkPassword(password, penguinData.getPassword())) {
             ApiResponse apiResponse = new ApiResponse("Invalid login provided", HttpStatus.BAD_REQUEST);
             return ResponseEntity.badRequest().body(apiResponse);
         }
 
         // Generate JWT
         int userId = penguinData.getId();
-        System.out.println("Creating web token for USER: " + username);
-        Map<String, String> jwtToken = JwtUtil.createJwt(username, userId);
+        Map<String, String> jwtToken = JwtUtil.createJwt(penguinData.getUsername(), userId);
 
         Map<String, Object> apiData = new HashMap<>();
         apiData.put("access_token", jwtToken.get("accessToken"));

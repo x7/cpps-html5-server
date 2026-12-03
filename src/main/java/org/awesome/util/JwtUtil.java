@@ -4,7 +4,9 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.operations.SessionOperations;
+import org.awesome.util.config.ConfigHelper;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
@@ -13,10 +15,26 @@ import java.util.Map;
 import java.util.UUID;
 
 public class JwtUtil {
-    private static final String JWT_SECRET = "oTRUEP7c+oT/lgieLVWaj2xIdbpYw8h/AIE9xiASp/I=";
+    private static SecretKey secretKey = null;
+
+    public static boolean loadSecret() {
+        JsonNode secret = ConfigHelper.getValue("jwt_secret");
+        if(secret == null || !secret.isTextual() || secret.asText().isBlank()) {
+            System.out.println("jwt_secret is missing from the config");
+            return false;
+        }
+
+        try {
+            secretKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret.asText()));
+            return true;
+        } catch (Exception error) {
+            System.out.println("jwt_secret must be a base64 string of at least 32 bytes");
+            return false;
+        }
+    }
 
     public static Map<String, String> createJwt(String username, int id) {
-        SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(JWT_SECRET));
+        SecretKey key = secretKey;
         Date issuedAt = new Date();
 
         Date accessExpiration = new Date(System.currentTimeMillis() + 2L * 60L * 60L * 1000L);
@@ -62,7 +80,7 @@ public class JwtUtil {
     }
 
     public static String refreshAccessToken(String refreshToken) {
-        SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(JWT_SECRET));
+        SecretKey key = secretKey;
 
         Claims claims = Jwts.parser()
                 .verifyWith(key)
@@ -74,19 +92,17 @@ public class JwtUtil {
             throw new SecurityException("Invalid token type");
         }
 
-        int userId = Integer.parseInt(claims.getSubject().toString());
-        String username = claims.get("username", String.class);
+        int userId = Integer.parseInt(claims.getSubject());
         Date now = new Date();
         Date accessExpiration = new Date(System.currentTimeMillis() + 15L * 60L * 1000L);
 
         Map<String, Object> sessionData = SessionOperations.getSession(refreshToken);
-        String sessionUsername = sessionData.get("username").toString();
-        int sessionUserId = Integer.parseInt(sessionData.get("user_id").toString());
-
-        if(!sessionUsername.equals(username)) {
-            System.out.println("Usernames do not match cannot refresh token");
+        if(sessionData == null) {
             return null;
         }
+
+        String username = sessionData.get("username").toString();
+        int sessionUserId = (int) sessionData.get("user_id");
 
         if(sessionUserId != userId) {
             System.out.println("User ids do not match cannot refresh token");
@@ -108,7 +124,7 @@ public class JwtUtil {
     }
 
     public static Claims parseJwt(String token) {
-        SecretKey key = Keys.hmacShaKeyFor(Decoders.BASE64.decode(JWT_SECRET));
+        SecretKey key = secretKey;
 
         return Jwts.parser()
                 .verifyWith(key)
