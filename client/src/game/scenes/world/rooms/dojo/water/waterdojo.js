@@ -1,7 +1,8 @@
 import { createAnimation } from "../../../../../../animations/animations";
+import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
-import { SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND, SCENE_ROOM_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../../sceneNames";
+import { SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_WATER_ROOM_MUSIC } from "../../../../../audio/audioConstants";
@@ -949,6 +950,11 @@ export class WaterDojoScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, waterdojo_game_btn, "w.app.hint.cjwater", 349.9, 483.1);
+		addHint(this, waterdojo_game_btn_3, "w.app.hint.cjwater", 529.6, 543.6);
+		addHint(this, waterdojo_game_btn_4, "w.app.hint.cjwater", 992.4, 543.6);
+		addHint(this, waterdojo_game_btn_2, "w.app.hint.cjwater", 1170.1, 483.1);
+
 		waterdojo_sensei_btn.on("pointerover", () => {
 			waterdojo_sensei_btn_down_over.visible = true;
 		});
@@ -1125,6 +1131,9 @@ export class WaterDojoScene extends RoomScene {
 			waterdojo_cards_btn_down_over_2.visible = false;
 			waterdojo_cards_btn_down_over_3.visible = false;
 			waterdojo_cards_btn_down_over_4.visible = false;
+		});
+		waterdojo_cards_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 		// All interactive events end here
 

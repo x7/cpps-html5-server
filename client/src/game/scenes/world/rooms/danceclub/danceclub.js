@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
@@ -491,6 +492,9 @@ export class DanceclubScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, danceclub_dj_btn, "mixmaster_hint", 696, 390);
+		addHint(this, danceclub_dance_btn, "dancing_hint", 1174, 322);
+
 		danceclub_lounge_btn.on("pointerover", () => {
 			danceclub_lounge_btn_up.visible = false;
 			danceclub_lounge_btn_up_2.visible = false;

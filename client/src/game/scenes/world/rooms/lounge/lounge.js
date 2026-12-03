@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
@@ -2134,6 +2135,10 @@ export class LoungeScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, lounge_screen_button, "bitsandbolts", 237.9, 352.6);
+		addHint(this, lounge_screen_button_2, "thinice_hint", 1178.8, 251.5);
+		addHint(this, lounge_screen_button_3, "astro_hint", 1267.1, 330.6);
+
 		lounge_screen_button.on("pointerover", () => {
 			lounge_screen_button_up.visible = false;
 			lounge_screen_button_up_2.visible = false;

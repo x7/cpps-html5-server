@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB } from "../../../sceneNames";
@@ -255,6 +256,8 @@ export class BoilerRoomScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, boilerroom_cab1, "archives_hint", 807.2, 320.6);
+
 		boilerroom_cave_btn.on("pointerover", () => {
 			boilerroom_cave_btn_up.visible = false;
 			boilerroom_cave_btn_up_2.visible = false;

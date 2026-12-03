@@ -4,6 +4,9 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { EVERYDAY_PHONING_FACILITY_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { phoneRollOut, phoneRollOver, setupPhoneScreen } from "./everydayphoningfacilityHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"everydayphoningfacility_sfxSideDoorClose.mp3",
@@ -60,6 +63,13 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 				paths: ["assets/world/rooms/everydayphoningfacility/" + file]
 			});
 		}
+
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.AUDIO,
+			"name": EVERYDAY_PHONING_FACILITY_ROOM_MUSIC,
+			"paths": [`assets/world/rooms/everydayphoningfacility/${EVERYDAY_PHONING_FACILITY_ROOM_MUSIC}.mp3`]
+		});
 	}
 
 	createContent() {
@@ -293,40 +303,8 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		everydayphoningfacility_secret_door_btn.alpha = 0.001;
 
 		// everydayphoningfacility_phone_screen
-		const everydayphoningfacility_phone_screen = this.add.sprite(1063.9956, 199.9, "everydayphoningfacility", "everydayphoningfacility_phone_screen_idle_0001");
+		const everydayphoningfacility_phone_screen = this.add.sprite(1063.6, 200, "everydayphoningfacility", "phoneScreen/phoneScreen0001");
 		everydayphoningfacility_phone_screen.setOrigin(0, 0);
-
-		// everydayphoningfacility_phone_screen_3
-		const everydayphoningfacility_phone_screen_3 = this.add.sprite(1111.9529, 200, "everydayphoningfacility", "everydayphoningfacility_phone_screen_3_idle_0001");
-		everydayphoningfacility_phone_screen_3.setOrigin(0, 0);
-
-		// everydayphoningfacility_phone_screen_4
-		const everydayphoningfacility_phone_screen_4 = this.add.sprite(1144, 200, "everydayphoningfacility", "everydayphoningfacility_phone_screen_4_idle_0001");
-		everydayphoningfacility_phone_screen_4.setOrigin(0, 0);
-
-		// everydayphoningfacility_phone_screen_5
-		const everydayphoningfacility_phone_screen_5 = this.add.sprite(1112, 231.9503, "everydayphoningfacility", "everydayphoningfacility_phone_screen_5_idle_0001");
-		everydayphoningfacility_phone_screen_5.setOrigin(0, 0);
-
-		// everydayphoningfacility_phone_screen_6
-		const everydayphoningfacility_phone_screen_6 = this.add.sprite(1143.9602, 231.9537, "everydayphoningfacility", "everydayphoningfacility_phone_screen_6_idle_0001");
-		everydayphoningfacility_phone_screen_6.setOrigin(0, 0);
-
-		// everydayphoningfacility_phone_screen_7
-		const everydayphoningfacility_phone_screen_7 = this.add.sprite(1111.9602, 263.9537, "everydayphoningfacility", "everydayphoningfacility_phone_screen_7_idle_0001");
-		everydayphoningfacility_phone_screen_7.setOrigin(0, 0);
-
-		// everydayphoningfacility_phone_screen_8
-		const everydayphoningfacility_phone_screen_8 = this.add.sprite(1144, 264, "everydayphoningfacility", "everydayphoningfacility_phone_screen_8_idle_0001");
-		everydayphoningfacility_phone_screen_8.setOrigin(0, 0);
-
-		// everydayphoningfacility_phone_screen_9
-		const everydayphoningfacility_phone_screen_9 = this.add.sprite(1111.9529, 296, "everydayphoningfacility", "everydayphoningfacility_phone_screen_9_idle_0001");
-		everydayphoningfacility_phone_screen_9.setOrigin(0, 0);
-
-		// everydayphoningfacility_phone_screen_10
-		const everydayphoningfacility_phone_screen_10 = this.add.sprite(1144, 295.9503, "everydayphoningfacility", "everydayphoningfacility_phone_screen_10_idle_0001");
-		everydayphoningfacility_phone_screen_10.setOrigin(0, 0);
 
 		// everydayphoningfacility_exit_village_btn
 		const everydayphoningfacility_exit_village_btn = this.add.image(6, 120.9, "everydayphoningfacility", "Shape_268");
@@ -612,6 +590,28 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		everydayphoningfacility_452.setOrigin(0, 0);
 
 		// Creating animations starts here
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "everydayphoningfacility_phone_screen_open",
+			"phaserAnimationKey": "everydayphoningfacility_phone_screen_open_play",
+			"textureKey": "everydayphoningfacility",
+			"framePrefix": "phoneScreen/phoneScreen",
+			"frames": Array.from({ length: 35 }, (_, i) => String(i + 11).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "everydayphoningfacility_phone_screen_close",
+			"phaserAnimationKey": "everydayphoningfacility_phone_screen_close_play",
+			"textureKey": "everydayphoningfacility",
+			"framePrefix": "phoneScreen/phoneScreen",
+			"frames": Array.from({ length: 95 }, (_, i) => String(i + 46).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
 		createAnimation({
 			"scene": this,
 			"logicalAnimationKey": "everydayphoningfacility_secret_door02_2_idle",
@@ -1461,314 +1461,6 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 
 		createAnimation({
 			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_phone_btn_out",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_phone_btn_out_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_phone_btn_out_",
-			"frames": Array.from({ length: 95 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_3_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_3_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_3_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_3_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_3_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_3_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_3_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_3_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_3_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_4_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_4_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_4_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_4_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_4_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_4_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_4_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_4_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_4_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_5_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_5_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_5_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_5_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_5_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_5_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_5_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_5_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_5_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_6_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_6_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_6_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_6_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_6_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_6_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_6_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_6_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_6_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_7_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_7_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_7_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_7_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_7_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_7_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_7_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_7_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_7_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_8_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_8_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_8_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_8_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_8_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_8_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_8_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_8_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_8_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_9_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_9_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_9_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_9_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_9_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_9_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_9_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_9_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_9_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_10_idle",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_10_idle_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_10_idle_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_10_phone_btn_over_in",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_10_phone_btn_over_in_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_10_phone_btn_over_in_",
-			"frames": Array.from({ length: 34 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": 0
-		});
-
-		createAnimation({
-			"scene": this,
-			"logicalAnimationKey": "everydayphoningfacility_phone_screen_10_phone_btn_over",
-			"phaserAnimationKey": "everydayphoningfacility_phone_screen_10_phone_btn_over_play",
-			"textureKey": "everydayphoningfacility",
-			"framePrefix": "everydayphoningfacility_phone_screen_10_phone_btn_over_",
-			"frames": Array.from({ length: 1 }, (_, i) => String(i + 1).padStart(4, "0")),
-			"frameRate": 24,
-			"repeat": -1
-		});
-
-		createAnimation({
-			"scene": this,
 			"logicalAnimationKey": "everydayphoningfacility_286_animation",
 			"phaserAnimationKey": "everydayphoningfacility_286_animation_play",
 			"textureKey": "everydayphoningfacility",
@@ -2188,44 +1880,18 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		setupPhoneScreen(this, everydayphoningfacility_phone_screen);
+
 		everydayphoningfacility_phone_btn.on("pointerover", () => {
+			phoneRollOver(this, everydayphoningfacility_phone_screen);
 			everydayphoningfacility_phone_btn_up.visible = false;
 			everydayphoningfacility_phone_btn_down_over.visible = true;
-			everydayphoningfacility_phone_screen.chain();
-			everydayphoningfacility_phone_screen.play("everydayphoningfacility_phone_screen_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen.chain({ key: "everydayphoningfacility_phone_screen_phone_btn_over_play", startFrame: 0 });
-			everydayphoningfacility_phone_screen_3.chain();
-			everydayphoningfacility_phone_screen_3.play("everydayphoningfacility_phone_screen_3_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen_3.chain({ key: "everydayphoningfacility_phone_screen_3_phone_btn_over_play", startFrame: 0 });
-			everydayphoningfacility_phone_screen_4.chain();
-			everydayphoningfacility_phone_screen_4.play("everydayphoningfacility_phone_screen_4_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen_4.chain({ key: "everydayphoningfacility_phone_screen_4_phone_btn_over_play", startFrame: 0 });
-			everydayphoningfacility_phone_screen_5.chain();
-			everydayphoningfacility_phone_screen_5.play("everydayphoningfacility_phone_screen_5_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen_5.chain({ key: "everydayphoningfacility_phone_screen_5_phone_btn_over_play", startFrame: 0 });
-			everydayphoningfacility_phone_screen_6.chain();
-			everydayphoningfacility_phone_screen_6.play("everydayphoningfacility_phone_screen_6_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen_6.chain({ key: "everydayphoningfacility_phone_screen_6_phone_btn_over_play", startFrame: 0 });
-			everydayphoningfacility_phone_screen_7.chain();
-			everydayphoningfacility_phone_screen_7.play("everydayphoningfacility_phone_screen_7_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen_7.chain({ key: "everydayphoningfacility_phone_screen_7_phone_btn_over_play", startFrame: 0 });
-			everydayphoningfacility_phone_screen_8.chain();
-			everydayphoningfacility_phone_screen_8.play("everydayphoningfacility_phone_screen_8_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen_8.chain({ key: "everydayphoningfacility_phone_screen_8_phone_btn_over_play", startFrame: 0 });
-			everydayphoningfacility_phone_screen_9.chain();
-			everydayphoningfacility_phone_screen_9.play("everydayphoningfacility_phone_screen_9_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen_9.chain({ key: "everydayphoningfacility_phone_screen_9_phone_btn_over_play", startFrame: 0 });
-			everydayphoningfacility_phone_screen_10.chain();
-			everydayphoningfacility_phone_screen_10.play("everydayphoningfacility_phone_screen_10_phone_btn_over_in_play");
-			everydayphoningfacility_phone_screen_10.chain({ key: "everydayphoningfacility_phone_screen_10_phone_btn_over_play", startFrame: 0 });
 		});
 
 		everydayphoningfacility_phone_btn.on("pointerout", () => {
+			phoneRollOut(this, everydayphoningfacility_phone_screen);
 			everydayphoningfacility_phone_btn_up.visible = true;
 			everydayphoningfacility_phone_btn_down_over.visible = false;
-			everydayphoningfacility_phone_screen.chain();
-			everydayphoningfacility_phone_screen.play("everydayphoningfacility_phone_screen_phone_btn_out_play");
-			everydayphoningfacility_phone_screen.chain({ key: "everydayphoningfacility_phone_screen_idle_play", startFrame: 0 });
 		});
 
 		everydayphoningfacility_exit_village_btn.on("pointerover", () => {
@@ -2400,10 +2066,12 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 			// TODO: secretDoorRelease()
 		});
 
-		everydayphoningfacility_phone_btn.on("pointerup", () => {
-			// TODO: phoneRelease()
+		everydayphoningfacility_phone_btn.on("pointerup", (pointer) => {
+			walkToPoint(this, pointer.worldX, pointer.worldY);
 		});
 		// All interactive events end here
+
+		this.audioManager.play(EVERYDAY_PHONING_FACILITY_ROOM_MUSIC);
 
 
 		super.createContent(this);

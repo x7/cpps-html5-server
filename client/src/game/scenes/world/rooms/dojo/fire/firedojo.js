@@ -1,7 +1,8 @@
 import { createAnimation } from "../../../../../../animations/animations";
+import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
-import { SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND, SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO } from "../../../../sceneNames";
+import { SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_FIRE_ROOM_MUSIC } from "../../../../../audio/audioConstants";
@@ -725,6 +726,11 @@ export class FireDojoScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, firedojo_game_btn, "w.app.hint.cjfire", 475.3, 469.2);
+		addHint(this, firedojo_game_btn_2, "w.app.hint.cjfire", 1041.4, 469.4);
+		addHint(this, firedojo_game_btn_3, "w.app.hint.cjfire", 463.7, 704.2);
+		addHint(this, firedojo_game_btn_4, "w.app.hint.cjfire", 1053.7, 704.2);
+
 		firedojo_poster_btn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CLOSEUP_FIRE_LEGEND);
 		});
@@ -891,6 +897,9 @@ export class FireDojoScene extends RoomScene {
 			firedojo_cards_btn_down_over_2.visible = false;
 			firedojo_cards_btn_down_over_3.visible = false;
 			firedojo_cards_btn_down_over_4.visible = false;
+		});
+		firedojo_cards_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 		// All interactive events end here
 

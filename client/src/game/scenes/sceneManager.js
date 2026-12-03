@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { returnSceneClass } from "./sceneUtil.js";
-import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_QUICK_CHAT, SCENE_LOADING } from "./sceneNames.js";
+import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_QUICK_CHAT, SCENE_LOADING, SCENE_LOADING_POPUP } from "./sceneNames.js";
+import { needsLoadingPopup } from "./loading/loadingpopup/loadingPopupHelper.js";
 import eventEmitter from "../../util/eventEmitter.js";
 import { RoomScene } from "./world/rooms/RoomScene.js";
 
@@ -142,7 +143,19 @@ export class SceneManager {
 
         data["launchScene"] = true;
         this.currentScene.scene.launch(sceneId, data);
-        this.launchedScenes.add(scene);   
+        this.launchedScenes.add(scene);
+        this.showLoadingPopup(scene, sceneId);
+    }
+
+    showLoadingPopup(scene, sceneId) {
+        if(!needsLoadingPopup(sceneId)) {
+            return;
+        }
+
+        this.launch(SCENE_LOADING_POPUP, { target: sceneId });
+        scene.events.once("create", () => {
+            this.stop(SCENE_LOADING_POPUP);
+        });
     }
 
     pause(sceneId) {

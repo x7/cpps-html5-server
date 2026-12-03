@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from "../../../sceneNames";
@@ -530,6 +531,8 @@ export class PizzaParlorScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, pizzaparlor_pizzatron_btn, "pizzatron_hint", 330, 134);
+
 		pizzaparlor_care_station_btn.on("pointerover", () => {
 			pizzaparlor_care_station_btn_up.visible = false;
 			pizzaparlor_care_station_btn_down_over.visible = true;

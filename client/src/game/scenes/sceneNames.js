@@ -1,5 +1,6 @@
 // Scene names start here
 export const SCENE_PRELOAD_ASSETS = "PreloadAssetsScene";
+export const SCENE_LOADING_POPUP = "LoadingPopupScene";
 export const SCENE_LOADING = "LoadingScene";
 export const SCENE_START_SCREEN = "StartScene";
 export const SCENE_REGISTER = "RegisterScene";
@@ -42,6 +43,7 @@ export const SCENE_INTERFACE_QUICK_CHAT = "InterfaceQuickChatScene";
 export const SCENE_INTERFACE_MODERATOR = "InterfaceModeratorScene";
 export const SCENE_INTERFACE_SAFETY_QUIZ = "InterfaceSafetyQuizScene";
 export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
+export const SCENE_INTERFACE_NINJA_PROGRESS = "InterfaceNinjaProgressScene";
 export const SCENE_CLOSEUP_BINOCULARS = "BinocularsScene";
 export const SCENE_CLOSEUP_TELESCOPE = "TelescopeScene";
 export const SCENE_CLOSEUP_ROCKHOPPER_NOTE = "RockhopperNoteScene";

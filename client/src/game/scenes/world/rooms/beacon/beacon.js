@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CLOSEUP_TELESCOPE, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
@@ -244,6 +245,8 @@ export class BeaconScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, beacon_jetpack_btn, "jetpack_hint", 1326.9, 535.7);
+
 		beacon_jetpack_btn.on("pointerover", () => {
 			beacon_jetpack_btn_up.visible = false;
 			beacon_jetpack_btn_down_over.visible = true;

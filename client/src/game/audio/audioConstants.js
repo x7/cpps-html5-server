@@ -264,3 +264,4 @@ export const CAVE_MINE_ROOM_MUSIC = "cave_mine_room_music";
 export const CAVE_MINE_LIGHT_ON = "cave_mine_room_light_on";
 export const CAVE_MINE_LIGHT_OFF = "cave_mine_room_light_off";
 // Cave Mine Room audio ends here
+export const EVERYDAY_PHONING_FACILITY_ROOM_MUSIC = "everyday_phoning_facility_room_music";

@@ -1,4 +1,5 @@
 import { ASSET_TYPES } from "../../assets/assetTypes";
+import { addHint } from "../hintHelper";
 import { BaseScene } from "../baseScene";
 import { createChatLogLines, dragChatLog, moveSnowballCrosshair, releaseChatLog, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
@@ -35,6 +36,13 @@ export class InterfaceScene extends BaseScene {
             type: ASSET_TYPES.PACK,
             name: "chatlog",
             paths: ["assets/interfaces/chatlog/chatlog-pack.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.IMAGE,
+            name: "hint",
+            paths: ["assets/interfaces/hint/hint.png"]
         });
 
         this.assetManager.load({
@@ -231,7 +239,7 @@ export class InterfaceScene extends BaseScene {
 			pointerEvents: 'auto'
 		});
 
-		this.chatInput.setOrigin(0, 0.5);
+		this.chatInput.setOrigin(0, 0);
 		this.chatInput.setDepth(9999);
 
 		this.chatInput.node.autocomplete = "off";
@@ -286,6 +294,17 @@ export class InterfaceScene extends BaseScene {
         // Setting all interactives sprites ends here
 
         // All interactive events start here
+        addHint(this, interface_bottom_bar_puffle_button, "w.app.hud.tooltip.puffletricks", 246.5, 866.5);
+        addHint(this, interface_bottom_bar_emoji_button, "emote_hint", 306.5, 866.5);
+        addHint(this, interface_bottom_bar_dance_button, "action_hint", 366.5, 866.5);
+        addHint(this, interface_bottom_bar_snowball_button, "throw_hint", 426.5, 866.5);
+        addHint(this, interface_bottom_bar_chat_button, "safe_hint", 486.5, 866.5);
+        addHint(this, interface_bottom_bar_chat_send_button, "send_hint", 1026.5, 866.5);
+        addHint(this, interface_bottom_bar_player_button, "player_hint", 1086.5, 866.5);
+        addHint(this, interface_bottom_bar_friends_button, "friend_hint", 1146.5, 866.5);
+        addHint(this, interface_bottom_bar_igloo_button, "home_hint", 1206.5, 866.5);
+        addHint(this, interface_bottom_bar_settings_button, "help_hint", 1266.5, 866.5);
+
 		interface_bottom_bar_chat_input.on("pointerdown", () => {
 			this.chatInput.node.focus();
 		});

@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
@@ -1766,6 +1767,10 @@ export class AgentLobbyScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, agentlobby_spy_drills_btn, "spydrills_hint", 134, 140);
+		addHint(this, agentlobby_sys_def_btn, "systemdefend_hint", 352, 40);
+		addHint(this, agentlobby_missions_btn, "missions_hint", 1320, 424);
+
 		agentlobby_missions_btn.on("pointerover", () => {
 			this.audioManager.play("agentlobby_sfx_PSA");
 			agentlobby_missions_2.chain();

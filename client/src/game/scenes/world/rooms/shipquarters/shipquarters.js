@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CLOSEUP_CORKBOARD, SCENE_CLOSEUP_TREASURE_HUNT_HELP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
@@ -4493,6 +4494,15 @@ export class ShipQuartersScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, shipquarters_game_btn, "treasurehunt_hint", 492.8, 559.0);
+		addHint(this, shipquarters_game_btn_2, "treasurehunt_hint", 754.6, 591.0);
+		addHint(this, shipquarters_game_btn_3, "treasurehunt_hint", 992.6, 571.0);
+		addHint(this, shipquarters_game_btn_4, "treasurehunt_hint", 229.1, 687.2);
+		addHint(this, shipquarters_game_btn_5, "treasurehunt_hint", 478.6, 729.3);
+		addHint(this, shipquarters_game_btn_6, "treasurehunt_hint", 761.8, 750.4);
+		addHint(this, shipquarters_game_btn_7, "treasurehunt_hint", 1051.3, 729.2);
+		addHint(this, shipquarters_game_btn_8, "treasurehunt_hint", 1278.4, 661.7);
+
 		shipquarters_shiphold_btn.on("pointerover", () => {
 			shipquarters_shiphold_btn_up.visible = false;
 			shipquarters_shiphold_btn_up_2.visible = false;

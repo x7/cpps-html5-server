@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
@@ -528,6 +529,11 @@ export class BookRoomScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, bookroom_game_btn, "mancala_hint", 1243.7, 513.4);
+		addHint(this, bookroom_game_btn_2, "mancala_hint", 1120.7, 601.4);
+		addHint(this, bookroom_game_btn_5, "mancala_hint", 1286.4, 631.5);
+		addHint(this, bookroom_game_btn_4, "mancala_hint", 1172.6, 744.4);
+
 		bookroom_artframes_btn.on("pointerover", () => {
 			bookroom_artframes_btn_up.visible = false;
 			bookroom_artframes_btn_up_2.visible = false;

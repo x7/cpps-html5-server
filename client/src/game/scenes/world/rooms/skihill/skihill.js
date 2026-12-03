@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_SKI_HILL, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
@@ -371,6 +372,11 @@ export class SkihillScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, skihill_game_btn, "sled_hint", 297.0, 499.8);
+		addHint(this, skihill_game_btn_2, "sled_hint", 612.0, 555.2);
+		addHint(this, skihill_game_btn_3, "sled_hint", 885.7, 575.4);
+		addHint(this, skihill_game_btn_4, "sled_hint", 1096.3, 555.0);
+
 		skihill_catalogue_btn.on("pointerover", () => {
 			skihill_catalogue_btn_up.visible = false;
 			skihill_catalogue_btn_down_over.visible = true;

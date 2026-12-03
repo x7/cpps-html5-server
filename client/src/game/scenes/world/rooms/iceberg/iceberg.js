@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_ICE_BERG } from "../../../sceneNames";
@@ -138,6 +139,8 @@ export class IcebergScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, iceberg_aqua, "aqua_hint", 1270, 234);
+
 		iceberg_aqua.on("pointerover", () => {
 			iceberg_aqua.chain();
 			iceberg_aqua.play("iceberg_aqua_aqua_over_in_play");

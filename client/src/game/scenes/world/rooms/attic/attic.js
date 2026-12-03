@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_ATTIC, SCENE_ROOM_BOX_DIMENSION, SCENE_ROOM_SKI_LODGE } from "../../../sceneNames";
@@ -506,6 +507,15 @@ export class AtticScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, attic_table200, "four_hint", 274.9, 512.6);
+		addHint(this, attic_game_btn, "four_hint", 274.9, 512.6);
+		addHint(this, attic_table201, "four_hint", 392.9, 607.6);
+		addHint(this, attic_game_btn_2, "four_hint", 392.9, 607.6);
+		addHint(this, attic_table202, "four_hint", 541.3, 600.7);
+		addHint(this, attic_game_btn_3, "four_hint", 541.3, 600.7);
+		addHint(this, attic_table203, "four_hint", 663.3, 545.7);
+		addHint(this, attic_game_btn_4, "four_hint", 663.3, 545.7);
+
 		attic_box_btn.on("pointerout", () => {
 			this.audioManager.play("attic_sfx_BoxClose");
 			attic_fg_right_3.play({ key: "attic_fg_right_3_idle_play", startFrame: 0 });

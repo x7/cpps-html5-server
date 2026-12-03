@@ -1,0 +1,104 @@
+{
+    "textures": [
+        {
+            "image": "loadingpopup-0.png",
+            "format": "RGBA8888",
+            "size": {
+                "w": 712,
+                "h": 718
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "loadingpopup/window",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 712,
+                        "h": 590
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 712,
+                        "h": 590
+                    },
+                    "sourceSize": {
+                        "w": 712,
+                        "h": 590
+                    }
+                },
+                {
+                    "filename": "loadingpopup/close",
+                    "frame": {
+                        "x": 0,
+                        "y": 592,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "loadingpopup/closeOver",
+                    "frame": {
+                        "x": 64,
+                        "y": 592,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                },
+                {
+                    "filename": "loadingpopup/closeDown",
+                    "frame": {
+                        "x": 0,
+                        "y": 656,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 62,
+                        "h": 62
+                    },
+                    "sourceSize": {
+                        "w": 62,
+                        "h": 62
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/Atlas-Packer"
+    }
+}

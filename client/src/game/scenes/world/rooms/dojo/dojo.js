@@ -1,7 +1,8 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_DOJO_INSTRUCTIONS, SCENE_CLOSEUP_NINJA_BELTS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../sceneNames";
+import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_DOJO_INSTRUCTIONS, SCENE_CLOSEUP_NINJA_BELTS, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -751,6 +752,11 @@ export class DojoScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, dojo_game_btn_4, "w.app.hint.cj", 451.6, 610.1);
+		addHint(this, dojo_game_btn_3, "w.app.hint.cj", 1064.5, 610.1);
+		addHint(this, dojo_game_btn_2, "w.app.hint.cj", 418.1, 698.5);
+		addHint(this, dojo_game_btn, "w.app.hint.cj", 1096.0, 698.5);
+
 		dojo_water_dojo_btn.on("pointerover", () => {
 			dojo_water_dojo_btn_up.visible = false;
 			dojo_water_dojo_btn_down_over.visible = true;
@@ -943,6 +949,9 @@ export class DojoScene extends RoomScene {
 			dojo_ninja_btn_up.visible = true;
 			dojo_ninja_btn_up_2.visible = true;
 			dojo_ninja_btn_down_over.visible = false;
+		});
+		dojo_card_icon_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 		// All interactive events end here
 

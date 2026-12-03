@@ -1,7 +1,8 @@
 import { createAnimation } from "../../../../../../animations/animations";
+import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
-import { SCENE_ROOM_DOJO, SCENE_ROOM_SNOW_DOJO } from "../../../../sceneNames";
+import { SCENE_CATALOG_NINJA, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_SNOW_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_SNOW_ROOM_MUSIC } from "../../../../../audio/audioConstants";
@@ -303,6 +304,9 @@ export class SnowDojoScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, snowdojo_game_btn_2, "w.app.hint.cjsnow", 952.4, 279.9);
+		addHint(this, snowdojo_tusk_btn, "w.app.hint.cjsnowtusk", 216, 260);
+
 		snowdojo_tusk_btn.on("pointerover", () => {
 			snowdojo_tusk_btn_down_over.visible = true;
 		});
@@ -365,6 +369,16 @@ export class SnowDojoScene extends RoomScene {
 
 		snowdojo_game_btn_2.on("pointerout", () => {
 			// TODO: bridgeRollOut()
+		});
+		snowdojo_game_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_NINJA);
+		});
+
+		snowdojo_ninja_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_NINJA);
+		});
+		snowdojo_cardicon_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 		// All interactive events end here
 

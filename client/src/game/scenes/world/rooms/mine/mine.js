@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
@@ -340,6 +341,9 @@ export class MineScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, mine_cart_surfer_btn, "cart_hint", 1240, 264);
+		addHint(this, mine_puffle_rescue_btn, "rescue_hint", 458, 136);
+
 		mine_shack_btn.on("pointerover", () => {
 			mine_shack_btn_up.visible = false;
 			mine_shack_btn_down_over.visible = true;

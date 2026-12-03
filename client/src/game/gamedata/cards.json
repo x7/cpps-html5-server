@@ -1,0 +1,110 @@
+{
+    "colors": {
+        "red": "#e23c26",
+        "green": "#61b946",
+        "blue": "#1148a1",
+        "purple": "#a399ca",
+        "orange": "#f7952b",
+        "yellow": "#fbeb2d"
+    },
+    "starterDeck": [
+        1,
+        6,
+        9,
+        14,
+        17,
+        20,
+        22,
+        23,
+        26,
+        73,
+        81,
+        89
+    ],
+    "cards": {
+        "1": {
+            "name": "Cart Surfer",
+            "element": "fire",
+            "color": "blue",
+            "value": 3,
+            "power": false
+        },
+        "6": {
+            "name": "Pizza Chef",
+            "element": "fire",
+            "color": "purple",
+            "value": 6,
+            "power": false
+        },
+        "9": {
+            "name": "Construction Worker",
+            "element": "fire",
+            "color": "yellow",
+            "value": 2,
+            "power": false
+        },
+        "14": {
+            "name": "Pet Shop",
+            "element": "snow",
+            "color": "orange",
+            "value": 3,
+            "power": false
+        },
+        "17": {
+            "name": "Ski Hill",
+            "element": "snow",
+            "color": "red",
+            "value": 2,
+            "power": false
+        },
+        "20": {
+            "name": "Soccer",
+            "element": "snow",
+            "color": "yellow",
+            "value": 7,
+            "power": false
+        },
+        "22": {
+            "name": "Football",
+            "element": "water",
+            "color": "blue",
+            "value": 5,
+            "power": false
+        },
+        "23": {
+            "name": "Baseball",
+            "element": "water",
+            "color": "green",
+            "value": 2,
+            "power": false
+        },
+        "26": {
+            "name": "Manhole Cover",
+            "element": "water",
+            "color": "purple",
+            "value": 4,
+            "power": false
+        },
+        "73": {
+            "name": "Jackhammer",
+            "element": "fire",
+            "color": "yellow",
+            "value": 10,
+            "power": true
+        },
+        "81": {
+            "name": "Sled Racing",
+            "element": "snow",
+            "color": "green",
+            "value": 10,
+            "power": true
+        },
+        "89": {
+            "name": "Firefighter",
+            "element": "water",
+            "color": "yellow",
+            "value": 10,
+            "power": true
+        }
+    }
+}

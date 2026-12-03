@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
@@ -2023,6 +2024,9 @@ export class PetShopScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, petshop_puffle_cannon_button, "cannon_hint", 1220, 104);
+		addHint(this, petshop_rollerscape_button, "pufflescape_hint", 1002, 84);
+
 		petshop_adopt_button.on("pointerover", () => {
 			startPuffleBounce(this);
 		});

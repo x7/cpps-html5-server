@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_DOCKS, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
@@ -298,6 +299,8 @@ export class DocksScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, docks_boat_btn, "hydro_hint", 200, 524);
+
 		docks_hydrocatalog_btn.on("pointerover", () => {
 			docks_hydrocatalog_btn_up.visible = false;
 			docks_hydrocatalog_btn_down_over.visible = true;

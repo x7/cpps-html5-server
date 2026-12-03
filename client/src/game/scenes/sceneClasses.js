@@ -1,5 +1,6 @@
 import { PreloadAssetsScene } from "./preload/PreloadAssetsScene.js";
 import { LoadingScene } from "./loading/loading.js";
+import { LoadingPopupScene } from "./loading/loadingpopup/loadingPopup.js";
 import { StartScene } from "./start/start.js";
 import { RegisterScene } from './register/register.js';
 import { LoginScene } from "./login/login.js";
@@ -40,6 +41,7 @@ import { InterfaceEmojiScene } from "./interfaces/emojis/emojis.js";
 import { InterfaceQuickChatScene } from "./interfaces/quickChat/quickChat.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
+import { InterfaceNinjaProgressScene } from "./interfaces/ninjaprogress/ninjaProgress.js";
 import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
@@ -98,6 +100,7 @@ import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 export const classScenes = {
     "preloadassetsscene": PreloadAssetsScene,
     "loadingscene": LoadingScene,
+    "loadingpopupscene": LoadingPopupScene,
     "startscene": StartScene,
     "registerscene": RegisterScene,
     "loginscene": LoginScene,
@@ -138,6 +141,7 @@ export const classScenes = {
     "interfacequickchatscene": InterfaceQuickChatScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
     "interfacesettingsscene": InterfaceSettingsScene,
+    "interfaceninjaprogressscene": InterfaceNinjaProgressScene,
     "interfacesafetyquizscene": InterfaceSafetyQuizScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,

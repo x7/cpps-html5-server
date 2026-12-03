@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
+import { SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOJO_COURTYARD_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -266,6 +266,9 @@ export class DojoCourtYardScene extends RoomScene {
 		dojocourtyard_card_icon_btn.on("pointerout", () => {
 			dojocourtyard_card_icon_btn_up.visible = true;
 			dojocourtyard_card_icon_btn_down_over.visible = false;
+		});
+		dojocourtyard_card_icon_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 		// All interactive events end here
 

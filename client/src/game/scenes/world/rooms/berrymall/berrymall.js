@@ -6,7 +6,8 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { BERRY_MALL_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { rideEscalator, walkToPoint } from "./berrymallHelper";
+import { rideEscalator } from "./berrymallHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"berrymall_sfx_ChestClose.mp3",

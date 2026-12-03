@@ -1,4 +1,6 @@
 export function addButtonStates(button, frame) {
+    const downFrame = button.texture.has(`${frame}Down`) ? `${frame}Down` : `${frame}Over`;
+
     button.on("pointerover", () => {
         button.setFrame(`${frame}Over`);
     });
@@ -8,7 +10,7 @@ export function addButtonStates(button, frame) {
     });
 
     button.on("pointerdown", () => {
-        button.setFrame(`${frame}Down`);
+        button.setFrame(downFrame);
     });
 
     button.on("pointerup", () => {

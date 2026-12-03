@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
@@ -558,6 +559,8 @@ export class PuffleParkScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, pufflepark_puffle_roundup_nav_btn, "roundup_hint", 1283.9, 724.3);
+
 		pufflepark_door_btn.on("pointerover", () => {
 			pufflepark_door_btn_up.visible = false;
 			pufflepark_door_btn_down_over.visible = true;

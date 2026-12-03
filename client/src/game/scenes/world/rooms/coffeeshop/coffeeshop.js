@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
@@ -599,6 +600,9 @@ export class CoffeeShopScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, coffeeshop_smoothie_btn, "smoothie_hint", 261.8, 652.6);
+		addHint(this, coffeeshop_bean_btn, "beans_hint", 1360.2, 584.2);
+
 		coffeeshop_stair_btn.on("pointerover", () => {
 			coffeeshop_stair_btn_down_over.visible = true;
 			this.audioManager.play("coffeeshop_sfx_LightOn");

@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_COVE, SCENE_CLOSEUP_BINOCULARS, SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from "../../../sceneNames";
@@ -490,6 +491,8 @@ export class CoveScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, cove_waves_btn, "waves_hint", 1235.4, 611.8);
+
 		cove_cove_cat_obj_btn.on("pointerover", () => {
 			cove_cove_cat_obj_btn_up.visible = false;
 			cove_cove_cat_obj_btn_down_over.visible = true;

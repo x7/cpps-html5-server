@@ -1,4 +1,5 @@
 import { createAnimation } from "../../../../../animations/animations";
+import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_SKI_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
@@ -485,6 +486,14 @@ export class SkiLodgeScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(this, skilodge_fish_btn, "fish_hint", 1019.1, 190);
+		addHint(this, skilodge_table205_2, "four_hint", 1026.2, 441.7);
+		addHint(this, skilodge_game_btn_3, "four_hint", 1026.2, 441.7);
+		addHint(this, skilodge_table206_2, "four_hint", 868.2, 549.7);
+		addHint(this, skilodge_game_btn, "four_hint", 868.2, 549.7);
+		addHint(this, skilodge_table207_2, "four_hint", 1090.1, 591.2);
+		addHint(this, skilodge_game_btn_2, "four_hint", 1090.1, 591.2);
+
 		skilodge_puffle_btn.on("pointerout", () => {
 			this.audioManager.play("skilodge_sfx_DoorRClose");
 			skilodge_background_2.play({ key: "skilodge_background_2_idle_play", startFrame: 0 });
