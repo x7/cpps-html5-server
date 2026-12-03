@@ -3,12 +3,6 @@ import { throwSnowballPacket } from "../../../network/packets/penguin/throwSnowb
 import { sendChatPacket } from "../../../network/packets/world/chat";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 
-// the original crosshair is dragged inside 20-740 x 20-440
-const CROSSHAIR_LEFT = 40;
-const CROSSHAIR_RIGHT = 1480;
-const CROSSHAIR_TOP = 40;
-const CROSSHAIR_BOTTOM = 880;
-
 export function sendChatMessage(chatInput) {
     const message = chatInput.node.value;
     if(message.trim() === "") {
@@ -20,32 +14,35 @@ export function sendChatMessage(chatInput) {
     chatInput.node.value = "";
 }
 
-// the snowball button and T turn the crosshair on and off
-export function toggleCrosshair(scene) {
+export function toggleSnowballCrosshair(scene) {
     if(scene.crosshair.visible) {
         scene.crosshair.visible = false;
         return;
     }
 
-    showCrosshair(scene);
+    showSnowballCrosshair(scene);
 }
 
-export function showCrosshair(scene) {
+export function showSnowballCrosshair(scene) {
     const pointer = scene.input.activePointer;
     scene.crosshair.setFrame("crosshair/crosshair");
     scene.crosshairPressed = false;
-    moveCrosshair(scene, pointer.worldX, pointer.worldY);
+    moveSnowballCrosshair(scene, pointer.worldX, pointer.worldY);
     scene.crosshair.visible = true;
 }
 
-export function moveCrosshair(scene, x, y) {
-    const crosshairX = Math.min(Math.max(x, CROSSHAIR_LEFT), CROSSHAIR_RIGHT);
-    const crosshairY = Math.min(Math.max(y, CROSSHAIR_TOP), CROSSHAIR_BOTTOM);
+export function moveSnowballCrosshair(scene, x, y) {
+    const left = 40;
+    const right = 1480;
+    const top = 40;
+    const bottom = 880;
+
+    const crosshairX = Math.min(Math.max(x, left), right);
+    const crosshairY = Math.min(Math.max(y, top), bottom);
     scene.crosshair.setPosition(crosshairX, crosshairY);
 }
 
-export function throwAtCrosshair(scene) {
-    // the click that opened the crosshair also lets go on it, only throw on a fresh press
+export function throwSnowballAtCrosshair(scene) {
     if(!scene.crosshairPressed) {
         return;
     }
@@ -53,7 +50,6 @@ export function throwAtCrosshair(scene) {
     scene.crosshairPressed = false;
     scene.crosshair.visible = false;
 
-    // same little spread the original adds (random(20) - 10)
     const x = Math.round(scene.crosshair.x + (Math.floor(Math.random() * 20) - 10) * 2);
     const y = Math.round(scene.crosshair.y + (Math.floor(Math.random() * 20) - 10) * 2);
 

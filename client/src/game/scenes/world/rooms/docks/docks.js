@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
+import { SCENE_CATALOG_DOCKS, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOCKS_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -325,11 +325,11 @@ export class DocksScene extends RoomScene {
 		});
 
 		docks_dock_cat_btn.on("pointerup", () => {
-			// TODO: showContent("dock_catalogue")
+			this.sceneManager.launch(SCENE_CATALOG_DOCKS);
 		});
 
 		docks_hydrocatalog_btn.on("pointerup", () => {
-			// TODO: showContent("dock_catalogue")
+			this.sceneManager.launch(SCENE_CATALOG_DOCKS);
 		});
 
 		docks_boat_btn.on("pointerover", () => {

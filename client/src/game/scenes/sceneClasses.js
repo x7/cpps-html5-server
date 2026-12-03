@@ -46,6 +46,11 @@ import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js
 import { UnderwaterNoteScene } from "./closeups/underwaternote/underwaternote.js";
 import { TreasureHuntHelpScene } from "./closeups/treasurehunthelp/treasurehunthelp.js";
 import { CorkboardScene } from "./closeups/corkboard/corkboard.js";
+import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
+import { SkiHillCatalogScene } from "./catalogs/skihill/skihillcatalog.js";
+import { SkiLodgeCatalogScene } from "./catalogs/skilodge/skilodgecatalog.js";
+import { DocksCatalogScene } from "./catalogs/docks/dockscatalog.js";
+import { LighthouseCatalogScene } from "./catalogs/lighthouse/lighthousecatalog.js";
 import { BookRoomScene } from "./world/rooms/bookroom/bookroom.js";
 import { LoungeScene } from "./world/rooms/lounge/lounge.js";
 import { IceRinkScene } from "./world/rooms/icerink/icerink.js";
@@ -125,6 +130,11 @@ export const classScenes = {
     "underwaternotescene": UnderwaterNoteScene,
     "treasurehunthelpscene": TreasureHuntHelpScene,
     "corkboardscene": CorkboardScene,
+    "covecatalogscene": CoveCatalogScene,
+    "skihillcatalogscene": SkiHillCatalogScene,
+    "skilodgecatalogscene": SkiLodgeCatalogScene,
+    "dockscatalogscene": DocksCatalogScene,
+    "lighthousecatalogscene": LighthouseCatalogScene,
     "bookroomscene": BookRoomScene,
     "loungescene": LoungeScene,
     "icerinkscene": IceRinkScene,

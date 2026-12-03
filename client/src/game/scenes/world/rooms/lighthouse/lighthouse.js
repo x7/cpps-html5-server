@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_BEACH, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
+import { SCENE_CATALOG_LIGHTHOUSE, SCENE_ROOM_BEACH, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 
@@ -3594,6 +3594,14 @@ export class LighthouseScene extends RoomScene {
 			lighthouse_beach_btn_up.visible = true;
 			lighthouse_beach_btn_down_over.visible = false;
 			this.audioManager.play("lighthouse_sfx_DoorClose");
+		});
+
+		lighthouse_music_cat_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_LIGHTHOUSE);
+		});
+
+		lighthouse_music_cat_obj_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_LIGHTHOUSE);
 		});
 
 		lighthouse_music_cat_btn.on("pointerover", () => {

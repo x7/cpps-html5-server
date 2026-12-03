@@ -9,7 +9,12 @@ export class RoomMouseMovemenet {
         this.scene = scene;
         this.penguin = penguin;
 
-        this.scene.input.on("pointerdown", (pointer) => {
+        this.scene.input.on("pointerdown", (pointer, clickedObjects) => {
+            const clickedButton = clickedObjects.some((object) => object.listenerCount("pointerup") > 0 || object.listenerCount("pointerdown") > 0);
+            if(clickedButton) {
+                return;
+            }
+
             const clickX = pointer.worldX;
             const clickY = pointer.worldY;
             const penguinPose = penguin.getPose(clickX, clickY);

@@ -1,0 +1,125 @@
+{
+  "textures": [
+    {
+      "image": "skihillcatalog-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 715,
+        "h": 959
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "skihillcatalog/catalog",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 715,
+            "h": 905
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 715,
+            "h": 905
+          },
+          "sourceSize": {
+            "w": 715,
+            "h": 905
+          }
+        },
+        {
+          "filename": "skihillcatalog/close",
+          "frame": {
+            "x": 406,
+            "y": 907,
+            "w": 57,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 52
+          }
+        },
+        {
+          "filename": "skihillcatalog/greenSledBuy",
+          "frame": {
+            "x": 136,
+            "y": 907,
+            "w": 133,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 133,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 133,
+            "h": 42
+          }
+        },
+        {
+          "filename": "skihillcatalog/pinkSledBuy",
+          "frame": {
+            "x": 0,
+            "y": 907,
+            "w": 134,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 134,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 134,
+            "h": 42
+          }
+        },
+        {
+          "filename": "skihillcatalog/tobogganBuy",
+          "frame": {
+            "x": 271,
+            "y": 907,
+            "w": 133,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 133,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 133,
+            "h": 42
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

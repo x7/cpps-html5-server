@@ -11,7 +11,10 @@ import eventEmitter from "../../../util/eventEmitter.js";
 import { SceneManager } from "../../../game/scenes/sceneManager.js";
 import { getSceneManager } from "../../../main.js";
 
+let joiningRoom = null;
+
 export function receiveJoinRoomPacket(response) {
+    joiningRoom = null;
     console.log("received packet")
     const packet = parsePacket(response.body);
     if(!packet) {
@@ -79,6 +82,11 @@ export function sendJoinRoomPacket(roomId) {
         return;
     }
 
+    if(joiningRoom != null) {
+        return;
+    }
+
+    joiningRoom = roomId;
     const data = { "packet_type": PACKET_JOIN_ROOM, "room_id": roomId };
     displayLoading(getSceneManager().getCurrentScene(), "Loading Room");
     networkManager.send(SERVER_VERIFY_PACKET, data);

@@ -1,5 +1,5 @@
 import { SCENE_INTERFACE } from "../scenes/sceneNames";
-import { toggleCrosshair } from "../scenes/interfaces/interfaceHelper";
+import { toggleSnowballCrosshair } from "../scenes/interfaces/interfaceHelper";
 
 export class RoomKeyPressed {
     constructor(scene, penguin) {
@@ -31,7 +31,7 @@ export class RoomKeyPressed {
                 return;
             }
 
-            toggleCrosshair(interfaceScene);
+            toggleSnowballCrosshair(interfaceScene);
         });
     }
 }

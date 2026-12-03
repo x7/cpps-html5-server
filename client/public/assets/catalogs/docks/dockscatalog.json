@@ -1,0 +1,104 @@
+{
+  "textures": [
+    {
+      "image": "dockscatalog-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 714,
+        "h": 966
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "dockscatalog/catalog",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 714,
+            "h": 908
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 714,
+            "h": 908
+          },
+          "sourceSize": {
+            "w": 714,
+            "h": 908
+          }
+        },
+        {
+          "filename": "dockscatalog/close",
+          "frame": {
+            "x": 272,
+            "y": 910,
+            "w": 57,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 56
+          }
+        },
+        {
+          "filename": "dockscatalog/pinkBoardBuy",
+          "frame": {
+            "x": 0,
+            "y": 910,
+            "w": 134,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 134,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 134,
+            "h": 42
+          }
+        },
+        {
+          "filename": "dockscatalog/yellowBoardBuy",
+          "frame": {
+            "x": 136,
+            "y": 910,
+            "w": 134,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 134,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 134,
+            "h": 42
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

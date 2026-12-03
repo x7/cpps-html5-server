@@ -351,7 +351,6 @@ export class Penguin {
         this.overlay.play(overlayAnimationKey);
         this.setCurrentAnimation(phaserAnimationKey);
 
-        // only one listener at a time, spamming used to stack them up
         this.body.off("animationcomplete", this.onAnimationComplete, this);
 
         const repeatDance = this.scene.anims.anims.entries[bodyAnimationKey]?.repeat;

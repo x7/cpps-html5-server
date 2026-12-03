@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_ATTIC, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
+import { SCENE_CATALOG_SKI_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_LODGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -560,7 +560,7 @@ export class SkiLodgeScene extends RoomScene {
 		});
 
 		skilodge_lodge_cat_btn.on("pointerup", () => {
-			// TODO: showGameUpgrades()
+			this.sceneManager.launch(SCENE_CATALOG_SKI_LODGE);
 		});
 
 		skilodge_game_btn_3.on("pointerover", () => {

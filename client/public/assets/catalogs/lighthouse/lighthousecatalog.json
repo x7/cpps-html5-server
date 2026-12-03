@@ -1,0 +1,514 @@
+{
+  "textures": [
+    {
+      "image": "lighthousecatalog-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2009,
+        "h": 2047
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "lighthousecatalog/acousticGuitarBuy",
+          "frame": {
+            "x": 480,
+            "y": 1902,
+            "w": 158,
+            "h": 47
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 47
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 47
+          }
+        },
+        {
+          "filename": "lighthousecatalog/blueBassBuy",
+          "frame": {
+            "x": 0,
+            "y": 1978,
+            "w": 158,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 48
+          }
+        },
+        {
+          "filename": "lighthousecatalog/blueGuitarBuy",
+          "frame": {
+            "x": 480,
+            "y": 1951,
+            "w": 158,
+            "h": 47
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 47
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 47
+          }
+        },
+        {
+          "filename": "lighthousecatalog/close",
+          "frame": {
+            "x": 553,
+            "y": 1752,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "lighthousecatalog/coins",
+          "frame": {
+            "x": 0,
+            "y": 1752,
+            "w": 209,
+            "h": 124
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 209,
+            "h": 124
+          },
+          "sourceSize": {
+            "w": 209,
+            "h": 124
+          }
+        },
+        {
+          "filename": "lighthousecatalog/drumsticksBuy",
+          "frame": {
+            "x": 160,
+            "y": 1978,
+            "w": 158,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 48
+          }
+        },
+        {
+          "filename": "lighthousecatalog/keytarBuy",
+          "frame": {
+            "x": 320,
+            "y": 1948,
+            "w": 158,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 48
+          }
+        },
+        {
+          "filename": "lighthousecatalog/microphoneBuy",
+          "frame": {
+            "x": 0,
+            "y": 1878,
+            "w": 159,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 159,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 159,
+            "h": 48
+          }
+        },
+        {
+          "filename": "lighthousecatalog/nextPage",
+          "frame": {
+            "x": 302,
+            "y": 1752,
+            "w": 89,
+            "h": 194
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 89,
+            "h": 194
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 194
+          }
+        },
+        {
+          "filename": "lighthousecatalog/orangeGuitarBuy",
+          "frame": {
+            "x": 480,
+            "y": 2000,
+            "w": 158,
+            "h": 47
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 47
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 47
+          }
+        },
+        {
+          "filename": "lighthousecatalog/page2",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1481,
+            "h": 874
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1481,
+            "h": 874
+          },
+          "sourceSize": {
+            "w": 1481,
+            "h": 874
+          }
+        },
+        {
+          "filename": "lighthousecatalog/page3",
+          "frame": {
+            "x": 0,
+            "y": 876,
+            "w": 1435,
+            "h": 874
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1435,
+            "h": 874
+          },
+          "sourceSize": {
+            "w": 1435,
+            "h": 874
+          }
+        },
+        {
+          "filename": "lighthousecatalog/previousPage",
+          "frame": {
+            "x": 211,
+            "y": 1752,
+            "w": 89,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 89,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 195
+          }
+        },
+        {
+          "filename": "lighthousecatalog/redGuitarBuy",
+          "frame": {
+            "x": 320,
+            "y": 1998,
+            "w": 158,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 48
+          }
+        },
+        {
+          "filename": "lighthousecatalog/secretClose",
+          "frame": {
+            "x": 553,
+            "y": 1811,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "lighthousecatalog/secretMicrophone",
+          "frame": {
+            "x": 1483,
+            "y": 0,
+            "w": 526,
+            "h": 550
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 526,
+            "h": 550
+          },
+          "sourceSize": {
+            "w": 526,
+            "h": 550
+          }
+        },
+        {
+          "filename": "lighthousecatalog/secretViolin",
+          "frame": {
+            "x": 1483,
+            "y": 552,
+            "w": 526,
+            "h": 550
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 526,
+            "h": 550
+          },
+          "sourceSize": {
+            "w": 526,
+            "h": 550
+          }
+        },
+        {
+          "filename": "lighthousecatalog/snareDrumBuy",
+          "frame": {
+            "x": 393,
+            "y": 1752,
+            "w": 158,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 48
+          }
+        },
+        {
+          "filename": "lighthousecatalog/trumpetBuy",
+          "frame": {
+            "x": 393,
+            "y": 1802,
+            "w": 158,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 48
+          }
+        },
+        {
+          "filename": "lighthousecatalog/tubaBuy",
+          "frame": {
+            "x": 393,
+            "y": 1852,
+            "w": 158,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 158,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 158,
+            "h": 48
+          }
+        },
+        {
+          "filename": "lighthousecatalog/violinBuy",
+          "frame": {
+            "x": 0,
+            "y": 1928,
+            "w": 159,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 159,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 159,
+            "h": 48
+          }
+        }
+      ]
+    },
+    {
+      "image": "lighthousecatalog-1.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1458,
+        "h": 872
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "lighthousecatalog/page1",
+          "frame": {
+            "x": 730,
+            "y": 0,
+            "w": 728,
+            "h": 871
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 728,
+            "h": 871
+          },
+          "sourceSize": {
+            "w": 728,
+            "h": 871
+          }
+        },
+        {
+          "filename": "lighthousecatalog/page4",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 728,
+            "h": 872
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 728,
+            "h": 872
+          },
+          "sourceSize": {
+            "w": 728,
+            "h": 872
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

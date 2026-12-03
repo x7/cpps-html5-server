@@ -18,6 +18,7 @@ export class ClientPenguin extends Penguin {
         this.token = null;
         this.refreshToken = null;
         this.tokenExpire = null;
+        this.coins = 500;
     }
 
     getPose(mouseX, mouseY) {
@@ -70,6 +71,10 @@ export class ClientPenguin extends Penguin {
         }
 
         this.setPose(pose, false, true);
+    }
+
+    getCoins() {
+        return this.coins;
     }
 
     getCurrentRoom() {

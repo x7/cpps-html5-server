@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
+import { SCENE_CATALOG_SKI_HILL, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_HILL_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -383,6 +383,14 @@ export class SkihillScene extends RoomScene {
 		skihill_mtn_cat_btn.on("pointerout", () => {
 			skihill_mtn_cat_btn_up.visible = true;
 			skihill_mtn_cat_btn_down_over.visible = false;
+		});
+
+		skihill_mtn_cat_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_SKI_HILL);
+		});
+
+		skihill_catalogue_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_SKI_HILL);
 		});
 		// All interactive events end here
 

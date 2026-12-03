@@ -42,7 +42,7 @@ export function removeLoading({ currentScene, goToScene = null, goToSceneText, g
     }
 
     if(goToSceneText !== null) {
-        sceneManager.get(SCENE_LOADING).text = goToSceneText
+        setLoadingText(goToSceneText);
     }
 
     sceneManager.stop(currentScene);
@@ -60,6 +60,18 @@ export function removeLoading({ currentScene, goToScene = null, goToSceneText, g
                 isLoadingRunning = false;
             });
         }, waitDelay);
+    }
+}
+
+function setLoadingText(text) {
+    const sceneManager = getSceneManager();
+    const loadingScene = sceneManager.get(SCENE_LOADING);
+    loadingScene.text = text;
+
+    if(!sceneManager.isActive(SCENE_LOADING)) {
+        loadingScene.events.once("create", () => {
+            loadingScene.text = text;
+        });
     }
 }
 

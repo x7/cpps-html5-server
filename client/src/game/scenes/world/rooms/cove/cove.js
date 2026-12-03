@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CLOSEUP_BINOCULARS, SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from "../../../sceneNames";
+import { SCENE_CATALOG_COVE, SCENE_CLOSEUP_BINOCULARS, SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { COVE_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -530,6 +530,14 @@ export class CoveScene extends RoomScene {
 		cove_cove_cat_btn.on("pointerout", () => {
 			cove_cove_cat_btn_up.visible = true;
 			cove_cove_cat_btn_down_over.visible = false;
+		});
+
+		cove_cove_cat_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_COVE);
+		});
+
+		cove_cove_cat_obj_btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_COVE);
 		});
 		// All interactive events end here
 
