@@ -6,6 +6,16 @@ import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_WATER_ROOM_MUSIC } from "../../../../../audio/audioConstants";
 
+const WATER_BALL_STYLE = {
+	texture: "waterdojo",
+	shadow: "waterball/waterballShadow",
+	ball: "waterball/waterball0001",
+	flyAnimation: "waterdojo_waterball_play",
+	flyOrigin: [0.515, 0.576],
+	landAnimation: "waterdojo_waterball_splash_play",
+	landOrigin: [0.477, 0.447]
+};
+
 export class WaterDojoScene extends RoomScene {
 	constructor() {
 		super(SCENE_ROOM_WATER_DOJO);
@@ -776,6 +786,28 @@ export class WaterDojoScene extends RoomScene {
 		// Creating animations starts here
 		createAnimation({
 			"scene": this,
+			"logicalAnimationKey": "waterdojo_waterball",
+			"phaserAnimationKey": "waterdojo_waterball_play",
+			"textureKey": "waterdojo",
+			"framePrefix": "waterball/waterball",
+			"frames": Array.from({ length: 8 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "waterdojo_waterball_splash",
+			"phaserAnimationKey": "waterdojo_waterball_splash_play",
+			"textureKey": "waterdojo",
+			"framePrefix": "waterball/waterballSplash",
+			"frames": Array.from({ length: 6 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
 			"logicalAnimationKey": "waterdojo_background_32_animation",
 			"phaserAnimationKey": "waterdojo_background_32_animation_play",
 			"textureKey": "waterdojo",
@@ -870,6 +902,8 @@ export class WaterDojoScene extends RoomScene {
 		waterdojo_front_388.play("waterdojo_front_388_animation_play");
 		waterdojo_front_388_2.play("waterdojo_front_388_2_animation_play");
 		waterdojo_sound.play("waterdojo_sound_idle_play");
+
+		this.snowballStyle = WATER_BALL_STYLE;
 		// Creating animations ends here
 
 		// water_dojo_walking_trigger_png

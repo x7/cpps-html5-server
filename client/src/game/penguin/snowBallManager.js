@@ -1,5 +1,12 @@
 import { PENGUIN_THROW_SNOWBALL_BOTTOM_LEFT, PENGUIN_THROW_SNOWBALL_BOTTOM_RIGHT, PENGUIN_THROW_SNOWBALL_TOP_LEFT, PENGUIN_THROW_SNOWBALL_TOP_RIGHT } from "../../animations/animationKeys";
 
+const DEFAULT_SNOWBALL_STYLE = {
+    texture: "snowball",
+    shadow: "engine/snowballShadow",
+    ball: "engine/snowball0001",
+    landed: "engine/snowball0002"
+};
+
 export default class snowBallManager {
     constructor(scene, penguin) {
         this.scene = scene;
@@ -44,9 +51,19 @@ export default class snowBallManager {
         this.flySnowball(snowball, targetX, targetY);
     }
 
+    getStyle() {
+        return this.scene.snowballStyle ?? DEFAULT_SNOWBALL_STYLE;
+    }
+
     createSnowball() {
-        const shadow = this.scene.add.image(0, 0, "snowball", "engine/snowballShadow");
-        const ball = this.scene.add.image(0, this.ballStartHeight, "snowball", "engine/snowball0001");
+        const style = this.getStyle();
+        const shadow = this.scene.add.image(0, 0, style.texture, style.shadow);
+        const ball = this.scene.add.sprite(0, this.ballStartHeight, style.texture, style.ball);
+
+        if(style.flyAnimation != null) {
+            ball.setOrigin(...style.flyOrigin);
+            ball.play(style.flyAnimation);
+        }
 
         const container = this.scene.add.container(this.penguin.getX(), this.penguin.getY(), [shadow, ball]);
         container.setDepth(1000);
@@ -95,13 +112,24 @@ export default class snowBallManager {
         snowball.container.setPosition(x, y);
         snowball.shadow.visible = false;
         snowball.ball.y = 0;
-        snowball.ball.setFrame("engine/snowball0002");
+        this.showLanded(snowball.ball);
 
         snowball.timer = this.scene.time.delayedCall(this.landedTime, () => {
             this.removeSnowball(snowball);
         });
 
         this.scene.events.emit("snowball-land", this, snowball, x, y);
+    }
+
+    showLanded(ball) {
+        const style = this.getStyle();
+        if(style.landAnimation == null) {
+            ball.setFrame(style.landed);
+            return;
+        }
+
+        ball.setOrigin(...style.landOrigin);
+        ball.play(style.landAnimation);
     }
 
     removeSnowball(snowball) {
