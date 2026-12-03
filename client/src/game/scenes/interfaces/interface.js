@@ -513,7 +513,7 @@ export class InterfaceScene extends BaseScene {
 			interface_moderator_hovered.visible = false;
 		});
 
-		interface_moderator_not_hovered.on("pointerdown", () => {
+		interface_moderator_not_hovered.on("pointerup", () => {
 			if(getHasSafetyQuizReward()) {
 				this.sceneManager.launch(SCENE_INTERFACE_MODERATOR);
 				return;
