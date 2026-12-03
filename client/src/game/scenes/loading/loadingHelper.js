@@ -2,17 +2,29 @@ import { getSceneManager } from "../../../main";
 import { SCENE_LOADING } from "../sceneNames";
 
 let isLoadingRunning = false;
+let usedAnimations = [];
 
-// Todo add minecart animation
-export function pickRandomCharacter(data) {
-    const arrayData = Object.keys(data);
-    const randomCharacter = arrayData[Math.floor(Math.random() * arrayData.length)];
-    return data[randomCharacter];
+const LOADING_ANIMATIONS = [
+    { name: "pizzatoss", x: 591, y: 44 },
+    { name: "snowshovel", x: 516, y: 218 },
+    { name: "cartsurfer", x: 597, y: 180 }
+];
+
+export function pickLoadingAnimation() {
+    if(usedAnimations.length == LOADING_ANIMATIONS.length) {
+        usedAnimations = [];
+    }
+
+    const unused = LOADING_ANIMATIONS.filter((animation) => !usedAnimations.includes(animation));
+    const animation = unused[Math.floor(Math.random() * unused.length)];
+    usedAnimations.push(animation);
+
+    return animation;
 }
 
 export function updateProgress(scene) {
-    scene.load_screen_mask.visible = true;
-    scene.load_screen_mask.displayWidth = scene.login_screen_background.displayWidth * scene.progress;
+    const progress = scene.load_progress;
+    progress.setCrop(0, 0, progress.width * scene.progress, progress.height);
 }
 
 export function displayLoading(currentScene, text) {

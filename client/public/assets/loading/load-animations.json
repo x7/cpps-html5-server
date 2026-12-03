@@ -1,1539 +1,1045 @@
 {
     "anims": [
         {
-            "key": "load-spinner-animation",
+            "key": "load_spinner_animation",
             "type": "frame",
             "frames": [
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0001",
+                    "frame": "load/spinner0001",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0002",
+                    "frame": "load/spinner0002",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0003",
+                    "frame": "load/spinner0003",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0004",
+                    "frame": "load/spinner0004",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0005",
+                    "frame": "load/spinner0005",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0006",
+                    "frame": "load/spinner0006",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0007",
+                    "frame": "load/spinner0007",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0008",
+                    "frame": "load/spinner0008",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0009",
+                    "frame": "load/spinner0009",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0010",
+                    "frame": "load/spinner0010",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0011",
+                    "frame": "load/spinner0011",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0012",
+                    "frame": "load/spinner0012",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0013",
+                    "frame": "load/spinner0013",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0014",
+                    "frame": "load/spinner0014",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0015",
+                    "frame": "load/spinner0015",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0016",
+                    "frame": "load/spinner0016",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0017",
+                    "frame": "load/spinner0017",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0018",
+                    "frame": "load/spinner0018",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0019",
+                    "frame": "load/spinner0019",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/spinner0020",
+                    "frame": "load/spinner0020",
                     "duration": 0,
                     "keyframe": false
                 }
             ],
             "frameRate": 24,
+            "duration": 0,
             "skipMissedFrames": true,
-            "repeat": -1
+            "delay": 0,
+            "repeat": -1,
+            "repeatDelay": 0,
+            "yoyo": false,
+            "showBeginningFrame": false,
+            "showEndFrame": false,
+            "randomFrame": false,
+            "hideOnComplete": false
         },
         {
-            "key": "load-pizzatoss-animation",
+            "key": "load_pizzatoss_animation",
             "type": "frame",
             "frames": [
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0001",
+                    "frame": "load/pizzatoss0001",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0002",
+                    "frame": "load/pizzatoss0001",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0003",
+                    "frame": "load/pizzatoss0003",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0004",
+                    "frame": "load/pizzatoss0003",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0005",
+                    "frame": "load/pizzatoss0005",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0006",
+                    "frame": "load/pizzatoss0006",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0007",
+                    "frame": "load/pizzatoss0007",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0008",
+                    "frame": "load/pizzatoss0008",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0009",
+                    "frame": "load/pizzatoss0009",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0010",
+                    "frame": "load/pizzatoss0009",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0011",
+                    "frame": "load/pizzatoss0011",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0012",
+                    "frame": "load/pizzatoss0011",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0013",
+                    "frame": "load/pizzatoss0013",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0014",
+                    "frame": "load/pizzatoss0013",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0015",
+                    "frame": "load/pizzatoss0015",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0016",
+                    "frame": "load/pizzatoss0015",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0017",
+                    "frame": "load/pizzatoss0017",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0018",
+                    "frame": "load/pizzatoss0017",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0019",
+                    "frame": "load/pizzatoss0019",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0020",
+                    "frame": "load/pizzatoss0019",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0021",
+                    "frame": "load/pizzatoss0021",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0022",
+                    "frame": "load/pizzatoss0021",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0023",
+                    "frame": "load/pizzatoss0001",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0024",
+                    "frame": "load/pizzatoss0001",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0025",
+                    "frame": "load/pizzatoss0003",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0026",
+                    "frame": "load/pizzatoss0003",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0027",
+                    "frame": "load/pizzatoss0005",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0028",
+                    "frame": "load/pizzatoss0028",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0029",
+                    "frame": "load/pizzatoss0029",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0030",
+                    "frame": "load/pizzatoss0030",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0031",
+                    "frame": "load/pizzatoss0031",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0032",
+                    "frame": "load/pizzatoss0031",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0033",
+                    "frame": "load/pizzatoss0031",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0034",
+                    "frame": "load/pizzatoss0031",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0035",
+                    "frame": "load/pizzatoss0031",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0036",
+                    "frame": "load/pizzatoss0031",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0037",
+                    "frame": "load/pizzatoss0031",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0038",
+                    "frame": "load/pizzatoss0038",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0039",
+                    "frame": "load/pizzatoss0038",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0040",
+                    "frame": "load/pizzatoss0040",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0041",
+                    "frame": "load/pizzatoss0040",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0042",
+                    "frame": "load/pizzatoss0042",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0043",
+                    "frame": "load/pizzatoss0042",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0044",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0045",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0046",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0047",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0048",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0049",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0050",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0051",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0052",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0053",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0054",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0055",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0056",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0057",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0058",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0059",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0060",
+                    "frame": "load/pizzatoss0044",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0061",
+                    "frame": "load/pizzatoss0061",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0062",
+                    "frame": "load/pizzatoss0061",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0063",
+                    "frame": "load/pizzatoss0063",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0064",
+                    "frame": "load/pizzatoss0063",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0065",
+                    "frame": "load/pizzatoss0065",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0066",
+                    "frame": "load/pizzatoss0065",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0067",
+                    "frame": "load/pizzatoss0067",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0068",
+                    "frame": "load/pizzatoss0067",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0069",
+                    "frame": "load/pizzatoss0069",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0070",
+                    "frame": "load/pizzatoss0069",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0071",
+                    "frame": "load/pizzatoss0021",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/pizzatoss0072",
+                    "frame": "load/pizzatoss0021",
                     "duration": 0,
                     "keyframe": false
                 }
             ],
             "frameRate": 24,
+            "duration": 0,
             "skipMissedFrames": true,
-            "repeat": -1
+            "delay": 0,
+            "repeat": -1,
+            "repeatDelay": 0,
+            "yoyo": false,
+            "showBeginningFrame": false,
+            "showEndFrame": false,
+            "randomFrame": false,
+            "hideOnComplete": false
         },
         {
-            "key": "load-snowshovel-animation",
+            "key": "load_snowshovel_animation",
             "type": "frame",
             "frames": [
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0001",
+                    "frame": "load/snowshovel0001",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0002",
+                    "frame": "load/snowshovel0001",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0003",
+                    "frame": "load/snowshovel0003",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0004",
+                    "frame": "load/snowshovel0003",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0005",
+                    "frame": "load/snowshovel0005",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0006",
+                    "frame": "load/snowshovel0005",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0007",
+                    "frame": "load/snowshovel0007",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0008",
+                    "frame": "load/snowshovel0007",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0009",
+                    "frame": "load/snowshovel0009",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0010",
+                    "frame": "load/snowshovel0009",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0011",
+                    "frame": "load/snowshovel0011",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0012",
+                    "frame": "load/snowshovel0011",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0013",
+                    "frame": "load/snowshovel0013",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0014",
+                    "frame": "load/snowshovel0013",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0015",
+                    "frame": "load/snowshovel0015",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/snowshovel0016",
+                    "frame": "load/snowshovel0015",
                     "duration": 0,
                     "keyframe": false
                 }
             ],
             "frameRate": 24,
+            "duration": 0,
             "skipMissedFrames": true,
-            "repeat": -1
+            "delay": 0,
+            "repeat": -1,
+            "repeatDelay": 0,
+            "yoyo": false,
+            "showBeginningFrame": false,
+            "showEndFrame": false,
+            "randomFrame": false,
+            "hideOnComplete": false
         },
         {
-            "key": "load-cartsurfer-maincart-animation",
+            "key": "load_cartsurfer_animation",
             "type": "frame",
             "frames": [
                 {
                     "key": "load",
-                    "frame": "load-screen/cartsurfer-maincart0001",
+                    "frame": "load/cartsurfer0001",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/cartsurfer-maincart0002",
+                    "frame": "load/cartsurfer0002",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/cartsurfer-maincart0003",
+                    "frame": "load/cartsurfer0003",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/cartsurfer-maincart0004",
+                    "frame": "load/cartsurfer0004",
                     "duration": 0,
                     "keyframe": false
                 },
                 {
                     "key": "load",
-                    "frame": "load-screen/cartsurfer-maincart0005",
+                    "frame": "load/cartsurfer0005",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0006",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0007",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0008",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0009",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0010",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0011",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0012",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0013",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0014",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0015",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0016",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0017",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0018",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0019",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0020",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0021",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0022",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0023",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0024",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0025",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0026",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0027",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0028",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0029",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0030",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0001",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0002",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0033",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0034",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0035",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0036",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0037",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0038",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0039",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0040",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0041",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0042",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0043",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0044",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0045",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0046",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0047",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0048",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0049",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0050",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0051",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0052",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0053",
+                    "duration": 0,
+                    "keyframe": false
+                },
+                {
+                    "key": "load",
+                    "frame": "load/cartsurfer0054",
                     "duration": 0,
                     "keyframe": false
                 }
             ],
             "frameRate": 24,
+            "duration": 0,
             "skipMissedFrames": true,
-            "repeat": -1
-        },
-        {
-            "key": "load-cartsurfer-flip-animation",
-            "type": "frame",
-            "frames": [
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0001",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0002",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0003",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0004",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0005",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0006",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0007",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0008",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0009",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0010",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0011",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0012",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0013",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0014",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0015",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0016",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0017",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0018",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0019",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0020",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0021",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0022",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0023",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0024",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0025",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0026",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0027",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0028",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0029",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0030",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0031",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0032",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0033",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0034",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0035",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0036",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0037",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0038",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0039",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0040",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0041",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0042",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0043",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0044",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0045",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0046",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0047",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0048",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0049",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0050",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0051",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0052",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0053",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flip0054",
-                    "duration": 0,
-                    "keyframe": false
-                }
-            ],
-            "frameRate": 24,
-            "skipMissedFrames": true,
-            "repeat": -1
-        },
-        {
-            "key": "load-cartsurfer-pufflehair-animation",
-            "type": "frame",
-            "frames": [
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-pufflehair0001",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-pufflehair0002",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-pufflehair0003",
-                    "duration": 0,
-                    "keyframe": false
-                }
-            ],
-            "frameRate": 24,
-            "skipMissedFrames": true,
-            "repeat": -1
-        },
-        {
-            "key": "load-cartsurfer-rightbackwheel-animation",
-            "type": "frame",
-            "frames": [
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartrightbackwheel0001",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartrightbackwheel0002",
-                    "duration": 0,
-                    "keyframe": false
-                }
-            ],
-            "frameRate": 24,
-            "skipMissedFrames": true,
-            "repeat": -1
-        },
-        {
-            "key": "load-cartsurfer-rightfrontwheel-animation",
-            "type": "frame",
-            "frames": [
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartrightfrontwheel0001",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartrightfrontwheel0002",
-                    "duration": 0,
-                    "keyframe": false
-                }
-            ],
-            "frameRate": 24,
-            "skipMissedFrames": true,
-            "repeat": -1
-        },
-        {
-            "key": "load-cartsurfer-leftfrontwheel-animation",
-            "type": "frame",
-            "frames": [
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartleftfrontwheel0001",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartleftfrontwheel0002",
-                    "duration": 0,
-                    "keyframe": false
-                }
-            ],
-            "frameRate": 24,
-            "skipMissedFrames": true,
-            "repeat": -1
-        },
-        {
-            "key": "load-cartsurfer-rails-animation",
-            "type": "frame",
-            "frames": [
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-rails0001",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-rails0002",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-rails0003",
-                    "duration": 0,
-                    "keyframe": false
-                }
-            ],
-            "frameRate": 24,
-            "skipMissedFrames": true,
-            "repeat": -1
-        },
-        {
-            "key": "load-cartsurfer-cartfront-animation",
-            "type": "frame",
-            "frames": [
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartfront0001",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartfront0002",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartfront0003",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartfront0004",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartfront0005",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-cartfront0006",
-                    "duration": 0,
-                    "keyframe": false
-                }
-            ],
-            "frameRate": 24,
-            "skipMissedFrames": true,
-            "repeat": -1
-        },
-        {
-            "key": "load-cartsurfer-flipcartfront-animation",
-            "type": "frame",
-            "frames": [
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0001",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0002",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0003",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0004",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0005",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0006",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0007",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0008",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0009",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0010",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0011",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0012",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0013",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0014",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0015",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0016",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0017",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0018",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0019",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0020",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0021",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0022",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0023",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0024",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0025",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0026",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0027",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0028",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0029",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0030",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0031",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0032",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0033",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0034",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0035",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0036",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0037",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0038",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0039",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0040",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0041",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0042",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0043",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0044",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0045",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0046",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0047",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0048",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0049",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0050",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0051",
-                    "duration": 0,
-                    "keyframe": false
-                },
-                {
-                    "key": "load",
-                    "frame": "load-screen/cartsurfer-flipcartfront0052",
-                    "duration": 0,
-                    "keyframe": false
-                }
-            ],
-            "frameRate": 24,
-            "skipMissedFrames": true,
-            "repeat": -1
+            "delay": 0,
+            "repeat": -1,
+            "repeatDelay": 0,
+            "yoyo": false,
+            "showBeginningFrame": false,
+            "showEndFrame": false,
+            "randomFrame": false,
+            "hideOnComplete": false
         }
     ],
-    "globalTimeScale": 1,
-    "meta": {
-        "app": "Phaser Editor 2D v3",
-        "contentType": "Phaser v3 Animations"
-    }
+    "globalTimeScale": 1
 }
