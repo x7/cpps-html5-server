@@ -29,7 +29,7 @@ export class RoomScene extends BaseScene {
         super.createContent();
         eventEmitter.emitEvent("scene-spawn-player-event", scene);
 
-        this.movementManager = new MovementManager(this.client);
+        this.movementManager = new MovementManager();
         this.roomMouseMovementManager = new RoomMouseMovemenet(this, this.client);
         this.roomKeyPressedManager = new RoomKeyPressed(this, this.client);
 
@@ -56,7 +56,7 @@ export class RoomScene extends BaseScene {
             return;
         }
 
-        this.movementManager.update();
+        this.movementManager.update(this.game.loop.rawDelta);
     }
 
     createCollisionMap(scene, x, y, atlasKey, frameKey) {

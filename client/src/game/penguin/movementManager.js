@@ -2,180 +2,103 @@ import { getAnimation } from "../../animations/animations";
 import * as animationKeys from "../../animations/animationKeys";
 import { getManager } from "../../network/network";
 import { sendMovementPacket } from "../../network/packets/penguin/movementPacket";
-import { CLIENT_STOP_ANIMATION, SERVER_VERIFY_PACKET } from "../../network/topics";
+import { SERVER_VERIFY_PACKET } from "../../network/topics";
 import { PACKET_STOP_ANIMATION } from "../../network/types/packetTypes";
 import { ClientPenguin } from "./clientPenguin";
 
+const WADDLE_ANIMATIONS = {
+    "left": animationKeys.PENGUIN_WADDLE_LEFT,
+    "right": animationKeys.PENGUIN_WADDLE_RIGHT,
+    "up": animationKeys.PENGUIN_WADDLE_UP,
+    "down": animationKeys.PENGUIN_WADDLE_DOWN,
+    "top_left": animationKeys.PENGUIN_WADDLE_UP_TOP_LEFT,
+    "top_right": animationKeys.PENGUIN_WADDLE_UP_TOP_RIGHT,
+    "bottom_left": animationKeys.PENGUIN_WADDLE_DOWN_BOTTOM_LEFT,
+    "bottom_right": animationKeys.PENGUIN_WADDLE_DOWN_BOTTOM_RIGHT
+};
+
 export default class MovementManager {
     constructor() {
-        this.moving = false;
-        this.animationPlaying = false;
-        this.pose = null;
-        this.x = null;
-        this.y = null;
+        this.walks = new Map();
         this.speed = 3;
-        this.threshold = 1;
-        this.xSpeed = null;
-        this.ySpeed = null;
+        this.frameTime = 1000 / 60;
+        this.frameDeltas = [];
+        this.maxFrameDeltas = 30;
     }
 
     moveTo(penguin, pose, x, y) {
-        this.penguin = penguin;
-        this.penguin.stopAnimation();
-        this.pose = pose;
-        this.x = x;
-        this.y = y;
-        this.moving = true;
-        this.animationPlaying = false;
-        this.calculateMovement(this.x, this.y)
-        
-        if(this.penguin instanceof ClientPenguin) {
-            sendMovementPacket(x, y, this.pose);
+        penguin.stopAnimation();
+        this.walks.set(penguin, { pose: pose.toLowerCase(), x: x, y: y, animationPlaying: false });
+
+        if(penguin instanceof ClientPenguin) {
+            sendMovementPacket(x, y, pose);
         }
     }
 
-    cancelMovement() {
-        if(!this.moving) {
-            return;
-        }
-
-        this.moving = false;
-        this.animationPlaying = false;
-        this.penguin.stopAnimation();
-        this.penguin.setPose(this.pose);
-        const nw = getManager();
-        nw.send(SERVER_VERIFY_PACKET, { "packet_type": PACKET_STOP_ANIMATION });
+    isMoving(penguin) {
+        return this.walks.has(penguin);
     }
 
-    update() {
-        if(!this.moving || this.penguin.getPenguinContainer() == null) {
+    cancelMovement(penguin) {
+        const walk = this.walks.get(penguin);
+        if(walk == null) {
             return;
         }
 
-        this.pose = this.pose.toLowerCase();
+        this.walks.delete(penguin);
+        penguin.stopAnimation();
+        penguin.setPose(walk.pose);
 
-        if(Math.abs(this.penguin.getX() - this.x) < this.threshold && Math.abs(this.penguin.getY() - this.y) < this.threshold) {
-            this.cancelMovement();
-            return;
+        if(penguin instanceof ClientPenguin) {
+            getManager().send(SERVER_VERIFY_PACKET, { "packet_type": PACKET_STOP_ANIMATION });
         }
-
-        switch(this.pose) {
-            case "left": {
-                if(!this.animationPlaying) {
-                    const animation = getAnimation(animationKeys.PENGUIN_WADDLE_LEFT);
-                    this.penguin.playAnimation(animationKeys.PENGUIN_WADDLE_LEFT, animation[0], animation[1]);
-                    this.animationPlaying = true;
-                }
-
-                this.calculateMovement(this.x, this.y);
-                break;
-            }
-
-            case "right": {
-                if(!this.animationPlaying) {
-                    const animation = getAnimation(animationKeys.PENGUIN_WADDLE_RIGHT);
-                    this.penguin.playAnimation(animationKeys.PENGUIN_WADDLE_RIGHT, animation[0], animation[1]);
-                    this.animationPlaying = true;
-                }
-
-                this.calculateMovement(this.x, this.y);
-                break;
-            }
-
-            case "up": {
-                if(!this.animationPlaying) {
-                    const animation = getAnimation(animationKeys.PENGUIN_WADDLE_UP);
-                    this.penguin.playAnimation(animationKeys.PENGUIN_WADDLE_UP, animation[0], animation[1]);
-                    this.animationPlaying = true;
-                }
-
-
-                this.calculateMovement(this.x, this.y);
-                break;
-            }
-
-            case "down": {
-                if(!this.animationPlaying) {
-                    const animation = getAnimation(animationKeys.PENGUIN_WADDLE_DOWN);
-                    this.penguin.playAnimation(animationKeys.PENGUIN_WADDLE_DOWN, animation[0], animation[1]);
-                    this.animationPlaying = true;
-                }
-
-                this.calculateMovement(this.x, this.y);
-                break;
-            }
-
-            case "top_left": {
-                if(!this.animationPlaying) {
-                    const animation = getAnimation(animationKeys.PENGUIN_WADDLE_UP_TOP_LEFT);
-                    this.penguin.playAnimation(animationKeys.PENGUIN_WADDLE_UP_TOP_LEFT, animation[0], animation[1]);
-                    this.animationPlaying = true;
-                }
-
-                this.calculateMovement(this.x, this.y);
-                break;
-            }
-
-            case "top_right": {
-                if(!this.animationPlaying) {
-                    const animation = getAnimation(animationKeys.PENGUIN_WADDLE_UP_TOP_RIGHT);
-                    this.penguin.playAnimation(animationKeys.PENGUIN_WADDLE_UP_TOP_RIGHT, animation[0], animation[1]);
-                    this.animationPlaying = true;
-                }
-
-                this.calculateMovement(this.x, this.y);
-                break;
-            }
-
-            case "bottom_left": {
-                if(!this.animationPlaying) {
-                    const animation = getAnimation(animationKeys.PENGUIN_WADDLE_DOWN_BOTTOM_LEFT);
-                    this.penguin.playAnimation(animationKeys.PENGUIN_WADDLE_DOWN_BOTTOM_LEFT, animation[0], animation[1]);
-                    this.animationPlaying = true;
-                }
-
-                this.calculateMovement(this.x, this.y);
-                break;
-            }
-
-            case "bottom_right": {
-                if(!this.animationPlaying) {
-                    const animation = getAnimation(animationKeys.PENGUIN_WADDLE_DOWN_BOTTOM_RIGHT);
-                    this.penguin.playAnimation(animationKeys.PENGUIN_WADDLE_DOWN_BOTTOM_RIGHT, animation[0], animation[1]);
-                    this.animationPlaying = true;
-                }
-
-                this.calculateMovement(this.x, this.y);
-                break;
-            }
-        }
-
-        this.penguin.state = "animation";
     }
 
-    calculateMovement(goX, goY) {
-        let penguinX = this.penguin.getX();
-        let penguinY = this.penguin.getY();
+    update(delta) {
+        this.frameDeltas.push(delta);
+        if(this.frameDeltas.length > this.maxFrameDeltas) {
+            this.frameDeltas.shift();
+        }
 
-        const dx = goX - penguinX;
-        const dy = goY - penguinY;
+        const screenDelta = this.getScreenDelta();
+        for(const [penguin, walk] of this.walks) {
+            this.walk(penguin, walk, screenDelta);
+        }
+    }
 
+    getScreenDelta() {
+        const sorted = [...this.frameDeltas].sort((a, b) => a - b);
+
+        return sorted[Math.floor(sorted.length / 2)];
+    }
+
+    walk(penguin, walk, delta) {
+        if(penguin.getPenguinContainer() == null) {
+            this.walks.delete(penguin);
+            return;
+        }
+
+        if(!walk.animationPlaying) {
+            const animationKey = WADDLE_ANIMATIONS[walk.pose];
+            const animation = getAnimation(animationKey);
+            penguin.playAnimation(animationKey, animation[0], animation[1]);
+            walk.animationPlaying = true;
+        }
+
+        const dx = walk.x - penguin.getX();
+        const dy = walk.y - penguin.getY();
         const distance = Math.sqrt(dx * dx + dy * dy);
-        const threshold = 0.5;
-        if (distance < threshold) {
+        const step = this.speed * delta / this.frameTime;
+
+        if(distance <= step) {
+            penguin.setX(walk.x);
+            penguin.setY(walk.y);
+            this.cancelMovement(penguin);
             return;
         }
 
-        const normalizedDx = dx / distance;
-        const normalizedDy = dy / distance;
-
-        const xSpeed = normalizedDx * this.speed;
-        const ySpeed = normalizedDy * this.speed;
-
-        penguinX += xSpeed;
-        penguinY += ySpeed;
-
-        this.penguin.setX(penguinX);
-        this.penguin.setY(penguinY);
+        penguin.setX(penguin.getX() + dx / distance * step);
+        penguin.setY(penguin.getY() + dy / distance * step);
+        penguin.state = "animation";
     }
 }

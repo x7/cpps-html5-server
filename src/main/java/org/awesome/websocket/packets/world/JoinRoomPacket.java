@@ -49,19 +49,12 @@ public class JoinRoomPacket implements PacketHandler {
         // send to every other client in the room but the person sending the join room packet
         Set<Player> players = room.getPlayersInRoom();
         if(players.size() > 1) {
-            for(Player player1 : players) {
-                if(player1.getUsername().equals(penguinData.get("username"))) {
-                    continue;
-                }
-
-                Map<String, Object> newUser = new HashMap<>();
-                newUser.put("username", player.getUsername());
-                newUser.put("x", player.getX());
-                newUser.put("y", player.getY());
-                System.out.println(player1.getX() + " " + player1.getY());
-                messagingTemplate.convertAndSend("/client/add_player", Optional.of(newUser));
-                System.out.println("Sent add player for " + player1.getUsername() + " to add player " + penguinData.get("username"));
-            }
+            Map<String, Object> newUser = new HashMap<>();
+            newUser.put("username", player.getUsername());
+            newUser.put("x", player.getX());
+            newUser.put("y", player.getY());
+            messagingTemplate.convertAndSend("/client/add_player", Optional.of(newUser));
+            System.out.println("Sent add player for " + penguinData.get("username"));
         }
 
         Map<String, Object> response = new HashMap<>();

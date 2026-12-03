@@ -36,8 +36,6 @@ export function receiveMovementPacket(response) {
     console.log(`RECEIVED MOVEMENT PACKET TO GO TO X: ${x} Y: ${y}`)
 
     const scene = getSceneManager().getCurrentScene();
-    console.log(scene)
-    console.log("======")
     scene.movementManager.moveTo(player, pose, x, y)
 }
 

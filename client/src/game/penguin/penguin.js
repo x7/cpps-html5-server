@@ -46,6 +46,8 @@ export class Penguin {
         this.penguinContainer = scene.add.container(x, y);
         this.body = scene.physics.add.sprite(0, 0, "penguin", "penguin/body/0");
         this.overlay = scene.physics.add.sprite(0, 0, "penguin", "penguin/overlay/0");
+        this.body.body.moves = false;
+        this.overlay.body.moves = false;
 
         this.body.name = "penguin_body";
         this.overlay.name = "penguin_overlay";

@@ -2629,13 +2629,6 @@ export class LighthouseScene extends RoomScene {
 		const lighthouse_background_85 = this.add.image(1028, 344.5, "lighthouse", "Shape_85");
 		lighthouse_background_85.setOrigin(0, 0);
 
-		// lighthouse_background_135
-		const lighthouse_background_135 = this.add.image(1238.7765, 380.0628, "lighthouse", "DefineSprite_135");
-		lighthouse_background_135.setOrigin(0, 0);
-		lighthouse_background_135.scaleX = 0.6001;
-		lighthouse_background_135.scaleY = -0.6746;
-		lighthouse_background_135.angle = 168.3992;
-
 		// lighthouse_music_cat_obj_btn
 		const lighthouse_music_cat_obj_btn = this.add.zone(1166.712, 544.5015, 193.7706, 300.0923);
 
@@ -3490,7 +3483,6 @@ export class LighthouseScene extends RoomScene {
 		lighthouse_background_83.visible = true;
 		lighthouse_background_84.visible = true;
 		lighthouse_background_85.visible = true;
-		lighthouse_background_135.visible = true;
 		lighthouse_background_136.visible = true;
 		lighthouse_background_146.visible = true;
 		lighthouse_background_147.visible = true;

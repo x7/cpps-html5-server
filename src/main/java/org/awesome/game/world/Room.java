@@ -2,12 +2,12 @@ package org.awesome.game.world;
 
 import org.awesome.dto.Player;
 
-import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class Room {
-    private final Set<Player> playersInRoom = new HashSet<>();
+    private final Set<Player> playersInRoom = ConcurrentHashMap.newKeySet();
     private final String roomName;
     private final String displayName;
     private final boolean available;
@@ -51,6 +51,11 @@ public class Room {
     public void addPlayer(Player player) {
         if(playersInRoom.contains(player)) {
             return;
+        }
+
+        Player oldPlayer = getPlayerByUsername(player.getUsername());
+        if(oldPlayer != null) {
+            playersInRoom.remove(oldPlayer);
         }
 
         playersInRoom.add(player);

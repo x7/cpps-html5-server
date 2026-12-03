@@ -1,5 +1,6 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { roomManager } from "../../../game/rooms/roomManager";
+import { getSceneManager } from "../../../main";
 import { CLIENT_STOP_ANIMATION } from "../../topics";
 
 export function receiveStopAnimationPacket(response) {
@@ -21,6 +22,11 @@ export function receiveStopAnimationPacket(response) {
     const player = room.getPlayerByUsername(username);
     if(player == null) {
         console.log("Player did not exist cannot send movement packet");
+        return;
+    }
+
+    const scene = getSceneManager().getCurrentScene();
+    if(scene.movementManager != null && scene.movementManager.isMoving(player)) {
         return;
     }
 

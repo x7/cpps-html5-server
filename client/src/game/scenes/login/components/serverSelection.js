@@ -255,7 +255,6 @@ export class ServerSelectionScene extends BaseScene {
 		}
 
 		const client = ClientPenguin.getClient();
-		sendJoinRoomPacket(SCENE_ROOM_TOWN);
 		networkManager.subscribe(CLIENT_CHAT);
 		packetRegistry.addPacket(`/user/${client.username}/queue/join_room`, receiveJoinRoomPacket);
 		networkManager.subscribe(`/user/${client.username}/queue/join_room`);
@@ -264,5 +263,6 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribe(CLIENT_STOP_ANIMATION);
 		networkManager.subscribe(CLIENT_DISCONNECT);
 		networkManager.subscribe(CLIENT_LEAVE_ROOM);
+		sendJoinRoomPacket(SCENE_ROOM_TOWN);
 	}
 }

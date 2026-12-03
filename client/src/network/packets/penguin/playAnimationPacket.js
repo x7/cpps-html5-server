@@ -20,6 +20,10 @@ export function receivePlayAnimationPacket(response) {
         return;
     }
 
+    if(animationKey.startsWith("penguin_waddle_")) {
+        return;
+    }
+
     let room = roomManager.getRoom();
     if(room == null) {
         roomManager.setRoom("town");

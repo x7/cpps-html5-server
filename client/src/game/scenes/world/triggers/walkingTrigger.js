@@ -47,6 +47,6 @@ export function onWalkingTrigger(scene) {
     }
 
     if(!scene.collisionMap || !scene.collisionMap.isWalkable(checkX, checkY)) {
-        scene.movementManager.cancelMovement();
+        scene.movementManager.cancelMovement(client);
     }
 }   

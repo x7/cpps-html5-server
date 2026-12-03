@@ -28,8 +28,8 @@ public class Disconnect {
             return;
         }
 
-        Connect.deleteSession(sessionId);
         Map.Entry<String, String> firstEntry = session.entrySet().iterator().next();
+        Connect.deleteSession(firstEntry.getKey());
         Map<String, Object> a = new HashMap<>();
         a.put("username", firstEntry.getKey());
 

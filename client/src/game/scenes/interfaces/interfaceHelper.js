@@ -55,7 +55,7 @@ export function throwSnowballAtCrosshair(scene) {
 
     const client = ClientPenguin.getClient();
     const room = client.getPenguinContainer().scene;
-    if(room.movementManager != null && room.movementManager.moving) {
+    if(room.movementManager != null && room.movementManager.isMoving(client)) {
         return;
     }
 

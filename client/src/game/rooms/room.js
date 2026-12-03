@@ -11,7 +11,7 @@ export class Room {
     }
 
     addPlayer(player, x, y, client, scene) {
-        if(this.players.includes(player)) {
+        if(this.players.includes(player) || this.getPlayerByUsername(player.username) != null) {
             console.log("This player already exist in this room");
             return;
         }
@@ -29,8 +29,6 @@ export class Room {
         }
 
         const a = this.sceneManager.get(scene);
-        console.log(scene)
-        console.log(a);
         player.createPenguin(a, x, y);
         console.log(`created player ${player}`)
         player.setX(x);
