@@ -1,8 +1,12 @@
 import Phaser from "phaser";
 import { getApiUrl } from "../../../network/serverUrl";
+import { displayLoading, removeLoading } from "../loading/loadingHelper.js";
+import { SCENE_REGISTER, SCENE_REGISTER_CONFIRMATION } from "../sceneNames.js";
+import playerColors from "../../gamedata/interfaces/playerColors.json";
+import colorSwatches from "../../gamedata/register/colorSwatches.json";
+import errors from "../../gamedata/interfaces/errors.json";
 
-// for now its alerts til we finish errors
-
+const ERROR_STYLE = { "color": "#666666", "fontFamily": "Burbank, Arial Rounded MT Bold, sans-serif", "fontSize": "18px", "resolution": 2 };
 export const penguinColors = Object.freeze({
     "teal": "teal",
     "dark_blue": "dark_blue",
@@ -20,74 +24,113 @@ export const penguinColors = Object.freeze({
     "red": "red"
 });
 
-export function updatePenguinColor(scene, penguinColorImage) {
-    if(scene === null || !(scene instanceof Phaser.Scene) || scene.scene.key !== 'RegisterScene') {
-        return;
-    }
+const SWATCH_COLUMNS = 7;
+const SWATCH_SPACING_X = 72.4;
+const SWATCH_SPACING_Y = 64;
 
-    const penguinOverlayColor = scene.register_penguin_overlay_color;
+export function getSwatchColor(swatch) {
+    return parseInt(playerColors[swatch.colorId], 16);
+}
+
+export function getColorByName(name) {
+    const swatch = colorSwatches.find((entry) => entry.name === name) ?? colorSwatches[0];
+
+    return getSwatchColor(swatch);
+}
+
+export function createColorSwatches(scene, x, y, scale) {
+    return colorSwatches.map((swatch, idx) => {
+        const posX = x + (idx % SWATCH_COLUMNS) * SWATCH_SPACING_X;
+        const posY = y + Math.floor(idx / SWATCH_COLUMNS) * SWATCH_SPACING_Y;
+
+        const fill = scene.add.image(posX, posY, "create", "create-module/swatchContentFill");
+        fill.setOrigin(0, 0);
+        fill.setScale(scale);
+        fill.setTint(getSwatchColor(swatch)).setTintMode(Phaser.TintModes.FILL);
+        fill.setInteractive({ useHandCursor: true });
+
+        const selected = scene.add.image(posX, posY, "create", "create-module/swatchSelected");
+        selected.setOrigin(0, 0);
+        selected.setScale(scale);
+        selected.visible = false;
+
+        fill.on("pointerdown", () => {
+            selectPenguinColor(scene, swatch, selected);
+        });
+
+        return { swatch, selected };
+    });
+}
+
+export function selectPenguinColor(scene, swatch, selected) {
     if(scene.currentSelectedColor != null) {
         scene.currentSelectedColor.visible = false;
-    } 
-
-    const color = penguinColorImage.getData(scene.penguinColorDataTag);
-    if(color == null) {
-        alert("invalid color");
-        return;
     }
 
-    scene.penguinColor = color;
-    penguinOverlayColor.tintFill = penguinColorImage.tintFill;
-    penguinOverlayColor.tintTopLeft = penguinColorImage.tintTopLeft;
-    penguinOverlayColor.tintTopRight = penguinColorImage.tintTopRight;
-    penguinOverlayColor.tintBottomLeft = penguinColorImage.tintBottomLeft;
-    penguinOverlayColor.tintBottomRight = penguinColorImage.tintBottomRight;
+    selected.visible = true;
+    scene.currentSelectedColor = selected;
+    scene.penguinColor = swatch.name;
+    scene.penguinColorFill.setTint(getSwatchColor(swatch)).setTintMode(Phaser.TintModes.FILL);
 }
 
-// todo make it so it doesnt undo the overlay if they already are selected
-export function updateSelectedColor(scene, penguinColorSelectedOverlay) {
-    if(scene === null || !(scene instanceof Phaser.Scene) || scene.scene.key !== 'RegisterScene') {
-        return;
-    }
-
-    if(scene.currentSelectedColor != null && scene.currentSelectedColor !== penguinColorSelectedOverlay) {
-        scene.currentSelectedColor.visible = false;
-    }
-
-    scene.currentSelectedColor = penguinColorSelectedOverlay;
+export function toggleCheckbox(scene, check, key, error) {
+    hideError(error);
+    scene[key] = !scene[key];
+    check.visible = scene[key];
 }
 
-export async function registerPenguin({ username, password, secondPassword, email, penguinColor }) {
-    const validUsername = validateUsername(username);
-    const validPassword = validatePassword(password);
-    const samePassword = passwordMatches(password, secondPassword);
-    const validEmail = validateEmail(email);
-    const validPenguinColor = validatePenguinColor(penguinColor);
+export function createErrorBubble(scene, x, y, frame, textX, textY) {
+    const bubble = scene.add.image(x, y, "create", frame);
+    bubble.setOrigin(0, 0);
+    bubble.setScale(2 / 2.25);
 
-    if(!validUsername) {
-        alert("invalid username");
+    const text = scene.add.text(textX, textY, "", ERROR_STYLE);
+    text.setOrigin(0.5, 0.5);
+    text.setAlign("center");
+    text.setWordWrapWidth(440);
+
+    const ret = { bubble, text };
+    hideError(ret);
+
+    return ret;
+}
+
+export function hideError(error) {
+    error.bubble.visible = false;
+    error.text.visible = false;
+}
+
+function showError(error, key) {
+    error.text.setText(errors[key].text);
+    error.bubble.visible = true;
+    error.text.visible = true;
+}
+
+export async function registerPenguin(scene) {
+    const found = {
+        name: getNameError(scene.username),
+        password: getPasswordError(scene.password, scene.confirmPassword),
+        email: getEmailError(scene.email),
+        terms: scene.agreedTerms ? null : "create_terms",
+        rules: scene.agreedRules ? null : "create_terms"
+    };
+
+    let failed = false;
+    for(const [field, key] of Object.entries(found)) {
+        if(key == null) {
+            hideError(scene.errors[field]);
+            continue;
+        }
+
+        showError(scene.errors[field], key);
+        failed = true;
+    }
+
+    if(failed || !validatePenguinColor(scene.penguinColor) || scene.submitting) {
         return;
     }
 
-    if(!validPassword) {
-        alert("invalid passowrd");
-        return;
-    }
-
-    if(!samePassword) {
-        alert("passwords dont match");
-        return;
-    }
-
-    if(!validEmail) {
-        alert("invalid email");
-        return;
-    }
-
-    if(!validPenguinColor) {
-        alert("invalid penguin color");
-        return;
-    }
+    scene.submitting = true;
 
     try {
         const request = await fetch(getApiUrl("register"), {
@@ -96,144 +139,111 @@ export async function registerPenguin({ username, password, secondPassword, emai
                 "Content-Type": "application/json",
             },
             body: JSON.stringify({
-                "username": username,
-                "password": password,
-                "email": email,
-                "penguin_color": penguinColor
+                "username": scene.username.trim(),
+                "password": scene.password,
+                "password_confirm": scene.confirmPassword,
+                "email": scene.email.trim(),
+                "penguin_color": scene.penguinColor,
+                "agreed_terms": scene.agreedTerms,
+                "agreed_rules": scene.agreedRules
             })
         });
 
-        const data = await request.json();
-        if(request.status !== 200) {
-            alert(data.reason);
+        const response = await request.json();
+        if(!request.ok) {
+            const error = scene.errors[response.data?.field] ?? scene.errors.name;
+            showError(error, errors[response.errorKey] != null ? response.errorKey : "default_error");
             return;
         }
 
-        alert("successfully created your penguin congrats nasdnasiosaiasnsa");
-    } catch (error) {
-
+        displayLoading(SCENE_REGISTER, "Creating Penguin");
+        removeLoading({
+            "currentScene": SCENE_REGISTER,
+            "goToScene": SCENE_REGISTER_CONFIRMATION,
+            "goToSceneText": null,
+            "goToSceneData": {
+                username: response.data.username,
+                email: response.data.email,
+                penguinColor: response.data.penguin_color
+            },
+            "callback": null
+        });
+    } catch(error) {
+        showError(scene.errors.name, "server_connection_failed");
+    } finally {
+        scene.submitting = false;
     }
 }
 
-function validateUsername(username) {
-    if(typeof username !== "string") {
-        return false;
+function getNameError(username) {
+    const name = typeof username === "string" ? username.trim() : "";
+    if(name.length === 0) {
+        return "create_name_missing";
     }
 
-    const trimmed = username.trim();
-    const regex = /^[a-zA-Z0-9]{4,16}$/;
+    if(name.length < 4) {
+        return "create_name_short";
+    }
 
-    return regex.test(trimmed);
+    if((name.match(/[0-9]/g) ?? []).length > 5) {
+        return "create_name_number";
+    }
+
+    if(!/[a-zA-Z]/.test(name)) {
+        return "create_name_letter";
+    }
+
+    if(!/^[a-zA-Z0-9]{4,16}$/.test(name)) {
+        return "create_name_not_allowed";
+    }
+
+    return null;
 }
 
-function validatePassword(password) {
-    if(typeof password !== "string") {
-        return false;
+function getPasswordError(password, secondPassword) {
+    const pass = password ?? "";
+    if(pass !== (secondPassword ?? "")) {
+        return "create_passwords_match";
     }
 
-    if(password.length < 8) {
-        return false;
+    if(pass.length < 8) {
+        return "create_password_short";
     }
 
-    const lettersRegex = /[A-Z]/;
-    const numbersRegex = /[0-9]/;
-    const specialCharacterRegex = /[^a-zA-Z0-9]/;
-
-    if(!/[A-Z]/.test(password)) {
-        return false;
+    if(!/[A-Z]/.test(pass) || !/[0-9]/.test(pass) || !/[^a-zA-Z0-9]/.test(pass)) {
+        return "create_password_weak";
     }
 
-    if(!lettersRegex.test(password)) {
-        return false;
-    }
-
-    if(!numbersRegex.test(password)) {
-        return false;
-    }
-
-    if(!specialCharacterRegex.test(password)) {
-        return false;
-    }
-
-    return true;
+    return null;
 }
 
-function passwordMatches(password, secondPassword) {
-    if(typeof password !== "string" || typeof secondPassword !== "string") {
-        return false;
+function getEmailError(email) {
+    if(typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return "create_email_invalid";
     }
 
-    return password === secondPassword;
-}
-
-function validateEmail(email) {
-    if(typeof email !== 'string') {
-        return;
-    }
-
-    const trimmed = email.trim();
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    return regex.test(trimmed);
+    return null;
 }
 
 function validatePenguinColor(color) {
-    let valid = false;
-    for(const penguinColor of Object.keys(penguinColors)) {
-        if(penguinColor.toLowerCase() === color.toLowerCase()) {
-            valid = true;
-            break;
-        }
-    }   
-
-    return valid;
+    return Object.keys(penguinColors).includes(String(color).toLowerCase());
 }
 
-export function onUsernameInput(scene, value) {
-    const input = value.target.value;
-    if(input === "" || input.length === 0) {
-        scene.register_create_penguin_display_text.visible = true;
+export function onFieldInput(scene, event, placeholder, key, error) {
+    hideError(error);
+
+    const input = event.target.value;
+    if(input.length === 0) {
+        placeholder.visible = true;
+        scene[key] = null;
         return;
     }
 
-    scene.register_create_penguin_display_text.visible = false;
-    scene.username = input;
+    placeholder.visible = false;
+    scene[key] = input;
 }
 
-export function onPasswordInput(scene, value) {
-    const input = value.target.value;
-    if(input === "" || input.length === 0) {
-        scene.register_enter_password_display_text.visible = true;
-        return;
-    }
-
-    scene.register_enter_password_display_text.visible = false;
-    scene.password = input;
-}
-
-export function onSecondPasswordInput(scene, value) {
-    const input = value.target.value;
-    if(input === "" || input.length === 0) {
-        scene.register_reenter_password_display_text.visible = true;
-        return;
-    }
-
-    scene.register_reenter_password_display_text.visible = false;
-    scene.confirmPassword = input;
-}
-
-export function onEmailInput(scene, value) {
-    const input = value.target.value;
-    if(input === "" || input.length === 0) {
-        scene.register_email_address_display_text.visible = true;
-        return;
-    }
-
-    scene.register_email_address_display_text.visible = false;
-    scene.email = input;
-}
-
-export function createInputCss(width, height) {
+export function createInputCss(width, height, fontSize) {
     return `
 		width: ${width}px;
 		height: ${height}px;
@@ -242,11 +252,10 @@ export function createInputCss(width, height) {
 		outline: none;
 		padding: 0;
 		margin: 0;
-		color: rgba(10, 1, 1, 1);
-		font-family: "Arial Rounded MT Bold", Nunito, "Varela Round", sans-serif;
-		font-size: 24px;
-		font-weight: 700;
-		line-height: 14px;
+		color: #2C2C2E;
+		font-family: "Burbank", "Arial Rounded MT Bold", sans-serif;
+		font-size: ${fontSize}px;
+		line-height: ${height}px;
 		letter-spacing: 0px;
 		caret-color: rgba(0, 0, 0, 1);
 		text-rendering: geometricPrecision;

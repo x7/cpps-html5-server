@@ -1,55 +1,108 @@
 package org.awesome.routes.account.register;
 
-import org.awesome.dto.PenguinData;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.ApiResponse;
+import org.awesome.game.chat.ChatFilter;
+import org.awesome.game.errors.ErrorKey;
 import org.springframework.http.HttpStatus;
 
 import java.util.Map;
+import java.util.Set;
 
 public class RegisterService {
-//    public static ApiResponse<?> registerHelper(Map<String, Object> body) {
-//        String username = (String) body.get("username");
-//        String password = (String) body.get("password");
-//        String email = (String) body.get("email");
-//        String penguinColor = (String) body.get("penguin_color");
-//
-//        if(!validateUsername(username)) {
-//            return ApiResponse.error("Invalid username", HttpStatus.BAD_REQUEST);
-//        }
-//
-//        if(!validatePassword(password)) {
-//            return ApiResponse.error("Password not stronger enough", HttpStatus.BAD_REQUEST);
-//        }
-//
-//        if(!validateEmail(email)) {
-//            return ApiResponse.error("Invalid email", HttpStatus.BAD_REQUEST);
-//        }
-//
-//        PenguinData penguinData = PenguinOperations.getPenguinByUsername(username);
-//        if(penguinData != null) {
-//            return ApiResponse.error("Penguin name already exist", HttpStatus.BAD_REQUEST);
-//        }
-//
-//        boolean didCreatePenguin = PenguinOperations.createPenguin(username, password, email, penguinColor);
-//        if(!didCreatePenguin) {
-//            return ApiResponse.error("Failed to create penguin", HttpStatus.BAD_REQUEST);
-//        }
-//
-//        return ApiResponse.success("Created account", HttpStatus.OK);
-//    }
+    private static final Set<String> PENGUIN_COLORS = Set.of(
+        "teal", "dark_blue", "green", "coral", "yellow", "purple", "dark_green",
+        "orange", "black", "light_blue", "lime", "brown", "pink", "red"
+    );
 
-    private static boolean validateUsername(String username) {
-        String regex = "^[a-zA-Z0-9]{4,16}$";
-        return username.matches(regex);
+    public static ApiResponse register(Map<String, Object> body) {
+        String username = getString(body, "username").trim();
+        String password = getString(body, "password");
+        String passwordConfirm = getString(body, "password_confirm");
+        String email = getString(body, "email").trim();
+        String penguinColor = getString(body, "penguin_color").toLowerCase();
+
+        ErrorKey nameError = getNameError(username);
+        if(nameError != null) {
+            return error(nameError, "name");
+        }
+
+        ErrorKey passwordError = getPasswordError(password, passwordConfirm);
+        if(passwordError != null) {
+            return error(passwordError, "password");
+        }
+
+        if(email.length() > 254 || !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            return error(ErrorKey.CREATE_EMAIL_INVALID, "email");
+        }
+
+        if(!Boolean.TRUE.equals(body.get("agreed_terms")) || !Boolean.TRUE.equals(body.get("agreed_rules"))) {
+            return error(ErrorKey.CREATE_TERMS, "terms");
+        }
+
+        if(!PENGUIN_COLORS.contains(penguinColor)) {
+            return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.BAD_REQUEST);
+        }
+
+        if(PenguinOperations.getPenguinByUsername(username) != null) {
+            return error(ErrorKey.CREATE_NAME_TAKEN, "name");
+        }
+
+        // TODO: send the activation email once we have mail set up
+        if(!PenguinOperations.createPenguin(username, password, email, penguinColor)) {
+            return error(ErrorKey.CREATE_NAME_TAKEN, "name");
+        }
+
+        return new ApiResponse(Map.of("username", username, "email", email, "penguin_color", penguinColor), HttpStatus.OK);
     }
 
-    private static boolean validatePassword(String password) {
-        String regex = "^(?=.*[A-Z])(?=.*\\d)(?=.*[^a-zA-Z0-9]).{8,}$";
-        return password.matches(regex);
+    private static ErrorKey getNameError(String username) {
+        if(username.isEmpty()) {
+            return ErrorKey.CREATE_NAME_MISSING;
+        }
+
+        if(username.length() < 4) {
+            return ErrorKey.CREATE_NAME_SHORT;
+        }
+
+        if(username.replaceAll("[^0-9]", "").length() > 5) {
+            return ErrorKey.CREATE_NAME_NUMBER;
+        }
+
+        if(!username.matches(".*[a-zA-Z].*")) {
+            return ErrorKey.CREATE_NAME_LETTER;
+        }
+
+        if(!username.matches("^[a-zA-Z0-9]{4,16}$") || ChatFilter.isBlocked(username) || ChatFilter.findBanWord(username) != null) {
+            return ErrorKey.CREATE_NAME_NOT_ALLOWED;
+        }
+
+        return null;
     }
 
-    private static boolean validateEmail(String email) {
-        String regex = "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$";
-        return email.matches(regex);
+    private static ErrorKey getPasswordError(String password, String passwordConfirm) {
+        if(!password.equals(passwordConfirm)) {
+            return ErrorKey.CREATE_PASSWORDS_MATCH;
+        }
+
+        if(password.length() < 8) {
+            return ErrorKey.CREATE_PASSWORD_SHORT;
+        }
+
+        if(password.length() > 72 || !password.matches("^(?=.*[A-Z])(?=.*\\d)(?=.*[^a-zA-Z0-9]).+$")) {
+            return ErrorKey.CREATE_PASSWORD_WEAK;
+        }
+
+        return null;
+    }
+
+    private static ApiResponse error(ErrorKey key, String field) {
+        return new ApiResponse(key, Map.of("field", field), HttpStatus.BAD_REQUEST);
+    }
+
+    private static String getString(Map<String, Object> body, String key) {
+        Object value = body.get(key);
+
+        return value instanceof String text ? text : "";
     }
 }

@@ -5,6 +5,7 @@ import { LoadingScene } from "./loading/loading.js";
 import { LoadingPopupScene } from "./loading/loadingpopup/loadingPopup.js";
 import { StartScene } from "./start/start.js";
 import { RegisterScene } from './register/register.js';
+import { RegisterConfirmationScene } from './register/registerConfirmation.js';
 import { LoginScene } from "./login/login.js";
 import { SharedDevicePromptScene } from "./login/components/sharedevice/sharedDevicePrompt.js";
 import { LoginSavePasswordPromptScene } from "./login/components/savepassword/savePasswordPrompt.js";
@@ -116,6 +117,7 @@ export const classScenes = {
     "loadingpopupscene": LoadingPopupScene,
     "startscene": StartScene,
     "registerscene": RegisterScene,
+    "registerconfirmationscene": RegisterConfirmationScene,
     "loginscene": LoginScene,
     "loginshareddevicepromptscene": SharedDevicePromptScene,
     "loginsavepasswordpromptscene": LoginSavePasswordPromptScene,

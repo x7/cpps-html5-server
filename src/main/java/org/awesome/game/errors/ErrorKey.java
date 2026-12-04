@@ -26,6 +26,19 @@ public enum ErrorKey {
     LOGIN_FLOODING_DAILY("login_flooding_daily"),
     PASSWORD_SAVE_PROMPT("password_save_prompt"),
 
+    // Create penguin errors
+    CREATE_TERMS("create_terms"),
+    CREATE_NAME_MISSING("create_name_missing"),
+    CREATE_NAME_SHORT("create_name_short"),
+    CREATE_NAME_NUMBER("create_name_number"),
+    CREATE_NAME_LETTER("create_name_letter"),
+    CREATE_NAME_NOT_ALLOWED("create_name_not_allowed"),
+    CREATE_NAME_TAKEN("create_name_taken"),
+    CREATE_PASSWORDS_MATCH("create_passwords_match"),
+    CREATE_PASSWORD_SHORT("create_password_short"),
+    CREATE_PASSWORD_WEAK("create_password_weak"),
+    CREATE_EMAIL_INVALID("create_email_invalid"),
+
     // Server and room errors
     SERVER_FULL("server_full"),
     ROOM_FULL("room_full"),

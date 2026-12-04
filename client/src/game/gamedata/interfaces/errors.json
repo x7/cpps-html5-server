@@ -338,5 +338,60 @@
         "text": "This feature is currently under development. Check back soon!",
         "color": "",
         "redirect": "close"
+    },
+    "create_terms": {
+        "text": "You must agree to the Rules and Terms of Use.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_name_missing": {
+        "text": "You need to name your penguin.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_name_short": {
+        "text": "Penguin name is too short.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_name_number": {
+        "text": "Penguin names can only contain 5 numbers.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_name_letter": {
+        "text": "Penguin names must contain at least 1 letter.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_name_not_allowed": {
+        "text": "That penguin name is not allowed.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_name_taken": {
+        "text": "That penguin name is already taken.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_passwords_match": {
+        "text": "Passwords do not match.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_password_short": {
+        "text": "Password is too short.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_password_weak": {
+        "text": "Password needs a capital letter, a number and a symbol.",
+        "color": "",
+        "redirect": "close"
+    },
+    "create_email_invalid": {
+        "text": "Invalid email address.",
+        "color": "",
+        "redirect": "close"
     }
 }

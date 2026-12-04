@@ -4,6 +4,7 @@ export const SCENE_LOADING_POPUP = "LoadingPopupScene";
 export const SCENE_LOADING = "LoadingScene";
 export const SCENE_START_SCREEN = "StartScene";
 export const SCENE_REGISTER = "RegisterScene";
+export const SCENE_REGISTER_CONFIRMATION = "RegisterConfirmationScene";
 export const SCENE_LOGIN = "LoginScene";
 export const SCENE_LOGIN_SHARED_DEVICE = "LoginSharedDevicePromptScene";
 export const SCENE_LOGIN_SHARED_PASSWORD = "LoginSavePasswordPromptScene";
