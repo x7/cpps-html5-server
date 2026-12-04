@@ -39,6 +39,16 @@ public class ModerationModal {
             );
             CREATE INDEX IF NOT EXISTS bans_penguin_id ON bans (penguin_id);
 
+            CREATE TABLE IF NOT EXISTS login_history (
+                id SERIAL PRIMARY KEY,
+                penguin_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                username TEXT NOT NULL,
+                ip TEXT NOT NULL,
+                logged_in_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+            CREATE INDEX IF NOT EXISTS login_history_penguin ON login_history (penguin_id);
+            CREATE INDEX IF NOT EXISTS login_history_ip ON login_history (ip);
+
             CREATE TABLE IF NOT EXISTS chat_log (
                 id SERIAL PRIMARY KEY,
                 username TEXT NOT NULL,
@@ -65,7 +75,7 @@ public class ModerationModal {
         }
 
         createFirstAdmin(connection);
-        System.out.println("Tables 'moderators', 'bans', 'chat_log' and 'moderation_log' are ready.");
+        System.out.println("Tables 'moderators', 'bans', 'login_history', 'chat_log' and 'moderation_log' are ready.");
     }
 
     private static void createFirstAdmin(Connection connection) throws SQLException {

@@ -146,6 +146,8 @@ public class AdminController {
         addStatus(player);
         player.put("bans", ModerationOperations.getBans(id));
         player.put("logins", ModerationOperations.getLogins(id));
+        player.put("loginCounts", ModerationOperations.getLoginCounts(id));
+        player.put("sameIp", ModerationOperations.getSameIpPenguins(id));
         player.put("actions", ModerationOperations.getLogForTarget(username));
         player.put("chat", ModerationOperations.getChat(username, "", "", Integer.MAX_VALUE, 150));
         player.put("chatCounts", ModerationOperations.getChatCounts(username));

@@ -141,8 +141,36 @@ public class ModerationOperations {
         return query(sql).getFirst();
     }
 
+    public static void addLogin(int penguinId, String username, String ip) {
+        update("INSERT INTO login_history (penguin_id, username, ip) VALUES (?, ?, ?)", penguinId, username, ip);
+    }
+
     public static List<Map<String, Object>> getLogins(int penguinId) {
-        return query("SELECT created_at FROM sessions WHERE user_id = ? ORDER BY created_at DESC LIMIT 50", penguinId);
+        return query("SELECT id, ip, logged_in_at AS created_at FROM login_history WHERE penguin_id = ? ORDER BY id DESC LIMIT 100", penguinId);
+    }
+
+    public static Map<String, Object> getLoginCounts(int penguinId) {
+        String sql = """
+            SELECT COUNT(*) AS total, COUNT(DISTINCT ip) AS ips,
+            COUNT(*) FILTER (WHERE logged_in_at > NOW() - INTERVAL '7 days') AS week
+            FROM login_history WHERE penguin_id = ?
+        """;
+
+        return query(sql, penguinId).getFirst();
+    }
+
+    public static List<Map<String, Object>> getSameIpPenguins(int penguinId) {
+        String sql = """
+            SELECT p.id, p.username, p.penguin_color, MAX(other.logged_in_at) AS last_seen, ARRAY_TO_STRING(ARRAY_AGG(DISTINCT other.ip), ', ') AS ips
+            FROM login_history mine
+            JOIN login_history other ON other.ip = mine.ip AND other.penguin_id <> mine.penguin_id
+            JOIN penguins p ON p.id = other.penguin_id
+            WHERE mine.penguin_id = ?
+            GROUP BY p.id, p.username, p.penguin_color
+            ORDER BY last_seen DESC LIMIT 30
+        """;
+
+        return query(sql, penguinId);
     }
 
     private static List<Map<String, Object>> query(String sql, Object... values) {

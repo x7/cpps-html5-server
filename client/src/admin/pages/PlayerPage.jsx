@@ -9,7 +9,8 @@ import BanControls from "../components/BanControls.jsx";
 const TABS = [
     { key: "chat", label: "Chat" },
     { key: "history", label: "Moderation history" },
-    { key: "logins", label: "Logins" }
+    { key: "logins", label: "Logins" },
+    { key: "sameIp", label: "Same IP" }
 ];
 
 export default function PlayerPage({ id, notify }) {
@@ -69,12 +70,13 @@ export default function PlayerPage({ id, notify }) {
                         <div><dt>Email</dt><dd>{player.email_address}</dd></div>
                         <div><dt>Colour</dt><dd className="capital">{player.penguin_color}</dd></div>
                         <div><dt>Room</dt><dd>{player.room ?? "Not in game"}</dd></div>
+                        <div><dt>Last IP</dt><dd className="mono">{player.logins.length > 0 ? player.logins[0].ip : "None yet"}</dd></div>
                     </dl>
 
                     <div className="stats">
                         <div className="stat">
-                            <span className="stat-value">{player.logins.length}</span>
-                            <span className="stat-label">Logins, last 7 days</span>
+                            <span className="stat-value">{player.loginCounts.week}<small> / {player.loginCounts.total}</small></span>
+                            <span className="stat-label">Logins this week / total</span>
                         </div>
                         <div className="stat">
                             <span className="stat-value">{lastLogin == null ? "Never" : timeAgo(lastLogin)}</span>
@@ -116,6 +118,7 @@ export default function PlayerPage({ id, notify }) {
                     {tab === "chat" && <ChatHistory messages={chat} />}
                     {tab === "history" && <History player={player} />}
                     {tab === "logins" && <Logins logins={player.logins} />}
+                    {tab === "sameIp" && <SameIp penguins={player.sameIp} />}
                 </section>
 
                 <BanControls player={player} notify={notify} onChanged={load} />
@@ -173,15 +176,37 @@ function History({ player }) {
 
 function Logins({ logins }) {
     if(logins.length === 0) {
-        return <p className="empty">No logins in the last 7 days.</p>;
+        return <p className="empty">No logins recorded yet.</p>;
     }
 
     return (
         <ol className="login-list">
             {logins.map((login) => (
-                <li key={login.created_at}>
+                <li key={login.id}>
                     <span>{formatDate(login.created_at)}</span>
+                    <span className="mono">{login.ip}</span>
                     <span className="muted">{timeAgo(login.created_at)}</span>
+                </li>
+            ))}
+        </ol>
+    );
+}
+
+function SameIp({ penguins }) {
+    if(penguins.length === 0) {
+        return <p className="empty">No other penguins have logged in from the same IP.</p>;
+    }
+
+    return (
+        <ol className="same-ip">
+            {penguins.map((penguin) => (
+                <li key={penguin.id}>
+                    <a href={"/admin/players/" + penguin.id}>
+                        <Penguin color={penguin.penguin_color} size={44} />
+                        <span className="player-name">{penguin.username}</span>
+                    </a>
+                    <span className="mono">{penguin.ips}</span>
+                    <span className="muted">last seen {timeAgo(penguin.last_seen)}</span>
                 </li>
             ))}
         </ol>

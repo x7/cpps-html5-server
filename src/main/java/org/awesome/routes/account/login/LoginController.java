@@ -7,6 +7,8 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.util.JwtUtil;
 import org.awesome.util.PasswordHelper;
+import org.awesome.util.RequestHelper;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -23,7 +25,7 @@ import java.util.Map;
 @Controller
 public class LoginController {
     @PostMapping("/api/login")
-    public ResponseEntity<?> login(@RequestBody Map<String, Object> body) {
+    public ResponseEntity<?> login(HttpServletRequest request, @RequestBody Map<String, Object> body) {
         String username = (String) body.get("username");
         String password = (String) body.get("password");
 
@@ -42,6 +44,8 @@ public class LoginController {
         if(banResponse != null) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body(banResponse);
         }
+
+        ModerationOperations.addLogin(penguinData.getId(), penguinData.getUsername(), RequestHelper.getClientIp(request));
 
         // Generate JWT
         int userId = penguinData.getId();

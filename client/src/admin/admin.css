@@ -61,9 +61,10 @@ h1, h2, h3 {
 }
 
 .mono {
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: 12px;
-    color: var(--ink-soft);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--ink);
 }
 
 .muted {
@@ -705,9 +706,7 @@ select {
     text-shadow: 0 2px 0 var(--sky-deep);
 }
 
-.sheet-card .mono {
-    color: #d6eeff;
-}
+
 
 .sheet-status {
     display: flex;
@@ -985,22 +984,29 @@ a.tab, a.brand, a.player-card, a.room-player, a.speaker {
 
 .facts {
     display: grid;
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(5, auto);
     justify-content: start;
     gap: 6px 34px;
     margin: 0;
 }
 
 .facts dt {
-    font-size: 12px;
-    letter-spacing: 0.08em;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-soft);
 }
 
 .facts dd {
-    margin: 2px 0 0;
-    font-size: 17px;
+    margin: 3px 0 0;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+    color: var(--navy);
+}
+
+.facts dd.mono {
+    font-size: 18px;
 }
 
 .stats {
@@ -1283,14 +1289,41 @@ a.stat[href]:hover {
 }
 
 .login-list li {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
     padding: 10px 4px;
     border-top: 1px dashed var(--frost);
 }
 
 .login-list li:first-child {
     border-top: 0;
+}
+
+.same-ip {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.same-ip li {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 4px;
+    border-top: 1px dashed var(--frost);
+}
+
+.same-ip li:first-child {
+    border-top: 0;
+}
+
+.same-ip a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
 }
 
 /* chat feed */
