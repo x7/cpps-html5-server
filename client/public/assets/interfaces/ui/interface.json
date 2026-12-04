@@ -5,7 +5,7 @@
       "format": "RGBA8888",
       "size": {
         "w": 1146,
-        "h": 1185
+        "h": 1229
       },
       "scale": 1,
       "frames": [
@@ -2023,6 +2023,48 @@
           "sourceSize": {
             "w": 203,
             "h": 110
+          }
+        },
+        {
+          "filename": "interface_top_chat_banned.png",
+          "frame": {
+            "x": 713,
+            "y": 1075,
+            "w": 260,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 260,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 260,
+            "h": 82
+          }
+        },
+        {
+          "filename": "interface_bottom_chat_banned.png",
+          "frame": {
+            "x": 1,
+            "y": 1187,
+            "w": 260,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 260,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 260,
+            "h": 40
           }
         }
       ]

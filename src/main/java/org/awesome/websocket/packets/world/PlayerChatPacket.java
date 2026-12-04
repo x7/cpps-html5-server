@@ -3,15 +3,13 @@ package org.awesome.websocket.packets.world;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
-import org.awesome.dto.Player;
+import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.world.EmojiManager;
-import org.awesome.game.world.RoomManager;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -23,31 +21,52 @@ public class PlayerChatPacket implements PacketHandler {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
         Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
         String message = data.get("message").toString();
-        String isEmoji = data.get("emoji").toString();
-        String currentRoom = data.get("currentRoom").toString();
+        String emoji = data.get("emoji").toString();
 
-        System.out.println(data);
-
-        if(isEmoji != "") {
-            JsonNode emojiNode = EmojiManager.getEmoji(isEmoji);
-
-            if(!emojiNode.get("available").asBoolean()) {
+        if(!emoji.isEmpty()) {
+            JsonNode emojiNode = EmojiManager.getEmoji(emoji);
+            if(emojiNode == null || !emojiNode.get("available").asBoolean()) {
                 return;
             }
         }
 
-        List<Player> players = RoomManager.getRoom(currentRoom).getPlayersInRoom().stream().toList();
-        for(Player player : players) {
-            System.out.println(player.getUsername());
-            if(player.getUsername().equals(penguinData.get("username"))) {
-                continue;
-            }
-
-            Map<String, Object> newUser = new HashMap<>();
-            newUser.put("penguin", penguinData);
-            newUser.put("emoji", isEmoji);
-            newUser.put("message", message);
-            messagingTemplate.convertAndSend("/client/player_chat", Optional.of(newUser));
+        String username = penguinData.get("username").toString();
+        String banWord = ChatFilter.findBanWord(message);
+        if(banWord != null) {
+            handleBanWord(messagingTemplate, username, banWord, message);
+            return;
         }
+
+        // if the word is bad we only send it back to the original client not the others
+        if(ChatFilter.isBlocked(message)) {
+            sendToSender(messagingTemplate, username, "banned_message", "message", message);
+            return;
+        }
+
+        Map<String, Object> chatMessage = new HashMap<>();
+        chatMessage.put("penguin", penguinData);
+        chatMessage.put("emoji", emoji);
+        chatMessage.put("message", message);
+        messagingTemplate.convertAndSend("/client/player_chat", Optional.of(chatMessage));
+    }
+
+    // each user gets 3 warnings will save this in a database later so its stored and not reset on each join
+    private void handleBanWord(SimpMessagingTemplate messagingTemplate, String username, String banWord, String message) {
+        int warnings = ChatFilter.addWarning(username);
+        if(warnings <= ChatFilter.MAX_WARNINGS) {
+            System.out.println(username + " was warned (" + warnings + "/" + ChatFilter.MAX_WARNINGS + ") for saying " + banWord);
+            sendToSender(messagingTemplate, username, "warning", "message", message);
+            return;
+        }
+
+        ChatFilter.clearWarnings(username);
+        System.out.println(username + " was auto banned for saying " + banWord);
+        sendToSender(messagingTemplate, username, "auto_ban", "hours", String.valueOf(ChatFilter.AUTO_BAN_HOURS));
+    }
+
+    private void sendToSender(SimpMessagingTemplate messagingTemplate, String username, String queue, String key, String value) {
+        Map<String, Object> response = new HashMap<>();
+        response.put(key, value);
+        messagingTemplate.convertAndSendToUser(username, "/queue/" + queue, response);
     }
 }

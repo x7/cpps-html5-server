@@ -9,6 +9,8 @@ import { LoginScene } from "./login/login.js";
 import { SharedDevicePromptScene } from "./login/components/sharedevice/sharedDevicePrompt.js";
 import { LoginSavePasswordPromptScene } from "./login/components/savepassword/savePasswordPrompt.js";
 import { ErrorScene } from "./error/error.js";
+import { BanPromptScene } from "./banning/banPrompt.js";
+import { BanRulesScene } from "./banning/banRules.js";
 import { TownScene } from "./world/rooms/town/town.js";
 import { ServerSelectionScene } from "./login/components/serverSelection.js";
 import { UnlockItemsScene } from "./unlockitems/start/unlockItemsStart.js";
@@ -118,6 +120,8 @@ export const classScenes = {
     "loginshareddevicepromptscene": SharedDevicePromptScene,
     "loginsavepasswordpromptscene": LoginSavePasswordPromptScene,
     "errorscene": ErrorScene,
+    "banpromptscene": BanPromptScene,
+    "banrulesscene": BanRulesScene,
     "serverselectionscene": ServerSelectionScene,
     "unlockitemsscene": UnlockItemsScene,
     "unlockitemsentercodescene": UnlockItemsEnterCodeScene,

@@ -32,6 +32,12 @@ export class NetworkManager {
         console.log(`Subscribed to ${topic}`);
     }
 
+    subscribeUserQueue(username, queue, packetCallback) {
+        const topic = `/user/${username}/queue/${queue}`;
+        packetRegistry.addPacket(topic, packetCallback);
+        this.subscribe(topic);
+    }
+
     unsubscribe(topic) {
         const subscription = this.subscribedListeners.get(topic);
         if(subscription == null) {
@@ -68,7 +74,6 @@ export class NetworkManager {
 
         registerAllNetworkListeners(this.client);
 
-        // registry is shared between connections
         if(packetRegistry.getAllPackets().size === 0) {
             registerPackets();
         }

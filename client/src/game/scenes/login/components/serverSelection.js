@@ -4,11 +4,13 @@ import { SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS } from '../../sceneNames';
 import { displayLoading, removeLoading } from '../../loading/loadingHelper';
 import { connect, getManager } from '../../../../network/network';
 import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_THROW_SNOWBALL } from '../../../../network/topics';
-import packetRegistry from '../../../../network/packets/packetRegistry';
 import { ClientPenguin } from '../../../penguin/clientPenguin';
 import { receiveJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket';
 import { getApiUrl } from '../../../../network/serverUrl';
 import { receiveJoinServerPacket, sendJoinServerPacket } from '../../../../network/packets/world/joinServerPacket';
+import { receiveBannedMessagePacket } from '../../../../network/packets/world/bannedMessagePacket';
+import { receiveAutoBanPacket } from '../../../../network/packets/world/autoBanPacket';
+import { receiveWarningPacket } from '../../../../network/packets/world/warningPacket';
 import { displayError } from '../../error/errorHelper';
 import { SERVER_FULL } from '../../error/errorTypes';
 
@@ -264,10 +266,11 @@ export class ServerSelectionScene extends BaseScene {
 
 		const client = ClientPenguin.getClient();
 		networkManager.subscribe(CLIENT_CHAT);
-		packetRegistry.addPacket(`/user/${client.username}/queue/join_room`, receiveJoinRoomPacket);
-		networkManager.subscribe(`/user/${client.username}/queue/join_room`);
-		packetRegistry.addPacket(`/user/${client.username}/queue/join_server`, receiveJoinServerPacket);
-		networkManager.subscribe(`/user/${client.username}/queue/join_server`);
+		networkManager.subscribeUserQueue(client.username, "join_room", receiveJoinRoomPacket);
+		networkManager.subscribeUserQueue(client.username, "join_server", receiveJoinServerPacket);
+		networkManager.subscribeUserQueue(client.username, "banned_message", receiveBannedMessagePacket);
+		networkManager.subscribeUserQueue(client.username, "auto_ban", receiveAutoBanPacket);
+		networkManager.subscribeUserQueue(client.username, "warning", receiveWarningPacket);
 		networkManager.subscribe(CLIENT_ADD_PLAYER);
 		networkManager.subscribe(CLIENT_PLAY_ANIMATION)
 		networkManager.subscribe(CLIENT_STOP_ANIMATION);

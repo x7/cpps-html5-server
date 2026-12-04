@@ -1,0 +1,68 @@
+{
+    "inappropriate_words": {
+        "icon": "sadFace",
+        "title": "You used a rude or inappropriate word.",
+        "text": "This penguin account has been banned for %hours% hours.",
+        "button": "Ok"
+    },
+    "cheating": {
+        "icon": "prohibit",
+        "title": "You were caught cheating.",
+        "text": "This penguin account has been banned for %hours% hours.",
+        "button": "Ok"
+    },
+    "bullying": {
+        "icon": "sadFace",
+        "title": "You were disrespectful to others.",
+        "text": "This penguin account has been banned for %hours% hours.",
+        "button": "Ok"
+    },
+    "personal_info": {
+        "icon": "sadFace",
+        "title": "You shared personal information.",
+        "text": "This penguin account has been banned for %hours% hours.",
+        "button": "Ok"
+    },
+    "kick": {
+        "icon": "prohibit",
+        "title": "A Moderator removed you from this server.",
+        "text": "Please remember to follow the Club Penguin rules.",
+        "button": "Ok"
+    },
+    "warning": {
+        "icon": "surpriseFace",
+        "title": "Oops! You used a rude or inappropriate word.",
+        "text": "If you break a Club Penguin rule again, you may be banned.",
+        "button": "Rules",
+        "opensRules": true
+    },
+    "igloo_cleared": {
+        "icon": "iglooCleared",
+        "title": "A Moderator has cleared your igloo because it was inappropriate.",
+        "text": "Please remember to follow the Club Penguin rules.",
+        "button": "Ok"
+    },
+    "permanentText": "This penguin has been permanently banned for repeatedly not following the Club Penguin rules.",
+    "rules": {
+        "title": "Club Penguin Rules",
+        "rules": [
+            {
+                "title": "Respect others",
+                "description": "No bullying or being mean to others"
+            },
+            {
+                "title": "Chat nicely",
+                "description": "No rude or inappropriate language"
+            },
+            {
+                "title": "Stay safe online",
+                "description": "No sharing personal information"
+            },
+            {
+                "title": "Play fair",
+                "description": "No cheating or use of third party programs"
+            }
+        ],
+        "button": "Ok"
+    }
+}

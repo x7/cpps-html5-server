@@ -139,7 +139,14 @@ export class Penguin {
         this.destroyChat(5000);
     }
 
-    showChatBubble(text) {
+    // server blocked it, only we see it in the red bubble
+    showBannedChat(text) {
+        clearTimeout(this.destroyChatInterval);
+        this.showChatBubble(text.split("|").join(" "), "_banned");
+        this.destroyChat(5000);
+    }
+
+    showChatBubble(text, bubbleType = "") {
         if(this.currentChat != null) {
             this.currentChat.destroy();
         }
@@ -180,7 +187,7 @@ export class Penguin {
 
         const lines = Math.max(stringArray.length, 1);
         const height = Math.round(this.chatBubbleLineHeight * lines + 16);
-        this.createChatBubble(270, height, "interface_bottom_chat.png", 116);
+        this.createChatBubble(270, height, `interface_bottom_chat${bubbleType}.png`, 116, `interface_top_chat${bubbleType}.png`);
 
         this.chat = this.scene.add.text(this.chatBubbleX, this.chatBubblePointerY - height / 2 + 9, text);
         this.chat.text = (message === "" ? text : message.trimEnd());
@@ -199,7 +206,7 @@ export class Penguin {
             this.currentChat.destroy();
         }
 
-        this.createChatBubble(128, 68, "interface_bottom_chat_emote.png", 56);
+        this.createChatBubble(128, 68, "interface_bottom_chat_emote.png", 56, "interface_top_chat.png");
 
         const emojiData = this.sceneManager.getCurrentScene().cache.json.get("emoji-json");
         this.emoji = this.scene.add.sprite(this.chatBubbleX, this.chatBubblePointerY - 23.6, emojiData[emoji].texture_key, emojiData[emoji].texture_frame);
@@ -210,11 +217,11 @@ export class Penguin {
         this.destroyChat(5000);
     }
 
-    createChatBubble(width, height, pointerFrame, pointerRight) {
+    createChatBubble(width, height, pointerFrame, pointerRight, boxFrame) {
         this.interface_bottom_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY, "interface", pointerFrame, width, 40, 21, pointerRight, 0, 0);
         this.interface_bottom_chat_png.setOrigin(0.5, 0);
 
-        this.interface_top_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY - height, "interface", "interface_top_chat.png", width, height, 33, 48, 18, 2);
+        this.interface_top_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY - height, "interface", boxFrame, width, height, 33, 48, 18, 2);
         this.interface_top_chat_png.setOrigin(0.5, 0);
     }
 

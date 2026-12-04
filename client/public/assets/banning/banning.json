@@ -1,0 +1,209 @@
+{
+    "textures": [
+        {
+            "image": "banning-0.png",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1440,
+                "h": 1078
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "banning/button",
+                    "frame": {
+                        "x": 888,
+                        "y": 783,
+                        "w": 277,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 277,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 277,
+                        "h": 110
+                    }
+                },
+                {
+                    "filename": "banning/buttonDown",
+                    "frame": {
+                        "x": 0,
+                        "y": 968,
+                        "w": 277,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 277,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 277,
+                        "h": 110
+                    }
+                },
+                {
+                    "filename": "banning/buttonHover",
+                    "frame": {
+                        "x": 279,
+                        "y": 968,
+                        "w": 277,
+                        "h": 110
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 277,
+                        "h": 110
+                    },
+                    "sourceSize": {
+                        "w": 277,
+                        "h": 110
+                    }
+                },
+                {
+                    "filename": "banning/iglooCleared",
+                    "frame": {
+                        "x": 0,
+                        "y": 783,
+                        "w": 220,
+                        "h": 183
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 220,
+                        "h": 183
+                    },
+                    "sourceSize": {
+                        "w": 220,
+                        "h": 183
+                    }
+                },
+                {
+                    "filename": "banning/panel",
+                    "frame": {
+                        "x": 717,
+                        "y": 0,
+                        "w": 715,
+                        "h": 705
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 715,
+                        "h": 705
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 705
+                    }
+                },
+                {
+                    "filename": "banning/prohibit",
+                    "frame": {
+                        "x": 222,
+                        "y": 783,
+                        "w": 220,
+                        "h": 183
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 220,
+                        "h": 183
+                    },
+                    "sourceSize": {
+                        "w": 220,
+                        "h": 183
+                    }
+                },
+                {
+                    "filename": "banning/rulesPanel",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 715,
+                        "h": 781
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 715,
+                        "h": 781
+                    },
+                    "sourceSize": {
+                        "w": 715,
+                        "h": 781
+                    }
+                },
+                {
+                    "filename": "banning/sadFace",
+                    "frame": {
+                        "x": 444,
+                        "y": 783,
+                        "w": 220,
+                        "h": 183
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 220,
+                        "h": 183
+                    },
+                    "sourceSize": {
+                        "w": 220,
+                        "h": 183
+                    }
+                },
+                {
+                    "filename": "banning/surpriseFace",
+                    "frame": {
+                        "x": 666,
+                        "y": 783,
+                        "w": 220,
+                        "h": 183
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 220,
+                        "h": 183
+                    },
+                    "sourceSize": {
+                        "w": 220,
+                        "h": 183
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/Atlas-Packer"
+    }
+}
