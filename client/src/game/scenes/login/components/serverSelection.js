@@ -9,7 +9,7 @@ import { receiveJoinRoomPacket } from '../../../../network/packets/world/joinRoo
 import { getApiUrl } from '../../../../network/serverUrl';
 import { receiveJoinServerPacket, sendJoinServerPacket } from '../../../../network/packets/world/joinServerPacket';
 import { receiveBannedMessagePacket } from '../../../../network/packets/world/bannedMessagePacket';
-import { receiveAutoBanPacket } from '../../../../network/packets/world/autoBanPacket';
+import { receiveModerationPacket } from '../../../../network/packets/world/moderationPacket';
 import { receiveWarningPacket } from '../../../../network/packets/world/warningPacket';
 import { displayError } from '../../error/errorHelper';
 import { SERVER_FULL } from '../../error/errorTypes';
@@ -269,7 +269,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "join_room", receiveJoinRoomPacket);
 		networkManager.subscribeUserQueue(client.username, "join_server", receiveJoinServerPacket);
 		networkManager.subscribeUserQueue(client.username, "banned_message", receiveBannedMessagePacket);
-		networkManager.subscribeUserQueue(client.username, "auto_ban", receiveAutoBanPacket);
+		networkManager.subscribeUserQueue(client.username, "moderation", receiveModerationPacket);
 		networkManager.subscribeUserQueue(client.username, "warning", receiveWarningPacket);
 		networkManager.subscribe(CLIENT_ADD_PLAYER);
 		networkManager.subscribe(CLIENT_PLAY_ANIMATION)

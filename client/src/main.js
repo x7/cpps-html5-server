@@ -12,7 +12,6 @@ const config = {
     parent: 'game',
     width: 1520,
     height: 960,
-    resolution: window.devicePixelRatio || 1,
     dom: { 
         createContainer: true 
     },

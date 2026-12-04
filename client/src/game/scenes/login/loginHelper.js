@@ -42,7 +42,7 @@ export async function login({ username, password, scene }) {
                 "goToScene": null,
                 "goToSceneText": null,
                 "callback": () => {
-                    displayError({ key: response.errorKey });
+                    displayError({ key: response.errorKey, replacements: response.data ?? {} });
                 }
             });
             return;

@@ -1,0 +1,196 @@
+package org.awesome.database.operations;
+
+import org.awesome.database.Database;
+import org.awesome.util.PasswordHelper;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.ResultSetMetaData;
+import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ModerationOperations {
+    public static Map<String, Object> getModerator(String username) {
+        List<Map<String, Object>> rows = query("SELECT id, username, password, role FROM moderators WHERE LOWER(username) = LOWER(?)", username);
+        if(rows.isEmpty()) {
+            return null;
+        }
+
+        return rows.getFirst();
+    }
+
+    public static boolean createModerator(String username, String password, String role) {
+        return update("INSERT INTO moderators (username, password, role) VALUES (?, ?, ?)", username, PasswordHelper.hashPassword(password), role);
+    }
+
+    public static boolean changeModeratorPassword(String username, String password) {
+        return update("UPDATE moderators SET password = ? WHERE LOWER(username) = LOWER(?)", PasswordHelper.hashPassword(password), username);
+    }
+
+    public static void setLastLogin(String username) {
+        update("UPDATE moderators SET last_login_at = NOW() WHERE LOWER(username) = LOWER(?)", username);
+    }
+
+    public static List<Map<String, Object>> getModerators() {
+        return query("SELECT id, username, role, created_at, last_login_at FROM moderators ORDER BY id");
+    }
+
+    public static List<Map<String, Object>> searchPenguins(String search) {
+        return query("SELECT id, username, penguin_color FROM penguins WHERE username ILIKE ? ORDER BY LOWER(username) LIMIT 50", "%" + search + "%");
+    }
+
+    public static Map<String, Object> getPenguin(int id) {
+        List<Map<String, Object>> rows = query("SELECT id, username, email_address, penguin_color FROM penguins WHERE id = ?", id);
+        if(rows.isEmpty()) {
+            return null;
+        }
+
+        return rows.getFirst();
+    }
+
+    public static Map<String, Object> getActiveBan(int penguinId) {
+        String sql = """
+            SELECT id, moderator, reason, expires_at, created_at FROM bans
+            WHERE penguin_id = ? AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > NOW())
+            ORDER BY expires_at DESC NULLS FIRST LIMIT 1
+        """;
+        List<Map<String, Object>> rows = query(sql, penguinId);
+        if(rows.isEmpty()) {
+            return null;
+        }
+
+        return rows.getFirst();
+    }
+
+    public static List<Map<String, Object>> getBans(int penguinId) {
+        return query("SELECT id, moderator, reason, expires_at, created_at, revoked_by, revoked_at FROM bans WHERE penguin_id = ? ORDER BY created_at DESC", penguinId);
+    }
+
+    public static boolean addBan(int penguinId, String moderator, String reason, Integer hours) {
+        Timestamp expires = null;
+        if(hours != null) {
+            expires = Timestamp.from(Instant.now().plusSeconds(hours * 3600L));
+        }
+
+        return update("INSERT INTO bans (penguin_id, moderator, reason, expires_at) VALUES (?, ?, ?, ?)", penguinId, moderator, reason, expires);
+    }
+
+    public static boolean revokeBans(int penguinId, String moderator) {
+        return update("UPDATE bans SET revoked_by = ?, revoked_at = NOW() WHERE penguin_id = ? AND revoked_at IS NULL", moderator, penguinId);
+    }
+
+    public static void addLog(String moderator, String action, String target, String details) {
+        update("INSERT INTO moderation_log (moderator, action, target, details) VALUES (?, ?, ?, ?)", moderator, action, target, details);
+    }
+
+    public static List<Map<String, Object>> getLog(String action, String search, int beforeId, int limit) {
+        String sql = """
+            SELECT l.id, l.moderator, l.action, l.target, l.details, l.created_at, p.id AS target_id
+            FROM moderation_log l LEFT JOIN penguins p ON LOWER(p.username) = LOWER(l.target)
+            WHERE l.id < ? AND (? = '' OR l.action = ?)
+            AND (? = '' OR l.moderator ILIKE ? OR l.target ILIKE ? OR l.details ILIKE ?)
+            ORDER BY l.id DESC LIMIT ?
+        """;
+        String like = "%" + search + "%";
+
+        return query(sql, beforeId, action, action, search, like, like, like, limit);
+    }
+
+    public static List<Map<String, Object>> getLogForTarget(String username) {
+        return query("SELECT id, moderator, action, details, created_at FROM moderation_log WHERE LOWER(target) = LOWER(?) AND action <> 'login' ORDER BY id DESC LIMIT 100", username);
+    }
+
+    public static void addChat(String username, String room, String message, String status) {
+        update("INSERT INTO chat_log (username, room, message, status) VALUES (?, ?, ?, ?)", username, room, message, status);
+    }
+
+    public static List<Map<String, Object>> getChat(String username, String status, String search, int beforeId, int limit) {
+        String sql = """
+            SELECT c.id, c.username, c.room, c.message, c.status, c.created_at, p.id AS penguin_id, p.penguin_color
+            FROM chat_log c LEFT JOIN penguins p ON LOWER(p.username) = LOWER(c.username)
+            WHERE c.id < ? AND (? = '' OR LOWER(c.username) = LOWER(?)) AND (? = '' OR c.status = ?)
+            AND (? = '' OR c.message ILIKE ? OR c.username ILIKE ?)
+            ORDER BY c.id DESC LIMIT ?
+        """;
+        String like = "%" + search + "%";
+
+        return query(sql, beforeId, username, username, status, status, search, like, like, limit);
+    }
+
+    public static Map<String, Object> getChatCounts(String username) {
+        List<Map<String, Object>> rows = query("SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status <> 'sent') AS flagged FROM chat_log WHERE LOWER(username) = LOWER(?)", username);
+
+        return rows.getFirst();
+    }
+
+    public static Map<String, Object> getStats() {
+        String sql = """
+            SELECT
+                (SELECT COUNT(*) FROM penguins) AS players,
+                (SELECT COUNT(DISTINCT penguin_id) FROM bans WHERE revoked_at IS NULL AND (expires_at IS NULL OR expires_at > NOW())) AS active_bans,
+                (SELECT COUNT(*) FROM chat_log WHERE created_at > NOW() - INTERVAL '24 hours') AS messages_today,
+                (SELECT COUNT(*) FROM chat_log WHERE status <> 'sent' AND created_at > NOW() - INTERVAL '24 hours') AS flagged_today
+        """;
+
+        return query(sql).getFirst();
+    }
+
+    public static List<Map<String, Object>> getLogins(int penguinId) {
+        return query("SELECT created_at FROM sessions WHERE user_id = ? ORDER BY created_at DESC LIMIT 50", penguinId);
+    }
+
+    private static List<Map<String, Object>> query(String sql, Object... values) {
+        List<Map<String, Object>> rows = new ArrayList<>();
+        Connection connection = Database.getDatabase();
+        try(PreparedStatement statement = prepare(connection, sql, values); ResultSet resultSet = statement.executeQuery()) {
+            ResultSetMetaData columns = resultSet.getMetaData();
+            while(resultSet.next()) {
+                rows.add(readRow(resultSet, columns));
+            }
+        } catch (SQLException error) {
+            System.out.println("Moderation query failed: " + error.getMessage());
+        }
+
+        return rows;
+    }
+
+    private static Map<String, Object> readRow(ResultSet resultSet, ResultSetMetaData columns) throws SQLException {
+        Map<String, Object> row = new HashMap<>();
+        for(int i = 1; i <= columns.getColumnCount(); i++) {
+            Object value = resultSet.getObject(i);
+            if(value instanceof Timestamp timestamp) {
+                value = timestamp.toInstant().toString();
+            }
+
+            row.put(columns.getColumnLabel(i), value);
+        }
+
+        return row;
+    }
+
+    private static boolean update(String sql, Object... values) {
+        Connection connection = Database.getDatabase();
+        try(PreparedStatement statement = prepare(connection, sql, values)) {
+            statement.executeUpdate();
+            return true;
+        } catch (SQLException error) {
+            System.out.println("Moderation update failed: " + error.getMessage());
+            return false;
+        }
+    }
+
+    private static PreparedStatement prepare(Connection connection, String sql, Object... values) throws SQLException {
+        PreparedStatement statement = connection.prepareStatement(sql);
+        for(int i = 0; i < values.length; i++) {
+            statement.setObject(i + 1, values[i]);
+        }
+
+        return statement;
+    }
+}

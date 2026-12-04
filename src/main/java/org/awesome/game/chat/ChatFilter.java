@@ -70,7 +70,17 @@ public class ChatFilter {
         return warnings.merge(username, 1, Integer::sum);
     }
 
+    public static int getWarnings(String username) {
+        for(Map.Entry<String, Integer> entry : warnings.entrySet()) {
+            if(entry.getKey().equalsIgnoreCase(username)) {
+                return entry.getValue();
+            }
+        }
+
+        return 0;
+    }
+
     public static void clearWarnings(String username) {
-        warnings.remove(username);
+        warnings.keySet().removeIf(name -> name.equalsIgnoreCase(username));
     }
 }

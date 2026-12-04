@@ -24,8 +24,12 @@ public class ApiResponse {
     }
 
     public ApiResponse(ErrorKey errorKey, HttpStatus statusCode) {
+        this(errorKey, null, statusCode);
+    }
+
+    public ApiResponse(ErrorKey errorKey, Map<String, Object> data, HttpStatus statusCode) {
         this.apiResponseType = ApiResponseType.ERROR;
-        this.data = null;
+        this.data = data;
         this.errorKey = errorKey.getKey();
         this.statusCode = statusCode.value();
         this.statusText = statusCode.getReasonPhrase();

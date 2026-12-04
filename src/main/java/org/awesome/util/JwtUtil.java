@@ -79,6 +79,37 @@ public class JwtUtil {
         return tokens;
     }
 
+    public static String createModeratorToken(String username, String role) {
+        Date issuedAt = new Date();
+        Date expiration = new Date(System.currentTimeMillis() + 8L * 60L * 60L * 1000L);
+
+        return Jwts.builder()
+                .issuer("me")
+                .subject(username)
+                .audience().add("moderation-panel").and()
+                .notBefore(issuedAt)
+                .issuedAt(issuedAt)
+                .expiration(expiration)
+                .claim("type", "moderator")
+                .claim("role", role)
+                .id(UUID.randomUUID().toString())
+                .signWith(secretKey)
+                .compact();
+    }
+
+    public static Claims getModeratorClaims(String token) {
+        try {
+            Claims claims = Jwts.parser().verifyWith(secretKey).build().parseSignedClaims(token).getPayload();
+            if(!"moderator".equals(claims.get("type", String.class)) || !claims.getAudience().contains("moderation-panel")) {
+                return null;
+            }
+
+            return claims;
+        } catch (Exception error) {
+            return null;
+        }
+    }
+
     public static String refreshAccessToken(String refreshToken) {
         SecretKey key = secretKey;
 
