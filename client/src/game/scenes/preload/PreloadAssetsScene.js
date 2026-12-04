@@ -3,6 +3,11 @@ import { BaseScene } from "../baseScene.js";
 import { ASSET_TYPES } from "../../assets/assetTypes.js";
 import { displayLoading, removeLoading } from "../loading/loadingHelper.js";
 import * as SceneNames from "../sceneNames.js";
+import penguinAnimations from "../../../animations/penguin.json";
+import errorsJson from "../../gamedata/interfaces/errors.json";
+import audioJson from "../../gamedata/audio/audio.json";
+import emojisJson from "../../gamedata/chat/emojis.json";
+import safeChatJson from "../../gamedata/chat/safeChatMessages.json";
 
 /*
     Responsible for preloading some assets like penguin body animations and data (jsons etc)
@@ -33,46 +38,26 @@ export class PreloadAssetsScene extends BaseScene {
 		});
 
         this.assetManager.load({
-			"scene": this,
-			"type": ASSET_TYPES.JSON,
-			"name": "penguin-animations",
-			"paths": ["src/animations/penguin.json"]
-		});
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.JSON,
-            "name": "error-json",
-            "paths": ["src/game/gamedata/interfaces/errors.json"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.JSON,
-            "name": "audio-json",
-            "paths": ["src/game/gamedata/audio/audio.json"]
-        });
-
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.JSON,
-            "name": "emoji-json",
-            "paths": ["src/game/gamedata/chat/emojis.json"]
-        });
-
-        this.assetManager.load({
             "scene": this,
             "type": ASSET_TYPES.FONT,
             "name": "cpBurbankSmall",
             "paths": ["assets/fonts/cpBurbankSmall.ttf"]
         });
 
-        this.assetManager.load({
-            "scene": this,
-            "type": ASSET_TYPES.JSON,
-            "name": "safe-chat-json",
-            "paths": ["src/game/gamedata/chat/safeChatMessages.json"]
-        });
+        const inlineJsons = [
+            ["penguin-animations", penguinAnimations],
+            ["error-json", errorsJson],
+            ["audio-json", audioJson],
+            ["emoji-json", emojisJson],
+            ["safe-chat-json", safeChatJson]
+        ];
+        for(const [name, data] of inlineJsons) {
+            if(!this.cache.json.exists(name)) {
+                this.cache.json.add(name, data);
+            }
+
+            this.assetManager.loadedAssets.add(name);
+        }
     }
 
     createContent() {

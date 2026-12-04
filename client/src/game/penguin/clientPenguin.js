@@ -27,6 +27,8 @@ export class ClientPenguin extends Penguin {
         this.maxBuddies = 100;
         this.musicMuted = false;
         this.soundMuted = false;
+        this.epfMedals = 0;
+        this.epfCareerMedals = 0;
     }
 
     getPose(mouseX, mouseY) {
@@ -97,6 +99,14 @@ export class ClientPenguin extends Penguin {
 
     getAge() {
         return this.age;
+    }
+
+    getEpfMedals() {
+        return this.epfMedals;
+    }
+
+    getEpfCareerMedals() {
+        return this.epfCareerMedals;
     }
 
     getServerName() {

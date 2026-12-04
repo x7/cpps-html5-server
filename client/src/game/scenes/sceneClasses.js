@@ -62,6 +62,7 @@ import { DojoInstructionsScene } from "./closeups/dojoinstructions/dojoinstructi
 import { HotelElevatorScene } from "./closeups/hotelelevator/hotelelevator.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
+import { EpfHandbookScene } from "./closeups/epfhandbook/epfhandbook.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
 import { SkiHillCatalogScene } from "./catalogs/skihill/skihillcatalog.js";
 import { SkiLodgeCatalogScene } from "./catalogs/skilodge/skilodgecatalog.js";
@@ -73,6 +74,7 @@ import { NinjaCatalogScene } from "./catalogs/ninja/ninjacatalog.js";
 import { CostumeCatalogScene } from "./catalogs/costume/costumecatalog.js";
 import { PetShopCatalogScene } from "./catalogs/petshop/petshopcatalog.js";
 import { AdoptCatalogScene } from "./catalogs/adopt/adoptcatalog.js";
+import { EpfCatalogScene } from "./catalogs/epf/epfcatalog.js";
 import { TreasureBookScene } from "./catalogs/treasurebook/treasurebook.js";
 import { BookRoomScene } from "./world/rooms/bookroom/bookroom.js";
 import { LoungeScene } from "./world/rooms/lounge/lounge.js";
@@ -169,6 +171,7 @@ export const classScenes = {
     "hotelelevatorscene": HotelElevatorScene,
     "tourguidescene": TourGuideScene,
     "caveminedigposterscene": CaveMineDigPosterScene,
+    "epfhandbookscene": EpfHandbookScene,
     "covecatalogscene": CoveCatalogScene,
     "skihillcatalogscene": SkiHillCatalogScene,
     "skilodgecatalogscene": SkiLodgeCatalogScene,
@@ -180,6 +183,7 @@ export const classScenes = {
     "costumecatalogscene": CostumeCatalogScene,
     "petshopcatalogscene": PetShopCatalogScene,
     "adoptcatalogscene": AdoptCatalogScene,
+    "epfcatalogscene": EpfCatalogScene,
     "treasurebookscene": TreasureBookScene,
     "bookroomscene": BookRoomScene,
     "loungescene": LoungeScene,

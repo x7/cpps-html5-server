@@ -1,0 +1,78 @@
+{
+    "list": {"x": 380, "y": 261},
+    "content": {"x": 405, "y": 283},
+    "viewport": {"x": 400, "y": 280, "width": 868, "height": 485},
+    "scrollBar": {"x": 1281, "top": 314, "bottom": 731, "step": 16.54},
+    "close": {"x": 1333, "y": 84, "width": 46, "height": 47},
+    "medals": {"x": 1015, "y": 125, "fontSize": "87px", "color": "#7eecde"},
+    "careerMedals": {"x": 737, "y": 780, "fontSize": "47px", "color": "#1c2a28"},
+    "pages": [
+        {
+            "list": "epf_list1",
+            "tab": "epf_tab1",
+            "tabX": 78,
+            "tabY": 378,
+            "items": [
+                {"name": "EPF Earpiece", "x": 464, "y": 62},
+                {"name": "Delta Fedora", "x": 464, "y": 178},
+                {"name": "Delta Shades", "x": 464, "y": 238},
+                {"name": "Delta Suit", "x": 464, "y": 299},
+                {"name": "Delta Sneaks", "x": 464, "y": 360},
+                {"name": "Alpha Fedora", "x": 464, "y": 472},
+                {"name": "Alpha Shades", "x": 464, "y": 533},
+                {"name": "Alpha Suit", "x": 464, "y": 593},
+                {"name": "Alpha Sneaks", "x": 464, "y": 654}
+            ]
+        },
+        {
+            "list": "epf_list2",
+            "tab": "epf_tab2",
+            "tabX": 78,
+            "tabY": 449,
+            "items": [
+                {"name": "Delta Headset", "x": 869, "y": 337},
+                {"name": "Alpha Headset", "x": 869, "y": 398},
+                {"name": "H2O Pack", "x": 869, "y": 527},
+                {"name": "Range Finder", "x": 869, "y": 587},
+                {"name": "Tactical Gear", "x": 869, "y": 648},
+                {"name": "Tactical Boots", "x": 869, "y": 709}
+            ]
+        },
+        {
+            "list": "epf_list3",
+            "tab": "epf_tab3",
+            "tabX": 78,
+            "tabY": 523,
+            "items": [
+                {"name": "Comm Helmet", "x": 869, "y": 337},
+                {"name": "Sat-Pack", "x": 869, "y": 398},
+                {"name": "Comm Gear", "x": 869, "y": 458},
+                {"name": "Comm Boots", "x": 869, "y": 519}
+            ]
+        },
+        {
+            "list": "epf_list4",
+            "tab": "epf_tab4",
+            "tabX": 78,
+            "tabY": 596,
+            "items": [
+                {"name": "Optic Headset", "x": 869, "y": 340},
+                {"name": "Tech Coat", "x": 869, "y": 400},
+                {"name": "Tech Satchel", "x": 869, "y": 461},
+                {"name": "Tech-book 3000", "x": 869, "y": 522}
+            ]
+        },
+        {
+            "list": "epf_list5",
+            "tab": "epf_tab5",
+            "tabX": 78,
+            "tabY": 669,
+            "items": [
+                {"name": "Night Vision Goggles", "x": 869, "y": 340},
+                {"name": "Stealth Pack", "x": 869, "y": 400},
+                {"name": "Stealth Suit", "x": 869, "y": 461},
+                {"name": "Stealth Boots", "x": 869, "y": 522}
+            ]
+        }
+    ]
+}

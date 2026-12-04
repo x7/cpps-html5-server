@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { getApiUrl } from "../../../network/serverUrl";
 
 // for now its alerts til we finish errors
 
@@ -89,7 +90,7 @@ export async function registerPenguin({ username, password, secondPassword, emai
     }
 
     try {
-        const request = await fetch("http://localhost:8080/api/register", {
+        const request = await fetch(getApiUrl("register"), {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

@@ -1,6 +1,7 @@
 import { Client } from '@stomp/stompjs';
 import { NetworkManager } from './networkManager';
 import eventEmitter from '../util/eventEmitter';
+import { getWebSocketUrl } from "./serverUrl";
 
 let client = null;
 let clientManager = null;
@@ -8,7 +9,7 @@ let clientManager = null;
 export async function connect(username) {
     return new Promise((resolve, reject) => {
         client = new Client({
-            brokerURL: 'ws://localhost:8080/ws',
+            brokerURL: getWebSocketUrl(),
             reconnectDelay: 0,
             connectHeaders: {
                 "username": username

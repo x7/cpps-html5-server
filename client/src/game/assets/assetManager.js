@@ -90,6 +90,10 @@ export class AssetManager {
         this.game.textures.remove(name);
     }
 
+    getExtension(path) {
+        return path.split("?")[0].split("#")[0].split(".").pop();
+    }
+
     loadAudio({ scene, name, paths }) {
         const audioPath = paths[0];
 
@@ -98,7 +102,7 @@ export class AssetManager {
             return;
         }
 
-        const audioPathExtension = audioPath.split(".").pop();
+        const audioPathExtension = this.getExtension(audioPath);
         if(!ALLOWED_ASSET_EXTENSIONS.AUDIO.includes(audioPathExtension)) {
             console.log(`Invalid paths provided for ${name}. Unable to load audio`);
             return;
@@ -123,8 +127,8 @@ export class AssetManager {
             return;
         }
 
-        const imagePathExtension = imagePath.split(".").pop();
-        const dataPathExtension = dataPath.split(".").pop();
+        const imagePathExtension = this.getExtension(imagePath);
+        const dataPathExtension = this.getExtension(dataPath);
 
         if(!ALLOWED_ASSET_EXTENSIONS.BITMAP_FONT.includes(imagePathExtension) || !ALLOWED_ASSET_EXTENSIONS.BITMAP_FONT.includes(dataPathExtension)) {
             console.log(`Invalid paths provided for ${name}. Unable to load bitmapfont`);
@@ -142,7 +146,7 @@ export class AssetManager {
             return;
         }
 
-        const fontPathExtension = fontPath.split(".").pop();
+        const fontPathExtension = this.getExtension(fontPath);
         if(!ALLOWED_ASSET_EXTENSIONS.FONT.includes(fontPathExtension)) {
             console.log(`Invalid paths provided for ${name}. Unable to load font`);
             return;
@@ -159,7 +163,7 @@ export class AssetManager {
             return;
         }
 
-        const jsonPathExtension = jsonPath.split(".").pop();
+        const jsonPathExtension = this.getExtension(jsonPath);
         if(!ALLOWED_ASSET_EXTENSIONS.JSON.includes(jsonPathExtension)) {
             console.log(`Invalid paths provided for ${name}. Unable to load json`);
             return;
@@ -176,7 +180,7 @@ export class AssetManager {
             return;
         }
 
-        const packPathExtension = packPath.split(".").pop();
+        const packPathExtension = this.getExtension(packPath);
         if(!ALLOWED_ASSET_EXTENSIONS.PACK.includes(packPathExtension)) {
             console.log(`Invalid paths provided for ${name}. Unable to load pack`);
             return;
@@ -193,7 +197,7 @@ export class AssetManager {
             return;
         }
 
-        const imagePathExtension = imagePath.split(".").pop();
+        const imagePathExtension = this.getExtension(imagePath);
         if(!ALLOWED_ASSET_EXTENSIONS.IMAGE.includes(imagePathExtension)) {
             console.log(`Invalid paths provided for ${name}. Unable to load image`);
             return;

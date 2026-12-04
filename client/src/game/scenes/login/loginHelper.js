@@ -5,6 +5,7 @@ import { displayError } from "../error/errorHelper";
 import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INVALID_USERNAME_LENGTH, LOGIN_INVALID_PASSWORD_LENGTH, FAILED_TO_CONNECT_TO_SERVER } from "../error/errorTypes";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_LOGIN, SCENE_SERVER_SELECTION } from "../sceneNames.js";
+import { getApiUrl } from "../../../network/serverUrl";
 
 export async function login({ username, password, scene }) {
     const validUsername = validateUsername(username);
@@ -23,7 +24,7 @@ export async function login({ username, password, scene }) {
     displayLoading(SCENE_LOGIN, `Logging in as ${username}`);
 
     try {
-        const request = await fetch("http://localhost:8080/api/login", {
+        const request = await fetch(getApiUrl("login"), {
             method: 'POST',
             headers: {
                 "Content-Type": "application/json"

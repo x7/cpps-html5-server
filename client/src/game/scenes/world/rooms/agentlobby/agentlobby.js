@@ -2,9 +2,11 @@ import { createAnimation } from "../../../../../animations/animations";
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
+import { SCENE_CATALOG_EPF, SCENE_CLOSEUP_EPF_HANDBOOK, SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { isNewTriggerEntry } from "../../triggers/triggerHelper";
+import { showFeatureNotAdded } from "../../../error/errorHelper";
 
 const ROOM_SOUNDS = [
 	"agentlobby_sfx_PSA.mp3",
@@ -1746,7 +1748,26 @@ export class AgentLobbyScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_EVERYDAY_PHONING_FACILITY);
 		}]);
 
-		// TODO: missionsTrigger_mc doesn't go anywhere yet
+		this.physics.add.existing(agentlobbySpyDrills2);
+		this.triggers.push([agentlobbySpyDrills2, () => {
+			if(isNewTriggerEntry(this, "agentlobby_spy_drills")) {
+				showFeatureNotAdded();
+			}
+		}]);
+
+		this.physics.add.existing(agentlobbySystemDefender);
+		this.triggers.push([agentlobbySystemDefender, () => {
+			if(isNewTriggerEntry(this, "agentlobby_sys_def")) {
+				showFeatureNotAdded();
+			}
+		}]);
+
+		this.physics.add.existing(agentlobbyMissionsTrigger);
+		this.triggers.push([agentlobbyMissionsTrigger, () => {
+			if(isNewTriggerEntry(this, "agentlobby_missions")) {
+				showFeatureNotAdded();
+			}
+		}]);
 
 		// Setting all interactives sprites starts here
 		agentlobbySysDefBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -1821,10 +1842,6 @@ export class AgentLobbyScene extends RoomScene {
 			agentlobbySpyDrills4.chain({ key: "agentlobby_spy_drills_4_idle_play", startFrame: 10 });
 		});
 
-		agentlobbySpyDrillsBtn.on("pointerup", () => {
-			// TODO: spyDrillsRelease()
-		});
-
 		agentlobbySysDefBtn.on("pointerover", () => {
 			agentlobbySysDef4.chain();
 			agentlobbySysDef4.play("agentlobby_sys_def_4_sys_def_btn_over_in_play");
@@ -1837,10 +1854,6 @@ export class AgentLobbyScene extends RoomScene {
 			agentlobbySysDef4.chain({ key: "agentlobby_sys_def_4_idle_play", startFrame: 10 });
 		});
 
-		agentlobbySysDefBtn.on("pointerup", () => {
-			// TODO: systemDefenderRelease()
-		});
-
 		agentlobbyMissionsBtn.on("pointerout", () => {
 			agentlobbyMissions2.chain();
 			agentlobbyMissions2.play("agentlobby_missions_2_missions_btn_out_play");
@@ -1848,11 +1861,11 @@ export class AgentLobbyScene extends RoomScene {
 		});
 
 		agentlobbyEpfCatalogIcon.on("pointerup", () => {
-			// TODO: openEPFCatalog()
+			this.sceneManager.launch(SCENE_CATALOG_EPF);
 		});
 
 		agentlobbyEpfHandbookIcon.on("pointerup", () => {
-			// TODO: openEPFHandbook()
+			this.sceneManager.launch(SCENE_CLOSEUP_EPF_HANDBOOK);
 		});
 
 		agentlobbyAgentLobbyBtn.on("pointerover", () => {

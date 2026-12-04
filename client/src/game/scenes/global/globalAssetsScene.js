@@ -1,6 +1,7 @@
 import { createAnimation } from "../../animations/animations";
 import { BaseScene } from "../base/baseScene";
 import { ASSET_TYPES } from "../../assets/assetTypes";
+import penguinAnimationsUrl from "../../../animations/penguin.json?url&no-inline";
 
 export class GlobalAssetsScene extends BaseScene {
     constructor() {
@@ -31,7 +32,7 @@ export class GlobalAssetsScene extends BaseScene {
 			scene: this,
 			type: ASSET_TYPES.JSON,
 			name: "penguin-animations",
-			paths: ["src/animations/penguin.json"]
+			paths: [penguinAnimationsUrl]
 		});
     }
 
