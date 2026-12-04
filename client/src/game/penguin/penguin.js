@@ -57,9 +57,9 @@ export class Penguin {
 
         // Making the hitbox smaller
         this.body.setSize(95, 85, true);
-        this.body.setOffset(50, 35);
+        this.body.setOffset(58, 43);
         this.overlay.setSize(95, 85, true);
-        this.overlay.setOffset(50, 35);
+        this.overlay.setOffset(58, 43);
 
         // Collision checks
         this.body.setCollideWorldBounds(true);
@@ -139,7 +139,6 @@ export class Penguin {
         this.destroyChat(5000);
     }
 
-    // server blocked it, only we see it in the red bubble
     showBannedChat(text) {
         clearTimeout(this.destroyChatInterval);
         this.showChatBubble(text.split("|").join(" "), "_banned");

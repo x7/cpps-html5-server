@@ -54,6 +54,9 @@ export class RoomScene extends BaseScene {
 
         // add a shutdown event for stopping all music once this is called
         this.events.once("shutdown", this.audioManager.stopAllMusic, this.audioManager);
+        this.events.once("shutdown", () => {
+            this.assetManager.unloadRoomAssets(this);
+        });
         this.startUpdate = true;
     }
 

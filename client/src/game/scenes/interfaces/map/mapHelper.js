@@ -1,4 +1,5 @@
 import { addHint } from "../../hintHelper";
+import { showFeatureNotAdded } from "../../error/errorHelper";
 import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket";
 import {
     SCENE_ROOM_BEACH,
@@ -115,6 +116,8 @@ const MAP_HINTS = {
     "cat4_14": "w.map.igloos"
 };
 
+const UNDER_DEVELOPMENT = ["room14Hover", "room15Hover", "cat3_5", "cat4_14", "cat4_15"];
+
 const MAP_DESTINATIONS = {
     "cat1_1": SCENE_ROOM_SKI_HILL,
     "cat1_2": SCENE_ROOM_SKI_LODGE,
@@ -149,7 +152,6 @@ const MAP_DESTINATIONS = {
     "cat3_2": SCENE_ROOM_DANCE_CLUB,
     "cat3_3": SCENE_ROOM_LOUNGE,
     "cat3_4": SCENE_ROOM_DANCE_CLUB,
-    "cat3_5": SCENE_ROOM_PUFFLE_PARK,
     "cat3_6": SCENE_ROOM_PET_SHOP,
     "cat3_7": SCENE_ROOM_PET_SHOP,
     "cat3_8": SCENE_ROOM_PET_SHOP,
@@ -263,6 +265,14 @@ function toggleRoomEvents(scene, freeze) {
 export function addMapNavigation(scene) {
     for(const object of scene.children.list) {
         if(object.frame == null) {
+            continue;
+        }
+
+        if(UNDER_DEVELOPMENT.includes(object.frame.name)) {
+            object.setInteractive({ useHandCursor: true });
+            object.on("pointerup", () => {
+                showFeatureNotAdded();
+            });
             continue;
         }
 

@@ -900,10 +900,6 @@ export class MapScene extends BaseScene {
             mapAllIgloosLocationNormalHovered.visible = false;
         });
 
-        mapAllIgloosLocationNormalHovered.on("pointerdown", () => {
-            // sendJoinRoomPacket(SCENE_ROOM_TOWN);
-        });
-
         // Own Igloo
         mapOwnIglooLocationPng.on("pointerover", () => {
             mapOwnIglooLocationPng.visible = false;
@@ -913,10 +909,6 @@ export class MapScene extends BaseScene {
         mapOwnIglooLocationNormalHovered.on("pointerout", () => {
             mapOwnIglooLocationPng.visible = true;
             mapOwnIglooLocationNormalHovered.visible = false;
-        });
-
-        mapOwnIglooLocationNormalHovered.on("pointerdown", () => {
-            // sendJoinRoomPacket(SCENE_ROOM_TOWN);
         });
 
         // Docks

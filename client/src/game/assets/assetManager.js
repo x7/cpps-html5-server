@@ -7,6 +7,7 @@ export class AssetManager {
     constructor(game) {
         this.game = game;
         this.loadedAssets = new Set();
+        this.roomAssets = new Map();
     }
 
     load({ scene, type, name, paths }) {
@@ -17,6 +18,10 @@ export class AssetManager {
         if(ASSET_TYPES[type] == null) {
             console.log("Invalid asset type provided.");
             return;
+        }
+
+        if(paths[0].startsWith("assets/world/rooms/")) {
+            this.trackRoomAsset(scene, type, name);
         }
 
         if(this.exist(name)) {
@@ -75,6 +80,85 @@ export class AssetManager {
                 });
             }
         }
+    }
+
+    trackRoomAsset(scene, type, name) {
+        if(!this.roomAssets.has(name)) {
+            this.roomAssets.set(name, { type: type, scenes: new Set() });
+        }
+
+        this.roomAssets.get(name).scenes.add(scene.sys.settings.key);
+    }
+
+    unloadRoomAssets(scene) {
+        const sceneKey = scene.sys.settings.key;
+        const removedTextures = new Set();
+
+        for(const [name, asset] of this.roomAssets) {
+            if(!asset.scenes.delete(sceneKey) || asset.scenes.size > 0) {
+                continue;
+            }
+
+            this.removeAsset(name, asset.type, removedTextures);
+            this.roomAssets.delete(name);
+            this.loadedAssets.delete(name);
+        }
+
+        for(const animation of this.game.anims.anims.getArray()) {
+            if(animation.frames.length > 0 && removedTextures.has(animation.frames[0].textureKey)) {
+                this.game.anims.remove(animation.key);
+            }
+        }
+    }
+
+    removeAsset(name, type, removedTextures) {
+        if(type === ASSET_TYPES.AUDIO) {
+            this.removeAudio(name);
+            return;
+        }
+
+        if(type !== ASSET_TYPES.PACK) {
+            this.game.textures.remove(name);
+            this.game.cache.json.remove(name);
+            removedTextures.add(name);
+            return;
+        }
+
+        const pack = this.game.cache.json.get(name);
+        this.game.cache.json.remove(name);
+        if(pack == null) {
+            return;
+        }
+
+        for(const section of Object.values(pack)) {
+            if(section == null || section.files == null) {
+                continue;
+            }
+
+            for(const file of section.files) {
+                this.removePackFile(file, removedTextures);
+            }
+        }
+    }
+
+    removePackFile(file, removedTextures) {
+        if(file.type === "audio") {
+            this.removeAudio(file.key);
+            return;
+        }
+
+        if(file.type === "json") {
+            this.game.cache.json.remove(file.key);
+            return;
+        }
+
+        this.game.textures.remove(file.key);
+        removedTextures.add(file.key);
+    }
+
+    removeAudio(key) {
+        this.game.sound.removeByKey(key);
+        this.game.cache.audio.remove(key);
     }
 
     exist(name) {
