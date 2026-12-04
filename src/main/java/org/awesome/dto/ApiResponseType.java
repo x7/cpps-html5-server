@@ -1,4 +1,4 @@
-package org.awesome.enums;
+package org.awesome.dto;
 
 public enum ApiResponseType {
     SUCCESS,

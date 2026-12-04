@@ -13,7 +13,6 @@ package org.awesome.util.logger;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.awesome.enums.LoggerType;
 import org.awesome.util.TimeHelper;
 import org.awesome.util.config.ConfigHelper;
 import org.awesome.util.file.FileHelper;

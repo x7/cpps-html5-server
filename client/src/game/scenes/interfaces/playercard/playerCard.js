@@ -219,6 +219,5 @@ export class InterfacePlayerCardScene extends BaseScene {
         }
 
         this.background.setFrame(frame);
-        this.background.input?.hitArea.setSize(this.background.width, this.background.height);
     }
 }

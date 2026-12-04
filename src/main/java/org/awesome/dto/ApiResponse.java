@@ -1,7 +1,7 @@
 package org.awesome.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import org.awesome.enums.ApiResponseType;
+import org.awesome.game.errors.ErrorKey;
 import org.springframework.http.HttpStatus;
 
 import java.util.List;
@@ -11,22 +11,22 @@ import java.util.Map;
 public class ApiResponse {
     private final ApiResponseType apiResponseType;
     private final Map<String, Object> data;
-    private final String errorReason;
+    private final String errorKey;
     private final int statusCode;
     private final String statusText;
 
     public ApiResponse(Map<String, Object> data, HttpStatus statusCode) {
         this.apiResponseType = ApiResponseType.SUCCESS;
         this.data = data;
-        this.errorReason = null;
+        this.errorKey = null;
         this.statusCode = statusCode.value();
         this.statusText = statusCode.getReasonPhrase();
     }
 
-    public ApiResponse(String reason, HttpStatus statusCode) {
+    public ApiResponse(ErrorKey errorKey, HttpStatus statusCode) {
         this.apiResponseType = ApiResponseType.ERROR;
         this.data = null;
-        this.errorReason = reason;
+        this.errorKey = errorKey.getKey();
         this.statusCode = statusCode.value();
         this.statusText = statusCode.getReasonPhrase();
     }
@@ -39,8 +39,8 @@ public class ApiResponse {
         return this.data;
     }
 
-    public String getErrorReason() {
-        return this.errorReason;
+    public String getErrorKey() {
+        return this.errorKey;
     }
 
     public int getStatusCode() {

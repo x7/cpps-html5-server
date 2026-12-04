@@ -2,7 +2,7 @@ import { connect, getManager } from "../../../network/network.js";
 import { CLIENT_CONNECTION_DISCONNECTED } from "../../../network/topics.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { displayError } from "../error/errorHelper";
-import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INVALID_USERNAME_LENGTH, LOGIN_INVALID_PASSWORD_LENGTH, FAILED_TO_CONNECT_TO_SERVER } from "../error/errorTypes";
+import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED } from "../error/errorTypes";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_LOGIN, SCENE_SERVER_SELECTION } from "../sceneNames.js";
 import { getApiUrl } from "../../../network/serverUrl";
@@ -43,7 +43,7 @@ export async function login({ username, password, scene }) {
                 "goToScene": null,
                 "goToSceneText": null,
                 "callback": () => {
-                    displayError({ errorMessage: response.errorReason });
+                    displayError({ key: response.errorKey });
                 }
             });
             return;

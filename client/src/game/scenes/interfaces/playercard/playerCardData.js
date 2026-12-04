@@ -16,5 +16,5 @@ export const OTHER_MENU = [
     { type: "photo", text: "Backgrounds", row: 8 }
 ];
 
-export const MENU_ITEM = { x: 769, y: 143, rowHeight: 64, otherOffset: 264 };
+export const MENU_ITEM = { x: 769, y: 143, width: 266, rowHeight: 64, otherOffset: 264 };
 export const MENU_TEXT = { x: 902, y: 162.4 };

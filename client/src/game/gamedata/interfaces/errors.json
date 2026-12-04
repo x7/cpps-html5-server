@@ -1,11 +1,336 @@
 {
+    "server_connection_failed": {
+        "text": "Having trouble connecting? Please try again, or contact support if the problem continues.",
+        "color": "",
+        "redirect": "close"
+    },
+    "websocket_connection_failed": {
+        "text": "Connection timeout. Please choose another server or try again later.",
+        "color": "",
+        "redirect": "close"
+    },
+    "websocket_disconnected": {
+        "text": "Connection was lost.\nPlease click to learn more",
+        "color": "",
+        "redirect": "close"
+    },
+    "multi_connections": {
+        "text": "You can only have one Club Penguin window open at a time. Please close any other windows and tabs in your internet browser to connect.",
+        "color": "",
+        "redirect": "close"
+    },
+    "time_out": {
+        "text": "Auto Disconnect, your penguin has been idle for more than 10 minutes",
+        "color": "",
+        "redirect": "close"
+    },
+    "load_error": {
+        "text": "Load Error\nPlease clear your cache and try again",
+        "color": "",
+        "redirect": "close"
+    },
+    "default_error": {
+        "text": "There was an error",
+        "color": "",
+        "redirect": "close"
+    },
     "login_no_username_provided": {
-        "text": "You need to provide a username",
+        "text": "You must provide your Penguin Name to enter Club Penguin",
         "color": "",
         "redirect": "close"
     },
     "login_no_password_provided": {
-        "text": "You need to provide a password",
+        "text": "You must provide your password \nto enter Club Penguin",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_username_too_short": {
+        "text": "Your Penguin Name is too short. Please try again",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_username_too_long": {
+        "text": "Your Penguin Name is too long. Please try again",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_password_too_short": {
+        "text": "Your password is too short. \nPlease try again",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_password_too_long": {
+        "text": "Your password is too long. \nPlease try again",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_username_not_found": {
+        "text": "Penguin not found. Try Again?",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_information_doesnt_match": {
+        "text": "Incorrect Password. \nNOTE: Passwords are CaSe SeNsiTIVE",
+        "color": "",
+        "redirect": "close"
+    },
+    "name_not_allowed": {
+        "text": "Sorry, this name is not available. Please try again",
+        "color": "",
+        "redirect": "close"
+    },
+    "account_not_activate": {
+        "text": "Your account has not been activated",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_failed": {
+        "text": "Login Failed, please try at a later time",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_flooding": {
+        "text": "Maximum login attempts exceeded. Please try again in an hour",
+        "color": "",
+        "redirect": "close"
+    },
+    "login_flooding_daily": {
+        "text": "Maximum login attempts exceeded. Please try again in an hour",
+        "color": "",
+        "redirect": "close"
+    },
+    "password_save_prompt": {
+        "text": "Do not use this feature if\nyou are using a school, library,\nor public computer.\n\nAnyone that uses this computer will have access to your penguin.",
+        "color": "",
+        "redirect": "close"
+    },
+    "server_full": {
+        "text": "Sorry this server is full. Please select another server.",
+        "color": "",
+        "redirect": "close"
+    },
+    "room_full": {
+        "text": "Sorry this room is currently full",
+        "color": "",
+        "redirect": "close"
+    },
+    "game_full": {
+        "text": "Sorry, this game is full. Check back in a little while. Thank you for your patience!",
+        "color": "",
+        "redirect": "close"
+    },
+    "player_in_room": {
+        "text": "Please exit your game before leaving the room",
+        "color": "",
+        "redirect": "close"
+    },
+    "kick": {
+        "text": "A moderator has removed you from this server. Please be careful what you say and do online and remember to follow the Club Penguin rules.",
+        "color": "",
+        "redirect": "close"
+    },
+    "moderator_ban": {
+        "text": "A moderator has banned your account. Your ban will expire in: %number% hours",
+        "color": "",
+        "redirect": "close"
+    },
+    "game_cheat": {
+        "text": "The system has automatically removed you from the server. Please be careful what you say and do online and remember to follow the Club Penguin rules.",
+        "color": "",
+        "redirect": "close"
+    },
+    "auto_ban": {
+        "text": "Banned:\nThe server has automatically banned you for saying a bad word.\nYou Said: \"%badword%\"",
+        "color": "",
+        "redirect": "close"
+    },
+    "hacking_auto_ban": {
+        "text": "Banned:\nThe server has automatically banned you.\nReason: \"%reason%\"",
+        "color": "",
+        "redirect": "close"
+    },
+    "ban_duration": {
+        "text": "Banned:\nYou are banned for the next %0 %1",
+        "color": "",
+        "redirect": "close"
+    },
+    "ban_forever": {
+        "text": "Banned:\nYou are banned forever",
+        "color": "",
+        "redirect": "close"
+    },
+    "ban_an_hour": {
+        "text": "Banned:\nYour ban will expire within the hour",
+        "color": "",
+        "redirect": "close"
+    },
+    "time_warning": {
+        "text": "You have %number% minutes remaining on the Club Penguin Timer. Have fun!",
+        "color": "",
+        "redirect": "close"
+    },
+    "no_play_time": {
+        "text": "Time's up. Thanks for playing! Check out the Community section of the website for fun ways to spend your time outside of Club Penguin.",
+        "color": "",
+        "redirect": "close"
+    },
+    "play_time_over": {
+        "text": "Time's up. Thanks for playing! Check out the Community section of the website for fun ways to spend your time outside of Club Penguin.",
+        "color": "",
+        "redirect": "close"
+    },
+    "out_play_time": {
+        "text": "You can only play between the hours of %0 and %1.",
+        "color": "",
+        "redirect": "close"
+    },
+    "grounded": {
+        "text": "You cannot play because you're currently grounded.",
+        "color": "",
+        "redirect": "close"
+    },
+    "not_member": {
+        "text": "Oops! You need to purchase a membership to buy %type%. We would love to have you join. Click the button below to see more about membership",
+        "color": "",
+        "redirect": "close"
+    },
+    "not_enough_coins": {
+        "text": "You need more coins",
+        "color": "",
+        "redirect": "close"
+    },
+    "not_enough_medals": {
+        "text": "You don't have enough medals to obtain this item.",
+        "color": "",
+        "redirect": "close"
+    },
+    "item_in_house": {
+        "text": "You already have this item",
+        "color": "",
+        "redirect": "close"
+    },
+    "item_not_exist": {
+        "text": "This item is not currently available.",
+        "color": "",
+        "redirect": "close"
+    },
+    "buddy_limit": {
+        "text": "Sorry, you may only have %number% buddies. Please remove some buddies to add more",
+        "color": "",
+        "redirect": "close"
+    },
+    "puffle_limit_m": {
+        "text": "Sorry, you may only have a maximum of %number% puffles",
+        "color": "",
+        "redirect": "close"
+    },
+    "puffle_limit_nm": {
+        "text": "Sorry, you must be a member to have more than %number% puffles",
+        "color": "",
+        "redirect": "close"
+    },
+    "max_igloo_furniture_error": {
+        "text": "Sorry, your igloo may only contain %number% items. Please remove an item to add this item.",
+        "color": "",
+        "redirect": "close"
+    },
+    "max_stampbook_cover_items": {
+        "text": "Only %number% items can be stuck on the cover at once.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_connection_lost": {
+        "text": "Lost connection. If you have not clicked \"Done\", you can reuse this code at another time.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_already_have_item": {
+        "text": "You already have this item.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_server_full": {
+        "text": "The server is full. Please try again later.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_book_id_not_exist": {
+        "text": "That book does not exist.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_book_already_redeemed": {
+        "text": "You have already unlocked this book.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_wrong_book_answer": {
+        "text": "You have entered an incorrect answer.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_book_too_many_attempts": {
+        "text": "An incorrect answer has been entered 5 times. Please try again later.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_code_not_found": {
+        "text": "The code you have entered is incorrect.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_code_already_redeemed": {
+        "text": "The code you entered has already been used.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_too_many_attempts": {
+        "text": "An incorrect code has been entered 5 times. Please try again in\n45 minutes.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_catalog_not_available": {
+        "text": "Sorry, the catalog you're looking for is not available yet. Please try again at a later date.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_puffles_max": {
+        "text": "You already have the maximum number of puffles.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_puffle_invalid": {
+        "text": "Please choose a different puffle name.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_puffle_code_max": {
+        "text": "You can only redeem one puffle per code.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_code_too_short": {
+        "text": "The code is too short.\nIt must be at least 9 characters.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_code_too_long": {
+        "text": "The code is too long.\nIt must be 16 characters or shorter.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_no_exclusive_redeems": {
+        "text": "You've chosen all of your Super Exclusive bonus items.",
+        "color": "",
+        "redirect": "close"
+    },
+    "redemption_code_expired": {
+        "text": "The code you have entered has expired",
+        "color": "",
+        "redirect": "close"
+    },
+    "room_not_available": {
+        "text": "This room is still under development. Try again later.",
         "color": "",
         "redirect": "close"
     },

@@ -4,7 +4,7 @@ import { FEATURE_NOT_ADDED } from "./errorTypes";
 
 let errors = null;
 
-export function displayError({ errorMessage = "No error message provided", key = null }) {
+export function displayError({ errorMessage = "No error message provided", key = null, replacements = {} }) {
     const sceneManager = getSceneManager();
     const gameManager = getGameManager();
 
@@ -12,8 +12,20 @@ export function displayError({ errorMessage = "No error message provided", key =
         errors = gameManager.getGame().cache.json.get("error-json");
     }
 
-    console.log(errorMessage)
-    sceneManager.launch(SCENE_ERROR, { "message": (key == null ? errorMessage : errors[key].text) });
+    sceneManager.launch(SCENE_ERROR, { "message": getErrorText(key, errorMessage, replacements) });
+}
+
+function getErrorText(key, errorMessage, replacements) {
+    if(key == null || errors[key] == null) {
+        return errorMessage;
+    }
+
+    let text = errors[key].text;
+    for(const placeholder in replacements) {
+        text = text.replaceAll(placeholder, replacements[placeholder]);
+    }
+
+    return text;
 }
 
 export function removeError() {

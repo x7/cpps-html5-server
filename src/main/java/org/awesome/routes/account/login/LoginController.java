@@ -3,6 +3,7 @@ package org.awesome.routes.account.login;
 import org.awesome.dto.ApiResponse;
 import org.awesome.dto.PenguinData;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.util.JwtUtil;
 import org.awesome.util.PasswordHelper;
 import org.springframework.http.HttpStatus;
@@ -25,12 +26,12 @@ public class LoginController {
 
         PenguinData penguinData = PenguinOperations.getPenguinByUsername(username);
         if(penguinData == null) {
-            ApiResponse apiResponse = new ApiResponse("No penguin found with this username", HttpStatus.BAD_REQUEST);
+            ApiResponse apiResponse = new ApiResponse(ErrorKey.LOGIN_USERNAME_NOT_FOUND, HttpStatus.BAD_REQUEST);
             return ResponseEntity.badRequest().body(apiResponse);
         }
 
         if(!PasswordHelper.checkPassword(password, penguinData.getPassword())) {
-            ApiResponse apiResponse = new ApiResponse("Invalid login provided", HttpStatus.BAD_REQUEST);
+            ApiResponse apiResponse = new ApiResponse(ErrorKey.LOGIN_INFORMATION_DOESNT_MATCH, HttpStatus.BAD_REQUEST);
             return ResponseEntity.badRequest().body(apiResponse);
         }
 

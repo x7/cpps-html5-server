@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../assets/assetTypes';
 import { SCENE_ROOM_TOWN, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS } from '../../sceneNames';
 import { displayLoading, removeLoading } from '../../loading/loadingHelper';
 import { connect, getManager } from '../../../../network/network';
-import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_TEST } from '../../../../network/topics';
+import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_TEST, CLIENT_THROW_SNOWBALL } from '../../../../network/topics';
 import packetRegistry from '../../../../network/packets/packetRegistry';
 import { ClientPenguin } from '../../../penguin/clientPenguin';
 import { receiveJoinRoomPacket, sendJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket';
@@ -261,6 +261,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribe(CLIENT_ADD_PLAYER);
 		networkManager.subscribe(CLIENT_PLAY_ANIMATION)
 		networkManager.subscribe(CLIENT_STOP_ANIMATION);
+		networkManager.subscribe(CLIENT_THROW_SNOWBALL);
 		networkManager.subscribe(CLIENT_DISCONNECT);
 		networkManager.subscribe(CLIENT_LEAVE_ROOM);
 		sendJoinRoomPacket(SCENE_ROOM_TOWN);

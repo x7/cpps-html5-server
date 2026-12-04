@@ -11,6 +11,7 @@ import { clearChatLog } from "../../../game/scenes/interfaces/interfaceHelper.js
 import eventEmitter from "../../../util/eventEmitter.js";
 import { SceneManager } from "../../../game/scenes/sceneManager.js";
 import { getSceneManager } from "../../../main.js";
+import { displayError } from "../../../game/scenes/error/errorHelper.js";
 
 let joiningRoom = null;
 
@@ -24,7 +25,14 @@ export function receiveJoinRoomPacket(response) {
     }
     
     if(!packet.success) {
-        console.log('failed to join room')
+        removeLoading({
+            currentScene: getSceneManager().getCurrentScene(),
+            goToScene: null,
+            goToSceneText: null,
+            callback: () => {
+                displayError({ key: packet.errorKey });
+            }
+        });
         return;
     }
 

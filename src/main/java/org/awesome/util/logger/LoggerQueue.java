@@ -1,6 +1,5 @@
 package org.awesome.util.logger;
 
-import org.awesome.enums.LoggerType;
 
 public class LoggerQueue {
     private final String message;

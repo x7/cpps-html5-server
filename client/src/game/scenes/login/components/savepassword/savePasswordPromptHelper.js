@@ -1,3 +1,17 @@
+import { enableRememberMeBoxes } from "../../loginHelper.js";
+import { SCENE_LOGIN, SCENE_LOGIN_SHARED_PASSWORD } from "../../../sceneNames.js";
+
+export function closeSavePasswordPrompt(scene, savePassword) {
+    scene.time.delayedCall(0, () => {
+        if(savePassword) {
+            enableRememberMeBoxes(scene.sceneManager.get(SCENE_LOGIN));
+        }
+
+        scene.sceneManager.resume(SCENE_LOGIN);
+        scene.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
+    });
+}
+
 export function showWarningImage(scene, index) {
     const allWarningImages = getWarningImages();
     const warningImage = allWarningImages[index];

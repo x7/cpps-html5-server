@@ -3,6 +3,7 @@ package org.awesome.websocket.packets.world;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.dto.Player;
+import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
 import org.awesome.websocket.packets.PacketHandler;
@@ -39,7 +40,7 @@ public class JoinRoomPacket implements PacketHandler {
             Map<String, Object> response = new HashMap<>();
             response.put("packet", "join_room");
             response.put("success", false);
-            response.put("errorMessage", "This room is under still development. Try again later.");
+            response.put("errorKey", ErrorKey.ROOM_NOT_AVAILABLE.getKey());
             messagingTemplate.convertAndSendToUser(penguinData.get("username").toString(),"/queue/join_room", response);
             return;
         }

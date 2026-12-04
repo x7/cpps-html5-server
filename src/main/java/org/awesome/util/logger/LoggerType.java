@@ -1,4 +1,4 @@
-package org.awesome.enums;
+package org.awesome.util.logger;
 
 public enum LoggerType {
     SUCCESS,

@@ -1,8 +1,7 @@
-import { showWarningImage, getWarningImages } from './savePasswordPromptHelper.js';
-import { enableRememberMeBoxes } from '../../loginHelper.js';
+import { closeSavePasswordPrompt, showWarningImage, getWarningImages } from './savePasswordPromptHelper.js';
 import { BaseScene } from '../../../baseScene.js';
 import { ASSET_TYPES } from '../../../../assets/assetTypes.js';
-import { SCENE_LOGIN, SCENE_LOGIN_SHARED_PASSWORD } from '../../../sceneNames.js';
+import { SCENE_LOGIN_SHARED_PASSWORD } from '../../../sceneNames.js';
 
 export class LoginSavePasswordPromptScene extends BaseScene {
 	constructor() {
@@ -91,10 +90,8 @@ export class LoginSavePasswordPromptScene extends BaseScene {
             loginSavePasswordSavePasswordButtonHover.visible = false;
         });
 
-        loginSavePasswordSavePasswordButtonHover.on("pointerdown", () => {
-            enableRememberMeBoxes(this.sceneManager.get("LoginScene"));
-            this.sceneManager.resume(SCENE_LOGIN);
-            this.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
+        loginSavePasswordSavePasswordButtonHover.on("pointerup", () => {
+            closeSavePasswordPrompt(this, true);
         });
 
         loginSavePasswordDontSavePasswordButton.on("pointerover", () => {
@@ -107,9 +104,8 @@ export class LoginSavePasswordPromptScene extends BaseScene {
             loginSavePasswordDontSavePasswordButtonHover.visible = false;
         });
 
-        loginSavePasswordDontSavePasswordButtonHover.on("pointerdown", () => {
-            this.sceneManager.resume(SCENE_LOGIN);
-            this.sceneManager.stop(SCENE_LOGIN_SHARED_PASSWORD);
+        loginSavePasswordDontSavePasswordButtonHover.on("pointerup", () => {
+            closeSavePasswordPrompt(this, false);
         });
 
         loginSavePasswordLearnMoreButton.on("pointerover", () => {
@@ -122,7 +118,7 @@ export class LoginSavePasswordPromptScene extends BaseScene {
             loginSavePasswordLearnMoreButtonHover.visible = false;
         });
 
-        loginSavePasswordLearnMoreButtonHover.on("pointerdown", () => {
+        loginSavePasswordLearnMoreButtonHover.on("pointerup", () => {
             // learn more page redirect here + close scene
         });
 
@@ -136,9 +132,8 @@ export class LoginSavePasswordPromptScene extends BaseScene {
             loginSavePasswordExitButtonHover.visible = false;
         });
 
-        loginSavePasswordExitButtonHover.on("pointerdown", () => {
-            this.sceneManager.stop('LoginSavePasswordPromptScene');
-            this.sceneManager.resume('LoginScene');
+        loginSavePasswordExitButtonHover.on("pointerup", () => {
+            closeSavePasswordPrompt(this, false);
         });
         // All interactive events end here
 

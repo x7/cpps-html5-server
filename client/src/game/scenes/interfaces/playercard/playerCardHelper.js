@@ -45,7 +45,8 @@ export function createSortMenu(scene, parent) {
     safeArea.setOrigin(0, 0);
     safeArea.setInteractive();
 
-    scene.sortMenu.add([blocker, safeArea]);
+    const menuArea = addMenuArea(scene, MENU_ITEM.x, 0, SORT_MENU.length);
+    scene.sortMenu.add([blocker, safeArea, menuArea]);
 
     for(let row = 0; row < SORT_MENU.length; row++) {
         const item = SORT_MENU[row];
@@ -56,6 +57,8 @@ export function createSortMenu(scene, parent) {
         });
     }
 
+    scene.otherMenu.add(addMenuArea(scene, MENU_ITEM.x + MENU_ITEM.otherOffset, OTHER_MENU[0].row, OTHER_MENU.length));
+
     for(const item of OTHER_MENU) {
         addMenuItem(scene, scene.otherMenu, item, item.row, MENU_ITEM.otherOffset);
     }
@@ -63,6 +66,14 @@ export function createSortMenu(scene, parent) {
     scene.sortMenu.add(scene.otherMenu);
     parent.add(scene.sortMenu);
     closeSortMenu(scene);
+}
+
+function addMenuArea(scene, x, firstRow, rows) {
+    const area = scene.add.zone(x, MENU_ITEM.y + firstRow * MENU_ITEM.rowHeight, MENU_ITEM.width, rows * MENU_ITEM.rowHeight);
+    area.setOrigin(0, 0);
+    area.setInteractive();
+
+    return area;
 }
 
 function addMenuItem(scene, parent, item, row, offset) {

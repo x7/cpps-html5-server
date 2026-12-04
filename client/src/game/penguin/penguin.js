@@ -33,8 +33,8 @@ export class Penguin {
         this.destroyChatInterval = null;
 
         // chat bubble config
-        this.chatBubbleX = 10;
-        this.chatBubblePointerY = -80;
+        this.chatBubbleX = 0;
+        this.chatBubblePointerY = -96;
         this.chatBubbleTextWidth = 242;
         this.chatBubbleFontSize = 21;
         this.chatBubbleLineHeight = 25.2;
@@ -179,16 +179,16 @@ export class Penguin {
         }
 
         const lines = Math.max(stringArray.length, 1);
-        const height = this.chatBubbleLineHeight * lines + 16;
+        const height = Math.round(this.chatBubbleLineHeight * lines + 16);
         this.createChatBubble(270, height, "interface_bottom_chat.png", 116);
 
-        this.chat = this.scene.add.text(this.chatBubbleX, this.chatBubblePointerY - height + 10, text);
+        this.chat = this.scene.add.text(this.chatBubbleX, this.chatBubblePointerY - height / 2 + 9, text);
         this.chat.text = (message === "" ? text : message.trimEnd());
         this.chat.setFontFamily(this.chatBubbleFont);
         this.chat.setFontSize(this.chatBubbleFontSize);
         this.chat.setColor("#000000");
         this.chat.setAlign("center");
-        this.chat.setOrigin(0.5, 0);
+        this.chat.setOrigin(0.5, 0.5);
 
         this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.chat]);
         this.penguinContainer.add(this.currentChat);
@@ -214,7 +214,7 @@ export class Penguin {
         this.interface_bottom_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY, "interface", pointerFrame, width, 40, 21, pointerRight, 0, 0);
         this.interface_bottom_chat_png.setOrigin(0.5, 0);
 
-        this.interface_top_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY - height, "interface", "interface_top_chat.png", width, height, 33, 48, 18, 0);
+        this.interface_top_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY - height, "interface", "interface_top_chat.png", width, height, 33, 48, 18, 2);
         this.interface_top_chat_png.setOrigin(0.5, 0);
     }
 

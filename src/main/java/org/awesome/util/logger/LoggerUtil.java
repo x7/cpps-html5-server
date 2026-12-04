@@ -1,6 +1,5 @@
 package org.awesome.util.logger;
 
-import org.awesome.enums.LoggerType;
 import org.awesome.util.constants.Colors;
 
 import java.io.PrintWriter;
