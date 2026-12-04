@@ -1,6 +1,5 @@
-import { sendChatPacket } from "../../../../network/packets/world/chatPacket";
-import { EMOJI_ANGRY_FACE, EMOJI_BIRTHDAY_CAKE, EMOJI_COFFEE_CUP, EMOJI_FROWN_FACE, EMOJI_GAME_STICK, EMOJI_GREEN_CLOVER, EMOJI_HAPPY_FACE, EMOJI_LIGHTBULB, EMOJI_LONELY_FACE, EMOJI_PINK_ICECREAM, EMOJI_PIZZA, EMOJI_POPCORN, EMOJI_RED_HEART, EMOJI_SHOCKED_FACE, EMOJI_SMILE_FACE, EMOJI_STRAIGHT_FACE, EMOJI_TOUNGE_OUT_FACE, EMOJI_VOMIT_FACE, EMOJI_WINK_FACE, EMOJI_YELLOW_FLOWER } from "../../../gamedata/chat/emojiConstants";
-import { ClientPenguin } from "../../../penguin/clientPenguin";
+import { sendEmoji } from "../interfaceHelper";
+import { EMOJI_ANGRY_FACE, EMOJI_BIRTHDAY_CAKE, EMOJI_COFFEE_CUP, EMOJI_CONFUSED_FACE, EMOJI_FROWN_FACE, EMOJI_GAME_STICK, EMOJI_GREEN_CLOVER, EMOJI_HAPPY_FACE, EMOJI_LIGHTBULB, EMOJI_LONELY_FACE, EMOJI_PINK_ICECREAM, EMOJI_PIZZA, EMOJI_POPCORN, EMOJI_RED_HEART, EMOJI_SHOCKED_FACE, EMOJI_SMILE_FACE, EMOJI_STRAIGHT_FACE, EMOJI_TOUNGE_OUT_FACE, EMOJI_VOMIT_FACE, EMOJI_WINK_FACE, EMOJI_YELLOW_FLOWER } from "../../../gamedata/chat/emojiConstants";
 import { BaseScene } from "../../baseScene";
 import { SCENE_INTERFACE_EMOJIS } from "../../sceneNames";
 
@@ -289,8 +288,6 @@ export class InterfaceEmojiScene extends BaseScene {
         interfaceEmojiYellowFlowerButton.setInteractive({ useHandCursor: true });
         // Setting all interactives sprites ends here
 
-        const client = ClientPenguin.getClient();
-
         // All interactive events start here
         // Happy Face
         interfaceEmojiHappyFaceButton.on("pointerover", () => {
@@ -304,8 +301,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiHappyFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_HAPPY_FACE);
-            sendChatPacket("", EMOJI_HAPPY_FACE);
+            sendEmoji(EMOJI_HAPPY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -321,8 +317,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiSmileFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_SMILE_FACE);
-            sendChatPacket("", EMOJI_SMILE_FACE);
+            sendEmoji(EMOJI_SMILE_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -338,8 +333,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiCoffeeCupButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_COFFEE_CUP);
-            sendChatPacket("", EMOJI_COFFEE_CUP);
+            sendEmoji(EMOJI_COFFEE_CUP);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -355,8 +349,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiStraightFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_STRAIGHT_FACE);
-            sendChatPacket("", EMOJI_STRAIGHT_FACE);
+            sendEmoji(EMOJI_STRAIGHT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -372,8 +365,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiSadFrownFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_FROWN_FACE);
-            sendChatPacket("", EMOJI_FROWN_FACE);
+            sendEmoji(EMOJI_FROWN_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -389,8 +381,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiGamingButton.on("pointerdown", () => {
-           client.sendChatEmoji(EMOJI_GAME_STICK);
-           sendChatPacket("", EMOJI_GAME_STICK);
+           sendEmoji(EMOJI_GAME_STICK);
            this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -406,8 +397,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiShockedFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_SHOCKED_FACE);
-            sendChatPacket("", EMOJI_SHOCKED_FACE);
+            sendEmoji(EMOJI_SHOCKED_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -423,8 +413,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiTongueFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_TOUNGE_OUT_FACE);
-            sendChatPacket("", EMOJI_TOUNGE_OUT_FACE);
+            sendEmoji(EMOJI_TOUNGE_OUT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -440,8 +429,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiPopcornButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_POPCORN);
-            sendChatPacket("", EMOJI_POPCORN);
+            sendEmoji(EMOJI_POPCORN);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -457,8 +445,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiWinkFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_WINK_FACE);
-            sendChatPacket("", EMOJI_WINK_FACE);
+            sendEmoji(EMOJI_WINK_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -474,8 +461,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiVomitFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_VOMIT_FACE);
-            sendChatPacket("", EMOJI_VOMIT_FACE);
+            sendEmoji(EMOJI_VOMIT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -491,8 +477,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiPizzaButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_PIZZA);
-            sendChatPacket("", EMOJI_PIZZA);
+            sendEmoji(EMOJI_PIZZA);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -508,8 +493,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiAngryFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_ANGRY_FACE);
-            sendChatPacket("", EMOJI_ANGRY_FACE);
+            sendEmoji(EMOJI_ANGRY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -525,8 +509,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiLonelyFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_LONELY_FACE);
-            sendChatPacket("", EMOJI_LONELY_FACE);
+            sendEmoji(EMOJI_LONELY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -542,8 +525,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiPinkIceCreamButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_PINK_ICECREAM);
-            sendChatPacket("", EMOJI_PINK_ICECREAM);
+            sendEmoji(EMOJI_PINK_ICECREAM);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -559,8 +541,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiSidewardsStraightFaceButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_STRAIGHT_FACE);
-            sendChatPacket("", EMOJI_STRAIGHT_FACE);
+            sendEmoji(EMOJI_CONFUSED_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -576,8 +557,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiBirthdayCakeButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_BIRTHDAY_CAKE);
-            sendChatPacket("", EMOJI_BIRTHDAY_CAKE);
+            sendEmoji(EMOJI_BIRTHDAY_CAKE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -593,8 +573,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiGreenLeafButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_GREEN_CLOVER);
-            sendChatPacket("", EMOJI_GREEN_CLOVER);
+            sendEmoji(EMOJI_GREEN_CLOVER);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -610,8 +589,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiRedHeartButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_RED_HEART);
-            sendChatPacket("", EMOJI_RED_HEART);
+            sendEmoji(EMOJI_RED_HEART);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -627,8 +605,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiLightbulbButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_LIGHTBULB);
-            sendChatPacket("", EMOJI_LIGHTBULB);
+            sendEmoji(EMOJI_LIGHTBULB);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
 
@@ -644,8 +621,7 @@ export class InterfaceEmojiScene extends BaseScene {
         });
 
         interfaceEmojiYellowFlowerButton.on("pointerdown", () => {
-            client.sendChatEmoji(EMOJI_YELLOW_FLOWER);
-            sendChatPacket("", EMOJI_YELLOW_FLOWER);
+            sendEmoji(EMOJI_YELLOW_FLOWER);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
         // All interactive events ends here

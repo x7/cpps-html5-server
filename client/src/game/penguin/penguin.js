@@ -210,6 +210,9 @@ export class Penguin {
 
         const emojiData = this.sceneManager.getCurrentScene().cache.json.get("emoji-json");
         this.emoji = this.scene.add.sprite(this.chatBubbleX, this.chatBubblePointerY - 23.6, emojiData[emoji].texture_key, emojiData[emoji].texture_frame);
+        if(emojiData[emoji].sound != null) {
+            this.scene.audioManager.play(emojiData[emoji].sound);
+        }
 
         this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.emoji]);
         this.penguinContainer.add(this.currentChat);

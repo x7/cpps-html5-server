@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from "../../assets/assetTypes";
 import { addHint } from "../hintHelper";
 import { BaseScene } from "../baseScene";
-import { createChatLogLines, dragChatLog, moveSnowballCrosshair, releaseChatLog, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { createChatLogLines, dragChatLog, handleEmojiShortcut, moveSnowballCrosshair, releaseChatLog, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
 import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
@@ -25,6 +25,13 @@ export class InterfaceScene extends BaseScene {
             type: ASSET_TYPES.PACK,
             name: "interface",
             paths: ["assets/interfaces/ui/interface-pack.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.AUDIO,
+            name: "emote_toot",
+            paths: ["assets/interfaces/ui/emote_toot.mp3"]
         });
 
         this.assetManager.load({
@@ -297,6 +304,11 @@ export class InterfaceScene extends BaseScene {
         // Setting all interactives sprites ends here
 
         // All interactive events start here
+        this.waitingForEmojiKey = false;
+        this.input.keyboard.on("keydown", (event) => {
+            handleEmojiShortcut(this, event);
+        });
+
         addHint(this, interfaceBottomBarPuffleButton, "w.app.hud.tooltip.puffletricks", 246.5, 866.5);
         addHint(this, interfaceBottomBarEmojiButton, "emote_hint", 306.5, 866.5);
         addHint(this, interfaceBottomBarDanceButton, "action_hint", 366.5, 866.5);
@@ -526,6 +538,7 @@ export class InterfaceScene extends BaseScene {
 
 			this.sceneManager.launch(SCENE_INTERFACE_SAFETY_QUIZ);
 		});
+		
 		interfaceCrosshair.on("pointerdown", () => {
 			this.crosshairPressed = true;
 			interfaceCrosshair.setFrame("crosshair/crosshairDown");

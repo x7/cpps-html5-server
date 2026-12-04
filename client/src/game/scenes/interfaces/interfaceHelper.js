@@ -2,6 +2,7 @@ import { getAnimation } from "../../../animations/animations";
 import { sendThrowSnowballPacket } from "../../../network/packets/penguin/throwSnowballPacket";
 import { sendChatPacket } from "../../../network/packets/world/chatPacket";
 import { ClientPenguin } from "../../penguin/clientPenguin";
+import emojiShortcuts from "../../gamedata/chat/emojiShortcuts.json";
 
 export function sendChatMessage(chatInput) {
     const message = chatInput.node.value;
@@ -12,6 +13,39 @@ export function sendChatMessage(chatInput) {
     ClientPenguin.getClient().sendChat(message);
     sendChatPacket(message);
     chatInput.node.value = "";
+}
+
+export function sendEmoji(emoji) {
+    ClientPenguin.getClient().sendChatEmoji(emoji);
+    sendChatPacket("", emoji);
+}
+
+export function handleEmojiShortcut(scene, event) {
+    if(document.activeElement === scene.chatInput.node) {
+        return;
+    }
+
+    const key = event.key.toLowerCase();
+    if(scene.waitingForEmojiKey) {
+        scene.waitingForEmojiKey = false;
+        sendShortcutEmoji(emojiShortcuts.emoteKeys[key]);
+        return;
+    }
+
+    if(key === "e") {
+        scene.waitingForEmojiKey = true;
+        return;
+    }
+
+    sendShortcutEmoji(emojiShortcuts.quickKeys[key]);
+}
+
+function sendShortcutEmoji(emoji) {
+    if(emoji == null) {
+        return;
+    }
+
+    sendEmoji(emoji);
 }
 
 export function toggleSnowballCrosshair(scene) {
