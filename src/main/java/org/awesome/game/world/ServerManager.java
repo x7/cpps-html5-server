@@ -1,0 +1,80 @@
+package org.awesome.game.world;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import org.awesome.util.JsonUtil;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class ServerManager {
+    private static final Path serverConfig = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "servers.json");
+    private static final int POPULATION_BARS = 5;
+    private static final int FULL_POPULATION = 6;
+    private static final Map<String, Server> servers = new LinkedHashMap<>();
+
+    private static void loadServers() {
+        if(!servers.isEmpty()) {
+            return;
+        }
+
+        JsonNode config = JsonUtil.readJsonFile(serverConfig);
+        if(config == null) {
+            System.out.println("Servers config does not exist. Cannot load servers");
+            return;
+        }
+
+        for(Map.Entry<String, JsonNode> entry : config.properties()) {
+            JsonNode serverData = entry.getValue();
+            String displayName = serverData.get("display_name").asText();
+            boolean safeChatOnly = serverData.get("safe_chat_only").asBoolean();
+            int maxPlayers = serverData.get("max_players").asInt();
+
+            servers.put(entry.getKey(), new Server(entry.getKey(), displayName, safeChatOnly, maxPlayers));
+        }
+    }
+
+    public static Server getServer(String id) {
+        loadServers();
+
+        return servers.get(id);
+    }
+
+    // a player can only be on one server
+    public static void removePlayer(String username) {
+        for(Server server : servers.values()) {
+            server.removePlayer(username);
+        }
+    }
+
+    public static List<Map<String, Object>> getServerList() {
+        loadServers();
+
+        List<Map<String, Object>> serverList = new ArrayList<>();
+        for(Server server : servers.values()) {
+            Map<String, Object> serverData = new HashMap<>();
+            serverData.put("id", server.getId());
+            serverData.put("name", server.getDisplayName());
+            serverData.put("population", getPopulation(server));
+            serverData.put("safeChat", server.isSafeChatOnly());
+            serverData.put("buddies", false); // TODO: true when a buddy is online there
+            serverList.add(serverData);
+        }
+
+        return serverList;
+    }
+
+    // 1-5 bars like the original, 6 is full
+    private static int getPopulation(Server server) {
+        if(server.isFull()) {
+            return FULL_POPULATION;
+        }
+
+        int bars = (int) Math.ceil(server.getPlayers().size() * (double) POPULATION_BARS / server.getMaxPlayers());
+
+        return Math.max(1, bars);
+    }
+}

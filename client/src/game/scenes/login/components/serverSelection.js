@@ -1,16 +1,16 @@
 import { BaseScene } from '../../baseScene';
 import { ASSET_TYPES } from '../../../assets/assetTypes';
-import { SCENE_ROOM_TOWN, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS } from '../../sceneNames';
+import { SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS } from '../../sceneNames';
 import { displayLoading, removeLoading } from '../../loading/loadingHelper';
 import { connect, getManager } from '../../../../network/network';
-import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_TEST, CLIENT_THROW_SNOWBALL } from '../../../../network/topics';
+import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_THROW_SNOWBALL } from '../../../../network/topics';
 import packetRegistry from '../../../../network/packets/packetRegistry';
 import { ClientPenguin } from '../../../penguin/clientPenguin';
-import { receiveJoinRoomPacket, sendJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket';
-
-const SERVERS = [
-	{ name: "Blizzard", population: 1, buddies: false, safeChat: false }
-];
+import { receiveJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket';
+import { getApiUrl } from '../../../../network/serverUrl';
+import { receiveJoinServerPacket, sendJoinServerPacket } from '../../../../network/packets/world/joinServerPacket';
+import { displayError } from '../../error/errorHelper';
+import { SERVER_FULL } from '../../error/errorTypes';
 
 const FULL_POPULATION = 6;
 const SUGGESTED_COUNT = 5;
@@ -23,7 +23,7 @@ const SUGGESTED_LAYOUT = {
 	fontSize: 50,
 	maxWidth: 318,
 	pop: [870, 198],
-	popFull: [858, 183],
+	popFull: [848, 186],
 	buddy: [394, 200],
 	safeChat: [798, 201]
 };
@@ -35,7 +35,7 @@ const MORE_LAYOUT = {
 	fontSize: 33,
 	maxWidth: 210,
 	pop: [542, 170],
-	popFull: [534, 161],
+	popFull: [528, 161],
 	buddy: [227, 172],
 	safeChat: [495, 172]
 };
@@ -49,6 +49,9 @@ export class ServerSelectionScene extends BaseScene {
 		super.init(data);
 		this.sceneManager.setCurrentScene(this);
 		this.morePage = 0;
+
+		// always grab the live population
+		this.cache.json.remove("servers");
 	}
 
 	preload() {
@@ -65,12 +68,16 @@ export class ServerSelectionScene extends BaseScene {
 			name: "serverselection",
 			paths: ["assets/login/serverselection-pack.json"]
 		});
+
+		this.load.json("servers", getApiUrl("servers"));
 	}
 
 	createContent() {
 		// server_selection_background
 		const server_selection_background = this.add.image(0, 0, "loginscreen", "login-screen/background");
 		server_selection_background.setOrigin(0, 0);
+
+		this.servers = this.cache.json.get("servers").data.servers;
 
 		this.suggestedServers = this.add.container(0, 0);
 		this.moreServers = this.add.container(0, 0);
@@ -114,7 +121,7 @@ export class ServerSelectionScene extends BaseScene {
 			this.showMoreServers(true);
 		});
 
-		SERVERS.slice(0, SUGGESTED_COUNT).forEach((server, idx) => {
+		this.servers.slice(0, SUGGESTED_COUNT).forEach((server, idx) => {
 			this.createServerRow(this.suggestedServers, SUGGESTED_LAYOUT, server, 0, idx * 102);
 		});
 	}
@@ -160,7 +167,7 @@ export class ServerSelectionScene extends BaseScene {
 	}
 
 	changeMorePage(dir) {
-		const maxPage = Math.max(0, Math.ceil(SERVERS.length / SERVERS_PER_PAGE) - 1);
+		const maxPage = Math.max(0, Math.ceil(this.servers.length / SERVERS_PER_PAGE) - 1);
 		const page = Math.min(Math.max(this.morePage + dir, 0), maxPage);
 		if(page == this.morePage) {
 			return;
@@ -173,7 +180,7 @@ export class ServerSelectionScene extends BaseScene {
 	renderMorePage() {
 		this.moreServersList.removeAll(true);
 
-		const sorted = [...SERVERS].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+		const sorted = [...this.servers].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
 		const start = this.morePage * SERVERS_PER_PAGE;
 		sorted.slice(start, start + SERVERS_PER_PAGE).forEach((server, idx) => {
 			this.createServerRow(this.moreServersList, MORE_LAYOUT, server, (idx % 2) * 534, Math.floor(idx / 2) * 66);
@@ -218,10 +225,11 @@ export class ServerSelectionScene extends BaseScene {
 
 		tile.on("pointerup", async () => {
 			if(full) {
+				displayError({ key: SERVER_FULL });
 				return;
 			}
 
-			await this.connectToServer();
+			await this.connectToServer(server.id);
 		});
 	}
 
@@ -246,7 +254,7 @@ export class ServerSelectionScene extends BaseScene {
 		});
 	}
 
-	async connectToServer() {
+	async connectToServer(serverId) {
 		displayLoading(SCENE_SERVER_SELECTION, "Connecting to websocket");
 		const networkManager = getManager();
 		if(networkManager == null) {
@@ -258,12 +266,14 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribe(CLIENT_CHAT);
 		packetRegistry.addPacket(`/user/${client.username}/queue/join_room`, receiveJoinRoomPacket);
 		networkManager.subscribe(`/user/${client.username}/queue/join_room`);
+		packetRegistry.addPacket(`/user/${client.username}/queue/join_server`, receiveJoinServerPacket);
+		networkManager.subscribe(`/user/${client.username}/queue/join_server`);
 		networkManager.subscribe(CLIENT_ADD_PLAYER);
 		networkManager.subscribe(CLIENT_PLAY_ANIMATION)
 		networkManager.subscribe(CLIENT_STOP_ANIMATION);
 		networkManager.subscribe(CLIENT_THROW_SNOWBALL);
 		networkManager.subscribe(CLIENT_DISCONNECT);
 		networkManager.subscribe(CLIENT_LEAVE_ROOM);
-		sendJoinRoomPacket(SCENE_ROOM_TOWN);
+		sendJoinServerPacket(serverId);
 	}
 }

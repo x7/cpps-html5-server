@@ -1,5 +1,6 @@
 package org.awesome.websocket.events;
 
+import org.awesome.game.world.ServerManager;
 import org.awesome.websocket.DisconnectWebsocket;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
@@ -68,5 +69,6 @@ public class Connect {
         }
 
         connections.remove(username);
+        ServerManager.removePlayer(username);
     }
 }

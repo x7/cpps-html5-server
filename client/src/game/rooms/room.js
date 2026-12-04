@@ -1,6 +1,6 @@
 import { getSceneManager } from "../../main";
 import { getManager } from "../../network/network";
-import { CLIENT_ADD_PLAYER, CLIENT_MOVE_TOPIC, CLIENT_TEST } from "../../network/topics";
+import { CLIENT_ADD_PLAYER, CLIENT_MOVE_TOPIC } from "../../network/topics";
 
 export class Room {
     constructor(room) {

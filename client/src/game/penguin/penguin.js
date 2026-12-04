@@ -4,7 +4,7 @@ import * as animationKeys from "../../animations/animationKeys";
 import { getGameManager, getSceneManager } from "../../main";
 import { getManager } from "../../network/network";
 import { CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, SERVER_VERIFY_PACKET } from "../../network/topics";
-import { PACKET_PLAY_ANIMATION, PACKET_PLAYER_CHAT, PACKET_PLAYER_MOVEMENT, PACKET_STOP_ANIMATION } from "../../network/types/packetTypes";
+import { PACKET_PLAY_ANIMATION, PACKET_PLAYER_CHAT, PACKET_PLAYER_MOVEMENT, PACKET_STOP_ANIMATION } from "../../network/packetTypes";
 import { StompConfig } from "@stomp/stompjs";
 import snowBallManager from "./snowBallManager";
 import { addChatLogMessage } from "../scenes/interfaces/interfaceHelper";

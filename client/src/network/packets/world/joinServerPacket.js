@@ -1,0 +1,28 @@
+import { getSceneManager } from "../../../main";
+import { removeLoading } from "../../../game/scenes/loading/loadingHelper";
+import { displayError } from "../../../game/scenes/error/errorHelper";
+import { SCENE_ROOM_TOWN } from "../../../game/scenes/sceneNames";
+import { PACKET_JOIN_SERVER } from "../../packetTypes";
+import { parsePacket, sendGatewayPacket } from "../packetUtil";
+import { sendJoinRoomPacket } from "./joinRoomPacket";
+
+export function receiveJoinServerPacket(response) {
+    const packet = parsePacket(response.body);
+    if(packet.success) {
+        sendJoinRoomPacket(SCENE_ROOM_TOWN);
+        return;
+    }
+
+    removeLoading({
+        currentScene: getSceneManager().getCurrentScene(),
+        goToScene: null,
+        goToSceneText: null,
+        callback: () => {
+            displayError({ key: packet.errorKey });
+        }
+    });
+}
+
+export function sendJoinServerPacket(serverId) {
+    sendGatewayPacket(PACKET_JOIN_SERVER, { "server_id": serverId });
+}

@@ -3,7 +3,7 @@ import * as animationKeys from "../../animations/animationKeys";
 import { getManager } from "../../network/network";
 import { sendMovementPacket } from "../../network/packets/penguin/movementPacket";
 import { SERVER_VERIFY_PACKET } from "../../network/topics";
-import { PACKET_STOP_ANIMATION } from "../../network/types/packetTypes";
+import { PACKET_STOP_ANIMATION } from "../../network/packetTypes";
 import { ClientPenguin } from "./clientPenguin";
 
 const WADDLE_ANIMATIONS = {

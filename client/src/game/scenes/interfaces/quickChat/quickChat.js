@@ -1,4 +1,4 @@
-import { sendChatPacket } from "../../../../network/packets/world/chat";
+import { sendChatPacket } from "../../../../network/packets/world/chatPacket";
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";

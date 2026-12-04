@@ -1,5 +1,4 @@
 import { connect, getManager } from "../../../network/network.js";
-import { CLIENT_CONNECTION_DISCONNECTED } from "../../../network/topics.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { displayError } from "../error/errorHelper";
 import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED } from "../error/errorTypes";
@@ -58,7 +57,6 @@ export async function login({ username, password, scene }) {
         const networkManager = getManager();
         const connection = networkManager.getClient();
         const penguinClient = ClientPenguin.createClient(username, connection);
-        networkManager.subscribe(CLIENT_CONNECTION_DISCONNECTED);
         penguinClient.setToken(token);
         penguinClient.setRefreshToken(refreshToken);
         penguinClient.setTokenExpireDate(expirationDate);

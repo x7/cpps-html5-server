@@ -1,6 +1,6 @@
 import { getAnimation } from "../../../animations/animations";
-import { throwSnowballPacket } from "../../../network/packets/penguin/throwSnowballPacket";
-import { sendChatPacket } from "../../../network/packets/world/chat";
+import { sendThrowSnowballPacket } from "../../../network/packets/penguin/throwSnowballPacket";
+import { sendChatPacket } from "../../../network/packets/world/chatPacket";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 
 export function sendChatMessage(chatInput) {
@@ -63,7 +63,7 @@ export function throwSnowballAtCrosshair(scene) {
     const animation = getAnimation(animationKey);
     client.playAnimation(animationKey, animation[0], animation[1]);
     client.throwSnowball(x, y);
-    throwSnowballPacket(x, y);
+    sendThrowSnowballPacket(x, y);
 }
 export function createChatLogLines(scene) {
     const maxLines = 19;
