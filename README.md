@@ -1,5 +1,7 @@
 # cpps-html5-server
 
+Unlike every other private server, we don't use Ruffle. Nothing here is the old Flash files running through an emulator. Every room, minigame, penguin and piece of clothing has been rebuilt from scratch in HTML5.
+
 Most people won't be able to use tools like [Phaser Editor](https://phaser.io/editor) and [TexturePacker](https://www.codeandweb.com/texturepacker) because they're paid, so this project is built with free tools I made instead:
 
 * [Phaser Editor](https://github.com/x7/Phaser-Editor), a scene editor for Phaser that runs in your browser
