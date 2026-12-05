@@ -13,7 +13,7 @@ import java.util.Map;
 public class PenguinOperations {
     public static PenguinData getPenguinByUsername(String username) {
         String sql = """
-            SELECT id, username, password, email_address, color, head, face, neck, body, hand, feet, pin, background
+            SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background
             FROM penguins
             WHERE LOWER(username) = LOWER(?);
         """;
@@ -32,13 +32,14 @@ public class PenguinOperations {
                 String password = resultSet.getString(3);
                 String email = resultSet.getString(4);
                 int color = resultSet.getInt(5);
+                int coins = resultSet.getInt(6);
 
                 Map<String, Integer> items = new LinkedHashMap<>();
                 for(String slot : PenguinData.ITEM_SLOTS) {
                     items.put(slot, resultSet.getInt(slot));
                 }
 
-                return new PenguinData(id, penguinUsername, password, email, color, items);
+                return new PenguinData(id, penguinUsername, password, email, color, coins, items);
             }
         } catch (Exception error) {
             System.out.println(error);

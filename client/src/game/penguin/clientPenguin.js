@@ -18,7 +18,7 @@ export class ClientPenguin extends Penguin {
         this.token = null;
         this.refreshToken = null;
         this.tokenExpire = null;
-        this.coins = 500;
+        this.coins = 0;
 
         // TODO: load these from the server
         this.age = 252;
@@ -95,6 +95,10 @@ export class ClientPenguin extends Penguin {
 
     getCoins() {
         return this.coins;
+    }
+
+    setCoins(coins) {
+        this.coins = coins;
     }
 
     getAge() {

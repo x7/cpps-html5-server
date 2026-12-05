@@ -79,6 +79,7 @@ public class JoinRoomPacket implements PacketHandler {
         returnData.put("penguin", data.get("penguin"));
         returnData.put("color", player.getColor());
         returnData.put("items", player.getItems());
+        returnData.put("coins", penguin.getCoins());
         returnData.put("users", players.stream().filter(player1 -> !player1.getUsername().equals(penguinData.get("username"))));
         response.put("data", returnData);
 

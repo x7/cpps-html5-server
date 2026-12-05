@@ -23,7 +23,8 @@ public class PenguinModal {
                 username TEXT NOT NULL,
                 password TEXT NOT NULL,
                 email_address TEXT NOT NULL,
-                color INTEGER NOT NULL DEFAULT 1
+                color INTEGER NOT NULL DEFAULT 1,
+                coins INTEGER NOT NULL DEFAULT 500
             );
             CREATE UNIQUE INDEX IF NOT EXISTS penguins_username_unique ON penguins (LOWER(username));
         """;
@@ -34,7 +35,7 @@ public class PenguinModal {
         }
 
         convertPenguinColor(connection);
-        addItemColumns(connection);
+        addMissingColumns(connection);
         hashPlainPasswords(connection);
         System.out.println("Table 'penguins' is ready.");
     }
@@ -76,7 +77,7 @@ public class PenguinModal {
         System.out.println("Converted penguin_color to color");
     }
 
-    private static void addItemColumns(Connection connection) throws SQLException {
+    private static void addMissingColumns(Connection connection) throws SQLException {
         String sql = """
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS head INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS face INTEGER NOT NULL DEFAULT 0;
@@ -86,6 +87,7 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS feet INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS pin INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS background INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS coins INTEGER NOT NULL DEFAULT 500;
         """;
 
         try(Statement statement = connection.createStatement()) {

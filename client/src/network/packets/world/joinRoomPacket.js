@@ -36,6 +36,7 @@ export function receiveJoinRoomPacket(response) {
     const penguin = ClientPenguin.getClient();
 
     penguin.setOutfit(roomData.color, roomData.items);
+    penguin.setCoins(roomData.coins);
     clearChatLog(getSceneManager().get(SCENE_INTERFACE));
     roomManager.setRoom(roomName);
     const room = roomManager.getRoom();
