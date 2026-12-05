@@ -1,5 +1,4 @@
 import { PENGUIN_DANCE_DEFAULT, PENGUIN_DANCE_WAVE, PENGUIN_IDLE_LOOK_BOTTOM_LEFT, PENGUIN_IDLE_LOOK_BOTTOM_RIGHT, PENGUIN_SITTING_LOOK_BOTTOM_LEFT, PENGUIN_SITTING_LOOK_BOTTOM_RIGHT, PENGUIN_SITTING_LOOK_TOP_LEFT, PENGUIN_SITTING_LOOK_TOP_RIGHT } from "../../../../animations/animationKeys";
-import { getAnimation } from "../../../../animations/animations";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE } from "../../sceneNames";
@@ -85,9 +84,7 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interfaceEmojiButtonSittingDownBottomRight.on("pointerdown", () => {   
-            const client = ClientPenguin.getClient();
-            const animation = getAnimation(PENGUIN_SITTING_LOOK_BOTTOM_RIGHT);
-            client.playAnimation(PENGUIN_SITTING_LOOK_BOTTOM_RIGHT, animation[0], animation[1]);
+            ClientPenguin.getClient().playEmote(PENGUIN_SITTING_LOOK_BOTTOM_RIGHT);
             this.sceneManager.stop(SCENE_INTERFACE_DANCE);
         });
 
@@ -102,9 +99,7 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interfaceEmojiButtonSittingDownBottomLeft.on("pointerdown", () => {   
-            const client = ClientPenguin.getClient();
-            const animation = getAnimation(PENGUIN_SITTING_LOOK_BOTTOM_LEFT);
-            client.playAnimation(PENGUIN_SITTING_LOOK_BOTTOM_LEFT, animation[0], animation[1]);
+            ClientPenguin.getClient().playEmote(PENGUIN_SITTING_LOOK_BOTTOM_LEFT);
             this.sceneManager.stop(SCENE_INTERFACE_DANCE);
         });
 
@@ -119,9 +114,7 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interfaceEmojiButtonSittingDownTopRight.on("pointerdown", () => {   
-            const client = ClientPenguin.getClient();
-            const animation = getAnimation(PENGUIN_SITTING_LOOK_TOP_RIGHT);
-            client.playAnimation(PENGUIN_SITTING_LOOK_TOP_RIGHT, animation[0], animation[1]);
+            ClientPenguin.getClient().playEmote(PENGUIN_SITTING_LOOK_TOP_RIGHT);
             this.sceneManager.stop(SCENE_INTERFACE_DANCE);
         });
 
@@ -136,9 +129,7 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interfaceEmojiButtonSittingDownTopLeft.on("pointerdown", () => {   
-            const client = ClientPenguin.getClient();
-            const animation = getAnimation(PENGUIN_SITTING_LOOK_TOP_LEFT);
-            client.playAnimation(PENGUIN_SITTING_LOOK_TOP_LEFT, animation[0], animation[1]);
+            ClientPenguin.getClient().playEmote(PENGUIN_SITTING_LOOK_TOP_LEFT);
             this.sceneManager.stop(SCENE_INTERFACE_DANCE);
         });
 
@@ -153,9 +144,7 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interfaceEmojiButtonPenguinWave.on("pointerdown", () => {   
-            const client = ClientPenguin.getClient();
-            const animation = getAnimation(PENGUIN_DANCE_WAVE);
-            client.playAnimation(PENGUIN_DANCE_WAVE, animation[0], animation[1]);
+            ClientPenguin.getClient().playEmote(PENGUIN_DANCE_WAVE);
             this.sceneManager.stop(SCENE_INTERFACE_DANCE);
         });
 
@@ -170,9 +159,7 @@ export class InterfaceDanceScene extends BaseScene {
         });
 
         interfaceEmojiButtonPenguinDefaultDance.on("pointerdown", () => {   
-            const client = ClientPenguin.getClient();
-            const animation = getAnimation(PENGUIN_DANCE_DEFAULT);
-            client.playAnimation(PENGUIN_DANCE_DEFAULT, animation[0], animation[1]);
+            ClientPenguin.getClient().playEmote(PENGUIN_DANCE_DEFAULT);
             this.sceneManager.stop(SCENE_INTERFACE_DANCE);
         });
         // All interactive events end here

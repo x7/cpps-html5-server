@@ -1,6 +1,5 @@
 import { SCENE_INTERFACE } from "../scenes/sceneNames";
 import { toggleSnowballCrosshair } from "../scenes/interfaces/interfaceHelper";
-import { getAnimation } from "../../animations/animations";
 import { PENGUIN_DANCE_DEFAULT, PENGUIN_DANCE_WAVE } from "../../animations/animationKeys";
 
 export class RoomKeyPressed {
@@ -51,8 +50,7 @@ export class RoomKeyPressed {
             return;
         }
 
-        const animation = getAnimation(animationKey);
-        this.penguin.playAnimation(animationKey, animation[0], animation[1]);
+        this.penguin.playEmote(animationKey);
     }
 
     canUseShortcuts() {

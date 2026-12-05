@@ -6,6 +6,7 @@ import { SCENE_BOOK_ROOM, SCENE_GAME_BEAN_COUNTERS, SCENE_ROOM_COFFEE_SHOP, SCEN
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { COFFEE_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
 const ROOM_SOUNDS = [
 	"coffeeshop_sfx_DoorClose.mp3",
@@ -50,6 +51,13 @@ export class CoffeeShopScene extends RoomScene {
 				paths: ["assets/world/rooms/coffeeshop/" + file]
 			});
 		}
+
+		this.assetManager.load({
+			"scene": this,
+			"type": ASSET_TYPES.AUDIO,
+			"name": COFFEE_SHOP_ROOM_MUSIC,
+			"paths": ["assets/world/rooms/coffeeshop/coffeeshop_music.mp3"]
+		});
 	}
 
 	createContent() {
@@ -685,6 +693,8 @@ export class CoffeeShopScene extends RoomScene {
 		});
 		// All interactive events end here
 
+
+		this.audioManager.play(COFFEE_SHOP_ROOM_MUSIC);
 
 		super.createContent(this);
 	}

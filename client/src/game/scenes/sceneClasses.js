@@ -67,6 +67,7 @@ import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
 import { EpfHandbookScene } from "./closeups/epfhandbook/epfhandbook.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
+import { PirateCatalogScene } from "./catalogs/pirate/piratecatalog.js";
 import { SkiHillCatalogScene } from "./catalogs/skihill/skihillcatalog.js";
 import { SkiLodgeCatalogScene } from "./catalogs/skilodge/skilodgecatalog.js";
 import { DocksCatalogScene } from "./catalogs/docks/dockscatalog.js";
@@ -179,6 +180,7 @@ export const classScenes = {
     "caveminedigposterscene": CaveMineDigPosterScene,
     "epfhandbookscene": EpfHandbookScene,
     "covecatalogscene": CoveCatalogScene,
+    "piratecatalogscene": PirateCatalogScene,
     "skihillcatalogscene": SkiHillCatalogScene,
     "skilodgecatalogscene": SkiLodgeCatalogScene,
     "dockscatalogscene": DocksCatalogScene,

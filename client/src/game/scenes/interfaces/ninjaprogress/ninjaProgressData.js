@@ -120,7 +120,7 @@ export const CARD_TEXTS = {
     },
     code: {
         text: "I've got a Code",
-        box: { left: 377, top: 710, right: 659, bottom: 754 }
+        box: { left: 377, top: 716, right: 659, bottom: 760 }
     },
     buy: {
         text: "Buy Power Cards",

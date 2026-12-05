@@ -54,6 +54,23 @@ export default class MovementManager {
         }
     }
 
+    stopForEmote(penguin) {
+        const walk = this.walks.get(penguin);
+        if(walk == null) {
+            return;
+        }
+
+        this.walks.delete(penguin);
+
+        if(penguin instanceof ClientPenguin) {
+            sendMovementPacket(Math.round(penguin.getX()), Math.round(penguin.getY()), walk.pose);
+            return;
+        }
+
+        penguin.setX(walk.x);
+        penguin.setY(walk.y);
+    }
+
     update(delta) {
         this.frameDeltas.push(delta);
         if(this.frameDeltas.length > this.maxFrameDeltas) {

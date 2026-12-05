@@ -78,6 +78,7 @@ export const SCENE_CATALOG_PET_SHOP = "PetShopCatalogScene";
 export const SCENE_CATALOG_ADOPT = "AdoptCatalogScene";
 export const SCENE_CATALOG_EPF = "EpfCatalogScene";
 export const SCENE_CATALOG_TREASURE_BOOK = "TreasureBookScene";
+export const SCENE_CATALOG_PIRATE = "PirateCatalogScene";
 export const SCENE_BOOK_ROOM = "BookRoomScene";
 export const SCENE_ROOM_LOUNGE = "LoungeScene";
 export const SCENE_ROOM_ICE_RINK = "IceRinkScene";

@@ -1,9 +1,10 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CLOSEUP_ROCKHOPPER_NOTE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
+import { SCENE_CATALOG_PIRATE, SCENE_CLOSEUP_ROCKHOPPER_NOTE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { addButtonStates } from "../../../buttonHelper";
 
 const ROOM_SOUNDS = [
 	"shiphold_sfx_DoorClose.mp3",
@@ -120,6 +121,9 @@ export class ShipHoldScene extends RoomScene {
 		shipholdDoor.scaleY = 0.6;
 		shipholdDoor.visible = false;
 
+		// shipholdCatalogueButton
+		const shipholdCatalogueButton = this.add.image(1362, 819, "shiphold", "catalogueButton");
+		shipholdCatalogueButton.setOrigin(0, 0);
 
 		// shipHoldWalkingTriggerPng
 		const shipHoldWalkingTriggerPng = this.physics.add.sprite(760, 413, "ship_hold_walking_trigger");
@@ -166,6 +170,7 @@ export class ShipHoldScene extends RoomScene {
 
 		// Setting all interactives sprites starts here
 		shipholdNoteBtn.setInteractive({ useHandCursor: true });
+		shipholdCatalogueButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
@@ -179,6 +184,11 @@ export class ShipHoldScene extends RoomScene {
 
 		shipholdNoteBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CLOSEUP_ROCKHOPPER_NOTE);
+		});
+
+		addButtonStates(shipholdCatalogueButton, "catalogueButton");
+		shipholdCatalogueButton.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CATALOG_PIRATE);
 		});
 		// All interactive events end here
 

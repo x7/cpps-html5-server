@@ -1,3 +1,4 @@
+import { getSceneManager } from "../../../main";
 import { getOtherPlayer, parsePacket } from "../packetUtil";
 
 export function receivePlayAnimationPacket(response) {
@@ -11,5 +12,6 @@ export function receivePlayAnimationPacket(response) {
         return;
     }
 
+    getSceneManager().getCurrentScene().movementManager?.stopForEmote(player);
     player.playAnimation(packet.animationKey, packet.body, packet.overlay, null);
 }

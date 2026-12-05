@@ -3,6 +3,7 @@ import { sendThrowSnowballPacket } from "../../../network/packets/penguin/throwS
 import { sendChatPacket } from "../../../network/packets/world/chatPacket";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import emojiShortcuts from "../../gamedata/chat/emojiShortcuts.json";
+import { showPlayerCard } from "./playercard/playerCardHelper";
 
 export function sendChatMessage(chatInput) {
     const message = chatInput.node.value;
@@ -104,14 +105,34 @@ export function createChatLogLines(scene) {
     scene.chatLogLines = [];
 
     for(let i = 0; i < maxLines; i++) {
-        const line = scene.add.text(-357, -68 - i * 40, "", {
+        const posY = -68 - i * 40;
+
+        const highlight = scene.add.image(-385, posY - 8, "chatlog", "chatlog/highlight");
+        highlight.setOrigin(0, 0);
+        highlight.alpha = 0.001;
+        highlight.visible = false;
+        highlight.setInteractive({ useHandCursor: true });
+        scene.chatLog.add(highlight);
+
+        const line = scene.add.text(-357, posY, "", {
             fontFamily: "cpBurbankSmall",
             fontSize: "24px",
             color: "#000000"
         });
         line.visible = false;
+        line.highlight = highlight;
         scene.chatLog.add(line);
         scene.chatLogLines.push(line);
+
+        highlight.on("pointerover", () => {
+            highlight.alpha = 1;
+        });
+        highlight.on("pointerout", () => {
+            highlight.alpha = 0.001;
+        });
+        highlight.on("pointerup", () => {
+            openChatLogPlayerCard(line.username);
+        });
     }
 }
 
@@ -120,7 +141,7 @@ export function addChatLogMessage(scene, username, message) {
         return;
     }
 
-    scene.chatLogMessages.push(`${username}: ${message}`);
+    scene.chatLogMessages.push({ username: username, text: `${username}: ${message}` });
     updateChatLog(scene);
 }
 
@@ -143,9 +164,22 @@ export function updateChatLog(scene) {
     scene.chatLogPanel.visible = scene.chatLogOpen;
 
     for(const [index, line] of scene.chatLogLines.entries()) {
-        line.text = messages[messages.length - 1 - index] ?? "";
+        const entry = messages[messages.length - 1 - index];
+        line.text = entry?.text ?? "";
+        line.username = entry?.username ?? null;
         line.visible = scene.chatLogOpen && index < visibleLines;
+        line.highlight.visible = line.visible && entry != null;
+        line.highlight.alpha = 0.001;
     }
+}
+
+function openChatLogPlayerCard(username) {
+    if(username == null) {
+        return;
+    }
+
+    const client = ClientPenguin.getClient();
+    showPlayerCard(username, client != null && client.username === username);
 }
 
 export function dragChatLog(scene, y) {

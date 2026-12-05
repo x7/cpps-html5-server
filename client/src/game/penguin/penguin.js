@@ -409,6 +409,14 @@ export class Penguin {
         }
     }
 
+    playEmote(animationKey) {
+        const room = this.getPenguinContainer()?.scene;
+        room?.movementManager?.stopForEmote(this);
+
+        const animation = getAnimation(animationKey);
+        this.playAnimation(animationKey, animation[0], animation[1]);
+    }
+
     onAnimationComplete() {
         this.stopAnimation();
         this.setPose("down", false, true);
