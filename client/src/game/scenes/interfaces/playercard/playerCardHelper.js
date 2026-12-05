@@ -6,6 +6,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { roomManager } from "../../../rooms/roomManager";
 import { WORLD_SLOTS, getColorTint, loadClothingTexture, loadImageTexture } from "../../../penguin/penguinClothing";
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
+import { resetInventoryPage } from "./inventoryHelper";
 
 export function showPlayerCard(username, isMine) {
     const sceneManager = getSceneManager();
@@ -17,6 +18,20 @@ export function showPlayerCard(username, isMine) {
     }
 
     sceneManager.launch(SCENE_INTERFACE_PLAYER_CARD, data);
+}
+
+export function getOpenPlayerCard(username) {
+    const sceneManager = getSceneManager();
+    if(!sceneManager.isActive(SCENE_INTERFACE_PLAYER_CARD)) {
+        return null;
+    }
+
+    const playerCard = sceneManager.get(SCENE_INTERFACE_PLAYER_CARD);
+    if(playerCard.username !== username) {
+        return null;
+    }
+
+    return playerCard;
 }
 
 export function toggleMyPlayerCard(username) {
@@ -198,6 +213,7 @@ function selectSortType(scene, item) {
     scene.inventoryType = item.type;
     scene.sortLabel.text = item.text;
     closeSortMenu(scene);
+    resetInventoryPage(scene);
 }
 
 export function toggleSortMenu(scene) {

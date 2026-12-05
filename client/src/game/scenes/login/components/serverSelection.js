@@ -11,6 +11,7 @@ import { receiveJoinServerPacket, sendJoinServerPacket } from '../../../../netwo
 import { receiveBannedMessagePacket } from '../../../../network/packets/world/bannedMessagePacket';
 import { receiveModerationPacket } from '../../../../network/packets/world/moderationPacket';
 import { receiveWarningPacket } from '../../../../network/packets/world/warningPacket';
+import { receiveInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket';
 import { displayError } from '../../error/errorHelper';
 import { SERVER_FULL } from '../../error/errorTypes';
 
@@ -271,6 +272,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "banned_message", receiveBannedMessagePacket);
 		networkManager.subscribeUserQueue(client.username, "moderation", receiveModerationPacket);
 		networkManager.subscribeUserQueue(client.username, "warning", receiveWarningPacket);
+		networkManager.subscribeUserQueue(client.username, "inventory", receiveInventoryPacket);
 		networkManager.subscribe(CLIENT_ADD_PLAYER);
 		networkManager.subscribe(CLIENT_PLAY_ANIMATION)
 		networkManager.subscribe(CLIENT_STOP_ANIMATION);

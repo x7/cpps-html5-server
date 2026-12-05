@@ -43,6 +43,30 @@ public class VerifyPacket {
         PacketRegistry.getPacketResponse(packetType, packet, messagingTemplate, userRegistry);
     }
 
+    public static Claims getPacketClaims(Map<String, Object> data) {
+        String token = String.valueOf(data.get("token"));
+        if(!validateCredentials(token)) {
+            return null;
+        }
+
+        Claims jwt = JwtUtil.parseJwt(token);
+        String username = getPacketUsername(data);
+        if(username == null || !username.equalsIgnoreCase(jwt.get("username").toString())) {
+            return null;
+        }
+
+        return jwt;
+    }
+
+    public static String getPacketUsername(Map<String, Object> data) {
+        Map<String, Object> penguin = (Map<String, Object>) data.get("penguin");
+        if(penguin == null || penguin.get("username") == null) {
+            return null;
+        }
+
+        return penguin.get("username").toString();
+    }
+
     public static boolean validateCredentials(String jwtToken) {
         boolean isValidToken = JwtUtil.isTokenValid(jwtToken);
         if(!isValidToken) {

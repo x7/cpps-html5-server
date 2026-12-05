@@ -1,6 +1,5 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
-import { getSceneManager } from "../../../main";
-import { SCENE_INTERFACE_PLAYER_CARD } from "../../../game/scenes/sceneNames";
+import { getOpenPlayerCard } from "../../../game/scenes/interfaces/playercard/playerCardHelper";
 import { PACKET_UPDATE_CLOTHING } from "../../packetTypes";
 import { getOtherPlayer, parsePacket, sendGatewayPacket } from "../packetUtil";
 
@@ -21,19 +20,9 @@ export function receiveUpdateClothingPacket(response) {
     }
 
     player.setItem(packet.slot, packet.item_id);
-    refreshPlayerCard(player.getUsername());
-}
 
-function refreshPlayerCard(username) {
-    const sceneManager = getSceneManager();
-    if(!sceneManager.isActive(SCENE_INTERFACE_PLAYER_CARD)) {
-        return;
+    const playerCard = getOpenPlayerCard(player.getUsername());
+    if(playerCard != null) {
+        playerCard.refreshPaperDoll();
     }
-
-    const playerCard = sceneManager.get(SCENE_INTERFACE_PLAYER_CARD);
-    if(playerCard.username !== username) {
-        return;
-    }
-
-    playerCard.refreshPaperDoll();
 }

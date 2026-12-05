@@ -6,6 +6,8 @@ import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin } from "./playerCardHelper";
 import { showFeatureNotAdded } from "../../error/errorHelper";
+import { changeInventoryPage, createInventoryGrid, drawInventory } from "./inventoryHelper";
+import { sendGetInventoryPacket } from "../../../../network/packets/penguin/inventoryPacket";
 
 export class InterfacePlayerCardScene extends BaseScene {
     constructor() {
@@ -157,6 +159,7 @@ export class InterfacePlayerCardScene extends BaseScene {
         playercardSortBar.setOrigin(0, 0);
 
         playercardInventory.add([playercardPagePrev, playercardPageNext, playercardSortBar]);
+        createInventoryGrid(this, playercardInventory);
 
         // playercardSortLabel
         const playercardSortLabel = this.add.text(902, 746, "Head Items", { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#000000" });
@@ -181,6 +184,7 @@ export class InterfacePlayerCardScene extends BaseScene {
         container.add(playercardTabClose);
 
         this.inventory = playercardInventory;
+        this.pageButtons = { prev: playercardPagePrev, next: playercardPageNext };
         this.tabs = { open: playercardTabOpen, close: playercardTabClose };
 
         // Setting all interactives sprites starts here
@@ -202,6 +206,14 @@ export class InterfacePlayerCardScene extends BaseScene {
             showFeatureNotAdded();
         });
 
+        playercardPagePrev.on("pointerup", () => {
+            changeInventoryPage(this, -1);
+        });
+
+        playercardPageNext.on("pointerup", () => {
+            changeInventoryPage(this, 1);
+        });
+
         playercardSortButton.on("pointerup", () => {
             toggleSortMenu(this);
         });
@@ -216,6 +228,8 @@ export class InterfacePlayerCardScene extends BaseScene {
         // All interactive events end here
 
         this.setInventoryOpen(false);
+        drawInventory(this);
+        sendGetInventoryPacket();
     }
 
     refreshPaperDoll() {

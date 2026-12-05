@@ -25,3 +25,10 @@ export const PAPER_DOLL = {
 
 export const MENU_ITEM = { x: 769, y: 143, width: 266, rowHeight: 64, otherOffset: 264 };
 export const MENU_TEXT = { x: 902, y: 162.4 };
+
+export const INVENTORY_GRID = { x: 750.1, y: 248, spacing: 132, columns: 3, rows: 4 };
+export const INVENTORY_AWARD_TYPES = ["flag", "other", "photo"];
+export const INVENTORY_TYPE_SLOTS = { flag: "pin", photo: "background" };
+
+// server item type ids to sort menu types
+export const INVENTORY_TYPES = { 1: "head", 2: "face", 3: "neck", 4: "body", 5: "hand", 6: "feet", 7: "flag", 8: "photo", 9: "other", 10: "colour" };

@@ -540,8 +540,8 @@
             "image": "playercard-1.webp",
             "format": "RGBA8888",
             "size": {
-                "w": 96,
-                "h": 82
+                "w": 470,
+                "h": 124
             },
             "scale": 1,
             "frames": [
@@ -564,6 +564,69 @@
                     "sourceSize": {
                         "w": 96,
                         "h": 82
+                    }
+                },
+                {
+                    "filename": "playercard/inventorySlot",
+                    "frame": {
+                        "x": 98,
+                        "y": 0,
+                        "w": 124,
+                        "h": 124
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 124,
+                        "h": 124
+                    },
+                    "sourceSize": {
+                        "w": 124,
+                        "h": 124
+                    }
+                },
+                {
+                    "filename": "playercard/inventorySlotOver",
+                    "frame": {
+                        "x": 224,
+                        "y": 0,
+                        "w": 124,
+                        "h": 124
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 124,
+                        "h": 124
+                    },
+                    "sourceSize": {
+                        "w": 124,
+                        "h": 124
+                    }
+                },
+                {
+                    "filename": "playercard/inventorySlotEmpty",
+                    "frame": {
+                        "x": 350,
+                        "y": 0,
+                        "w": 120,
+                        "h": 120
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 120,
+                        "h": 120
+                    },
+                    "sourceSize": {
+                        "w": 120,
+                        "h": 120
                     }
                 }
             ]

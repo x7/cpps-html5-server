@@ -1,13 +1,15 @@
 package org.awesome.websocket.packets.player;
 
+import io.jsonwebtoken.Claims;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.ItemType;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
-import org.awesome.util.JwtUtil;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.awesome.websocket.packets.VerifyPacket;
@@ -23,15 +25,8 @@ public class UpdateClothingPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        String token = String.valueOf(data.get("token"));
-        if(!VerifyPacket.validateCredentials(token)) {
-            return;
-        }
-
-        String username = JwtUtil.parseJwt(token).get("username").toString();
-        Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
-        String roomUsername = String.valueOf(penguinData.get("username"));
-        if(!roomUsername.equalsIgnoreCase(username)) {
+        Claims jwt = VerifyPacket.getPacketClaims(data);
+        if(jwt == null) {
             return;
         }
 
@@ -41,10 +36,17 @@ public class UpdateClothingPacket implements PacketHandler {
         }
 
         int itemId = number.intValue();
+        int userId = Integer.parseInt(jwt.get("user_id").toString());
+        if(itemId > 0 && !InventoryOperations.hasItem(userId, itemId, ItemType.fromSlot(slot).getId())) {
+            return;
+        }
+
+        String username = jwt.get("username").toString();
         if(!PenguinOperations.updateItem(username, slot, itemId)) {
             return;
         }
 
+        String roomUsername = VerifyPacket.getPacketUsername(data);
         Room room = RoomManager.getRoomByPlayerUsername(roomUsername);
         Player player = room == null ? null : room.getPlayerByUsername(roomUsername);
         if(player != null) {

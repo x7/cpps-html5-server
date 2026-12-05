@@ -1,0 +1,117 @@
+import { addButtonStates } from "../../buttonHelper";
+import { INVENTORY_GRID, INVENTORY_AWARD_TYPES, INVENTORY_TYPE_SLOTS, INVENTORY_TYPES } from "./playerCardData";
+import { ClientPenguin } from "../../../penguin/clientPenguin";
+import { loadClothingTexture } from "../../../penguin/penguinClothing";
+import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
+
+export function createInventoryGrid(scene, parent) {
+    scene.inventoryGrid = scene.add.container(0, 0);
+    scene.inventoryPage = 0;
+    scene.inventoryItems = [];
+    parent.add(scene.inventoryGrid);
+}
+
+export function setInventoryItems(scene, items) {
+    scene.inventoryItems = items.map((item) => ({ id: item.id, type: INVENTORY_TYPES[item.type] }));
+    drawInventory(scene);
+}
+
+function getFilteredItems(scene) {
+    const type = scene.inventoryType;
+    return scene.inventoryItems.filter((item) => {
+        if(type === "all") {
+            return true;
+        }
+
+        if(type === "award") {
+            return INVENTORY_AWARD_TYPES.includes(item.type);
+        }
+
+        return item.type === type;
+    });
+}
+
+function getPageCount(scene) {
+    const perPage = INVENTORY_GRID.columns * INVENTORY_GRID.rows;
+    const count = Math.ceil(getFilteredItems(scene).length / perPage);
+
+    return Math.max(count, 1);
+}
+
+export function drawInventory(scene) {
+    const perPage = INVENTORY_GRID.columns * INVENTORY_GRID.rows;
+    const start = scene.inventoryPage * perPage;
+    const pageItems = getFilteredItems(scene).slice(start, start + perPage);
+
+    scene.inventoryGrid.removeAll(true);
+    for(let idx = 0; idx < perPage; idx++) {
+        addInventorySlot(scene, idx, pageItems[idx]);
+    }
+
+    scene.pageButtons.prev.input.enabled = scene.inventoryPage > 0;
+    scene.pageButtons.next.input.enabled = scene.inventoryPage < getPageCount(scene) - 1;
+}
+
+export function changeInventoryPage(scene, step) {
+    const page = scene.inventoryPage + step;
+    if(page < 0 || page >= getPageCount(scene)) {
+        return;
+    }
+
+    scene.inventoryPage = page;
+    drawInventory(scene);
+}
+
+export function resetInventoryPage(scene) {
+    scene.inventoryPage = 0;
+    drawInventory(scene);
+}
+
+function addInventorySlot(scene, idx, item) {
+    const x = INVENTORY_GRID.x + (idx % INVENTORY_GRID.columns) * INVENTORY_GRID.spacing;
+    const y = INVENTORY_GRID.y + Math.floor(idx / INVENTORY_GRID.columns) * INVENTORY_GRID.spacing;
+
+    if(item == null) {
+        const empty = scene.add.image(x, y, "playercard", "playercard/inventorySlotEmpty");
+        scene.inventoryGrid.add(empty);
+        return;
+    }
+
+    const slot = scene.add.image(x, y, "playercard", "playercard/inventorySlot");
+    slot.setInteractive({ useHandCursor: true });
+    addButtonStates(slot, "playercard/inventorySlot");
+    slot.on("pointerup", () => {
+        wearItem(item);
+    });
+
+    scene.inventoryGrid.add(slot);
+    addInventoryIcon(scene, slot, item.id);
+}
+
+function addInventoryIcon(scene, slot, itemId) {
+    const key = `icons_${itemId}`;
+    loadClothingTexture(scene, key, `assets/clothing/icons/${itemId}.json`, "assets/clothing/icons", () => {
+        if(!slot.active) {
+            return;
+        }
+
+        const icon = scene.add.image(slot.x, slot.y, key, `icons/${itemId}`);
+        scene.inventoryGrid.add(icon);
+    });
+}
+
+function wearItem(item) {
+    const slot = INVENTORY_TYPE_SLOTS[item.type] ?? item.type;
+    // TODO: colours and awards need their own packets
+    if(slot === "colour" || slot === "other") {
+        return;
+    }
+
+    const worn = ClientPenguin.getClient().getItems()[slot] === item.id;
+    if(worn) {
+        sendUpdateClothingPacket(slot, 0);
+        return;
+    }
+
+    sendUpdateClothingPacket(slot, item.id);
+}
