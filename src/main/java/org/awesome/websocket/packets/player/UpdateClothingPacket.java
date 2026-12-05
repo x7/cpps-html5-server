@@ -1,0 +1,63 @@
+package org.awesome.websocket.packets.player;
+
+import org.awesome.annotations.PacketInfo;
+import org.awesome.annotations.RegisterPacket;
+import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.PenguinData;
+import org.awesome.dto.Player;
+import org.awesome.game.world.Room;
+import org.awesome.game.world.RoomManager;
+import org.awesome.util.JwtUtil;
+import org.awesome.websocket.packets.PacketHandler;
+import org.awesome.websocket.packets.PacketTypes;
+import org.awesome.websocket.packets.VerifyPacket;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+@RegisterPacket
+@PacketInfo(packetType = PacketTypes.UPDATE_CLOTHING)
+public class UpdateClothingPacket implements PacketHandler {
+    @Override
+    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
+        Map<String, Object> data = (Map<String, Object>) packet.get("data");
+        String token = String.valueOf(data.get("token"));
+        if(!VerifyPacket.validateCredentials(token)) {
+            return;
+        }
+
+        String username = JwtUtil.parseJwt(token).get("username").toString();
+        Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
+        String roomUsername = String.valueOf(penguinData.get("username"));
+        if(!roomUsername.equalsIgnoreCase(username)) {
+            return;
+        }
+
+        String slot = String.valueOf(data.get("slot"));
+        if(!PenguinData.ITEM_SLOTS.contains(slot) || !(data.get("item_id") instanceof Number number) || number.intValue() < 0) {
+            return;
+        }
+
+        int itemId = number.intValue();
+        if(!PenguinOperations.updateItem(username, slot, itemId)) {
+            return;
+        }
+
+        Room room = RoomManager.getRoomByPlayerUsername(roomUsername);
+        Player player = room == null ? null : room.getPlayerByUsername(roomUsername);
+        if(player != null) {
+            player.setItem(slot, itemId);
+        }
+
+        Map<String, Object> penguin = new HashMap<>();
+        penguin.put("username", roomUsername);
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("penguin", penguin);
+        response.put("slot", slot);
+        response.put("item_id", itemId);
+        messagingTemplate.convertAndSend("/client/update_clothing", Optional.of(response));
+    }
+}

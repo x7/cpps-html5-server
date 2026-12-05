@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../assets/assetTypes';
 import { SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS } from '../../sceneNames';
 import { displayLoading, removeLoading } from '../../loading/loadingHelper';
 import { connect, getManager } from '../../../../network/network';
-import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_THROW_SNOWBALL } from '../../../../network/topics';
+import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_THROW_SNOWBALL, CLIENT_UPDATE_CLOTHING } from '../../../../network/topics';
 import { ClientPenguin } from '../../../penguin/clientPenguin';
 import { receiveJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket';
 import { getApiUrl } from '../../../../network/serverUrl';
@@ -277,6 +277,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribe(CLIENT_THROW_SNOWBALL);
 		networkManager.subscribe(CLIENT_DISCONNECT);
 		networkManager.subscribe(CLIENT_LEAVE_ROOM);
+		networkManager.subscribe(CLIENT_UPDATE_CLOTHING);
 		sendJoinServerPacket(serverId);
 	}
 }

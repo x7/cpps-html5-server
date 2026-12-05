@@ -1,8 +1,9 @@
-import { createColorSwatches, selectPenguinColor, toggleCheckbox, createErrorBubble, registerPenguin, penguinColors, createInputCss, onFieldInput } from './registerHelper.js';
+import { createColorSwatches, selectPenguinColor, toggleCheckbox, createErrorBubble, registerPenguin, createInputCss, onFieldInput } from './registerHelper.js';
 import { addButtonStates } from '../buttonHelper.js';
 import { BaseScene } from '../baseScene.js';
 import { ASSET_TYPES } from '../../assets/assetTypes.js';
 import { SCENE_REGISTER } from '../sceneNames.js';
+import swatchData from '../../gamedata/register/colorSwatches.json';
 
 // Todo: Error prompts
 
@@ -27,7 +28,7 @@ export class RegisterScene extends BaseScene {
 		this.password = null;
 		this.confirmPassword = null;
 		this.email = null;
-		this.penguinColor = penguinColors.teal;
+		this.penguinColor = swatchData[0].colorId;
 		this.currentSelectedColor = null;
 		this.agreedTerms = false;
 		this.agreedRules = false;

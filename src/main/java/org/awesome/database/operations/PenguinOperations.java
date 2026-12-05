@@ -7,11 +7,13 @@ import org.awesome.util.PasswordHelper;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class PenguinOperations {
     public static PenguinData getPenguinByUsername(String username) {
         String sql = """
-            SELECT id, username, password, email_address, penguin_color
+            SELECT id, username, password, email_address, color, head, face, neck, body, hand, feet, pin, background
             FROM penguins
             WHERE LOWER(username) = LOWER(?);
         """;
@@ -29,9 +31,14 @@ public class PenguinOperations {
                 String penguinUsername = resultSet.getString(2);
                 String password = resultSet.getString(3);
                 String email = resultSet.getString(4);
-                String penguinColor = resultSet.getString(5);
+                int color = resultSet.getInt(5);
 
-                return new PenguinData(id, penguinUsername, password, email, penguinColor);
+                Map<String, Integer> items = new LinkedHashMap<>();
+                for(String slot : PenguinData.ITEM_SLOTS) {
+                    items.put(slot, resultSet.getInt(slot));
+                }
+
+                return new PenguinData(id, penguinUsername, password, email, color, items);
             }
         } catch (Exception error) {
             System.out.println(error);
@@ -40,9 +47,9 @@ public class PenguinOperations {
         }
     }
 
-    public static boolean createPenguin(String username, String password, String email, String penguinColor) {
+    public static boolean createPenguin(String username, String password, String email, int color) {
         String sql = """
-            INSERT INTO penguins (username, password, email_address, penguin_color)
+            INSERT INTO penguins (username, password, email_address, color)
             VALUES (?, ?, ?, ?);
         """;
 
@@ -51,13 +58,34 @@ public class PenguinOperations {
             statement.setString(1, username);
             statement.setString(2, PasswordHelper.hashPassword(password));
             statement.setString(3, email);
-            statement.setString(4, penguinColor);
+            statement.setInt(4, color);
             statement.executeUpdate();
 
             return true;
         } catch (Exception error) {
             System.out.println(error);
             System.out.println("Error adding a value to penguins table");
+            return false;
+        }
+    }
+
+    // slot has to come from PenguinData.ITEM_SLOTS, it goes straight into the sql
+    public static boolean updateItem(String username, String slot, int itemId) {
+        if(!PenguinData.ITEM_SLOTS.contains(slot)) {
+            return false;
+        }
+
+        String sql = "UPDATE penguins SET " + slot + " = ? WHERE LOWER(username) = LOWER(?);";
+
+        Connection connection = Database.getDatabase();
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, itemId);
+            statement.setString(2, username);
+
+            return statement.executeUpdate() > 0;
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error updating " + slot + " for " + username);
             return false;
         }
     }

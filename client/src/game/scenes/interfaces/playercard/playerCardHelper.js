@@ -1,7 +1,11 @@
 import { getSceneManager } from "../../../../main";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { addButtonStates } from "../../buttonHelper";
-import { MENU_ITEM, MENU_TEXT, OTHER_MENU, SORT_MENU } from "./playerCardData";
+import { MENU_ITEM, MENU_TEXT, OTHER_MENU, PAPER_DOLL, SORT_MENU } from "./playerCardData";
+import { ClientPenguin } from "../../../penguin/clientPenguin";
+import { roomManager } from "../../../rooms/roomManager";
+import { WORLD_SLOTS, getColorTint, loadClothingTexture, loadImageTexture } from "../../../penguin/penguinClothing";
+import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
 
 export function showPlayerCard(username, isMine) {
     const sceneManager = getSceneManager();
@@ -25,6 +29,91 @@ export function toggleMyPlayerCard(username) {
     }
 
     showPlayerCard(username, true);
+}
+
+export function getCardPenguin(username, isMine) {
+    if(isMine) {
+        return ClientPenguin.getClient();
+    }
+
+    const room = roomManager.getRoom();
+    if(room == null) {
+        return null;
+    }
+
+    return room.getPlayerByUsername(username);
+}
+
+export function drawPaperDoll(scene, penguin) {
+    const paperDoll = scene.paperDoll;
+    paperDoll.photo.removeAll(true);
+    paperDoll.items.removeAll(true);
+    if(penguin == null) {
+        return;
+    }
+
+    const items = penguin.getItems();
+    paperDoll.body.setTint(getColorTint(penguin.getColor()));
+
+    if(items.background) {
+        addPhoto(scene, paperDoll.photo, items.background);
+    }
+
+    for(const slot of WORLD_SLOTS) {
+        if(items[slot]) {
+            addPaperItem(scene, paperDoll.items, slot, items[slot]);
+        }
+    }
+
+    if(items.pin) {
+        addPin(scene, paperDoll.items, items.pin);
+    }
+}
+
+function addPhoto(scene, parent, itemId) {
+    const key = `photo_${itemId}`;
+    loadImageTexture(scene, key, `assets/clothing/photos/${itemId}.webp`, () => {
+        const photo = scene.add.image(PAPER_DOLL.photo.x, PAPER_DOLL.photo.y, key);
+        photo.setOrigin(0, 0);
+        addRemoveOnClick(scene, photo, "background");
+        parent.add(photo);
+    });
+}
+
+function addPaperItem(scene, parent, slot, itemId) {
+    const key = `paper_${itemId}`;
+    loadClothingTexture(scene, key, `assets/clothing/paper/${itemId}.json`, "assets/clothing/paper", () => {
+        const paper = scene.add.image(PAPER_DOLL.origin.x, PAPER_DOLL.origin.y, key, `paper/${itemId}`);
+        paper.setOrigin(0.5, 0.5);
+        paper.depth = WORLD_SLOTS.indexOf(slot);
+        addRemoveOnClick(scene, paper, slot);
+        parent.add(paper);
+        parent.sort("depth");
+    });
+}
+
+function addPin(scene, parent, itemId) {
+    const key = `icons_${itemId}`;
+    loadClothingTexture(scene, key, `assets/clothing/icons/${itemId}.json`, "assets/clothing/icons", () => {
+        const pin = scene.add.image(PAPER_DOLL.pin.x, PAPER_DOLL.pin.y, key, `icons/${itemId}`);
+        pin.setOrigin(0.5, 0.5);
+        pin.setScale(PAPER_DOLL.pin.scale);
+        pin.depth = WORLD_SLOTS.length;
+        addRemoveOnClick(scene, pin, "pin");
+        parent.add(pin);
+        parent.sort("depth");
+    });
+}
+
+function addRemoveOnClick(scene, image, slot) {
+    if(!scene.isMine) {
+        return;
+    }
+
+    image.setInteractive({ pixelPerfect: true, useHandCursor: true });
+    image.on("pointerup", () => {
+        sendUpdateClothingPacket(slot, 0);
+    });
 }
 
 export function createSortMenu(scene, parent) {

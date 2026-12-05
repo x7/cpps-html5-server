@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { getColorByName } from './registerHelper.js';
+import { getColorById } from './registerHelper.js';
 import { addButtonStates } from '../buttonHelper.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { BaseScene } from '../baseScene.js';
@@ -19,7 +19,7 @@ export class RegisterConfirmationScene extends BaseScene {
 		super.init(data);
 		this.username = data.username ?? "";
 		this.email = data.email ?? "";
-		this.penguinColor = data.penguinColor ?? "teal";
+		this.penguinColor = data.penguinColor ?? 15;
 	}
 
 	preload() {
@@ -61,7 +61,7 @@ export class RegisterConfirmationScene extends BaseScene {
 		const confirmationColorFill = this.add.image(340, 196, "create", "create-module/paperdollAlternateContentFill");
 		confirmationColorFill.setOrigin(0, 0);
 		confirmationColorFill.setScale(ART_SCALE);
-		confirmationColorFill.setTint(getColorByName(this.penguinColor)).setTintMode(Phaser.TintModes.FILL);
+		confirmationColorFill.setTint(getColorById(this.penguinColor)).setTintMode(Phaser.TintModes.FILL);
 
 		// confirmationEnvelope
 		const confirmationEnvelope = this.add.image(344, 300, "create", "create-module/envelope");

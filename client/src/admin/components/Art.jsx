@@ -32,6 +32,16 @@ function loadSheet(name) {
     return sheets.get(name);
 }
 
+export function getColorName(color) {
+    for(const name in COLOR_IDS) {
+        if(COLOR_IDS[name] === color) {
+            return name;
+        }
+    }
+
+    return String(color);
+}
+
 export function getPenguinColor(color) {
     const id = COLOR_IDS[String(color).toLowerCase()] ?? color;
     const hex = playerColors[id];

@@ -535,6 +535,38 @@
                     }
                 }
             ]
+        },
+        {
+            "image": "playercard-1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 96,
+                "h": 82
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "playercard/memberBadge",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 96,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 96,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 96,
+                        "h": 82
+                    }
+                }
+            ]
         }
     ],
     "meta": {

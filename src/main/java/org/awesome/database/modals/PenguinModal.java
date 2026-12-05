@@ -23,7 +23,7 @@ public class PenguinModal {
                 username TEXT NOT NULL,
                 password TEXT NOT NULL,
                 email_address TEXT NOT NULL,
-                penguin_color TEXT NOT NULL
+                color INTEGER NOT NULL DEFAULT 1
             );
             CREATE UNIQUE INDEX IF NOT EXISTS penguins_username_unique ON penguins (LOWER(username));
         """;
@@ -33,8 +33,64 @@ public class PenguinModal {
             statement.execute(sql);
         }
 
+        convertPenguinColor(connection);
+        addItemColumns(connection);
         hashPlainPasswords(connection);
         System.out.println("Table 'penguins' is ready.");
+    }
+
+    private static void convertPenguinColor(Connection connection) throws SQLException {
+        String check = "SELECT 1 FROM information_schema.columns WHERE table_name = 'penguins' AND column_name = 'penguin_color'";
+        try(Statement statement = connection.createStatement(); ResultSet resultSet = statement.executeQuery(check)) {
+            if(!resultSet.next()) {
+                return;
+            }
+        }
+
+        String sql = """
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS color INTEGER NOT NULL DEFAULT 1;
+            UPDATE penguins SET color = CASE LOWER(penguin_color)
+                WHEN 'dark_blue' THEN 1
+                WHEN 'green' THEN 2
+                WHEN 'pink' THEN 3
+                WHEN 'black' THEN 4
+                WHEN 'red' THEN 5
+                WHEN 'orange' THEN 6
+                WHEN 'yellow' THEN 7
+                WHEN 'purple' THEN 8
+                WHEN 'brown' THEN 9
+                WHEN 'coral' THEN 10
+                WHEN 'dark_green' THEN 11
+                WHEN 'light_blue' THEN 12
+                WHEN 'lime' THEN 13
+                WHEN 'teal' THEN 15
+                ELSE 1
+            END;
+            ALTER TABLE penguins DROP COLUMN penguin_color;
+        """;
+
+        try(Statement statement = connection.createStatement()) {
+            statement.execute(sql);
+        }
+
+        System.out.println("Converted penguin_color to color");
+    }
+
+    private static void addItemColumns(Connection connection) throws SQLException {
+        String sql = """
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS head INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS face INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS neck INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS body INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS hand INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS feet INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS pin INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS background INTEGER NOT NULL DEFAULT 0;
+        """;
+
+        try(Statement statement = connection.createStatement()) {
+            statement.execute(sql);
+        }
     }
 
     private static void hashPlainPasswords(Connection connection) throws SQLException {

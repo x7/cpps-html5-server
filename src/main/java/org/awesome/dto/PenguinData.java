@@ -1,18 +1,25 @@
 package org.awesome.dto;
 
+import java.util.List;
+import java.util.Map;
+
 public class PenguinData {
+    public static final List<String> ITEM_SLOTS = List.of("head", "face", "neck", "body", "hand", "feet", "pin", "background");
+
     private final int id;
     private final String username;
     private final String password;
     private final String email;
-    private final String penguinColor;
+    private final int color;
+    private final Map<String, Integer> items;
 
-    public PenguinData(int id, String username, String password, String email, String penguinColor) {
+    public PenguinData(int id, String username, String password, String email, int color, Map<String, Integer> items) {
         this.id = id;
         this.username = username;
         this.password = password;
         this.email = email;
-        this.penguinColor = penguinColor;
+        this.color = color;
+        this.items = items;
     }
 
     public int getId() {
@@ -31,7 +38,15 @@ public class PenguinData {
         return this.email;
     }
 
-    public String getPenguinColor() {
-        return this.penguinColor;
+    public int getColor() {
+        return this.color;
+    }
+
+    public int getItem(String slot) {
+        return this.items.getOrDefault(slot, 0);
+    }
+
+    public Map<String, Integer> getItems() {
+        return this.items;
     }
 }

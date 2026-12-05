@@ -7,22 +7,6 @@ import colorSwatches from "../../gamedata/register/colorSwatches.json";
 import errors from "../../gamedata/interfaces/errors.json";
 
 const ERROR_STYLE = { "color": "#666666", "fontFamily": "Burbank, Arial Rounded MT Bold, sans-serif", "fontSize": "18px", "resolution": 2 };
-export const penguinColors = Object.freeze({
-    "teal": "teal",
-    "dark_blue": "dark_blue",
-    "green": "green",
-    "coral": "coral",
-    "yellow": "yellow",
-    "purple": "purple",
-    "dark_green": "dark_green",
-    "orange": "orange",
-    "black": "black",
-    "light_blue": "light_blue",
-    "lime": "lime",
-    "brown": "brown",
-    "pink": "pink",
-    "red": "red"
-});
 
 const SWATCH_COLUMNS = 7;
 const SWATCH_SPACING_X = 72.4;
@@ -32,10 +16,10 @@ export function getSwatchColor(swatch) {
     return parseInt(playerColors[swatch.colorId], 16);
 }
 
-export function getColorByName(name) {
-    const swatch = colorSwatches.find((entry) => entry.name === name) ?? colorSwatches[0];
+export function getColorById(colorId) {
+    const hex = playerColors[colorId] ?? playerColors[colorSwatches[0].colorId];
 
-    return getSwatchColor(swatch);
+    return parseInt(hex, 16);
 }
 
 export function createColorSwatches(scene, x, y, scale) {
@@ -69,7 +53,7 @@ export function selectPenguinColor(scene, swatch, selected) {
 
     selected.visible = true;
     scene.currentSelectedColor = selected;
-    scene.penguinColor = swatch.name;
+    scene.penguinColor = swatch.colorId;
     scene.penguinColorFill.setTint(getSwatchColor(swatch)).setTintMode(Phaser.TintModes.FILL);
 }
 
@@ -143,7 +127,7 @@ export async function registerPenguin(scene) {
                 "password": scene.password,
                 "password_confirm": scene.confirmPassword,
                 "email": scene.email.trim(),
-                "penguin_color": scene.penguinColor,
+                "color": scene.penguinColor,
                 "agreed_terms": scene.agreedTerms,
                 "agreed_rules": scene.agreedRules
             })
@@ -164,7 +148,7 @@ export async function registerPenguin(scene) {
             "goToSceneData": {
                 username: response.data.username,
                 email: response.data.email,
-                penguinColor: response.data.penguin_color
+                penguinColor: response.data.color
             },
             "callback": null
         });
@@ -226,7 +210,13 @@ function getEmailError(email) {
 }
 
 function validatePenguinColor(color) {
-    return Object.keys(penguinColors).includes(String(color).toLowerCase());
+    for(const swatch of colorSwatches) {
+        if(swatch.colorId === color) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 export function onFieldInput(scene, event, placeholder, key, error) {

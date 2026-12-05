@@ -2,6 +2,8 @@ package org.awesome.websocket.packets.world;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.Room;
@@ -34,7 +36,12 @@ public class JoinRoomPacket implements PacketHandler {
             room = RoomManager.getRoom(roomId);
         }
 
-        Player player = new Player(penguinData.get("username").toString(), room.getSpawnX(), room.getSpawnY());
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(penguinData.get("username").toString());
+        if(penguin == null) {
+            return;
+        }
+
+        Player player = new Player(penguinData.get("username").toString(), room.getSpawnX(), room.getSpawnY(), penguin.getColor(), new HashMap<>(penguin.getItems()));
 
         if(!room.isAvailable()) {
             Map<String, Object> response = new HashMap<>();
@@ -54,6 +61,8 @@ public class JoinRoomPacket implements PacketHandler {
             newUser.put("username", player.getUsername());
             newUser.put("x", player.getX());
             newUser.put("y", player.getY());
+            newUser.put("color", player.getColor());
+            newUser.put("items", player.getItems());
             messagingTemplate.convertAndSend("/client/add_player", Optional.of(newUser));
             System.out.println("Sent add player for " + penguinData.get("username"));
         }
@@ -68,6 +77,8 @@ public class JoinRoomPacket implements PacketHandler {
         returnData.put("x", room.getSpawnX());
         returnData.put("y", room.getSpawnY());
         returnData.put("penguin", data.get("penguin"));
+        returnData.put("color", player.getColor());
+        returnData.put("items", player.getItems());
         returnData.put("users", players.stream().filter(player1 -> !player1.getUsername().equals(penguinData.get("username"))));
         response.put("data", returnData);
 

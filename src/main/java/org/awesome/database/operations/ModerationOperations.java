@@ -42,11 +42,11 @@ public class ModerationOperations {
     }
 
     public static List<Map<String, Object>> searchPenguins(String search) {
-        return query("SELECT id, username, penguin_color FROM penguins WHERE username ILIKE ? ORDER BY LOWER(username) LIMIT 50", "%" + search + "%");
+        return query("SELECT id, username, color FROM penguins WHERE username ILIKE ? ORDER BY LOWER(username) LIMIT 50", "%" + search + "%");
     }
 
     public static Map<String, Object> getPenguin(int id) {
-        List<Map<String, Object>> rows = query("SELECT id, username, email_address, penguin_color FROM penguins WHERE id = ?", id);
+        List<Map<String, Object>> rows = query("SELECT id, username, email_address, color, head, face, neck, body, hand, feet, pin, background FROM penguins WHERE id = ?", id);
         if(rows.isEmpty()) {
             return null;
         }
@@ -112,7 +112,7 @@ public class ModerationOperations {
 
     public static List<Map<String, Object>> getChat(String username, String status, String search, int beforeId, int limit) {
         String sql = """
-            SELECT c.id, c.username, c.room, c.message, c.status, c.created_at, p.id AS penguin_id, p.penguin_color
+            SELECT c.id, c.username, c.room, c.message, c.status, c.created_at, p.id AS penguin_id, p.color
             FROM chat_log c LEFT JOIN penguins p ON LOWER(p.username) = LOWER(c.username)
             WHERE c.id < ? AND (? = '' OR LOWER(c.username) = LOWER(?)) AND (? = '' OR c.status = ?)
             AND (? = '' OR c.message ILIKE ? OR c.username ILIKE ?)
@@ -161,12 +161,12 @@ public class ModerationOperations {
 
     public static List<Map<String, Object>> getSameIpPenguins(int penguinId) {
         String sql = """
-            SELECT p.id, p.username, p.penguin_color, MAX(other.logged_in_at) AS last_seen, ARRAY_TO_STRING(ARRAY_AGG(DISTINCT other.ip), ', ') AS ips
+            SELECT p.id, p.username, p.color, MAX(other.logged_in_at) AS last_seen, ARRAY_TO_STRING(ARRAY_AGG(DISTINCT other.ip), ', ') AS ips
             FROM login_history mine
             JOIN login_history other ON other.ip = mine.ip AND other.penguin_id <> mine.penguin_id
             JOIN penguins p ON p.id = other.penguin_id
             WHERE mine.penguin_id = ?
-            GROUP BY p.id, p.username, p.penguin_color
+            GROUP BY p.id, p.username, p.color
             ORDER BY last_seen DESC LIMIT 30
         """;
 

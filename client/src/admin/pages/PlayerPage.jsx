@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { request } from "../api.js";
 import { clock, formatDate, groupByDay, readableDetails, timeAgo } from "../format.js";
-import { Penguin } from "../components/Art.jsx";
+import { Penguin, getColorName } from "../components/Art.jsx";
 import { ActionTag, ChatTag, Who } from "../components/Tags.jsx";
 import PlayerStatus from "../components/PlayerStatus.jsx";
 import BanControls from "../components/BanControls.jsx";
@@ -57,7 +57,7 @@ export default function PlayerPage({ id, notify }) {
 
             <section className="hero">
                 <div className="hero-card">
-                    <Penguin color={player.penguin_color} size={230} />
+                    <Penguin color={player.color} size={230} />
                 </div>
 
                 <div className="hero-info">
@@ -68,7 +68,7 @@ export default function PlayerPage({ id, notify }) {
                     <dl className="facts">
                         <div><dt>Penguin ID</dt><dd className="mono">#{player.id}</dd></div>
                         <div><dt>Email</dt><dd>{player.email_address}</dd></div>
-                        <div><dt>Colour</dt><dd className="capital">{player.penguin_color}</dd></div>
+                        <div><dt>Colour</dt><dd className="capital">{getColorName(player.color)} ({player.color})</dd></div>
                         <div><dt>Room</dt><dd>{player.room ?? "Not in game"}</dd></div>
                         <div><dt>Last IP</dt><dd className="mono">{player.logins.length > 0 ? player.logins[0].ip : "None yet"}</dd></div>
                     </dl>
@@ -202,7 +202,7 @@ function SameIp({ penguins }) {
             {penguins.map((penguin) => (
                 <li key={penguin.id}>
                     <a href={"/admin/players/" + penguin.id}>
-                        <Penguin color={penguin.penguin_color} size={44} />
+                        <Penguin color={penguin.color} size={44} />
                         <span className="player-name">{penguin.username}</span>
                     </a>
                     <span className="mono">{penguin.ips}</span>

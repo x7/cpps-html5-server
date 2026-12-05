@@ -4,11 +4,8 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
-import { createSortMenu, toggleSortMenu, closeSortMenu } from "./playerCardHelper";
-import playerColors from "../../../gamedata/interfaces/playerColors.json";
+import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin } from "./playerCardHelper";
 import { showFeatureNotAdded } from "../../error/errorHelper";
-
-const DEFAULT_COLOUR = 5;
 
 export class InterfacePlayerCardScene extends BaseScene {
     constructor() {
@@ -48,10 +45,13 @@ export class InterfacePlayerCardScene extends BaseScene {
         playercardBackground.setOrigin(0, 0);
         playercardContainer.add(playercardBackground);
 
+        // playercardPhoto
+        const playercardPhoto = this.add.container(0, 0);
+        playercardContainer.add(playercardPhoto);
+
         // playercardBody
         const playercardBody = this.add.image(307, 317, "playercard", "playercard/body");
         playercardBody.setOrigin(0, 0);
-        playercardBody.setTint(parseInt(playerColors[DEFAULT_COLOUR], 16));
         playercardBody.setTintMode(Phaser.TintModes.FILL);
         playercardContainer.add(playercardBody);
 
@@ -59,6 +59,18 @@ export class InterfacePlayerCardScene extends BaseScene {
         const playercardOutline = this.add.image(301, 314, "playercard", "playercard/outline");
         playercardOutline.setOrigin(0, 0);
         playercardContainer.add(playercardOutline);
+
+        // playercardItems
+        const playercardItems = this.add.container(0, 0);
+        playercardContainer.add(playercardItems);
+
+        // playercardBadge
+        const playercardBadge = this.add.image(241, 182, "playercard", "playercard/memberBadge");
+        playercardBadge.setOrigin(0, 0);
+        playercardContainer.add(playercardBadge);
+
+        this.paperDoll = { photo: playercardPhoto, body: playercardBody, items: playercardItems };
+        this.refreshPaperDoll();
 
         // playercardName
         const playercardName = this.add.text(443.5, 190, this.username, { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#000000" });
@@ -204,6 +216,10 @@ export class InterfacePlayerCardScene extends BaseScene {
         // All interactive events end here
 
         this.setInventoryOpen(false);
+    }
+
+    refreshPaperDoll() {
+        drawPaperDoll(this, getCardPenguin(this.username, this.isMine));
     }
 
     setInventoryOpen(open) {

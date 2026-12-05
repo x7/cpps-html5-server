@@ -10,17 +10,14 @@ import java.util.Map;
 import java.util.Set;
 
 public class RegisterService {
-    private static final Set<String> PENGUIN_COLORS = Set.of(
-        "teal", "dark_blue", "green", "coral", "yellow", "purple", "dark_green",
-        "orange", "black", "light_blue", "lime", "brown", "pink", "red"
-    );
+    private static final Set<Integer> PENGUIN_COLORS = Set.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15);
 
     public static ApiResponse register(Map<String, Object> body) {
         String username = getString(body, "username").trim();
         String password = getString(body, "password");
         String passwordConfirm = getString(body, "password_confirm");
         String email = getString(body, "email").trim();
-        String penguinColor = getString(body, "penguin_color").toLowerCase();
+        int color = getInt(body, "color");
 
         ErrorKey nameError = getNameError(username);
         if(nameError != null) {
@@ -40,7 +37,7 @@ public class RegisterService {
             return error(ErrorKey.CREATE_TERMS, "terms");
         }
 
-        if(!PENGUIN_COLORS.contains(penguinColor)) {
+        if(!PENGUIN_COLORS.contains(color)) {
             return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.BAD_REQUEST);
         }
 
@@ -49,11 +46,11 @@ public class RegisterService {
         }
 
         // TODO: send the activation email once we have mail set up
-        if(!PenguinOperations.createPenguin(username, password, email, penguinColor)) {
+        if(!PenguinOperations.createPenguin(username, password, email, color)) {
             return error(ErrorKey.CREATE_NAME_TAKEN, "name");
         }
 
-        return new ApiResponse(Map.of("username", username, "email", email, "penguin_color", penguinColor), HttpStatus.OK);
+        return new ApiResponse(Map.of("username", username, "email", email, "color", color), HttpStatus.OK);
     }
 
     private static ErrorKey getNameError(String username) {
@@ -104,5 +101,11 @@ public class RegisterService {
         Object value = body.get(key);
 
         return value instanceof String text ? text : "";
+    }
+
+    private static int getInt(Map<String, Object> body, String key) {
+        Object value = body.get(key);
+
+        return value instanceof Number number ? number.intValue() : -1;
     }
 }

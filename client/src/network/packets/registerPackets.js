@@ -11,6 +11,7 @@ import { receivePlayAnimationPacket } from "./penguin/playAnimationPacket.js";
 import { receiveStopAnimationPacket } from "./penguin/stopAnimationPacket.js";
 import { receiveThrowSnowballPacket } from "./penguin/throwSnowballPacket.js";
 import { receiveDisconnectPacket } from "./world/disconnectPacket.js";
+import { receiveUpdateClothingPacket } from "./penguin/updateClothingPacket.js";
 
 // Handles registering all packet events
 export function registerPackets() {
@@ -22,4 +23,5 @@ export function registerPackets() {
     packetRegistry.addPacket(packets.CLIENT_STOP_ANIMATION, receiveStopAnimationPacket);
     packetRegistry.addPacket(packets.CLIENT_THROW_SNOWBALL, receiveThrowSnowballPacket);
     packetRegistry.addPacket(packets.CLIENT_DISCONNECT, receiveDisconnectPacket);
+    packetRegistry.addPacket(packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket);
 }

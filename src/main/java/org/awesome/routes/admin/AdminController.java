@@ -123,7 +123,7 @@ public class AdminController {
             Map<String, Object> player = new HashMap<>();
             player.put("id", penguin.getId());
             player.put("username", penguin.getUsername());
-            player.put("color", penguin.getPenguinColor());
+            player.put("color", penguin.getColor());
             player.put("room", ModerationManager.get().getRoomName(username));
             players.add(player);
         }

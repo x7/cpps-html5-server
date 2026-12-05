@@ -30,7 +30,7 @@ export default function Players({ notify }) {
             <div className="cards">
                 {players != null && players.map((player) => (
                     <a key={player.id} className="player-card" href={"/admin/players/" + player.id}>
-                        <Penguin color={player.penguin_color} size={64} />
+                        <Penguin color={player.color} size={64} />
                         <span className="player-card-text">
                             <span className="player-name">{player.username}</span>
                             <span className="mono">#{player.id}</span>

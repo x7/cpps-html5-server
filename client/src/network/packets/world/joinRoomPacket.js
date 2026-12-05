@@ -35,6 +35,7 @@ export function receiveJoinRoomPacket(response) {
     const players = roomData.users;
     const penguin = ClientPenguin.getClient();
 
+    penguin.setOutfit(roomData.color, roomData.items);
     clearChatLog(getSceneManager().get(SCENE_INTERFACE));
     roomManager.setRoom(roomName);
     const room = roomManager.getRoom();
@@ -55,6 +56,7 @@ export function receiveJoinRoomPacket(response) {
 
         for(const player of players) {
             const serverPenguin = new ServerPenguin(player.username);
+            serverPenguin.setOutfit(player.color, player.items);
             room.addPlayer(serverPenguin, player.x, player.y, false, room.getRoomName());
         }
 

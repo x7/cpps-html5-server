@@ -1,14 +1,20 @@
 package org.awesome.dto;
 
+import java.util.Map;
+
 public class Player {
     private String username;
     private double x;
     private double y;
+    private int color;
+    private Map<String, Integer> items;
 
-    public Player(String username, double x, double y) {
+    public Player(String username, double x, double y, int color, Map<String, Integer> items) {
         this.username = username;
         this.x = x;
         this.y = y;
+        this.color = color;
+        this.items = items;
     }
 
     public double getX() {
@@ -33,5 +39,17 @@ public class Player {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public int getColor() {
+        return color;
+    }
+
+    public Map<String, Integer> getItems() {
+        return items;
+    }
+
+    public void setItem(String slot, int itemId) {
+        items.put(slot, itemId);
     }
 }

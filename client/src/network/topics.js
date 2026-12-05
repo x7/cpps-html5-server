@@ -10,6 +10,7 @@ export const CLIENT_PLAY_ANIMATION = `${clientName}/play_animation`;
 export const CLIENT_STOP_ANIMATION = `${clientName}/stop_animation`;
 export const CLIENT_THROW_SNOWBALL = `${clientName}/throw_snowball`;
 export const CLIENT_DISCONNECT = `${clientName}/disconnect`;
+export const CLIENT_UPDATE_CLOTHING = `${clientName}/update_clothing`;
 // Client Side Packets end here
 
 // Server Side packets start here

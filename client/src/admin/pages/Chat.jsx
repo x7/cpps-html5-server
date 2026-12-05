@@ -39,7 +39,7 @@ export default function Chat({ notify }) {
                                 <li key={message.id} className={"line-" + message.status + (feed.fresh.has(message.id) ? " fresh" : "")}>
                                     <time>{clock(message.created_at)}</time>
                                     <a className="speaker" href={message.penguin_id == null ? null : "/admin/players/" + message.penguin_id}>
-                                        <Penguin color={message.penguin_color} size={34} />
+                                        <Penguin color={message.color} size={34} />
                                         <span>{message.username}</span>
                                     </a>
                                     <span className="bubble">{message.message}</span>
