@@ -2,7 +2,7 @@ import { createAnimation } from "../../../../../animations/animations";
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_GAME_THIN_ICE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
+import { SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_THIN_ICE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { LOUNGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -2140,7 +2140,7 @@ export class LoungeScene extends RoomScene {
 		}]);
 
 		this.triggers.push([loungeAstroGameTrigger, () => {
-			onGameTrigger(this, "lounge_astro_game_trigger");
+			onGamePromptTrigger(this, "lounge_astro_game_trigger", "Would you like to play Astro Barrier?", SCENE_GAME_ASTRO_BARRIER);
 		}]);
 
 		this.triggers.push([loungeBitsGameTrigger, () => {

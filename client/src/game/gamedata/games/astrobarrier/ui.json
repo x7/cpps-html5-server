@@ -1,0 +1,83 @@
+{
+    "assets": {
+        "fonts": ["cpBurbankSmallBold", "cpBurbankSmall"],
+        "sounds": ["shoot", "barrierHit", "yellowHit", "slide", "oneup", "orangeSwitch", "turretSplode", "gunSplode", "win", "levelDone", "gameOver", "startgame"],
+        "backgrounds": ["gameBg", "menuShip"]
+    },
+    "close": {"x": 1435, "y": 33},
+    "header": {"x": 764, "y": 123},
+    "title": {
+        "ship": {"x": 551, "y": 177},
+        "start": {"x": 632, "y": 666, "w": 274, "h": 64}
+    },
+    "instructions": {
+        "shoot": {"x": 765, "y": 185, "width": 464},
+        "controls": {"x": 762, "y": 358, "width": 472},
+        "enter": {"x": 765, "y": 666, "width": 494},
+        "track": {"frame": "trackStraight", "pos": [200, 164.7]},
+        "demo": {"art": "target", "pos": [86.2, 165.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+        "play": {"x": 632, "y": 666, "w": 274, "h": 64}
+    },
+    "hud": {
+        "title": {"x": 522, "y": 123},
+        "levelLabel": {"x": 979, "y": 123},
+        "level": {"x": 983, "y": 124},
+        "shots": {"x": 514, "y": 812, "spacing": 20, "max": 10},
+        "noShots": {"x": 505, "y": 812},
+        "lives": {"x": 760, "y": 812},
+        "score": {"x": 1016, "y": 812},
+        "enter": {"x": 760, "y": 760, "width": 520}
+    },
+    "message": {
+        "x": 760,
+        "y": 387,
+        "width": 352,
+        "height": 250,
+        "button": {"x": 660, "y": 470, "w": 200, "h": 54}
+    },
+    "end": {
+        "title": {"x": 760, "y": 230},
+        "labelX": 600,
+        "valueX": 940,
+        "rows": [
+            {"label": "Level", "value": "level", "y": 330},
+            {"label": "Score", "value": "score", "y": 390},
+            {"label": "Lives", "value": "lives", "y": 450},
+            {"label": "Coins", "value": "coins", "y": 510}
+        ],
+        "getCoins": {"x": 632, "y": 600, "w": 274, "h": 64}
+    },
+    "styles": {
+        "header": {"fontFamily": "cpBurbankSmallBold", "fontSize": "34px", "color": "#ffffff"},
+        "levelLabel": {"fontFamily": "cpBurbankSmallBold", "fontSize": "35px", "color": "#ffffff"},
+        "levelNumber": {"fontFamily": "cpBurbankSmall", "fontSize": "33px", "color": "#ffffff"},
+        "hud": {"fontFamily": "cpBurbankSmallBold", "fontSize": "30px", "color": "#ffff00"},
+        "message": {"fontFamily": "cpBurbankSmallBold", "fontSize": "26px", "color": "#ffffff", "align": "center"},
+        "button": {"fontFamily": "cpBurbankSmallBold", "fontSize": "30px", "color": "#ffff00"},
+        "body": {"fontFamily": "cpBurbankSmall", "fontSize": "28px", "color": "#ffffff", "align": "center", "lineSpacing": 6}
+    },
+    "strings": {
+        "title": "Astro Barrier",
+        "secret": "Secret Levels",
+        "levelLetter": "L",
+        "lives": "Lives: ",
+        "continue": "CONTINUE",
+        "getCoins": "GET COINS",
+        "gameOver": "Game Over",
+        "youWin": "You Win!",
+        "currentScore": "Current Score",
+        "loadingNext": "Loading Next Level",
+        "noShotsLabel": "0 Shots",
+        "noShots": "No shots left.\nRestarting Level...",
+        "shipDestroyed": "Ship destroyed.\nRestarting Level...",
+        "shoot": "You must shoot all the moving targets.",
+        "controls": "Press the LEFT and RIGHT arrow keys to move your ship.\n\nPress the SPACEBAR to shoot. (Be careful! You have limited bullets!)",
+        "enter": "Press ENTER to continue",
+        "intros": {
+            "intro7": "If you hit a blue target before hitting any other targets, you recieve an extra life.",
+            "intro11": "Hit an orange switch...\n\n... and any orange wall block will disappear.",
+            "intro16": "A yellow barrier, when hit, turns into a green barrier.",
+            "intro31": "A turret shoots at the same time you do. Be careful, though... a turret's bullets can hurt you!\n\nYou do not have to destroy a turret to pass a level."
+        }
+    }
+}
