@@ -31,11 +31,7 @@ export class AstroBarrierScene extends BaseScene {
         }
 
         for(const sound of uiData.assets.sounds) {
-            this.load.audio(sound, `assets/games/astrobarrier/sounds/${sound}.wav`);
-        }
-
-        for(const background of uiData.assets.backgrounds) {
-            this.load.image(`astrobarrier_${background}`, `assets/games/astrobarrier/${background}.png`);
+            this.load.audio(sound, `assets/games/astrobarrier/${sound}.mp3`);
         }
     }
 
@@ -66,11 +62,11 @@ export class AstroBarrierScene extends BaseScene {
         const titleGroup = this.add.container(0, 0);
 
         // titleBg
-        const titleBg = this.add.image(0, 0, "astrobarrier_gameBg");
+        const titleBg = this.add.image(0, 0, "astrobarrier", "astrobarrier/bgGame");
         titleBg.setOrigin(0, 0);
 
         // titleShip
-        const titleShip = this.add.image(uiData.title.ship.x, uiData.title.ship.y, "astrobarrier_menuShip");
+        const titleShip = this.add.image(uiData.title.ship.x, uiData.title.ship.y, "astrobarrier", "astrobarrier/menuShip");
         titleShip.setOrigin(0, 0);
         titleShip.setScale(spriteScale);
 
@@ -88,7 +84,7 @@ export class AstroBarrierScene extends BaseScene {
         const instructions = uiData.instructions;
 
         // instructionsBg
-        const instructionsBg = this.add.image(0, 0, "astrobarrier_gameBg");
+        const instructionsBg = this.add.image(0, 0, "astrobarrier", "astrobarrier/bgGame");
         instructionsBg.setOrigin(0, 0);
 
         // instructionsHeader
@@ -119,7 +115,7 @@ export class AstroBarrierScene extends BaseScene {
         const gameGroup = this.add.container(0, 0);
 
         // gameBg
-        const gameBg = this.add.image(0, 0, "astrobarrier_gameBg");
+        const gameBg = this.add.image(0, 0, "astrobarrier", "astrobarrier/bgGame");
         gameBg.setOrigin(0, 0);
 
         // decorContainer
@@ -187,7 +183,7 @@ export class AstroBarrierScene extends BaseScene {
         const end = uiData.end;
 
         // endBg
-        const endBg = this.add.image(0, 0, "astrobarrier_gameBg");
+        const endBg = this.add.image(0, 0, "astrobarrier", "astrobarrier/bgGame");
         endBg.setOrigin(0, 0);
 
         // endTitle

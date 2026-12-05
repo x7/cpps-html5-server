@@ -35,10 +35,6 @@ export class ThinIceScene extends BaseScene {
         }
 
         this.load.audio("music", "assets/games/thinice/music.mp3");
-
-        for(const background of uiData.assets.backgrounds) {
-            this.load.image(`thinice_${background}`, `assets/games/thinice/${background}.png`);
-        }
     }
 
     createContent() {
@@ -52,7 +48,7 @@ export class ThinIceScene extends BaseScene {
         const titleGroup = this.add.container(0, 0);
 
         // titleBg
-        const titleBg = this.add.image(0, 0, "thinice_titleBg");
+        const titleBg = this.add.image(0, 0, "thinice", "thinice/bgTitle");
         titleBg.setOrigin(0, 0);
 
         // titleLogo
@@ -68,7 +64,7 @@ export class ThinIceScene extends BaseScene {
         const instructionsGroup = this.add.container(0, 0);
 
         // instructionsBg
-        const instructionsBg = this.add.image(0, 0, "thinice_machineBg");
+        const instructionsBg = this.add.image(0, 0, "thinice", "thinice/bgMachine");
         instructionsBg.setOrigin(0, 0);
 
         // instructionImage
@@ -108,7 +104,7 @@ export class ThinIceScene extends BaseScene {
         const gameGroup = this.add.container(0, 0);
 
         // gameBg
-        const gameBg = this.add.image(0, 0, "thinice_gameBg");
+        const gameBg = this.add.image(0, 0, "thinice", "thinice/bgGame");
         gameBg.setOrigin(0, 0);
 
         // grid
@@ -173,7 +169,7 @@ export class ThinIceScene extends BaseScene {
         const endGroup = this.add.container(0, 0);
 
         // endBg
-        const endBg = this.add.image(0, 0, "thinice_endBg");
+        const endBg = this.add.image(0, 0, "thinice", "thinice/bgEnd");
         endBg.setOrigin(0, 0);
         endGroup.add(endBg);
 
