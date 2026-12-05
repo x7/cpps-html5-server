@@ -208,31 +208,20 @@ export class BoilerRoomScene extends RoomScene {
 		// Creating animations ends here
 
 		// boilerRoomWalkingTrigger
-		const boilerRoomWalkingTrigger = this.physics.add.sprite(762, 453, "boiler_room_walking_trigger");
+		const boilerRoomWalkingTrigger = this.physics.add.sprite(760, 480, "boiler_room_walking_trigger");
 		boilerRoomWalkingTrigger.alpha = 0.001;
 		boilerRoomWalkingTrigger.alphaTopLeft = 0.001;
 		boilerRoomWalkingTrigger.alphaTopRight = 0.001;
 		boilerRoomWalkingTrigger.alphaBottomLeft = 0.001;
 		boilerRoomWalkingTrigger.alphaBottomRight = 0.001;
-		boilerRoomWalkingTrigger.body.setSize(1520, 917, false);
 
 		// boilerRoomDanceClubTrigger
-		const boilerRoomDanceClubTrigger = this.add.ellipse(1037, 497, 128, 128);
-		boilerRoomDanceClubTrigger.scaleX = 0.7584106997209328;
-		boilerRoomDanceClubTrigger.scaleY = 0.516698858554303;
-		boilerRoomDanceClubTrigger.alpha = 0.001;
-		boilerRoomDanceClubTrigger.isFilled = true;
-		this.physics.add.existing(boilerRoomDanceClubTrigger);
+		const boilerRoomDanceClubTrigger = this.createTriggerArea([[1198.3, 594.9, 937.1, 594.9, 979.1, 500.1, 1132.3, 500.1]]);
 
 		// boilerRoomCaveTrigger
-		const boilerRoomCaveTrigger = this.add.ellipse(593, 484, 128, 128);
-		boilerRoomCaveTrigger.scaleX = 1.042483966965941;
-		boilerRoomCaveTrigger.scaleY = 0.516698858554303;
-		boilerRoomCaveTrigger.alpha = 0.001;
-		boilerRoomCaveTrigger.isFilled = true;
-		this.physics.add.existing(boilerRoomCaveTrigger);
+		const boilerRoomCaveTrigger = this.createTriggerArea([[688.9, 494.4, 688.9, 567, 525, 611, 469, 494.4]]);
 
-		this.collisionMap = this.createCollisionMap(this, 762, 453, "boiler_room_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "boiler_room_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([boilerRoomWalkingTrigger, () => {
@@ -240,11 +229,11 @@ export class BoilerRoomScene extends RoomScene {
 		}]);
 
 		this.triggers.push([boilerRoomDanceClubTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB);
+			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB, 980, 450);
 		}]);
 
 		this.triggers.push([boilerRoomCaveTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_CAVE);
+			onJoinRoomTrigger(SCENE_ROOM_CAVE, 328, 646);
 		}]);
 		// Setting triggers ends here
 
@@ -296,7 +285,6 @@ export class BoilerRoomScene extends RoomScene {
 			this.audioManager.play("boilerroom_sound_61");
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

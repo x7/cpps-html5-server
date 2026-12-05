@@ -238,7 +238,7 @@ export class DocksScene extends RoomScene {
 		// Creating animations ends here
 
 		// docksWalkingTrigger
-		const docksWalkingTrigger = this.physics.add.sprite(767, 422, "docks_walking_trigger");
+		const docksWalkingTrigger = this.physics.add.sprite(760, 480, "docks_walking_trigger");
 		docksWalkingTrigger.alpha = 0.001;
 		docksWalkingTrigger.alphaTopLeft = 0.001;
 		docksWalkingTrigger.alphaTopRight = 0.001;
@@ -246,36 +246,18 @@ export class DocksScene extends RoomScene {
 		docksWalkingTrigger.alphaBottomRight = 0.001;
 
 		// docksBeachTrigger
-		const docksBeachTrigger = this.add.ellipse(394, 247, 128, 128);
-		docksBeachTrigger.scaleX = 1.2679146399238799;
-		docksBeachTrigger.scaleY = 0.7493950913979157;
-		docksBeachTrigger.alpha = 0.001;
-		docksBeachTrigger.isFilled = true;
-		this.physics.add.existing(docksBeachTrigger);
+		const docksBeachTrigger = this.createTriggerArea([[419, 241.3, 436.6, 251.8, 443.1, 257.9, 448, 264.6, 451.4, 272, 453.2, 279.9, 453.4, 288, 451.9, 295.9, 448.7, 303.6, 443.9, 311.1, 429.3, 325.6, 409.8, 337.8, 387.2, 346.5, 374.6, 349.5, 347.9, 352.8, 322.7, 352, 299.8, 346.9, 279.5, 337.9, 264.9, 326.2, 260, 319.5, 256.6, 312.2, 254.8, 304.3, 254.6, 296.1, 256.1, 288.2, 259.3, 280.5, 270.6, 265.6, 288.1, 252, 298.3, 246.3, 320.9, 237.6, 333.4, 234.6, 360.1, 231.4, 385.3, 232.2, 397.1, 234.1]]);
 
 		// docksSkiVillageTrigger
-		const docksSkiVillageTrigger = this.add.ellipse(714, 253, 128, 128);
-		docksSkiVillageTrigger.scaleX = 1.2679146399238799;
-		docksSkiVillageTrigger.scaleY = 0.7493950913979157;
-		docksSkiVillageTrigger.alpha = 0.001;
-		docksSkiVillageTrigger.isFilled = true;
-		this.physics.add.existing(docksSkiVillageTrigger);
+		const docksSkiVillageTrigger = this.createTriggerArea([[748.7, 237.6, 757.7, 243.7, 770.7, 257, 774.7, 264.3, 777.2, 272, 778, 280.1, 777.2, 288.2, 774.7, 295.8, 770.7, 303.1, 765, 310, 748.7, 322.5, 727.9, 332.3, 716.4, 335.7, 691.5, 339.6, 664.5, 339.6, 639.7, 335.7, 617.5, 327.9, 598.4, 316.4, 585.3, 303.1, 581.3, 295.8, 578.8, 288.2, 578, 280.1, 578.8, 272, 581.3, 264.3, 585.3, 257, 598.4, 243.7, 617.5, 232.2, 628.2, 227.8, 651.8, 222, 664.5, 220.6, 691.5, 220.6, 716.4, 224.4, 738.7, 232.2]]);
 
 		// docksTownTrigger
-		const docksTownTrigger = this.add.ellipse(1439, 240, 128, 128);
-		docksTownTrigger.scaleX = 1.2679146399238799;
-		docksTownTrigger.scaleY = 2.0280017444606337;
-		docksTownTrigger.alpha = 0.001;
-		docksTownTrigger.isFilled = true;
-		this.physics.add.existing(docksTownTrigger);
+		const docksTownTrigger = this.createTriggerArea([[1580.8, 324.1, 1600.2, 333.6, 1615.8, 342.8, 1627.6, 351.9, 1635.6, 360.6, 1639.9, 369.2, 1640.4, 377.4, 1637.2, 385.1, 1630.3, 391.6, 1619.8, 397.2, 1605.6, 401.7, 1587.8, 405.2, 1542.4, 409, 1490.3, 407.9, 1432.6, 402, 1371.1, 391.4, 1342.1, 384.9, 1289.3, 369.9, 1243.3, 352, 1223.9, 342.5, 1208.2, 333.3, 1196.3, 324.3, 1188.2, 315.5, 1183.9, 307, 1183.4, 298.8, 1186.6, 291.1, 1193.5, 284.5, 1204.1, 278.9, 1218.3, 274.4, 1236.2, 270.9, 1281.7, 267.2, 1333.7, 268.2, 1391.2, 274.2, 1452.8, 284.8, 1481.9, 291.3, 1534.8, 306.3]]);
 
-		this.collisionMap = this.createCollisionMap(this, 767, 422, "docks_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "docks_walking_trigger");
 
 		// docksHydroGameTrigger
-		const docksHydroGameTrigger = this.add.rectangle(100.6, 656.5, 231.4, 243.2);
-		docksHydroGameTrigger.alpha = 0.001;
-		docksHydroGameTrigger.isFilled = true;
-		this.physics.add.existing(docksHydroGameTrigger);
+		const docksHydroGameTrigger = this.createTriggerArea([[222, 548.6, 228.6, 541.5, 235.2, 537.1, 241.4, 535.2, 248.4, 535.1, 256, 536.9, 273.2, 545.8, 287.3, 556.9, 299.3, 569, 308, 581, 313.7, 593, 316.1, 604.8, 315.5, 616.6, 311.6, 628.3, 306.6, 637, 291, 654.7, 267.8, 672.7, 84.9, 778.1, 84.9, 753.7]]);
 
 		// Setting triggers starts here
 		this.triggers.push([docksWalkingTrigger, () => {
@@ -283,15 +265,15 @@ export class DocksScene extends RoomScene {
 		}]);
 		
 		this.triggers.push([docksBeachTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BEACH);
+			onJoinRoomTrigger(SCENE_ROOM_BEACH, 1130, 410);
 		}]);
 
 		this.triggers.push([docksSkiVillageTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 1330, 700);
 		}]);
 
 		this.triggers.push([docksTownTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_TOWN);
+			onJoinRoomTrigger(SCENE_ROOM_TOWN, 190, 640);
 		}]);
 		this.triggers.push([docksHydroGameTrigger, () => {
 			onGameTrigger(this, "docks_hydro_game_trigger");

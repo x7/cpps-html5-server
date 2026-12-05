@@ -247,9 +247,7 @@ export class BoxDimensionScene extends RoomScene {
 		}]);
 
 		// boxdimensionPortalTrigger
-		const boxdimensionPortalTrigger = this.physics.add.sprite(1103.9, 198.9, "boxdimension", "DefineSprite_220");
-		boxdimensionPortalTrigger.setOrigin(0, 0);
-		boxdimensionPortalTrigger.alpha = 0.001;
+		const boxdimensionPortalTrigger = this.createTriggerArea([[1269.9, 314, 1103.9, 232, 1158.7, 198.9, 1311.6, 269.2]]);
 		this.triggers.push([boxdimensionPortalTrigger, () => {
 			if(!isNewTriggerEntry(this, "boxdimensionPortalTrigger")) {
 				return;
@@ -262,7 +260,6 @@ export class BoxDimensionScene extends RoomScene {
 		// Setting all interactives sprites starts here
 		boxdimensionPortalBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		// Setting all interactives sprites ends here
-
 
 		super.createContent(this);
 	}

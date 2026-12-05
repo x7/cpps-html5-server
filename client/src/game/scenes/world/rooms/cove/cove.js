@@ -471,21 +471,16 @@ export class CoveScene extends RoomScene {
 		coveWalkingTrigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "cove_walking_trigger");
 		// coveWavesGameTrigger
-		const coveWavesGameTrigger = this.add.rectangle(1239.9, 666.9, 210, 201.2);
-		coveWavesGameTrigger.alpha = 0.001;
-		coveWavesGameTrigger.isFilled = true;
-		this.physics.add.existing(coveWavesGameTrigger);
+		const coveWavesGameTrigger = this.createTriggerArea([[1283.4, 619.5, 1312.9, 652.8, 1299.9, 713, 1320.1, 728.2, 1335.1, 745, 1344.9, 763.6, 1342.7, 767.4, 1301, 765.3, 1262.1, 757.5, 1226, 744, 1192.8, 724.7, 1162.4, 699.7, 1134.9, 669, 1169.3, 654, 1207.8, 642.4, 1199.9, 634.9, 1186.3, 617.8, 1180.5, 608.2, 1170.9, 587, 1224.8, 566.3, 1250.7, 602.9, 1263.9, 599.3, 1282.4, 619.8]]);
 
 		this.triggers.push([coveWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
 		// coveForestExit
-		const coveForestExit = this.physics.add.sprite(195.3, 235.8, "cove", "DefineSprite_597");
-		coveForestExit.setOrigin(0, 0);
-		coveForestExit.alpha = 0.001;
+		const coveForestExit = this.createTriggerArea([[405.9, 299, 214.5, 316.6, 195.3, 251.8, 376.9, 235.8]]);
 		this.triggers.push([coveForestExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_FOREST);
+			onJoinRoomTrigger(SCENE_ROOM_FOREST, 1190, 750);
 		}]);
 
 		this.triggers.push([coveWavesGameTrigger, () => {

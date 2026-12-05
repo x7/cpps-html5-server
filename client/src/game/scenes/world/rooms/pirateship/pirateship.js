@@ -302,35 +302,20 @@ export class PirateShipScene extends RoomScene {
 		// Creating animations ends here
 
 		// pirateShipWalkingTriggerPng
-		const pirateShipWalkingTriggerPng = this.physics.add.sprite(752, 479, "pirateship_walking_trigger");
+		const pirateShipWalkingTriggerPng = this.physics.add.sprite(760, 480, "pirateship_walking_trigger");
 		pirateShipWalkingTriggerPng.alpha = 0.001;
 		pirateShipWalkingTriggerPng.alphaTopLeft = 0.001;
 		pirateShipWalkingTriggerPng.alphaTopRight = 0.001;
 		pirateShipWalkingTriggerPng.alphaBottomLeft = 0.001;
 		pirateShipWalkingTriggerPng.alphaBottomRight = 0.001;
-		pirateShipWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// pirateShipBeachTriggerPng
-		const pirateShipBeachTriggerPng = this.physics.add.sprite(932, 754, "pirateship", "Trigger_pirate_ship_beach_trigger");
-		pirateShipBeachTriggerPng.alpha = 0.001;
-		pirateShipBeachTriggerPng.alphaTopLeft = 0.001;
-		pirateShipBeachTriggerPng.alphaTopRight = 0.001;
-		pirateShipBeachTriggerPng.alphaBottomLeft = 0.001;
-		pirateShipBeachTriggerPng.alphaBottomRight = 0.001;
-		pirateShipBeachTriggerPng.body.setSize(196, 130, false);
+		const pirateShipBeachTriggerPng = this.createTriggerArea([[831.2, 677.9, 991.2, 677.9, 1027.2, 807.9, 867.2, 807.9]]);
 
 		// pirateShipShipHoldTrigger
-		const pirateShipShipHoldTrigger = this.physics.add.sprite(566, 498, "pirateship", "Trigger_pirate_ship_downstairs_dooor0004");
-		pirateShipShipHoldTrigger.scaleX = 0.7901368990342308;
-		pirateShipShipHoldTrigger.scaleY = 0.6262167817963906;
-		pirateShipShipHoldTrigger.alpha = 0.001;
-		pirateShipShipHoldTrigger.alphaTopLeft = 0.001;
-		pirateShipShipHoldTrigger.alphaTopRight = 0.001;
-		pirateShipShipHoldTrigger.alphaBottomLeft = 0.001;
-		pirateShipShipHoldTrigger.alphaBottomRight = 0.001;
-		pirateShipShipHoldTrigger.body.setSize(225, 206, false);
+		const pirateShipShipHoldTrigger = this.createTriggerArea([[484, 426, 641.2, 426, 641.2, 566, 454, 566]]);
 
-		this.collisionMap = this.createCollisionMap(this, 752, 479, "pirateship_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "pirateship_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([pirateShipWalkingTriggerPng, () => {
@@ -338,11 +323,11 @@ export class PirateShipScene extends RoomScene {
 		}]);
 
 		this.triggers.push([pirateShipBeachTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BEACH);
+			onJoinRoomTrigger(SCENE_ROOM_BEACH, 712, 444);
 		}]);
 
 		this.triggers.push([pirateShipShipHoldTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SHIP_HOLD);
+			onJoinRoomTrigger(SCENE_ROOM_SHIP_HOLD, 1220, 780);
 		}]);
 		// Setting triggers ends here
 
@@ -395,7 +380,7 @@ export class PirateShipScene extends RoomScene {
 		});
 
 		pirateshipLadderBtn.on("pointerup", () => {
-			onJoinRoomTrigger(SCENE_ROOM_SHIP_NEST);
+			onJoinRoomTrigger(SCENE_ROOM_SHIP_NEST, 712, 444);
 		});
 		// All interactive events end here
 

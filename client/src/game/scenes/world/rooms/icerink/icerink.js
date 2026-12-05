@@ -517,36 +517,20 @@ export class IceRinkScene extends RoomScene {
 		icerinkInterface359.visible = true;
 
 		// iceHockeyWalkTrigger
-		const iceHockeyWalkTrigger = this.physics.add.sprite(750, 477, "ice_hockey_walk_trigger");
-		iceHockeyWalkTrigger.scaleX = 1.0213096271784012;
+		const iceHockeyWalkTrigger = this.physics.add.sprite(760, 480, "ice_hockey_walk_trigger");
 		iceHockeyWalkTrigger.alpha = 0.001;
 		iceHockeyWalkTrigger.alphaTopLeft = 0.001;
 		iceHockeyWalkTrigger.alphaTopRight = 0.001;
 		iceHockeyWalkTrigger.alphaBottomLeft = 0.001;
 		iceHockeyWalkTrigger.alphaBottomRight = 0.001;
-		iceHockeyWalkTrigger.body.setSize(1520, 960, false);
 
 		// iceHockeySnowFortsTrigger
-		const iceHockeySnowFortsTrigger = this.physics.add.sprite(762, 192, "icerink", "Trigger_ice_hockey_snow_forts_trigger");
-		iceHockeySnowFortsTrigger.alpha = 0.001;
-		iceHockeySnowFortsTrigger.alphaTopLeft = 0.001;
-		iceHockeySnowFortsTrigger.alphaTopRight = 0.001;
-		iceHockeySnowFortsTrigger.alphaBottomLeft = 0.001;
-		iceHockeySnowFortsTrigger.alphaBottomRight = 0.001;
-		iceHockeySnowFortsTrigger.body.setSize(100, 100, false);
+		const iceHockeySnowFortsTrigger = this.createTriggerArea([[716, 240, 716, 140, 816, 140, 816, 240]]);
 
 		// iceHockeySchoolTrigger
-		const iceHockeySchoolTrigger = this.physics.add.sprite(1335, 236, "icerink", "Trigger_ice_hockey_school_trigger");
-		iceHockeySchoolTrigger.scaleX = 0.41643727795312274;
-		iceHockeySchoolTrigger.scaleY = 0.4829631893223174;
-		iceHockeySchoolTrigger.alpha = 0.001;
-		iceHockeySchoolTrigger.alphaTopLeft = 0.001;
-		iceHockeySchoolTrigger.alphaTopRight = 0.001;
-		iceHockeySchoolTrigger.alphaBottomLeft = 0.001;
-		iceHockeySchoolTrigger.alphaBottomRight = 0.001;
-		iceHockeySchoolTrigger.body.setSize(233, 200, false);
+		const iceHockeySchoolTrigger = this.createTriggerArea([[1343.3, 334, 1271.3, 174, 1432.5, 134, 1504.5, 294]]);
 
-		this.collisionMap = this.createCollisionMap(this, 750, 477, "ice_hockey_walk_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "ice_hockey_walk_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([iceHockeyWalkTrigger, () => {
@@ -554,11 +538,11 @@ export class IceRinkScene extends RoomScene {
 		}]);
 
 		this.triggers.push([iceHockeySnowFortsTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS);
+			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS, 580, 408);
 		}]);
 
 		this.triggers.push([iceHockeySchoolTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SCHOOL);
+			onJoinRoomTrigger(SCENE_ROOM_SCHOOL, 110, 720);
 		}]);
 		// Setting triggers ends here
 
@@ -631,7 +615,6 @@ export class IceRinkScene extends RoomScene {
 			this.sceneManager.launch(SCENE_CATALOG_SKATE_PARK);
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

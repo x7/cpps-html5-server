@@ -320,51 +320,26 @@ export class ForestScene extends RoomScene {
 		// Creating animations ends here
 
 		// forestWalkingTrigger
-		const forestWalkingTrigger = this.physics.add.sprite(757, 472, "forest_walking_trigger");
+		const forestWalkingTrigger = this.physics.add.sprite(760, 480, "forest_walking_trigger");
 		forestWalkingTrigger.alpha = 0.001;
 		forestWalkingTrigger.alphaTopLeft = 0.001;
 		forestWalkingTrigger.alphaTopRight = 0.001;
 		forestWalkingTrigger.alphaBottomLeft = 0.001;
 		forestWalkingTrigger.alphaBottomRight = 0.001;
-		forestWalkingTrigger.body.setSize(1520, 960, false);
 
 		// forestUndergroundTrigger
-		const forestUndergroundTrigger = this.physics.add.sprite(176, 717, "forest", "Trigger_forest_underground_trigger");
-		forestUndergroundTrigger.alpha = 0.001;
-		forestUndergroundTrigger.alphaTopLeft = 0.001;
-		forestUndergroundTrigger.alphaTopRight = 0.001;
-		forestUndergroundTrigger.alphaBottomLeft = 0.001;
-		forestUndergroundTrigger.alphaBottomRight = 0.001;
-		forestUndergroundTrigger.body.setSize(138, 98, false);
+		const forestUndergroundTrigger = this.createTriggerArea([[240.3, 726.6, 239.5, 733.2, 237, 739.5, 232.8, 745.5, 227, 751.1, 210.3, 761.3, 193.1, 768, 174.1, 772.7, 153.3, 775.2, 132.6, 774.8, 128.8, 772.4, 102.2, 680.6, 116.5, 678.6, 151.9, 678, 177.3, 681.2, 200, 687.5, 219.5, 696.9, 232.8, 707.8, 237, 713.7, 239.5, 720]]);
 
 		// forestPlazaTrigger
-		const forestPlazaTrigger = this.physics.add.sprite(112, 290, "forest", "Trigger_forest_plaza_trigger");
-		forestPlazaTrigger.alpha = 0.001;
-		forestPlazaTrigger.alphaTopLeft = 0.001;
-		forestPlazaTrigger.alphaTopRight = 0.001;
-		forestPlazaTrigger.alphaBottomLeft = 0.001;
-		forestPlazaTrigger.alphaBottomRight = 0.001;
-		forestPlazaTrigger.body.setSize(165, 82, false);
+		const forestPlazaTrigger = this.createTriggerArea([[-2.9, 337.5, -2.9, 256.1, 157.3, 256.1, 158.6, 258.7, 161.6, 272.3, 160.4, 281.1, 156.7, 289.5, 150.7, 297.4, 142.2, 304.9, 131.3, 312, 117.9, 318.6, 86.8, 329.3, 69.7, 333, 32.5, 337.3]]);
 
 		// forestMineShackTrigger
-		const forestMineShackTrigger = this.physics.add.sprite(1346, 320, "forest", "Trigger_forest_mine_shack_trigger");
-		forestMineShackTrigger.alpha = 0.001;
-		forestMineShackTrigger.alphaTopLeft = 0.001;
-		forestMineShackTrigger.alphaTopRight = 0.001;
-		forestMineShackTrigger.alphaBottomLeft = 0.001;
-		forestMineShackTrigger.alphaBottomRight = 0.001;
-		forestMineShackTrigger.body.setSize(179, 82, false);
+		const forestMineShackTrigger = this.createTriggerArea([[1424.3, 351.5, 1424.3, 270.1, 1250.2, 270.1, 1247.6, 275.3, 1245.5, 286.3, 1246.9, 295.1, 1250.8, 303.5, 1257.4, 311.4, 1266.6, 318.9, 1278.5, 326, 1293, 332.6, 1326.8, 343.3, 1345.4, 347, 1385.8, 351.3]]);
 
 		// forestCoveTriggerPng
-		const forestCoveTriggerPng = this.physics.add.sprite(1407, 866, "forest", "Trigger_forest_cove_trigger");
-		forestCoveTriggerPng.alpha = 0.001;
-		forestCoveTriggerPng.alphaTopLeft = 0.001;
-		forestCoveTriggerPng.alphaTopRight = 0.001;
-		forestCoveTriggerPng.alphaBottomLeft = 0.001;
-		forestCoveTriggerPng.alphaBottomRight = 0.001;
-		forestCoveTriggerPng.body.setSize(452, 213, false);
+		const forestCoveTriggerPng = this.createTriggerArea([[1594.2, 991.3, 1234.9, 991.3, 1149.5, 911.8, 1142.1, 893.9, 1153.3, 874.3, 1182.9, 853, 1231.1, 829.9, 1297.8, 805.2, 1383, 778.7]]);
 
-		this.collisionMap = this.createCollisionMap(this, 757, 472, "forest_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "forest_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([forestWalkingTrigger, () => {
@@ -372,19 +347,19 @@ export class ForestScene extends RoomScene {
 		}]);
 
 		this.triggers.push([forestUndergroundTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_HIDDEN_LAKE);
+			onJoinRoomTrigger(SCENE_ROOM_HIDDEN_LAKE, 440, 320);
 		}]);
 
 		this.triggers.push([forestPlazaTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA, 1240, 660);
 		}]);
 
 		this.triggers.push([forestMineShackTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK);
+			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK, 400, 660);
 		}]);
 
 		this.triggers.push([forestCoveTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_COVE);
+			onJoinRoomTrigger(SCENE_ROOM_COVE, 520, 416);
 		}]);
 		// Setting triggers ends here
 

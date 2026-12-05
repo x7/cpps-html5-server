@@ -2088,44 +2088,26 @@ export class LoungeScene extends RoomScene {
 		// Creating animations ends here
 
 		// loungeWalkingTriggerPng1
-		const loungeWalkingTriggerPng1 = this.physics.add.sprite(762, 382, "lounge_walk_trigger");
-		loungeWalkingTriggerPng1.scaleX = 1.0214264858570925;
-		loungeWalkingTriggerPng1.scaleY = 1.4591998114303781;
+		const loungeWalkingTriggerPng1 = this.physics.add.sprite(760, 480, "lounge_walk_trigger");
 		loungeWalkingTriggerPng1.alpha = 0.001;
 		loungeWalkingTriggerPng1.alphaTopLeft = 0.001;
 		loungeWalkingTriggerPng1.alphaTopRight = 0.001;
 		loungeWalkingTriggerPng1.alphaBottomLeft = 0.001;
 		loungeWalkingTriggerPng1.alphaBottomRight = 0.001;
-		loungeWalkingTriggerPng1.body.setSize(1523, 806, false);
 
 		// loungeExitTriggerPng
-		const loungeExitTriggerPng = this.physics.add.sprite(1434, 745, "lounge", "Trigger_lounge_exit_trigger");
-		loungeExitTriggerPng.alpha = 0.001;
-		loungeExitTriggerPng.alphaTopLeft = 0.001;
-		loungeExitTriggerPng.alphaTopRight = 0.001;
-		loungeExitTriggerPng.alphaBottomLeft = 0.001;
-		loungeExitTriggerPng.alphaBottomRight = 0.001;
-		loungeExitTriggerPng.body.setSize(225, 284, false);
+		const loungeExitTriggerPng = this.createTriggerArea([[1515.3, 889.3, 1293.7, 607.8, 1440.8, 605.1, 1518.9, 655]]);
 
-		this.collisionMap = this.createCollisionMap(this, 762, 382, "lounge_walk_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "lounge_walk_trigger");
 
 		// loungeThinIceGameTrigger
-		const loungeThinIceGameTrigger = this.add.rectangle(1130.9, 385.1, 141.8, 133.2);
-		loungeThinIceGameTrigger.alpha = 0.001;
-		loungeThinIceGameTrigger.isFilled = true;
-		this.physics.add.existing(loungeThinIceGameTrigger);
+		const loungeThinIceGameTrigger = this.createTriggerArea([[1060, 417.2, 1107.7, 318.5, 1201.8, 342.1, 1156.9, 451.7]]);
 
 		// loungeAstroGameTrigger
-		const loungeAstroGameTrigger = this.add.rectangle(1229.7, 461.6, 151.9, 147.1);
-		loungeAstroGameTrigger.alpha = 0.001;
-		loungeAstroGameTrigger.isFilled = true;
-		this.physics.add.existing(loungeAstroGameTrigger);
+		const loungeAstroGameTrigger = this.createTriggerArea([[1305.6, 412.4, 1265.6, 535.1, 1153.7, 500.3, 1201.5, 388]]);
 
 		// loungeBitsGameTrigger
-		const loungeBitsGameTrigger = this.add.rectangle(292.4, 498.6, 152.1, 153.9);
-		loungeBitsGameTrigger.alpha = 0.001;
-		loungeBitsGameTrigger.isFilled = true;
-		this.physics.add.existing(loungeBitsGameTrigger);
+		const loungeBitsGameTrigger = this.createTriggerArea([[216.4, 467.2, 341.9, 421.6, 368.5, 529, 257.1, 575.5]]);
 
 		// Setting triggers starts here
 		this.triggers.push([loungeWalkingTriggerPng1, () => {
@@ -2133,7 +2115,7 @@ export class LoungeScene extends RoomScene {
 		}]);
 		
 		this.triggers.push([loungeExitTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB);
+			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB, 1370, 580);
 		}]);
 		this.triggers.push([loungeThinIceGameTrigger, () => {
 			onGamePromptTrigger(this, "lounge_thin_ice_game_trigger", "Would you like to play Thin Ice?", SCENE_GAME_THIN_ICE);

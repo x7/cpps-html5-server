@@ -303,7 +303,7 @@ export class SnowDojoScene extends RoomScene {
 		}]);
 
 		this.triggers.push([snowDojoDojoTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOJO);
+			onJoinRoomTrigger(SCENE_ROOM_DOJO, 1100, 530);
 		}]);
 		this.triggers.push([snowdojoCardJitsuSnowGameTrigger, () => {
 			onGameTrigger(this, "snowdojo_card_jitsu_snow_game_trigger");

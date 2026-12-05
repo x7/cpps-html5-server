@@ -5,6 +5,7 @@ import { RoomMouseMovemenet } from "../../../inputs/roomMouseMovement";
 import { RoomKeyPressed } from "../../../inputs/roomKeyPressed";
 import MovementManager from "../../../penguin/movementManager";
 import { SCENE_INTERFACE } from "../../sceneNames";
+import { TriggerArea } from "../triggers/triggerArea";
 
 export class RoomScene extends BaseScene {
     constructor(key) {
@@ -17,6 +18,7 @@ export class RoomScene extends BaseScene {
 
         // Triggers
         this.triggers = [];
+        this.areaTriggers = [];
         this.triggerSteps = {};
         this.physicsSteps = 0;
         this.startUpdate = false;
@@ -40,6 +42,10 @@ export class RoomScene extends BaseScene {
             for(const trigger of this.triggers) {
                 const triggerImage = trigger[0];
                 const callback = trigger[1];
+                if(triggerImage instanceof TriggerArea) {
+                    this.areaTriggers.push(trigger);
+                    continue;
+                }
 
                 this.physics.add.overlap(this.client.body, triggerImage, callback);
             }
@@ -47,6 +53,7 @@ export class RoomScene extends BaseScene {
 
         this.physics.world.on("worldstep", () => {
             this.physicsSteps += 1;
+            this.checkAreaTriggers();
         });
 
         // Load interface
@@ -68,38 +75,50 @@ export class RoomScene extends BaseScene {
         this.movementManager.update(this.game.loop.rawDelta);
     }
 
+    createTriggerArea(contours) {
+        return new TriggerArea(contours);
+    }
+
+    checkAreaTriggers() {
+        const x = this.client.getX();
+        const y = this.client.getY();
+        for(const [area, callback] of this.areaTriggers) {
+            if(area.contains(x, y)) {
+                callback();
+            }
+        }
+    }
+
     createCollisionMap(scene, x, y, atlasKey, frameKey) {
         const texture = scene.textures.get(atlasKey);
         const frame = texture.get(frameKey);
+        const width = frame.width;
+        const height = frame.height;
 
-        const canvas = document.createElement('canvas');
-        canvas.width = frame.width;
-        canvas.height = frame.height;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(texture.source[0].image, frame.x, frame.y, width, height, 0, 0, width, height);
 
-        const atlasImage = texture.source[0].image;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(atlasImage, frame.x, frame.y, frame.width, frame.height, 0, 0, frame.width, frame.height);
+        const pixels = ctx.getImageData(0, 0, width, height).data;
+        const blocked = new Uint8Array(width * height);
+        for(let i = 0; i < blocked.length; i++) {
+            blocked[i] = pixels[i * 4 + 3] > 10 ? 1 : 0;
+        }
 
-        const offsetX = x - frame.width / 2;
-        const offsetY = y - frame.height / 2;
+        const left = x - width / 2;
+        const top = y - height / 2;
 
-        return { canvas, ctx, offsetX, offsetY, isWalkable(worldX, worldY) {
-                const localX = Math.floor(worldX - this.offsetX);
-                const localY = Math.floor(worldY - this.offsetY);
-
-                if (localX < 0 || localY < 0 || localX >= this.canvas.width || localY >= this.canvas.height) {
+        return {
+            isWalkable(worldX, worldY) {
+                const mapX = Math.floor(worldX - left);
+                const mapY = Math.floor(worldY - top);
+                if(mapX < 0 || mapY < 0 || mapX >= width || mapY >= height) {
                     return true;
                 }
 
-                const pixel = this.ctx.getImageData(localX, localY, 1, 1).data;
-                const a = pixel[3];
-
-                if (a <= 10) {
-                    return true;
-                }
-
-                return false;
+                return blocked[mapY * width + mapX] === 0;
             }
         };
     }

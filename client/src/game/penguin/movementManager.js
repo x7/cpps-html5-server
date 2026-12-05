@@ -39,6 +39,10 @@ export default class MovementManager {
         return this.walks.has(penguin);
     }
 
+    getWalk(penguin) {
+        return this.walks.get(penguin);
+    }
+
     cancelMovement(penguin) {
         const walk = this.walks.get(penguin);
         if(walk == null) {

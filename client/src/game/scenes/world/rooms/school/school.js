@@ -483,39 +483,21 @@ export class SchoolScene extends RoomScene {
 		schoolLocker62.angle = 180;
 		schoolLocker62.visible = false;
 
-
 		// schoolWalkingTriggerPng
-		const schoolWalkingTriggerPng = this.physics.add.sprite(753, 470, "school_walking_trigger");
+		const schoolWalkingTriggerPng = this.physics.add.sprite(760, 480, "school_walking_trigger");
 		schoolWalkingTriggerPng.alpha = 0.001;
 		schoolWalkingTriggerPng.alphaTopLeft = 0.001;
 		schoolWalkingTriggerPng.alphaTopRight = 0.001;
 		schoolWalkingTriggerPng.alphaBottomLeft = 0.001;
 		schoolWalkingTriggerPng.alphaBottomRight = 0.001;
-		schoolWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// schoolLeftSideDoorTriggerPng
-		const schoolLeftSideDoorTriggerPng = this.physics.add.sprite(56, 691, "school", "Trigger_school_left_side_door_trigger");
-		schoolLeftSideDoorTriggerPng.scaleX = 0.5817405332020855;
-		schoolLeftSideDoorTriggerPng.scaleY = 0.6709287160474938;
-		schoolLeftSideDoorTriggerPng.alpha = 0.001;
-		schoolLeftSideDoorTriggerPng.alphaTopLeft = 0.001;
-		schoolLeftSideDoorTriggerPng.alphaTopRight = 0.001;
-		schoolLeftSideDoorTriggerPng.alphaBottomLeft = 0.001;
-		schoolLeftSideDoorTriggerPng.alphaBottomRight = 0.001;
-		schoolLeftSideDoorTriggerPng.body.setSize(198, 212, false);
+		const schoolLeftSideDoorTriggerPng = this.createTriggerArea([[-25, 676, -41.1, 702.6, -46.8, 716, -50.8, 729.5, -53.2, 743.1, -54, 756.7, -53.2, 769.7, -50.8, 781.5, -46.8, 792, -41.1, 801.3, -33.9, 809.3, -25, 816, -15, 821.1, -4.3, 824.4, 7, 825.8, 19, 825.4, 31.7, 823.1, 58.3, 813.1, 71, 806, 94.3, 787.7, 115, 763.9, 131.1, 737.3, 136.8, 723.9, 140.8, 710.4, 143.2, 696.8, 144, 683.2, 143.2, 670.2, 140.8, 658.4, 136.8, 647.9, 131.1, 638.6, 123.9, 630.6, 115, 623.9, 105, 618.8, 94.3, 615.5, 83, 614, 71, 614.5, 58.3, 616.8, 45, 620.9, 31.7, 626.7, 19, 633.8, -4.3, 652.2]]);
 
 		// schoolRightSideDoorTriggerPng
-		const schoolRightSideDoorTriggerPng = this.physics.add.sprite(1467, 685, "school", "Trigger_school_right_side_door_trigger");
-		schoolRightSideDoorTriggerPng.scaleX = 0.6758384426962973;
-		schoolRightSideDoorTriggerPng.scaleY = 0.8171243218763948;
-		schoolRightSideDoorTriggerPng.alpha = 0.001;
-		schoolRightSideDoorTriggerPng.alphaTopLeft = 0.001;
-		schoolRightSideDoorTriggerPng.alphaTopRight = 0.001;
-		schoolRightSideDoorTriggerPng.alphaBottomLeft = 0.001;
-		schoolRightSideDoorTriggerPng.alphaBottomRight = 0.001;
-		schoolRightSideDoorTriggerPng.body.setSize(198, 212, false);
+		const schoolRightSideDoorTriggerPng = this.createTriggerArea([[1540.9, 672, 1557, 698.6, 1562.7, 712, 1566.7, 725.5, 1569.1, 739.1, 1569.9, 752.7, 1569.1, 765.7, 1566.7, 777.5, 1562.7, 788, 1557, 797.3, 1549.8, 805.3, 1540.9, 812, 1530.9, 817.1, 1520.2, 820.4, 1508.9, 821.8, 1496.9, 821.4, 1484.2, 819.1, 1457.6, 809.1, 1444.9, 802, 1421.6, 783.7, 1400.9, 759.9, 1384.8, 733.3, 1379.2, 719.9, 1375.1, 706.4, 1372.7, 692.8, 1371.9, 679.2, 1372.7, 666.2, 1375.1, 654.4, 1379.2, 643.9, 1384.8, 634.6, 1392, 626.6, 1400.9, 619.9, 1410.9, 614.8, 1421.6, 611.5, 1432.9, 610, 1444.9, 610.5, 1457.6, 612.8, 1470.9, 616.9, 1484.2, 622.7, 1496.9, 629.8, 1520.2, 648.2]]);
 
-		this.collisionMap = this.createCollisionMap(this, 753, 470, "school_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "school_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([schoolWalkingTriggerPng, () => {
@@ -523,11 +505,11 @@ export class SchoolScene extends RoomScene {
 		}]);
 
 		this.triggers.push([schoolLeftSideDoorTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_ICE_RINK);
+			onJoinRoomTrigger(SCENE_ROOM_ICE_RINK, 1280, 300);
 		}]);
 
 		this.triggers.push([schoolRightSideDoorTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK);
+			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK, 500, 480);
 		}]);
 		// Setting triggers ends here
 

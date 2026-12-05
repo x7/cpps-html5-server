@@ -280,12 +280,7 @@ export class SkateParkScene extends RoomScene {
 		skateparkSample.visible = false;
 
 		// skateparkCatalogueTrigger
-		const skateparkCatalogueTrigger = this.add.image(247.2323, 231.9673, "skatepark", "DefineSprite_441");
-		skateparkCatalogueTrigger.setOrigin(0, 0);
-		skateparkCatalogueTrigger.scaleX = 1.0012;
-		skateparkCatalogueTrigger.scaleY = 1.0184;
-		skateparkCatalogueTrigger.visible = false;
-		this.physics.add.existing(skateparkCatalogueTrigger);
+		const skateparkCatalogueTrigger = this.createTriggerArea([[245.2, 232, 344.2, 232, 347.2, 279.8, 238.4, 279.8]]);
 
 		// skateparkCatalogBtn
 		const skateparkCatalogBtn = this.add.image(240.1, 6.1, "skatepark", "Shape_445");
@@ -302,24 +297,17 @@ export class SkateParkScene extends RoomScene {
 		// Creating animations ends here
 
 		// skateParkWalkingTrigger0002Png
-		const skateParkWalkingTrigger0002Png = this.physics.add.sprite(760, 478, "skate_park_walking_trigger0002");
+		const skateParkWalkingTrigger0002Png = this.physics.add.sprite(760, 480, "skate_park_walking_trigger0002");
 		skateParkWalkingTrigger0002Png.alpha = 0.001;
 		skateParkWalkingTrigger0002Png.alphaTopLeft = 0.001;
 		skateParkWalkingTrigger0002Png.alphaTopRight = 0.001;
 		skateParkWalkingTrigger0002Png.alphaBottomLeft = 0.001;
 		skateParkWalkingTrigger0002Png.alphaBottomRight = 0.001;
-		skateParkWalkingTrigger0002Png.body.setSize(1520, 960, false);
 
 		// skateParkExitTriggerPng
-		const skateParkExitTriggerPng = this.physics.add.sprite(-2, 170, "skatepark", "Trigger_skate_park_exit_trigger");
-		skateParkExitTriggerPng.alpha = 0.001;
-		skateParkExitTriggerPng.alphaTopLeft = 0.001;
-		skateParkExitTriggerPng.alphaTopRight = 0.001;
-		skateParkExitTriggerPng.alphaBottomLeft = 0.001;
-		skateParkExitTriggerPng.alphaBottomRight = 0.001;
-		skateParkExitTriggerPng.body.setSize(383, 305, false);
+		const skateParkExitTriggerPng = this.createTriggerArea([[-39.3, 210, 249.4, 210, 216.9, 316, 71.4, 422, -133.3, 515, -133.3, 270]]);
 
-		this.collisionMap = this.createCollisionMap(this, 760, 478, "skate_park_walking_trigger0002");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "skate_park_walking_trigger0002");
 
 		// Setting triggers starts here
 		this.triggers.push([skateParkWalkingTrigger0002Png, () => {
@@ -327,7 +315,7 @@ export class SkateParkScene extends RoomScene {
 		}]);
 
 		this.triggers.push([skateParkExitTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK);
+			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK, 1100, 550);
 		}]);
 
 		this.triggers.push([skateparkCatalogueTrigger, () => {

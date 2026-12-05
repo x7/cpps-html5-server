@@ -337,47 +337,31 @@ export class SkihillScene extends RoomScene {
 		skihillWalkingTrigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "skihill_walking_trigger");
 		// skihillWaddle100GameTrigger
-		const skihillWaddle100GameTrigger = this.add.rectangle(313, 558.4, 340, 239.8);
-		skihillWaddle100GameTrigger.alpha = 0.001;
-		skihillWaddle100GameTrigger.isFilled = true;
-		this.physics.add.existing(skihillWaddle100GameTrigger);
+		const skihillWaddle100GameTrigger = this.createTriggerArea([[385, 678.3, 341.2, 657.8, 299.1, 635.2, 258.8, 610.5, 220.2, 583.6, 183.3, 554.5, 148.2, 523.4, 143.1, 511.8, 144.7, 499.2, 153.1, 485.6, 168.3, 470.9, 190.3, 455.2, 219, 438.6, 270.1, 458.9, 318.4, 482.5, 363.8, 509.2, 406.4, 539, 446.1, 572, 483, 608.2, 480, 617.5, 471.7, 627.7, 458.1, 638.9, 439.1, 651.1, 414.7, 664.2]]);
 
 		// skihillWaddle101GameTrigger
-		const skihillWaddle101GameTrigger = this.add.rectangle(621.2, 652.3, 300.1, 132.8);
-		skihillWaddle101GameTrigger.alpha = 0.001;
-		skihillWaddle101GameTrigger.isFilled = true;
-		this.physics.add.existing(skihillWaddle101GameTrigger);
+		const skihillWaddle101GameTrigger = this.createTriggerArea([[471.2, 660.8, 510.9, 586.4, 564.6, 586.1, 614.1, 588.5, 659.6, 593.6, 700.9, 601.3, 738.2, 611.7, 771.3, 624.8, 771.3, 702.7, 723.8, 714.4, 675.3, 718.7, 625.8, 715.4, 575.3, 704.7, 523.7, 686.5]]);
 
 		// skihillWaddle102GameTrigger
-		const skihillWaddle102GameTrigger = this.add.rectangle(891.3, 654.2, 232, 130.7);
-		skihillWaddle102GameTrigger.alpha = 0.001;
-		skihillWaddle102GameTrigger.isFilled = true;
-		this.physics.add.existing(skihillWaddle102GameTrigger);
+		const skihillWaddle102GameTrigger = this.createTriggerArea([[775.3, 716.7, 783.3, 618.8, 807.4, 605.1, 835, 595.6, 866, 590.2, 900.3, 588.9, 938.1, 591.8, 979.3, 598.8, 985.8, 609.5, 996.7, 636.5, 1004.5, 670.8, 1007.3, 690.7, 973.7, 702, 938.1, 710.5, 900.5, 716.2, 860.8, 719.2, 819.1, 719.3]]);
 
 		// skihillWaddle103GameTrigger
-		const skihillWaddle103GameTrigger = this.add.rectangle(1110.3, 619.8, 238, 138);
-		skihillWaddle103GameTrigger.alpha = 0.001;
-		skihillWaddle103GameTrigger.isFilled = true;
-		this.physics.add.existing(skihillWaddle103GameTrigger);
+		const skihillWaddle103GameTrigger = this.createTriggerArea([[991.3, 604.8, 1004.7, 587.9, 1023.4, 574.1, 1047.5, 563.5, 1076.8, 556.1, 1111.4, 551.9, 1151.3, 550.9, 1229.3, 632.8, 1035.3, 688.8]]);
 
 		this.triggers.push([skihillWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
 		// skihillPlazaExit
-		const skihillPlazaExit = this.physics.add.sprite(1168.5, 416, "skihill", "DefineSprite_324");
-		skihillPlazaExit.setOrigin(0, 0);
-		skihillPlazaExit.alpha = 0.001;
+		const skihillPlazaExit = this.createTriggerArea([[1243.4, 416, 1322.4, 466.2, 1291.1, 592.7, 1168.5, 535]]);
 		this.triggers.push([skihillPlazaExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 446, 584);
 		}]);
 
 		// skihillVillageExit
-		const skihillVillageExit = this.physics.add.sprite(841.8291, 308.9712, "skihill", "DefineSprite_324");
-		skihillVillageExit.setOrigin(0, 0);
-		skihillVillageExit.alpha = 0.001;
+		const skihillVillageExit = this.createTriggerArea([[814.3, 259.8, 838.3, 212.1, 983.6, 243.3, 967.7, 319]]);
 		this.triggers.push([skihillVillageExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 446, 584);
 		}]);
 
 		this.triggers.push([skihillWaddle100GameTrigger, () => {

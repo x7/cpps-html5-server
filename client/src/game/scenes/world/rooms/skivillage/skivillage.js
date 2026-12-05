@@ -258,61 +258,32 @@ export class SkiVillageScene extends RoomScene {
 		// Creating animations ends here
 
 		// skiVillageWalkingTrigger
-		const skiVillageWalkingTrigger = this.physics.add.sprite(751, 479, "ski_village_walking_trigger");
+		const skiVillageWalkingTrigger = this.physics.add.sprite(760, 480, "ski_village_walking_trigger");
 		skiVillageWalkingTrigger.alpha = 0.001;
 		skiVillageWalkingTrigger.alphaTopLeft = 0.001;
 		skiVillageWalkingTrigger.alphaTopRight = 0.001;
 		skiVillageWalkingTrigger.alphaBottomLeft = 0.001;
 		skiVillageWalkingTrigger.alphaBottomRight = 0.001;
-		skiVillageWalkingTrigger.body.setSize(1520, 960, false);
 
 		// skiVillageSkiMountainTrigger
-		const skiVillageSkiMountainTrigger = this.add.rectangle(375, 432, 128, 128);
-		skiVillageSkiMountainTrigger.scaleY = 1.9747217080487043;
-		skiVillageSkiMountainTrigger.alpha = 0.001;
-		skiVillageSkiMountainTrigger.isFilled = true;
-		this.physics.add.existing(skiVillageSkiMountainTrigger);
+		const skiVillageSkiMountainTrigger = this.createTriggerArea([[181, 537, 335, 454, 456.7, 493.7, 403.1, 533.4, 369.7, 556.4, 338.2, 573.6, 328.8, 577.3, 311.8, 581.8, 303.7, 582.6, 286.3, 581.8, 267.4, 577.4, 239.8, 566.4]]);
 
 		// skiVillageDocksTrigger
-		const skiVillageDocksTrigger = this.add.rectangle(1453, 699, 128, 128);
-		skiVillageDocksTrigger.scaleY = 1.9611854898072765;
-		skiVillageDocksTrigger.alpha = 0.001;
-		skiVillageDocksTrigger.isFilled = true;
-		this.physics.add.existing(skiVillageDocksTrigger);
+		const skiVillageDocksTrigger = this.createTriggerArea([[1520, 840, 1390, 840, 1390, 530, 1520, 530]]);
 
 		// skiVillageBeachTrigger
-		const skiVillageBeachTrigger = this.add.polygon(152, 896, "35 100 0 50 70 0 140 50 105 100");
-		skiVillageBeachTrigger.scaleX = 2.462197932043651;
-		skiVillageBeachTrigger.scaleY = 1.902363182551214;
-		skiVillageBeachTrigger.alpha = 0.001;
-		skiVillageBeachTrigger.isFilled = true;
-		this.physics.add.existing(skiVillageBeachTrigger);
+		const skiVillageBeachTrigger = this.createTriggerArea([[410, 960, 90, 960, 160.2, 740.1, 410, 882.6]]);
 
 		// skiVillageEpfTrigger
-		const skiVillageEpfTrigger = this.add.ellipse(1322, 512, 128, 128);
-		skiVillageEpfTrigger.scaleX = 0.906;
-		skiVillageEpfTrigger.scaleY = 0.531;
-		skiVillageEpfTrigger.alpha = 0.001;
-		skiVillageEpfTrigger.isFilled = true;
-		this.physics.add.existing(skiVillageEpfTrigger);
+		const skiVillageEpfTrigger = this.createTriggerArea([[1368.7, 504, 1376.2, 512.8, 1379.8, 521.3, 1379.4, 529.4, 1375.2, 536.4, 1371.8, 539.1, 1362.4, 543.3, 1349.7, 545.4, 1335.8, 545.2, 1321, 542.7, 1305.6, 538, 1285.8, 528.1, 1275.2, 519.8, 1267.7, 510.9, 1264.2, 502.4, 1263.9, 498.3, 1266.2, 490.6, 1268.8, 487.3, 1276.4, 482.3, 1294.2, 478.4, 1308.2, 478.5, 1323, 481.1, 1345.5, 488.7, 1358.2, 495.6]]);
 
 		// skiVillagePuffleWildTrigger
-		const skiVillagePuffleWildTrigger = this.add.ellipse(730, 364, 128, 128);
-		skiVillagePuffleWildTrigger.scaleX = 1.0130718225533064;
-		skiVillagePuffleWildTrigger.scaleY = 0.40052810659083304;
-		skiVillagePuffleWildTrigger.alpha = 0.001;
-		skiVillagePuffleWildTrigger.isFilled = true;
-		this.physics.add.existing(skiVillagePuffleWildTrigger);
+		const skiVillagePuffleWildTrigger = this.createTriggerArea([[887.2, 379.1, 855.1, 405.9, 816.7, 426.1, 771.9, 439.6, 720.7, 446.4, 663.1, 446.6, 599.1, 440.1, 599.1, 368.1, 853.2, 368.1]]);
 
 		// skiVillageSkiLodgeTrigger
-		const skiVillageSkiLodgeTrigger = this.add.ellipse(1001, 382, 128, 128);
-		skiVillageSkiLodgeTrigger.scaleX = 0.8078663173570163;
-		skiVillageSkiLodgeTrigger.scaleY = 0.4436209416442316;
-		skiVillageSkiLodgeTrigger.alpha = 0.001;
-		skiVillageSkiLodgeTrigger.isFilled = true;
-		this.physics.add.existing(skiVillageSkiLodgeTrigger);
+		const skiVillageSkiLodgeTrigger = this.createTriggerArea([[1053.3, 387.4, 1061.8, 395.3, 1066.4, 403.3, 1066.9, 411.4, 1063.6, 418.8, 1056.6, 424.7, 1051.7, 427.1, 1039.4, 430.8, 1025.6, 432.4, 1010.6, 431.8, 994.7, 429, 973.9, 421.5, 962.4, 414.5, 953.8, 406.6, 949.2, 398.6, 948.5, 394.6, 949.9, 386.6, 955.1, 379.9, 964, 374.7, 983, 370.1, 997.4, 369.7, 1020.9, 373.1, 1041.8, 380.5]]);
 
-		this.collisionMap = this.createCollisionMap(this, 751, 479, "ski_village_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "ski_village_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([skiVillageWalkingTrigger, () => {
@@ -320,27 +291,27 @@ export class SkiVillageScene extends RoomScene {
 		}]);
 
 		this.triggers.push([skiVillageSkiMountainTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_HILL);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_HILL, 840, 320);
 		}]);
 
 		this.triggers.push([skiVillageDocksTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOCKS);
+			onJoinRoomTrigger(SCENE_ROOM_DOCKS, 680, 342);
 		}]);
 
 		this.triggers.push([skiVillageBeachTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BEACH);
+			onJoinRoomTrigger(SCENE_ROOM_BEACH, 890, 350);
 		}]);
 
 		this.triggers.push([skiVillageEpfTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_EVERYDAY_PHONING_FACILITY);
+			onJoinRoomTrigger(SCENE_ROOM_EVERYDAY_PHONING_FACILITY, 360, 530);
 		}]);
 
 		this.triggers.push([skiVillagePuffleWildTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_WILD);
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_WILD, 720, 600);
 		}]);
 
 		this.triggers.push([skiVillageSkiLodgeTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_LODGE);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_LODGE, 320, 640);
 		}]);
 		// Setting triggers ends here
 

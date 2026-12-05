@@ -353,79 +353,38 @@ export class PlazaScene extends RoomScene {
 		// Creating animations ends here
 
 		// plazaWalkingTrigger
-		const plazaWalkingTrigger = this.physics.add.sprite(761, 477, "plaza_walking_trigger");
+		const plazaWalkingTrigger = this.physics.add.sprite(760, 480, "plaza_walking_trigger");
 		plazaWalkingTrigger.alpha = 0.001;
 		plazaWalkingTrigger.alphaTopLeft = 0.001;
 		plazaWalkingTrigger.alphaTopRight = 0.001;
 		plazaWalkingTrigger.alphaBottomLeft = 0.001;
 		plazaWalkingTrigger.alphaBottomRight = 0.001;
-		plazaWalkingTrigger.body.setSize(1520, 960, false);
 
 		// plazaForestTrigger
-		const plazaForestTrigger = this.add.rectangle(1462, 488, 128, 128);
-		plazaForestTrigger.scaleX = 1.0433581787463355;
-		plazaForestTrigger.scaleY = 0.8212288028500787;
-		plazaForestTrigger.alpha = 0.001;
-		plazaForestTrigger.isFilled = true;
-		this.physics.add.existing(plazaForestTrigger);
+		const plazaForestTrigger = this.createTriggerArea([[1540, 460, 1540, 800, 1380, 640, 1380, 460]]);
 
 		// plazaCaveTrigger
-		const plazaCaveTrigger = this.add.ellipse(525, 539, 128, 128);
-		plazaCaveTrigger.scaleX = 0.8472926321252788;
-		plazaCaveTrigger.scaleY = 0.43272954499508154;
-		plazaCaveTrigger.alpha = 0.001;
-		plazaCaveTrigger.isFilled = true;
-		this.physics.add.existing(plazaCaveTrigger);
+		const plazaCaveTrigger = this.createTriggerArea([[528.1, 518, 550.4, 520, 563.2, 523.7, 574.3, 529, 581.8, 535.2, 584.2, 538.6, 586.1, 546, 584.2, 553.4, 578.5, 560, 563.2, 568.3, 550.4, 572, 528.1, 574, 505.8, 572, 492.9, 568.3, 477.6, 560, 471.9, 553.4, 470.1, 546, 471.9, 538.6, 477.6, 532, 481.8, 529, 492.9, 523.7, 505.8, 520]]);
 
 		// plazaSnowFortsTrigger
-		const plazaSnowFortsTrigger = this.add.rectangle(19, 497, 128, 128);
-		plazaSnowFortsTrigger.scaleX = 0.7032064376954231;
-		plazaSnowFortsTrigger.scaleY = 0.4447027427521548;
-		plazaSnowFortsTrigger.alpha = 0.001;
-		plazaSnowFortsTrigger.isFilled = true;
-		this.physics.add.existing(plazaSnowFortsTrigger);
+		const plazaSnowFortsTrigger = this.createTriggerArea([[121, 565, 121, 644.9, -34, 799.9, -34, 470, 26, 470]]);
 
 		// plazaPuffleParkTrigger
-		const plazaPuffleParkTrigger = this.add.rectangle(169, 466, 128, 128);
-		plazaPuffleParkTrigger.scaleX = 0.7904877069093351;
-		plazaPuffleParkTrigger.scaleY = 0.4447027427521548;
-		plazaPuffleParkTrigger.alpha = 0.001;
-		plazaPuffleParkTrigger.isFilled = true;
-		this.physics.add.existing(plazaPuffleParkTrigger);
+		const plazaPuffleParkTrigger = this.createTriggerArea([[246, 520, 201, 565, 121, 565, 26, 470, 246, 470]]);
 
 		// plazaPetShopTrigger
-		const plazaPetShopTrigger = this.add.rectangle(419, 448, 128, 128);
-		plazaPetShopTrigger.scaleX = 1.0261702330798397;
-		plazaPetShopTrigger.scaleY = 0.4447027427521548;
-		plazaPetShopTrigger.alpha = 0.001;
-		plazaPetShopTrigger.isFilled = true;
-		this.physics.add.existing(plazaPetShopTrigger);
+		const plazaPetShopTrigger = this.createTriggerArea([[486, 504, 332, 518, 332, 450, 486, 450]]);
 
 		// plazaPizzaParlorTrigger
-		const plazaPizzaParlorTrigger = this.add.rectangle(1218, 451, 128, 128);
-		plazaPizzaParlorTrigger.scaleX = 0.7453273631214405;
-		plazaPizzaParlorTrigger.scaleY = 0.4447027427521548;
-		plazaPizzaParlorTrigger.alpha = 0.001;
-		plazaPizzaParlorTrigger.isFilled = true;
-		this.physics.add.existing(plazaPizzaParlorTrigger);
+		const plazaPizzaParlorTrigger = this.createTriggerArea([[1304, 502, 1184, 502, 1184, 462, 1304, 462]]);
 
 		// plazaBerryMallTrigger
-		const plazaBerryMallTrigger = this.add.rectangle(923, 440, 128, 128);
-		plazaBerryMallTrigger.scaleX = 0.7453273631214405;
-		plazaBerryMallTrigger.scaleY = 0.4447027427521548;
-		plazaBerryMallTrigger.alpha = 0.001;
-		plazaBerryMallTrigger.isFilled = true;
-		this.physics.add.existing(plazaBerryMallTrigger);
+		const plazaBerryMallTrigger = this.createTriggerArea([[1020, 480, 852, 480, 852, 450, 1020, 450]]);
 
 		// plazaPuffleHotelTrigger
-		const plazaPuffleHotelTrigger = this.add.rectangle(661, 439, 128, 128);
-		plazaPuffleHotelTrigger.scaleX = 0.6418773503319696;
-		plazaPuffleHotelTrigger.scaleY = 0.4447027427521548;
-		plazaPuffleHotelTrigger.alpha = 0.001;
-		plazaPuffleHotelTrigger.isFilled = true;
-		this.physics.add.existing(plazaPuffleHotelTrigger);
+		const plazaPuffleHotelTrigger = this.createTriggerArea([[724, 480, 596, 480, 596, 450, 724, 450]]);
 
-		this.collisionMap = this.createCollisionMap(this, 761, 477, "plaza_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "plaza_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([plazaWalkingTrigger, () => {
@@ -433,34 +392,34 @@ export class PlazaScene extends RoomScene {
 		}]);
 
 		this.triggers.push([plazaForestTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_FOREST);
+			onJoinRoomTrigger(SCENE_ROOM_FOREST, 270, 430);
 		}]);
 
 		this.triggers.push([plazaCaveTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_CAVE);
+			onJoinRoomTrigger(SCENE_ROOM_CAVE, 1180, 614);
 		}]);
 
 		this.triggers.push([plazaSnowFortsTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS);
+			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS, 1310, 470);
 		}]);
 
 		this.triggers.push([plazaPuffleParkTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_PARK);
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_PARK, 670, 290);
 		}]);
 		this.triggers.push([plazaPetShopTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP);
+			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP, 760, 420);
 		}]);
 
 		this.triggers.push([plazaPizzaParlorTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PIZZA_PARLOR);
+			onJoinRoomTrigger(SCENE_ROOM_PIZZA_PARLOR, 730, 390);
 		}]);
 
 		this.triggers.push([plazaBerryMallTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BERRY_MALL);
+			onJoinRoomTrigger(SCENE_ROOM_BERRY_MALL, 300, 740);
 		}]);
 
 		this.triggers.push([plazaPuffleHotelTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_HOTEL_LOBBY);
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_HOTEL_LOBBY, 760, 420);
 		}]);
 		// Setting triggers ends here
 

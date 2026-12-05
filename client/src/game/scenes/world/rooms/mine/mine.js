@@ -277,54 +277,30 @@ export class MineScene extends RoomScene {
 		// Creating animations ends here
 
 		// mineWalkingTriggerPng
-		const mineWalkingTriggerPng = this.physics.add.sprite(753, 471, "mine", "Trigger_mine_walking_trigger");
+		const mineWalkingTriggerPng = this.physics.add.sprite(760, 480, "mine", "Trigger_mine_walking_trigger");
 		mineWalkingTriggerPng.alpha = 0.001;
 		mineWalkingTriggerPng.alphaTopLeft = 0.001;
 		mineWalkingTriggerPng.alphaTopRight = 0.001;
 		mineWalkingTriggerPng.alphaBottomLeft = 0.001;
 		mineWalkingTriggerPng.alphaBottomRight = 0.001;
-		mineWalkingTriggerPng.body.setSize(1520, 960, false);
+		mineWalkingTriggerPng.body.setSize(1520, 960, true);
 
 		// minePuffleMineShackTrigger
-		const minePuffleMineShackTrigger = this.physics.add.sprite(841, 256, "mine", "Trigger_mine_puffle_rescue_trigger");
-		minePuffleMineShackTrigger.alpha = 0.001;
-		minePuffleMineShackTrigger.alphaTopLeft = 0.001;
-		minePuffleMineShackTrigger.alphaTopRight = 0.001;
-		minePuffleMineShackTrigger.alphaBottomLeft = 0.001;
-		minePuffleMineShackTrigger.alphaBottomRight = 0.001;
-		minePuffleMineShackTrigger.body.setSize(228, 110, false);
+		const minePuffleMineShackTrigger = this.createTriggerArea([[968, 328, 688, 328, 707.7, 298, 952.7, 298]]);
 
 		// mineUndergroundPoolRoomTrigger
-		const mineUndergroundPoolRoomTrigger = this.physics.add.sprite(158, 454, "mine", "Trigger_mine_underground_pool_trigger");
-		mineUndergroundPoolRoomTrigger.alpha = 0.001;
-		mineUndergroundPoolRoomTrigger.alphaTopLeft = 0.001;
-		mineUndergroundPoolRoomTrigger.alphaTopRight = 0.001;
-		mineUndergroundPoolRoomTrigger.alphaBottomLeft = 0.001;
-		mineUndergroundPoolRoomTrigger.alphaBottomRight = 0.001;
-		mineUndergroundPoolRoomTrigger.body.setSize(190, 106, false);
+		const mineUndergroundPoolRoomTrigger = this.createTriggerArea([[80, 514.4, 220.2, 452, 270, 485.7, 129.6, 558]]);
 
 		// mineCavemineTrigger
-		const mineCavemineTrigger = this.physics.add.sprite(1360, 778, "mine", "Trigger_mine_cavemine_trigger");
-		mineCavemineTrigger.alpha = 0.001;
-		mineCavemineTrigger.alphaTopLeft = 0.001;
-		mineCavemineTrigger.alphaTopRight = 0.001;
-		mineCavemineTrigger.alphaBottomLeft = 0.001;
-		mineCavemineTrigger.alphaBottomRight = 0.001;
-		mineCavemineTrigger.body.setSize(266, 170, false);
+		const mineCavemineTrigger = this.createTriggerArea([[1126, 781.1, 1305, 654, 1392, 692.4, 1232.3, 824]]);
 
-		this.collisionMap = this.createCollisionMap(this, 753, 471, "mine_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "mine_walking_trigger");
 
 		// minePuffleRescueGameTrigger
-		const minePuffleRescueGameTrigger = this.add.rectangle(512, 387, 228, 110);
-		minePuffleRescueGameTrigger.alpha = 0.001;
-		minePuffleRescueGameTrigger.isFilled = true;
-		this.physics.add.existing(minePuffleRescueGameTrigger);
+		const minePuffleRescueGameTrigger = this.createTriggerArea([[398, 383.3, 544.5, 332, 626, 372.1, 570.2, 414.7, 450, 442]]);
 
 		// mineCartSurferGameTrigger
-		const mineCartSurferGameTrigger = this.add.rectangle(1287, 472, 206, 104);
-		mineCartSurferGameTrigger.alpha = 0.001;
-		mineCartSurferGameTrigger.isFilled = true;
-		this.physics.add.existing(mineCartSurferGameTrigger);
+		const mineCartSurferGameTrigger = this.createTriggerArea([[1265.4, 420, 1390, 474, 1316.7, 524, 1184, 463]]);
 
 		// Setting triggers starts here
 		this.triggers.push([mineWalkingTriggerPng, () => {
@@ -332,15 +308,15 @@ export class MineScene extends RoomScene {
 		}]);
 
 		this.triggers.push([minePuffleMineShackTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK);
+			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK, 910, 470);
 		}]);
 
 		this.triggers.push([mineUndergroundPoolRoomTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_CAVE);
+			onJoinRoomTrigger(SCENE_ROOM_CAVE, 1290, 680);
 		}]);
 
 		this.triggers.push([mineCavemineTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_CAVE_MINE);
+			onJoinRoomTrigger(SCENE_ROOM_CAVE_MINE, 220, 660);
 		}]);
 		this.triggers.push([minePuffleRescueGameTrigger, () => {
 			onGameTrigger(this, "mine_puffle_rescue_game_trigger");
@@ -426,7 +402,6 @@ export class MineScene extends RoomScene {
 			this.audioManager.play("mine_sfx_LightOff");
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

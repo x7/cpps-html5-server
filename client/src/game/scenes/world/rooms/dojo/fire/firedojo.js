@@ -735,7 +735,7 @@ export class FireDojoScene extends RoomScene {
 		}]);
 
 		this.triggers.push([fireDojoDojoTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOJO);
+			onJoinRoomTrigger(SCENE_ROOM_DOJO, 360, 540);
 		}]);
 		this.triggers.push([firedojoWaddle300GameTrigger, () => {
 			onGameTrigger(this, "firedojo_waddle300_game_trigger");

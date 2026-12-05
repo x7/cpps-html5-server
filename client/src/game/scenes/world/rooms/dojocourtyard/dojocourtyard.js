@@ -191,38 +191,20 @@ export class DojoCourtYardScene extends RoomScene {
 		// Creating animations ends here
 
 		// dojoCourtyardWalkingTriggerrPng
-		const dojoCourtyardWalkingTriggerrPng = this.physics.add.sprite(733, 452, "dojo_courtyard_walking_triggerr");
-		dojoCourtyardWalkingTriggerrPng.scaleX = 0.9301640891465893;
+		const dojoCourtyardWalkingTriggerrPng = this.physics.add.sprite(760, 480, "dojo_courtyard_walking_triggerr");
 		dojoCourtyardWalkingTriggerrPng.alpha = 0.001;
 		dojoCourtyardWalkingTriggerrPng.alphaTopLeft = 0.001;
 		dojoCourtyardWalkingTriggerrPng.alphaTopRight = 0.001;
 		dojoCourtyardWalkingTriggerrPng.alphaBottomLeft = 0.001;
 		dojoCourtyardWalkingTriggerrPng.alphaBottomRight = 0.001;
-		dojoCourtyardWalkingTriggerrPng.body.setSize(1600, 1040, false);
 
 		// dojoCourtyardDojoTrigger
-		const dojoCourtyardDojoTrigger = this.physics.add.sprite(766, 545, "dojocourtyard", "Trigger_dojo_courtyard_dojo_trigger");
-		dojoCourtyardDojoTrigger.scaleX = 0.6815906689265991;
-		dojoCourtyardDojoTrigger.scaleY = 0.6965954702206402;
-		dojoCourtyardDojoTrigger.alpha = 0.001;
-		dojoCourtyardDojoTrigger.alphaTopLeft = 0.001;
-		dojoCourtyardDojoTrigger.alphaTopRight = 0.001;
-		dojoCourtyardDojoTrigger.alphaBottomLeft = 0.001;
-		dojoCourtyardDojoTrigger.alphaBottomRight = 0.001;
-		dojoCourtyardDojoTrigger.body.setSize(296, 111, false);
+		const dojoCourtyardDojoTrigger = this.createTriggerArea([[924.7, 644.4, 628.5, 644.4, 682.2, 533.8, 872.5, 533.8]]);
 
 		// dojoCourtyardMineShackTrigger
-		const dojoCourtyardMineShackTrigger = this.physics.add.sprite(769, 879, "dojocourtyard", "Trigger_dojo_courtyard_mine_shack_trigger");
-		dojoCourtyardMineShackTrigger.scaleX = 0.9730218092242524;
-		dojoCourtyardMineShackTrigger.scaleY = 0.8342724400324608;
-		dojoCourtyardMineShackTrigger.alpha = 0.001;
-		dojoCourtyardMineShackTrigger.alphaTopLeft = 0.001;
-		dojoCourtyardMineShackTrigger.alphaTopRight = 0.001;
-		dojoCourtyardMineShackTrigger.alphaBottomLeft = 0.001;
-		dojoCourtyardMineShackTrigger.alphaBottomRight = 0.001;
-		dojoCourtyardMineShackTrigger.body.setSize(516, 168, false);
+		const dojoCourtyardMineShackTrigger = this.createTriggerArea([[986.2, 804.5, 1039.8, 972.7, 523.9, 972.7, 584.7, 804.5]]);
 
-		this.collisionMap = this.createCollisionMap(this, 733, 452, "dojo_courtyard_walking_triggerr");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "dojo_courtyard_walking_triggerr");
 
 		// Setting triggers starts here
 		this.triggers.push([dojoCourtyardWalkingTriggerrPng, () => {
@@ -230,11 +212,11 @@ export class DojoCourtYardScene extends RoomScene {
 		}]);
 
 		this.triggers.push([dojoCourtyardDojoTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOJO);
+			onJoinRoomTrigger(SCENE_ROOM_DOJO, 760, 710);
 		}]);
 
 		this.triggers.push([dojoCourtyardMineShackTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK);
+			onJoinRoomTrigger(SCENE_ROOM_MINE_SHACK, 800, 430);
 		}]);
 		// Setting triggers ends here
 

@@ -376,7 +376,7 @@ export class StadiumScene extends RoomScene {
 		stadiumFortsExit.setOrigin(0, 0);
 		stadiumFortsExit.alpha = 0.001;
 		this.triggers.push([stadiumFortsExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS);
+			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS, 560, 400);
 		}]);
 
 		// TODO: sports_mc doesn't go anywhere yet

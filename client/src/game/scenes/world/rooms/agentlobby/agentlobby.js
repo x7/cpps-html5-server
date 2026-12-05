@@ -845,14 +845,10 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobbyBlock.visible = false;
 
 		// agentlobbySpyDrills2
-		const agentlobbySpyDrills2 = this.add.image(88.4, 288, "agentlobby", "DefineSprite_529");
-		agentlobbySpyDrills2.setOrigin(0, 0);
-		agentlobbySpyDrills2.visible = false;
+		const agentlobbySpyDrills2 = this.createTriggerArea([[246.2, 312, 122.3, 436, 88.4, 436, 236.4, 288]]);
 
 		// agentlobbySystemDefender
-		const agentlobbySystemDefender = this.add.image(236.4, 288, "agentlobby", "DefineSprite_531");
-		agentlobbySystemDefender.setOrigin(0, 0);
-		agentlobbySystemDefender.visible = false;
+		const agentlobbySystemDefender = this.createTriggerArea([[236.4, 288, 490, 288, 490, 312, 246.2, 312]]);
 
 		// agentlobbyAgentLobby
 		const agentlobbyAgentLobby = this.add.image(1180, 288, "agentlobby", "DefineSprite_533");
@@ -860,9 +856,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobbyAgentLobby.visible = false;
 
 		// agentlobbyMissionsTrigger
-		const agentlobbyMissionsTrigger = this.add.image(1251.7, 569.6, "agentlobby", "DefineSprite_535");
-		agentlobbyMissionsTrigger.setOrigin(0, 0);
-		agentlobbyMissionsTrigger.visible = false;
+		const agentlobbyMissionsTrigger = this.createTriggerArea([[1390.2, 569.6, 1540, 629.6, 1540, 664.2, 1432.9, 739.3, 1343.9, 692.6, 1251.7, 646.1]]);
 
 		// agentlobbySeatMeeting02Btn
 		const agentlobbySeatMeeting02Btn = this.add.image(866, 312, "agentlobby", "Shape_537");
@@ -1741,28 +1735,23 @@ export class AgentLobbyScene extends RoomScene {
 		}]);
 
 		// agentlobbyAgentLobbyExit
-		const agentlobbyAgentLobbyExit = this.physics.add.sprite(1180, 288, "agentlobby", "DefineSprite_533");
-		agentlobbyAgentLobbyExit.setOrigin(0, 0);
-		agentlobbyAgentLobbyExit.alpha = 0.001;
+		const agentlobbyAgentLobbyExit = this.createTriggerArea([[1180, 288, 1347.5, 288, 1374.7, 322, 1214, 322]]);
 		this.triggers.push([agentlobbyAgentLobbyExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_EVERYDAY_PHONING_FACILITY);
+			onJoinRoomTrigger(SCENE_ROOM_EVERYDAY_PHONING_FACILITY, 980, 490);
 		}]);
 
-		this.physics.add.existing(agentlobbySpyDrills2);
 		this.triggers.push([agentlobbySpyDrills2, () => {
 			if(isNewTriggerEntry(this, "agentlobby_spy_drills")) {
 				showFeatureNotAdded();
 			}
 		}]);
 
-		this.physics.add.existing(agentlobbySystemDefender);
 		this.triggers.push([agentlobbySystemDefender, () => {
 			if(isNewTriggerEntry(this, "agentlobby_sys_def")) {
 				showFeatureNotAdded();
 			}
 		}]);
 
-		this.physics.add.existing(agentlobbyMissionsTrigger);
 		this.triggers.push([agentlobbyMissionsTrigger, () => {
 			if(isNewTriggerEntry(this, "agentlobby_missions")) {
 				showFeatureNotAdded();
@@ -1878,7 +1867,6 @@ export class AgentLobbyScene extends RoomScene {
 			this.audioManager.play("agentlobby_sound_295");
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

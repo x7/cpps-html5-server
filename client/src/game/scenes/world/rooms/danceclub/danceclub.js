@@ -437,56 +437,30 @@ export class DanceclubScene extends RoomScene {
 		// Creating animations ends here
 
 		// danceclubWalkingTriggerPng
-		const danceclubWalkingTriggerPng = this.physics.add.sprite(758, 479, "dance_club", "Trigger_danceclub_walking_trigger");
+		const danceclubWalkingTriggerPng = this.physics.add.sprite(760, 480, "dance_club", "Trigger_danceclub_walking_trigger");
 		danceclubWalkingTriggerPng.alpha = 0.001;
 		danceclubWalkingTriggerPng.alphaTopLeft = 0.001;
 		danceclubWalkingTriggerPng.alphaTopRight = 0.001;
 		danceclubWalkingTriggerPng.alphaBottomLeft = 0.001;
 		danceclubWalkingTriggerPng.alphaBottomRight = 0.001;
-		danceclubWalkingTriggerPng.body.setSize(1520, 960, false);
+		danceclubWalkingTriggerPng.body.setSize(1520, 960, true);
 
 		// danceclubTownTriggerPng
-		const danceclubTownTriggerPng = this.physics.add.sprite(194, 466, "dance_club", "Trigger_danceclub_town_trigger");
-		danceclubTownTriggerPng.alpha = 0.001;
-		danceclubTownTriggerPng.alphaTopLeft = 0.001;
-		danceclubTownTriggerPng.alphaTopRight = 0.001;
-		danceclubTownTriggerPng.alphaBottomLeft = 0.001;
-		danceclubTownTriggerPng.alphaBottomRight = 0.001;
-		danceclubTownTriggerPng.body.setSize(139, 139, false);
+		const danceclubTownTriggerPng = this.createTriggerArea([[271.5, 482.4, 266.2, 500.8, 262, 509.6, 250.5, 526.3, 235.3, 541.6, 227.1, 547.8, 209.8, 557.2, 200.8, 560.3, 182.3, 563.4, 166, 561.8, 152.3, 555.5, 141.4, 544.6, 137.7, 538.1, 135.1, 530.9, 133.5, 514.5, 136.6, 496.1, 143.9, 478.3, 155.3, 461.6, 170.5, 446.4, 178.8, 440.2, 196.1, 430.8, 214.5, 425.5, 232.1, 424.7, 247.1, 428.7, 253.6, 432.4, 264.5, 443.3, 270.9, 457, 272.3, 464.8]]);
 
 		// danceclubLoungeTriggerPng
-		const danceclubLoungeTriggerPng = this.physics.add.sprite(1297, 442, "dance_club", "Trigger_danceclub_lounge_trigger");
-		danceclubLoungeTriggerPng.alpha = 0.001;
-		danceclubLoungeTriggerPng.alphaTopLeft = 0.001;
-		danceclubLoungeTriggerPng.alphaTopRight = 0.001;
-		danceclubLoungeTriggerPng.alphaBottomLeft = 0.001;
-		danceclubLoungeTriggerPng.alphaBottomRight = 0.001;
-		danceclubLoungeTriggerPng.body.setSize(160, 80, false);
+		const danceclubLoungeTriggerPng = this.createTriggerArea([[1429.9, 520, 1269.9, 520, 1269.9, 440, 1429.9, 440]]);
 
 		// danceclubCaveTriggerPng
-		const danceclubCaveTriggerPng = this.physics.add.sprite(993, 365, "dance_club", "Trigger_danceclub_cave_trigger");
-		danceclubCaveTriggerPng.scaleX = 0.7990584340272201;
-		danceclubCaveTriggerPng.scaleY = 0.9018012689198701;
-		danceclubCaveTriggerPng.alpha = 0.001;
-		danceclubCaveTriggerPng.alphaTopLeft = 0.001;
-		danceclubCaveTriggerPng.alphaTopRight = 0.001;
-		danceclubCaveTriggerPng.alphaBottomLeft = 0.001;
-		danceclubCaveTriggerPng.alphaBottomRight = 0.001;
-		danceclubCaveTriggerPng.body.setSize(120, 109, false);
+		const danceclubCaveTriggerPng = this.createTriggerArea([[1048.3, 418.7, 970, 392.5, 970, 309.6, 1090.2, 356.5]]);
 
-		this.collisionMap = this.createCollisionMap(this, 758, 479, "danceclub_walking_trigger", null);
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "danceclub_walking_trigger", null);
 
 		// danceclubMixmasterGameTrigger
-		const danceclubMixmasterGameTrigger = this.add.rectangle(695, 350, 190, 60);
-		danceclubMixmasterGameTrigger.alpha = 0.001;
-		danceclubMixmasterGameTrigger.isFilled = true;
-		this.physics.add.existing(danceclubMixmasterGameTrigger);
+		const danceclubMixmasterGameTrigger = this.createTriggerArea([[790, 380, 600, 380, 600, 320, 790, 320]]);
 
 		// danceclubDancingGameTrigger
-		const danceclubDancingGameTrigger = this.add.rectangle(1135.4, 423.2, 174.3, 133.5);
-		danceclubDancingGameTrigger.alpha = 0.001;
-		danceclubDancingGameTrigger.isFilled = true;
-		this.physics.add.existing(danceclubDancingGameTrigger);
+		const danceclubDancingGameTrigger = this.createTriggerArea([[1222.6, 490, 1100.2, 490, 1048.3, 418.7, 1090.2, 356.5]]);
 
 		// Setting triggers starts here
 		this.triggers.push([danceclubWalkingTriggerPng, () => {
@@ -494,15 +468,15 @@ export class DanceclubScene extends RoomScene {
 		}]);
 		
 		this.triggers.push([danceclubTownTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_TOWN);
+			onJoinRoomTrigger(SCENE_ROOM_TOWN, 850, 500);
 		}]);
 
 		this.triggers.push([danceclubLoungeTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_LOUNGE);
+			onJoinRoomTrigger(SCENE_ROOM_LOUNGE, 1130, 610);
 		}]);
 
 		this.triggers.push([danceclubCaveTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM);
+			onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM, 1120, 640);
 		}]);
 		this.triggers.push([danceclubMixmasterGameTrigger, () => {
 			onGameTrigger(this, "danceclub_mixmaster_game_trigger");

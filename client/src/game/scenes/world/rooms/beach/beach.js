@@ -233,49 +233,26 @@ export class BeachScene extends RoomScene {
 		// Creating animations ends here
 
 		// beachWalkingTrigger
-		const beachWalkingTrigger = this.physics.add.sprite(759, 473, "beach_walking_trigger");
+		const beachWalkingTrigger = this.physics.add.sprite(760, 480, "beach_walking_trigger");
 		beachWalkingTrigger.alpha = 0.001;
 		beachWalkingTrigger.alphaTopLeft = 0.001;
 		beachWalkingTrigger.alphaTopRight = 0.001;
 		beachWalkingTrigger.alphaBottomLeft = 0.001;
 		beachWalkingTrigger.alphaBottomRight = 0.001;
-		beachWalkingTrigger.body.setSize(1520, 960, false);
 
 		// beachLightHouseTrigger
-		const beachLightHouseTrigger = this.add.rectangle(397, 330, 128, 128);
-		beachLightHouseTrigger.scaleX = 0.8187578201515209;
-		beachLightHouseTrigger.scaleY = 0.6563003843500301;
-		beachLightHouseTrigger.alpha = 0.001;
-		beachLightHouseTrigger.isFilled = true;
-		this.physics.add.existing(beachLightHouseTrigger);
+		const beachLightHouseTrigger = this.createTriggerArea([[341.4, 396.8, 462.3, 356, 515.8, 400.9, 393.3, 447.7]]);
 
 		// beachPirateShipTrigger
-		const beachPirateShipTrigger = this.add.rectangle(614, 232, 128, 128);
-		beachPirateShipTrigger.scaleX = 0.7811366259881916;
-		beachPirateShipTrigger.scaleY = 1.4477237071805544;
-		beachPirateShipTrigger.alpha = 0.001;
-		beachPirateShipTrigger.isFilled = true;
-		this.physics.add.existing(beachPirateShipTrigger);
+		const beachPirateShipTrigger = this.createTriggerArea([[775.8, 301.6, 575.8, 378, 506.1, 341.2, 770, 252.3]]);
 
 		// beachSkiVillageTrigger
-		const beachSkiVillageTrigger = this.add.rectangle(919, 184, 128, 128);
-		beachSkiVillageTrigger.setInteractive(new Phaser.Geom.Circle(64, 64, 64), Phaser.Geom.Circle.Contains);
-		beachSkiVillageTrigger.scaleX = 2.045086882486506;
-		beachSkiVillageTrigger.scaleY = 1.8148714114032596;
-		beachSkiVillageTrigger.alpha = 0.001;
-		beachSkiVillageTrigger.isFilled = true;
-		this.physics.add.existing(beachSkiVillageTrigger);
+		const beachSkiVillageTrigger = this.createTriggerArea([[1071.4, 343.8, 775.8, 301.6, 770, 252.3, 1080.7, 287.9]]);
 
 		// beachDocksTrigger
-		const beachDocksTrigger = this.add.rectangle(1257, 299, 128, 128);
-		beachDocksTrigger.setInteractive(new Phaser.Geom.Circle(64, 64, 64), Phaser.Geom.Circle.Contains);
-		beachDocksTrigger.scaleX = 0.7811366259881916;
-		beachDocksTrigger.scaleY = 1.1912750425360845;
-		beachDocksTrigger.alpha = 0.001;
-		beachDocksTrigger.isFilled = true;
-		this.physics.add.existing(beachDocksTrigger);
+		const beachDocksTrigger = this.createTriggerArea([[1130.6, 359.1, 1108.4, 350.9, 1071.4, 343.8, 1080.7, 287.9, 1290, 343.4, 1290, 459.3, 1249.5, 452.4, 1160.9, 378.4, 1144.2, 366.7]]);
 
-		this.collisionMap = this.createCollisionMap(this, 759, 473, "beach_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "beach_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([beachWalkingTrigger, () => {
@@ -283,19 +260,19 @@ export class BeachScene extends RoomScene {
 		}]);
 		
 		this.triggers.push([beachLightHouseTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_LIGHT_HOUSE);
+			onJoinRoomTrigger(SCENE_ROOM_LIGHT_HOUSE, 600, 550);
 		}]);
 
 		this.triggers.push([beachPirateShipTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PIRATE_SHIP);
+			onJoinRoomTrigger(SCENE_ROOM_PIRATE_SHIP, 880, 600);
 		}]);
 
 		this.triggers.push([beachSkiVillageTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 320, 790);
 		}]);
 
 		this.triggers.push([beachDocksTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOCKS);
+			onJoinRoomTrigger(SCENE_ROOM_DOCKS, 460, 360);
 		}]);
 		// Setting triggers ends here
 

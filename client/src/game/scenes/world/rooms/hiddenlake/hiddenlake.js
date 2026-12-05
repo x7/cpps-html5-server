@@ -509,46 +509,23 @@ export class HiddenLakeScene extends RoomScene {
 		// Creating animations ends here
 
 		// hiddenLakeWalkingTriggerPng
-		const hiddenLakeWalkingTriggerPng = this.physics.add.sprite(757, 478, "hidden_lake_walking_trigger");
+		const hiddenLakeWalkingTriggerPng = this.physics.add.sprite(760, 480, "hidden_lake_walking_trigger");
 		hiddenLakeWalkingTriggerPng.alpha = 0.001;
 		hiddenLakeWalkingTriggerPng.alphaTopLeft = 0.001;
 		hiddenLakeWalkingTriggerPng.alphaTopRight = 0.001;
 		hiddenLakeWalkingTriggerPng.alphaBottomLeft = 0.001;
 		hiddenLakeWalkingTriggerPng.alphaBottomRight = 0.001;
-		hiddenLakeWalkingTriggerPng.body.setSize(1521, 960, false);
 
 		// hiddenLakeUnderwaterRoomTrigger
-		const hiddenLakeUnderwaterRoomTrigger = this.physics.add.sprite(1440, 535, "hiddenlake", "Trigger_hidden_lake_underwater_room_trigger");
-		hiddenLakeUnderwaterRoomTrigger.alpha = 0.001;
-		hiddenLakeUnderwaterRoomTrigger.alphaTopLeft = 0.001;
-		hiddenLakeUnderwaterRoomTrigger.alphaTopRight = 0.001;
-		hiddenLakeUnderwaterRoomTrigger.alphaBottomLeft = 0.001;
-		hiddenLakeUnderwaterRoomTrigger.alphaBottomRight = 0.001;
-		hiddenLakeUnderwaterRoomTrigger.body.setSize(208, 253, false);
+		const hiddenLakeUnderwaterRoomTrigger = this.createTriggerArea([[1295.1, 655.2, 1339.7, 478.5, 1503.2, 528.6, 1447.6, 731.8]]);
 
 		// hiddenLakeForestTrigger
-		const hiddenLakeForestTrigger = this.physics.add.sprite(473, 141, "hiddenlake", "Trigger_hidden_lake_forest_trigger");
-		hiddenLakeForestTrigger.scaleX = 0.34342974502261314;
-		hiddenLakeForestTrigger.scaleY = 0.9238735500749449;
-		hiddenLakeForestTrigger.alpha = 0.001;
-		hiddenLakeForestTrigger.alphaTopLeft = 0.001;
-		hiddenLakeForestTrigger.alphaTopRight = 0.001;
-		hiddenLakeForestTrigger.alphaBottomLeft = 0.001;
-		hiddenLakeForestTrigger.alphaBottomRight = 0.001;
-		hiddenLakeForestTrigger.body.setSize(278, 247, false);
+		const hiddenLakeForestTrigger = this.createTriggerArea([[545, 274, 267.2, 281.8, 333.5, 34.4, 527.1, 48.1]]);
 
 		// hiddenLakeCaveMineTrigger
-		const hiddenLakeCaveMineTrigger = this.physics.add.sprite(111, 420, "hiddenlake", "Trigger_hidden_lake_left_room_trigger");
-		hiddenLakeCaveMineTrigger.scaleX = 0.47895764362429427;
-		hiddenLakeCaveMineTrigger.scaleY = 0.5523838835131725;
-		hiddenLakeCaveMineTrigger.alpha = 0.001;
-		hiddenLakeCaveMineTrigger.alphaTopLeft = 0.001;
-		hiddenLakeCaveMineTrigger.alphaTopRight = 0.001;
-		hiddenLakeCaveMineTrigger.alphaBottomLeft = 0.001;
-		hiddenLakeCaveMineTrigger.alphaBottomRight = 0.001;
-		hiddenLakeCaveMineTrigger.body.setSize(266, 253, false);
+		const hiddenLakeCaveMineTrigger = this.createTriggerArea([[222.4, 487.6, -43.8, 556.3, -43.8, 334.8, 146.7, 303]]);
 
-		this.collisionMap = this.createCollisionMap(this, 757, 478, "hidden_lake_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "hidden_lake_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([hiddenLakeWalkingTriggerPng, () => {
@@ -556,15 +533,15 @@ export class HiddenLakeScene extends RoomScene {
 		}]);
 
 		this.triggers.push([hiddenLakeUnderwaterRoomTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_UNDERWATER);
+			onJoinRoomTrigger(SCENE_ROOM_UNDERWATER, 540, 474);
 		}]);
 
 		this.triggers.push([hiddenLakeForestTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_FOREST);
+			onJoinRoomTrigger(SCENE_ROOM_FOREST, 470, 690);
 		}]);
 
 		this.triggers.push([hiddenLakeCaveMineTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_CAVE_MINE);
+			onJoinRoomTrigger(SCENE_ROOM_CAVE_MINE, 1318, 560);
 		}]);
 		// Setting triggers ends here
 
@@ -586,7 +563,6 @@ export class HiddenLakeScene extends RoomScene {
 			this.sceneManager.launch(SCENE_CLOSEUP_UNDERWATER_NOTE);
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

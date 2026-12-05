@@ -454,48 +454,29 @@ export class AtticScene extends RoomScene {
 		// Creating animations ends here
 
 		// atticWalkingTrigger
-		const atticWalkingTrigger = this.physics.add.sprite(759, 482, "attic_walking_trigger");
+		const atticWalkingTrigger = this.physics.add.sprite(760, 480, "attic_walking_trigger");
 		atticWalkingTrigger.alpha = 0.001;
 		atticWalkingTrigger.alphaTopLeft = 0.001;
 		atticWalkingTrigger.alphaTopRight = 0.001;
 		atticWalkingTrigger.alphaBottomLeft = 0.001;
 		atticWalkingTrigger.alphaBottomRight = 0.001;
-		atticWalkingTrigger.body.setSize(1520, 960, false);
 
 		// atticSkiLodgeTrigger
-		const atticSkiLodgeTrigger = this.physics.add.sprite(1220, 452, "attic", "Trigger_attic_ski_lodge_trigger");
-		atticSkiLodgeTrigger.alpha = 0.001;
-		atticSkiLodgeTrigger.alphaTopLeft = 0.001;
-		atticSkiLodgeTrigger.alphaTopRight = 0.001;
-		atticSkiLodgeTrigger.alphaBottomLeft = 0.001;
-		atticSkiLodgeTrigger.alphaBottomRight = 0.001;
-		atticSkiLodgeTrigger.body.setSize(258, 100, false);
+		const atticSkiLodgeTrigger = this.createTriggerArea([[1089.5, 422.1, 1347.7, 422.1, 1347.7, 522.1, 1089.5, 522.1]]);
 
-		this.collisionMap = this.createCollisionMap(this, 759, 482, "attic_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "attic_walking_trigger");
 
 		// atticTable200GameTrigger
-		const atticTable200GameTrigger = this.add.rectangle(233.3, 658, 173.5, 119.2);
-		atticTable200GameTrigger.alpha = 0.001;
-		atticTable200GameTrigger.isFilled = true;
-		this.physics.add.existing(atticTable200GameTrigger);
+		const atticTable200GameTrigger = this.createTriggerArea([[317.9, 626.7, 319.7, 633.7, 320.1, 640.9, 318.9, 648.2, 312.1, 663.4, 306.4, 671.3, 291.9, 686.1, 283.3, 692.6, 273.8, 698.5, 252.2, 708.5, 229.4, 715.1, 218.3, 716.9, 197.1, 717.3, 186.9, 716, 177.4, 713.7, 162.3, 706.5, 156.6, 701.7, 152.1, 696, 148.9, 689.5, 147.1, 682.4, 147.8, 667.9, 154.6, 652.6, 160.3, 644.7, 167.1, 637, 183.5, 623.4, 193, 617.6, 214.6, 607.6, 226.1, 603.8, 248.4, 599.2, 269.6, 598.7, 279.8, 600, 289.3, 602.4, 304.5, 609.5, 314.7, 620.1]]);
 
 		// atticTable201GameTrigger
-		const atticTable201GameTrigger = this.add.rectangle(345.4, 754, 173.5, 119.2);
-		atticTable201GameTrigger.alpha = 0.001;
-		atticTable201GameTrigger.isFilled = true;
-		this.physics.add.existing(atticTable201GameTrigger);
+		const atticTable201GameTrigger = this.createTriggerArea([[430, 722.7, 431.8, 729.7, 431, 744.2, 424.2, 759.4, 418.5, 767.3, 411.7, 775, 395.4, 788.6, 385.9, 794.5, 364.3, 804.5, 341.5, 811.1, 330.4, 812.9, 309.2, 813.3, 299, 812, 289.5, 809.7, 274.4, 802.5, 268.7, 797.7, 264.2, 792, 261, 785.5, 259.2, 778.4, 258.8, 771.2, 259.9, 763.9, 266.7, 748.6, 272.4, 740.7, 279.2, 733, 295.6, 719.4, 315.4, 708.3, 326.7, 703.6, 338.2, 699.8, 360.5, 695.2, 381.7, 694.7, 391.9, 696, 401.4, 698.4, 416.6, 705.5, 422.3, 710.4, 426.8, 716.1]]);
 
 		// atticTable202GameTrigger
-		const atticTable202GameTrigger = this.add.rectangle(585.3, 756, 173.5, 119.2);
-		atticTable202GameTrigger.alpha = 0.001;
-		atticTable202GameTrigger.isFilled = true;
-		this.physics.add.existing(atticTable202GameTrigger);
+		const atticTable202GameTrigger = this.createTriggerArea([[500.7, 724.7, 498.9, 731.7, 499.7, 746.2, 506.5, 761.4, 512.2, 769.3, 519, 777, 535.3, 790.6, 544.8, 796.5, 566.4, 806.5, 578, 810.3, 600.3, 814.9, 621.5, 815.3, 631.7, 814, 641.2, 811.7, 656.3, 804.5, 662, 799.7, 666.5, 794, 669.7, 787.5, 671.5, 780.4, 671.9, 773.2, 670.8, 765.9, 664, 750.6, 658.3, 742.7, 651.5, 735, 635.1, 721.4, 625.6, 715.6, 604, 705.6, 592.5, 701.8, 570.2, 697.2, 549, 696.7, 538.8, 698, 521.1, 703.5, 514.1, 707.5, 508.4, 712.4, 503.9, 718.1]]);
 
 		// atticTable203GameTrigger
-		const atticTable203GameTrigger = this.add.rectangle(694.3, 683, 173.5, 119.2);
-		atticTable203GameTrigger.alpha = 0.001;
-		atticTable203GameTrigger.isFilled = true;
-		this.physics.add.existing(atticTable203GameTrigger);
+		const atticTable203GameTrigger = this.createTriggerArea([[609.7, 651.7, 607.9, 658.7, 608.7, 673.2, 615.5, 688.4, 621.2, 696.3, 628, 704, 644.3, 717.6, 653.8, 723.5, 675.4, 733.5, 687, 737.3, 709.3, 741.9, 730.5, 742.3, 740.7, 741, 750.2, 738.7, 765.3, 731.5, 771, 726.7, 775.5, 721, 778.7, 714.5, 780.5, 707.4, 780.9, 700.2, 779.8, 692.9, 773, 677.6, 767.3, 669.7, 760.5, 662, 744.1, 648.4, 734.6, 642.6, 713, 632.6, 701.5, 628.8, 679.2, 624.2, 658, 623.7, 647.8, 625, 630.1, 630.5, 623.1, 634.5, 612.9, 645.1]]);
 
 		// Setting triggers starts here
 		this.triggers.push([atticWalkingTrigger, () => {
@@ -503,7 +484,7 @@ export class AtticScene extends RoomScene {
 		}]);
 
 		this.triggers.push([atticSkiLodgeTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_LODGE);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_LODGE, 1140, 450);
 		}]);
 		this.triggers.push([atticTable200GameTrigger, () => {
 			onGameTrigger(this, "attic_table200_game_trigger");
@@ -523,13 +504,9 @@ export class AtticScene extends RoomScene {
 		// Setting triggers ends here
 
 		// atticBoxdimensionExit
-		const atticBoxdimensionExit = this.physics.add.sprite(921.5279, 775.2087, "attic", "DefineSprite_293");
-		atticBoxdimensionExit.setOrigin(0, 0);
-		atticBoxdimensionExit.scaleX = 0.3025;
-		atticBoxdimensionExit.scaleY = 1.0085;
-		atticBoxdimensionExit.alpha = 0.001;
+		const atticBoxdimensionExit = this.createTriggerArea([[921.5, 775.2, 1074.3, 775.2, 1074.3, 891.2, 921.5, 891.2]]);
 		this.triggers.push([atticBoxdimensionExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BOX_DIMENSION);
+			onJoinRoomTrigger(SCENE_ROOM_BOX_DIMENSION, 1080, 320);
 		}]);
 
 		// Setting all interactives sprites starts here

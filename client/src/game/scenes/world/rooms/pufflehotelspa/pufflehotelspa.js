@@ -612,21 +612,17 @@ export class PuffleHotelSpa extends RoomScene {
 		// Creating animations ends here
 
 		// puffleHotelSpaWalkingTriggerPng
-		const puffleHotelSpaWalkingTriggerPng = this.physics.add.sprite(757, 471, "puffle_hotel_spa_walking_trigger");
+		const puffleHotelSpaWalkingTriggerPng = this.physics.add.sprite(760, 480, "puffle_hotel_spa_walking_trigger");
 		puffleHotelSpaWalkingTriggerPng.alpha = 0.001;
 		puffleHotelSpaWalkingTriggerPng.alphaTopLeft = 0.001;
 		puffleHotelSpaWalkingTriggerPng.alphaTopRight = 0.001;
 		puffleHotelSpaWalkingTriggerPng.alphaBottomLeft = 0.001;
 		puffleHotelSpaWalkingTriggerPng.alphaBottomRight = 0.001;
-		puffleHotelSpaWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// pufflehotelspaElevatorTrigger
-		const pufflehotelspaElevatorTrigger = this.add.rectangle(87.5, 422, 175, 174);
-		pufflehotelspaElevatorTrigger.alpha = 0.001;
-		pufflehotelspaElevatorTrigger.isFilled = true;
-		this.physics.add.existing(pufflehotelspaElevatorTrigger);
+		const pufflehotelspaElevatorTrigger = this.createTriggerArea([[-72, 465, 43, 335, 175, 359, 38, 509]]);
 
-		this.collisionMap = this.createCollisionMap(this, 757, 471, "puffle_hotel_spa_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_hotel_spa_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([puffleHotelSpaWalkingTriggerPng, () => {

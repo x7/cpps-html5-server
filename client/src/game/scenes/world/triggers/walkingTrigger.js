@@ -1,52 +1,23 @@
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 
-export function onWalkingTrigger(scene) {    
+export function onWalkingTrigger(scene) {
     const client = ClientPenguin.getClient();
-    const penguinPose = client.pose;
-    const penguinX = client.getX();
-    const penguinY = client.getY();
-
-    let checkX = penguinX;
-    let checkY = penguinY;
-    const threshold = 5;
-
-    if(penguinPose === "up") {
-        checkY -= threshold;
+    const walk = scene.movementManager.getWalk(client);
+    if(!walk) {
+        return;
     }
 
-    if(penguinPose === "down") {
-        checkY += threshold;
-    }
-    
-    if(penguinPose === "left") {
-        checkX -= threshold;
-    }
-
-    if(penguinPose === "right") {
-        checkX += threshold;
+    const dx = walk.x - client.getX();
+    const dy = walk.y - client.getY();
+    const distance = Math.hypot(dx, dy);
+    if(distance === 0) {
+        return;
     }
 
-    if(penguinPose === "top_left") { 
-        checkX -= threshold;
-        checkY -= threshold;
-    }
-
-    if(penguinPose === "top_right") {
-        checkX += threshold;
-        checkY -= threshold; 
-    }
-
-    if(penguinPose === "bottom_left") {
-        checkX -= threshold;
-        checkY += threshold; 
-    }
-
-    if(penguinPose === "bottom_right") {
-        checkX += threshold;
-        checkY += threshold;
-    }
-
-    if(!scene.collisionMap || !scene.collisionMap.isWalkable(checkX, checkY)) {
+    const lookAhead = Math.min(5, distance);
+    const nextX = client.getX() + dx / distance * lookAhead;
+    const nextY = client.getY() + dy / distance * lookAhead;
+    if(!scene.collisionMap?.isWalkable(nextX, nextY)) {
         scene.movementManager.cancelMovement(client);
     }
-}   
+}

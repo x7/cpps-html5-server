@@ -65,10 +65,10 @@ export function receiveJoinRoomPacket(response) {
     });
 }
 
-export function sendJoinRoomPacket(roomId) {
+export function sendJoinRoomPacket(roomId, x = null, y = null) {
     const sceneManager = getSceneManager();
 
-    // already here, just close the map
+    // already here just close the map
     if(ClientPenguin.getClient().getCurrentRoom() == roomId) {
         if(sceneManager.isActive(SCENE_MAP)) {
             sceneManager.stop(SCENE_MAP);
@@ -83,6 +83,6 @@ export function sendJoinRoomPacket(roomId) {
 
     joiningRoom = roomId;
     displayLoading(sceneManager.getCurrentScene(), "Loading Room");
-    sendGatewayPacket(PACKET_JOIN_ROOM, { "room_id": roomId });
+    sendGatewayPacket(PACKET_JOIN_ROOM, { "room_id": roomId, "x": x, "y": y });
     sendGatewayPacket(PACKET_LEAVE_ROOM, { "room_id": sceneManager.getCurrentScene().scene.key });
 }

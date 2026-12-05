@@ -436,44 +436,26 @@ export class BerryMallScene extends RoomScene {
 		// Creating animations ends here
 
 		// berryMallWalkingTriggerPng
-		const berryMallWalkingTriggerPng = this.physics.add.sprite(761, 481, "berry_mall_walking_trigger");
+		const berryMallWalkingTriggerPng = this.physics.add.sprite(760, 480, "berry_mall_walking_trigger");
 		berryMallWalkingTriggerPng.alpha = 0.001;
 		berryMallWalkingTriggerPng.alphaTopLeft = 0.001;
 		berryMallWalkingTriggerPng.alphaTopRight = 0.001;
 		berryMallWalkingTriggerPng.alphaBottomLeft = 0.001;
 		berryMallWalkingTriggerPng.alphaBottomRight = 0.001;
-		berryMallWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// berryMallPlazaTriggerPng
-		const berryMallPlazaTriggerPng = this.physics.add.sprite(226, 602, "berrymall", "Trigger_berry_mall_plaza_trigger");
-		berryMallPlazaTriggerPng.scaleX = 0.6783849239360802;
-		berryMallPlazaTriggerPng.scaleY = 0.5574969267340029;
-		berryMallPlazaTriggerPng.alpha = 0.001;
-		berryMallPlazaTriggerPng.alphaTopLeft = 0.001;
-		berryMallPlazaTriggerPng.alphaTopRight = 0.001;
-		berryMallPlazaTriggerPng.alphaBottomLeft = 0.001;
-		berryMallPlazaTriggerPng.alphaBottomRight = 0.001;
-		berryMallPlazaTriggerPng.body.setSize(200, 300, false);
+		const berryMallPlazaTriggerPng = this.createTriggerArea([[130.8, 519.5, 312.9, 445.2, 331.2, 670.9, 149.1, 745.2]]);
 
 		// berryMallCostumeTrunkTrigger
-		const berryMallCostumeTrunkTrigger = this.add.rectangle(1269.5, 355.5, 179, 63);
-		berryMallCostumeTrunkTrigger.alpha = 0.001;
-		berryMallCostumeTrunkTrigger.isFilled = true;
-		this.physics.add.existing(berryMallCostumeTrunkTrigger);
+		const berryMallCostumeTrunkTrigger = this.createTriggerArea([[1358.3, 358.1, 1266.3, 386.1, 1180.3, 348.1, 1290.3, 324.1]]);
 
 		// berryMallEscalatorUpTrigger
-		const berryMallEscalatorUpTrigger = this.add.rectangle(550, 670, 130, 30);
-		berryMallEscalatorUpTrigger.alpha = 0.001;
-		berryMallEscalatorUpTrigger.isFilled = true;
-		this.physics.add.existing(berryMallEscalatorUpTrigger);
+		const berryMallEscalatorUpTrigger = this.createTriggerArea([[635.9, 652, 591.9, 721.9, 429.9, 721.9, 481.9, 652]]);
 
 		// berryMallEscalatorDownTrigger
-		const berryMallEscalatorDownTrigger = this.add.rectangle(935, 368, 90, 22);
-		berryMallEscalatorDownTrigger.alpha = 0.001;
-		berryMallEscalatorDownTrigger.isFilled = true;
-		this.physics.add.existing(berryMallEscalatorDownTrigger);
+		const berryMallEscalatorDownTrigger = this.createTriggerArea([[870.4, 344, 874.2, 383.1, 990.9, 383.1, 981.4, 344]]);
 
-		this.collisionMap = this.createCollisionMap(this, 761, 481, "berry_mall_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "berry_mall_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([berryMallWalkingTriggerPng, () => {
@@ -481,7 +463,7 @@ export class BerryMallScene extends RoomScene {
 		}]);
 
 		this.triggers.push([berryMallPlazaTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA, 936, 510);
 		}]);
 
 		this.triggers.push([berryMallCostumeTrunkTrigger, () => {

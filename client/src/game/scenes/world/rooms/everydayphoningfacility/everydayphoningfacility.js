@@ -1845,19 +1845,15 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		}]);
 
 		// everydayphoningfacilityVillageExit
-		const everydayphoningfacilityVillageExit = this.physics.add.sprite(40, 366, "everydayphoningfacility", "DefineSprite_25");
-		everydayphoningfacilityVillageExit.setOrigin(0, 0);
-		everydayphoningfacilityVillageExit.alpha = 0.001;
+		const everydayphoningfacilityVillageExit = this.createTriggerArea([[40, 520, 250, 366, 250, 410, 100, 520]]);
 		this.triggers.push([everydayphoningfacilityVillageExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 1140, 610);
 		}]);
 
 		// everydayphoningfacilityAgentCommandExit
-		const everydayphoningfacilityAgentCommandExit = this.physics.add.sprite(650, 278.1, "everydayphoningfacility", "DefineSprite_27");
-		everydayphoningfacilityAgentCommandExit.setOrigin(0, 0);
-		everydayphoningfacilityAgentCommandExit.alpha = 0.001;
+		const everydayphoningfacilityAgentCommandExit = this.createTriggerArea([[837.7, 289.7, 855.6, 298.1, 866.4, 307.6, 869.1, 312.7, 870, 318.1, 869.1, 323.5, 866.4, 328.6, 861.9, 333.4, 847.6, 342.3, 826.6, 349.9, 802.2, 355.1, 760, 358.1, 731.1, 356.7, 705.1, 352.8, 682.1, 346.3, 664.2, 338, 653.5, 328.6, 650.9, 323.5, 650, 318.1, 650.9, 312.7, 653.5, 307.6, 658, 302.7, 672.3, 293.8, 682.1, 289.7, 705.1, 283.2, 731.1, 279.3, 774.8, 278.4, 814.8, 283.2]]);
 		this.triggers.push([everydayphoningfacilityAgentCommandExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_AGENT_LOBBY);
+			onJoinRoomTrigger(SCENE_ROOM_AGENT_LOBBY, 1260, 380);
 		}]);
 
 		// TODO: becomeAgent_mc doesn't go anywhere yet
@@ -2072,7 +2068,6 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		// All interactive events end here
 
 		this.audioManager.play(EVERYDAY_PHONING_FACILITY_ROOM_MUSIC);
-
 
 		super.createContent(this);
 	}

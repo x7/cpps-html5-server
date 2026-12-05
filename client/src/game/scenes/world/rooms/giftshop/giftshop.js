@@ -44,6 +44,13 @@ export class GiftshopScene extends RoomScene {
 			paths: ["assets/world/rooms/giftshop/giftshop-triggers-pack.json"]
 		});
 
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.IMAGE,
+			name: "giftshop_walking_trigger",
+			paths: ["assets/world/rooms/giftshop/giftshop_walking_trigger.png"]
+		});
+
 		for(const file of ROOM_SOUNDS) {
 			this.assetManager.load({
 				scene: this,
@@ -339,26 +346,17 @@ export class GiftshopScene extends RoomScene {
 		// Creating animations ends here
 
 		// giftshopWalkingTriggerPng
-		const giftshopWalkingTriggerPng = this.physics.add.sprite(762, 489, "giftshop-triggers", "giftshop_walking_trigger.png");
+		const giftshopWalkingTriggerPng = this.physics.add.sprite(760, 480, "giftshop_walking_trigger");
 		giftshopWalkingTriggerPng.alpha = 0.001;
 		giftshopWalkingTriggerPng.alphaTopLeft = 0.001;
 		giftshopWalkingTriggerPng.alphaTopRight = 0.001;
 		giftshopWalkingTriggerPng.alphaBottomLeft = 0.001;
 		giftshopWalkingTriggerPng.alphaBottomRight = 0.001;
-		giftshopWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// giftshopTownTrigger
-		const giftshopTownTrigger = this.physics.add.sprite(1097, 254, "giftshop-triggers", "giftshop_door0004.png");
-		giftshopTownTrigger.scaleX = 0.7637955002265135;
-		giftshopTownTrigger.scaleY = 0.9004847400713745;
-		giftshopTownTrigger.alpha = 0.001;
-		giftshopTownTrigger.alphaTopLeft = 0.001;
-		giftshopTownTrigger.alphaTopRight = 0.001;
-		giftshopTownTrigger.alphaBottomLeft = 0.001;
-		giftshopTownTrigger.alphaBottomRight = 0.001;
-		giftshopTownTrigger.body.setSize(173, 224, false);
+		const giftshopTownTrigger = this.createTriggerArea([[1010, 340, 1180, 340, 1180, 370, 1010, 370]]);
 
-		this.collisionMap = this.createCollisionMap(this, 762, 489, "giftshop-triggers", "giftshop_walking_trigger.png");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "giftshop_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([giftshopWalkingTriggerPng, () => {
@@ -366,7 +364,7 @@ export class GiftshopScene extends RoomScene {
 		}]);
 		
 		this.triggers.push([giftshopTownTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_TOWN);
+			onJoinRoomTrigger(SCENE_ROOM_TOWN, 1060, 490);
 		}]);
 		// Setting triggers ends here
 

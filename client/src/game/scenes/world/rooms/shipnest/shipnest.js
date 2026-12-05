@@ -259,24 +259,17 @@ export class ShipNestScene extends RoomScene {
 		// Creating animations ends here
 
 		// shipNestWalkingTriggerPng
-		const shipNestWalkingTriggerPng = this.physics.add.sprite(801, 482, "ship_nest_walking_trigger");
+		const shipNestWalkingTriggerPng = this.physics.add.sprite(760, 480, "ship_nest_walking_trigger");
 		shipNestWalkingTriggerPng.alpha = 0.001;
 		shipNestWalkingTriggerPng.alphaTopLeft = 0.001;
 		shipNestWalkingTriggerPng.alphaTopRight = 0.001;
 		shipNestWalkingTriggerPng.alphaBottomLeft = 0.001;
 		shipNestWalkingTriggerPng.alphaBottomRight = 0.001;
-		shipNestWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// shipNestPirateShipTrigger
-		const shipNestPirateShipTrigger = this.physics.add.sprite(1067, 719, "shipnest", "Trigger_ship_nest_exit_trigger");
-		shipNestPirateShipTrigger.alpha = 0.001;
-		shipNestPirateShipTrigger.alphaTopLeft = 0.001;
-		shipNestPirateShipTrigger.alphaTopRight = 0.001;
-		shipNestPirateShipTrigger.alphaBottomLeft = 0.001;
-		shipNestPirateShipTrigger.alphaBottomRight = 0.001;
-		shipNestPirateShipTrigger.body.setSize(272, 106, false);
+		const shipNestPirateShipTrigger = this.createTriggerArea([[1162.6, 685.6, 974.8, 757.6, 890.7, 699.6, 1052.7, 651.6]]);
 
-		this.collisionMap = this.createCollisionMap(this, 801, 482, "ship_nest_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "ship_nest_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([shipNestWalkingTriggerPng, () => {
@@ -284,7 +277,7 @@ export class ShipNestScene extends RoomScene {
 		}]);
 
 		this.triggers.push([shipNestPirateShipTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PIRATE_SHIP);
+			onJoinRoomTrigger(SCENE_ROOM_PIRATE_SHIP, 830, 496);
 		}]);
 		// Setting triggers ends here
 
@@ -321,7 +314,6 @@ export class ShipNestScene extends RoomScene {
 			shipnest2555.chain({ key: "shipnest_255_5_idle_play", startFrame: 0 });
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

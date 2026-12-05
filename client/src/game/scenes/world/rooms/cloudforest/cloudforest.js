@@ -891,17 +891,15 @@ export class CloudForestScene extends RoomScene {
 		// Creating animations ends here
 
 		// cloudforestWalkingTrigger
-		const cloudforestWalkingTrigger = this.physics.add.sprite(760.5, 480, "cloudforest_walking_trigger");
+		const cloudforestWalkingTrigger = this.physics.add.sprite(760, 480, "cloudforest_walking_trigger");
 		cloudforestWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760.5, 480, "cloudforest_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "cloudforest_walking_trigger");
 		this.triggers.push([cloudforestWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
 		// cloudforestExitTriggerTrigger
-		const cloudforestExitTriggerTrigger = this.physics.add.sprite(598, 594, "cloudforest", "DefineSprite_147");
-		cloudforestExitTriggerTrigger.setOrigin(0, 0);
-		cloudforestExitTriggerTrigger.alpha = 0.001;
+		const cloudforestExitTriggerTrigger = this.createTriggerArea([[956.2, 628.1, 970.9, 640.3, 982.9, 653.8, 992.2, 668.6, 998.9, 684.8, 1002.9, 702.2, 1004.2, 721, 1002.6, 740.5, 998, 757.5, 994.5, 765.1, 984.6, 778.7, 978.4, 784.2, 963.7, 791.6, 946.2, 794, 925.4, 790.9, 906.9, 783.8, 855.1, 758.6, 837.9, 753.1, 819.2, 750.2, 799.2, 750.5, 776.5, 753.4, 679.9, 775.9, 662.4, 777.7, 646.3, 776.9, 632, 771.6, 618, 762.1, 606.9, 750.3, 600.2, 737.6, 598.6, 730.9, 598.6, 717.7, 603.5, 704.4, 613.3, 690, 635.6, 667.9, 654.3, 653.8, 688.1, 633.4, 712.8, 621.5, 751.4, 607.2, 779.2, 599.9, 805.8, 595.5, 831, 594, 856.1, 594.9, 879.6, 597.8, 901.3, 602.5, 921.3, 609.2, 939.6, 617.7]]);
 		this.triggers.push([cloudforestExitTriggerTrigger, () => {
 			if(this.scene.isActive(SCENE_MAP)) {
 				return;
@@ -997,7 +995,6 @@ export class CloudForestScene extends RoomScene {
 			cloudforestPuffleAnim17.chain({ key: "cloudforest_puffle_anim_17_cave_btn_down_play", startFrame: 0 });
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

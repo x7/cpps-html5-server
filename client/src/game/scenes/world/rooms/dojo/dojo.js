@@ -672,71 +672,38 @@ export class DojoScene extends RoomScene {
 		// Creating animations ends here
 
 		// dojoWalkingTrigger
-		const dojoWalkingTrigger = this.physics.add.sprite(772, 480, "dojo_walking_trigger");
+		const dojoWalkingTrigger = this.physics.add.sprite(760, 480, "dojo_walking_trigger");
 		dojoWalkingTrigger.alpha = 0.001;
 		dojoWalkingTrigger.alphaTopLeft = 0.001;
 		dojoWalkingTrigger.alphaTopRight = 0.001;
 		dojoWalkingTrigger.alphaBottomLeft = 0.001;
 		dojoWalkingTrigger.alphaBottomRight = 0.001;
-		dojoWalkingTrigger.body.setSize(1600, 1040, false);
 
 		// dojoFireDojoTriggerOld
-		const dojoFireDojoTriggerOld = this.add.ellipse(212, 416, 128, 128);
-		dojoFireDojoTriggerOld.scaleX = 1.1275964037063009;
-		dojoFireDojoTriggerOld.scaleY = 1.260378195379042;
-		dojoFireDojoTriggerOld.alpha = 0.001;
-		dojoFireDojoTriggerOld.isFilled = true;
-		this.physics.add.existing(dojoFireDojoTriggerOld);
+		const dojoFireDojoTriggerOld = this.createTriggerArea([[93.4, 540.9, 244.8, 393.4, 300.2, 393.4, 353.1, 441.7, 205.6, 636.2, 141.2, 636.2, 137.4, 578.3]]);
 
 		// dojoWaterDojoTriggerOld
-		const dojoWaterDojoTriggerOld = this.add.rectangle(765, 304, 128, 128);
-		dojoWaterDojoTriggerOld.scaleX = 1.2440996405849758;
-		dojoWaterDojoTriggerOld.scaleY = 0.5882977475764765;
-		dojoWaterDojoTriggerOld.alpha = 0.001;
-		dojoWaterDojoTriggerOld.isFilled = true;
-		this.physics.add.existing(dojoWaterDojoTriggerOld);
+		const dojoWaterDojoTriggerOld = this.createTriggerArea([[756.8, 411.1, 671.4, 410.5, 591.1, 407.9, 636.6, 309.9, 883.2, 309.9, 926.3, 406.5, 843.2, 409.8]]);
 
 		// dojoSnowDojoTriggerOld
-		const dojoSnowDojoTriggerOld = this.add.rectangle(1288, 456, 128, 128);
-		dojoSnowDojoTriggerOld.scaleX = 0.706525035978595;
-		dojoSnowDojoTriggerOld.scaleY = 1.3548260611700154;
-		dojoSnowDojoTriggerOld.alpha = 0.001;
-		dojoSnowDojoTriggerOld.isFilled = true;
-		this.physics.add.existing(dojoSnowDojoTriggerOld);
+		const dojoSnowDojoTriggerOld = this.createTriggerArea([[1276.7, 396.5, 1425, 539.6, 1381, 586.8, 1381, 634.9, 1316.6, 634.9, 1287.9, 602.7, 1260.6, 569.3, 1161.3, 432.5, 1216.7, 396.5]]);
 
 		// dojoDojoCourtyardTrigger
-		const dojoDojoCourtyardTrigger = this.add.rectangle(758, 879, 128, 128);
-		dojoDojoCourtyardTrigger.scaleX = 4.388247161287299;
-		dojoDojoCourtyardTrigger.scaleY = 0.8510641324561674;
-		dojoDojoCourtyardTrigger.alpha = 0.001;
-		dojoDojoCourtyardTrigger.isFilled = true;
-		this.physics.add.existing(dojoDojoCourtyardTrigger);
+		const dojoDojoCourtyardTrigger = this.createTriggerArea([[1117.8, 972.7, 405.6, 972.7, 480.7, 817.5, 1025.2, 817.5]]);
 
-		this.collisionMap = this.createCollisionMap(this, 772, 480, "dojo_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "dojo_walking_trigger");
 
 		// dojoWaddle200GameTrigger
-		const dojoWaddle200GameTrigger = this.add.rectangle(451.9, 666.2, 191.2, 67.3);
-		dojoWaddle200GameTrigger.alpha = 0.001;
-		dojoWaddle200GameTrigger.isFilled = true;
-		this.physics.add.existing(dojoWaddle200GameTrigger);
+		const dojoWaddle200GameTrigger = this.createTriggerArea([[547.5, 644, 539.4, 672.5, 529.5, 699.9, 359.5, 699.9, 356.3, 691.2, 368.7, 661.9, 385.3, 632.6, 543.8, 632.6]]);
 
 		// dojoWaddle201GameTrigger
-		const dojoWaddle201GameTrigger = this.add.rectangle(1064.5, 665.4, 191.1, 68.2);
-		dojoWaddle201GameTrigger.alpha = 0.001;
-		dojoWaddle201GameTrigger.isFilled = true;
-		this.physics.add.existing(dojoWaddle201GameTrigger);
+		const dojoWaddle201GameTrigger = this.createTriggerArea([[971.7, 632.9, 1050, 631.3, 1129.3, 632.9, 1142.1, 651.4, 1156.5, 679.9, 1160.1, 689.6, 1157.4, 699.5, 987, 699.5, 979.1, 680.6, 970.8, 653.2, 969, 644.2]]);
 
 		// dojoWaddle202GameTrigger
-		const dojoWaddle202GameTrigger = this.add.rectangle(418.8, 754.2, 203.9, 72.3);
-		dojoWaddle202GameTrigger.alpha = 0.001;
-		dojoWaddle202GameTrigger.isFilled = true;
-		this.physics.add.existing(dojoWaddle202GameTrigger);
+		const dojoWaddle202GameTrigger = this.createTriggerArea([[520.7, 728.9, 500.7, 790.4, 319.8, 790.4, 316.8, 779.9, 347, 718.1, 516.7, 718.1]]);
 
 		// dojoWaddle203GameTrigger
-		const dojoWaddle203GameTrigger = this.add.rectangle(1097.9, 754.2, 202.2, 71.7);
-		dojoWaddle203GameTrigger.alpha = 0.001;
-		dojoWaddle203GameTrigger.isFilled = true;
-		this.physics.add.existing(dojoWaddle203GameTrigger);
+		const dojoWaddle203GameTrigger = this.createTriggerArea([[998.9, 720, 1082.7, 718.5, 1167.5, 719.1, 1183.7, 747.1, 1199, 779.9, 1195.8, 790.1, 1017.6, 790.1, 1006.3, 763.5, 999.8, 742.3, 996.8, 730.7]]);
 
 		// Setting triggers starts here
 		this.triggers.push([dojoWalkingTrigger, () => {
@@ -744,19 +711,19 @@ export class DojoScene extends RoomScene {
 		}]);
 
 		this.triggers.push([dojoFireDojoTriggerOld, () => {
-			onJoinRoomTrigger(SCENE_ROOM_FIRE_DOJO);
+			onJoinRoomTrigger(SCENE_ROOM_FIRE_DOJO, 1224, 636);
 		}]);
 
 		this.triggers.push([dojoWaterDojoTriggerOld, () => {
-			onJoinRoomTrigger(SCENE_ROOM_WATER_DOJO);
+			onJoinRoomTrigger(SCENE_ROOM_WATER_DOJO, 760, 660);
 		}]);
 
 		this.triggers.push([dojoSnowDojoTriggerOld, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SNOW_DOJO);
+			onJoinRoomTrigger(SCENE_ROOM_SNOW_DOJO, 540, 660);
 		}]);
 
 		this.triggers.push([dojoDojoCourtyardTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOJO_COURTYARD);
+			onJoinRoomTrigger(SCENE_ROOM_DOJO_COURTYARD, 778, 700);
 		}]);
 		this.triggers.push([dojoWaddle200GameTrigger, () => {
 			onGameTrigger(this, "dojo_waddle200_game_trigger");

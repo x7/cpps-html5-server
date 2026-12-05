@@ -484,32 +484,20 @@ export class PizzaParlorScene extends RoomScene {
 		// Creating animations ends here
 
 		// pizzaParlorWalkingTrigger0001Png
-		const pizzaParlorWalkingTrigger0001Png = this.physics.add.sprite(750, 481, "pizza_parlor_walking_trigger0001");
+		const pizzaParlorWalkingTrigger0001Png = this.physics.add.sprite(760, 480, "pizza_parlor_walking_trigger0001");
 		pizzaParlorWalkingTrigger0001Png.alpha = 0.001;
 		pizzaParlorWalkingTrigger0001Png.alphaTopLeft = 0.001;
 		pizzaParlorWalkingTrigger0001Png.alphaTopRight = 0.001;
 		pizzaParlorWalkingTrigger0001Png.alphaBottomLeft = 0.001;
 		pizzaParlorWalkingTrigger0001Png.alphaBottomRight = 0.001;
-		pizzaParlorWalkingTrigger0001Png.body.setSize(1520, 960, false);
 
 		// pizzaParlorPlazaTrigger
-		const pizzaParlorPlazaTrigger = this.physics.add.sprite(865, 279, "pizzaparlor", "Trigger_pizza_parlor_pizza_game_trigger");
-		pizzaParlorPlazaTrigger.scaleX = 1.5846601345502993;
-		pizzaParlorPlazaTrigger.scaleY = 1.025547496754475;
-		pizzaParlorPlazaTrigger.alpha = 0.001;
-		pizzaParlorPlazaTrigger.alphaTopLeft = 0.001;
-		pizzaParlorPlazaTrigger.alphaTopRight = 0.001;
-		pizzaParlorPlazaTrigger.alphaBottomLeft = 0.001;
-		pizzaParlorPlazaTrigger.alphaBottomRight = 0.001;
-		pizzaParlorPlazaTrigger.body.setSize(170, 40, false);
+		const pizzaParlorPlazaTrigger = this.createTriggerArea([[604, 290, 924, 290, 924, 330, 604, 330]]);
 
-		this.collisionMap = this.createCollisionMap(this, 750, 481, "pizza_parlor_walking_trigger0001");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "pizza_parlor_walking_trigger0001");
 
 		// pizzaparlorPizzatronGameTrigger
-		const pizzaparlorPizzatronGameTrigger = this.add.rectangle(335, 310, 170, 40);
-		pizzaparlorPizzatronGameTrigger.alpha = 0.001;
-		pizzaparlorPizzatronGameTrigger.isFilled = true;
-		this.physics.add.existing(pizzaparlorPizzatronGameTrigger);
+		const pizzaparlorPizzatronGameTrigger = this.createTriggerArea([[250, 290, 420, 290, 420, 330, 250, 330]]);
 
 		// Setting triggers starts here
 		this.triggers.push([pizzaParlorWalkingTrigger0001Png, () => {
@@ -517,7 +505,7 @@ export class PizzaParlorScene extends RoomScene {
 		}]);
 
 		this.triggers.push([pizzaParlorPlazaTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA, 1270, 600);
 		}]);
 		this.triggers.push([pizzaparlorPizzatronGameTrigger, () => {
 			onGameTrigger(this, "pizzaparlor_pizzatron_game_trigger");

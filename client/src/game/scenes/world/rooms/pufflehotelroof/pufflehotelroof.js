@@ -575,21 +575,17 @@ export class PuffleHotelRoof extends RoomScene {
 		// Creating animations ends here
 
 		// puffleHotelRoofWalkingTriggerPng
-		const puffleHotelRoofWalkingTriggerPng = this.physics.add.sprite(806, 463, "puffle_hotel_roof_walking_trigger");
+		const puffleHotelRoofWalkingTriggerPng = this.physics.add.sprite(760, 480, "puffle_hotel_roof_walking_trigger");
 		puffleHotelRoofWalkingTriggerPng.alpha = 0.001;
 		puffleHotelRoofWalkingTriggerPng.alphaTopLeft = 0.001;
 		puffleHotelRoofWalkingTriggerPng.alphaTopRight = 0.001;
 		puffleHotelRoofWalkingTriggerPng.alphaBottomLeft = 0.001;
 		puffleHotelRoofWalkingTriggerPng.alphaBottomRight = 0.001;
-		puffleHotelRoofWalkingTriggerPng.body.setSize(1600, 1040, false);
 
 		// pufflehotelroofElevatorTrigger
-		const pufflehotelroofElevatorTrigger = this.add.rectangle(85.5, 567, 171, 96);
-		pufflehotelroofElevatorTrigger.alpha = 0.001;
-		pufflehotelroofElevatorTrigger.isFilled = true;
-		this.physics.add.existing(pufflehotelroofElevatorTrigger);
+		const pufflehotelroofElevatorTrigger = this.createTriggerArea([[-134, 520.6, 115.9, 519.8, 146.3, 522, 170.4, 527.2, 92.3, 614.6, -134, 614.6]]);
 
-		this.collisionMap = this.createCollisionMap(this, 806, 463, "puffle_hotel_roof_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_hotel_roof_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([puffleHotelRoofWalkingTriggerPng, () => {

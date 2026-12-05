@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../animations/animations";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_LODGE } from "../../../sceneNames";
+import { SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PUFFLE_WILD_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -413,19 +413,17 @@ export class PuffleWildScene extends RoomScene {
 		// Creating animations ends here
 
 		// pufflewildWalkingTrigger
-		const pufflewildWalkingTrigger = this.physics.add.sprite(726.5, 495.5, "pufflewild_walking_trigger");
+		const pufflewildWalkingTrigger = this.physics.add.sprite(760, 480, "pufflewild_walking_trigger");
 		pufflewildWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 726.5, 495.5, "pufflewild_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "pufflewild_walking_trigger");
 		this.triggers.push([pufflewildWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
 		// pufflewildBottomExitExit
-		const pufflewildBottomExitExit = this.physics.add.sprite(466.2255, 850.5453, "pufflewild", "DefineSprite_578");
-		pufflewildBottomExitExit.setOrigin(0, 0);
-		pufflewildBottomExitExit.alpha = 0.001;
+		const pufflewildBottomExitExit = this.createTriggerArea([[1020.4, 960.1, 466.2, 960.1, 466.2, 850.5, 1020.4, 850.5]]);
 		this.triggers.push([pufflewildBottomExitExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKI_LODGE);
+			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 700, 440);
 		}]);
 
 		// Setting all interactives sprites starts here

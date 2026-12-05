@@ -550,50 +550,26 @@ export class CoffeeShopScene extends RoomScene {
 		// Creating animations ends here
 
 		// coffeeShopWalkingTriggerPng1
-		const coffeeShopWalkingTriggerPng1 = this.physics.add.sprite(678, 415, "coffeeshop_walking_trigger");
+		const coffeeShopWalkingTriggerPng1 = this.physics.add.sprite(760, 480, "coffeeshop_walking_trigger");
 		coffeeShopWalkingTriggerPng1.alpha = 0.001;
 		coffeeShopWalkingTriggerPng1.alphaTopLeft = 0.001;
 		coffeeShopWalkingTriggerPng1.alphaTopRight = 0.001;
 		coffeeShopWalkingTriggerPng1.alphaBottomLeft = 0.001;
 		coffeeShopWalkingTriggerPng1.alphaBottomRight = 0.001;
-		coffeeShopWalkingTriggerPng1.body.setSize(1612, 973, false);
 
 		// coffeeShopCptTriggerPng
-		const coffeeShopCptTriggerPng = this.physics.add.sprite(1302, 425, "coffeeshop", "Trigger_coffee_shop_cpt_trigger");
-		coffeeShopCptTriggerPng.scaleX = 1.0564886487082594;
-		coffeeShopCptTriggerPng.scaleY = 0.8470186735817627;
-		coffeeShopCptTriggerPng.alpha = 0;
-		coffeeShopCptTriggerPng.alphaTopLeft = 0;
-		coffeeShopCptTriggerPng.alphaTopRight = 0;
-		coffeeShopCptTriggerPng.alphaBottomLeft = 0;
-		coffeeShopCptTriggerPng.alphaBottomRight = 0;
-		coffeeShopCptTriggerPng.body.setSize(186, 384, false);
+		const coffeeShopCptTriggerPng = this.createTriggerArea([[1388, 182.9, 1384, 566.9, 1202.1, 566.9, 1232.1, 182.9]]);
 
 		// coffeeShopTownTriggerPng
-		const coffeeShopTownTriggerPng = this.physics.add.sprite(709, 223, "coffeeshop", "Trigger_coffee_shop_town_trigger");
-		coffeeShopTownTriggerPng.scaleX = 1.272657333207253;
-		coffeeShopTownTriggerPng.scaleY = 1.5652063556919114;
-		coffeeShopTownTriggerPng.angle = 90;
-		coffeeShopTownTriggerPng.alpha = 0.001;
-		coffeeShopTownTriggerPng.alphaTopLeft = 0.001;
-		coffeeShopTownTriggerPng.alphaTopRight = 0.001;
-		coffeeShopTownTriggerPng.alphaBottomLeft = 0.001;
-		coffeeShopTownTriggerPng.alphaBottomRight = 0.001;
-		coffeeShopTownTriggerPng.body.setSize(172, 96, false);
+		const coffeeShopTownTriggerPng = this.createTriggerArea([[798.3, 352.9, 626.3, 352.9, 626.3, 256.9, 798.3, 256.9]]);
 
-		this.collisionMap = this.createCollisionMap(this, 678, 415, "coffeeshop_walking_trigger", null);
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "coffeeshop_walking_trigger", null);
 
 		// coffeeshopBeansGameTrigger
-		const coffeeshopBeansGameTrigger = this.add.rectangle(1414.4, 774.8, 236.1, 319.8);
-		coffeeshopBeansGameTrigger.alpha = 0.001;
-		coffeeshopBeansGameTrigger.isFilled = true;
-		this.physics.add.existing(coffeeshopBeansGameTrigger);
+		const coffeeshopBeansGameTrigger = this.createTriggerArea([[1532.5, 934.7, 1296.3, 934.7, 1296.3, 614.9, 1532.5, 614.9]]);
 
 		// coffeeshopSmoothieGameTrigger
-		const coffeeshopSmoothieGameTrigger = this.add.rectangle(136, 650, 24, 27);
-		coffeeshopSmoothieGameTrigger.alpha = 0.001;
-		coffeeshopSmoothieGameTrigger.isFilled = true;
-		this.physics.add.existing(coffeeshopSmoothieGameTrigger);
+		const coffeeshopSmoothieGameTrigger = this.createTriggerArea([[148, 663.5, 124, 663.5, 124, 636.5, 148, 636.5]]);
 
 		// Setting triggers starts here
 		this.triggers.push([coffeeShopWalkingTriggerPng1, () => {
@@ -601,11 +577,11 @@ export class CoffeeShopScene extends RoomScene {
 		}]);
 
 		this.triggers.push([coffeeShopCptTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_BOOK_ROOM);
+			onJoinRoomTrigger(SCENE_BOOK_ROOM, 1250, 490);
 		}]);
 
 		this.triggers.push([coffeeShopTownTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_TOWN);
+			onJoinRoomTrigger(SCENE_ROOM_TOWN, 580, 520);
 		}]);
 		this.triggers.push([coffeeshopBeansGameTrigger, () => {
 			onGamePromptTrigger(this, "coffeeshop_beans_game_trigger", "Would you like to play Bean Counters?", SCENE_GAME_BEAN_COUNTERS);
@@ -692,7 +668,6 @@ export class CoffeeShopScene extends RoomScene {
 			// TODO: hideBeansHint()
 		});
 		// All interactive events end here
-
 
 		this.audioManager.play(COFFEE_SHOP_ROOM_MUSIC);
 

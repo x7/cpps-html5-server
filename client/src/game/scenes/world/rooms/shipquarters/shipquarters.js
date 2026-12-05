@@ -4468,63 +4468,37 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersWalkingTrigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "shipquarters_walking_trigger");
 		// shipquartersTable300GameTrigger
-		const shipquartersTable300GameTrigger = this.add.rectangle(519.5, 632.9, 180.4, 107.7);
-		shipquartersTable300GameTrigger.alpha = 0.001;
-		shipquartersTable300GameTrigger.isFilled = true;
-		this.physics.add.existing(shipquartersTable300GameTrigger);
+		const shipquartersTable300GameTrigger = this.createTriggerArea([[583.3, 594.7, 598, 606, 603.1, 612.2, 609, 625.6, 609, 640.1, 606.8, 647, 598, 659.7, 583.3, 670.9, 564.5, 679.7, 543.2, 684.9, 531.7, 686.3, 507.3, 686.3, 484.9, 682.7, 464.8, 675.7, 447.6, 665.4, 441, 659.6, 432.2, 647, 430, 640.1, 430, 625.6, 435.9, 612.2, 447.6, 600.2, 455.7, 594.7, 474.5, 586, 495.8, 580.8, 507.3, 579.4, 531.7, 579.4, 543.2, 580.8, 564.5, 586]]);
 
 		// shipquartersTable301GameTrigger
-		const shipquartersTable301GameTrigger = this.add.rectangle(761.5, 666.9, 180.4, 107.7);
-		shipquartersTable301GameTrigger.alpha = 0.001;
-		shipquartersTable301GameTrigger.isFilled = true;
-		this.physics.add.existing(shipquartersTable301GameTrigger);
+		const shipquartersTable301GameTrigger = this.createTriggerArea([[825.3, 628.7, 840, 640, 845.1, 646.2, 851, 659.6, 851, 674.1, 848.8, 681, 840, 693.7, 825.3, 704.9, 806.5, 713.7, 785.2, 718.9, 773.7, 720.3, 749.3, 720.3, 726.9, 716.7, 706.8, 709.7, 689.6, 699.4, 677.9, 687.5, 674.2, 681, 672, 674.1, 672, 659.6, 677.9, 646.2, 689.6, 634.2, 697.7, 628.7, 716.5, 620, 737.8, 614.8, 749.3, 613.4, 773.7, 613.4, 785.2, 614.8, 806.5, 620]]);
 
 		// shipquartersTable302GameTrigger
-		const shipquartersTable302GameTrigger = this.add.rectangle(997.5, 650.9, 180.4, 107.7);
-		shipquartersTable302GameTrigger.alpha = 0.001;
-		shipquartersTable302GameTrigger.isFilled = true;
-		this.physics.add.existing(shipquartersTable302GameTrigger);
+		const shipquartersTable302GameTrigger = this.createTriggerArea([[1061.3, 612.7, 1069.4, 618.2, 1081.1, 630.2, 1087, 643.6, 1087, 658.1, 1084.8, 665, 1076, 677.7, 1061.3, 688.9, 1042.5, 697.7, 1021.2, 702.9, 1009.7, 704.3, 985.3, 704.3, 962.9, 700.7, 942.8, 693.7, 925.6, 683.4, 913.9, 671.5, 910.2, 665, 908, 658.1, 908, 643.6, 913.9, 630.2, 925.6, 618.2, 933.7, 612.7, 952.5, 604, 973.8, 598.8, 985.3, 597.4, 1009.7, 597.4, 1021.2, 598.8, 1042.5, 604]]);
 
 		// shipquartersTable303GameTrigger
-		const shipquartersTable303GameTrigger = this.add.rectangle(239.6, 758.8, 180.4, 107.7);
-		shipquartersTable303GameTrigger.alpha = 0.001;
-		shipquartersTable303GameTrigger.isFilled = true;
-		this.physics.add.existing(shipquartersTable303GameTrigger);
+		const shipquartersTable303GameTrigger = this.createTriggerArea([[303.4, 720.6, 311.5, 726.1, 323.2, 738.1, 329.1, 751.5, 329.1, 766, 323.2, 779.4, 318.1, 785.6, 303.4, 796.8, 284.6, 805.6, 263.3, 810.8, 251.8, 812.2, 227.4, 812.2, 205, 808.6, 184.9, 801.6, 167.7, 791.3, 156, 779.4, 152.3, 772.9, 150.1, 766, 150.1, 751.5, 156, 738.1, 167.7, 726.1, 175.8, 720.6, 194.6, 711.9, 215.9, 706.7, 227.4, 705.3, 251.8, 705.3, 263.3, 706.7, 284.6, 711.9]]);
 
 		// shipquartersTable304GameTrigger
-		const shipquartersTable304GameTrigger = this.add.rectangle(486.5, 801.7, 210.3, 117.7);
-		shipquartersTable304GameTrigger.alpha = 0.001;
-		shipquartersTable304GameTrigger.isFilled = true;
-		this.physics.add.existing(shipquartersTable304GameTrigger);
+		const shipquartersTable304GameTrigger = this.createTriggerArea([[560.9, 760, 578, 772.3, 584, 779.1, 588.2, 786.2, 590.8, 793.8, 591.7, 801.7, 590.8, 809.6, 588.2, 817.1, 584, 824.2, 570.3, 837.3, 550.3, 848.5, 526.9, 856.2, 500.7, 860, 472.3, 860, 458.9, 858.6, 434.1, 852.8, 412.1, 843.2, 395, 830.9, 389, 824.2, 384.8, 817.1, 382.2, 809.5, 381.3, 801.6, 382.2, 793.7, 384.8, 786.2, 389, 779.1, 395, 772.3, 412.1, 760, 422.7, 754.7, 446.1, 747.1, 472.3, 743.3, 500.7, 743.3, 514.1, 744.7, 538.9, 750.5]]);
 
 		// shipquartersTable305GameTrigger
-		const shipquartersTable305GameTrigger = this.add.rectangle(763.6, 824.8, 212.4, 107.7);
-		shipquartersTable305GameTrigger.alpha = 0.001;
-		shipquartersTable305GameTrigger.isFilled = true;
-		this.physics.add.existing(shipquartersTable305GameTrigger);
+		const shipquartersTable305GameTrigger = this.createTriggerArea([[838.7, 786.6, 856, 797.9, 862, 804.1, 866.4, 810.6, 868.9, 817.5, 869.8, 824.8, 868.9, 832, 866.4, 838.9, 862, 845.4, 848.2, 857.3, 828, 867.6, 804.4, 874.6, 777.9, 878.2, 749.3, 878.2, 735.7, 876.8, 710.6, 871.6, 688.5, 862.8, 671.2, 851.5, 665.2, 845.4, 660.8, 838.9, 658.3, 832, 657.4, 824.7, 658.3, 817.5, 660.8, 810.6, 665.2, 804.1, 671.2, 797.9, 688.5, 786.6, 699.2, 781.8, 722.8, 774.8, 749.3, 771.3, 777.9, 771.3, 791.5, 772.7, 816.6, 777.9]]);
 
 		// shipquartersTable306GameTrigger
-		const shipquartersTable306GameTrigger = this.add.rectangle(1055.4, 802.8, 196.3, 111.6);
-		shipquartersTable306GameTrigger.alpha = 0.001;
-		shipquartersTable306GameTrigger.isFilled = true;
-		this.physics.add.existing(shipquartersTable306GameTrigger);
+		const shipquartersTable306GameTrigger = this.createTriggerArea([[1124.8, 763.2, 1140.8, 774.9, 1146.4, 781.3, 1150.4, 788.1, 1152.8, 795.3, 1153.6, 802.8, 1152.8, 810.3, 1150.4, 817.4, 1146.4, 824.2, 1133.6, 836.5, 1114.9, 847.2, 1093.1, 854.5, 1068.6, 858.1, 1042.2, 858.1, 1029.6, 856.8, 1006.4, 851.3, 986, 842.2, 970, 830.5, 964.4, 824.1, 960.4, 817.4, 958, 810.2, 957.2, 802.7, 958, 795.2, 960.4, 788.1, 964.4, 781.3, 970, 774.9, 986, 763.2, 995.9, 758.3, 1017.7, 751, 1042.2, 747.4, 1068.6, 747.4, 1081.2, 748.7, 1104.4, 754.2]]);
 
 		// shipquartersTable307GameTrigger
-		const shipquartersTable307GameTrigger = this.add.rectangle(1261.5, 728.9, 180.4, 107.7);
-		shipquartersTable307GameTrigger.alpha = 0.001;
-		shipquartersTable307GameTrigger.isFilled = true;
-		this.physics.add.existing(shipquartersTable307GameTrigger);
+		const shipquartersTable307GameTrigger = this.createTriggerArea([[1325.3, 690.7, 1340, 702, 1345.1, 708.2, 1351, 721.6, 1351, 736.1, 1345.1, 749.5, 1340, 755.7, 1325.3, 766.9, 1306.5, 775.7, 1285.2, 780.9, 1273.7, 782.3, 1249.3, 782.3, 1226.9, 778.7, 1206.8, 771.7, 1189.6, 761.4, 1177.9, 749.5, 1174.2, 743, 1172, 736.1, 1172, 721.6, 1177.9, 708.2, 1189.6, 696.2, 1197.7, 690.7, 1216.5, 682, 1237.8, 676.8, 1249.3, 675.4, 1273.7, 675.4, 1296.1, 678.9, 1316.2, 685.9]]);
 
 		this.triggers.push([shipquartersWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
 		// shipquartersShipholdExit
-		const shipquartersShipholdExit = this.physics.add.sprite(93.8, 389.2, "shipquarters", "DefineSprite_366");
-		shipquartersShipholdExit.setOrigin(0, 0);
-		shipquartersShipholdExit.alpha = 0.001;
+		const shipquartersShipholdExit = this.createTriggerArea([[93.8, 452.8, 189.7, 389.2, 266.2, 397.6, 175.2, 463]]);
 		this.triggers.push([shipquartersShipholdExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SHIP_HOLD);
+			onJoinRoomTrigger(SCENE_ROOM_SHIP_HOLD, 1184, 528);
 		}]);
 
 		this.triggers.push([shipquartersTable300GameTrigger, () => {
@@ -5153,7 +5127,6 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersBackground90.play("shipquarters_background_90_animation_10_play");
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

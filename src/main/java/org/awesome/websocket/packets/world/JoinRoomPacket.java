@@ -41,7 +41,8 @@ public class JoinRoomPacket implements PacketHandler {
             return;
         }
 
-        Player player = new Player(penguinData.get("username").toString(), room.getSpawnX(), room.getSpawnY(), penguin.getColor(), new HashMap<>(penguin.getItems()));
+        int[] spawn = room.getSpawn(toInt(data.get("x")), toInt(data.get("y")));
+        Player player = new Player(penguinData.get("username").toString(), spawn[0], spawn[1], penguin.getColor(), new HashMap<>(penguin.getItems()));
 
         if(!room.isAvailable()) {
             Map<String, Object> response = new HashMap<>();
@@ -74,8 +75,8 @@ public class JoinRoomPacket implements PacketHandler {
         Map<String, Object> returnData = new HashMap<>();
         returnData.put("room", room.getRoomName());
         returnData.put("roomDisplayName", room.getDisplayName());
-        returnData.put("x", room.getSpawnX());
-        returnData.put("y", room.getSpawnY());
+        returnData.put("x", spawn[0]);
+        returnData.put("y", spawn[1]);
         returnData.put("penguin", data.get("penguin"));
         returnData.put("color", player.getColor());
         returnData.put("items", player.getItems());
@@ -85,5 +86,13 @@ public class JoinRoomPacket implements PacketHandler {
 
         System.out.println("sent join room packet for " + penguinData.get("username"));
         messagingTemplate.convertAndSendToUser(penguinData.get("username").toString(),"/queue/join_room", response);
+    }
+
+    private Integer toInt(Object value) {
+        if(!(value instanceof Number number)) {
+            return null;
+        }
+
+        return number.intValue();
     }
 }

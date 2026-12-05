@@ -433,44 +433,23 @@ export class CaveScene extends RoomScene {
 		// Creating animations ends here
 
 		// caveWalkingTrigger
-		const caveWalkingTrigger = this.physics.add.sprite(755, 485, "cave_walking_trigger");
+		const caveWalkingTrigger = this.physics.add.sprite(760, 480, "cave_walking_trigger");
 		caveWalkingTrigger.alpha = 0.001;
 		caveWalkingTrigger.alphaTopLeft = 0.001;
 		caveWalkingTrigger.alphaTopRight = 0.001;
 		caveWalkingTrigger.alphaBottomLeft = 0.001;
 		caveWalkingTrigger.alphaBottomRight = 0.001;
-		caveWalkingTrigger.body.setSize(1520, 960, false);
 
 		// cavePlazaTriggerPng
-		const cavePlazaTriggerPng = this.physics.add.sprite(1303, 522, "cave", "Trigger_cave_plaza_trigger");
-		cavePlazaTriggerPng.scaleX = 0.4624061075359891;
-		cavePlazaTriggerPng.scaleY = 0.8209719436704068;
-		cavePlazaTriggerPng.alpha = 0.001;
-		cavePlazaTriggerPng.alphaTopLeft = 0.001;
-		cavePlazaTriggerPng.alphaTopRight = 0.001;
-		cavePlazaTriggerPng.alphaBottomLeft = 0.001;
-		cavePlazaTriggerPng.alphaBottomRight = 0.001;
-		cavePlazaTriggerPng.body.setSize(208, 101, false);
+		const cavePlazaTriggerPng = this.createTriggerArea([[1344.4, 530.4, 1353.6, 535.5, 1367.1, 546.7, 1371.3, 552.8, 1373.8, 559.3, 1374.7, 566.1, 1373.8, 572.9, 1371.3, 579.3, 1367.1, 585.4, 1361.2, 591.2, 1344.4, 601.7, 1322.7, 609.9, 1298.2, 614.8, 1284.9, 616, 1256.9, 616, 1231.1, 612.7, 1208.1, 606.2, 1188.3, 596.6, 1174.8, 585.4, 1170.6, 579.3, 1168, 572.9, 1167.2, 566.1, 1168, 559.3, 1170.6, 552.8, 1174.8, 546.7, 1188.3, 535.5, 1197.6, 530.4, 1219.2, 522.2, 1243.7, 517.3, 1256.9, 516, 1284.9, 516, 1298.2, 517.3, 1322.7, 522.2]]);
 
 		// caveCavemineTriggerPng
-		const caveCavemineTriggerPng = this.physics.add.sprite(1506, 628, "cave", "Trigger_cave_cavemine_trigger");
-		caveCavemineTriggerPng.alpha = 0.001;
-		caveCavemineTriggerPng.alphaTopLeft = 0.001;
-		caveCavemineTriggerPng.alphaTopRight = 0.001;
-		caveCavemineTriggerPng.alphaBottomLeft = 0.001;
-		caveCavemineTriggerPng.alphaBottomRight = 0.001;
-		caveCavemineTriggerPng.body.setSize(151, 223, false);
+		const caveCavemineTriggerPng = this.createTriggerArea([[1492.3, 803, 1381.1, 803, 1341.1, 580.2, 1492.3, 580.2]]);
 
 		// caveBoilerroomTrigger
-		const caveBoilerroomTrigger = this.physics.add.sprite(106, 554, "cave", "Trigger_cave_boilerroom_trigger");
-		caveBoilerroomTrigger.alpha = 0.001;
-		caveBoilerroomTrigger.alphaTopLeft = 0.001;
-		caveBoilerroomTrigger.alphaTopRight = 0.001;
-		caveBoilerroomTrigger.alphaBottomLeft = 0.001;
-		caveBoilerroomTrigger.alphaBottomRight = 0.001;
-		caveBoilerroomTrigger.body.setSize(226, 129, false);
+		const caveBoilerroomTrigger = this.createTriggerArea([[313, 571.1, 225, 667, 87, 638.9, 219.1, 538.4]]);
 
-		this.collisionMap = this.createCollisionMap(this, 755, 485, "cave_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "cave_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([caveWalkingTrigger, () => {
@@ -478,15 +457,15 @@ export class CaveScene extends RoomScene {
 		}]);
 
 		this.triggers.push([cavePlazaTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA, 428, 732);
 		}]);
 
 		this.triggers.push([caveCavemineTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_MINE);
+			onJoinRoomTrigger(SCENE_ROOM_MINE, 308, 554);
 		}]);
 
 		this.triggers.push([caveBoilerroomTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM);
+			onJoinRoomTrigger(SCENE_ROOM_BOILER_ROOM, 624, 616);
 		}]);
 		// Setting triggers ends here
 
@@ -508,7 +487,6 @@ export class CaveScene extends RoomScene {
 			this.audioManager.play("cave_sfx_DoorClose");
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

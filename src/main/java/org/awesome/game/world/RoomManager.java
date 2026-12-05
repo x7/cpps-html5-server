@@ -6,7 +6,9 @@ import org.awesome.util.file.FileHelper;
 import org.springframework.boot.jackson.autoconfigure.JacksonProperties;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class RoomManager {
@@ -41,7 +43,12 @@ public class RoomManager {
         int spawnX = roomData.get("spawn_x").asInt();
         int spawnY = roomData.get("spawn_y").asInt();
 
-        Room room = new Room(roomName, displayName, available, maxPlayers, spawnX, spawnY);
+        List<int[]> doorSpawns = new ArrayList<>();
+        for(JsonNode door : roomData.path("door_spawns")) {
+            doorSpawns.add(new int[] { door.get(0).asInt(), door.get(1).asInt() });
+        }
+
+        Room room = new Room(roomName, displayName, available, maxPlayers, spawnX, spawnY, doorSpawns);
         rooms.put(roomName, room);
     }
 

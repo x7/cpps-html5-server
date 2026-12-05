@@ -806,42 +806,23 @@ export class CaveMineScene extends RoomScene {
 		// Creating animations ends here
 
 		// caveMineWalkingTriggerPng
-		const caveMineWalkingTriggerPng = this.physics.add.sprite(894, 485, "cave_mine_walking_trigger");
-		caveMineWalkingTriggerPng.scaleX = 1.0181200530604542;
+		const caveMineWalkingTriggerPng = this.physics.add.sprite(760, 480, "cave_mine_walking_trigger");
 		caveMineWalkingTriggerPng.alpha = 0.001;
 		caveMineWalkingTriggerPng.alphaTopLeft = 0.001;
 		caveMineWalkingTriggerPng.alphaTopRight = 0.001;
 		caveMineWalkingTriggerPng.alphaBottomLeft = 0.001;
 		caveMineWalkingTriggerPng.alphaBottomRight = 0.001;
-		caveMineWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// caveMineMineTrigger
-		const caveMineMineTrigger = this.physics.add.sprite(195, 558, "cavemine", "Trigger_cave_mine_left_exit_trigger");
-		caveMineMineTrigger.alpha = 0.001;
-		caveMineMineTrigger.alphaTopLeft = 0.001;
-		caveMineMineTrigger.alphaTopRight = 0.001;
-		caveMineMineTrigger.alphaBottomLeft = 0.001;
-		caveMineMineTrigger.alphaBottomRight = 0.001;
-		caveMineMineTrigger.body.setSize(220, 152, false);
+		const caveMineMineTrigger = this.createTriggerArea([[0, 655.4, 182.3, 542, 220, 592.4, 84.9, 694]]);
 
 		// caveMineHiddenroomTrigger
-		const caveMineHiddenroomTrigger = this.physics.add.sprite(1138, 408, "cavemine", "Trigger_cave_mine_right_exit_trigger");
-		caveMineHiddenroomTrigger.scaleX = 0.7274113698215946;
-		caveMineHiddenroomTrigger.scaleY = 0.8533975564124291;
-		caveMineHiddenroomTrigger.alpha = 0.001;
-		caveMineHiddenroomTrigger.alphaTopLeft = 0.001;
-		caveMineHiddenroomTrigger.alphaTopRight = 0.001;
-		caveMineHiddenroomTrigger.alphaBottomLeft = 0.001;
-		caveMineHiddenroomTrigger.alphaBottomRight = 0.001;
-		caveMineHiddenroomTrigger.body.setSize(215, 100, false);
+		const caveMineHiddenroomTrigger = this.createTriggerArea([[922.2, 366, 1063, 400.8, 1070.1, 466, 855.6, 392.8]]);
 
 		// cavemineHardHatTrigger
-		const cavemineHardHatTrigger = this.add.ellipse(660, 445, 160, 90);
-		cavemineHardHatTrigger.alpha = 0.001;
-		cavemineHardHatTrigger.isFilled = true;
-		this.physics.add.existing(cavemineHardHatTrigger);
+		const cavemineHardHatTrigger = this.createTriggerArea([[814.9, 415, 813.3, 433.8, 806.9, 466.1, 802, 479.5, 796, 491.2, 788.9, 501, 782, 507.1, 773.1, 511.5, 762.3, 514.4, 749.5, 515.5, 734.7, 515.1, 718, 513, 591, 475, 585.9, 471.9, 581.9, 467.4, 577.4, 455.1, 577, 415]]);
 
-		this.collisionMap = this.createCollisionMap(this, 894, 485, "cave_mine_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "cave_mine_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([caveMineWalkingTriggerPng, () => {
@@ -849,11 +830,11 @@ export class CaveMineScene extends RoomScene {
 		}]);
 
 		this.triggers.push([caveMineMineTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_MINE);
+			onJoinRoomTrigger(SCENE_ROOM_MINE, 1120, 710);
 		}]);
 
 		this.triggers.push([caveMineHiddenroomTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_HIDDEN_LAKE);
+			onJoinRoomTrigger(SCENE_ROOM_HIDDEN_LAKE, 200, 550);
 		}]);
 
 		this.triggers.push([cavemineHardHatTrigger, () => {

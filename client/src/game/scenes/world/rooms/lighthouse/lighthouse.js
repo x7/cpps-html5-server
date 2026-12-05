@@ -3511,33 +3511,20 @@ export class LighthouseScene extends RoomScene {
 		// Creating animations ends here
 
 		// lighthouseWalkTrigger
-		const lighthouseWalkTrigger = this.physics.add.sprite(770, 316, "lighthouse_walk_trigger");
-		lighthouseWalkTrigger.scaleX = 1.0260972554174463;
-		lighthouseWalkTrigger.scaleY = 1.0956461013829624;
+		const lighthouseWalkTrigger = this.physics.add.sprite(760, 480, "lighthouse_walk_trigger");
 		lighthouseWalkTrigger.alpha = 0.001;
 		lighthouseWalkTrigger.alphaTopLeft = 0.001;
 		lighthouseWalkTrigger.alphaTopRight = 0.001;
 		lighthouseWalkTrigger.alphaBottomLeft = 0.001;
 		lighthouseWalkTrigger.alphaBottomRight = 0.001;
-		lighthouseWalkTrigger.body.setSize(1520, 960, false);
 
 		// lighthouseBeaconTrigger
-		const lighthouseBeaconTrigger = this.add.ellipse(229, 183, 128, 128);
-		lighthouseBeaconTrigger.scaleX = 0.9278195632706359;
-		lighthouseBeaconTrigger.scaleY = 0.8705255332931107;
-		lighthouseBeaconTrigger.alpha = 0.001;
-		lighthouseBeaconTrigger.isFilled = true;
-		this.physics.add.existing(lighthouseBeaconTrigger);
+		const lighthouseBeaconTrigger = this.createTriggerArea([[124.4, 179.8, 365, 143.1, 459.7, 278.6, 227.6, 290.6]]);
 
 		// lighthouseBeachTrigger
-		const lighthouseBeachTrigger = this.add.ellipse(425, 434, 128, 128);
-		lighthouseBeachTrigger.scaleX = 0.9278195632706359;
-		lighthouseBeachTrigger.scaleY = 0.4481710604790386;
-		lighthouseBeachTrigger.alpha = 0.001;
-		lighthouseBeachTrigger.isFilled = true;
-		this.physics.add.existing(lighthouseBeachTrigger);
+		const lighthouseBeachTrigger = this.createTriggerArea([[605, 498.4, 460.6, 524.1, 402.1, 462.7, 509.9, 446.5]]);
 
-		this.collisionMap = this.createCollisionMap(this, 747, 320, "lighthouse_walk_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "lighthouse_walk_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([lighthouseWalkTrigger, () => {
@@ -3545,11 +3532,11 @@ export class LighthouseScene extends RoomScene {
 		}]);
 
 		this.triggers.push([lighthouseBeaconTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BEACON);
+			onJoinRoomTrigger(SCENE_ROOM_BEACON, 350, 810);
 		}]);
 
 		this.triggers.push([lighthouseBeachTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_BEACH);
+			onJoinRoomTrigger(SCENE_ROOM_BEACH, 550, 490);
 		}]);
 		// Setting triggers ends here
 
@@ -3641,10 +3628,9 @@ export class LighthouseScene extends RoomScene {
 		});
 
 		lighthouseBackground6548.on("pointerup", () => {
-			onJoinRoomTrigger(SCENE_ROOM_BEACON);
+			onJoinRoomTrigger(SCENE_ROOM_BEACON, 350, 810);
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

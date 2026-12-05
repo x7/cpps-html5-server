@@ -958,7 +958,7 @@ export class WaterDojoScene extends RoomScene {
 		}]);
 
 		this.triggers.push([waterDojoDojoTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOJO);
+			onJoinRoomTrigger(SCENE_ROOM_DOJO, 580, 420);
 		}]);
 		this.triggers.push([waterdojoWaddle400GameTrigger, () => {
 			onGameTrigger(this, "waterdojo_waddle400_game_trigger");

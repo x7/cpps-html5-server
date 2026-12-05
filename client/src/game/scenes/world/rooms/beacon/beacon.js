@@ -211,29 +211,20 @@ export class BeaconScene extends RoomScene {
 		// Creating animations ends here
 
 		// beaconWalkingTrigger
-		const beaconWalkingTrigger = this.physics.add.sprite(774, 449, "beacon_walking_trigger");
+		const beaconWalkingTrigger = this.physics.add.sprite(760, 480, "beacon_walking_trigger");
 		beaconWalkingTrigger.alpha = 0.001;
 		beaconWalkingTrigger.alphaTopLeft = 0.001;
 		beaconWalkingTrigger.alphaTopRight = 0.001;
 		beaconWalkingTrigger.alphaBottomLeft = 0.001;
 		beaconWalkingTrigger.alphaBottomRight = 0.001;
-		beaconWalkingTrigger.body.setSize(1520, 960, false);
 
 		// beaconLightHouseTrigger
-		const beaconLightHouseTrigger = this.add.rectangle(169, 567, 128, 128);
-		beaconLightHouseTrigger.scaleX = 0.861041044414108;
-		beaconLightHouseTrigger.scaleY = 0.7708025147089017;
-		beaconLightHouseTrigger.alpha = 0.001;
-		beaconLightHouseTrigger.isFilled = true;
-		this.physics.add.existing(beaconLightHouseTrigger);
+		const beaconLightHouseTrigger = this.createTriggerArea([[52.3, 683.3, 115.7, 566.9, 243.5, 571.3, 200.9, 700.1]]);
 
-		this.collisionMap = this.createCollisionMap(this, 774, 449, "beacon_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "beacon_walking_trigger");
 
 		// beaconJetpackGameTrigger
-		const beaconJetpackGameTrigger = this.add.rectangle(1328.1, 591, 286, 132.4);
-		beaconJetpackGameTrigger.alpha = 0.001;
-		beaconJetpackGameTrigger.isFilled = true;
-		this.physics.add.existing(beaconJetpackGameTrigger);
+		const beaconJetpackGameTrigger = this.createTriggerArea([[1471.1, 652, 1265.9, 657.2, 1185.1, 534.4, 1362.7, 524.8]]);
 
 		// Setting triggers starts here
 		this.triggers.push([beaconWalkingTrigger, () => {
@@ -241,7 +232,7 @@ export class BeaconScene extends RoomScene {
 		}]);
 		
 		this.triggers.push([beaconLightHouseTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_LIGHT_HOUSE);
+			onJoinRoomTrigger(SCENE_ROOM_LIGHT_HOUSE, 1360, 730);
 		}]);
 		this.triggers.push([beaconJetpackGameTrigger, () => {
 			onGameTrigger(this, "beacon_jetpack_game_trigger");

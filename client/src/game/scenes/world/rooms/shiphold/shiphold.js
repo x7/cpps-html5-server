@@ -126,33 +126,20 @@ export class ShipHoldScene extends RoomScene {
 		shipholdCatalogueButton.setOrigin(0, 0);
 
 		// shipHoldWalkingTriggerPng
-		const shipHoldWalkingTriggerPng = this.physics.add.sprite(760, 413, "ship_hold_walking_trigger");
+		const shipHoldWalkingTriggerPng = this.physics.add.sprite(760, 480, "ship_hold_walking_trigger");
 		shipHoldWalkingTriggerPng.alpha = 0.001;
 		shipHoldWalkingTriggerPng.alphaTopLeft = 0.001;
 		shipHoldWalkingTriggerPng.alphaTopRight = 0.001;
 		shipHoldWalkingTriggerPng.alphaBottomLeft = 0.001;
 		shipHoldWalkingTriggerPng.alphaBottomRight = 0.001;
-		shipHoldWalkingTriggerPng.body.setSize(1520, 837, false);
 
 		// shipHoldPirateShipTrigger
-		const shipHoldPirateShipTrigger = this.physics.add.sprite(1386, 799, "shiphold", "Trigger_ship_hold_upstairs_trigger");
-		shipHoldPirateShipTrigger.alpha = 0.001;
-		shipHoldPirateShipTrigger.alphaTopLeft = 0.001;
-		shipHoldPirateShipTrigger.alphaTopRight = 0.001;
-		shipHoldPirateShipTrigger.alphaBottomLeft = 0.001;
-		shipHoldPirateShipTrigger.alphaBottomRight = 0.001;
-		shipHoldPirateShipTrigger.body.setSize(246, 289, false);
+		const shipHoldPirateShipTrigger = this.createTriggerArea([[1520, 955.7, 1274.5, 699.7, 1274.5, 666.6, 1349.5, 666.6, 1520, 823.1]]);
 
 		// shipHoldCaptainQuartersTrigger
-		const shipHoldCaptainQuartersTrigger = this.physics.add.sprite(1316, 514, "shiphold", "Trigger_ship_hold_captain_quarters_trigger");
-		shipHoldCaptainQuartersTrigger.alpha = 0.001;
-		shipHoldCaptainQuartersTrigger.alphaTopLeft = 0.001;
-		shipHoldCaptainQuartersTrigger.alphaTopRight = 0.001;
-		shipHoldCaptainQuartersTrigger.alphaBottomLeft = 0.001;
-		shipHoldCaptainQuartersTrigger.alphaBottomRight = 0.001;
-		shipHoldCaptainQuartersTrigger.body.setSize(197, 76, false);
+		const shipHoldCaptainQuartersTrigger = this.createTriggerArea([[1305.8, 476, 1388.7, 552, 1264.8, 552, 1192, 476]]);
 
-		this.collisionMap = this.createCollisionMap(this, 760, 413, "ship_hold_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "ship_hold_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([shipHoldWalkingTriggerPng, () => {
@@ -160,11 +147,11 @@ export class ShipHoldScene extends RoomScene {
 		}]);
 
 		this.triggers.push([shipHoldPirateShipTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PIRATE_SHIP);
+			onJoinRoomTrigger(SCENE_ROOM_PIRATE_SHIP, 740, 520);
 		}]);
 
 		this.triggers.push([shipHoldCaptainQuartersTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SHIP_QUARTERS);
+			onJoinRoomTrigger(SCENE_ROOM_SHIP_QUARTERS, 250, 450);
 		}]);
 		// Setting triggers ends here
 
@@ -191,7 +178,6 @@ export class ShipHoldScene extends RoomScene {
 			this.sceneManager.launch(SCENE_CATALOG_PIRATE);
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

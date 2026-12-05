@@ -790,10 +790,7 @@ export class PetShopScene extends RoomScene {
 		petshopCannonTrigger.visible = false;
 
 		// petshopAdoptTrigger
-		const petshopAdoptTrigger = this.add.image(225, 371, "petshop", "DefineSprite_798");
-		petshopAdoptTrigger.setOrigin(0, 0);
-		petshopAdoptTrigger.visible = false;
-		this.physics.add.existing(petshopAdoptTrigger);
+		const petshopAdoptTrigger = this.createTriggerArea([[476, 451.8, 324.2, 529, 225, 504.7, 476, 371]]);
 
 		// petshopHotel
 		const petshopHotel = this.add.image(-20, 599.4, "petshop", "DefineSprite_800");
@@ -1933,46 +1930,23 @@ export class PetShopScene extends RoomScene {
 		// Creating animations ends here
 
 		// petShopWalkingTrigger
-		const petShopWalkingTrigger = this.physics.add.sprite(754, 472, "pet_shop_walking_trigger0002");
+		const petShopWalkingTrigger = this.physics.add.sprite(760, 480, "pet_shop_walking_trigger0002");
 		petShopWalkingTrigger.alpha = 0.001;
 		petShopWalkingTrigger.alphaTopLeft = 0.001;
 		petShopWalkingTrigger.alphaTopRight = 0.001;
 		petShopWalkingTrigger.alphaBottomLeft = 0.001;
 		petShopWalkingTrigger.alphaBottomRight = 0.001;
-		petShopWalkingTrigger.body.setSize(1520, 960, false);
 
 		// petShopPlazaTrigger
-		const petShopPlazaTrigger = this.physics.add.sprite(738, 245, "petshop", "Trigger_pet_shop_plaza_trigger");
-		petShopPlazaTrigger.scaleX = 0.654237325370535;
-		petShopPlazaTrigger.scaleY = 0.7811142450600612;
-		petShopPlazaTrigger.alpha = 0.001;
-		petShopPlazaTrigger.alphaTopLeft = 0.001;
-		petShopPlazaTrigger.alphaTopRight = 0.001;
-		petShopPlazaTrigger.alphaBottomLeft = 0.001;
-		petShopPlazaTrigger.alphaBottomRight = 0.001;
-		petShopPlazaTrigger.body.setSize(360, 80, false);
+		const petShopPlazaTrigger = this.createTriggerArea([[897.2, 271.7, 913.3, 275.7, 936.8, 284.6, 944.1, 289.5, 948.5, 294.6, 950, 300, 948.5, 305.4, 944.1, 310.5, 936.8, 315.4, 926.5, 320, 913.3, 324.3, 879, 331.9, 859.6, 334.8, 817.2, 338.7, 745.8, 339.7, 680.3, 334.8, 660.9, 331.9, 626.6, 324.3, 603.2, 315.4, 595.9, 310.5, 591.5, 305.4, 590, 300, 591.5, 294.6, 595.9, 289.5, 603.2, 284.6, 613.4, 280, 626.6, 275.7, 660.9, 268.1, 700.9, 262.9, 745.8, 260.3, 817.2, 261.3, 859.6, 265.2]]);
 
 		// petShopPuffleHotelTrigger
-		const petShopPuffleHotelTrigger = this.physics.add.sprite(26, 644, "petshop", "Trigger_pet_shop_puffle_hotel_trigger");
-		petShopPuffleHotelTrigger.scaleX = 0.5549829961000735;
-		petShopPuffleHotelTrigger.scaleY = 0.2430630579274894;
-		petShopPuffleHotelTrigger.alpha = 0.001;
-		petShopPuffleHotelTrigger.alphaTopLeft = 0.001;
-		petShopPuffleHotelTrigger.alphaTopRight = 0.001;
-		petShopPuffleHotelTrigger.alphaBottomLeft = 0.001;
-		petShopPuffleHotelTrigger.alphaBottomRight = 0.001;
-		petShopPuffleHotelTrigger.body.setSize(260, 411, false);
+		const petShopPuffleHotelTrigger = this.createTriggerArea([[240, 635.4, -20, 1010, -20, 769, 128.5, 599.4]]);
 
 		// petShopPuffleParkTriggerPng
-		const petShopPuffleParkTriggerPng = this.physics.add.sprite(1468, 433, "petshop", "Trigger_pet_shop_puffle_park_trigger");
-		petShopPuffleParkTriggerPng.alpha = 0.001;
-		petShopPuffleParkTriggerPng.alphaTopLeft = 0.001;
-		petShopPuffleParkTriggerPng.alphaTopRight = 0.001;
-		petShopPuffleParkTriggerPng.alphaBottomLeft = 0.001;
-		petShopPuffleParkTriggerPng.alphaBottomRight = 0.001;
-		petShopPuffleParkTriggerPng.body.setSize(220, 119, false);
+		const petShopPuffleParkTriggerPng = this.createTriggerArea([[1298, 483.5, 1394.3, 456, 1518, 536.2, 1411.6, 575]]);
 
-		this.collisionMap = this.createCollisionMap(this, 754, 472, "pet_shop_walking_trigger0002");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "pet_shop_walking_trigger0002");
 
 		this.houseLight = petshopHouseLight;
 		this.puffles = {
@@ -1990,16 +1964,10 @@ export class PetShopScene extends RoomScene {
 		};
 
 		// petshopCannonGameTrigger
-		const petshopCannonGameTrigger = this.add.rectangle(1231.1, 436, 326.2, 128);
-		petshopCannonGameTrigger.alpha = 0.001;
-		petshopCannonGameTrigger.isFilled = true;
-		this.physics.add.existing(petshopCannonGameTrigger);
+		const petshopCannonGameTrigger = this.createTriggerArea([[1265.2, 500, 1068, 422.2, 1125.1, 372, 1394.2, 456, 1298, 483.5]]);
 
 		// petshopPufflescapeGameTrigger
-		const petshopPufflescapeGameTrigger = this.add.rectangle(1012.5, 379.2, 225.1, 132.3);
-		petshopPufflescapeGameTrigger.alpha = 0.001;
-		petshopPufflescapeGameTrigger.isFilled = true;
-		this.physics.add.existing(petshopPufflescapeGameTrigger);
+		const petshopPufflescapeGameTrigger = this.createTriggerArea([[900, 407.6, 900, 327.6, 924.5, 320.7, 940.8, 313.1, 1125.1, 372, 1041.6, 445.4]]);
 
 		// Setting triggers starts here
 		this.triggers.push([petShopWalkingTrigger, () => {
@@ -2007,15 +1975,15 @@ export class PetShopScene extends RoomScene {
 		}]);
 
 		this.triggers.push([petShopPlazaTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA, 380, 560);
 		}]);
 
 		this.triggers.push([petShopPuffleHotelTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_HOTEL_LOBBY);
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_HOTEL_LOBBY, 1260, 500);
 		}]);
 
 		this.triggers.push([petShopPuffleParkTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_PARK);
+			onJoinRoomTrigger(SCENE_ROOM_PUFFLE_PARK, 240, 390);
 		}]);
 
 		this.triggers.push([petshopAdoptTrigger, () => {

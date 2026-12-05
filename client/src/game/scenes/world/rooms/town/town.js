@@ -39,6 +39,13 @@ export class TownScene extends RoomScene {
 			paths: ["assets/world/rooms/town/town-triggers-pack.json"]
 		});
 
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.IMAGE,
+			name: "town_walking_trigger",
+			paths: ["assets/world/rooms/town/town_walking_trigger.png"]
+		});
+
 		for(const file of ROOM_SOUNDS) {
 			this.assetManager.load({
 				scene: this,
@@ -366,7 +373,7 @@ export class TownScene extends RoomScene {
 		// Creating animations ends here
 
 		// townWalkingTriggerPng
-		const townWalkingTriggerPng = this.physics.add.sprite(774, 453, "town-triggers", "town_walking_trigger.png");
+		const townWalkingTriggerPng = this.physics.add.sprite(760, 480, "town_walking_trigger");
 		townWalkingTriggerPng.alpha = 0.001;
 		townWalkingTriggerPng.alphaTopLeft = 0.001;
 		townWalkingTriggerPng.alphaTopRight = 0.001;
@@ -377,59 +384,23 @@ export class TownScene extends RoomScene {
 		townWalkingTriggerPng.tintTopRight = 16711935;
 		townWalkingTriggerPng.tintBottomLeft = 16711935;
 		townWalkingTriggerPng.tintBottomRight = 16711935;
-		townWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// townDanceClubRoomTriggerPng
-		const townDanceClubRoomTriggerPng = this.physics.add.sprite(843, 398, "town-triggers", "town_dance_club_room_trigger.png");
-		townDanceClubRoomTriggerPng.alpha = 0.001;
-		townDanceClubRoomTriggerPng.alphaTopLeft = 0.001;
-		townDanceClubRoomTriggerPng.alphaTopRight = 0.001;
-		townDanceClubRoomTriggerPng.alphaBottomLeft = 0.001;
-		townDanceClubRoomTriggerPng.alphaBottomRight = 0.001;
-		townDanceClubRoomTriggerPng.body.setSize(180, 90, false);
+		const townDanceClubRoomTriggerPng = this.createTriggerArea([[907.5, 393.3, 922.2, 402.8, 931.1, 413.4, 934, 425.2, 933.3, 431.3, 931.1, 437, 927.4, 442.5, 915.6, 452.5, 898.4, 461, 878.5, 466.9, 856.1, 469.8, 831.9, 469.8, 820.3, 468.7, 799.1, 464.3, 780.3, 457, 765.7, 447.6, 756.9, 437, 754.7, 431.3, 754.7, 419.1, 760.6, 407.9, 765.7, 402.8, 780.3, 393.3, 799.1, 386, 820.3, 381.7, 856.1, 380.6, 878.5, 383.5, 898.4, 389.3]]);
 
 		// townCoffeeShopRoomTriggerPng
-		const townCoffeeShopRoomTriggerPng = this.physics.add.sprite(424, 445, "town-triggers", "town_coffee_shop_room_trigger.png");
-		townCoffeeShopRoomTriggerPng.alpha = 0.001;
-		townCoffeeShopRoomTriggerPng.alphaTopLeft = 0.001;
-		townCoffeeShopRoomTriggerPng.alphaTopRight = 0.001;
-		townCoffeeShopRoomTriggerPng.alphaBottomLeft = 0.001;
-		townCoffeeShopRoomTriggerPng.alphaBottomRight = 0.001;
-		townCoffeeShopRoomTriggerPng.body.setSize(176, 98, false);
+		const townCoffeeShopRoomTriggerPng = this.createTriggerArea([[477.8, 410.9, 494.4, 416.5, 505.5, 424.7, 511.2, 435.4, 512, 441.5, 511.2, 447.6, 509, 453.8, 500, 466.3, 485.4, 478.8, 467.5, 489.3, 446.5, 497.5, 423, 503.4, 411.6, 505.1, 389.9, 506, 369.9, 503.4, 353.5, 497.9, 342.5, 489.7, 338.9, 484.7, 336, 472.9, 339, 460.6, 347.9, 448.1, 354.5, 441.7, 371, 430.1, 390.5, 420.7, 424.9, 411, 447.3, 408.4, 457.9, 408.4]]);
 
 		// townClothesShopRoomTriggerPng
-		const townClothesShopRoomTriggerPng = this.physics.add.sprite(1120, 414, "town-triggers", "town_clothes_shop_room_trigger.png");
-		townClothesShopRoomTriggerPng.alpha = 0.001;
-		townClothesShopRoomTriggerPng.alphaTopLeft = 0.001;
-		townClothesShopRoomTriggerPng.alphaTopRight = 0.001;
-		townClothesShopRoomTriggerPng.alphaBottomLeft = 0.001;
-		townClothesShopRoomTriggerPng.alphaBottomRight = 0.001;
-		townClothesShopRoomTriggerPng.body.setSize(176, 99, false);
+		const townClothesShopRoomTriggerPng = this.createTriggerArea([[1163.6, 432.8, 1175.4, 445.8, 1181.1, 458.3, 1180.9, 470.5, 1178.6, 476.2, 1175, 481.2, 1170.1, 485.5, 1156.1, 492.1, 1137.3, 495.9, 1116.5, 496.4, 1094.1, 493.4, 1070.7, 487.2, 1049.8, 478.5, 1040.5, 473.4, 1024.2, 461.4, 1012.5, 448.6, 1008.9, 442.3, 1006.2, 430, 1009.3, 418.2, 1017.9, 408.9, 1024.2, 405.3, 1040.7, 399.9, 1060.8, 397.7, 1082.4, 399, 1117.2, 407.2, 1138.1, 415.8, 1147.4, 420.9]]);
 
 		// townDocksRoomTriggerPng
-		const townDocksRoomTriggerPng = this.physics.add.sprite(96, 517, "town-triggers", "town_docks_room_trigger.png");
-		townDocksRoomTriggerPng.scaleX = 0.5877954964206972;
-		townDocksRoomTriggerPng.scaleY = 0.44792742416998366;
-		townDocksRoomTriggerPng.angle = 60;
-		townDocksRoomTriggerPng.alpha = 0.001;
-		townDocksRoomTriggerPng.alphaTopLeft = 0.001;
-		townDocksRoomTriggerPng.alphaTopRight = 0.001;
-		townDocksRoomTriggerPng.alphaBottomLeft = 0.001;
-		townDocksRoomTriggerPng.alphaBottomRight = 0.001;
-		townDocksRoomTriggerPng.body.setSize(274, 222, false);
+		const townDocksRoomTriggerPng = this.createTriggerArea([[137.1, 465.7, 153.3, 464.2, 167.7, 464.5, 180.3, 466.7, 191, 470.9, 200, 476.9, 207.1, 484.9, 212.2, 494.3, 214.8, 504.8, 215, 516.3, 212.8, 528.9, 208.1, 542.4, 201, 557, 192.1, 571.9, 181.5, 586.4, 169.4, 600.4, 140.2, 627, 105.5, 651.4, 87.9, 661.3, 53, 676.4, 35.8, 681.4, 18.7, 684.7, 2.6, 686.3, -11.6, 686, -24.1, 683.7, -34.8, 679.6, -43.8, 673.5, -50.9, 665.5, -55.9, 656.1, -58.6, 645.7, -58.8, 634.2, -56.7, 621.6, -52.2, 608, -45.2, 593.4, -36.2, 578.5, -25.6, 564.1, 0.5, 536.5, 15.9, 523.4, 50.6, 499.1, 85.6, 480.8, 102.9, 474.1, 120.1, 469.1]]);
 
 		// townSnowFortsRoomTriggerPng
-		const townSnowFortsRoomTriggerPng = this.physics.add.sprite(1441, 592, "town-triggers", "town_snow_forts_room_trigger.png");
-		townSnowFortsRoomTriggerPng.scaleX = 0.7040527403599454;
-		townSnowFortsRoomTriggerPng.scaleY = 0.8531550442324147;
-		townSnowFortsRoomTriggerPng.alpha = 0.001;
-		townSnowFortsRoomTriggerPng.alphaTopLeft = 0.001;
-		townSnowFortsRoomTriggerPng.alphaTopRight = 0.001;
-		townSnowFortsRoomTriggerPng.alphaBottomLeft = 0.001;
-		townSnowFortsRoomTriggerPng.alphaBottomRight = 0.001;
-		townSnowFortsRoomTriggerPng.body.setSize(280, 214, false);
+		const townSnowFortsRoomTriggerPng = this.createTriggerArea([[1533.6, 580.7, 1541.4, 595, 1546.7, 608.4, 1549.5, 620.8, 1549.9, 632.3, 1547.8, 642.9, 1543.3, 652.5, 1536.6, 660.8, 1528, 667.3, 1517.5, 672, 1505.1, 674.9, 1490.8, 675.9, 1474.6, 675.1, 1457.5, 672.7, 1440.1, 668.6, 1422.5, 662.9, 1386.6, 646.5, 1350.7, 624.1, 1320.2, 599, 1307.3, 585.6, 1295.9, 571.7, 1286.2, 557.3, 1278.5, 543.2, 1273.2, 530, 1270.4, 517.6, 1270, 506.1, 1272.1, 495.6, 1276.7, 485.9, 1283.3, 477.6, 1291.9, 471.1, 1302.4, 466.4, 1314.8, 463.5, 1329, 462.3, 1345.2, 463, 1362.4, 465.5, 1379.8, 469.6, 1415.3, 482.8, 1433.4, 491.8, 1469.2, 514.3, 1499.7, 539.3, 1512.6, 552.6, 1523.9, 566.4]]);
 
-		this.collisionMap = this.createCollisionMap(this, 774, 453, "town-triggers", "town_walking_trigger.png");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "town_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([townWalkingTriggerPng, () => {
@@ -437,23 +408,23 @@ export class TownScene extends RoomScene {
 		}]);
 		
 		this.triggers.push([townDanceClubRoomTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB);
+			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB, 340, 540);
 		}]);
 
 		this.triggers.push([townCoffeeShopRoomTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_COFFEE_SHOP);
+			onJoinRoomTrigger(SCENE_ROOM_COFFEE_SHOP, 710, 400);
 		}]);
 
 		this.triggers.push([townClothesShopRoomTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_CLOTHES_SHOP);
+			onJoinRoomTrigger(SCENE_ROOM_CLOTHES_SHOP, 1110, 420);
 		}]);
 
 		this.triggers.push([townDocksRoomTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOCKS);
+			onJoinRoomTrigger(SCENE_ROOM_DOCKS, 1270, 390);
 		}]);
 
 		this.triggers.push([townSnowFortsRoomTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS);
+			onJoinRoomTrigger(SCENE_ROOM_SNOW_FORTS, 220, 520);
 		}]);
 		// Setting triggers ends here
 

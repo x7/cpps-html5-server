@@ -580,39 +580,23 @@ export class PuffleHotelLobby extends RoomScene {
 		// Creating animations ends here
 
 		// puffleHotelLobbyWalkingTrigger
-		const puffleHotelLobbyWalkingTrigger = this.physics.add.sprite(801, 477, "puffle_hotel_lobby_walking_trigger");
+		const puffleHotelLobbyWalkingTrigger = this.physics.add.sprite(760, 480, "puffle_hotel_lobby_walking_trigger");
 		puffleHotelLobbyWalkingTrigger.alpha = 0.001;
 		puffleHotelLobbyWalkingTrigger.alphaTopLeft = 0.001;
 		puffleHotelLobbyWalkingTrigger.alphaTopRight = 0.001;
 		puffleHotelLobbyWalkingTrigger.alphaBottomLeft = 0.001;
 		puffleHotelLobbyWalkingTrigger.alphaBottomRight = 0.001;
-		puffleHotelLobbyWalkingTrigger.body.setSize(1710, 960, false);
 
 		// puffleHotelLobbyPetShopTrigger
-		const puffleHotelLobbyPetShopTrigger = this.physics.add.sprite(1501, 422, "pufflehotellobby", "Trigger_puffle_hotel_lobby_pet_shop_trigger");
-		puffleHotelLobbyPetShopTrigger.alpha = 0.001;
-		puffleHotelLobbyPetShopTrigger.alphaTopLeft = 0.001;
-		puffleHotelLobbyPetShopTrigger.alphaTopRight = 0.001;
-		puffleHotelLobbyPetShopTrigger.alphaBottomLeft = 0.001;
-		puffleHotelLobbyPetShopTrigger.alphaBottomRight = 0.001;
-		puffleHotelLobbyPetShopTrigger.body.setSize(162, 73, false);
+		const puffleHotelLobbyPetShopTrigger = this.createTriggerArea([[1523.2, 493, 1449.5, 503.3, 1361.4, 433.1, 1425.5, 430.4]]);
 
 		// puffleHotelLobbyPlazaTriggerPng
-		const puffleHotelLobbyPlazaTriggerPng = this.physics.add.sprite(806, 273, "pufflehotellobby", "Trigger_puffle_hotel_lobby_plaza_trigger");
-		puffleHotelLobbyPlazaTriggerPng.alpha = 0.001;
-		puffleHotelLobbyPlazaTriggerPng.alphaTopLeft = 0.001;
-		puffleHotelLobbyPlazaTriggerPng.alphaTopRight = 0.001;
-		puffleHotelLobbyPlazaTriggerPng.alphaBottomLeft = 0.001;
-		puffleHotelLobbyPlazaTriggerPng.alphaBottomRight = 0.001;
-		puffleHotelLobbyPlazaTriggerPng.body.setSize(200, 29, false);
+		const puffleHotelLobbyPlazaTriggerPng = this.createTriggerArea([[876.4, 308.6, 676, 308.6, 692.9, 279.9, 864.5, 279.9]]);
 
 		// pufflehotellobbyElevatorTrigger
-		const pufflehotellobbyElevatorTrigger = this.add.rectangle(84, 523.5, 168, 97);
-		pufflehotellobbyElevatorTrigger.alpha = 0.001;
-		pufflehotellobbyElevatorTrigger.isFilled = true;
-		this.physics.add.existing(pufflehotellobbyElevatorTrigger);
+		const pufflehotellobbyElevatorTrigger = this.createTriggerArea([[-37.7, 562.7, 108.7, 475.4, 167.5, 478.4, 37, 571.1]]);
 
-		this.collisionMap = this.createCollisionMap(this, 801, 477, "puffle_hotel_lobby_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_hotel_lobby_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([puffleHotelLobbyWalkingTrigger, () => {
@@ -620,11 +604,11 @@ export class PuffleHotelLobby extends RoomScene {
 		}]);
 
 		this.triggers.push([puffleHotelLobbyPetShopTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP);
+			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP, 210, 720);
 		}]);
 
 		this.triggers.push([puffleHotelLobbyPlazaTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA, 570, 520);
 		}]);
 
 		this.triggers.push([pufflehotellobbyElevatorTrigger, () => {

@@ -483,52 +483,32 @@ export class BookRoomScene extends RoomScene {
 		// Creating animations ends here
 
 		// bookRoomWalkTriggerPng
-		const bookRoomWalkTriggerPng = this.physics.add.sprite(738, 477, "bookroom_walk_trigger");
-		bookRoomWalkTriggerPng.scaleY = 1.0688214550772455;
+		const bookRoomWalkTriggerPng = this.physics.add.sprite(760, 480, "bookroom_walk_trigger");
 		bookRoomWalkTriggerPng.alpha = 0.001;
 		bookRoomWalkTriggerPng.alphaTopLeft = 0.001;
 		bookRoomWalkTriggerPng.alphaTopRight = 0.001;
 		bookRoomWalkTriggerPng.alphaBottomLeft = 0.001;
 		bookRoomWalkTriggerPng.alphaBottomRight = 0.001;
-		bookRoomWalkTriggerPng.body.setSize(1720, 964, false);
 
 		// bookRoomExitTriggerPng
-		const bookRoomExitTriggerPng = this.physics.add.sprite(1224, 339, "bookroom", "Trigger_book_room_exit_trigger");
-		bookRoomExitTriggerPng.scaleX = 0.8730536356382065;
-		bookRoomExitTriggerPng.scaleY = 0.8670730488886225;
-		bookRoomExitTriggerPng.angle = 90;
-		bookRoomExitTriggerPng.alpha = 0.001;
-		bookRoomExitTriggerPng.alphaTopLeft = 0.001;
-		bookRoomExitTriggerPng.alphaTopRight = 0.001;
-		bookRoomExitTriggerPng.alphaBottomLeft = 0.001;
-		bookRoomExitTriggerPng.alphaBottomRight = 0.001;
-		bookRoomExitTriggerPng.body.setSize(200, 120, false);
+		const bookRoomExitTriggerPng = this.createTriggerArea([[1167.2, 347.6, 1367.2, 347.6, 1367.2, 467.6, 1167.2, 467.6]]);
 
-		this.collisionMap = this.createCollisionMap(this, 738, 477, "bookroom_walk_trigger", null);
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "bookroom_walk_trigger", null);
 
 		// bookroomTable100GameTrigger
-		const bookroomTable100GameTrigger = this.add.rectangle(1118.5, 645.3, 160, 120);
-		bookroomTable100GameTrigger.alpha = 0.001;
-		bookroomTable100GameTrigger.isFilled = true;
-		this.physics.add.existing(bookroomTable100GameTrigger);
+		const bookroomTable100GameTrigger = this.createTriggerArea([[1175.1, 602.8, 1158.4, 593.1, 1149.2, 589.7, 1129.3, 585.8, 1107.7, 585.8, 1097.5, 587.2, 1078.7, 593.1, 1070.1, 597.5, 1054.8, 608.9, 1044.4, 622.2, 1041.1, 629.5, 1038.5, 645.3, 1041.1, 661, 1044.4, 668.3, 1054.8, 681.6, 1062, 687.7, 1070.1, 693.1, 1087.8, 700.9, 1107.7, 704.8, 1129.3, 704.8, 1149.2, 700.9, 1158.4, 697.5, 1175.1, 687.7, 1188.1, 675.2, 1192.7, 668.3, 1197.8, 653.4, 1197.8, 637.2, 1192.7, 622.2, 1182.2, 608.9]]);
 
 		// bookroomTable101GameTrigger
-		const bookroomTable101GameTrigger = this.add.rectangle(1242.8, 560.1, 160, 120);
-		bookroomTable101GameTrigger.alpha = 0.001;
-		bookroomTable101GameTrigger.isFilled = true;
-		this.physics.add.existing(bookroomTable101GameTrigger);
+		const bookroomTable101GameTrigger = this.createTriggerArea([[1299.4, 517.6, 1291.3, 512.3, 1273.5, 504.5, 1253.6, 500.6, 1232, 500.6, 1221.8, 502, 1203, 507.9, 1194.4, 512.3, 1179.1, 523.7, 1168.7, 537, 1165.4, 544.3, 1162.8, 560.1, 1165.4, 575.8, 1168.7, 583.1, 1179.1, 596.4, 1186.3, 602.5, 1194.4, 607.9, 1212.1, 615.7, 1232, 619.6, 1253.6, 619.6, 1263.8, 618.1, 1282.7, 612.3, 1299.4, 602.5, 1312.4, 590, 1317, 583.1, 1322.1, 568.2, 1322.1, 552, 1317, 537, 1306.5, 523.7]]);
+
+		// bookroomTable102GameTrigger
+		const bookroomTable102GameTrigger = this.createTriggerArea([[1793.5, 570.8, 1776.8, 561.1, 1767.6, 557.7, 1747.7, 553.8, 1726.1, 553.8, 1715.9, 555.2, 1697.1, 561.1, 1688.5, 565.5, 1673.2, 576.9, 1662.8, 590.2, 1659.5, 597.5, 1656.9, 613.3, 1659.5, 629, 1662.8, 636.3, 1673.2, 649.6, 1680.4, 655.7, 1688.5, 661.1, 1706.2, 668.9, 1726.1, 672.8, 1747.7, 672.8, 1767.6, 668.9, 1776.8, 665.5, 1793.5, 655.7, 1806.5, 643.2, 1811.1, 636.3, 1816.2, 621.4, 1816.2, 605.2, 1811.1, 590.2, 1800.7, 576.9]]);
 
 		// bookroomTable103GameTrigger
-		const bookroomTable103GameTrigger = this.add.rectangle(1285.6, 678.9, 160, 120);
-		bookroomTable103GameTrigger.alpha = 0.001;
-		bookroomTable103GameTrigger.isFilled = true;
-		this.physics.add.existing(bookroomTable103GameTrigger);
+		const bookroomTable103GameTrigger = this.createTriggerArea([[1342.2, 636.4, 1325.5, 626.7, 1316.3, 623.3, 1296.4, 619.4, 1274.8, 619.4, 1264.6, 620.8, 1245.8, 626.7, 1237.2, 631.1, 1221.9, 642.5, 1211.5, 655.8, 1208.2, 663.1, 1205.6, 678.9, 1208.2, 694.6, 1211.5, 701.9, 1221.9, 715.2, 1229.1, 721.3, 1237.2, 726.7, 1254.9, 734.5, 1274.8, 738.4, 1296.4, 738.4, 1306.6, 736.9, 1325.5, 731.1, 1342.2, 721.3, 1355.2, 708.8, 1359.8, 701.9, 1364.9, 687, 1364.9, 670.8, 1359.8, 655.8, 1349.3, 642.5]]);
 
 		// bookroomTable104GameTrigger
-		const bookroomTable104GameTrigger = this.add.rectangle(1170.7, 793.3, 160, 120);
-		bookroomTable104GameTrigger.alpha = 0.001;
-		bookroomTable104GameTrigger.isFilled = true;
-		this.physics.add.existing(bookroomTable104GameTrigger);
+		const bookroomTable104GameTrigger = this.createTriggerArea([[1227.3, 750.8, 1219.2, 745.5, 1201.4, 737.7, 1181.5, 733.8, 1159.9, 733.8, 1149.7, 735.2, 1130.9, 741.1, 1122.3, 745.5, 1107, 756.9, 1096.6, 770.2, 1093.3, 777.5, 1090.7, 793.3, 1093.3, 809, 1096.6, 816.3, 1107, 829.6, 1114.2, 835.7, 1122.3, 841.1, 1140, 848.9, 1159.9, 852.8, 1181.5, 852.8, 1201.4, 848.9, 1210.6, 845.5, 1227.3, 835.7, 1240.3, 823.2, 1244.9, 816.3, 1250, 801.4, 1250, 785.2, 1244.9, 770.2, 1234.5, 756.9]]);
 
 		// Setting triggers starts here
 		this.triggers.push([bookRoomWalkTriggerPng, () => {
@@ -536,7 +516,7 @@ export class BookRoomScene extends RoomScene {
 		}]);
 
 		this.triggers.push([bookRoomExitTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_COFFEE_SHOP);
+			onJoinRoomTrigger(SCENE_ROOM_COFFEE_SHOP, 1270, 630);
 		}]);
 		this.triggers.push([bookroomTable100GameTrigger, () => {
 			onGameTrigger(this, "bookroom_table100_game_trigger");
@@ -544,6 +524,10 @@ export class BookRoomScene extends RoomScene {
 
 		this.triggers.push([bookroomTable101GameTrigger, () => {
 			onGameTrigger(this, "bookroom_table101_game_trigger");
+		}]);
+
+		this.triggers.push([bookroomTable102GameTrigger, () => {
+			onGameTrigger(this, "bookroom_table102_game_trigger");
 		}]);
 
 		this.triggers.push([bookroomTable103GameTrigger, () => {
@@ -666,7 +650,6 @@ export class BookRoomScene extends RoomScene {
 			// TODO: showContent("ugc_wall")
 		});
 		// All interactive events end here
-
 
 		super.createContent(this);
 	}

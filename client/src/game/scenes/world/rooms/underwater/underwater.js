@@ -290,23 +290,17 @@ export class UnderwaterScene extends RoomScene {
 		// Creating animations ends here
 
 		// underwaterWalkingTrigger
-		const underwaterWalkingTrigger = this.physics.add.sprite(757, 177, "underwater_walking_trigger");
+		const underwaterWalkingTrigger = this.physics.add.sprite(760, 480, "underwater_walking_trigger");
 		underwaterWalkingTrigger.alpha = 0.001;
 		underwaterWalkingTrigger.alphaTopLeft = 0.001;
 		underwaterWalkingTrigger.alphaTopRight = 0.001;
 		underwaterWalkingTrigger.alphaBottomLeft = 0.001;
 		underwaterWalkingTrigger.alphaBottomRight = 0.001;
-		underwaterWalkingTrigger.body.setSize(1520, 463, false);
 
 		// underwaterHiddenLakeTrigger
-		const underwaterHiddenLakeTrigger = this.add.ellipse(136, 368, 128, 128);
-		underwaterHiddenLakeTrigger.scaleX = 2.109394416502124;
-		underwaterHiddenLakeTrigger.scaleY = 0.5275136018473021;
-		underwaterHiddenLakeTrigger.alpha = 0.001;
-		underwaterHiddenLakeTrigger.isFilled = true;
-		this.physics.add.existing(underwaterHiddenLakeTrigger);
+		const underwaterHiddenLakeTrigger = this.createTriggerArea([[209.2, 238.3, 257, 431.1, -17, 463, -29, 222.3]]);
 
-		this.collisionMap = this.createCollisionMap(this, 757, 177, "underwater_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "underwater_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([underwaterWalkingTrigger, () => {
@@ -314,7 +308,7 @@ export class UnderwaterScene extends RoomScene {
 		}]);
 
 		this.triggers.push([underwaterHiddenLakeTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_HIDDEN_LAKE);
+			onJoinRoomTrigger(SCENE_ROOM_HIDDEN_LAKE, 1100, 640);
 		}]);
 		// Setting triggers ends here
 

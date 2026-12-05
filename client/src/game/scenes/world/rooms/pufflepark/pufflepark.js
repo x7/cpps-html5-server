@@ -500,42 +500,23 @@ export class PuffleParkScene extends RoomScene {
 		// Creating animations ends here
 
 		// puffleParkWalkingTriggerPng
-		const puffleParkWalkingTriggerPng = this.physics.add.sprite(753, 486, "puffle_park_walking_trigger");
+		const puffleParkWalkingTriggerPng = this.physics.add.sprite(760, 480, "puffle_park_walking_trigger");
 		puffleParkWalkingTriggerPng.alpha = 0.001;
 		puffleParkWalkingTriggerPng.alphaTopLeft = 0.001;
 		puffleParkWalkingTriggerPng.alphaTopRight = 0.001;
 		puffleParkWalkingTriggerPng.alphaBottomLeft = 0.001;
 		puffleParkWalkingTriggerPng.alphaBottomRight = 0.001;
-		puffleParkWalkingTriggerPng.body.setSize(1520, 960, false);
 
 		// puffleParkPlazaTriggerPng
-		const puffleParkPlazaTriggerPng = this.physics.add.sprite(670, 260, "pufflepark", "Trigger_puffle_park_plaza_trigger");
-		puffleParkPlazaTriggerPng.scaleX = 0.7933904723942838;
-		puffleParkPlazaTriggerPng.alpha = 0.001;
-		puffleParkPlazaTriggerPng.alphaTopLeft = 0.001;
-		puffleParkPlazaTriggerPng.alphaTopRight = 0.001;
-		puffleParkPlazaTriggerPng.alphaBottomLeft = 0.001;
-		puffleParkPlazaTriggerPng.alphaBottomRight = 0.001;
-		puffleParkPlazaTriggerPng.body.setSize(200, 80, false);
+		const puffleParkPlazaTriggerPng = this.createTriggerArea([[571.2, 203.2, 771.2, 203.2, 771.2, 275.2, 737, 279.5, 703.2, 282.1, 669.6, 283, 636.5, 282.1, 603.7, 279.5, 571.2, 275.2]]);
 
 		// puffleParkPetShopTriggerPng
-		const puffleParkPetShopTriggerPng = this.physics.add.sprite(146, 359, "pufflepark", "Trigger_puffle_park_pet_shop_trigger");
-		puffleParkPetShopTriggerPng.scaleX = 0.5919007277864188;
-		puffleParkPetShopTriggerPng.scaleY = 0.5949649117470701;
-		puffleParkPetShopTriggerPng.alpha = 0.001;
-		puffleParkPetShopTriggerPng.alphaTopLeft = 0.001;
-		puffleParkPetShopTriggerPng.alphaTopRight = 0.001;
-		puffleParkPetShopTriggerPng.alphaBottomLeft = 0.001;
-		puffleParkPetShopTriggerPng.alphaBottomRight = 0.001;
-		puffleParkPetShopTriggerPng.body.setSize(211, 133, false);
+		const puffleParkPetShopTriggerPng = this.createTriggerArea([[257.6, 310.4, 257.6, 364.8, 224.9, 387.7, 178, 413.9, 116.8, 443.2, 46.2, 434.6, 46.2, 372.8, 206.4, 310.4]]);
 
-		this.collisionMap = this.createCollisionMap(this, 753, 486, "puffle_park_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_park_walking_trigger");
 
 		// puffleparkPuffleRoundupGameTrigger
-		const puffleparkPuffleRoundupGameTrigger = this.add.rectangle(1410.4, 848.8, 200, 187.2);
-		puffleparkPuffleRoundupGameTrigger.alpha = 0.001;
-		puffleparkPuffleRoundupGameTrigger.isFilled = true;
-		this.physics.add.existing(puffleparkPuffleRoundupGameTrigger);
+		const puffleparkPuffleRoundupGameTrigger = this.createTriggerArea([[1310.4, 873.6, 1339.5, 848.1, 1370.3, 825, 1402.8, 804.1, 1437, 785.5, 1472.8, 769.2, 1510.4, 755.2, 1510.4, 942.4, 1310.4, 942.4]]);
 
 		// Setting triggers starts here
 		this.triggers.push([puffleParkWalkingTriggerPng, () => {
@@ -543,11 +524,11 @@ export class PuffleParkScene extends RoomScene {
 		}]);
 
 		this.triggers.push([puffleParkPlazaTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PLAZA);
+			onJoinRoomTrigger(SCENE_ROOM_PLAZA, 200, 600);
 		}]);
 
 		this.triggers.push([puffleParkPetShopTriggerPng, () => {
-			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP);
+			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP, 1216, 624);
 		}]);
 		this.triggers.push([puffleparkPuffleRoundupGameTrigger, () => {
 			onGameTrigger(this, "pufflepark_puffle_roundup_game_trigger");

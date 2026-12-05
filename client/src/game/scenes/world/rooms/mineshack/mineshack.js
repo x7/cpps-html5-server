@@ -285,55 +285,29 @@ export class MineShackScene extends RoomScene {
 		// Creating animations ends here
 
 		// mineShackWalkingTrigger
-		const mineShackWalkingTrigger = this.physics.add.sprite(760, 482, "mine_shack_walking_trigger");
+		const mineShackWalkingTrigger = this.physics.add.sprite(760, 480, "mine_shack_walking_trigger");
 		mineShackWalkingTrigger.alpha = 0.001;
 		mineShackWalkingTrigger.alphaTopLeft = 0.001;
 		mineShackWalkingTrigger.alphaTopRight = 0.001;
 		mineShackWalkingTrigger.alphaBottomLeft = 0.001;
 		mineShackWalkingTrigger.alphaBottomRight = 0.001;
-		mineShackWalkingTrigger.body.setSize(1520, 960, false);
 
 		// mineShackForestTrigger
-		const mineShackForestTrigger = this.add.rectangle(199, 810, 128, 128);
-		mineShackForestTrigger.scaleX = 1.0521910068903717;
-		mineShackForestTrigger.scaleY = 1.4088731710193558;
-		mineShackForestTrigger.alpha = 0.001;
-		mineShackForestTrigger.isFilled = true;
-		this.physics.add.existing(mineShackForestTrigger);
+		const mineShackForestTrigger = this.createTriggerArea([[-22.1, 980, -22.1, 704.2, 110.3, 704.2, 326.2, 832.7, 326.2, 980]]);
 
 		// mineShackMineTrigger
-		const mineShackMineTrigger = this.add.rectangle(1019, 390, 128, 128);
-		mineShackMineTrigger.scaleX = 0.6476194669143516;
-		mineShackMineTrigger.scaleY = 0.4912898748547185;
-		mineShackMineTrigger.alpha = 0.001;
-		mineShackMineTrigger.isFilled = true;
-		this.physics.add.existing(mineShackMineTrigger);
+		const mineShackMineTrigger = this.createTriggerArea([[997.4, 470.4, 865, 419.3, 955.5, 386.5, 1074.6, 425.8]]);
 
 		// mineShackDojoCourtyardTrigger
-		const mineShackDojoCourtyardTrigger = this.add.rectangle(780, 319, 128, 128);
-		mineShackDojoCourtyardTrigger.scaleX = 1.0260727677057497;
-		mineShackDojoCourtyardTrigger.scaleY = 0.4932207044490308;
-		mineShackDojoCourtyardTrigger.alpha = 0.001;
-		mineShackDojoCourtyardTrigger.isFilled = true;
-		this.physics.add.existing(mineShackDojoCourtyardTrigger);
+		const mineShackDojoCourtyardTrigger = this.createTriggerArea([[627.8, 374.3, 664, 290.6, 826.1, 287.3, 873.9, 374.3]]);
 
 		// mineShackSchoolTrigger
-		const mineShackSchoolTrigger = this.add.rectangle(529, 376, 128, 128);
-		mineShackSchoolTrigger.scaleX = 0.829960439316069;
-		mineShackSchoolTrigger.scaleY = 0.4932207044490308;
-		mineShackSchoolTrigger.alpha = 0.001;
-		mineShackSchoolTrigger.isFilled = true;
-		this.physics.add.existing(mineShackSchoolTrigger);
+		const mineShackSchoolTrigger = this.createTriggerArea([[407.9, 450.4, 357.3, 347.8, 579.2, 347.8, 627.8, 407.3]]);
 
 		// mineShackSkateParkTrigger
-		const mineShackSkateParkTrigger = this.add.rectangle(1413, 361, 128, 128);
-		mineShackSkateParkTrigger.scaleX = 1.0521910068903717;
-		mineShackSkateParkTrigger.scaleY = 1.4088731710193558;
-		mineShackSkateParkTrigger.alpha = 0.001;
-		mineShackSkateParkTrigger.isFilled = true;
-		this.physics.add.existing(mineShackSkateParkTrigger);
+		const mineShackSkateParkTrigger = this.createTriggerArea([[1142.3, 499.6, 1294.4, 403.2, 1507.9, 445.7, 1443.5, 599.1]]);
 
-		this.collisionMap = this.createCollisionMap(this, 760, 482, "mine_shack_walking_trigger");
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "mine_shack_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([mineShackWalkingTrigger, () => {
@@ -341,23 +315,23 @@ export class MineShackScene extends RoomScene {
 		}]);
 
 		this.triggers.push([mineShackForestTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_FOREST);
+			onJoinRoomTrigger(SCENE_ROOM_FOREST, 1260, 410);
 		}]);
 
 		this.triggers.push([mineShackMineTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_MINE);
+			onJoinRoomTrigger(SCENE_ROOM_MINE, 790, 350);
 		}]);
 
 		this.triggers.push([mineShackDojoCourtyardTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_DOJO_COURTYARD);
+			onJoinRoomTrigger(SCENE_ROOM_DOJO_COURTYARD, 780, 760);
 		}]);
 
 		this.triggers.push([mineShackSchoolTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SCHOOL);
+			onJoinRoomTrigger(SCENE_ROOM_SCHOOL, 1290, 740);
 		}]);
 
 		this.triggers.push([mineShackSkateParkTrigger, () => {
-			onJoinRoomTrigger(SCENE_ROOM_SKATE_PARK);
+			onJoinRoomTrigger(SCENE_ROOM_SKATE_PARK, 240, 320);
 		}]);
 		// Setting triggers ends here
 
