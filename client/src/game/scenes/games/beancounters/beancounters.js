@@ -88,7 +88,7 @@ export class BeanCountersScene extends BaseScene {
 
         // instMouse
         const mouseOffset = layoutData.frames.inst_mouse_click_1;
-        const instMouse = this.add.sprite(597.5 + mouseOffset[0] * 0.488, 795.1 + mouseOffset[1] * 0.488, "beancounters", "beancounters/inst_mouse_click_1");
+        const instMouse = this.add.sprite(597.5 + mouseOffset.x * 0.488, 795.1 + mouseOffset.y * 0.488, "beancounters", "beancounters/inst_mouse_click_1");
         instMouse.setOrigin(0, 0);
         instMouse.setScale(0.488);
         normInstGroup.add([instHeavyTop, instHeavyBottom, instMouse]);
@@ -144,17 +144,17 @@ export class BeanCountersScene extends BaseScene {
         gameGroup.add(colorSign);
 
         const colorSignSections = [];
-        for(let i = 1; i <= colorData.all.length; i++) {
+        for(let i = 1; i <= Object.keys(colorData.wheel).length; i++) {
             const section = addFrameImage(this, colorSign, `color_sign_${i}`, 0, 0);
             section.visible = false;
             colorSignSections.push(section);
         }
 
         // peng
-        const peng = addFrameImage(this, gameGroup, "peng_1", anchors.peng[0], anchors.peng[1]);
+        const peng = addFrameImage(this, gameGroup, "peng_1", anchors.peng.x, anchors.peng.y);
 
         // candyPeng
-        const candyPeng = addFrameImage(this, gameGroup, "candy_peng_1", anchors.peng[0], anchors.peng[1]);
+        const candyPeng = addFrameImage(this, gameGroup, "candy_peng_1", anchors.peng.x, anchors.peng.y);
 
         // candyHeldBags
         const candyHeldBags = [];
@@ -168,7 +168,7 @@ export class BeanCountersScene extends BaseScene {
         addFrameImage(this, gameGroup, "platform", 0, 0);
 
         // stack
-        const stack = addFrameImage(this, gameGroup, "stack_1", anchors.stack[0], anchors.stack[1]);
+        const stack = addFrameImage(this, gameGroup, "stack_1", anchors.stack.x, anchors.stack.y);
         stack.visible = false;
 
         // stackLayer
@@ -185,10 +185,10 @@ export class BeanCountersScene extends BaseScene {
         gameGroup.add(flyingLayer);
 
         // truck
-        const truck = addFrameImage(this, gameGroup, "truck_1", anchors.truck[0], anchors.truck[1]);
+        const truck = addFrameImage(this, gameGroup, "truck_1", anchors.truck.x, anchors.truck.y);
 
         // candyTruck
-        const candyTruck = addFrameImage(this, gameGroup, "candy_truck_1", anchors.candy_truck[0], anchors.candy_truck[1]);
+        const candyTruck = addFrameImage(this, gameGroup, "candy_truck_1", anchors.candy_truck.x, anchors.candy_truck.y);
 
         // fg_snow
         addFrameImage(this, gameGroup, "fg_snow", 0, 0);

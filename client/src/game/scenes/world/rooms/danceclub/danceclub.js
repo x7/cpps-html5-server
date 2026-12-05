@@ -206,7 +206,7 @@ export class DanceclubScene extends RoomScene {
 		danceclubDanceBtnUp2.setOrigin(0, 0);
 
 		// danceclubDanceBtnDownOver3
-		const danceclubDanceBtnDownOver3 = this.add.image(1073.9, 320.4263, "dance_club", "DefineSprite_193");
+		const danceclubDanceBtnDownOver3 = this.add.sprite(1073.9, 320.4263, "dance_club", "DefineSprite_193/DefineSprite_193_0001");
 		danceclubDanceBtnDownOver3.setOrigin(0, 0);
 		danceclubDanceBtnDownOver3.visible = false;
 
@@ -312,6 +312,17 @@ export class DanceclubScene extends RoomScene {
 			"textureKey": "dance_club",
 			"framePrefix": "DefineSprite_59/DefineSprite_59_",
 			"frames": Array.from({ length: 15 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "danceclub_dance_btn_down_over_3_animation",
+			"phaserAnimationKey": "danceclub_dance_btn_down_over_3_animation_play",
+			"textureKey": "dance_club",
+			"framePrefix": "DefineSprite_193/DefineSprite_193_",
+			"frames": Array.from({ length: 55 }, (_, i) => String(i + 1).padStart(4, "0")),
 			"frameRate": 24,
 			"repeat": 0
 		});
@@ -561,6 +572,7 @@ export class DanceclubScene extends RoomScene {
 			danceclubDanceBtnDownOver2.visible = true;
 			danceclubDanceBtnDownOver2.setFrame("DefineSprite_174/DefineSprite_174_0001");
 			danceclubDanceBtnDownOver3.visible = true;
+			danceclubDanceBtnDownOver3.play("danceclub_dance_btn_down_over_3_animation_play");
 			// TODO: showDancingHint()
 		});
 
@@ -571,6 +583,7 @@ export class DanceclubScene extends RoomScene {
 			danceclubDanceBtnDownOver2.visible = false;
 			danceclubDanceBtnDownOver2.stop();
 			danceclubDanceBtnDownOver3.visible = false;
+			danceclubDanceBtnDownOver3.stop();
 			// TODO: hideDancingHint()
 		});
 

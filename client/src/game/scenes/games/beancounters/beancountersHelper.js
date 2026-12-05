@@ -14,7 +14,7 @@ export function getFramePos(frame, x, y) {
         return { x: x, y: y };
     }
 
-    return { x: x + offset[0], y: y + offset[1] };
+    return { x: x + offset.x, y: y + offset.y };
 }
 
 export function addImage(scene, parent, frame, x, y) {
@@ -44,7 +44,7 @@ export function addText(scene, parent, x, y, text, style) {
 export function addButtonLabel(scene, parent, button, text) {
     const box = frameOffsets[button];
 
-    return addText(scene, parent, box[0] + box[2] / 2, box[1] + box[3] / 2, text, uiData.styles.button);
+    return addText(scene, parent, box.x + box.w / 2, box.y + box.h / 2, text, uiData.styles.button);
 }
 
 export function addBanner(scene, parent, x, y, text) {
@@ -57,7 +57,7 @@ export function addBanner(scene, parent, x, y, text) {
 export function addInstructionTexts(scene, parent, sections) {
     for(const section of sections) {
         const title = scene.add.text(section.x, section.y, section.title, uiData.styles.instructionTitle);
-        const content = scene.add.text(section.x, section.textY, section.text, uiData.styles.instructionBody);
+        const content = scene.add.text(section.x, section.bodyY, section.text, uiData.styles.instructionBody);
         title.setOrigin(1, 0);
         content.setOrigin(1, 0);
         parent.add([title, content]);

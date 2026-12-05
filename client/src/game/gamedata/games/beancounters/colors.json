@@ -1,26 +1,39 @@
 {
-    "all": ["#cc00af", "#ba00ff", "#7308a5", "#0000ff", "#00aeae", "#007900", "#00ff00", "#ffff00", "#feb300", "#ff7f00", "#ff4600", "#ff0000"],
+    "wheel": {
+        "redViolet": "#cc00af",
+        "violet": "#ba00ff",
+        "blueViolet": "#7308a5",
+        "blue": "#0000ff",
+        "blueGreen": "#00aeae",
+        "green": "#007900",
+        "yellowGreen": "#00ff00",
+        "yellow": "#ffff00",
+        "yellowOrange": "#feb300",
+        "orange": "#ff7f00",
+        "redOrange": "#ff4600",
+        "red": "#ff0000"
+    },
     "sets": {
         "complementary": [
-            ["#ff0000", "#00ff00"],
-            ["#cc00af", "#00ff00"],
-            ["#ffff00", "#ba00ff"],
-            ["#7308a5", "#feb300"],
-            ["#0000ff", "#ff7f00"],
-            ["#ff4600", "#00aeae"]
+            ["red", "yellowGreen"],
+            ["redViolet", "yellowGreen"],
+            ["yellow", "violet"],
+            ["blueViolet", "yellowOrange"],
+            ["blue", "orange"],
+            ["redOrange", "blueGreen"]
         ],
         "analogous": [
-            ["#ff4600", "#ff0000", "#cc00af"],
-            ["#7308a5", "#0000ff", "#00aeae"],
-            ["#00ff00", "#ffff00", "#feb300"],
-            ["#feb300", "#ff7f00", "#ff4600"],
-            ["#cc00af", "#ba00ff", "#7308a5"],
-            ["#00aeae", "#007900", "#00ff00"]
+            ["redOrange", "red", "redViolet"],
+            ["blueViolet", "blue", "blueGreen"],
+            ["yellowGreen", "yellow", "yellowOrange"],
+            ["yellowOrange", "orange", "redOrange"],
+            ["redViolet", "violet", "blueViolet"],
+            ["blueGreen", "green", "yellowGreen"]
         ],
-        "warm": ["#ffff00", "#feb300", "#ff7f00", "#ff4600", "#ff0000", "#cc00af"],
-        "cool": ["#ba00ff", "#7308a5", "#0000ff", "#00aeae", "#007900", "#00ff00"],
-        "primary": ["#ff0000", "#0000ff", "#ffff00"],
-        "secondary": ["#007900", "#ba00ff", "#ff7f00"],
-        "tertiary": ["#cc00af", "#ff4600", "#00aeae", "#7308a5", "#00ff00", "#feb300"]
+        "warm": ["yellow", "yellowOrange", "orange", "redOrange", "red", "redViolet"],
+        "cool": ["violet", "blueViolet", "blue", "blueGreen", "green", "yellowGreen"],
+        "primary": ["red", "blue", "yellow"],
+        "secondary": ["green", "violet", "orange"],
+        "tertiary": ["redViolet", "redOrange", "blueGreen", "blueViolet", "yellowGreen", "yellowOrange"]
     }
 }

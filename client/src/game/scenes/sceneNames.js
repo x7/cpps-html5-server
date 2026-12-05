@@ -110,4 +110,5 @@ export const SCENE_ROOM_SHIP_QUARTERS = "ShipQuartersScene";
 export const SCENE_ROOM_STADIUM = "StadiumScene";
 export const SCENE_GAME_PROMPT = "GamePromptScene";
 export const SCENE_GAME_BEAN_COUNTERS = "BeanCountersScene";
+export const SCENE_GAME_THIN_ICE = "ThinIceScene";
 // Scene names end here

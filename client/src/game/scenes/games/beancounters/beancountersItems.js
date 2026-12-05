@@ -50,7 +50,7 @@ function spawnBag(scene, roll) {
 function spawnHazard(scene, roll) {
     const game = scene.gameState;
     const hazard = levelData.hazards[roll - 5];
-    if(hazard == null || game.level < hazard.level || game.hazardsOut[hazard.type]) {
+    if(hazard == null || game.level < hazard.fromLevel || game.hazardsOut[hazard.type]) {
         return;
     }
 
@@ -177,7 +177,7 @@ export function smoothItems(scene, progress) {
 
         const from = trajectory.path[item.frame - 1];
         const to = trajectory.path[item.frame];
-        item.sprite.setPosition(trajectory.start[0] + Phaser.Math.Linear(from[0], to[0], progress), trajectory.start[1] + Phaser.Math.Linear(from[1], to[1], progress));
+        item.sprite.setPosition(trajectory.start.x + Phaser.Math.Linear(from[0], to[0], progress), trajectory.start.y + Phaser.Math.Linear(from[1], to[1], progress));
     }
 }
 
@@ -194,8 +194,8 @@ function updateItem(scene, item) {
     }
 
     const point = trajectory.path[item.frame - 1];
-    const x = trajectory.start[0] + point[0];
-    const y = trajectory.start[1] + point[1];
+    const x = trajectory.start.x + point[0];
+    const y = trajectory.start.y + point[1];
     item.sprite.setPosition(x, y);
 
     if(item.type === "bag") {
@@ -234,7 +234,7 @@ function catchItem(scene, item, trajectory) {
     if(item.type === "bag" && item.frame < trajectory.landFrame) {
         game.pengFrame += 1;
         game.heldColors.push(item.color);
-        game.score += Math.ceil(game.levelConfig.bagCaught);
+        game.score += Math.ceil(game.levelConfig.points.caught);
         playSound(scene, "sound_beanbagLand", 0.3);
         updateHud(scene);
         updatePenguin(scene);
@@ -290,7 +290,7 @@ function landItem(scene, item, trajectory) {
 
     const lastPoint = trajectory.path[trajectory.path.length - 1];
     game.hazardsOut[item.type] = false;
-    startCrash(item, `${item.type}_crash_`, 38, trajectory.start[0] + lastPoint[0], Math.max(855, trajectory.start[1] + lastPoint[1]));
+    startCrash(item, `${item.type}_crash_`, 38, trajectory.start.x + lastPoint[0], Math.max(855, trajectory.start.y + lastPoint[1]));
     playSound(scene, item.hazard.sound, 1);
 
     return true;

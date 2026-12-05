@@ -1,36 +1,126 @@
 {
     "normal": [
-        {"bagCaught": 2, "bagStacked": 3, "bagsToUnload": 20},
-        {"bagCaught": 4, "bagStacked": 6, "bagsToUnload": 30},
-        {"bagCaught": 6, "bagStacked": 9, "bagsToUnload": 40},
-        {"bagCaught": 8, "bagStacked": 12, "bagsToUnload": 50},
-        {"bagCaught": 10, "bagStacked": 15, "bagsToUnload": 60}
+        {"bagsToUnload": 20, "points": {"caught": 2, "stacked": 3}},
+        {"bagsToUnload": 30, "points": {"caught": 4, "stacked": 6}},
+        {"bagsToUnload": 40, "points": {"caught": 6, "stacked": 9}},
+        {"bagsToUnload": 50, "points": {"caught": 8, "stacked": 12}},
+        {"bagsToUnload": 60, "points": {"caught": 10, "stacked": 15}}
     ],
     "hard": [
-        {"colors": "monochrome", "bagCaught": 4, "bagStacked": 10.5, "wrongBagReturned": 2.5, "wrongBagStacked": -2.5, "bagsToUnload": 20, "shields": 0},
-        {"colors": "monochrome", "bagCaught": 10, "bagStacked": 15, "wrongBagReturned": 5, "wrongBagStacked": -5, "bagsToUnload": 30, "shields": 1},
-        {"colors": "complementary", "bagCaught": 15, "bagStacked": 22.5, "wrongBagReturned": 7.5, "wrongBagStacked": -7.5, "bagsToUnload": 40, "shields": 1},
-        {"colors": "complementary", "bagCaught": 20, "bagStacked": 30, "wrongBagReturned": 10, "wrongBagStacked": -10, "bagsToUnload": 50, "shields": 2},
-        {"colors": "complementary", "bagCaught": 25, "bagStacked": 37.5, "wrongBagReturned": 12.5, "wrongBagStacked": -12.5, "bagsToUnload": 60, "shields": 2}
+        {
+            "colors": "monochrome",
+            "bagsToUnload": 20,
+            "shields": 0,
+            "points": {"caught": 4, "stacked": 10.5, "wrongReturned": 2.5, "wrongStacked": -2.5}
+        },
+        {
+            "colors": "monochrome",
+            "bagsToUnload": 30,
+            "shields": 1,
+            "points": {"caught": 10, "stacked": 15, "wrongReturned": 5, "wrongStacked": -5}
+        },
+        {
+            "colors": "complementary",
+            "bagsToUnload": 40,
+            "shields": 1,
+            "points": {"caught": 15, "stacked": 22.5, "wrongReturned": 7.5, "wrongStacked": -7.5}
+        },
+        {
+            "colors": "complementary",
+            "bagsToUnload": 50,
+            "shields": 2,
+            "points": {"caught": 20, "stacked": 30, "wrongReturned": 10, "wrongStacked": -10}
+        },
+        {
+            "colors": "complementary",
+            "bagsToUnload": 60,
+            "shields": 2,
+            "points": {"caught": 25, "stacked": 37.5, "wrongReturned": 12.5, "wrongStacked": -12.5}
+        }
     ],
     "expert": [
-        {"colors": "complementary", "bagCaught": 6, "bagStacked": 9, "wrongBagReturned": 3, "wrongBagStacked": -3, "bagsToUnload": 20, "shields": 0},
-        {"colors": "complementary", "bagCaught": 12, "bagStacked": 18, "wrongBagReturned": 6, "wrongBagStacked": -6, "bagsToUnload": 30, "shields": 1},
-        {"colors": "analogous", "bagCaught": 18, "bagStacked": 27, "wrongBagReturned": 9, "wrongBagStacked": -9, "bagsToUnload": 40, "shields": 2},
-        {"colors": "analogous", "bagCaught": 24, "bagStacked": 36, "wrongBagReturned": 12, "wrongBagStacked": -12, "bagsToUnload": 50, "shields": 2},
-        {"colors": "analogous", "bagCaught": 30, "bagStacked": 45, "wrongBagReturned": 15, "wrongBagStacked": -15, "bagsToUnload": 60, "shields": 2}
+        {
+            "colors": "complementary",
+            "bagsToUnload": 20,
+            "shields": 0,
+            "points": {"caught": 6, "stacked": 9, "wrongReturned": 3, "wrongStacked": -3}
+        },
+        {
+            "colors": "complementary",
+            "bagsToUnload": 30,
+            "shields": 1,
+            "points": {"caught": 12, "stacked": 18, "wrongReturned": 6, "wrongStacked": -6}
+        },
+        {
+            "colors": "analogous",
+            "bagsToUnload": 40,
+            "shields": 2,
+            "points": {"caught": 18, "stacked": 27, "wrongReturned": 9, "wrongStacked": -9}
+        },
+        {
+            "colors": "analogous",
+            "bagsToUnload": 50,
+            "shields": 2,
+            "points": {"caught": 24, "stacked": 36, "wrongReturned": 12, "wrongStacked": -12}
+        },
+        {
+            "colors": "analogous",
+            "bagsToUnload": 60,
+            "shields": 2,
+            "points": {"caught": 30, "stacked": 45, "wrongReturned": 15, "wrongStacked": -15}
+        }
     ],
     "extreme": [
-        {"colors": "primary", "bagCaught": 10, "bagStacked": 15, "wrongBagReturned": 5, "wrongBagStacked": -5, "bagsToUnload": 20, "shields": 0},
-        {"colors": "secondary", "bagCaught": 20, "bagStacked": 30, "wrongBagReturned": 10, "wrongBagStacked": -10, "bagsToUnload": 30, "shields": 1},
-        {"colors": "cool", "bagCaught": 30, "bagStacked": 45, "wrongBagReturned": 15, "wrongBagStacked": -15, "bagsToUnload": 40, "shields": 2},
-        {"colors": "warm", "bagCaught": 40, "bagStacked": 60, "wrongBagReturned": 20, "wrongBagStacked": -20, "bagsToUnload": 50, "shields": 3},
-        {"colors": "tertiary", "bagCaught": 50, "bagStacked": 75, "wrongBagReturned": 25, "wrongBagStacked": -25, "bagsToUnload": 60, "shields": 3}
+        {
+            "colors": "primary",
+            "bagsToUnload": 20,
+            "shields": 0,
+            "points": {"caught": 10, "stacked": 15, "wrongReturned": 5, "wrongStacked": -5}
+        },
+        {
+            "colors": "secondary",
+            "bagsToUnload": 30,
+            "shields": 1,
+            "points": {"caught": 20, "stacked": 30, "wrongReturned": 10, "wrongStacked": -10}
+        },
+        {
+            "colors": "cool",
+            "bagsToUnload": 40,
+            "shields": 2,
+            "points": {"caught": 30, "stacked": 45, "wrongReturned": 15, "wrongStacked": -15}
+        },
+        {
+            "colors": "warm",
+            "bagsToUnload": 50,
+            "shields": 3,
+            "points": {"caught": 40, "stacked": 60, "wrongReturned": 20, "wrongStacked": -20}
+        },
+        {
+            "colors": "tertiary",
+            "bagsToUnload": 60,
+            "shields": 3,
+            "points": {"caught": 50, "stacked": 75, "wrongReturned": 25, "wrongStacked": -25}
+        }
     ],
     "hazards": [
-        {"type": "anvil", "level": 2, "pengFrame": 8, "sound": "sound_anvil"},
-        {"type": "fish", "level": 3, "pengFrame": 9, "sound": "sound_fish"},
-        {"type": "flower", "level": 4, "pengFrame": 10, "sound": "sound_vase"}
+        {
+            "type": "anvil",
+            "fromLevel": 2,
+            "pengFrame": 8,
+            "sound": "sound_anvil"
+        },
+        {
+            "type": "fish",
+            "fromLevel": 3,
+            "pengFrame": 9,
+            "sound": "sound_fish"
+        },
+        {
+            "type": "flower",
+            "fromLevel": 4,
+            "pengFrame": 10,
+            "sound": "sound_vase"
+        }
     ],
     "startState": {
         "level": 1,

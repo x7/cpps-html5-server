@@ -26,13 +26,14 @@ export function loadLevel(scene) {
     setupColors(scene, game.levelConfig.colors);
 }
 
-function toTint(hex) {
-    return parseInt(hex.slice(1), 16);
+function toTint(name) {
+    return parseInt(colorData.wheel[name].slice(1), 16);
 }
 
 function getTargetColors(colorSet) {
+    const wheelNames = Object.keys(colorData.wheel);
     if(colorSet === "monochrome") {
-        return [toTint(colorData.all[Math.ceil(Math.random() * 11)])];
+        return [toTint(wheelNames[Math.ceil(Math.random() * 11)])];
     }
 
     let colors = colorData.sets[colorSet];
@@ -49,8 +50,9 @@ function setupColors(scene, colorSet) {
     game.targetColors = getTargetColors(colorSet);
     game.otherColors = [];
 
-    for(let i = 0; i < colorData.all.length; i++) {
-        const color = toTint(colorData.all[i]);
+    const wheelNames = Object.keys(colorData.wheel);
+    for(let i = 0; i < wheelNames.length; i++) {
+        const color = toTint(wheelNames[i]);
         const isTarget = game.targetColors.includes(color);
         scene.colorSignSections[i].visible = isTarget;
         if(!isTarget) {
@@ -96,7 +98,7 @@ function getCrySuffix(game) {
 
 export function updatePenguin(scene) {
     const game = scene.gameState;
-    setFrameAt(scene.player, `${game.prefix}peng_${game.pengFrame}${getCrySuffix(game)}`, game.pengX, anchors.peng[1]);
+    setFrameAt(scene.player, `${game.prefix}peng_${game.pengFrame}${getCrySuffix(game)}`, game.pengX, anchors.peng.y);
     if(game.mode === 1) {
         return;
     }
@@ -108,7 +110,7 @@ export function updatePenguin(scene) {
         const heldBag = scene.heldBags[i];
         heldBag.visible = i < offsets.length && i < game.heldColors.length;
         if(heldBag.visible) {
-            setFrameAt(heldBag, "candy_held_bag", game.pengX + offsets[i][0], anchors.peng[1] + offsets[i][1]);
+            setFrameAt(heldBag, "candy_held_bag", game.pengX + offsets[i].x, anchors.peng.y + offsets[i].y);
             heldBag.setTint(game.heldColors[i]);
         }
     }
@@ -147,7 +149,7 @@ export function onGamePointerDown(scene) {
 }
 
 function addRightBag(game) {
-    game.score += Math.ceil(game.levelConfig.bagStacked);
+    game.score += Math.ceil(game.levelConfig.points.stacked);
     game.rightStacked += 1;
     if(game.rightStacked === game.levelConfig.bagsToUnload) {
         game.truckUnloaded = true;
@@ -159,13 +161,13 @@ function stackBag(scene, color) {
     if(game.mode === 1) {
         game.stackFrame = Math.min(61, game.stackFrame + 1);
         scene.stackSprite.visible = true;
-        setFrameAt(scene.stackSprite, `stack_${game.stackFrame}`, anchors.stack[0], anchors.stack[1]);
+        setFrameAt(scene.stackSprite, `stack_${game.stackFrame}`, anchors.stack.x, anchors.stack.y);
         addRightBag(game);
         return;
     }
 
-    const x = anchors.candyStack[0] + game.stackX;
-    const y = anchors.candyStack[1] - game.stackY * 30;
+    const x = anchors.candyStack.x + game.stackX;
+    const y = anchors.candyStack.y - game.stackY * 30;
     const colorBag = addFrameImage(scene, scene.stackLayer, "stack_bag_color", x, y);
     const baseBag = addFrameImage(scene, scene.stackLayer, "stack_bag_base", x, y);
     colorBag.setTint(color);
@@ -182,7 +184,7 @@ function stackBag(scene, color) {
         return;
     }
 
-    const penalty = Math.ceil(game.levelConfig.wrongBagStacked * (1 + Math.floor(game.wrongStacked / 3)));
+    const penalty = Math.ceil(game.levelConfig.points.wrongStacked * (1 + Math.floor(game.wrongStacked / 3)));
     game.score = Math.max(0, game.score + penalty);
     game.wrongStacked += 1;
 
@@ -209,7 +211,7 @@ function fadeAway(scene, sprites, rise) {
 function returnBag(scene, color) {
     const game = scene.gameState;
     if(!game.targetColors.includes(color)) {
-        game.score += Math.ceil(game.levelConfig.wrongBagReturned);
+        game.score += Math.ceil(game.levelConfig.points.wrongReturned);
     }
 
     game.returnFrame = 1;
@@ -452,7 +454,7 @@ function updateTruck(scene) {
     }
 
     const anchor = anchors[`${game.prefix}truck`];
-    const position = getFramePos(`${game.prefix}truck_1`, anchor[0] + getTruckOffset(game.truckFrame), anchor[1]);
+    const position = getFramePos(`${game.prefix}truck_1`, anchor.x + getTruckOffset(game.truckFrame), anchor.y);
     scene.truck.setPosition(position.x, position.y);
     game.truckFrame = (game.truckFrame + 1) % 98;
 }
@@ -465,7 +467,7 @@ function updateReturnBag(scene) {
 
     const trajectory = trajectories.backIntoTruck;
     const point = trajectory.path[game.returnFrame - 1];
-    scene.returnBagSprite.setPosition(trajectory.start[0] + point[0], trajectory.start[1] + point[1]);
+    scene.returnBagSprite.setPosition(trajectory.start.x + point[0], trajectory.start.y + point[1]);
 
     game.returnFrame = (game.returnFrame + 1) % (trajectory.path.length + 1);
     scene.returnBagSprite.visible = game.returnFrame > 0;

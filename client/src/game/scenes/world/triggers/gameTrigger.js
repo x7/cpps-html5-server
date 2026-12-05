@@ -2,13 +2,20 @@ import { showFeatureNotAdded } from "../../error/errorHelper";
 import { SCENE_GAME_PROMPT } from "../../sceneNames";
 import { isNewTriggerEntry } from "./triggerHelper";
 
-// TODO: launch the actual minigames once they exist
+const GAME_SCENES = {};
+
 export function onGameTrigger(scene, game) {
     if(!isNewTriggerEntry(scene, game)) {
         return;
     }
 
-    showFeatureNotAdded();
+    const sceneId = GAME_SCENES[game];
+    if(sceneId == null) {
+        showFeatureNotAdded();
+        return;
+    }
+
+    scene.sceneManager.launch(sceneId);
 }
 
 export function onGamePromptTrigger(scene, trigger, message, game) {

@@ -1,4 +1,5 @@
 import { BeanCountersScene } from "./games/beancounters/beancounters.js";
+import { ThinIceScene } from "./games/thinice/thinice.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { PreloadAssetsScene } from "./preload/PreloadAssetsScene.js";
 import { LoadingScene } from "./loading/loading.js";
@@ -113,6 +114,7 @@ import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 export const classScenes = {
     "gamepromptscene": GamePromptScene,
     "beancountersscene": BeanCountersScene,
+    "thinicescene": ThinIceScene,
     "preloadassetsscene": PreloadAssetsScene,
     "loadingscene": LoadingScene,
     "loadingpopupscene": LoadingPopupScene,

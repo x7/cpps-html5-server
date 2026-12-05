@@ -2,11 +2,11 @@ import { createAnimation } from "../../../../../animations/animations";
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
+import { SCENE_GAME_THIN_ICE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { LOUNGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 export class LoungeScene extends RoomScene {
 	constructor() {
@@ -2136,7 +2136,7 @@ export class LoungeScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_DANCE_CLUB);
 		}]);
 		this.triggers.push([loungeThinIceGameTrigger, () => {
-			onGameTrigger(this, "lounge_thin_ice_game_trigger");
+			onGamePromptTrigger(this, "lounge_thin_ice_game_trigger", "Would you like to play Thin Ice?", SCENE_GAME_THIN_ICE);
 		}]);
 
 		this.triggers.push([loungeAstroGameTrigger, () => {
