@@ -1,0 +1,97 @@
+@font-face {
+    font-family: "Burbank";
+    src: url("/modern/assets/fonts/cpBurbankSmallBold.ttf") format("truetype");
+    font-weight: 700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    font-family: "Burbank", "Trebuchet MS", sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.55) 0 1.5px, transparent 2.5px) 0 0 / 110px 110px,
+        radial-gradient(circle at 72% 64%, rgba(255, 255, 255, 0.4) 0 1px, transparent 2px) 0 0 / 80px 80px,
+        radial-gradient(ellipse at 50% 0%, #3fb2ee 0%, transparent 60%),
+        linear-gradient(180deg, #1a8bd2 0%, #0b5ea8 55%, #08457f 100%);
+}
+
+/* header */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 64px;
+    padding: 0 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0));
+    border-bottom: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.site-logo img {
+    display: block;
+    height: 48px;
+    width: auto;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+.site-nav {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+}
+
+.site-nav a {
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.site-nav a:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* game */
+
+.site-stage {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 8px 12px 10px;
+}
+
+#game {
+    aspect-ratio: 1520 / 960;
+    width: min(100%, calc((100vh - 90px) * 1520 / 960));
+    border-radius: 16px;
+    overflow: hidden;
+    border: 4px solid #0b3d6e;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.15), 0 18px 40px rgba(3, 25, 50, 0.55);
+    background: #07c5ff;
+}
+
+canvas {
+    display: block;
+}
+
+@media (max-width: 760px) {
+    .site-nav {
+        display: none;
+    }
+
+}

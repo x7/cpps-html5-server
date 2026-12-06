@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
-import playerColors from "../../game/gamedata/interfaces/playerColors.json";
+import playerColors from "../../modern/game/gamedata/interfaces/playerColors.json";
 
 const SHEETS = {
-    playercard: "/assets/interfaces/playercard/playercard-0.webp",
-    moderator: "/assets/interfaces/moderator/moderator-0.webp"
+    playercard: "/modern/assets/interfaces/playercard/playercard-0.webp",
+    moderator: "/modern/assets/interfaces/moderator/moderator-0.webp"
 };
 
 const FRAMES = {

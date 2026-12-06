@@ -1,11 +1,11 @@
 @font-face {
     font-family: "Burbank";
-    src: url("/assets/fonts/cpBurbankSmall.ttf") format("truetype");
+    src: url("/modern/assets/fonts/cpBurbankSmall.ttf") format("truetype");
 }
 
 @font-face {
     font-family: "Burbank";
-    src: url("/assets/fonts/cpBurbankSmallBold.ttf") format("truetype");
+    src: url("/modern/assets/fonts/cpBurbankSmallBold.ttf") format("truetype");
     font-weight: 700;
 }
 
@@ -194,7 +194,7 @@ select {
     place-items: center;
     min-height: 100vh;
     padding: 24px;
-    background: url("/assets/start/billboard.png") center / cover no-repeat, var(--sky);
+    background: url("/modern/assets/start/billboard.png") center / cover no-repeat, var(--sky);
 }
 
 .login::before {

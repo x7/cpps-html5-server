@@ -39,7 +39,7 @@ public class SessionModal {
         return """
             DO $$
             BEGIN
-                IF (SELECT data_type FROM information_schema.columns WHERE table_name = 'sessions' AND column_name = 'user_id') = 'text' THEN
+                IF (SELECT data_type FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'sessions' AND column_name = 'user_id') = 'text' THEN
                     DELETE FROM sessions WHERE user_id !~ '^[0-9]+$';
                     ALTER TABLE sessions ALTER COLUMN user_id TYPE INTEGER USING user_id::INTEGER;
                 END IF;

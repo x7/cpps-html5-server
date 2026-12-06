@@ -43,7 +43,7 @@ public class PenguinModal {
     }
 
     private static void convertPenguinColor(Connection connection) throws SQLException {
-        String check = "SELECT 1 FROM information_schema.columns WHERE table_name = 'penguins' AND column_name = 'penguin_color'";
+        String check = "SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'penguins' AND column_name = 'penguin_color'";
         try(Statement statement = connection.createStatement(); ResultSet resultSet = statement.executeQuery(check)) {
             if(!resultSet.next()) {
                 return;
