@@ -1,9 +1,8 @@
 import Phaser from "phaser";
-import { SCENE_LOADING } from "../sceneNames";
 
 export class BaseScene extends Phaser.Scene {
     constructor(key) {
-        super(key)
+        super(key);
     }
 
     init(data = {}) {
@@ -19,7 +18,7 @@ export class BaseScene extends Phaser.Scene {
 		    this.input.enabled = false;
         }
 
-        if(this.scene.key !== SCENE_LOADING) {
+        if(data.launchScene == null || !data.launchScene) {
             this.sceneManager.setCurrentScene(this);
         }
     }
@@ -44,7 +43,10 @@ export class BaseScene extends Phaser.Scene {
             this.cameras.main.setAlpha(1);
         }
 
+        this.sound.pauseOnBlur = false;
+
         this.events.emit("scene-awake");
         this.events.emit("sceneReady");
     }
+
 }

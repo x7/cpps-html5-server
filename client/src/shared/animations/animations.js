@@ -1,5 +1,3 @@
-import { getGameManager, getSceneManager } from "../main";
-
 const animationKeys = {};
 
 /*
@@ -14,6 +12,7 @@ const animationKeys = {};
     frame_ranges_end - end of it
     framerate - fps u want
     repeat - if u want it to repeat (-1 for infinite)
+    repeatDelay - ms to wait before each repeat
 */
 export function createAnimation({
     scene,
@@ -27,9 +26,10 @@ export function createAnimation({
     frame_ranges_start: frameRangesStart = 0,
     frame_ranges_end: frameRangesEnd = 0,
     frameRate,
-    repeat
+    repeat,
+    repeatDelay = 0
 }) {
-    const sceneManager = getSceneManager();
+    const sceneManager = scene.game.registry.get("sceneManager");
     if(sceneManager.get(scene.sys.settings.key) == null) {
         return;
     }
@@ -56,10 +56,11 @@ export function createAnimation({
         key: phaserAnimationKey,
         frames: frames,
         frameRate: frameRate,
-        repeat: repeat
+        repeat: repeat,
+        repeatDelay: repeatDelay
     });
 
-    const doesExist = animationExist(phaserAnimationKey);
+    const doesExist = animationExist(scene, phaserAnimationKey);
     if(!doesExist) {
         console.log('Failed to create animation with key ' + phaserAnimationKey);
         return;
@@ -75,9 +76,8 @@ export function createAnimation({
     console.log('added')
 }
 
-export function animationExist(key) {
-    const game = getGameManager().getGame();
-    return game.anims.get(key) == undefined ? false : true;
+export function animationExist(scene, key) {
+    return scene.anims.get(key) == undefined ? false : true;
 }
 
 export function getAnimation(key) {

@@ -1,5 +1,5 @@
-import { createAnimation } from "../../../../../animations/animations";
-import { ASSET_TYPES } from "../../../../assets/assetTypes";
+import { createAnimation } from "../../../../../../shared/animations/animations";
+import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_MAP, SCENE_ROOM_CLOUD_FOREST } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";

@@ -1,5 +1,5 @@
-import { createAnimation } from "../../../../../animations/animations";
-import { ASSET_TYPES } from "../../../../assets/assetTypes";
+import { createAnimation } from "../../../../../../shared/animations/animations";
+import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_SKATE_PARK, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_SKATE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";

@@ -1,5 +1,5 @@
-import { createAnimation } from "../../../../../animations/animations";
-import { ASSET_TYPES } from "../../../../assets/assetTypes";
+import { createAnimation } from "../../../../../../shared/animations/animations";
+import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
 import { showFeatureNotAdded } from "../../../error/errorHelper";

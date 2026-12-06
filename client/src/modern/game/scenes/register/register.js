@@ -1,7 +1,7 @@
 import { createColorSwatches, selectPenguinColor, toggleCheckbox, createErrorBubble, registerPenguin, createInputCss, onFieldInput } from './registerHelper.js';
-import { addButtonStates } from '../buttonHelper.js';
-import { BaseScene } from '../baseScene.js';
-import { ASSET_TYPES } from '../../assets/assetTypes.js';
+import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
+import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
+import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { SCENE_REGISTER } from '../sceneNames.js';
 import swatchData from '../../gamedata/register/colorSwatches.json';
 

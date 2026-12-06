@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../../../animations/animations";
+import { createAnimation } from "../../../../../../shared/animations/animations";
 import { addHint } from "../../../hintHelper";
-import { ASSET_TYPES } from "../../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_DOJO_INSTRUCTIONS, SCENE_CLOSEUP_NINJA_BELTS, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";

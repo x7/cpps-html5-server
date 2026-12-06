@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../../../animations/animations";
+import { createAnimation } from "../../../../../../shared/animations/animations";
 import { addHint } from "../../../hintHelper";
-import { ASSET_TYPES } from "../../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";

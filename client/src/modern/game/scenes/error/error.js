@@ -1,5 +1,5 @@
-import { BaseScene } from "../baseScene";
-import { ASSET_TYPES } from '../../assets/assetTypes.js';
+import { BaseScene } from "../../../../shared/game/scenes/baseScene";
+import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { removeError } from "./errorHelper.js";
 import { SCENE_ERROR } from "../sceneNames.js";
 

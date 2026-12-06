@@ -1,6 +1,6 @@
-import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_COSTUME } from "../../sceneNames";
 import { addCatalogSecretStars, addCatalogTagIcons, buyCatalogItem, goToCatalogPage, hideCatalogSecrets, loadCatalogSecretStars, loadCatalogTagIcons, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
 

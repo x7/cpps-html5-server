@@ -1,5 +1,5 @@
-import { getAnimation } from "../../animations/animations";
-import { animationExist } from "../../animations/animations";
+import { getAnimation } from "../../../shared/animations/animations";
+import { animationExist } from "../../../shared/animations/animations";
 import * as animationKeys from "../../animations/animationKeys";
 import { getGameManager, getSceneManager } from "../../main";
 import { getManager } from "../../network/network";
@@ -463,12 +463,12 @@ export class Penguin {
     }
 
     playAnimation(phaserAnimationKey, bodyAnimationKey, overlayAnimationKey, penguinState) {
-        if(!animationExist(bodyAnimationKey)) {
+        if(!animationExist(this.scene, bodyAnimationKey)) {
             console.log("Cannot play animation " + bodyAnimationKey + " it does not exist");
             return;
         }
 
-        if(!animationExist(overlayAnimationKey)) {
+        if(!animationExist(this.scene, overlayAnimationKey)) {
             console.log("Cannot play animation " + overlayAnimationKey + " it does not exist");
             return;
         }

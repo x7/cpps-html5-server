@@ -1,6 +1,6 @@
 import { closeSavePasswordPrompt, showWarningImage, getWarningImages } from './savePasswordPromptHelper.js';
-import { BaseScene } from '../../../baseScene.js';
-import { ASSET_TYPES } from '../../../../assets/assetTypes.js';
+import { BaseScene } from '../../../../../../shared/game/scenes/baseScene.js';
+import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { SCENE_LOGIN_SHARED_PASSWORD } from '../../../sceneNames.js';
 
 export class LoginSavePasswordPromptScene extends BaseScene {

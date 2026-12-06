@@ -1,4 +1,4 @@
-import { ASSET_TYPES } from '../../assets/assetTypes.js';
+import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_SERVER_SELECTION } from '../sceneNames.js';
 import { displayError } from '../error/errorHelper.js';

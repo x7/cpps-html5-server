@@ -1,5 +1,5 @@
-import { createAnimation } from "../../../../../animations/animations";
-import { ASSET_TYPES } from "../../../../assets/assetTypes";
+import { createAnimation } from "../../../../../../shared/animations/animations";
+import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_PRELOAD_ASSETS, SCENE_ROOM_COVE, SCENE_ROOM_FOREST, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";

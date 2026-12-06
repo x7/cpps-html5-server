@@ -1,6 +1,6 @@
 import { pickLoadingAnimation, updateProgress } from './loadingHelper.js'
-import { BaseScene } from '../baseScene.js';
-import { ASSET_TYPES } from '../../assets/assetTypes.js';
+import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
+import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { SCENE_LOADING } from '../sceneNames.js';
 
 export class LoadingScene extends BaseScene {

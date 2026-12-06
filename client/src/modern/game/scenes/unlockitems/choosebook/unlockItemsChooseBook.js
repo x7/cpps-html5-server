@@ -1,4 +1,4 @@
-import { BaseScene } from '../../baseScene.js';
+import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../../sceneNames.js';
 import { addImage, createChestBackground, frameName, goToUnlockScene, loadUnlockItemsAssets } from '../unlockItemsHelper.js';
 

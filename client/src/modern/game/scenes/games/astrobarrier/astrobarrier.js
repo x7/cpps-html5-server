@@ -1,7 +1,7 @@
 import Phaser from "phaser";
-import { ASSET_TYPES } from "../../../assets/assetTypes";
-import { BaseScene } from "../../baseScene";
-import { addButtonStates } from "../../buttonHelper";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
+import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_GAME_ASTRO_BARRIER } from "../../sceneNames";
 import uiData from "../../../gamedata/games/astrobarrier/ui.json";
 import levelData from "../../../gamedata/games/astrobarrier/levels.json";

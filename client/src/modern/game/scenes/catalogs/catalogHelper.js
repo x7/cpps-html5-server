@@ -1,5 +1,5 @@
-import { ASSET_TYPES } from "../../assets/assetTypes";
-import { animationExist, createAnimation } from "../../../animations/animations";
+import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
+import { animationExist, createAnimation } from "../../../../shared/animations/animations";
 
 export function turnCatalogPage(scene, pages, amount) {
     goToCatalogPage(scene, pages, scene.catalogPage + amount);
@@ -116,7 +116,7 @@ export function loadCatalogSecretStars(scene) {
 
 export function addCatalogSecretStars(scene, button, variant = "default") {
     const key = `secretstars_${variant}_play`;
-    if(!animationExist(key)) {
+    if(!animationExist(scene, key)) {
         createAnimation({
             scene: scene,
             logicalAnimationKey: `secretstars_${variant}`,

@@ -1,6 +1,6 @@
 import { PENGUIN_DANCE_DEFAULT, PENGUIN_DANCE_WAVE, PENGUIN_IDLE_LOOK_BOTTOM_LEFT, PENGUIN_IDLE_LOOK_BOTTOM_RIGHT, PENGUIN_SITTING_LOOK_BOTTOM_LEFT, PENGUIN_SITTING_LOOK_BOTTOM_RIGHT, PENGUIN_SITTING_LOOK_TOP_LEFT, PENGUIN_SITTING_LOOK_TOP_RIGHT } from "../../../../animations/animationKeys";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE } from "../../sceneNames";
 
 export class InterfaceDanceScene extends BaseScene {

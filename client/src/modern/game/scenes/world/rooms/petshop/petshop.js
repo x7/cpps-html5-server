@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../../../animations/animations";
+import { createAnimation } from "../../../../../../shared/animations/animations";
 import { addHint } from "../../../hintHelper";
-import { ASSET_TYPES } from "../../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";

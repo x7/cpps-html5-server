@@ -1,4 +1,4 @@
-import { getAnimation } from "../../animations/animations";
+import { getAnimation } from "../../../shared/animations/animations";
 import * as animationKeys from "../../animations/animationKeys";
 import { getManager } from "../../network/network";
 import { sendMovementPacket } from "../../network/packets/penguin/movementPacket";

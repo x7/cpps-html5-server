@@ -1,6 +1,6 @@
 import { createAnimation } from "../../animations/animations";
-import { BaseScene } from "../base/baseScene";
-import { ASSET_TYPES } from "../../assets/assetTypes";
+import { BaseScene } from "../../../../shared/game/scenes/baseScene";
+import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import penguinAnimationsUrl from "../../../animations/penguin.json?url&no-inline";
 
 export class GlobalAssetsScene extends BaseScene {

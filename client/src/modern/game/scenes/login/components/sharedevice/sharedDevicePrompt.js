@@ -1,6 +1,6 @@
 import { hideDomElements } from '../../loginHelper.js';
-import { ASSET_TYPES } from '../../../../assets/assetTypes.js';
-import { BaseScene } from '../../../baseScene.js';
+import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
+import { BaseScene } from '../../../../../../shared/game/scenes/baseScene.js';
 import { SCENE_LOGIN_SHARED_DEVICE } from '../../../sceneNames.js';
 
 export class SharedDevicePromptScene extends BaseScene {

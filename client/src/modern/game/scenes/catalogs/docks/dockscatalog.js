@@ -1,7 +1,7 @@
 import { addCatalogPrice, buyCatalogItem } from "../catalogHelper";
-import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_DOCKS } from "../../sceneNames";
 
 export class DocksCatalogScene extends BaseScene {

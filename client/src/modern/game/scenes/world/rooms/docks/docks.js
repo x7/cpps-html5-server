@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../../../animations/animations";
+import { createAnimation } from "../../../../../../shared/animations/animations";
 import { addHint } from "../../../hintHelper";
-import { ASSET_TYPES } from "../../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_DOCKS, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";

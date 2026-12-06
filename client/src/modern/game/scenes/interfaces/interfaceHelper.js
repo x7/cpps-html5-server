@@ -1,4 +1,4 @@
-import { getAnimation } from "../../../animations/animations";
+import { getAnimation } from "../../../../shared/animations/animations";
 import { sendThrowSnowballPacket } from "../../../network/packets/penguin/throwSnowballPacket";
 import { sendChatPacket } from "../../../network/packets/world/chatPacket";
 import { ClientPenguin } from "../../penguin/clientPenguin";

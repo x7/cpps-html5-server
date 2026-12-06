@@ -1,7 +1,7 @@
 import { addCatalogPrice, addCatalogSecretStars, buyCatalogItem, loadCatalogSecretStars } from "../catalogHelper";
-import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_COVE } from "../../sceneNames";
 
 export class CoveCatalogScene extends BaseScene {

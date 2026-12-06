@@ -1,4 +1,4 @@
-import { BaseScene } from "../../baseScene";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import eventEmitter from "../../../../util/eventEmitter";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { RoomMouseMovemenet } from "../../../inputs/roomMouseMovement";

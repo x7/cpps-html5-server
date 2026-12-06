@@ -1,6 +1,6 @@
-import { ASSET_TYPES } from "../../../assets/assetTypes";
-import { BaseScene } from "../../baseScene";
-import { addButtonStates } from "../../buttonHelper";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
+import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
 import { CARD_PANEL, CARD_TEXTS, PANEL_TITLES, PANELS, PROGRESS_PANEL, SCROLL_LISTS, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
 import { addBoxText, addPanelTitle, addScrollTitle, createCardSlots, createProgressWindow, createScrollList, getStarterDeckSize, setPanel, showCardPage, turnCardPage } from "./ninjaProgressHelper";

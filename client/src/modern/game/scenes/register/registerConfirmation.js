@@ -1,9 +1,9 @@
 import Phaser from "phaser";
 import { getColorById } from './registerHelper.js';
-import { addButtonStates } from '../buttonHelper.js';
+import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
-import { BaseScene } from '../baseScene.js';
-import { ASSET_TYPES } from '../../assets/assetTypes.js';
+import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
+import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { SCENE_REGISTER_CONFIRMATION, SCENE_START_SCREEN } from '../sceneNames.js';
 import confirmation from '../../gamedata/register/confirmation.json';
 

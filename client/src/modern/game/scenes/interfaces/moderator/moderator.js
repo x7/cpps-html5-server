@@ -1,5 +1,5 @@
-import { ASSET_TYPES } from "../../../assets/assetTypes";
-import { BaseScene } from "../../baseScene";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_SAFETY_QUIZ } from "../../sceneNames";
 
 export class InterfaceModeratorScene extends BaseScene {

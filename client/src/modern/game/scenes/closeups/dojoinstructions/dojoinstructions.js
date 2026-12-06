@@ -1,6 +1,6 @@
-import { ASSET_TYPES } from "../../../assets/assetTypes";
-import { BaseScene } from "../../baseScene";
-import { addButtonStates } from "../../buttonHelper";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
+import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_CLOSEUP_DOJO_INSTRUCTIONS } from "../../sceneNames";
 
 export class DojoInstructionsScene extends BaseScene {

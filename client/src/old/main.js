@@ -1,4 +1,10 @@
 import Phaser from 'phaser';
+import '../shared/game/assets/decodeImages.js';
+import { SceneManager } from '../shared/game/scenes/sceneManager.js';
+import { AssetManager } from '../shared/game/assets/assetManager.js';
+import { GameManager } from '../shared/game/gameManager.js';
+import { classScenes } from './game/scenes/sceneClasses.js';
+import { StartScene } from './game/scenes/start/start.js';
 
 const config = {
     type: Phaser.WEBGL,
@@ -8,8 +14,8 @@ const config = {
     dom: {
         createContainer: true
     },
-    backgroundColor: '#07c5ffff',
-    scene: [],
+    backgroundColor: '#ffffff',
+    scene: [StartScene],
     scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH
@@ -29,6 +35,22 @@ const config = {
 
 const game = new Phaser.Game(config);
 
-export function getGame() {
-    return game;
+const gameManager = new GameManager(game);
+const sceneManager = new SceneManager(game, classScenes, null);
+const assetManager = new AssetManager(game);
+
+game.registry.set("gameManager", gameManager);
+game.registry.set("sceneManager", sceneManager);
+game.registry.set("assetManager", assetManager);
+
+export function getGameManager() {
+    return gameManager;
+}
+
+export function getSceneManager() {
+    return sceneManager;
+}
+
+export function getAssetManager() {
+    return assetManager;
 }

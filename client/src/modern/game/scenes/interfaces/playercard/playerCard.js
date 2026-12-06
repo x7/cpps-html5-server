@@ -1,12 +1,12 @@
 import Phaser from "phaser";
-import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
-import { addButtonStates } from "../../buttonHelper";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
+import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin } from "./playerCardHelper";
 import { SORT_MENU } from "./playerCardData";
-import { createAnimation } from "../../../../animations/animations";
+import { createAnimation } from "../../../../../shared/animations/animations";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 import { closeHint, showHint } from "../../hintHelper";
 import { changeInventoryPage, createInventoryGrid, drawInventory } from "./inventoryHelper";

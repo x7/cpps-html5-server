@@ -1,5 +1,5 @@
-import { BaseScene } from "../baseScene";
-import { ASSET_TYPES } from "../../assets/assetTypes.js";
+import { BaseScene } from "../../../../shared/game/scenes/baseScene";
+import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes.js";
 import { SCENE_BAN_RULES } from "../sceneNames.js";
 import { closeBanRules, createRuleTexts, getRules } from "./banPromptHelper.js";
 

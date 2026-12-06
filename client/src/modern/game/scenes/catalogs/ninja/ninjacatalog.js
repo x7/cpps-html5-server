@@ -1,7 +1,7 @@
-import { createAnimation } from "../../../../animations/animations";
-import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { createAnimation } from "../../../../../shared/animations/animations";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_NINJA } from "../../sceneNames";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 import { buyCatalogItem, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";

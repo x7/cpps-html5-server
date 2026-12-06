@@ -1,5 +1,5 @@
-import { BaseScene } from '../../baseScene';
-import { ASSET_TYPES } from '../../../assets/assetTypes';
+import { BaseScene } from '../../../../../shared/game/scenes/baseScene';
+import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes';
 import { SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS } from '../../sceneNames';
 import { displayLoading, removeLoading } from '../../loading/loadingHelper';
 import { connect, getManager } from '../../../../network/network';

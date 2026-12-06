@@ -1,5 +1,5 @@
-import { BaseScene } from '../baseScene.js';
-import { ASSET_TYPES } from '../../assets/assetTypes.js';
+import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
+import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_LOGIN, SCENE_REGISTER, SCENE_START_SCREEN } from '../sceneNames.js';
 

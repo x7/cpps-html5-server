@@ -1,6 +1,6 @@
-import { ASSET_TYPES } from "../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { addHint } from "../hintHelper";
-import { BaseScene } from "../baseScene";
+import { BaseScene } from "../../../../shared/game/scenes/baseScene";
 import { handleEmojiShortcut, moveSnowballCrosshair, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
 import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";

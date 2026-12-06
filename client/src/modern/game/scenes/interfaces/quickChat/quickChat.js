@@ -1,7 +1,7 @@
 import { sendChatPacket } from "../../../../network/packets/world/chatPacket";
-import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_INTERFACE_QUICK_CHAT } from "../../sceneNames";
 import jokes from "../../../gamedata/chat/jokes.json";
 import tourMessages from "../../../gamedata/chat/tourMessages.json";

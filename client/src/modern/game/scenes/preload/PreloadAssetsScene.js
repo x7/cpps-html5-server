@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../animations/animations.js";
-import { BaseScene } from "../baseScene.js";
-import { ASSET_TYPES } from "../../assets/assetTypes.js";
+import { createAnimation } from "../../../../shared/animations/animations.js";
+import { BaseScene } from "../../../../shared/game/scenes/baseScene.js";
+import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes.js";
 import { displayLoading, removeLoading } from "../loading/loadingHelper.js";
 import * as SceneNames from "../sceneNames.js";
 import penguinAnimations from "../../../animations/penguin.json";

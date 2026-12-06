@@ -1,6 +1,6 @@
 import { getSceneManager } from "../../../../main";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
-import { addButtonStates } from "../../buttonHelper";
+import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { MENU_ITEM, MENU_TEXT, OTHER_MENU, PAPER_DOLL, SORT_MENU } from "./playerCardData";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { roomManager } from "../../../rooms/roomManager";

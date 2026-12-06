@@ -1,7 +1,7 @@
-import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
-import { addButtonStates } from "../../buttonHelper";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
+import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 import { SCENE_CATALOG_ADOPT, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../sceneNames";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";

@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
-import './game/assets/decodeImages.js';
+import '../shared/game/assets/decodeImages.js';
 import { SceneManager } from './game/scenes/sceneManager.js';
 import { onGameReady } from './events/gameReady.js';
-import { AssetManager } from './game/assets/assetManager.js';
-import { GameManager } from './game/gameManager.js';
+import { AssetManager } from '../shared/game/assets/assetManager.js';
+import { GameManager } from '../shared/game/gameManager.js';
 import { AudioManager } from './game/audio/audioManager.js';
 import { PreloadAssetsScene } from './game/scenes/preload/PreloadAssetsScene.js';
 

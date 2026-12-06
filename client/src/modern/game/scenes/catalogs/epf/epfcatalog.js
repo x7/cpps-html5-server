@@ -1,6 +1,6 @@
-import { ASSET_TYPES } from "../../../assets/assetTypes";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { BaseScene } from "../../baseScene";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_EPF } from "../../sceneNames";
 import epfData from "../../../gamedata/catalogs/epf.json";
 import { createPage, moveScrollBar, showPage, stepScrollBar } from "./epfcatalogHelper";

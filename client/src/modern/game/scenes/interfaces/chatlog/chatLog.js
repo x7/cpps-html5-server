@@ -1,5 +1,5 @@
-import { ASSET_TYPES } from "../../../assets/assetTypes";
-import { BaseScene } from "../../baseScene";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
+import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_INTERFACE_CHAT_LOG } from "../../sceneNames";
 import { createChatLogLines, dragChatLog, releaseChatLog } from "../interfaceHelper";
 

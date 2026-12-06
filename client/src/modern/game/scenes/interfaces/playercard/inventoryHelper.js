@@ -1,4 +1,4 @@
-import { addButtonStates } from "../../buttonHelper";
+import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { INVENTORY_GRID, INVENTORY_AWARD_TYPES, INVENTORY_TYPE_SLOTS, INVENTORY_TYPES } from "./playerCardData";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { loadClothingTexture } from "../../../penguin/penguinClothing";
