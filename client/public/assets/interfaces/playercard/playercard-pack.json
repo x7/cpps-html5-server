@@ -6,6 +6,12 @@
                 "url": "assets/interfaces/playercard/playercard.json",
                 "path": "assets/interfaces/playercard",
                 "key": "playercard"
+            },
+            {
+                "type": "multiatlas",
+                "url": "assets/interfaces/playercard/playercard-extra.json",
+                "path": "assets/interfaces/playercard",
+                "key": "playercard-extra"
             }
         ]
     },

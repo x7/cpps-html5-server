@@ -11,22 +11,24 @@ export function getPenguinAgeText(age) {
 export function toggleMuteMusic(scene) {
     const client = ClientPenguin.getClient();
     client.musicMuted = !client.musicMuted;
-
-    // TODO: stop room music once music and sounds are split
     if(!client.musicMuted) {
         client.soundMuted = false;
-        scene.game.sound.mute = false;
     }
 
-    updateSettingsCheckboxes(scene);
+    applyMuteSettings(scene);
 }
 
 export function toggleMuteSound(scene) {
     const client = ClientPenguin.getClient();
     client.soundMuted = !client.soundMuted;
     client.musicMuted = client.soundMuted;
-    scene.game.sound.mute = client.soundMuted;
 
+    applyMuteSettings(scene);
+}
+
+function applyMuteSettings(scene) {
+    scene.game.sound.mute = ClientPenguin.getClient().soundMuted;
+    scene.audioManager.updateMutes();
     updateSettingsCheckboxes(scene);
 }
 

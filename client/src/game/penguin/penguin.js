@@ -8,7 +8,7 @@ import { PACKET_PLAY_ANIMATION, PACKET_PLAYER_CHAT, PACKET_PLAYER_MOVEMENT, PACK
 import { StompConfig } from "@stomp/stompjs";
 import snowBallManager from "./snowBallManager";
 import { addChatLogMessage } from "../scenes/interfaces/interfaceHelper";
-import { SCENE_INTERFACE } from "../scenes/sceneNames";
+import { SCENE_INTERFACE_CHAT_LOG } from "../scenes/sceneNames";
 import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper";
 import { WORLD_SLOTS, getColorTint, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing";
 
@@ -38,6 +38,7 @@ export class Penguin {
         this.color = 1;
         this.items = getEmptyItems();
         this.clothing = {};
+        this.member = true;
 
         // chat bubble config
         this.chatBubbleX = 0;
@@ -129,6 +130,14 @@ export class Penguin {
         this.body.on("animationupdate", this.syncClothing, this);
     }
 
+    setMember(member) {
+        this.member = member ?? true;
+    }
+
+    isMember() {
+        return this.member;
+    }
+
     setOutfit(color, items) {
         this.color = color ?? 1;
         this.items = { ...getEmptyItems(), ...items };
@@ -208,7 +217,7 @@ export class Penguin {
     }
 
     sendChat(text) {
-        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE), this.username, text.split("|").join(" "));
+        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG), this.username, text.split("|").join(" "));
 
         this.chatParts = text.split("|");
         this.showChatPart(0);
@@ -239,53 +248,21 @@ export class Penguin {
             this.currentChat.destroy();
         }
 
-        const canvas = document.createElement('canvas');
-        const context = canvas.getContext('2d');
-        context.font = `${this.chatBubbleFontSize}px ${this.chatBubbleFont}`;
-
-        const stringArray = [];
-        let stringIndex = 0;
-        let currentString = "";
-
-        for(const [index, character] of text.split('').entries()) {
-            currentString = currentString + character;
-
-            if(index === text.length - 1) {
-                stringArray.push(currentString);
-                break;
-            }
-
-            const width = context.measureText(currentString).width;
-
-            if(width <= this.chatBubbleTextWidth) {
-                continue;
-            }
-
-            stringArray.push(currentString);
-            stringIndex = stringIndex + 1;
-            currentString = "";
-        }
-
-        let message = "";
-        if(stringArray.length > 1) {
-            for(let i = 0; i < stringArray.length; i++) {
-                message = message + stringArray[i] + "\n";
-            }
-        }
-
-        const lines = Math.max(stringArray.length, 1);
-        const height = Math.round(this.chatBubbleLineHeight * lines + 16);
-        this.createChatBubble(270, height, `interface_bottom_chat${bubbleType}.png`, 116, `interface_top_chat${bubbleType}.png`);
-
-        this.chat = this.scene.add.text(this.chatBubbleX, this.chatBubblePointerY - height / 2 + 9, text);
-        this.chat.text = (message === "" ? text : message.trimEnd());
-        this.chat.setFontFamily(this.chatBubbleFont);
-        this.chat.setFontSize(this.chatBubbleFontSize);
-        this.chat.setColor("#000000");
-        this.chat.setAlign("center");
+        this.chat = this.scene.add.text(this.chatBubbleX, 0, text, {
+            fontFamily: this.chatBubbleFont,
+            fontSize: this.chatBubbleFontSize,
+            color: "#000000",
+            align: "center",
+            wordWrap: { width: this.chatBubbleTextWidth, useAdvancedWrap: true }
+        });
         this.chat.setOrigin(0.5, 0.5);
 
-        this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.chat]);
+        const lines = this.chat.getWrappedText().length;
+        const height = Math.round(this.chatBubbleLineHeight * lines + 16);
+        this.chat.y = this.chatBubblePointerY - height / 2 + 9;
+        this.createChatBubble(270, height, `interface_bottom_chat${bubbleType}.png`, 116, `interface_top_chat${bubbleType}.png`);
+
+        this.currentChat = this.scene.add.container(0, 0, [this.chatBubble, this.chat]);
         this.labels.add(this.currentChat);
     }
 
@@ -302,18 +279,27 @@ export class Penguin {
             this.scene.audioManager.play(emojiData[emoji].sound);
         }
 
-        this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.emoji]);
+        this.currentChat = this.scene.add.container(0, 0, [this.chatBubble, this.emoji]);
         this.labels.add(this.currentChat);
 
         this.destroyChat(5000);
     }
 
     createChatBubble(width, height, pointerFrame, pointerRight, boxFrame) {
-        this.interface_bottom_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY, "interface", pointerFrame, width, 40, 21, pointerRight, 0, 0);
-        this.interface_bottom_chat_png.setOrigin(0.5, 0);
+        const pointerHeight = 40;
+        const box = this.scene.add.nineslice(0, 0, "interface", boxFrame, width, height, 33, 48, 18, 2);
+        box.setOrigin(0, 0);
 
-        this.interface_top_chat_png = this.scene.add.nineslice(this.chatBubbleX, this.chatBubblePointerY - height, "interface", boxFrame, width, height, 33, 48, 18, 2);
-        this.interface_top_chat_png.setOrigin(0.5, 0);
+        const pointer = this.scene.add.nineslice(0, height, "interface", pointerFrame, width, pointerHeight, 21, pointerRight, 0, 0);
+        pointer.setOrigin(0, 0);
+
+        this.chatBubble = this.scene.add.renderTexture(this.chatBubbleX, this.chatBubblePointerY + pointerHeight, width, height + pointerHeight);
+        this.chatBubble.setOrigin(0.5, 1);
+        this.chatBubble.draw([box, pointer]);
+        this.chatBubble.render();
+
+        box.destroy();
+        pointer.destroy();
     }
 
     destroyChat(time) {

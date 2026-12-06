@@ -1,0 +1,2182 @@
+{
+    "textures": [
+        {
+            "image": "playercard-extra-0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 2048,
+                "h": 517
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "memberBadge/memberBadge_0001",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0002",
+                    "frame": {
+                        "x": 101,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0003",
+                    "frame": {
+                        "x": 202,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0004",
+                    "frame": {
+                        "x": 303,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0005",
+                    "frame": {
+                        "x": 404,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0006",
+                    "frame": {
+                        "x": 505,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0007",
+                    "frame": {
+                        "x": 606,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0008",
+                    "frame": {
+                        "x": 707,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0009",
+                    "frame": {
+                        "x": 808,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0010",
+                    "frame": {
+                        "x": 909,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0011",
+                    "frame": {
+                        "x": 1010,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0012",
+                    "frame": {
+                        "x": 1111,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0013",
+                    "frame": {
+                        "x": 1212,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0014",
+                    "frame": {
+                        "x": 1313,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0015",
+                    "frame": {
+                        "x": 1414,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0016",
+                    "frame": {
+                        "x": 1515,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0017",
+                    "frame": {
+                        "x": 1616,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0018",
+                    "frame": {
+                        "x": 1717,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0019",
+                    "frame": {
+                        "x": 1818,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0020",
+                    "frame": {
+                        "x": 1919,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0021",
+                    "frame": {
+                        "x": 0,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0022",
+                    "frame": {
+                        "x": 101,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0023",
+                    "frame": {
+                        "x": 202,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0024",
+                    "frame": {
+                        "x": 303,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0025",
+                    "frame": {
+                        "x": 404,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0026",
+                    "frame": {
+                        "x": 505,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0027",
+                    "frame": {
+                        "x": 606,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0028",
+                    "frame": {
+                        "x": 707,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0029",
+                    "frame": {
+                        "x": 808,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0030",
+                    "frame": {
+                        "x": 909,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0031",
+                    "frame": {
+                        "x": 1010,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0032",
+                    "frame": {
+                        "x": 1111,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0033",
+                    "frame": {
+                        "x": 1212,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0034",
+                    "frame": {
+                        "x": 1313,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0035",
+                    "frame": {
+                        "x": 1414,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0036",
+                    "frame": {
+                        "x": 1515,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0037",
+                    "frame": {
+                        "x": 1616,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0038",
+                    "frame": {
+                        "x": 1717,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0039",
+                    "frame": {
+                        "x": 1818,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0040",
+                    "frame": {
+                        "x": 1919,
+                        "y": 87,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0041",
+                    "frame": {
+                        "x": 0,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0042",
+                    "frame": {
+                        "x": 101,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0043",
+                    "frame": {
+                        "x": 202,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0044",
+                    "frame": {
+                        "x": 303,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0045",
+                    "frame": {
+                        "x": 404,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0046",
+                    "frame": {
+                        "x": 505,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0047",
+                    "frame": {
+                        "x": 606,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0048",
+                    "frame": {
+                        "x": 707,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0049",
+                    "frame": {
+                        "x": 808,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0050",
+                    "frame": {
+                        "x": 909,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0051",
+                    "frame": {
+                        "x": 1010,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0052",
+                    "frame": {
+                        "x": 1111,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0053",
+                    "frame": {
+                        "x": 1212,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0054",
+                    "frame": {
+                        "x": 1313,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0055",
+                    "frame": {
+                        "x": 1414,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0056",
+                    "frame": {
+                        "x": 1515,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0057",
+                    "frame": {
+                        "x": 1616,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0058",
+                    "frame": {
+                        "x": 1717,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0059",
+                    "frame": {
+                        "x": 1818,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0060",
+                    "frame": {
+                        "x": 1919,
+                        "y": 174,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0061",
+                    "frame": {
+                        "x": 0,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0062",
+                    "frame": {
+                        "x": 101,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0063",
+                    "frame": {
+                        "x": 202,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0064",
+                    "frame": {
+                        "x": 303,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0065",
+                    "frame": {
+                        "x": 404,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0066",
+                    "frame": {
+                        "x": 505,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0067",
+                    "frame": {
+                        "x": 606,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0068",
+                    "frame": {
+                        "x": 707,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0069",
+                    "frame": {
+                        "x": 808,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0070",
+                    "frame": {
+                        "x": 909,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0071",
+                    "frame": {
+                        "x": 1010,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0072",
+                    "frame": {
+                        "x": 1111,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0073",
+                    "frame": {
+                        "x": 1212,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0074",
+                    "frame": {
+                        "x": 1313,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0075",
+                    "frame": {
+                        "x": 1414,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0076",
+                    "frame": {
+                        "x": 1515,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0077",
+                    "frame": {
+                        "x": 1616,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0078",
+                    "frame": {
+                        "x": 1717,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0079",
+                    "frame": {
+                        "x": 1818,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0080",
+                    "frame": {
+                        "x": 1919,
+                        "y": 261,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0081",
+                    "frame": {
+                        "x": 0,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0082",
+                    "frame": {
+                        "x": 101,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0083",
+                    "frame": {
+                        "x": 202,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0084",
+                    "frame": {
+                        "x": 303,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0085",
+                    "frame": {
+                        "x": 404,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0086",
+                    "frame": {
+                        "x": 505,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0087",
+                    "frame": {
+                        "x": 606,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0088",
+                    "frame": {
+                        "x": 707,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0089",
+                    "frame": {
+                        "x": 808,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0090",
+                    "frame": {
+                        "x": 909,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0091",
+                    "frame": {
+                        "x": 1010,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0092",
+                    "frame": {
+                        "x": 1111,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0093",
+                    "frame": {
+                        "x": 1212,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0094",
+                    "frame": {
+                        "x": 1313,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberBadge/memberBadge_0095",
+                    "frame": {
+                        "x": 1414,
+                        "y": 348,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 99,
+                        "h": 85
+                    },
+                    "sourceSize": {
+                        "w": 99,
+                        "h": 85
+                    }
+                },
+                {
+                    "filename": "memberStar",
+                    "frame": {
+                        "x": 0,
+                        "y": 435,
+                        "w": 82,
+                        "h": 80
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 82,
+                        "h": 80
+                    },
+                    "sourceSize": {
+                        "w": 82,
+                        "h": 80
+                    }
+                },
+                {
+                    "filename": "buttons/buddy",
+                    "frame": {
+                        "x": 84,
+                        "y": 435,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "buttons/profile",
+                    "frame": {
+                        "x": 143,
+                        "y": 435,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "buttons/home",
+                    "frame": {
+                        "x": 202,
+                        "y": 435,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "buttons/mail",
+                    "frame": {
+                        "x": 261,
+                        "y": 435,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "buttons/stamps",
+                    "frame": {
+                        "x": 320,
+                        "y": 435,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "buttons/ignore",
+                    "frame": {
+                        "x": 379,
+                        "y": 435,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "buttons/report",
+                    "frame": {
+                        "x": 438,
+                        "y": 435,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 57
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0"
+    }
+}

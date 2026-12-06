@@ -1,11 +1,11 @@
 import { ASSET_TYPES } from "../../assets/assetTypes";
 import { addHint } from "../hintHelper";
 import { BaseScene } from "../baseScene";
-import { createChatLogLines, dragChatLog, handleEmojiShortcut, moveSnowballCrosshair, releaseChatLog, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { handleEmojiShortcut, moveSnowballCrosshair, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
 import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
-import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
+import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
 import { showFeatureNotAdded } from "../error/errorHelper";
 
 // TODO: Fix chat input
@@ -43,13 +43,6 @@ export class InterfaceScene extends BaseScene {
 
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
-            name: "chatlog",
-            paths: ["assets/interfaces/chatlog/chatlog-pack.json"]
-        });
-
-        this.assetManager.load({
-            scene: this,
             type: ASSET_TYPES.IMAGE,
             name: "hint",
             paths: ["assets/interfaces/hint/hint.png"]
@@ -64,33 +57,6 @@ export class InterfaceScene extends BaseScene {
     }
 
     createContent() {
-		this.chatLogMessages = [];
-		this.chatLogOpen = false;
-		this.chatLogDragged = false;
-
-		// interfaceChatLog
-		const interfaceChatLog = this.add.container(760, 12);
-
-		// interfaceChatLogPanel
-		const interfaceChatLogPanel = this.add.image(0, 0, "chatlog", "chatlog/panel");
-		interfaceChatLogPanel.setOrigin(412 / 824, 880 / 876);
-		interfaceChatLogPanel.visible = false;
-		interfaceChatLog.add(interfaceChatLogPanel);
-
-		// interfaceChatLogTabImage
-		const interfaceChatLogTabImage = this.add.image(0, 0, "chatlog", "chatlog/tabclosed");
-		interfaceChatLogTabImage.setOrigin(112 / 224, 16 / 46);
-		interfaceChatLog.add(interfaceChatLogTabImage);
-
-		// interfaceChatLogTab
-		const interfaceChatLogTab = this.add.zone(0, 13, 204, 34);
-		interfaceChatLog.add(interfaceChatLogTab);
-
-		this.chatLog = interfaceChatLog;
-		this.chatLogPanel = interfaceChatLogPanel;
-		this.chatLogTab = interfaceChatLogTabImage;
-		createChatLogLines(this);
-
 		// interfaceMainInterfaceBarPng
 		const interfaceMainInterfaceBarPng = this.add.image(760, 915, "interface", "interface_main_interface_bar.png");
 
@@ -282,8 +248,6 @@ export class InterfaceScene extends BaseScene {
 		// Dom elements end here
 
         // Setting all interactives sprites starts here
-        interfaceChatLogPanel.setInteractive();
-        interfaceChatLogTab.setInteractive({ draggable: true, useHandCursor: true });
 		interfaceMainInterfaceBarPng.setInteractive({ useHandCursor: false });
 		interfaceBottomBarChatInput.setInteractive({ useHandCursor: false });
         interfaceMapClosed.setInteractive({ useHandCursor: true });
@@ -323,14 +287,6 @@ export class InterfaceScene extends BaseScene {
 		interfaceBottomBarChatInput.on("pointerdown", () => {
 			this.chatInput.node.focus();
 		});
-
-        interfaceChatLogTab.on("drag", (pointer) => {
-            dragChatLog(this, pointer.worldY - 13);
-        });
-
-        interfaceChatLogTab.on("pointerup", () => {
-            releaseChatLog(this);
-        });
 
         interfaceMapClosed.on("pointerover", () => {
 			interfaceMapClosed.alpha = 0.001;
@@ -553,10 +509,12 @@ export class InterfaceScene extends BaseScene {
         // All interactive events ends here
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
+		this.sceneManager.launch(SCENE_INTERFACE_CHAT_LOG);
         this.events.once("shutdown", this.shutdown, this);
     }
 
     shutdown() {
+        this.sceneManager.stop(SCENE_INTERFACE_CHAT_LOG);
         document.removeEventListener("pointerdown", this.blurChatInput);
         this.chatInput.destroy();
     }

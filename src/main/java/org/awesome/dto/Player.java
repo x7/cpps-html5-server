@@ -7,13 +7,15 @@ public class Player {
     private double x;
     private double y;
     private int color;
+    private boolean member;
     private Map<String, Integer> items;
 
-    public Player(String username, double x, double y, int color, Map<String, Integer> items) {
+    public Player(String username, double x, double y, int color, boolean member, Map<String, Integer> items) {
         this.username = username;
         this.x = x;
         this.y = y;
         this.color = color;
+        this.member = member;
         this.items = items;
     }
 
@@ -39,6 +41,10 @@ public class Player {
 
     public void setUsername(String username) {
         this.username = username;
+    }
+
+    public boolean isMember() {
+        return member;
     }
 
     public int getColor() {

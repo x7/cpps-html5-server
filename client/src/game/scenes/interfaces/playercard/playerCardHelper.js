@@ -211,6 +211,7 @@ function getMenuItemFrame(item) {
 
 function selectSortType(scene, item) {
     scene.inventoryType = item.type;
+    ClientPenguin.getClient().inventoryType = item.type;
     scene.sortLabel.text = item.text;
     closeSortMenu(scene);
     resetInventoryPage(scene);

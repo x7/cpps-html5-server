@@ -5,7 +5,10 @@ import { BaseScene } from "../../baseScene";
 import { addButtonStates } from "../../buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin } from "./playerCardHelper";
+import { SORT_MENU } from "./playerCardData";
+import { createAnimation } from "../../../../animations/animations";
 import { showFeatureNotAdded } from "../../error/errorHelper";
+import { closeHint, showHint } from "../../hintHelper";
 import { changeInventoryPage, createInventoryGrid, drawInventory } from "./inventoryHelper";
 import { sendGetInventoryPacket } from "../../../../network/packets/penguin/inventoryPacket";
 
@@ -19,7 +22,7 @@ export class InterfacePlayerCardScene extends BaseScene {
         this.username = data.username;
         this.isMine = data.isMine;
         this.inventoryOpen = false;
-        this.inventoryType = "head";
+        this.inventoryType = ClientPenguin.getClient().inventoryType;
     }
 
     preloadContent() {
@@ -66,10 +69,7 @@ export class InterfacePlayerCardScene extends BaseScene {
         const playercardItems = this.add.container(0, 0);
         playercardContainer.add(playercardItems);
 
-        // playercardBadge
-        const playercardBadge = this.add.image(241, 182, "playercard", "playercard/memberBadge");
-        playercardBadge.setOrigin(0, 0);
-        playercardContainer.add(playercardBadge);
+        this.createBadge(playercardContainer);
 
         this.paperDoll = { photo: playercardPhoto, body: playercardBody, items: playercardItems };
         this.refreshPaperDoll();
@@ -87,6 +87,10 @@ export class InterfacePlayerCardScene extends BaseScene {
         this.background = playercardBackground;
         if(this.isMine) {
             this.createMyCard(playercardContainer, textStyle);
+        }
+
+        if(!this.isMine) {
+            this.createOtherCardButtons(playercardContainer);
         }
 
         // Setting all interactives sprites starts here
@@ -162,7 +166,8 @@ export class InterfacePlayerCardScene extends BaseScene {
         createInventoryGrid(this, playercardInventory);
 
         // playercardSortLabel
-        const playercardSortLabel = this.add.text(902, 746, "Head Items", { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#000000" });
+        const sortText = SORT_MENU.find((item) => item.type === this.inventoryType).text;
+        const playercardSortLabel = this.add.text(902, 746, sortText, { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#000000" });
         playercardSortLabel.setOrigin(0.5, 0);
 
         this.sortLabel = playercardSortLabel;
@@ -230,6 +235,61 @@ export class InterfacePlayerCardScene extends BaseScene {
         this.setInventoryOpen(false);
         drawInventory(this);
         sendGetInventoryPacket();
+    }
+
+    createBadge(container) {
+        const penguin = getCardPenguin(this.username, this.isMine);
+        if(penguin != null && !penguin.isMember()) {
+            const playercardStar = this.add.image(238.6, 181.7, "playercard-extra", "memberStar");
+            playercardStar.setOrigin(0, 0);
+            container.add(playercardStar);
+            return;
+        }
+
+        const playercardBadge = this.add.sprite(239.5, 180.5, "playercard-extra", "memberBadge/memberBadge_0001");
+        playercardBadge.setOrigin(0, 0);
+        container.add(playercardBadge);
+
+        createAnimation({
+            "scene": this,
+            "logicalAnimationKey": "playercard_member_badge",
+            "phaserAnimationKey": "playercard_member_badge_play",
+            "textureKey": "playercard-extra",
+            "framePrefix": "memberBadge/memberBadge_",
+            "frames": Array.from({ length: 110 }, (_, i) => String(i % 95 + 1).padStart(4, "0")),
+            "frameRate": 24,
+            "repeat": -1
+        });
+
+        playercardBadge.play("playercard_member_badge_play");
+    }
+
+    createOtherCardButtons(container) {
+        const buttons = [
+            { name: "buddy", x: 262.1, hint: "add_friend_hint" },
+            { name: "mail", x: 442, hint: "postcard_hint" },
+            { name: "stamps", x: 502, hint: "stampbook_hint" },
+            { name: "ignore", x: 562, hint: "ignore_hint" },
+            { name: "report", x: 622, hint: "report_hint" }
+        ];
+
+        for(const button of buttons) {
+            const image = this.add.image(button.x, 707, "playercard-extra", `buttons/${button.name}`);
+            image.setInteractive({ pixelPerfect: true, useHandCursor: true });
+            container.add(image);
+
+            image.on("pointerover", () => {
+                showHint(this, button.hint, container.x + button.x, container.y + 657);
+            });
+
+            image.on("pointerout", () => {
+                closeHint(this);
+            });
+
+            image.on("pointerup", () => {
+                showFeatureNotAdded();
+            });
+        }
     }
 
     refreshPaperDoll() {

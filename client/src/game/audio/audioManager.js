@@ -1,3 +1,5 @@
+import { ClientPenguin } from "../penguin/clientPenguin";
+
 export class AudioManager {
     constructor(game, sceneManager, assetManager) {
         this.game = game;
@@ -57,8 +59,28 @@ export class AudioManager {
             return;
         }
 
+        audio.setMute(this.shouldMute(key));
         audio.play();
         this.musicPlaying.set(key, audio);
+    }
+
+    shouldMute(key) {
+        const client = ClientPenguin.getClient();
+        if(client == null) {
+            return false;
+        }
+
+        if(client.soundMuted) {
+            return true;
+        }
+
+        return client.musicMuted && key.includes("music");
+    }
+
+    updateMutes() {
+        for(const [key, audio] of [...this.musicPlaying, ...this.pausedMusic]) {
+            audio.setMute(this.shouldMute(key));
+        }
     }
 
     stop(key) {

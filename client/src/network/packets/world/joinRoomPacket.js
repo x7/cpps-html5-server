@@ -2,7 +2,7 @@ import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import ServerPenguin from "../../../game/penguin/serverPenguin";
 import { roomManager } from "../../../game/rooms/roomManager";
 import { displayLoading, removeLoading } from "../../../game/scenes/loading/loadingHelper";
-import { SCENE_INTERFACE, SCENE_MAP } from "../../../game/scenes/sceneNames";
+import { SCENE_INTERFACE_CHAT_LOG, SCENE_MAP } from "../../../game/scenes/sceneNames";
 import { PACKET_JOIN_ROOM, PACKET_LEAVE_ROOM } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { clearChatLog } from "../../../game/scenes/interfaces/interfaceHelper.js";
@@ -36,8 +36,9 @@ export function receiveJoinRoomPacket(response) {
     const penguin = ClientPenguin.getClient();
 
     penguin.setOutfit(roomData.color, roomData.items);
+    penguin.setMember(roomData.member);
     penguin.setCoins(roomData.coins);
-    clearChatLog(getSceneManager().get(SCENE_INTERFACE));
+    clearChatLog(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG));
     roomManager.setRoom(roomName);
     const room = roomManager.getRoom();
     penguin.setCurrentRoom(room.getRoomName());
@@ -58,6 +59,7 @@ export function receiveJoinRoomPacket(response) {
         for(const player of players) {
             const serverPenguin = new ServerPenguin(player.username);
             serverPenguin.setOutfit(player.color, player.items);
+            serverPenguin.setMember(player.member);
             room.addPlayer(serverPenguin, player.x, player.y, false, room.getRoomName());
         }
 

@@ -22,6 +22,7 @@ export class ClientPenguin extends Penguin {
 
         this.age = 0;
         this.serverName = "";
+        this.inventoryType = "all";
         // TODO: load these from the server
         this.buddyCount = 20;
         this.maxBuddies = 100;

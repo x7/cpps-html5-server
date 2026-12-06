@@ -42,7 +42,7 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         int[] spawn = room.getSpawn(toInt(data.get("x")), toInt(data.get("y")));
-        Player player = new Player(penguinData.get("username").toString(), spawn[0], spawn[1], penguin.getColor(), new HashMap<>(penguin.getItems()));
+        Player player = new Player(penguinData.get("username").toString(), spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), new HashMap<>(penguin.getItems()));
 
         if(!room.isAvailable()) {
             Map<String, Object> response = new HashMap<>();
@@ -63,6 +63,7 @@ public class JoinRoomPacket implements PacketHandler {
             newUser.put("x", player.getX());
             newUser.put("y", player.getY());
             newUser.put("color", player.getColor());
+            newUser.put("member", player.isMember());
             newUser.put("items", player.getItems());
             messagingTemplate.convertAndSend("/client/add_player", Optional.of(newUser));
             System.out.println("Sent add player for " + penguinData.get("username"));
@@ -79,6 +80,7 @@ public class JoinRoomPacket implements PacketHandler {
         returnData.put("y", spawn[1]);
         returnData.put("penguin", data.get("penguin"));
         returnData.put("color", player.getColor());
+        returnData.put("member", player.isMember());
         returnData.put("items", player.getItems());
         returnData.put("coins", penguin.getCoins());
         returnData.put("users", players.stream().filter(player1 -> !player1.getUsername().equals(penguinData.get("username"))));

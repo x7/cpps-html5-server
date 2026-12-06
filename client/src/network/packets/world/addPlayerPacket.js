@@ -16,5 +16,6 @@ export function receiveAddPlayerPacket(response) {
 
     const penguin = new ServerPenguin(packet.username);
     penguin.setOutfit(packet.color, packet.items);
+    penguin.setMember(packet.member);
     room.addPlayer(penguin, packet.x, packet.y, false, room.getRoomName());
 }

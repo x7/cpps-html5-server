@@ -4,7 +4,6 @@ import { getSceneManager } from "../../main";
 import { getManager } from "../network";
 import { SERVER_VERIFY_PACKET } from "../topics";
 
-// creates a packet to send to the server
 export function createPacket(name, data) {
     const clientPenguin = ClientPenguin.getClient();
     const username = clientPenguin.getUsername();
@@ -27,7 +26,6 @@ export function sendGatewayPacket(type, data = {}) {
     getManager().send(SERVER_VERIFY_PACKET, data);
 }
 
-// null when the packet is ours or the player isnt in our room
 export function getOtherPlayer(packet) {
     const username = packet.penguin.username;
     if(username === ClientPenguin.getClient().getUsername()) {
