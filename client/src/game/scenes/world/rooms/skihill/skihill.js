@@ -27,6 +27,13 @@ export class SkihillScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "skihill-hit-triggers",
+			paths: ["assets/world/rooms/skihill/skihill-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "skihill_walking_trigger",
 			paths: ["assets/world/rooms/skihill/skihill_walking_trigger.png"]
@@ -126,57 +133,69 @@ export class SkihillScene extends RoomScene {
 		// skihillWaddle100279
 		const skihillWaddle100279 = this.add.image(181.2, 499.4, "skihill", "DefineSprite_279");
 		skihillWaddle100279.setOrigin(0, 0);
+		skihillWaddle100279.setDepth(239101);
 
 		// skihillSeat1
 		const skihillSeat1 = this.add.image(213.7, 505, "skihill", "DefineSprite_277");
 		skihillSeat1.setOrigin(0, 0);
 		skihillSeat1.visible = false;
+		skihillSeat1.setDepth(239101);
 
 		// skihillWaddle100281
 		const skihillWaddle100281 = this.add.image(250, 539.2, "skihill", "DefineSprite_281");
 		skihillWaddle100281.setOrigin(0, 0);
+		skihillWaddle100281.setDepth(239101);
 
 		// skihillSeat2
 		const skihillSeat2 = this.add.image(280.3, 547.5, "skihill", "DefineSprite_277");
 		skihillSeat2.setOrigin(0, 0);
 		skihillSeat2.visible = false;
+		skihillSeat2.setDepth(239101);
 
 		// skihillWaddle100283
 		const skihillWaddle100283 = this.add.image(308.8, 578.8, "skihill", "DefineSprite_283");
 		skihillWaddle100283.setOrigin(0, 0);
+		skihillWaddle100283.setDepth(239101);
 
 		// skihillSeat3
 		const skihillSeat3 = this.add.image(355.6, 578, "skihill", "DefineSprite_277");
 		skihillSeat3.setOrigin(0, 0);
 		skihillSeat3.visible = false;
+		skihillSeat3.setDepth(239101);
 
 		// skihillGameBtn
 		const skihillGameBtn = this.add.image(157, 459.9, "skihill", "Shape_285");
 		skihillGameBtn.setOrigin(0, 0);
 		skihillGameBtn.alpha = 0.001;
+		skihillGameBtn.setDepth(239101);
 
 		// skihillWaddle101277
 		const skihillWaddle101277 = this.add.image(488.5, 598.9, "skihill", "DefineSprite_277");
 		skihillWaddle101277.setOrigin(0, 0);
 		skihillWaddle101277.visible = false;
+		skihillWaddle101277.setDepth(304317);
 
 		// skihillWaddle101289
 		const skihillWaddle101289 = this.add.image(561.1, 608, "skihill", "DefineSprite_289");
 		skihillWaddle101289.setOrigin(0, 0);
+		skihillWaddle101289.setDepth(304317);
 
 		// skihillWaddle101291
 		const skihillWaddle101291 = this.add.image(675.5, 614.7, "skihill", "DefineSprite_291");
 		skihillWaddle101291.setOrigin(0, 0);
 		skihillWaddle101291.visible = false;
+		skihillWaddle101291.setDepth(304317);
 
 		// skihillWaddle1012912
 		const skihillWaddle1012912 = this.add.image(582, 612.6, "skihill", "DefineSprite_291");
 		skihillWaddle1012912.setOrigin(0, 0);
 		skihillWaddle1012912.visible = false;
+		skihillWaddle1012912.setDepth(304317);
 
 		// skihillWaddle101292
 		const skihillWaddle101292 = this.add.image(671.7, 612, "skihill", "Shape_292");
 		skihillWaddle101292.setOrigin(0, 0);
+		skihillWaddle101292.setDepth(304317);
 
 		// skihillGameBtn2
 		const skihillGameBtn2 = this.add.image(478.7, 584.5, "skihill", "Shape_293");
@@ -187,15 +206,18 @@ export class SkihillScene extends RoomScene {
 		const skihillWaddle102291 = this.add.image(885.6, 608.7, "skihill", "DefineSprite_291");
 		skihillWaddle102291.setOrigin(0, 0);
 		skihillWaddle102291.visible = false;
+		skihillWaddle102291.setDepth(313467);
 
 		// skihillWaddle102296
 		const skihillWaddle102296 = this.add.image(875, 610, "skihill", "Shape_296");
 		skihillWaddle102296.setOrigin(0, 0);
+		skihillWaddle102296.setDepth(313467);
 
 		// skihillWaddle1022912
 		const skihillWaddle1022912 = this.add.image(785.6, 614.7, "skihill", "DefineSprite_291");
 		skihillWaddle1022912.setOrigin(0, 0);
 		skihillWaddle1022912.visible = false;
+		skihillWaddle1022912.setDepth(313467);
 
 		// skihillGameBtn3
 		const skihillGameBtn3 = this.add.image(782.5, 583.8, "skihill", "Shape_297");
@@ -210,11 +232,13 @@ export class SkihillScene extends RoomScene {
 		// skihillWaddle103303
 		const skihillWaddle103303 = this.add.image(1062.2, 585.6, "skihill", "DefineSprite_303");
 		skihillWaddle103303.setOrigin(0, 0);
+		skihillWaddle103303.setDepth(291570);
 
 		// skihillSeat03
 		const skihillSeat03 = this.add.image(1013.3, 588.6, "skihill", "DefineSprite_301");
 		skihillSeat03.setOrigin(0, 0);
 		skihillSeat03.visible = false;
+		skihillSeat03.setDepth(291570);
 
 		// skihillGameBtn4
 		const skihillGameBtn4 = this.add.image(997.8, 551.8, "skihill", "Shape_304");
@@ -224,22 +248,27 @@ export class SkihillScene extends RoomScene {
 		// skihill308
 		const skihill308 = this.add.image(950.7, 55.5, "skihill", "DefineSprite_308");
 		skihill308.setOrigin(0, 0);
+		skihill308.setDepth(161521);
 
 		// skihill310
 		const skihill310 = this.add.image(1158.1, 509, "skihill", "DefineSprite_310");
 		skihill310.setOrigin(0, 0);
+		skihill310.setDepth(288598);
 
 		// skihill312
 		const skihill312 = this.add.image(966.5, 607.9, "skihill", "DefineSprite_312");
 		skihill312.setOrigin(0, 0);
+		skihill312.setDepth(337501);
 
 		// skihill314
 		const skihill314 = this.add.image(431, 537.1, "skihill", "DefineSprite_314");
 		skihill314.setOrigin(0, 0);
+		skihill314.setDepth(302242);
 
 		// skihillForeground
 		const skihillForeground = this.add.image(80.5, 745.9, "skihill", "DefineSprite_316");
 		skihillForeground.setOrigin(0, 0);
+		skihillForeground.setDepth(900001);
 
 		// skihillMtnCatBtn
 		const skihillMtnCatBtn = this.add.zone(1438.25, 893.3, 125.3, 107.8);
@@ -247,15 +276,18 @@ export class SkihillScene extends RoomScene {
 		// skihillMtnCatBtnUp
 		const skihillMtnCatBtnUp = this.add.image(1380.9, 845, "skihill", "Shape_317");
 		skihillMtnCatBtnUp.setOrigin(0, 0);
+		skihillMtnCatBtnUp.setDepth(900002);
 
 		// skihillMtnCatBtnDownOver
 		const skihillMtnCatBtnDownOver = this.add.image(1375.6, 840.5, "skihill", "Shape_318");
 		skihillMtnCatBtnDownOver.setOrigin(0, 0);
 		skihillMtnCatBtnDownOver.visible = false;
+		skihillMtnCatBtnDownOver.setDepth(900002);
 
 		// skihillInterface321
 		const skihillInterface321 = this.add.image(239, -81, "skihill", "Shape_321");
 		skihillInterface321.setOrigin(0, 0);
+		skihillInterface321.setDepth(900002);
 
 		// skihillPlaza
 		const skihillPlaza = this.add.image(1168.5, 416, "skihill", "DefineSprite_324");
@@ -263,6 +295,7 @@ export class SkihillScene extends RoomScene {
 		skihillPlaza.scaleX = 2.7482;
 		skihillPlaza.scaleY = 2.7185;
 		skihillPlaza.visible = false;
+		skihillPlaza.setDepth(900002);
 
 		// skihillWaddle100
 		const skihillWaddle100 = this.add.image(143.0166, 438.5578, "skihill", "DefineSprite_326");
@@ -270,21 +303,25 @@ export class SkihillScene extends RoomScene {
 		skihillWaddle100.scaleX = 1.0029;
 		skihillWaddle100.scaleY = 0.4289;
 		skihillWaddle100.visible = false;
+		skihillWaddle100.setDepth(239101);
 
 		// skihillWaddle1012
 		const skihillWaddle1012 = this.add.image(471.2, 585.9, "skihill", "DefineSprite_328");
 		skihillWaddle1012.setOrigin(0, 0);
 		skihillWaddle1012.visible = false;
+		skihillWaddle1012.setDepth(304317);
 
 		// skihillWaddle1022
 		const skihillWaddle1022 = this.add.image(775.3, 588.9, "skihill", "DefineSprite_330");
 		skihillWaddle1022.setOrigin(0, 0);
 		skihillWaddle1022.visible = false;
+		skihillWaddle1022.setDepth(313467);
 
 		// skihillWaddle103
 		const skihillWaddle103 = this.add.image(991.3, 550.8, "skihill", "DefineSprite_332");
 		skihillWaddle103.setOrigin(0, 0);
 		skihillWaddle103.visible = false;
+		skihillWaddle103.setDepth(291570);
 
 		// skihillVillage
 		const skihillVillage = this.add.image(841.8291, 308.9712, "skihill", "DefineSprite_324");
@@ -293,6 +330,7 @@ export class SkihillScene extends RoomScene {
 		skihillVillage.scaleY = 2.3959;
 		skihillVillage.angle = -119.2778;
 		skihillVillage.visible = false;
+		skihillVillage.setDepth(900002);
 
 		// Creating animations starts here
 		createAnimation({
@@ -337,32 +375,40 @@ export class SkihillScene extends RoomScene {
 		skihillWalkingTrigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "skihill_walking_trigger");
 		// skihillWaddle100GameTrigger
-		const skihillWaddle100GameTrigger = this.createTriggerArea([[385, 678.3, 341.2, 657.8, 299.1, 635.2, 258.8, 610.5, 220.2, 583.6, 183.3, 554.5, 148.2, 523.4, 143.1, 511.8, 144.7, 499.2, 153.1, 485.6, 168.3, 470.9, 190.3, 455.2, 219, 438.6, 270.1, 458.9, 318.4, 482.5, 363.8, 509.2, 406.4, 539, 446.1, 572, 483, 608.2, 480, 617.5, 471.7, 627.7, 458.1, 638.9, 439.1, 651.1, 414.7, 664.2]]);
+		const skihillWaddle100GameTrigger = this.add.image(313, 559, "skihill-hit-triggers", "skihillWaddle100GameTrigger");
+		skihillWaddle100GameTrigger.visible = false;
 
 		// skihillWaddle101GameTrigger
-		const skihillWaddle101GameTrigger = this.createTriggerArea([[471.2, 660.8, 510.9, 586.4, 564.6, 586.1, 614.1, 588.5, 659.6, 593.6, 700.9, 601.3, 738.2, 611.7, 771.3, 624.8, 771.3, 702.7, 723.8, 714.4, 675.3, 718.7, 625.8, 715.4, 575.3, 704.7, 523.7, 686.5]]);
+		const skihillWaddle101GameTrigger = this.add.image(622, 653, "skihill-hit-triggers", "skihillWaddle101GameTrigger");
+		skihillWaddle101GameTrigger.visible = false;
 
 		// skihillWaddle102GameTrigger
-		const skihillWaddle102GameTrigger = this.createTriggerArea([[775.3, 716.7, 783.3, 618.8, 807.4, 605.1, 835, 595.6, 866, 590.2, 900.3, 588.9, 938.1, 591.8, 979.3, 598.8, 985.8, 609.5, 996.7, 636.5, 1004.5, 670.8, 1007.3, 690.7, 973.7, 702, 938.1, 710.5, 900.5, 716.2, 860.8, 719.2, 819.1, 719.3]]);
+		const skihillWaddle102GameTrigger = this.add.image(892, 654, "skihill-hit-triggers", "skihillWaddle102GameTrigger");
+		skihillWaddle102GameTrigger.visible = false;
 
 		// skihillWaddle103GameTrigger
-		const skihillWaddle103GameTrigger = this.createTriggerArea([[991.3, 604.8, 1004.7, 587.9, 1023.4, 574.1, 1047.5, 563.5, 1076.8, 556.1, 1111.4, 551.9, 1151.3, 550.9, 1229.3, 632.8, 1035.3, 688.8]]);
+		const skihillWaddle103GameTrigger = this.add.image(1111, 620, "skihill-hit-triggers", "skihillWaddle103GameTrigger");
+		skihillWaddle103GameTrigger.visible = false;
 
 		this.triggers.push([skihillWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
 		// skihillPlazaExit
-		const skihillPlazaExit = this.createTriggerArea([[1243.4, 416, 1322.4, 466.2, 1291.1, 592.7, 1168.5, 535]]);
+		const skihillPlazaExit = this.add.image(1246, 505, "skihill-hit-triggers", "skihillPlazaExit");
+		skihillPlazaExit.visible = false;
 		this.triggers.push([skihillPlazaExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 446, 584);
 		}]);
+		skihillPlazaExit.setDepth(900002);
 
 		// skihillVillageExit
-		const skihillVillageExit = this.createTriggerArea([[814.3, 259.8, 838.3, 212.1, 983.6, 243.3, 967.7, 319]]);
+		const skihillVillageExit = this.add.image(899, 266, "skihill-hit-triggers", "skihillVillageExit");
+		skihillVillageExit.visible = false;
 		this.triggers.push([skihillVillageExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 446, 584);
 		}]);
+		skihillVillageExit.setDepth(900002);
 
 		this.triggers.push([skihillWaddle100GameTrigger, () => {
 			onGameTrigger(this, "skihill_waddle100_game_trigger");

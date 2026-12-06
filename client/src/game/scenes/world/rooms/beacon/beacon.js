@@ -34,6 +34,13 @@ export class BeaconScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "beacon-hit-triggers",
+			paths: ["assets/world/rooms/beacon/beacon-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "beacon_walking_trigger",
 			paths: ["assets/world/rooms/beacon/beacon_walking_trigger.png"]
@@ -104,49 +111,60 @@ export class BeaconScene extends RoomScene {
 		const beaconLightlarge = this.add.sprite(337.3, -29, "beacon", "DefineSprite_337/DefineSprite_337_0001");
 		beaconLightlarge.setOrigin(0, 0);
 		beaconLightlarge.visible = false;
+		beaconLightlarge.setDepth(266354);
 
 		// beaconLightlarge264
 		const beaconLightlarge264 = this.add.image(398.1, 176.4, "beacon", "DefineSprite_264");
 		beaconLightlarge264.setOrigin(0, 0);
+		beaconLightlarge264.setDepth(266354);
 
 		// beaconLightlarge332
 		const beaconLightlarge332 = this.add.image(398.1, 176.4, "beacon", "DefineSprite_332");
 		beaconLightlarge332.setOrigin(0, 0);
 		beaconLightlarge332.visible = false;
+		beaconLightlarge332.setDepth(266354);
 
 		// beaconLightlarge305
 		const beaconLightlarge305 = this.add.sprite(423.9, 409.2671, "beacon", "DefineSprite_305/DefineSprite_305_0001");
 		beaconLightlarge305.setOrigin(0, 0);
+		beaconLightlarge305.setDepth(266354);
 
 		// beaconSwitchBtn
 		const beaconSwitchBtn = this.add.image(425.3, 428.9, "beacon", "Shape_279");
 		beaconSwitchBtn.setOrigin(0, 0);
 		beaconSwitchBtn.alpha = 0.001;
+		beaconSwitchBtn.setDepth(266354);
 
 		// beaconLightlarge319
 		const beaconLightlarge319 = this.add.image(372.9, 165.4, "beacon", "DefineSprite_319");
 		beaconLightlarge319.setOrigin(0, 0);
+		beaconLightlarge319.setDepth(266354);
 
 		// beaconLightlarge336
 		const beaconLightlarge336 = this.add.image(372.9, 165.4, "beacon", "DefineSprite_336");
 		beaconLightlarge336.setOrigin(0, 0);
 		beaconLightlarge336.visible = false;
+		beaconLightlarge336.setDepth(266354);
 
 		// beaconLightlarge321
 		const beaconLightlarge321 = this.add.image(337.3, -29, "beacon", "DefineSprite_321");
 		beaconLightlarge321.setOrigin(0, 0);
+		beaconLightlarge321.setDepth(266354);
 
 		// beacon339
 		const beacon339 = this.add.image(106, 497.2, "beacon", "DefineSprite_339");
 		beacon339.setOrigin(0, 0);
+		beacon339.setDepth(282086);
 
 		// beacon348
 		const beacon348 = this.add.image(20.3, 604.5, "beacon", "DefineSprite_348");
 		beacon348.setOrigin(0, 0);
+		beacon348.setDepth(435020);
 
 		// beaconInterface
 		const beaconInterface = this.add.image(239, -81, "beacon", "DefineSprite_350");
 		beaconInterface.setOrigin(0, 0);
+		beaconInterface.setDepth(900002);
 
 		// beaconTelescope
 		const beaconTelescope = this.add.image(213.9, 387.9, "beacon", "DefineSprite_352");
@@ -219,12 +237,14 @@ export class BeaconScene extends RoomScene {
 		beaconWalkingTrigger.alphaBottomRight = 0.001;
 
 		// beaconLightHouseTrigger
-		const beaconLightHouseTrigger = this.createTriggerArea([[52.3, 683.3, 115.7, 566.9, 243.5, 571.3, 200.9, 700.1]]);
+		const beaconLightHouseTrigger = this.add.image(148, 634, "beacon-hit-triggers", "beaconLightHouseTrigger");
+		beaconLightHouseTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "beacon_walking_trigger");
 
 		// beaconJetpackGameTrigger
-		const beaconJetpackGameTrigger = this.createTriggerArea([[1471.1, 652, 1265.9, 657.2, 1185.1, 534.4, 1362.7, 524.8]]);
+		const beaconJetpackGameTrigger = this.add.image(1329, 591, "beacon-hit-triggers", "beaconJetpackGameTrigger");
+		beaconJetpackGameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([beaconWalkingTrigger, () => {

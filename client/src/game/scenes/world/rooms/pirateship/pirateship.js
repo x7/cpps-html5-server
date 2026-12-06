@@ -31,6 +31,13 @@ export class PirateShipScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "pirateship-hit-triggers",
+			paths: ["assets/world/rooms/pirateship/pirateship-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "pirateship_walking_trigger",
 			paths: ["assets/world/rooms/pirateship/pirateship_walking_trigger.png"]
@@ -90,30 +97,37 @@ export class PirateShipScene extends RoomScene {
 		// pirateship232
 		const pirateship232 = this.add.image(204.3, 185.5, "pirateship", "pirateship_232_idle_0001");
 		pirateship232.setOrigin(0, 0);
+		pirateship232.setDepth(144130);
 
 		// pirateship2322
 		const pirateship2322 = this.add.sprite(236.0748, 232.574, "pirateship", "pirateship_232_2_idle_0001");
 		pirateship2322.setOrigin(0, 0);
+		pirateship2322.setDepth(144130);
 
 		// pirateship2322Cover
 		const pirateship2322Cover = this.add.image(236.5, 232.7, "pirateship", "pirateship_232_2_cover_idle_0001");
 		pirateship2322Cover.setOrigin(0, 0);
+		pirateship2322Cover.setDepth(144130);
 
 		// pirateship234
 		const pirateship234 = this.add.image(1320.1, 326.9, "pirateship", "DefineSprite_234");
 		pirateship234.setOrigin(0, 0);
+		pirateship234.setDepth(191682);
 
 		// pirateship236
 		const pirateship236 = this.add.image(1329, 310.2, "pirateship", "DefineSprite_236");
 		pirateship236.setOrigin(0, 0);
+		pirateship236.setDepth(215665);
 
 		// pirateship200
 		const pirateship200 = this.add.image(127.6399, 312.3043, "pirateship", "DefineSprite_200");
 		pirateship200.setOrigin(0, 0);
+		pirateship200.setDepth(180092);
 
 		// pirateship2002
 		const pirateship2002 = this.add.image(115.6399, 245.3043, "pirateship", "DefineSprite_200");
 		pirateship2002.setOrigin(0, 0);
+		pirateship2002.setDepth(180092);
 
 		// pirateship190
 		const pirateship190 = this.add.image(82.1914, 374.2251, "pirateship", "DefineSprite_190");
@@ -121,6 +135,7 @@ export class PirateShipScene extends RoomScene {
 		pirateship190.scaleX = 1.0051;
 		pirateship190.scaleY = 1.0076;
 		pirateship190.angle = -5.7689;
+		pirateship190.setDepth(180092);
 
 		// pirateship186
 		const pirateship186 = this.add.image(54.2914, 429.8251, "pirateship", "DefineSprite_186");
@@ -128,96 +143,117 @@ export class PirateShipScene extends RoomScene {
 		pirateship186.scaleX = 1.1846;
 		pirateship186.scaleY = 1.1918;
 		pirateship186.angle = -5.7689;
+		pirateship186.setDepth(180092);
 
 		// pirateship192
 		const pirateship192 = this.add.image(98.4, 346.1, "pirateship", "DefineSprite_192");
 		pirateship192.setOrigin(0, 0);
+		pirateship192.setDepth(180092);
 
 		// pirateship1922
 		const pirateship1922 = this.add.image(130.4, 228.1, "pirateship", "DefineSprite_192");
 		pirateship1922.setOrigin(0, 0);
+		pirateship1922.setDepth(180092);
 
 		// pirateship1923
 		const pirateship1923 = this.add.image(128.4, 207.1, "pirateship", "DefineSprite_192");
 		pirateship1923.setOrigin(0, 0);
+		pirateship1923.setDepth(180092);
 
 		// pirateship244
 		const pirateship244 = this.add.image(-5.3, 397.6, "pirateship", "DefineSprite_244");
 		pirateship244.setOrigin(0, 0);
+		pirateship244.setDepth(362400);
 
 		// pirateship246
 		const pirateship246 = this.add.image(324.2, 331, "pirateship", "DefineSprite_246");
 		pirateship246.setOrigin(0, 0);
+		pirateship246.setDepth(214184);
 
 		// pirateship249
 		const pirateship249 = this.add.image(673.2, 84.3, "pirateship", "DefineSprite_249");
 		pirateship249.setOrigin(0, 0);
+		pirateship249.setDepth(238381);
 
 		// pirateshipDoorwall
 		const pirateshipDoorwall = this.add.sprite(373.5, 359.8, "pirateship", "DefineSprite_264/DefineSprite_264_0001");
 		pirateshipDoorwall.setOrigin(0, 0);
+		pirateshipDoorwall.setDepth(210256);
 
 		// pirateshipShipholdBtn
 		const pirateshipShipholdBtn = this.add.image(464.1, 423.7, "pirateship", "Shape_257");
 		pirateshipShipholdBtn.setOrigin(0, 0);
 		pirateshipShipholdBtn.alpha = 0.001;
+		pirateshipShipholdBtn.setDepth(210256);
 
 		// pirateshipShipholdBtnDownOver
 		const pirateshipShipholdBtnDownOver = this.add.image(461, 423, "pirateship", "Shape_253");
 		pirateshipShipholdBtnDownOver.setOrigin(0, 0);
 		pirateshipShipholdBtnDownOver.visible = false;
+		pirateshipShipholdBtnDownOver.setDepth(210256);
 
 		// pirateshipShipholdBtnUp
 		const pirateshipShipholdBtnUp = this.add.image(465, 418.3, "pirateship", "Shape_252");
 		pirateshipShipholdBtnUp.setOrigin(0, 0);
+		pirateshipShipholdBtnUp.setDepth(210256);
 
 		// pirateshipShipholdBtnDownOver2
 		const pirateshipShipholdBtnDownOver2 = this.add.image(470.1, 369.6, "pirateship", "Shape_254");
 		pirateshipShipholdBtnDownOver2.setOrigin(0, 0);
 		pirateshipShipholdBtnDownOver2.visible = false;
+		pirateshipShipholdBtnDownOver2.setDepth(210256);
 
 		// pirateshipShipholdBtnDownOver3
 		const pirateshipShipholdBtnDownOver3 = this.add.image(428.6, 507.1, "pirateship", "Shape_255");
 		pirateshipShipholdBtnDownOver3.setOrigin(0, 0);
 		pirateshipShipholdBtnDownOver3.visible = false;
+		pirateshipShipholdBtnDownOver3.setDepth(210256);
 
 		// pirateshipShipholdBtnDownOver4
 		const pirateshipShipholdBtnDownOver4 = this.add.image(494.4, 421.2, "pirateship", "Shape_256");
 		pirateshipShipholdBtnDownOver4.setOrigin(0, 0);
 		pirateshipShipholdBtnDownOver4.visible = false;
+		pirateshipShipholdBtnDownOver4.setDepth(210256);
 
 		// pirateship267
 		const pirateship267 = this.add.image(1038.5, 344, "pirateship", "DefineSprite_267");
 		pirateship267.setOrigin(0, 0);
+		pirateship267.setDepth(187544);
 
 		// pirateshipForeground
 		const pirateshipForeground = this.add.image(446.6, -20, "pirateship", "pirateship_foreground_idle_0001");
 		pirateshipForeground.setOrigin(0, 0);
+		pirateshipForeground.setDepth(900001);
 
 		// pirateshipForeground2
 		const pirateshipForeground2 = this.add.sprite(418.8, 61.0796, "pirateship", "pirateship_foreground_2_idle_0001");
 		pirateshipForeground2.setOrigin(0, 0);
+		pirateshipForeground2.setDepth(900001);
 
 		// pirateshipForeground3
 		const pirateshipForeground3 = this.add.sprite(485.1427, 79.4498, "pirateship", "pirateship_foreground_3_idle_0001");
 		pirateshipForeground3.setOrigin(0, 0);
+		pirateshipForeground3.setDepth(900001);
 
 		// pirateshipLadderBtn
 		const pirateshipLadderBtn = this.add.image(699.9, -6.0146, "pirateship", "Shape_290");
 		pirateshipLadderBtn.setOrigin(0, 0);
 		pirateshipLadderBtn.scaleY = 1.0001;
 		pirateshipLadderBtn.alpha = 0.001;
+		pirateshipLadderBtn.setDepth(900001);
 
 		// pirateshipLadderBtnDownOverUp
 		const pirateshipLadderBtnDownOverUp = this.add.image(760.9, 130.4, "pirateship", "Shape_271");
 		pirateshipLadderBtnDownOverUp.setOrigin(0, 0);
 		pirateshipLadderBtnDownOverUp.scaleY = 1.0001;
+		pirateshipLadderBtnDownOverUp.setDepth(900001);
 
 		// pirateshipLadderBtnDownOver
 		const pirateshipLadderBtnDownOver = this.add.sprite(771.1, -80.2225, "pirateship", "DefineSprite_289/DefineSprite_289_0001");
 		pirateshipLadderBtnDownOver.setOrigin(0, 0);
 		pirateshipLadderBtnDownOver.scaleY = 1.0001;
 		pirateshipLadderBtnDownOver.visible = false;
+		pirateshipLadderBtnDownOver.setDepth(900001);
 
 		// pirateshipBlock
 		const pirateshipBlock = this.add.image(0, 0, "pirateship", "DefineSprite_320");
@@ -239,6 +275,7 @@ export class PirateShipScene extends RoomScene {
 		// pirateshipInterface
 		const pirateshipInterface = this.add.image(239, -81, "pirateship", "DefineSprite_327");
 		pirateshipInterface.setOrigin(0, 0);
+		pirateshipInterface.setDepth(900002);
 
 		// Creating animations starts here
 		createAnimation({
@@ -310,10 +347,12 @@ export class PirateShipScene extends RoomScene {
 		pirateShipWalkingTriggerPng.alphaBottomRight = 0.001;
 
 		// pirateShipBeachTriggerPng
-		const pirateShipBeachTriggerPng = this.createTriggerArea([[831.2, 677.9, 991.2, 677.9, 1027.2, 807.9, 867.2, 807.9]]);
+		const pirateShipBeachTriggerPng = this.add.image(930, 743, "pirateship-hit-triggers", "pirateShipBeachTriggerPng");
+		pirateShipBeachTriggerPng.visible = false;
 
 		// pirateShipShipHoldTrigger
-		const pirateShipShipHoldTrigger = this.createTriggerArea([[484, 426, 641.2, 426, 641.2, 566, 454, 566]]);
+		const pirateShipShipHoldTrigger = this.add.image(548, 496, "pirateship-hit-triggers", "pirateShipShipHoldTrigger");
+		pirateShipShipHoldTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "pirateship_walking_trigger");
 

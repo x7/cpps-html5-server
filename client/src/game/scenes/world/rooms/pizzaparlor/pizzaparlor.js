@@ -42,6 +42,13 @@ export class PizzaParlorScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "pizzaparlor-hit-triggers",
+			paths: ["assets/world/rooms/pizzaparlor/pizzaparlor-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "pizza_parlor_walking_trigger0001",
@@ -215,22 +222,27 @@ export class PizzaParlorScene extends RoomScene {
 		// pizzaparlor163
 		const pizzaparlor163 = this.add.image(485.5, 189.4, "pizzaparlor", "DefineSprite_163");
 		pizzaparlor163.setOrigin(0, 0);
+		pizzaparlor163.setDepth(170268);
 
 		// pizzaparlor165
 		const pizzaparlor165 = this.add.image(896.9, 257.2, "pizzaparlor", "DefineSprite_165");
 		pizzaparlor165.setOrigin(0, 0);
+		pizzaparlor165.setDepth(171468);
 
 		// pizzaparlor167
 		const pizzaparlor167 = this.add.image(980.1, 405.3, "pizzaparlor", "DefineSprite_167");
 		pizzaparlor167.setOrigin(0, 0);
+		pizzaparlor167.setDepth(239512);
 
 		// pizzaparlor169
 		const pizzaparlor169 = this.add.image(848.1, 519.6, "pizzaparlor", "DefineSprite_169");
 		pizzaparlor169.setOrigin(0, 0);
+		pizzaparlor169.setDepth(295450);
 
 		// pizzaparlor171
 		const pizzaparlor171 = this.add.image(619.8, 383.2, "pizzaparlor", "DefineSprite_171");
 		pizzaparlor171.setOrigin(0, 0);
+		pizzaparlor171.setDepth(228334);
 
 		// pizzaparlor1712
 		const pizzaparlor1712 = this.add.image(862.7, 345, "pizzaparlor", "DefineSprite_171");
@@ -238,6 +250,7 @@ export class PizzaParlorScene extends RoomScene {
 		pizzaparlor1712.scaleX = 1.0092;
 		pizzaparlor1712.scaleY = -1.0054;
 		pizzaparlor1712.angle = 180;
+		pizzaparlor1712.setDepth(209406);
 
 		// pizzaparlor173
 		const pizzaparlor173 = this.add.image(956.8509, 495.8314, "pizzaparlor", "DefineSprite_173");
@@ -245,11 +258,13 @@ export class PizzaParlorScene extends RoomScene {
 		pizzaparlor173.scaleX = 1.0023;
 		pizzaparlor173.scaleY = 1.0006;
 		pizzaparlor173.angle = 4.0005;
+		pizzaparlor173.setDepth(314517);
 
 		// pizzaparlor1732
 		const pizzaparlor1732 = this.add.image(670.9013, 446.3782, "pizzaparlor", "DefineSprite_173");
 		pizzaparlor1732.setOrigin(0, 0);
 		pizzaparlor1732.scaleY = 0.9994;
+		pizzaparlor1732.setDepth(286378);
 
 		// pizzaparlor175
 		const pizzaparlor175 = this.add.image(755.3643, 419.4188, "pizzaparlor", "DefineSprite_175");
@@ -257,34 +272,42 @@ export class PizzaParlorScene extends RoomScene {
 		pizzaparlor175.scaleX = 1.0093;
 		pizzaparlor175.scaleY = 1.0078;
 		pizzaparlor175.angle = 2.4958;
+		pizzaparlor175.setDepth(286378);
 
 		// pizzaparlor177
 		const pizzaparlor177 = this.add.image(667.4306, 467.4309, "pizzaparlor", "DefineSprite_177");
 		pizzaparlor177.setOrigin(0, 0);
+		pizzaparlor177.setDepth(286378);
 
 		// pizzaparlor180
 		const pizzaparlor180 = this.add.image(1174.4, 486.7, "pizzaparlor", "DefineSprite_180");
 		pizzaparlor180.setOrigin(0, 0);
+		pizzaparlor180.setDepth(271656);
 
 		// pizzaparlor182
 		const pizzaparlor182 = this.add.image(1216.9, -11.3, "pizzaparlor", "DefineSprite_182");
 		pizzaparlor182.setOrigin(0, 0);
+		pizzaparlor182.setDepth(213686);
 
 		// pizzaparlor184
 		const pizzaparlor184 = this.add.image(1239.7, 434.8, "pizzaparlor", "DefineSprite_184");
 		pizzaparlor184.setOrigin(0, 0);
+		pizzaparlor184.setDepth(220638);
 
 		// pizzaparlor186
 		const pizzaparlor186 = this.add.image(1424.3, 488.5, "pizzaparlor", "DefineSprite_186");
 		pizzaparlor186.setOrigin(0, 0);
+		pizzaparlor186.setDepth(282729);
 
 		// pizzaparlor189
 		const pizzaparlor189 = this.add.image(1185.8, 41.6, "pizzaparlor", "DefineSprite_189");
 		pizzaparlor189.setOrigin(0, 0);
+		pizzaparlor189.setDepth(293677);
 
 		// pizzaparlorDesk191
 		const pizzaparlorDesk191 = this.add.image(280, 353.8, "pizzaparlor", "DefineSprite_191");
 		pizzaparlorDesk191.setOrigin(0, 0);
+		pizzaparlorDesk191.setDepth(221182);
 
 		// pizzaparlorRegister
 		const pizzaparlorRegister = this.add.sprite(288.1, 265.3, "pizzaparlor", "DefineSprite_207/DefineSprite_207_0001");
@@ -319,22 +342,27 @@ export class PizzaParlorScene extends RoomScene {
 		// pizzaparlor212
 		const pizzaparlor212 = this.add.image(457.2, 400.2, "pizzaparlor", "DefineSprite_212");
 		pizzaparlor212.setOrigin(0, 0);
+		pizzaparlor212.setDepth(205248);
 
 		// pizzaparlor2122
 		const pizzaparlor2122 = this.add.image(460.2, 482.6, "pizzaparlor", "DefineSprite_212");
 		pizzaparlor2122.setOrigin(0, 0);
+		pizzaparlor2122.setDepth(246250);
 
 		// pizzaparlor216
 		const pizzaparlor216 = this.add.image(165.1, 409.6, "pizzaparlor", "DefineSprite_216");
 		pizzaparlor216.setOrigin(0, 0);
+		pizzaparlor216.setDepth(285161);
 
 		// pizzaparlor220
 		const pizzaparlor220 = this.add.image(-120.3, 328.9, "pizzaparlor", "DefineSprite_220");
 		pizzaparlor220.setOrigin(0, 0);
+		pizzaparlor220.setDepth(396352);
 
 		// pizzaparlorForeground242
 		const pizzaparlorForeground242 = this.add.image(44.4, -36.3, "pizzaparlor", "DefineSprite_242");
 		pizzaparlorForeground242.setOrigin(0, 0);
+		pizzaparlorForeground242.setDepth(900001);
 
 		// pizzaparlorBlock
 		const pizzaparlorBlock = this.add.sprite(0, 0, "pizzaparlor", "DefineSprite_247/DefineSprite_247_0001");
@@ -492,12 +520,14 @@ export class PizzaParlorScene extends RoomScene {
 		pizzaParlorWalkingTrigger0001Png.alphaBottomRight = 0.001;
 
 		// pizzaParlorPlazaTrigger
-		const pizzaParlorPlazaTrigger = this.createTriggerArea([[604, 290, 924, 290, 924, 330, 604, 330]]);
+		const pizzaParlorPlazaTrigger = this.add.image(764, 310, "pizzaparlor-hit-triggers", "pizzaParlorPlazaTrigger");
+		pizzaParlorPlazaTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "pizza_parlor_walking_trigger0001");
 
 		// pizzaparlorPizzatronGameTrigger
-		const pizzaparlorPizzatronGameTrigger = this.createTriggerArea([[250, 290, 420, 290, 420, 330, 250, 330]]);
+		const pizzaparlorPizzatronGameTrigger = this.add.image(335, 310, "pizzaparlor-hit-triggers", "pizzaparlorPizzatronGameTrigger");
+		pizzaparlorPizzatronGameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([pizzaParlorWalkingTrigger0001Png, () => {

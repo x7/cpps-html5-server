@@ -27,6 +27,13 @@ export class HiddenLakeScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "hiddenlake-hit-triggers",
+			paths: ["assets/world/rooms/hiddenlake/hiddenlake-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "hidden_lake_walking_trigger",
@@ -191,147 +198,183 @@ export class HiddenLakeScene extends RoomScene {
 		hiddenlake91.scaleX = 1.0037;
 		hiddenlake91.scaleY = -1.0047;
 		hiddenlake91.angle = 180;
+		hiddenlake91.setDepth(145144);
 
 		// hiddenlake93
 		const hiddenlake93 = this.add.image(251.6, 288.7, "hiddenlake", "DefineSprite_93");
 		hiddenlake93.setOrigin(0, 0);
+		hiddenlake93.setDepth(151163);
 
 		// hiddenlake95
 		const hiddenlake95 = this.add.image(561.5, 254.9, "hiddenlake", "DefineSprite_95");
 		hiddenlake95.setOrigin(0, 0);
+		hiddenlake95.setDepth(153305);
 
 		// hiddenlake97
 		const hiddenlake97 = this.add.image(284, 334.5, "hiddenlake", "DefineSprite_97");
 		hiddenlake97.setOrigin(0, 0);
+		hiddenlake97.setDepth(174164);
 
 		// hiddenlake99
 		const hiddenlake99 = this.add.image(192, 250.5, "hiddenlake", "DefineSprite_99");
 		hiddenlake99.setOrigin(0, 0);
+		hiddenlake99.setDepth(164115);
 
 		// hiddenlake101
 		const hiddenlake101 = this.add.image(523.1, 301.5, "hiddenlake", "DefineSprite_101");
 		hiddenlake101.setOrigin(0, 0);
+		hiddenlake101.setDepth(213288);
 
 		// hiddenlake103
 		const hiddenlake103 = this.add.image(433, 413.4, "hiddenlake", "DefineSprite_103");
 		hiddenlake103.setOrigin(0, 0);
+		hiddenlake103.setDepth(224263);
 
 		// hiddenlake105
 		const hiddenlake105 = this.add.image(-21.5, 276.5, "hiddenlake", "DefineSprite_105");
 		hiddenlake105.setOrigin(0, 0);
+		hiddenlake105.setDepth(285023);
 
 		// hiddenlake65
 		const hiddenlake65 = this.add.image(15.5, 588, "hiddenlake", "DefineSprite_65");
 		hiddenlake65.setOrigin(0, 0);
+		hiddenlake65.setDepth(301044);
 
 		// hiddenlake652
 		const hiddenlake652 = this.add.image(9.4, 622.9, "hiddenlake", "DefineSprite_65");
 		hiddenlake652.setOrigin(0, 0);
+		hiddenlake652.setDepth(301044);
 
 		// hiddenlake108
 		const hiddenlake108 = this.add.image(-21.5, 549.9, "hiddenlake", "DefineSprite_108");
 		hiddenlake108.setOrigin(0, 0);
+		hiddenlake108.setDepth(329031);
 
 		// hiddenlake111
 		const hiddenlake111 = this.add.image(68.1, 669.8, "hiddenlake", "DefineSprite_111");
 		hiddenlake111.setOrigin(0, 0);
+		hiddenlake111.setDepth(367110);
 
 		// hiddenlake115
 		const hiddenlake115 = this.add.image(0, 652.1, "hiddenlake", "DefineSprite_115");
 		hiddenlake115.setOrigin(0, 0);
+		hiddenlake115.setDepth(419088);
 
 		// hiddenlake117
 		const hiddenlake117 = this.add.image(544.8, 467.7, "hiddenlake", "DefineSprite_117");
 		hiddenlake117.setOrigin(0, 0);
+		hiddenlake117.setDepth(275165);
 
 		// hiddenlake119
 		const hiddenlake119 = this.add.image(453.9, 480.2, "hiddenlake", "DefineSprite_119");
 		hiddenlake119.setOrigin(0, 0);
+		hiddenlake119.setDepth(285165);
 
 		// hiddenlake121
 		const hiddenlake121 = this.add.image(377.6, 510.6, "hiddenlake", "DefineSprite_121");
 		hiddenlake121.setOrigin(0, 0);
+		hiddenlake121.setDepth(305165);
 
 		// hiddenlake123
 		const hiddenlake123 = this.add.image(413.4, 525.6, "hiddenlake", "DefineSprite_123");
 		hiddenlake123.setOrigin(0, 0);
+		hiddenlake123.setDepth(315165);
 
 		// hiddenlake125
 		const hiddenlake125 = this.add.image(543.3, 575.6, "hiddenlake", "DefineSprite_125");
 		hiddenlake125.setOrigin(0, 0);
+		hiddenlake125.setDepth(345165);
 
 		// hiddenlake127
 		const hiddenlake127 = this.add.image(575.5, 590.9, "hiddenlake", "DefineSprite_127");
 		hiddenlake127.setOrigin(0, 0);
+		hiddenlake127.setDepth(355165);
 
 		// hiddenlake129
 		const hiddenlake129 = this.add.image(608.1, 605.6, "hiddenlake", "DefineSprite_129");
 		hiddenlake129.setOrigin(0, 0);
+		hiddenlake129.setDepth(365165);
 
 		// hiddenlake131
 		const hiddenlake131 = this.add.image(606.5, 625.5, "hiddenlake", "DefineSprite_131");
 		hiddenlake131.setOrigin(0, 0);
+		hiddenlake131.setDepth(375165);
 
 		// hiddenlake133
 		const hiddenlake133 = this.add.image(542, 665.6, "hiddenlake", "DefineSprite_133");
 		hiddenlake133.setOrigin(0, 0);
+		hiddenlake133.setDepth(395165);
 
 		// hiddenlake135
 		const hiddenlake135 = this.add.image(480.3, 559.3, "hiddenlake", "DefineSprite_135");
 		hiddenlake135.setOrigin(0, 0);
+		hiddenlake135.setDepth(335165);
 
 		// hiddenlake137
 		const hiddenlake137 = this.add.image(518.4, 685.6, "hiddenlake", "DefineSprite_137");
 		hiddenlake137.setOrigin(0, 0);
+		hiddenlake137.setDepth(405165);
 
 		// hiddenlake139
 		const hiddenlake139 = this.add.image(545.7, 705.6, "hiddenlake", "DefineSprite_139");
 		hiddenlake139.setOrigin(0, 0);
+		hiddenlake139.setDepth(415165);
 
 		// hiddenlake141
 		const hiddenlake141 = this.add.image(626.8, 725.6, "hiddenlake", "DefineSprite_141");
 		hiddenlake141.setOrigin(0, 0);
+		hiddenlake141.setDepth(425165);
 
 		// hiddenlake143
 		const hiddenlake143 = this.add.image(662.1, 745.6, "hiddenlake", "DefineSprite_143");
 		hiddenlake143.setOrigin(0, 0);
+		hiddenlake143.setDepth(435165);
 
 		// hiddenlake145
 		const hiddenlake145 = this.add.image(684.2, 766, "hiddenlake", "DefineSprite_145");
 		hiddenlake145.setOrigin(0, 0);
+		hiddenlake145.setDepth(445165);
 
 		// hiddenlake147
 		const hiddenlake147 = this.add.image(979.6, 805.2, "hiddenlake", "DefineSprite_147");
 		hiddenlake147.setOrigin(0, 0);
+		hiddenlake147.setDepth(465165);
 
 		// hiddenlake149
 		const hiddenlake149 = this.add.image(624.2, 479.1, "hiddenlake", "DefineSprite_149");
 		hiddenlake149.setOrigin(0, 0);
+		hiddenlake149.setDepth(265165);
 
 		// hiddenlake151
 		const hiddenlake151 = this.add.image(378.6, 496.9, "hiddenlake", "DefineSprite_151");
 		hiddenlake151.setOrigin(0, 0);
+		hiddenlake151.setDepth(295165);
 
 		// hiddenlake153
 		const hiddenlake153 = this.add.image(441.6, 542.6, "hiddenlake", "DefineSprite_153");
 		hiddenlake153.setOrigin(0, 0);
+		hiddenlake153.setDepth(325165);
 
 		// hiddenlake155
 		const hiddenlake155 = this.add.image(591.9, 645.5, "hiddenlake", "DefineSprite_155");
 		hiddenlake155.setOrigin(0, 0);
+		hiddenlake155.setDepth(385165);
 
 		// hiddenlake157
 		const hiddenlake157 = this.add.image(762.3, 785.5, "hiddenlake", "DefineSprite_157");
 		hiddenlake157.setOrigin(0, 0);
+		hiddenlake157.setDepth(455165);
 
 		// hiddenlakeForeground
 		const hiddenlakeForeground = this.add.image(-21.5, -21.5, "hiddenlake", "DefineSprite_159");
 		hiddenlakeForeground.setOrigin(0, 0);
+		hiddenlakeForeground.setDepth(900001);
 
 		// hiddenlakePuffleWater
 		const hiddenlakePuffleWater = this.add.image(381.8, 468.9, "hiddenlake", "DefineSprite_161");
 		hiddenlakePuffleWater.setOrigin(0, 0);
 		hiddenlakePuffleWater.visible = false;
+		hiddenlakePuffleWater.setDepth(330476);
 
 		// hiddenlakeCavedig
 		const hiddenlakeCavedig = this.add.image(-43.8254, 302.9923, "hiddenlake", "DefineSprite_163");
@@ -517,13 +560,16 @@ export class HiddenLakeScene extends RoomScene {
 		hiddenLakeWalkingTriggerPng.alphaBottomRight = 0.001;
 
 		// hiddenLakeUnderwaterRoomTrigger
-		const hiddenLakeUnderwaterRoomTrigger = this.createTriggerArea([[1295.1, 655.2, 1339.7, 478.5, 1503.2, 528.6, 1447.6, 731.8]]);
+		const hiddenLakeUnderwaterRoomTrigger = this.add.image(1400, 605, "hiddenlake-hit-triggers", "hiddenLakeUnderwaterRoomTrigger");
+		hiddenLakeUnderwaterRoomTrigger.visible = false;
 
 		// hiddenLakeForestTrigger
-		const hiddenLakeForestTrigger = this.createTriggerArea([[545, 274, 267.2, 281.8, 333.5, 34.4, 527.1, 48.1]]);
+		const hiddenLakeForestTrigger = this.add.image(406, 158, "hiddenlake-hit-triggers", "hiddenLakeForestTrigger");
+		hiddenLakeForestTrigger.visible = false;
 
 		// hiddenLakeCaveMineTrigger
-		const hiddenLakeCaveMineTrigger = this.createTriggerArea([[222.4, 487.6, -43.8, 556.3, -43.8, 334.8, 146.7, 303]]);
+		const hiddenLakeCaveMineTrigger = this.add.image(90, 430, "hiddenlake-hit-triggers", "hiddenLakeCaveMineTrigger");
+		hiddenLakeCaveMineTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "hidden_lake_walking_trigger");
 

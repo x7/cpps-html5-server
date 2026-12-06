@@ -20,9 +20,9 @@ export class ClientPenguin extends Penguin {
         this.tokenExpire = null;
         this.coins = 0;
 
+        this.age = 0;
+        this.serverName = "";
         // TODO: load these from the server
-        this.age = 252;
-        this.serverName = "Blizzard";
         this.buddyCount = 20;
         this.maxBuddies = 100;
         this.musicMuted = false;
@@ -105,6 +105,10 @@ export class ClientPenguin extends Penguin {
         return this.age;
     }
 
+    setAge(age) {
+        this.age = age;
+    }
+
     getEpfMedals() {
         return this.epfMedals;
     }
@@ -115,6 +119,10 @@ export class ClientPenguin extends Penguin {
 
     getServerName() {
         return this.serverName;
+    }
+
+    setServerName(serverName) {
+        this.serverName = serverName;
     }
 
     getBuddyCount() {

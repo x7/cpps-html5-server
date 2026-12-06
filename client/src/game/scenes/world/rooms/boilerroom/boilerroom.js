@@ -31,6 +31,13 @@ export class BoilerRoomScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "boilerroom-hit-triggers",
+			paths: ["assets/world/rooms/boilerroom/boilerroom-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "boiler_room_walking_trigger",
@@ -73,26 +80,32 @@ export class BoilerRoomScene extends RoomScene {
 		// boilerroom51
 		const boilerroom51 = this.add.sprite(239.9, 126.9, "boilerroom", "DefineSprite_51/DefineSprite_51_0001");
 		boilerroom51.setOrigin(0, 0);
+		boilerroom51.setDepth(104130);
 
 		// boilerroomCab3
 		const boilerroomCab3 = this.add.sprite(735.1926, 479.3111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
 		boilerroomCab3.setOrigin(0, 0);
+		boilerroomCab3.setDepth(228437);
 
 		// boilerroomCab2
 		const boilerroomCab2 = this.add.sprite(738.2926, 404.6111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
 		boilerroomCab2.setOrigin(0, 0);
+		boilerroomCab2.setDepth(228437);
 
 		// boilerroomCab1
 		const boilerroomCab1 = this.add.sprite(740.9926, 329.8111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
 		boilerroomCab1.setOrigin(0, 0);
+		boilerroomCab1.setDepth(228437);
 
 		// boilerroomCab6
 		const boilerroomCab6 = this.add.sprite(851.1926, 479.3111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
 		boilerroomCab6.setOrigin(0, 0);
+		boilerroomCab6.setDepth(228437);
 
 		// boilerroomCab5
 		const boilerroomCab5 = this.add.sprite(854.2926, 404.6111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
 		boilerroomCab5.setOrigin(0, 0);
+		boilerroomCab5.setDepth(228437);
 
 		// boilerroomCab4
 		const boilerroomCab4 = this.add.sprite(856.9926, 329.8111, "boilerroom", "DefineSprite_62/DefineSprite_62_0001");
@@ -155,15 +168,18 @@ export class BoilerRoomScene extends RoomScene {
 		// boilerroomArchivesBtnUp
 		const boilerroomArchivesBtnUp = this.add.image(1379.5, 810.2, "boilerroom", "Shape_77");
 		boilerroomArchivesBtnUp.setOrigin(0, 0);
+		boilerroomArchivesBtnUp.setDepth(900002);
 
 		// boilerroomArchivesBtnDownOver
 		const boilerroomArchivesBtnDownOver = this.add.image(1379.5, 800, "boilerroom", "Shape_79");
 		boilerroomArchivesBtnDownOver.setOrigin(0, 0);
 		boilerroomArchivesBtnDownOver.visible = false;
+		boilerroomArchivesBtnDownOver.setDepth(900002);
 
 		// boilerroomArchivesBtnDownOverUp
 		const boilerroomArchivesBtnDownOverUp = this.add.image(1383.5, 814.2, "boilerroom", "Shape_78");
 		boilerroomArchivesBtnDownOverUp.setOrigin(0, 0);
+		boilerroomArchivesBtnDownOverUp.setDepth(900002);
 
 		// boilerroomArchivesBtnDownOver2
 		const boilerroomArchivesBtnDownOver2 = this.add.image(1395.8, 804, "boilerroom", "Shape_80");
@@ -216,10 +232,12 @@ export class BoilerRoomScene extends RoomScene {
 		boilerRoomWalkingTrigger.alphaBottomRight = 0.001;
 
 		// boilerRoomDanceClubTrigger
-		const boilerRoomDanceClubTrigger = this.createTriggerArea([[1198.3, 594.9, 937.1, 594.9, 979.1, 500.1, 1132.3, 500.1]]);
+		const boilerRoomDanceClubTrigger = this.add.image(1068, 548, "boilerroom-hit-triggers", "boilerRoomDanceClubTrigger");
+		boilerRoomDanceClubTrigger.visible = false;
 
 		// boilerRoomCaveTrigger
-		const boilerRoomCaveTrigger = this.createTriggerArea([[688.9, 494.4, 688.9, 567, 525, 611, 469, 494.4]]);
+		const boilerRoomCaveTrigger = this.add.image(579, 553, "boilerroom-hit-triggers", "boilerRoomCaveTrigger");
+		boilerRoomCaveTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "boiler_room_walking_trigger");
 

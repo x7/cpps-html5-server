@@ -33,6 +33,13 @@ export class SkiVillageScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "skivillage-hit-triggers",
+			paths: ["assets/world/rooms/skivillage/skivillage-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "ski_village_walking_trigger",
 			paths: ["assets/world/rooms/skivillage/ski_village_walking_trigger.png"]
@@ -133,19 +140,23 @@ export class SkiVillageScene extends RoomScene {
 		// skivillage289
 		const skivillage289 = this.add.image(1338.7, 577.9, "skivillage", "DefineSprite_289");
 		skivillage289.setOrigin(0, 0);
+		skivillage289.setDepth(314692);
 
 		// skivillageTour
 		const skivillageTour = this.add.sprite(79.2, 399.5, "skivillage", "DefineSprite_331/DefineSprite_331_0001");
 		skivillageTour.setOrigin(0, 0);
+		skivillageTour.setDepth(323129);
 
 		// skivillageTourBtn
 		const skivillageTourBtn = this.add.image(93.1, 414.1, "skivillage", "Shape_328");
 		skivillageTourBtn.setOrigin(0, 0);
 		skivillageTourBtn.alpha = 0.001;
+		skivillageTourBtn.setDepth(323129);
 
 		// skivillageForeground333
 		const skivillageForeground333 = this.add.image(-26.1, 713.3, "skivillage", "DefineSprite_333");
 		skivillageForeground333.setOrigin(0, 0);
+		skivillageForeground333.setDepth(900001);
 
 		// skivillageBlock
 		const skivillageBlock = this.add.image(0, 0, "skivillage", "DefineSprite_336");
@@ -266,22 +277,28 @@ export class SkiVillageScene extends RoomScene {
 		skiVillageWalkingTrigger.alphaBottomRight = 0.001;
 
 		// skiVillageSkiMountainTrigger
-		const skiVillageSkiMountainTrigger = this.createTriggerArea([[181, 537, 335, 454, 456.7, 493.7, 403.1, 533.4, 369.7, 556.4, 338.2, 573.6, 328.8, 577.3, 311.8, 581.8, 303.7, 582.6, 286.3, 581.8, 267.4, 577.4, 239.8, 566.4]]);
+		const skiVillageSkiMountainTrigger = this.add.image(319, 519, "skivillage-hit-triggers", "skiVillageSkiMountainTrigger");
+		skiVillageSkiMountainTrigger.visible = false;
 
 		// skiVillageDocksTrigger
-		const skiVillageDocksTrigger = this.createTriggerArea([[1520, 840, 1390, 840, 1390, 530, 1520, 530]]);
+		const skiVillageDocksTrigger = this.add.image(1455, 685, "skivillage-hit-triggers", "skiVillageDocksTrigger");
+		skiVillageDocksTrigger.visible = false;
 
 		// skiVillageBeachTrigger
-		const skiVillageBeachTrigger = this.createTriggerArea([[410, 960, 90, 960, 160.2, 740.1, 410, 882.6]]);
+		const skiVillageBeachTrigger = this.add.image(250, 850, "skivillage-hit-triggers", "skiVillageBeachTrigger");
+		skiVillageBeachTrigger.visible = false;
 
 		// skiVillageEpfTrigger
-		const skiVillageEpfTrigger = this.createTriggerArea([[1368.7, 504, 1376.2, 512.8, 1379.8, 521.3, 1379.4, 529.4, 1375.2, 536.4, 1371.8, 539.1, 1362.4, 543.3, 1349.7, 545.4, 1335.8, 545.2, 1321, 542.7, 1305.6, 538, 1285.8, 528.1, 1275.2, 519.8, 1267.7, 510.9, 1264.2, 502.4, 1263.9, 498.3, 1266.2, 490.6, 1268.8, 487.3, 1276.4, 482.3, 1294.2, 478.4, 1308.2, 478.5, 1323, 481.1, 1345.5, 488.7, 1358.2, 495.6]]);
+		const skiVillageEpfTrigger = this.add.image(1322, 512, "skivillage-hit-triggers", "skiVillageEpfTrigger");
+		skiVillageEpfTrigger.visible = false;
 
 		// skiVillagePuffleWildTrigger
-		const skiVillagePuffleWildTrigger = this.createTriggerArea([[887.2, 379.1, 855.1, 405.9, 816.7, 426.1, 771.9, 439.6, 720.7, 446.4, 663.1, 446.6, 599.1, 440.1, 599.1, 368.1, 853.2, 368.1]]);
+		const skiVillagePuffleWildTrigger = this.add.image(744, 408, "skivillage-hit-triggers", "skiVillagePuffleWildTrigger");
+		skiVillagePuffleWildTrigger.visible = false;
 
 		// skiVillageSkiLodgeTrigger
-		const skiVillageSkiLodgeTrigger = this.createTriggerArea([[1053.3, 387.4, 1061.8, 395.3, 1066.4, 403.3, 1066.9, 411.4, 1063.6, 418.8, 1056.6, 424.7, 1051.7, 427.1, 1039.4, 430.8, 1025.6, 432.4, 1010.6, 431.8, 994.7, 429, 973.9, 421.5, 962.4, 414.5, 953.8, 406.6, 949.2, 398.6, 948.5, 394.6, 949.9, 386.6, 955.1, 379.9, 964, 374.7, 983, 370.1, 997.4, 369.7, 1020.9, 373.1, 1041.8, 380.5]]);
+		const skiVillageSkiLodgeTrigger = this.add.image(1008, 401, "skivillage-hit-triggers", "skiVillageSkiLodgeTrigger");
+		skiVillageSkiLodgeTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "ski_village_walking_trigger");
 

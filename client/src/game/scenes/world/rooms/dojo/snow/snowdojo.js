@@ -104,28 +104,34 @@ export class SnowDojoScene extends RoomScene {
 		// snowdojoMound309
 		const snowdojoMound309 = this.add.image(-44.9, 302.5, "snowdojo", "DefineSprite_309");
 		snowdojoMound309.setOrigin(0, 0);
+		snowdojoMound309.setDepth(308208);
 
 		// snowdojoDojoBtn
 		const snowdojoDojoBtn = this.add.image(-28.7, 508.7, "snowdojo", "Shape_312");
 		snowdojoDojoBtn.setOrigin(0, 0);
 		snowdojoDojoBtn.alpha = 0.001;
+		snowdojoDojoBtn.setDepth(308208);
 
 		// snowdojoDojoBtnDownOver
 		const snowdojoDojoBtnDownOver = this.add.image(23.5, 551.4, "snowdojo", "DefineSprite_311");
 		snowdojoDojoBtnDownOver.setOrigin(0, 0);
 		snowdojoDojoBtnDownOver.visible = false;
+		snowdojoDojoBtnDownOver.setDepth(308208);
 
 		// snowdojoMound318
 		const snowdojoMound318 = this.add.image(145, 623, "snowdojo", "DefineSprite_318");
 		snowdojoMound318.setOrigin(0, 0);
+		snowdojoMound318.setDepth(308208);
 
 		// snowdojo321
 		const snowdojo321 = this.add.image(668.4, 445.8, "snowdojo", "DefineSprite_321");
 		snowdojo321.setOrigin(0, 0);
+		snowdojo321.setDepth(231341);
 
 		// snowdojo323
 		const snowdojo323 = this.add.image(885.3, 546.1, "snowdojo", "DefineSprite_323");
 		snowdojo323.setOrigin(0, 0);
+		snowdojo323.setDepth(282451);
 
 		// snowdojoGameBtn
 		const snowdojoGameBtn = this.add.image(1055.2, 364.7, "snowdojo", "Shape_326");
@@ -144,6 +150,7 @@ export class SnowDojoScene extends RoomScene {
 		// snowdojoForeground
 		const snowdojoForeground = this.add.image(-38.7, 624.9, "snowdojo", "DefineSprite_335");
 		snowdojoForeground.setOrigin(0, 0);
+		snowdojoForeground.setDepth(900001);
 
 		// snowdojoGameBtn2
 		const snowdojoGameBtn2 = this.add.image(820.4, 230.1, "snowdojo", "Shape_336");

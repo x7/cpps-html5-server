@@ -24,7 +24,8 @@ public class PenguinModal {
                 password TEXT NOT NULL,
                 email_address TEXT NOT NULL,
                 color INTEGER NOT NULL DEFAULT 1,
-                coins INTEGER NOT NULL DEFAULT 500
+                coins INTEGER NOT NULL DEFAULT 500,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
             CREATE UNIQUE INDEX IF NOT EXISTS penguins_username_unique ON penguins (LOWER(username));
         """;
@@ -88,6 +89,7 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS pin INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS background INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS coins INTEGER NOT NULL DEFAULT 500;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
         """;
 
         try(Statement statement = connection.createStatement()) {

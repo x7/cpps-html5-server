@@ -41,6 +41,13 @@ export class PuffleParkScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "pufflepark-hit-triggers",
+			paths: ["assets/world/rooms/pufflepark/pufflepark-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "puffle_park_walking_trigger",
@@ -114,127 +121,158 @@ export class PuffleParkScene extends RoomScene {
 		// puffleparkFoodBowl02
 		const puffleparkFoodBowl02 = this.add.image(122.6, -312.1, "pufflepark", "pufflepark_food_bowl02_idle_0001");
 		puffleparkFoodBowl02.setOrigin(0, 0);
+		puffleparkFoodBowl02.setDepth(151277);
 
 		// puffleparkFoodBowl01
 		const puffleparkFoodBowl01 = this.add.image(15.2, -296.9, "pufflepark", "pufflepark_food_bowl01_idle_0001");
 		puffleparkFoodBowl01.setOrigin(0, 0);
+		puffleparkFoodBowl01.setDepth(159223);
 
 		// puffleparkPuffleTreeBack
 		const puffleparkPuffleTreeBack = this.add.sprite(1038.2, 193.7, "pufflepark", "DefineSprite_377/DefineSprite_377_0001");
 		puffleparkPuffleTreeBack.setOrigin(0, 0);
+		puffleparkPuffleTreeBack.setDepth(120577);
 
 		// pufflepark379
 		const pufflepark379 = this.add.image(820.7, 202.5, "pufflepark", "DefineSprite_379");
 		pufflepark379.setOrigin(0, 0);
+		pufflepark379.setDepth(163441);
 
 		// pufflepark381
 		const pufflepark381 = this.add.image(833.8, 337, "pufflepark", "DefineSprite_381");
 		pufflepark381.setOrigin(0, 0);
+		pufflepark381.setDepth(192475);
 
 		// pufflepark385
 		const pufflepark385 = this.add.image(716.7, 328.1, "pufflepark", "DefineSprite_385");
 		pufflepark385.setOrigin(0, 0);
+		pufflepark385.setDepth(194414);
 
 		// pufflepark387
 		const pufflepark387 = this.add.image(718, 397.4, "pufflepark", "DefineSprite_387");
 		pufflepark387.setOrigin(0, 0);
+		pufflepark387.setDepth(226417);
 
 		// pufflepark389
 		const pufflepark389 = this.add.image(925.6, 408.8, "pufflepark", "DefineSprite_389");
 		pufflepark389.setOrigin(0, 0);
+		pufflepark389.setDepth(209517);
 
 		// puffleparkPuffleToyComp
 		const puffleparkPuffleToyComp = this.add.sprite(1039.2, 143.8, "pufflepark", "DefineSprite_398/DefineSprite_398_0001");
 		puffleparkPuffleToyComp.setOrigin(0, 0);
+		puffleparkPuffleToyComp.setDepth(124534);
 
 		// puffleparkPuffleTreeFront400
 		const puffleparkPuffleTreeFront400 = this.add.image(1269, 476.3, "pufflepark", "DefineSprite_400");
 		puffleparkPuffleTreeFront400.setOrigin(0, 0);
+		puffleparkPuffleTreeFront400.setDepth(278567);
 
 		// puffleparkRestingTree
 		const puffleparkRestingTree = this.add.sprite(995.2, 205, "pufflepark", "DefineSprite_405/DefineSprite_405_0001");
 		puffleparkRestingTree.setOrigin(0, 0);
+		puffleparkRestingTree.setDepth(278567);
 
 		// puffleparkPlaySignComp
 		const puffleparkPlaySignComp = this.add.image(1220.7, 556, "pufflepark", "pufflepark_play_sign_comp_idle_0001");
 		puffleparkPlaySignComp.setOrigin(0, 0);
+		puffleparkPlaySignComp.setDepth(278567);
 
 		// puffleparkPlaySignComp2
 		const puffleparkPlaySignComp2 = this.add.sprite(1204.4, 477.4, "pufflepark", "pufflepark_play_sign_comp_2_idle_0001");
 		puffleparkPlaySignComp2.setOrigin(0, 0);
+		puffleparkPlaySignComp2.setDepth(278567);
 
 		// puffleparkPuffleTreeFront419
 		const puffleparkPuffleTreeFront419 = this.add.image(948.2, 553.7, "pufflepark", "DefineSprite_419");
 		puffleparkPuffleTreeFront419.setOrigin(0, 0);
+		puffleparkPuffleTreeFront419.setDepth(278567);
 
 		// puffleparkPole
 		const puffleparkPole = this.add.sprite(1203.2, 173.2, "pufflepark", "DefineSprite_424/DefineSprite_424_0001");
 		puffleparkPole.setOrigin(0, 0);
+		puffleparkPole.setDepth(278567);
 
 		// pufflepark427
 		const pufflepark427 = this.add.image(1071.6, 608.4, "pufflepark", "DefineSprite_427");
 		pufflepark427.setOrigin(0, 0);
+		pufflepark427.setDepth(318548);
 
 		// puffleparkTireSwing
 		const puffleparkTireSwing = this.add.sprite(1274.1, 222, "pufflepark", "DefineSprite_433/DefineSprite_433_0001");
 		puffleparkTireSwing.setOrigin(0, 0);
+		puffleparkTireSwing.setDepth(288664);
 
 		// puffleparkZipSeatAnimation
 		const puffleparkZipSeatAnimation = this.add.sprite(363.3, -129, "pufflepark", "DefineSprite_440/DefineSprite_440_0001");
 		puffleparkZipSeatAnimation.setOrigin(0, 0);
 		puffleparkZipSeatAnimation.visible = false;
+		puffleparkZipSeatAnimation.setDepth(212231);
 
 		// pufflepark442
 		const pufflepark442 = this.add.image(382.8, 308.2, "pufflepark", "DefineSprite_442");
 		pufflepark442.setOrigin(0, 0);
+		pufflepark442.setDepth(231209);
 
 		// puffleparkHydrant
 		const puffleparkHydrant = this.add.sprite(581.1, -313.4, "pufflepark", "DefineSprite_447/DefineSprite_447_0001");
 		puffleparkHydrant.setOrigin(0, 0);
+		puffleparkHydrant.setDepth(181310);
 
 		// puffleparkZiplineComp
 		const puffleparkZiplineComp = this.add.sprite(505.7052, 318.5754, "pufflepark", "pufflepark_zipline_comp_idle_0001");
 		puffleparkZiplineComp.setOrigin(0, 0);
+		puffleparkZiplineComp.setDepth(380447);
 
 		// puffleparkZiplineComp2
 		const puffleparkZiplineComp2 = this.add.sprite(420.6654, 330.1754, "pufflepark", "pufflepark_zipline_comp_2_idle_0001");
 		puffleparkZiplineComp2.setOrigin(0, 0);
+		puffleparkZiplineComp2.setDepth(380447);
 
 		// puffleparkZiplineComp3
 		const puffleparkZiplineComp3 = this.add.image(455.6, 329.4, "pufflepark", "pufflepark_zipline_comp_3_idle_0001");
 		puffleparkZiplineComp3.setOrigin(0, 0);
+		puffleparkZiplineComp3.setDepth(380447);
 
 		// puffleparkZiplineComp4
 		const puffleparkZiplineComp4 = this.add.sprite(511.9402, 309.4805, "pufflepark", "pufflepark_zipline_comp_4_idle_0001");
 		puffleparkZiplineComp4.setOrigin(0, 0);
+		puffleparkZiplineComp4.setDepth(380447);
 
 		// puffleparkZiplineComp5
 		const puffleparkZiplineComp5 = this.add.sprite(433.3004, 321.9805, "pufflepark", "pufflepark_zipline_comp_5_idle_0001");
 		puffleparkZiplineComp5.setOrigin(0, 0);
+		puffleparkZiplineComp5.setDepth(380447);
 
 		// puffleparkZiplineComp6
 		const puffleparkZiplineComp6 = this.add.image(819.1, 645.6, "pufflepark", "pufflepark_zipline_comp_6_idle_0001");
 		puffleparkZiplineComp6.setOrigin(0, 0);
+		puffleparkZiplineComp6.setDepth(380447);
 
 		// puffleparkSlideSidePost
 		const puffleparkSlideSidePost = this.add.sprite(-644.7, 469.1, "pufflepark", "DefineSprite_484/DefineSprite_484_0001");
 		puffleparkSlideSidePost.setOrigin(0, 0);
+		puffleparkSlideSidePost.setDepth(284096);
 
 		// puffleparkSlideComp486
 		const puffleparkSlideComp486 = this.add.image(336.5, 716.2, "pufflepark", "DefineSprite_486");
 		puffleparkSlideComp486.setOrigin(0, 0);
+		puffleparkSlideComp486.setDepth(261065);
 
 		// puffleparkSlide
 		const puffleparkSlide = this.add.sprite(-763.5, 473.6, "pufflepark", "DefineSprite_491/DefineSprite_491_0001");
 		puffleparkSlide.setOrigin(0, 0);
+		puffleparkSlide.setDepth(261065);
 
 		// puffleparkSlideComp493
 		const puffleparkSlideComp493 = this.add.image(165.6, 743.7, "pufflepark", "DefineSprite_493");
 		puffleparkSlideComp493.setOrigin(0, 0);
+		puffleparkSlideComp493.setDepth(261065);
 
 		// pufflepark496
 		const pufflepark496 = this.add.image(18.1, 515.8, "pufflepark", "DefineSprite_496");
 		pufflepark496.setOrigin(0, 0);
+		pufflepark496.setDepth(308024);
 
 		// pufflepark498
 		const pufflepark498 = this.add.image(-160.1, 475.5, "pufflepark", "DefineSprite_498");
@@ -243,34 +281,42 @@ export class PuffleParkScene extends RoomScene {
 		// pufflepark500
 		const pufflepark500 = this.add.image(-15.3, 654.5, "pufflepark", "DefineSprite_500");
 		pufflepark500.setOrigin(0, 0);
+		pufflepark500.setDepth(349021);
 
 		// pufflepark502
 		const pufflepark502 = this.add.image(1091, 756.7, "pufflepark", "DefineSprite_502");
 		pufflepark502.setOrigin(0, 0);
+		pufflepark502.setDepth(396568);
 
 		// pufflepark504
 		const pufflepark504 = this.add.image(1465.2, 604.5, "pufflepark", "DefineSprite_504");
 		pufflepark504.setOrigin(0, 0);
+		pufflepark504.setDepth(384786);
 
 		// puffleparkPuffleRoundupPost
 		const puffleparkPuffleRoundupPost = this.add.sprite(1486, 613.5, "pufflepark", "DefineSprite_509/DefineSprite_509_0001");
 		puffleparkPuffleRoundupPost.setOrigin(0, 0);
+		puffleparkPuffleRoundupPost.setDepth(408759);
 
 		// pufflepark511
 		const pufflepark511 = this.add.image(897.7, 470.1, "pufflepark", "DefineSprite_511");
 		pufflepark511.setOrigin(0, 0);
+		pufflepark511.setDepth(269459);
 
 		// puffleparkHydrantWaterAnimation
 		const puffleparkHydrantWaterAnimation = this.add.image(601, -196.8, "pufflepark", "pufflepark_hydrant_water_animation_idle_0001");
 		puffleparkHydrantWaterAnimation.setOrigin(0, 0);
+		puffleparkHydrantWaterAnimation.setDepth(179310);
 
 		// puffleparkForegroundCacheAsBitmap
 		const puffleparkForegroundCacheAsBitmap = this.add.image(-174.8, 688.7, "pufflepark", "DefineSprite_554");
 		puffleparkForegroundCacheAsBitmap.setOrigin(0, 0);
+		puffleparkForegroundCacheAsBitmap.setDepth(900001);
 
 		// puffleparkPuffleRoundupSign
 		const puffleparkPuffleRoundupSign = this.add.sprite(1250.5, 598.1, "pufflepark", "DefineSprite_565/DefineSprite_565_0001");
 		puffleparkPuffleRoundupSign.setOrigin(0, 0);
+		puffleparkPuffleRoundupSign.setDepth(900001);
 
 		// puffleparkBlock
 		const puffleparkBlock = this.add.image(0, 0, "pufflepark", "DefineSprite_569");
@@ -385,6 +431,7 @@ export class PuffleParkScene extends RoomScene {
 		// puffleparkInterface
 		const puffleparkInterface = this.add.image(239, -81, "pufflepark", "DefineSprite_610");
 		puffleparkInterface.setOrigin(0, 0);
+		puffleparkInterface.setDepth(900002);
 
 		// Creating animations starts here
 		createAnimation({
@@ -508,15 +555,18 @@ export class PuffleParkScene extends RoomScene {
 		puffleParkWalkingTriggerPng.alphaBottomRight = 0.001;
 
 		// puffleParkPlazaTriggerPng
-		const puffleParkPlazaTriggerPng = this.createTriggerArea([[571.2, 203.2, 771.2, 203.2, 771.2, 275.2, 737, 279.5, 703.2, 282.1, 669.6, 283, 636.5, 282.1, 603.7, 279.5, 571.2, 275.2]]);
+		const puffleParkPlazaTriggerPng = this.add.image(672, 243, "pufflepark-hit-triggers", "puffleParkPlazaTriggerPng");
+		puffleParkPlazaTriggerPng.visible = false;
 
 		// puffleParkPetShopTriggerPng
-		const puffleParkPetShopTriggerPng = this.createTriggerArea([[257.6, 310.4, 257.6, 364.8, 224.9, 387.7, 178, 413.9, 116.8, 443.2, 46.2, 434.6, 46.2, 372.8, 206.4, 310.4]]);
+		const puffleParkPetShopTriggerPng = this.add.image(152, 377, "pufflepark-hit-triggers", "puffleParkPetShopTriggerPng");
+		puffleParkPetShopTriggerPng.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_park_walking_trigger");
 
 		// puffleparkPuffleRoundupGameTrigger
-		const puffleparkPuffleRoundupGameTrigger = this.createTriggerArea([[1310.4, 873.6, 1339.5, 848.1, 1370.3, 825, 1402.8, 804.1, 1437, 785.5, 1472.8, 769.2, 1510.4, 755.2, 1510.4, 942.4, 1310.4, 942.4]]);
+		const puffleparkPuffleRoundupGameTrigger = this.add.image(1411, 849, "pufflepark-hit-triggers", "puffleparkPuffleRoundupGameTrigger");
+		puffleparkPuffleRoundupGameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([puffleParkWalkingTriggerPng, () => {

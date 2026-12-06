@@ -30,6 +30,13 @@ export class ForestScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "forest-hit-triggers",
+			paths: ["assets/world/rooms/forest/forest-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "forest_walking_trigger",
 			paths: ["assets/world/rooms/forest/forest_walking_trigger.png"]
@@ -84,122 +91,152 @@ export class ForestScene extends RoomScene {
 		// forest284
 		const forest284 = this.add.image(1006, 206.3171, "forest", "Merged_284");
 		forest284.setOrigin(0, 0);
+		forest284.setDepth(154543);
 
 		// forest290
 		const forest290 = this.add.image(610.5, 786.3, "forest", "DefineSprite_290");
 		forest290.setOrigin(0, 0);
+		forest290.setDepth(404305);
 
 		// forest292
 		const forest292 = this.add.image(1420.2, 377, "forest", "DefineSprite_292");
 		forest292.setOrigin(0, 0);
+		forest292.setDepth(227710);
 
 		// forest294
 		const forest294 = this.add.image(96, 543.3, "forest", "DefineSprite_294");
 		forest294.setOrigin(0, 0);
+		forest294.setDepth(297138);
 
 		// forest296
 		const forest296 = this.add.image(142.6, 587.4, "forest", "DefineSprite_296");
 		forest296.setOrigin(0, 0);
+		forest296.setDepth(303121);
 
 		// forest298
 		const forest298 = this.add.image(-4.8, 437, "forest", "DefineSprite_298");
 		forest298.setOrigin(0, 0);
+		forest298.setDepth(249016);
 
 		// forest300
 		const forest300 = this.add.image(-4.9, 430.6, "forest", "DefineSprite_300");
 		forest300.setOrigin(0, 0);
+		forest300.setDepth(291007);
 
 		// forest302
 		const forest302 = this.add.image(-4.2, 575, "forest", "DefineSprite_302");
 		forest302.setOrigin(0, 0);
+		forest302.setDepth(318031);
 
 		// forest304
 		const forest304 = this.add.image(-4.9, 631.9, "forest", "DefineSprite_304");
 		forest304.setOrigin(0, 0);
+		forest304.setDepth(343025);
 
 		// forest306
 		const forest306 = this.add.image(278.1, 233.9, "forest", "DefineSprite_306");
 		forest306.setOrigin(0, 0);
+		forest306.setDepth(132189);
 
 		// forest308
 		const forest308 = this.add.image(1337.1, 601.7, "forest", "DefineSprite_308");
 		forest308.setOrigin(0, 0);
+		forest308.setDepth(347669);
 
 		// forest310
 		const forest310 = this.add.image(1403.1, 75.9, "forest", "DefineSprite_310");
 		forest310.setOrigin(0, 0);
+		forest310.setDepth(247742);
 
 		// forest312
 		const forest312 = this.add.image(1353.8, 374.6, "forest", "DefineSprite_312");
 		forest312.setOrigin(0, 0);
+		forest312.setDepth(230677);
 
 		// forest314
 		const forest314 = this.add.image(1429.8, 470, "forest", "DefineSprite_314");
 		forest314.setOrigin(0, 0);
+		forest314.setDepth(249725);
 
 		// forest316
 		const forest316 = this.add.image(1512.5, 380, "forest", "DefineSprite_316");
 		forest316.setOrigin(0, 0);
+		forest316.setDepth(265756);
 
 		// forest318
 		const forest318 = this.add.image(1371.7, 635.8, "forest", "DefineSprite_318");
 		forest318.setOrigin(0, 0);
+		forest318.setDepth(355686);
 
 		// forest323
 		const forest323 = this.add.image(1154.4, 580.3, "forest", "DefineSprite_323");
 		forest323.setOrigin(0, 0);
+		forest323.setDepth(378677);
 
 		// forest325
 		const forest325 = this.add.image(392.7, 245.3, "forest", "DefineSprite_325");
 		forest325.setOrigin(0, 0);
+		forest325.setDepth(142197);
 
 		// forest327
 		const forest327 = this.add.image(251.6, -47.6, "forest", "DefineSprite_327");
 		forest327.setOrigin(0, 0);
+		forest327.setDepth(149176);
 
 		// forest329
 		const forest329 = this.add.image(380.2, 281.8, "forest", "DefineSprite_329");
 		forest329.setOrigin(0, 0);
+		forest329.setDepth(157190);
 
 		// forest331
 		const forest331 = this.add.image(392.6, 275.6, "forest", "DefineSprite_331");
 		forest331.setOrigin(0, 0);
+		forest331.setDepth(166196);
 
 		// forest333
 		const forest333 = this.add.image(661.9, 187.1, "forest", "DefineSprite_333");
 		forest333.setOrigin(0, 0);
+		forest333.setDepth(164391);
 
 		// forest335
 		const forest335 = this.add.image(706.1, 292.7, "forest", "DefineSprite_335");
 		forest335.setOrigin(0, 0);
+		forest335.setDepth(165413);
 
 		// forest337
 		const forest337 = this.add.image(543.9, 287.3, "forest", "DefineSprite_337");
 		forest337.setOrigin(0, 0);
+		forest337.setDepth(179452);
 
 		// forest339
 		const forest339 = this.add.image(625.4, 416.7, "forest", "DefineSprite_339");
 		forest339.setOrigin(0, 0);
+		forest339.setDepth(268583);
 
 		// forest341
 		const forest341 = this.add.image(690.9, 463.9, "forest", "DefineSprite_341");
 		forest341.setOrigin(0, 0);
+		forest341.setDepth(286396);
 
 		// forest343
 		const forest343 = this.add.image(399.3, 419.4, "forest", "DefineSprite_343");
 		forest343.setOrigin(0, 0);
+		forest343.setDepth(302200);
 
 		// forest345
 		const forest345 = this.add.image(922, 100.6, "forest", "DefineSprite_345");
 		forest345.setOrigin(0, 0);
+		forest345.setDepth(158521);
 
 		// forest347
 		const forest347 = this.add.image(1151, 330.6, "forest", "DefineSprite_347");
 		forest347.setOrigin(0, 0);
+		forest347.setDepth(170576);
 
 		// forestRock
 		const forestRock = this.add.sprite(-126.9, 537.2, "forest", "DefineSprite_358/DefineSprite_358_0001");
 		forestRock.setOrigin(0, 0);
+		forestRock.setDepth(900001);
 
 		// forestTrash1Btn
 		const forestTrash1Btn = this.add.image(82.1248, 593.0282, "forest", "Shape_354");
@@ -208,10 +245,12 @@ export class ForestScene extends RoomScene {
 		forestTrash1Btn.scaleY = 3.6363;
 		forestTrash1Btn.angle = 17.8017;
 		forestTrash1Btn.alpha = 0.001;
+		forestTrash1Btn.setDepth(900001);
 
 		// forestForeground
 		const forestForeground = this.add.image(-137.7, 378, "forest", "DefineSprite_365");
 		forestForeground.setOrigin(0, 0);
+		forestForeground.setDepth(900001);
 
 		// forestBlock
 		const forestBlock = this.add.image(0, 0, "forest", "DefineSprite_367");
@@ -245,6 +284,7 @@ export class ForestScene extends RoomScene {
 		// forestInterface
 		const forestInterface = this.add.image(239, -81, "forest", "DefineSprite_376");
 		forestInterface.setOrigin(0, 0);
+		forestInterface.setDepth(900002);
 
 		// Creating animations starts here
 		createAnimation({
@@ -328,16 +368,20 @@ export class ForestScene extends RoomScene {
 		forestWalkingTrigger.alphaBottomRight = 0.001;
 
 		// forestUndergroundTrigger
-		const forestUndergroundTrigger = this.createTriggerArea([[240.3, 726.6, 239.5, 733.2, 237, 739.5, 232.8, 745.5, 227, 751.1, 210.3, 761.3, 193.1, 768, 174.1, 772.7, 153.3, 775.2, 132.6, 774.8, 128.8, 772.4, 102.2, 680.6, 116.5, 678.6, 151.9, 678, 177.3, 681.2, 200, 687.5, 219.5, 696.9, 232.8, 707.8, 237, 713.7, 239.5, 720]]);
+		const forestUndergroundTrigger = this.add.image(172, 727, "forest-hit-triggers", "forestUndergroundTrigger");
+		forestUndergroundTrigger.visible = false;
 
 		// forestPlazaTrigger
-		const forestPlazaTrigger = this.createTriggerArea([[-2.9, 337.5, -2.9, 256.1, 157.3, 256.1, 158.6, 258.7, 161.6, 272.3, 160.4, 281.1, 156.7, 289.5, 150.7, 297.4, 142.2, 304.9, 131.3, 312, 117.9, 318.6, 86.8, 329.3, 69.7, 333, 32.5, 337.3]]);
+		const forestPlazaTrigger = this.add.image(80, 297, "forest-hit-triggers", "forestPlazaTrigger");
+		forestPlazaTrigger.visible = false;
 
 		// forestMineShackTrigger
-		const forestMineShackTrigger = this.createTriggerArea([[1424.3, 351.5, 1424.3, 270.1, 1250.2, 270.1, 1247.6, 275.3, 1245.5, 286.3, 1246.9, 295.1, 1250.8, 303.5, 1257.4, 311.4, 1266.6, 318.9, 1278.5, 326, 1293, 332.6, 1326.8, 343.3, 1345.4, 347, 1385.8, 351.3]]);
+		const forestMineShackTrigger = this.add.image(1335, 311, "forest-hit-triggers", "forestMineShackTrigger");
+		forestMineShackTrigger.visible = false;
 
 		// forestCoveTriggerPng
-		const forestCoveTriggerPng = this.createTriggerArea([[1594.2, 991.3, 1234.9, 991.3, 1149.5, 911.8, 1142.1, 893.9, 1153.3, 874.3, 1182.9, 853, 1231.1, 829.9, 1297.8, 805.2, 1383, 778.7]]);
+		const forestCoveTriggerPng = this.add.image(1369, 885, "forest-hit-triggers", "forestCoveTriggerPng");
+		forestCoveTriggerPng.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "forest_walking_trigger");
 

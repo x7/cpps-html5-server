@@ -37,6 +37,13 @@ export class AgentLobbyScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "agentlobby-hit-triggers",
+			paths: ["assets/world/rooms/agentlobby/agentlobby-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "agentlobby_walking_trigger",
 			paths: ["assets/world/rooms/agentlobby/agentlobby_walking_trigger.png"]
@@ -587,64 +594,78 @@ export class AgentLobbyScene extends RoomScene {
 		// agentlobby352
 		const agentlobby352 = this.add.image(-9.5, 498, "agentlobby", "DefineSprite_352");
 		agentlobby352.setOrigin(0, 0);
+		agentlobby352.setDepth(270110);
 
 		// agentlobby369
 		const agentlobby369 = this.add.image(275.1, 98.2, "agentlobby", "DefineSprite_369");
 		agentlobby369.setOrigin(0, 0);
+		agentlobby369.setDepth(180170);
 
 		// agentlobby378
 		const agentlobby378 = this.add.image(951.6, 96.7, "agentlobby", "DefineSprite_378");
 		agentlobby378.setOrigin(0, 0);
+		agentlobby378.setDepth(180580);
 
 		// agentlobby380
 		const agentlobby380 = this.add.image(549.1, 278.1, "agentlobby", "DefineSprite_380");
 		agentlobby380.setOrigin(0, 0);
+		agentlobby380.setDepth(162301);
 
 		// agentlobby382
 		const agentlobby382 = this.add.image(519.8, 338.4, "agentlobby", "DefineSprite_382");
 		agentlobby382.setOrigin(0, 0);
+		agentlobby382.setDepth(198289);
 
 		// agentlobby384
 		const agentlobby384 = this.add.image(484.7, 410.8, "agentlobby", "DefineSprite_384");
 		agentlobby384.setOrigin(0, 0);
+		agentlobby384.setDepth(235275);
 
 		// agentlobby3802
 		const agentlobby3802 = this.add.image(971.7, 278.1, "agentlobby", "DefineSprite_380");
 		agentlobby3802.setOrigin(0, 0);
 		agentlobby3802.scaleX = -1;
 		agentlobby3802.scaleY = 1.0016;
+		agentlobby3802.setDepth(162459);
 
 		// agentlobby3822
 		const agentlobby3822 = this.add.image(1001, 338.4, "agentlobby", "DefineSprite_382");
 		agentlobby3822.setOrigin(0, 0);
 		agentlobby3822.scaleX = -1.0034;
 		agentlobby3822.scaleY = 1.0014;
+		agentlobby3822.setDepth(198471);
 
 		// agentlobby3842
 		const agentlobby3842 = this.add.image(1036.1, 410.8, "agentlobby", "DefineSprite_384");
 		agentlobby3842.setOrigin(0, 0);
 		agentlobby3842.scaleX = -1.003;
 		agentlobby3842.scaleY = 1.0041;
+		agentlobby3842.setDepth(235484);
 
 		// agentlobby386
 		const agentlobby386 = this.add.image(619.6, 308, "agentlobby", "DefineSprite_386");
 		agentlobby386.setOrigin(0, 0);
+		agentlobby386.setDepth(260380);
 
 		// agentlobbyMissions
 		const agentlobbyMissions = this.add.image(936.1, 332.7, "agentlobby", "agentlobby_missions_idle_0001");
 		agentlobbyMissions.setOrigin(0, 0);
+		agentlobbyMissions.setDepth(300700);
 
 		// agentlobbyMissions2
 		const agentlobbyMissions2 = this.add.sprite(1111.3, 332.7, "agentlobby", "agentlobby_missions_2_idle_0001");
 		agentlobbyMissions2.setOrigin(0, 0);
+		agentlobbyMissions2.setDepth(300700);
 
 		// agentlobbyMissions2Cover
 		const agentlobbyMissions2Cover = this.add.image(1483.6, 585.1, "agentlobby", "agentlobby_missions_2_cover_idle_0001");
 		agentlobbyMissions2Cover.setOrigin(0, 0);
+		agentlobbyMissions2Cover.setDepth(300700);
 
 		// agentlobby433
 		const agentlobby433 = this.add.image(-92.9, 395.3, "agentlobby", "DefineSprite_433");
 		agentlobby433.setOrigin(0, 0);
+		agentlobby433.setDepth(325380);
 
 		// agentlobby349
 		const agentlobby349 = this.add.image(28.6421, 629.0407, "agentlobby", "DefineSprite_349");
@@ -652,6 +673,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby349.scaleX = -1.1235;
 		agentlobby349.scaleY = 1.1318;
 		agentlobby349.angle = -22.9835;
+		agentlobby349.setDepth(325380);
 
 		// agentlobby3492
 		const agentlobby3492 = this.add.image(17.929, 640.13, "agentlobby", "DefineSprite_349");
@@ -659,6 +681,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3492.scaleX = 1.1235;
 		agentlobby3492.scaleY = 1.1318;
 		agentlobby3492.angle = -22.9835;
+		agentlobby3492.setDepth(325380);
 
 		// agentlobby3493
 		const agentlobby3493 = this.add.image(34.0421, 641.9407, "agentlobby", "DefineSprite_349");
@@ -666,6 +689,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3493.scaleX = -1.1235;
 		agentlobby3493.scaleY = 1.1318;
 		agentlobby3493.angle = -22.9835;
+		agentlobby3493.setDepth(325380);
 
 		// agentlobby351
 		const agentlobby351 = this.add.image(23.7967, 652.774, "agentlobby", "DefineSprite_351");
@@ -673,6 +697,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby351.scaleX = 1.2269;
 		agentlobby351.scaleY = 1.1235;
 		agentlobby351.angle = -22.9835;
+		agentlobby351.setDepth(325380);
 
 		// agentlobby3494
 		const agentlobby3494 = this.add.image(159.3186, 525.3739, "agentlobby", "DefineSprite_349");
@@ -680,6 +705,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3494.scaleX = -1.1234;
 		agentlobby3494.scaleY = 1.1317;
 		agentlobby3494.angle = -21.9658;
+		agentlobby3494.setDepth(325380);
 
 		// agentlobby3495
 		const agentlobby3495 = this.add.image(148.4316, 536.1826, "agentlobby", "DefineSprite_349");
@@ -687,6 +713,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3495.scaleX = 1.1234;
 		agentlobby3495.scaleY = 1.1317;
 		agentlobby3495.angle = -21.9658;
+		agentlobby3495.setDepth(325380);
 
 		// agentlobby3496
 		const agentlobby3496 = this.add.image(164.5186, 538.3739, "agentlobby", "DefineSprite_349");
@@ -694,6 +721,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3496.scaleX = -1.1234;
 		agentlobby3496.scaleY = 1.1317;
 		agentlobby3496.angle = -21.9658;
+		agentlobby3496.setDepth(325380);
 
 		// agentlobby3497
 		const agentlobby3497 = this.add.image(153.5316, 549.1826, "agentlobby", "DefineSprite_349");
@@ -701,6 +729,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3497.scaleX = 1.1234;
 		agentlobby3497.scaleY = 1.1317;
 		agentlobby3497.angle = -21.9658;
+		agentlobby3497.setDepth(325380);
 
 		// agentlobby3498
 		const agentlobby3498 = this.add.image(169.8186, 551.2739, "agentlobby", "DefineSprite_349");
@@ -708,6 +737,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3498.scaleX = -1.1234;
 		agentlobby3498.scaleY = 1.1317;
 		agentlobby3498.angle = -21.9658;
+		agentlobby3498.setDepth(325380);
 
 		// agentlobby3499
 		const agentlobby3499 = this.add.image(158.8316, 562.1826, "agentlobby", "DefineSprite_349");
@@ -715,6 +745,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3499.scaleX = 1.1234;
 		agentlobby3499.scaleY = 1.1317;
 		agentlobby3499.angle = -21.9658;
+		agentlobby3499.setDepth(325380);
 
 		// agentlobby34910
 		const agentlobby34910 = this.add.image(175.0186, 564.2739, "agentlobby", "DefineSprite_349");
@@ -722,6 +753,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby34910.scaleX = -1.1234;
 		agentlobby34910.scaleY = 1.1317;
 		agentlobby34910.angle = -21.9658;
+		agentlobby34910.setDepth(325380);
 
 		// agentlobby34911
 		const agentlobby34911 = this.add.image(164.1316, 575.1826, "agentlobby", "DefineSprite_349");
@@ -729,6 +761,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby34911.scaleX = 1.1234;
 		agentlobby34911.scaleY = 1.1317;
 		agentlobby34911.angle = -21.9658;
+		agentlobby34911.setDepth(325380);
 
 		// agentlobby34912
 		const agentlobby34912 = this.add.image(180.2186, 577.2739, "agentlobby", "DefineSprite_349");
@@ -736,6 +769,7 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby34912.scaleX = -1.1234;
 		agentlobby34912.scaleY = 1.1317;
 		agentlobby34912.angle = -21.9658;
+		agentlobby34912.setDepth(325380);
 
 		// agentlobby3512
 		const agentlobby3512 = this.add.image(169.702, 587.9332, "agentlobby", "DefineSprite_351");
@@ -743,10 +777,12 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby3512.scaleX = 1.2268;
 		agentlobby3512.scaleY = 1.1234;
 		agentlobby3512.angle = -21.9658;
+		agentlobby3512.setDepth(325380);
 
 		// agentlobby437
 		const agentlobby437 = this.add.image(130.2, 766.5, "agentlobby", "DefineSprite_437");
 		agentlobby437.setOrigin(0, 0);
+		agentlobby437.setDepth(412097);
 
 		// agentlobby442
 		const agentlobby442 = this.add.sprite(226.4, 711.8, "agentlobby", "DefineSprite_442/DefineSprite_442_0001");
@@ -754,90 +790,112 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobby442.scaleX = 1.0159;
 		agentlobby442.scaleY = 0.9502;
 		agentlobby442.angle = 31.5;
+		agentlobby442.setDepth(390140);
 
 		// agentlobby444
 		const agentlobby444 = this.add.image(196.7, 697.5, "agentlobby", "DefineSprite_444");
 		agentlobby444.setOrigin(0, 0);
+		agentlobby444.setDepth(390140);
 
 		// agentlobby447
 		const agentlobby447 = this.add.image(149.9, 808.2, "agentlobby", "DefineSprite_447");
 		agentlobby447.setOrigin(0, 0);
+		agentlobby447.setDepth(430140);
 
 		// agentlobby449
 		const agentlobby449 = this.add.image(1069.3, 624.2, "agentlobby", "DefineSprite_449");
 		agentlobby449.setOrigin(0, 0);
+		agentlobby449.setDepth(365600);
 
 		// agentlobby472
 		const agentlobby472 = this.add.image(878.1, 532.5, "agentlobby", "DefineSprite_472");
 		agentlobby472.setOrigin(0, 0);
+		agentlobby472.setDepth(370525);
 
 		// agentlobby476
 		const agentlobby476 = this.add.image(1477.1, 598, "agentlobby", "DefineSprite_476");
 		agentlobby476.setOrigin(0, 0);
+		agentlobby476.setDepth(350750);
 
 		// agentlobby478
 		const agentlobby478 = this.add.image(1425.8, 705.1, "agentlobby", "DefineSprite_478");
 		agentlobby478.setOrigin(0, 0);
+		agentlobby478.setDepth(353726);
 
 		// agentlobby480
 		const agentlobby480 = this.add.image(1430.9, 725, "agentlobby", "DefineSprite_480");
 		agentlobby480.setOrigin(0, 0);
+		agentlobby480.setDepth(364729);
 
 		// agentlobby496
 		const agentlobby496 = this.add.image(1207.4, 758.8, "agentlobby", "DefineSprite_496");
 		agentlobby496.setOrigin(0, 0);
+		agentlobby496.setDepth(390700);
 
 		// agentlobby498
 		const agentlobby498 = this.add.image(28.6, 564.3, "agentlobby", "DefineSprite_498");
 		agentlobby498.setOrigin(0, 0);
+		agentlobby498.setDepth(353020);
 
 		// agentlobby500
 		const agentlobby500 = this.add.image(76.1, 535.3, "agentlobby", "DefineSprite_500");
 		agentlobby500.setOrigin(0, 0);
+		agentlobby500.setDepth(342043);
 
 		// agentlobby502
 		const agentlobby502 = this.add.image(125.2, 520.4, "agentlobby", "DefineSprite_502");
 		agentlobby502.setOrigin(0, 0);
+		agentlobby502.setDepth(332067);
 
 		// agentlobby504
 		const agentlobby504 = this.add.image(174.6, 504.8, "agentlobby", "DefineSprite_504");
 		agentlobby504.setOrigin(0, 0);
+		agentlobby504.setDepth(322090);
 
 		// agentlobby506
 		const agentlobby506 = this.add.image(224, 488.6, "agentlobby", "DefineSprite_506");
 		agentlobby506.setOrigin(0, 0);
+		agentlobby506.setDepth(312114);
 
 		// agentlobby508
 		const agentlobby508 = this.add.image(268.2, 509, "agentlobby", "DefineSprite_508");
 		agentlobby508.setOrigin(0, 0);
+		agentlobby508.setDepth(323136);
 
 		// agentlobby510
 		const agentlobby510 = this.add.image(312.4, 529.9, "agentlobby", "DefineSprite_510");
 		agentlobby510.setOrigin(0, 0);
+		agentlobby510.setDepth(334159);
 
 		// agentlobby512
 		const agentlobby512 = this.add.image(356.4, 550.7, "agentlobby", "DefineSprite_512");
 		agentlobby512.setOrigin(0, 0);
+		agentlobby512.setDepth(345182);
 
 		// agentlobby514
 		const agentlobby514 = this.add.image(400.5, 571.6, "agentlobby", "DefineSprite_514");
 		agentlobby514.setOrigin(0, 0);
+		agentlobby514.setDepth(356205);
 
 		// agentlobby516
 		const agentlobby516 = this.add.image(444.5, 598, "agentlobby", "DefineSprite_516");
 		agentlobby516.setOrigin(0, 0);
+		agentlobby516.setDepth(367228);
 
 		// agentlobby518
 		const agentlobby518 = this.add.image(-4, 468.8, "agentlobby", "DefineSprite_518");
 		agentlobby518.setOrigin(0, 0);
+		agentlobby518.setDepth(360005);
 
 		// agentlobby522
 		const agentlobby522 = this.add.image(227.1, 483.3, "agentlobby", "DefineSprite_522");
 		agentlobby522.setOrigin(0, 0);
+		agentlobby522.setDepth(380247);
 
 		// agentlobbyForeground524
 		const agentlobbyForeground524 = this.add.image(-121.5, 682.9, "agentlobby", "DefineSprite_524");
 		agentlobbyForeground524.setOrigin(0, 0);
+		agentlobbyForeground524.setDepth(900001);
 
 		// agentlobbyBlock
 		const agentlobbyBlock = this.add.image(0, 0, "agentlobby", "DefineSprite_527");
@@ -845,10 +903,12 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobbyBlock.visible = false;
 
 		// agentlobbySpyDrills2
-		const agentlobbySpyDrills2 = this.createTriggerArea([[246.2, 312, 122.3, 436, 88.4, 436, 236.4, 288]]);
+		const agentlobbySpyDrills2 = this.add.image(168, 362, "agentlobby-hit-triggers", "agentlobbySpyDrills2");
+		agentlobbySpyDrills2.visible = false;
 
 		// agentlobbySystemDefender
-		const agentlobbySystemDefender = this.createTriggerArea([[236.4, 288, 490, 288, 490, 312, 246.2, 312]]);
+		const agentlobbySystemDefender = this.add.image(363, 300, "agentlobby-hit-triggers", "agentlobbySystemDefender");
+		agentlobbySystemDefender.visible = false;
 
 		// agentlobbyAgentLobby
 		const agentlobbyAgentLobby = this.add.image(1180, 288, "agentlobby", "DefineSprite_533");
@@ -856,7 +916,8 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobbyAgentLobby.visible = false;
 
 		// agentlobbyMissionsTrigger
-		const agentlobbyMissionsTrigger = this.createTriggerArea([[1390.2, 569.6, 1540, 629.6, 1540, 664.2, 1432.9, 739.3, 1343.9, 692.6, 1251.7, 646.1]]);
+		const agentlobbyMissionsTrigger = this.add.image(1396, 655, "agentlobby-hit-triggers", "agentlobbyMissionsTrigger");
+		agentlobbyMissionsTrigger.visible = false;
 
 		// agentlobbySeatMeeting02Btn
 		const agentlobbySeatMeeting02Btn = this.add.image(866, 312, "agentlobby", "Shape_537");
@@ -912,10 +973,12 @@ export class AgentLobbyScene extends RoomScene {
 		const agentlobbyEpfCatalogIcon = this.add.image(1368.7, 713.7, "agentlobby", "Shape_555");
 		agentlobbyEpfCatalogIcon.setOrigin(0, 0);
 		agentlobbyEpfCatalogIcon.alpha = 0.001;
+		agentlobbyEpfCatalogIcon.setDepth(900001);
 
 		// agentlobbyEpfCatalogIconUp
 		const agentlobbyEpfCatalogIconUp = this.add.image(1374.9, 719.7, "agentlobby", "Shape_542");
 		agentlobbyEpfCatalogIconUp.setOrigin(0, 0);
+		agentlobbyEpfCatalogIconUp.setDepth(900001);
 
 		// agentlobbyEpfCatalogIconOver
 		const agentlobbyEpfCatalogIconOver = this.add.image(1322.5328, 661.0225, "agentlobby", "DefineSprite_553");
@@ -1735,7 +1798,8 @@ export class AgentLobbyScene extends RoomScene {
 		}]);
 
 		// agentlobbyAgentLobbyExit
-		const agentlobbyAgentLobbyExit = this.createTriggerArea([[1180, 288, 1347.5, 288, 1374.7, 322, 1214, 322]]);
+		const agentlobbyAgentLobbyExit = this.add.image(1278, 305, "agentlobby-hit-triggers", "agentlobbyAgentLobbyExit");
+		agentlobbyAgentLobbyExit.visible = false;
 		this.triggers.push([agentlobbyAgentLobbyExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_EVERYDAY_PHONING_FACILITY, 980, 490);
 		}]);

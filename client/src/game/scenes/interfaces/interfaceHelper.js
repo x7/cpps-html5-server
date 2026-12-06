@@ -60,8 +60,6 @@ export function toggleSnowballCrosshair(scene) {
 
 export function showSnowballCrosshair(scene) {
     const pointer = scene.input.activePointer;
-    scene.crosshair.setFrame("crosshair/crosshair");
-    scene.crosshairPressed = false;
     moveSnowballCrosshair(scene, pointer.worldX, pointer.worldY);
     scene.crosshair.visible = true;
 }
@@ -78,11 +76,10 @@ export function moveSnowballCrosshair(scene, x, y) {
 }
 
 export function throwSnowballAtCrosshair(scene) {
-    if(!scene.crosshairPressed) {
+    if(!scene.crosshair.visible) {
         return;
     }
 
-    scene.crosshairPressed = false;
     scene.crosshair.visible = false;
 
     const x = Math.round(scene.crosshair.x + (Math.floor(Math.random() * 20) - 10) * 2);

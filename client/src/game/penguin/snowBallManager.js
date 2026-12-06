@@ -12,6 +12,7 @@ export default class snowBallManager {
         this.scene = scene;
         this.penguin = penguin;
         this.snowballs = [];
+        this.thrown = 0;
         this.frameRate = 1000 / 24;
         this.ballWaitFrames = 20;
         this.ballSpeed = 30;
@@ -66,7 +67,8 @@ export default class snowBallManager {
         }
 
         const container = this.scene.add.container(this.penguin.getX(), this.penguin.getY(), [shadow, ball]);
-        container.setDepth(1000);
+        container.setDepth(Math.floor(this.penguin.getY() / 2) * 1000 + 801 + this.thrown);
+        this.thrown = (this.thrown + 1) % 99;
         container.visible = false;
 
         return { container: container, shadow: shadow, ball: ball, timer: null };

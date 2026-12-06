@@ -29,6 +29,13 @@ export class ShipHoldScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "shiphold-hit-triggers",
+			paths: ["assets/world/rooms/shiphold/shiphold-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "ship_hold_walking_trigger",
@@ -58,6 +65,7 @@ export class ShipHoldScene extends RoomScene {
 		// shipholdDoorstate
 		const shipholdDoorstate = this.add.sprite(1258, 240.4, "shiphold", "DefineSprite_108/DefineSprite_108_0001");
 		shipholdDoorstate.setOrigin(0, 0);
+		shipholdDoorstate.setDepth(202662);
 
 		// shipholdNoteBtn
 		const shipholdNoteBtn = this.add.zone(1337.7, 405.7, 69.6, 115.4);
@@ -66,46 +74,57 @@ export class ShipHoldScene extends RoomScene {
 		const shipholdNoteBtnDownOver = this.add.image(1302.9, 348, "shiphold", "Shape_100");
 		shipholdNoteBtnDownOver.setOrigin(0, 0);
 		shipholdNoteBtnDownOver.visible = false;
+		shipholdNoteBtnDownOver.setDepth(202662);
 
 		// shipholdNoteBtnDownOverUp
 		const shipholdNoteBtnDownOverUp = this.add.image(1306.4, 351.5, "shiphold", "Shape_98");
 		shipholdNoteBtnDownOverUp.setOrigin(0, 0);
+		shipholdNoteBtnDownOverUp.setDepth(202662);
 
 		// shipholdNoteBtnDownOverUp2
 		const shipholdNoteBtnDownOverUp2 = this.add.image(1313.4, 362, "shiphold", "Shape_99");
 		shipholdNoteBtnDownOverUp2.setOrigin(0, 0);
+		shipholdNoteBtnDownOverUp2.setDepth(202662);
 
 		// shiphold110
 		const shiphold110 = this.add.image(773.1, 431.3, "shiphold", "DefineSprite_110");
 		shiphold110.setOrigin(0, 0);
+		shiphold110.setDepth(244411);
 
 		// shipholdTable
 		const shipholdTable = this.add.image(-2.5, 424.1, "shiphold", "shiphold_table_idle_0001");
 		shipholdTable.setOrigin(0, 0);
+		shipholdTable.setDepth(323216);
 
 		// shiphold135
 		const shiphold135 = this.add.image(75.8, 563.8, "shiphold", "DefineSprite_135");
 		shiphold135.setOrigin(0, 0);
+		shiphold135.setDepth(367065);
 
 		// shiphold137
 		const shiphold137 = this.add.image(-4.2, 637.3, "shiphold", "DefineSprite_137");
 		shiphold137.setOrigin(0, 0);
+		shiphold137.setDepth(367019);
 
 		// shiphold139
 		const shiphold139 = this.add.image(27.8, 725.5, "shiphold", "DefineSprite_139");
 		shiphold139.setOrigin(0, 0);
+		shiphold139.setDepth(394026);
 
 		// shiphold141
 		const shiphold141 = this.add.image(-21.5, 792.7, "shiphold", "DefineSprite_141");
 		shiphold141.setOrigin(0, 0);
+		shiphold141.setDepth(419029);
 
 		// shiphold144
 		const shiphold144 = this.add.image(1207.5, 254.2, "shiphold", "DefineSprite_144");
 		shiphold144.setOrigin(0, 0);
+		shiphold144.setDepth(338685);
 
 		// shipholdForeground
 		const shipholdForeground = this.add.image(-191.8, 417.2, "shiphold", "DefineSprite_156");
 		shipholdForeground.setOrigin(0, 0);
+		shipholdForeground.setDepth(900001);
 
 		// shipholdShip
 		const shipholdShip = this.add.image(1274.5, 666.6, "shiphold", "DefineSprite_158");
@@ -113,6 +132,7 @@ export class ShipHoldScene extends RoomScene {
 		shipholdShip.scaleX = 1.6667;
 		shipholdShip.scaleY = 0.6;
 		shipholdShip.visible = false;
+		shipholdShip.setDepth(900001);
 
 		// shipholdDoor
 		const shipholdDoor = this.add.image(1191.9999, 476, "shiphold", "DefineSprite_160");
@@ -120,10 +140,12 @@ export class ShipHoldScene extends RoomScene {
 		shipholdDoor.scaleX = 1.6667;
 		shipholdDoor.scaleY = 0.6;
 		shipholdDoor.visible = false;
+		shipholdDoor.setDepth(900001);
 
 		// shipholdCatalogueButton
 		const shipholdCatalogueButton = this.add.image(1362, 819, "shiphold", "catalogueButton");
 		shipholdCatalogueButton.setOrigin(0, 0);
+		shipholdCatalogueButton.setDepth(900001);
 
 		// shipHoldWalkingTriggerPng
 		const shipHoldWalkingTriggerPng = this.physics.add.sprite(760, 480, "ship_hold_walking_trigger");
@@ -134,10 +156,12 @@ export class ShipHoldScene extends RoomScene {
 		shipHoldWalkingTriggerPng.alphaBottomRight = 0.001;
 
 		// shipHoldPirateShipTrigger
-		const shipHoldPirateShipTrigger = this.createTriggerArea([[1520, 955.7, 1274.5, 699.7, 1274.5, 666.6, 1349.5, 666.6, 1520, 823.1]]);
+		const shipHoldPirateShipTrigger = this.add.image(1397, 811, "shiphold-hit-triggers", "shipHoldPirateShipTrigger");
+		shipHoldPirateShipTrigger.visible = false;
 
 		// shipHoldCaptainQuartersTrigger
-		const shipHoldCaptainQuartersTrigger = this.createTriggerArea([[1305.8, 476, 1388.7, 552, 1264.8, 552, 1192, 476]]);
+		const shipHoldCaptainQuartersTrigger = this.add.image(1291, 514, "shiphold-hit-triggers", "shipHoldCaptainQuartersTrigger");
+		shipHoldCaptainQuartersTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "ship_hold_walking_trigger");
 

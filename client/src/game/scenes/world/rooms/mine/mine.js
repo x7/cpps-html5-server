@@ -33,6 +33,13 @@ export class MineScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "mine-hit-triggers",
+			paths: ["assets/world/rooms/mine/mine-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "mine_walking_trigger",
 			paths: ["assets/world/rooms/mine/mine_walking_trigger.png"]
@@ -98,6 +105,7 @@ export class MineScene extends RoomScene {
 		// minePuffleRescueWall
 		const minePuffleRescueWall = this.add.sprite(332, -158.5, "mine", "DefineSprite_62/DefineSprite_62_0001");
 		minePuffleRescueWall.setOrigin(0, 0);
+		minePuffleRescueWall.setDepth(180240);
 
 		// mineBackground70
 		const mineBackground70 = this.add.sprite(295.45, 180.2, "mine", "DefineSprite_70/DefineSprite_70_0001");
@@ -107,101 +115,125 @@ export class MineScene extends RoomScene {
 		const minePuffleRescueBtn = this.add.image(335.5, 25, "mine", "Shape_78");
 		minePuffleRescueBtn.setOrigin(0, 0);
 		minePuffleRescueBtn.alpha = 0.001;
+		minePuffleRescueBtn.setDepth(180240);
 
 		// minePuffleRescueBtnUp
 		const minePuffleRescueBtnUp = this.add.image(361.8, 289.1, "mine", "DefineSprite_77");
 		minePuffleRescueBtnUp.setOrigin(0, 0);
+		minePuffleRescueBtnUp.setDepth(180240);
 
 		// minePuffleRescueBtnDownOver
 		const minePuffleRescueBtnDownOver = this.add.image(361.8, 289.1, "mine", "DefineSprite_77");
 		minePuffleRescueBtnDownOver.setOrigin(0, 0);
 		minePuffleRescueBtnDownOver.visible = false;
+		minePuffleRescueBtnDownOver.setDepth(180240);
 
 		// mineRescueTable81
 		const mineRescueTable81 = this.add.image(299.7, 380.4, "mine", "DefineSprite_81");
 		mineRescueTable81.setOrigin(0, 0);
+		mineRescueTable81.setDepth(180240);
 
 		// mine85
 		const mine85 = this.add.image(299.7, 408.5, "mine", "DefineSprite_85");
 		mine85.setOrigin(0, 0);
+		mine85.setDepth(215180);
 
 		// mine87
 		const mine87 = this.add.image(-20, -20, "mine", "DefineSprite_87");
 		mine87.setOrigin(0, 0);
+		mine87.setDepth(285160);
 
 		// mine90
 		const mine90 = this.add.image(-8, 552, "mine", "DefineSprite_90");
 		mine90.setOrigin(0, 0);
+		mine90.setDepth(310042);
 
 		// mine92
 		const mine92 = this.add.image(228.5, 763, "mine", "DefineSprite_92");
 		mine92.setOrigin(0, 0);
+		mine92.setDepth(391164);
 
 		// mine94
 		const mine94 = this.add.image(237.3, 431.2, "mine", "DefineSprite_94");
 		mine94.setOrigin(0, 0);
+		mine94.setDepth(244139);
 
 		// mine96
 		const mine96 = this.add.image(300.5, 460.7, "mine", "DefineSprite_96");
 		mine96.setOrigin(0, 0);
+		mine96.setDepth(252175);
 
 		// mine98
 		const mine98 = this.add.image(368.7, 521.4, "mine", "DefineSprite_98");
 		mine98.setOrigin(0, 0);
+		mine98.setDepth(268198);
 
 		// mine100
 		const mine100 = this.add.image(413.8, 560.1, "mine", "DefineSprite_100");
 		mine100.setOrigin(0, 0);
+		mine100.setDepth(281217);
 
 		// mine102
 		const mine102 = this.add.image(400.8, 781, "mine", "DefineSprite_102");
 		mine102.setOrigin(0, 0);
+		mine102.setDepth(388210);
 
 		// mine104
 		const mine104 = this.add.image(446.8, 811.6, "mine", "DefineSprite_104");
 		mine104.setOrigin(0, 0);
+		mine104.setDepth(417245);
 
 		// mine106
 		const mine106 = this.add.image(1058.1, 188.5, "mine", "DefineSprite_106");
 		mine106.setOrigin(0, 0);
+		mine106.setDepth(189577);
 
 		// mineCartSign
 		const mineCartSign = this.add.image(873, -20, "mine", "mine_cart_sign_idle_0001");
 		mineCartSign.setOrigin(0, 0);
+		mineCartSign.setDepth(255380);
 
 		// mineExitCaveMine126
 		const mineExitCaveMine126 = this.add.image(915.1, 337.1, "mine", "DefineSprite_126");
 		mineExitCaveMine126.setOrigin(0, 0);
+		mineExitCaveMine126.setDepth(300380);
 
 		// mineCaveMineBtn
 		const mineCaveMineBtn = this.add.image(1009, 554, "mine", "Shape_130");
 		mineCaveMineBtn.setOrigin(0, 0);
 		mineCaveMineBtn.alpha = 0.001;
+		mineCaveMineBtn.setDepth(300380);
 
 		// mineCaveMineBtnUp
 		const mineCaveMineBtnUp = this.add.image(1028.5, 976.6, "mine", "DefineSprite_129");
 		mineCaveMineBtnUp.setOrigin(0, 0);
+		mineCaveMineBtnUp.setDepth(300380);
 
 		// mineCaveMineBtnDownOver
 		const mineCaveMineBtnDownOver = this.add.image(1028.5, 576.6, "mine", "DefineSprite_129");
 		mineCaveMineBtnDownOver.setOrigin(0, 0);
 		mineCaveMineBtnDownOver.visible = false;
+		mineCaveMineBtnDownOver.setDepth(300380);
 
 		// mine134
 		const mine134 = this.add.image(890.7, 787, "mine", "DefineSprite_134");
 		mine134.setOrigin(0, 0);
+		mine134.setDepth(406485);
 
 		// mine27
 		const mine27 = this.add.image(1074.4, 359.4, "mine", "DefineSprite_27");
 		mine27.setOrigin(0, 0);
+		mine27.setDepth(216581);
 
 		// mineBlack148
 		const mineBlack148 = this.add.sprite(333, 369.7432, "mine", "DefineSprite_148/DefineSprite_148_0001");
 		mineBlack148.setOrigin(0, 0);
+		mineBlack148.setDepth(197180);
 
 		// mineForeground151
 		const mineForeground151 = this.add.image(-22, -25, "mine", "DefineSprite_151");
 		mineForeground151.setOrigin(0, 0);
+		mineForeground151.setDepth(900001);
 
 		// mineCartBtn
 		const mineCartBtn = this.add.image(1120, 360, "mine", "Shape_153");
@@ -222,6 +254,7 @@ export class MineScene extends RoomScene {
 		const minePuffleRescue = this.add.image(398, 332, "mine", "DefineSprite_160");
 		minePuffleRescue.setOrigin(0, 0);
 		minePuffleRescue.visible = false;
+		minePuffleRescue.setDepth(180240);
 
 		// mineShack
 		const mineShack = this.add.image(688, 298, "mine", "DefineSprite_162");
@@ -286,21 +319,26 @@ export class MineScene extends RoomScene {
 		mineWalkingTriggerPng.body.setSize(1520, 960, true);
 
 		// minePuffleMineShackTrigger
-		const minePuffleMineShackTrigger = this.createTriggerArea([[968, 328, 688, 328, 707.7, 298, 952.7, 298]]);
+		const minePuffleMineShackTrigger = this.add.image(828, 313, "mine-hit-triggers", "minePuffleMineShackTrigger");
+		minePuffleMineShackTrigger.visible = false;
 
 		// mineUndergroundPoolRoomTrigger
-		const mineUndergroundPoolRoomTrigger = this.createTriggerArea([[80, 514.4, 220.2, 452, 270, 485.7, 129.6, 558]]);
+		const mineUndergroundPoolRoomTrigger = this.add.image(175, 505, "mine-hit-triggers", "mineUndergroundPoolRoomTrigger");
+		mineUndergroundPoolRoomTrigger.visible = false;
 
 		// mineCavemineTrigger
-		const mineCavemineTrigger = this.createTriggerArea([[1126, 781.1, 1305, 654, 1392, 692.4, 1232.3, 824]]);
+		const mineCavemineTrigger = this.add.image(1259, 739, "mine-hit-triggers", "mineCavemineTrigger");
+		mineCavemineTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "mine_walking_trigger");
 
 		// minePuffleRescueGameTrigger
-		const minePuffleRescueGameTrigger = this.createTriggerArea([[398, 383.3, 544.5, 332, 626, 372.1, 570.2, 414.7, 450, 442]]);
+		const minePuffleRescueGameTrigger = this.add.image(512, 387, "mine-hit-triggers", "minePuffleRescueGameTrigger");
+		minePuffleRescueGameTrigger.visible = false;
 
 		// mineCartSurferGameTrigger
-		const mineCartSurferGameTrigger = this.createTriggerArea([[1265.4, 420, 1390, 474, 1316.7, 524, 1184, 463]]);
+		const mineCartSurferGameTrigger = this.add.image(1287, 472, "mine-hit-triggers", "mineCartSurferGameTrigger");
+		mineCartSurferGameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([mineWalkingTriggerPng, () => {

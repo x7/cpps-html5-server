@@ -71,7 +71,7 @@ function getHint(scene) {
 
     const box = scene.add.nineslice(0, 0, "hint", null, 176, 44, 8, 8, 8, 8);
     box.visible = false;
-    box.setDepth(10000);
+    box.setDepth(2000000);
 
     const label = scene.add.text(0, 0, "", {
         fontFamily: "cpBurbankSmall",
@@ -80,7 +80,7 @@ function getHint(scene) {
     });
     label.setOrigin(0.5, 0.5);
     label.visible = false;
-    label.setDepth(10001);
+    label.setDepth(2000001);
 
     scene.hint = { key: null, box: box, label: label, tween: null };
 

@@ -1,4 +1,5 @@
 import { getSceneManager } from "../../../main";
+import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { removeLoading } from "../../../game/scenes/loading/loadingHelper";
 import { displayError } from "../../../game/scenes/error/errorHelper";
 import { SCENE_ROOM_TOWN } from "../../../game/scenes/sceneNames";
@@ -9,6 +10,9 @@ import { sendJoinRoomPacket } from "./joinRoomPacket";
 export function receiveJoinServerPacket(response) {
     const packet = parsePacket(response.body);
     if(packet.success) {
+        const client = ClientPenguin.getClient();
+        client.setServerName(packet.server_name);
+        client.setAge(packet.age);
         sendJoinRoomPacket(SCENE_ROOM_TOWN);
         return;
     }

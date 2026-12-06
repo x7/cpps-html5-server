@@ -34,6 +34,13 @@ export class DanceclubScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "danceclub-hit-triggers",
+			paths: ["assets/world/rooms/danceclub/danceclub-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "danceclub_walking_trigger",
@@ -128,30 +135,37 @@ export class DanceclubScene extends RoomScene {
 		// danceclub121
 		const danceclub121 = this.add.image(109.2, 487.2, "dance_club", "DefineSprite_121");
 		danceclub121.setOrigin(0, 0);
+		danceclub121.setDepth(288079);
 
 		// danceclub123
 		const danceclub123 = this.add.image(1378.9, 617.5, "dance_club", "DefineSprite_123");
 		danceclub123.setOrigin(0, 0);
+		danceclub123.setDepth(342723);
 
 		// danceclub127
 		const danceclub127 = this.add.image(1364.4, 728.4, "dance_club", "DefineSprite_127");
 		danceclub127.setOrigin(0, 0);
+		danceclub127.setDepth(386714);
 
 		// danceclub129
 		const danceclub129 = this.add.image(1300.9, 795.2, "dance_club", "DefineSprite_129");
 		danceclub129.setOrigin(0, 0);
+		danceclub129.setDepth(402671);
 
 		// danceclub131
 		const danceclub131 = this.add.image(1262.6, 792.9, "dance_club", "DefineSprite_131");
 		danceclub131.setOrigin(0, 0);
+		danceclub131.setDepth(436651);
 
 		// danceclub133
 		const danceclub133 = this.add.image(-42.3, 556.8, "dance_club", "DefineSprite_133");
 		danceclub133.setOrigin(0, 0);
+		danceclub133.setDepth(303058);
 
 		// danceclub135
 		const danceclub135 = this.add.image(379.1, 278.4, "dance_club", "DefineSprite_135");
 		danceclub135.setOrigin(0, 0);
+		danceclub135.setDepth(153207);
 
 		// danceclub1352
 		const danceclub1352 = this.add.image(1002.1, 282, "dance_club", "DefineSprite_135");
@@ -159,19 +173,23 @@ export class DanceclubScene extends RoomScene {
 		danceclub1352.scaleX = 1.0042;
 		danceclub1352.scaleY = -1.0053;
 		danceclub1352.angle = 180;
+		danceclub1352.setDepth(154483);
 
 		// danceclubBoilerBtn
 		const danceclubBoilerBtn = this.add.image(978.5, 244.6, "dance_club", "Shape_144");
 		danceclubBoilerBtn.setOrigin(0, 0);
 		danceclubBoilerBtn.alpha = 0.001;
+		danceclubBoilerBtn.setDepth(187612);
 
 		// danceclubBoilerBtnDownOverUp
 		const danceclubBoilerBtnDownOverUp = this.add.image(976.9, 218.1, "dance_club", "DefineSprite_137");
 		danceclubBoilerBtnDownOverUp.setOrigin(0, 0);
+		danceclubBoilerBtnDownOverUp.setDepth(187612);
 
 		// danceclubBoilerBtnDownOverUp2
 		const danceclubBoilerBtnDownOverUp2 = this.add.sprite(992.4763, 259.7923, "dance_club", "DefineSprite_142/DefineSprite_142_0001");
 		danceclubBoilerBtnDownOverUp2.setOrigin(0, 0);
+		danceclubBoilerBtnDownOverUp2.setDepth(187612);
 
 		// danceclubBoilerBtnDownOver
 		const danceclubBoilerBtnDownOver = this.add.image(912.5, 243.2, "dance_club", "Shape_143");
@@ -184,7 +202,7 @@ export class DanceclubScene extends RoomScene {
 		danceclubDanceBtn.alpha = 0.001;
 
 		// danceclubDanceBtnUp
-		const danceclubDanceBtnUp = this.add.sprite(1112.125, 133.6404, "dance_club", "DefineSprite_174/DefineSprite_174_0001");
+		const danceclubDanceBtnUp = this.add.image(1112.125, 133.6404, "dance_club", "DefineSprite_174_skewed");
 		danceclubDanceBtnUp.setOrigin(0, 0);
 		danceclubDanceBtnUp.scaleX = 1.0426;
 		danceclubDanceBtnUp.scaleY = 1.0426;
@@ -195,7 +213,7 @@ export class DanceclubScene extends RoomScene {
 		danceclubDanceBtnDownOver.visible = false;
 
 		// danceclubDanceBtnDownOver2
-		const danceclubDanceBtnDownOver2 = this.add.sprite(1108.2095, 126.0178, "dance_club", "DefineSprite_174/DefineSprite_174_0001");
+		const danceclubDanceBtnDownOver2 = this.add.image(1108.2095, 126.0178, "dance_club", "DefineSprite_174_skewed");
 		danceclubDanceBtnDownOver2.setOrigin(0, 0);
 		danceclubDanceBtnDownOver2.scaleX = 1.101;
 		danceclubDanceBtnDownOver2.scaleY = 1.101;
@@ -213,27 +231,33 @@ export class DanceclubScene extends RoomScene {
 		// danceclubCorner211
 		const danceclubCorner211 = this.add.image(1073.6, -26.3, "dance_club", "DefineSprite_211");
 		danceclubCorner211.setOrigin(0, 0);
+		danceclubCorner211.setDepth(187612);
 
 		// danceclubCorner214
 		const danceclubCorner214 = this.add.sprite(1089.2, 50.9, "dance_club", "DefineSprite_214/DefineSprite_214_0001");
 		danceclubCorner214.setOrigin(0, 0);
+		danceclubCorner214.setDepth(187612);
 
 		// danceclubPuffle
 		const danceclubPuffle = this.add.sprite(1007.6, 123.8, "dance_club", "DefineSprite_244/DefineSprite_244_0001");
 		danceclubPuffle.setOrigin(0, 0);
+		danceclubPuffle.setDepth(187612);
 
 		// danceclubPuffleBtn
 		const danceclubPuffleBtn = this.add.image(1013.7, 187.1, "dance_club", "Shape_245");
 		danceclubPuffleBtn.setOrigin(0, 0);
 		danceclubPuffleBtn.alpha = 0.001;
+		danceclubPuffleBtn.setDepth(187612);
 
 		// danceclub249
 		const danceclub249 = this.add.image(1124.1, 443.1, "dance_club", "DefineSprite_249");
 		danceclub249.setOrigin(0, 0);
+		danceclub249.setDepth(239588);
 
 		// danceclub251
 		const danceclub251 = this.add.image(281.5, 241.1, "dance_club", "DefineSprite_251");
 		danceclub251.setOrigin(0, 0);
+		danceclub251.setDepth(186171);
 
 		// danceclub142
 		const danceclub142 = this.add.sprite(390.5237, 282.7923, "dance_club", "DefineSprite_142/DefineSprite_142_0001");
@@ -241,28 +265,34 @@ export class DanceclubScene extends RoomScene {
 		danceclub142.scaleX = 1.0022;
 		danceclub142.scaleY = -1.0073;
 		danceclub142.angle = 180;
+		danceclub142.setDepth(186171);
 
 		// danceclub254
 		const danceclub254 = this.add.image(235.6, 390, "dance_club", "DefineSprite_254");
 		danceclub254.setOrigin(0, 0);
+		danceclub254.setDepth(213139);
 
 		// danceclub256
 		const danceclub256 = this.add.image(1479.6, 741.4, "dance_club", "DefineSprite_256");
 		danceclub256.setOrigin(0, 0);
+		danceclub256.setDepth(387752);
 
 		// danceclubDjBtn
 		const danceclubDjBtn = this.add.image(512.2, 300.6, "dance_club", "Shape_273");
 		danceclubDjBtn.setOrigin(0, 0);
 		danceclubDjBtn.alpha = 0.001;
+		danceclubDjBtn.setDepth(178346);
 
 		// danceclubDjBtnUp
 		const danceclubDjBtnUp = this.add.image(513.6, 300.7, "dance_club", "DefineSprite_265");
 		danceclubDjBtnUp.setOrigin(0, 0);
+		danceclubDjBtnUp.setDepth(178346);
 
 		// danceclubDjBtnDownOver
 		const danceclubDjBtnDownOver = this.add.image(499.3, 291.7, "dance_club", "Shape_266");
 		danceclubDjBtnDownOver.setOrigin(0, 0);
 		danceclubDjBtnDownOver.visible = false;
+		danceclubDjBtnDownOver.setDepth(178346);
 
 		// danceclubDjBtnDownOver2
 		const danceclubDjBtnDownOver2 = this.add.image(504.3445, 296.125, "dance_club", "DefineSprite_272");
@@ -270,39 +300,47 @@ export class DanceclubScene extends RoomScene {
 		danceclubDjBtnDownOver2.scaleX = 1.05;
 		danceclubDjBtnDownOver2.scaleY = 1.05;
 		danceclubDjBtnDownOver2.visible = false;
+		danceclubDjBtnDownOver2.setDepth(178346);
 
 		// danceclubForeground305
 		const danceclubForeground305 = this.add.image(-206.4, 26.1, "dance_club", "DefineSprite_305");
 		danceclubForeground305.setOrigin(0, 0);
+		danceclubForeground305.setDepth(900001);
 
 		// danceclubTvscreenMc
 		const danceclubTvscreenMc = this.add.sprite(441.7, -53, "dance_club", "danceclub_tvscreen_mc_idle_0001");
 		danceclubTvscreenMc.setOrigin(0, 0);
+		danceclubTvscreenMc.setDepth(900001);
 
 		// danceclubLounge
 		const danceclubLounge = this.add.image(1269.9, 440, "dance_club", "DefineSprite_343");
 		danceclubLounge.setOrigin(0, 0);
 		danceclubLounge.visible = false;
+		danceclubLounge.setDepth(900001);
 
 		// danceclubTown
 		const danceclubTown = this.add.image(133.4, 424.4, "dance_club", "DefineSprite_345");
 		danceclubTown.setOrigin(0, 0);
 		danceclubTown.visible = false;
+		danceclubTown.setDepth(900001);
 
 		// danceclubBoiler
 		const danceclubBoiler = this.add.image(970, 309.6, "dance_club", "DefineSprite_347");
 		danceclubBoiler.setOrigin(0, 0);
 		danceclubBoiler.visible = false;
+		danceclubBoiler.setDepth(900001);
 
 		// danceclubDancing
 		const danceclubDancing = this.add.image(1048.3, 356.5, "dance_club", "DefineSprite_349");
 		danceclubDancing.setOrigin(0, 0);
 		danceclubDancing.visible = false;
+		danceclubDancing.setDepth(900001);
 
 		// danceclubMixmaster
 		const danceclubMixmaster = this.add.image(600, 320, "dance_club", "DefineSprite_350");
 		danceclubMixmaster.setOrigin(0, 0);
 		danceclubMixmaster.visible = false;
+		danceclubMixmaster.setDepth(900001);
 
 		// Creating animations starts here
 		createAnimation({
@@ -446,21 +484,26 @@ export class DanceclubScene extends RoomScene {
 		danceclubWalkingTriggerPng.body.setSize(1520, 960, true);
 
 		// danceclubTownTriggerPng
-		const danceclubTownTriggerPng = this.createTriggerArea([[271.5, 482.4, 266.2, 500.8, 262, 509.6, 250.5, 526.3, 235.3, 541.6, 227.1, 547.8, 209.8, 557.2, 200.8, 560.3, 182.3, 563.4, 166, 561.8, 152.3, 555.5, 141.4, 544.6, 137.7, 538.1, 135.1, 530.9, 133.5, 514.5, 136.6, 496.1, 143.9, 478.3, 155.3, 461.6, 170.5, 446.4, 178.8, 440.2, 196.1, 430.8, 214.5, 425.5, 232.1, 424.7, 247.1, 428.7, 253.6, 432.4, 264.5, 443.3, 270.9, 457, 272.3, 464.8]]);
+		const danceclubTownTriggerPng = this.add.image(203, 494, "danceclub-hit-triggers", "danceclubTownTriggerPng");
+		danceclubTownTriggerPng.visible = false;
 
 		// danceclubLoungeTriggerPng
-		const danceclubLoungeTriggerPng = this.createTriggerArea([[1429.9, 520, 1269.9, 520, 1269.9, 440, 1429.9, 440]]);
+		const danceclubLoungeTriggerPng = this.add.image(1350, 480, "danceclub-hit-triggers", "danceclubLoungeTriggerPng");
+		danceclubLoungeTriggerPng.visible = false;
 
 		// danceclubCaveTriggerPng
-		const danceclubCaveTriggerPng = this.createTriggerArea([[1048.3, 418.7, 970, 392.5, 970, 309.6, 1090.2, 356.5]]);
+		const danceclubCaveTriggerPng = this.add.image(1031, 364, "danceclub-hit-triggers", "danceclubCaveTriggerPng");
+		danceclubCaveTriggerPng.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "danceclub_walking_trigger", null);
 
 		// danceclubMixmasterGameTrigger
-		const danceclubMixmasterGameTrigger = this.createTriggerArea([[790, 380, 600, 380, 600, 320, 790, 320]]);
+		const danceclubMixmasterGameTrigger = this.add.image(695, 350, "danceclub-hit-triggers", "danceclubMixmasterGameTrigger");
+		danceclubMixmasterGameTrigger.visible = false;
 
 		// danceclubDancingGameTrigger
-		const danceclubDancingGameTrigger = this.createTriggerArea([[1222.6, 490, 1100.2, 490, 1048.3, 418.7, 1090.2, 356.5]]);
+		const danceclubDancingGameTrigger = this.add.image(1136, 423, "danceclub-hit-triggers", "danceclubDancingGameTrigger");
+		danceclubDancingGameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([danceclubWalkingTriggerPng, () => {
@@ -544,7 +587,6 @@ export class DanceclubScene extends RoomScene {
 			danceclubDanceBtnUp2.visible = false;
 			danceclubDanceBtnDownOver.visible = true;
 			danceclubDanceBtnDownOver2.visible = true;
-			danceclubDanceBtnDownOver2.setFrame("DefineSprite_174/DefineSprite_174_0001");
 			danceclubDanceBtnDownOver3.visible = true;
 			danceclubDanceBtnDownOver3.play("danceclub_dance_btn_down_over_3_animation_play");
 			// TODO: showDancingHint()
@@ -555,7 +597,6 @@ export class DanceclubScene extends RoomScene {
 			danceclubDanceBtnUp2.visible = true;
 			danceclubDanceBtnDownOver.visible = false;
 			danceclubDanceBtnDownOver2.visible = false;
-			danceclubDanceBtnDownOver2.stop();
 			danceclubDanceBtnDownOver3.visible = false;
 			danceclubDanceBtnDownOver3.stop();
 			// TODO: hideDancingHint()

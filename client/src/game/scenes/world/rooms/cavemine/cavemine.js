@@ -39,6 +39,13 @@ export class CaveMineScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "cavemine-hit-triggers",
+			paths: ["assets/world/rooms/cavemine/cavemine-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "cave_mine_walking_trigger",
@@ -314,72 +321,89 @@ export class CaveMineScene extends RoomScene {
 		// cavemine499
 		const cavemine499 = this.add.image(282.3, 284.2, "cavemine", "DefineSprite_499");
 		cavemine499.setOrigin(0, 0);
+		cavemine499.setDepth(155235);
 
 		// cavemine501
 		const cavemine501 = this.add.image(231.4, 292.9, "cavemine", "DefineSprite_501");
 		cavemine501.setOrigin(0, 0);
+		cavemine501.setDepth(160142);
 
 		// cavemine503
 		const cavemine503 = this.add.image(485.8, 294, "cavemine", "DefineSprite_503");
 		cavemine503.setOrigin(0, 0);
+		cavemine503.setDepth(218252);
 
 		// cavemine505
 		const cavemine505 = this.add.image(266.8, 303.6, "cavemine", "DefineSprite_505");
 		cavemine505.setOrigin(0, 0);
+		cavemine505.setDepth(234171);
 
 		// cavemine507
 		const cavemine507 = this.add.image(208, 398.5, "cavemine", "DefineSprite_507");
 		cavemine507.setOrigin(0, 0);
+		cavemine507.setDepth(253136);
 
 		// cavemineEnterMine509
 		const cavemineEnterMine509 = this.add.image(-72.3, 360, "cavemine", "DefineSprite_509");
 		cavemineEnterMine509.setOrigin(0, 0);
+		cavemineEnterMine509.setDepth(270080);
 
 		// cavemineEnterMineBtn
 		const cavemineEnterMineBtn = this.add.image(-49, 319, "cavemine", "Shape_513");
 		cavemineEnterMineBtn.setOrigin(0, 0);
 		cavemineEnterMineBtn.alpha = 0.001;
+		cavemineEnterMineBtn.setDepth(270080);
 
 		// cavemineEnterMineBtnUp
 		const cavemineEnterMineBtnUp = this.add.image(-321.2, 384.4, "cavemine", "DefineSprite_512");
 		cavemineEnterMineBtnUp.setOrigin(0, 0);
+		cavemineEnterMineBtnUp.setDepth(270080);
 
 		// cavemineEnterMineBtnDownOver
 		const cavemineEnterMineBtnDownOver = this.add.image(38.8, 384.4, "cavemine", "DefineSprite_512");
 		cavemineEnterMineBtnDownOver.setOrigin(0, 0);
 		cavemineEnterMineBtnDownOver.visible = false;
+		cavemineEnterMineBtnDownOver.setDepth(270080);
 
 		// cavemine517
 		const cavemine517 = this.add.image(-141.5, -41.5, "cavemine", "DefineSprite_517");
 		cavemine517.setOrigin(0, 0);
+		cavemine517.setDepth(350020);
 
 		// cavemine519
 		const cavemine519 = this.add.image(220.5, 715.9, "cavemine", "DefineSprite_519");
 		cavemine519.setOrigin(0, 0);
+		cavemine519.setDepth(358134);
 
 		// cavemine521
 		const cavemine521 = this.add.image(341.5, 763.8, "cavemine", "DefineSprite_521");
 		cavemine521.setOrigin(0, 0);
+		cavemine521.setDepth(383195);
 
 		// cavemine523
 		const cavemine523 = this.add.image(44.7, 709.4, "cavemine", "DefineSprite_523");
 		cavemine523.setOrigin(0, 0);
+		cavemine523.setDepth(448111);
 
 		// cavemine525
 		const cavemine525 = this.add.image(343.2, 510.2, "cavemine", "DefineSprite_525");
 		cavemine525.setOrigin(0, 0);
+		cavemine525.setDepth(263194);
 
 		// cavemine537
 		const cavemine537 = this.add.image(249.1, -42, "cavemine", "DefineSprite_537");
 		cavemine537.setOrigin(0, 0);
+		cavemine537.setDepth(370380);
 
 		// cavemineGoldRevealObj
 		const cavemineGoldRevealObj = this.add.image(59, -81, "cavemine", "cavemine_gold_reveal_obj_idle_0001");
 		cavemineGoldRevealObj.setOrigin(0, 0);
+		cavemineGoldRevealObj.setDepth(185380);
 
 		// cavemineForeground590
 		const cavemineForeground590 = this.add.image(-142.5, -42.5, "cavemine", "DefineSprite_590");
 		cavemineForeground590.setOrigin(0, 0);
+		cavemineForeground590.setDepth(900001);
 
 		// cavemineStool02Btn
 		const cavemineStool02Btn = this.add.image(340, 760, "cavemine", "Shape_592");
@@ -814,13 +838,16 @@ export class CaveMineScene extends RoomScene {
 		caveMineWalkingTriggerPng.alphaBottomRight = 0.001;
 
 		// caveMineMineTrigger
-		const caveMineMineTrigger = this.createTriggerArea([[0, 655.4, 182.3, 542, 220, 592.4, 84.9, 694]]);
+		const caveMineMineTrigger = this.add.image(110, 618, "cavemine-hit-triggers", "caveMineMineTrigger");
+		caveMineMineTrigger.visible = false;
 
 		// caveMineHiddenroomTrigger
-		const caveMineHiddenroomTrigger = this.createTriggerArea([[922.2, 366, 1063, 400.8, 1070.1, 466, 855.6, 392.8]]);
+		const caveMineHiddenroomTrigger = this.add.image(963, 416, "cavemine-hit-triggers", "caveMineHiddenroomTrigger");
+		caveMineHiddenroomTrigger.visible = false;
 
 		// cavemineHardHatTrigger
-		const cavemineHardHatTrigger = this.createTriggerArea([[814.9, 415, 813.3, 433.8, 806.9, 466.1, 802, 479.5, 796, 491.2, 788.9, 501, 782, 507.1, 773.1, 511.5, 762.3, 514.4, 749.5, 515.5, 734.7, 515.1, 718, 513, 591, 475, 585.9, 471.9, 581.9, 467.4, 577.4, 455.1, 577, 415]]);
+		const cavemineHardHatTrigger = this.add.image(696, 466, "cavemine-hit-triggers", "cavemineHardHatTrigger");
+		cavemineHardHatTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "cave_mine_walking_trigger");
 

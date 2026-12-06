@@ -26,6 +26,13 @@ export class BeachScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "beach-hit-triggers",
+			paths: ["assets/world/rooms/beach/beach-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "beach_walking_trigger",
 			paths: ["assets/world/rooms/beach/beach_walking_trigger.png"]
@@ -79,51 +86,63 @@ export class BeachScene extends RoomScene {
 		// beach206
 		const beach206 = this.add.image(1167.7, 258.7, "beach", "DefineSprite_206");
 		beach206.setOrigin(0, 0);
+		beach206.setDepth(235686);
 
 		// beach208
 		const beach208 = this.add.image(94.3, 474.8, "beach", "DefineSprite_208");
 		beach208.setOrigin(0, 0);
+		beach208.setDepth(264076);
 
 		// beach210
 		const beach210 = this.add.image(337.7, 370.3, "beach", "DefineSprite_210");
 		beach210.setOrigin(0, 0);
+		beach210.setDepth(197187);
 
 		// beach212
 		const beach212 = this.add.image(42.4, 523.4, "beach", "DefineSprite_212");
 		beach212.setOrigin(0, 0);
+		beach212.setDepth(296119);
 
 		// beach214
 		const beach214 = this.add.image(677.4, 621.3, "beach", "DefineSprite_214");
 		beach214.setOrigin(0, 0);
+		beach214.setDepth(331384);
 
 		// beach216
 		const beach216 = this.add.image(905.7, 363.2, "beach", "DefineSprite_216");
 		beach216.setOrigin(0, 0);
+		beach216.setDepth(254499);
 
 		// beach218
 		const beach218 = this.add.image(896.4, 465.2, "beach", "DefineSprite_218");
 		beach218.setOrigin(0, 0);
+		beach218.setDepth(272466);
 
 		// beach220
 		const beach220 = this.add.image(1143.1, 514.9, "beach", "DefineSprite_220");
 		beach220.setOrigin(0, 0);
+		beach220.setDepth(315671);
 
 		// beach222
 		const beach222 = this.add.image(783.9, 476.2, "beach", "DefineSprite_222");
 		beach222.setOrigin(0, 0);
+		beach222.setDepth(267418);
 
 		// beachBucket
 		const beachBucket = this.add.sprite(964.5, 504.6065, "beach", "beach_bucket_idle_0001");
 		beachBucket.setOrigin(0, 0);
+		beachBucket.setDepth(314495);
 
 		// beachBucketBtn
 		const beachBucketBtn = this.add.image(975.1, 576.9, "beach", "Shape_227");
 		beachBucketBtn.setOrigin(0, 0);
 		beachBucketBtn.alpha = 0.001;
+		beachBucketBtn.setDepth(314495);
 
 		// beachInterface
 		const beachInterface = this.add.image(239, -81, "beach", "DefineSprite_261");
 		beachInterface.setOrigin(0, 0);
+		beachInterface.setDepth(900002);
 
 		// beachBlock
 		const beachBlock = this.add.image(0, 0, "beach", "DefineSprite_263");
@@ -241,16 +260,20 @@ export class BeachScene extends RoomScene {
 		beachWalkingTrigger.alphaBottomRight = 0.001;
 
 		// beachLightHouseTrigger
-		const beachLightHouseTrigger = this.createTriggerArea([[341.4, 396.8, 462.3, 356, 515.8, 400.9, 393.3, 447.7]]);
+		const beachLightHouseTrigger = this.add.image(429, 402, "beach-hit-triggers", "beachLightHouseTrigger");
+		beachLightHouseTrigger.visible = false;
 
 		// beachPirateShipTrigger
-		const beachPirateShipTrigger = this.createTriggerArea([[775.8, 301.6, 575.8, 378, 506.1, 341.2, 770, 252.3]]);
+		const beachPirateShipTrigger = this.add.image(641, 315, "beach-hit-triggers", "beachPirateShipTrigger");
+		beachPirateShipTrigger.visible = false;
 
 		// beachSkiVillageTrigger
-		const beachSkiVillageTrigger = this.createTriggerArea([[1071.4, 343.8, 775.8, 301.6, 770, 252.3, 1080.7, 287.9]]);
+		const beachSkiVillageTrigger = this.add.image(926, 298, "beach-hit-triggers", "beachSkiVillageTrigger");
+		beachSkiVillageTrigger.visible = false;
 
 		// beachDocksTrigger
-		const beachDocksTrigger = this.createTriggerArea([[1130.6, 359.1, 1108.4, 350.9, 1071.4, 343.8, 1080.7, 287.9, 1290, 343.4, 1290, 459.3, 1249.5, 452.4, 1160.9, 378.4, 1144.2, 366.7]]);
+		const beachDocksTrigger = this.add.image(1181, 374, "beach-hit-triggers", "beachDocksTrigger");
+		beachDocksTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "beach_walking_trigger");
 

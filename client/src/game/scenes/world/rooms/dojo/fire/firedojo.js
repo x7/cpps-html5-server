@@ -481,10 +481,12 @@ export class FireDojoScene extends RoomScene {
 		// firedojo241
 		const firedojo241 = this.add.image(867.3, 176.4, "firedojo", "DefineSprite_241");
 		firedojo241.setOrigin(0, 0);
+		firedojo241.setDepth(121453);
 
 		// firedojo243
 		const firedojo243 = this.add.image(256.2, 499.6, "firedojo", "DefineSprite_243");
 		firedojo243.setOrigin(0, 0);
+		firedojo243.setDepth(121453);
 
 		// firedojo2432
 		const firedojo2432 = this.add.image(1262.2, 500.5, "firedojo", "DefineSprite_243");
@@ -492,14 +494,17 @@ export class FireDojoScene extends RoomScene {
 		firedojo2432.scaleX = 1.0109;
 		firedojo2432.scaleY = -1.0016;
 		firedojo2432.angle = 180;
+		firedojo2432.setDepth(121453);
 
 		// firedojo246
 		const firedojo246 = this.add.image(467.7, 302.5, "firedojo", "DefineSprite_246");
 		firedojo246.setOrigin(0, 0);
+		firedojo246.setDepth(167370);
 
 		// firedojo2433
 		const firedojo2433 = this.add.image(541.1, 415.6, "firedojo", "DefineSprite_243");
 		firedojo2433.setOrigin(0, 0);
+		firedojo2433.setDepth(167370);
 
 		// firedojo2434
 		const firedojo2434 = this.add.image(978.8, 416.2, "firedojo", "DefineSprite_243");
@@ -507,6 +512,7 @@ export class FireDojoScene extends RoomScene {
 		firedojo2434.scaleX = 1.0109;
 		firedojo2434.scaleY = -1.0016;
 		firedojo2434.angle = 180;
+		firedojo2434.setDepth(167370);
 
 		// firedojo2435
 		const firedojo2435 = this.add.image(1294.5, 717.6, "firedojo", "DefineSprite_243");
@@ -514,6 +520,7 @@ export class FireDojoScene extends RoomScene {
 		firedojo2435.scaleX = 1.0109;
 		firedojo2435.scaleY = -1.0016;
 		firedojo2435.angle = 180;
+		firedojo2435.setDepth(167370);
 
 		// firedojo2436
 		const firedojo2436 = this.add.image(986.2, 818.5, "firedojo", "DefineSprite_243");
@@ -521,54 +528,66 @@ export class FireDojoScene extends RoomScene {
 		firedojo2436.scaleX = 1.0109;
 		firedojo2436.scaleY = -1.0016;
 		firedojo2436.angle = 180;
+		firedojo2436.setDepth(167370);
 
 		// firedojo2437
 		const firedojo2437 = this.add.image(231.2, 721.6, "firedojo", "DefineSprite_243");
 		firedojo2437.setOrigin(0, 0);
+		firedojo2437.setDepth(167370);
 
 		// firedojo2438
 		const firedojo2438 = this.add.image(516.5, 814.2, "firedojo", "DefineSprite_243");
 		firedojo2438.setOrigin(0, 0);
+		firedojo2438.setDepth(167370);
 
 		// firedojo249
 		const firedojo249 = this.add.image(196.4, 540.5, "firedojo", "DefineSprite_249");
 		firedojo249.setOrigin(0, 0);
+		firedojo249.setDepth(271112);
 
 		// firedojoSenseiBtnDownOver
 		const firedojoSenseiBtnDownOver = this.add.image(633.2, 54.7, "firedojo", "Shape_259");
 		firedojoSenseiBtnDownOver.setOrigin(0, 0);
 		firedojoSenseiBtnDownOver.visible = false;
+		firedojoSenseiBtnDownOver.setDepth(88378);
 
 		// firedojoSensei
 		const firedojoSensei = this.add.sprite(633.2, 51.3, "firedojo", "DefineSprite_275/DefineSprite_275_0001");
 		firedojoSensei.setOrigin(0, 0);
+		firedojoSensei.setDepth(88378);
 
 		// firedojoSenseiBtn
 		const firedojoSenseiBtn = this.add.image(633.9, 51.3, "firedojo", "Shape_260");
 		firedojoSenseiBtn.setOrigin(0, 0);
 		firedojoSenseiBtn.alpha = 0.001;
+		firedojoSenseiBtn.setDepth(88378);
 
 		// firedojoForeground296
 		const firedojoForeground296 = this.add.image(-20, 483.5, "firedojo", "DefineSprite_296");
 		firedojoForeground296.setOrigin(0, 0);
+		firedojoForeground296.setDepth(900001);
 
 		// firedojoCardsBtn
 		const firedojoCardsBtn = this.add.image(1343.9, 815.3, "firedojo", "Shape_306");
 		firedojoCardsBtn.setOrigin(0, 0);
 		firedojoCardsBtn.alpha = 0.001;
+		firedojoCardsBtn.setDepth(900001);
 
 		// firedojoCardsBtnUp
 		const firedojoCardsBtnUp = this.add.image(1351.5, 821, "firedojo", "Shape_298");
 		firedojoCardsBtnUp.setOrigin(0, 0);
+		firedojoCardsBtnUp.setDepth(900001);
 
 		// firedojoCardsBtnDownOver
 		const firedojoCardsBtnDownOver = this.add.image(1345.2, 818.6, "firedojo", "Shape_305");
 		firedojoCardsBtnDownOver.setOrigin(0, 0);
 		firedojoCardsBtnDownOver.visible = false;
+		firedojoCardsBtnDownOver.setDepth(900001);
 
 		// firedojoCardsBtnUp2
 		const firedojoCardsBtnUp2 = this.add.image(1358.5, 833.8, "firedojo", "DefineSprite_300");
 		firedojoCardsBtnUp2.setOrigin(0, 0);
+		firedojoCardsBtnUp2.setDepth(900001);
 
 		// firedojoCardsBtnDownOver2
 		const firedojoCardsBtnDownOver2 = this.add.image(1352.1868, 831.7356, "firedojo", "DefineSprite_300");
@@ -577,10 +596,12 @@ export class FireDojoScene extends RoomScene {
 		firedojoCardsBtnDownOver2.scaleY = 1.05;
 		firedojoCardsBtnDownOver2.angle = 0.0008;
 		firedojoCardsBtnDownOver2.visible = false;
+		firedojoCardsBtnDownOver2.setDepth(900001);
 
 		// firedojoCardsBtnUp3
 		const firedojoCardsBtnUp3 = this.add.image(1394, 828, "firedojo", "DefineSprite_302");
 		firedojoCardsBtnUp3.setOrigin(0, 0);
+		firedojoCardsBtnUp3.setDepth(900001);
 
 		// firedojoCardsBtnDownOver3
 		const firedojoCardsBtnDownOver3 = this.add.image(1392.6403, 825.5904, "firedojo", "DefineSprite_302");
@@ -588,10 +609,12 @@ export class FireDojoScene extends RoomScene {
 		firedojoCardsBtnDownOver3.scaleX = 1.05;
 		firedojoCardsBtnDownOver3.scaleY = 1.05;
 		firedojoCardsBtnDownOver3.visible = false;
+		firedojoCardsBtnDownOver3.setDepth(900001);
 
 		// firedojoCardsBtnUp4
 		const firedojoCardsBtnUp4 = this.add.image(1410.4, 835.9, "firedojo", "DefineSprite_304");
 		firedojoCardsBtnUp4.setOrigin(0, 0);
+		firedojoCardsBtnUp4.setDepth(900001);
 
 		// firedojoCardsBtnDownOver4
 		const firedojoCardsBtnDownOver4 = this.add.image(1413.031, 833.8812, "firedojo", "DefineSprite_304");
@@ -599,36 +622,43 @@ export class FireDojoScene extends RoomScene {
 		firedojoCardsBtnDownOver4.scaleX = 1.05;
 		firedojoCardsBtnDownOver4.scaleY = 1.05;
 		firedojoCardsBtnDownOver4.visible = false;
+		firedojoCardsBtnDownOver4.setDepth(900001);
 
 		// firedojoSensei2
 		const firedojoSensei2 = this.add.image(651.9, 238, "firedojo", "DefineSprite_310");
 		firedojoSensei2.setOrigin(0, 0);
 		firedojoSensei2.visible = false;
+		firedojoSensei2.setDepth(88378);
 
 		// firedojoDojohide
 		const firedojoDojohide = this.add.image(1259.1, 526.6, "firedojo", "DefineSprite_312");
 		firedojoDojohide.setOrigin(0, 0);
 		firedojoDojohide.visible = false;
+		firedojoDojohide.setDepth(88378);
 
 		// firedojoWaddle300
 		const firedojoWaddle300 = this.add.image(305, 465, "firedojo", "DefineSprite_314");
 		firedojoWaddle300.setOrigin(0, 0);
 		firedojoWaddle300.visible = false;
+		firedojoWaddle300.setDepth(217237);
 
 		// firedojoWaddle301
 		const firedojoWaddle301 = this.add.image(852.4, 465.4, "firedojo", "DefineSprite_316");
 		firedojoWaddle301.setOrigin(0, 0);
 		firedojoWaddle301.visible = false;
+		firedojoWaddle301.setDepth(217520);
 
 		// firedojoWaddle303
 		const firedojoWaddle303 = this.add.image(853, 671, "firedojo", "DefineSprite_318");
 		firedojoWaddle303.setOrigin(0, 0);
 		firedojoWaddle303.visible = false;
+		firedojoWaddle303.setDepth(325526);
 
 		// firedojoWaddle302
 		const firedojoWaddle302 = this.add.image(271.4, 663, "firedojo", "DefineSprite_320");
 		firedojoWaddle302.setOrigin(0, 0);
 		firedojoWaddle302.visible = false;
+		firedojoWaddle302.setDepth(325231);
 
 		// firedojoBlock
 		const firedojoBlock = this.add.image(0, 0, "firedojo", "DefineSprite_323");

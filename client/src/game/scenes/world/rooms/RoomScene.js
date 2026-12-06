@@ -5,7 +5,6 @@ import { RoomMouseMovemenet } from "../../../inputs/roomMouseMovement";
 import { RoomKeyPressed } from "../../../inputs/roomKeyPressed";
 import MovementManager from "../../../penguin/movementManager";
 import { SCENE_INTERFACE } from "../../sceneNames";
-import { TriggerArea } from "../triggers/triggerArea";
 
 export class RoomScene extends BaseScene {
     constructor(key) {
@@ -18,7 +17,7 @@ export class RoomScene extends BaseScene {
 
         // Triggers
         this.triggers = [];
-        this.areaTriggers = [];
+        this.hitTriggers = [];
         this.triggerSteps = {};
         this.physicsSteps = 0;
         this.startUpdate = false;
@@ -42,8 +41,8 @@ export class RoomScene extends BaseScene {
             for(const trigger of this.triggers) {
                 const triggerImage = trigger[0];
                 const callback = trigger[1];
-                if(triggerImage instanceof TriggerArea) {
-                    this.areaTriggers.push(trigger);
+                if(triggerImage.body == null) {
+                    this.hitTriggers.push(trigger);
                     continue;
                 }
 
@@ -53,7 +52,7 @@ export class RoomScene extends BaseScene {
 
         this.physics.world.on("worldstep", () => {
             this.physicsSteps += 1;
-            this.checkAreaTriggers();
+            this.checkHitTriggers();
         });
 
         // Load interface
@@ -75,18 +74,24 @@ export class RoomScene extends BaseScene {
         this.movementManager.update(this.game.loop.rawDelta);
     }
 
-    createTriggerArea(contours) {
-        return new TriggerArea(contours);
-    }
-
-    checkAreaTriggers() {
+    checkHitTriggers() {
         const x = this.client.getX();
         const y = this.client.getY();
-        for(const [area, callback] of this.areaTriggers) {
-            if(area.contains(x, y)) {
+        for(const [trigger, callback] of this.hitTriggers) {
+            if(this.hitTest(trigger, x, y)) {
                 callback();
             }
         }
+    }
+
+    hitTest(trigger, x, y) {
+        const localX = Math.floor(x - trigger.x + trigger.width * trigger.originX);
+        const localY = Math.floor(y - trigger.y + trigger.height * trigger.originY);
+        if(localX < 0 || localY < 0 || localX >= trigger.width || localY >= trigger.height) {
+            return false;
+        }
+
+        return this.textures.getPixelAlpha(localX, localY, trigger.texture.key, trigger.frame.name) > 0;
     }
 
     createCollisionMap(scene, x, y, atlasKey, frameKey) {

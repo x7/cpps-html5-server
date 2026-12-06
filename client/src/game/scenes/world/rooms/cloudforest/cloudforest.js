@@ -27,6 +27,13 @@ export class CloudForestScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "cloudforest-hit-triggers",
+			paths: ["assets/world/rooms/cloudforest/cloudforest-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "cloudforest_walking_trigger",
 			paths: ["assets/world/rooms/cloudforest/cloudforest_walking_trigger.png"]
@@ -191,38 +198,46 @@ export class CloudForestScene extends RoomScene {
 		// cloudforest130
 		const cloudforest130 = this.add.image(216.2, -29.7, "cloudforest", "DefineSprite_130");
 		cloudforest130.setOrigin(0, 0);
+		cloudforest130.setDepth(59327);
 
 		// cloudforest134
 		const cloudforest134 = this.add.image(780.8, 23.5, "cloudforest", "DefineSprite_134");
 		cloudforest134.setOrigin(0, 0);
+		cloudforest134.setDepth(174479);
 
 		// cloudforest136
 		const cloudforest136 = this.add.image(1403.6, 479.4, "cloudforest", "DefineSprite_136");
 		cloudforest136.setOrigin(0, 0);
 		cloudforest136.scaleX = -1.0044;
 		cloudforest136.scaleY = 1.0039;
+		cloudforest136.setDepth(331654);
 
 		// cloudforest64
 		const cloudforest64 = this.add.image(466.2, -23.5, "cloudforest", "cloudforest_64_idle_0001");
 		cloudforest64.setOrigin(0, 0);
 		cloudforest64.scaleX = -1;
+		cloudforest64.setDepth(217134);
 
 		// cloudforest642
 		const cloudforest642 = this.add.sprite(446.5, 100.6993, "cloudforest", "cloudforest_64_2_idle_0001");
 		cloudforest642.setOrigin(0, 0);
 		cloudforest642.scaleX = -1;
+		cloudforest642.setDepth(217134);
 
 		// cloudforest141
 		const cloudforest141 = this.add.image(195, 300.2, "cloudforest", "cloudforest_141_idle_0001");
 		cloudforest141.setOrigin(0, 0);
+		cloudforest141.setDepth(314177);
 
 		// cloudforest1412
 		const cloudforest1412 = this.add.sprite(183.8, 397.5, "cloudforest", "cloudforest_141_2_idle_0001");
 		cloudforest1412.setOrigin(0, 0);
+		cloudforest1412.setDepth(314177);
 
 		// cloudforest1362
 		const cloudforest1362 = this.add.image(1197.8, 144.4, "cloudforest", "DefineSprite_136");
 		cloudforest1362.setOrigin(0, 0);
+		cloudforest1362.setDepth(164646);
 
 		// cloudforestBlock
 		const cloudforestBlock = this.add.image(0, 0, "cloudforest", "DefineSprite_143");
@@ -899,7 +914,8 @@ export class CloudForestScene extends RoomScene {
 		}]);
 
 		// cloudforestExitTriggerTrigger
-		const cloudforestExitTriggerTrigger = this.createTriggerArea([[956.2, 628.1, 970.9, 640.3, 982.9, 653.8, 992.2, 668.6, 998.9, 684.8, 1002.9, 702.2, 1004.2, 721, 1002.6, 740.5, 998, 757.5, 994.5, 765.1, 984.6, 778.7, 978.4, 784.2, 963.7, 791.6, 946.2, 794, 925.4, 790.9, 906.9, 783.8, 855.1, 758.6, 837.9, 753.1, 819.2, 750.2, 799.2, 750.5, 776.5, 753.4, 679.9, 775.9, 662.4, 777.7, 646.3, 776.9, 632, 771.6, 618, 762.1, 606.9, 750.3, 600.2, 737.6, 598.6, 730.9, 598.6, 717.7, 603.5, 704.4, 613.3, 690, 635.6, 667.9, 654.3, 653.8, 688.1, 633.4, 712.8, 621.5, 751.4, 607.2, 779.2, 599.9, 805.8, 595.5, 831, 594, 856.1, 594.9, 879.6, 597.8, 901.3, 602.5, 921.3, 609.2, 939.6, 617.7]]);
+		const cloudforestExitTriggerTrigger = this.add.image(802, 694, "cloudforest-hit-triggers", "cloudforestExitTriggerTrigger");
+		cloudforestExitTriggerTrigger.visible = false;
 		this.triggers.push([cloudforestExitTriggerTrigger, () => {
 			if(this.scene.isActive(SCENE_MAP)) {
 				return;

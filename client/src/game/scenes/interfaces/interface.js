@@ -540,11 +540,6 @@ export class InterfaceScene extends BaseScene {
 		});
 		
 		interfaceCrosshair.on("pointerdown", () => {
-			this.crosshairPressed = true;
-			interfaceCrosshair.setFrame("crosshair/crosshairDown");
-		});
-
-		interfaceCrosshair.on("pointerup", () => {
 			throwSnowballAtCrosshair(this);
 		});
 

@@ -48,6 +48,30 @@ public class PenguinOperations {
         }
     }
 
+    public static int getPenguinAge(String username) {
+        String sql = """
+            SELECT CURRENT_DATE - created_at::date
+            FROM penguins
+            WHERE LOWER(username) = LOWER(?);
+        """;
+
+        Connection connection = Database.getDatabase();
+        try(PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+            preparedStatement.setString(1, username);
+
+            try(ResultSet resultSet = preparedStatement.executeQuery()) {
+                if(!resultSet.next()) {
+                    return 0;
+                }
+
+                return resultSet.getInt(1);
+            }
+        } catch (Exception error) {
+            System.out.println("Error getting the age of " + username + ": " + error);
+            return 0;
+        }
+    }
+
     public static boolean createPenguin(String username, String password, String email, int color) {
         String sql = """
             INSERT INTO penguins (username, password, email_address, color)

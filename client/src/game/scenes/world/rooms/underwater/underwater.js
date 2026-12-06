@@ -25,6 +25,13 @@ export class UnderwaterScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "underwater-hit-triggers",
+			paths: ["assets/world/rooms/underwater/underwater-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "underwater_walking_trigger",
 			paths: ["assets/world/rooms/underwater/underwater_walking_trigger.png"]
@@ -82,30 +89,37 @@ export class UnderwaterScene extends RoomScene {
 		// underwater75
 		const underwater75 = this.add.image(-2.4, 434.1, "underwater", "DefineSprite_75");
 		underwater75.setOrigin(0, 0);
+		underwater75.setDepth(315124);
 
 		// underwater77
 		const underwater77 = this.add.image(33.4, 383.3, "underwater", "DefineSprite_77");
 		underwater77.setOrigin(0, 0);
+		underwater77.setDepth(363299);
 
 		// underwater80
 		const underwater80 = this.add.image(600.2, 754.9, "underwater", "DefineSprite_80");
 		underwater80.setOrigin(0, 0);
+		underwater80.setDepth(382312);
 
 		// underwaterCoral
 		const underwaterCoral = this.add.image(648.2, -81.5, "underwater", "DefineSprite_94");
 		underwaterCoral.setOrigin(0, 0);
+		underwaterCoral.setDepth(347595);
 
 		// underwater96
 		const underwater96 = this.add.image(1191.5476, 519.6341, "underwater", "DefineSprite_96");
 		underwater96.setOrigin(0, 0);
+		underwater96.setDepth(319675);
 
 		// underwater98
 		const underwater98 = this.add.image(1433.4, 402.8, "underwater", "DefineSprite_98");
 		underwater98.setOrigin(0, 0);
+		underwater98.setDepth(239741);
 
 		// underwater100
 		const underwater100 = this.add.image(1344.6789, 526.6539, "underwater", "DefineSprite_100");
 		underwater100.setOrigin(0, 0);
+		underwater100.setDepth(335710);
 
 		// underwater102
 		const underwater102 = this.add.image(1477.2881, 644.4029, "underwater", "DefineSprite_102");
@@ -113,34 +127,42 @@ export class UnderwaterScene extends RoomScene {
 		underwater102.scaleX = 1.0044;
 		underwater102.scaleY = -0.9068;
 		underwater102.angle = -176.483;
+		underwater102.setDepth(378676);
 
 		// underwater82
 		const underwater82 = this.add.image(34.4, 618.9, "underwater", "DefineSprite_82");
 		underwater82.setOrigin(0, 0);
+		underwater82.setDepth(331041);
 
 		// underwater104
 		const underwater104 = this.add.image(281.5, 652.4, "underwater", "DefineSprite_104");
 		underwater104.setOrigin(0, 0);
+		underwater104.setDepth(383174);
 
 		// underwaterForeground106
 		const underwaterForeground106 = this.add.image(-20, 631.7, "underwater", "DefineSprite_106");
 		underwaterForeground106.setOrigin(0, 0);
+		underwaterForeground106.setDepth(900001);
 
 		// underwaterForeground116
 		const underwaterForeground116 = this.add.image(300, -80, "underwater", "underwater_foreground_116_idle_0001");
 		underwaterForeground116.setOrigin(0, 0);
+		underwaterForeground116.setDepth(900001);
 
 		// underwaterForeground1162
 		const underwaterForeground1162 = this.add.sprite(-123.7993, 209.6635, "underwater", "underwater_foreground_116_2_idle_0001");
 		underwaterForeground1162.setOrigin(0, 0);
+		underwaterForeground1162.setDepth(900001);
 
 		// underwaterForeground118
 		const underwaterForeground118 = this.add.sprite(240, -80, "underwater", "DefineSprite_118/DefineSprite_118_0001");
 		underwaterForeground118.setOrigin(0, 0);
+		underwaterForeground118.setDepth(900001);
 
 		// underwaterForeground120
 		const underwaterForeground120 = this.add.sprite(180, -80, "underwater", "DefineSprite_120/DefineSprite_120_0001");
 		underwaterForeground120.setOrigin(0, 0);
+		underwaterForeground120.setDepth(900001);
 
 		// underwaterBlock
 		const underwaterBlock = this.add.image(0, 0, "underwater", "DefineSprite_123");
@@ -298,7 +320,8 @@ export class UnderwaterScene extends RoomScene {
 		underwaterWalkingTrigger.alphaBottomRight = 0.001;
 
 		// underwaterHiddenLakeTrigger
-		const underwaterHiddenLakeTrigger = this.createTriggerArea([[209.2, 238.3, 257, 431.1, -17, 463, -29, 222.3]]);
+		const underwaterHiddenLakeTrigger = this.add.image(114, 343, "underwater-hit-triggers", "underwaterHiddenLakeTrigger");
+		underwaterHiddenLakeTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "underwater_walking_trigger");
 

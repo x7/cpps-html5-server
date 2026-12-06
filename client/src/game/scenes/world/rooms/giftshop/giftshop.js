@@ -40,6 +40,13 @@ export class GiftshopScene extends RoomScene {
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.PACK,
+			name: "giftshop-hit-triggers",
+			paths: ["assets/world/rooms/giftshop/giftshop-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
 			name: "giftshop-triggers",
 			paths: ["assets/world/rooms/giftshop/giftshop-triggers-pack.json"]
 		});
@@ -116,38 +123,47 @@ export class GiftshopScene extends RoomScene {
 		// giftshop84
 		const giftshop84 = this.add.image(271.8, 376.2, "gift_shop", "DefineSprite_84");
 		giftshop84.setOrigin(0, 0);
+		giftshop84.setDepth(254177);
 
 		// giftshop86
 		const giftshop86 = this.add.image(217.3, 526.2, "gift_shop", "DefineSprite_86");
 		giftshop86.setOrigin(0, 0);
+		giftshop86.setDepth(315145);
 
 		// giftshop88
 		const giftshop88 = this.add.image(263.1, 660, "gift_shop", "DefineSprite_88");
 		giftshop88.setOrigin(0, 0);
+		giftshop88.setDepth(347153);
 
 		// giftshop90
 		const giftshop90 = this.add.image(253.3, 634.8, "gift_shop", "DefineSprite_90");
 		giftshop90.setOrigin(0, 0);
+		giftshop90.setDepth(374167);
 
 		// giftshop92
 		const giftshop92 = this.add.image(303.3, 780.8, "gift_shop", "DefineSprite_92");
 		giftshop92.setOrigin(0, 0);
+		giftshop92.setDepth(408175);
 
 		// giftshop94
 		const giftshop94 = this.add.image(1040.7, 566.3, "gift_shop", "DefineSprite_94");
 		giftshop94.setOrigin(0, 0);
+		giftshop94.setDepth(289552);
 
 		// giftshop96
 		const giftshop96 = this.add.image(976.6, 628.7, "gift_shop", "DefineSprite_96");
 		giftshop96.setOrigin(0, 0);
+		giftshop96.setDepth(322522);
 
 		// giftshop98
 		const giftshop98 = this.add.image(1298.1, 279.6, "gift_shop", "DefineSprite_98");
 		giftshop98.setOrigin(0, 0);
+		giftshop98.setDepth(176679);
 
 		// giftshopDesk100
 		const giftshopDesk100 = this.add.image(1210.1, 359.5, "gift_shop", "DefineSprite_100");
 		giftshopDesk100.setOrigin(0, 0);
+		giftshopDesk100.setDepth(246671);
 
 		// giftshopRegister
 		const giftshopRegister = this.add.sprite(1217.7, 265.8, "gift_shop", "DefineSprite_120/DefineSprite_120_0001");
@@ -192,19 +208,23 @@ export class GiftshopScene extends RoomScene {
 		const giftshopChestBtn = this.add.image(1283.9, 468.7, "gift_shop", "Shape_162");
 		giftshopChestBtn.setOrigin(0, 0);
 		giftshopChestBtn.alpha = 0.001;
+		giftshopChestBtn.setDepth(284673);
 
 		// giftshopChestBtnUp
 		const giftshopChestBtnUp = this.add.image(1288.7, 497.9, "gift_shop", "Shape_160");
 		giftshopChestBtnUp.setOrigin(0, 0);
+		giftshopChestBtnUp.setDepth(284673);
 
 		// giftshopChestBtnDownOver
 		const giftshopChestBtnDownOver = this.add.image(1290, 471, "gift_shop", "Shape_161");
 		giftshopChestBtnDownOver.setOrigin(0, 0);
 		giftshopChestBtnDownOver.visible = false;
+		giftshopChestBtnDownOver.setDepth(284673);
 
 		// giftshopForeground166
 		const giftshopForeground166 = this.add.image(-68, -19.6, "gift_shop", "DefineSprite_166");
 		giftshopForeground166.setOrigin(0, 0);
+		giftshopForeground166.setDepth(900001);
 
 		// giftshopClothingBtn
 		const giftshopClothingBtn = this.add.zone(1405.55, 873.65, 152.9, 115.3);
@@ -212,24 +232,29 @@ export class GiftshopScene extends RoomScene {
 		// giftshopClothingBtnUp
 		const giftshopClothingBtnUp = this.add.image(1370, 816, "gift_shop", "Shape_168");
 		giftshopClothingBtnUp.setOrigin(0, 0);
+		giftshopClothingBtnUp.setDepth(900001);
 
 		// giftshopClothingBtnDownOver
 		const giftshopClothingBtnDownOver = this.add.image(1329.1, 816, "gift_shop", "Shape_172");
 		giftshopClothingBtnDownOver.setOrigin(0, 0);
 		giftshopClothingBtnDownOver.visible = false;
+		giftshopClothingBtnDownOver.setDepth(900001);
 
 		// giftshopClothingBtnUp2
 		const giftshopClothingBtnUp2 = this.add.image(1399.4, 856, "gift_shop", "Shape_169");
 		giftshopClothingBtnUp2.setOrigin(0, 0);
+		giftshopClothingBtnUp2.setDepth(900001);
 
 		// giftshopClothingBtnDownOver2
 		const giftshopClothingBtnDownOver2 = this.add.image(1394.8, 828, "gift_shop", "Shape_173");
 		giftshopClothingBtnDownOver2.setOrigin(0, 0);
 		giftshopClothingBtnDownOver2.visible = false;
+		giftshopClothingBtnDownOver2.setDepth(900001);
 
 		// giftshopClothingBtnUp3
 		const giftshopClothingBtnUp3 = this.add.image(1385.1782, 822.8334, "gift_shop", "Text_171");
 		giftshopClothingBtnUp3.setOrigin(0, 0);
+		giftshopClothingBtnUp3.setDepth(900001);
 
 		// giftshopRedemptionBtn
 		const giftshopRedemptionBtn = this.add.zone(1397.8758, 763.0076, 148.9688, 112.3355);
@@ -240,6 +265,7 @@ export class GiftshopScene extends RoomScene {
 		giftshopRedemptionBtnDownOver.scaleX = 0.9743;
 		giftshopRedemptionBtnDownOver.scaleY = 0.9743;
 		giftshopRedemptionBtnDownOver.visible = false;
+		giftshopRedemptionBtnDownOver.setDepth(900001);
 
 		// giftshopRedemptionBtnDownOver2
 		const giftshopRedemptionBtnDownOver2 = this.add.image(1388.1816, 719.3107, "gift_shop", "Shape_195");
@@ -247,18 +273,21 @@ export class GiftshopScene extends RoomScene {
 		giftshopRedemptionBtnDownOver2.scaleX = 0.9743;
 		giftshopRedemptionBtnDownOver2.scaleY = 0.9743;
 		giftshopRedemptionBtnDownOver2.visible = false;
+		giftshopRedemptionBtnDownOver2.setDepth(900001);
 
 		// giftshopRedemptionBtnUp
 		const giftshopRedemptionBtnUp = this.add.image(1363.2398, 705.7681, "gift_shop", "Shape_186");
 		giftshopRedemptionBtnUp.setOrigin(0, 0);
 		giftshopRedemptionBtnUp.scaleX = 0.9743;
 		giftshopRedemptionBtnUp.scaleY = 0.9743;
+		giftshopRedemptionBtnUp.setDepth(900001);
 
 		// giftshopRedemptionBtnUp2
 		const giftshopRedemptionBtnUp2 = this.add.image(1420.0409, 709.1781, "gift_shop", "Shape_187");
 		giftshopRedemptionBtnUp2.setOrigin(0, 0);
 		giftshopRedemptionBtnUp2.scaleX = 0.9743;
 		giftshopRedemptionBtnUp2.scaleY = 0.9743;
+		giftshopRedemptionBtnUp2.setDepth(900001);
 
 		// giftshopRedemptionBtnUp3
 		const giftshopRedemptionBtnUp3 = this.add.image(1389.0309, 722.2193, "gift_shop", "DefineSprite_191");
@@ -266,6 +295,7 @@ export class GiftshopScene extends RoomScene {
 		giftshopRedemptionBtnUp3.scaleX = 0.3089;
 		giftshopRedemptionBtnUp3.scaleY = 0.3032;
 		giftshopRedemptionBtnUp3.angle = 7.8271;
+		giftshopRedemptionBtnUp3.setDepth(900001);
 
 		// giftshopRedemptionBtnUp4
 		const giftshopRedemptionBtnUp4 = this.add.image(1387.2512, 735.6688, "gift_shop", "Shape_192");
@@ -273,6 +303,7 @@ export class GiftshopScene extends RoomScene {
 		giftshopRedemptionBtnUp4.scaleX = 0.0327;
 		giftshopRedemptionBtnUp4.scaleY = 0.0348;
 		giftshopRedemptionBtnUp4.angle = -11.315;
+		giftshopRedemptionBtnUp4.setDepth(900001);
 
 		// giftshopBlock
 		const giftshopBlock = this.add.image(0, 0, "gift_shop", "DefineSprite_199");
@@ -354,7 +385,8 @@ export class GiftshopScene extends RoomScene {
 		giftshopWalkingTriggerPng.alphaBottomRight = 0.001;
 
 		// giftshopTownTrigger
-		const giftshopTownTrigger = this.createTriggerArea([[1010, 340, 1180, 340, 1180, 370, 1010, 370]]);
+		const giftshopTownTrigger = this.add.image(1095, 355, "giftshop-hit-triggers", "giftshopTownTrigger");
+		giftshopTownTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "giftshop_walking_trigger");
 

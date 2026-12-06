@@ -31,6 +31,13 @@ export class ShipQuartersScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "shipquarters-hit-triggers",
+			paths: ["assets/world/rooms/shipquarters/shipquarters-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "shipquarters_walking_trigger",
 			paths: ["assets/world/rooms/shipquarters/shipquarters_walking_trigger.png"]
@@ -3970,74 +3977,92 @@ export class ShipQuartersScene extends RoomScene {
 		// shipquarters241
 		const shipquarters241 = this.add.image(-3, 80.3, "shipquarters", "DefineSprite_241");
 		shipquarters241.setOrigin(0, 0);
+		shipquarters241.setDepth(241026);
 
 		// shipquarters246
 		const shipquarters246 = this.add.image(1169.9, 239.6, "shipquarters", "DefineSprite_246");
 		shipquarters246.setOrigin(0, 0);
+		shipquarters246.setDepth(200652);
 
 		// shipquarters248
 		const shipquarters248 = this.add.image(1408.9, 325.9, "shipquarters", "DefineSprite_248");
 		shipquarters248.setOrigin(0, 0);
+		shipquarters248.setDepth(222733);
 
 		// shipquarters250
 		const shipquarters250 = this.add.image(1408.7, 436.2, "shipquarters", "DefineSprite_250");
 		shipquarters250.setOrigin(0, 0);
+		shipquarters250.setDepth(268733);
 
 		// shipquarters252
 		const shipquarters252 = this.add.image(902.4, 297.8, "shipquarters", "DefineSprite_252");
 		shipquarters252.setOrigin(0, 0);
+		shipquarters252.setDepth(164485);
 
 		// shipquarters255
 		const shipquarters255 = this.add.image(536.1, 390.3, "shipquarters", "DefineSprite_255");
 		shipquarters255.setOrigin(0, 0);
+		shipquarters255.setDepth(199389);
 
 		// shipquarters257
 		const shipquarters257 = this.add.image(594.6, 424.8, "shipquarters", "DefineSprite_257");
 		shipquarters257.setOrigin(0, 0);
+		shipquarters257.setDepth(216388);
 
 		// shipquarters259
 		const shipquarters259 = this.add.image(677.5, 441.8, "shipquarters", "DefineSprite_259");
 		shipquarters259.setOrigin(0, 0);
+		shipquarters259.setDepth(225387);
 
 		// shipquarters265
 		const shipquarters265 = this.add.image(237.4, 371, "shipquarters", "DefineSprite_265");
 		shipquarters265.setOrigin(0, 0);
+		shipquarters265.setDepth(207224);
 
 		// shipquarters276
 		const shipquarters276 = this.add.image(-11.5, 442.1, "shipquarters", "DefineSprite_276");
 		shipquarters276.setOrigin(0, 0);
+		shipquarters276.setDepth(302081);
 
 		// shipquarters283
 		const shipquarters283 = this.add.image(824.1, 375.4, "shipquarters", "DefineSprite_283");
 		shipquarters283.setOrigin(0, 0);
+		shipquarters283.setDepth(213526);
 
 		// shipquarters294
 		const shipquarters294 = this.add.image(1156.4, 434.7, "shipquarters", "DefineSprite_294");
 		shipquarters294.setOrigin(0, 0);
+		shipquarters294.setDepth(308670);
 
 		// shipquarters297
 		const shipquarters297 = this.add.image(1390.2, 622.9, "shipquarters", "DefineSprite_297");
 		shipquarters297.setOrigin(0, 0);
+		shipquarters297.setDepth(344712);
 
 		// shipquarters299
 		const shipquarters299 = this.add.image(1406.5, 652.5, "shipquarters", "DefineSprite_299");
 		shipquarters299.setOrigin(0, 0);
+		shipquarters299.setDepth(359723);
 
 		// shipquarters301
 		const shipquarters301 = this.add.image(1432.8, 735.9, "shipquarters", "DefineSprite_301");
 		shipquarters301.setOrigin(0, 0);
+		shipquarters301.setDepth(378730);
 
 		// shipquarters303
 		const shipquarters303 = this.add.image(484.8, 371.2, "shipquarters", "DefineSprite_303");
 		shipquarters303.setOrigin(0, 0);
+		shipquarters303.setDepth(253383);
 
 		// shipquarters305
 		const shipquarters305 = this.add.image(196.3, 79.5, "shipquarters", "DefineSprite_305");
 		shipquarters305.setOrigin(0, 0);
+		shipquarters305.setDepth(179148);
 
 		// shipquartersGameBtnUp
 		const shipquartersGameBtnUp = this.add.image(403.4, 584.3, "shipquarters", "DefineSprite_307");
 		shipquartersGameBtnUp.setOrigin(0, 0);
+		shipquartersGameBtnUp.setDepth(300254);
 
 		// shipquartersGameBtnDownOver
 		const shipquartersGameBtnDownOver = this.add.image(396.71, 582.11, "shipquarters", "DefineSprite_307");
@@ -4045,6 +4070,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtnDownOver.scaleX = 1.06;
 		shipquartersGameBtnDownOver.scaleY = 1.06;
 		shipquartersGameBtnDownOver.visible = false;
+		shipquartersGameBtnDownOver.setDepth(300254);
 
 		// shipquartersGameBtnDownOver2
 		const shipquartersGameBtnDownOver2 = this.add.image(434.74, 589.54, "shipquarters", "DefineSprite_311");
@@ -4052,21 +4078,25 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtnDownOver2.scaleX = 1.06;
 		shipquartersGameBtnDownOver2.scaleY = 1.06;
 		shipquartersGameBtnDownOver2.visible = false;
+		shipquartersGameBtnDownOver2.setDepth(300254);
 
 		// shipquartersTable300
 		const shipquartersTable300 = this.add.sprite(632.3055, 581.61, "shipquarters", "DefineSprite_315/DefineSprite_315_0001");
 		shipquartersTable300.setOrigin(0, 0);
 		shipquartersTable300.scaleX = -1.0025;
 		shipquartersTable300.scaleY = 0.9729;
+		shipquartersTable300.setDepth(300254);
 
 		// shipquartersGameBtn
 		const shipquartersGameBtn = this.add.image(407, 589, "shipquarters", "Shape_312");
 		shipquartersGameBtn.setOrigin(0, 0);
 		shipquartersGameBtn.alpha = 0.001;
+		shipquartersGameBtn.setDepth(300254);
 
 		// shipquartersGameBtn2Up
 		const shipquartersGameBtn2Up = this.add.image(662.2, 621.6, "shipquarters", "DefineSprite_317");
 		shipquartersGameBtn2Up.setOrigin(0, 0);
+		shipquartersGameBtn2Up.setDepth(316378);
 
 		// shipquartersGameBtn2DownOver
 		const shipquartersGameBtn2DownOver = this.add.image(656.21, 616.11, "shipquarters", "DefineSprite_317");
@@ -4074,6 +4104,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn2DownOver.scaleX = 1.06;
 		shipquartersGameBtn2DownOver.scaleY = 1.06;
 		shipquartersGameBtn2DownOver.visible = false;
+		shipquartersGameBtn2DownOver.setDepth(316378);
 
 		// shipquartersGameBtn2DownOver2
 		const shipquartersGameBtn2DownOver2 = this.add.image(677.24, 622.54, "shipquarters", "DefineSprite_318");
@@ -4081,21 +4112,25 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn2DownOver2.scaleX = 1.06;
 		shipquartersGameBtn2DownOver2.scaleY = 1.06;
 		shipquartersGameBtn2DownOver2.visible = false;
+		shipquartersGameBtn2DownOver2.setDepth(316378);
 
 		// shipquartersTable301
 		const shipquartersTable301 = this.add.sprite(866.4036, 616.11, "shipquarters", "DefineSprite_321/DefineSprite_321_0001");
 		shipquartersTable301.setOrigin(0, 0);
 		shipquartersTable301.scaleX = -1.0009;
 		shipquartersTable301.scaleY = 0.8689;
+		shipquartersTable301.setDepth(316378);
 
 		// shipquartersGameBtn2
 		const shipquartersGameBtn2 = this.add.image(663.1, 624.1, "shipquarters", "Shape_319");
 		shipquartersGameBtn2.setOrigin(0, 0);
 		shipquartersGameBtn2.alpha = 0.001;
+		shipquartersGameBtn2.setDepth(316378);
 
 		// shipquartersGameBtn3Up
 		const shipquartersGameBtn3Up = this.add.image(896.2, 591.8, "shipquarters", "DefineSprite_325");
 		shipquartersGameBtn3Up.setOrigin(0, 0);
+		shipquartersGameBtn3Up.setDepth(310492);
 
 		// shipquartersGameBtn3DownOver
 		const shipquartersGameBtn3DownOver = this.add.image(890.11, 585.656, "shipquarters", "DefineSprite_325");
@@ -4103,6 +4138,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn3DownOver.scaleX = 1.06;
 		shipquartersGameBtn3DownOver.scaleY = 1.06;
 		shipquartersGameBtn3DownOver.visible = false;
+		shipquartersGameBtn3DownOver.setDepth(310492);
 
 		// shipquartersGameBtn3DownOver2
 		const shipquartersGameBtn3DownOver2 = this.add.image(920.34, 595.84, "shipquarters", "DefineSprite_326");
@@ -4110,21 +4146,25 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn3DownOver2.scaleX = 1.06;
 		shipquartersGameBtn3DownOver2.scaleY = 1.06;
 		shipquartersGameBtn3DownOver2.visible = false;
+		shipquartersGameBtn3DownOver2.setDepth(310492);
 
 		// shipquartersTable302
 		const shipquartersTable302 = this.add.sprite(1106.4515, 585.656, "shipquarters", "DefineSprite_329/DefineSprite_329_0001");
 		shipquartersTable302.setOrigin(0, 0);
 		shipquartersTable302.scaleX = -1.0016;
 		shipquartersTable302.scaleY = 0.954;
+		shipquartersTable302.setDepth(310492);
 
 		// shipquartersGameBtn3
 		const shipquartersGameBtn3 = this.add.image(899.1, 604.1, "shipquarters", "Shape_327");
 		shipquartersGameBtn3.setOrigin(0, 0);
 		shipquartersGameBtn3.alpha = 0.001;
+		shipquartersGameBtn3.setDepth(310492);
 
 		// shipquartersGameBtn4Up
 		const shipquartersGameBtn4Up = this.add.image(130.7, 700.8, "shipquarters", "DefineSprite_332");
 		shipquartersGameBtn4Up.setOrigin(0, 0);
+		shipquartersGameBtn4Up.setDepth(356116);
 
 		// shipquartersGameBtn4DownOver
 		const shipquartersGameBtn4DownOver = this.add.image(124.31, 694.01, "shipquarters", "DefineSprite_332");
@@ -4132,6 +4172,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn4DownOver.scaleX = 1.06;
 		shipquartersGameBtn4DownOver.scaleY = 1.06;
 		shipquartersGameBtn4DownOver.visible = false;
+		shipquartersGameBtn4DownOver.setDepth(356116);
 
 		// shipquartersGameBtn4DownOver2
 		const shipquartersGameBtn4DownOver2 = this.add.image(149.24, 707.34, "shipquarters", "DefineSprite_333");
@@ -4139,21 +4180,25 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn4DownOver2.scaleX = 1.06;
 		shipquartersGameBtn4DownOver2.scaleY = 1.06;
 		shipquartersGameBtn4DownOver2.visible = false;
+		shipquartersGameBtn4DownOver2.setDepth(356116);
 
 		// shipquartersTable303
 		const shipquartersTable303 = this.add.sprite(351.8915, 694.01, "shipquarters", "DefineSprite_336/DefineSprite_336_0001");
 		shipquartersTable303.setOrigin(0, 0);
 		shipquartersTable303.scaleX = -0.9643;
 		shipquartersTable303.scaleY = 1.0022;
+		shipquartersTable303.setDepth(356116);
 
 		// shipquartersGameBtn4
 		const shipquartersGameBtn4 = this.add.image(132.6, 702.3, "shipquarters", "Shape_334");
 		shipquartersGameBtn4.setOrigin(0, 0);
 		shipquartersGameBtn4.alpha = 0.001;
+		shipquartersGameBtn4.setDepth(356116);
 
 		// shipquartersGameBtn5Up
 		const shipquartersGameBtn5Up = this.add.image(368.2, 730.1, "shipquarters", "DefineSprite_340");
 		shipquartersGameBtn5Up.setOrigin(0, 0);
+		shipquartersGameBtn5Up.setDepth(372244);
 
 		// shipquartersGameBtn5DownOver
 		const shipquartersGameBtn5DownOver = this.add.image(361.21, 722.692, "shipquarters", "DefineSprite_340");
@@ -4161,6 +4206,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn5DownOver.scaleX = 1.06;
 		shipquartersGameBtn5DownOver.scaleY = 1.06;
 		shipquartersGameBtn5DownOver.visible = false;
+		shipquartersGameBtn5DownOver.setDepth(372244);
 
 		// shipquartersGameBtn5DownOver2
 		const shipquartersGameBtn5DownOver2 = this.add.image(381.74, 743.64, "shipquarters", "DefineSprite_341");
@@ -4168,21 +4214,25 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn5DownOver2.scaleX = 1.06;
 		shipquartersGameBtn5DownOver2.scaleY = 1.06;
 		shipquartersGameBtn5DownOver2.visible = false;
+		shipquartersGameBtn5DownOver2.setDepth(372244);
 
 		// shipquartersTable304
 		const shipquartersTable304 = this.add.sprite(607.7654, 722.692, "shipquarters", "DefineSprite_344/DefineSprite_344_0001");
 		shipquartersTable304.setOrigin(0, 0);
 		shipquartersTable304.scaleX = -1.0023;
 		shipquartersTable304.scaleY = 1.0012;
+		shipquartersTable304.setDepth(372244);
 
 		// shipquartersGameBtn5
 		const shipquartersGameBtn5 = this.add.image(370.1, 733.4, "shipquarters", "Shape_342");
 		shipquartersGameBtn5.setOrigin(0, 0);
 		shipquartersGameBtn5.alpha = 0.001;
+		shipquartersGameBtn5.setDepth(372244);
 
 		// shipquartersGameBtn6Up
 		const shipquartersGameBtn6Up = this.add.image(639.4, 767.9, "shipquarters", "DefineSprite_346");
 		shipquartersGameBtn6Up.setOrigin(0, 0);
+		shipquartersGameBtn6Up.setDepth(393380);
 
 		// shipquartersGameBtn6DownOver
 		const shipquartersGameBtn6DownOver = this.add.image(632.11, 761.61, "shipquarters", "DefineSprite_346");
@@ -4190,6 +4240,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn6DownOver.scaleX = 1.06;
 		shipquartersGameBtn6DownOver.scaleY = 1.06;
 		shipquartersGameBtn6DownOver.visible = false;
+		shipquartersGameBtn6DownOver.setDepth(393380);
 
 		// shipquartersGameBtn6DownOver2
 		const shipquartersGameBtn6DownOver2 = this.add.image(662.34, 767.74, "shipquarters", "DefineSprite_347");
@@ -4197,21 +4248,25 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn6DownOver2.scaleX = 1.06;
 		shipquartersGameBtn6DownOver2.scaleY = 1.06;
 		shipquartersGameBtn6DownOver2.visible = false;
+		shipquartersGameBtn6DownOver2.setDepth(393380);
 
 		// shipquartersTable305
 		const shipquartersTable305 = this.add.sprite(891.5674, 761.61, "shipquarters", "DefineSprite_350/DefineSprite_350_0001");
 		shipquartersTable305.setOrigin(0, 0);
 		shipquartersTable305.scaleX = -1.0018;
 		shipquartersTable305.scaleY = 0.8898;
+		shipquartersTable305.setDepth(393380);
 
 		// shipquartersGameBtn6
 		const shipquartersGameBtn6 = this.add.image(640.3, 769.4, "shipquarters", "Shape_348");
 		shipquartersGameBtn6.setOrigin(0, 0);
 		shipquartersGameBtn6.alpha = 0.001;
+		shipquartersGameBtn6.setDepth(393380);
 
 		// shipquartersGameBtn7Up
 		const shipquartersGameBtn7Up = this.add.image(938.9, 737.8, "shipquarters", "DefineSprite_352");
 		shipquartersGameBtn7Up.setOrigin(0, 0);
+		shipquartersGameBtn7Up.setDepth(377520);
 
 		// shipquartersGameBtn7DownOver
 		const shipquartersGameBtn7DownOver = this.add.image(932.01, 730.61, "shipquarters", "DefineSprite_352");
@@ -4219,10 +4274,12 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn7DownOver.scaleX = 1.06;
 		shipquartersGameBtn7DownOver.scaleY = 1.06;
 		shipquartersGameBtn7DownOver.visible = false;
+		shipquartersGameBtn7DownOver.setDepth(377520);
 
 		// shipquartersGameBtn7Up2
 		const shipquartersGameBtn7Up2 = this.add.image(1071.4, 786.6, "shipquarters", "Shape_353");
 		shipquartersGameBtn7Up2.setOrigin(0, 0);
+		shipquartersGameBtn7Up2.setDepth(377520);
 
 		// shipquartersGameBtn7DownOver2
 		const shipquartersGameBtn7DownOver2 = this.add.image(950.34, 747.44, "shipquarters", "DefineSprite_354");
@@ -4230,21 +4287,25 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn7DownOver2.scaleX = 1.06;
 		shipquartersGameBtn7DownOver2.scaleY = 1.06;
 		shipquartersGameBtn7DownOver2.visible = false;
+		shipquartersGameBtn7DownOver2.setDepth(377520);
 
 		// shipquartersTable306
 		const shipquartersTable306 = this.add.sprite(1177.1831, 730.61, "shipquarters", "DefineSprite_357/DefineSprite_357_0001");
 		shipquartersTable306.setOrigin(0, 0);
 		shipquartersTable306.scaleX = -1.0007;
 		shipquartersTable306.scaleY = 1.0063;
+		shipquartersTable306.setDepth(377520);
 
 		// shipquartersGameBtn7
 		const shipquartersGameBtn7 = this.add.image(939.8, 738.3, "shipquarters", "Shape_355");
 		shipquartersGameBtn7.setOrigin(0, 0);
 		shipquartersGameBtn7.alpha = 0.001;
+		shipquartersGameBtn7.setDepth(377520);
 
 		// shipquartersGameBtn8Up
 		const shipquartersGameBtn8Up = this.add.image(1156, 678.3, "shipquarters", "DefineSprite_359");
 		shipquartersGameBtn8Up.setOrigin(0, 0);
+		shipquartersGameBtn8Up.setDepth(345628);
 
 		// shipquartersGameBtn8DownOver
 		const shipquartersGameBtn8DownOver = this.add.image(1149.51, 672.11, "shipquarters", "DefineSprite_359");
@@ -4252,10 +4313,12 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn8DownOver.scaleX = 1.06;
 		shipquartersGameBtn8DownOver.scaleY = 1.06;
 		shipquartersGameBtn8DownOver.visible = false;
+		shipquartersGameBtn8DownOver.setDepth(345628);
 
 		// shipquartersGameBtn8Up2
 		const shipquartersGameBtn8Up2 = this.add.image(1297.4, 713.7, "shipquarters", "Shape_360");
 		shipquartersGameBtn8Up2.setOrigin(0, 0);
+		shipquartersGameBtn8Up2.setDepth(345628);
 
 		// shipquartersGameBtn8DownOver2
 		const shipquartersGameBtn8DownOver2 = this.add.image(1170.24, 683.44, "shipquarters", "DefineSprite_361");
@@ -4263,17 +4326,20 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersGameBtn8DownOver2.scaleX = 1.06;
 		shipquartersGameBtn8DownOver2.scaleY = 1.06;
 		shipquartersGameBtn8DownOver2.visible = false;
+		shipquartersGameBtn8DownOver2.setDepth(345628);
 
 		// shipquartersTable307
 		const shipquartersTable307 = this.add.sprite(1378.8935, 672.11, "shipquarters", "DefineSprite_364/DefineSprite_364_0001");
 		shipquartersTable307.setOrigin(0, 0);
 		shipquartersTable307.scaleX = -0.9956;
 		shipquartersTable307.scaleY = 1.0087;
+		shipquartersTable307.setDepth(345628);
 
 		// shipquartersGameBtn8
 		const shipquartersGameBtn8 = this.add.image(1158.9, 678.8, "shipquarters", "Shape_362");
 		shipquartersGameBtn8.setOrigin(0, 0);
 		shipquartersGameBtn8.alpha = 0.001;
+		shipquartersGameBtn8.setDepth(345628);
 
 		// shipquartersShiphold
 		const shipquartersShiphold = this.add.image(93.8, 389.2, "shipquarters", "DefineSprite_366");
@@ -4284,21 +4350,25 @@ export class ShipQuartersScene extends RoomScene {
 		const shipquartersTable300Part2 = this.add.image(429.302, 579.0112, "shipquarters", "DefineSprite_368");
 		shipquartersTable300Part2.setOrigin(0, 0);
 		shipquartersTable300Part2.visible = false;
+		shipquartersTable300Part2.setDepth(300254);
 
 		// shipquartersTable301Part2
 		const shipquartersTable301Part2 = this.add.image(671.302, 613.0112, "shipquarters", "DefineSprite_368");
 		shipquartersTable301Part2.setOrigin(0, 0);
 		shipquartersTable301Part2.visible = false;
+		shipquartersTable301Part2.setDepth(316378);
 
 		// shipquartersTable302Part2
 		const shipquartersTable302Part2 = this.add.image(907.302, 597.0112, "shipquarters", "DefineSprite_368");
 		shipquartersTable302Part2.setOrigin(0, 0);
 		shipquartersTable302Part2.visible = false;
+		shipquartersTable302Part2.setDepth(310492);
 
 		// shipquartersTable303Part2
 		const shipquartersTable303Part2 = this.add.image(149.402, 704.9112, "shipquarters", "DefineSprite_368");
 		shipquartersTable303Part2.setOrigin(0, 0);
 		shipquartersTable303Part2.visible = false;
+		shipquartersTable303Part2.setDepth(356116);
 
 		// shipquartersTable304Part2
 		const shipquartersTable304Part2 = this.add.image(381.3424, 742.8105, "shipquarters", "DefineSprite_368");
@@ -4306,6 +4376,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable304Part2.scaleX = 1.1684;
 		shipquartersTable304Part2.scaleY = 1.1;
 		shipquartersTable304Part2.visible = false;
+		shipquartersTable304Part2.setDepth(372244);
 
 		// shipquartersTable305Part2
 		const shipquartersTable305Part2 = this.add.image(657.3964, 770.9112, "shipquarters", "DefineSprite_368");
@@ -4313,6 +4384,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable305Part2.scaleX = 1.18;
 		shipquartersTable305Part2.scaleY = 1.0064;
 		shipquartersTable305Part2.visible = false;
+		shipquartersTable305Part2.setDepth(393380);
 
 		// shipquartersTable306Part2
 		const shipquartersTable306Part2 = this.add.image(957.2267, 746.9324, "shipquarters", "DefineSprite_368");
@@ -4320,11 +4392,13 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable306Part2.scaleX = 1.0908;
 		shipquartersTable306Part2.scaleY = 1.0435;
 		shipquartersTable306Part2.visible = false;
+		shipquartersTable306Part2.setDepth(377520);
 
 		// shipquartersTable307Part2
 		const shipquartersTable307Part2 = this.add.image(1171.302, 675.0112, "shipquarters", "DefineSprite_368");
 		shipquartersTable307Part2.setOrigin(0, 0);
 		shipquartersTable307Part2.visible = false;
+		shipquartersTable307Part2.setDepth(345628);
 
 		// Creating animations starts here
 		createAnimation({
@@ -4468,35 +4542,44 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersWalkingTrigger.alpha = 0.001;
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "shipquarters_walking_trigger");
 		// shipquartersTable300GameTrigger
-		const shipquartersTable300GameTrigger = this.createTriggerArea([[583.3, 594.7, 598, 606, 603.1, 612.2, 609, 625.6, 609, 640.1, 606.8, 647, 598, 659.7, 583.3, 670.9, 564.5, 679.7, 543.2, 684.9, 531.7, 686.3, 507.3, 686.3, 484.9, 682.7, 464.8, 675.7, 447.6, 665.4, 441, 659.6, 432.2, 647, 430, 640.1, 430, 625.6, 435.9, 612.2, 447.6, 600.2, 455.7, 594.7, 474.5, 586, 495.8, 580.8, 507.3, 579.4, 531.7, 579.4, 543.2, 580.8, 564.5, 586]]);
+		const shipquartersTable300GameTrigger = this.add.image(520, 633, "shipquarters-hit-triggers", "shipquartersTable300GameTrigger");
+		shipquartersTable300GameTrigger.visible = false;
 
 		// shipquartersTable301GameTrigger
-		const shipquartersTable301GameTrigger = this.createTriggerArea([[825.3, 628.7, 840, 640, 845.1, 646.2, 851, 659.6, 851, 674.1, 848.8, 681, 840, 693.7, 825.3, 704.9, 806.5, 713.7, 785.2, 718.9, 773.7, 720.3, 749.3, 720.3, 726.9, 716.7, 706.8, 709.7, 689.6, 699.4, 677.9, 687.5, 674.2, 681, 672, 674.1, 672, 659.6, 677.9, 646.2, 689.6, 634.2, 697.7, 628.7, 716.5, 620, 737.8, 614.8, 749.3, 613.4, 773.7, 613.4, 785.2, 614.8, 806.5, 620]]);
+		const shipquartersTable301GameTrigger = this.add.image(762, 667, "shipquarters-hit-triggers", "shipquartersTable301GameTrigger");
+		shipquartersTable301GameTrigger.visible = false;
 
 		// shipquartersTable302GameTrigger
-		const shipquartersTable302GameTrigger = this.createTriggerArea([[1061.3, 612.7, 1069.4, 618.2, 1081.1, 630.2, 1087, 643.6, 1087, 658.1, 1084.8, 665, 1076, 677.7, 1061.3, 688.9, 1042.5, 697.7, 1021.2, 702.9, 1009.7, 704.3, 985.3, 704.3, 962.9, 700.7, 942.8, 693.7, 925.6, 683.4, 913.9, 671.5, 910.2, 665, 908, 658.1, 908, 643.6, 913.9, 630.2, 925.6, 618.2, 933.7, 612.7, 952.5, 604, 973.8, 598.8, 985.3, 597.4, 1009.7, 597.4, 1021.2, 598.8, 1042.5, 604]]);
+		const shipquartersTable302GameTrigger = this.add.image(998, 651, "shipquarters-hit-triggers", "shipquartersTable302GameTrigger");
+		shipquartersTable302GameTrigger.visible = false;
 
 		// shipquartersTable303GameTrigger
-		const shipquartersTable303GameTrigger = this.createTriggerArea([[303.4, 720.6, 311.5, 726.1, 323.2, 738.1, 329.1, 751.5, 329.1, 766, 323.2, 779.4, 318.1, 785.6, 303.4, 796.8, 284.6, 805.6, 263.3, 810.8, 251.8, 812.2, 227.4, 812.2, 205, 808.6, 184.9, 801.6, 167.7, 791.3, 156, 779.4, 152.3, 772.9, 150.1, 766, 150.1, 751.5, 156, 738.1, 167.7, 726.1, 175.8, 720.6, 194.6, 711.9, 215.9, 706.7, 227.4, 705.3, 251.8, 705.3, 263.3, 706.7, 284.6, 711.9]]);
+		const shipquartersTable303GameTrigger = this.add.image(240, 759, "shipquarters-hit-triggers", "shipquartersTable303GameTrigger");
+		shipquartersTable303GameTrigger.visible = false;
 
 		// shipquartersTable304GameTrigger
-		const shipquartersTable304GameTrigger = this.createTriggerArea([[560.9, 760, 578, 772.3, 584, 779.1, 588.2, 786.2, 590.8, 793.8, 591.7, 801.7, 590.8, 809.6, 588.2, 817.1, 584, 824.2, 570.3, 837.3, 550.3, 848.5, 526.9, 856.2, 500.7, 860, 472.3, 860, 458.9, 858.6, 434.1, 852.8, 412.1, 843.2, 395, 830.9, 389, 824.2, 384.8, 817.1, 382.2, 809.5, 381.3, 801.6, 382.2, 793.7, 384.8, 786.2, 389, 779.1, 395, 772.3, 412.1, 760, 422.7, 754.7, 446.1, 747.1, 472.3, 743.3, 500.7, 743.3, 514.1, 744.7, 538.9, 750.5]]);
+		const shipquartersTable304GameTrigger = this.add.image(487, 802, "shipquarters-hit-triggers", "shipquartersTable304GameTrigger");
+		shipquartersTable304GameTrigger.visible = false;
 
 		// shipquartersTable305GameTrigger
-		const shipquartersTable305GameTrigger = this.createTriggerArea([[838.7, 786.6, 856, 797.9, 862, 804.1, 866.4, 810.6, 868.9, 817.5, 869.8, 824.8, 868.9, 832, 866.4, 838.9, 862, 845.4, 848.2, 857.3, 828, 867.6, 804.4, 874.6, 777.9, 878.2, 749.3, 878.2, 735.7, 876.8, 710.6, 871.6, 688.5, 862.8, 671.2, 851.5, 665.2, 845.4, 660.8, 838.9, 658.3, 832, 657.4, 824.7, 658.3, 817.5, 660.8, 810.6, 665.2, 804.1, 671.2, 797.9, 688.5, 786.6, 699.2, 781.8, 722.8, 774.8, 749.3, 771.3, 777.9, 771.3, 791.5, 772.7, 816.6, 777.9]]);
+		const shipquartersTable305GameTrigger = this.add.image(764, 825, "shipquarters-hit-triggers", "shipquartersTable305GameTrigger");
+		shipquartersTable305GameTrigger.visible = false;
 
 		// shipquartersTable306GameTrigger
-		const shipquartersTable306GameTrigger = this.createTriggerArea([[1124.8, 763.2, 1140.8, 774.9, 1146.4, 781.3, 1150.4, 788.1, 1152.8, 795.3, 1153.6, 802.8, 1152.8, 810.3, 1150.4, 817.4, 1146.4, 824.2, 1133.6, 836.5, 1114.9, 847.2, 1093.1, 854.5, 1068.6, 858.1, 1042.2, 858.1, 1029.6, 856.8, 1006.4, 851.3, 986, 842.2, 970, 830.5, 964.4, 824.1, 960.4, 817.4, 958, 810.2, 957.2, 802.7, 958, 795.2, 960.4, 788.1, 964.4, 781.3, 970, 774.9, 986, 763.2, 995.9, 758.3, 1017.7, 751, 1042.2, 747.4, 1068.6, 747.4, 1081.2, 748.7, 1104.4, 754.2]]);
+		const shipquartersTable306GameTrigger = this.add.image(1056, 803, "shipquarters-hit-triggers", "shipquartersTable306GameTrigger");
+		shipquartersTable306GameTrigger.visible = false;
 
 		// shipquartersTable307GameTrigger
-		const shipquartersTable307GameTrigger = this.createTriggerArea([[1325.3, 690.7, 1340, 702, 1345.1, 708.2, 1351, 721.6, 1351, 736.1, 1345.1, 749.5, 1340, 755.7, 1325.3, 766.9, 1306.5, 775.7, 1285.2, 780.9, 1273.7, 782.3, 1249.3, 782.3, 1226.9, 778.7, 1206.8, 771.7, 1189.6, 761.4, 1177.9, 749.5, 1174.2, 743, 1172, 736.1, 1172, 721.6, 1177.9, 708.2, 1189.6, 696.2, 1197.7, 690.7, 1216.5, 682, 1237.8, 676.8, 1249.3, 675.4, 1273.7, 675.4, 1296.1, 678.9, 1316.2, 685.9]]);
+		const shipquartersTable307GameTrigger = this.add.image(1262, 729, "shipquarters-hit-triggers", "shipquartersTable307GameTrigger");
+		shipquartersTable307GameTrigger.visible = false;
 
 		this.triggers.push([shipquartersWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);
 
 		// shipquartersShipholdExit
-		const shipquartersShipholdExit = this.createTriggerArea([[93.8, 452.8, 189.7, 389.2, 266.2, 397.6, 175.2, 463]]);
+		const shipquartersShipholdExit = this.add.image(180, 426, "shipquarters-hit-triggers", "shipquartersShipholdExit");
+		shipquartersShipholdExit.visible = false;
 		this.triggers.push([shipquartersShipholdExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SHIP_HOLD, 1184, 528);
 		}]);

@@ -34,6 +34,13 @@ export class BookRoomScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "bookroom-hit-triggers",
+			paths: ["assets/world/rooms/bookroom/bookroom-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "bookroom_walk_trigger",
 			paths: ["assets/world/rooms/bookroom/book_room_walk_trigger.png"]
@@ -182,6 +189,7 @@ export class BookRoomScene extends RoomScene {
 		bookroomTable101.setOrigin(0, 0);
 		bookroomTable101.scaleX = -0.7194;
 		bookroomTable101.scaleY = 0.7315;
+		bookroomTable101.setDepth(284621);
 
 		// bookroomGameBtn
 		const bookroomGameBtn = this.add.image(1282.1, 498.6, "bookroom", "Shape_87");
@@ -195,6 +203,7 @@ export class BookRoomScene extends RoomScene {
 		bookroomTable100.setOrigin(0, 0);
 		bookroomTable100.scaleX = -0.7194;
 		bookroomTable100.scaleY = 0.7315;
+		bookroomTable100.setDepth(328560);
 
 		// bookroomGameBtn2
 		const bookroomGameBtn2 = this.add.image(1159.1, 586.6, "bookroom", "Shape_87");
@@ -208,6 +217,7 @@ export class BookRoomScene extends RoomScene {
 		bookroomTable102.setOrigin(0, 0);
 		bookroomTable102.scaleX = -0.7194;
 		bookroomTable102.scaleY = 0.7315;
+		bookroomTable102.setDepth(311869);
 
 		// bookroomGameBtn3
 		const bookroomGameBtn3 = this.add.image(1777.3, 552.2, "bookroom", "Shape_87");
@@ -221,6 +231,7 @@ export class BookRoomScene extends RoomScene {
 		bookroomTable104.setOrigin(0, 0);
 		bookroomTable104.scaleX = -0.7194;
 		bookroomTable104.scaleY = 0.7315;
+		bookroomTable104.setDepth(400586);
 
 		// bookroomGameBtn4
 		const bookroomGameBtn4 = this.add.image(1211, 729.6, "bookroom", "Shape_87");
@@ -234,6 +245,7 @@ export class BookRoomScene extends RoomScene {
 		bookroomTable103.setOrigin(0, 0);
 		bookroomTable103.scaleX = -0.7194;
 		bookroomTable103.scaleY = 0.7315;
+		bookroomTable103.setDepth(343643);
 
 		// bookroomGameBtn5
 		const bookroomGameBtn5 = this.add.image(1324.8, 616.7, "bookroom", "Shape_87");
@@ -245,141 +257,175 @@ export class BookRoomScene extends RoomScene {
 		// bookroom99
 		const bookroom99 = this.add.image(738.1, 656.4, "bookroom", "DefineSprite_99");
 		bookroom99.setOrigin(0, 0);
+		bookroom99.setDepth(359372);
 
 		// bookroom101
 		const bookroom101 = this.add.image(576.3, 243.7, "bookroom", "DefineSprite_101");
 		bookroom101.setOrigin(0, 0);
+		bookroom101.setDepth(150325);
 
 		// bookroom108
 		const bookroom108 = this.add.image(508.6, 337, "bookroom", "DefineSprite_108");
 		bookroom108.setOrigin(0, 0);
+		bookroom108.setDepth(197311);
 
 		// bookroom110
 		const bookroom110 = this.add.image(769.8, 235.6, "bookroom", "DefineSprite_110");
 		bookroom110.setOrigin(0, 0);
+		bookroom110.setDepth(167398);
 
 		// bookroom112
 		const bookroom112 = this.add.image(747.9, 360, "bookroom", "DefineSprite_112");
 		bookroom112.setOrigin(0, 0);
+		bookroom112.setDepth(208398);
 
 		// bookroom114
 		const bookroom114 = this.add.image(807.7, 545.1, "bookroom", "DefineSprite_114");
 		bookroom114.setOrigin(0, 0);
+		bookroom114.setDepth(344444);
 
 		// bookroom120
 		const bookroom120 = this.add.image(1310.7, 387.5, "bookroom", "DefineSprite_120");
 		bookroom120.setOrigin(0, 0);
+		bookroom120.setDepth(218701);
 
 		// bookroom124
 		const bookroom124 = this.add.image(1360.6, 635.6, "bookroom", "DefineSprite_124");
 		bookroom124.setOrigin(0, 0);
+		bookroom124.setDepth(328710);
 
 		// bookroom126
 		const bookroom126 = this.add.image(1378.7, 504.3, "bookroom", "DefineSprite_126");
 		bookroom126.setOrigin(0, 0);
+		bookroom126.setDepth(298724);
 
 		// bookroom128
 		const bookroom128 = this.add.image(1278.5, 699.7, "bookroom", "DefineSprite_128");
 		bookroom128.setOrigin(0, 0);
+		bookroom128.setDepth(366691);
 
 		// bookroom130
 		const bookroom130 = this.add.image(833.7, 633.4, "bookroom", "DefineSprite_130");
 		bookroom130.setOrigin(0, 0);
+		bookroom130.setDepth(359446);
 
 		// bookroom132
 		const bookroom132 = this.add.image(955.1, 650.9, "bookroom", "DefineSprite_132");
 		bookroom132.setOrigin(0, 0);
+		bookroom132.setDepth(350501);
 
 		// bookroom144
 		const bookroom144 = this.add.image(846.2, 156.8, "bookroom", "DefineSprite_144");
 		bookroom144.setOrigin(0, 0);
+		bookroom144.setDepth(178503);
 
 		// bookroom146
 		const bookroom146 = this.add.image(770.9, -10.3, "bookroom", "DefineSprite_146");
 		bookroom146.setOrigin(0, 0);
+		bookroom146.setDepth(232419);
 
 		// bookroom148
 		const bookroom148 = this.add.image(1007.3, 333.9, "bookroom", "DefineSprite_148");
 		bookroom148.setOrigin(0, 0);
+		bookroom148.setDepth(204534);
 
 		// bookroom153
 		const bookroom153 = this.add.image(1001, 387, "bookroom", "DefineSprite_153");
 		bookroom153.setOrigin(0, 0);
+		bookroom153.setDepth(216545);
 
 		// bookroom155
 		const bookroom155 = this.add.image(8.4, 716.4, "bookroom", "DefineSprite_155");
 		bookroom155.setOrigin(0, 0);
+		bookroom155.setDepth(407048);
 
 		// bookroom157
 		const bookroom157 = this.add.image(135.8, 867.4, "bookroom", "DefineSprite_157");
 		bookroom157.setOrigin(0, 0);
+		bookroom157.setDepth(456094);
 
 		// bookroom159
 		const bookroom159 = this.add.image(832.6, 426.2, "bookroom", "DefineSprite_159");
 		bookroom159.setOrigin(0, 0);
+		bookroom159.setDepth(236441);
 
 		// bookroomBook1Btn
 		const bookroomBook1Btn = this.add.image(318.5, 177.2, "bookroom", "Shape_168");
 		bookroomBook1Btn.setOrigin(0, 0);
 		bookroomBook1Btn.alpha = 0.001;
+		bookroomBook1Btn.setDepth(160212);
 
 		// bookroomBook1BtnDownOver
 		const bookroomBook1BtnDownOver = this.add.image(314.5, 173.2, "bookroom", "Shape_166");
 		bookroomBook1BtnDownOver.setOrigin(0, 0);
 		bookroomBook1BtnDownOver.visible = false;
+		bookroomBook1BtnDownOver.setDepth(160212);
 
 		// bookroomBook1BtnDownOverUp
 		const bookroomBook1BtnDownOverUp = this.add.image(317, 175.8, "bookroom", "DefineSprite_163");
 		bookroomBook1BtnDownOverUp.setOrigin(0, 0);
+		bookroomBook1BtnDownOverUp.setDepth(160212);
 
 		// bookroomBook1BtnDownOverUp2
 		const bookroomBook1BtnDownOverUp2 = this.add.image(341, 241.1, "bookroom", "Shape_164");
 		bookroomBook1BtnDownOverUp2.setOrigin(0, 0);
+		bookroomBook1BtnDownOverUp2.setDepth(160212);
 
 		// bookroomBook1BtnUp
 		const bookroomBook1BtnUp = this.add.image(358.9, 233.6, "bookroom", "Shape_165");
 		bookroomBook1BtnUp.setOrigin(0, 0);
+		bookroomBook1BtnUp.setDepth(160212);
 
 		// bookroomBook1BtnDownOver2
 		const bookroomBook1BtnDownOver2 = this.add.image(336.4, 240.6, "bookroom", "Shape_167");
 		bookroomBook1BtnDownOver2.setOrigin(0, 0);
 		bookroomBook1BtnDownOver2.visible = false;
+		bookroomBook1BtnDownOver2.setDepth(160212);
 
 		// bookroom179
 		const bookroom179 = this.add.image(254.3, 337, "bookroom", "DefineSprite_179");
 		bookroom179.setOrigin(0, 0);
+		bookroom179.setDepth(218160);
 
 		// bookroomBulletin
 		const bookroomBulletin = this.add.image(174.6, 481.3, "bookroom", "DefineSprite_189");
 		bookroomBulletin.setOrigin(0, 0);
+		bookroomBulletin.setDepth(337140);
 
 		// bookroom191
 		const bookroom191 = this.add.image(566.3, 704.6, "bookroom", "DefineSprite_191");
 		bookroom191.setOrigin(0, 0);
+		bookroom191.setDepth(356300);
 
 		// bookroom1912
 		const bookroom1912 = this.add.image(446.3, 704.6, "bookroom", "DefineSprite_191");
 		bookroom1912.setOrigin(0, 0);
+		bookroom1912.setDepth(356240);
 
 		// bookroomNewsPaperMachine
 		const bookroomNewsPaperMachine = this.add.image(-5, 507, "bookroom", "bookroom_news_paper_machine_idle_0001");
 		bookroomNewsPaperMachine.setOrigin(0, 0);
+		bookroomNewsPaperMachine.setDepth(416107);
 
 		// bookroomNewsPaperMachine2
 		const bookroomNewsPaperMachine2 = this.add.sprite(-113.5, 462.8574, "bookroom", "bookroom_news_paper_machine_2_idle_0001");
 		bookroomNewsPaperMachine2.setOrigin(0, 0);
+		bookroomNewsPaperMachine2.setDepth(416107);
 
 		// bookroomNewsPaperMachine2Cover
 		const bookroomNewsPaperMachine2Cover = this.add.image(229.9, 721.9, "bookroom", "bookroom_news_paper_machine_2_cover_idle_0001");
 		bookroomNewsPaperMachine2Cover.setOrigin(0, 0);
+		bookroomNewsPaperMachine2Cover.setDepth(416107);
 
 		// bookroomNewsPaperMachine3
 		const bookroomNewsPaperMachine3 = this.add.sprite(306.2, 743.3, "bookroom", "bookroom_news_paper_machine_3_idle_0001");
 		bookroomNewsPaperMachine3.setOrigin(0, 0);
+		bookroomNewsPaperMachine3.setDepth(416107);
 
 		// bookroomForeground
 		const bookroomForeground = this.add.image(-110.1, -13.8, "bookroom", "DefineSprite_218");
 		bookroomForeground.setOrigin(0, 0);
+		bookroomForeground.setDepth(900001);
 
 		// bookroomBlock
 		const bookroomBlock = this.add.image(-100, 0, "bookroom", "DefineSprite_220");
@@ -398,30 +444,35 @@ export class BookRoomScene extends RoomScene {
 		bookroomTable1012.setOrigin(0, 0);
 		bookroomTable1012.scaleX = -1;
 		bookroomTable1012.visible = false;
+		bookroomTable1012.setDepth(284621);
 
 		// bookroomTable1002
 		const bookroomTable1002 = this.add.image(1198.5, 585.3, "bookroom", "DefineSprite_224");
 		bookroomTable1002.setOrigin(0, 0);
 		bookroomTable1002.scaleX = -1;
 		bookroomTable1002.visible = false;
+		bookroomTable1002.setDepth(328560);
 
 		// bookroomTable1022
 		const bookroomTable1022 = this.add.image(1816.9, 553.3, "bookroom", "DefineSprite_224");
 		bookroomTable1022.setOrigin(0, 0);
 		bookroomTable1022.scaleX = -1;
 		bookroomTable1022.visible = false;
+		bookroomTable1022.setDepth(311869);
 
 		// bookroomTable1032
 		const bookroomTable1032 = this.add.image(1365.6, 618.9, "bookroom", "DefineSprite_224");
 		bookroomTable1032.setOrigin(0, 0);
 		bookroomTable1032.scaleX = -1;
 		bookroomTable1032.visible = false;
+		bookroomTable1032.setDepth(343643);
 
 		// bookroomTable1042
 		const bookroomTable1042 = this.add.image(1250.7, 733.3, "bookroom", "DefineSprite_224");
 		bookroomTable1042.setOrigin(0, 0);
 		bookroomTable1042.scaleX = -1;
 		bookroomTable1042.visible = false;
+		bookroomTable1042.setDepth(400586);
 
 		// bookroomChairTrigger1
 		const bookroomChairTrigger1 = this.add.image(573.9, 717.9, "bookroom", "DefineSprite_226");
@@ -439,20 +490,24 @@ export class BookRoomScene extends RoomScene {
 		// bookroomBook2BtnUp
 		const bookroomBook2BtnUp = this.add.image(1386.5, 802.3, "bookroom", "Shape_230");
 		bookroomBook2BtnUp.setOrigin(0, 0);
+		bookroomBook2BtnUp.setDepth(900002);
 
 		// bookroomBook2BtnDownOver
 		const bookroomBook2BtnDownOver = this.add.image(1383.3, 802.3, "bookroom", "Shape_232");
 		bookroomBook2BtnDownOver.setOrigin(0, 0);
 		bookroomBook2BtnDownOver.visible = false;
+		bookroomBook2BtnDownOver.setDepth(900002);
 
 		// bookroomBook2BtnUp2
 		const bookroomBook2BtnUp2 = this.add.image(1398, 830.3, "bookroom", "Shape_231");
 		bookroomBook2BtnUp2.setOrigin(0, 0);
+		bookroomBook2BtnUp2.setDepth(900002);
 
 		// bookroomBook2BtnDownOver2
 		const bookroomBook2BtnDownOver2 = this.add.image(1393.9, 819.1, "bookroom", "Shape_233");
 		bookroomBook2BtnDownOver2.setOrigin(0, 0);
 		bookroomBook2BtnDownOver2.visible = false;
+		bookroomBook2BtnDownOver2.setDepth(900002);
 
 		// Creating animations starts here
 		createAnimation({
@@ -491,24 +546,30 @@ export class BookRoomScene extends RoomScene {
 		bookRoomWalkTriggerPng.alphaBottomRight = 0.001;
 
 		// bookRoomExitTriggerPng
-		const bookRoomExitTriggerPng = this.createTriggerArea([[1167.2, 347.6, 1367.2, 347.6, 1367.2, 467.6, 1167.2, 467.6]]);
+		const bookRoomExitTriggerPng = this.add.image(1268, 408, "bookroom-hit-triggers", "bookRoomExitTriggerPng");
+		bookRoomExitTriggerPng.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "bookroom_walk_trigger", null);
 
 		// bookroomTable100GameTrigger
-		const bookroomTable100GameTrigger = this.createTriggerArea([[1175.1, 602.8, 1158.4, 593.1, 1149.2, 589.7, 1129.3, 585.8, 1107.7, 585.8, 1097.5, 587.2, 1078.7, 593.1, 1070.1, 597.5, 1054.8, 608.9, 1044.4, 622.2, 1041.1, 629.5, 1038.5, 645.3, 1041.1, 661, 1044.4, 668.3, 1054.8, 681.6, 1062, 687.7, 1070.1, 693.1, 1087.8, 700.9, 1107.7, 704.8, 1129.3, 704.8, 1149.2, 700.9, 1158.4, 697.5, 1175.1, 687.7, 1188.1, 675.2, 1192.7, 668.3, 1197.8, 653.4, 1197.8, 637.2, 1192.7, 622.2, 1182.2, 608.9]]);
+		const bookroomTable100GameTrigger = this.add.image(1118, 645, "bookroom-hit-triggers", "bookroomTable100GameTrigger");
+		bookroomTable100GameTrigger.visible = false;
 
 		// bookroomTable101GameTrigger
-		const bookroomTable101GameTrigger = this.createTriggerArea([[1299.4, 517.6, 1291.3, 512.3, 1273.5, 504.5, 1253.6, 500.6, 1232, 500.6, 1221.8, 502, 1203, 507.9, 1194.4, 512.3, 1179.1, 523.7, 1168.7, 537, 1165.4, 544.3, 1162.8, 560.1, 1165.4, 575.8, 1168.7, 583.1, 1179.1, 596.4, 1186.3, 602.5, 1194.4, 607.9, 1212.1, 615.7, 1232, 619.6, 1253.6, 619.6, 1263.8, 618.1, 1282.7, 612.3, 1299.4, 602.5, 1312.4, 590, 1317, 583.1, 1322.1, 568.2, 1322.1, 552, 1317, 537, 1306.5, 523.7]]);
+		const bookroomTable101GameTrigger = this.add.image(1243, 560, "bookroom-hit-triggers", "bookroomTable101GameTrigger");
+		bookroomTable101GameTrigger.visible = false;
 
 		// bookroomTable102GameTrigger
-		const bookroomTable102GameTrigger = this.createTriggerArea([[1793.5, 570.8, 1776.8, 561.1, 1767.6, 557.7, 1747.7, 553.8, 1726.1, 553.8, 1715.9, 555.2, 1697.1, 561.1, 1688.5, 565.5, 1673.2, 576.9, 1662.8, 590.2, 1659.5, 597.5, 1656.9, 613.3, 1659.5, 629, 1662.8, 636.3, 1673.2, 649.6, 1680.4, 655.7, 1688.5, 661.1, 1706.2, 668.9, 1726.1, 672.8, 1747.7, 672.8, 1767.6, 668.9, 1776.8, 665.5, 1793.5, 655.7, 1806.5, 643.2, 1811.1, 636.3, 1816.2, 621.4, 1816.2, 605.2, 1811.1, 590.2, 1800.7, 576.9]]);
+		const bookroomTable102GameTrigger = this.add.image(1737, 613, "bookroom-hit-triggers", "bookroomTable102GameTrigger");
+		bookroomTable102GameTrigger.visible = false;
 
 		// bookroomTable103GameTrigger
-		const bookroomTable103GameTrigger = this.createTriggerArea([[1342.2, 636.4, 1325.5, 626.7, 1316.3, 623.3, 1296.4, 619.4, 1274.8, 619.4, 1264.6, 620.8, 1245.8, 626.7, 1237.2, 631.1, 1221.9, 642.5, 1211.5, 655.8, 1208.2, 663.1, 1205.6, 678.9, 1208.2, 694.6, 1211.5, 701.9, 1221.9, 715.2, 1229.1, 721.3, 1237.2, 726.7, 1254.9, 734.5, 1274.8, 738.4, 1296.4, 738.4, 1306.6, 736.9, 1325.5, 731.1, 1342.2, 721.3, 1355.2, 708.8, 1359.8, 701.9, 1364.9, 687, 1364.9, 670.8, 1359.8, 655.8, 1349.3, 642.5]]);
+		const bookroomTable103GameTrigger = this.add.image(1285, 679, "bookroom-hit-triggers", "bookroomTable103GameTrigger");
+		bookroomTable103GameTrigger.visible = false;
 
 		// bookroomTable104GameTrigger
-		const bookroomTable104GameTrigger = this.createTriggerArea([[1227.3, 750.8, 1219.2, 745.5, 1201.4, 737.7, 1181.5, 733.8, 1159.9, 733.8, 1149.7, 735.2, 1130.9, 741.1, 1122.3, 745.5, 1107, 756.9, 1096.6, 770.2, 1093.3, 777.5, 1090.7, 793.3, 1093.3, 809, 1096.6, 816.3, 1107, 829.6, 1114.2, 835.7, 1122.3, 841.1, 1140, 848.9, 1159.9, 852.8, 1181.5, 852.8, 1201.4, 848.9, 1210.6, 845.5, 1227.3, 835.7, 1240.3, 823.2, 1244.9, 816.3, 1250, 801.4, 1250, 785.2, 1244.9, 770.2, 1234.5, 756.9]]);
+		const bookroomTable104GameTrigger = this.add.image(1170, 793, "bookroom-hit-triggers", "bookroomTable104GameTrigger");
+		bookroomTable104GameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([bookRoomWalkTriggerPng, () => {

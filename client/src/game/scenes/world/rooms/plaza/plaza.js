@@ -39,6 +39,13 @@ export class PlazaScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "plaza-hit-triggers",
+			paths: ["assets/world/rooms/plaza/plaza-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "plaza_walking_trigger",
 			paths: ["assets/world/rooms/plaza/plaza_walking_trigger.png"]
@@ -80,75 +87,92 @@ export class PlazaScene extends RoomScene {
 		// plazaPizzaDoor
 		const plazaPizzaDoor = this.add.sprite(1180.1, 345.6, "plaza", "DefineSprite_260/DefineSprite_260_0001");
 		plazaPizzaDoor.setOrigin(0, 0);
+		plazaPizzaDoor.setDepth(59598);
 
 		// plaza267
 		const plaza267 = this.add.image(753.4, 131.9, "plaza", "DefineSprite_267");
 		plaza267.setOrigin(0, 0);
+		plaza267.setDepth(57377);
 
 		// plaza283
 		const plaza283 = this.add.sprite(771.8, 47.4, "plaza", "DefineSprite_283/DefineSprite_283_0001");
 		plaza283.setOrigin(0, 0);
+		plaza283.setDepth(5387);
 
 		// plaza285
 		const plaza285 = this.add.image(762.3, 48.5, "plaza", "DefineSprite_285");
 		plaza285.setOrigin(0, 0);
+		plaza285.setDepth(14381);
 
 		// plaza286
 		const plaza286 = this.add.sprite(1096.8, 48.4, "plaza", "DefineSprite_286/DefineSprite_286_0001");
 		plaza286.setOrigin(0, 0);
+		plaza286.setDepth(6549);
 
 		// plaza288
 		const plaza288 = this.add.image(1091.1, 47.4, "plaza", "DefineSprite_288");
 		plaza288.setOrigin(0, 0);
+		plaza288.setDepth(14546);
 
 		// plazaMallDoor
 		const plazaMallDoor = this.add.sprite(877, 343.4, "plaza", "DefineSprite_291/DefineSprite_291_0001");
 		plazaMallDoor.setOrigin(0, 0);
+		plazaMallDoor.setDepth(52439);
 
 		// plazaHotelDoor
 		const plazaHotelDoor = this.add.sprite(613.9, 350.9, "plaza", "DefineSprite_296/DefineSprite_296_0001");
 		plazaHotelDoor.setOrigin(0, 0);
+		plazaHotelDoor.setDepth(110340);
 
 		// plazaPetDoor
 		const plazaPetDoor = this.add.sprite(330.7, 363.2, "plaza", "DefineSprite_299/DefineSprite_299_0001");
 		plazaPetDoor.setOrigin(0, 0);
+		plazaPetDoor.setDepth(36004);
 
 		// plazaManhole
 		const plazaManhole = this.add.sprite(469, 420.7, "plaza", "DefineSprite_308/DefineSprite_308_0001");
 		plazaManhole.setOrigin(0, 0);
+		plazaManhole.setDepth(260263);
 
 		// plazaManholeBtn
 		const plazaManholeBtn = this.add.image(473.4, 522.4, "plaza", "Shape_302");
 		plazaManholeBtn.setOrigin(0, 0);
 		plazaManholeBtn.alpha = 0.001;
+		plazaManholeBtn.setDepth(260263);
 
 		// plaza310
 		const plaza310 = this.add.image(1465.4, 554.1, "plaza", "DefineSprite_310");
 		plaza310.setOrigin(0, 0);
+		plaza310.setDepth(353727);
 
 		// plazaForeground312
 		const plazaForeground312 = this.add.image(-118.1, 629.3, "plaza", "DefineSprite_312");
 		plazaForeground312.setOrigin(0, 0);
+		plazaForeground312.setDepth(900001);
 
 		// plazaForeground314
 		const plazaForeground314 = this.add.image(1231.6, 697.8, "plaza", "DefineSprite_314");
 		plazaForeground314.setOrigin(0, 0);
+		plazaForeground314.setDepth(900001);
 
 		// plazaCannonpuffle
 		const plazaCannonpuffle = this.add.image(292.9394, -121.731, "plaza", "plaza_cannonpuffle_idle_0001");
 		plazaCannonpuffle.setOrigin(0, 0);
 		plazaCannonpuffle.scaleX = 0.444;
 		plazaCannonpuffle.scaleY = 0.444;
+		plazaCannonpuffle.setDepth(900001);
 
 		// plazaCannonpuffle2
 		const plazaCannonpuffle2 = this.add.sprite(-277.1642, 411.9124, "plaza", "plaza_cannonpuffle_2_idle_0001");
 		plazaCannonpuffle2.setOrigin(0, 0);
 		plazaCannonpuffle2.scaleX = 0.444;
 		plazaCannonpuffle2.scaleY = 0.444;
+		plazaCannonpuffle2.setDepth(900001);
 
 		// plazaMallSign
 		const plazaMallSign = this.add.sprite(704.3, -12.7, "plaza", "DefineSprite_346/DefineSprite_346_0001");
 		plazaMallSign.setOrigin(0, 0);
+		plazaMallSign.setDepth(63470);
 
 		// plazaPizzaSign
 		const plazaPizzaSign = this.add.sprite(1155.4, 240.8, "plaza", "DefineSprite_359/DefineSprite_359_0001");
@@ -157,14 +181,17 @@ export class PlazaScene extends RoomScene {
 		// plazaPetSign
 		const plazaPetSign = this.add.sprite(225.7, 248, "plaza", "DefineSprite_372/DefineSprite_372_0001");
 		plazaPetSign.setOrigin(0, 0);
+		plazaPetSign.setDepth(5000);
 
 		// plazaHotelSign
 		const plazaHotelSign = this.add.sprite(514.8, 21.8, "plaza", "DefineSprite_393/DefineSprite_393_0001");
 		plazaHotelSign.setOrigin(0, 0);
+		plazaHotelSign.setDepth(5001);
 
 		// plazaInterface
 		const plazaInterface = this.add.image(239, -81, "plaza", "DefineSprite_395");
 		plazaInterface.setOrigin(0, 0);
+		plazaInterface.setDepth(900002);
 
 		// plazaParkBtn
 		const plazaParkBtn = this.add.image(103.9997, 250.0003, "plaza", "Shape_255");
@@ -361,28 +388,36 @@ export class PlazaScene extends RoomScene {
 		plazaWalkingTrigger.alphaBottomRight = 0.001;
 
 		// plazaForestTrigger
-		const plazaForestTrigger = this.createTriggerArea([[1540, 460, 1540, 800, 1380, 640, 1380, 460]]);
+		const plazaForestTrigger = this.add.image(1460, 630, "plaza-hit-triggers", "plazaForestTrigger");
+		plazaForestTrigger.visible = false;
 
 		// plazaCaveTrigger
-		const plazaCaveTrigger = this.createTriggerArea([[528.1, 518, 550.4, 520, 563.2, 523.7, 574.3, 529, 581.8, 535.2, 584.2, 538.6, 586.1, 546, 584.2, 553.4, 578.5, 560, 563.2, 568.3, 550.4, 572, 528.1, 574, 505.8, 572, 492.9, 568.3, 477.6, 560, 471.9, 553.4, 470.1, 546, 471.9, 538.6, 477.6, 532, 481.8, 529, 492.9, 523.7, 505.8, 520]]);
+		const plazaCaveTrigger = this.add.image(529, 546, "plaza-hit-triggers", "plazaCaveTrigger");
+		plazaCaveTrigger.visible = false;
 
 		// plazaSnowFortsTrigger
-		const plazaSnowFortsTrigger = this.createTriggerArea([[121, 565, 121, 644.9, -34, 799.9, -34, 470, 26, 470]]);
+		const plazaSnowFortsTrigger = this.add.image(44, 635, "plaza-hit-triggers", "plazaSnowFortsTrigger");
+		plazaSnowFortsTrigger.visible = false;
 
 		// plazaPuffleParkTrigger
-		const plazaPuffleParkTrigger = this.createTriggerArea([[246, 520, 201, 565, 121, 565, 26, 470, 246, 470]]);
+		const plazaPuffleParkTrigger = this.add.image(136, 518, "plaza-hit-triggers", "plazaPuffleParkTrigger");
+		plazaPuffleParkTrigger.visible = false;
 
 		// plazaPetShopTrigger
-		const plazaPetShopTrigger = this.createTriggerArea([[486, 504, 332, 518, 332, 450, 486, 450]]);
+		const plazaPetShopTrigger = this.add.image(409, 484, "plaza-hit-triggers", "plazaPetShopTrigger");
+		plazaPetShopTrigger.visible = false;
 
 		// plazaPizzaParlorTrigger
-		const plazaPizzaParlorTrigger = this.createTriggerArea([[1304, 502, 1184, 502, 1184, 462, 1304, 462]]);
+		const plazaPizzaParlorTrigger = this.add.image(1244, 482, "plaza-hit-triggers", "plazaPizzaParlorTrigger");
+		plazaPizzaParlorTrigger.visible = false;
 
 		// plazaBerryMallTrigger
-		const plazaBerryMallTrigger = this.createTriggerArea([[1020, 480, 852, 480, 852, 450, 1020, 450]]);
+		const plazaBerryMallTrigger = this.add.image(936, 465, "plaza-hit-triggers", "plazaBerryMallTrigger");
+		plazaBerryMallTrigger.visible = false;
 
 		// plazaPuffleHotelTrigger
-		const plazaPuffleHotelTrigger = this.createTriggerArea([[724, 480, 596, 480, 596, 450, 724, 450]]);
+		const plazaPuffleHotelTrigger = this.add.image(660, 465, "plaza-hit-triggers", "plazaPuffleHotelTrigger");
+		plazaPuffleHotelTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "plaza_walking_trigger");
 

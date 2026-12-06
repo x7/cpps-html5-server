@@ -44,6 +44,13 @@ export class SkateParkScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "skatepark-hit-triggers",
+			paths: ["assets/world/rooms/skatepark/skatepark-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "skate_park_walking_trigger0002",
@@ -79,44 +86,54 @@ export class SkateParkScene extends RoomScene {
 		// skateparkBench
 		const skateparkBench = this.add.image(1098.5, 125, "skatepark", "DefineSprite_317");
 		skateparkBench.setOrigin(0, 0);
+		skateparkBench.setDepth(90573);
 
 		// skatepark320
 		const skatepark320 = this.add.image(-102.8, 168.4, "skatepark", "DefineSprite_320");
 		skatepark320.setOrigin(0, 0);
+		skatepark320.setDepth(164038);
 
 		// skateparkBenchRail
 		const skateparkBenchRail = this.add.image(1229.1, 210, "skatepark", "DefineSprite_322");
 		skateparkBenchRail.setOrigin(0, 0);
+		skateparkBenchRail.setDepth(121620);
 
 		// skateparkRailA
 		const skateparkRailA = this.add.image(1210.8, 343, "skatepark", "DefineSprite_327");
 		skateparkRailA.setOrigin(0, 0);
 		skateparkRailA.scaleX = 0.9681;
 		skateparkRailA.scaleY = 0.9554;
+		skateparkRailA.setDepth(178608);
 
 		// skateparkRailC
 		const skateparkRailC = this.add.image(1105.7, 621.5, "skatepark", "DefineSprite_330");
 		skateparkRailC.setOrigin(0, 0);
+		skateparkRailC.setDepth(318620);
 
 		// skateparkRamp
 		const skateparkRamp = this.add.image(374.4, 636.9, "skatepark", "DefineSprite_332");
 		skateparkRamp.setOrigin(0, 0);
+		skateparkRamp.setDepth(325319);
 
 		// skateparkRailB
 		const skateparkRailB = this.add.image(1246.4451, 457.8252, "skatepark", "DefineSprite_327");
 		skateparkRailB.setOrigin(0, 0);
+		skateparkRailB.setDepth(236626);
 
 		// skateparkCatalog
 		const skateparkCatalog = this.add.sprite(237.1, 80.8, "skatepark", "DefineSprite_352/DefineSprite_352_0001");
 		skateparkCatalog.setOrigin(0, 0);
+		skateparkCatalog.setDepth(85162);
 
 		// skateparkForeground358
 		const skateparkForeground358 = this.add.image(-201.9, 566.9, "skatepark", "DefineSprite_358");
 		skateparkForeground358.setOrigin(0, 0);
+		skateparkForeground358.setDepth(900001);
 
 		// skateparkForeground367
 		const skateparkForeground367 = this.add.image(830.2, 577.7, "skatepark", "DefineSprite_367");
 		skateparkForeground367.setOrigin(0, 0);
+		skateparkForeground367.setDepth(900001);
 
 		// skateparkBlockSkyButton
 		const skateparkBlockSkyButton = this.add.image(182, -2, "skatepark", "Shape_378");
@@ -280,7 +297,8 @@ export class SkateParkScene extends RoomScene {
 		skateparkSample.visible = false;
 
 		// skateparkCatalogueTrigger
-		const skateparkCatalogueTrigger = this.createTriggerArea([[245.2, 232, 344.2, 232, 347.2, 279.8, 238.4, 279.8]]);
+		const skateparkCatalogueTrigger = this.add.image(293, 256, "skatepark-hit-triggers", "skateparkCatalogueTrigger");
+		skateparkCatalogueTrigger.visible = false;
 
 		// skateparkCatalogBtn
 		const skateparkCatalogBtn = this.add.image(240.1, 6.1, "skatepark", "Shape_445");
@@ -305,7 +323,8 @@ export class SkateParkScene extends RoomScene {
 		skateParkWalkingTrigger0002Png.alphaBottomRight = 0.001;
 
 		// skateParkExitTriggerPng
-		const skateParkExitTriggerPng = this.createTriggerArea([[-39.3, 210, 249.4, 210, 216.9, 316, 71.4, 422, -133.3, 515, -133.3, 270]]);
+		const skateParkExitTriggerPng = this.add.image(58, 363, "skatepark-hit-triggers", "skateParkExitTriggerPng");
+		skateParkExitTriggerPng.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "skate_park_walking_trigger0002");
 

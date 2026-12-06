@@ -26,6 +26,13 @@ export class LoungeScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "lounge-hit-triggers",
+			paths: ["assets/world/rooms/lounge/lounge-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "lounge_walk_trigger",
@@ -768,6 +775,7 @@ export class LoungeScene extends RoomScene {
 		loungeChair1341.setOrigin(0, 0);
 		loungeChair1341.scaleX = 1.1215;
 		loungeChair1341.scaleY = 1.1215;
+		loungeChair1341.setDepth(376077);
 
 		// loungeChairButton
 		const loungeChairButton = this.add.image(122.1249, 738.2447, "lounge", "Shape_342");
@@ -775,19 +783,23 @@ export class LoungeScene extends RoomScene {
 		loungeChairButton.scaleX = 1.1215;
 		loungeChairButton.scaleY = 1.1215;
 		loungeChairButton.alpha = 0.001;
+		loungeChairButton.setDepth(376077);
 
 		// loungeChair3345
 		const loungeChair3345 = this.add.image(292.5, 644.8, "lounge", "Shape_345");
 		loungeChair3345.setOrigin(0, 0);
+		loungeChair3345.setDepth(351171);
 
 		// loungeChairButton2
 		const loungeChairButton2 = this.add.image(290.9, 691.3, "lounge", "Shape_346");
 		loungeChairButton2.setOrigin(0, 0);
 		loungeChairButton2.alpha = 0.001;
+		loungeChairButton2.setDepth(351171);
 
 		// loungeChair4349
 		const loungeChair4349 = this.add.image(366.7, 817.6, "lounge", "Shape_349");
 		loungeChair4349.setOrigin(0, 0);
+		loungeChair4349.setDepth(415206);
 
 		// loungeChairButton3
 		const loungeChairButton3 = this.add.image(362.8, 816.4, "lounge", "Shape_350");
@@ -799,6 +811,7 @@ export class LoungeScene extends RoomScene {
 		loungeChair2353.setOrigin(0, 0);
 		loungeChair2353.scaleY = -1;
 		loungeChair2353.angle = 180;
+		loungeChair2353.setDepth(430098);
 
 		// loungeChairButton4
 		const loungeChairButton4 = this.add.image(235.9, 846.5, "lounge", "Shape_354");
@@ -806,10 +819,12 @@ export class LoungeScene extends RoomScene {
 		loungeChairButton4.scaleY = -1;
 		loungeChairButton4.angle = 180;
 		loungeChairButton4.alpha = 0.001;
+		loungeChairButton4.setDepth(430098);
 
 		// lounge375
 		const lounge375 = this.add.image(168.4, 699.8, "lounge", "DefineSprite_375");
 		lounge375.setOrigin(0, 0);
+		lounge375.setDepth(428136);
 
 		// lounge377
 		const lounge377 = this.add.image(209.3, 836.6, "lounge", "DefineSprite_377");
@@ -817,36 +832,44 @@ export class LoungeScene extends RoomScene {
 		lounge377.scaleX = 1.0096;
 		lounge377.scaleY = -1.0019;
 		lounge377.angle = 180;
+		lounge377.setDepth(454086);
 
 		// lounge379
 		const lounge379 = this.add.image(412.5, 787.7, "lounge", "DefineSprite_379");
 		lounge379.setOrigin(0, 0);
+		lounge379.setDepth(447215);
 
 		// lounge385
 		const lounge385 = this.add.image(255.6, 153.9, "lounge", "DefineSprite_385");
 		lounge385.setOrigin(0, 0);
+		lounge385.setDepth(191180);
 
 		// loungeScreenButtonUp
 		const loungeScreenButtonUp = this.add.sprite(195.5, 349.9, "lounge", "DefineSprite_388/DefineSprite_388_0001");
 		loungeScreenButtonUp.setOrigin(0, 0);
+		loungeScreenButtonUp.setDepth(204118);
 
 		// loungeScreenButtonDownOver
 		const loungeScreenButtonDownOver = this.add.image(195.5, 349.9, "lounge", "Shape_390");
 		loungeScreenButtonDownOver.setOrigin(0, 0);
 		loungeScreenButtonDownOver.visible = false;
+		loungeScreenButtonDownOver.setDepth(204118);
 
 		// loungeScreenButtonDownOver2
 		const loungeScreenButtonDownOver2 = this.add.image(155.9, 353.7, "lounge", "Shape_391");
 		loungeScreenButtonDownOver2.setOrigin(0, 0);
 		loungeScreenButtonDownOver2.visible = false;
+		loungeScreenButtonDownOver2.setDepth(204118);
 
 		// loungeScreenButtonUp2
 		const loungeScreenButtonUp2 = this.add.image(155.9, 353.7, "lounge", "Shape_389");
 		loungeScreenButtonUp2.setOrigin(0, 0);
+		loungeScreenButtonUp2.setDepth(204118);
 
 		// loungeBitsBoltsMachine
 		const loungeBitsBoltsMachine = this.add.sprite(119.7, 246.1, "lounge", "DefineSprite_428/DefineSprite_428_0001");
 		loungeBitsBoltsMachine.setOrigin(0, 0);
+		loungeBitsBoltsMachine.setDepth(204118);
 
 		// loungeScreenButton
 		const loungeScreenButton = this.add.zone(220.95, 390.8, 130.1, 79.4);
@@ -854,6 +877,7 @@ export class LoungeScene extends RoomScene {
 		// loungeVendingMachine
 		const loungeVendingMachine = this.add.sprite(7, 381.4, "lounge", "DefineSprite_438/DefineSprite_438_0001");
 		loungeVendingMachine.setOrigin(0, 0);
+		loungeVendingMachine.setDepth(304029);
 
 		// lounge442
 		const lounge442 = this.add.image(64.8153, 613.683, "lounge", "DefineSprite_442");
@@ -862,10 +886,12 @@ export class LoungeScene extends RoomScene {
 		lounge442.scaleY = -1.0026;
 		lounge442.angle = 180;
 		lounge442.setTint(0xd0d0d0);
+		lounge442.setDepth(336013);
 
 		// lounge448
 		const lounge448 = this.add.image(285, 471.5, "lounge", "DefineSprite_448");
 		lounge448.setOrigin(0, 0);
+		lounge448.setDepth(237157);
 
 		// loungeScreenButton2Up
 		const loungeScreenButton2Up = this.add.sprite(1152.5851, 230.3724, "lounge", "DefineSprite_451/DefineSprite_451_0001");
@@ -873,24 +899,29 @@ export class LoungeScene extends RoomScene {
 		loungeScreenButton2Up.scaleX = 0.9881;
 		loungeScreenButton2Up.scaleY = 0.988;
 		loungeScreenButton2Up.angle = 24.6067;
+		loungeScreenButton2Up.setDepth(153589);
 
 		// loungeScreenButton2DownOver
 		const loungeScreenButton2DownOver = this.add.image(1144.2, 236.9, "lounge", "Shape_453");
 		loungeScreenButton2DownOver.setOrigin(0, 0);
 		loungeScreenButton2DownOver.visible = false;
+		loungeScreenButton2DownOver.setDepth(153589);
 
 		// loungeScreenButton2DownOver2
 		const loungeScreenButton2DownOver2 = this.add.image(1248.2, 225.2, "lounge", "Shape_454");
 		loungeScreenButton2DownOver2.setOrigin(0, 0);
 		loungeScreenButton2DownOver2.visible = false;
+		loungeScreenButton2DownOver2.setDepth(153589);
 
 		// loungeScreenButton2Up2
 		const loungeScreenButton2Up2 = this.add.image(1248.2, 225.2, "lounge", "Shape_452");
 		loungeScreenButton2Up2.setOrigin(0, 0);
+		loungeScreenButton2Up2.setDepth(153589);
 
 		// loungeThinIceMachine
 		const loungeThinIceMachine = this.add.sprite(1063.8, 140.4, "lounge", "DefineSprite_467/DefineSprite_467_0001");
 		loungeThinIceMachine.setOrigin(0, 0);
+		loungeThinIceMachine.setDepth(153589);
 
 		// loungeScreenButton2
 		const loungeScreenButton2 = this.add.zone(1201.75, 266.75, 115.9, 83.1);
@@ -898,24 +929,29 @@ export class LoungeScene extends RoomScene {
 		// loungeScreenButton3Up
 		const loungeScreenButton3Up = this.add.sprite(1194.9, 318.6, "lounge", "DefineSprite_471/DefineSprite_471_0001");
 		loungeScreenButton3Up.setOrigin(0, 0);
+		loungeScreenButton3Up.setDepth(193633);
 
 		// loungeScreenButton3DownOver
 		const loungeScreenButton3DownOver = this.add.image(1194.9, 318.6, "lounge", "DefineSprite_470");
 		loungeScreenButton3DownOver.setOrigin(0, 0);
 		loungeScreenButton3DownOver.visible = false;
+		loungeScreenButton3DownOver.setDepth(193633);
 
 		// loungeScreenButton3Up2
 		const loungeScreenButton3Up2 = this.add.image(1341, 367.9, "lounge", "Shape_472");
 		loungeScreenButton3Up2.setOrigin(0, 0);
+		loungeScreenButton3Up2.setDepth(193633);
 
 		// loungeScreenButton3DownOver2
 		const loungeScreenButton3DownOver2 = this.add.image(1341, 367.9, "lounge", "Shape_473");
 		loungeScreenButton3DownOver2.setOrigin(0, 0);
 		loungeScreenButton3DownOver2.visible = false;
+		loungeScreenButton3DownOver2.setDepth(193633);
 
 		// loungeAstroMachine
 		const loungeAstroMachine = this.add.sprite(1159.4, 272.6, "lounge", "DefineSprite_484/DefineSprite_484_0001");
 		loungeAstroMachine.setOrigin(0, 0);
+		loungeAstroMachine.setDepth(193633);
 
 		// loungeScreenButton3
 		const loungeScreenButton3 = this.add.zone(1277.75, 371.7, 146.7, 81.2);
@@ -923,20 +959,24 @@ export class LoungeScene extends RoomScene {
 		// lounge486
 		const lounge486 = this.add.image(1159.7, 445.6, "lounge", "DefineSprite_486");
 		lounge486.setOrigin(0, 0);
+		lounge486.setDepth(227594);
 
 		// lounge493
 		const lounge493 = this.add.image(1286.8, 533.3, "lounge", "DefineSprite_493");
 		lounge493.setOrigin(0, 0);
+		lounge493.setDepth(314701);
 
 		// lounge495
 		const lounge495 = this.add.image(1073, 362.2, "lounge", "DefineSprite_495");
 		lounge495.setOrigin(0, 0);
+		lounge495.setDepth(185551);
 
 		// loungeChair5349
 		const loungeChair5349 = this.add.image(1159.4, 820.9, "lounge", "Shape_349");
 		loungeChair5349.setOrigin(0, 0);
 		loungeChair5349.scaleY = -1;
 		loungeChair5349.angle = 180;
+		loungeChair5349.setDepth(417556);
 
 		// loungeChairButton5
 		const loungeChairButton5 = this.add.image(1163.3, 819.7, "lounge", "Shape_350");
@@ -951,6 +991,7 @@ export class LoungeScene extends RoomScene {
 		lounge3792.scaleX = 1.0022;
 		lounge3792.scaleY = -1.0016;
 		lounge3792.angle = 180;
+		lounge3792.setDepth(448547);
 
 		// loungeChair8341
 		const loungeChair8341 = this.add.image(1411.3369, 706.9163, "lounge", "Shape_341");
@@ -958,6 +999,7 @@ export class LoungeScene extends RoomScene {
 		loungeChair8341.scaleX = 1.1215;
 		loungeChair8341.scaleY = -1.1215;
 		loungeChair8341.angle = 180;
+		loungeChair8341.setDepth(380681);
 
 		// loungeChairButton6
 		const loungeChairButton6 = this.add.image(1395.0751, 745.9447, "lounge", "Shape_342");
@@ -966,12 +1008,14 @@ export class LoungeScene extends RoomScene {
 		loungeChairButton6.scaleY = -1.1215;
 		loungeChairButton6.angle = 180;
 		loungeChairButton6.alpha = 0.001;
+		loungeChairButton6.setDepth(380681);
 
 		// loungeChair6345
 		const loungeChair6345 = this.add.image(1230.3, 654.7, "lounge", "Shape_345");
 		loungeChair6345.setOrigin(0, 0);
 		loungeChair6345.scaleY = -1;
 		loungeChair6345.angle = 180;
+		loungeChair6345.setDepth(356589);
 
 		// loungeChairButton7
 		const loungeChairButton7 = this.add.image(1231.9, 701.2, "lounge", "Shape_346");
@@ -979,6 +1023,7 @@ export class LoungeScene extends RoomScene {
 		loungeChairButton7.scaleY = -1;
 		loungeChairButton7.angle = 180;
 		loungeChairButton7.alpha = 0.001;
+		loungeChairButton7.setDepth(356589);
 
 		// lounge501
 		const lounge501 = this.add.image(1355, 712.6, "lounge", "DefineSprite_501");
@@ -986,62 +1031,74 @@ export class LoungeScene extends RoomScene {
 		lounge501.scaleX = 1.0019;
 		lounge501.scaleY = -1.0051;
 		lounge501.angle = 180;
+		lounge501.setDepth(427625);
 
 		// loungeChair7353
 		const loungeChair7353 = this.add.image(1286.2, 837.9, "lounge", "Shape_353");
 		loungeChair7353.setOrigin(0, 0);
+		loungeChair7353.setDepth(426662);
 
 		// loungeChairButton8
 		const loungeChairButton8 = this.add.image(1287.5, 839.2, "lounge", "Shape_354");
 		loungeChairButton8.setOrigin(0, 0);
 		loungeChairButton8.alpha = 0.001;
+		loungeChairButton8.setDepth(314701);
 
 		// lounge3772
 		const lounge3772 = this.add.image(1314.1, 829.3, "lounge", "DefineSprite_377");
 		lounge3772.setOrigin(0, 0);
+		lounge3772.setDepth(451675);
 
 		// lounge503
 		const lounge503 = this.add.image(737.4, 450.8, "lounge", "DefineSprite_503");
 		lounge503.setOrigin(0, 0);
+		lounge503.setDepth(233246);
 
 		// lounge5032
 		const lounge5032 = this.add.image(685.0178, 450.8, "lounge", "DefineSprite_503");
 		lounge5032.setOrigin(0, 0);
 		lounge5032.scaleY = 1.0139;
+		lounge5032.setDepth(233246);
 
 		// lounge5033
 		const lounge5033 = this.add.image(635.2861, 450.8, "lounge", "DefineSprite_503");
 		lounge5033.setOrigin(0, 0);
 		lounge5033.scaleY = 1.0139;
+		lounge5033.setDepth(233246);
 
 		// lounge5034
 		const lounge5034 = this.add.image(587.5292, 450.8, "lounge", "DefineSprite_503");
 		lounge5034.setOrigin(0, 0);
 		lounge5034.scaleY = 1.0139;
+		lounge5034.setDepth(233246);
 
 		// lounge5035
 		const lounge5035 = this.add.image(799.3, 450.8, "lounge", "DefineSprite_503");
 		lounge5035.setOrigin(0, 0);
 		lounge5035.scaleY = -1.0139;
 		lounge5035.angle = 180;
+		lounge5035.setDepth(233246);
 
 		// lounge5036
 		const lounge5036 = this.add.image(851.9822, 450.8, "lounge", "DefineSprite_503");
 		lounge5036.setOrigin(0, 0);
 		lounge5036.scaleY = -1.0139;
 		lounge5036.angle = 180;
+		lounge5036.setDepth(233246);
 
 		// lounge5037
 		const lounge5037 = this.add.image(901.7139, 450.8, "lounge", "DefineSprite_503");
 		lounge5037.setOrigin(0, 0);
 		lounge5037.scaleY = -1.0139;
 		lounge5037.angle = 180;
+		lounge5037.setDepth(233246);
 
 		// lounge5038
 		const lounge5038 = this.add.image(949.4708, 450.8, "lounge", "DefineSprite_503");
 		lounge5038.setOrigin(0, 0);
 		lounge5038.scaleY = -1.0139;
 		lounge5038.angle = 180;
+		lounge5038.setDepth(233246);
 
 		// lounge505
 		const lounge505 = this.add.image(909.9, 365.7, "lounge", "DefineSprite_505");
@@ -1049,6 +1106,7 @@ export class LoungeScene extends RoomScene {
 		lounge505.scaleX = 1.0333;
 		lounge505.scaleY = -1.0085;
 		lounge505.angle = 180;
+		lounge505.setDepth(233246);
 
 		// lounge5052
 		const lounge5052 = this.add.image(926.2, 390.3, "lounge", "DefineSprite_505");
@@ -1056,22 +1114,26 @@ export class LoungeScene extends RoomScene {
 		lounge5052.scaleX = 1.0333;
 		lounge5052.scaleY = -1.0085;
 		lounge5052.angle = 180;
+		lounge5052.setDepth(233246);
 
 		// lounge5053
 		const lounge5053 = this.add.image(625.7, 365.7, "lounge", "DefineSprite_505");
 		lounge5053.setOrigin(0, 0);
 		lounge5053.scaleX = 1.0333;
 		lounge5053.scaleY = 1.0085;
+		lounge5053.setDepth(233246);
 
 		// lounge5054
 		const lounge5054 = this.add.image(609.4, 390.3, "lounge", "DefineSprite_505");
 		lounge5054.setOrigin(0, 0);
 		lounge5054.scaleX = 1.0333;
 		lounge5054.scaleY = 1.0085;
+		lounge5054.setDepth(233246);
 
 		// lounge507
 		const lounge507 = this.add.image(575.5, 361.4, "lounge", "DefineSprite_507");
 		lounge507.setOrigin(0, 0);
+		lounge507.setDepth(233246);
 
 		// lounge5072
 		const lounge5072 = this.add.image(961.4, 361.4, "lounge", "DefineSprite_507");
@@ -1079,10 +1141,12 @@ export class LoungeScene extends RoomScene {
 		lounge5072.scaleX = 1.0036;
 		lounge5072.scaleY = -1.0052;
 		lounge5072.angle = 180;
+		lounge5072.setDepth(233246);
 
 		// loungeForeground
 		const loungeForeground = this.add.sprite(325.8, -69.1, "lounge", "DefineSprite_676/DefineSprite_676_0001");
 		loungeForeground.setOrigin(0, 0);
+		loungeForeground.setDepth(900001);
 
 		// loungeDanceTrigger
 		const loungeDanceTrigger = this.add.image(1293.7, 605.1, "lounge", "DefineSprite_678");
@@ -2096,18 +2160,22 @@ export class LoungeScene extends RoomScene {
 		loungeWalkingTriggerPng1.alphaBottomRight = 0.001;
 
 		// loungeExitTriggerPng
-		const loungeExitTriggerPng = this.createTriggerArea([[1515.3, 889.3, 1293.7, 607.8, 1440.8, 605.1, 1518.9, 655]]);
+		const loungeExitTriggerPng = this.add.image(1406, 748, "lounge-hit-triggers", "loungeExitTriggerPng");
+		loungeExitTriggerPng.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "lounge_walk_trigger");
 
 		// loungeThinIceGameTrigger
-		const loungeThinIceGameTrigger = this.createTriggerArea([[1060, 417.2, 1107.7, 318.5, 1201.8, 342.1, 1156.9, 451.7]]);
+		const loungeThinIceGameTrigger = this.add.image(1131, 385, "lounge-hit-triggers", "loungeThinIceGameTrigger");
+		loungeThinIceGameTrigger.visible = false;
 
 		// loungeAstroGameTrigger
-		const loungeAstroGameTrigger = this.createTriggerArea([[1305.6, 412.4, 1265.6, 535.1, 1153.7, 500.3, 1201.5, 388]]);
+		const loungeAstroGameTrigger = this.add.image(1230, 462, "lounge-hit-triggers", "loungeAstroGameTrigger");
+		loungeAstroGameTrigger.visible = false;
 
 		// loungeBitsGameTrigger
-		const loungeBitsGameTrigger = this.createTriggerArea([[216.4, 467.2, 341.9, 421.6, 368.5, 529, 257.1, 575.5]]);
+		const loungeBitsGameTrigger = this.add.image(293, 499, "lounge-hit-triggers", "loungeBitsGameTrigger");
+		loungeBitsGameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([loungeWalkingTriggerPng1, () => {

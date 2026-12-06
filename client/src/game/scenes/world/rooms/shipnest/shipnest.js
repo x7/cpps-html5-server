@@ -28,6 +28,13 @@ export class ShipNestScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "shipnest-hit-triggers",
+			paths: ["assets/world/rooms/shipnest/shipnest-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "ship_nest_walking_trigger",
@@ -60,40 +67,49 @@ export class ShipNestScene extends RoomScene {
 		// shipnestPowderbarrel
 		const shipnestPowderbarrel = this.add.sprite(903.3, 312.1, "shipnest", "DefineSprite_209/DefineSprite_209_0001");
 		shipnestPowderbarrel.setOrigin(0, 0);
+		shipnestPowderbarrel.setDepth(222451);
 
 		// shipnest211
 		const shipnest211 = this.add.image(984.8, 381.7, "shipnest", "DefineSprite_211");
 		shipnest211.setOrigin(0, 0);
+		shipnest211.setDepth(190492);
 
 		// shipnest213
 		const shipnest213 = this.add.image(333.1, 587.5, "shipnest", "DefineSprite_213");
 		shipnest213.setOrigin(0, 0);
+		shipnest213.setDepth(316166);
 
 		// shipnest255
 		const shipnest255 = this.add.sprite(-30.8, 33.2, "shipnest", "shipnest_255_idle_0001");
 		shipnest255.setOrigin(0, 0);
+		shipnest255.setDepth(242273);
 
 		// shipnest2553
 		const shipnest2553 = this.add.sprite(280.8, 389.9, "shipnest", "shipnest_255_3_idle_0001");
 		shipnest2553.setOrigin(0, 0);
+		shipnest2553.setDepth(242273);
 
 		// shipnest2554
 		const shipnest2554 = this.add.sprite(208.6618, 258.182, "shipnest", "shipnest_255_4_idle_0001");
 		shipnest2554.setOrigin(0, 0);
+		shipnest2554.setDepth(242273);
 
 		// shipnest2555
 		const shipnest2555 = this.add.sprite(458.3198, 316.9163, "shipnest", "shipnest_255_5_idle_0001");
 		shipnest2555.setOrigin(0, 0);
+		shipnest2555.setDepth(242273);
 
 		// shipnest243
 		const shipnest243 = this.add.image(268.9, 295.4, "shipnest", "Shape_242");
 		shipnest243.setOrigin(0, 0);
 		shipnest243.alpha = 0.001;
+		shipnest243.setDepth(242273);
 
 		// shipnestFlagBtn
 		const shipnestFlagBtn = this.add.image(441.7, 51.7, "shipnest", "Shape_271");
 		shipnestFlagBtn.setOrigin(0, 0);
 		shipnestFlagBtn.alpha = 0.001;
+		shipnestFlagBtn.setDepth(261370);
 
 		// shipnestFlagBtnDownOver
 		const shipnestFlagBtnDownOver = this.add.sprite(432.9024, 49.9043, "shipnest", "DefineSprite_270/DefineSprite_270_0001");
@@ -101,20 +117,24 @@ export class ShipNestScene extends RoomScene {
 		shipnestFlagBtnDownOver.scaleX = 0.8;
 		shipnestFlagBtnDownOver.scaleY = 0.8;
 		shipnestFlagBtnDownOver.visible = false;
+		shipnestFlagBtnDownOver.setDepth(261370);
 
 		// shipnestFlagBtnUp
 		const shipnestFlagBtnUp = this.add.image(440.1023, 50.0643, "shipnest", "Shape_256");
 		shipnestFlagBtnUp.setOrigin(0, 0);
 		shipnestFlagBtnUp.scaleX = 0.8;
 		shipnestFlagBtnUp.scaleY = 0.8;
+		shipnestFlagBtnUp.setDepth(261370);
 
 		// shipnestFlag273
 		const shipnestFlag273 = this.add.image(736, 13.1, "shipnest", "Shape_273");
 		shipnestFlag273.setOrigin(0, 0);
+		shipnestFlag273.setDepth(261370);
 
 		// shipnestForeground
 		const shipnestForeground = this.add.image(234.1, 493, "shipnest", "DefineSprite_277");
 		shipnestForeground.setOrigin(0, 0);
+		shipnestForeground.setDepth(900001);
 
 		// shipnestShip
 		const shipnestShip = this.add.image(890.7, 651.5822, "shipnest", "DefineSprite_279");
@@ -122,6 +142,7 @@ export class ShipNestScene extends RoomScene {
 		shipnestShip.scaleX = 0.9997;
 		shipnestShip.scaleY = 1.0003;
 		shipnestShip.visible = false;
+		shipnestShip.setDepth(900001);
 
 		// shipnestBlock
 		const shipnestBlock = this.add.image(0, 0, "shipnest", "DefineSprite_282");
@@ -131,6 +152,7 @@ export class ShipNestScene extends RoomScene {
 		// shipnestInterface
 		const shipnestInterface = this.add.image(239, -81, "shipnest", "DefineSprite_284");
 		shipnestInterface.setOrigin(0, 0);
+		shipnestInterface.setDepth(900002);
 
 		// Creating animations starts here
 		createAnimation({
@@ -267,7 +289,8 @@ export class ShipNestScene extends RoomScene {
 		shipNestWalkingTriggerPng.alphaBottomRight = 0.001;
 
 		// shipNestPirateShipTrigger
-		const shipNestPirateShipTrigger = this.createTriggerArea([[1162.6, 685.6, 974.8, 757.6, 890.7, 699.6, 1052.7, 651.6]]);
+		const shipNestPirateShipTrigger = this.add.image(1027, 705, "shipnest-hit-triggers", "shipNestPirateShipTrigger");
+		shipNestPirateShipTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "ship_nest_walking_trigger");
 

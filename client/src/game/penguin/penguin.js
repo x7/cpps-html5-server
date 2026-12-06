@@ -12,6 +12,9 @@ import { SCENE_INTERFACE } from "../scenes/sceneNames";
 import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper";
 import { WORLD_SLOTS, getColorTint, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing";
 
+const PLAYER_DEPTH = 901;
+const LABEL_DEPTH = 1000000;
+
 /*
     this is the defult penguin class
 */
@@ -40,17 +43,21 @@ export class Penguin {
         this.chatBubbleX = 0;
         this.chatBubblePointerY = -96;
         this.chatBubbleTextWidth = 242;
-        this.chatBubbleFontSize = 21;
-        this.chatBubbleLineHeight = 25.2;
+        this.chatBubbleFontSize = 23;
+        this.chatBubbleLineHeight = 27.6;
         this.chatBubbleFont = "cpBurbankSmall";
     }
 
     createPenguin(scene, x, y) {
         if(this.penguinContainer) {
             this.penguinContainer.destroy();
+            this.labels.destroy();
         }
-        
+
         this.penguinContainer = scene.add.container(x, y);
+        this.labels = scene.add.container(x, y);
+        this.labels.setDepth(LABEL_DEPTH);
+        this.updateDepth();
         this.body = scene.physics.add.sprite(0, 0, "penguin", "penguin/body/0");
         this.overlay = scene.physics.add.sprite(0, 0, "penguin", "penguin/overlay/0");
         this.body.body.moves = false;
@@ -91,7 +98,7 @@ export class Penguin {
 
         this.playersUsername = this.scene.add.text(0, 20, this.username, { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#000000" });
         this.playersUsername.setOrigin(0.5, 0);
-        this.penguinContainer.add(this.playersUsername);
+        this.labels.add(this.playersUsername);
 
         if(this.isLocalPlayer()) {
             this.playersUsername.setColor("#eeeeee");
@@ -188,6 +195,7 @@ export class Penguin {
 
         console.log(`deleted ${this.username}`)
         this.penguinContainer.destroy();
+        this.labels.destroy();
         this.penguinContainer = null;
     }
 
@@ -278,7 +286,7 @@ export class Penguin {
         this.chat.setOrigin(0.5, 0.5);
 
         this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.chat]);
-        this.penguinContainer.add(this.currentChat);
+        this.labels.add(this.currentChat);
     }
 
     sendChatEmoji(emoji) {
@@ -295,7 +303,7 @@ export class Penguin {
         }
 
         this.currentChat = this.scene.add.container(0, 0, [this.interface_top_chat_png, this.interface_bottom_chat_png, this.emoji]);
-        this.penguinContainer.add(this.currentChat);
+        this.labels.add(this.currentChat);
 
         this.destroyChat(5000);
     }
@@ -338,6 +346,7 @@ export class Penguin {
 
     setX(x) {
         this.penguinContainer.x = x;
+        this.labels.x = x;
     }
 
     getY() {
@@ -346,6 +355,12 @@ export class Penguin {
 
     setY(y) {
         this.penguinContainer.y = y;
+        this.labels.y = y;
+        this.updateDepth();
+    }
+
+    updateDepth() {
+        this.penguinContainer.setDepth(Math.floor(this.getY() / 2) * 1000 + PLAYER_DEPTH);
     }
 
     setPose(pose, sitting, ignoreChecks = false) {     

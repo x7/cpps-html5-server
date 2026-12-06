@@ -50,6 +50,13 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "everydayphoningfacility-hit-triggers",
+			paths: ["assets/world/rooms/everydayphoningfacility/everydayphoningfacility-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "everydayphoningfacility_walking_trigger",
 			paths: ["assets/world/rooms/everydayphoningfacility/everydayphoningfacility_walking_trigger.png"]
@@ -314,209 +321,259 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		// everydayphoningfacilityExitVillageBtnUp
 		const everydayphoningfacilityExitVillageBtnUp = this.add.image(-172.9, 135.5, "everydayphoningfacility", "DefineSprite_260");
 		everydayphoningfacilityExitVillageBtnUp.setOrigin(0, 0);
+		everydayphoningfacilityExitVillageBtnUp.setDepth(200130);
 
 		// everydayphoningfacilityExitVillageBtnDownOver
 		const everydayphoningfacilityExitVillageBtnDownOver = this.add.image(27.1, 135.5, "everydayphoningfacility", "DefineSprite_260");
 		everydayphoningfacilityExitVillageBtnDownOver.setOrigin(0, 0);
 		everydayphoningfacilityExitVillageBtnDownOver.visible = false;
+		everydayphoningfacilityExitVillageBtnDownOver.setDepth(200130);
 
 		// everydayphoningfacilityExitVillageBtnUp2
 		const everydayphoningfacilityExitVillageBtnUp2 = this.add.image(27.1, 135.5, "everydayphoningfacility", "DefineSprite_267");
 		everydayphoningfacilityExitVillageBtnUp2.setOrigin(0, 0);
+		everydayphoningfacilityExitVillageBtnUp2.setDepth(200130);
 
 		// everydayphoningfacilityExitVillageBtnDownOver2
 		const everydayphoningfacilityExitVillageBtnDownOver2 = this.add.image(-172.9, 135.5, "everydayphoningfacility", "DefineSprite_267");
 		everydayphoningfacilityExitVillageBtnDownOver2.setOrigin(0, 0);
 		everydayphoningfacilityExitVillageBtnDownOver2.visible = false;
+		everydayphoningfacilityExitVillageBtnDownOver2.setDepth(200130);
 
 		// everydayphoningfacilityStairs272
 		const everydayphoningfacilityStairs272 = this.add.image(5.5, 121, "everydayphoningfacility", "DefineSprite_272");
 		everydayphoningfacilityStairs272.setOrigin(0, 0);
+		everydayphoningfacilityStairs272.setDepth(200130);
 
 		// everydayphoningfacility275
 		const everydayphoningfacility275 = this.add.image(434.2, 560.5, "everydayphoningfacility", "DefineSprite_275");
 		everydayphoningfacility275.setOrigin(0, 0);
+		everydayphoningfacility275.setDepth(357242);
 
 		// everydayphoningfacility286
 		const everydayphoningfacility286 = this.add.sprite(460.9, 589.2, "everydayphoningfacility", "DefineSprite_286/DefineSprite_286_0001");
 		everydayphoningfacility286.setOrigin(0, 0);
+		everydayphoningfacility286.setDepth(357242);
 
 		// everydayphoningfacility288
 		const everydayphoningfacility288 = this.add.image(445.6, 571.1, "everydayphoningfacility", "DefineSprite_288");
 		everydayphoningfacility288.setOrigin(0, 0);
+		everydayphoningfacility288.setDepth(357242);
 
 		// everydayphoningfacility291
 		const everydayphoningfacility291 = this.add.image(165.6, 622, "everydayphoningfacility", "DefineSprite_291");
 		everydayphoningfacility291.setOrigin(0, 0);
+		everydayphoningfacility291.setDepth(333129);
 
 		// everydayphoningfacility293
 		const everydayphoningfacility293 = this.add.image(23.2, 448.9, "everydayphoningfacility", "DefineSprite_293");
 		everydayphoningfacility293.setOrigin(0, 0);
+		everydayphoningfacility293.setDepth(275072);
 
 		// everydayphoningfacility296
 		const everydayphoningfacility296 = this.add.image(87.3, 472, "everydayphoningfacility", "DefineSprite_296");
 		everydayphoningfacility296.setOrigin(0, 0);
+		everydayphoningfacility296.setDepth(306079);
 
 		// everydayphoningfacility304
 		const everydayphoningfacility304 = this.add.image(-4.8, 412.1, "everydayphoningfacility", "DefineSprite_304");
 		everydayphoningfacility304.setOrigin(0, 0);
+		everydayphoningfacility304.setDepth(316005);
 
 		// everydayphoningfacility308
 		const everydayphoningfacility308 = this.add.image(1289.6, 356.6, "everydayphoningfacility", "DefineSprite_308");
 		everydayphoningfacility308.setOrigin(0, 0);
+		everydayphoningfacility308.setDepth(224689);
 
 		// everydayphoningfacility310
 		const everydayphoningfacility310 = this.add.image(1386.3, 381.5, "everydayphoningfacility", "DefineSprite_310");
 		everydayphoningfacility310.setOrigin(0, 0);
+		everydayphoningfacility310.setDepth(255717);
 
 		// everydayphoningfacility327
 		const everydayphoningfacility327 = this.add.image(1035.3, 335.8, "everydayphoningfacility", "DefineSprite_327");
 		everydayphoningfacility327.setOrigin(0, 0);
+		everydayphoningfacility327.setDepth(244586);
 
 		// everydayphoningfacility329
 		const everydayphoningfacility329 = this.add.image(1209.9, 484, "everydayphoningfacility", "DefineSprite_329");
 		everydayphoningfacility329.setOrigin(0, 0);
+		everydayphoningfacility329.setDepth(278672);
 
 		// everydayphoningfacility331
 		const everydayphoningfacility331 = this.add.image(1105.5, 565.9, "everydayphoningfacility", "DefineSprite_331");
 		everydayphoningfacility331.setOrigin(0, 0);
+		everydayphoningfacility331.setDepth(287580);
 
 		// everydayphoningfacility333
 		const everydayphoningfacility333 = this.add.image(1082.1, 541.4, "everydayphoningfacility", "DefineSprite_333");
 		everydayphoningfacility333.setOrigin(0, 0);
+		everydayphoningfacility333.setDepth(305562);
 
 		// everydayphoningfacility335
 		const everydayphoningfacility335 = this.add.image(561.7, 311.4, "everydayphoningfacility", "DefineSprite_335");
 		everydayphoningfacility335.setOrigin(0, 0);
+		everydayphoningfacility335.setDepth(178305);
 
 		// everydayphoningfacility337
 		const everydayphoningfacility337 = this.add.image(723.7, 323.6, "everydayphoningfacility", "DefineSprite_337");
 		everydayphoningfacility337.setOrigin(0, 0);
+		everydayphoningfacility337.setDepth(185383);
 
 		// everydayphoningfacility339
 		const everydayphoningfacility339 = this.add.image(454.4, 280.3, "everydayphoningfacility", "DefineSprite_339");
 		everydayphoningfacility339.setOrigin(0, 0);
+		everydayphoningfacility339.setDepth(194257);
 
 		// everydayphoningfacility341
 		const everydayphoningfacility341 = this.add.image(547.1, 373.9, "everydayphoningfacility", "DefineSprite_341");
 		everydayphoningfacility341.setOrigin(0, 0);
+		everydayphoningfacility341.setDepth(229367);
 
 		// everydayphoningfacility343
 		const everydayphoningfacility343 = this.add.image(630.6, 637.8, "everydayphoningfacility", "DefineSprite_343");
 		everydayphoningfacility343.setOrigin(0, 0);
+		everydayphoningfacility343.setDepth(343341);
 
 		// everydayphoningfacility345
 		const everydayphoningfacility345 = this.add.image(698.2, 692.7, "everydayphoningfacility", "DefineSprite_345");
 		everydayphoningfacility345.setOrigin(0, 0);
+		everydayphoningfacility345.setDepth(378376);
 
 		// everydayphoningfacility347
 		const everydayphoningfacility347 = this.add.image(804, 640.2, "everydayphoningfacility", "DefineSprite_347");
 		everydayphoningfacility347.setOrigin(0, 0);
+		everydayphoningfacility347.setDepth(344426);
 
 		// everydayphoningfacility349
 		const everydayphoningfacility349 = this.add.image(1141.1, 646, "everydayphoningfacility", "DefineSprite_349");
 		everydayphoningfacility349.setOrigin(0, 0);
+		everydayphoningfacility349.setDepth(348595);
 
 		// everydayphoningfacility351
 		const everydayphoningfacility351 = this.add.image(1068.9, 680, "everydayphoningfacility", "DefineSprite_351");
 		everydayphoningfacility351.setOrigin(0, 0);
+		everydayphoningfacility351.setDepth(367559);
 
 		// everydayphoningfacilityWorkersDesks377
 		const everydayphoningfacilityWorkersDesks377 = this.add.image(168.5, 517.3, "everydayphoningfacility", "DefineSprite_377");
 		everydayphoningfacilityWorkersDesks377.setOrigin(0, 0);
+		everydayphoningfacilityWorkersDesks377.setDepth(365380);
 
 		// everydayphoningfacilityClock
 		const everydayphoningfacilityClock = this.add.image(1384.1436, 678.6436, "everydayphoningfacility", "everydayphoningfacility_clock_idle_0001");
 		everydayphoningfacilityClock.setOrigin(0, 0);
 		everydayphoningfacilityClock.angle = 29.9999;
+		everydayphoningfacilityClock.setDepth(365380);
 
 		// everydayphoningfacilityClock2
 		const everydayphoningfacilityClock2 = this.add.sprite(1384.8132, 681.1426, "everydayphoningfacility", "everydayphoningfacility_clock_2_idle_0001");
 		everydayphoningfacilityClock2.setOrigin(0, 0);
 		everydayphoningfacilityClock2.angle = 29.9999;
+		everydayphoningfacilityClock2.setDepth(365380);
 
 		// everydayphoningfacilityClock3
 		const everydayphoningfacilityClock3 = this.add.sprite(1386.1383, 686.0883, "everydayphoningfacility", "everydayphoningfacility_clock_3_idle_0001");
 		everydayphoningfacilityClock3.setOrigin(0, 0);
 		everydayphoningfacilityClock3.angle = 29.9999;
+		everydayphoningfacilityClock3.setDepth(365380);
 
 		// everydayphoningfacilityClock3Cover
 		const everydayphoningfacilityClock3Cover = this.add.image(1388.5359, 695.0359, "everydayphoningfacility", "everydayphoningfacility_clock_3_cover_idle_0001");
 		everydayphoningfacilityClock3Cover.setOrigin(0, 0);
 		everydayphoningfacilityClock3Cover.angle = 29.9999;
+		everydayphoningfacilityClock3Cover.setDepth(365380);
 
 		// everydayphoningfacilityWorkersDesks388
 		const everydayphoningfacilityWorkersDesks388 = this.add.sprite(1395.6, 648.8, "everydayphoningfacility", "DefineSprite_388/DefineSprite_388_0001");
 		everydayphoningfacilityWorkersDesks388.setOrigin(0, 0);
+		everydayphoningfacilityWorkersDesks388.setDepth(365380);
 
 		// everydayphoningfacilityForeground396
 		const everydayphoningfacilityForeground396 = this.add.image(-122.5, -22.5, "everydayphoningfacility", "DefineSprite_396");
 		everydayphoningfacilityForeground396.setOrigin(0, 0);
+		everydayphoningfacilityForeground396.setDepth(900001);
 
 		// everydayphoningfacilityTv
 		const everydayphoningfacilityTv = this.add.image(393.5, -21.5, "everydayphoningfacility", "everydayphoningfacility_tv_idle_0001");
 		everydayphoningfacilityTv.setOrigin(0, 0);
+		everydayphoningfacilityTv.setDepth(900001);
 
 		// everydayphoningfacilityTv2
 		const everydayphoningfacilityTv2 = this.add.sprite(310, -121, "everydayphoningfacility", "everydayphoningfacility_tv_2_idle_0001");
 		everydayphoningfacilityTv2.setOrigin(0, 0);
+		everydayphoningfacilityTv2.setDepth(900001);
 
 		// everydayphoningfacilityTv3
 		const everydayphoningfacilityTv3 = this.add.sprite(408, 67.9503, "everydayphoningfacility", "everydayphoningfacility_tv_3_idle_0001");
 		everydayphoningfacilityTv3.setOrigin(0, 0);
+		everydayphoningfacilityTv3.setDepth(900001);
 
 		// everydayphoningfacilityTv4
 		const everydayphoningfacilityTv4 = this.add.sprite(439.9602, 75.9537, "everydayphoningfacility", "everydayphoningfacility_tv_4_idle_0001");
 		everydayphoningfacilityTv4.setOrigin(0, 0);
+		everydayphoningfacilityTv4.setDepth(900001);
 
 		// everydayphoningfacilityTv5
 		const everydayphoningfacilityTv5 = this.add.sprite(471.9529, 80, "everydayphoningfacility", "everydayphoningfacility_tv_5_idle_0001");
 		everydayphoningfacilityTv5.setOrigin(0, 0);
+		everydayphoningfacilityTv5.setDepth(900001);
 
 		// everydayphoningfacilityTv6
 		const everydayphoningfacilityTv6 = this.add.sprite(504, 84, "everydayphoningfacility", "everydayphoningfacility_tv_6_idle_0001");
 		everydayphoningfacilityTv6.setOrigin(0, 0);
+		everydayphoningfacilityTv6.setDepth(900001);
 
 		// everydayphoningfacilityTv7
 		const everydayphoningfacilityTv7 = this.add.sprite(407.9529, 100, "everydayphoningfacility", "everydayphoningfacility_tv_7_idle_0001");
 		everydayphoningfacilityTv7.setOrigin(0, 0);
+		everydayphoningfacilityTv7.setDepth(900001);
 
 		// everydayphoningfacilityTv8
 		const everydayphoningfacilityTv8 = this.add.sprite(440, 107.9503, "everydayphoningfacility", "everydayphoningfacility_tv_8_idle_0001");
 		everydayphoningfacilityTv8.setOrigin(0, 0);
+		everydayphoningfacilityTv8.setDepth(900001);
 
 		// everydayphoningfacilityTv9
 		const everydayphoningfacilityTv9 = this.add.sprite(471.9602, 111.9537, "everydayphoningfacility", "everydayphoningfacility_tv_9_idle_0001");
 		everydayphoningfacilityTv9.setOrigin(0, 0);
+		everydayphoningfacilityTv9.setDepth(900001);
 
 		// everydayphoningfacilityTv10
 		const everydayphoningfacilityTv10 = this.add.sprite(504, 115.9503, "everydayphoningfacility", "everydayphoningfacility_tv_10_idle_0001");
 		everydayphoningfacilityTv10.setOrigin(0, 0);
+		everydayphoningfacilityTv10.setDepth(900001);
 
 		// everydayphoningfacilityTv11
 		const everydayphoningfacilityTv11 = this.add.sprite(407.9602, 131.9537, "everydayphoningfacility", "everydayphoningfacility_tv_11_idle_0001");
 		everydayphoningfacilityTv11.setOrigin(0, 0);
+		everydayphoningfacilityTv11.setDepth(900001);
 
 		// everydayphoningfacilityTv12
 		const everydayphoningfacilityTv12 = this.add.sprite(440, 140, "everydayphoningfacility", "everydayphoningfacility_tv_12_idle_0001");
 		everydayphoningfacilityTv12.setOrigin(0, 0);
+		everydayphoningfacilityTv12.setDepth(900001);
 
 		// everydayphoningfacilityTv13
 		const everydayphoningfacilityTv13 = this.add.sprite(471.9529, 144, "everydayphoningfacility", "everydayphoningfacility_tv_13_idle_0001");
 		everydayphoningfacilityTv13.setOrigin(0, 0);
+		everydayphoningfacilityTv13.setDepth(900001);
 
 		// everydayphoningfacilityTv14
 		const everydayphoningfacilityTv14 = this.add.sprite(504, 148.0001, "everydayphoningfacility", "everydayphoningfacility_tv_14_idle_0001");
 		everydayphoningfacilityTv14.setOrigin(0, 0);
+		everydayphoningfacilityTv14.setDepth(900001);
 
 		// everydayphoningfacilityTv14Cover
 		const everydayphoningfacilityTv14Cover = this.add.image(393.5, -21.5, "everydayphoningfacility", "everydayphoningfacility_tv_14_cover_idle_0001");
 		everydayphoningfacilityTv14Cover.setOrigin(0, 0);
+		everydayphoningfacilityTv14Cover.setDepth(900001);
 
 		// everydayphoningfacilityTvBtn
 		const everydayphoningfacilityTvBtn = this.add.image(395, 70.1, "everydayphoningfacility", "Shape_445");
 		everydayphoningfacilityTvBtn.setOrigin(0, 0);
 		everydayphoningfacilityTvBtn.alpha = 0.001;
+		everydayphoningfacilityTvBtn.setDepth(900001);
 
 		// everydayphoningfacilityChairReception01Btn
 		const everydayphoningfacilityChairReception01Btn = this.add.image(564, 356, "everydayphoningfacility", "Shape_449");
@@ -1845,13 +1902,15 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		}]);
 
 		// everydayphoningfacilityVillageExit
-		const everydayphoningfacilityVillageExit = this.createTriggerArea([[40, 520, 250, 366, 250, 410, 100, 520]]);
+		const everydayphoningfacilityVillageExit = this.add.image(145, 443, "everydayphoningfacility-hit-triggers", "everydayphoningfacilityVillageExit");
+		everydayphoningfacilityVillageExit.visible = false;
 		this.triggers.push([everydayphoningfacilityVillageExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 1140, 610);
 		}]);
 
 		// everydayphoningfacilityAgentCommandExit
-		const everydayphoningfacilityAgentCommandExit = this.createTriggerArea([[837.7, 289.7, 855.6, 298.1, 866.4, 307.6, 869.1, 312.7, 870, 318.1, 869.1, 323.5, 866.4, 328.6, 861.9, 333.4, 847.6, 342.3, 826.6, 349.9, 802.2, 355.1, 760, 358.1, 731.1, 356.7, 705.1, 352.8, 682.1, 346.3, 664.2, 338, 653.5, 328.6, 650.9, 323.5, 650, 318.1, 650.9, 312.7, 653.5, 307.6, 658, 302.7, 672.3, 293.8, 682.1, 289.7, 705.1, 283.2, 731.1, 279.3, 774.8, 278.4, 814.8, 283.2]]);
+		const everydayphoningfacilityAgentCommandExit = this.add.image(760, 319, "everydayphoningfacility-hit-triggers", "everydayphoningfacilityAgentCommandExit");
+		everydayphoningfacilityAgentCommandExit.visible = false;
 		this.triggers.push([everydayphoningfacilityAgentCommandExit, () => {
 			onJoinRoomTrigger(SCENE_ROOM_AGENT_LOBBY, 1260, 380);
 		}]);

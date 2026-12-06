@@ -41,6 +41,13 @@ export class BerryMallScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "berrymall-hit-triggers",
+			paths: ["assets/world/rooms/berrymall/berrymall-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "berry_mall_walking_trigger",
@@ -85,11 +92,13 @@ export class BerryMallScene extends RoomScene {
 		const berrymall126 = this.add.image(1394.4, 619.2, "berrymall", "DefineSprite_126");
 		berrymall126.setOrigin(0, 0);
 		berrymall126.setTint(0xd9d9d9);
+		berrymall126.setDepth(336719);
 
 		// berrymall158
 		const berrymall158 = this.add.image(1410.5, 664.1, "berrymall", "DefineSprite_158");
 		berrymall158.setOrigin(0, 0);
 		berrymall158.setTint(0xd9d9d9);
+		berrymall158.setDepth(364745);
 
 		// berrymall1322
 		const berrymall1322 = this.add.image(1423.3003, 706.5002, "berrymall", "DefineSprite_132");
@@ -97,65 +106,80 @@ export class BerryMallScene extends RoomScene {
 		berrymall1322.scaleX = 1.0241;
 		berrymall1322.scaleY = 1.04;
 		berrymall1322.setTint(0xd9d9d9);
+		berrymall1322.setDepth(364745);
 
 		// berrymall178
 		const berrymall178 = this.add.image(315.5, 83.7, "berrymall", "DefineSprite_178");
 		berrymall178.setOrigin(0, 0);
+		berrymall178.setDepth(140219);
 
 		// berrymall180
 		const berrymall180 = this.add.image(1366.8, 544.2, "berrymall", "DefineSprite_180");
 		berrymall180.setOrigin(0, 0);
 		berrymall180.setTint(0xbcbcbc);
+		berrymall180.setDepth(295716);
 
 		// berrymall182
 		const berrymall182 = this.add.image(870, 711.2, "berrymall", "DefineSprite_182");
 		berrymall182.setOrigin(0, 0);
+		berrymall182.setDepth(384461);
 
 		// berrymall128
 		const berrymall128 = this.add.image(956.8, 823.2, "berrymall", "DefineSprite_128");
 		berrymall128.setOrigin(0, 0);
+		berrymall128.setDepth(401499);
 
 		// berrymall130
 		const berrymall130 = this.add.image(918.6, 736.5, "berrymall", "DefineSprite_130");
 		berrymall130.setOrigin(0, 0);
+		berrymall130.setDepth(401499);
 
 		// berrymall132
 		const berrymall132 = this.add.image(949.7003, 736.2002, "berrymall", "DefineSprite_132");
 		berrymall132.setOrigin(0, 0);
 		berrymall132.scaleX = 1.0241;
 		berrymall132.scaleY = 1.04;
+		berrymall132.setDepth(401499);
 
 		// berrymallPlate02
 		const berrymallPlate02 = this.add.sprite(936.1288, 746.6499, "berrymall", "DefineSprite_154/DefineSprite_154_0001");
 		berrymallPlate02.setOrigin(0, 0);
+		berrymallPlate02.setDepth(401499);
 
 		// berrymall184
 		const berrymall184 = this.add.image(996.7, 781.6, "berrymall", "DefineSprite_184");
 		berrymall184.setOrigin(0, 0);
+		berrymall184.setDepth(401499);
 
 		// berrymall187
 		const berrymall187 = this.add.image(1003.2, 833.9, "berrymall", "DefineSprite_187");
 		berrymall187.setOrigin(0, 0);
+		berrymall187.setDepth(422516);
 
 		// berrymall1822
 		const berrymall1822 = this.add.image(1111.6, 714.6, "berrymall", "DefineSprite_182");
 		berrymall1822.setOrigin(0, 0);
+		berrymall1822.setDepth(385582);
 
 		// berrymall1282
 		const berrymall1282 = this.add.image(1206.8, 826.2, "berrymall", "DefineSprite_128");
 		berrymall1282.setOrigin(0, 0);
+		berrymall1282.setDepth(402624);
 
 		// berrymall1302
 		const berrymall1302 = this.add.image(1168.8, 739.5, "berrymall", "DefineSprite_130");
 		berrymall1302.setOrigin(0, 0);
+		berrymall1302.setDepth(402624);
 
 		// berrymall190
 		const berrymall190 = this.add.image(1257.4, 776.8, "berrymall", "DefineSprite_190");
 		berrymall190.setOrigin(0, 0);
+		berrymall190.setDepth(402624);
 
 		// berrymall157
 		const berrymall157 = this.add.image(1191.9, 751.4, "berrymall", "DefineSprite_157");
 		berrymall157.setOrigin(0, 0);
+		berrymall157.setDepth(402624);
 
 		// berrymall1872
 		const berrymall1872 = this.add.image(1247.6, 840.1, "berrymall", "DefineSprite_187");
@@ -163,6 +187,7 @@ export class BerryMallScene extends RoomScene {
 		berrymall1872.scaleX = 1.008;
 		berrymall1872.scaleY = -1.0119;
 		berrymall1872.angle = 180;
+		berrymall1872.setDepth(425601);
 
 		// berrymall194
 		const berrymall194 = this.add.image(1231.9, 825.1, "berrymall", "DefineSprite_194");
@@ -170,23 +195,28 @@ export class BerryMallScene extends RoomScene {
 		berrymall194.scaleX = 1.0113;
 		berrymall194.scaleY = -1.002;
 		berrymall194.angle = 180;
+		berrymall194.setDepth(451610);
 
 		// berrymall1942
 		const berrymall1942 = this.add.image(1019.7, 819, "berrymall", "DefineSprite_194");
 		berrymall1942.setOrigin(0, 0);
+		berrymall1942.setDepth(448540);
 
 		// berrymall197
 		const berrymall197 = this.add.image(1300.3, 258.7, "berrymall", "DefineSprite_197");
 		berrymall197.setOrigin(0, 0);
+		berrymall197.setDepth(154684);
 
 		// berrymall203
 		const berrymall203 = this.add.image(-75.2, 198.2, "berrymall", "DefineSprite_203");
 		berrymall203.setOrigin(0, 0);
+		berrymall203.setDepth(156025);
 
 		// berrymall206
 		const berrymall206 = this.add.image(1515.8, -13.5, "berrymall", "DefineSprite_206");
 		berrymall206.setOrigin(0, 0);
 		berrymall206.setTint(0xcccccc);
+		berrymall206.setDepth(218787);
 
 		// berrymall209
 		const berrymall209 = this.add.image(1159, 417.1, "berrymall", "DefineSprite_209");
@@ -194,28 +224,34 @@ export class BerryMallScene extends RoomScene {
 		berrymall209.scaleX = 1.0061;
 		berrymall209.scaleY = -1.0023;
 		berrymall209.angle = 180;
+		berrymall209.setDepth(326562);
 
 		// berrymall213
 		const berrymall213 = this.add.image(642.9, 413.6, "berrymall", "DefineSprite_213");
 		berrymall213.setOrigin(0, 0);
+		berrymall213.setDepth(274380);
 
 		// berrymall228
 		const berrymall228 = this.add.sprite(706.524, 490.9428, "berrymall", "DefineSprite_228/DefineSprite_228_0001");
 		berrymall228.setOrigin(0, 0);
 		berrymall228.scaleX = 0.6485;
 		berrymall228.scaleY = 1.0035;
+		berrymall228.setDepth(274380);
 
 		// berrymall231
 		const berrymall231 = this.add.image(1283.5, 831.1, "berrymall", "DefineSprite_231");
 		berrymall231.setOrigin(0, 0);
+		berrymall231.setDepth(421661);
 
 		// berrymall233
 		const berrymall233 = this.add.image(1312.4, 809.5, "berrymall", "DefineSprite_233");
 		berrymall233.setOrigin(0, 0);
+		berrymall233.setDepth(447662);
 
 		// berrymall237
 		const berrymall237 = this.add.image(-53.5, 673.2, "berrymall", "DefineSprite_237");
 		berrymall237.setOrigin(0, 0);
+		berrymall237.setDepth(360003);
 
 		// berrymall242
 		const berrymall242 = this.add.image(-134.1, 641.4, "berrymall", "DefineSprite_242");
@@ -224,6 +260,7 @@ export class BerryMallScene extends RoomScene {
 		// berrymall2092
 		const berrymall2092 = this.add.image(360.4, 417.1, "berrymall", "DefineSprite_209");
 		berrymall2092.setOrigin(0, 0);
+		berrymall2092.setDepth(326196);
 
 		// berrymall2312
 		const berrymall2312 = this.add.image(1446.5759, 735.833, "berrymall", "DefineSprite_231");
@@ -231,38 +268,47 @@ export class BerryMallScene extends RoomScene {
 		berrymall2312.scaleX = 1.0043;
 		berrymall2312.scaleY = -1.0056;
 		berrymall2312.angle = -176.9989;
+		berrymall2312.setDepth(372701);
 
 		// berrymall245
 		const berrymall245 = this.add.image(1355.1, 709.3, "berrymall", "DefineSprite_245");
 		berrymall245.setOrigin(0, 0);
+		berrymall245.setDepth(397698);
 
 		// berrymall247
 		const berrymall247 = this.add.image(100.6, 523.7, "berrymall", "DefineSprite_247");
 		berrymall247.setOrigin(0, 0);
+		berrymall247.setDepth(378065);
 
 		// berrymall249
 		const berrymall249 = this.add.image(1157.7, 593.1, "berrymall", "DefineSprite_249");
 		berrymall249.setOrigin(0, 0);
+		berrymall249.setDepth(314606);
 
 		// berrymall254
 		const berrymall254 = this.add.image(1252.8, 552.3, "berrymall", "DefineSprite_254");
 		berrymall254.setOrigin(0, 0);
+		berrymall254.setDepth(327650);
 
 		// berrymall258
 		const berrymall258 = this.add.image(180.9, 45.5, "berrymall", "DefineSprite_258");
 		berrymall258.setOrigin(0, 0);
+		berrymall258.setDepth(161128);
 
 		// berrymall260
 		const berrymall260 = this.add.image(-109.2, -13.1, "berrymall", "DefineSprite_260");
 		berrymall260.setOrigin(0, 0);
+		berrymall260.setDepth(223027);
 
 		// berrymall267
 		const berrymall267 = this.add.image(645.5, 165.2, "berrymall", "DefineSprite_267");
 		berrymall267.setOrigin(0, 0);
+		berrymall267.setDepth(152379);
 
 		// berrymall284
 		const berrymall284 = this.add.image(925.8, 83.8, "berrymall", "DefineSprite_284");
 		berrymall284.setOrigin(0, 0);
+		berrymall284.setDepth(140521);
 
 		// berrymall2562
 		const berrymall2562 = this.add.image(1266.1, 44.8, "berrymall", "DefineSprite_256");
@@ -270,6 +316,7 @@ export class BerryMallScene extends RoomScene {
 		berrymall2562.scaleX = 1.0058;
 		berrymall2562.scaleY = -1.0017;
 		berrymall2562.angle = 180;
+		berrymall2562.setDepth(153607);
 
 		// berrymall2472
 		const berrymall2472 = this.add.image(1570.1, 634.9, "berrymall", "DefineSprite_247");
@@ -277,14 +324,17 @@ export class BerryMallScene extends RoomScene {
 		berrymall2472.scaleX = 1.0013;
 		berrymall2472.scaleY = -1.0026;
 		berrymall2472.angle = 180;
+		berrymall2472.setDepth(438780);
 
 		// berrymallCostumeTrunk
 		const berrymallCostumeTrunk = this.add.sprite(1238.5696, 254.8, "berrymall", "berrymall_costume_trunk_idle_0001");
 		berrymallCostumeTrunk.setOrigin(0, 0);
+		berrymallCostumeTrunk.setDepth(159643);
 
 		// berrymallStoreGlow
 		const berrymallStoreGlow = this.add.sprite(1188.9, -40, "berrymall", "DefineSprite_327/DefineSprite_327_0001");
 		berrymallStoreGlow.setOrigin(0, 0);
+		berrymallStoreGlow.setDepth(156643);
 
 		// berrymall345
 		const berrymall345 = this.add.image(1431.9025, 241.2023, "berrymall", "DefineSprite_345");
@@ -292,6 +342,7 @@ export class BerryMallScene extends RoomScene {
 		berrymall345.scaleX = 1.005;
 		berrymall345.scaleY = 1.0009;
 		berrymall345.angle = 0.0009;
+		berrymall345.setDepth(203735);
 
 		// berrymallPlazaBtn
 		const berrymallPlazaBtn = this.add.image(148.8, 466.7, "berrymall", "Shape_346");
@@ -306,19 +357,23 @@ export class BerryMallScene extends RoomScene {
 		// berrymallForeground369
 		const berrymallForeground369 = this.add.image(-102.3, 35.4, "berrymall", "DefineSprite_369");
 		berrymallForeground369.setOrigin(0, 0);
+		berrymallForeground369.setDepth(900001);
 
 		// berrymallFountainCollider
 		const berrymallFountainCollider = this.add.image(668, 479.4, "berrymall", "DefineSprite_371");
 		berrymallFountainCollider.setOrigin(0, 0);
 		berrymallFountainCollider.alpha = 0.012;
+		berrymallFountainCollider.setDepth(900001);
 
 		// berrymallLangAnvils
 		const berrymallLangAnvils = this.add.sprite(470.9, 103.9, "berrymall", "DefineSprite_383/DefineSprite_383_0001");
 		berrymallLangAnvils.setOrigin(0, 0);
+		berrymallLangAnvils.setDepth(900001);
 
 		// berrymallLangFragile
 		const berrymallLangFragile = this.add.sprite(994.4, 98.2, "berrymall", "DefineSprite_396/DefineSprite_396_0001");
 		berrymallLangFragile.setOrigin(0, 0);
+		berrymallLangFragile.setDepth(900001);
 
 		// berrymallBlock
 		const berrymallBlock = this.add.image(0, 0, "berrymall", "DefineSprite_399");
@@ -444,16 +499,20 @@ export class BerryMallScene extends RoomScene {
 		berryMallWalkingTriggerPng.alphaBottomRight = 0.001;
 
 		// berryMallPlazaTriggerPng
-		const berryMallPlazaTriggerPng = this.createTriggerArea([[130.8, 519.5, 312.9, 445.2, 331.2, 670.9, 149.1, 745.2]]);
+		const berryMallPlazaTriggerPng = this.add.image(231, 596, "berrymall-hit-triggers", "berryMallPlazaTriggerPng");
+		berryMallPlazaTriggerPng.visible = false;
 
 		// berryMallCostumeTrunkTrigger
-		const berryMallCostumeTrunkTrigger = this.createTriggerArea([[1358.3, 358.1, 1266.3, 386.1, 1180.3, 348.1, 1290.3, 324.1]]);
+		const berryMallCostumeTrunkTrigger = this.add.image(1270, 356, "berrymall-hit-triggers", "berryMallCostumeTrunkTrigger");
+		berryMallCostumeTrunkTrigger.visible = false;
 
 		// berryMallEscalatorUpTrigger
-		const berryMallEscalatorUpTrigger = this.createTriggerArea([[635.9, 652, 591.9, 721.9, 429.9, 721.9, 481.9, 652]]);
+		const berryMallEscalatorUpTrigger = this.add.image(533, 687, "berrymall-hit-triggers", "berryMallEscalatorUpTrigger");
+		berryMallEscalatorUpTrigger.visible = false;
 
 		// berryMallEscalatorDownTrigger
-		const berryMallEscalatorDownTrigger = this.createTriggerArea([[870.4, 344, 874.2, 383.1, 990.9, 383.1, 981.4, 344]]);
+		const berryMallEscalatorDownTrigger = this.add.image(931, 364, "berrymall-hit-triggers", "berryMallEscalatorDownTrigger");
+		berryMallEscalatorDownTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "berry_mall_walking_trigger");
 

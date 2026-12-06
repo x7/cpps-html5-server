@@ -35,6 +35,13 @@ export class TownScene extends RoomScene {
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.PACK,
+			name: "town-hit-triggers",
+			paths: ["assets/world/rooms/town/town-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
 			name: "town-triggers",
 			paths: ["assets/world/rooms/town/town-triggers-pack.json"]
 		});
@@ -96,54 +103,67 @@ export class TownScene extends RoomScene {
 		// townCoffeeDoor
 		const townCoffeeDoor = this.add.sprite(374.4, 351.6, "town", "DefineSprite_235/DefineSprite_235_0001");
 		townCoffeeDoor.setOrigin(0, 0);
+		townCoffeeDoor.setDepth(2206);
 
 		// townShopDoor
 		const townShopDoor = this.add.sprite(1073.4, 295.3, "town", "DefineSprite_238/DefineSprite_238_0001");
 		townShopDoor.setOrigin(0, 0);
+		townShopDoor.setDepth(2562);
 
 		// town240
 		const town240 = this.add.image(-105.4, 543.5, "town", "DefineSprite_240");
 		town240.setOrigin(0, 0);
+		town240.setDepth(343100);
 
 		// town242
 		const town242 = this.add.image(1375.4, 379.4, "town", "DefineSprite_242");
 		town242.setOrigin(0, 0);
+		town242.setDepth(312753);
 
 		// town244
 		const town244 = this.add.image(224.4, 480.8, "town", "DefineSprite_244");
 		town244.setOrigin(0, 0);
+		town244.setDepth(272128);
 
 		// town246
 		const town246 = this.add.image(1142.8, 414, "town", "DefineSprite_246");
 		town246.setOrigin(0, 0);
+		town246.setDepth(241599);
 
 		// town248
 		const town248 = this.add.image(910.7, 421.9, "town", "DefineSprite_248");
 		town248.setOrigin(0, 0);
+		town248.setDepth(223472);
 
 		// town250
 		const town250 = this.add.image(501.8, 418.9, "town", "DefineSprite_250");
 		town250.setOrigin(0, 0);
+		town250.setDepth(226270);
 
 		// town252
 		const town252 = this.add.image(662.1, 409.2, "town", "DefineSprite_252");
 		town252.setOrigin(0, 0);
+		town252.setDepth(222348);
 
 		// town254
 		const town254 = this.add.image(568.4, 433.3, "town", "DefineSprite_254");
 		town254.setOrigin(0, 0);
+		town254.setDepth(247310);
 
 		// town256
 		const town256 = this.add.image(333.6, 232.3, "town", "DefineSprite_256");
 		town256.setOrigin(0, 0);
+		town256.setDepth(4251);
 
 		// town259
 		const town259 = this.add.sprite(666.9, 290.8, "town", "DefineSprite_259/DefineSprite_259_0001");
 		town259.setOrigin(0, 0);
+		town259.setDepth(2344);
 
 		// town263
 		const town263 = this.add.sprite(984.4, 297.9, "town", "DefineSprite_263/DefineSprite_263_0001");
 		town263.setOrigin(0, 0);
+		town263.setDepth(2501);
 
 		// townDancedoor
 		const townDancedoor = this.add.sprite(792.8, 213.7, "town", "DefineSprite_271/DefineSprite_271_0001");
@@ -153,12 +173,14 @@ export class TownScene extends RoomScene {
 		const townDanceawning = this.add.sprite(769.3, 256.4, "town", "DefineSprite_286/DefineSprite_286_0001");
 		townDanceawning.setOrigin(0, 0);
 		townDanceawning.visible = false;
+		townDanceawning.setDepth(220423);
 
 		// townDanceawning273
 		const townDanceawning273 = this.add.image(769.26, 256.4081, "town", "DefineSprite_273");
 		townDanceawning273.setOrigin(0, 0);
 		townDanceawning273.scaleX = 0.444;
 		townDanceawning273.scaleY = 0.444;
+		townDanceawning273.setDepth(220423);
 
 		// townDanceawning285
 		const townDanceawning285 = this.add.sprite(782.3572, 289.0691, "town", "DefineSprite_285/DefineSprite_285_0001");
@@ -166,40 +188,49 @@ export class TownScene extends RoomScene {
 		townDanceawning285.scaleX = 0.444;
 		townDanceawning285.scaleY = 0.444;
 		townDanceawning285.visible = false;
+		townDanceawning285.setDepth(220423);
 
 		// townDanceawning275
 		const townDanceawning275 = this.add.image(787.7736, 292.9316, "town", "DefineSprite_275");
 		townDanceawning275.setOrigin(0, 0);
 		townDanceawning275.scaleX = 0.444;
 		townDanceawning275.scaleY = 0.444;
+		townDanceawning275.setDepth(220423);
 
 		// townShopSign
 		const townShopSign = this.add.sprite(1029.4, 123.6, "town", "DefineSprite_299/DefineSprite_299_0001");
 		townShopSign.setOrigin(0, 0);
+		townShopSign.setDepth(4592);
 
 		// townCptimesSign
 		const townCptimesSign = this.add.sprite(315.2, 151.2, "town", "DefineSprite_310/DefineSprite_310_0001");
 		townCptimesSign.setOrigin(0, 0);
+		townCptimesSign.setDepth(2188);
 
 		// townCoffeeSign
 		const townCoffeeSign = this.add.sprite(164.6, 92.1, "town", "DefineSprite_320/DefineSprite_320_0001");
 		townCoffeeSign.setOrigin(0, 0);
+		townCoffeeSign.setDepth(2112);
 
 		// townDanceSign
 		const townDanceSign = this.add.sprite(661.7, 188.9, "town", "DefineSprite_328/DefineSprite_328_0001");
 		townDanceSign.setOrigin(0, 0);
+		townDanceSign.setDepth(126423);
 
 		// townForeground330
 		const townForeground330 = this.add.image(-105.4, 757, "town", "DefineSprite_330");
 		townForeground330.setOrigin(0, 0);
+		townForeground330.setDepth(900001);
 
 		// townForeground332
 		const townForeground332 = this.add.image(1263.6, 738.1, "town", "DefineSprite_332");
 		townForeground332.setOrigin(0, 0);
+		townForeground332.setDepth(900001);
 
 		// townInterface
 		const townInterface = this.add.image(239, -81, "town", "DefineSprite_335");
 		townInterface.setOrigin(0, 0);
+		townInterface.setDepth(900002);
 
 		// townBlock
 		const townBlock = this.add.image(0, 0, "town", "DefineSprite_337");
@@ -249,6 +280,7 @@ export class TownScene extends RoomScene {
 		const townToRoom130 = this.add.sprite(1076.9, 253.8, "town", "DefineSprite_344/DefineSprite_344_0001");
 		townToRoom130.setOrigin(0, 0);
 		townToRoom130.visible = false;
+		townToRoom130.setDepth(4592);
 
 		// townDockBtn
 		const townDockBtn = this.add.image(-20, 150, "town", "Shape_346");
@@ -386,19 +418,24 @@ export class TownScene extends RoomScene {
 		townWalkingTriggerPng.tintBottomRight = 16711935;
 
 		// townDanceClubRoomTriggerPng
-		const townDanceClubRoomTriggerPng = this.createTriggerArea([[907.5, 393.3, 922.2, 402.8, 931.1, 413.4, 934, 425.2, 933.3, 431.3, 931.1, 437, 927.4, 442.5, 915.6, 452.5, 898.4, 461, 878.5, 466.9, 856.1, 469.8, 831.9, 469.8, 820.3, 468.7, 799.1, 464.3, 780.3, 457, 765.7, 447.6, 756.9, 437, 754.7, 431.3, 754.7, 419.1, 760.6, 407.9, 765.7, 402.8, 780.3, 393.3, 799.1, 386, 820.3, 381.7, 856.1, 380.6, 878.5, 383.5, 898.4, 389.3]]);
+		const townDanceClubRoomTriggerPng = this.add.image(844, 425, "town-hit-triggers", "townDanceClubRoomTriggerPng");
+		townDanceClubRoomTriggerPng.visible = false;
 
 		// townCoffeeShopRoomTriggerPng
-		const townCoffeeShopRoomTriggerPng = this.createTriggerArea([[477.8, 410.9, 494.4, 416.5, 505.5, 424.7, 511.2, 435.4, 512, 441.5, 511.2, 447.6, 509, 453.8, 500, 466.3, 485.4, 478.8, 467.5, 489.3, 446.5, 497.5, 423, 503.4, 411.6, 505.1, 389.9, 506, 369.9, 503.4, 353.5, 497.9, 342.5, 489.7, 338.9, 484.7, 336, 472.9, 339, 460.6, 347.9, 448.1, 354.5, 441.7, 371, 430.1, 390.5, 420.7, 424.9, 411, 447.3, 408.4, 457.9, 408.4]]);
+		const townCoffeeShopRoomTriggerPng = this.add.image(424, 457, "town-hit-triggers", "townCoffeeShopRoomTriggerPng");
+		townCoffeeShopRoomTriggerPng.visible = false;
 
 		// townClothesShopRoomTriggerPng
-		const townClothesShopRoomTriggerPng = this.createTriggerArea([[1163.6, 432.8, 1175.4, 445.8, 1181.1, 458.3, 1180.9, 470.5, 1178.6, 476.2, 1175, 481.2, 1170.1, 485.5, 1156.1, 492.1, 1137.3, 495.9, 1116.5, 496.4, 1094.1, 493.4, 1070.7, 487.2, 1049.8, 478.5, 1040.5, 473.4, 1024.2, 461.4, 1012.5, 448.6, 1008.9, 442.3, 1006.2, 430, 1009.3, 418.2, 1017.9, 408.9, 1024.2, 405.3, 1040.7, 399.9, 1060.8, 397.7, 1082.4, 399, 1117.2, 407.2, 1138.1, 415.8, 1147.4, 420.9]]);
+		const townClothesShopRoomTriggerPng = this.add.image(1094, 447, "town-hit-triggers", "townClothesShopRoomTriggerPng");
+		townClothesShopRoomTriggerPng.visible = false;
 
 		// townDocksRoomTriggerPng
-		const townDocksRoomTriggerPng = this.createTriggerArea([[137.1, 465.7, 153.3, 464.2, 167.7, 464.5, 180.3, 466.7, 191, 470.9, 200, 476.9, 207.1, 484.9, 212.2, 494.3, 214.8, 504.8, 215, 516.3, 212.8, 528.9, 208.1, 542.4, 201, 557, 192.1, 571.9, 181.5, 586.4, 169.4, 600.4, 140.2, 627, 105.5, 651.4, 87.9, 661.3, 53, 676.4, 35.8, 681.4, 18.7, 684.7, 2.6, 686.3, -11.6, 686, -24.1, 683.7, -34.8, 679.6, -43.8, 673.5, -50.9, 665.5, -55.9, 656.1, -58.6, 645.7, -58.8, 634.2, -56.7, 621.6, -52.2, 608, -45.2, 593.4, -36.2, 578.5, -25.6, 564.1, 0.5, 536.5, 15.9, 523.4, 50.6, 499.1, 85.6, 480.8, 102.9, 474.1, 120.1, 469.1]]);
+		const townDocksRoomTriggerPng = this.add.image(78, 576, "town-hit-triggers", "townDocksRoomTriggerPng");
+		townDocksRoomTriggerPng.visible = false;
 
 		// townSnowFortsRoomTriggerPng
-		const townSnowFortsRoomTriggerPng = this.createTriggerArea([[1533.6, 580.7, 1541.4, 595, 1546.7, 608.4, 1549.5, 620.8, 1549.9, 632.3, 1547.8, 642.9, 1543.3, 652.5, 1536.6, 660.8, 1528, 667.3, 1517.5, 672, 1505.1, 674.9, 1490.8, 675.9, 1474.6, 675.1, 1457.5, 672.7, 1440.1, 668.6, 1422.5, 662.9, 1386.6, 646.5, 1350.7, 624.1, 1320.2, 599, 1307.3, 585.6, 1295.9, 571.7, 1286.2, 557.3, 1278.5, 543.2, 1273.2, 530, 1270.4, 517.6, 1270, 506.1, 1272.1, 495.6, 1276.7, 485.9, 1283.3, 477.6, 1291.9, 471.1, 1302.4, 466.4, 1314.8, 463.5, 1329, 462.3, 1345.2, 463, 1362.4, 465.5, 1379.8, 469.6, 1415.3, 482.8, 1433.4, 491.8, 1469.2, 514.3, 1499.7, 539.3, 1512.6, 552.6, 1523.9, 566.4]]);
+		const townSnowFortsRoomTriggerPng = this.add.image(1410, 569, "town-hit-triggers", "townSnowFortsRoomTriggerPng");
+		townSnowFortsRoomTriggerPng.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "town_walking_trigger");
 

@@ -50,6 +50,13 @@ export class PetShopScene extends RoomScene {
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.PACK,
+			name: "petshop-hit-triggers",
+			paths: ["assets/world/rooms/petshop/petshop-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
 			name: "petshoppuffles",
 			paths: ["assets/world/rooms/petshop/petshoppuffles-pack.json"]
 		});
@@ -556,6 +563,7 @@ export class PetShopScene extends RoomScene {
 		petshop685.scaleX = 1.0577;
 		petshop685.scaleY = 1.019;
 		petshop685.angle = -2.4275;
+		petshop685.setDepth(287698);
 
 		// petshop687
 		const petshop687 = this.add.image(1479.6292, 505.2696, "petshop", "DefineSprite_687");
@@ -563,6 +571,7 @@ export class PetShopScene extends RoomScene {
 		petshop687.scaleX = 1.0827;
 		petshop687.scaleY = 1.0316;
 		petshop687.angle = 3.0221;
+		petshop687.setDepth(255742);
 
 		// petshop6872
 		const petshop6872 = this.add.image(1369.8506, 577.7812, "petshop", "DefineSprite_687");
@@ -570,14 +579,17 @@ export class PetShopScene extends RoomScene {
 		petshop6872.scaleX = 1.0815;
 		petshop6872.scaleY = 1.0305;
 		petshop6872.angle = -5.6745;
+		petshop6872.setDepth(291688);
 
 		// petshop689
 		const petshop689 = this.add.image(1118.2, 384.2, "petshop", "DefineSprite_689");
 		petshop689.setOrigin(0, 0);
+		petshop689.setDepth(232606);
 
 		// petshop693
 		const petshop693 = this.add.image(1114, 456.7, "petshop", "DefineSprite_693");
 		petshop693.setOrigin(0, 0);
+		petshop693.setDepth(256606);
 
 		// petshop692
 		const petshop692 = this.add.image(1308.1099, 443.5459, "petshop", "DefineSprite_692");
@@ -585,12 +597,14 @@ export class PetShopScene extends RoomScene {
 		petshop692.scaleX = 1.0493;
 		petshop692.scaleY = 1.0226;
 		petshop692.angle = -2.0021;
+		petshop692.setDepth(231657);
 
 		// petshop6922
 		const petshop6922 = this.add.image(1331.1, 438.2, "petshop", "DefineSprite_692");
 		petshop6922.setOrigin(0, 0);
 		petshop6922.scaleX = 1.05;
 		petshop6922.scaleY = 1.0233;
+		petshop6922.setDepth(229668);
 
 		// petshop6923
 		const petshop6923 = this.add.image(1352.9823, 431.9466, "petshop", "DefineSprite_692");
@@ -598,6 +612,7 @@ export class PetShopScene extends RoomScene {
 		petshop6923.scaleX = 1.0498;
 		petshop6923.scaleY = 1.0231;
 		petshop6923.angle = 2.5086;
+		petshop6923.setDepth(226679);
 
 		// petshop6924
 		const petshop6924 = this.add.image(1373.0403, 424.1684, "petshop", "DefineSprite_692");
@@ -605,6 +620,7 @@ export class PetShopScene extends RoomScene {
 		petshop6924.scaleX = 1.0499;
 		petshop6924.scaleY = 1.0232;
 		petshop6924.angle = 1.2556;
+		petshop6924.setDepth(222689);
 
 		// petshop6925
 		const petshop6925 = this.add.image(1409.8844, 523.7614, "petshop", "DefineSprite_692");
@@ -612,6 +628,7 @@ export class PetShopScene extends RoomScene {
 		petshop6925.scaleX = 1.0491;
 		petshop6925.scaleY = 1.0224;
 		petshop6925.angle = 0.5128;
+		petshop6925.setDepth(271708);
 
 		// petshop6926
 		const petshop6926 = this.add.image(1433.6982, 515.2275, "petshop", "DefineSprite_692");
@@ -619,6 +636,7 @@ export class PetShopScene extends RoomScene {
 		petshop6926.scaleX = 1.0491;
 		petshop6926.scaleY = 1.0224;
 		petshop6926.angle = 0.8374;
+		petshop6926.setDepth(267719);
 
 		// petshop6927
 		const petshop6927 = this.add.image(1458.1507, 506.5547, "petshop", "DefineSprite_692");
@@ -626,98 +644,121 @@ export class PetShopScene extends RoomScene {
 		petshop6927.scaleX = 1.049;
 		petshop6927.scaleY = 1.0223;
 		petshop6927.angle = 1.5561;
+		petshop6927.setDepth(263731);
 
 		// petshop695
 		const petshop695 = this.add.image(1349.1, 491.5, "petshop", "DefineSprite_695");
 		petshop695.setOrigin(0, 0);
+		petshop695.setDepth(307712);
 
 		// petshop700
 		const petshop700 = this.add.image(1218.5, 472.1, "petshop", "DefineSprite_700");
 		petshop700.setOrigin(0, 0);
+		petshop700.setDepth(341659);
 
 		// petshop702
 		const petshop702 = this.add.image(1245.5, 420.5, "petshop", "DefineSprite_702");
 		petshop702.setOrigin(0, 0);
+		petshop702.setDepth(262657);
 
 		// petshop704
 		const petshop704 = this.add.image(1181.5, 690.5, "petshop", "DefineSprite_704");
 		petshop704.setOrigin(0, 0);
+		petshop704.setDepth(451659);
 
 		// petshopBook
 		const petshopBook = this.add.image(195.8, 424, "petshop", "Shape_721");
 		petshopBook.setOrigin(0, 0);
 		petshopBook.alpha = 0.001;
+		petshopBook.setDepth(273128);
 
 		// petshopBookUp
 		const petshopBookUp = this.add.image(166, 427.3, "petshop", "DefineSprite_712");
 		petshopBookUp.setOrigin(0, 0);
+		petshopBookUp.setDepth(273128);
 
 		// petshopBookDownOver
 		const petshopBookDownOver = this.add.sprite(157.8211, 427.0649, "petshop", "DefineSprite_720/DefineSprite_720_0001");
 		petshopBookDownOver.setOrigin(0, 0);
 		petshopBookDownOver.visible = false;
+		petshopBookDownOver.setDepth(273128);
 
 		// petshop725
 		const petshop725 = this.add.image(941.8, 812.7, "petshop", "DefineSprite_725");
 		petshop725.setOrigin(0, 0);
+		petshop725.setDepth(417511);
 
 		// petshop727
 		const petshop727 = this.add.image(913, 740.4, "petshop", "DefineSprite_727");
 		petshop727.setOrigin(0, 0);
+		petshop727.setDepth(381488);
 
 		// petshop729
 		const petshop729 = this.add.image(427.7, 368.7, "petshop", "DefineSprite_729");
 		petshop729.setOrigin(0, 0);
+		petshop729.setDepth(213234);
 
 		// petshop731
 		const petshop731 = this.add.image(856, 367.7, "petshop", "DefineSprite_731");
 		petshop731.setOrigin(0, 0);
+		petshop731.setDepth(203449);
 
 		// petshop733
 		const petshop733 = this.add.image(890.8, 409.2, "petshop", "DefineSprite_733");
 		petshop733.setOrigin(0, 0);
+		petshop733.setDepth(218467);
 
 		// petshopHotelBtn
 		const petshopHotelBtn = this.add.image(-184, 198, "petshop", "Shape_738");
 		petshopHotelBtn.setOrigin(0, 0);
 		petshopHotelBtn.alpha = 0.001;
+		petshopHotelBtn.setDepth(285096);
 
 		// petshopHotelBtnUp
 		const petshopHotelBtnUp = this.add.image(5.4, 374.4, "petshop", "DefineSprite_735");
 		petshopHotelBtnUp.setOrigin(0, 0);
+		petshopHotelBtnUp.setDepth(285096);
 
 		// petshopHotelBtnDownOver
 		const petshopHotelBtnDownOver = this.add.image(5.6, 358.6, "petshop", "DefineSprite_737");
 		petshopHotelBtnDownOver.setOrigin(0, 0);
 		petshopHotelBtnDownOver.visible = false;
+		petshopHotelBtnDownOver.setDepth(285096);
 
 		// petshopHotelEntrance743
 		const petshopHotelEntrance743 = this.add.image(-196.7, 193.8, "petshop", "DefineSprite_743");
 		petshopHotelEntrance743.setOrigin(0, 0);
+		petshopHotelEntrance743.setDepth(285096);
 
 		// petshop746
 		const petshop746 = this.add.image(181, 482.6, "petshop", "DefineSprite_746");
 		petshop746.setOrigin(0, 0);
+		petshop746.setDepth(293121);
 
 		// petshop748
 		const petshop748 = this.add.image(180.1, 625.5, "petshop", "DefineSprite_748");
 		petshop748.setOrigin(0, 0);
+		petshop748.setDepth(328110);
 
 		// petshop750
 		const petshop750 = this.add.image(194.5, 768.7, "petshop", "DefineSprite_750");
 		petshop750.setOrigin(0, 0);
+		petshop750.setDepth(401159);
 
 		// petshop752
 		const petshop752 = this.add.image(472.3, 743.4, "petshop", "DefineSprite_752");
 		petshop752.setOrigin(0, 0);
+		petshop752.setDepth(395275);
 
 		// petshop754
 		const petshop754 = this.add.image(518.5, 753.4, "petshop", "DefineSprite_754");
 		petshop754.setOrigin(0, 0);
+		petshop754.setDepth(416286);
 
 		// petshopForeground
 		const petshopForeground = this.add.image(-136.6, -41.6, "petshop", "DefineSprite_760");
 		petshopForeground.setOrigin(0, 0);
+		petshopForeground.setDepth(900001);
 
 		// petshopPuffleDirector
 		const petshopPuffleDirector = this.add.image(-101, -1, "petshop", "petshop_puffle_director_idle_0001");
@@ -732,20 +773,24 @@ export class PetShopScene extends RoomScene {
 		const petshopClipBoardButton = this.add.image(1365.8, 818.3, "petshop", "Shape_417");
 		petshopClipBoardButton.setOrigin(0, 0);
 		petshopClipBoardButton.alpha = 0.001;
+		petshopClipBoardButton.setDepth(900002);
 
 		// petshopClipBoardButtonUp
 		const petshopClipBoardButtonUp = this.add.image(1372.5, 830.4, "petshop", "Shape_765");
 		petshopClipBoardButtonUp.setOrigin(0, 0);
+		petshopClipBoardButtonUp.setDepth(900002);
 
 		// petshopClipBoardButtonDownOver
 		const petshopClipBoardButtonDownOver = this.add.image(1367.4, 826.2, "petshop", "Shape_768");
 		petshopClipBoardButtonDownOver.setOrigin(0, 0);
 		petshopClipBoardButtonDownOver.visible = false;
+		petshopClipBoardButtonDownOver.setDepth(900002);
 
 		// petshopClipBoardButtonUp2
 		const petshopClipBoardButtonUp2 = this.add.image(1375.9995, 834.0008, "petshop", "DefineSprite_767");
 		petshopClipBoardButtonUp2.setOrigin(0, 0);
 		petshopClipBoardButtonUp2.angle = -0.0009;
+		petshopClipBoardButtonUp2.setDepth(900002);
 
 		// petshopClipBoardButtonDownOver2
 		const petshopClipBoardButtonDownOver2 = this.add.image(1369.5925, 832.425, "petshop", "DefineSprite_767");
@@ -754,6 +799,7 @@ export class PetShopScene extends RoomScene {
 		petshopClipBoardButtonDownOver2.scaleY = 1.1;
 		petshopClipBoardButtonDownOver2.angle = -2.0001;
 		petshopClipBoardButtonDownOver2.visible = false;
+		petshopClipBoardButtonDownOver2.setDepth(900002);
 
 		// petshopCatalogueButton
 		const petshopCatalogueButton = this.add.image(1329.1, 682, "petshop", "Shape_771");
@@ -790,7 +836,8 @@ export class PetShopScene extends RoomScene {
 		petshopCannonTrigger.visible = false;
 
 		// petshopAdoptTrigger
-		const petshopAdoptTrigger = this.createTriggerArea([[476, 451.8, 324.2, 529, 225, 504.7, 476, 371]]);
+		const petshopAdoptTrigger = this.add.image(351, 450, "petshop-hit-triggers", "petshopAdoptTrigger");
+		petshopAdoptTrigger.visible = false;
 
 		// petshopHotel
 		const petshopHotel = this.add.image(-20, 599.4, "petshop", "DefineSprite_800");
@@ -818,10 +865,12 @@ export class PetShopScene extends RoomScene {
 		// petshopDefinesprite191Az03Puffles
 		const petshopDefinesprite191Az03Puffles = this.add.image(-60, -60, "petshop", "DefineSprite_191_AZ_03_Puffles/DefineSprite_191_AZ_03_Puffles_0001");
 		petshopDefinesprite191Az03Puffles.setOrigin(0, 0);
+		petshopDefinesprite191Az03Puffles.setDepth(900001);
 
 		// petshopDefinesprite125Az04Puffles
 		const petshopDefinesprite125Az04Puffles = this.add.image(-60, -122.3, "petshop", "DefineSprite_125_AZ_04_Puffles/DefineSprite_125_AZ_04_Puffles_0001");
 		petshopDefinesprite125Az04Puffles.setOrigin(0, 0);
+		petshopDefinesprite125Az04Puffles.setDepth(900001);
 
 		// Creating animations starts here
 		createAnimation({
@@ -1938,13 +1987,16 @@ export class PetShopScene extends RoomScene {
 		petShopWalkingTrigger.alphaBottomRight = 0.001;
 
 		// petShopPlazaTrigger
-		const petShopPlazaTrigger = this.createTriggerArea([[897.2, 271.7, 913.3, 275.7, 936.8, 284.6, 944.1, 289.5, 948.5, 294.6, 950, 300, 948.5, 305.4, 944.1, 310.5, 936.8, 315.4, 926.5, 320, 913.3, 324.3, 879, 331.9, 859.6, 334.8, 817.2, 338.7, 745.8, 339.7, 680.3, 334.8, 660.9, 331.9, 626.6, 324.3, 603.2, 315.4, 595.9, 310.5, 591.5, 305.4, 590, 300, 591.5, 294.6, 595.9, 289.5, 603.2, 284.6, 613.4, 280, 626.6, 275.7, 660.9, 268.1, 700.9, 262.9, 745.8, 260.3, 817.2, 261.3, 859.6, 265.2]]);
+		const petShopPlazaTrigger = this.add.image(770, 300, "petshop-hit-triggers", "petShopPlazaTrigger");
+		petShopPlazaTrigger.visible = false;
 
 		// petShopPuffleHotelTrigger
-		const petShopPuffleHotelTrigger = this.createTriggerArea([[240, 635.4, -20, 1010, -20, 769, 128.5, 599.4]]);
+		const petShopPuffleHotelTrigger = this.add.image(110, 805, "petshop-hit-triggers", "petShopPuffleHotelTrigger");
+		petShopPuffleHotelTrigger.visible = false;
 
 		// petShopPuffleParkTriggerPng
-		const petShopPuffleParkTriggerPng = this.createTriggerArea([[1298, 483.5, 1394.3, 456, 1518, 536.2, 1411.6, 575]]);
+		const petShopPuffleParkTriggerPng = this.add.image(1408, 516, "petshop-hit-triggers", "petShopPuffleParkTriggerPng");
+		petShopPuffleParkTriggerPng.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "pet_shop_walking_trigger0002");
 
@@ -1964,10 +2016,12 @@ export class PetShopScene extends RoomScene {
 		};
 
 		// petshopCannonGameTrigger
-		const petshopCannonGameTrigger = this.createTriggerArea([[1265.2, 500, 1068, 422.2, 1125.1, 372, 1394.2, 456, 1298, 483.5]]);
+		const petshopCannonGameTrigger = this.add.image(1232, 436, "petshop-hit-triggers", "petshopCannonGameTrigger");
+		petshopCannonGameTrigger.visible = false;
 
 		// petshopPufflescapeGameTrigger
-		const petshopPufflescapeGameTrigger = this.createTriggerArea([[900, 407.6, 900, 327.6, 924.5, 320.7, 940.8, 313.1, 1125.1, 372, 1041.6, 445.4]]);
+		const petshopPufflescapeGameTrigger = this.add.image(1013, 380, "petshop-hit-triggers", "petshopPufflescapeGameTrigger");
+		petshopPufflescapeGameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([petShopWalkingTrigger, () => {

@@ -26,6 +26,13 @@ export class IcebergScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "iceberg-hit-triggers",
+			paths: ["assets/world/rooms/iceberg/iceberg-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "iceberg_walking_trigger",
 			paths: ["assets/world/rooms/iceberg/iceberg_walking_trigger.png"]
@@ -53,11 +60,13 @@ export class IcebergScene extends RoomScene {
 		// icebergAqua
 		const icebergAqua = this.add.sprite(1046.5, 212, "iceberg", "iceberg_aqua_idle_0001");
 		icebergAqua.setOrigin(0, 0);
+		icebergAqua.setDepth(107553);
 
 		// icebergAqua2
 		const icebergAqua2 = this.add.image(1033.9, 270.6, "iceberg", "DefineSprite_57");
 		icebergAqua2.setOrigin(0, 0);
 		icebergAqua2.visible = false;
+		icebergAqua2.setDepth(107553);
 
 		// Creating animations starts here
 		createAnimation({
@@ -129,7 +138,8 @@ export class IcebergScene extends RoomScene {
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "iceberg_walking_trigger");
 
 		// icebergAquaGameTrigger
-		const icebergAquaGameTrigger = this.createTriggerArea([[1404, 427.3, 1397.9, 429.8, 1347.4, 483.7, 1326.5, 502.7, 1316.6, 509.3, 1307, 513.9, 1297.7, 516.5, 1288.7, 517.1, 1279.3, 516.1, 1257.4, 510.4, 1231.3, 499.6, 1172.1, 468.4, 1113.7, 434.3, 1084.3, 411.7, 1051.3, 381.6, 1038.2, 365.8, 1035, 359.6, 1034.2, 351.9, 1037.5, 345.6, 1043.9, 341, 1112.1, 312.3, 1121, 306.7, 1133.1, 295.9, 1146.6, 287, 1161.5, 280.1, 1177.7, 275, 1195.3, 271.9, 1214.2, 270.6, 1231.5, 271, 1266.7, 276, 1302.7, 286.7, 1337.7, 302, 1367.3, 319.5, 1391.6, 339.2, 1401.8, 349.9, 1410.6, 361.2, 1417, 372, 1420.8, 382.4, 1422.2, 392.2, 1421, 401.6, 1417.4, 410.5, 1410, 422.8]]);
+		const icebergAquaGameTrigger = this.add.image(1229, 394, "iceberg-hit-triggers", "icebergAquaGameTrigger");
+		icebergAquaGameTrigger.visible = false;
 
 		// Setting triggers starts here
 		this.triggers.push([icebergWalkingTrigger, () => {

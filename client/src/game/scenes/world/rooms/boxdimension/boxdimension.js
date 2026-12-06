@@ -24,6 +24,13 @@ export class BoxDimensionScene extends RoomScene {
 
 		this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "boxdimension-hit-triggers",
+			paths: ["assets/world/rooms/boxdimension/boxdimension-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.IMAGE,
 			name: "boxdimension_walking_trigger",
 			paths: ["assets/world/rooms/boxdimension/boxdimension_walking_trigger.png"]
@@ -172,14 +179,17 @@ export class BoxDimensionScene extends RoomScene {
 		// boxdimensionForeground217
 		const boxdimensionForeground217 = this.add.image(1314.7, 648.9, "boxdimension", "boxdimension_foreground_217_idle_0001");
 		boxdimensionForeground217.setOrigin(0, 0);
+		boxdimensionForeground217.setDepth(900001);
 
 		// boxdimensionForeground2173
 		const boxdimensionForeground2173 = this.add.image(1069.1, 775.5, "boxdimension", "boxdimension_foreground_217_3_idle_0001");
 		boxdimensionForeground2173.setOrigin(0, 0);
+		boxdimensionForeground2173.setDepth(900001);
 
 		// boxdimensionForeground2174
 		const boxdimensionForeground2174 = this.add.image(-56, 626.6, "boxdimension", "boxdimension_foreground_217_4_idle_0001");
 		boxdimensionForeground2174.setOrigin(0, 0);
+		boxdimensionForeground2174.setDepth(900001);
 
 		// boxdimensionPortal
 		const boxdimensionPortal = this.add.image(1103.9, 198.9, "boxdimension", "DefineSprite_220");
@@ -247,7 +257,8 @@ export class BoxDimensionScene extends RoomScene {
 		}]);
 
 		// boxdimensionPortalTrigger
-		const boxdimensionPortalTrigger = this.createTriggerArea([[1269.9, 314, 1103.9, 232, 1158.7, 198.9, 1311.6, 269.2]]);
+		const boxdimensionPortalTrigger = this.add.image(1208, 256, "boxdimension-hit-triggers", "boxdimensionPortalTrigger");
+		boxdimensionPortalTrigger.visible = false;
 		this.triggers.push([boxdimensionPortalTrigger, () => {
 			if(!isNewTriggerEntry(this, "boxdimensionPortalTrigger")) {
 				return;

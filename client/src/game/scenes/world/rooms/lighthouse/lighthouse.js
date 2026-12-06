@@ -34,6 +34,13 @@ export class LighthouseScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "lighthouse-hit-triggers",
+			paths: ["assets/world/rooms/lighthouse/lighthouse-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "lighthouse_walk_trigger",
@@ -2752,75 +2759,93 @@ export class LighthouseScene extends RoomScene {
 		// lighthouse187
 		const lighthouse187 = this.add.image(595.4, 269, "lighthouse", "lighthouse_187_idle_0001");
 		lighthouse187.setOrigin(0, 0);
+		lighthouse187.setDepth(239311);
 
 		// lighthouse1872
 		const lighthouse1872 = this.add.sprite(621, 282.1, "lighthouse", "lighthouse_187_2_idle_0001");
 		lighthouse1872.setOrigin(0, 0);
+		lighthouse1872.setDepth(239311);
 
 		// lighthouse189
 		const lighthouse189 = this.add.image(14.3, -68.9, "lighthouse", "DefineSprite_189");
 		lighthouse189.setOrigin(0, 0);
+		lighthouse189.setDepth(293643);
 
 		// lighthouse191
 		const lighthouse191 = this.add.image(708.9, 605.0004, "lighthouse", "DefineSprite_191");
 		lighthouse191.setOrigin(0, 0);
+		lighthouse191.setDepth(321354);
 
 		// lighthouse1912
 		const lighthouse1912 = this.add.image(901, 618.1004, "lighthouse", "DefineSprite_191");
 		lighthouse1912.setOrigin(0, 0);
+		lighthouse1912.setDepth(327450);
 
 		// lighthouse1913
 		const lighthouse1913 = this.add.image(931.3, 702.1004, "lighthouse", "DefineSprite_191");
 		lighthouse1913.setOrigin(0, 0);
+		lighthouse1913.setDepth(369465);
 
 		// lighthouse193
 		const lighthouse193 = this.add.image(682.7, 740.3999, "lighthouse", "DefineSprite_193");
 		lighthouse193.setOrigin(0, 0);
+		lighthouse193.setDepth(367341);
 
 		// lighthouse1932
 		const lighthouse1932 = this.add.image(888.1, 839.2999, "lighthouse", "DefineSprite_193");
 		lighthouse1932.setOrigin(0, 0);
+		lighthouse1932.setDepth(416444);
 
 		// lighthouse195
 		const lighthouse195 = this.add.image(680.2, 710.5006, "lighthouse", "DefineSprite_195");
 		lighthouse195.setOrigin(0, 0);
+		lighthouse195.setDepth(382340);
 
 		// lighthouse1952
 		const lighthouse1952 = this.add.image(885.6, 808.2006, "lighthouse", "DefineSprite_195");
 		lighthouse1952.setOrigin(0, 0);
+		lighthouse1952.setDepth(431442);
 
 		// lighthouse197
 		const lighthouse197 = this.add.image(588.7, 817.8, "lighthouse", "DefineSprite_197");
 		lighthouse197.setOrigin(0, 0);
+		lighthouse197.setDepth(407294);
 
 		// lighthouse199
 		const lighthouse199 = this.add.image(579.5, 782.0258, "lighthouse", "DefineSprite_199");
 		lighthouse199.setOrigin(0, 0);
+		lighthouse199.setDepth(424289);
 
 		// lighthouse201
 		const lighthouse201 = this.add.image(320.5, 627.5, "lighthouse", "DefineSprite_201");
 		lighthouse201.setOrigin(0, 0);
+		lighthouse201.setDepth(293160);
 
 		// lighthouse203
 		const lighthouse203 = this.add.image(292.3, 563.2, "lighthouse", "DefineSprite_203");
 		lighthouse203.setOrigin(0, 0);
+		lighthouse203.setDepth(316146);
 
 		// lighthouse208
 		const lighthouse208 = this.add.image(311.4, 591.7, "lighthouse", "DefineSprite_208");
 		lighthouse208.setOrigin(0, 0);
+		lighthouse208.setDepth(334155);
 
 		// lighthouse211
 		const lighthouse211 = this.add.sprite(-58.2, 772.3, "lighthouse", "DefineSprite_211/DefineSprite_211_0001");
 		lighthouse211.setOrigin(0, 0);
+		lighthouse211.setDepth(452037);
 
 		// lighthouseDrumsLocal
 		const lighthouseDrumsLocal = this.add.sprite(67.2, 422.2, "lighthouse", "DefineSprite_261/DefineSprite_261_0001");
 		lighthouseDrumsLocal.setOrigin(0, 0);
+		lighthouseDrumsLocal.setDepth(254088);
 
 		// lighthouseDrumBtn
 		const lighthouseDrumBtn = this.add.image(114, 425, "lighthouse", "Shape_234");
 		lighthouseDrumBtn.setOrigin(0, 0);
 		lighthouseDrumBtn.alpha = 0.001;
+		lighthouseDrumBtn.setDepth(254088);
 
 		// lighthouseBeacon
 		const lighthouseBeacon = this.add.image(124.4, 143.1, "lighthouse", "DefineSprite_263");
@@ -2845,6 +2870,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp.setOrigin(0, 0);
 		lighthouseMusicCatBtnUp.scaleX = 0.9161;
 		lighthouseMusicCatBtnUp.scaleY = 0.9161;
+		lighthouseMusicCatBtnUp.setDepth(900002);
 
 		// lighthouseMusicCatBtnDownOver
 		const lighthouseMusicCatBtnDownOver = this.add.image(1350.8688, 841.4769, "lighthouse", "Shape_278");
@@ -2852,6 +2878,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnDownOver.scaleX = 0.9161;
 		lighthouseMusicCatBtnDownOver.scaleY = 0.9161;
 		lighthouseMusicCatBtnDownOver.visible = false;
+		lighthouseMusicCatBtnDownOver.setDepth(900002);
 
 		// lighthouseMusicCatBtnUp2
 		const lighthouseMusicCatBtnUp2 = this.add.image(1440.2778, 891.0367, "lighthouse", "DefineSprite_277");
@@ -2859,6 +2886,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp2.scaleX = 0.1361;
 		lighthouseMusicCatBtnUp2.scaleY = 0.1361;
 		lighthouseMusicCatBtnUp2.angle = -33.0616;
+		lighthouseMusicCatBtnUp2.setDepth(900002);
 
 		// lighthouseMusicCatBtnDownOver2
 		const lighthouseMusicCatBtnDownOver2 = this.add.image(1410.8718, 870.2418, "lighthouse", "DefineSprite_277");
@@ -2867,6 +2895,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnDownOver2.scaleY = 0.1174;
 		lighthouseMusicCatBtnDownOver2.angle = -33.0599;
 		lighthouseMusicCatBtnDownOver2.visible = false;
+		lighthouseMusicCatBtnDownOver2.setDepth(900002);
 
 		// lighthouseMusicCatBtnUp3
 		const lighthouseMusicCatBtnUp3 = this.add.image(1426.9031, 903.5869, "lighthouse", "DefineSprite_277");
@@ -2874,6 +2903,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp3.scaleX = 0.1347;
 		lighthouseMusicCatBtnUp3.scaleY = 0.1347;
 		lighthouseMusicCatBtnUp3.angle = -24.756;
+		lighthouseMusicCatBtnUp3.setDepth(900002);
 
 		// lighthouseMusicCatBtnDownOver3
 		const lighthouseMusicCatBtnDownOver3 = this.add.image(1428.5521, 860.5313, "lighthouse", "DefineSprite_277");
@@ -2882,6 +2912,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnDownOver3.scaleY = 0.1146;
 		lighthouseMusicCatBtnDownOver3.angle = -18.1211;
 		lighthouseMusicCatBtnDownOver3.visible = false;
+		lighthouseMusicCatBtnDownOver3.setDepth(900002);
 
 		// lighthouseMusicCatBtnUp4
 		const lighthouseMusicCatBtnUp4 = this.add.image(1408.0319, 900.0142, "lighthouse", "DefineSprite_277");
@@ -2889,6 +2920,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp4.scaleX = 0.144;
 		lighthouseMusicCatBtnUp4.scaleY = 0.1413;
 		lighthouseMusicCatBtnUp4.angle = -4.9965;
+		lighthouseMusicCatBtnUp4.setDepth(900002);
 
 		// lighthouseMusicCatBtnDownOver4
 		const lighthouseMusicCatBtnDownOver4 = this.add.image(1441.7436, 880.5934, "lighthouse", "DefineSprite_277");
@@ -2897,6 +2929,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnDownOver4.scaleY = 0.1601;
 		lighthouseMusicCatBtnDownOver4.angle = -18.8906;
 		lighthouseMusicCatBtnDownOver4.visible = false;
+		lighthouseMusicCatBtnDownOver4.setDepth(900002);
 
 		// lighthouseMusicCatBtnUp5
 		const lighthouseMusicCatBtnUp5 = this.add.image(1454.5686, 880.0438, "lighthouse", "DefineSprite_277");
@@ -2904,6 +2937,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp5.scaleX = 0.119;
 		lighthouseMusicCatBtnUp5.scaleY = 0.136;
 		lighthouseMusicCatBtnUp5.angle = -43.6012;
+		lighthouseMusicCatBtnUp5.setDepth(900002);
 
 		// lighthouseMusicCatBtnDownOver5
 		const lighthouseMusicCatBtnDownOver5 = this.add.image(1431.9415, 903.2205, "lighthouse", "DefineSprite_277");
@@ -2912,6 +2946,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnDownOver5.scaleY = 0.1391;
 		lighthouseMusicCatBtnDownOver5.angle = -16.6469;
 		lighthouseMusicCatBtnDownOver5.visible = false;
+		lighthouseMusicCatBtnDownOver5.setDepth(900002);
 
 		// lighthouseMusicCatBtnUp6
 		const lighthouseMusicCatBtnUp6 = this.add.image(1413.8032, 865.753, "lighthouse", "DefineSprite_277");
@@ -2919,6 +2954,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp6.scaleX = 0.1107;
 		lighthouseMusicCatBtnUp6.scaleY = 0.1107;
 		lighthouseMusicCatBtnUp6.angle = -21.9344;
+		lighthouseMusicCatBtnUp6.setDepth(900002);
 
 		// lighthouseMusicCatBtnDownOver6
 		const lighthouseMusicCatBtnDownOver6 = this.add.image(1456.3092, 899.4646, "lighthouse", "DefineSprite_277");
@@ -2927,6 +2963,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnDownOver6.scaleY = 0.1062;
 		lighthouseMusicCatBtnDownOver6.angle = -17.8674;
 		lighthouseMusicCatBtnDownOver6.visible = false;
+		lighthouseMusicCatBtnDownOver6.setDepth(900002);
 
 		// lighthouseMusicCatBtnUp7
 		const lighthouseMusicCatBtnUp7 = this.add.image(1400.8865, 866.7607, "lighthouse", "DefineSprite_277");
@@ -2934,6 +2971,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp7.scaleX = 0.1036;
 		lighthouseMusicCatBtnUp7.scaleY = 0.1036;
 		lighthouseMusicCatBtnUp7.angle = 0.0541;
+		lighthouseMusicCatBtnUp7.setDepth(900002);
 
 		// lighthouseMusicCatBtnDownOver7
 		const lighthouseMusicCatBtnDownOver7 = this.add.image(1422.1395, 886.8227, "lighthouse", "DefineSprite_277");
@@ -2942,6 +2980,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnDownOver7.scaleY = 0.1174;
 		lighthouseMusicCatBtnDownOver7.angle = -17.341;
 		lighthouseMusicCatBtnDownOver7.visible = false;
+		lighthouseMusicCatBtnDownOver7.setDepth(900002);
 
 		// lighthouseMusicCatBtnUp8
 		const lighthouseMusicCatBtnUp8 = this.add.image(1428.6437, 861.539, "lighthouse", "DefineSprite_277");
@@ -2949,6 +2988,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp8.scaleX = 0.1095;
 		lighthouseMusicCatBtnUp8.scaleY = 0.1095;
 		lighthouseMusicCatBtnUp8.angle = -18.31;
+		lighthouseMusicCatBtnUp8.setDepth(900002);
 
 		// lighthouseMusicCatBtnDownOver8
 		const lighthouseMusicCatBtnDownOver8 = this.add.image(1443.3925, 861.2642, "lighthouse", "DefineSprite_277");
@@ -2957,6 +2997,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnDownOver8.scaleY = 0.1146;
 		lighthouseMusicCatBtnDownOver8.angle = -9.6117;
 		lighthouseMusicCatBtnDownOver8.visible = false;
+		lighthouseMusicCatBtnDownOver8.setDepth(900002);
 
 		// lighthouseMusicCatBtnUp9
 		const lighthouseMusicCatBtnUp9 = this.add.image(1442.6596, 853.844, "lighthouse", "DefineSprite_277");
@@ -2964,6 +3005,7 @@ export class LighthouseScene extends RoomScene {
 		lighthouseMusicCatBtnUp9.scaleX = 0.0967;
 		lighthouseMusicCatBtnUp9.scaleY = 0.0967;
 		lighthouseMusicCatBtnUp9.angle = -5.0235;
+		lighthouseMusicCatBtnUp9.setDepth(900002);
 
 		// lighthouseBlock
 		const lighthouseBlock = this.add.image(-2, -2, "lighthouse", "DefineSprite_282");
@@ -3519,10 +3561,12 @@ export class LighthouseScene extends RoomScene {
 		lighthouseWalkTrigger.alphaBottomRight = 0.001;
 
 		// lighthouseBeaconTrigger
-		const lighthouseBeaconTrigger = this.createTriggerArea([[124.4, 179.8, 365, 143.1, 459.7, 278.6, 227.6, 290.6]]);
+		const lighthouseBeaconTrigger = this.add.image(292, 217, "lighthouse-hit-triggers", "lighthouseBeaconTrigger");
+		lighthouseBeaconTrigger.visible = false;
 
 		// lighthouseBeachTrigger
-		const lighthouseBeachTrigger = this.createTriggerArea([[605, 498.4, 460.6, 524.1, 402.1, 462.7, 509.9, 446.5]]);
+		const lighthouseBeachTrigger = this.add.image(504, 486, "lighthouse-hit-triggers", "lighthouseBeachTrigger");
+		lighthouseBeachTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "lighthouse_walk_trigger");
 

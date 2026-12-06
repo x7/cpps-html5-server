@@ -24,6 +24,13 @@ export class DojoCourtYardScene extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.PACK,
+			name: "dojocourtyard-hit-triggers",
+			paths: ["assets/world/rooms/dojocourtyard/dojocourtyard-hit-triggers-pack.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "dojo_courtyard_walking_triggerr",
@@ -123,22 +130,27 @@ export class DojoCourtYardScene extends RoomScene {
 		// dojocourtyard373
 		const dojocourtyard373 = this.add.image(1284.9, 591.8, "dojocourtyard", "DefineSprite_373");
 		dojocourtyard373.setOrigin(0, 0);
+		dojocourtyard373.setDepth(363685);
 
 		// dojocourtyard375
 		const dojocourtyard375 = this.add.image(1204.1, 660.7, "dojocourtyard", "DefineSprite_375");
 		dojocourtyard375.setOrigin(0, 0);
+		dojocourtyard375.setDepth(402649);
 
 		// dojocourtyard377
 		const dojocourtyard377 = this.add.image(345.7, 702.6, "dojocourtyard", "DefineSprite_377");
 		dojocourtyard377.setOrigin(0, 0);
+		dojocourtyard377.setDepth(404231);
 
 		// dojocourtyard379
 		const dojocourtyard379 = this.add.image(985.4, 694.3, "dojocourtyard", "DefineSprite_379");
 		dojocourtyard379.setOrigin(0, 0);
+		dojocourtyard379.setDepth(400551);
 
 		// dojocourtyardForeground
 		const dojocourtyardForeground = this.add.image(1387.5, 717.2, "dojocourtyard", "DefineSprite_381");
 		dojocourtyardForeground.setOrigin(0, 0);
+		dojocourtyardForeground.setDepth(900001);
 
 		// dojocourtyardCardIconBtn
 		const dojocourtyardCardIconBtn = this.add.image(1342.4, 819.5, "dojocourtyard", "Shape_408");
@@ -161,6 +173,7 @@ export class DojoCourtYardScene extends RoomScene {
 		// dojocourtyardInterface410
 		const dojocourtyardInterface410 = this.add.image(239, -81, "dojocourtyard", "Shape_410");
 		dojocourtyardInterface410.setOrigin(0, 0);
+		dojocourtyardInterface410.setDepth(900002);
 
 		// Creating animations starts here
 		createAnimation({
@@ -199,10 +212,12 @@ export class DojoCourtYardScene extends RoomScene {
 		dojoCourtyardWalkingTriggerrPng.alphaBottomRight = 0.001;
 
 		// dojoCourtyardDojoTrigger
-		const dojoCourtyardDojoTrigger = this.createTriggerArea([[924.7, 644.4, 628.5, 644.4, 682.2, 533.8, 872.5, 533.8]]);
+		const dojoCourtyardDojoTrigger = this.add.image(777, 589, "dojocourtyard-hit-triggers", "dojoCourtyardDojoTrigger");
+		dojoCourtyardDojoTrigger.visible = false;
 
 		// dojoCourtyardMineShackTrigger
-		const dojoCourtyardMineShackTrigger = this.createTriggerArea([[986.2, 804.5, 1039.8, 972.7, 523.9, 972.7, 584.7, 804.5]]);
+		const dojoCourtyardMineShackTrigger = this.add.image(782, 889, "dojocourtyard-hit-triggers", "dojoCourtyardMineShackTrigger");
+		dojoCourtyardMineShackTrigger.visible = false;
 
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "dojo_courtyard_walking_triggerr");
 
