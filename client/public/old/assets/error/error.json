@@ -1,0 +1,125 @@
+{
+  "textures": [
+    {
+      "image": "error-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1520,
+        "h": 1469
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "error/errorButton",
+          "frame": {
+            "x": 0,
+            "y": 1364,
+            "w": 318,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 105
+          }
+        },
+        {
+          "filename": "error/errorButtonDown",
+          "frame": {
+            "x": 320,
+            "y": 1364,
+            "w": 318,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 105
+          }
+        },
+        {
+          "filename": "error/errorButtonOver",
+          "frame": {
+            "x": 640,
+            "y": 1364,
+            "w": 318,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 105
+          }
+        },
+        {
+          "filename": "error/errorCover",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "error/errorWindow",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 708,
+            "h": 400
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 708,
+            "h": 400
+          },
+          "sourceSize": {
+            "w": 708,
+            "h": 400
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

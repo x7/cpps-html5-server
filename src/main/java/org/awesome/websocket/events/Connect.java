@@ -69,6 +69,6 @@ public class Connect {
         }
 
         connections.remove(username);
-        ServerManager.removePlayer(username);
+        ServerManager.MODERN.removePlayer(username);
     }
 }

@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { getApiUrl } from "../../../network/serverUrl";
+import { getApiUrl } from "../../../../shared/network/serverUrl";
 import { displayLoading, removeLoading } from "../loading/loadingHelper.js";
 import { SCENE_REGISTER, SCENE_REGISTER_CONFIRMATION } from "../sceneNames.js";
 import playerColors from "../../gamedata/interfaces/playerColors.json";

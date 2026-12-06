@@ -1,0 +1,482 @@
+{
+	"textures": [
+		{
+			"image": "loading-0.webp",
+			"format": "RGBA8888",
+			"size": {
+				"w": 1520,
+				"h": 1116
+			},
+			"scale": 1,
+			"frames": [
+				{
+					"filename": "loading/background",
+					"frame": {
+						"x": 0,
+						"y": 0,
+						"w": 1520,
+						"h": 960
+					},
+					"rotated": false,
+					"trimmed": false,
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 1520,
+						"h": 960
+					},
+					"sourceSize": {
+						"w": 1520,
+						"h": 960
+					}
+				},
+				{
+					"filename": "loading/bar",
+					"frame": {
+						"x": 485,
+						"y": 1092,
+						"w": 180,
+						"h": 20
+					},
+					"rotated": false,
+					"trimmed": false,
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 180,
+						"h": 20
+					},
+					"sourceSize": {
+						"w": 180,
+						"h": 20
+					}
+				},
+				{
+					"filename": "loading/barOutline",
+					"frame": {
+						"x": 0,
+						"y": 962,
+						"w": 204,
+						"h": 44
+					},
+					"rotated": false,
+					"trimmed": false,
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 0,
+						"w": 204,
+						"h": 44
+					},
+					"sourceSize": {
+						"w": 204,
+						"h": 44
+					}
+				},
+				{
+					"filename": "loading/spinner0001",
+					"frame": {
+						"x": 485,
+						"y": 1032,
+						"w": 66,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 6,
+						"y": 10,
+						"w": 66,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0002",
+					"frame": {
+						"x": 353,
+						"y": 962,
+						"w": 68,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 5,
+						"y": 10,
+						"w": 68,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0003",
+					"frame": {
+						"x": 277,
+						"y": 1022,
+						"w": 72,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 3,
+						"y": 10,
+						"w": 72,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0004",
+					"frame": {
+						"x": 277,
+						"y": 962,
+						"w": 74,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 2,
+						"y": 10,
+						"w": 74,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0005",
+					"frame": {
+						"x": 60,
+						"y": 1008,
+						"w": 77,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 0,
+						"y": 10,
+						"w": 77,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0006",
+					"frame": {
+						"x": 139,
+						"y": 1008,
+						"w": 76,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 1,
+						"y": 10,
+						"w": 76,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0007",
+					"frame": {
+						"x": 351,
+						"y": 1022,
+						"w": 72,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 3,
+						"y": 10,
+						"w": 72,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0008",
+					"frame": {
+						"x": 679,
+						"y": 1022,
+						"w": 61,
+						"h": 57
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 8,
+						"y": 11,
+						"w": 61,
+						"h": 57
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0009",
+					"frame": {
+						"x": 425,
+						"y": 1036,
+						"w": 58,
+						"h": 68
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 5,
+						"w": 58,
+						"h": 68
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0010",
+					"frame": {
+						"x": 217,
+						"y": 962,
+						"w": 58,
+						"h": 76
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 1,
+						"w": 58,
+						"h": 76
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0011",
+					"frame": {
+						"x": 0,
+						"y": 1008,
+						"w": 58,
+						"h": 78
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 0,
+						"w": 58,
+						"h": 78
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0012",
+					"frame": {
+						"x": 217,
+						"y": 1040,
+						"w": 58,
+						"h": 76
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 1,
+						"w": 58,
+						"h": 76
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0013",
+					"frame": {
+						"x": 425,
+						"y": 962,
+						"w": 58,
+						"h": 72
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 3,
+						"w": 58,
+						"h": 72
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0014",
+					"frame": {
+						"x": 485,
+						"y": 962,
+						"w": 58,
+						"h": 68
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 5,
+						"w": 58,
+						"h": 68
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0015",
+					"frame": {
+						"x": 620,
+						"y": 1022,
+						"w": 57,
+						"h": 64
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 7,
+						"w": 57,
+						"h": 64
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0016",
+					"frame": {
+						"x": 740,
+						"y": 962,
+						"w": 57,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 10,
+						"y": 10,
+						"w": 57,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0017",
+					"frame": {
+						"x": 678,
+						"y": 962,
+						"w": 60,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 9,
+						"y": 10,
+						"w": 60,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0018",
+					"frame": {
+						"x": 613,
+						"y": 962,
+						"w": 63,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 7,
+						"y": 10,
+						"w": 63,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				},
+				{
+					"filename": "loading/spinner0019",
+					"frame": {
+						"x": 553,
+						"y": 1022,
+						"w": 65,
+						"h": 58
+					},
+					"rotated": false,
+					"trimmed": true,
+					"spriteSourceSize": {
+						"x": 6,
+						"y": 10,
+						"w": 65,
+						"h": 58
+					},
+					"sourceSize": {
+						"w": 77,
+						"h": 78
+					}
+				}
+			]
+		}
+	],
+	"meta": {
+		"app": "Atlas Packer",
+		"version": "1.0.0",
+		"url": "https://github.com/x7/Atlas-Packer"
+	}
+}

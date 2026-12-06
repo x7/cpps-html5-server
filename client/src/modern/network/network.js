@@ -1,7 +1,7 @@
 import { Client } from '@stomp/stompjs';
 import { NetworkManager } from './networkManager';
 import eventEmitter from '../util/eventEmitter';
-import { getWebSocketUrl } from "./serverUrl";
+import { getWebSocketUrl } from "../../shared/network/serverUrl";
 
 let client = null;
 let clientManager = null;

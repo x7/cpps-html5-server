@@ -4,7 +4,7 @@ import { SceneManager } from '../shared/game/scenes/sceneManager.js';
 import { AssetManager } from '../shared/game/assets/assetManager.js';
 import { GameManager } from '../shared/game/gameManager.js';
 import { classScenes } from './game/scenes/sceneClasses.js';
-import { StartScene } from './game/scenes/start/start.js';
+import * as SceneNames from './game/scenes/sceneNames.js';
 
 const config = {
     type: Phaser.WEBGL,
@@ -15,7 +15,7 @@ const config = {
         createContainer: true
     },
     backgroundColor: '#ffffff',
-    scene: [StartScene],
+    scene: [],
     scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH
@@ -36,12 +36,20 @@ const config = {
 const game = new Phaser.Game(config);
 
 const gameManager = new GameManager(game);
-const sceneManager = new SceneManager(game, classScenes, null);
+const sceneManager = new SceneManager(game, classScenes, SceneNames.SCENE_LOADING);
 const assetManager = new AssetManager(game);
 
 game.registry.set("gameManager", gameManager);
 game.registry.set("sceneManager", sceneManager);
 game.registry.set("assetManager", assetManager);
+
+for(const sceneKey of Object.values(SceneNames)) {
+    sceneManager.add({
+        "sceneKey": sceneKey,
+        "scene": null,
+        "autoStart": sceneKey === SceneNames.SCENE_PRELOAD
+    });
+}
 
 export function getGameManager() {
     return gameManager;

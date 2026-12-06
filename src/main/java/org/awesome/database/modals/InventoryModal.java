@@ -3,7 +3,6 @@ package org.awesome.database.modals;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
-import org.awesome.database.Database;
 import org.awesome.util.JsonUtil;
 
 import java.nio.file.Path;
@@ -18,7 +17,7 @@ public class InventoryModal {
     private static final Path itemsFile = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "items.json");
 
     @DatabaseInit(order = 3)
-    public static void createInventoryTables() throws SQLException {
+    public static void createInventoryTables(Connection connection) throws SQLException {
         String sql = """
             CREATE TABLE IF NOT EXISTS items (
                 id INTEGER PRIMARY KEY,
@@ -36,7 +35,6 @@ public class InventoryModal {
             );
         """;
 
-        Connection connection = Database.getDatabase();
         try(Statement statement = connection.createStatement()) {
             statement.execute(sql);
         }

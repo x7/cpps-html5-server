@@ -55,12 +55,16 @@ public class ModerationOperations {
     }
 
     public static Map<String, Object> getActiveBan(int penguinId) {
+        return getActiveBan(Database.MODERN, penguinId);
+    }
+
+    public static Map<String, Object> getActiveBan(String schema, int penguinId) {
         String sql = """
             SELECT id, moderator, reason, expires_at, created_at FROM bans
             WHERE penguin_id = ? AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > NOW())
             ORDER BY expires_at DESC NULLS FIRST LIMIT 1
         """;
-        List<Map<String, Object>> rows = query(sql, penguinId);
+        List<Map<String, Object>> rows = query(Database.getDatabase(schema), sql, penguinId);
         if(rows.isEmpty()) {
             return null;
         }
@@ -142,7 +146,11 @@ public class ModerationOperations {
     }
 
     public static void addLogin(int penguinId, String username, String ip) {
-        update("INSERT INTO login_history (penguin_id, username, ip) VALUES (?, ?, ?)", penguinId, username, ip);
+        addLogin(Database.MODERN, penguinId, username, ip);
+    }
+
+    public static void addLogin(String schema, int penguinId, String username, String ip) {
+        update(Database.getDatabase(schema), "INSERT INTO login_history (penguin_id, username, ip) VALUES (?, ?, ?)", penguinId, username, ip);
     }
 
     public static List<Map<String, Object>> getLogins(int penguinId) {
@@ -174,8 +182,11 @@ public class ModerationOperations {
     }
 
     private static List<Map<String, Object>> query(String sql, Object... values) {
+        return query(Database.getDatabase(), sql, values);
+    }
+
+    private static List<Map<String, Object>> query(Connection connection, String sql, Object... values) {
         List<Map<String, Object>> rows = new ArrayList<>();
-        Connection connection = Database.getDatabase();
         try(PreparedStatement statement = prepare(connection, sql, values); ResultSet resultSet = statement.executeQuery()) {
             ResultSetMetaData columns = resultSet.getMetaData();
             while(resultSet.next()) {
@@ -203,7 +214,10 @@ public class ModerationOperations {
     }
 
     private static boolean update(String sql, Object... values) {
-        Connection connection = Database.getDatabase();
+        return update(Database.getDatabase(), sql, values);
+    }
+
+    private static boolean update(Connection connection, String sql, Object... values) {
         try(PreparedStatement statement = prepare(connection, sql, values)) {
             statement.executeUpdate();
             return true;

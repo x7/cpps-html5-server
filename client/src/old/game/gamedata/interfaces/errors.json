@@ -1,0 +1,82 @@
+{
+    "default_error": {
+        "text": "There was an error. Please try again.",
+        "code": ""
+    },
+    "server_connection_failed": {
+        "text": "Could not connect to the server. Please try again later.",
+        "code": ""
+    },
+    "login_no_username_provided": {
+        "text": "You must provide your Penguin Name to enter Club Penguin",
+        "code": "c140"
+    },
+    "login_username_too_short": {
+        "text": "Your Penguin Name is too short. Please try again",
+        "code": "c141"
+    },
+    "login_no_password_provided": {
+        "text": "You must provide your password to enter Club Penguin",
+        "code": "c130"
+    },
+    "login_password_too_short": {
+        "text": "Your password is too short. Please try again",
+        "code": "c131"
+    },
+    "login_username_not_found": {
+        "text": "Penguin not found. Try Again?",
+        "code": "s100"
+    },
+    "login_information_doesnt_match": {
+        "text": "Incorrect Password. \nNOTE: Passwords are CaSe SeNsiTIVE",
+        "code": "s101"
+    },
+    "ban_duration": {
+        "text": "Banned:\nYou are banned for the next %0 %1",
+        "code": "s601"
+    },
+    "ban_an_hour": {
+        "text": "Banned:\nYour ban will expire within the hour",
+        "code": "s602"
+    },
+    "ban_forever": {
+        "text": "Banned:\nYou are banned forever",
+        "code": "s603"
+    },
+    "create_terms": {
+        "text": "You must agree to the Club Penguin Rules and Terms of Use to create a penguin account.",
+        "code": ""
+    },
+    "create_name_missing": {
+        "text": "You need to name your penguin.",
+        "code": ""
+    },
+    "create_name_short": {
+        "text": "Penguin name is too short.",
+        "code": ""
+    },
+    "create_password_short": {
+        "text": "Password is too short.",
+        "code": ""
+    },
+    "create_name_not_allowed": {
+        "text": "That penguin name is not allowed.",
+        "code": ""
+    },
+    "create_name_taken": {
+        "text": "That penguin name is already taken.",
+        "code": ""
+    },
+    "create_passwords_match": {
+        "text": "Passwords do not match.",
+        "code": ""
+    },
+    "create_email_invalid": {
+        "text": "Invalid email address.",
+        "code": ""
+    },
+    "server_full": {
+        "text": "Sorry this server is full. Please select another server.",
+        "code": "c103"
+    }
+}

@@ -1,0 +1,24 @@
+// Connection errors start here
+export const DEFAULT_ERROR = "default_error";
+export const SERVER_CONNECTION_FAILED = "server_connection_failed";
+// Connection errors end here
+
+// Login errors start here
+export const LOGIN_NO_USERNAME_PROVIDED = "login_no_username_provided";
+export const LOGIN_USERNAME_TOO_SHORT = "login_username_too_short";
+export const LOGIN_NO_PASSWORD_PROVIDED = "login_no_password_provided";
+export const LOGIN_PASSWORD_TOO_SHORT = "login_password_too_short";
+export const LOGIN_USERNAME_NOT_FOUND = "login_username_not_found";
+export const LOGIN_INFORMATION_DOESNT_MATCH = "login_information_doesnt_match";
+// Login errors end here
+
+// Server errors start here
+export const SERVER_FULL = "server_full";
+// Server errors end here
+
+// Create errors start here
+export const CREATE_TERMS = "create_terms";
+export const CREATE_NAME_MISSING = "create_name_missing";
+export const CREATE_NAME_SHORT = "create_name_short";
+export const CREATE_PASSWORD_SHORT = "create_password_short";
+// Create errors end here

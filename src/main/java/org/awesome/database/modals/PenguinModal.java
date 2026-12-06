@@ -2,7 +2,6 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
-import org.awesome.database.Database;
 import org.awesome.util.PasswordHelper;
 
 import java.sql.Connection;
@@ -16,7 +15,7 @@ import java.util.Map;
 @DatabaseModal
 public class PenguinModal {
     @DatabaseInit(order = 0)
-    public static void createPenguinTable() throws SQLException {
+    public static void createPenguinTable(Connection connection) throws SQLException {
         String sql = """
             CREATE TABLE IF NOT EXISTS penguins (
                 id SERIAL PRIMARY KEY,
@@ -31,7 +30,6 @@ public class PenguinModal {
             CREATE UNIQUE INDEX IF NOT EXISTS penguins_username_unique ON penguins (LOWER(username));
         """;
 
-        Connection connection = Database.getDatabase();
         try(Statement statement = connection.createStatement()) {
             statement.execute(sql);
         }

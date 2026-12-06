@@ -12,13 +12,17 @@ import java.util.Map;
 
 public class PenguinOperations {
     public static PenguinData getPenguinByUsername(String username) {
+        return getPenguinByUsername(Database.MODERN, username);
+    }
+
+    public static PenguinData getPenguinByUsername(String schema, String username) {
         String sql = """
             SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background, membership
             FROM penguins
             WHERE LOWER(username) = LOWER(?);
         """;
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, username);
 
@@ -74,12 +78,16 @@ public class PenguinOperations {
     }
 
     public static boolean createPenguin(String username, String password, String email, int color) {
+        return createPenguin(Database.MODERN, username, password, email, color);
+    }
+
+    public static boolean createPenguin(String schema, String username, String password, String email, int color) {
         String sql = """
             INSERT INTO penguins (username, password, email_address, color)
             VALUES (?, ?, ?, ?);
         """;
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, username);
             statement.setString(2, PasswordHelper.hashPassword(password));

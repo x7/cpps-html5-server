@@ -1,0 +1,105 @@
+import { displayError } from "../error/errorHelper.js";
+import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_USERNAME_TOO_SHORT, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_PASSWORD_TOO_SHORT, LOGIN_USERNAME_NOT_FOUND, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes.js";
+import { MIN_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, getLengthError, toTitleCase, hideInputs, showInputs } from "../inputHelper.js";
+import { showLoading, hideLoading, switchScene } from "../loading/loadingHelper.js";
+import { SCENE_SERVER_SELECTION } from "../sceneNames.js";
+import { postApi } from "../../../network/apiHelper.js";
+
+export function setCheckbox(checkbox, checked, over = false) {
+    const frame = checked ? "login/checkboxChecked" : "login/checkbox";
+
+    checkbox.checked = checked;
+    checkbox.setFrame(over ? frame + "Over" : frame);
+}
+
+export function toggleRememberMe(scene) {
+    const rememberMe = scene.rememberMeCheckbox;
+    setCheckbox(rememberMe, !rememberMe.checked, true);
+
+    if(!rememberMe.checked) {
+        setCheckbox(scene.rememberPasswordCheckbox, false);
+    }
+}
+
+export function toggleRememberPassword(scene) {
+    if(scene.rememberPasswordCheckbox.checked) {
+        setCheckbox(scene.rememberPasswordCheckbox, false, true);
+        return;
+    }
+
+    showPrompt(scene, scene.publicPrompt);
+}
+
+export function showPrompt(scene, prompt = null) {
+    scene.publicPrompt.visible = prompt == scene.publicPrompt;
+    scene.savePrompt.visible = prompt == scene.savePrompt;
+    if(prompt == null) {
+        showInputs(scene.game);
+    }
+
+    if(prompt) {
+        hideInputs(scene.game);
+        scene.children.bringToTop(prompt);
+    }
+
+    if(scene.savePrompt.visible) {
+        scene.saveBox.play("login_save_box_play");
+        return;
+    }
+
+    scene.saveBox.stop();
+}
+
+export function savePassword(scene) {
+    setCheckbox(scene.rememberMeCheckbox, true);
+    setCheckbox(scene.rememberPasswordCheckbox, true);
+    showPrompt(scene);
+}
+
+export async function submitLogin(scene) {
+    const username = scene.usernameInput.node;
+    const password = scene.passwordInput.node;
+
+    const usernameError = getLengthError(username.value, MIN_USERNAME_LENGTH, LOGIN_NO_USERNAME_PROVIDED, LOGIN_USERNAME_TOO_SHORT);
+    if(usernameError) {
+        displayError({ key: usernameError, callback: () => username.focus() });
+        return;
+    }
+
+    const passwordError = getLengthError(password.value, MIN_PASSWORD_LENGTH, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_PASSWORD_TOO_SHORT);
+    if(passwordError) {
+        displayError({ key: passwordError, callback: () => password.focus() });
+        return;
+    }
+
+    showLoading(scene, `Logging in ${toTitleCase(username.value.trim())}`);
+
+    const response = await postApi(scene, "login", {
+        "username": username.value,
+        "password": password.value
+    });
+
+    if(response == null) {
+        return;
+    }
+
+    if(response.errorKey) {
+        hideLoading(scene, () => {
+            displayError({ key: response.errorKey, replacements: response.data ?? {}, callback: () => focusErrorInput(scene, response.errorKey) });
+        });
+        return;
+    }
+
+    switchScene(scene, SCENE_SERVER_SELECTION);
+}
+
+function focusErrorInput(scene, errorKey) {
+    if(errorKey == LOGIN_USERNAME_NOT_FOUND) {
+        scene.usernameInput.node.focus();
+        return;
+    }
+
+    if(errorKey == LOGIN_INFORMATION_DOESNT_MATCH) {
+        scene.passwordInput.node.focus();
+    }
+}

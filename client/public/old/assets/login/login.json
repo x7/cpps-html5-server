@@ -1,0 +1,882 @@
+{
+  "textures": [
+    {
+      "image": "login-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2046,
+        "h": 2030
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "login/background",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "login/backOver0001",
+          "frame": {
+            "x": 1524,
+            "y": 1418,
+            "w": 424,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 8,
+            "w": 424,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 440,
+            "h": 80
+          }
+        },
+        {
+          "filename": "login/backOver0002",
+          "frame": {
+            "x": 442,
+            "y": 1924,
+            "w": 440,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 440,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 440,
+            "h": 80
+          }
+        },
+        {
+          "filename": "login/backOver0003",
+          "frame": {
+            "x": 1524,
+            "y": 837,
+            "w": 432,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 4,
+            "w": 432,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 440,
+            "h": 80
+          }
+        },
+        {
+          "filename": "login/blocker",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "login/checkbox",
+          "frame": {
+            "x": 1958,
+            "y": 860,
+            "w": 45,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 9,
+            "w": 45,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 54,
+            "h": 54
+          }
+        },
+        {
+          "filename": "login/checkboxChecked",
+          "frame": {
+            "x": 1950,
+            "y": 1370,
+            "w": 54,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 54,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 54,
+            "h": 54
+          }
+        },
+        {
+          "filename": "login/checkboxCheckedOver",
+          "frame": {
+            "x": 1950,
+            "y": 1426,
+            "w": 54,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 54,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 54,
+            "h": 54
+          }
+        },
+        {
+          "filename": "login/checkboxOver",
+          "frame": {
+            "x": 1812,
+            "y": 1299,
+            "w": 45,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 9,
+            "w": 45,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 54,
+            "h": 54
+          }
+        },
+        {
+          "filename": "login/closeButton",
+          "frame": {
+            "x": 1958,
+            "y": 718,
+            "w": 69,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 69,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 69,
+            "h": 69
+          }
+        },
+        {
+          "filename": "login/closeButtonDown",
+          "frame": {
+            "x": 1958,
+            "y": 789,
+            "w": 69,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 69,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 69,
+            "h": 69
+          }
+        },
+        {
+          "filename": "login/closeButtonOver",
+          "frame": {
+            "x": 1950,
+            "y": 1299,
+            "w": 69,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 69,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 69,
+            "h": 69
+          }
+        },
+        {
+          "filename": "login/forgotOver0001",
+          "frame": {
+            "x": 1524,
+            "y": 1351,
+            "w": 424,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 8,
+            "w": 424,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 440,
+            "h": 81
+          }
+        },
+        {
+          "filename": "login/forgotOver0002",
+          "frame": {
+            "x": 0,
+            "y": 1924,
+            "w": 440,
+            "h": 81
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 440,
+            "h": 81
+          },
+          "sourceSize": {
+            "w": 440,
+            "h": 81
+          }
+        },
+        {
+          "filename": "login/forgotOver0003",
+          "frame": {
+            "x": 1524,
+            "y": 762,
+            "w": 432,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 4,
+            "w": 432,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 440,
+            "h": 81
+          }
+        },
+        {
+          "filename": "login/labels",
+          "frame": {
+            "x": 1522,
+            "y": 0,
+            "w": 382,
+            "h": 419
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 382,
+            "h": 419
+          },
+          "sourceSize": {
+            "w": 382,
+            "h": 419
+          }
+        },
+        {
+          "filename": "login/learnMoreButton",
+          "frame": {
+            "x": 1844,
+            "y": 654,
+            "w": 193,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 193,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 193,
+            "h": 62
+          }
+        },
+        {
+          "filename": "login/learnMoreButtonOver",
+          "frame": {
+            "x": 1524,
+            "y": 1484,
+            "w": 193,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 193,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 193,
+            "h": 62
+          }
+        },
+        {
+          "filename": "login/loginButton",
+          "frame": {
+            "x": 884,
+            "y": 1924,
+            "w": 318,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 106
+          }
+        },
+        {
+          "filename": "login/loginButtonDown",
+          "frame": {
+            "x": 1204,
+            "y": 1924,
+            "w": 318,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 106
+          }
+        },
+        {
+          "filename": "login/loginButtonOver",
+          "frame": {
+            "x": 1524,
+            "y": 654,
+            "w": 318,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 318,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 318,
+            "h": 106
+          }
+        },
+        {
+          "filename": "login/noSaveButton",
+          "frame": {
+            "x": 1524,
+            "y": 911,
+            "w": 286,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 286,
+            "h": 108
+          }
+        },
+        {
+          "filename": "login/noSaveButtonOver",
+          "frame": {
+            "x": 1524,
+            "y": 1021,
+            "w": 286,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 286,
+            "h": 108
+          }
+        },
+        {
+          "filename": "login/publicLabels",
+          "frame": {
+            "x": 1522,
+            "y": 421,
+            "w": 342,
+            "h": 231
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 342,
+            "h": 231
+          },
+          "sourceSize": {
+            "w": 342,
+            "h": 231
+          }
+        },
+        {
+          "filename": "login/publicNo",
+          "frame": {
+            "x": 1812,
+            "y": 911,
+            "w": 234,
+            "h": 95
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 234,
+            "h": 95
+          },
+          "sourceSize": {
+            "w": 234,
+            "h": 95
+          }
+        },
+        {
+          "filename": "login/publicNoOver",
+          "frame": {
+            "x": 1812,
+            "y": 1008,
+            "w": 234,
+            "h": 95
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 234,
+            "h": 95
+          },
+          "sourceSize": {
+            "w": 234,
+            "h": 95
+          }
+        },
+        {
+          "filename": "login/publicYes",
+          "frame": {
+            "x": 1812,
+            "y": 1105,
+            "w": 234,
+            "h": 95
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 234,
+            "h": 95
+          },
+          "sourceSize": {
+            "w": 234,
+            "h": 95
+          }
+        },
+        {
+          "filename": "login/publicYesOver",
+          "frame": {
+            "x": 1812,
+            "y": 1202,
+            "w": 234,
+            "h": 95
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 234,
+            "h": 95
+          },
+          "sourceSize": {
+            "w": 234,
+            "h": 95
+          }
+        },
+        {
+          "filename": "login/saveBlocker",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "login/saveButton",
+          "frame": {
+            "x": 1524,
+            "y": 1131,
+            "w": 286,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 286,
+            "h": 108
+          }
+        },
+        {
+          "filename": "login/saveButtonOver",
+          "frame": {
+            "x": 1524,
+            "y": 1241,
+            "w": 286,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 286,
+            "h": 108
+          }
+        }
+      ]
+    },
+    {
+      "image": "login-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1922,
+        "h": 2009
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "login/createAccountOver0001",
+          "frame": {
+            "x": 1066,
+            "y": 943,
+            "w": 598,
+            "h": 128
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 16,
+            "w": 598,
+            "h": 128
+          },
+          "sourceSize": {
+            "w": 622,
+            "h": 160
+          }
+        },
+        {
+          "filename": "login/createAccountOver0002",
+          "frame": {
+            "x": 1066,
+            "y": 635,
+            "w": 622,
+            "h": 160
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 622,
+            "h": 160
+          },
+          "sourceSize": {
+            "w": 622,
+            "h": 160
+          }
+        },
+        {
+          "filename": "login/createAccountOver0003",
+          "frame": {
+            "x": 1066,
+            "y": 797,
+            "w": 610,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 8,
+            "w": 610,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 622,
+            "h": 160
+          }
+        },
+        {
+          "filename": "login/page",
+          "frame": {
+            "x": 0,
+            "y": 1518,
+            "w": 876,
+            "h": 491
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 876,
+            "h": 491
+          },
+          "sourceSize": {
+            "w": 876,
+            "h": 491
+          }
+        },
+        {
+          "filename": "login/publicBox",
+          "frame": {
+            "x": 878,
+            "y": 1518,
+            "w": 725,
+            "h": 411
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 725,
+            "h": 411
+          },
+          "sourceSize": {
+            "w": 725,
+            "h": 411
+          }
+        },
+        {
+          "filename": "login/saveBox0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1064,
+            "h": 757
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1064,
+            "h": 757
+          },
+          "sourceSize": {
+            "w": 1064,
+            "h": 757
+          }
+        },
+        {
+          "filename": "login/saveBox0002",
+          "frame": {
+            "x": 0,
+            "y": 759,
+            "w": 1064,
+            "h": 757
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1064,
+            "h": 757
+          },
+          "sourceSize": {
+            "w": 1064,
+            "h": 757
+          }
+        },
+        {
+          "filename": "login/saveLabels",
+          "frame": {
+            "x": 1066,
+            "y": 0,
+            "w": 856,
+            "h": 633
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 856,
+            "h": 633
+          },
+          "sourceSize": {
+            "w": 856,
+            "h": 633
+          }
+        }
+      ]
+    },
+    {
+      "image": "login-2.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1064,
+        "h": 757
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "login/saveBox0003",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1064,
+            "h": 757
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1064,
+            "h": 757
+          },
+          "sourceSize": {
+            "w": 1064,
+            "h": 757
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

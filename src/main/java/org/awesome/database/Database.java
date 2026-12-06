@@ -15,19 +15,24 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Database {
     public static final String MODERN = "modern";
     public static final String OLD = "old";
     private static final List<String> SCHEMAS = List.of(MODERN, OLD);
-    private static Connection database;
+    private static final Map<String, Connection> connections = new HashMap<>();
 
     public static boolean connectToDatabase(String host, int port, String username, String password, String databaseName) {
-        String connectionUrl = "jdbc:postgresql://" + host + ":" + port + "/" + databaseName;
+        String connectionUrl = "jdbc:postgresql://" + host + ":" + port + "/" + databaseName + "?currentSchema=";
 
         try {
-            database = DriverManager.getConnection(connectionUrl, username, password);
+            for(String schema : SCHEMAS) {
+                connections.put(schema, DriverManager.getConnection(connectionUrl + schema, username, password));
+            }
+
             System.out.println("Successfully connected to database");
             return true;
         } catch (Exception error) {
@@ -37,13 +42,11 @@ public class Database {
     }
 
     public static Connection getDatabase() {
-        return database;
+        return getDatabase(MODERN);
     }
 
-    public static void useSchema(String schema) throws SQLException {
-        try(Statement statement = database.createStatement()) {
-            statement.execute("SET search_path TO \"" + schema + "\"");
-        }
+    public static Connection getDatabase(String schema) {
+        return connections.get(schema);
     }
 
     public static void initAll(String basePackage) throws SQLException {
@@ -67,15 +70,12 @@ public class Database {
 
         for(String schema : SCHEMAS) {
             System.out.println("Setting up the '" + schema + "' tables");
-            useSchema(schema);
-            runInitMethods(initMethods);
+            runInitMethods(initMethods, getDatabase(schema));
         }
-        
-        useSchema(MODERN);
     }
 
     private static void createSchemas() throws SQLException {
-        try(Statement statement = database.createStatement()) {
+        try(Statement statement = getDatabase().createStatement()) {
             for(String schema : SCHEMAS) {
                 statement.execute("CREATE SCHEMA IF NOT EXISTS \"" + schema + "\"");
             }
@@ -90,7 +90,7 @@ public class Database {
         """;
 
         List<String> tables = new ArrayList<>();
-        try(PreparedStatement statement = database.prepareStatement(sql)) {
+        try(PreparedStatement statement = getDatabase().prepareStatement(sql)) {
             statement.setString(1, MODERN);
             try(ResultSet resultSet = statement.executeQuery()) {
                 while(resultSet.next()) {
@@ -103,7 +103,7 @@ public class Database {
             return;
         }
 
-        try(Statement statement = database.createStatement()) {
+        try(Statement statement = getDatabase().createStatement()) {
             for(String table : tables) {
                 statement.execute("ALTER TABLE public.\"" + table + "\" SET SCHEMA \"" + MODERN + "\"");
             }
@@ -112,11 +112,11 @@ public class Database {
         System.out.println("Moved " + tables.size() + " tables from public to " + MODERN + ": " + String.join(", ", tables));
     }
 
-    private static void runInitMethods(List<Method> initMethods) {
+    private static void runInitMethods(List<Method> initMethods, Connection connection) {
         for(Method method : initMethods) {
             try {
                 method.setAccessible(true);
-                method.invoke(null);
+                method.invoke(null, connection);
             } catch (Exception error) {
                 throw new RuntimeException("Failed DB init: " + method.getDeclaringClass().getName() + "#" + method.getName(), error);
             }
@@ -129,8 +129,8 @@ public class Database {
                 continue;
             }
 
-            if(!Modifier.isStatic(method.getModifiers()) || method.getParameterCount() != 0 || method.getReturnType() != void.class) {
-                System.out.println("@DatabaseInit must be static void with no args");
+            if(!Modifier.isStatic(method.getModifiers()) || method.getParameterCount() != 1 || method.getParameterTypes()[0] != Connection.class || method.getReturnType() != void.class) {
+                System.out.println("@DatabaseInit must be static void and take a Connection");
                 continue;
             }
 

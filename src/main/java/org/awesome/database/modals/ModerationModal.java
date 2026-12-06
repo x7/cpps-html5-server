@@ -2,7 +2,6 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
-import org.awesome.database.Database;
 import org.awesome.util.PasswordHelper;
 
 import java.security.SecureRandom;
@@ -15,7 +14,7 @@ import java.sql.Statement;
 @DatabaseModal
 public class ModerationModal {
     @DatabaseInit(order = 2)
-    public static void createModerationTables() throws SQLException {
+    public static void createModerationTables(Connection connection) throws SQLException {
         String sql = """
             CREATE TABLE IF NOT EXISTS moderators (
                 id SERIAL PRIMARY KEY,
@@ -69,7 +68,6 @@ public class ModerationModal {
             );
         """;
 
-        Connection connection = Database.getDatabase();
         try(Statement statement = connection.createStatement()) {
             statement.execute(sql);
         }

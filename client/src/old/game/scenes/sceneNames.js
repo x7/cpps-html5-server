@@ -1,2 +1,9 @@
 // Scene names start here
+export const SCENE_PRELOAD = "PreloadScene";
+export const SCENE_LOADING = "LoadingScene";
 export const SCENE_START_SCREEN = "StartScene";
+export const SCENE_LOGIN = "LoginScene";
+export const SCENE_CREATE = "CreateScene";
+export const SCENE_ERROR = "ErrorScene";
+export const SCENE_SERVER_SELECTION = "ServerSelectionScene";
+export const SCENE_ROOM_TOWN = "TownScene";

@@ -2,7 +2,6 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
-import org.awesome.database.Database;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -13,7 +12,7 @@ public class SessionModal {
     public static final int SESSION_DAYS = 7;
 
     @DatabaseInit(order = 1)
-    public static void createSessionTable() throws SQLException {
+    public static void createSessionTable(Connection connection) throws SQLException {
         String sql = """
             CREATE TABLE IF NOT EXISTS sessions (
                 id SERIAL PRIMARY KEY,
@@ -24,7 +23,6 @@ public class SessionModal {
             );
         """;
 
-        Connection connection = Database.getDatabase();
         try(Statement statement = connection.createStatement()) {
             statement.execute(sql);
             statement.execute(migrateOldTable());

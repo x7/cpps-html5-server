@@ -1,0 +1,41 @@
+{
+  "textures": [
+    {
+      "image": "854-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 105,
+        "h": 83
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "icons/854",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 109,
+            "y": 117,
+            "w": 105,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 320,
+            "h": 320
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

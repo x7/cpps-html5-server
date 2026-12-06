@@ -4,7 +4,7 @@ import { displayError } from "../error/errorHelper";
 import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED } from "../error/errorTypes";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_LOGIN, SCENE_SERVER_SELECTION } from "../sceneNames.js";
-import { getApiUrl } from "../../../network/serverUrl";
+import { getApiUrl } from "../../../../shared/network/serverUrl";
 
 export async function login({ username, password, scene }) {
     const validUsername = validateUsername(username);

@@ -11,12 +11,21 @@ import java.util.List;
 import java.util.Map;
 
 public class ServerManager {
-    private static final Path serverConfig = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "servers.json");
+    private static final Path DATA = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data");
     private static final int POPULATION_BARS = 5;
     private static final int FULL_POPULATION = 6;
-    private static final Map<String, Server> servers = new LinkedHashMap<>();
 
-    private static void loadServers() {
+    public static final ServerManager MODERN = new ServerManager(DATA.resolve("servers.json"));
+    public static final ServerManager OLD = new ServerManager(DATA.resolve("old").resolve("servers.json"));
+
+    private final Path serverConfig;
+    private final Map<String, Server> servers = new LinkedHashMap<>();
+
+    private ServerManager(Path serverConfig) {
+        this.serverConfig = serverConfig;
+    }
+
+    private void loadServers() {
         if(!servers.isEmpty()) {
             return;
         }
@@ -37,20 +46,20 @@ public class ServerManager {
         }
     }
 
-    public static Server getServer(String id) {
+    public Server getServer(String id) {
         loadServers();
 
         return servers.get(id);
     }
 
     // a player can only be on one server
-    public static void removePlayer(String username) {
+    public void removePlayer(String username) {
         for(Server server : servers.values()) {
             server.removePlayer(username);
         }
     }
 
-    public static List<Map<String, Object>> getServerList() {
+    public List<Map<String, Object>> getServerList() {
         loadServers();
 
         List<Map<String, Object>> serverList = new ArrayList<>();

@@ -22,7 +22,7 @@ public class JoinServerPacket implements PacketHandler {
         Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
         String username = penguinData.get("username").toString();
 
-        Server server = ServerManager.getServer(String.valueOf(data.get("server_id")));
+        Server server = ServerManager.MODERN.getServer(String.valueOf(data.get("server_id")));
         if(server == null) {
             send(messagingTemplate, username, createResponse(ErrorKey.SERVER_CONNECTION_FAILED));
             return;
@@ -33,7 +33,7 @@ public class JoinServerPacket implements PacketHandler {
             return;
         }
 
-        ServerManager.removePlayer(username);
+        ServerManager.MODERN.removePlayer(username);
         server.addPlayer(username);
         System.out.println(username + " joined " + server.getDisplayName());
 
