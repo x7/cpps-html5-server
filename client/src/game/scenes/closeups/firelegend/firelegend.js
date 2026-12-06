@@ -11,9 +11,9 @@ export class FireLegendScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "firelegend",
-			paths: ["assets/closeups/firelegend/firelegend-pack.json"]
+			paths: ["assets/closeups/firelegend/firelegend.json"]
 		});
 	}
 

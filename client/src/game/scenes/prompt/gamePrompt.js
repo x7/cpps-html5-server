@@ -9,8 +9,8 @@ const PROMPT_FONTS = [
 ];
 
 export class GamePromptScene extends BaseScene {
-    constructor() {
-        super(SCENE_GAME_PROMPT);
+    constructor(key = SCENE_GAME_PROMPT) {
+        super(key);
     }
 
     init(data) {
@@ -22,9 +22,9 @@ export class GamePromptScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "interface",
-            paths: ["assets/interfaces/ui/interface-pack.json"]
+            paths: ["assets/interfaces/ui/interface.json"]
         });
 
         for(const font of PROMPT_FONTS) {
@@ -38,11 +38,10 @@ export class GamePromptScene extends BaseScene {
     }
 
     createContent() {
-        const buttonStyle = { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: "#ffffff" };
-
         // promptCover
         const promptCover = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
         promptCover.setOrigin(0, 0);
+        promptCover.setInteractive();
 
         // promptBg
         const promptBg = this.add.image(404, 217, "interface", "prompt_bg");
@@ -58,42 +57,28 @@ export class GamePromptScene extends BaseScene {
         });
         promptMessage.setOrigin(0.5, 0.5);
 
-        // yesBtn
-        const yesBtn = this.add.image(549, 384, "interface", "prompt_btn");
-        yesBtn.setOrigin(0, 0);
-
-        // yesText
-        const yesText = this.add.text(650.5, 439, "Yes", buttonStyle);
-        yesText.setOrigin(0.5, 0.5);
-
-        // noBtn
-        const noBtn = this.add.image(769, 384, "interface", "prompt_btn");
-        noBtn.setOrigin(0, 0);
-
-        // noText
-        const noText = this.add.text(870.5, 439, "No", buttonStyle);
-        noText.setOrigin(0.5, 0.5);
-
-        // Setting all interactives sprites starts here
-        promptCover.setInteractive();
-        yesBtn.setInteractive({ useHandCursor: true });
-        noBtn.setInteractive({ useHandCursor: true });
-        // Setting all interactives sprites ends here
-
-        // All interactive events start here
-        addButtonStates(yesBtn, "prompt_btn");
-        addButtonStates(noBtn, "prompt_btn");
-
-        yesBtn.on("pointerup", () => {
+        this.addPromptButton(549, 384, "Yes", () => {
             this.sceneManager.stop(SCENE_GAME_PROMPT);
             this.sceneManager.launch(this.targetScene);
         });
 
-        noBtn.on("pointerup", () => {
+        this.addPromptButton(769, 384, "No", () => {
             this.sceneManager.stop(SCENE_GAME_PROMPT);
         });
-        // All interactive events end here
 
         this.sceneManager.sendToTop(SCENE_GAME_PROMPT);
+    }
+
+    addPromptButton(x, y, label, onClick) {
+        const btn = this.add.image(x, y, "interface", "prompt_btn");
+        btn.setOrigin(0, 0);
+        btn.setInteractive({ useHandCursor: true });
+        addButtonStates(btn, "prompt_btn");
+        btn.on("pointerup", () => this.time.delayedCall(0, onClick));
+
+        const text = this.add.text(x + 101.5, y + 55, label, { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: "#ffffff" });
+        text.setOrigin(0.5, 0.5);
+
+        return btn;
     }
 }

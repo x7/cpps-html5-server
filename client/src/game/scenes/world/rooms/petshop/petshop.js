@@ -42,23 +42,23 @@ export class PetShopScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "petshop",
-			paths: ["assets/world/rooms/petshop/petshop-pack.json"]
+			paths: ["assets/world/rooms/petshop/petshop.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "petshop-hit-triggers",
-			paths: ["assets/world/rooms/petshop/petshop-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/petshop/petshop-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "petshoppuffles",
-			paths: ["assets/world/rooms/petshop/petshoppuffles-pack.json"]
+			paths: ["assets/world/rooms/petshop/petshoppuffles.json"]
 		});
 
 		this.assetManager.load({
@@ -773,24 +773,24 @@ export class PetShopScene extends RoomScene {
 		const petshopClipBoardButton = this.add.image(1365.8, 818.3, "petshop", "Shape_417");
 		petshopClipBoardButton.setOrigin(0, 0);
 		petshopClipBoardButton.alpha = 0.001;
-		petshopClipBoardButton.setDepth(900002);
+		petshopClipBoardButton.setDepth(950000);
 
 		// petshopClipBoardButtonUp
 		const petshopClipBoardButtonUp = this.add.image(1372.5, 830.4, "petshop", "Shape_765");
 		petshopClipBoardButtonUp.setOrigin(0, 0);
-		petshopClipBoardButtonUp.setDepth(900002);
+		petshopClipBoardButtonUp.setDepth(950000);
 
 		// petshopClipBoardButtonDownOver
 		const petshopClipBoardButtonDownOver = this.add.image(1367.4, 826.2, "petshop", "Shape_768");
 		petshopClipBoardButtonDownOver.setOrigin(0, 0);
 		petshopClipBoardButtonDownOver.visible = false;
-		petshopClipBoardButtonDownOver.setDepth(900002);
+		petshopClipBoardButtonDownOver.setDepth(950000);
 
 		// petshopClipBoardButtonUp2
 		const petshopClipBoardButtonUp2 = this.add.image(1375.9995, 834.0008, "petshop", "DefineSprite_767");
 		petshopClipBoardButtonUp2.setOrigin(0, 0);
 		petshopClipBoardButtonUp2.angle = -0.0009;
-		petshopClipBoardButtonUp2.setDepth(900002);
+		petshopClipBoardButtonUp2.setDepth(950000);
 
 		// petshopClipBoardButtonDownOver2
 		const petshopClipBoardButtonDownOver2 = this.add.image(1369.5925, 832.425, "petshop", "DefineSprite_767");
@@ -799,21 +799,24 @@ export class PetShopScene extends RoomScene {
 		petshopClipBoardButtonDownOver2.scaleY = 1.1;
 		petshopClipBoardButtonDownOver2.angle = -2.0001;
 		petshopClipBoardButtonDownOver2.visible = false;
-		petshopClipBoardButtonDownOver2.setDepth(900002);
+		petshopClipBoardButtonDownOver2.setDepth(950000);
 
 		// petshopCatalogueButton
 		const petshopCatalogueButton = this.add.image(1329.1, 682, "petshop", "Shape_771");
 		petshopCatalogueButton.setOrigin(0, 0);
 		petshopCatalogueButton.alpha = 0.001;
+		petshopCatalogueButton.setDepth(950000);
 
 		// petshopCatalogueButtonDownOver
 		const petshopCatalogueButtonDownOver = this.add.image(1329.1, 682, "petshop", "Shape_771");
 		petshopCatalogueButtonDownOver.setOrigin(0, 0);
 		petshopCatalogueButtonDownOver.visible = false;
+		petshopCatalogueButtonDownOver.setDepth(950000);
 
 		// petshopCatalogueButtonUp
 		const petshopCatalogueButtonUp = this.add.image(1370, 682, "petshop", "Shape_770");
 		petshopCatalogueButtonUp.setOrigin(0, 0);
+		petshopCatalogueButtonUp.setDepth(950000);
 
 		// petshopBlock
 		const petshopBlock = this.add.sprite(0, 0, "petshop", "DefineSprite_790/DefineSprite_790_0001");

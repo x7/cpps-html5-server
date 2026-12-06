@@ -37,16 +37,16 @@ export class PuffleHotelSpa extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "pufflehotelspa",
-			paths: ["assets/world/rooms/pufflehotelspa/pufflehotelspa-pack.json"]
+			paths: ["assets/world/rooms/pufflehotelspa/pufflehotelspa.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "pufflehotelspa-hit-triggers",
-			paths: ["assets/world/rooms/pufflehotelspa/pufflehotelspa-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/pufflehotelspa/pufflehotelspa-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -488,14 +488,14 @@ export class PuffleHotelSpa extends RoomScene {
 		pufflehotelspaQuestButton.scaleX = 0.9;
 		pufflehotelspaQuestButton.scaleY = 0.9;
 		pufflehotelspaQuestButton.alpha = 0.001;
-		pufflehotelspaQuestButton.setDepth(900001);
+		pufflehotelspaQuestButton.setDepth(950000);
 
 		// pufflehotelspaQuestButtonUp
 		const pufflehotelspaQuestButtonUp = this.add.image(1371.4, 813.1699, "pufflehotelspa", "Shape_306");
 		pufflehotelspaQuestButtonUp.setOrigin(0, 0);
 		pufflehotelspaQuestButtonUp.scaleX = 0.9;
 		pufflehotelspaQuestButtonUp.scaleY = 0.9;
-		pufflehotelspaQuestButtonUp.setDepth(900001);
+		pufflehotelspaQuestButtonUp.setDepth(950000);
 
 		// pufflehotelspaQuestButtonDownOver
 		const pufflehotelspaQuestButtonDownOver = this.add.image(1391.7057, 808.2818, "pufflehotelspa", "Shape_306");
@@ -504,7 +504,7 @@ export class PuffleHotelSpa extends RoomScene {
 		pufflehotelspaQuestButtonDownOver.scaleY = 0.9444;
 		pufflehotelspaQuestButtonDownOver.angle = 10.5537;
 		pufflehotelspaQuestButtonDownOver.visible = false;
-		pufflehotelspaQuestButtonDownOver.setDepth(900001);
+		pufflehotelspaQuestButtonDownOver.setDepth(950000);
 
 		// pufflehotelspaQuestButtonUp2
 		const pufflehotelspaQuestButtonUp2 = this.add.image(1389.5799, 816.4999, "pufflehotelspa", "DefineSprite_309");
@@ -512,7 +512,7 @@ export class PuffleHotelSpa extends RoomScene {
 		pufflehotelspaQuestButtonUp2.scaleX = 0.9;
 		pufflehotelspaQuestButtonUp2.scaleY = 0.9;
 		pufflehotelspaQuestButtonUp2.angle = -9.7195;
-		pufflehotelspaQuestButtonUp2.setDepth(900001);
+		pufflehotelspaQuestButtonUp2.setDepth(950000);
 
 		// pufflehotelspaQuestButtonDownOver2
 		const pufflehotelspaQuestButtonDownOver2 = this.add.image(1409.8298, 815.1499, "pufflehotelspa", "DefineSprite_309");
@@ -521,7 +521,7 @@ export class PuffleHotelSpa extends RoomScene {
 		pufflehotelspaQuestButtonDownOver2.scaleY = 0.9444;
 		pufflehotelspaQuestButtonDownOver2.angle = 0.834;
 		pufflehotelspaQuestButtonDownOver2.visible = false;
-		pufflehotelspaQuestButtonDownOver2.setDepth(900001);
+		pufflehotelspaQuestButtonDownOver2.setDepth(950000);
 
 		// pufflehotelspaBlock
 		const pufflehotelspaBlock = this.add.image(0, 0, "pufflehotelspa", "DefineSprite_314");

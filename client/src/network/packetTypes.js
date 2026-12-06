@@ -10,3 +10,4 @@ export const PACKET_PLAYER_CHAT = "player_chat";
 export const PACKET_THROW_SNOWBALL = "throw_snowball";
 export const PACKET_UPDATE_CLOTHING = "update_clothing";
 export const PACKET_GET_INVENTORY = "get_inventory";
+export const PACKET_BUY_ITEM = "buy_item";

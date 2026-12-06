@@ -1,1 +1,62 @@
-{"textures":[{"image":"boilerroom-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":120},"scale":1,"frames":[{"filename":"boilerRoomDanceClubTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":262,"h":96},"spriteSourceSize":{"x":0,"y":0,"w":262,"h":96},"frame":{"x":222,"y":1,"w":262,"h":96}},{"filename":"boilerRoomCaveTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":220,"h":118},"spriteSourceSize":{"x":0,"y":0,"w":220,"h":118},"frame":{"x":1,"y":1,"w":220,"h":118}}]}]}
+{
+  "textures": [
+    {
+      "image": "boilerroom-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 262,
+        "h": 215
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "boilerRoomCaveTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 220,
+            "h": 118
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 220,
+            "h": 118
+          },
+          "sourceSize": {
+            "w": 220,
+            "h": 118
+          }
+        },
+        {
+          "filename": "boilerRoomDanceClubTrigger",
+          "frame": {
+            "x": 0,
+            "y": 120,
+            "w": 262,
+            "h": 95
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 262,
+            "h": 95
+          },
+          "sourceSize": {
+            "w": 262,
+            "h": 96
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

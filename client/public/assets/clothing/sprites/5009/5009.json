@@ -1,1 +1,2015 @@
-{"textures": [{"image": "5009-0.webp", "format": "RGBA8888", "size": {"w": 2044, "h": 184}, "scale": 1, "frames": [{"filename": "clothing/5009/0", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 603, "y": 636, "w": 54, "h": 63}, "frame": {"x": 1927, "y": 0, "w": 54, "h": 63}}, {"filename": "clothing/5009/1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 615, "y": 613, "w": 51, "h": 61}, "frame": {"x": 521, "y": 76, "w": 51, "h": 61}}, {"filename": "clothing/5009/3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 684, "y": 622, "w": 38, "h": 42}, "frame": {"x": 78, "y": 140, "w": 38, "h": 42}}, {"filename": "clothing/5009/4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 683, "y": 637, "w": 52, "h": 57}, "frame": {"x": 1521, "y": 76, "w": 52, "h": 57}}, {"filename": "clothing/5009/5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 673, "y": 660, "w": 54, "h": 60}, "frame": {"x": 854, "y": 76, "w": 54, "h": 60}}, {"filename": "clothing/5009/6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 643, "y": 672, "w": 56, "h": 63}, "frame": {"x": 1811, "y": 0, "w": 56, "h": 63}}, {"filename": "clothing/5009/7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 613, "y": 660, "w": 56, "h": 66}, "frame": {"x": 1289, "y": 0, "w": 56, "h": 66}}, {"filename": "clothing/5009/8;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 602, "y": 649, "w": 56, "h": 68}, "frame": {"x": 763, "y": 0, "w": 56, "h": 68}}, {"filename": "clothing/5009/8;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 598, "y": 645, "w": 57, "h": 67}, "frame": {"x": 1055, "y": 0, "w": 57, "h": 67}}, {"filename": "clothing/5009/8;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 595, "y": 640, "w": 57, "h": 67}, "frame": {"x": 1114, "y": 0, "w": 57, "h": 67}}, {"filename": "clothing/5009/8;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 596, "y": 628, "w": 56, "h": 66}, "frame": {"x": 1347, "y": 0, "w": 56, "h": 66}}, {"filename": "clothing/5009/8;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 600, "y": 620, "w": 55, "h": 67}, "frame": {"x": 1232, "y": 0, "w": 55, "h": 67}}, {"filename": "clothing/5009/8;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 602, "y": 625, "w": 55, "h": 68}, "frame": {"x": 821, "y": 0, "w": 55, "h": 68}}, {"filename": "clothing/5009/8;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 605, "y": 629, "w": 54, "h": 68}, "frame": {"x": 878, "y": 0, "w": 54, "h": 68}}, {"filename": "clothing/5009/8;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 641, "w": 55, "h": 66}, "frame": {"x": 1463, "y": 0, "w": 55, "h": 66}}, {"filename": "clothing/5009/9;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 600, "y": 626, "w": 56, "h": 61}, "frame": {"x": 405, "y": 76, "w": 56, "h": 61}}, {"filename": "clothing/5009/9;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 602, "y": 622, "w": 56, "h": 60}, "frame": {"x": 625, "y": 76, "w": 56, "h": 60}}, {"filename": "clothing/5009/9;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 618, "w": 55, "h": 58}, "frame": {"x": 1018, "y": 76, "w": 55, "h": 58}}, {"filename": "clothing/5009/9;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 613, "y": 611, "w": 53, "h": 57}, "frame": {"x": 1356, "y": 76, "w": 53, "h": 57}}, {"filename": "clothing/5009/9;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 620, "y": 609, "w": 48, "h": 56}, "frame": {"x": 1629, "y": 76, "w": 48, "h": 56}}, {"filename": "clothing/5009/9;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 618, "y": 612, "w": 49, "h": 59}, "frame": {"x": 967, "y": 76, "w": 49, "h": 59}}, {"filename": "clothing/5009/9;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 617, "y": 612, "w": 50, "h": 64}, "frame": {"x": 1699, "y": 0, "w": 50, "h": 64}}, {"filename": "clothing/5009/9;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 610, "y": 620, "w": 52, "h": 62}, "frame": {"x": 351, "y": 76, "w": 52, "h": 62}}, {"filename": "clothing/5009/10;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 626, "y": 607, "w": 45, "h": 56}, "frame": {"x": 1679, "y": 76, "w": 45, "h": 56}}, {"filename": "clothing/5009/10;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 631, "y": 612, "w": 40, "h": 47}, "frame": {"x": 1964, "y": 76, "w": 40, "h": 47}}, {"filename": "clothing/5009/10;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 636, "y": 614, "w": 37, "h": 40}, "frame": {"x": 158, "y": 140, "w": 37, "h": 40}}, {"filename": "clothing/5009/10;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 0, "y": 0, "w": 1, "h": 1}, "frame": {"x": 273, "y": 140, "w": 1, "h": 1}}, {"filename": "clothing/5009/10;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 0, "y": 0, "w": 1, "h": 1}, "frame": {"x": 273, "y": 140, "w": 1, "h": 1}}, {"filename": "clothing/5009/10;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 0, "y": 0, "w": 1, "h": 1}, "frame": {"x": 273, "y": 140, "w": 1, "h": 1}}, {"filename": "clothing/5009/10;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 0, "y": 0, "w": 1, "h": 1}, "frame": {"x": 273, "y": 140, "w": 1, "h": 1}}, {"filename": "clothing/5009/10;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 635, "y": 621, "w": 37, "h": 39}, "frame": {"x": 197, "y": 140, "w": 37, "h": 39}}, {"filename": "clothing/5009/11;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 678, "y": 613, "w": 35, "h": 38}, "frame": {"x": 236, "y": 140, "w": 35, "h": 38}}, {"filename": "clothing/5009/11;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 682, "y": 615, "w": 37, "h": 43}, "frame": {"x": 39, "y": 140, "w": 37, "h": 43}}, {"filename": "clothing/5009/11;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 686, "y": 617, "w": 38, "h": 46}, "frame": {"x": 2006, "y": 76, "w": 38, "h": 46}}, {"filename": "clothing/5009/11;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 688, "y": 622, "w": 44, "h": 52}, "frame": {"x": 1918, "y": 76, "w": 44, "h": 52}}, {"filename": "clothing/5009/11;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 689, "y": 626, "w": 46, "h": 54}, "frame": {"x": 1827, "y": 76, "w": 46, "h": 54}}, {"filename": "clothing/5009/11;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 687, "y": 623, "w": 44, "h": 55}, "frame": {"x": 1781, "y": 76, "w": 44, "h": 55}}, {"filename": "clothing/5009/11;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 686, "y": 622, "w": 41, "h": 53}, "frame": {"x": 1875, "y": 76, "w": 41, "h": 53}}, {"filename": "clothing/5009/11;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 683, "y": 619, "w": 37, "h": 44}, "frame": {"x": 0, "y": 140, "w": 37, "h": 44}}, {"filename": "clothing/5009/12;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 681, "y": 629, "w": 53, "h": 55}, "frame": {"x": 1726, "y": 76, "w": 53, "h": 55}}, {"filename": "clothing/5009/12;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 683, "y": 632, "w": 54, "h": 57}, "frame": {"x": 1188, "y": 76, "w": 54, "h": 57}}, {"filename": "clothing/5009/12;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 685, "y": 637, "w": 55, "h": 57}, "frame": {"x": 1131, "y": 76, "w": 55, "h": 57}}, {"filename": "clothing/5009/12;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 686, "y": 648, "w": 54, "h": 58}, "frame": {"x": 1075, "y": 76, "w": 54, "h": 58}}, {"filename": "clothing/5009/12;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 683, "y": 653, "w": 54, "h": 57}, "frame": {"x": 1244, "y": 76, "w": 54, "h": 57}}, {"filename": "clothing/5009/12;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 681, "y": 649, "w": 54, "h": 57}, "frame": {"x": 1300, "y": 76, "w": 54, "h": 57}}, {"filename": "clothing/5009/12;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 679, "y": 646, "w": 53, "h": 57}, "frame": {"x": 1411, "y": 76, "w": 53, "h": 57}}, {"filename": "clothing/5009/12;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 681, "y": 637, "w": 52, "h": 57}, "frame": {"x": 1575, "y": 76, "w": 52, "h": 57}}, {"filename": "clothing/5009/13;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 660, "y": 673, "w": 56, "h": 62}, "frame": {"x": 177, "y": 76, "w": 56, "h": 62}}, {"filename": "clothing/5009/13;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 662, "y": 669, "w": 55, "h": 60}, "frame": {"x": 683, "y": 76, "w": 55, "h": 60}}, {"filename": "clothing/5009/13;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 663, "y": 666, "w": 55, "h": 59}, "frame": {"x": 910, "y": 76, "w": 55, "h": 59}}, {"filename": "clothing/5009/13;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 672, "y": 660, "w": 55, "h": 60}, "frame": {"x": 740, "y": 76, "w": 55, "h": 60}}, {"filename": "clothing/5009/13;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 680, "y": 653, "w": 56, "h": 61}, "frame": {"x": 463, "y": 76, "w": 56, "h": 61}}, {"filename": "clothing/5009/13;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 678, "y": 658, "w": 57, "h": 62}, "frame": {"x": 0, "y": 76, "w": 57, "h": 62}}, {"filename": "clothing/5009/13;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 677, "y": 664, "w": 56, "h": 62}, "frame": {"x": 235, "y": 76, "w": 56, "h": 62}}, {"filename": "clothing/5009/13;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 667, "y": 672, "w": 56, "h": 62}, "frame": {"x": 293, "y": 76, "w": 56, "h": 62}}, {"filename": "clothing/5009/14;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 627, "y": 670, "w": 60, "h": 69}, "frame": {"x": 640, "y": 0, "w": 60, "h": 69}}, {"filename": "clothing/5009/14;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 634, "y": 670, "w": 59, "h": 65}, "frame": {"x": 1520, "y": 0, "w": 59, "h": 65}}, {"filename": "clothing/5009/14;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 641, "y": 669, "w": 57, "h": 62}, "frame": {"x": 59, "y": 76, "w": 57, "h": 62}}, {"filename": "clothing/5009/14;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 652, "y": 670, "w": 57, "h": 62}, "frame": {"x": 118, "y": 76, "w": 57, "h": 62}}, {"filename": "clothing/5009/14;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 662, "y": 670, "w": 58, "h": 63}, "frame": {"x": 1751, "y": 0, "w": 58, "h": 63}}, {"filename": "clothing/5009/14;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 656, "y": 673, "w": 59, "h": 65}, "frame": {"x": 1581, "y": 0, "w": 59, "h": 65}}, {"filename": "clothing/5009/14;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 650, "y": 675, "w": 59, "h": 67}, "frame": {"x": 934, "y": 0, "w": 59, "h": 67}}, {"filename": "clothing/5009/14;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 635, "y": 674, "w": 59, "h": 69}, "frame": {"x": 702, "y": 0, "w": 59, "h": 69}}, {"filename": "clothing/5009/15;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 602, "y": 650, "w": 57, "h": 71}, "frame": {"x": 347, "y": 0, "w": 57, "h": 71}}, {"filename": "clothing/5009/15;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 608, "y": 653, "w": 57, "h": 70}, "frame": {"x": 522, "y": 0, "w": 57, "h": 70}}, {"filename": "clothing/5009/15;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 613, "y": 656, "w": 58, "h": 67}, "frame": {"x": 995, "y": 0, "w": 58, "h": 67}}, {"filename": "clothing/5009/15;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 622, "y": 665, "w": 57, "h": 67}, "frame": {"x": 1173, "y": 0, "w": 57, "h": 67}}, {"filename": "clothing/5009/15;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 629, "y": 671, "w": 57, "h": 70}, "frame": {"x": 581, "y": 0, "w": 57, "h": 70}}, {"filename": "clothing/5009/15;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 622, "y": 669, "w": 57, "h": 71}, "frame": {"x": 406, "y": 0, "w": 57, "h": 71}}, {"filename": "clothing/5009/15;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 616, "y": 667, "w": 56, "h": 72}, "frame": {"x": 289, "y": 0, "w": 56, "h": 72}}, {"filename": "clothing/5009/15;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 606, "y": 658, "w": 55, "h": 71}, "frame": {"x": 465, "y": 0, "w": 55, "h": 71}}, {"filename": "clothing/5009/16", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 646, "w": 54, "h": 63}, "frame": {"x": 1983, "y": 0, "w": 54, "h": 63}}, {"filename": "clothing/5009/17", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 612, "y": 621, "w": 49, "h": 61}, "frame": {"x": 574, "y": 76, "w": 49, "h": 61}}, {"filename": "clothing/5009/19", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 679, "y": 622, "w": 38, "h": 42}, "frame": {"x": 118, "y": 140, "w": 38, "h": 42}}, {"filename": "clothing/5009/20", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 682, "y": 637, "w": 53, "h": 57}, "frame": {"x": 1466, "y": 76, "w": 53, "h": 57}}, {"filename": "clothing/5009/21", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 674, "y": 662, "w": 55, "h": 60}, "frame": {"x": 797, "y": 76, "w": 55, "h": 60}}, {"filename": "clothing/5009/22", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 649, "y": 677, "w": 56, "h": 63}, "frame": {"x": 1869, "y": 0, "w": 56, "h": 63}}, {"filename": "clothing/5009/23", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 618, "y": 665, "w": 56, "h": 66}, "frame": {"x": 1405, "y": 0, "w": 56, "h": 66}}, {"filename": "clothing/5009/24;1", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 636, "w": 55, "h": 74}, "frame": {"x": 116, "y": 0, "w": 55, "h": 74}}, {"filename": "clothing/5009/24;2", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 636, "w": 56, "h": 74}, "frame": {"x": 0, "y": 0, "w": 56, "h": 74}}, {"filename": "clothing/5009/24;3", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 637, "w": 56, "h": 74}, "frame": {"x": 58, "y": 0, "w": 56, "h": 74}}, {"filename": "clothing/5009/24;4", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 173, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/24;5", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 231, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/24;6", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 231, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/24;7", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 231, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/24;8", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 231, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/24;9", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 231, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/24;10", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 231, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/24;11", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 231, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/24;12", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 604, "y": 638, "w": 56, "h": 73}, "frame": {"x": 231, "y": 0, "w": 56, "h": 73}}, {"filename": "clothing/5009/25", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 584, "y": 651, "w": 55, "h": 64}, "frame": {"x": 1642, "y": 0, "w": 55, "h": 64}}, {"filename": "clothing/5009/26", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 584, "y": 651, "w": 55, "h": 64}, "frame": {"x": 1642, "y": 0, "w": 55, "h": 64}}, {"filename": "clothing/5009/27", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 584, "y": 651, "w": 55, "h": 64}, "frame": {"x": 1642, "y": 0, "w": 55, "h": 64}}, {"filename": "clothing/5009/28", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 584, "y": 651, "w": 55, "h": 64}, "frame": {"x": 1642, "y": 0, "w": 55, "h": 64}}, {"filename": "clothing/5009/29", "rotated": false, "trimmed": true, "sourceSize": {"w": 1338, "h": 1338}, "spriteSourceSize": {"x": 584, "y": 651, "w": 55, "h": 64}, "frame": {"x": 1642, "y": 0, "w": 55, "h": 64}}]}], "meta": {"app": "Atlas Packer", "version": "1.0.0", "url": "https://github.com/x7/Atlas-Packer"}}
+{
+  "textures": [
+    {
+      "image": "5009-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 554,
+        "h": 554
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "clothing/5009/0",
+          "frame": {
+            "x": 348,
+            "y": 65,
+            "w": 54,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 603,
+            "y": 636,
+            "w": 54,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/1",
+          "frame": {
+            "x": 349,
+            "y": 400,
+            "w": 51,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 615,
+            "y": 613,
+            "w": 51,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/3",
+          "frame": {
+            "x": 0,
+            "y": 512,
+            "w": 38,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 684,
+            "y": 622,
+            "w": 38,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/4",
+          "frame": {
+            "x": 406,
+            "y": 319,
+            "w": 52,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 683,
+            "y": 637,
+            "w": 52,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/5",
+          "frame": {
+            "x": 404,
+            "y": 65,
+            "w": 54,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 673,
+            "y": 660,
+            "w": 54,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/6",
+          "frame": {
+            "x": 290,
+            "y": 70,
+            "w": 56,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 643,
+            "y": 672,
+            "w": 56,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/7",
+          "frame": {
+            "x": 120,
+            "y": 363,
+            "w": 56,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 613,
+            "y": 660,
+            "w": 56,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/8;1",
+          "frame": {
+            "x": 233,
+            "y": 0,
+            "w": 56,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 602,
+            "y": 649,
+            "w": 56,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/8;2",
+          "frame": {
+            "x": 61,
+            "y": 363,
+            "w": 57,
+            "h": 67
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 598,
+            "y": 645,
+            "w": 57,
+            "h": 67
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/8;3",
+          "frame": {
+            "x": 121,
+            "y": 146,
+            "w": 57,
+            "h": 67
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 595,
+            "y": 640,
+            "w": 57,
+            "h": 67
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/8;4",
+          "frame": {
+            "x": 122,
+            "y": 290,
+            "w": 56,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 596,
+            "y": 628,
+            "w": 56,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/8;5",
+          "frame": {
+            "x": 180,
+            "y": 141,
+            "w": 55,
+            "h": 67
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 600,
+            "y": 620,
+            "w": 55,
+            "h": 67
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/8;6",
+          "frame": {
+            "x": 117,
+            "y": 432,
+            "w": 55,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 602,
+            "y": 625,
+            "w": 55,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/8;7",
+          "frame": {
+            "x": 234,
+            "y": 70,
+            "w": 54,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 605,
+            "y": 629,
+            "w": 54,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/8;8",
+          "frame": {
+            "x": 178,
+            "y": 358,
+            "w": 55,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 641,
+            "w": 55,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/9;1",
+          "frame": {
+            "x": 294,
+            "y": 204,
+            "w": 56,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 600,
+            "y": 626,
+            "w": 56,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/9;2",
+          "frame": {
+            "x": 291,
+            "y": 411,
+            "w": 56,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 602,
+            "y": 622,
+            "w": 56,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/9;3",
+          "frame": {
+            "x": 174,
+            "y": 496,
+            "w": 55,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 618,
+            "w": 55,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/9;4",
+          "frame": {
+            "x": 411,
+            "y": 127,
+            "w": 53,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 613,
+            "y": 611,
+            "w": 53,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/9;5",
+          "frame": {
+            "x": 464,
+            "y": 250,
+            "w": 48,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 620,
+            "y": 609,
+            "w": 48,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/9;6",
+          "frame": {
+            "x": 460,
+            "y": 309,
+            "w": 49,
+            "h": 59
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 618,
+            "y": 612,
+            "w": 49,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/9;7",
+          "frame": {
+            "x": 292,
+            "y": 473,
+            "w": 50,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 617,
+            "y": 612,
+            "w": 50,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/9;8",
+          "frame": {
+            "x": 405,
+            "y": 0,
+            "w": 52,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 610,
+            "y": 620,
+            "w": 52,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/10;1",
+          "frame": {
+            "x": 508,
+            "y": 370,
+            "w": 45,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 626,
+            "y": 607,
+            "w": 45,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/10;2",
+          "frame": {
+            "x": 514,
+            "y": 118,
+            "w": 40,
+            "h": 47
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 631,
+            "y": 612,
+            "w": 40,
+            "h": 47
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/10;3",
+          "frame": {
+            "x": 514,
+            "y": 212,
+            "w": 37,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 636,
+            "y": 614,
+            "w": 37,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/10;4",
+          "frame": {
+            "x": 57,
+            "y": 296,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/10;5",
+          "frame": {
+            "x": 57,
+            "y": 296,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/10;6",
+          "frame": {
+            "x": 57,
+            "y": 296,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/10;7",
+          "frame": {
+            "x": 57,
+            "y": 296,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/10;8",
+          "frame": {
+            "x": 514,
+            "y": 254,
+            "w": 37,
+            "h": 39
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 635,
+            "y": 621,
+            "w": 37,
+            "h": 39
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/11;1",
+          "frame": {
+            "x": 466,
+            "y": 118,
+            "w": 35,
+            "h": 38
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 678,
+            "y": 613,
+            "w": 35,
+            "h": 38
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/11;2",
+          "frame": {
+            "x": 514,
+            "y": 167,
+            "w": 37,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 682,
+            "y": 615,
+            "w": 37,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/11;3",
+          "frame": {
+            "x": 57,
+            "y": 508,
+            "w": 38,
+            "h": 46
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 686,
+            "y": 617,
+            "w": 38,
+            "h": 46
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/11;4",
+          "frame": {
+            "x": 117,
+            "y": 502,
+            "w": 44,
+            "h": 52
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 688,
+            "y": 622,
+            "w": 44,
+            "h": 52
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/11;5",
+          "frame": {
+            "x": 508,
+            "y": 428,
+            "w": 46,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 689,
+            "y": 626,
+            "w": 46,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/11;6",
+          "frame": {
+            "x": 465,
+            "y": 186,
+            "w": 44,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 687,
+            "y": 623,
+            "w": 44,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/11;7",
+          "frame": {
+            "x": 511,
+            "y": 308,
+            "w": 41,
+            "h": 53
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 686,
+            "y": 622,
+            "w": 41,
+            "h": 53
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/11;8",
+          "frame": {
+            "x": 516,
+            "y": 0,
+            "w": 37,
+            "h": 44
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 683,
+            "y": 619,
+            "w": 37,
+            "h": 44
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/12;1",
+          "frame": {
+            "x": 453,
+            "y": 378,
+            "w": 53,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 681,
+            "y": 629,
+            "w": 53,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/12;2",
+          "frame": {
+            "x": 350,
+            "y": 329,
+            "w": 54,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 683,
+            "y": 632,
+            "w": 54,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/12;3",
+          "frame": {
+            "x": 459,
+            "y": 0,
+            "w": 55,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 685,
+            "y": 637,
+            "w": 55,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/12;4",
+          "frame": {
+            "x": 344,
+            "y": 473,
+            "w": 54,
+            "h": 58
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 686,
+            "y": 648,
+            "w": 54,
+            "h": 58
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/12;5",
+          "frame": {
+            "x": 354,
+            "y": 260,
+            "w": 54,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 683,
+            "y": 653,
+            "w": 54,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/12;6",
+          "frame": {
+            "x": 409,
+            "y": 191,
+            "w": 54,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 681,
+            "y": 649,
+            "w": 54,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/12;7",
+          "frame": {
+            "x": 460,
+            "y": 59,
+            "w": 53,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 679,
+            "y": 646,
+            "w": 53,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/12;8",
+          "frame": {
+            "x": 410,
+            "y": 250,
+            "w": 52,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 681,
+            "y": 637,
+            "w": 52,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/13;1",
+          "frame": {
+            "x": 234,
+            "y": 492,
+            "w": 56,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 660,
+            "y": 673,
+            "w": 56,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/13;2",
+          "frame": {
+            "x": 293,
+            "y": 338,
+            "w": 55,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 662,
+            "y": 669,
+            "w": 55,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/13;3",
+          "frame": {
+            "x": 354,
+            "y": 130,
+            "w": 55,
+            "h": 59
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 663,
+            "y": 666,
+            "w": 55,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/13;4",
+          "frame": {
+            "x": 297,
+            "y": 267,
+            "w": 55,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 672,
+            "y": 660,
+            "w": 55,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/13;5",
+          "frame": {
+            "x": 296,
+            "y": 135,
+            "w": 56,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 680,
+            "y": 653,
+            "w": 56,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/13;6",
+          "frame": {
+            "x": 180,
+            "y": 283,
+            "w": 57,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 678,
+            "y": 658,
+            "w": 57,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/13;7",
+          "frame": {
+            "x": 235,
+            "y": 347,
+            "w": 56,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 677,
+            "y": 664,
+            "w": 56,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/13;8",
+          "frame": {
+            "x": 239,
+            "y": 274,
+            "w": 56,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 667,
+            "y": 672,
+            "w": 56,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/14;1",
+          "frame": {
+            "x": 0,
+            "y": 152,
+            "w": 60,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 627,
+            "y": 670,
+            "w": 60,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/14;2",
+          "frame": {
+            "x": 61,
+            "y": 296,
+            "w": 59,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 634,
+            "y": 670,
+            "w": 59,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/14;3",
+          "frame": {
+            "x": 235,
+            "y": 210,
+            "w": 57,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 641,
+            "y": 669,
+            "w": 57,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/14;4",
+          "frame": {
+            "x": 237,
+            "y": 140,
+            "w": 57,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 652,
+            "y": 670,
+            "w": 57,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/14;5",
+          "frame": {
+            "x": 174,
+            "y": 431,
+            "w": 58,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 662,
+            "y": 670,
+            "w": 58,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/14;6",
+          "frame": {
+            "x": 116,
+            "y": 223,
+            "w": 59,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 656,
+            "y": 673,
+            "w": 59,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/14;7",
+          "frame": {
+            "x": 0,
+            "y": 370,
+            "w": 59,
+            "h": 67
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 650,
+            "y": 675,
+            "w": 59,
+            "h": 67
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/14;8",
+          "frame": {
+            "x": 0,
+            "y": 299,
+            "w": 59,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 635,
+            "y": 674,
+            "w": 59,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/15;1",
+          "frame": {
+            "x": 57,
+            "y": 223,
+            "w": 57,
+            "h": 71
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 602,
+            "y": 650,
+            "w": 57,
+            "h": 71
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/15;2",
+          "frame": {
+            "x": 116,
+            "y": 74,
+            "w": 57,
+            "h": 70
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 608,
+            "y": 653,
+            "w": 57,
+            "h": 70
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/15;3",
+          "frame": {
+            "x": 57,
+            "y": 439,
+            "w": 58,
+            "h": 67
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 613,
+            "y": 656,
+            "w": 58,
+            "h": 67
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/15;4",
+          "frame": {
+            "x": 175,
+            "y": 72,
+            "w": 57,
+            "h": 67
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 622,
+            "y": 665,
+            "w": 57,
+            "h": 67
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/15;5",
+          "frame": {
+            "x": 174,
+            "y": 0,
+            "w": 57,
+            "h": 70
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 629,
+            "y": 671,
+            "w": 57,
+            "h": 70
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/15;6",
+          "frame": {
+            "x": 62,
+            "y": 150,
+            "w": 57,
+            "h": 71
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 622,
+            "y": 669,
+            "w": 57,
+            "h": 71
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/15;7",
+          "frame": {
+            "x": 116,
+            "y": 0,
+            "w": 56,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 616,
+            "y": 667,
+            "w": 56,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/15;8",
+          "frame": {
+            "x": 0,
+            "y": 439,
+            "w": 55,
+            "h": 71
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 606,
+            "y": 658,
+            "w": 55,
+            "h": 71
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/16",
+          "frame": {
+            "x": 349,
+            "y": 0,
+            "w": 54,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 646,
+            "w": 54,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/17",
+          "frame": {
+            "x": 402,
+            "y": 388,
+            "w": 49,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 612,
+            "y": 621,
+            "w": 49,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/19",
+          "frame": {
+            "x": 516,
+            "y": 46,
+            "w": 38,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 679,
+            "y": 622,
+            "w": 38,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/20",
+          "frame": {
+            "x": 400,
+            "y": 463,
+            "w": 53,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 682,
+            "y": 637,
+            "w": 53,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/21",
+          "frame": {
+            "x": 352,
+            "y": 198,
+            "w": 55,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 674,
+            "y": 662,
+            "w": 55,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/22",
+          "frame": {
+            "x": 291,
+            "y": 0,
+            "w": 56,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 649,
+            "y": 677,
+            "w": 56,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/23",
+          "frame": {
+            "x": 177,
+            "y": 215,
+            "w": 56,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 618,
+            "y": 665,
+            "w": 56,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;1",
+          "frame": {
+            "x": 0,
+            "y": 223,
+            "w": 55,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 636,
+            "w": 55,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;2",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 636,
+            "w": 56,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;3",
+          "frame": {
+            "x": 0,
+            "y": 76,
+            "w": 56,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 637,
+            "w": 56,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;4",
+          "frame": {
+            "x": 58,
+            "y": 0,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;5",
+          "frame": {
+            "x": 58,
+            "y": 75,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;6",
+          "frame": {
+            "x": 58,
+            "y": 75,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;7",
+          "frame": {
+            "x": 58,
+            "y": 75,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;8",
+          "frame": {
+            "x": 58,
+            "y": 75,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;9",
+          "frame": {
+            "x": 58,
+            "y": 75,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;10",
+          "frame": {
+            "x": 58,
+            "y": 75,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;11",
+          "frame": {
+            "x": 58,
+            "y": 75,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/24;12",
+          "frame": {
+            "x": 58,
+            "y": 75,
+            "w": 56,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 604,
+            "y": 638,
+            "w": 56,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/25",
+          "frame": {
+            "x": 234,
+            "y": 426,
+            "w": 55,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 584,
+            "y": 651,
+            "w": 55,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/26",
+          "frame": {
+            "x": 234,
+            "y": 426,
+            "w": 55,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 584,
+            "y": 651,
+            "w": 55,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/27",
+          "frame": {
+            "x": 234,
+            "y": 426,
+            "w": 55,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 584,
+            "y": 651,
+            "w": 55,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/28",
+          "frame": {
+            "x": 234,
+            "y": 426,
+            "w": 55,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 584,
+            "y": 651,
+            "w": 55,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        },
+        {
+          "filename": "clothing/5009/29",
+          "frame": {
+            "x": 234,
+            "y": 426,
+            "w": 55,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 584,
+            "y": 651,
+            "w": 55,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 1338,
+            "h": 1338
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

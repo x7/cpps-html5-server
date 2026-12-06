@@ -1,1 +1,104 @@
-{"textures":[{"image":"beach-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":269},"scale":1,"frames":[{"filename":"beachLightHouseTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":176,"h":92},"spriteSourceSize":{"x":0,"y":0,"w":176,"h":92},"frame":{"x":1,"y":176,"w":176,"h":92}},{"filename":"beachPirateShipTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":270,"h":126},"spriteSourceSize":{"x":0,"y":0,"w":270,"h":126},"frame":{"x":222,"y":1,"w":270,"h":126}},{"filename":"beachSkiVillageTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":312,"h":92},"spriteSourceSize":{"x":0,"y":0,"w":312,"h":92},"frame":{"x":178,"y":176,"w":312,"h":92}},{"filename":"beachDocksTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":220,"h":174},"spriteSourceSize":{"x":0,"y":0,"w":220,"h":174},"frame":{"x":1,"y":1,"w":220,"h":174}}]}]}
+{
+  "textures": [
+    {
+      "image": "beach-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 397,
+        "h": 395
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "beachDocksTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 220,
+            "h": 173
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 220,
+            "h": 173
+          },
+          "sourceSize": {
+            "w": 220,
+            "h": 174
+          }
+        },
+        {
+          "filename": "beachLightHouseTrigger",
+          "frame": {
+            "x": 222,
+            "y": 0,
+            "w": 175,
+            "h": 92
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 175,
+            "h": 92
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 92
+          }
+        },
+        {
+          "filename": "beachPirateShipTrigger",
+          "frame": {
+            "x": 0,
+            "y": 175,
+            "w": 270,
+            "h": 126
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 270,
+            "h": 126
+          },
+          "sourceSize": {
+            "w": 270,
+            "h": 126
+          }
+        },
+        {
+          "filename": "beachSkiVillageTrigger",
+          "frame": {
+            "x": 0,
+            "y": 303,
+            "w": 311,
+            "h": 92
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 311,
+            "h": 92
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 92
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

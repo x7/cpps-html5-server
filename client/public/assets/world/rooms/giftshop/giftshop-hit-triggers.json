@@ -1,1 +1,41 @@
-{"textures":[{"image":"giftshop-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":32},"scale":1,"frames":[{"filename":"giftshopTownTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":170,"h":30},"spriteSourceSize":{"x":0,"y":0,"w":170,"h":30},"frame":{"x":1,"y":1,"w":170,"h":30}}]}]}
+{
+  "textures": [
+    {
+      "image": "giftshop-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 170,
+        "h": 30
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "giftshopTownTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 30
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 30
+          },
+          "sourceSize": {
+            "w": 170,
+            "h": 30
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

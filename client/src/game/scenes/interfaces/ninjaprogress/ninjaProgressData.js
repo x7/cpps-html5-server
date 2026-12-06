@@ -144,7 +144,7 @@ export const SCROLL_LISTS = {
         frame: "sagaThumbs",
         position: { x: 186, y: 312 },
         view: { x: 159.3, y: 274.3, width: 983.7, height: 420 },
-        track: { x: 1116, top: 272, bottom: 680 }
+        track: { x: 1116, top: 298, bottom: 680 }
     },
     snowItems: {
         frame: "snowItems",

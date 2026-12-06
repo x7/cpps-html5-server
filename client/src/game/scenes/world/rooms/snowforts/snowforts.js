@@ -23,23 +23,23 @@ export class SnowFortsScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "snowforts",
-			paths: ["assets/world/rooms/snowforts/snowforts-pack.json"]
+			paths: ["assets/world/rooms/snowforts/snowforts.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "snowforts-hit-triggers",
-			paths: ["assets/world/rooms/snowforts/snowforts-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/snowforts/snowforts-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "snowfortsclock",
-			paths: ["assets/world/rooms/snowforts/snowfortsclock-pack.json"]
+			paths: ["assets/world/rooms/snowforts/snowfortsclock.json"]
 		});
 
 		this.assetManager.load({

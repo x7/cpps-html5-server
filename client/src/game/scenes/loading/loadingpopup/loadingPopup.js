@@ -19,16 +19,23 @@ export class LoadingPopupScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "loadingpopup",
-            paths: ["assets/loading/popup/loadingpopup-pack.json"]
+            paths: ["assets/loading/popup/loadingpopup.json"]
         });
 
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "load",
-            paths: ["assets/loading/load-pack.json"]
+            paths: ["assets/loading/load.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.ANIMATION,
+            name: "load-animations",
+            paths: ["assets/loading/load-animations.json"]
         });
     }
 

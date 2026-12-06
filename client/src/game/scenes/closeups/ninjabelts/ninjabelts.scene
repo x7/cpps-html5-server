@@ -4,7 +4,7 @@
  "objects": [
   {
    "id": "o1",
-   "name": "ninjabelts_blocker",
+   "name": "ninjabeltsBlocker",
    "x": 760,
    "y": 480,
    "angle": 0,
@@ -19,11 +19,12 @@
    "fill": "#000000",
    "fillAlpha": 0.001,
    "stroke": "#ffffff",
+   "strokeAlpha": 1,
    "strokeWidth": 0
   },
   {
    "id": "o2",
-   "name": "ninjabelts_legend",
+   "name": "ninjabeltsLegend",
    "x": 494,
    "y": 35,
    "angle": 0,
@@ -33,7 +34,7 @@
    "scaleX": 1,
    "scaleY": 1,
    "type": "image",
-   "asset": "assets/closeups/ninjabelts/ninjabelts.json",
+   "asset": "assets/ninjabelts.json",
    "frame": "ninjabelts/legend",
    "originX": 0,
    "originY": 0,
@@ -43,7 +44,7 @@
   },
   {
    "id": "o3",
-   "name": "ninjabelts_close_button",
+   "name": "ninjabeltsCloseButton",
    "x": 945,
    "y": 48,
    "angle": 0,
@@ -53,7 +54,7 @@
    "scaleX": 1,
    "scaleY": 1,
    "type": "image",
-   "asset": "assets/closeups/ninjabelts/ninjabelts.json",
+   "asset": "assets/ninjabelts.json",
    "frame": "ninjabelts/close",
    "originX": 0,
    "originY": 0,

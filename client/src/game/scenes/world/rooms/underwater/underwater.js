@@ -18,16 +18,16 @@ export class UnderwaterScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "underwater",
-			paths: ["assets/world/rooms/underwater/underwater-pack.json"]
+			paths: ["assets/world/rooms/underwater/underwater.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "underwater-hit-triggers",
-			paths: ["assets/world/rooms/underwater/underwater-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/underwater/underwater-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

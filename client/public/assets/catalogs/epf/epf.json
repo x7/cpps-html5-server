@@ -4,198 +4,198 @@
       "image": "epf-0.webp",
       "format": "RGBA8888",
       "size": {
-        "w": 2048,
-        "h": 1739
+        "w": 1852,
+        "h": 1669
       },
       "scale": 1,
       "frames": [
         {
-          "filename": "epf_base",
+          "filename": "epf_bar",
+          "frame": {
+            "x": 1832,
+            "y": 0,
+            "w": 20,
+            "h": 136
+          },
           "rotated": false,
           "trimmed": false,
-          "sourceSize": {
-            "w": 1520,
-            "h": 960
-          },
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
-            "w": 1520,
-            "h": 960
+            "w": 20,
+            "h": 136
           },
-          "frame": {
-            "x": 0,
-            "y": 0,
-            "w": 1520,
-            "h": 960
+          "sourceSize": {
+            "w": 20,
+            "h": 136
           }
         },
         {
-          "filename": "epf_list1_content",
+          "filename": "epf_base",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
           "rotated": false,
           "trimmed": false,
-          "sourceSize": {
-            "w": 859,
-            "h": 707
-          },
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
-            "w": 859,
-            "h": 707
+            "w": 1520,
+            "h": 960
           },
-          "frame": {
-            "x": 0,
-            "y": 962,
-            "w": 859,
-            "h": 707
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
           }
         },
         {
           "filename": "epf_list1",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
-            "w": 951,
-            "h": 583
-          },
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 951,
-            "h": 583
-          },
           "frame": {
             "x": 861,
             "y": 962,
             "w": 951,
             "h": 583
-          }
-        },
-        {
-          "filename": "epf_bar",
+          },
           "rotated": false,
           "trimmed": false,
-          "sourceSize": {
-            "w": 20,
-            "h": 136
-          },
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
-            "w": 20,
-            "h": 136
+            "w": 951,
+            "h": 583
           },
+          "sourceSize": {
+            "w": 951,
+            "h": 583
+          }
+        },
+        {
+          "filename": "epf_list1_content",
           "frame": {
-            "x": 1814,
+            "x": 0,
             "y": 962,
-            "w": 20,
-            "h": 136
+            "w": 859,
+            "h": 707
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 859,
+            "h": 707
+          },
+          "sourceSize": {
+            "w": 859,
+            "h": 707
           }
         },
         {
           "filename": "epf_tab1",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
+          "frame": {
+            "x": 1522,
+            "y": 0,
             "w": 308,
             "h": 68
           },
+          "rotated": false,
+          "trimmed": false,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
             "w": 308,
             "h": 68
           },
-          "frame": {
-            "x": 0,
-            "y": 1671,
+          "sourceSize": {
             "w": 308,
             "h": 68
           }
         },
         {
           "filename": "epf_tab2",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
+          "frame": {
+            "x": 1522,
+            "y": 70,
             "w": 308,
             "h": 68
           },
+          "rotated": false,
+          "trimmed": false,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
             "w": 308,
             "h": 68
           },
-          "frame": {
-            "x": 310,
-            "y": 1671,
-            "w": 308,
-            "h": 68
-          }
-        },
-        {
-          "filename": "epf_tab4",
-          "rotated": false,
-          "trimmed": false,
           "sourceSize": {
-            "w": 308,
-            "h": 68
-          },
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 68
-          },
-          "frame": {
-            "x": 620,
-            "y": 1671,
-            "w": 308,
-            "h": 68
-          }
-        },
-        {
-          "filename": "epf_tab5",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
-            "w": 308,
-            "h": 68
-          },
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 308,
-            "h": 68
-          },
-          "frame": {
-            "x": 930,
-            "y": 1671,
             "w": 308,
             "h": 68
           }
         },
         {
           "filename": "epf_tab3",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
+          "frame": {
+            "x": 1522,
+            "y": 280,
             "w": 308,
             "h": 67
           },
+          "rotated": false,
+          "trimmed": false,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
             "w": 308,
             "h": 67
           },
-          "frame": {
-            "x": 1240,
-            "y": 1671,
+          "sourceSize": {
             "w": 308,
             "h": 67
+          }
+        },
+        {
+          "filename": "epf_tab4",
+          "frame": {
+            "x": 1522,
+            "y": 140,
+            "w": 308,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 68
+          }
+        },
+        {
+          "filename": "epf_tab5",
+          "frame": {
+            "x": 1522,
+            "y": 210,
+            "w": 308,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 308,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 308,
+            "h": 68
           }
         }
       ]
@@ -204,91 +204,91 @@
       "image": "epf-1.webp",
       "format": "RGBA8888",
       "size": {
-        "w": 2048,
+        "w": 1904,
         "h": 1168
       },
       "scale": 1,
       "frames": [
         {
           "filename": "epf_list2",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
+          "frame": {
+            "x": 0,
+            "y": 0,
             "w": 951,
             "h": 583
           },
+          "rotated": false,
+          "trimmed": false,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
             "w": 951,
             "h": 583
           },
-          "frame": {
-            "x": 0,
-            "y": 0,
+          "sourceSize": {
             "w": 951,
             "h": 583
           }
         },
         {
           "filename": "epf_list3",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
+          "frame": {
+            "x": 953,
+            "y": 0,
             "w": 951,
             "h": 583
           },
+          "rotated": false,
+          "trimmed": false,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
             "w": 951,
             "h": 583
           },
-          "frame": {
-            "x": 953,
-            "y": 0,
+          "sourceSize": {
             "w": 951,
             "h": 583
           }
         },
         {
           "filename": "epf_list4",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
+          "frame": {
+            "x": 0,
+            "y": 585,
             "w": 951,
             "h": 583
           },
+          "rotated": false,
+          "trimmed": false,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
             "w": 951,
             "h": 583
           },
-          "frame": {
-            "x": 0,
-            "y": 585,
+          "sourceSize": {
             "w": 951,
             "h": 583
           }
         },
         {
           "filename": "epf_list5",
-          "rotated": false,
-          "trimmed": false,
-          "sourceSize": {
+          "frame": {
+            "x": 953,
+            "y": 585,
             "w": 951,
             "h": 583
           },
+          "rotated": false,
+          "trimmed": false,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
             "w": 951,
             "h": 583
           },
-          "frame": {
-            "x": 953,
-            "y": 585,
+          "sourceSize": {
             "w": 951,
             "h": 583
           }
@@ -297,7 +297,8 @@
     }
   ],
   "meta": {
-    "app": "https://www.codeandweb.com/texturepacker",
-    "version": "3.0"
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
   }
 }

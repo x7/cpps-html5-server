@@ -1,1 +1,104 @@
-{"textures":[{"image":"forest-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":315},"scale":1,"frames":[{"filename":"forestUndergroundTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":140,"h":98},"spriteSourceSize":{"x":0,"y":0,"w":140,"h":98},"frame":{"x":1,"y":216,"w":140,"h":98}},{"filename":"forestPlazaTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":166,"h":82},"spriteSourceSize":{"x":0,"y":0,"w":166,"h":82},"frame":{"x":142,"y":216,"w":166,"h":82}},{"filename":"forestMineShackTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":180,"h":82},"spriteSourceSize":{"x":0,"y":0,"w":180,"h":82},"frame":{"x":309,"y":216,"w":180,"h":82}},{"filename":"forestCoveTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":454,"h":214},"spriteSourceSize":{"x":0,"y":0,"w":454,"h":214},"frame":{"x":1,"y":1,"w":454,"h":214}}]}]}
+{
+  "textures": [
+    {
+      "image": "forest-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 453,
+        "h": 398
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "forestCoveTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 453,
+            "h": 214
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 453,
+            "h": 214
+          },
+          "sourceSize": {
+            "w": 454,
+            "h": 214
+          }
+        },
+        {
+          "filename": "forestMineShackTrigger",
+          "frame": {
+            "x": 0,
+            "y": 216,
+            "w": 180,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 180,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 180,
+            "h": 82
+          }
+        },
+        {
+          "filename": "forestPlazaTrigger",
+          "frame": {
+            "x": 141,
+            "y": 300,
+            "w": 165,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 165,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 166,
+            "h": 82
+          }
+        },
+        {
+          "filename": "forestUndergroundTrigger",
+          "frame": {
+            "x": 0,
+            "y": 300,
+            "w": 139,
+            "h": 98
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 139,
+            "h": 98
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 98
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

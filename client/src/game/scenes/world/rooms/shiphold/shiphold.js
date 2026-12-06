@@ -23,16 +23,16 @@ export class ShipHoldScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "shiphold",
-			paths: ["assets/world/rooms/shiphold/shiphold-pack.json"]
+			paths: ["assets/world/rooms/shiphold/shiphold.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "shiphold-hit-triggers",
-			paths: ["assets/world/rooms/shiphold/shiphold-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/shiphold/shiphold-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -145,7 +145,7 @@ export class ShipHoldScene extends RoomScene {
 		// shipholdCatalogueButton
 		const shipholdCatalogueButton = this.add.image(1362, 819, "shiphold", "catalogueButton");
 		shipholdCatalogueButton.setOrigin(0, 0);
-		shipholdCatalogueButton.setDepth(900001);
+		shipholdCatalogueButton.setDepth(950000);
 
 		// shipHoldWalkingTriggerPng
 		const shipHoldWalkingTriggerPng = this.physics.add.sprite(760, 480, "ship_hold_walking_trigger");

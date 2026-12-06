@@ -2,8 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_GIFT_SHOP } from "../../sceneNames";
-import { hideCatalogSecrets, selectCatalogColour, selectCatalogHoodie, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+import { addCatalogSecretStars, buyCatalogItem, hideCatalogSecrets, loadCatalogSecretStars, selectCatalogColour, selectCatalogHoodie, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
 
 const EYES_ITEMS = {
 	1: 2109,
@@ -28,10 +27,12 @@ export class GiftShopCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "giftcatalog",
-			paths: ["assets/catalogs/giftshop/giftcatalog-pack.json"]
+			paths: ["assets/catalogs/giftshop/giftcatalog.json"]
 		});
+
+		loadCatalogSecretStars(this);
 
 		this.assetManager.load({
 			scene: this,
@@ -41,8 +42,14 @@ export class GiftShopCatalogScene extends BaseScene {
 		});
 	}
 
+	turnPage(pages, amount) {
+		this.page11SecretCount = 0;
+		turnCatalogPage(this, pages, amount);
+	}
+
 	createContent() {
 		this.catalogPage = 0;
+		this.page11SecretCount = 0;
 
 		// giftshopcatalogOverlay
 		const giftshopcatalogOverlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
@@ -422,6 +429,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage5SecretButton
 		const giftshopcatalogPage5SecretButton = this.add.zone(551, 421.5, 100, 105);
 		giftshopcatalogPage5SecretButton.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage5SecretButton);
 
 		// giftshopcatalogPage6
 		const giftshopcatalogPage6 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page6");
@@ -443,6 +451,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage6SecretButton
 		const giftshopcatalogPage6SecretButton = this.add.zone(1368.5, 96.5, 101, 105);
 		giftshopcatalogPage6SecretButton.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage6SecretButton);
 
 		// giftshopcatalogPage7
 		const giftshopcatalogPage7 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page7");
@@ -480,6 +489,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage7SecretButton
 		const giftshopcatalogPage7SecretButton = this.add.zone(1014.5, 827.5, 101, 105);
 		giftshopcatalogPage7SecretButton.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage7SecretButton);
 
 		// giftshopcatalogPage8
 		const giftshopcatalogPage8 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page8");
@@ -529,10 +539,12 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage8Secret12Button
 		const giftshopcatalogPage8Secret12Button = this.add.zone(242, 285, 100, 104);
 		giftshopcatalogPage8Secret12Button.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage8Secret12Button);
 
 		// giftshopcatalogPage8Secret13Button
 		const giftshopcatalogPage8Secret13Button = this.add.zone(1428.5, 333, 101, 104);
 		giftshopcatalogPage8Secret13Button.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage8Secret13Button);
 
 		// giftshopcatalogPage9
 		const giftshopcatalogPage9 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page9");
@@ -856,6 +868,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage11SecretButton
 		const giftshopcatalogPage11SecretButton = this.add.zone(827, 487, 100, 104);
 		giftshopcatalogPage11SecretButton.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage11SecretButton);
 
 		// giftshopcatalogPage12
 		const giftshopcatalogPage12 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page12");
@@ -886,6 +899,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage13SecretButton
 		const giftshopcatalogPage13SecretButton = this.add.zone(398.5, 495, 101, 104);
 		giftshopcatalogPage13SecretButton.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage13SecretButton);
 
 		// giftshopcatalogPage14
 		const giftshopcatalogPage14 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page14");
@@ -1068,6 +1082,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage19SecretButton
 		const giftshopcatalogPage19SecretButton = this.add.zone(1192, 218, 98, 104);
 		giftshopcatalogPage19SecretButton.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage19SecretButton);
 
 		// giftshopcatalogPage20
 		const giftshopcatalogPage20 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page20");
@@ -1134,6 +1149,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage21SecretButton
 		const giftshopcatalogPage21SecretButton = this.add.zone(672.5, 615.5, 101, 107);
 		giftshopcatalogPage21SecretButton.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage21SecretButton);
 
 		// giftshopcatalogPage22
 		const giftshopcatalogPage22 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page22");
@@ -1163,6 +1179,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		// giftshopcatalogPage22SecretButton
 		const giftshopcatalogPage22SecretButton = this.add.zone(220.5, 841.5, 103, 105);
 		giftshopcatalogPage22SecretButton.visible = false;
+		addCatalogSecretStars(this, giftshopcatalogPage22SecretButton);
 
 		// giftshopcatalogPage23
 		const giftshopcatalogPage23 = this.add.image(7, 0, "giftcatalog", "giftcatalog/page23");
@@ -1523,11 +1540,12 @@ export class GiftShopCatalogScene extends BaseScene {
 		giftshopcatalogCoverCoins.setOrigin(0, 0);
 
 		// giftshopcatalogCoverCoinsText
-		const giftshopcatalogCoverCoinsText = this.add.text(635, 935.6, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		const giftshopcatalogCoverCoinsText = this.add.text(637, 923.5, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontStyle: "italic",
 			fontSize: "26px",
-			color: "#663300"
+			color: "#663300",
+			padding: { x: 6 }
 		});
 		giftshopcatalogCoverCoinsText.setOrigin(0.5, 0.5);
 
@@ -1537,11 +1555,12 @@ export class GiftShopCatalogScene extends BaseScene {
 		giftshopcatalogCoins.visible = false;
 
 		// giftshopcatalogCoinsText
-		const giftshopcatalogCoinsText = this.add.text(968, 935.6, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		const giftshopcatalogCoinsText = this.add.text(970, 923.5, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontStyle: "italic",
 			fontSize: "26px",
-			color: "#663300"
+			color: "#663300",
+			padding: { x: 6 }
 		});
 		giftshopcatalogCoinsText.setOrigin(0.5, 0.5);
 		giftshopcatalogCoinsText.visible = false;
@@ -1659,6 +1678,28 @@ export class GiftShopCatalogScene extends BaseScene {
 		const giftshopcatalogSecret13Item21015BuyButton = this.add.zone(764.5, 524.5, 133, 45);
 		giftshopcatalogSecret13Item21015BuyButton.visible = false;
 
+		// giftshopcatalogPage11Secret
+		const giftshopcatalogPage11Secret = this.add.image(453, 173, "giftcatalog", "giftcatalog/page11Secret");
+		giftshopcatalogPage11Secret.setOrigin(0, 0);
+		giftshopcatalogPage11Secret.visible = false;
+
+		// giftshopcatalogPage11SecretItem452BuyButton
+		const giftshopcatalogPage11SecretItem452BuyButton = this.add.zone(863, 620.5, 159, 48);
+		giftshopcatalogPage11SecretItem452BuyButton.visible = false;
+
+		// giftshopcatalogPage11SecretGold
+		const giftshopcatalogPage11SecretGold = this.add.image(453, 173, "giftcatalog", "giftcatalog/page11SecretGold");
+		giftshopcatalogPage11SecretGold.setOrigin(0, 0);
+		giftshopcatalogPage11SecretGold.visible = false;
+
+		// giftshopcatalogPage11SecretGoldItem456BuyButton
+		const giftshopcatalogPage11SecretGoldItem456BuyButton = this.add.zone(875, 655.5, 159, 48);
+		giftshopcatalogPage11SecretGoldItem456BuyButton.visible = false;
+
+		// giftshopcatalogPage11SecretCloseButton
+		const giftshopcatalogPage11SecretCloseButton = this.add.zone(1054, 199.5, 52, 52);
+		giftshopcatalogPage11SecretCloseButton.visible = false;
+
 		// giftshopcatalogSecretCloseButton
 		const giftshopcatalogSecretCloseButton = this.add.zone(1047, 90, 52, 52);
 		giftshopcatalogSecretCloseButton.visible = false;
@@ -1706,7 +1747,9 @@ export class GiftShopCatalogScene extends BaseScene {
 			10: [giftshopcatalogSecretOverlay, giftshopcatalogSecret10, giftshopcatalogSecret10Item24278BuyButton, giftshopcatalogSecretCloseButton],
 			11: [giftshopcatalogSecretOverlay, giftshopcatalogSecret11, giftshopcatalogSecret11Item21001BuyButton, giftshopcatalogSecretCloseButton],
 			12: [giftshopcatalogSecretOverlay, giftshopcatalogSecret12, giftshopcatalogSecret12Item21000BuyButton, giftshopcatalogSecretCloseButton],
-			13: [giftshopcatalogSecretOverlay, giftshopcatalogSecret13, giftshopcatalogSecret13Item21015BuyButton, giftshopcatalogSecretCloseButton]
+			13: [giftshopcatalogSecretOverlay, giftshopcatalogSecret13, giftshopcatalogSecret13Item21015BuyButton, giftshopcatalogSecretCloseButton],
+			page11: [giftshopcatalogSecretOverlay, giftshopcatalogPage11Secret, giftshopcatalogPage11SecretItem452BuyButton, giftshopcatalogPage11SecretCloseButton],
+			page11Gold: [giftshopcatalogSecretOverlay, giftshopcatalogPage11SecretGold, giftshopcatalogPage11SecretGoldItem456BuyButton, giftshopcatalogPage11SecretCloseButton]
 		};
 
 		// Setting all interactives sprites starts here
@@ -1948,6 +1991,9 @@ export class GiftShopCatalogScene extends BaseScene {
 		giftshopcatalogSecret12Item21000BuyButton.setInteractive({ useHandCursor: true });
 		giftshopcatalogSecret13Item21015BuyButton.setInteractive({ useHandCursor: true });
 		giftshopcatalogSecretCloseButton.setInteractive({ useHandCursor: true });
+		giftshopcatalogPage11SecretItem452BuyButton.setInteractive({ useHandCursor: true });
+		giftshopcatalogPage11SecretGoldItem456BuyButton.setInteractive({ useHandCursor: true });
+		giftshopcatalogPage11SecretCloseButton.setInteractive({ useHandCursor: true });
 		giftshopcatalogPage10EyesStyle1Button.setInteractive({ useHandCursor: true });
 		giftshopcatalogPage10EyesStyle2Button.setInteractive({ useHandCursor: true });
 		giftshopcatalogPage10EyesStyle3Button.setInteractive({ useHandCursor: true });
@@ -1967,1057 +2013,855 @@ export class GiftShopCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		giftshopcatalogPage2Item1BuyButton.on("pointerup", () => {
-			// TODO: buy item 1
-			showFeatureNotAdded();
+			buyCatalogItem(1);
 		});
 
 		giftshopcatalogPage2Item2BuyButton.on("pointerup", () => {
-			// TODO: buy item 2
-			showFeatureNotAdded();
+			buyCatalogItem(2);
 		});
 
 		giftshopcatalogPage2Item3BuyButton.on("pointerup", () => {
-			// TODO: buy item 3
-			showFeatureNotAdded();
+			buyCatalogItem(3);
 		});
 
 		giftshopcatalogPage2Item4BuyButton.on("pointerup", () => {
-			// TODO: buy item 4
-			showFeatureNotAdded();
+			buyCatalogItem(4);
 		});
 
 		giftshopcatalogPage2Item5BuyButton.on("pointerup", () => {
-			// TODO: buy item 5
-			showFeatureNotAdded();
+			buyCatalogItem(5);
 		});
 
 		giftshopcatalogPage2Item6BuyButton.on("pointerup", () => {
-			// TODO: buy item 6
-			showFeatureNotAdded();
+			buyCatalogItem(6);
 		});
 
 		giftshopcatalogPage2Item7BuyButton.on("pointerup", () => {
-			// TODO: buy item 7
-			showFeatureNotAdded();
+			buyCatalogItem(7);
 		});
 
 		giftshopcatalogPage2Item8BuyButton.on("pointerup", () => {
-			// TODO: buy item 8
-			showFeatureNotAdded();
+			buyCatalogItem(8);
 		});
 
 		giftshopcatalogPage2Item9BuyButton.on("pointerup", () => {
-			// TODO: buy item 9
-			showFeatureNotAdded();
+			buyCatalogItem(9);
 		});
 
 		giftshopcatalogPage2Item10BuyButton.on("pointerup", () => {
-			// TODO: buy item 10
-			showFeatureNotAdded();
+			buyCatalogItem(10);
 		});
 
 		giftshopcatalogPage2Item11BuyButton.on("pointerup", () => {
-			// TODO: buy item 11
-			showFeatureNotAdded();
+			buyCatalogItem(11);
 		});
 
 		giftshopcatalogPage2Item12BuyButton.on("pointerup", () => {
-			// TODO: buy item 12
-			showFeatureNotAdded();
+			buyCatalogItem(12);
 		});
 
 		giftshopcatalogPage2Item13BuyButton.on("pointerup", () => {
-			// TODO: buy item 13
-			showFeatureNotAdded();
+			buyCatalogItem(13);
 		});
 
 		giftshopcatalogPage2Item15BuyButton.on("pointerup", () => {
-			// TODO: buy item 15
-			showFeatureNotAdded();
+			buyCatalogItem(15);
 		});
 
 		giftshopcatalogPage2Item16BuyButton.on("pointerup", () => {
-			// TODO: buy item 16
-			showFeatureNotAdded();
+			buyCatalogItem(16);
 		});
 
 		giftshopcatalogPage3Item9300BuyButton.on("pointerup", () => {
-			// TODO: buy item 9300
-			showFeatureNotAdded();
+			buyCatalogItem(9300);
 		});
 
 		giftshopcatalogPage3Item9301BuyButton.on("pointerup", () => {
-			// TODO: buy item 9301
-			showFeatureNotAdded();
+			buyCatalogItem(9301);
 		});
 
 		giftshopcatalogPage3Item9129BuyButton.on("pointerup", () => {
-			// TODO: buy item 9129
-			showFeatureNotAdded();
+			buyCatalogItem(9129);
 		});
 
 		giftshopcatalogPage3Item9148BuyButton.on("pointerup", () => {
-			// TODO: buy item 9148
-			showFeatureNotAdded();
+			buyCatalogItem(9148);
 		});
 
 		giftshopcatalogPage3Item9298BuyButton.on("pointerup", () => {
-			// TODO: buy item 9298
-			showFeatureNotAdded();
+			buyCatalogItem(9298);
 		});
 
 		giftshopcatalogPage3Item9299BuyButton.on("pointerup", () => {
-			// TODO: buy item 9299
-			showFeatureNotAdded();
+			buyCatalogItem(9299);
 		});
 
 		giftshopcatalogPage3Item9248BuyButton.on("pointerup", () => {
-			// TODO: buy item 9248
-			showFeatureNotAdded();
+			buyCatalogItem(9248);
 		});
 
 		giftshopcatalogPage3Item9264BuyButton.on("pointerup", () => {
-			// TODO: buy item 9264
-			showFeatureNotAdded();
+			buyCatalogItem(9264);
 		});
 
 		giftshopcatalogPage4Item210BuyButton.on("pointerup", () => {
-			// TODO: buy item 210
-			showFeatureNotAdded();
+			buyCatalogItem(210);
 		});
 
 		giftshopcatalogPage4Item1539BuyButton.on("pointerup", () => {
-			// TODO: buy item 1539
-			showFeatureNotAdded();
+			buyCatalogItem(1539);
 		});
 
 		giftshopcatalogPage4Item717BuyButton.on("pointerup", () => {
-			// TODO: buy item 717
-			showFeatureNotAdded();
+			buyCatalogItem(717);
 		});
 
 		giftshopcatalogPage4Item3154BuyButton.on("pointerup", () => {
-			// TODO: buy item 3154
-			showFeatureNotAdded();
+			buyCatalogItem(3154);
 		});
 
 		giftshopcatalogPage4Item713BuyButton.on("pointerup", () => {
-			// TODO: buy item 713
-			showFeatureNotAdded();
+			buyCatalogItem(713);
 		});
 
 		giftshopcatalogPage4Item653BuyButton.on("pointerup", () => {
-			// TODO: buy item 653
-			showFeatureNotAdded();
+			buyCatalogItem(653);
 		});
 
 		giftshopcatalogPage4Item203BuyButton.on("pointerup", () => {
-			// TODO: buy item 203
-			showFeatureNotAdded();
+			buyCatalogItem(203);
 		});
 
 		giftshopcatalogPage5Item21020BuyButton.on("pointerup", () => {
-			// TODO: buy item 21020
-			showFeatureNotAdded();
+			buyCatalogItem(21020);
 		});
 
 		giftshopcatalogPage5Item24303BuyButton.on("pointerup", () => {
-			// TODO: buy item 24303
-			showFeatureNotAdded();
+			buyCatalogItem(24303);
 		});
 
 		giftshopcatalogPage5Item5527BuyButton.on("pointerup", () => {
-			// TODO: buy item 5527
-			showFeatureNotAdded();
+			buyCatalogItem(5527);
 		});
 
 		giftshopcatalogPage6Item21016BuyButton.on("pointerup", () => {
-			// TODO: buy item 21016
-			showFeatureNotAdded();
+			buyCatalogItem(21016);
 		});
 
 		giftshopcatalogPage6Item24300BuyButton.on("pointerup", () => {
-			// TODO: buy item 24300
-			showFeatureNotAdded();
+			buyCatalogItem(24300);
 		});
 
 		giftshopcatalogPage6Item5528BuyButton.on("pointerup", () => {
-			// TODO: buy item 5528
-			showFeatureNotAdded();
+			buyCatalogItem(5528);
 		});
 
 		giftshopcatalogPage7Item21019BuyButton.on("pointerup", () => {
-			// TODO: buy item 21019
-			showFeatureNotAdded();
+			buyCatalogItem(21019);
 		});
 
 		giftshopcatalogPage7Item24304BuyButton.on("pointerup", () => {
-			// TODO: buy item 24304
-			showFeatureNotAdded();
+			buyCatalogItem(24304);
 		});
 
 		giftshopcatalogPage7Item6262BuyButton.on("pointerup", () => {
-			// TODO: buy item 6262
-			showFeatureNotAdded();
+			buyCatalogItem(6262);
 		});
 
 		giftshopcatalogPage7Item5526BuyButton.on("pointerup", () => {
-			// TODO: buy item 5526
-			showFeatureNotAdded();
+			buyCatalogItem(5526);
 		});
 
 		giftshopcatalogPage7Item6261BuyButton.on("pointerup", () => {
-			// TODO: buy item 6261
-			showFeatureNotAdded();
+			buyCatalogItem(6261);
 		});
 
 		giftshopcatalogPage7Item21017BuyButton.on("pointerup", () => {
-			// TODO: buy item 21017
-			showFeatureNotAdded();
+			buyCatalogItem(21017);
 		});
 
 		giftshopcatalogPage7Item24302BuyButton.on("pointerup", () => {
-			// TODO: buy item 24302
-			showFeatureNotAdded();
+			buyCatalogItem(24302);
 		});
 
 		giftshopcatalogPage8Item24044BuyButton.on("pointerup", () => {
-			// TODO: buy item 24044
-			showFeatureNotAdded();
+			buyCatalogItem(24044);
 		});
 
 		giftshopcatalogPage8Item1786BuyButton.on("pointerup", () => {
-			// TODO: buy item 1786
-			showFeatureNotAdded();
+			buyCatalogItem(1786);
 		});
 
 		giftshopcatalogPage8Item376BuyButton.on("pointerup", () => {
-			// TODO: buy item 376
-			showFeatureNotAdded();
+			buyCatalogItem(376);
 		});
 
 		giftshopcatalogPage8Item5205BuyButton.on("pointerup", () => {
-			// TODO: buy item 5205
-			showFeatureNotAdded();
+			buyCatalogItem(5205);
 		});
 
 		giftshopcatalogPage8Item2075BuyButton.on("pointerup", () => {
-			// TODO: buy item 2075
-			showFeatureNotAdded();
+			buyCatalogItem(2075);
 		});
 
 		giftshopcatalogPage8Item4914BuyButton.on("pointerup", () => {
-			// TODO: buy item 4914
-			showFeatureNotAdded();
+			buyCatalogItem(4914);
 		});
 
 		giftshopcatalogPage8Item3217BuyButton.on("pointerup", () => {
-			// TODO: buy item 3217
-			showFeatureNotAdded();
+			buyCatalogItem(3217);
 		});
 
 		giftshopcatalogPage8Item6150BuyButton.on("pointerup", () => {
-			// TODO: buy item 6150
-			showFeatureNotAdded();
+			buyCatalogItem(6150);
 		});
 
 		giftshopcatalogPage8Item2125BuyButton.on("pointerup", () => {
-			// TODO: buy item 2125
-			showFeatureNotAdded();
+			buyCatalogItem(2125);
 		});
 
 		giftshopcatalogPage8Item1836BuyButton.on("pointerup", () => {
-			// TODO: buy item 1836
-			showFeatureNotAdded();
+			buyCatalogItem(1836);
 		});
 
 		giftshopcatalogPage9Item1139BuyButton.on("pointerup", () => {
-			// TODO: buy item 1139
-			showFeatureNotAdded();
+			buyCatalogItem(1139);
 		});
 
 		giftshopcatalogPage9Item4738BuyButton.on("pointerup", () => {
-			// TODO: buy item 4738
-			showFeatureNotAdded();
+			buyCatalogItem(4738);
 		});
 
 		giftshopcatalogPage9Item358BuyButton.on("pointerup", () => {
-			// TODO: buy item 358
-			showFeatureNotAdded();
+			buyCatalogItem(358);
 		});
 
 		giftshopcatalogPage9Item1497BuyButton.on("pointerup", () => {
-			// TODO: buy item 1497
-			showFeatureNotAdded();
+			buyCatalogItem(1497);
 		});
 
 		giftshopcatalogPage9Item4739BuyButton.on("pointerup", () => {
-			// TODO: buy item 4739
-			showFeatureNotAdded();
+			buyCatalogItem(4739);
 		});
 
 		giftshopcatalogPage9Item6208BuyButton.on("pointerup", () => {
-			// TODO: buy item 6208
-			showFeatureNotAdded();
+			buyCatalogItem(6208);
 		});
 
 		giftshopcatalogPage10EyesBuyButton.on("pointerup", () => {
-			// TODO: buy EYES_ITEMS[giftshopcatalog_eyes_styles.colour]
+			buyCatalogItem(EYES_ITEMS[giftshopcatalogEyesStyles.colour]);
 		});
 
 		giftshopcatalogPage10Item4011BuyButton.on("pointerup", () => {
-			// TODO: buy item 4011
-			showFeatureNotAdded();
+			buyCatalogItem(4011);
 		});
 
 		giftshopcatalogPage12Item21002BuyButton.on("pointerup", () => {
-			// TODO: buy item 21002
-			showFeatureNotAdded();
+			buyCatalogItem(21002);
 		});
 
 		giftshopcatalogPage12Item24279BuyButton.on("pointerup", () => {
-			// TODO: buy item 24279
-			showFeatureNotAdded();
+			buyCatalogItem(24279);
 		});
 
 		giftshopcatalogPage13Item24280BuyButton.on("pointerup", () => {
-			// TODO: buy item 24280
-			showFeatureNotAdded();
+			buyCatalogItem(24280);
 		});
 
 		giftshopcatalogPage13Item1725BuyButton.on("pointerup", () => {
-			// TODO: buy item 1725
-			showFeatureNotAdded();
+			buyCatalogItem(1725);
 		});
 
 		giftshopcatalogPage14Item21007BuyButton.on("pointerup", () => {
-			// TODO: buy item 21007
-			showFeatureNotAdded();
+			buyCatalogItem(21007);
 		});
 
 		giftshopcatalogPage14Item21006BuyButton.on("pointerup", () => {
-			// TODO: buy item 21006
-			showFeatureNotAdded();
+			buyCatalogItem(21006);
 		});
 
 		giftshopcatalogPage14Item21008BuyButton.on("pointerup", () => {
-			// TODO: buy item 21008
-			showFeatureNotAdded();
+			buyCatalogItem(21008);
 		});
 
 		giftshopcatalogPage14Item24293BuyButton.on("pointerup", () => {
-			// TODO: buy item 24293
-			showFeatureNotAdded();
+			buyCatalogItem(24293);
 		});
 
 		giftshopcatalogPage14Item1722BuyButton.on("pointerup", () => {
-			// TODO: buy item 1722
-			showFeatureNotAdded();
+			buyCatalogItem(1722);
 		});
 
 		giftshopcatalogPage15Item21004BuyButton.on("pointerup", () => {
-			// TODO: buy item 21004
-			showFeatureNotAdded();
+			buyCatalogItem(21004);
 		});
 
 		giftshopcatalogPage15Item21003BuyButton.on("pointerup", () => {
-			// TODO: buy item 21003
-			showFeatureNotAdded();
+			buyCatalogItem(21003);
 		});
 
 		giftshopcatalogPage15Item21005BuyButton.on("pointerup", () => {
-			// TODO: buy item 21005
-			showFeatureNotAdded();
+			buyCatalogItem(21005);
 		});
 
 		giftshopcatalogPage15Item24294BuyButton.on("pointerup", () => {
-			// TODO: buy item 24294
-			showFeatureNotAdded();
+			buyCatalogItem(24294);
 		});
 
 		giftshopcatalogPage15Item1721BuyButton.on("pointerup", () => {
-			// TODO: buy item 1721
-			showFeatureNotAdded();
+			buyCatalogItem(1721);
 		});
 
 		giftshopcatalogPage16Item21009BuyButton.on("pointerup", () => {
-			// TODO: buy item 21009
-			showFeatureNotAdded();
+			buyCatalogItem(21009);
 		});
 
 		giftshopcatalogPage16Item21010BuyButton.on("pointerup", () => {
-			// TODO: buy item 21010
-			showFeatureNotAdded();
+			buyCatalogItem(21010);
 		});
 
 		giftshopcatalogPage16Item24291BuyButton.on("pointerup", () => {
-			// TODO: buy item 24291
-			showFeatureNotAdded();
+			buyCatalogItem(24291);
 		});
 
 		giftshopcatalogPage16Item24292BuyButton.on("pointerup", () => {
-			// TODO: buy item 24292
-			showFeatureNotAdded();
+			buyCatalogItem(24292);
 		});
 
 		giftshopcatalogPage17Item24281BuyButton.on("pointerup", () => {
-			// TODO: buy item 24281
-			showFeatureNotAdded();
+			buyCatalogItem(24281);
 		});
 
 		giftshopcatalogPage17Item24282BuyButton.on("pointerup", () => {
-			// TODO: buy item 24282
-			showFeatureNotAdded();
+			buyCatalogItem(24282);
 		});
 
 		giftshopcatalogPage17Item24283BuyButton.on("pointerup", () => {
-			// TODO: buy item 24283
-			showFeatureNotAdded();
+			buyCatalogItem(24283);
 		});
 
 		giftshopcatalogPage17Item24284BuyButton.on("pointerup", () => {
-			// TODO: buy item 24284
-			showFeatureNotAdded();
+			buyCatalogItem(24284);
 		});
 
 		giftshopcatalogPage17Item24285BuyButton.on("pointerup", () => {
-			// TODO: buy item 24285
-			showFeatureNotAdded();
+			buyCatalogItem(24285);
 		});
 
 		giftshopcatalogPage17Item24286BuyButton.on("pointerup", () => {
-			// TODO: buy item 24286
-			showFeatureNotAdded();
+			buyCatalogItem(24286);
 		});
 
 		giftshopcatalogPage17Item24287BuyButton.on("pointerup", () => {
-			// TODO: buy item 24287
-			showFeatureNotAdded();
+			buyCatalogItem(24287);
 		});
 
 		giftshopcatalogPage17Item24288BuyButton.on("pointerup", () => {
-			// TODO: buy item 24288
-			showFeatureNotAdded();
+			buyCatalogItem(24288);
 		});
 
 		giftshopcatalogPage17Item24289BuyButton.on("pointerup", () => {
-			// TODO: buy item 24289
-			showFeatureNotAdded();
+			buyCatalogItem(24289);
 		});
 
 		giftshopcatalogPage17Item24290BuyButton.on("pointerup", () => {
-			// TODO: buy item 24290
-			showFeatureNotAdded();
+			buyCatalogItem(24290);
 		});
 
 		giftshopcatalogPage18Item1239BuyButton.on("pointerup", () => {
-			// TODO: buy item 1239
-			showFeatureNotAdded();
+			buyCatalogItem(1239);
 		});
 
 		giftshopcatalogPage18Item1759BuyButton.on("pointerup", () => {
-			// TODO: buy item 1759
-			showFeatureNotAdded();
+			buyCatalogItem(1759);
 		});
 
 		giftshopcatalogPage18Item1259BuyButton.on("pointerup", () => {
-			// TODO: buy item 1259
-			showFeatureNotAdded();
+			buyCatalogItem(1259);
 		});
 
 		giftshopcatalogPage18Item5229BuyButton.on("pointerup", () => {
-			// TODO: buy item 5229
-			showFeatureNotAdded();
+			buyCatalogItem(5229);
 		});
 
 		giftshopcatalogPage18Item5197BuyButton.on("pointerup", () => {
-			// TODO: buy item 5197
-			showFeatureNotAdded();
+			buyCatalogItem(5197);
 		});
 
 		giftshopcatalogPage18Item5110BuyButton.on("pointerup", () => {
-			// TODO: buy item 5110
-			showFeatureNotAdded();
+			buyCatalogItem(5110);
 		});
 
 		giftshopcatalogPage18Item6171BuyButton.on("pointerup", () => {
-			// TODO: buy item 6171
-			showFeatureNotAdded();
+			buyCatalogItem(6171);
 		});
 
 		giftshopcatalogPage18Item6204BuyButton.on("pointerup", () => {
-			// TODO: buy item 6204
-			showFeatureNotAdded();
+			buyCatalogItem(6204);
 		});
 
 		giftshopcatalogPage19Item1774BuyButton.on("pointerup", () => {
-			// TODO: buy item 1774
-			showFeatureNotAdded();
+			buyCatalogItem(1774);
 		});
 
 		giftshopcatalogPage19Item1775BuyButton.on("pointerup", () => {
-			// TODO: buy item 1775
-			showFeatureNotAdded();
+			buyCatalogItem(1775);
 		});
 
 		giftshopcatalogPage19Item1782BuyButton.on("pointerup", () => {
-			// TODO: buy item 1782
-			showFeatureNotAdded();
+			buyCatalogItem(1782);
 		});
 
 		giftshopcatalogPage19Item24036BuyButton.on("pointerup", () => {
-			// TODO: buy item 24036
-			showFeatureNotAdded();
+			buyCatalogItem(24036);
 		});
 
 		giftshopcatalogPage19Item24039BuyButton.on("pointerup", () => {
-			// TODO: buy item 24039
-			showFeatureNotAdded();
+			buyCatalogItem(24039);
 		});
 
 		giftshopcatalogPage20Item1083BuyButton.on("pointerup", () => {
-			// TODO: buy item 1083
-			showFeatureNotAdded();
+			buyCatalogItem(1083);
 		});
 
 		giftshopcatalogPage20Item1776BuyButton.on("pointerup", () => {
-			// TODO: buy item 1776
-			showFeatureNotAdded();
+			buyCatalogItem(1776);
 		});
 
 		giftshopcatalogPage20Item4119BuyButton.on("pointerup", () => {
-			// TODO: buy item 4119
-			showFeatureNotAdded();
+			buyCatalogItem(4119);
 		});
 
 		giftshopcatalogPage20Item6035BuyButton.on("pointerup", () => {
-			// TODO: buy item 6035
-			showFeatureNotAdded();
+			buyCatalogItem(6035);
 		});
 
 		giftshopcatalogPage20Item5423BuyButton.on("pointerup", () => {
-			// TODO: buy item 5423
-			showFeatureNotAdded();
+			buyCatalogItem(5423);
 		});
 
 		giftshopcatalogPage20Item6260BuyButton.on("pointerup", () => {
-			// TODO: buy item 6260
-			showFeatureNotAdded();
+			buyCatalogItem(6260);
 		});
 
 		giftshopcatalogPage20Item4660BuyButton.on("pointerup", () => {
-			// TODO: buy item 4660
-			showFeatureNotAdded();
+			buyCatalogItem(4660);
 		});
 
 		giftshopcatalogPage20Item24299BuyButton.on("pointerup", () => {
-			// TODO: buy item 24299
-			showFeatureNotAdded();
+			buyCatalogItem(24299);
 		});
 
 		giftshopcatalogPage21Item1154BuyButton.on("pointerup", () => {
-			// TODO: buy item 1154
-			showFeatureNotAdded();
+			buyCatalogItem(1154);
 		});
 
 		giftshopcatalogPage21Item1157BuyButton.on("pointerup", () => {
-			// TODO: buy item 1157
-			showFeatureNotAdded();
+			buyCatalogItem(1157);
 		});
 
 		giftshopcatalogPage21Item4231BuyButton.on("pointerup", () => {
-			// TODO: buy item 4231
-			showFeatureNotAdded();
+			buyCatalogItem(4231);
 		});
 
 		giftshopcatalogPage21Item6216BuyButton.on("pointerup", () => {
-			// TODO: buy item 6216
-			showFeatureNotAdded();
+			buyCatalogItem(6216);
 		});
 
 		giftshopcatalogPage21Item24040BuyButton.on("pointerup", () => {
-			// TODO: buy item 24040
-			showFeatureNotAdded();
+			buyCatalogItem(24040);
 		});
 
 		giftshopcatalogPage22Item1153BuyButton.on("pointerup", () => {
-			// TODO: buy item 1153
-			showFeatureNotAdded();
+			buyCatalogItem(1153);
 		});
 
 		giftshopcatalogPage22Item4388BuyButton.on("pointerup", () => {
-			// TODO: buy item 4388
-			showFeatureNotAdded();
+			buyCatalogItem(4388);
 		});
 
 		giftshopcatalogPage22Item4228BuyButton.on("pointerup", () => {
-			// TODO: buy item 4228
-			showFeatureNotAdded();
+			buyCatalogItem(4228);
 		});
 
 		giftshopcatalogPage22Item5109BuyButton.on("pointerup", () => {
-			// TODO: buy item 5109
-			showFeatureNotAdded();
+			buyCatalogItem(5109);
 		});
 
 		giftshopcatalogPage22Item5108BuyButton.on("pointerup", () => {
-			// TODO: buy item 5108
-			showFeatureNotAdded();
+			buyCatalogItem(5108);
 		});
 
 		giftshopcatalogPage23Item1420BuyButton.on("pointerup", () => {
-			// TODO: buy item 1420
-			showFeatureNotAdded();
+			buyCatalogItem(1420);
 		});
 
 		giftshopcatalogPage23Item4634BuyButton.on("pointerup", () => {
-			// TODO: buy item 4634
-			showFeatureNotAdded();
+			buyCatalogItem(4634);
 		});
 
 		giftshopcatalogPage23Item1417BuyButton.on("pointerup", () => {
-			// TODO: buy item 1417
-			showFeatureNotAdded();
+			buyCatalogItem(1417);
 		});
 
 		giftshopcatalogPage23Item2065BuyButton.on("pointerup", () => {
-			// TODO: buy item 2065
-			showFeatureNotAdded();
+			buyCatalogItem(2065);
 		});
 
 		giftshopcatalogPage23Item4630BuyButton.on("pointerup", () => {
-			// TODO: buy item 4630
-			showFeatureNotAdded();
+			buyCatalogItem(4630);
 		});
 
 		giftshopcatalogPage23Item3125BuyButton.on("pointerup", () => {
-			// TODO: buy item 3125
-			showFeatureNotAdded();
+			buyCatalogItem(3125);
 		});
 
 		giftshopcatalogPage24Item1418BuyButton.on("pointerup", () => {
-			// TODO: buy item 1418
-			showFeatureNotAdded();
+			buyCatalogItem(1418);
 		});
 
 		giftshopcatalogPage24Item4631BuyButton.on("pointerup", () => {
-			// TODO: buy item 4631
-			showFeatureNotAdded();
+			buyCatalogItem(4631);
 		});
 
 		giftshopcatalogPage24Item5155BuyButton.on("pointerup", () => {
-			// TODO: buy item 5155
-			showFeatureNotAdded();
+			buyCatalogItem(5155);
 		});
 
 		giftshopcatalogPage24Item1416BuyButton.on("pointerup", () => {
-			// TODO: buy item 1416
-			showFeatureNotAdded();
+			buyCatalogItem(1416);
 		});
 
 		giftshopcatalogPage24Item4628BuyButton.on("pointerup", () => {
-			// TODO: buy item 4628
-			showFeatureNotAdded();
+			buyCatalogItem(4628);
 		});
 
 		giftshopcatalogPage24Item5154BuyButton.on("pointerup", () => {
-			// TODO: buy item 5154
-			showFeatureNotAdded();
+			buyCatalogItem(5154);
 		});
 
 		giftshopcatalogPage25Item4632BuyButton.on("pointerup", () => {
-			// TODO: buy item 4632
-			showFeatureNotAdded();
+			buyCatalogItem(4632);
 		});
 
 		giftshopcatalogPage25Item1419BuyButton.on("pointerup", () => {
-			// TODO: buy item 1419
-			showFeatureNotAdded();
+			buyCatalogItem(1419);
 		});
 
 		giftshopcatalogPage25Item2066BuyButton.on("pointerup", () => {
-			// TODO: buy item 2066
-			showFeatureNotAdded();
+			buyCatalogItem(2066);
 		});
 
 		giftshopcatalogPage25Item4633BuyButton.on("pointerup", () => {
-			// TODO: buy item 4633
-			showFeatureNotAdded();
+			buyCatalogItem(4633);
 		});
 
 		giftshopcatalogPage26Item1576BuyButton.on("pointerup", () => {
-			// TODO: buy item 1576
-			showFeatureNotAdded();
+			buyCatalogItem(1576);
 		});
 
 		giftshopcatalogPage26Item4830BuyButton.on("pointerup", () => {
-			// TODO: buy item 4830
-			showFeatureNotAdded();
+			buyCatalogItem(4830);
 		});
 
 		giftshopcatalogPage26Item1578BuyButton.on("pointerup", () => {
-			// TODO: buy item 1578
-			showFeatureNotAdded();
+			buyCatalogItem(1578);
 		});
 
 		giftshopcatalogPage26Item4832BuyButton.on("pointerup", () => {
-			// TODO: buy item 4832
-			showFeatureNotAdded();
+			buyCatalogItem(4832);
 		});
 
 		giftshopcatalogPage27Item7188BuyButton.on("pointerup", () => {
-			// TODO: buy item 7188
-			showFeatureNotAdded();
+			buyCatalogItem(7188);
 		});
 
 		giftshopcatalogPage27Item7148BuyButton.on("pointerup", () => {
-			// TODO: buy item 7148
-			showFeatureNotAdded();
+			buyCatalogItem(7148);
 		});
 
 		giftshopcatalogPage27Item514BuyButton.on("pointerup", () => {
-			// TODO: buy item 514
-			showFeatureNotAdded();
+			buyCatalogItem(514);
 		});
 
 		giftshopcatalogPage27Item533BuyButton.on("pointerup", () => {
-			// TODO: buy item 533
-			showFeatureNotAdded();
+			buyCatalogItem(533);
 		});
 
 		giftshopcatalogPage27Item502BuyButton.on("pointerup", () => {
-			// TODO: buy item 502
-			showFeatureNotAdded();
+			buyCatalogItem(502);
 		});
 
 		giftshopcatalogPage27Item7096BuyButton.on("pointerup", () => {
-			// TODO: buy item 7096
-			showFeatureNotAdded();
+			buyCatalogItem(7096);
 		});
 
 		giftshopcatalogPage27Item504BuyButton.on("pointerup", () => {
-			// TODO: buy item 504
-			showFeatureNotAdded();
+			buyCatalogItem(504);
 		});
 
 		giftshopcatalogPage27Item538BuyButton.on("pointerup", () => {
-			// TODO: buy item 538
-			showFeatureNotAdded();
+			buyCatalogItem(538);
 		});
 
 		giftshopcatalogPage27Item529BuyButton.on("pointerup", () => {
-			// TODO: buy item 529
-			showFeatureNotAdded();
+			buyCatalogItem(529);
 		});
 
 		giftshopcatalogPage27Item505BuyButton.on("pointerup", () => {
-			// TODO: buy item 505
-			showFeatureNotAdded();
+			buyCatalogItem(505);
 		});
 
 		giftshopcatalogPage27Item500BuyButton.on("pointerup", () => {
-			// TODO: buy item 500
-			showFeatureNotAdded();
+			buyCatalogItem(500);
 		});
 
 		giftshopcatalogPage27Item535BuyButton.on("pointerup", () => {
-			// TODO: buy item 535
-			showFeatureNotAdded();
+			buyCatalogItem(535);
 		});
 
 		giftshopcatalogPage27Item525BuyButton.on("pointerup", () => {
-			// TODO: buy item 525
-			showFeatureNotAdded();
+			buyCatalogItem(525);
 		});
 
 		giftshopcatalogPage27Item506BuyButton.on("pointerup", () => {
-			// TODO: buy item 506
-			showFeatureNotAdded();
+			buyCatalogItem(506);
 		});
 
 		giftshopcatalogPage27Item536BuyButton.on("pointerup", () => {
-			// TODO: buy item 536
-			showFeatureNotAdded();
+			buyCatalogItem(536);
 		});
 
 		giftshopcatalogPage27Item540BuyButton.on("pointerup", () => {
-			// TODO: buy item 540
-			showFeatureNotAdded();
+			buyCatalogItem(540);
 		});
 
 		giftshopcatalogPage27Item507BuyButton.on("pointerup", () => {
-			// TODO: buy item 507
-			showFeatureNotAdded();
+			buyCatalogItem(507);
 		});
 
 		giftshopcatalogPage27Item542BuyButton.on("pointerup", () => {
-			// TODO: buy item 542
-			showFeatureNotAdded();
+			buyCatalogItem(542);
 		});
 
 		giftshopcatalogPage27Item546BuyButton.on("pointerup", () => {
-			// TODO: buy item 546
-			showFeatureNotAdded();
+			buyCatalogItem(546);
 		});
 
 		giftshopcatalogPage27Item548BuyButton.on("pointerup", () => {
-			// TODO: buy item 548
-			showFeatureNotAdded();
+			buyCatalogItem(548);
 		});
 
 		giftshopcatalogPage27Item530BuyButton.on("pointerup", () => {
-			// TODO: buy item 530
-			showFeatureNotAdded();
+			buyCatalogItem(530);
 		});
 
 		giftshopcatalogPage27Item508BuyButton.on("pointerup", () => {
-			// TODO: buy item 508
-			showFeatureNotAdded();
+			buyCatalogItem(508);
 		});
 
 		giftshopcatalogPage27Item521BuyButton.on("pointerup", () => {
-			// TODO: buy item 521
-			showFeatureNotAdded();
+			buyCatalogItem(521);
 		});
 
 		giftshopcatalogPage27Item516BuyButton.on("pointerup", () => {
-			// TODO: buy item 516
-			showFeatureNotAdded();
+			buyCatalogItem(516);
 		});
 
 		giftshopcatalogPage27Item544BuyButton.on("pointerup", () => {
-			// TODO: buy item 544
-			showFeatureNotAdded();
+			buyCatalogItem(544);
 		});
 
 		giftshopcatalogPage27Item515BuyButton.on("pointerup", () => {
-			// TODO: buy item 515
-			showFeatureNotAdded();
+			buyCatalogItem(515);
 		});
 
 		giftshopcatalogPage27Item523BuyButton.on("pointerup", () => {
-			// TODO: buy item 523
-			showFeatureNotAdded();
+			buyCatalogItem(523);
 		});
 
 		giftshopcatalogPage27Item519BuyButton.on("pointerup", () => {
-			// TODO: buy item 519
-			showFeatureNotAdded();
+			buyCatalogItem(519);
 		});
 
 		giftshopcatalogPage27Item541BuyButton.on("pointerup", () => {
-			// TODO: buy item 541
-			showFeatureNotAdded();
+			buyCatalogItem(541);
 		});
 
 		giftshopcatalogPage27Item503BuyButton.on("pointerup", () => {
-			// TODO: buy item 503
-			showFeatureNotAdded();
+			buyCatalogItem(503);
 		});
 
 		giftshopcatalogPage27Item510BuyButton.on("pointerup", () => {
-			// TODO: buy item 510
-			showFeatureNotAdded();
+			buyCatalogItem(510);
 		});
 
 		giftshopcatalogPage27Item509BuyButton.on("pointerup", () => {
-			// TODO: buy item 509
-			showFeatureNotAdded();
+			buyCatalogItem(509);
 		});
 
 		giftshopcatalogPage27Item545BuyButton.on("pointerup", () => {
-			// TODO: buy item 545
-			showFeatureNotAdded();
+			buyCatalogItem(545);
 		});
 
 		giftshopcatalogPage27Item531BuyButton.on("pointerup", () => {
-			// TODO: buy item 531
-			showFeatureNotAdded();
+			buyCatalogItem(531);
 		});
 
 		giftshopcatalogPage27Item527BuyButton.on("pointerup", () => {
-			// TODO: buy item 527
-			showFeatureNotAdded();
+			buyCatalogItem(527);
 		});
 
 		giftshopcatalogPage27Item524BuyButton.on("pointerup", () => {
-			// TODO: buy item 524
-			showFeatureNotAdded();
+			buyCatalogItem(524);
 		});
 
 		giftshopcatalogPage27Item501BuyButton.on("pointerup", () => {
-			// TODO: buy item 501
-			showFeatureNotAdded();
+			buyCatalogItem(501);
 		});
 
 		giftshopcatalogPage27Item511BuyButton.on("pointerup", () => {
-			// TODO: buy item 511
-			showFeatureNotAdded();
+			buyCatalogItem(511);
 		});
 
 		giftshopcatalogPage27Item528BuyButton.on("pointerup", () => {
-			// TODO: buy item 528
-			showFeatureNotAdded();
+			buyCatalogItem(528);
 		});
 
 		giftshopcatalogPage27Item534BuyButton.on("pointerup", () => {
-			// TODO: buy item 534
-			showFeatureNotAdded();
+			buyCatalogItem(534);
 		});
 
 		giftshopcatalogPage27Item512BuyButton.on("pointerup", () => {
-			// TODO: buy item 512
-			showFeatureNotAdded();
+			buyCatalogItem(512);
 		});
 
 		giftshopcatalogPage27Item520BuyButton.on("pointerup", () => {
-			// TODO: buy item 520
-			showFeatureNotAdded();
+			buyCatalogItem(520);
 		});
 
 		giftshopcatalogPage27Item547BuyButton.on("pointerup", () => {
-			// TODO: buy item 547
-			showFeatureNotAdded();
+			buyCatalogItem(547);
 		});
 
 		giftshopcatalogPage27Item522BuyButton.on("pointerup", () => {
-			// TODO: buy item 522
-			showFeatureNotAdded();
+			buyCatalogItem(522);
 		});
 
 		giftshopcatalogPage27Item543BuyButton.on("pointerup", () => {
-			// TODO: buy item 543
-			showFeatureNotAdded();
+			buyCatalogItem(543);
 		});
 
 		giftshopcatalogPage27Item7095BuyButton.on("pointerup", () => {
-			// TODO: buy item 7095
-			showFeatureNotAdded();
+			buyCatalogItem(7095);
 		});
 
 		giftshopcatalogPage27Item513BuyButton.on("pointerup", () => {
-			// TODO: buy item 513
-			showFeatureNotAdded();
+			buyCatalogItem(513);
 		});
 
 		giftshopcatalogPage27Item537BuyButton.on("pointerup", () => {
-			// TODO: buy item 537
-			showFeatureNotAdded();
+			buyCatalogItem(537);
 		});
 
 		giftshopcatalogPage27Item517BuyButton.on("pointerup", () => {
-			// TODO: buy item 517
-			showFeatureNotAdded();
+			buyCatalogItem(517);
 		});
 
 		giftshopcatalogPage27Item526BuyButton.on("pointerup", () => {
-			// TODO: buy item 526
-			showFeatureNotAdded();
+			buyCatalogItem(526);
 		});
 
 		giftshopcatalogPage27Item518BuyButton.on("pointerup", () => {
-			// TODO: buy item 518
-			showFeatureNotAdded();
+			buyCatalogItem(518);
 		});
 
 		giftshopcatalogPage27Item539BuyButton.on("pointerup", () => {
-			// TODO: buy item 539
-			showFeatureNotAdded();
+			buyCatalogItem(539);
 		});
 
 		giftshopcatalogPage27Item7182BuyButton.on("pointerup", () => {
-			// TODO: buy item 7182
-			showFeatureNotAdded();
+			buyCatalogItem(7182);
 		});
 
 		giftshopcatalogPage27Item7183BuyButton.on("pointerup", () => {
-			// TODO: buy item 7183
-			showFeatureNotAdded();
+			buyCatalogItem(7183);
 		});
 
 		giftshopcatalogPage27Item7184BuyButton.on("pointerup", () => {
-			// TODO: buy item 7184
-			showFeatureNotAdded();
+			buyCatalogItem(7184);
 		});
 
 		giftshopcatalogPage27Item7185BuyButton.on("pointerup", () => {
-			// TODO: buy item 7185
-			showFeatureNotAdded();
+			buyCatalogItem(7185);
 		});
 
 		giftshopcatalogPage27Item7187BuyButton.on("pointerup", () => {
-			// TODO: buy item 7187
-			showFeatureNotAdded();
+			buyCatalogItem(7187);
 		});
 
 		giftshopcatalogPage27Item7186BuyButton.on("pointerup", () => {
-			// TODO: buy item 7186
-			showFeatureNotAdded();
+			buyCatalogItem(7186);
 		});
 
 		giftshopcatalogPage27Item7189BuyButton.on("pointerup", () => {
-			// TODO: buy item 7189
-			showFeatureNotAdded();
+			buyCatalogItem(7189);
 		});
 
 		giftshopcatalogSecret2Item5132BuyButton.on("pointerup", () => {
-			// TODO: buy item 5132
-			showFeatureNotAdded();
+			buyCatalogItem(5132);
 		});
 
 		giftshopcatalogSecret3Item5196BuyButton.on("pointerup", () => {
-			// TODO: buy item 5196
-			showFeatureNotAdded();
+			buyCatalogItem(5196);
 		});
 
 		giftshopcatalogSecret4Item368BuyButton.on("pointerup", () => {
-			// TODO: buy item 368
-			showFeatureNotAdded();
+			buyCatalogItem(368);
 		});
 
 		giftshopcatalogSecret5Item4638BuyButton.on("pointerup", () => {
-			// TODO: buy item 4638
-			showFeatureNotAdded();
+			buyCatalogItem(4638);
 		});
 
 		giftshopcatalogSecret6Item3229BuyButton.on("pointerup", () => {
-			// TODO: buy item 3229
-			showFeatureNotAdded();
+			buyCatalogItem(3229);
 		});
 
 		giftshopcatalogSecret7Item6256BuyButton.on("pointerup", () => {
-			// TODO: buy item 6256
-			showFeatureNotAdded();
+			buyCatalogItem(6256);
 		});
 
 		giftshopcatalogSecret8Item6257BuyButton.on("pointerup", () => {
-			// TODO: buy item 6257
-			showFeatureNotAdded();
+			buyCatalogItem(6257);
 		});
 
 		giftshopcatalogSecret9Item24277BuyButton.on("pointerup", () => {
-			// TODO: buy item 24277
-			showFeatureNotAdded();
+			buyCatalogItem(24277);
 		});
 
 		giftshopcatalogSecret10Item24278BuyButton.on("pointerup", () => {
-			// TODO: buy item 24278
-			showFeatureNotAdded();
+			buyCatalogItem(24278);
 		});
 
 		giftshopcatalogSecret11Item21001BuyButton.on("pointerup", () => {
-			// TODO: buy item 21001
-			showFeatureNotAdded();
+			buyCatalogItem(21001);
 		});
 
 		giftshopcatalogSecret12Item21000BuyButton.on("pointerup", () => {
-			// TODO: buy item 21000
-			showFeatureNotAdded();
+			buyCatalogItem(21000);
 		});
 
 		giftshopcatalogSecret13Item21015BuyButton.on("pointerup", () => {
-			// TODO: buy item 21015
-			showFeatureNotAdded();
+			buyCatalogItem(21015);
+		});
+
+		giftshopcatalogPage11SecretItem452BuyButton.on("pointerup", () => {
+			buyCatalogItem(452);
+		});
+
+		giftshopcatalogPage11SecretGoldItem456BuyButton.on("pointerup", () => {
+			buyCatalogItem(456);
 		});
 
 		giftshopcatalogPage5SecretButton.on("pointerup", () => {
@@ -3041,7 +2885,9 @@ export class GiftShopCatalogScene extends BaseScene {
 		});
 
 		giftshopcatalogPage11SecretButton.on("pointerup", () => {
-			showCatalogSecret(secrets, 2);
+			const secret = this.page11SecretCount === 3 ? "page11Gold" : "page11";
+			this.page11SecretCount++;
+			showCatalogSecret(secrets, secret);
 		});
 
 		giftshopcatalogPage13SecretButton.on("pointerup", () => {
@@ -3060,9 +2906,11 @@ export class GiftShopCatalogScene extends BaseScene {
 			showCatalogSecret(secrets, 5);
 		});
 
-		giftshopcatalogSecretCloseButton.on("pointerup", () => {
-			hideCatalogSecrets(secrets);
-		});
+		for(const button of [giftshopcatalogSecretCloseButton, giftshopcatalogPage11SecretCloseButton]) {
+			button.on("pointerup", () => {
+				hideCatalogSecrets(secrets);
+			});
+		}
 
 		giftshopcatalogCloseButton1.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_CATALOG_GIFT_SHOP);
@@ -3077,19 +2925,19 @@ export class GiftShopCatalogScene extends BaseScene {
 		});
 
 		giftshopcatalogNextButton1.on("pointerup", () => {
-			turnCatalogPage(this, pages, 1);
+			this.turnPage(pages, 1);
 		});
 
 		giftshopcatalogNextButton2.on("pointerup", () => {
-			turnCatalogPage(this, pages, 1);
+			this.turnPage(pages, 1);
 		});
 
 		giftshopcatalogPreviousButton1.on("pointerup", () => {
-			turnCatalogPage(this, pages, -1);
+			this.turnPage(pages, -1);
 		});
 
 		giftshopcatalogPreviousButton2.on("pointerup", () => {
-			turnCatalogPage(this, pages, -1);
+			this.turnPage(pages, -1);
 		});
 		giftshopcatalogPage10EyesStyle1Button.on("pointerover", () => {
 			selectCatalogColour(giftshopcatalogEyesStyles, "1");
@@ -3148,7 +2996,7 @@ export class GiftShopCatalogScene extends BaseScene {
 		});
 
 		giftshopcatalogPage11HoodieBuyButton.on("pointerup", () => {
-			// TODO: buy HOODIE_ITEMS[giftshopcatalog_hoodie_designs.hoodieColour][giftshopcatalog_hoodie_designs.hoodieDesign]
+			buyCatalogItem(HOODIE_ITEMS[giftshopcatalogHoodieDesigns.hoodieColour][giftshopcatalogHoodieDesigns.hoodieDesign]);
 		});
 
 		giftshopcatalogPage2Item1BuyButton.on("pointerover", () => {

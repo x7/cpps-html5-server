@@ -36,16 +36,16 @@ export class PizzaParlorScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "pizzaparlor",
-			paths: ["assets/world/rooms/pizzaparlor/pizzaparlor-pack.json"]
+			paths: ["assets/world/rooms/pizzaparlor/pizzaparlor.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "pizzaparlor-hit-triggers",
-			paths: ["assets/world/rooms/pizzaparlor/pizzaparlor-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/pizzaparlor/pizzaparlor-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

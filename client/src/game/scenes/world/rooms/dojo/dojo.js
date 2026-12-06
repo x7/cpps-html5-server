@@ -31,16 +31,16 @@ export class DojoScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojo",
-			paths: ["assets/world/rooms/dojo/dojo-pack.json"]
+			paths: ["assets/world/rooms/dojo/dojo.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojo-hit-triggers",
-			paths: ["assets/world/rooms/dojo/dojo-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/dojo/dojo-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -71,7 +71,6 @@ export class DojoScene extends RoomScene {
 		// dojoCached01
 		const dojoCached01 = this.add.sprite(-136, -42, "dojo", "dojo_cached01_idle_0001");
 		dojoCached01.setOrigin(0, 0);
-		dojoCached01.setDepth(900001);
 
 		// dojoNinjaShadows2
 		const dojoNinjaShadows2 = this.add.sprite(753.9, -199.8, "dojo", "DefineSprite_234/DefineSprite_234_0001");
@@ -79,7 +78,6 @@ export class DojoScene extends RoomScene {
 		dojoNinjaShadows2.scaleX = 1.0006;
 		dojoNinjaShadows2.scaleY = -1.002;
 		dojoNinjaShadows2.angle = 180;
-		dojoNinjaShadows2.setDepth(900001);
 
 		// dojoNinjaShadows8
 		const dojoNinjaShadows8 = this.add.sprite(1109.8, -199.8, "dojo", "DefineSprite_290/DefineSprite_290_0001");
@@ -87,17 +85,14 @@ export class DojoScene extends RoomScene {
 		dojoNinjaShadows8.scaleX = 1.0011;
 		dojoNinjaShadows8.scaleY = -1.003;
 		dojoNinjaShadows8.angle = 180;
-		dojoNinjaShadows8.setDepth(900001);
 
 		// dojoNinjaShadows7
 		const dojoNinjaShadows7 = this.add.sprite(762, -199.8, "dojo", "DefineSprite_234/DefineSprite_234_0001");
 		dojoNinjaShadows7.setOrigin(0, 0);
-		dojoNinjaShadows7.setDepth(900001);
 
 		// dojoNinjaShadows5
 		const dojoNinjaShadows5 = this.add.sprite(758.6, -199.8, "dojo", "DefineSprite_290/DefineSprite_290_0001");
 		dojoNinjaShadows5.setOrigin(0, 0);
-		dojoNinjaShadows5.setDepth(900001);
 
 		// dojoNinjaShadows6
 		const dojoNinjaShadows6 = this.add.sprite(1106.4, -199.8, "dojo", "DefineSprite_234/DefineSprite_234_0001");
@@ -105,7 +100,6 @@ export class DojoScene extends RoomScene {
 		dojoNinjaShadows6.scaleX = 1.0006;
 		dojoNinjaShadows6.scaleY = -1.002;
 		dojoNinjaShadows6.angle = 180;
-		dojoNinjaShadows6.setDepth(900001);
 
 		// dojoNinjaShadows4
 		const dojoNinjaShadows4 = this.add.sprite(755, -199.8, "dojo", "DefineSprite_290/DefineSprite_290_0001");
@@ -113,51 +107,42 @@ export class DojoScene extends RoomScene {
 		dojoNinjaShadows4.scaleX = 1.0011;
 		dojoNinjaShadows4.scaleY = -1.003;
 		dojoNinjaShadows4.angle = 180;
-		dojoNinjaShadows4.setDepth(900001);
 
 		// dojoNinjaShadows3
 		const dojoNinjaShadows3 = this.add.sprite(408.8, -199.8, "dojo", "DefineSprite_234/DefineSprite_234_0001");
 		dojoNinjaShadows3.setOrigin(0, 0);
-		dojoNinjaShadows3.setDepth(900001);
 
 		// dojoNinjaShadows1
 		const dojoNinjaShadows1 = this.add.sprite(402.6, -199.8, "dojo", "DefineSprite_290/DefineSprite_290_0001");
 		dojoNinjaShadows1.setOrigin(0, 0);
-		dojoNinjaShadows1.setDepth(900001);
 
 		// dojoWaterDojoBtn
 		const dojoWaterDojoBtn = this.add.image(614, 117.3, "dojo", "Shape_293");
 		dojoWaterDojoBtn.setOrigin(0, 0);
 		dojoWaterDojoBtn.alpha = 0.001;
-		dojoWaterDojoBtn.setDepth(900001);
 
 		// dojoWaterDojoBtnDownOver
 		const dojoWaterDojoBtnDownOver = this.add.image(674.5, 141, "dojo", "Shape_292");
 		dojoWaterDojoBtnDownOver.setOrigin(0, 0);
 		dojoWaterDojoBtnDownOver.visible = false;
-		dojoWaterDojoBtnDownOver.setDepth(900001);
 
 		// dojoWaterDojoBtnUp
 		const dojoWaterDojoBtnUp = this.add.image(666.7, 141, "dojo", "Shape_291");
 		dojoWaterDojoBtnUp.setOrigin(0, 0);
-		dojoWaterDojoBtnUp.setDepth(900001);
 
 		// dojoSnowDojoBtn
 		const dojoSnowDojoBtn = this.add.image(1209.2, 139.2, "dojo", "Shape_299");
 		dojoSnowDojoBtn.setOrigin(0, 0);
 		dojoSnowDojoBtn.alpha = 0.001;
-		dojoSnowDojoBtn.setDepth(900001);
 
 		// dojoSnowDojoBtnUp
 		const dojoSnowDojoBtnUp = this.add.image(1273.3, 157, "dojo", "Shape_295");
 		dojoSnowDojoBtnUp.setOrigin(0, 0);
-		dojoSnowDojoBtnUp.setDepth(900001);
 
 		// dojoSnowDojoBtnDownOver
 		const dojoSnowDojoBtnDownOver = this.add.image(1272.6, 157, "dojo", "Shape_296");
 		dojoSnowDojoBtnDownOver.setOrigin(0, 0);
 		dojoSnowDojoBtnDownOver.visible = false;
-		dojoSnowDojoBtnDownOver.setDepth(900001);
 
 		// dojoSnowDojoBtnDownOver2
 		const dojoSnowDojoBtnDownOver2 = this.add.image(1463.3, 152, "dojo", "DefineSprite_298");
@@ -165,47 +150,39 @@ export class DojoScene extends RoomScene {
 		dojoSnowDojoBtnDownOver2.scaleY = -1;
 		dojoSnowDojoBtnDownOver2.angle = 180;
 		dojoSnowDojoBtnDownOver2.visible = false;
-		dojoSnowDojoBtnDownOver2.setDepth(900001);
 
 		// dojoFireDojoBtn
 		const dojoFireDojoBtn = this.add.image(81.9, 141.2, "dojo", "Shape_305");
 		dojoFireDojoBtn.setOrigin(0, 0);
 		dojoFireDojoBtn.alpha = 0.001;
-		dojoFireDojoBtn.setDepth(900001);
 
 		// dojoFireDojoBtnUp
 		const dojoFireDojoBtnUp = this.add.image(97.3, 157, "dojo", "Shape_301");
 		dojoFireDojoBtnUp.setOrigin(0, 0);
-		dojoFireDojoBtnUp.setDepth(900001);
 
 		// dojoFireDojoBtnDownOver
 		const dojoFireDojoBtnDownOver = this.add.image(96.6, 157, "dojo", "Shape_302");
 		dojoFireDojoBtnDownOver.setOrigin(0, 0);
 		dojoFireDojoBtnDownOver.visible = false;
-		dojoFireDojoBtnDownOver.setDepth(900001);
 
 		// dojoFireDojoBtnDownOver2
 		const dojoFireDojoBtnDownOver2 = this.add.image(95.7, 152, "dojo", "DefineSprite_304");
 		dojoFireDojoBtnDownOver2.setOrigin(0, 0);
 		dojoFireDojoBtnDownOver2.visible = false;
-		dojoFireDojoBtnDownOver2.setDepth(900001);
 
 		// dojoExitBtn
 		const dojoExitBtn = this.add.image(386.3, 819.2, "dojo", "Shape_309");
 		dojoExitBtn.setOrigin(0, 0);
 		dojoExitBtn.alpha = 0.001;
-		dojoExitBtn.setDepth(900001);
 
 		// dojoExitBtnDownOver
 		const dojoExitBtnDownOver = this.add.image(374.5, 763.3, "dojo", "DefineSprite_308");
 		dojoExitBtnDownOver.setOrigin(0, 0);
 		dojoExitBtnDownOver.visible = false;
-		dojoExitBtnDownOver.setDepth(900001);
 
 		// dojoCached2
 		const dojoCached2 = this.add.image(-136, -42, "dojo", "DefineSprite_337");
 		dojoCached2.setOrigin(0, 0);
-		dojoCached2.setDepth(900001);
 
 		// dojoGameBtn
 		const dojoGameBtn = this.add.image(1198.3, 718.8, "dojo", "Shape_354");
@@ -213,14 +190,12 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn.scaleY = -1;
 		dojoGameBtn.angle = 180;
 		dojoGameBtn.alpha = 0.001;
-		dojoGameBtn.setDepth(900001);
 
 		// dojoGameBtnUp
 		const dojoGameBtnUp = this.add.image(1198.3, 718.9, "dojo", "DefineSprite_339");
 		dojoGameBtnUp.setOrigin(0, 0);
 		dojoGameBtnUp.scaleY = -1;
 		dojoGameBtnUp.angle = 180;
-		dojoGameBtnUp.setDepth(900001);
 
 		// dojoGameBtnDownOver
 		const dojoGameBtnDownOver = this.add.image(1203.3138, 717.1204, "dojo", "DefineSprite_339");
@@ -229,7 +204,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtnDownOver.scaleY = -1.05;
 		dojoGameBtnDownOver.angle = 180;
 		dojoGameBtnDownOver.visible = false;
-		dojoGameBtnDownOver.setDepth(900001);
 
 		// dojoGameBtnDownOver2
 		const dojoGameBtnDownOver2 = this.add.image(1081.9112, 739.1569, "dojo", "DefineSprite_343");
@@ -238,7 +212,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtnDownOver2.scaleY = -0.8305;
 		dojoGameBtnDownOver2.angle = -128.8272;
 		dojoGameBtnDownOver2.visible = false;
-		dojoGameBtnDownOver2.setDepth(900001);
 
 		// dojoGameBtnDownOver3
 		const dojoGameBtnDownOver3 = this.add.image(1085.2247, 747.4504, "dojo", "DefineSprite_345");
@@ -247,7 +220,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtnDownOver3.scaleY = -0.8759;
 		dojoGameBtnDownOver3.angle = -140.2611;
 		dojoGameBtnDownOver3.visible = false;
-		dojoGameBtnDownOver3.setDepth(900001);
 
 		// dojoGameBtnDownOver4
 		const dojoGameBtnDownOver4 = this.add.image(1076.2386, 752.1379, "dojo", "DefineSprite_347");
@@ -256,7 +228,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtnDownOver4.scaleY = -0.7622;
 		dojoGameBtnDownOver4.angle = -176.2505;
 		dojoGameBtnDownOver4.visible = false;
-		dojoGameBtnDownOver4.setDepth(900001);
 
 		// dojoGameBtnDownOver5
 		const dojoGameBtnDownOver5 = this.add.image(1095.4627, 725.7518, "dojo", "DefineSprite_349");
@@ -265,7 +236,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtnDownOver5.scaleY = -0.8091;
 		dojoGameBtnDownOver5.angle = 55.6542;
 		dojoGameBtnDownOver5.visible = false;
-		dojoGameBtnDownOver5.setDepth(900001);
 
 		// dojoGameBtnDownOver6
 		const dojoGameBtnDownOver6 = this.add.image(1107.0739, 748.8106, "dojo", "DefineSprite_351");
@@ -274,7 +244,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtnDownOver6.scaleY = -0.8049;
 		dojoGameBtnDownOver6.angle = 43.283;
 		dojoGameBtnDownOver6.visible = false;
-		dojoGameBtnDownOver6.setDepth(900001);
 
 		// dojoGameBtnDownOver7
 		const dojoGameBtnDownOver7 = this.add.image(1125.9194, 765.1996, "dojo", "DefineSprite_353");
@@ -283,18 +252,15 @@ export class DojoScene extends RoomScene {
 		dojoGameBtnDownOver7.scaleY = -0.7807;
 		dojoGameBtnDownOver7.angle = 29.1264;
 		dojoGameBtnDownOver7.visible = false;
-		dojoGameBtnDownOver7.setDepth(900001);
 
 		// dojoGameBtn2
 		const dojoGameBtn2 = this.add.image(317.8, 718.8, "dojo", "Shape_354");
 		dojoGameBtn2.setOrigin(0, 0);
 		dojoGameBtn2.alpha = 0.001;
-		dojoGameBtn2.setDepth(900001);
 
 		// dojoGameBtn2Up
 		const dojoGameBtn2Up = this.add.image(317.8, 718.9, "dojo", "DefineSprite_339");
 		dojoGameBtn2Up.setOrigin(0, 0);
-		dojoGameBtn2Up.setDepth(900001);
 
 		// dojoGameBtn2DownOver
 		const dojoGameBtn2DownOver = this.add.image(312.7862, 717.1204, "dojo", "DefineSprite_339");
@@ -302,7 +268,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn2DownOver.scaleX = 1.05;
 		dojoGameBtn2DownOver.scaleY = 1.05;
 		dojoGameBtn2DownOver.visible = false;
-		dojoGameBtn2DownOver.setDepth(900001);
 
 		// dojoGameBtn2DownOver2
 		const dojoGameBtn2DownOver2 = this.add.image(434.1888, 739.1569, "dojo", "DefineSprite_343");
@@ -311,7 +276,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn2DownOver2.scaleY = 0.8305;
 		dojoGameBtn2DownOver2.angle = -51.1728;
 		dojoGameBtn2DownOver2.visible = false;
-		dojoGameBtn2DownOver2.setDepth(900001);
 
 		// dojoGameBtn2DownOver3
 		const dojoGameBtn2DownOver3 = this.add.image(430.8753, 747.4504, "dojo", "DefineSprite_345");
@@ -320,7 +284,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn2DownOver3.scaleY = 0.8759;
 		dojoGameBtn2DownOver3.angle = -39.7389;
 		dojoGameBtn2DownOver3.visible = false;
-		dojoGameBtn2DownOver3.setDepth(900001);
 
 		// dojoGameBtn2DownOver4
 		const dojoGameBtn2DownOver4 = this.add.image(439.8614, 752.1379, "dojo", "DefineSprite_347");
@@ -329,7 +292,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn2DownOver4.scaleY = 0.7622;
 		dojoGameBtn2DownOver4.angle = -3.7495;
 		dojoGameBtn2DownOver4.visible = false;
-		dojoGameBtn2DownOver4.setDepth(900001);
 
 		// dojoGameBtn2DownOver5
 		const dojoGameBtn2DownOver5 = this.add.image(420.6373, 725.7518, "dojo", "DefineSprite_349");
@@ -338,7 +300,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn2DownOver5.scaleY = 0.8091;
 		dojoGameBtn2DownOver5.angle = 124.3458;
 		dojoGameBtn2DownOver5.visible = false;
-		dojoGameBtn2DownOver5.setDepth(900001);
 
 		// dojoGameBtn2DownOver6
 		const dojoGameBtn2DownOver6 = this.add.image(409.0261, 748.8106, "dojo", "DefineSprite_351");
@@ -347,7 +308,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn2DownOver6.scaleY = 0.8049;
 		dojoGameBtn2DownOver6.angle = 136.717;
 		dojoGameBtn2DownOver6.visible = false;
-		dojoGameBtn2DownOver6.setDepth(900001);
 
 		// dojoGameBtn2DownOver7
 		const dojoGameBtn2DownOver7 = this.add.image(390.1806, 765.1996, "dojo", "DefineSprite_353");
@@ -356,7 +316,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn2DownOver7.scaleY = 0.7807;
 		dojoGameBtn2DownOver7.angle = 150.8736;
 		dojoGameBtn2DownOver7.visible = false;
-		dojoGameBtn2DownOver7.setDepth(900001);
 
 		// dojoGameBtn3
 		const dojoGameBtn3 = this.add.image(1158.9, 632.4, "dojo", "Shape_361");
@@ -364,14 +323,12 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn3.scaleY = -1;
 		dojoGameBtn3.angle = 180;
 		dojoGameBtn3.alpha = 0.001;
-		dojoGameBtn3.setDepth(900001);
 
 		// dojoGameBtn3Up
 		const dojoGameBtn3Up = this.add.image(1158.9, 632.4, "dojo", "DefineSprite_360");
 		dojoGameBtn3Up.setOrigin(0, 0);
 		dojoGameBtn3Up.scaleY = -1;
 		dojoGameBtn3Up.angle = 180;
-		dojoGameBtn3Up.setDepth(900001);
 
 		// dojoGameBtn3DownOver
 		const dojoGameBtn3DownOver = this.add.image(1163.6188, 630.7154, "dojo", "DefineSprite_360");
@@ -380,7 +337,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn3DownOver.scaleY = -1.05;
 		dojoGameBtn3DownOver.angle = 180;
 		dojoGameBtn3DownOver.visible = false;
-		dojoGameBtn3DownOver.setDepth(900001);
 
 		// dojoGameBtn3DownOver2
 		const dojoGameBtn3DownOver2 = this.add.image(1048.4112, 650.7569, "dojo", "DefineSprite_343");
@@ -389,7 +345,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn3DownOver2.scaleY = -0.8305;
 		dojoGameBtn3DownOver2.angle = -128.8272;
 		dojoGameBtn3DownOver2.visible = false;
-		dojoGameBtn3DownOver2.setDepth(900001);
 
 		// dojoGameBtn3DownOver3
 		const dojoGameBtn3DownOver3 = this.add.image(1051.7247, 659.0504, "dojo", "DefineSprite_345");
@@ -398,7 +353,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn3DownOver3.scaleY = -0.8759;
 		dojoGameBtn3DownOver3.angle = -140.2611;
 		dojoGameBtn3DownOver3.visible = false;
-		dojoGameBtn3DownOver3.setDepth(900001);
 
 		// dojoGameBtn3DownOver4
 		const dojoGameBtn3DownOver4 = this.add.image(1042.7386, 663.7379, "dojo", "DefineSprite_347");
@@ -407,7 +361,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn3DownOver4.scaleY = -0.7622;
 		dojoGameBtn3DownOver4.angle = -176.2505;
 		dojoGameBtn3DownOver4.visible = false;
-		dojoGameBtn3DownOver4.setDepth(900001);
 
 		// dojoGameBtn3DownOver5
 		const dojoGameBtn3DownOver5 = this.add.image(1061.9627, 637.3518, "dojo", "DefineSprite_349");
@@ -416,7 +369,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn3DownOver5.scaleY = -0.8091;
 		dojoGameBtn3DownOver5.angle = 55.6542;
 		dojoGameBtn3DownOver5.visible = false;
-		dojoGameBtn3DownOver5.setDepth(900001);
 
 		// dojoGameBtn3DownOver6
 		const dojoGameBtn3DownOver6 = this.add.image(1073.5739, 660.4106, "dojo", "DefineSprite_351");
@@ -425,7 +377,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn3DownOver6.scaleY = -0.8049;
 		dojoGameBtn3DownOver6.angle = 43.283;
 		dojoGameBtn3DownOver6.visible = false;
-		dojoGameBtn3DownOver6.setDepth(900001);
 
 		// dojoGameBtn3DownOver7
 		const dojoGameBtn3DownOver7 = this.add.image(1092.4194, 676.7996, "dojo", "DefineSprite_353");
@@ -434,18 +385,15 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn3DownOver7.scaleY = -0.7807;
 		dojoGameBtn3DownOver7.angle = 29.1264;
 		dojoGameBtn3DownOver7.visible = false;
-		dojoGameBtn3DownOver7.setDepth(900001);
 
 		// dojoGameBtn4
 		const dojoGameBtn4 = this.add.image(357.2, 632.4, "dojo", "Shape_361");
 		dojoGameBtn4.setOrigin(0, 0);
 		dojoGameBtn4.alpha = 0.001;
-		dojoGameBtn4.setDepth(900001);
 
 		// dojoGameBtn4Up
 		const dojoGameBtn4Up = this.add.image(357.2, 632.4, "dojo", "DefineSprite_360");
 		dojoGameBtn4Up.setOrigin(0, 0);
-		dojoGameBtn4Up.setDepth(900001);
 
 		// dojoGameBtn4DownOver
 		const dojoGameBtn4DownOver = this.add.image(352.4812, 630.7154, "dojo", "DefineSprite_360");
@@ -453,7 +401,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn4DownOver.scaleX = 1.05;
 		dojoGameBtn4DownOver.scaleY = 1.05;
 		dojoGameBtn4DownOver.visible = false;
-		dojoGameBtn4DownOver.setDepth(900001);
 
 		// dojoGameBtn4DownOver2
 		const dojoGameBtn4DownOver2 = this.add.image(467.6888, 650.7569, "dojo", "DefineSprite_343");
@@ -462,7 +409,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn4DownOver2.scaleY = 0.8305;
 		dojoGameBtn4DownOver2.angle = -51.1728;
 		dojoGameBtn4DownOver2.visible = false;
-		dojoGameBtn4DownOver2.setDepth(900001);
 
 		// dojoGameBtn4DownOver3
 		const dojoGameBtn4DownOver3 = this.add.image(464.3753, 659.0504, "dojo", "DefineSprite_345");
@@ -471,7 +417,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn4DownOver3.scaleY = 0.8759;
 		dojoGameBtn4DownOver3.angle = -39.7389;
 		dojoGameBtn4DownOver3.visible = false;
-		dojoGameBtn4DownOver3.setDepth(900001);
 
 		// dojoGameBtn4DownOver4
 		const dojoGameBtn4DownOver4 = this.add.image(473.3614, 663.7379, "dojo", "DefineSprite_347");
@@ -480,7 +425,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn4DownOver4.scaleY = 0.7622;
 		dojoGameBtn4DownOver4.angle = -3.7495;
 		dojoGameBtn4DownOver4.visible = false;
-		dojoGameBtn4DownOver4.setDepth(900001);
 
 		// dojoGameBtn4DownOver5
 		const dojoGameBtn4DownOver5 = this.add.image(454.1373, 637.3518, "dojo", "DefineSprite_349");
@@ -489,7 +433,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn4DownOver5.scaleY = 0.8091;
 		dojoGameBtn4DownOver5.angle = 124.3458;
 		dojoGameBtn4DownOver5.visible = false;
-		dojoGameBtn4DownOver5.setDepth(900001);
 
 		// dojoGameBtn4DownOver6
 		const dojoGameBtn4DownOver6 = this.add.image(442.5261, 660.4106, "dojo", "DefineSprite_351");
@@ -498,7 +441,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn4DownOver6.scaleY = 0.8049;
 		dojoGameBtn4DownOver6.angle = 136.717;
 		dojoGameBtn4DownOver6.visible = false;
-		dojoGameBtn4DownOver6.setDepth(900001);
 
 		// dojoGameBtn4DownOver7
 		const dojoGameBtn4DownOver7 = this.add.image(423.6806, 676.7996, "dojo", "DefineSprite_353");
@@ -507,7 +449,6 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn4DownOver7.scaleY = 0.7807;
 		dojoGameBtn4DownOver7.angle = 150.8736;
 		dojoGameBtn4DownOver7.visible = false;
-		dojoGameBtn4DownOver7.setDepth(900001);
 
 		// dojoPillarLeft371
 		const dojoPillarLeft371 = this.add.image(381.7, 109.3, "dojo", "DefineSprite_371");
@@ -650,12 +591,14 @@ export class DojoScene extends RoomScene {
 		const dojoCardIconBtn = this.add.image(1342.4, 819.5, "dojo", "Shape_534");
 		dojoCardIconBtn.setOrigin(0, 0);
 		dojoCardIconBtn.alpha = 0.001;
+		dojoCardIconBtn.setDepth(950000);
 
 		// dojoCardIconBtnUp
 		const dojoCardIconBtnUp = this.add.image(1350.9, 820.9, "dojo", "DefineSprite_531");
 		dojoCardIconBtnUp.setOrigin(0, 0);
 		dojoCardIconBtnUp.scaleX = 0.7;
 		dojoCardIconBtnUp.scaleY = 0.7;
+		dojoCardIconBtnUp.setDepth(950000);
 
 		// dojoCardIconBtnDownOver
 		const dojoCardIconBtnDownOver = this.add.image(1344.67, 818.45, "dojo", "DefineSprite_533");
@@ -663,24 +606,29 @@ export class DojoScene extends RoomScene {
 		dojoCardIconBtnDownOver.scaleX = 0.7;
 		dojoCardIconBtnDownOver.scaleY = 0.7;
 		dojoCardIconBtnDownOver.visible = false;
+		dojoCardIconBtnDownOver.setDepth(950000);
 
 		// dojoNinjaBtn
 		const dojoNinjaBtn = this.add.image(1329.1, 688.2, "dojo", "Shape_542");
 		dojoNinjaBtn.setOrigin(0, 0);
 		dojoNinjaBtn.alpha = 0.001;
+		dojoNinjaBtn.setDepth(950000);
 
 		// dojoNinjaBtnUp
 		const dojoNinjaBtnUp = this.add.image(1370, 688, "dojo", "DefineSprite_537");
 		dojoNinjaBtnUp.setOrigin(0, 0);
+		dojoNinjaBtnUp.setDepth(950000);
 
 		// dojoNinjaBtnDownOver
 		const dojoNinjaBtnDownOver = this.add.image(1329.1, 688, "dojo", "DefineSprite_541");
 		dojoNinjaBtnDownOver.setOrigin(0, 0);
 		dojoNinjaBtnDownOver.visible = false;
+		dojoNinjaBtnDownOver.setDepth(950000);
 
 		// dojoNinjaBtnUp2
 		const dojoNinjaBtnUp2 = this.add.image(1389.5672, 696.2742, "dojo", "Text_539");
 		dojoNinjaBtnUp2.setOrigin(0, 0);
+		dojoNinjaBtnUp2.setDepth(950000);
 
 		// dojoWaterDojoTrigger
 		const dojoWaterDojoTrigger = this.add.image(591.1, 309.9, "dojo", "DefineSprite_557");
@@ -807,7 +755,7 @@ export class DojoScene extends RoomScene {
 		}]);
 
 		this.triggers.push([dojoFireDojoTriggerOld, () => {
-			onJoinRoomTrigger(SCENE_ROOM_FIRE_DOJO, 1224, 636);
+			onJoinRoomTrigger(SCENE_ROOM_FIRE_DOJO, 1300, 636);
 		}]);
 
 		this.triggers.push([dojoWaterDojoTriggerOld, () => {

@@ -1,8 +1,8 @@
+import { addCatalogPrice, buyCatalogItem } from "../catalogHelper";
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_SKI_LODGE } from "../../sceneNames";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class SkiLodgeCatalogScene extends BaseScene {
 	constructor() {
@@ -12,9 +12,9 @@ export class SkiLodgeCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skilodgecatalog",
-			paths: ["assets/catalogs/skilodge/skilodgecatalog-pack.json"]
+			paths: ["assets/catalogs/skilodge/skilodgecatalog.json"]
 		});
 
 		this.assetManager.load({
@@ -37,6 +37,7 @@ export class SkiLodgeCatalogScene extends BaseScene {
 		// skilodgecatalogRodBuyButton
 		const skilodgecatalogRodBuyButton = this.add.image(629, 473, "skilodgecatalog", "skilodgecatalog/rodBuy");
 		skilodgecatalogRodBuyButton.setOrigin(0, 0);
+		addCatalogPrice(this, skilodgecatalogRodBuyButton, 200);
 
 		// skilodgecatalogCloseButton
 		const skilodgecatalogCloseButton = this.add.image(1060, 0, "skilodgecatalog", "skilodgecatalog/close");
@@ -58,8 +59,7 @@ export class SkiLodgeCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		skilodgecatalogRodBuyButton.on("pointerup", () => {
-			// TODO: buy item 321 (flashing lure fishing rod)
-			showFeatureNotAdded();
+			buyCatalogItem(321);
 		});
 
 		skilodgecatalogCloseButton.on("pointerup", () => {

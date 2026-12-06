@@ -1,1 +1,41 @@
-{"textures": [{"image": "8001.webp", "format": "RGBA8888", "size": {"w": 222, "h": 116}, "scale": 1, "frames": [{"filename": "icons/8001", "rotated": false, "trimmed": true, "sourceSize": {"w": 320, "h": 320}, "spriteSourceSize": {"x": 105, "y": 102, "w": 110, "h": 115}, "frame": {"x": 112, "y": 0, "w": 110, "h": 115}}, {"filename": "icons/8001", "rotated": false, "trimmed": true, "sourceSize": {"w": 320, "h": 320}, "spriteSourceSize": {"x": 105, "y": 102, "w": 110, "h": 116}, "frame": {"x": 0, "y": 0, "w": 110, "h": 116}}]}], "meta": {"app": "Atlas Packer", "version": "1.0.0", "url": "https://github.com/x7/Atlas-Packer"}}
+{
+  "textures": [
+    {
+      "image": "8001-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 110,
+        "h": 116
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "icons/8001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 116
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 105,
+            "y": 102,
+            "w": 110,
+            "h": 116
+          },
+          "sourceSize": {
+            "w": 320,
+            "h": 320
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

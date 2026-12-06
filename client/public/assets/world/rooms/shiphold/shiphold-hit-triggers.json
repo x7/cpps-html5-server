@@ -1,1 +1,62 @@
-{"textures":[{"image":"shiphold-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":292},"scale":1,"frames":[{"filename":"shipHoldPirateShipTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":246,"h":290},"spriteSourceSize":{"x":0,"y":0,"w":246,"h":290},"frame":{"x":1,"y":1,"w":246,"h":290}},{"filename":"shipHoldCaptainQuartersTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":198,"h":76},"spriteSourceSize":{"x":0,"y":0,"w":198,"h":76},"frame":{"x":248,"y":1,"w":198,"h":76}}]}]}
+{
+  "textures": [
+    {
+      "image": "shiphold-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 246,
+        "h": 367
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "shipHoldCaptainQuartersTrigger",
+          "frame": {
+            "x": 0,
+            "y": 291,
+            "w": 196,
+            "h": 76
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 196,
+            "h": 76
+          },
+          "sourceSize": {
+            "w": 198,
+            "h": 76
+          }
+        },
+        {
+          "filename": "shipHoldPirateShipTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 246,
+            "h": 289
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 246,
+            "h": 289
+          },
+          "sourceSize": {
+            "w": 246,
+            "h": 290
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

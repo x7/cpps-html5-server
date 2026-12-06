@@ -25,16 +25,16 @@ export class BoilerRoomScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "boilerroom",
-			paths: ["assets/world/rooms/boilerroom/boilerroom-pack.json"]
+			paths: ["assets/world/rooms/boilerroom/boilerroom.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "boilerroom-hit-triggers",
-			paths: ["assets/world/rooms/boilerroom/boilerroom-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/boilerroom/boilerroom-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -164,27 +164,29 @@ export class BoilerRoomScene extends RoomScene {
 
 		// boilerroomArchivesBtn
 		const boilerroomArchivesBtn = this.add.zone(1427.5, 853.75, 96, 107.5);
+		boilerroomArchivesBtn.setDepth(950000);
 
 		// boilerroomArchivesBtnUp
 		const boilerroomArchivesBtnUp = this.add.image(1379.5, 810.2, "boilerroom", "Shape_77");
 		boilerroomArchivesBtnUp.setOrigin(0, 0);
-		boilerroomArchivesBtnUp.setDepth(900002);
+		boilerroomArchivesBtnUp.setDepth(950000);
 
 		// boilerroomArchivesBtnDownOver
 		const boilerroomArchivesBtnDownOver = this.add.image(1379.5, 800, "boilerroom", "Shape_79");
 		boilerroomArchivesBtnDownOver.setOrigin(0, 0);
 		boilerroomArchivesBtnDownOver.visible = false;
-		boilerroomArchivesBtnDownOver.setDepth(900002);
+		boilerroomArchivesBtnDownOver.setDepth(950000);
 
 		// boilerroomArchivesBtnDownOverUp
 		const boilerroomArchivesBtnDownOverUp = this.add.image(1383.5, 814.2, "boilerroom", "Shape_78");
 		boilerroomArchivesBtnDownOverUp.setOrigin(0, 0);
-		boilerroomArchivesBtnDownOverUp.setDepth(900002);
+		boilerroomArchivesBtnDownOverUp.setDepth(950000);
 
 		// boilerroomArchivesBtnDownOver2
 		const boilerroomArchivesBtnDownOver2 = this.add.image(1395.8, 804, "boilerroom", "Shape_80");
 		boilerroomArchivesBtnDownOver2.setOrigin(0, 0);
 		boilerroomArchivesBtnDownOver2.visible = false;
+		boilerroomArchivesBtnDownOver2.setDepth(950000);
 
 		// Creating animations starts here
 		createAnimation({

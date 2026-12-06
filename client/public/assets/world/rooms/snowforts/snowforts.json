@@ -4,16 +4,16 @@
       "image": "snowforts-0.webp",
       "format": "RGBA8888",
       "size": {
-        "w": 2048,
-        "h": 2048
+        "w": 2258,
+        "h": 2970
       },
       "scale": 1,
       "frames": [
         {
           "filename": "DefineButton2_181",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -33,8 +33,8 @@
         {
           "filename": "DefineButton2_181-active",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -54,8 +54,8 @@
         {
           "filename": "DefineButton2_181-hover",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -75,8 +75,8 @@
         {
           "filename": "DefineButton2_183",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -96,8 +96,8 @@
         {
           "filename": "DefineButton2_183-active",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -117,8 +117,8 @@
         {
           "filename": "DefineButton2_183-hover",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -138,8 +138,8 @@
         {
           "filename": "DefineButton2_185",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -159,8 +159,8 @@
         {
           "filename": "DefineButton2_185-active",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -180,8 +180,8 @@
         {
           "filename": "DefineButton2_185-hover",
           "frame": {
-            "x": 2047,
-            "y": 0,
+            "x": 929,
+            "y": 2699,
             "w": 1,
             "h": 1
           },
@@ -196,6 +196,27 @@
           "sourceSize": {
             "w": 260,
             "h": 360
+          }
+        },
+        {
+          "filename": "DefineSprite_174",
+          "frame": {
+            "x": 0,
+            "y": 1850,
+            "w": 1623,
+            "h": 352
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1439,
+            "y": 79,
+            "w": 1623,
+            "h": 352
+          },
+          "sourceSize": {
+            "w": 4560,
+            "h": 590
           }
         },
         {
@@ -222,8 +243,113 @@
         {
           "filename": "DefineSprite_238/DefineSprite_238_0001",
           "frame": {
+            "x": 1754,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0002",
+          "frame": {
+            "x": 476,
+            "y": 2204,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0003",
+          "frame": {
+            "x": 1754,
+            "y": 431,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0004",
+          "frame": {
+            "x": 952,
+            "y": 2204,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0005",
+          "frame": {
             "x": 1522,
-            "y": 1320,
+            "y": 888,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0006",
+          "frame": {
+            "x": 1522,
+            "y": 1319,
             "w": 474,
             "h": 429
           },
@@ -243,8 +369,8 @@
         {
           "filename": "DefineSprite_238/DefineSprite_238_0007",
           "frame": {
-            "x": 1522,
-            "y": 1320,
+            "x": 1754,
+            "y": 0,
             "w": 474,
             "h": 429
           },
@@ -259,13 +385,160 @@
           "sourceSize": {
             "w": 474,
             "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0008",
+          "frame": {
+            "x": 476,
+            "y": 2204,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0009",
+          "frame": {
+            "x": 1754,
+            "y": 431,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0010",
+          "frame": {
+            "x": 952,
+            "y": 2204,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0011",
+          "frame": {
+            "x": 1522,
+            "y": 888,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_238/DefineSprite_238_0012",
+          "frame": {
+            "x": 1522,
+            "y": 1319,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_252",
+          "frame": {
+            "x": 1625,
+            "y": 1750,
+            "w": 474,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 474,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 474,
+            "h": 429
+          }
+        },
+        {
+          "filename": "DefineSprite_254",
+          "frame": {
+            "x": 1998,
+            "y": 1429,
+            "w": 184,
+            "h": 223
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 184,
+            "h": 223
+          },
+          "sourceSize": {
+            "w": 184,
+            "h": 223
           }
         },
         {
           "filename": "DefineSprite_256",
           "frame": {
-            "x": 0,
-            "y": 1981,
+            "x": 861,
+            "y": 2635,
             "w": 105,
             "h": 62
           },
@@ -283,10 +556,31 @@
           }
         },
         {
+          "filename": "DefineSprite_258",
+          "frame": {
+            "x": 1839,
+            "y": 2181,
+            "w": 374,
+            "h": 456
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 374,
+            "h": 456
+          },
+          "sourceSize": {
+            "w": 374,
+            "h": 456
+          }
+        },
+        {
           "filename": "DefineSprite_278/DefineSprite_278_0001",
           "frame": {
-            "x": 1944,
-            "y": 1843,
+            "x": 133,
+            "y": 2927,
             "w": 65,
             "h": 39
           },
@@ -306,8 +600,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0002",
           "frame": {
-            "x": 1944,
-            "y": 1884,
+            "x": 200,
+            "y": 2927,
             "w": 65,
             "h": 39
           },
@@ -327,8 +621,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0003",
           "frame": {
-            "x": 1944,
-            "y": 2011,
+            "x": 1228,
+            "y": 2635,
             "w": 66,
             "h": 37
           },
@@ -348,8 +642,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0004",
           "frame": {
-            "x": 301,
-            "y": 1944,
+            "x": 1296,
+            "y": 2635,
             "w": 66,
             "h": 37
           },
@@ -369,8 +663,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0005",
           "frame": {
-            "x": 338,
-            "y": 1850,
+            "x": 334,
+            "y": 2927,
             "w": 65,
             "h": 38
           },
@@ -390,8 +684,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0006",
           "frame": {
-            "x": 1944,
-            "y": 1925,
+            "x": 267,
+            "y": 2927,
             "w": 65,
             "h": 39
           },
@@ -411,8 +705,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0007",
           "frame": {
-            "x": 236,
-            "y": 1981,
+            "x": 68,
+            "y": 2927,
             "w": 63,
             "h": 41
           },
@@ -432,8 +726,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0008",
           "frame": {
-            "x": 1944,
-            "y": 1751,
+            "x": 2145,
+            "y": 2639,
             "w": 60,
             "h": 43
           },
@@ -453,8 +747,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0009",
           "frame": {
-            "x": 281,
-            "y": 1850,
+            "x": 2145,
+            "y": 2731,
             "w": 55,
             "h": 46
           },
@@ -474,8 +768,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0010",
           "frame": {
-            "x": 1944,
-            "y": 1796,
+            "x": 2145,
+            "y": 2684,
             "w": 57,
             "h": 45
           },
@@ -495,8 +789,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0011",
           "frame": {
-            "x": 281,
-            "y": 1898,
+            "x": 1169,
+            "y": 2635,
             "w": 57,
             "h": 44
           },
@@ -516,8 +810,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0012",
           "frame": {
-            "x": 1944,
-            "y": 1966,
+            "x": 1108,
+            "y": 2635,
             "w": 59,
             "h": 43
           },
@@ -537,8 +831,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0013",
           "frame": {
-            "x": 1962,
-            "y": 813,
+            "x": 1040,
+            "y": 2635,
             "w": 66,
             "h": 42
           },
@@ -558,8 +852,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0014",
           "frame": {
-            "x": 1822,
-            "y": 834,
+            "x": 968,
+            "y": 2635,
             "w": 70,
             "h": 43
           },
@@ -579,8 +873,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0015",
           "frame": {
-            "x": 1754,
-            "y": 834,
+            "x": 861,
+            "y": 2699,
             "w": 66,
             "h": 46
           },
@@ -600,8 +894,8 @@
         {
           "filename": "DefineSprite_278/DefineSprite_278_0016",
           "frame": {
-            "x": 1894,
-            "y": 834,
+            "x": 0,
+            "y": 2927,
             "w": 66,
             "h": 43
           },
@@ -619,10 +913,31 @@
           }
         },
         {
+          "filename": "DefineSprite_281",
+          "frame": {
+            "x": 1839,
+            "y": 2639,
+            "w": 304,
+            "h": 239
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 304,
+            "h": 239
+          },
+          "sourceSize": {
+            "w": 304,
+            "h": 239
+          }
+        },
+        {
           "filename": "DefineSprite_283",
           "frame": {
-            "x": 1962,
-            "y": 629,
+            "x": 1998,
+            "y": 1654,
             "w": 69,
             "h": 93
           },
@@ -642,8 +957,8 @@
         {
           "filename": "DefineSprite_285",
           "frame": {
-            "x": 1962,
-            "y": 724,
+            "x": 2069,
+            "y": 1654,
             "w": 73,
             "h": 87
           },
@@ -663,8 +978,8 @@
         {
           "filename": "DefineSprite_287",
           "frame": {
-            "x": 107,
-            "y": 1981,
+            "x": 1522,
+            "y": 1750,
             "w": 83,
             "h": 67
           },
@@ -684,8 +999,8 @@
         {
           "filename": "DefineSprite_289",
           "frame": {
-            "x": 1998,
-            "y": 857,
+            "x": 2206,
+            "y": 1224,
             "w": 47,
             "h": 39
           },
@@ -705,8 +1020,8 @@
         {
           "filename": "DefineSprite_291",
           "frame": {
-            "x": 1754,
-            "y": 362,
+            "x": 422,
+            "y": 2636,
             "w": 268,
             "h": 265
           },
@@ -726,8 +1041,8 @@
         {
           "filename": "DefineSprite_294",
           "frame": {
-            "x": 169,
-            "y": 1850,
+            "x": 692,
+            "y": 2748,
             "w": 110,
             "h": 129
           },
@@ -747,8 +1062,8 @@
         {
           "filename": "DefineSprite_296",
           "frame": {
-            "x": 1754,
-            "y": 629,
+            "x": 1998,
+            "y": 1224,
             "w": 206,
             "h": 203
           },
@@ -768,8 +1083,8 @@
         {
           "filename": "DefineSprite_298",
           "frame": {
-            "x": 192,
-            "y": 1981,
+            "x": 804,
+            "y": 2748,
             "w": 42,
             "h": 62
           },
@@ -810,8 +1125,8 @@
         {
           "filename": "DefineSprite_302",
           "frame": {
-            "x": 0,
-            "y": 1850,
+            "x": 692,
+            "y": 2635,
             "w": 167,
             "h": 111
           },
@@ -829,10 +1144,31 @@
           }
         },
         {
+          "filename": "Shape_180",
+          "frame": {
+            "x": 1428,
+            "y": 2204,
+            "w": 409,
+            "h": 452
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 409,
+            "h": 452
+          },
+          "sourceSize": {
+            "w": 409,
+            "h": 452
+          }
+        },
+        {
           "filename": "Shape_182",
           "frame": {
-            "x": 1522,
-            "y": 1751,
+            "x": 0,
+            "y": 2636,
             "w": 420,
             "h": 289
           },
@@ -852,8 +1188,8 @@
         {
           "filename": "Shape_184",
           "frame": {
-            "x": 1754,
-            "y": 0,
+            "x": 1998,
+            "y": 862,
             "w": 260,
             "h": 360
           },
@@ -873,8 +1209,8 @@
         {
           "filename": "snowforts_clocktower_idle_0001",
           "frame": {
-            "x": 1522,
-            "y": 888,
+            "x": 0,
+            "y": 2204,
             "w": 474,
             "h": 430
           },
@@ -889,353 +1225,6 @@
           "sourceSize": {
             "w": 474,
             "h": 430
-          }
-        }
-      ]
-    },
-    {
-      "image": "snowforts-1.webp",
-      "format": "RGBA8888",
-      "size": {
-        "w": 1623,
-        "h": 1672
-      },
-      "scale": 1,
-      "frames": [
-        {
-          "filename": "DefineSprite_174",
-          "frame": {
-            "x": 0,
-            "y": 0,
-            "w": 1623,
-            "h": 352
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 1439,
-            "y": 79,
-            "w": 1623,
-            "h": 352
-          },
-          "sourceSize": {
-            "w": 4560,
-            "h": 590
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0002",
-          "frame": {
-            "x": 0,
-            "y": 354,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0003",
-          "frame": {
-            "x": 0,
-            "y": 785,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0004",
-          "frame": {
-            "x": 0,
-            "y": 1216,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0005",
-          "frame": {
-            "x": 476,
-            "y": 354,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0006",
-          "frame": {
-            "x": 952,
-            "y": 354,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0008",
-          "frame": {
-            "x": 0,
-            "y": 354,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0009",
-          "frame": {
-            "x": 0,
-            "y": 785,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0010",
-          "frame": {
-            "x": 0,
-            "y": 1216,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0011",
-          "frame": {
-            "x": 476,
-            "y": 354,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_238/DefineSprite_238_0012",
-          "frame": {
-            "x": 952,
-            "y": 354,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_252",
-          "frame": {
-            "x": 476,
-            "y": 785,
-            "w": 474,
-            "h": 429
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 474,
-            "h": 429
-          },
-          "sourceSize": {
-            "w": 474,
-            "h": 429
-          }
-        },
-        {
-          "filename": "DefineSprite_254",
-          "frame": {
-            "x": 1428,
-            "y": 354,
-            "w": 184,
-            "h": 223
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 184,
-            "h": 223
-          },
-          "sourceSize": {
-            "w": 184,
-            "h": 223
-          }
-        },
-        {
-          "filename": "DefineSprite_258",
-          "frame": {
-            "x": 887,
-            "y": 1216,
-            "w": 374,
-            "h": 456
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 374,
-            "h": 456
-          },
-          "sourceSize": {
-            "w": 374,
-            "h": 456
-          }
-        },
-        {
-          "filename": "DefineSprite_281",
-          "frame": {
-            "x": 1263,
-            "y": 785,
-            "w": 304,
-            "h": 239
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 304,
-            "h": 239
-          },
-          "sourceSize": {
-            "w": 304,
-            "h": 239
-          }
-        },
-        {
-          "filename": "Shape_180",
-          "frame": {
-            "x": 476,
-            "y": 1216,
-            "w": 409,
-            "h": 452
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 409,
-            "h": 452
-          },
-          "sourceSize": {
-            "w": 409,
-            "h": 452
           }
         }
       ]
@@ -1243,6 +1232,7 @@
   ],
   "meta": {
     "app": "Atlas Packer",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
   }
 }

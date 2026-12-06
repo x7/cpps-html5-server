@@ -1,1 +1,104 @@
-{"textures":[{"image":"agentlobby-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":209},"scale":1,"frames":[{"filename":"agentlobbySpyDrills2","rotated":false,"trimmed":false,"sourceSize":{"w":160,"h":148},"spriteSourceSize":{"x":0,"y":0,"w":160,"h":148},"frame":{"x":292,"y":1,"w":160,"h":148}},{"filename":"agentlobbySystemDefender","rotated":false,"trimmed":false,"sourceSize":{"w":254,"h":24},"spriteSourceSize":{"x":0,"y":0,"w":254,"h":24},"frame":{"x":198,"y":174,"w":254,"h":24}},{"filename":"agentlobbyMissionsTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":290,"h":172},"spriteSourceSize":{"x":0,"y":0,"w":290,"h":172},"frame":{"x":1,"y":1,"w":290,"h":172}},{"filename":"agentlobbyAgentLobbyExit","rotated":false,"trimmed":false,"sourceSize":{"w":196,"h":34},"spriteSourceSize":{"x":0,"y":0,"w":196,"h":34},"frame":{"x":1,"y":174,"w":196,"h":34}}]}]}
+{
+  "textures": [
+    {
+      "image": "agentlobby-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 354,
+        "h": 347
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "agentlobbyAgentLobbyExit",
+          "frame": {
+            "x": 0,
+            "y": 199,
+            "w": 194,
+            "h": 34
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 34
+          },
+          "sourceSize": {
+            "w": 196,
+            "h": 34
+          }
+        },
+        {
+          "filename": "agentlobbyMissionsTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 290,
+            "h": 171
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 290,
+            "h": 171
+          },
+          "sourceSize": {
+            "w": 290,
+            "h": 172
+          }
+        },
+        {
+          "filename": "agentlobbySpyDrills2",
+          "frame": {
+            "x": 196,
+            "y": 199,
+            "w": 158,
+            "h": 148
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 0,
+            "w": 158,
+            "h": 148
+          },
+          "sourceSize": {
+            "w": 160,
+            "h": 148
+          }
+        },
+        {
+          "filename": "agentlobbySystemDefender",
+          "frame": {
+            "x": 0,
+            "y": 173,
+            "w": 254,
+            "h": 24
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 254,
+            "h": 24
+          },
+          "sourceSize": {
+            "w": 254,
+            "h": 24
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

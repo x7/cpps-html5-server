@@ -20,16 +20,16 @@ export class LoungeScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "lounge",
-			paths: ["assets/world/rooms/lounge/lounge-pack.json"]
+			paths: ["assets/world/rooms/lounge/lounge.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "lounge-hit-triggers",
-			paths: ["assets/world/rooms/lounge/lounge-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/lounge/lounge-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

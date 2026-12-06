@@ -32,16 +32,16 @@ export class SkiLodgeScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skilodge",
-			paths: ["assets/world/rooms/skilodge/skilodge-pack.json"]
+			paths: ["assets/world/rooms/skilodge/skilodge.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skilodge-hit-triggers",
-			paths: ["assets/world/rooms/skilodge/skilodge-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/skilodge/skilodge-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -342,17 +342,18 @@ export class SkiLodgeScene extends RoomScene {
 
 		// skilodgeLodgeCatBtn
 		const skilodgeLodgeCatBtn = this.add.zone(1446.25, 897, 125.3, 107.8);
+		skilodgeLodgeCatBtn.setDepth(950000);
 
 		// skilodgeLodgeCatBtnUp
 		const skilodgeLodgeCatBtnUp = this.add.image(1388.9, 848.7, "skilodge", "Shape_400");
 		skilodgeLodgeCatBtnUp.setOrigin(0, 0);
-		skilodgeLodgeCatBtnUp.setDepth(900001);
+		skilodgeLodgeCatBtnUp.setDepth(950000);
 
 		// skilodgeLodgeCatBtnDownOver
 		const skilodgeLodgeCatBtnDownOver = this.add.image(1383.6, 844.2, "skilodge", "Shape_401");
 		skilodgeLodgeCatBtnDownOver.setOrigin(0, 0);
 		skilodgeLodgeCatBtnDownOver.visible = false;
-		skilodgeLodgeCatBtnDownOver.setDepth(900001);
+		skilodgeLodgeCatBtnDownOver.setDepth(950000);
 
 		// skilodgeBlock
 		const skilodgeBlock = this.add.image(0, 0, "skilodge", "DefineSprite_406");

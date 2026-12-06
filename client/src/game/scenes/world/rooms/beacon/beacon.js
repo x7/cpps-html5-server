@@ -27,16 +27,16 @@ export class BeaconScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "beacon",
-			paths: ["assets/world/rooms/beacon/beacon-pack.json"]
+			paths: ["assets/world/rooms/beacon/beacon.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "beacon-hit-triggers",
-			paths: ["assets/world/rooms/beacon/beacon-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/beacon/beacon-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

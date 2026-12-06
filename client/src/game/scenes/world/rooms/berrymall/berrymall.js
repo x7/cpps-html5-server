@@ -35,16 +35,16 @@ export class BerryMallScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "berrymall",
-			paths: ["assets/world/rooms/berrymall/berrymall-pack.json"]
+			paths: ["assets/world/rooms/berrymall/berrymall.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "berrymall-hit-triggers",
-			paths: ["assets/world/rooms/berrymall/berrymall-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/berrymall/berrymall-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -410,24 +410,29 @@ export class BerryMallScene extends RoomScene {
 
 		// berrymallCostumeBtn
 		const berrymallCostumeBtn = this.add.zone(1426.65, 883.25, 152.9, 115.3);
+		berrymallCostumeBtn.setDepth(950000);
 
 		// berrymallCostumeBtnUp
 		const berrymallCostumeBtnUp = this.add.image(1391.1, 825.6, "berrymall", "Shape_408");
 		berrymallCostumeBtnUp.setOrigin(0, 0);
+		berrymallCostumeBtnUp.setDepth(950000);
 
 		// berrymallCostumeBtnDownOver
 		const berrymallCostumeBtnDownOver = this.add.image(1350.2, 825.6, "berrymall", "Shape_410");
 		berrymallCostumeBtnDownOver.setOrigin(0, 0);
 		berrymallCostumeBtnDownOver.visible = false;
+		berrymallCostumeBtnDownOver.setDepth(950000);
 
 		// berrymallCostumeBtnUp2
 		const berrymallCostumeBtnUp2 = this.add.image(1409.7, 841.5, "berrymall", "Shape_409");
 		berrymallCostumeBtnUp2.setOrigin(0, 0);
+		berrymallCostumeBtnUp2.setDepth(950000);
 
 		// berrymallCostumeBtnDownOver2
 		const berrymallCostumeBtnDownOver2 = this.add.image(1415.9, 837.6, "berrymall", "Shape_411");
 		berrymallCostumeBtnDownOver2.setOrigin(0, 0);
 		berrymallCostumeBtnDownOver2.visible = false;
+		berrymallCostumeBtnDownOver2.setDepth(950000);
 
 		// Creating animations starts here
 		createAnimation({

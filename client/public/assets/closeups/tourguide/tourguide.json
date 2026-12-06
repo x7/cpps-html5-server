@@ -1,250 +1,251 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "tourguide-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1483,
+        "h": 957
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "tourguide-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 2048,
-                "h": 1024
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "tourguide/poster",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 731,
-                        "h": 850
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 731,
-                        "h": 850
-                    },
-                    "frame": {
-                        "x": 2,
-                        "y": 2,
-                        "w": 731,
-                        "h": 850
-                    }
-                },
-                {
-                    "filename": "tourguide/bg",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 692,
-                        "h": 648
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 692,
-                        "h": 648
-                    },
-                    "frame": {
-                        "x": 735,
-                        "y": 2,
-                        "w": 692,
-                        "h": 648
-                    }
-                },
-                {
-                    "filename": "tourguide/btn",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 558,
-                        "h": 105
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "frame": {
-                        "x": 1429,
-                        "y": 2,
-                        "w": 558,
-                        "h": 105
-                    }
-                },
-                {
-                    "filename": "tourguide/btnOver",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 558,
-                        "h": 105
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "frame": {
-                        "x": 2,
-                        "y": 854,
-                        "w": 558,
-                        "h": 105
-                    }
-                },
-                {
-                    "filename": "tourguide/btnDown",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 558,
-                        "h": 105
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "frame": {
-                        "x": 562,
-                        "y": 854,
-                        "w": 558,
-                        "h": 105
-                    }
-                },
-                {
-                    "filename": "tourguide/close",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 1122,
-                        "y": 854,
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "tourguide/closeOver",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 1180,
-                        "y": 854,
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "tourguide/closeDown",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 1238,
-                        "y": 854,
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "tourguide/poster_close",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 735,
-                        "y": 660,
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "tourguide/poster_closeOver",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 795,
-                        "y": 660,
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "tourguide/poster_closeDown",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 855,
-                        "y": 660,
-                        "w": 56,
-                        "h": 56
-                    }
-                }
-            ]
+          "filename": "tourguide/bg",
+          "frame": {
+            "x": 733,
+            "y": 0,
+            "w": 692,
+            "h": 648
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 692,
+            "h": 648
+          },
+          "sourceSize": {
+            "w": 692,
+            "h": 648
+          }
+        },
+        {
+          "filename": "tourguide/btn",
+          "frame": {
+            "x": 0,
+            "y": 852,
+            "w": 558,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 105
+          }
+        },
+        {
+          "filename": "tourguide/btnDown",
+          "frame": {
+            "x": 560,
+            "y": 852,
+            "w": 558,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 105
+          }
+        },
+        {
+          "filename": "tourguide/btnOver",
+          "frame": {
+            "x": 733,
+            "y": 650,
+            "w": 558,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 105
+          }
+        },
+        {
+          "filename": "tourguide/close",
+          "frame": {
+            "x": 1427,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "tourguide/closeDown",
+          "frame": {
+            "x": 1427,
+            "y": 58,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "tourguide/closeOver",
+          "frame": {
+            "x": 1427,
+            "y": 116,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "tourguide/poster",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 731,
+            "h": 850
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 731,
+            "h": 850
+          },
+          "sourceSize": {
+            "w": 731,
+            "h": 850
+          }
+        },
+        {
+          "filename": "tourguide/poster_close",
+          "frame": {
+            "x": 1427,
+            "y": 174,
+            "w": 54,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 54,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "tourguide/poster_closeDown",
+          "frame": {
+            "x": 1427,
+            "y": 230,
+            "w": 54,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 54,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "tourguide/poster_closeOver",
+          "frame": {
+            "x": 1427,
+            "y": 286,
+            "w": 54,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 54,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
         }
-    ],
-    "meta": {
-        "app": "https://www.codeandweb.com/texturepacker",
-        "version": "3.0"
+      ]
     }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
 }

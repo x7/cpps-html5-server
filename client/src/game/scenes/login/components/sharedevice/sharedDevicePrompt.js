@@ -16,9 +16,9 @@ export class SharedDevicePromptScene extends BaseScene {
 	preload() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "sharedevice",
-			paths: ["assets/login/sharedevice-pack.json"]
+			paths: ["assets/login/sharedevice.json"]
 		});
 	}
 

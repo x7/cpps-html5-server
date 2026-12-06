@@ -1,1 +1,188 @@
-{"textures":[{"image":"dojo-hit-triggers.webp","format":"RGBA8888","size":{"w":716,"h":583},"scale":1,"frames":[{"filename":"dojoFireDojoTriggerOld","rotated":false,"trimmed":false,"sourceSize":{"w":262,"h":244},"spriteSourceSize":{"x":0,"y":0,"w":262,"h":244},"frame":{"x":1,"y":1,"w":262,"h":244}},{"filename":"dojoWaterDojoTriggerOld","rotated":false,"trimmed":false,"sourceSize":{"w":336,"h":104},"spriteSourceSize":{"x":0,"y":0,"w":336,"h":104},"frame":{"x":1,"y":403,"w":336,"h":104}},{"filename":"dojoSnowDojoTriggerOld","rotated":false,"trimmed":false,"sourceSize":{"w":264,"h":240},"spriteSourceSize":{"x":0,"y":0,"w":264,"h":240},"frame":{"x":264,"y":1,"w":264,"h":240}},{"filename":"dojoDojoCourtyardTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":714,"h":156},"spriteSourceSize":{"x":0,"y":0,"w":714,"h":156},"frame":{"x":1,"y":246,"w":714,"h":156}},{"filename":"dojoWaddle200GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":192,"h":68},"spriteSourceSize":{"x":0,"y":0,"w":192,"h":68},"frame":{"x":399,"y":508,"w":192,"h":68}},{"filename":"dojoWaddle201GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":192,"h":70},"spriteSourceSize":{"x":0,"y":0,"w":192,"h":70},"frame":{"x":206,"y":508,"w":192,"h":70}},{"filename":"dojoWaddle202GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":206,"h":74},"spriteSourceSize":{"x":0,"y":0,"w":206,"h":74},"frame":{"x":338,"y":403,"w":206,"h":74}},{"filename":"dojoWaddle203GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":204,"h":74},"spriteSourceSize":{"x":0,"y":0,"w":204,"h":74},"frame":{"x":1,"y":508,"w":204,"h":74}}]}]}
+{
+  "textures": [
+    {
+      "image": "dojo-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 713,
+        "h": 543
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "dojoDojoCourtyardTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 713,
+            "h": 156
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 713,
+            "h": 156
+          },
+          "sourceSize": {
+            "w": 714,
+            "h": 156
+          }
+        },
+        {
+          "filename": "dojoFireDojoTriggerOld",
+          "frame": {
+            "x": 0,
+            "y": 263,
+            "w": 261,
+            "h": 244
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 261,
+            "h": 244
+          },
+          "sourceSize": {
+            "w": 262,
+            "h": 244
+          }
+        },
+        {
+          "filename": "dojoSnowDojoTriggerOld",
+          "frame": {
+            "x": 338,
+            "y": 158,
+            "w": 264,
+            "h": 239
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 239
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 240
+          }
+        },
+        {
+          "filename": "dojoWaddle200GameTrigger",
+          "frame": {
+            "x": 263,
+            "y": 474,
+            "w": 192,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 192,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 192,
+            "h": 68
+          }
+        },
+        {
+          "filename": "dojoWaddle201GameTrigger",
+          "frame": {
+            "x": 457,
+            "y": 474,
+            "w": 192,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 192,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 192,
+            "h": 70
+          }
+        },
+        {
+          "filename": "dojoWaddle202GameTrigger",
+          "frame": {
+            "x": 263,
+            "y": 399,
+            "w": 205,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 205,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 206,
+            "h": 74
+          }
+        },
+        {
+          "filename": "dojoWaddle203GameTrigger",
+          "frame": {
+            "x": 470,
+            "y": 399,
+            "w": 204,
+            "h": 73
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 204,
+            "h": 73
+          },
+          "sourceSize": {
+            "w": 204,
+            "h": 74
+          }
+        },
+        {
+          "filename": "dojoWaterDojoTriggerOld",
+          "frame": {
+            "x": 0,
+            "y": 158,
+            "w": 336,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 336,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 336,
+            "h": 104
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

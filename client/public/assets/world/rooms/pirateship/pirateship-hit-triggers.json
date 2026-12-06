@@ -1,1 +1,62 @@
-{"textures":[{"image":"pirateship-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":142},"scale":1,"frames":[{"filename":"pirateShipBeachTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":198,"h":132},"spriteSourceSize":{"x":0,"y":0,"w":198,"h":132},"frame":{"x":190,"y":1,"w":198,"h":132}},{"filename":"pirateShipShipHoldTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":188,"h":140},"spriteSourceSize":{"x":0,"y":0,"w":188,"h":140},"frame":{"x":1,"y":1,"w":188,"h":140}}]}]}
+{
+  "textures": [
+    {
+      "image": "pirateship-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 197,
+        "h": 273
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "pirateShipBeachTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 142,
+            "w": 197,
+            "h": 131
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 197,
+            "h": 131
+          },
+          "sourceSize": {
+            "w": 198,
+            "h": 132
+          }
+        },
+        {
+          "filename": "pirateShipShipHoldTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 188,
+            "h": 140
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 188,
+            "h": 140
+          },
+          "sourceSize": {
+            "w": 188,
+            "h": 140
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

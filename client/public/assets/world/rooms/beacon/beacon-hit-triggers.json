@@ -1,1 +1,62 @@
-{"textures":[{"image":"beacon-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":138},"scale":1,"frames":[{"filename":"beaconLightHouseTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":192,"h":136},"spriteSourceSize":{"x":0,"y":0,"w":192,"h":136},"frame":{"x":1,"y":1,"w":192,"h":136}},{"filename":"beaconJetpackGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":288,"h":134},"spriteSourceSize":{"x":0,"y":0,"w":288,"h":134},"frame":{"x":194,"y":1,"w":288,"h":134}}]}]}
+{
+  "textures": [
+    {
+      "image": "beacon-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 287,
+        "h": 271
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "beaconJetpackGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 134
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 288,
+            "h": 134
+          }
+        },
+        {
+          "filename": "beaconLightHouseTrigger",
+          "frame": {
+            "x": 0,
+            "y": 136,
+            "w": 192,
+            "h": 135
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 192,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 192,
+            "h": 136
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

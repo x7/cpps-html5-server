@@ -26,16 +26,16 @@ export class SkiVillageScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skivillage",
-			paths: ["assets/world/rooms/skivillage/skivillage-pack.json"]
+			paths: ["assets/world/rooms/skivillage/skivillage.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skivillage-hit-triggers",
-			paths: ["assets/world/rooms/skivillage/skivillage-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/skivillage/skivillage-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

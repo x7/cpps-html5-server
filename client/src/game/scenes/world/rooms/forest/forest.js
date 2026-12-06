@@ -23,16 +23,16 @@ export class ForestScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "forest",
-			paths: ["assets/world/rooms/forest/forest-pack.json"]
+			paths: ["assets/world/rooms/forest/forest.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "forest-hit-triggers",
-			paths: ["assets/world/rooms/forest/forest-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/forest/forest-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

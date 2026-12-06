@@ -1,1 +1,104 @@
-{"textures":[{"image":"lounge-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":437},"scale":1,"frames":[{"filename":"loungeExitTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":226,"h":286},"spriteSourceSize":{"x":0,"y":0,"w":226,"h":286},"frame":{"x":1,"y":1,"w":226,"h":286}},{"filename":"loungeThinIceGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":142,"h":134},"spriteSourceSize":{"x":0,"y":0,"w":142,"h":134},"frame":{"x":156,"y":288,"w":142,"h":134}},{"filename":"loungeAstroGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":154,"h":148},"spriteSourceSize":{"x":0,"y":0,"w":154,"h":148},"frame":{"x":1,"y":288,"w":154,"h":148}},{"filename":"loungeBitsGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":154,"h":156},"spriteSourceSize":{"x":0,"y":0,"w":154,"h":156},"frame":{"x":228,"y":1,"w":154,"h":156}}]}]}
+{
+  "textures": [
+    {
+      "image": "lounge-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 381,
+        "h": 441
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "loungeAstroGameTrigger",
+          "frame": {
+            "x": 228,
+            "y": 157,
+            "w": 153,
+            "h": 148
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 153,
+            "h": 148
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 148
+          }
+        },
+        {
+          "filename": "loungeBitsGameTrigger",
+          "frame": {
+            "x": 228,
+            "y": 0,
+            "w": 153,
+            "h": 155
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 153,
+            "h": 155
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 156
+          }
+        },
+        {
+          "filename": "loungeExitTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 226,
+            "h": 285
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 226,
+            "h": 285
+          },
+          "sourceSize": {
+            "w": 226,
+            "h": 286
+          }
+        },
+        {
+          "filename": "loungeThinIceGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 307,
+            "w": 142,
+            "h": 134
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 142,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 142,
+            "h": 134
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

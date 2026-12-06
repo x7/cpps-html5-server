@@ -23,9 +23,9 @@ export class BeanCountersScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "beancounters",
-            paths: ["assets/games/beancounters/beancounters-pack.json"]
+            paths: ["assets/games/beancounters/beancounters.json"]
         });
 
         for(const font of GAME_FONTS) {

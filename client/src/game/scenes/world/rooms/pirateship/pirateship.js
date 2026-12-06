@@ -24,16 +24,16 @@ export class PirateShipScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "pirateship",
-			paths: ["assets/world/rooms/pirateship/pirateship-pack.json"]
+			paths: ["assets/world/rooms/pirateship/pirateship.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "pirateship-hit-triggers",
-			paths: ["assets/world/rooms/pirateship/pirateship-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/pirateship/pirateship-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

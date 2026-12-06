@@ -20,16 +20,16 @@ export class CloudForestScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "cloudforest",
-			paths: ["assets/world/rooms/cloudforest/cloudforest-pack.json"]
+			paths: ["assets/world/rooms/cloudforest/cloudforest.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "cloudforest-hit-triggers",
-			paths: ["assets/world/rooms/cloudforest/cloudforest-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/cloudforest/cloudforest-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

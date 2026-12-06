@@ -1,1 +1,83 @@
-{"textures":[{"image":"snowforts-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":373},"scale":1,"frames":[{"filename":"snowFortsPlazaTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":204,"h":206},"spriteSourceSize":{"x":0,"y":0,"w":204,"h":206},"frame":{"x":1,"y":1,"w":204,"h":206}},{"filename":"snowFortsTownTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":224,"h":184},"spriteSourceSize":{"x":0,"y":0,"w":224,"h":184},"frame":{"x":206,"y":1,"w":224,"h":184}},{"filename":"snowFortsStadiumTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":238,"h":164},"spriteSourceSize":{"x":0,"y":0,"w":238,"h":164},"frame":{"x":1,"y":208,"w":238,"h":164}}]}]}
+{
+  "textures": [
+    {
+      "image": "snowforts-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 443,
+        "h": 348
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "snowFortsPlazaTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 203,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 203,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 204,
+            "h": 206
+          }
+        },
+        {
+          "filename": "snowFortsStadiumTrigger",
+          "frame": {
+            "x": 205,
+            "y": 185,
+            "w": 238,
+            "h": 163
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 238,
+            "h": 163
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 164
+          }
+        },
+        {
+          "filename": "snowFortsTownTrigger",
+          "frame": {
+            "x": 205,
+            "y": 0,
+            "w": 224,
+            "h": 183
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 224,
+            "h": 183
+          },
+          "sourceSize": {
+            "w": 224,
+            "h": 184
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

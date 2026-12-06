@@ -1,1 +1,62 @@
-{"textures":[{"image":"everydayphoningfacility-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":156},"scale":1,"frames":[{"filename":"everydayphoningfacilityVillageExit","rotated":false,"trimmed":false,"sourceSize":{"w":210,"h":154},"spriteSourceSize":{"x":0,"y":0,"w":210,"h":154},"frame":{"x":1,"y":1,"w":210,"h":154}},{"filename":"everydayphoningfacilityAgentCommandExit","rotated":false,"trimmed":false,"sourceSize":{"w":220,"h":82},"spriteSourceSize":{"x":0,"y":0,"w":220,"h":82},"frame":{"x":212,"y":1,"w":220,"h":82}}]}]}
+{
+  "textures": [
+    {
+      "image": "everydayphoningfacility-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 220,
+        "h": 236
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "everydayphoningfacilityAgentCommandExit",
+          "frame": {
+            "x": 0,
+            "y": 155,
+            "w": 220,
+            "h": 81
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 220,
+            "h": 81
+          },
+          "sourceSize": {
+            "w": 220,
+            "h": 82
+          }
+        },
+        {
+          "filename": "everydayphoningfacilityVillageExit",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 209,
+            "h": 153
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 209,
+            "h": 153
+          },
+          "sourceSize": {
+            "w": 210,
+            "h": 154
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

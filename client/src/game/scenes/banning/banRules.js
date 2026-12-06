@@ -16,9 +16,9 @@ export class BanRulesScene extends BaseScene {
 	preload() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "banning",
-			paths: ["assets/banning/banning-pack.json"]
+			paths: ["assets/banning/banning.json"]
 		});
 	}
 

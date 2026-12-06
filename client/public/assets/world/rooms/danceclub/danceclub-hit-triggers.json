@@ -1,1 +1,125 @@
-{"textures":[{"image":"danceclub-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":223},"scale":1,"frames":[{"filename":"danceclubTownTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":140,"h":140},"spriteSourceSize":{"x":0,"y":0,"w":140,"h":140},"frame":{"x":1,"y":1,"w":140,"h":140}},{"filename":"danceclubLoungeTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":162,"h":80},"spriteSourceSize":{"x":0,"y":0,"w":162,"h":80},"frame":{"x":1,"y":142,"w":162,"h":80}},{"filename":"danceclubCaveTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":122,"h":110},"spriteSourceSize":{"x":0,"y":0,"w":122,"h":110},"frame":{"x":319,"y":1,"w":122,"h":110}},{"filename":"danceclubMixmasterGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":190,"h":60},"spriteSourceSize":{"x":0,"y":0,"w":190,"h":60},"frame":{"x":164,"y":142,"w":190,"h":60}},{"filename":"danceclubDancingGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":176,"h":134},"spriteSourceSize":{"x":0,"y":0,"w":176,"h":134},"frame":{"x":142,"y":1,"w":176,"h":134}}]}]}
+{
+  "textures": [
+    {
+      "image": "danceclub-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 313,
+        "h": 338
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "danceclubCaveTriggerPng",
+          "frame": {
+            "x": 192,
+            "y": 0,
+            "w": 121,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 121,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 122,
+            "h": 110
+          }
+        },
+        {
+          "filename": "danceclubDancingGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 62,
+            "w": 174,
+            "h": 134
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 134
+          }
+        },
+        {
+          "filename": "danceclubLoungeTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 198,
+            "w": 161,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 161,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 162,
+            "h": 80
+          }
+        },
+        {
+          "filename": "danceclubMixmasterGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 190,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 190,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 190,
+            "h": 60
+          }
+        },
+        {
+          "filename": "danceclubTownTriggerPng",
+          "frame": {
+            "x": 163,
+            "y": 198,
+            "w": 140,
+            "h": 140
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 140,
+            "h": 140
+          },
+          "sourceSize": {
+            "w": 140,
+            "h": 140
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

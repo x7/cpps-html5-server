@@ -1,103 +1,104 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "caveminedigposter-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 842,
+        "h": 903
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "caveminedigposter-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 1024,
-                "h": 1024
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "caveminedigposter/poster",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 784,
-                        "h": 903
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 784,
-                        "h": 903
-                    },
-                    "frame": {
-                        "x": 2,
-                        "y": 2,
-                        "w": 784,
-                        "h": 903
-                    }
-                },
-                {
-                    "filename": "caveminedigposter/close_up",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 788,
-                        "y": 2,
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "caveminedigposter/close_over",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 846,
-                        "y": 2,
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "caveminedigposter/close_down",
-                    "rotated": false,
-                    "trimmed": false,
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    },
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "frame": {
-                        "x": 904,
-                        "y": 2,
-                        "w": 56,
-                        "h": 56
-                    }
-                }
-            ]
+          "filename": "caveminedigposter/close_down",
+          "frame": {
+            "x": 786,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "caveminedigposter/close_over",
+          "frame": {
+            "x": 786,
+            "y": 58,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "caveminedigposter/close_up",
+          "frame": {
+            "x": 786,
+            "y": 116,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "caveminedigposter/poster",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 784,
+            "h": 903
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 784,
+            "h": 903
+          },
+          "sourceSize": {
+            "w": 784,
+            "h": 903
+          }
         }
-    ],
-    "meta": {
-        "app": "https://www.codeandweb.com/texturepacker",
-        "version": "3.0"
+      ]
     }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
 }

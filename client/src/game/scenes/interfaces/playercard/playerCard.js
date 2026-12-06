@@ -28,9 +28,16 @@ export class InterfacePlayerCardScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "playercard",
-            paths: ["assets/interfaces/playercard/playercard-pack.json"]
+            paths: ["assets/interfaces/playercard/playercard.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "playercard-extra",
+            paths: ["assets/interfaces/playercard/playercard-extra.json"]
         });
     }
 

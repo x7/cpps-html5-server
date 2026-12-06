@@ -27,16 +27,16 @@ export class BookRoomScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "bookroom",
-			paths: ["assets/world/rooms/bookroom/bookroom-pack.json"]
+			paths: ["assets/world/rooms/bookroom/bookroom.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "bookroom-hit-triggers",
-			paths: ["assets/world/rooms/bookroom/bookroom-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/bookroom/bookroom-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -486,28 +486,29 @@ export class BookRoomScene extends RoomScene {
 
 		// bookroomBook2Btn
 		const bookroomBook2Btn = this.add.zone(1431.55, 869.9, 96.5, 135.2);
+		bookroomBook2Btn.setDepth(950000);
 
 		// bookroomBook2BtnUp
 		const bookroomBook2BtnUp = this.add.image(1386.5, 802.3, "bookroom", "Shape_230");
 		bookroomBook2BtnUp.setOrigin(0, 0);
-		bookroomBook2BtnUp.setDepth(900002);
+		bookroomBook2BtnUp.setDepth(950000);
 
 		// bookroomBook2BtnDownOver
 		const bookroomBook2BtnDownOver = this.add.image(1383.3, 802.3, "bookroom", "Shape_232");
 		bookroomBook2BtnDownOver.setOrigin(0, 0);
 		bookroomBook2BtnDownOver.visible = false;
-		bookroomBook2BtnDownOver.setDepth(900002);
+		bookroomBook2BtnDownOver.setDepth(950000);
 
 		// bookroomBook2BtnUp2
 		const bookroomBook2BtnUp2 = this.add.image(1398, 830.3, "bookroom", "Shape_231");
 		bookroomBook2BtnUp2.setOrigin(0, 0);
-		bookroomBook2BtnUp2.setDepth(900002);
+		bookroomBook2BtnUp2.setDepth(950000);
 
 		// bookroomBook2BtnDownOver2
 		const bookroomBook2BtnDownOver2 = this.add.image(1393.9, 819.1, "bookroom", "Shape_233");
 		bookroomBook2BtnDownOver2.setOrigin(0, 0);
 		bookroomBook2BtnDownOver2.visible = false;
-		bookroomBook2BtnDownOver2.setDepth(900002);
+		bookroomBook2BtnDownOver2.setDepth(950000);
 
 		// Creating animations starts here
 		createAnimation({

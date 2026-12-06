@@ -1,1 +1,104 @@
-{"textures":[{"image":"berrymall-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":369},"scale":1,"frames":[{"filename":"berryMallPlazaTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":202,"h":302},"spriteSourceSize":{"x":0,"y":0,"w":202,"h":302},"frame":{"x":1,"y":1,"w":202,"h":302}},{"filename":"berryMallCostumeTrunkTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":180,"h":64},"spriteSourceSize":{"x":0,"y":0,"w":180,"h":64},"frame":{"x":1,"y":304,"w":180,"h":64}},{"filename":"berryMallEscalatorUpTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":208,"h":70},"spriteSourceSize":{"x":0,"y":0,"w":208,"h":70},"frame":{"x":204,"y":1,"w":208,"h":70}},{"filename":"berryMallEscalatorDownTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":122,"h":40},"spriteSourceSize":{"x":0,"y":0,"w":122,"h":40},"frame":{"x":182,"y":304,"w":122,"h":40}}]}]}
+{
+  "textures": [
+    {
+      "image": "berrymall-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 411,
+        "h": 301
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "berryMallCostumeTrunkTrigger",
+          "frame": {
+            "x": 204,
+            "y": 72,
+            "w": 179,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 179,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 180,
+            "h": 64
+          }
+        },
+        {
+          "filename": "berryMallEscalatorDownTrigger",
+          "frame": {
+            "x": 204,
+            "y": 137,
+            "w": 121,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 121,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 122,
+            "h": 40
+          }
+        },
+        {
+          "filename": "berryMallEscalatorUpTrigger",
+          "frame": {
+            "x": 204,
+            "y": 0,
+            "w": 207,
+            "h": 70
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 207,
+            "h": 70
+          },
+          "sourceSize": {
+            "w": 208,
+            "h": 70
+          }
+        },
+        {
+          "filename": "berryMallPlazaTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 202,
+            "h": 301
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 202,
+            "h": 301
+          },
+          "sourceSize": {
+            "w": 202,
+            "h": 302
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

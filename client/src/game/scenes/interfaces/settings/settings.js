@@ -14,9 +14,9 @@ export class InterfaceSettingsScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "settings",
-            paths: ["assets/interfaces/settings/settings-pack.json"]
+            paths: ["assets/interfaces/settings/settings.json"]
         });
     }
 

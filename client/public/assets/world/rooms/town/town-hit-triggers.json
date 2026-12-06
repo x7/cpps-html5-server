@@ -1,1 +1,125 @@
-{"textures":[{"image":"town-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":540},"scale":1,"frames":[{"filename":"townDanceClubRoomTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":180,"h":90},"spriteSourceSize":{"x":0,"y":0,"w":180,"h":90},"frame":{"x":178,"y":441,"w":180,"h":90}},{"filename":"townCoffeeShopRoomTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":176,"h":98},"spriteSourceSize":{"x":0,"y":0,"w":176,"h":98},"frame":{"x":1,"y":441,"w":176,"h":98}},{"filename":"townClothesShopRoomTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":176,"h":100},"spriteSourceSize":{"x":0,"y":0,"w":176,"h":100},"frame":{"x":282,"y":226,"w":176,"h":100}},{"filename":"townDocksRoomTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":274,"h":224},"spriteSourceSize":{"x":0,"y":0,"w":274,"h":224},"frame":{"x":1,"y":1,"w":274,"h":224}},{"filename":"townSnowFortsRoomTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":280,"h":214},"spriteSourceSize":{"x":0,"y":0,"w":280,"h":214},"frame":{"x":1,"y":226,"w":280,"h":214}}]}]}
+{
+  "textures": [
+    {
+      "image": "town-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 462,
+        "h": 439
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "townClothesShopRoomTriggerPng",
+          "frame": {
+            "x": 282,
+            "y": 0,
+            "w": 176,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 176,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 100
+          }
+        },
+        {
+          "filename": "townCoffeeShopRoomTriggerPng",
+          "frame": {
+            "x": 276,
+            "y": 102,
+            "w": 176,
+            "h": 98
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 176,
+            "h": 98
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 98
+          }
+        },
+        {
+          "filename": "townDanceClubRoomTriggerPng",
+          "frame": {
+            "x": 282,
+            "y": 202,
+            "w": 180,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 180,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 180,
+            "h": 90
+          }
+        },
+        {
+          "filename": "townDocksRoomTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 274,
+            "h": 223
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 274,
+            "h": 223
+          },
+          "sourceSize": {
+            "w": 274,
+            "h": 224
+          }
+        },
+        {
+          "filename": "townSnowFortsRoomTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 225,
+            "w": 280,
+            "h": 214
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 280,
+            "h": 214
+          },
+          "sourceSize": {
+            "w": 280,
+            "h": 214
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

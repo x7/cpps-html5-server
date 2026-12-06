@@ -3,8 +3,8 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_NINJA } from "../../sceneNames";
-import { hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
 import { showFeatureNotAdded } from "../../error/errorHelper";
+import { buyCatalogItem, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
 
 export class NinjaCatalogScene extends BaseScene {
 	constructor() {
@@ -14,9 +14,9 @@ export class NinjaCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "ninjacatalog",
-			paths: ["assets/catalogs/ninja/ninjacatalog-pack.json"]
+			paths: ["assets/catalogs/ninja/ninjacatalog.json"]
 		});
 
 		this.assetManager.load({
@@ -304,61 +304,53 @@ export class NinjaCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		ninjacatalogPage3Item5040BuyButton.on("pointerup", () => {
-			// TODO: buy item 5040
-			showFeatureNotAdded();
+			buyCatalogItem(5040);
 		});
 
 		ninjacatalogPage3Item4034BuyButton.on("pointerup", () => {
-			// TODO: buy item 4034
-			showFeatureNotAdded();
+			buyCatalogItem(4034);
 		});
 
 		ninjacatalogPage4Item1230BuyButton.on("pointerup", () => {
-			// TODO: buy item 1230
-			showFeatureNotAdded();
+			buyCatalogItem(1230);
 		});
 
 		ninjacatalogPage4Item4332BuyButton.on("pointerup", () => {
-			// TODO: buy item 4332
-			showFeatureNotAdded();
+			buyCatalogItem(4332);
 		});
 
 		ninjacatalogPage4Item4132BuyButton.on("pointerup", () => {
-			// TODO: buy item 4132
-			showFeatureNotAdded();
+			buyCatalogItem(4132);
 		});
 
 		ninjacatalogPage4Item5012BuyButton.on("pointerup", () => {
-			// TODO: buy item 5012
-			showFeatureNotAdded();
+			buyCatalogItem(5012);
 		});
 
 		ninjacatalogPage5Item4337BuyButton.on("pointerup", () => {
-			// TODO: buy item 4337
-			showFeatureNotAdded();
+			buyCatalogItem(4337);
 		});
 
 		ninjacatalogPage5Item1232BuyButton.on("pointerup", () => {
-			// TODO: buy item 1232
-			showFeatureNotAdded();
+			buyCatalogItem(1232);
 		});
 
 		ninjacatalogPage5Item4335BuyButton.on("pointerup", () => {
-			// TODO: buy item 4335
-			showFeatureNotAdded();
+			buyCatalogItem(4335);
 		});
 
 		ninjacatalogPage5Item4075BuyButton.on("pointerup", () => {
-			// TODO: buy item 4075
-			showFeatureNotAdded();
+			buyCatalogItem(4075);
 		});
 
 		ninjacatalogPage6Furniture786BuyButton.on("pointerup", () => {
 			// TODO: buy furniture 786
+			showFeatureNotAdded();
 		});
 
 		ninjacatalogPage6Furniture525BuyButton.on("pointerup", () => {
 			// TODO: buy furniture 525
+			showFeatureNotAdded();
 		});
 
 		ninjacatalogSecret48CloseButton.on("pointerup", () => {
@@ -366,18 +358,15 @@ export class NinjaCatalogScene extends BaseScene {
 		});
 
 		ninjacatalogSecret48Item1231BuyButton.on("pointerup", () => {
-			// TODO: buy item 1231
-			showFeatureNotAdded();
+			buyCatalogItem(1231);
 		});
 
 		ninjacatalogSecret48Item4333BuyButton.on("pointerup", () => {
-			// TODO: buy item 4333
-			showFeatureNotAdded();
+			buyCatalogItem(4333);
 		});
 
 		ninjacatalogSecret59Item4334BuyButton.on("pointerup", () => {
-			// TODO: buy item 4334
-			showFeatureNotAdded();
+			buyCatalogItem(4334);
 		});
 
 		ninjacatalogSecret59CloseButton.on("pointerup", () => {
@@ -389,13 +378,11 @@ export class NinjaCatalogScene extends BaseScene {
 		});
 
 		ninjacatalogSecret58Item1233BuyButton.on("pointerup", () => {
-			// TODO: buy item 1233
-			showFeatureNotAdded();
+			buyCatalogItem(1233);
 		});
 
 		ninjacatalogSecret58Item4336BuyButton.on("pointerup", () => {
-			// TODO: buy item 4336
-			showFeatureNotAdded();
+			buyCatalogItem(4336);
 		});
 
 		ninjacatalogPage4Secret885Button.on("pointerup", () => {
@@ -432,6 +419,7 @@ export class NinjaCatalogScene extends BaseScene {
 
 		ninjacatalogBuyCardsButton1.on("pointerup", () => {
 			// TODO: buy power cards
+			showFeatureNotAdded();
 		});
 
 		ninjacatalogNextButton2.on("pointerup", () => {

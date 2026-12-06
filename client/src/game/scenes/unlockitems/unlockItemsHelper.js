@@ -12,9 +12,9 @@ export function frameName(name) {
 export function loadUnlockItemsAssets(scene) {
 	scene.assetManager.load({
 		scene: scene,
-		type: ASSET_TYPES.PACK,
+		type: ASSET_TYPES.MULTIATLAS,
 		name: ATLAS,
-		paths: ["assets/unlockitems/unlockitems-pack.json"]
+		paths: ["assets/unlockitems/unlockitems.json"]
 	});
 
 	scene.assetManager.load({

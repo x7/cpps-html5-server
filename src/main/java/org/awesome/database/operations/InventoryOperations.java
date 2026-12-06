@@ -1,6 +1,7 @@
 package org.awesome.database.operations;
 
 import org.awesome.database.Database;
+import org.awesome.dto.ItemData;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -54,5 +55,54 @@ public class InventoryOperations {
         }
     }
 
-    // TODO: addItem once shops/catalogs can give items
+    public static ItemData getItem(int itemId) {
+        String sql = "SELECT id, name, type, cost, member FROM items WHERE id = ?";
+
+        Connection connection = Database.getDatabase();
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, itemId);
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                if(!resultSet.next()) {
+                    return null;
+                }
+
+                return new ItemData(resultSet.getInt(1), resultSet.getString(2), resultSet.getInt(3), resultSet.getInt(4), resultSet.getBoolean(5));
+            }
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error pulling item " + itemId);
+            return null;
+        }
+    }
+
+    public static int buyItem(int userId, ItemData item) {
+        String sql = """
+            WITH added AS (
+                INSERT INTO inventory (user_id, type, item_id)
+                SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM penguins WHERE id = ? AND coins >= ?)
+                ON CONFLICT DO NOTHING
+                RETURNING user_id
+            )
+            UPDATE penguins SET coins = coins - ? WHERE id IN (SELECT user_id FROM added) RETURNING coins
+        """;
+
+        Connection connection = Database.getDatabase();
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, userId);
+            statement.setInt(2, item.type());
+            statement.setInt(3, item.id());
+            statement.setInt(4, userId);
+            statement.setInt(5, item.cost());
+            statement.setInt(6, item.cost());
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? resultSet.getInt(1) : -1;
+            }
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error buying item " + item.id() + " for user " + userId);
+            return -1;
+        }
+    }
 }

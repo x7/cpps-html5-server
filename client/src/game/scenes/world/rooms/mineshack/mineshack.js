@@ -26,16 +26,16 @@ export class MineShackScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "mineshack",
-			paths: ["assets/world/rooms/mineshack/mineshack-pack.json"]
+			paths: ["assets/world/rooms/mineshack/mineshack.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "mineshack-hit-triggers",
-			paths: ["assets/world/rooms/mineshack/mineshack-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/mineshack/mineshack-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

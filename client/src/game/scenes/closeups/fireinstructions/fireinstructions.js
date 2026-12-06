@@ -11,9 +11,9 @@ export class FireInstructionsScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "fireinstructions",
-			paths: ["assets/closeups/fireinstructions/fireinstructions-pack.json"]
+			paths: ["assets/closeups/fireinstructions/fireinstructions.json"]
 		});
 
 		this.assetManager.load({

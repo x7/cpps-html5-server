@@ -12,6 +12,7 @@ import { receiveBannedMessagePacket } from '../../../../network/packets/world/ba
 import { receiveModerationPacket } from '../../../../network/packets/world/moderationPacket';
 import { receiveWarningPacket } from '../../../../network/packets/world/warningPacket';
 import { receiveInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket';
+import { receiveBuyItemPacket } from "../../../../network/packets/penguin/buyItemPacket.js";
 import { displayError } from '../../error/errorHelper';
 import { SERVER_FULL } from '../../error/errorTypes';
 
@@ -60,16 +61,16 @@ export class ServerSelectionScene extends BaseScene {
 	preload() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "loginscreen",
-			paths: ["assets/login/loginscreen-pack.json"]
+			paths: ["assets/login/loginscreen.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "serverselection",
-			paths: ["assets/login/serverselection-pack.json"]
+			paths: ["assets/login/serverselection.json"]
 		});
 
 		this.load.json("servers", getApiUrl("servers"));
@@ -273,6 +274,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "moderation", receiveModerationPacket);
 		networkManager.subscribeUserQueue(client.username, "warning", receiveWarningPacket);
 		networkManager.subscribeUserQueue(client.username, "inventory", receiveInventoryPacket);
+		networkManager.subscribeUserQueue(client.username, "buy_item", receiveBuyItemPacket);
 		networkManager.subscribe(CLIENT_ADD_PLAYER);
 		networkManager.subscribe(CLIENT_PLAY_ANIMATION)
 		networkManager.subscribe(CLIENT_STOP_ANIMATION);

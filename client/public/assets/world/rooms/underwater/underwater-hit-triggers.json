@@ -1,1 +1,41 @@
-{"textures":[{"image":"underwater-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":244},"scale":1,"frames":[{"filename":"underwaterHiddenLakeTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":286,"h":242},"spriteSourceSize":{"x":0,"y":0,"w":286,"h":242},"frame":{"x":1,"y":1,"w":286,"h":242}}]}]}
+{
+  "textures": [
+    {
+      "image": "underwater-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 286,
+        "h": 242
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "underwaterHiddenLakeTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 242
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 242
+          },
+          "sourceSize": {
+            "w": 286,
+            "h": 242
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

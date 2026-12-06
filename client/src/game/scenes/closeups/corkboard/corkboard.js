@@ -10,9 +10,9 @@ export class CorkboardScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "corkboard",
-			paths: ["assets/closeups/corkboard/corkboard-pack.json"]
+			paths: ["assets/closeups/corkboard/corkboard.json"]
 		});
 	}
 

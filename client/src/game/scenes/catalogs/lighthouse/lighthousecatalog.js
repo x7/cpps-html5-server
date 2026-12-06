@@ -2,8 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_LIGHTHOUSE } from "../../sceneNames";
-import { turnCatalogPage } from "../catalogHelper";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+import { addCatalogSecretStars, buyCatalogItem, loadCatalogSecretStars, turnCatalogPage } from "../catalogHelper";
 
 export class LighthouseCatalogScene extends BaseScene {
 	constructor() {
@@ -13,10 +12,12 @@ export class LighthouseCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "lighthousecatalog",
-			paths: ["assets/catalogs/lighthouse/lighthousecatalog-pack.json"]
+			paths: ["assets/catalogs/lighthouse/lighthousecatalog.json"]
 		});
+
+		loadCatalogSecretStars(this);
 
 		this.assetManager.load({
 			scene: this,
@@ -105,10 +106,12 @@ export class LighthouseCatalogScene extends BaseScene {
 		// lighthousecatalogMicrophoneSecretButton
 		const lighthousecatalogMicrophoneSecretButton = this.add.zone(480, 135, 100, 104);
 		lighthousecatalogMicrophoneSecretButton.visible = false;
+		addCatalogSecretStars(this, lighthousecatalogMicrophoneSecretButton);
 
 		// lighthousecatalogViolinSecretButton
 		const lighthousecatalogViolinSecretButton = this.add.zone(606, 107, 100, 104);
 		lighthousecatalogViolinSecretButton.visible = false;
+		addCatalogSecretStars(this, lighthousecatalogViolinSecretButton);
 
 		// lighthousecatalogCoverNextButton
 		const lighthousecatalogCoverNextButton = this.add.image(1032, 655, "lighthousecatalog", "lighthousecatalog/nextPage");
@@ -228,63 +231,51 @@ export class LighthouseCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		lighthousecatalogTubaBuyButton.on("pointerup", () => {
-			// TODO: buy item 293 (tuba)
-			showFeatureNotAdded();
+			buyCatalogItem(293);
 		});
 
 		lighthousecatalogRedGuitarBuyButton.on("pointerup", () => {
-			// TODO: buy item 233 (red electric guitar)
-			showFeatureNotAdded();
+			buyCatalogItem(233);
 		});
 
 		lighthousecatalogBlueGuitarBuyButton.on("pointerup", () => {
-			// TODO: buy item 5063 (blue electric guitar)
-			showFeatureNotAdded();
+			buyCatalogItem(5063);
 		});
 
 		lighthousecatalogBlueBassBuyButton.on("pointerup", () => {
-			// TODO: buy item 729 (blue electric bass)
-			showFeatureNotAdded();
+			buyCatalogItem(729);
 		});
 
 		lighthousecatalogKeytarBuyButton.on("pointerup", () => {
-			// TODO: buy item 5066 (green keytar)
-			showFeatureNotAdded();
+			buyCatalogItem(5066);
 		});
 
 		lighthousecatalogDrumsticksBuyButton.on("pointerup", () => {
-			// TODO: buy item 340 (drumsticks)
-			showFeatureNotAdded();
+			buyCatalogItem(340);
 		});
 
 		lighthousecatalogSnareDrumBuyButton.on("pointerup", () => {
-			// TODO: buy item 180 (snare drum)
-			showFeatureNotAdded();
+			buyCatalogItem(180);
 		});
 
 		lighthousecatalogTrumpetBuyButton.on("pointerup", () => {
-			// TODO: buy item 5014 (trumpet)
-			showFeatureNotAdded();
+			buyCatalogItem(5014);
 		});
 
 		lighthousecatalogOrangeGuitarBuyButton.on("pointerup", () => {
-			// TODO: buy item 5064 (orange double necked guitar)
-			showFeatureNotAdded();
+			buyCatalogItem(5064);
 		});
 
 		lighthousecatalogAcousticGuitarBuyButton.on("pointerup", () => {
-			// TODO: buy item 234 (acoustic guitar)
-			showFeatureNotAdded();
+			buyCatalogItem(234);
 		});
 
 		lighthousecatalogViolinBuyButton.on("pointerup", () => {
-			// TODO: buy item 343 (violin)
-			showFeatureNotAdded();
+			buyCatalogItem(343);
 		});
 
 		lighthousecatalogMicrophoneBuyButton.on("pointerup", () => {
-			// TODO: buy item 732 (microphone)
-			showFeatureNotAdded();
+			buyCatalogItem(732);
 		});
 
 		lighthousecatalogCoverNextButton.on("pointerup", () => {

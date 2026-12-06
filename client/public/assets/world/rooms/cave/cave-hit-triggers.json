@@ -1,1 +1,83 @@
-{"textures":[{"image":"cave-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":327},"scale":1,"frames":[{"filename":"cavePlazaTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":208,"h":100},"spriteSourceSize":{"x":0,"y":0,"w":208,"h":100},"frame":{"x":1,"y":226,"w":208,"h":100}},{"filename":"caveCavemineTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":152,"h":224},"spriteSourceSize":{"x":0,"y":0,"w":152,"h":224},"frame":{"x":1,"y":1,"w":152,"h":224}},{"filename":"caveBoilerroomTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":226,"h":130},"spriteSourceSize":{"x":0,"y":0,"w":226,"h":130},"frame":{"x":154,"y":1,"w":226,"h":130}}]}]}
+{
+  "textures": [
+    {
+      "image": "cave-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 362,
+        "h": 356
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "caveBoilerroomTrigger",
+          "frame": {
+            "x": 0,
+            "y": 226,
+            "w": 226,
+            "h": 130
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 226,
+            "h": 130
+          },
+          "sourceSize": {
+            "w": 226,
+            "h": 130
+          }
+        },
+        {
+          "filename": "caveCavemineTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 152,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 152,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 152,
+            "h": 224
+          }
+        },
+        {
+          "filename": "cavePlazaTriggerPng",
+          "frame": {
+            "x": 154,
+            "y": 0,
+            "w": 208,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 208,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 208,
+            "h": 100
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

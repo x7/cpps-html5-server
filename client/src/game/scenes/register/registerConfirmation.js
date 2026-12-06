@@ -25,9 +25,16 @@ export class RegisterConfirmationScene extends BaseScene {
 	preload() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "create",
-			paths: ["assets/register/create-pack.json"]
+			paths: ["assets/register/create.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.ANIMATION,
+			name: "create-animations",
+			paths: ["assets/register/create-animations.json"]
 		});
 	}
 

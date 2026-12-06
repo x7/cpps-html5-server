@@ -10,9 +10,9 @@ export class UnderwaterNoteScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "underwaternote",
-			paths: ["assets/closeups/underwaternote/underwaternote-pack.json"]
+			paths: ["assets/closeups/underwaternote/underwaternote.json"]
 		});
 
 		this.assetManager.load({

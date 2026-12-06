@@ -2,7 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_PET_SHOP } from "../../sceneNames";
-import { hideCatalogSecrets, selectCatalogColour, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { addCatalogTagIcons, hideCatalogSecrets, selectCatalogColour, showCatalogSecret, turnCatalogPage, loadCatalogTagIcons } from "../catalogHelper";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 
 const PUFFLE_HOUSE_ITEMS = {
@@ -37,9 +37,9 @@ export class PetShopCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "petcatalog",
-			paths: ["assets/catalogs/petshop/petcatalog-pack.json"]
+			paths: ["assets/catalogs/petshop/petcatalog.json"]
 		});
 
 		this.assetManager.load({
@@ -48,6 +48,8 @@ export class PetShopCatalogScene extends BaseScene {
 			name: "cpBurbankSmallBold",
 			paths: ["assets/fonts/cpBurbankSmallBold.ttf"]
 		});
+
+		loadCatalogTagIcons(this);
 	}
 
 	createContent() {
@@ -825,6 +827,69 @@ export class PetShopCatalogScene extends BaseScene {
 			"9_secret_0": [petshopcatalogSecretOverlay, petshopcatalogSecret9Secret0, petshopcatalogSecret9Secret0Item1204BuyButton, petshopcatalogSecret9Secret0CloseButton],
 			"10_secret_0": [petshopcatalogSecretOverlay, petshopcatalogSecret10Secret0, petshopcatalogSecret10Secret0Item1202BuyButton, petshopcatalogSecret10Secret0CloseButton]
 		};
+
+		addCatalogTagIcons(this, [...pages, ...Object.values(secrets)], [
+			petshopcatalogPage3Item471BuyButton,
+			petshopcatalogPage3Item473BuyButton,
+			petshopcatalogPage3Item472BuyButton,
+			petshopcatalogPage3Item447BuyButton,
+			petshopcatalogPage4Item448BuyButton,
+			petshopcatalogPage4Item468BuyButton,
+			petshopcatalogPage4Item449BuyButton,
+			petshopcatalogPage4Item451BuyButton,
+			petshopcatalogPage4Item452BuyButton,
+			petshopcatalogPage4Item454BuyButton,
+			petshopcatalogPage4Item453BuyButton,
+			petshopcatalogPage4Item455BuyButton,
+			petshopcatalogPage5Item456BuyButton,
+			petshopcatalogPage5Item4141BuyButton,
+			petshopcatalogPage5Item4140BuyButton,
+			petshopcatalogPage5Item4139BuyButton,
+			petshopcatalogPage5Item4102BuyButton,
+			petshopcatalogPage5Item4101BuyButton,
+			petshopcatalogPage6Item4149BuyButton,
+			petshopcatalogPage6Item4152BuyButton,
+			petshopcatalogPage6Item4151BuyButton,
+			petshopcatalogPage6Item4150BuyButton,
+			petshopcatalogPage9HouseBuyButton,
+			petshopcatalogPage9Item1225BuyButton,
+			petshopcatalogPage9Item1214BuyButton,
+			petshopcatalogPage10BedBuyButton,
+			petshopcatalogPage10Item1617BuyButton,
+			petshopcatalogPage10Item1211BuyButton,
+			petshopcatalogPage10Item1226BuyButton,
+			petshopcatalogSecret5Secret0Item1220BuyButton,
+			petshopcatalogSecret8Secret1Item1212BuyButton,
+			petshopcatalogSecret9Secret0Item1204BuyButton,
+			petshopcatalogSecret10Secret0Item1202BuyButton,
+			petshopcatalogPage7Item014BuyButton,
+			petshopcatalogPage7Item015BuyButton,
+			petshopcatalogPage7Item016BuyButton,
+			petshopcatalogPage7Item018BuyButton,
+			petshopcatalogPage7Item020BuyButton,
+			petshopcatalogPage7Item017BuyButton,
+			petshopcatalogPage8Item019BuyButton,
+			petshopcatalogPage8Item022BuyButton,
+			petshopcatalogPage8Item023BuyButton,
+			petshopcatalogPage8Item021BuyButton,
+			petshopcatalogPage8Item0134BuyButton,
+			petshopcatalogPage8Item0133BuyButton
+		], [
+			petshopcatalogPage2Item026BuyButton,
+			petshopcatalogPage2Item010BuyButton,
+			petshopcatalogPage2Item076BuyButton,
+			petshopcatalogPage2Item075BuyButton,
+			petshopcatalogPage2Item0138BuyButton,
+			petshopcatalogPage2Item0136BuyButton,
+			petshopcatalogPage2Item0137BuyButton,
+			petshopcatalogPage2Item0135BuyButton,
+			petshopcatalogPage2Item0154BuyButton,
+			petshopcatalogPage2Item012BuyButton,
+			petshopcatalogPage2Item074BuyButton,
+			petshopcatalogPage2Item0156BuyButton,
+			petshopcatalogSecret2Secret0Item024BuyButton,
+			petshopcatalogSecret2Secret0Item025BuyButton
+		]);
 
 		// Setting all interactives sprites starts here
 		petshopcatalogOverlay.setInteractive();

@@ -30,16 +30,16 @@ export class AgentLobbyScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "agentlobby",
-			paths: ["assets/world/rooms/agentlobby/agentlobby-pack.json"]
+			paths: ["assets/world/rooms/agentlobby/agentlobby.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "agentlobby-hit-triggers",
-			paths: ["assets/world/rooms/agentlobby/agentlobby-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/agentlobby/agentlobby-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -973,22 +973,24 @@ export class AgentLobbyScene extends RoomScene {
 		const agentlobbyEpfCatalogIcon = this.add.image(1368.7, 713.7, "agentlobby", "Shape_555");
 		agentlobbyEpfCatalogIcon.setOrigin(0, 0);
 		agentlobbyEpfCatalogIcon.alpha = 0.001;
-		agentlobbyEpfCatalogIcon.setDepth(900001);
+		agentlobbyEpfCatalogIcon.setDepth(950000);
 
 		// agentlobbyEpfCatalogIconUp
 		const agentlobbyEpfCatalogIconUp = this.add.image(1374.9, 719.7, "agentlobby", "Shape_542");
 		agentlobbyEpfCatalogIconUp.setOrigin(0, 0);
-		agentlobbyEpfCatalogIconUp.setDepth(900001);
+		agentlobbyEpfCatalogIconUp.setDepth(950000);
 
 		// agentlobbyEpfCatalogIconOver
 		const agentlobbyEpfCatalogIconOver = this.add.image(1322.5328, 661.0225, "agentlobby", "DefineSprite_553");
 		agentlobbyEpfCatalogIconOver.setOrigin(0, 0);
 		agentlobbyEpfCatalogIconOver.visible = false;
+		agentlobbyEpfCatalogIconOver.setDepth(950000);
 
 		// agentlobbyEpfCatalogIconDown
 		const agentlobbyEpfCatalogIconDown = this.add.image(1382.7, 727.3, "agentlobby", "Shape_554");
 		agentlobbyEpfCatalogIconDown.setOrigin(0, 0);
 		agentlobbyEpfCatalogIconDown.visible = false;
+		agentlobbyEpfCatalogIconDown.setDepth(950000);
 
 		// agentlobbyEpfHandbookIcon
 		const agentlobbyEpfHandbookIcon = this.add.image(1358.2422, 816.0547, "agentlobby", "Shape_561");
@@ -996,24 +998,28 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobbyEpfHandbookIcon.scaleX = 1.0009;
 		agentlobbyEpfHandbookIcon.scaleY = 0.999;
 		agentlobbyEpfHandbookIcon.alpha = 0.001;
+		agentlobbyEpfHandbookIcon.setDepth(950000);
 
 		// agentlobbyEpfHandbookIconUp
 		const agentlobbyEpfHandbookIconUp = this.add.image(1358.2422, 816.0547, "agentlobby", "Shape_557");
 		agentlobbyEpfHandbookIconUp.setOrigin(0, 0);
 		agentlobbyEpfHandbookIconUp.scaleX = 1.0009;
 		agentlobbyEpfHandbookIconUp.scaleY = 0.999;
+		agentlobbyEpfHandbookIconUp.setDepth(950000);
 
 		// agentlobbyEpfHandbookIconUp2
 		const agentlobbyEpfHandbookIconUp2 = this.add.image(1362.2456, 836.0352, "agentlobby", "Shape_558");
 		agentlobbyEpfHandbookIconUp2.setOrigin(0, 0);
 		agentlobbyEpfHandbookIconUp2.scaleX = 1.0009;
 		agentlobbyEpfHandbookIconUp2.scaleY = 0.999;
+		agentlobbyEpfHandbookIconUp2.setDepth(950000);
 
 		// agentlobbyEpfHandbookIconUp3
 		const agentlobbyEpfHandbookIconUp3 = this.add.image(1366.7494, 848.0234, "agentlobby", "Shape_558");
 		agentlobbyEpfHandbookIconUp3.setOrigin(0, 0);
 		agentlobbyEpfHandbookIconUp3.scaleX = 1.0009;
 		agentlobbyEpfHandbookIconUp3.scaleY = 0.999;
+		agentlobbyEpfHandbookIconUp3.setDepth(950000);
 
 		// agentlobbyEpfHandbookIconDownOver
 		const agentlobbyEpfHandbookIconDownOver = this.add.image(1329.3175, 816.1546, "agentlobby", "Shape_560");
@@ -1021,30 +1027,35 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobbyEpfHandbookIconDownOver.scaleX = 1.0009;
 		agentlobbyEpfHandbookIconDownOver.scaleY = 0.999;
 		agentlobbyEpfHandbookIconDownOver.visible = false;
+		agentlobbyEpfHandbookIconDownOver.setDepth(950000);
 
 		// agentlobbyEpfHandbookIconUp4
 		const agentlobbyEpfHandbookIconUp4 = this.add.image(1371.2533, 860.0117, "agentlobby", "Shape_558");
 		agentlobbyEpfHandbookIconUp4.setOrigin(0, 0);
 		agentlobbyEpfHandbookIconUp4.scaleX = 1.0009;
 		agentlobbyEpfHandbookIconUp4.scaleY = 0.999;
+		agentlobbyEpfHandbookIconUp4.setDepth(950000);
 
 		// agentlobbyEpfHandbookIconUp5
 		const agentlobbyEpfHandbookIconUp5 = this.add.image(1376.3576, 872, "agentlobby", "Shape_558");
 		agentlobbyEpfHandbookIconUp5.setOrigin(0, 0);
 		agentlobbyEpfHandbookIconUp5.scaleX = 1.0009;
 		agentlobbyEpfHandbookIconUp5.scaleY = 0.999;
+		agentlobbyEpfHandbookIconUp5.setDepth(950000);
 
 		// agentlobbyEpfHandbookIconUp6
 		const agentlobbyEpfHandbookIconUp6 = this.add.image(1381.7622, 883.6886, "agentlobby", "Shape_558");
 		agentlobbyEpfHandbookIconUp6.setOrigin(0, 0);
 		agentlobbyEpfHandbookIconUp6.scaleX = 1.0009;
 		agentlobbyEpfHandbookIconUp6.scaleY = 0.999;
+		agentlobbyEpfHandbookIconUp6.setDepth(950000);
 
 		// agentlobbyEpfHandbookIconUp7
 		const agentlobbyEpfHandbookIconUp7 = this.add.image(1400.5783, 835.3358, "agentlobby", "Shape_559");
 		agentlobbyEpfHandbookIconUp7.setOrigin(0, 0);
 		agentlobbyEpfHandbookIconUp7.scaleX = 1.0009;
 		agentlobbyEpfHandbookIconUp7.scaleY = 0.999;
+		agentlobbyEpfHandbookIconUp7.setDepth(950000);
 
 		// Creating animations starts here
 		createAnimation({

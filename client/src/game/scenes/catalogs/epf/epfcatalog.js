@@ -18,9 +18,9 @@ export class EpfCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "epf",
-			paths: ["assets/catalogs/epf/epf-pack.json"]
+			paths: ["assets/catalogs/epf/epf.json"]
 		});
 
 		for(const font of EPF_FONTS) {

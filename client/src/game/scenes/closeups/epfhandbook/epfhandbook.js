@@ -11,9 +11,9 @@ export class EpfHandbookScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "epfhandbook",
-			paths: ["assets/closeups/epfhandbook/epfhandbook-pack.json"]
+			paths: ["assets/closeups/epfhandbook/epfhandbook.json"]
 		});
 
 		loadPage(this, 0);

@@ -4,6 +4,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_GIFT_SHOP, SCENE_CATALOG_TREASURE_BOOK, SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { GIFT_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 
 const ROOM_SOUNDS = [
@@ -32,23 +33,23 @@ export class GiftshopScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "gift_shop",
-			paths: ["assets/world/rooms/giftshop/gift_shop-pack.json"]
+			paths: ["assets/world/rooms/giftshop/gift_shop.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "giftshop-hit-triggers",
-			paths: ["assets/world/rooms/giftshop/giftshop-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/giftshop/giftshop-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "giftshop-triggers",
-			paths: ["assets/world/rooms/giftshop/giftshop-triggers-pack.json"]
+			paths: ["assets/world/rooms/giftshop/giftshop-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -228,36 +229,38 @@ export class GiftshopScene extends RoomScene {
 
 		// giftshopClothingBtn
 		const giftshopClothingBtn = this.add.zone(1405.55, 873.65, 152.9, 115.3);
+		giftshopClothingBtn.setDepth(950000);
 
 		// giftshopClothingBtnUp
 		const giftshopClothingBtnUp = this.add.image(1370, 816, "gift_shop", "Shape_168");
 		giftshopClothingBtnUp.setOrigin(0, 0);
-		giftshopClothingBtnUp.setDepth(900001);
+		giftshopClothingBtnUp.setDepth(950000);
 
 		// giftshopClothingBtnDownOver
 		const giftshopClothingBtnDownOver = this.add.image(1329.1, 816, "gift_shop", "Shape_172");
 		giftshopClothingBtnDownOver.setOrigin(0, 0);
 		giftshopClothingBtnDownOver.visible = false;
-		giftshopClothingBtnDownOver.setDepth(900001);
+		giftshopClothingBtnDownOver.setDepth(950000);
 
 		// giftshopClothingBtnUp2
 		const giftshopClothingBtnUp2 = this.add.image(1399.4, 856, "gift_shop", "Shape_169");
 		giftshopClothingBtnUp2.setOrigin(0, 0);
-		giftshopClothingBtnUp2.setDepth(900001);
+		giftshopClothingBtnUp2.setDepth(950000);
 
 		// giftshopClothingBtnDownOver2
 		const giftshopClothingBtnDownOver2 = this.add.image(1394.8, 828, "gift_shop", "Shape_173");
 		giftshopClothingBtnDownOver2.setOrigin(0, 0);
 		giftshopClothingBtnDownOver2.visible = false;
-		giftshopClothingBtnDownOver2.setDepth(900001);
+		giftshopClothingBtnDownOver2.setDepth(950000);
 
 		// giftshopClothingBtnUp3
 		const giftshopClothingBtnUp3 = this.add.image(1385.1782, 822.8334, "gift_shop", "Text_171");
 		giftshopClothingBtnUp3.setOrigin(0, 0);
-		giftshopClothingBtnUp3.setDepth(900001);
+		giftshopClothingBtnUp3.setDepth(950000);
 
 		// giftshopRedemptionBtn
 		const giftshopRedemptionBtn = this.add.zone(1397.8758, 763.0076, 148.9688, 112.3355);
+		giftshopRedemptionBtn.setDepth(950000);
 
 		// giftshopRedemptionBtnDownOver
 		const giftshopRedemptionBtnDownOver = this.add.image(1323.3914, 706.8398, "gift_shop", "Shape_194");
@@ -265,7 +268,7 @@ export class GiftshopScene extends RoomScene {
 		giftshopRedemptionBtnDownOver.scaleX = 0.9743;
 		giftshopRedemptionBtnDownOver.scaleY = 0.9743;
 		giftshopRedemptionBtnDownOver.visible = false;
-		giftshopRedemptionBtnDownOver.setDepth(900001);
+		giftshopRedemptionBtnDownOver.setDepth(950000);
 
 		// giftshopRedemptionBtnDownOver2
 		const giftshopRedemptionBtnDownOver2 = this.add.image(1388.1816, 719.3107, "gift_shop", "Shape_195");
@@ -273,21 +276,21 @@ export class GiftshopScene extends RoomScene {
 		giftshopRedemptionBtnDownOver2.scaleX = 0.9743;
 		giftshopRedemptionBtnDownOver2.scaleY = 0.9743;
 		giftshopRedemptionBtnDownOver2.visible = false;
-		giftshopRedemptionBtnDownOver2.setDepth(900001);
+		giftshopRedemptionBtnDownOver2.setDepth(950000);
 
 		// giftshopRedemptionBtnUp
 		const giftshopRedemptionBtnUp = this.add.image(1363.2398, 705.7681, "gift_shop", "Shape_186");
 		giftshopRedemptionBtnUp.setOrigin(0, 0);
 		giftshopRedemptionBtnUp.scaleX = 0.9743;
 		giftshopRedemptionBtnUp.scaleY = 0.9743;
-		giftshopRedemptionBtnUp.setDepth(900001);
+		giftshopRedemptionBtnUp.setDepth(950000);
 
 		// giftshopRedemptionBtnUp2
 		const giftshopRedemptionBtnUp2 = this.add.image(1420.0409, 709.1781, "gift_shop", "Shape_187");
 		giftshopRedemptionBtnUp2.setOrigin(0, 0);
 		giftshopRedemptionBtnUp2.scaleX = 0.9743;
 		giftshopRedemptionBtnUp2.scaleY = 0.9743;
-		giftshopRedemptionBtnUp2.setDepth(900001);
+		giftshopRedemptionBtnUp2.setDepth(950000);
 
 		// giftshopRedemptionBtnUp3
 		const giftshopRedemptionBtnUp3 = this.add.image(1389.0309, 722.2193, "gift_shop", "DefineSprite_191");
@@ -295,7 +298,7 @@ export class GiftshopScene extends RoomScene {
 		giftshopRedemptionBtnUp3.scaleX = 0.3089;
 		giftshopRedemptionBtnUp3.scaleY = 0.3032;
 		giftshopRedemptionBtnUp3.angle = 7.8271;
-		giftshopRedemptionBtnUp3.setDepth(900001);
+		giftshopRedemptionBtnUp3.setDepth(950000);
 
 		// giftshopRedemptionBtnUp4
 		const giftshopRedemptionBtnUp4 = this.add.image(1387.2512, 735.6688, "gift_shop", "Shape_192");
@@ -303,7 +306,7 @@ export class GiftshopScene extends RoomScene {
 		giftshopRedemptionBtnUp4.scaleX = 0.0327;
 		giftshopRedemptionBtnUp4.scaleY = 0.0348;
 		giftshopRedemptionBtnUp4.angle = -11.315;
-		giftshopRedemptionBtnUp4.setDepth(900001);
+		giftshopRedemptionBtnUp4.setDepth(950000);
 
 		// giftshopBlock
 		const giftshopBlock = this.add.image(0, 0, "gift_shop", "DefineSprite_199");
@@ -397,6 +400,10 @@ export class GiftshopScene extends RoomScene {
 		
 		this.triggers.push([giftshopTownTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_TOWN, 1060, 490);
+		}]);
+
+		this.triggers.push([giftshopRedemption, () => {
+			onCatalogTrigger(this, SCENE_CATALOG_TREASURE_BOOK);
 		}]);
 		// Setting triggers ends here
 

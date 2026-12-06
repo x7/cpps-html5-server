@@ -17,16 +17,16 @@ export class BoxDimensionScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "boxdimension",
-			paths: ["assets/world/rooms/boxdimension/boxdimension-pack.json"]
+			paths: ["assets/world/rooms/boxdimension/boxdimension.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "boxdimension-hit-triggers",
-			paths: ["assets/world/rooms/boxdimension/boxdimension-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/boxdimension/boxdimension-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

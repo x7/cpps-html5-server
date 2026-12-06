@@ -38,16 +38,16 @@ export class SkateParkScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skatepark",
-			paths: ["assets/world/rooms/skatepark/skatepark-pack.json"]
+			paths: ["assets/world/rooms/skatepark/skatepark.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skatepark-hit-triggers",
-			paths: ["assets/world/rooms/skatepark/skatepark-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/skatepark/skatepark-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

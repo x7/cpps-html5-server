@@ -1,1 +1,125 @@
-{"textures":[{"image":"mine-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":310},"scale":1,"frames":[{"filename":"minePuffleMineShackTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":280,"h":30},"spriteSourceSize":{"x":0,"y":0,"w":280,"h":30},"frame":{"x":1,"y":279,"w":280,"h":30}},{"filename":"mineUndergroundPoolRoomTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":190,"h":106},"spriteSourceSize":{"x":0,"y":0,"w":190,"h":106},"frame":{"x":1,"y":172,"w":190,"h":106}},{"filename":"mineCavemineTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":266,"h":170},"spriteSourceSize":{"x":0,"y":0,"w":266,"h":170},"frame":{"x":1,"y":1,"w":266,"h":170}},{"filename":"minePuffleRescueGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":228,"h":110},"spriteSourceSize":{"x":0,"y":0,"w":228,"h":110},"frame":{"x":268,"y":1,"w":228,"h":110}},{"filename":"mineCartSurferGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":206,"h":104},"spriteSourceSize":{"x":0,"y":0,"w":206,"h":104},"frame":{"x":192,"y":172,"w":206,"h":104}}]}]}
+{
+  "textures": [
+    {
+      "image": "mine-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 474,
+        "h": 314
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "mineCartSurferGameTrigger",
+          "frame": {
+            "x": 268,
+            "y": 0,
+            "w": 206,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 206,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 206,
+            "h": 104
+          }
+        },
+        {
+          "filename": "mineCavemineTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 266,
+            "h": 170
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 266,
+            "h": 170
+          },
+          "sourceSize": {
+            "w": 266,
+            "h": 170
+          }
+        },
+        {
+          "filename": "minePuffleMineShackTrigger",
+          "frame": {
+            "x": 0,
+            "y": 284,
+            "w": 279,
+            "h": 30
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 0,
+            "w": 279,
+            "h": 30
+          },
+          "sourceSize": {
+            "w": 280,
+            "h": 30
+          }
+        },
+        {
+          "filename": "minePuffleRescueGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 172,
+            "w": 228,
+            "h": 110
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 228,
+            "h": 110
+          },
+          "sourceSize": {
+            "w": 228,
+            "h": 110
+          }
+        },
+        {
+          "filename": "mineUndergroundPoolRoomTrigger",
+          "frame": {
+            "x": 268,
+            "y": 106,
+            "w": 190,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 190,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 190,
+            "h": 106
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

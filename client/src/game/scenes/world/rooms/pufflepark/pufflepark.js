@@ -35,16 +35,16 @@ export class PuffleParkScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "pufflepark",
-			paths: ["assets/world/rooms/pufflepark/pufflepark-pack.json"]
+			paths: ["assets/world/rooms/pufflepark/pufflepark.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "pufflepark-hit-triggers",
-			paths: ["assets/world/rooms/pufflepark/pufflepark-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/pufflepark/pufflepark-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

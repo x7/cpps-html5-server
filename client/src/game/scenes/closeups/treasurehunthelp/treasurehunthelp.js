@@ -16,9 +16,9 @@ export class TreasureHuntHelpScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "treasurehunthelp",
-			paths: ["assets/closeups/treasurehunthelp/treasurehunthelp-pack.json"]
+			paths: ["assets/closeups/treasurehunthelp/treasurehunthelp.json"]
 		});
 	}
 

@@ -19,16 +19,16 @@ export class IcebergScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "iceberg",
-			paths: ["assets/world/rooms/iceberg/iceberg-pack.json"]
+			paths: ["assets/world/rooms/iceberg/iceberg.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "iceberg-hit-triggers",
-			paths: ["assets/world/rooms/iceberg/iceberg-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/iceberg/iceberg-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

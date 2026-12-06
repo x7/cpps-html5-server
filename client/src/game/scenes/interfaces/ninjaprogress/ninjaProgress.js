@@ -14,9 +14,9 @@ export class InterfaceNinjaProgressScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "ninjaprogress",
-            paths: ["assets/interfaces/ninjaprogress/ninjaprogress-pack.json"]
+            paths: ["assets/interfaces/ninjaprogress/ninjaprogress.json"]
         });
 
         this.assetManager.load({

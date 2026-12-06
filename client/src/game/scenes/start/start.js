@@ -15,9 +15,9 @@ export class StartScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "startscreen",
-			paths: ["assets/start/startscreen-pack.json"]
+			paths: ["assets/start/startscreen.json"]
 		});
 
 		this.assetManager.load({

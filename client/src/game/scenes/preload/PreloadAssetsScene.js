@@ -25,16 +25,16 @@ export class PreloadAssetsScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
 			"scene": this,
-			"type": ASSET_TYPES.PACK,
-			"name": "penguin-pack",
-			"paths": ["assets/penguin/penguin-pack.json"]
+			"type": ASSET_TYPES.MULTIATLAS,
+			"name": "penguin",
+			"paths": ["assets/penguin/penguin.json"]
 		});
 
         this.assetManager.load({
 			"scene": this,
-			"type": ASSET_TYPES.PACK,
-			"name": "snowball-pack",
-			"paths": ["assets/world/snowball/snowball-pack.json"]
+			"type": ASSET_TYPES.MULTIATLAS,
+			"name": "snowball",
+			"paths": ["assets/world/snowball/snowball.json"]
 		});
 
         this.assetManager.load({

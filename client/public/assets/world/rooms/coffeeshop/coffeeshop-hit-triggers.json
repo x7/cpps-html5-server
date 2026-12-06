@@ -1,1 +1,104 @@
-{"textures":[{"image":"coffeeshop-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":487},"scale":1,"frames":[{"filename":"coffeeShopCptTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":186,"h":386},"spriteSourceSize":{"x":0,"y":0,"w":186,"h":386},"frame":{"x":1,"y":1,"w":186,"h":386}},{"filename":"coffeeShopTownTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":174,"h":98},"spriteSourceSize":{"x":0,"y":0,"w":174,"h":98},"frame":{"x":1,"y":388,"w":174,"h":98}},{"filename":"coffeeshopBeansGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":238,"h":322},"spriteSourceSize":{"x":0,"y":0,"w":238,"h":322},"frame":{"x":188,"y":1,"w":238,"h":322}},{"filename":"coffeeshopSmoothieGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":24,"h":28},"spriteSourceSize":{"x":0,"y":0,"w":24,"h":28},"frame":{"x":176,"y":388,"w":24,"h":28}}]}]}
+{
+  "textures": [
+    {
+      "image": "coffeeshop-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 451,
+        "h": 420
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "coffeeshopBeansGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 237,
+            "h": 321
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 237,
+            "h": 321
+          },
+          "sourceSize": {
+            "w": 238,
+            "h": 322
+          }
+        },
+        {
+          "filename": "coffeeShopCptTriggerPng",
+          "frame": {
+            "x": 239,
+            "y": 0,
+            "w": 186,
+            "h": 385
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 186,
+            "h": 385
+          },
+          "sourceSize": {
+            "w": 186,
+            "h": 386
+          }
+        },
+        {
+          "filename": "coffeeshopSmoothieGameTrigger",
+          "frame": {
+            "x": 427,
+            "y": 0,
+            "w": 24,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 24,
+            "h": 28
+          }
+        },
+        {
+          "filename": "coffeeShopTownTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 323,
+            "w": 173,
+            "h": 97
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 173,
+            "h": 97
+          },
+          "sourceSize": {
+            "w": 174,
+            "h": 98
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

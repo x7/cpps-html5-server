@@ -1,1 +1,41 @@
-{"textures":[{"image":"pufflewild-hit-triggers.webp","format":"RGBA8888","size":{"w":558,"h":114},"scale":1,"frames":[{"filename":"pufflewildBottomExitExit","rotated":false,"trimmed":false,"sourceSize":{"w":556,"h":112},"spriteSourceSize":{"x":0,"y":0,"w":556,"h":112},"frame":{"x":1,"y":1,"w":556,"h":112}}]}]}
+{
+  "textures": [
+    {
+      "image": "pufflewild-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 555,
+        "h": 111
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "pufflewildBottomExitExit",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 555,
+            "h": 111
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 555,
+            "h": 111
+          },
+          "sourceSize": {
+            "w": 556,
+            "h": 112
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

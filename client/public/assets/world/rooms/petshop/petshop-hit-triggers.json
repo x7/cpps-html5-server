@@ -1,1 +1,146 @@
-{"textures":[{"image":"petshop-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":904},"scale":1,"frames":[{"filename":"petshopAdoptTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":252,"h":158},"spriteSourceSize":{"x":0,"y":0,"w":252,"h":158},"frame":{"x":1,"y":414,"w":252,"h":158}},{"filename":"petShopPlazaTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":360,"h":80},"spriteSourceSize":{"x":0,"y":0,"w":360,"h":80},"frame":{"x":1,"y":823,"w":360,"h":80}},{"filename":"petShopPuffleHotelTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":260,"h":412},"spriteSourceSize":{"x":0,"y":0,"w":260,"h":412},"frame":{"x":1,"y":1,"w":260,"h":412}},{"filename":"petShopPuffleParkTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":220,"h":120},"spriteSourceSize":{"x":0,"y":0,"w":220,"h":120},"frame":{"x":1,"y":702,"w":220,"h":120}},{"filename":"petshopCannonGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":328,"h":128},"spriteSourceSize":{"x":0,"y":0,"w":328,"h":128},"frame":{"x":1,"y":573,"w":328,"h":128}},{"filename":"petshopPufflescapeGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":226,"h":134},"spriteSourceSize":{"x":0,"y":0,"w":226,"h":134},"frame":{"x":254,"y":414,"w":226,"h":134}}]}]}
+{
+  "textures": [
+    {
+      "image": "petshop-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 549,
+        "h": 624
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "petshopAdoptTrigger",
+          "frame": {
+            "x": 262,
+            "y": 0,
+            "w": 252,
+            "h": 158
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 252,
+            "h": 158
+          },
+          "sourceSize": {
+            "w": 252,
+            "h": 158
+          }
+        },
+        {
+          "filename": "petshopCannonGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 414,
+            "w": 327,
+            "h": 128
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 327,
+            "h": 128
+          },
+          "sourceSize": {
+            "w": 328,
+            "h": 128
+          }
+        },
+        {
+          "filename": "petShopPlazaTrigger",
+          "frame": {
+            "x": 0,
+            "y": 544,
+            "w": 360,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 360,
+            "h": 80
+          }
+        },
+        {
+          "filename": "petShopPuffleHotelTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 260,
+            "h": 412
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 260,
+            "h": 412
+          },
+          "sourceSize": {
+            "w": 260,
+            "h": 412
+          }
+        },
+        {
+          "filename": "petShopPuffleParkTriggerPng",
+          "frame": {
+            "x": 329,
+            "y": 295,
+            "w": 220,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 220,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 220,
+            "h": 120
+          }
+        },
+        {
+          "filename": "petshopPufflescapeGameTrigger",
+          "frame": {
+            "x": 262,
+            "y": 160,
+            "w": 226,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 226,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 226,
+            "h": 134
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

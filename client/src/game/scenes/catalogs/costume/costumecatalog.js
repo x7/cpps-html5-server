@@ -2,8 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_COSTUME } from "../../sceneNames";
-import { goToCatalogPage, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+import { addCatalogSecretStars, addCatalogTagIcons, buyCatalogItem, goToCatalogPage, hideCatalogSecrets, loadCatalogSecretStars, loadCatalogTagIcons, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
 
 export class CostumeCatalogScene extends BaseScene {
 	constructor() {
@@ -13,10 +12,12 @@ export class CostumeCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "costumecatalog",
-			paths: ["assets/catalogs/costume/costumecatalog-pack.json"]
+			paths: ["assets/catalogs/costume/costumecatalog.json"]
 		});
+
+		loadCatalogSecretStars(this);
 
 		this.assetManager.load({
 			scene: this,
@@ -24,6 +25,8 @@ export class CostumeCatalogScene extends BaseScene {
 			name: "cpBurbankSmallBold",
 			paths: ["assets/fonts/cpBurbankSmallBold.ttf"]
 		});
+
+		loadCatalogTagIcons(this);
 	}
 
 	createContent() {
@@ -206,6 +209,7 @@ export class CostumeCatalogScene extends BaseScene {
 		// costumecatalogPage5SecretButton
 		const costumecatalogPage5SecretButton = this.add.zone(969, 229, 100, 104);
 		costumecatalogPage5SecretButton.visible = false;
+		addCatalogSecretStars(this, costumecatalogPage5SecretButton);
 
 		// costumecatalogPage6
 		const costumecatalogPage6 = this.add.image(39, 19, "costumecatalog", "costumecatalog/page6");
@@ -256,6 +260,7 @@ export class CostumeCatalogScene extends BaseScene {
 		// costumecatalogPage7SecretButton
 		const costumecatalogPage7SecretButton = this.add.zone(260, 213, 98, 104);
 		costumecatalogPage7SecretButton.visible = false;
+		addCatalogSecretStars(this, costumecatalogPage7SecretButton);
 
 		// costumecatalogPage8
 		const costumecatalogPage8 = this.add.image(39, 19, "costumecatalog", "costumecatalog/page8");
@@ -727,6 +732,7 @@ export class CostumeCatalogScene extends BaseScene {
 		// costumecatalogPage26SecretButton
 		const costumecatalogPage26SecretButton = this.add.zone(198, 335, 98, 104);
 		costumecatalogPage26SecretButton.visible = false;
+		addCatalogSecretStars(this, costumecatalogPage26SecretButton);
 
 		// costumecatalogPage27
 		const costumecatalogPage27 = this.add.image(39, 19, "costumecatalog", "costumecatalog/page27");
@@ -806,6 +812,7 @@ export class CostumeCatalogScene extends BaseScene {
 		// costumecatalogPage29SecretButton
 		const costumecatalogPage29SecretButton = this.add.zone(521, 291, 100, 104);
 		costumecatalogPage29SecretButton.visible = false;
+		addCatalogSecretStars(this, costumecatalogPage29SecretButton);
 
 		// costumecatalogPage30
 		const costumecatalogPage30 = this.add.image(39, 19, "costumecatalog", "costumecatalog/page30");
@@ -864,6 +871,7 @@ export class CostumeCatalogScene extends BaseScene {
 		// costumecatalogPage31SecretButton
 		const costumecatalogPage31SecretButton = this.add.zone(967, 381, 100, 104);
 		costumecatalogPage31SecretButton.visible = false;
+		addCatalogSecretStars(this, costumecatalogPage31SecretButton);
 
 		// costumecatalogPage32
 		const costumecatalogPage32 = this.add.image(39, 19, "costumecatalog", "costumecatalog/page32");
@@ -1054,6 +1062,159 @@ export class CostumeCatalogScene extends BaseScene {
 			5: [costumecatalogSecretOverlay, costumecatalogSecret5, costumecatalogSecret5CloseButton, costumecatalogSecret5Item6020BuyButton],
 			6: [costumecatalogSecretOverlay, costumecatalogSecret6, costumecatalogSecret6CloseButton, costumecatalogSecret6Item1272BuyButton]
 		};
+
+		addCatalogTagIcons(this, [...pages, ...Object.values(secrets)], [
+			costumecatalogPage4Item489BuyButton,
+			costumecatalogPage5Item834BuyButton,
+			costumecatalogPage5Item835BuyButton,
+			costumecatalogPage5Item190BuyButton,
+			costumecatalogPage5Item126BuyButton,
+			costumecatalogPage5Item675BuyButton,
+			costumecatalogPage6Item127BuyButton,
+			costumecatalogPage6Item128BuyButton,
+			costumecatalogPage7Item665BuyButton,
+			costumecatalogPage7Item786BuyButton,
+			costumecatalogPage7Item327BuyButton,
+			costumecatalogPage7Item787BuyButton,
+			costumecatalogPage7Item316BuyButton,
+			costumecatalogPage7Item432BuyButton,
+			costumecatalogPage8Item789BuyButton,
+			costumecatalogPage8Item788BuyButton,
+			costumecatalogPage8Item666BuyButton,
+			costumecatalogPage8Item715BuyButton,
+			costumecatalogPage9Item123BuyButton,
+			costumecatalogPage9Item302BuyButton,
+			costumecatalogPage9Item765BuyButton,
+			costumecatalogPage9Item124BuyButton,
+			costumecatalogPage9Item315BuyButton,
+			costumecatalogPage9Item766BuyButton,
+			costumecatalogPage10Item767BuyButton,
+			costumecatalogPage10Item113BuyButton,
+			costumecatalogPage10Item195BuyButton,
+			costumecatalogPage11Item4455BuyButton,
+			costumecatalogPage11Item4456BuyButton,
+			costumecatalogPage11Item6095BuyButton,
+			costumecatalogPage11Item4457BuyButton,
+			costumecatalogPage11Item6096BuyButton,
+			costumecatalogPage12Item2003BuyButton,
+			costumecatalogPage12Item308BuyButton,
+			costumecatalogPage12Item4114BuyButton,
+			costumecatalogPage12Item367BuyButton,
+			costumecatalogPage12Item132BuyButton,
+			costumecatalogPage12Item4113BuyButton,
+			costumecatalogPage12Item364BuyButton,
+			costumecatalogPage13Item1076BuyButton,
+			costumecatalogPage13Item768BuyButton,
+			costumecatalogPage13Item1077BuyButton,
+			costumecatalogPage13Item3029BuyButton,
+			costumecatalogPage13Item5044BuyButton,
+			costumecatalogPage13Item4110BuyButton,
+			costumecatalogPage14Item4112BuyButton,
+			costumecatalogPage14Item4111BuyButton,
+			costumecatalogPage15Item1056BuyButton,
+			costumecatalogPage15Item4086BuyButton,
+			costumecatalogPage15Item4085BuyButton,
+			costumecatalogPage15Item1057BuyButton,
+			costumecatalogPage16Item4015BuyButton,
+			costumecatalogPage16Item347BuyButton,
+			costumecatalogPage17Item1010BuyButton,
+			costumecatalogPage17Item181BuyButton,
+			costumecatalogPage17Item842BuyButton,
+			costumecatalogPage17Item1009BuyButton,
+			costumecatalogPage17Item4012BuyButton,
+			costumecatalogPage17Item5003BuyButton,
+			costumecatalogPage18Item1011BuyButton,
+			costumecatalogPage18Item3005BuyButton,
+			costumecatalogPage18Item4013BuyButton,
+			costumecatalogPage18Item6008BuyButton,
+			costumecatalogPage18Item1012BuyButton,
+			costumecatalogPage18Item4014BuyButton,
+			costumecatalogPage19Item1023BuyButton,
+			costumecatalogPage19Item4036BuyButton,
+			costumecatalogPage19Item301BuyButton,
+			costumecatalogPage19Item1025BuyButton,
+			costumecatalogPage19Item4038BuyButton,
+			costumecatalogPage19Item3008BuyButton,
+			costumecatalogPage20Item4039BuyButton,
+			costumecatalogPage20Item6010BuyButton,
+			costumecatalogPage20Item1024BuyButton,
+			costumecatalogPage20Item4037BuyButton,
+			costumecatalogPage21Item1015BuyButton,
+			costumecatalogPage21Item4018BuyButton,
+			costumecatalogPage21Item4426BuyButton,
+			costumecatalogPage22Item479BuyButton,
+			costumecatalogPage22Item771BuyButton,
+			costumecatalogPage22Item658BuyButton,
+			costumecatalogPage22Item254BuyButton,
+			costumecatalogPage22Item110BuyButton,
+			costumecatalogPage22Item4004BuyButton,
+			costumecatalogPage23Item722BuyButton,
+			costumecatalogPage23Item3002BuyButton,
+			costumecatalogPage23Item659BuyButton,
+			costumecatalogPage23Item772BuyButton,
+			costumecatalogPage25Item1199BuyButton,
+			costumecatalogPage25Item4280BuyButton,
+			costumecatalogPage25Item122BuyButton,
+			costumecatalogPage25Item276BuyButton,
+			costumecatalogPage25Item120BuyButton,
+			costumecatalogPage25Item266BuyButton,
+			costumecatalogPage25Item1016BuyButton,
+			costumecatalogPage25Item4021BuyButton,
+			costumecatalogPage25Item2004BuyButton,
+			costumecatalogPage25Item458BuyButton,
+			costumecatalogPage25Item245BuyButton,
+			costumecatalogPage25Item268BuyButton,
+			costumecatalogPage26Item1116BuyButton,
+			costumecatalogPage26Item2016BuyButton,
+			costumecatalogPage26Item4192BuyButton,
+			costumecatalogPage26Item1114BuyButton,
+			costumecatalogPage26Item4190BuyButton,
+			costumecatalogPage26Item6033BuyButton,
+			costumecatalogPage27Item1115BuyButton,
+			costumecatalogPage27Item3041BuyButton,
+			costumecatalogPage27Item1117BuyButton,
+			costumecatalogPage27Item2017BuyButton,
+			costumecatalogPage27Item4194BuyButton,
+			costumecatalogPage27Item4191BuyButton,
+			costumecatalogPage27Item6034BuyButton,
+			costumecatalogPage28Item477BuyButton,
+			costumecatalogPage28Item762BuyButton,
+			costumecatalogPage28Item763BuyButton,
+			costumecatalogPage28Item367BuyButton,
+			costumecatalogPage29Item475BuyButton,
+			costumecatalogPage29Item760BuyButton,
+			costumecatalogPage29Item476BuyButton,
+			costumecatalogPage29Item761BuyButton,
+			costumecatalogPage31Item4138BuyButton,
+			costumecatalogPage31Item1102BuyButton,
+			costumecatalogPage31Item3037BuyButton,
+			costumecatalogPage31Item4136BuyButton,
+			costumecatalogPage31Item1101BuyButton,
+			costumecatalogPage31Item3036BuyButton,
+			costumecatalogPage31Item4137BuyButton,
+			costumecatalogPage31Item4135BuyButton,
+			costumecatalogPage31Item472BuyButton,
+			costumecatalogPage31Item309BuyButton,
+			costumecatalogPage31Item227BuyButton,
+			costumecatalogPage32Item2043BuyButton,
+			costumecatalogPage32Item4467BuyButton,
+			costumecatalogPage32Item4466BuyButton,
+			costumecatalogPage32Item4468BuyButton,
+			costumecatalogPage33Item1106BuyButton,
+			costumecatalogPage33Item119BuyButton,
+			costumecatalogPage33Item3038BuyButton,
+			costumecatalogPage33Item5131BuyButton,
+			costumecatalogPage33Item4146BuyButton,
+			costumecatalogSecret2Item212BuyButton,
+			costumecatalogSecret3Item716BuyButton,
+			costumecatalogSecret4Item186BuyButton,
+			costumecatalogSecret5Item6020BuyButton,
+			costumecatalogSecret6Item1272BuyButton
+		], [
+			costumecatalogPage4Item5031BuyButton,
+			costumecatalogPage6Item676BuyButton,
+			costumecatalogPage16Item244BuyButton
+		]);
 
 		// Setting all interactives sprites starts here
 		costumecatalogOverlay.setInteractive();
@@ -1253,778 +1414,623 @@ export class CostumeCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		costumecatalogPage3Item987BuyButton.on("pointerup", () => {
-			// TODO: buy item 987
-			showFeatureNotAdded();
+			buyCatalogItem(987);
 		});
 
 		costumecatalogPage3Item995BuyButton.on("pointerup", () => {
-			// TODO: buy item 995
-			showFeatureNotAdded();
+			buyCatalogItem(995);
 		});
 
 		costumecatalogPage3Item9120BuyButton.on("pointerup", () => {
-			// TODO: buy item 9120
-			showFeatureNotAdded();
+			buyCatalogItem(9120);
 		});
 
 		costumecatalogPage3Item9047BuyButton.on("pointerup", () => {
-			// TODO: buy item 9047
-			showFeatureNotAdded();
+			buyCatalogItem(9047);
 		});
 
 		costumecatalogPage3Item9056BuyButton.on("pointerup", () => {
-			// TODO: buy item 9056
-			showFeatureNotAdded();
+			buyCatalogItem(9056);
 		});
 
 		costumecatalogPage3Item9039BuyButton.on("pointerup", () => {
-			// TODO: buy item 9039
-			showFeatureNotAdded();
+			buyCatalogItem(9039);
 		});
 
 		costumecatalogPage3Item9027BuyButton.on("pointerup", () => {
-			// TODO: buy item 9027
-			showFeatureNotAdded();
+			buyCatalogItem(9027);
 		});
 
 		costumecatalogPage3Item9002BuyButton.on("pointerup", () => {
-			// TODO: buy item 9002
-			showFeatureNotAdded();
+			buyCatalogItem(9002);
 		});
 
 		costumecatalogPage3Item998BuyButton.on("pointerup", () => {
-			// TODO: buy item 998
-			showFeatureNotAdded();
+			buyCatalogItem(998);
 		});
 
 		costumecatalogPage3Item9005BuyButton.on("pointerup", () => {
-			// TODO: buy item 9005
-			showFeatureNotAdded();
+			buyCatalogItem(9005);
 		});
 
 		costumecatalogPage4Item489BuyButton.on("pointerup", () => {
-			// TODO: buy item 489
-			showFeatureNotAdded();
+			buyCatalogItem(489);
 		});
 
 		costumecatalogPage4Item5031BuyButton.on("pointerup", () => {
-			// TODO: buy item 5031
-			showFeatureNotAdded();
+			buyCatalogItem(5031);
 		});
 
 		costumecatalogPage5Item834BuyButton.on("pointerup", () => {
-			// TODO: buy item 834
-			showFeatureNotAdded();
+			buyCatalogItem(834);
 		});
 
 		costumecatalogPage5Item835BuyButton.on("pointerup", () => {
-			// TODO: buy item 835
-			showFeatureNotAdded();
+			buyCatalogItem(835);
 		});
 
 		costumecatalogPage5Item190BuyButton.on("pointerup", () => {
-			// TODO: buy item 190
-			showFeatureNotAdded();
+			buyCatalogItem(190);
 		});
 
 		costumecatalogPage5Item126BuyButton.on("pointerup", () => {
-			// TODO: buy item 126
-			showFeatureNotAdded();
+			buyCatalogItem(126);
 		});
 
 		costumecatalogPage5Item675BuyButton.on("pointerup", () => {
-			// TODO: buy item 675
-			showFeatureNotAdded();
+			buyCatalogItem(675);
 		});
 
 		costumecatalogPage6Item127BuyButton.on("pointerup", () => {
-			// TODO: buy item 127
-			showFeatureNotAdded();
+			buyCatalogItem(127);
 		});
 
 		costumecatalogPage6Item128BuyButton.on("pointerup", () => {
-			// TODO: buy item 128
-			showFeatureNotAdded();
+			buyCatalogItem(128);
 		});
 
 		costumecatalogPage6Item676BuyButton.on("pointerup", () => {
-			// TODO: buy item 676
-			showFeatureNotAdded();
+			buyCatalogItem(676);
 		});
 
 		costumecatalogPage7Item665BuyButton.on("pointerup", () => {
-			// TODO: buy item 665
-			showFeatureNotAdded();
+			buyCatalogItem(665);
 		});
 
 		costumecatalogPage7Item786BuyButton.on("pointerup", () => {
-			// TODO: buy item 786
-			showFeatureNotAdded();
+			buyCatalogItem(786);
 		});
 
 		costumecatalogPage7Item327BuyButton.on("pointerup", () => {
-			// TODO: buy item 327
-			showFeatureNotAdded();
+			buyCatalogItem(327);
 		});
 
 		costumecatalogPage7Item787BuyButton.on("pointerup", () => {
-			// TODO: buy item 787
-			showFeatureNotAdded();
+			buyCatalogItem(787);
 		});
 
 		costumecatalogPage7Item316BuyButton.on("pointerup", () => {
-			// TODO: buy item 316
-			showFeatureNotAdded();
+			buyCatalogItem(316);
 		});
 
 		costumecatalogPage7Item432BuyButton.on("pointerup", () => {
-			// TODO: buy item 432
-			showFeatureNotAdded();
+			buyCatalogItem(432);
 		});
 
 		costumecatalogPage8Item789BuyButton.on("pointerup", () => {
-			// TODO: buy item 789
-			showFeatureNotAdded();
+			buyCatalogItem(789);
 		});
 
 		costumecatalogPage8Item788BuyButton.on("pointerup", () => {
-			// TODO: buy item 788
-			showFeatureNotAdded();
+			buyCatalogItem(788);
 		});
 
 		costumecatalogPage8Item666BuyButton.on("pointerup", () => {
-			// TODO: buy item 666
-			showFeatureNotAdded();
+			buyCatalogItem(666);
 		});
 
 		costumecatalogPage8Item715BuyButton.on("pointerup", () => {
-			// TODO: buy item 715
-			showFeatureNotAdded();
+			buyCatalogItem(715);
 		});
 
 		costumecatalogPage9Item123BuyButton.on("pointerup", () => {
-			// TODO: buy item 123
-			showFeatureNotAdded();
+			buyCatalogItem(123);
 		});
 
 		costumecatalogPage9Item302BuyButton.on("pointerup", () => {
-			// TODO: buy item 302
-			showFeatureNotAdded();
+			buyCatalogItem(302);
 		});
 
 		costumecatalogPage9Item765BuyButton.on("pointerup", () => {
-			// TODO: buy item 765
-			showFeatureNotAdded();
+			buyCatalogItem(765);
 		});
 
 		costumecatalogPage9Item124BuyButton.on("pointerup", () => {
-			// TODO: buy item 124
-			showFeatureNotAdded();
+			buyCatalogItem(124);
 		});
 
 		costumecatalogPage9Item315BuyButton.on("pointerup", () => {
-			// TODO: buy item 315
-			showFeatureNotAdded();
+			buyCatalogItem(315);
 		});
 
 		costumecatalogPage9Item766BuyButton.on("pointerup", () => {
-			// TODO: buy item 766
-			showFeatureNotAdded();
+			buyCatalogItem(766);
 		});
 
 		costumecatalogPage10Item767BuyButton.on("pointerup", () => {
-			// TODO: buy item 767
-			showFeatureNotAdded();
+			buyCatalogItem(767);
 		});
 
 		costumecatalogPage10Item113BuyButton.on("pointerup", () => {
-			// TODO: buy item 113
-			showFeatureNotAdded();
+			buyCatalogItem(113);
 		});
 
 		costumecatalogPage10Item195BuyButton.on("pointerup", () => {
-			// TODO: buy item 195
-			showFeatureNotAdded();
+			buyCatalogItem(195);
 		});
 
 		costumecatalogPage11Item4455BuyButton.on("pointerup", () => {
-			// TODO: buy item 4455
-			showFeatureNotAdded();
+			buyCatalogItem(4455);
 		});
 
 		costumecatalogPage11Item4456BuyButton.on("pointerup", () => {
-			// TODO: buy item 4456
-			showFeatureNotAdded();
+			buyCatalogItem(4456);
 		});
 
 		costumecatalogPage11Item6095BuyButton.on("pointerup", () => {
-			// TODO: buy item 6095
-			showFeatureNotAdded();
+			buyCatalogItem(6095);
 		});
 
 		costumecatalogPage11Item4457BuyButton.on("pointerup", () => {
-			// TODO: buy item 4457
-			showFeatureNotAdded();
+			buyCatalogItem(4457);
 		});
 
 		costumecatalogPage11Item6096BuyButton.on("pointerup", () => {
-			// TODO: buy item 6096
-			showFeatureNotAdded();
+			buyCatalogItem(6096);
 		});
 
 		costumecatalogPage12Item2003BuyButton.on("pointerup", () => {
-			// TODO: buy item 2003
-			showFeatureNotAdded();
+			buyCatalogItem(2003);
 		});
 
 		costumecatalogPage12Item308BuyButton.on("pointerup", () => {
-			// TODO: buy item 308
-			showFeatureNotAdded();
+			buyCatalogItem(308);
 		});
 
 		costumecatalogPage12Item4114BuyButton.on("pointerup", () => {
-			// TODO: buy item 4114
-			showFeatureNotAdded();
+			buyCatalogItem(4114);
 		});
 
 		costumecatalogPage12Item367BuyButton.on("pointerup", () => {
-			// TODO: buy item 367
-			showFeatureNotAdded();
+			buyCatalogItem(367);
 		});
 
 		costumecatalogPage12Item132BuyButton.on("pointerup", () => {
-			// TODO: buy item 132
-			showFeatureNotAdded();
+			buyCatalogItem(132);
 		});
 
 		costumecatalogPage12Item4113BuyButton.on("pointerup", () => {
-			// TODO: buy item 4113
-			showFeatureNotAdded();
+			buyCatalogItem(4113);
 		});
 
 		costumecatalogPage12Item364BuyButton.on("pointerup", () => {
-			// TODO: buy item 364
-			showFeatureNotAdded();
+			buyCatalogItem(364);
 		});
 
 		costumecatalogPage13Item1076BuyButton.on("pointerup", () => {
-			// TODO: buy item 1076
-			showFeatureNotAdded();
+			buyCatalogItem(1076);
 		});
 
 		costumecatalogPage13Item768BuyButton.on("pointerup", () => {
-			// TODO: buy item 768
-			showFeatureNotAdded();
+			buyCatalogItem(768);
 		});
 
 		costumecatalogPage13Item1077BuyButton.on("pointerup", () => {
-			// TODO: buy item 1077
-			showFeatureNotAdded();
+			buyCatalogItem(1077);
 		});
 
 		costumecatalogPage13Item3029BuyButton.on("pointerup", () => {
-			// TODO: buy item 3029
-			showFeatureNotAdded();
+			buyCatalogItem(3029);
 		});
 
 		costumecatalogPage13Item5044BuyButton.on("pointerup", () => {
-			// TODO: buy item 5044
-			showFeatureNotAdded();
+			buyCatalogItem(5044);
 		});
 
 		costumecatalogPage13Item4110BuyButton.on("pointerup", () => {
-			// TODO: buy item 4110
-			showFeatureNotAdded();
+			buyCatalogItem(4110);
 		});
 
 		costumecatalogPage14Item4112BuyButton.on("pointerup", () => {
-			// TODO: buy item 4112
-			showFeatureNotAdded();
+			buyCatalogItem(4112);
 		});
 
 		costumecatalogPage14Item4111BuyButton.on("pointerup", () => {
-			// TODO: buy item 4111
-			showFeatureNotAdded();
+			buyCatalogItem(4111);
 		});
 
 		costumecatalogPage15Item1056BuyButton.on("pointerup", () => {
-			// TODO: buy item 1056
-			showFeatureNotAdded();
+			buyCatalogItem(1056);
 		});
 
 		costumecatalogPage15Item4086BuyButton.on("pointerup", () => {
-			// TODO: buy item 4086
-			showFeatureNotAdded();
+			buyCatalogItem(4086);
 		});
 
 		costumecatalogPage15Item4085BuyButton.on("pointerup", () => {
-			// TODO: buy item 4085
-			showFeatureNotAdded();
+			buyCatalogItem(4085);
 		});
 
 		costumecatalogPage15Item1057BuyButton.on("pointerup", () => {
-			// TODO: buy item 1057
-			showFeatureNotAdded();
+			buyCatalogItem(1057);
 		});
 
 		costumecatalogPage16Item4015BuyButton.on("pointerup", () => {
-			// TODO: buy item 4015
-			showFeatureNotAdded();
+			buyCatalogItem(4015);
 		});
 
 		costumecatalogPage16Item347BuyButton.on("pointerup", () => {
-			// TODO: buy item 347
-			showFeatureNotAdded();
+			buyCatalogItem(347);
 		});
 
 		costumecatalogPage16Item244BuyButton.on("pointerup", () => {
-			// TODO: buy item 244
-			showFeatureNotAdded();
+			buyCatalogItem(244);
 		});
 
 		costumecatalogPage17Item1010BuyButton.on("pointerup", () => {
-			// TODO: buy item 1010
-			showFeatureNotAdded();
+			buyCatalogItem(1010);
 		});
 
 		costumecatalogPage17Item181BuyButton.on("pointerup", () => {
-			// TODO: buy item 181
-			showFeatureNotAdded();
+			buyCatalogItem(181);
 		});
 
 		costumecatalogPage17Item842BuyButton.on("pointerup", () => {
-			// TODO: buy item 842
-			showFeatureNotAdded();
+			buyCatalogItem(842);
 		});
 
 		costumecatalogPage17Item1009BuyButton.on("pointerup", () => {
-			// TODO: buy item 1009
-			showFeatureNotAdded();
+			buyCatalogItem(1009);
 		});
 
 		costumecatalogPage17Item4012BuyButton.on("pointerup", () => {
-			// TODO: buy item 4012
-			showFeatureNotAdded();
+			buyCatalogItem(4012);
 		});
 
 		costumecatalogPage17Item5003BuyButton.on("pointerup", () => {
-			// TODO: buy item 5003
-			showFeatureNotAdded();
+			buyCatalogItem(5003);
 		});
 
 		costumecatalogPage18Item1011BuyButton.on("pointerup", () => {
-			// TODO: buy item 1011
-			showFeatureNotAdded();
+			buyCatalogItem(1011);
 		});
 
 		costumecatalogPage18Item3005BuyButton.on("pointerup", () => {
-			// TODO: buy item 3005
-			showFeatureNotAdded();
+			buyCatalogItem(3005);
 		});
 
 		costumecatalogPage18Item4013BuyButton.on("pointerup", () => {
-			// TODO: buy item 4013
-			showFeatureNotAdded();
+			buyCatalogItem(4013);
 		});
 
 		costumecatalogPage18Item6008BuyButton.on("pointerup", () => {
-			// TODO: buy item 6008
-			showFeatureNotAdded();
+			buyCatalogItem(6008);
 		});
 
 		costumecatalogPage18Item1012BuyButton.on("pointerup", () => {
-			// TODO: buy item 1012
-			showFeatureNotAdded();
+			buyCatalogItem(1012);
 		});
 
 		costumecatalogPage18Item4014BuyButton.on("pointerup", () => {
-			// TODO: buy item 4014
-			showFeatureNotAdded();
+			buyCatalogItem(4014);
 		});
 
 		costumecatalogPage19Item1023BuyButton.on("pointerup", () => {
-			// TODO: buy item 1023
-			showFeatureNotAdded();
+			buyCatalogItem(1023);
 		});
 
 		costumecatalogPage19Item4036BuyButton.on("pointerup", () => {
-			// TODO: buy item 4036
-			showFeatureNotAdded();
+			buyCatalogItem(4036);
 		});
 
 		costumecatalogPage19Item301BuyButton.on("pointerup", () => {
-			// TODO: buy item 301
-			showFeatureNotAdded();
+			buyCatalogItem(301);
 		});
 
 		costumecatalogPage19Item1025BuyButton.on("pointerup", () => {
-			// TODO: buy item 1025
-			showFeatureNotAdded();
+			buyCatalogItem(1025);
 		});
 
 		costumecatalogPage19Item4038BuyButton.on("pointerup", () => {
-			// TODO: buy item 4038
-			showFeatureNotAdded();
+			buyCatalogItem(4038);
 		});
 
 		costumecatalogPage19Item3008BuyButton.on("pointerup", () => {
-			// TODO: buy item 3008
-			showFeatureNotAdded();
+			buyCatalogItem(3008);
 		});
 
 		costumecatalogPage20Item4039BuyButton.on("pointerup", () => {
-			// TODO: buy item 4039
-			showFeatureNotAdded();
+			buyCatalogItem(4039);
 		});
 
 		costumecatalogPage20Item6010BuyButton.on("pointerup", () => {
-			// TODO: buy item 6010
-			showFeatureNotAdded();
+			buyCatalogItem(6010);
 		});
 
 		costumecatalogPage20Item1024BuyButton.on("pointerup", () => {
-			// TODO: buy item 1024
-			showFeatureNotAdded();
+			buyCatalogItem(1024);
 		});
 
 		costumecatalogPage20Item4037BuyButton.on("pointerup", () => {
-			// TODO: buy item 4037
-			showFeatureNotAdded();
+			buyCatalogItem(4037);
 		});
 
 		costumecatalogPage21Item1015BuyButton.on("pointerup", () => {
-			// TODO: buy item 1015
-			showFeatureNotAdded();
+			buyCatalogItem(1015);
 		});
 
 		costumecatalogPage21Item4018BuyButton.on("pointerup", () => {
-			// TODO: buy item 4018
-			showFeatureNotAdded();
+			buyCatalogItem(4018);
 		});
 
 		costumecatalogPage21Item4426BuyButton.on("pointerup", () => {
-			// TODO: buy item 4426
-			showFeatureNotAdded();
+			buyCatalogItem(4426);
 		});
 
 		costumecatalogPage22Item479BuyButton.on("pointerup", () => {
-			// TODO: buy item 479
-			showFeatureNotAdded();
+			buyCatalogItem(479);
 		});
 
 		costumecatalogPage22Item771BuyButton.on("pointerup", () => {
-			// TODO: buy item 771
-			showFeatureNotAdded();
+			buyCatalogItem(771);
 		});
 
 		costumecatalogPage22Item658BuyButton.on("pointerup", () => {
-			// TODO: buy item 658
-			showFeatureNotAdded();
+			buyCatalogItem(658);
 		});
 
 		costumecatalogPage22Item254BuyButton.on("pointerup", () => {
-			// TODO: buy item 254
-			showFeatureNotAdded();
+			buyCatalogItem(254);
 		});
 
 		costumecatalogPage22Item110BuyButton.on("pointerup", () => {
-			// TODO: buy item 110
-			showFeatureNotAdded();
+			buyCatalogItem(110);
 		});
 
 		costumecatalogPage22Item4004BuyButton.on("pointerup", () => {
-			// TODO: buy item 4004
-			showFeatureNotAdded();
+			buyCatalogItem(4004);
 		});
 
 		costumecatalogPage23Item722BuyButton.on("pointerup", () => {
-			// TODO: buy item 722
-			showFeatureNotAdded();
+			buyCatalogItem(722);
 		});
 
 		costumecatalogPage23Item3002BuyButton.on("pointerup", () => {
-			// TODO: buy item 3002
-			showFeatureNotAdded();
+			buyCatalogItem(3002);
 		});
 
 		costumecatalogPage23Item659BuyButton.on("pointerup", () => {
-			// TODO: buy item 659
-			showFeatureNotAdded();
+			buyCatalogItem(659);
 		});
 
 		costumecatalogPage23Item772BuyButton.on("pointerup", () => {
-			// TODO: buy item 772
-			showFeatureNotAdded();
+			buyCatalogItem(772);
 		});
 
 		costumecatalogPage25Item1199BuyButton.on("pointerup", () => {
-			// TODO: buy item 1199
-			showFeatureNotAdded();
+			buyCatalogItem(1199);
 		});
 
 		costumecatalogPage25Item4280BuyButton.on("pointerup", () => {
-			// TODO: buy item 4280
-			showFeatureNotAdded();
+			buyCatalogItem(4280);
 		});
 
 		costumecatalogPage25Item122BuyButton.on("pointerup", () => {
-			// TODO: buy item 122
-			showFeatureNotAdded();
+			buyCatalogItem(122);
 		});
 
 		costumecatalogPage25Item276BuyButton.on("pointerup", () => {
-			// TODO: buy item 276
-			showFeatureNotAdded();
+			buyCatalogItem(276);
 		});
 
 		costumecatalogPage25Item120BuyButton.on("pointerup", () => {
-			// TODO: buy item 120
-			showFeatureNotAdded();
+			buyCatalogItem(120);
 		});
 
 		costumecatalogPage25Item266BuyButton.on("pointerup", () => {
-			// TODO: buy item 266
-			showFeatureNotAdded();
+			buyCatalogItem(266);
 		});
 
 		costumecatalogPage25Item1016BuyButton.on("pointerup", () => {
-			// TODO: buy item 1016
-			showFeatureNotAdded();
+			buyCatalogItem(1016);
 		});
 
 		costumecatalogPage25Item4021BuyButton.on("pointerup", () => {
-			// TODO: buy item 4021
-			showFeatureNotAdded();
+			buyCatalogItem(4021);
 		});
 
 		costumecatalogPage25Item2004BuyButton.on("pointerup", () => {
-			// TODO: buy item 2004
-			showFeatureNotAdded();
+			buyCatalogItem(2004);
 		});
 
 		costumecatalogPage25Item458BuyButton.on("pointerup", () => {
-			// TODO: buy item 458
-			showFeatureNotAdded();
+			buyCatalogItem(458);
 		});
 
 		costumecatalogPage25Item245BuyButton.on("pointerup", () => {
-			// TODO: buy item 245
-			showFeatureNotAdded();
+			buyCatalogItem(245);
 		});
 
 		costumecatalogPage25Item268BuyButton.on("pointerup", () => {
-			// TODO: buy item 268
-			showFeatureNotAdded();
+			buyCatalogItem(268);
 		});
 
 		costumecatalogPage26Item1116BuyButton.on("pointerup", () => {
-			// TODO: buy item 1116
-			showFeatureNotAdded();
+			buyCatalogItem(1116);
 		});
 
 		costumecatalogPage26Item2016BuyButton.on("pointerup", () => {
-			// TODO: buy item 2016
-			showFeatureNotAdded();
+			buyCatalogItem(2016);
 		});
 
 		costumecatalogPage26Item4192BuyButton.on("pointerup", () => {
-			// TODO: buy item 4192
-			showFeatureNotAdded();
+			buyCatalogItem(4192);
 		});
 
 		costumecatalogPage26Item1114BuyButton.on("pointerup", () => {
-			// TODO: buy item 1114
-			showFeatureNotAdded();
+			buyCatalogItem(1114);
 		});
 
 		costumecatalogPage26Item4190BuyButton.on("pointerup", () => {
-			// TODO: buy item 4190
-			showFeatureNotAdded();
+			buyCatalogItem(4190);
 		});
 
 		costumecatalogPage26Item6033BuyButton.on("pointerup", () => {
-			// TODO: buy item 6033
-			showFeatureNotAdded();
+			buyCatalogItem(6033);
 		});
 
 		costumecatalogPage27Item1115BuyButton.on("pointerup", () => {
-			// TODO: buy item 1115
-			showFeatureNotAdded();
+			buyCatalogItem(1115);
 		});
 
 		costumecatalogPage27Item3041BuyButton.on("pointerup", () => {
-			// TODO: buy item 3041
-			showFeatureNotAdded();
+			buyCatalogItem(3041);
 		});
 
 		costumecatalogPage27Item1117BuyButton.on("pointerup", () => {
-			// TODO: buy item 1117
-			showFeatureNotAdded();
+			buyCatalogItem(1117);
 		});
 
 		costumecatalogPage27Item2017BuyButton.on("pointerup", () => {
-			// TODO: buy item 2017
-			showFeatureNotAdded();
+			buyCatalogItem(2017);
 		});
 
 		costumecatalogPage27Item4194BuyButton.on("pointerup", () => {
-			// TODO: buy item 4194
-			showFeatureNotAdded();
+			buyCatalogItem(4194);
 		});
 
 		costumecatalogPage27Item4191BuyButton.on("pointerup", () => {
-			// TODO: buy item 4191
-			showFeatureNotAdded();
+			buyCatalogItem(4191);
 		});
 
 		costumecatalogPage27Item6034BuyButton.on("pointerup", () => {
-			// TODO: buy item 6034
-			showFeatureNotAdded();
+			buyCatalogItem(6034);
 		});
 
 		costumecatalogPage28Item477BuyButton.on("pointerup", () => {
-			// TODO: buy item 477
-			showFeatureNotAdded();
+			buyCatalogItem(477);
 		});
 
 		costumecatalogPage28Item762BuyButton.on("pointerup", () => {
-			// TODO: buy item 762
-			showFeatureNotAdded();
+			buyCatalogItem(762);
 		});
 
 		costumecatalogPage28Item763BuyButton.on("pointerup", () => {
-			// TODO: buy item 763
-			showFeatureNotAdded();
+			buyCatalogItem(763);
 		});
 
 		costumecatalogPage28Item367BuyButton.on("pointerup", () => {
-			// TODO: buy item 367
-			showFeatureNotAdded();
+			buyCatalogItem(367);
 		});
 
 		costumecatalogPage29Item475BuyButton.on("pointerup", () => {
-			// TODO: buy item 475
-			showFeatureNotAdded();
+			buyCatalogItem(475);
 		});
 
 		costumecatalogPage29Item760BuyButton.on("pointerup", () => {
-			// TODO: buy item 760
-			showFeatureNotAdded();
+			buyCatalogItem(760);
 		});
 
 		costumecatalogPage29Item476BuyButton.on("pointerup", () => {
-			// TODO: buy item 476
-			showFeatureNotAdded();
+			buyCatalogItem(476);
 		});
 
 		costumecatalogPage29Item761BuyButton.on("pointerup", () => {
-			// TODO: buy item 761
-			showFeatureNotAdded();
+			buyCatalogItem(761);
 		});
 
 		costumecatalogPage31Item4138BuyButton.on("pointerup", () => {
-			// TODO: buy item 4138
-			showFeatureNotAdded();
+			buyCatalogItem(4138);
 		});
 
 		costumecatalogPage31Item1102BuyButton.on("pointerup", () => {
-			// TODO: buy item 1102
-			showFeatureNotAdded();
+			buyCatalogItem(1102);
 		});
 
 		costumecatalogPage31Item3037BuyButton.on("pointerup", () => {
-			// TODO: buy item 3037
-			showFeatureNotAdded();
+			buyCatalogItem(3037);
 		});
 
 		costumecatalogPage31Item4136BuyButton.on("pointerup", () => {
-			// TODO: buy item 4136
-			showFeatureNotAdded();
+			buyCatalogItem(4136);
 		});
 
 		costumecatalogPage31Item1101BuyButton.on("pointerup", () => {
-			// TODO: buy item 1101
-			showFeatureNotAdded();
+			buyCatalogItem(1101);
 		});
 
 		costumecatalogPage31Item3036BuyButton.on("pointerup", () => {
-			// TODO: buy item 3036
-			showFeatureNotAdded();
+			buyCatalogItem(3036);
 		});
 
 		costumecatalogPage31Item4137BuyButton.on("pointerup", () => {
-			// TODO: buy item 4137
-			showFeatureNotAdded();
+			buyCatalogItem(4137);
 		});
 
 		costumecatalogPage31Item4135BuyButton.on("pointerup", () => {
-			// TODO: buy item 4135
-			showFeatureNotAdded();
+			buyCatalogItem(4135);
 		});
 
 		costumecatalogPage31Item472BuyButton.on("pointerup", () => {
-			// TODO: buy item 472
-			showFeatureNotAdded();
+			buyCatalogItem(472);
 		});
 
 		costumecatalogPage31Item309BuyButton.on("pointerup", () => {
-			// TODO: buy item 309
-			showFeatureNotAdded();
+			buyCatalogItem(309);
 		});
 
 		costumecatalogPage31Item227BuyButton.on("pointerup", () => {
-			// TODO: buy item 227
-			showFeatureNotAdded();
+			buyCatalogItem(227);
 		});
 
 		costumecatalogPage32Item2043BuyButton.on("pointerup", () => {
-			// TODO: buy item 2043
-			showFeatureNotAdded();
+			buyCatalogItem(2043);
 		});
 
 		costumecatalogPage32Item4467BuyButton.on("pointerup", () => {
-			// TODO: buy item 4467
-			showFeatureNotAdded();
+			buyCatalogItem(4467);
 		});
 
 		costumecatalogPage32Item4466BuyButton.on("pointerup", () => {
-			// TODO: buy item 4466
-			showFeatureNotAdded();
+			buyCatalogItem(4466);
 		});
 
 		costumecatalogPage32Item4468BuyButton.on("pointerup", () => {
-			// TODO: buy item 4468
-			showFeatureNotAdded();
+			buyCatalogItem(4468);
 		});
 
 		costumecatalogPage33Item1106BuyButton.on("pointerup", () => {
-			// TODO: buy item 1106
-			showFeatureNotAdded();
+			buyCatalogItem(1106);
 		});
 
 		costumecatalogPage33Item119BuyButton.on("pointerup", () => {
-			// TODO: buy item 119
-			showFeatureNotAdded();
+			buyCatalogItem(119);
 		});
 
 		costumecatalogPage33Item3038BuyButton.on("pointerup", () => {
-			// TODO: buy item 3038
-			showFeatureNotAdded();
+			buyCatalogItem(3038);
 		});
 
 		costumecatalogPage33Item5131BuyButton.on("pointerup", () => {
-			// TODO: buy item 5131
-			showFeatureNotAdded();
+			buyCatalogItem(5131);
 		});
 
 		costumecatalogPage33Item4146BuyButton.on("pointerup", () => {
-			// TODO: buy item 4146
-			showFeatureNotAdded();
+			buyCatalogItem(4146);
 		});
 
 		costumecatalogSecret2Item212BuyButton.on("pointerup", () => {
-			// TODO: buy item 212
-			showFeatureNotAdded();
+			buyCatalogItem(212);
 		});
 
 		costumecatalogSecret2CloseButton.on("pointerup", () => {
@@ -2036,13 +2042,11 @@ export class CostumeCatalogScene extends BaseScene {
 		});
 
 		costumecatalogSecret3Item716BuyButton.on("pointerup", () => {
-			// TODO: buy item 716
-			showFeatureNotAdded();
+			buyCatalogItem(716);
 		});
 
 		costumecatalogSecret4Item186BuyButton.on("pointerup", () => {
-			// TODO: buy item 186
-			showFeatureNotAdded();
+			buyCatalogItem(186);
 		});
 
 		costumecatalogSecret4CloseButton.on("pointerup", () => {
@@ -2054,8 +2058,7 @@ export class CostumeCatalogScene extends BaseScene {
 		});
 
 		costumecatalogSecret5Item6020BuyButton.on("pointerup", () => {
-			// TODO: buy item 6020
-			showFeatureNotAdded();
+			buyCatalogItem(6020);
 		});
 
 		costumecatalogSecret6CloseButton.on("pointerup", () => {
@@ -2063,8 +2066,7 @@ export class CostumeCatalogScene extends BaseScene {
 		});
 
 		costumecatalogSecret6Item1272BuyButton.on("pointerup", () => {
-			// TODO: buy item 1272
-			showFeatureNotAdded();
+			buyCatalogItem(1272);
 		});
 
 		costumecatalogPage5SecretButton.on("pointerup", () => {

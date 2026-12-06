@@ -24,16 +24,16 @@ export class ShipQuartersScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "shipquarters",
-			paths: ["assets/world/rooms/shipquarters/shipquarters-pack.json"]
+			paths: ["assets/world/rooms/shipquarters/shipquarters.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "shipquarters-hit-triggers",
-			paths: ["assets/world/rooms/shipquarters/shipquarters-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/shipquarters/shipquarters-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

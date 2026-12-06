@@ -17,9 +17,9 @@ export class LoginSavePasswordPromptScene extends BaseScene {
     preload() {
         this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "savepassword",
-			paths: ["assets/login/savepassword-pack.json"]
+			paths: ["assets/login/savepassword.json"]
 		});
     }
 

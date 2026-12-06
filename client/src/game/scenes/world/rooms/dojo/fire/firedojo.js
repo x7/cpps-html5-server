@@ -20,9 +20,9 @@ export class FireDojoScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "firedojo",
-			paths: ["assets/world/rooms/dojo/firedojo/firedojo-pack.json"]
+			paths: ["assets/world/rooms/dojo/firedojo/firedojo.json"]
 		});
 
 		this.assetManager.load({
@@ -571,23 +571,23 @@ export class FireDojoScene extends RoomScene {
 		const firedojoCardsBtn = this.add.image(1343.9, 815.3, "firedojo", "Shape_306");
 		firedojoCardsBtn.setOrigin(0, 0);
 		firedojoCardsBtn.alpha = 0.001;
-		firedojoCardsBtn.setDepth(900001);
+		firedojoCardsBtn.setDepth(950000);
 
 		// firedojoCardsBtnUp
 		const firedojoCardsBtnUp = this.add.image(1351.5, 821, "firedojo", "Shape_298");
 		firedojoCardsBtnUp.setOrigin(0, 0);
-		firedojoCardsBtnUp.setDepth(900001);
+		firedojoCardsBtnUp.setDepth(950000);
 
 		// firedojoCardsBtnDownOver
 		const firedojoCardsBtnDownOver = this.add.image(1345.2, 818.6, "firedojo", "Shape_305");
 		firedojoCardsBtnDownOver.setOrigin(0, 0);
 		firedojoCardsBtnDownOver.visible = false;
-		firedojoCardsBtnDownOver.setDepth(900001);
+		firedojoCardsBtnDownOver.setDepth(950000);
 
 		// firedojoCardsBtnUp2
 		const firedojoCardsBtnUp2 = this.add.image(1358.5, 833.8, "firedojo", "DefineSprite_300");
 		firedojoCardsBtnUp2.setOrigin(0, 0);
-		firedojoCardsBtnUp2.setDepth(900001);
+		firedojoCardsBtnUp2.setDepth(950000);
 
 		// firedojoCardsBtnDownOver2
 		const firedojoCardsBtnDownOver2 = this.add.image(1352.1868, 831.7356, "firedojo", "DefineSprite_300");
@@ -596,12 +596,12 @@ export class FireDojoScene extends RoomScene {
 		firedojoCardsBtnDownOver2.scaleY = 1.05;
 		firedojoCardsBtnDownOver2.angle = 0.0008;
 		firedojoCardsBtnDownOver2.visible = false;
-		firedojoCardsBtnDownOver2.setDepth(900001);
+		firedojoCardsBtnDownOver2.setDepth(950000);
 
 		// firedojoCardsBtnUp3
 		const firedojoCardsBtnUp3 = this.add.image(1394, 828, "firedojo", "DefineSprite_302");
 		firedojoCardsBtnUp3.setOrigin(0, 0);
-		firedojoCardsBtnUp3.setDepth(900001);
+		firedojoCardsBtnUp3.setDepth(950000);
 
 		// firedojoCardsBtnDownOver3
 		const firedojoCardsBtnDownOver3 = this.add.image(1392.6403, 825.5904, "firedojo", "DefineSprite_302");
@@ -609,12 +609,12 @@ export class FireDojoScene extends RoomScene {
 		firedojoCardsBtnDownOver3.scaleX = 1.05;
 		firedojoCardsBtnDownOver3.scaleY = 1.05;
 		firedojoCardsBtnDownOver3.visible = false;
-		firedojoCardsBtnDownOver3.setDepth(900001);
+		firedojoCardsBtnDownOver3.setDepth(950000);
 
 		// firedojoCardsBtnUp4
 		const firedojoCardsBtnUp4 = this.add.image(1410.4, 835.9, "firedojo", "DefineSprite_304");
 		firedojoCardsBtnUp4.setOrigin(0, 0);
-		firedojoCardsBtnUp4.setDepth(900001);
+		firedojoCardsBtnUp4.setDepth(950000);
 
 		// firedojoCardsBtnDownOver4
 		const firedojoCardsBtnDownOver4 = this.add.image(1413.031, 833.8812, "firedojo", "DefineSprite_304");
@@ -622,7 +622,7 @@ export class FireDojoScene extends RoomScene {
 		firedojoCardsBtnDownOver4.scaleX = 1.05;
 		firedojoCardsBtnDownOver4.scaleY = 1.05;
 		firedojoCardsBtnDownOver4.visible = false;
-		firedojoCardsBtnDownOver4.setDepth(900001);
+		firedojoCardsBtnDownOver4.setDepth(950000);
 
 		// firedojoSensei2
 		const firedojoSensei2 = this.add.image(651.9, 238, "firedojo", "DefineSprite_310");

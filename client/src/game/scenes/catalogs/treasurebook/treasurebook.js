@@ -25,9 +25,9 @@ export class TreasureBookScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "treasurebook",
-			paths: ["assets/catalogs/treasurebook/treasurebook-pack.json"]
+			paths: ["assets/catalogs/treasurebook/treasurebook.json"]
 		});
 	}
 

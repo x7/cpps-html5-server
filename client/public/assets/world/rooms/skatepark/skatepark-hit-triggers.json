@@ -1,1 +1,62 @@
-{"textures":[{"image":"skatepark-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":308},"scale":1,"frames":[{"filename":"skateparkCatalogueTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":110,"h":48},"spriteSourceSize":{"x":0,"y":0,"w":110,"h":48},"frame":{"x":386,"y":1,"w":110,"h":48}},{"filename":"skateParkExitTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":384,"h":306},"spriteSourceSize":{"x":0,"y":0,"w":384,"h":306},"frame":{"x":1,"y":1,"w":384,"h":306}}]}]}
+{
+  "textures": [
+    {
+      "image": "skatepark-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 384,
+        "h": 356
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "skateparkCatalogueTrigger",
+          "frame": {
+            "x": 0,
+            "y": 308,
+            "w": 110,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 110,
+            "h": 48
+          }
+        },
+        {
+          "filename": "skateParkExitTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 384,
+            "h": 306
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 384,
+            "h": 306
+          },
+          "sourceSize": {
+            "w": 384,
+            "h": 306
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

@@ -30,9 +30,9 @@ export class WaterDojoScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "waterdojo",
-			paths: ["assets/world/rooms/dojo/waterdojo/waterdojo-pack.json"]
+			paths: ["assets/world/rooms/dojo/waterdojo/waterdojo.json"]
 		});
 
 		this.assetManager.load({
@@ -795,23 +795,23 @@ export class WaterDojoScene extends RoomScene {
 		const waterdojoCardsBtn = this.add.image(1343.9, 815.3, "waterdojo", "Shape_403");
 		waterdojoCardsBtn.setOrigin(0, 0);
 		waterdojoCardsBtn.alpha = 0.001;
-		waterdojoCardsBtn.setDepth(900001);
+		waterdojoCardsBtn.setDepth(950000);
 
 		// waterdojoCardsBtnUp
 		const waterdojoCardsBtnUp = this.add.image(1351.5, 821, "waterdojo", "Shape_395");
 		waterdojoCardsBtnUp.setOrigin(0, 0);
-		waterdojoCardsBtnUp.setDepth(900001);
+		waterdojoCardsBtnUp.setDepth(950000);
 
 		// waterdojoCardsBtnDownOver
 		const waterdojoCardsBtnDownOver = this.add.image(1345.2, 818.6, "waterdojo", "Shape_402");
 		waterdojoCardsBtnDownOver.setOrigin(0, 0);
 		waterdojoCardsBtnDownOver.visible = false;
-		waterdojoCardsBtnDownOver.setDepth(900001);
+		waterdojoCardsBtnDownOver.setDepth(950000);
 
 		// waterdojoCardsBtnUp2
 		const waterdojoCardsBtnUp2 = this.add.image(1358.5, 833.8, "waterdojo", "DefineSprite_397");
 		waterdojoCardsBtnUp2.setOrigin(0, 0);
-		waterdojoCardsBtnUp2.setDepth(900001);
+		waterdojoCardsBtnUp2.setDepth(950000);
 
 		// waterdojoCardsBtnDownOver2
 		const waterdojoCardsBtnDownOver2 = this.add.image(1352.1868, 831.7356, "waterdojo", "DefineSprite_397");
@@ -820,12 +820,12 @@ export class WaterDojoScene extends RoomScene {
 		waterdojoCardsBtnDownOver2.scaleY = 1.05;
 		waterdojoCardsBtnDownOver2.angle = 0.0008;
 		waterdojoCardsBtnDownOver2.visible = false;
-		waterdojoCardsBtnDownOver2.setDepth(900001);
+		waterdojoCardsBtnDownOver2.setDepth(950000);
 
 		// waterdojoCardsBtnUp3
 		const waterdojoCardsBtnUp3 = this.add.image(1394, 828, "waterdojo", "DefineSprite_399");
 		waterdojoCardsBtnUp3.setOrigin(0, 0);
-		waterdojoCardsBtnUp3.setDepth(900001);
+		waterdojoCardsBtnUp3.setDepth(950000);
 
 		// waterdojoCardsBtnDownOver3
 		const waterdojoCardsBtnDownOver3 = this.add.image(1392.6403, 825.5904, "waterdojo", "DefineSprite_399");
@@ -833,12 +833,12 @@ export class WaterDojoScene extends RoomScene {
 		waterdojoCardsBtnDownOver3.scaleX = 1.05;
 		waterdojoCardsBtnDownOver3.scaleY = 1.05;
 		waterdojoCardsBtnDownOver3.visible = false;
-		waterdojoCardsBtnDownOver3.setDepth(900001);
+		waterdojoCardsBtnDownOver3.setDepth(950000);
 
 		// waterdojoCardsBtnUp4
 		const waterdojoCardsBtnUp4 = this.add.image(1410.4, 835.9, "waterdojo", "DefineSprite_401");
 		waterdojoCardsBtnUp4.setOrigin(0, 0);
-		waterdojoCardsBtnUp4.setDepth(900001);
+		waterdojoCardsBtnUp4.setDepth(950000);
 
 		// waterdojoCardsBtnDownOver4
 		const waterdojoCardsBtnDownOver4 = this.add.image(1413.031, 833.8812, "waterdojo", "DefineSprite_401");
@@ -846,7 +846,7 @@ export class WaterDojoScene extends RoomScene {
 		waterdojoCardsBtnDownOver4.scaleX = 1.05;
 		waterdojoCardsBtnDownOver4.scaleY = 1.05;
 		waterdojoCardsBtnDownOver4.visible = false;
-		waterdojoCardsBtnDownOver4.setDepth(900001);
+		waterdojoCardsBtnDownOver4.setDepth(950000);
 
 		// waterdojoSound
 		const waterdojoSound = this.add.sprite(-200, -75.7, "waterdojo", "waterdojo_sound_idle_0001");

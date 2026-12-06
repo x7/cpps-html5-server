@@ -10,9 +10,9 @@ export class CaveMineDigPosterScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "caveminedigposter",
-			paths: ["assets/closeups/caveminedigposter/caveminedigposter-pack.json"]
+			paths: ["assets/closeups/caveminedigposter/caveminedigposter.json"]
 		});
 	}
 

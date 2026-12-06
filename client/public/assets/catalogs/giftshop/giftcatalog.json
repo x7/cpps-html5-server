@@ -234,7 +234,7 @@
           "filename": "giftcatalog/hoodie2",
           "frame": {
             "x": 1507,
-            "y": 1792,
+            "y": 0,
             "w": 308,
             "h": 254
           },
@@ -255,7 +255,7 @@
           "filename": "giftcatalog/hoodie13",
           "frame": {
             "x": 1507,
-            "y": 0,
+            "y": 256,
             "w": 308,
             "h": 254
           },
@@ -276,7 +276,7 @@
           "filename": "giftcatalog/hoodie14",
           "frame": {
             "x": 1507,
-            "y": 256,
+            "y": 512,
             "w": 308,
             "h": 254
           },
@@ -297,7 +297,7 @@
           "filename": "giftcatalog/hoodie15",
           "frame": {
             "x": 1507,
-            "y": 512,
+            "y": 768,
             "w": 308,
             "h": 254
           },
@@ -318,7 +318,7 @@
           "filename": "giftcatalog/hoodie16",
           "frame": {
             "x": 1507,
-            "y": 768,
+            "y": 1024,
             "w": 308,
             "h": 254
           },
@@ -339,7 +339,7 @@
           "filename": "giftcatalog/hoodie17",
           "frame": {
             "x": 1507,
-            "y": 1024,
+            "y": 1280,
             "w": 308,
             "h": 254
           },
@@ -360,7 +360,7 @@
           "filename": "giftcatalog/hoodie18",
           "frame": {
             "x": 1507,
-            "y": 1280,
+            "y": 1536,
             "w": 308,
             "h": 254
           },
@@ -381,7 +381,7 @@
           "filename": "giftcatalog/hoodie19",
           "frame": {
             "x": 1507,
-            "y": 1536,
+            "y": 1792,
             "w": 308,
             "h": 254
           },
@@ -455,7 +455,7 @@
           "filename": "giftcatalog/hoodie3",
           "frame": {
             "x": 1507,
-            "y": 1536,
+            "y": 0,
             "w": 308,
             "h": 254
           },
@@ -476,7 +476,7 @@
           "filename": "giftcatalog/hoodie4",
           "frame": {
             "x": 1507,
-            "y": 1792,
+            "y": 256,
             "w": 308,
             "h": 254
           },
@@ -497,7 +497,7 @@
           "filename": "giftcatalog/hoodie20",
           "frame": {
             "x": 1507,
-            "y": 0,
+            "y": 512,
             "w": 308,
             "h": 254
           },
@@ -518,7 +518,7 @@
           "filename": "giftcatalog/hoodie21",
           "frame": {
             "x": 1507,
-            "y": 256,
+            "y": 768,
             "w": 308,
             "h": 254
           },
@@ -539,7 +539,7 @@
           "filename": "giftcatalog/hoodie22",
           "frame": {
             "x": 1507,
-            "y": 512,
+            "y": 1024,
             "w": 308,
             "h": 254
           },
@@ -560,7 +560,7 @@
           "filename": "giftcatalog/hoodie23",
           "frame": {
             "x": 1507,
-            "y": 768,
+            "y": 1280,
             "w": 308,
             "h": 254
           },
@@ -581,7 +581,7 @@
           "filename": "giftcatalog/hoodie24",
           "frame": {
             "x": 1507,
-            "y": 1024,
+            "y": 1536,
             "w": 308,
             "h": 254
           },
@@ -602,7 +602,7 @@
           "filename": "giftcatalog/hoodie25",
           "frame": {
             "x": 1507,
-            "y": 1280,
+            "y": 1792,
             "w": 308,
             "h": 254
           },
@@ -1183,7 +1183,7 @@
           "filename": "giftcatalog/page3",
           "frame": {
             "x": 0,
-            "y": 938,
+            "y": 0,
             "w": 1505,
             "h": 936
           },
@@ -1204,7 +1204,7 @@
           "filename": "giftcatalog/page27",
           "frame": {
             "x": 0,
-            "y": 0,
+            "y": 938,
             "w": 1505,
             "h": 936
           },
@@ -1584,7 +1584,7 @@
         {
           "filename": "giftcatalog/penguin2",
           "frame": {
-            "x": 740,
+            "x": 0,
             "y": 0,
             "w": 738,
             "h": 825
@@ -1605,7 +1605,7 @@
         {
           "filename": "giftcatalog/penguin3",
           "frame": {
-            "x": 740,
+            "x": 0,
             "y": 827,
             "w": 738,
             "h": 825
@@ -1626,7 +1626,7 @@
         {
           "filename": "giftcatalog/penguin15",
           "frame": {
-            "x": 0,
+            "x": 740,
             "y": 0,
             "w": 738,
             "h": 825
@@ -1647,7 +1647,7 @@
         {
           "filename": "giftcatalog/penguin16",
           "frame": {
-            "x": 0,
+            "x": 740,
             "y": 827,
             "w": 738,
             "h": 825
@@ -1767,7 +1767,7 @@
       "format": "RGBA8888",
       "size": {
         "w": 2015,
-        "h": 2044
+        "h": 2047
       },
       "scale": 1,
       "frames": [
@@ -1811,6 +1811,48 @@
           "sourceSize": {
             "w": 671,
             "h": 779
+          }
+        },
+        {
+          "filename": "giftcatalog/page11Secret",
+          "frame": {
+            "x": 740,
+            "y": 1448,
+            "w": 633,
+            "h": 599
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 633,
+            "h": 599
+          },
+          "sourceSize": {
+            "w": 633,
+            "h": 599
+          }
+        },
+        {
+          "filename": "giftcatalog/page11SecretGold",
+          "frame": {
+            "x": 1375,
+            "y": 1448,
+            "w": 633,
+            "h": 599
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 633,
+            "h": 599
+          },
+          "sourceSize": {
+            "w": 633,
+            "h": 599
           }
         },
         {
@@ -1896,48 +1938,6 @@
             "w": 602,
             "h": 699
           }
-        },
-        {
-          "filename": "giftcatalog/secret5",
-          "frame": {
-            "x": 740,
-            "y": 1448,
-            "w": 602,
-            "h": 596
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 602,
-            "h": 596
-          },
-          "sourceSize": {
-            "w": 602,
-            "h": 596
-          }
-        },
-        {
-          "filename": "giftcatalog/secret6",
-          "frame": {
-            "x": 1409,
-            "y": 1402,
-            "w": 602,
-            "h": 607
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 602,
-            "h": 607
-          },
-          "sourceSize": {
-            "w": 602,
-            "h": 607
-          }
         }
       ]
     },
@@ -1993,12 +1993,33 @@
           }
         },
         {
-          "filename": "giftcatalog/secret4",
+          "filename": "giftcatalog/secret5",
+          "frame": {
+            "x": 1208,
+            "y": 1285,
+            "w": 602,
+            "h": 596
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 596
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 596
+          }
+        },
+        {
+          "filename": "giftcatalog/secret6",
           "frame": {
             "x": 1208,
             "y": 676,
             "w": 602,
-            "h": 556
+            "h": 607
           },
           "rotated": false,
           "trimmed": false,
@@ -2006,57 +2027,15 @@
             "x": 0,
             "y": 0,
             "w": 602,
-            "h": 556
+            "h": 607
           },
           "sourceSize": {
             "w": 602,
-            "h": 556
-          }
-        },
-        {
-          "filename": "giftcatalog/secret7",
-          "frame": {
-            "x": 1208,
-            "y": 1234,
-            "w": 602,
-            "h": 484
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 602,
-            "h": 484
-          },
-          "sourceSize": {
-            "w": 602,
-            "h": 484
+            "h": 607
           }
         },
         {
           "filename": "giftcatalog/secret9",
-          "frame": {
-            "x": 604,
-            "y": 1331,
-            "w": 602,
-            "h": 674
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 602,
-            "h": 674
-          },
-          "sourceSize": {
-            "w": 602,
-            "h": 674
-          }
-        },
-        {
-          "filename": "giftcatalog/secret10",
           "frame": {
             "x": 1350,
             "y": 0,
@@ -2077,7 +2056,7 @@
           }
         },
         {
-          "filename": "giftcatalog/secret11",
+          "filename": "giftcatalog/secret10",
           "frame": {
             "x": 0,
             "y": 676,
@@ -2098,7 +2077,7 @@
           }
         },
         {
-          "filename": "giftcatalog/secret12",
+          "filename": "giftcatalog/secret11",
           "frame": {
             "x": 0,
             "y": 1352,
@@ -2119,10 +2098,31 @@
           }
         },
         {
-          "filename": "giftcatalog/secret13",
+          "filename": "giftcatalog/secret12",
           "frame": {
             "x": 604,
             "y": 655,
+            "w": 602,
+            "h": 674
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 674
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 674
+          }
+        },
+        {
+          "filename": "giftcatalog/secret13",
+          "frame": {
+            "x": 604,
+            "y": 1331,
             "w": 602,
             "h": 674
           },
@@ -2145,16 +2145,58 @@
       "image": "giftcatalog-19.webp",
       "format": "RGBA8888",
       "size": {
-        "w": 602,
-        "h": 484
+        "w": 1206,
+        "h": 970
       },
       "scale": 1,
       "frames": [
         {
-          "filename": "giftcatalog/secret8",
+          "filename": "giftcatalog/secret4",
           "frame": {
             "x": 0,
             "y": 0,
+            "w": 602,
+            "h": 556
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 556
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 556
+          }
+        },
+        {
+          "filename": "giftcatalog/secret7",
+          "frame": {
+            "x": 604,
+            "y": 0,
+            "w": 602,
+            "h": 484
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 484
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 484
+          }
+        },
+        {
+          "filename": "giftcatalog/secret8",
+          "frame": {
+            "x": 604,
+            "y": 486,
             "w": 602,
             "h": 484
           },

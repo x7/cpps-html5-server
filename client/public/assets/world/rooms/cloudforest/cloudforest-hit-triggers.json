@@ -1,1 +1,41 @@
-{"textures":[{"image":"cloudforest-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":202},"scale":1,"frames":[{"filename":"cloudforestExitTriggerTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":408,"h":200},"spriteSourceSize":{"x":0,"y":0,"w":408,"h":200},"frame":{"x":1,"y":1,"w":408,"h":200}}]}]}
+{
+  "textures": [
+    {
+      "image": "cloudforest-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 407,
+        "h": 200
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "cloudforestExitTriggerTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 407,
+            "h": 200
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 407,
+            "h": 200
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 200
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

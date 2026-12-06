@@ -16,9 +16,9 @@ export class AstroBarrierScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "astrobarrier",
-            paths: ["assets/games/astrobarrier/astrobarrier-pack.json"]
+            paths: ["assets/games/astrobarrier/astrobarrier.json"]
         });
 
         for(const font of uiData.assets.fonts) {

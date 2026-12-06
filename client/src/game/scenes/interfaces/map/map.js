@@ -26,9 +26,9 @@ export class MapScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "map",
-            paths: ["assets/interfaces/map/map-pack.json"]
+            paths: ["assets/interfaces/map/map.json"]
         });
 
         this.assetManager.load({

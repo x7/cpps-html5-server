@@ -1,1381 +1,1165 @@
 {
-	"textures": [
-		{
-			"image": "create-0.webp",
-			"format": "RGBA8888",
-			"size": {
-				"w": 2048,
-				"h": 2048
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "create-module/mainBackgroundConfirmation",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1575,
-						"h": 1058
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1575,
-						"h": 1058
-					},
-					"frame": {
-						"x": 4,
-						"y": 4,
-						"w": 1575,
-						"h": 1058
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/paperdollAlternateOutline",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 437,
-						"h": 589
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 437,
-						"h": 589
-					},
-					"frame": {
-						"x": 1585,
-						"y": 4,
-						"w": 437,
-						"h": 589
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/nameConditions",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 8,
-						"h": 31
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 8,
-						"h": 31
-					},
-					"frame": {
-						"x": 2028,
-						"y": 4,
-						"w": 8,
-						"h": 31
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/emailConditions",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 8,
-						"h": 8
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 8,
-						"h": 8
-					},
-					"frame": {
-						"x": 2028,
-						"y": 41,
-						"w": 8,
-						"h": 8
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/paperdollAlternateContentFill",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 437,
-						"h": 589
-					},
-					"spriteSourceSize": {
-						"x": 3,
-						"y": 3,
-						"w": 429,
-						"h": 487
-					},
-					"frame": {
-						"x": 1585,
-						"y": 599,
-						"w": 429,
-						"h": 487
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/confirmationAsset",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1449,
-						"h": 923
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1449,
-						"h": 923
-					},
-					"frame": {
-						"x": 4,
-						"y": 1092,
-						"w": 1449,
-						"h": 923
-					},
-					"anchor": {
-						"x": -0.0898275,
-						"y": -0.0850704
-					}
-				},
-				{
-					"filename": "create-module/emailField",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 560,
-						"h": 69
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 560,
-						"h": 69
-					},
-					"frame": {
-						"x": 1459,
-						"y": 1092,
-						"w": 560,
-						"h": 69
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/passwordField",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 560,
-						"h": 68
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 560,
-						"h": 68
-					},
-					"frame": {
-						"x": 1459,
-						"y": 1167,
-						"w": 560,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/errorBubbleReversed",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 524,
-						"h": 160
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 4,
-						"w": 517,
-						"h": 148
-					},
-					"frame": {
-						"x": 1459,
-						"y": 1241,
-						"w": 517,
-						"h": 148
-					},
-					"anchor": {
-						"x": 0.374637,
-						"y": 0.125125
-					}
-				},
-				{
-					"filename": "create-module/checkmark",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 46,
-						"h": 37
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 46,
-						"h": 37
-					},
-					"frame": {
-						"x": 1982,
-						"y": 1241,
-						"w": 46,
-						"h": 37
-					},
-					"anchor": {
-						"x": 0.369565,
-						"y": 0.72973
-					}
-				},
-				{
-					"filename": "create-module/nextButtonArrow",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 54,
-						"h": 54
-					},
-					"spriteSourceSize": {
-						"x": 3,
-						"y": 1,
-						"w": 39,
-						"h": 39
-					},
-					"frame": {
-						"x": 1982,
-						"y": 1284,
-						"w": 39,
-						"h": 39
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/paperdollOutline",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 427,
-						"h": 531
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 427,
-						"h": 531
-					},
-					"frame": {
-						"x": 1459,
-						"y": 1395,
-						"w": 427,
-						"h": 531
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/envelope",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 148,
-						"h": 129
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 148,
-						"h": 129
-					},
-					"frame": {
-						"x": 1892,
-						"y": 1395,
-						"w": 148,
-						"h": 129
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/largeProgressBubble",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 93,
-						"h": 103
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 93,
-						"h": 103
-					},
-					"frame": {
-						"x": 1459,
-						"y": 1932,
-						"w": 93,
-						"h": 103
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/chooseNameField",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 466,
-						"h": 95
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 466,
-						"h": 95
-					},
-					"frame": {
-						"x": 1558,
-						"y": 1932,
-						"w": 466,
-						"h": 95
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0004",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 9,
-						"w": 86,
-						"h": 68
-					},
-					"frame": {
-						"x": 1892,
-						"y": 1530,
-						"w": 86,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0005",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 9,
-						"w": 86,
-						"h": 68
-					},
-					"frame": {
-						"x": 1892,
-						"y": 1604,
-						"w": 86,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0006",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 9,
-						"w": 86,
-						"h": 67
-					},
-					"frame": {
-						"x": 1892,
-						"y": 1678,
-						"w": 86,
-						"h": 67
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0007",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 10,
-						"w": 83,
-						"h": 66
-					},
-					"frame": {
-						"x": 1892,
-						"y": 1751,
-						"w": 83,
-						"h": 66
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0010",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 0,
-						"w": 67,
-						"h": 86
-					},
-					"frame": {
-						"x": 1892,
-						"y": 1823,
-						"w": 67,
-						"h": 86
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0002",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 3,
-						"y": 9,
-						"w": 79,
-						"h": 67
-					},
-					"frame": {
-						"x": 1965,
-						"y": 1823,
-						"w": 79,
-						"h": 67
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				}
-			]
-		},
-		{
-			"image": "create-1.webp",
-			"format": "RGBA8888",
-			"size": {
-				"w": 2048,
-				"h": 2048
-			},
-			"scale": 1,
-			"frames": [
-				{
-					"filename": "create-module/mainBackgroundSignUp",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 1575,
-						"h": 1058
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 1575,
-						"h": 1058
-					},
-					"frame": {
-						"x": 4,
-						"y": 4,
-						"w": 1575,
-						"h": 1058
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/memberButton",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 390,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 390,
-						"h": 86
-					},
-					"frame": {
-						"x": 1585,
-						"y": 4,
-						"w": 390,
-						"h": 86
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/memberButtonOver",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 390,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 390,
-						"h": 86
-					},
-					"frame": {
-						"x": 1585,
-						"y": 96,
-						"w": 390,
-						"h": 86
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/paperdollContentFill",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 427,
-						"h": 531
-					},
-					"spriteSourceSize": {
-						"x": 32,
-						"y": 3,
-						"w": 366,
-						"h": 435
-					},
-					"frame": {
-						"x": 1585,
-						"y": 188,
-						"w": 366,
-						"h": 435
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0003",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 2,
-						"y": 9,
-						"w": 82,
-						"h": 68
-					},
-					"frame": {
-						"x": 1957,
-						"y": 188,
-						"w": 82,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0001",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 9,
-						"w": 76,
-						"h": 68
-					},
-					"frame": {
-						"x": 1957,
-						"y": 262,
-						"w": 76,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0020",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 9,
-						"w": 76,
-						"h": 68
-					},
-					"frame": {
-						"x": 1957,
-						"y": 336,
-						"w": 76,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0019",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 5,
-						"y": 9,
-						"w": 75,
-						"h": 68
-					},
-					"frame": {
-						"x": 1957,
-						"y": 410,
-						"w": 75,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0018",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 6,
-						"y": 9,
-						"w": 73,
-						"h": 67
-					},
-					"frame": {
-						"x": 1957,
-						"y": 484,
-						"w": 73,
-						"h": 67
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0008",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 7,
-						"y": 10,
-						"w": 71,
-						"h": 66
-					},
-					"frame": {
-						"x": 1957,
-						"y": 557,
-						"w": 71,
-						"h": 66
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/logoRu",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 326,
-						"h": 207
-					},
-					"spriteSourceSize": {
-						"x": 24,
-						"y": 24,
-						"w": 264,
-						"h": 152
-					},
-					"frame": {
-						"x": 1585,
-						"y": 629,
-						"w": 264,
-						"h": 152
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/swatchSelected",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 70,
-						"h": 68
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 70,
-						"h": 68
-					},
-					"frame": {
-						"x": 1855,
-						"y": 629,
-						"w": 70,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/smallProgressBubble",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 69,
-						"h": 75
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 69,
-						"h": 75
-					},
-					"frame": {
-						"x": 1931,
-						"y": 629,
-						"w": 69,
-						"h": 75
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0017",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 8,
-						"y": 9,
-						"w": 69,
-						"h": 68
-					},
-					"frame": {
-						"x": 1855,
-						"y": 703,
-						"w": 69,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/swatchOutline",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 70,
-						"h": 68
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 69,
-						"h": 67
-					},
-					"frame": {
-						"x": 1930,
-						"y": 710,
-						"w": 69,
-						"h": 67
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0011",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 0,
-						"w": 67,
-						"h": 86
-					},
-					"frame": {
-						"x": 1855,
-						"y": 777,
-						"w": 67,
-						"h": 86
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/logo",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 326,
-						"h": 200
-					},
-					"spriteSourceSize": {
-						"x": 24,
-						"y": 25,
-						"w": 263,
-						"h": 144
-					},
-					"frame": {
-						"x": 1585,
-						"y": 787,
-						"w": 263,
-						"h": 144
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0012",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 0,
-						"w": 67,
-						"h": 86
-					},
-					"frame": {
-						"x": 1928,
-						"y": 783,
-						"w": 67,
-						"h": 86
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0013",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 2,
-						"w": 67,
-						"h": 82
-					},
-					"frame": {
-						"x": 1854,
-						"y": 869,
-						"w": 67,
-						"h": 82
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/nextButton",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 240,
-						"h": 69
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 240,
-						"h": 69
-					},
-					"frame": {
-						"x": 1585,
-						"y": 937,
-						"w": 240,
-						"h": 69
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/badge0004",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 215,
-						"h": 177
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 209,
-						"h": 174
-					},
-					"frame": {
-						"x": 1831,
-						"y": 957,
-						"w": 209,
-						"h": 174
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/nextButtonOver",
-					"rotated": false,
-					"trimmed": false,
-					"sourceSize": {
-						"w": 240,
-						"h": 69
-					},
-					"spriteSourceSize": {
-						"x": 0,
-						"y": 0,
-						"w": 240,
-						"h": 69
-					},
-					"frame": {
-						"x": 1585,
-						"y": 1012,
-						"w": 240,
-						"h": 69
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0015",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 10,
-						"y": 6,
-						"w": 66,
-						"h": 73
-					},
-					"frame": {
-						"x": 1927,
-						"y": 875,
-						"w": 66,
-						"h": 73
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/badge0005",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 215,
-						"h": 177
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 0,
-						"w": 214,
-						"h": 177
-					},
-					"frame": {
-						"x": 4,
-						"y": 1137,
-						"w": 214,
-						"h": 177
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/badge0001",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 215,
-						"h": 177
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 0,
-						"w": 207,
-						"h": 174
-					},
-					"frame": {
-						"x": 4,
-						"y": 1320,
-						"w": 207,
-						"h": 174
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/badge0002",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 215,
-						"h": 177
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 0,
-						"w": 208,
-						"h": 172
-					},
-					"frame": {
-						"x": 4,
-						"y": 1500,
-						"w": 208,
-						"h": 172
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/badge0003",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 215,
-						"h": 177
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 0,
-						"w": 205,
-						"h": 172
-					},
-					"frame": {
-						"x": 217,
-						"y": 1320,
-						"w": 205,
-						"h": 172
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/errorBubble",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 619,
-						"h": 191
-					},
-					"spriteSourceSize": {
-						"x": 8,
-						"y": 8,
-						"w": 597,
-						"h": 163
-					},
-					"frame": {
-						"x": 224,
-						"y": 1137,
-						"w": 597,
-						"h": 163
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.17801
-					}
-				},
-				{
-					"filename": "create-module/errorBubbleModified",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 619,
-						"h": 191
-					},
-					"spriteSourceSize": {
-						"x": 8,
-						"y": 8,
-						"w": 597,
-						"h": 163
-					},
-					"frame": {
-						"x": 827,
-						"y": 1068,
-						"w": 597,
-						"h": 163
-					},
-					"anchor": {
-						"x": 0.5,
-						"y": 0.17801
-					}
-				},
-				{
-					"filename": "create-module/spinner0009",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 4,
-						"w": 67,
-						"h": 78
-					},
-					"frame": {
-						"x": 1430,
-						"y": 1068,
-						"w": 67,
-						"h": 78
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0014",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 9,
-						"y": 4,
-						"w": 67,
-						"h": 78
-					},
-					"frame": {
-						"x": 1503,
-						"y": 1068,
-						"w": 67,
-						"h": 78
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/swatchContentFill",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 70,
-						"h": 68
-					},
-					"spriteSourceSize": {
-						"x": 1,
-						"y": 1,
-						"w": 67,
-						"h": 65
-					},
-					"frame": {
-						"x": 1576,
-						"y": 1087,
-						"w": 67,
-						"h": 65
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				},
-				{
-					"filename": "create-module/spinner0016",
-					"rotated": false,
-					"trimmed": true,
-					"sourceSize": {
-						"w": 86,
-						"h": 86
-					},
-					"spriteSourceSize": {
-						"x": 10,
-						"y": 9,
-						"w": 66,
-						"h": 68
-					},
-					"frame": {
-						"x": 1430,
-						"y": 1152,
-						"w": 66,
-						"h": 68
-					},
-					"anchor": {
-						"x": 0,
-						"y": 0
-					}
-				}
-			]
-		}
-	],
-	"meta": {
-		"app": "https://www.codeandweb.com/texturepacker",
-		"version": "3.0",
-		"smartupdate": "$TexturePacker:SmartUpdate:50a0a417943c5beabc80c16f42cd41d4:f27a8aa0babed2badcfa4070a59450c7:c7211d5c32b4e4992080a04f9da4b78e$"
-	}
+  "textures": [
+    {
+      "image": "create-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2048,
+        "h": 2048
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "create-module/badge0004",
+          "frame": {
+            "x": 1840,
+            "y": 774,
+            "w": 208,
+            "h": 173
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 208,
+            "h": 173
+          },
+          "sourceSize": {
+            "w": 215,
+            "h": 177
+          }
+        },
+        {
+          "filename": "create-module/badge0005",
+          "frame": {
+            "x": 1715,
+            "y": 1761,
+            "w": 213,
+            "h": 176
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 1,
+            "w": 213,
+            "h": 176
+          },
+          "sourceSize": {
+            "w": 215,
+            "h": 177
+          }
+        },
+        {
+          "filename": "create-module/checkmark",
+          "frame": {
+            "x": 67,
+            "y": 1985,
+            "w": 46,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 46,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 46,
+            "h": 37
+          }
+        },
+        {
+          "filename": "create-module/chooseNameField",
+          "frame": {
+            "x": 1577,
+            "y": 0,
+            "w": 466,
+            "h": 95
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 466,
+            "h": 95
+          },
+          "sourceSize": {
+            "w": 466,
+            "h": 95
+          }
+        },
+        {
+          "filename": "create-module/confirmationAsset",
+          "frame": {
+            "x": 0,
+            "y": 1060,
+            "w": 1449,
+            "h": 923
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1449,
+            "h": 923
+          },
+          "sourceSize": {
+            "w": 1449,
+            "h": 923
+          }
+        },
+        {
+          "filename": "create-module/emailConditions",
+          "frame": {
+            "x": 125,
+            "y": 1985,
+            "w": 8,
+            "h": 8
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 8
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 8
+          }
+        },
+        {
+          "filename": "create-module/emailField",
+          "frame": {
+            "x": 1451,
+            "y": 1386,
+            "w": 560,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 560,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 560,
+            "h": 69
+          }
+        },
+        {
+          "filename": "create-module/errorBubble",
+          "frame": {
+            "x": 1451,
+            "y": 1060,
+            "w": 595,
+            "h": 161
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 9,
+            "w": 595,
+            "h": 161
+          },
+          "sourceSize": {
+            "w": 619,
+            "h": 191
+          }
+        },
+        {
+          "filename": "create-module/errorBubbleModified",
+          "frame": {
+            "x": 1451,
+            "y": 1223,
+            "w": 595,
+            "h": 161
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 9,
+            "w": 595,
+            "h": 161
+          },
+          "sourceSize": {
+            "w": 619,
+            "h": 191
+          }
+        },
+        {
+          "filename": "create-module/errorBubbleReversed",
+          "frame": {
+            "x": 1451,
+            "y": 1527,
+            "w": 515,
+            "h": 146
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 5,
+            "w": 515,
+            "h": 146
+          },
+          "sourceSize": {
+            "w": 524,
+            "h": 160
+          }
+        },
+        {
+          "filename": "create-module/largeProgressBubble",
+          "frame": {
+            "x": 1693,
+            "y": 1939,
+            "w": 93,
+            "h": 103
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 93,
+            "h": 103
+          },
+          "sourceSize": {
+            "w": 93,
+            "h": 103
+          }
+        },
+        {
+          "filename": "create-module/logo",
+          "frame": {
+            "x": 1577,
+            "y": 774,
+            "w": 261,
+            "h": 142
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 25,
+            "y": 26,
+            "w": 261,
+            "h": 142
+          },
+          "sourceSize": {
+            "w": 326,
+            "h": 200
+          }
+        },
+        {
+          "filename": "create-module/logoRu",
+          "frame": {
+            "x": 1451,
+            "y": 1761,
+            "w": 262,
+            "h": 149
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 25,
+            "y": 26,
+            "w": 262,
+            "h": 149
+          },
+          "sourceSize": {
+            "w": 326,
+            "h": 207
+          }
+        },
+        {
+          "filename": "create-module/mainBackgroundConfirmation",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1575,
+            "h": 1058
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1575,
+            "h": 1058
+          },
+          "sourceSize": {
+            "w": 1575,
+            "h": 1058
+          }
+        },
+        {
+          "filename": "create-module/memberButton",
+          "frame": {
+            "x": 1451,
+            "y": 1675,
+            "w": 388,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 388,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 390,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/memberButtonOver",
+          "frame": {
+            "x": 1577,
+            "y": 688,
+            "w": 388,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 1,
+            "w": 388,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 390,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/nameConditions",
+          "frame": {
+            "x": 115,
+            "y": 1985,
+            "w": 8,
+            "h": 31
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 8,
+            "h": 31
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 31
+          }
+        },
+        {
+          "filename": "create-module/nextButton",
+          "frame": {
+            "x": 1451,
+            "y": 1912,
+            "w": 240,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 240,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 240,
+            "h": 69
+          }
+        },
+        {
+          "filename": "create-module/nextButtonArrow",
+          "frame": {
+            "x": 2011,
+            "y": 1976,
+            "w": 37,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 2,
+            "w": 37,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 54,
+            "h": 54
+          }
+        },
+        {
+          "filename": "create-module/nextButtonOver",
+          "frame": {
+            "x": 1577,
+            "y": 918,
+            "w": 240,
+            "h": 69
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 240,
+            "h": 69
+          },
+          "sourceSize": {
+            "w": 240,
+            "h": 69
+          }
+        },
+        {
+          "filename": "create-module/paperdollAlternateOutline",
+          "frame": {
+            "x": 1577,
+            "y": 97,
+            "w": 437,
+            "h": 589
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 437,
+            "h": 589
+          },
+          "sourceSize": {
+            "w": 437,
+            "h": 589
+          }
+        },
+        {
+          "filename": "create-module/passwordField",
+          "frame": {
+            "x": 1451,
+            "y": 1457,
+            "w": 560,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 560,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 560,
+            "h": 68
+          }
+        },
+        {
+          "filename": "create-module/smallProgressBubble",
+          "frame": {
+            "x": 1913,
+            "y": 1675,
+            "w": 69,
+            "h": 75
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 69,
+            "h": 75
+          },
+          "sourceSize": {
+            "w": 69,
+            "h": 75
+          }
+        },
+        {
+          "filename": "create-module/spinner0001",
+          "frame": {
+            "x": 1968,
+            "y": 1595,
+            "w": 74,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 10,
+            "w": 74,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0002",
+          "frame": {
+            "x": 1539,
+            "y": 1983,
+            "w": 77,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 10,
+            "w": 77,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0003",
+          "frame": {
+            "x": 1968,
+            "y": 1527,
+            "w": 80,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 3,
+            "y": 10,
+            "w": 80,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0004",
+          "frame": {
+            "x": 1788,
+            "y": 1939,
+            "w": 84,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 10,
+            "w": 84,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0005",
+          "frame": {
+            "x": 1577,
+            "y": 989,
+            "w": 86,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 10,
+            "w": 86,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0006",
+          "frame": {
+            "x": 1451,
+            "y": 1983,
+            "w": 86,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 10,
+            "w": 86,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0007",
+          "frame": {
+            "x": 1967,
+            "y": 688,
+            "w": 81,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 11,
+            "w": 81,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0008",
+          "frame": {
+            "x": 1874,
+            "y": 1939,
+            "w": 69,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 11,
+            "w": 69,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0010",
+          "frame": {
+            "x": 1945,
+            "y": 1888,
+            "w": 65,
+            "h": 86
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 0,
+            "w": 65,
+            "h": 86
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0011",
+          "frame": {
+            "x": 1819,
+            "y": 949,
+            "w": 65,
+            "h": 86
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 0,
+            "w": 65,
+            "h": 86
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0012",
+          "frame": {
+            "x": 1886,
+            "y": 949,
+            "w": 65,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 1,
+            "w": 65,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0013",
+          "frame": {
+            "x": 1953,
+            "y": 949,
+            "w": 65,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 3,
+            "w": 65,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0015",
+          "frame": {
+            "x": 1984,
+            "y": 1663,
+            "w": 64,
+            "h": 71
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 11,
+            "y": 7,
+            "w": 64,
+            "h": 71
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0016",
+          "frame": {
+            "x": 1945,
+            "y": 1976,
+            "w": 64,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 11,
+            "y": 10,
+            "w": 64,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0017",
+          "frame": {
+            "x": 1930,
+            "y": 1752,
+            "w": 67,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 10,
+            "w": 67,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0018",
+          "frame": {
+            "x": 1618,
+            "y": 1983,
+            "w": 71,
+            "h": 65
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 10,
+            "w": 71,
+            "h": 65
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0019",
+          "frame": {
+            "x": 1741,
+            "y": 989,
+            "w": 73,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 10,
+            "w": 73,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0020",
+          "frame": {
+            "x": 1665,
+            "y": 989,
+            "w": 74,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 10,
+            "w": 74,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/swatchContentFill",
+          "frame": {
+            "x": 0,
+            "y": 1985,
+            "w": 65,
+            "h": 63
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 2,
+            "w": 65,
+            "h": 63
+          },
+          "sourceSize": {
+            "w": 70,
+            "h": 68
+          }
+        },
+        {
+          "filename": "create-module/swatchOutline",
+          "frame": {
+            "x": 1930,
+            "y": 1820,
+            "w": 67,
+            "h": 66
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 0,
+            "w": 67,
+            "h": 66
+          },
+          "sourceSize": {
+            "w": 70,
+            "h": 68
+          }
+        },
+        {
+          "filename": "create-module/swatchSelected",
+          "frame": {
+            "x": 1841,
+            "y": 1675,
+            "w": 70,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 70,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 70,
+            "h": 68
+          }
+        }
+      ]
+    },
+    {
+      "image": "create-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1575,
+        "h": 1676
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "create-module/badge0001",
+          "frame": {
+            "x": 858,
+            "y": 1495,
+            "w": 205,
+            "h": 173
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 205,
+            "h": 173
+          },
+          "sourceSize": {
+            "w": 215,
+            "h": 177
+          }
+        },
+        {
+          "filename": "create-module/badge0002",
+          "frame": {
+            "x": 1065,
+            "y": 1495,
+            "w": 206,
+            "h": 171
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 206,
+            "h": 171
+          },
+          "sourceSize": {
+            "w": 215,
+            "h": 177
+          }
+        },
+        {
+          "filename": "create-module/badge0003",
+          "frame": {
+            "x": 1273,
+            "y": 1060,
+            "w": 203,
+            "h": 171
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 203,
+            "h": 171
+          },
+          "sourceSize": {
+            "w": 215,
+            "h": 177
+          }
+        },
+        {
+          "filename": "create-module/envelope",
+          "frame": {
+            "x": 429,
+            "y": 1547,
+            "w": 148,
+            "h": 129
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 148,
+            "h": 129
+          },
+          "sourceSize": {
+            "w": 148,
+            "h": 129
+          }
+        },
+        {
+          "filename": "create-module/mainBackgroundSignUp",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1575,
+            "h": 1058
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1575,
+            "h": 1058
+          },
+          "sourceSize": {
+            "w": 1575,
+            "h": 1058
+          }
+        },
+        {
+          "filename": "create-module/paperdollAlternateContentFill",
+          "frame": {
+            "x": 429,
+            "y": 1060,
+            "w": 427,
+            "h": 485
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 4,
+            "w": 427,
+            "h": 485
+          },
+          "sourceSize": {
+            "w": 437,
+            "h": 589
+          }
+        },
+        {
+          "filename": "create-module/paperdollContentFill",
+          "frame": {
+            "x": 858,
+            "y": 1060,
+            "w": 364,
+            "h": 433
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 33,
+            "y": 4,
+            "w": 364,
+            "h": 433
+          },
+          "sourceSize": {
+            "w": 427,
+            "h": 531
+          }
+        },
+        {
+          "filename": "create-module/paperdollOutline",
+          "frame": {
+            "x": 0,
+            "y": 1060,
+            "w": 427,
+            "h": 531
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 427,
+            "h": 531
+          },
+          "sourceSize": {
+            "w": 427,
+            "h": 531
+          }
+        },
+        {
+          "filename": "create-module/spinner0009",
+          "frame": {
+            "x": 1478,
+            "y": 1060,
+            "w": 65,
+            "h": 76
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 5,
+            "w": 65,
+            "h": 76
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        },
+        {
+          "filename": "create-module/spinner0014",
+          "frame": {
+            "x": 1478,
+            "y": 1138,
+            "w": 65,
+            "h": 76
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 5,
+            "w": 65,
+            "h": 76
+          },
+          "sourceSize": {
+            "w": 86,
+            "h": 86
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
 }

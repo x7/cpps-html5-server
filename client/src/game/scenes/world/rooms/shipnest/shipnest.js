@@ -22,16 +22,16 @@ export class ShipNestScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "shipnest",
-			paths: ["assets/world/rooms/shipnest/shipnest-pack.json"]
+			paths: ["assets/world/rooms/shipnest/shipnest.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "shipnest-hit-triggers",
-			paths: ["assets/world/rooms/shipnest/shipnest-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/shipnest/shipnest-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

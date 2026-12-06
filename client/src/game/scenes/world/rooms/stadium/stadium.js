@@ -39,9 +39,9 @@ export class StadiumScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "stadium",
-			paths: ["assets/world/rooms/stadium/stadium-pack.json"]
+			paths: ["assets/world/rooms/stadium/stadium.json"]
 		});
 
 		this.assetManager.load({
@@ -339,28 +339,34 @@ export class StadiumScene extends RoomScene {
 
 		// stadiumSportsBtn
 		const stadiumSportsBtn = this.add.zone(1405.55, 865.65, 152.9, 115.3);
+		stadiumSportsBtn.setDepth(950000);
 
 		// stadiumSportsBtnUp
 		const stadiumSportsBtnUp = this.add.image(1370, 808, "stadium", "Shape_753");
 		stadiumSportsBtnUp.setOrigin(0, 0);
+		stadiumSportsBtnUp.setDepth(950000);
 
 		// stadiumSportsBtnDownOver
 		const stadiumSportsBtnDownOver = this.add.image(1329.1, 808, "stadium", "Shape_757");
 		stadiumSportsBtnDownOver.setOrigin(0, 0);
 		stadiumSportsBtnDownOver.visible = false;
+		stadiumSportsBtnDownOver.setDepth(950000);
 
 		// stadiumSportsBtnUp2
 		const stadiumSportsBtnUp2 = this.add.image(1400, 849.4, "stadium", "Shape_754");
 		stadiumSportsBtnUp2.setOrigin(0, 0);
+		stadiumSportsBtnUp2.setDepth(950000);
 
 		// stadiumSportsBtnDownOver2
 		const stadiumSportsBtnDownOver2 = this.add.image(1394.8, 820, "stadium", "Shape_758");
 		stadiumSportsBtnDownOver2.setOrigin(0, 0);
 		stadiumSportsBtnDownOver2.visible = false;
+		stadiumSportsBtnDownOver2.setDepth(950000);
 
 		// stadiumSportsBtnUp3
 		const stadiumSportsBtnUp3 = this.add.image(1385.0509, 815.7823, "stadium", "Text_756");
 		stadiumSportsBtnUp3.setOrigin(0, 0);
+		stadiumSportsBtnUp3.setDepth(950000);
 
 
 		// stadiumWalkingTrigger

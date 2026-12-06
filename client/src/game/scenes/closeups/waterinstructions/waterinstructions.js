@@ -11,9 +11,9 @@ export class WaterInstructionsScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "waterinstructions",
-			paths: ["assets/closeups/waterinstructions/waterinstructions-pack.json"]
+			paths: ["assets/closeups/waterinstructions/waterinstructions.json"]
 		});
 
 		this.assetManager.load({

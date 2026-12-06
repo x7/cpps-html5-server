@@ -3,6 +3,16 @@ import { ASSET_TYPES, ALLOWED_ASSET_EXTENSIONS } from './assetTypes.js';
 
 // Todo: Validate the paths exist after verifying the extensions
 
+const LOADERS = Object.freeze({
+    [ASSET_TYPES.AUDIO]: "loadAudio",
+    [ASSET_TYPES.BITMAP_FONT]: "loadBitmapFont",
+    [ASSET_TYPES.FONT]: "loadFont",
+    [ASSET_TYPES.JSON]: "loadJson",
+    [ASSET_TYPES.MULTIATLAS]: "loadMultiAtlas",
+    [ASSET_TYPES.ANIMATION]: "loadAnimation",
+    [ASSET_TYPES.IMAGE]: "loadImage"
+});
+
 export class AssetManager {
     constructor(game) {
         this.game = game;
@@ -31,55 +41,13 @@ export class AssetManager {
 
         this.loadedAssets.add(name);
 
-        switch(type) {
-            case ASSET_TYPES.AUDIO: {
-                return this.loadAudio({
-                    scene: scene,
-                    name: name,
-                    paths: paths
-                });
-            }
+        const loader = LOADERS[type];
 
-            case ASSET_TYPES.BITMAP_FONT: {
-                return this.loadBitmapFont({
-                    scene: scene,
-                    name: name,
-                    paths: paths
-                });
-            }
-
-            case ASSET_TYPES.FONT: {
-                return this.loadFont({
-                    scene: scene,
-                    name: name,
-                    paths: paths
-                });
-            }
-
-            case ASSET_TYPES.JSON: {
-                return this.loadJson({
-                    scene: scene,
-                    name: name,
-                    paths: paths
-                });
-            }
-
-            case ASSET_TYPES.PACK: {
-                return this.loadPack({
-                    scene: scene,
-                    name: name,
-                    paths: paths
-                });
-            }
-
-            case ASSET_TYPES.IMAGE: {
-                return this.loadImage({
-                    scene: scene,
-                    name: name,
-                    paths: paths
-                });
-            }
-        }
+        return this[loader]({
+            scene: scene,
+            name: name,
+            paths: paths
+        });
     }
 
     trackRoomAsset(scene, type, name) {
@@ -117,43 +85,9 @@ export class AssetManager {
             return;
         }
 
-        if(type !== ASSET_TYPES.PACK) {
-            this.game.textures.remove(name);
-            this.game.cache.json.remove(name);
-            removedTextures.add(name);
-            return;
-        }
-
-        const pack = this.game.cache.json.get(name);
+        this.game.textures.remove(name);
         this.game.cache.json.remove(name);
-        if(pack == null) {
-            return;
-        }
-
-        for(const section of Object.values(pack)) {
-            if(section == null || section.files == null) {
-                continue;
-            }
-
-            for(const file of section.files) {
-                this.removePackFile(file, removedTextures);
-            }
-        }
-    }
-
-    removePackFile(file, removedTextures) {
-        if(file.type === "audio") {
-            this.removeAudio(file.key);
-            return;
-        }
-
-        if(file.type === "json") {
-            this.game.cache.json.remove(file.key);
-            return;
-        }
-
-        this.game.textures.remove(file.key);
-        removedTextures.add(file.key);
+        removedTextures.add(name);
     }
 
     removeAudio(key) {
@@ -178,17 +112,24 @@ export class AssetManager {
         return path.split("?")[0].split("#")[0].split(".").pop();
     }
 
-    loadAudio({ scene, name, paths }) {
-        const audioPath = paths[0];
-
-        if(audioPath == null) {
-            console.log(`Missing paths for ${name}. Unable to load audio`);
-            return;
+    isValidPath(type, name, path) {
+        const label = type.toLowerCase();
+        if(path == null) {
+            console.log(`Missing paths for ${name}. Unable to load ${label}`);
+            return false;
         }
 
-        const audioPathExtension = this.getExtension(audioPath);
-        if(!ALLOWED_ASSET_EXTENSIONS.AUDIO.includes(audioPathExtension)) {
-            console.log(`Invalid paths provided for ${name}. Unable to load audio`);
+        if(!ALLOWED_ASSET_EXTENSIONS[type].includes(this.getExtension(path))) {
+            console.log(`Invalid paths provided for ${name}. Unable to load ${label}`);
+            return false;
+        }
+
+        return true;
+    }
+
+    loadAudio({ scene, name, paths }) {
+        const audioPath = paths[0];
+        if(!this.isValidPath(ASSET_TYPES.AUDIO, name, audioPath)) {
             return;
         }
 
@@ -224,15 +165,7 @@ export class AssetManager {
 
     loadFont({ scene, name, paths }) {
         const fontPath = paths[0];
-
-        if(fontPath == null) {
-            console.log(`Missing paths for ${name}. Unable to load font`);
-            return;
-        }
-
-        const fontPathExtension = this.getExtension(fontPath);
-        if(!ALLOWED_ASSET_EXTENSIONS.FONT.includes(fontPathExtension)) {
-            console.log(`Invalid paths provided for ${name}. Unable to load font`);
+        if(!this.isValidPath(ASSET_TYPES.FONT, name, fontPath)) {
             return;
         }
 
@@ -241,49 +174,34 @@ export class AssetManager {
 
     loadJson({ scene, name, paths }) {
         const jsonPath = paths[0];
-
-        if(jsonPath == null) {
-            console.log(`Missing paths for ${name}. Unable to load json`);
-            return;
-        }
-
-        const jsonPathExtension = this.getExtension(jsonPath);
-        if(!ALLOWED_ASSET_EXTENSIONS.JSON.includes(jsonPathExtension)) {
-            console.log(`Invalid paths provided for ${name}. Unable to load json`);
+        if(!this.isValidPath(ASSET_TYPES.JSON, name, jsonPath)) {
             return;
         }
 
         scene.load.json(name, jsonPath);
     }
 
-    loadPack({ scene, name, paths }) {
-        const packPath = paths[0];
-
-        if(packPath == null) {
-            console.log(`Missing paths for ${name}. Unable to load pack`);
+    loadAnimation({ scene, name, paths }) {
+        const animationPath = paths[0];
+        if(!this.isValidPath(ASSET_TYPES.ANIMATION, name, animationPath)) {
             return;
         }
 
-        const packPathExtension = this.getExtension(packPath);
-        if(!ALLOWED_ASSET_EXTENSIONS.PACK.includes(packPathExtension)) {
-            console.log(`Invalid paths provided for ${name}. Unable to load pack`);
+        scene.load.animation(name, animationPath);
+    }
+
+    loadMultiAtlas({ scene, name, paths }) {
+        const atlasPath = paths[0];
+        if(!this.isValidPath(ASSET_TYPES.MULTIATLAS, name, atlasPath)) {
             return;
         }
 
-        scene.load.pack(name, packPath);
+        scene.load.multiatlas(name, atlasPath, atlasPath.substring(0, atlasPath.lastIndexOf("/")));
     }
 
     loadImage({ scene, name, paths }) {
         const imagePath = paths[0];
-
-        if(imagePath == null) {
-            console.log(`Missing paths for ${name}. Unable to load image`);
-            return;
-        }
-
-        const imagePathExtension = this.getExtension(imagePath);
-        if(!ALLOWED_ASSET_EXTENSIONS.IMAGE.includes(imagePathExtension)) {
-            console.log(`Invalid paths provided for ${name}. Unable to load image`);
+        if(!this.isValidPath(ASSET_TYPES.IMAGE, name, imagePath)) {
             return;
         }
 

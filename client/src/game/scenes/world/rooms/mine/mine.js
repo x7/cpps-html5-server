@@ -26,16 +26,16 @@ export class MineScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "mine",
-			paths: ["assets/world/rooms/mine/mine-pack.json"]
+			paths: ["assets/world/rooms/mine/mine.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "mine-hit-triggers",
-			paths: ["assets/world/rooms/mine/mine-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/mine/mine-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

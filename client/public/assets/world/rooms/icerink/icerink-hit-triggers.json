@@ -1,1 +1,62 @@
-{"textures":[{"image":"icerink-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":202},"scale":1,"frames":[{"filename":"iceHockeySnowFortsTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":100,"h":100},"spriteSourceSize":{"x":0,"y":0,"w":100,"h":100},"frame":{"x":236,"y":1,"w":100,"h":100}},{"filename":"iceHockeySchoolTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":234,"h":200},"spriteSourceSize":{"x":0,"y":0,"w":234,"h":200},"frame":{"x":1,"y":1,"w":234,"h":200}}]}]}
+{
+  "textures": [
+    {
+      "image": "icerink-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 234,
+        "h": 302
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "iceHockeySchoolTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 234,
+            "h": 200
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 234,
+            "h": 200
+          },
+          "sourceSize": {
+            "w": 234,
+            "h": 200
+          }
+        },
+        {
+          "filename": "iceHockeySnowFortsTrigger",
+          "frame": {
+            "x": 0,
+            "y": 202,
+            "w": 100,
+            "h": 100
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 100,
+            "h": 100
+          },
+          "sourceSize": {
+            "w": 100,
+            "h": 100
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

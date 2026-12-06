@@ -25,16 +25,16 @@ export class SchoolScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "school",
-			paths: ["assets/world/rooms/school/school-pack.json"]
+			paths: ["assets/world/rooms/school/school.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "school-hit-triggers",
-			paths: ["assets/world/rooms/school/school-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/school/school-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

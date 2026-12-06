@@ -1,335 +1,335 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "piratecatalog-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1454,
+        "h": 1088
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "piratecatalog-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 1454,
-                "h": 1054
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "piratecatalog/catalog",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1454,
-                        "h": 951
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1454,
-                        "h": 951
-                    },
-                    "sourceSize": {
-                        "w": 1454,
-                        "h": 951
-                    }
-                },
-                {
-                    "filename": "piratecatalog/close",
-                    "frame": {
-                        "x": 0,
-                        "y": 953,
-                        "w": 57,
-                        "h": 55
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 57,
-                        "h": 55
-                    },
-                    "sourceSize": {
-                        "w": 57,
-                        "h": 55
-                    }
-                },
-                {
-                    "filename": "piratecatalog/closeOver",
-                    "frame": {
-                        "x": 59,
-                        "y": 953,
-                        "w": 57,
-                        "h": 55
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 57,
-                        "h": 55
-                    },
-                    "sourceSize": {
-                        "w": 57,
-                        "h": 55
-                    }
-                },
-                {
-                    "filename": "piratecatalog/candyCaneHookBuy",
-                    "frame": {
-                        "x": 118,
-                        "y": 953,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "piratecatalog/candyCaneHookBuyOver",
-                    "frame": {
-                        "x": 274,
-                        "y": 953,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "piratecatalog/teddyHeadBuy",
-                    "frame": {
-                        "x": 430,
-                        "y": 953,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "piratecatalog/teddyHeadBuyOver",
-                    "frame": {
-                        "x": 586,
-                        "y": 953,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "piratecatalog/springHatBuy",
-                    "frame": {
-                        "x": 742,
-                        "y": 953,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "piratecatalog/springHatBuyOver",
-                    "frame": {
-                        "x": 898,
-                        "y": 953,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "piratecatalog/jollyRogerBuy",
-                    "frame": {
-                        "x": 1054,
-                        "y": 953,
-                        "w": 154,
-                        "h": 44
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 44
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 44
-                    }
-                },
-                {
-                    "filename": "piratecatalog/jollyRogerBuyOver",
-                    "frame": {
-                        "x": 1210,
-                        "y": 953,
-                        "w": 154,
-                        "h": 44
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 44
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 44
-                    }
-                },
-                {
-                    "filename": "piratecatalog/lanternBuy",
-                    "frame": {
-                        "x": 0,
-                        "y": 1010,
-                        "w": 154,
-                        "h": 44
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 44
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 44
-                    }
-                },
-                {
-                    "filename": "piratecatalog/lanternBuyOver",
-                    "frame": {
-                        "x": 156,
-                        "y": 1010,
-                        "w": 154,
-                        "h": 44
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 44
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 44
-                    }
-                },
-                {
-                    "filename": "piratecatalog/teddyCostumeBuy",
-                    "frame": {
-                        "x": 312,
-                        "y": 1010,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 43
-                    }
-                },
-                {
-                    "filename": "piratecatalog/teddyCostumeBuyOver",
-                    "frame": {
-                        "x": 468,
-                        "y": 1010,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "rotated": false,
-                    "trimmed": false,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 154,
-                        "h": 43
-                    },
-                    "sourceSize": {
-                        "w": 154,
-                        "h": 43
-                    }
-                }
-            ]
+          "filename": "piratecatalog/candyCaneHookBuy",
+          "frame": {
+            "x": 0,
+            "y": 1045,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 43
+          }
+        },
+        {
+          "filename": "piratecatalog/candyCaneHookBuyOver",
+          "frame": {
+            "x": 156,
+            "y": 953,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 43
+          }
+        },
+        {
+          "filename": "piratecatalog/catalog",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1454,
+            "h": 951
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1454,
+            "h": 951
+          },
+          "sourceSize": {
+            "w": 1454,
+            "h": 951
+          }
+        },
+        {
+          "filename": "piratecatalog/close",
+          "frame": {
+            "x": 624,
+            "y": 953,
+            "w": 57,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 55
+          }
+        },
+        {
+          "filename": "piratecatalog/closeOver",
+          "frame": {
+            "x": 624,
+            "y": 1010,
+            "w": 57,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 55
+          }
+        },
+        {
+          "filename": "piratecatalog/jollyRogerBuy",
+          "frame": {
+            "x": 0,
+            "y": 953,
+            "w": 154,
+            "h": 44
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 44
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 44
+          }
+        },
+        {
+          "filename": "piratecatalog/jollyRogerBuyOver",
+          "frame": {
+            "x": 0,
+            "y": 999,
+            "w": 154,
+            "h": 44
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 44
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 44
+          }
+        },
+        {
+          "filename": "piratecatalog/lanternBuy",
+          "frame": {
+            "x": 312,
+            "y": 1043,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 44
+          }
+        },
+        {
+          "filename": "piratecatalog/lanternBuyOver",
+          "frame": {
+            "x": 468,
+            "y": 953,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 44
+          }
+        },
+        {
+          "filename": "piratecatalog/springHatBuy",
+          "frame": {
+            "x": 312,
+            "y": 953,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 43
+          }
+        },
+        {
+          "filename": "piratecatalog/springHatBuyOver",
+          "frame": {
+            "x": 312,
+            "y": 998,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 43
+          }
+        },
+        {
+          "filename": "piratecatalog/teddyCostumeBuy",
+          "frame": {
+            "x": 468,
+            "y": 998,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 43
+          }
+        },
+        {
+          "filename": "piratecatalog/teddyCostumeBuyOver",
+          "frame": {
+            "x": 468,
+            "y": 1043,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 43
+          }
+        },
+        {
+          "filename": "piratecatalog/teddyHeadBuy",
+          "frame": {
+            "x": 156,
+            "y": 998,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 43
+          }
+        },
+        {
+          "filename": "piratecatalog/teddyHeadBuyOver",
+          "frame": {
+            "x": 156,
+            "y": 1043,
+            "w": 154,
+            "h": 43
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 154,
+            "h": 43
+          },
+          "sourceSize": {
+            "w": 154,
+            "h": 43
+          }
         }
-    ],
-    "meta": {
-        "app": "Atlas Packer",
-        "version": "1.0.0",
-        "url": "https://github.com/x7/Atlas-Packer"
+      ]
     }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
 }

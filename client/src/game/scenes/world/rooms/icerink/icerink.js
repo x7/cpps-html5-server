@@ -17,16 +17,16 @@ export class IceRinkScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "icerink",
-			paths: ["assets/world/rooms/icerink/icerink-pack.json"]
+			paths: ["assets/world/rooms/icerink/icerink.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "icerink-hit-triggers",
-			paths: ["assets/world/rooms/icerink/icerink-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/icerink/icerink-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -42,6 +42,7 @@ export class IceRinkScene extends RoomScene {
 		const icerinkBoundingBox = this.add.image(90, 234, "icerink", "DefineSprite_89");
 		icerinkBoundingBox.setOrigin(0, 0);
 		icerinkBoundingBox.setDepth(270382);
+		icerinkBoundingBox.visible = false;
 
 		// icerinkPuck
 		const icerinkPuck = this.add.image(734, 532, "icerink", "DefineSprite_91");
@@ -52,61 +53,73 @@ export class IceRinkScene extends RoomScene {
 		const icerinkP9 = this.add.image(296, 396, "icerink", "DefineSprite_93");
 		icerinkP9.setOrigin(0, 0);
 		icerinkP9.setDepth(270382);
+		icerinkP9.visible = false;
 
 		// icerinkP1
 		const icerinkP1 = this.add.image(1288, 498, "icerink", "DefineSprite_93");
 		icerinkP1.setOrigin(0, 0);
 		icerinkP1.setDepth(270382);
+		icerinkP1.visible = false;
 
 		// icerinkP8
 		const icerinkP8 = this.add.image(192, 502, "icerink", "DefineSprite_93");
 		icerinkP8.setOrigin(0, 0);
 		icerinkP8.setDepth(270382);
+		icerinkP8.visible = false;
 
 		// icerinkP7
 		const icerinkP7 = this.add.image(178, 642, "icerink", "DefineSprite_93");
 		icerinkP7.setOrigin(0, 0);
 		icerinkP7.setDepth(270382);
+		icerinkP7.visible = false;
 
 		// icerinkP6
 		const icerinkP6 = this.add.image(278, 730, "icerink", "DefineSprite_93");
 		icerinkP6.setOrigin(0, 0);
 		icerinkP6.setDepth(270382);
+		icerinkP6.visible = false;
 
 		// icerinkP5
 		const icerinkP5 = this.add.image(420, 786, "icerink", "DefineSprite_93");
 		icerinkP5.setOrigin(0, 0);
 		icerinkP5.setDepth(270382);
+		icerinkP5.visible = false;
 
 		// icerinkP4
 		const icerinkP4 = this.add.image(1112, 782, "icerink", "DefineSprite_93");
 		icerinkP4.setOrigin(0, 0);
 		icerinkP4.setDepth(270382);
+		icerinkP4.visible = false;
 
 		// icerinkP3
 		const icerinkP3 = this.add.image(1238, 716, "icerink", "DefineSprite_93");
 		icerinkP3.setOrigin(0, 0);
 		icerinkP3.setDepth(270382);
+		icerinkP3.visible = false;
 
 		// icerinkP2
 		const icerinkP2 = this.add.image(1310, 628, "icerink", "DefineSprite_93");
 		icerinkP2.setOrigin(0, 0);
 		icerinkP2.setDepth(270382);
+		icerinkP2.visible = false;
 
 		// icerinkP10
 		const icerinkP10 = this.add.image(474, 356, "icerink", "DefineSprite_93");
 		icerinkP10.setOrigin(0, 0);
 		icerinkP10.setDepth(270382);
+		icerinkP10.visible = false;
 
 		// icerinkP0
 		const icerinkP0 = this.add.image(1200, 400, "icerink", "DefineSprite_93");
 		icerinkP0.setOrigin(0, 0);
 		icerinkP0.setDepth(270382);
+		icerinkP0.visible = false;
 
 		// icerinkP11
 		const icerinkP11 = this.add.image(1044, 357, "icerink", "DefineSprite_93");
 		icerinkP11.setOrigin(0, 0);
 		icerinkP11.setDepth(270382);
+		icerinkP11.visible = false;
 
 		// icerinkNetBlockLeft
 		const icerinkNetBlockLeft = this.add.image(173.1, 512.9724, "icerink", "DefineSprite_94");
@@ -114,6 +127,7 @@ export class IceRinkScene extends RoomScene {
 		icerinkNetBlockLeft.scaleX = 1.0087;
 		icerinkNetBlockLeft.scaleY = 0.5298;
 		icerinkNetBlockLeft.setDepth(270382);
+		icerinkNetBlockLeft.visible = false;
 
 		// icerinkNetBlockRight
 		const icerinkNetBlockRight = this.add.image(1245.1, 512.9724, "icerink", "DefineSprite_94");
@@ -121,6 +135,7 @@ export class IceRinkScene extends RoomScene {
 		icerinkNetBlockRight.scaleX = 1.0087;
 		icerinkNetBlockRight.scaleY = 0.5298;
 		icerinkNetBlockRight.setDepth(270382);
+		icerinkNetBlockRight.visible = false;
 
 		// icerinkWeatherEffects
 		const icerinkWeatherEffects = this.add.image(-1520, -160, "icerink", "DefineSprite_181");
@@ -546,19 +561,19 @@ export class IceRinkScene extends RoomScene {
 
 		// icerinkSportsBtn
 		const icerinkSportsBtn = this.add.zone(1405.55, 865.65, 152.9, 115.3);
-		icerinkSportsBtn.setDepth(900002);
+		icerinkSportsBtn.setDepth(950000);
 
 		// icerinkSportsBtnDownOver
 		const icerinkSportsBtnDownOver = this.add.image(1329.1, 808, "icerink", "Shape_343");
 		icerinkSportsBtnDownOver.setOrigin(0, 0);
 		icerinkSportsBtnDownOver.visible = false;
-		icerinkSportsBtnDownOver.setDepth(900002);
+		icerinkSportsBtnDownOver.setDepth(950000);
 
 		// icerinkSportsBtnDownOver2
 		const icerinkSportsBtnDownOver2 = this.add.image(1394.8, 820, "icerink", "Shape_344");
 		icerinkSportsBtnDownOver2.setOrigin(0, 0);
 		icerinkSportsBtnDownOver2.visible = false;
-		icerinkSportsBtnDownOver2.setDepth(900002);
+		icerinkSportsBtnDownOver2.setDepth(950000);
 
 		// icerinkInterface359
 		const icerinkInterface359 = this.add.image(239, -81, "icerink", "Shape_359");

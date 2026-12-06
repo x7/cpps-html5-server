@@ -1,1 +1,41 @@
-{"textures": [{"image": "854.webp", "format": "RGBA8888", "size": {"w": 212, "h": 83}, "scale": 1, "frames": [{"filename": "icons/854", "rotated": false, "trimmed": true, "sourceSize": {"w": 320, "h": 320}, "spriteSourceSize": {"x": 109, "y": 117, "w": 105, "h": 83}, "frame": {"x": 0, "y": 0, "w": 105, "h": 83}}, {"filename": "icons/854", "rotated": false, "trimmed": true, "sourceSize": {"w": 320, "h": 320}, "spriteSourceSize": {"x": 109, "y": 117, "w": 105, "h": 83}, "frame": {"x": 0, "y": 0, "w": 105, "h": 83}}, {"filename": "icons/854", "rotated": false, "trimmed": true, "sourceSize": {"w": 320, "h": 320}, "spriteSourceSize": {"x": 109, "y": 117, "w": 105, "h": 83}, "frame": {"x": 0, "y": 0, "w": 105, "h": 83}}, {"filename": "icons/854", "rotated": false, "trimmed": true, "sourceSize": {"w": 320, "h": 320}, "spriteSourceSize": {"x": 109, "y": 117, "w": 105, "h": 83}, "frame": {"x": 0, "y": 0, "w": 105, "h": 83}}, {"filename": "icons/854", "rotated": false, "trimmed": true, "sourceSize": {"w": 320, "h": 320}, "spriteSourceSize": {"x": 109, "y": 117, "w": 105, "h": 83}, "frame": {"x": 0, "y": 0, "w": 105, "h": 83}}, {"filename": "icons/854", "rotated": false, "trimmed": true, "sourceSize": {"w": 320, "h": 320}, "spriteSourceSize": {"x": 109, "y": 117, "w": 105, "h": 83}, "frame": {"x": 107, "y": 0, "w": 105, "h": 83}}]}], "meta": {"app": "Atlas Packer", "version": "1.0.0", "url": "https://github.com/x7/Atlas-Packer"}}
+{
+  "textures": [
+    {
+      "image": "854-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 105,
+        "h": 83
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "icons/854",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 109,
+            "y": 117,
+            "w": 105,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 320,
+            "h": 320
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

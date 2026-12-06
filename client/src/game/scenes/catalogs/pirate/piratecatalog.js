@@ -1,8 +1,8 @@
+import { buyCatalogItem } from "../catalogHelper";
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_PIRATE } from "../../sceneNames";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 import { addButtonStates } from "../../buttonHelper";
 
 export class PirateCatalogScene extends BaseScene {
@@ -13,9 +13,9 @@ export class PirateCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "piratecatalog",
-			paths: ["assets/catalogs/pirate/piratecatalog-pack.json"]
+			paths: ["assets/catalogs/pirate/piratecatalog.json"]
 		});
 
 		this.assetManager.load({
@@ -94,8 +94,7 @@ export class PirateCatalogScene extends BaseScene {
 		for(const entry of buyButtons) {
 			addButtonStates(entry.button, "piratecatalog/" + entry.frame);
 			entry.button.on("pointerup", () => {
-				// TODO: buy item entry.item
-				showFeatureNotAdded();
+				buyCatalogItem(entry.item);
 			});
 		}
 

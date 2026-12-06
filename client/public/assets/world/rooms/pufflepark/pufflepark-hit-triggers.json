@@ -1,1 +1,83 @@
-{"textures":[{"image":"pufflepark-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":271},"scale":1,"frames":[{"filename":"puffleParkPlazaTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":202,"h":80},"spriteSourceSize":{"x":0,"y":0,"w":202,"h":80},"frame":{"x":1,"y":190,"w":202,"h":80}},{"filename":"puffleParkPetShopTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":212,"h":134},"spriteSourceSize":{"x":0,"y":0,"w":212,"h":134},"frame":{"x":204,"y":1,"w":212,"h":134}},{"filename":"puffleparkPuffleRoundupGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":202,"h":188},"spriteSourceSize":{"x":0,"y":0,"w":202,"h":188},"frame":{"x":1,"y":1,"w":202,"h":188}}]}]}
+{
+  "textures": [
+    {
+      "image": "pufflepark-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 212,
+        "h": 406
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "puffleParkPetShopTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 190,
+            "w": 212,
+            "h": 134
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 212,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 212,
+            "h": 134
+          }
+        },
+        {
+          "filename": "puffleParkPlazaTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 326,
+            "w": 201,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 201,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 202,
+            "h": 80
+          }
+        },
+        {
+          "filename": "puffleparkPuffleRoundupGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 201,
+            "h": 188
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 201,
+            "h": 188
+          },
+          "sourceSize": {
+            "w": 202,
+            "h": 188
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

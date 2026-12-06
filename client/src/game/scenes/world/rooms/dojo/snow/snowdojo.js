@@ -27,9 +27,9 @@ export class SnowDojoScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "snowdojo",
-			paths: ["assets/world/rooms/dojo/snowdojo/snowdojo-pack.json"]
+			paths: ["assets/world/rooms/dojo/snowdojo/snowdojo.json"]
 		});
 
 		this.assetManager.load({
@@ -162,12 +162,14 @@ export class SnowDojoScene extends RoomScene {
 		snowdojoCardiconBtn.setOrigin(0, 0);
 		snowdojoCardiconBtn.scaleY = 1.001;
 		snowdojoCardiconBtn.alpha = 0.001;
+		snowdojoCardiconBtn.setDepth(950000);
 
 		// snowdojoCardiconBtnUp
 		const snowdojoCardiconBtnUp = this.add.image(1350.9, 821.7017, "snowdojo", "DefineSprite_361");
 		snowdojoCardiconBtnUp.setOrigin(0, 0);
 		snowdojoCardiconBtnUp.scaleX = 0.7;
 		snowdojoCardiconBtnUp.scaleY = 0.7007;
+		snowdojoCardiconBtnUp.setDepth(950000);
 
 		// snowdojoCardiconBtnDownOver
 		const snowdojoCardiconBtnDownOver = this.add.image(1344.67, 819.2493, "snowdojo", "DefineSprite_363");
@@ -175,27 +177,32 @@ export class SnowDojoScene extends RoomScene {
 		snowdojoCardiconBtnDownOver.scaleX = 0.7;
 		snowdojoCardiconBtnDownOver.scaleY = 0.7007;
 		snowdojoCardiconBtnDownOver.visible = false;
+		snowdojoCardiconBtnDownOver.setDepth(950000);
 
 		// snowdojoNinjaBtn
 		const snowdojoNinjaBtn = this.add.image(1319.3, 687.4707, "snowdojo", "Shape_372");
 		snowdojoNinjaBtn.setOrigin(0, 0);
 		snowdojoNinjaBtn.scaleY = 1.001;
 		snowdojoNinjaBtn.alpha = 0.001;
+		snowdojoNinjaBtn.setDepth(950000);
 
 		// snowdojoNinjaBtnUp
 		const snowdojoNinjaBtnUp = this.add.image(1360.2, 687.2705, "snowdojo", "DefineSprite_367");
 		snowdojoNinjaBtnUp.setOrigin(0, 0);
 		snowdojoNinjaBtnUp.scaleY = 1.001;
+		snowdojoNinjaBtnUp.setDepth(950000);
 
 		// snowdojoNinjaBtnDownOver
 		const snowdojoNinjaBtnDownOver = this.add.image(1319.3, 687.2705, "snowdojo", "DefineSprite_371");
 		snowdojoNinjaBtnDownOver.setOrigin(0, 0);
 		snowdojoNinjaBtnDownOver.scaleY = 1.001;
 		snowdojoNinjaBtnDownOver.visible = false;
+		snowdojoNinjaBtnDownOver.setDepth(950000);
 
 		// snowdojoNinjaBtnUp2
 		const snowdojoNinjaBtnUp2 = this.add.image(1379.7672, 695.5527, "snowdojo", "Text_369");
 		snowdojoNinjaBtnUp2.setOrigin(0, 0);
+		snowdojoNinjaBtnUp2.setDepth(950000);
 
 		// snowdojoBridgeDirector
 		const snowdojoBridgeDirector = this.add.sprite(858.5, -101.5, "snowdojo", "snowdojo_bridge_director_idle_0001");

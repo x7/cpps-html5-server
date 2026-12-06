@@ -21,16 +21,16 @@ export class HiddenLakeScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "hiddenlake",
-			paths: ["assets/world/rooms/hiddenlake/hiddenlake-pack.json"]
+			paths: ["assets/world/rooms/hiddenlake/hiddenlake.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "hiddenlake-hit-triggers",
-			paths: ["assets/world/rooms/hiddenlake/hiddenlake-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/hiddenlake/hiddenlake-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

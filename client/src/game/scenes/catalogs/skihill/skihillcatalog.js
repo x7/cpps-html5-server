@@ -1,8 +1,8 @@
+import { addCatalogPrice, buyCatalogItem } from "../catalogHelper";
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_SKI_HILL } from "../../sceneNames";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class SkiHillCatalogScene extends BaseScene {
 	constructor() {
@@ -12,9 +12,9 @@ export class SkiHillCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skihillcatalog",
-			paths: ["assets/catalogs/skihill/skihillcatalog-pack.json"]
+			paths: ["assets/catalogs/skihill/skihillcatalog.json"]
 		});
 
 		this.assetManager.load({
@@ -37,14 +37,17 @@ export class SkiHillCatalogScene extends BaseScene {
 		// skihillcatalogTobogganBuyButton
 		const skihillcatalogTobogganBuyButton = this.add.image(895, 537, "skihillcatalog", "skihillcatalog/tobogganBuy");
 		skihillcatalogTobogganBuyButton.setOrigin(0, 0);
+		addCatalogPrice(this, skihillcatalogTobogganBuyButton, 200);
 
 		// skihillcatalogPinkSledBuyButton
 		const skihillcatalogPinkSledBuyButton = this.add.image(577, 598, "skihillcatalog", "skihillcatalog/pinkSledBuy");
 		skihillcatalogPinkSledBuyButton.setOrigin(0, 0);
+		addCatalogPrice(this, skihillcatalogPinkSledBuyButton, 300);
 
 		// skihillcatalogGreenSledBuyButton
 		const skihillcatalogGreenSledBuyButton = this.add.image(754, 774, "skihillcatalog", "skihillcatalog/greenSledBuy");
 		skihillcatalogGreenSledBuyButton.setOrigin(0, 0);
+		addCatalogPrice(this, skihillcatalogGreenSledBuyButton, 300);
 
 		// skihillcatalogCloseButton
 		const skihillcatalogCloseButton = this.add.image(1060, 0, "skihillcatalog", "skihillcatalog/close");
@@ -68,18 +71,15 @@ export class SkiHillCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		skihillcatalogTobogganBuyButton.on("pointerup", () => {
-			// TODO: buy item 5021 (toboggan)
-			showFeatureNotAdded();
+			buyCatalogItem(5021);
 		});
 
 		skihillcatalogPinkSledBuyButton.on("pointerup", () => {
-			// TODO: buy item 5047 (pink racing sled)
-			showFeatureNotAdded();
+			buyCatalogItem(5047);
 		});
 
 		skihillcatalogGreenSledBuyButton.on("pointerup", () => {
-			// TODO: buy item 5046 (green racing sled)
-			showFeatureNotAdded();
+			buyCatalogItem(5046);
 		});
 
 		skihillcatalogCloseButton.on("pointerup", () => {

@@ -1,1 +1,125 @@
-{"textures":[{"image":"mineshack-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":671},"scale":1,"frames":[{"filename":"mineShackForestTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":350,"h":276},"spriteSourceSize":{"x":0,"y":0,"w":350,"h":276},"frame":{"x":1,"y":1,"w":350,"h":276}},{"filename":"mineShackMineTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":210,"h":86},"spriteSourceSize":{"x":0,"y":0,"w":210,"h":86},"frame":{"x":250,"y":582,"w":210,"h":86}},{"filename":"mineShackDojoCourtyardTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":248,"h":88},"spriteSourceSize":{"x":0,"y":0,"w":248,"h":88},"frame":{"x":1,"y":582,"w":248,"h":88}},{"filename":"mineShackSchoolTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":272,"h":104},"spriteSourceSize":{"x":0,"y":0,"w":272,"h":104},"frame":{"x":1,"y":477,"w":272,"h":104}},{"filename":"mineShackSkateParkTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":366,"h":198},"spriteSourceSize":{"x":0,"y":0,"w":366,"h":198},"frame":{"x":1,"y":278,"w":366,"h":198}}]}]}
+{
+  "textures": [
+    {
+      "image": "mineshack-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 623,
+        "h": 475
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "mineShackDojoCourtyardTrigger",
+          "frame": {
+            "x": 368,
+            "y": 106,
+            "w": 247,
+            "h": 88
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 247,
+            "h": 88
+          },
+          "sourceSize": {
+            "w": 248,
+            "h": 88
+          }
+        },
+        {
+          "filename": "mineShackForestTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 350,
+            "h": 276
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 350,
+            "h": 276
+          },
+          "sourceSize": {
+            "w": 350,
+            "h": 276
+          }
+        },
+        {
+          "filename": "mineShackMineTrigger",
+          "frame": {
+            "x": 368,
+            "y": 196,
+            "w": 210,
+            "h": 85
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 210,
+            "h": 85
+          },
+          "sourceSize": {
+            "w": 210,
+            "h": 86
+          }
+        },
+        {
+          "filename": "mineShackSchoolTrigger",
+          "frame": {
+            "x": 352,
+            "y": 0,
+            "w": 271,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 271,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 272,
+            "h": 104
+          }
+        },
+        {
+          "filename": "mineShackSkateParkTrigger",
+          "frame": {
+            "x": 0,
+            "y": 278,
+            "w": 366,
+            "h": 197
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 366,
+            "h": 197
+          },
+          "sourceSize": {
+            "w": 366,
+            "h": 198
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

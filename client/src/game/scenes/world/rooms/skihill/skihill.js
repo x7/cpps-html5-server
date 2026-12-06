@@ -20,16 +20,16 @@ export class SkihillScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skihill",
-			paths: ["assets/world/rooms/skihill/skihill-pack.json"]
+			paths: ["assets/world/rooms/skihill/skihill.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "skihill-hit-triggers",
-			paths: ["assets/world/rooms/skihill/skihill-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/skihill/skihill-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -272,17 +272,18 @@ export class SkihillScene extends RoomScene {
 
 		// skihillMtnCatBtn
 		const skihillMtnCatBtn = this.add.zone(1438.25, 893.3, 125.3, 107.8);
+		skihillMtnCatBtn.setDepth(950000);
 
 		// skihillMtnCatBtnUp
 		const skihillMtnCatBtnUp = this.add.image(1380.9, 845, "skihill", "Shape_317");
 		skihillMtnCatBtnUp.setOrigin(0, 0);
-		skihillMtnCatBtnUp.setDepth(900002);
+		skihillMtnCatBtnUp.setDepth(950000);
 
 		// skihillMtnCatBtnDownOver
 		const skihillMtnCatBtnDownOver = this.add.image(1375.6, 840.5, "skihill", "Shape_318");
 		skihillMtnCatBtnDownOver.setOrigin(0, 0);
 		skihillMtnCatBtnDownOver.visible = false;
-		skihillMtnCatBtnDownOver.setDepth(900002);
+		skihillMtnCatBtnDownOver.setDepth(950000);
 
 		// skihillInterface321
 		const skihillInterface321 = this.add.image(239, -81, "skihill", "Shape_321");

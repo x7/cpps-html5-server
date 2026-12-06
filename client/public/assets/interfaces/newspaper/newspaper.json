@@ -1,2069 +1,2069 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "newspaper-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2048,
+        "h": 2047
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "newspaper-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 2048,
-                "h": 2047
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "newspaper/closeDown",
-                    "frame": {
-                        "x": 1479,
-                        "y": 1969,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "newspaper/close",
-                    "frame": {
-                        "x": 1098,
-                        "y": 1752,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "newspaper/scrollButton",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1520,
-                        "h": 160
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1520,
-                        "h": 160
-                    },
-                    "sourceSize": {
-                        "w": 1520,
-                        "h": 160
-                    }
-                },
-                {
-                    "filename": "newspaper/defaultHeader",
-                    "frame": {
-                        "x": 0,
-                        "y": 1664,
-                        "w": 1194,
-                        "h": 42
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1194,
-                        "h": 42
-                    },
-                    "sourceSize": {
-                        "w": 1194,
-                        "h": 42
-                    }
-                },
-                {
-                    "filename": "newspaper/background",
-                    "frame": {
-                        "x": 0,
-                        "y": 162,
-                        "w": 1198,
-                        "h": 1500
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1198,
-                        "h": 1500
-                    },
-                    "sourceSize": {
-                        "w": 1198,
-                        "h": 1500
-                    }
-                },
-                {
-                    "filename": "newspaper/secretOverlay_closeButton2Down",
-                    "frame": {
-                        "x": 1985,
-                        "y": 1997,
-                        "w": 44,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 44,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 44,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/secretOverlay_closeButton2Over",
-                    "frame": {
-                        "x": 1985,
-                        "y": 1997,
-                        "w": 44,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 44,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 44,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/secretOverlay_closeButton2",
-                    "frame": {
-                        "x": 1939,
-                        "y": 1997,
-                        "w": 44,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 44,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 44,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/featureMore_closeButton2Down",
-                    "frame": {
-                        "x": 1893,
-                        "y": 1997,
-                        "w": 44,
-                        "h": 46
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 44,
-                        "h": 46
-                    },
-                    "sourceSize": {
-                        "w": 44,
-                        "h": 46
-                    }
-                },
-                {
-                    "filename": "newspaper/featureMore_closeButton2Over",
-                    "frame": {
-                        "x": 1893,
-                        "y": 1997,
-                        "w": 44,
-                        "h": 46
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 44,
-                        "h": 46
-                    },
-                    "sourceSize": {
-                        "w": 44,
-                        "h": 46
-                    }
-                },
-                {
-                    "filename": "newspaper/featureMore_closeButton2",
-                    "frame": {
-                        "x": 2003,
-                        "y": 1767,
-                        "w": 44,
-                        "h": 46
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 44,
-                        "h": 46
-                    },
-                    "sourceSize": {
-                        "w": 44,
-                        "h": 46
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_upcomingEventsButton",
-                    "frame": {
-                        "x": 1109,
-                        "y": 2019,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 8,
-                        "y": 10,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_submitYourContentButton",
-                    "frame": {
-                        "x": 1079,
-                        "y": 2019,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 8,
-                        "y": 10,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_featureStoryButton",
-                    "frame": {
-                        "x": 1109,
-                        "y": 2019,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 8,
-                        "y": 10,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_secretsButton",
-                    "frame": {
-                        "x": 1079,
-                        "y": 2019,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 8,
-                        "y": 10,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack",
-                    "frame": {
-                        "x": 1846,
-                        "y": 108,
-                        "w": 1,
-                        "h": 1
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1,
-                        "h": 1
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 186
-                    }
-                },
-                {
-                    "filename": "newspaper/submitYourContent_top",
-                    "frame": {
-                        "x": 831,
-                        "y": 1865,
-                        "w": 732,
-                        "h": 102
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 38,
-                        "y": 35,
-                        "w": 732,
-                        "h": 102
-                    },
-                    "sourceSize": {
-                        "w": 829,
-                        "h": 169
-                    }
-                },
-                {
-                    "filename": "newspaper/submitYourContent",
-                    "frame": {
-                        "x": 0,
-                        "y": 1865,
-                        "w": 829,
-                        "h": 169
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 829,
-                        "h": 169
-                    },
-                    "sourceSize": {
-                        "w": 829,
-                        "h": 169
-                    }
-                },
-                {
-                    "filename": "newspaper/askAuntArcticContinued",
-                    "frame": {
-                        "x": 1200,
-                        "y": 591,
-                        "w": 828,
-                        "h": 598
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 828,
-                        "h": 598
-                    },
-                    "sourceSize": {
-                        "w": 828,
-                        "h": 598
-                    }
-                },
-                {
-                    "filename": "newspaper/headerBack",
-                    "frame": {
-                        "x": 0,
-                        "y": 1708,
-                        "w": 1194,
-                        "h": 42
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1194,
-                        "h": 42
-                    },
-                    "sourceSize": {
-                        "w": 1194,
-                        "h": 42
-                    }
-                },
-                {
-                    "filename": "newspaper/askAuntArctic_continuedButtonDown",
-                    "frame": {
-                        "x": 1098,
-                        "y": 1825,
-                        "w": 273,
-                        "h": 37
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 1,
-                        "w": 273,
-                        "h": 37
-                    },
-                    "sourceSize": {
-                        "w": 274,
-                        "h": 40
-                    }
-                },
-                {
-                    "filename": "newspaper/askAuntArctic_top",
-                    "frame": {
-                        "x": 831,
-                        "y": 2019,
-                        "w": 246,
-                        "h": 21
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 16,
-                        "y": 1099,
-                        "w": 246,
-                        "h": 21
-                    },
-                    "sourceSize": {
-                        "w": 278,
-                        "h": 1120
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_upcomingEventsButton",
-                    "frame": {
-                        "x": 1079,
-                        "y": 2019,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 8,
-                        "y": 10,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_submitYourContentButton",
-                    "frame": {
-                        "x": 1139,
-                        "y": 2019,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 8,
-                        "y": 10,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_jokesAndRiddlesButton",
-                    "frame": {
-                        "x": 1139,
-                        "y": 2019,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 8,
-                        "y": 10,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_secretsButton",
-                    "frame": {
-                        "x": 1139,
-                        "y": 2019,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 8,
-                        "y": 10,
-                        "w": 28,
-                        "h": 28
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_top",
-                    "frame": {
-                        "x": 1850,
-                        "y": 0,
-                        "w": 158,
-                        "h": 158
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 47,
-                        "y": 17,
-                        "w": 158,
-                        "h": 158
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 186
-                    }
-                },
-                {
-                    "filename": "newspaper/upcomingEvents",
-                    "frame": {
-                        "x": 1200,
-                        "y": 1191,
-                        "w": 826,
-                        "h": 542
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 826,
-                        "h": 542
-                    },
-                    "sourceSize": {
-                        "w": 826,
-                        "h": 542
-                    }
-                },
-                {
-                    "filename": "newspaper/featureStory_readMoreButtonDown",
-                    "frame": {
-                        "x": 831,
-                        "y": 1969,
-                        "w": 322,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 322,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 322,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/featureStory_readMoreButtonOver",
-                    "frame": {
-                        "x": 1155,
-                        "y": 1969,
-                        "w": 322,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 322,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 322,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/featureStory_readMoreButton",
-                    "frame": {
-                        "x": 1522,
-                        "y": 108,
-                        "w": 322,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 322,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 322,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/featureStory",
-                    "frame": {
-                        "x": 1200,
-                        "y": 162,
-                        "w": 832,
-                        "h": 427
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 45,
-                        "w": 832,
-                        "h": 427
-                    },
-                    "sourceSize": {
-                        "w": 832,
-                        "h": 605
-                    }
-                },
-                {
-                    "filename": "newspaper/headerFront_weNeedYouButtonDown",
-                    "frame": {
-                        "x": 1893,
-                        "y": 1911,
-                        "w": 144,
-                        "h": 84
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 144,
-                        "h": 84
-                    },
-                    "sourceSize": {
-                        "w": 144,
-                        "h": 84
-                    }
-                },
-                {
-                    "filename": "newspaper/headerFront_weNeedYouButtonOver",
-                    "frame": {
-                        "x": 1893,
-                        "y": 1911,
-                        "w": 144,
-                        "h": 84
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 144,
-                        "h": 84
-                    },
-                    "sourceSize": {
-                        "w": 144,
-                        "h": 84
-                    }
-                },
-                {
-                    "filename": "newspaper/headerFront_weNeedYouButton",
-                    "frame": {
-                        "x": 1893,
-                        "y": 1825,
-                        "w": 144,
-                        "h": 84
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 144,
-                        "h": 84
-                    },
-                    "sourceSize": {
-                        "w": 144,
-                        "h": 84
-                    }
-                },
-                {
-                    "filename": "newspaper/headerFront_top",
-                    "frame": {
-                        "x": 0,
-                        "y": 1752,
-                        "w": 1096,
-                        "h": 111
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 24,
-                        "w": 1096,
-                        "h": 111
-                    },
-                    "sourceSize": {
-                        "w": 1096,
-                        "h": 135
-                    }
-                },
-                {
-                    "filename": "newspaper/headerFront",
-                    "frame": {
-                        "x": 1196,
-                        "y": 1735,
-                        "w": 805,
-                        "h": 88
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 132,
-                        "y": 0,
-                        "w": 805,
-                        "h": 88
-                    },
-                    "sourceSize": {
-                        "w": 1096,
-                        "h": 135
-                    }
-                },
-                {
-                    "filename": "newspaper/formDoneTop",
-                    "frame": {
-                        "x": 2003,
-                        "y": 1735,
-                        "w": 45,
-                        "h": 30
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 45,
-                        "h": 30
-                    },
-                    "sourceSize": {
-                        "w": 45,
-                        "h": 30
-                    }
-                },
-                {
-                    "filename": "newspaper/formOkDown",
-                    "frame": {
-                        "x": 1565,
-                        "y": 1825,
-                        "w": 326,
-                        "h": 106
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 326,
-                        "h": 106
-                    },
-                    "sourceSize": {
-                        "w": 326,
-                        "h": 106
-                    }
-                },
-                {
-                    "filename": "newspaper/formOkOver",
-                    "frame": {
-                        "x": 1565,
-                        "y": 1933,
-                        "w": 326,
-                        "h": 106
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 326,
-                        "h": 106
-                    },
-                    "sourceSize": {
-                        "w": 326,
-                        "h": 106
-                    }
-                },
-                {
-                    "filename": "newspaper/formOk",
-                    "frame": {
-                        "x": 1522,
-                        "y": 0,
-                        "w": 326,
-                        "h": 106
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 326,
-                        "h": 106
-                    },
-                    "sourceSize": {
-                        "w": 326,
-                        "h": 106
-                    }
-                }
-            ]
+          "filename": "newspaper/askAuntArctic_continuedButtonDown",
+          "frame": {
+            "x": 1098,
+            "y": 1825,
+            "w": 273,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 273,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 274,
+            "h": 40
+          }
         },
         {
-            "image": "newspaper-1.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 2043,
-                "h": 2042
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "newspaper/curlDown",
-                    "frame": {
-                        "x": 1999,
-                        "y": 0,
-                        "w": 44,
-                        "h": 400
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 44,
-                        "h": 400
-                    },
-                    "sourceSize": {
-                        "w": 44,
-                        "h": 400
-                    }
-                },
-                {
-                    "filename": "newspaper/closeOver",
-                    "frame": {
-                        "x": 1980,
-                        "y": 1205,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "newspaper/curlOver",
-                    "frame": {
-                        "x": 1999,
-                        "y": 0,
-                        "w": 44,
-                        "h": 400
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 44,
-                        "h": 400
-                    },
-                    "sourceSize": {
-                        "w": 44,
-                        "h": 400
-                    }
-                },
-                {
-                    "filename": "newspaper/curl",
-                    "frame": {
-                        "x": 1999,
-                        "y": 402,
-                        "w": 28,
-                        "h": 402
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 28,
-                        "h": 402
-                    },
-                    "sourceSize": {
-                        "w": 28,
-                        "h": 402
-                    }
-                },
-                {
-                    "filename": "newspaper/featureMore",
-                    "frame": {
-                        "x": 860,
-                        "y": 1219,
-                        "w": 1061,
-                        "h": 597
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1061,
-                        "h": 597
-                    },
-                    "sourceSize": {
-                        "w": 1061,
-                        "h": 597
-                    }
-                },
-                {
-                    "filename": "newspaper/dividersBack",
-                    "frame": {
-                        "x": 860,
-                        "y": 0,
-                        "w": 857,
-                        "h": 1217
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 857,
-                        "h": 1217
-                    },
-                    "sourceSize": {
-                        "w": 857,
-                        "h": 1217
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_submitYourContentButtonDown",
-                    "frame": {
-                        "x": 586,
-                        "y": 1974,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_submitYourContentButtonOver",
-                    "frame": {
-                        "x": 586,
-                        "y": 1974,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_secretsButtonDown",
-                    "frame": {
-                        "x": 586,
-                        "y": 1974,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_secretsButtonOver",
-                    "frame": {
-                        "x": 586,
-                        "y": 1974,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/submitYourContent_sendAJokeOrRiddleButtonDown",
-                    "frame": {
-                        "x": 293,
-                        "y": 1974,
-                        "w": 291,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 291,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 291,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/submitYourContent_sendAJokeOrRiddleButtonOver",
-                    "frame": {
-                        "x": 1583,
-                        "y": 1818,
-                        "w": 291,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 291,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 291,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/submitYourContent_sendAJokeOrRiddleButton",
-                    "frame": {
-                        "x": 0,
-                        "y": 1974,
-                        "w": 291,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 291,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 291,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/secrets_secretsButtonDown",
-                    "frame": {
-                        "x": 860,
-                        "y": 1818,
-                        "w": 721,
-                        "h": 117
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 721,
-                        "h": 117
-                    },
-                    "sourceSize": {
-                        "w": 721,
-                        "h": 117
-                    }
-                },
-                {
-                    "filename": "newspaper/secrets_secretsButtonOver",
-                    "frame": {
-                        "x": 860,
-                        "y": 1818,
-                        "w": 721,
-                        "h": 117
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 721,
-                        "h": 117
-                    },
-                    "sourceSize": {
-                        "w": 721,
-                        "h": 117
-                    }
-                },
-                {
-                    "filename": "newspaper/secrets_secretsButton",
-                    "frame": {
-                        "x": 860,
-                        "y": 1818,
-                        "w": 721,
-                        "h": 117
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 721,
-                        "h": 117
-                    },
-                    "sourceSize": {
-                        "w": 721,
-                        "h": 117
-                    }
-                },
-                {
-                    "filename": "newspaper/dividersFront",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 858,
-                        "h": 1972
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 858,
-                        "h": 1972
-                    },
-                    "sourceSize": {
-                        "w": 858,
-                        "h": 1972
-                    }
-                },
-                {
-                    "filename": "newspaper/askAuntArctic_continuedButton",
-                    "frame": {
-                        "x": 1583,
-                        "y": 1865,
-                        "w": 274,
-                        "h": 40
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 274,
-                        "h": 40
-                    },
-                    "sourceSize": {
-                        "w": 274,
-                        "h": 40
-                    }
-                },
-                {
-                    "filename": "newspaper/askAuntArctic",
-                    "frame": {
-                        "x": 1719,
-                        "y": 0,
-                        "w": 278,
-                        "h": 1040
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 278,
-                        "h": 1040
-                    },
-                    "sourceSize": {
-                        "w": 278,
-                        "h": 1120
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_upcomingEventsButtonDown",
-                    "frame": {
-                        "x": 586,
-                        "y": 1974,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_upcomingEventsButtonOver",
-                    "frame": {
-                        "x": 586,
-                        "y": 1974,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/newsFlash",
-                    "frame": {
-                        "x": 1719,
-                        "y": 1042,
-                        "w": 274,
-                        "h": 161
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 274,
-                        "h": 161
-                    },
-                    "sourceSize": {
-                        "w": 274,
-                        "h": 161
-                    }
-                },
-                {
-                    "filename": "newspaper/formSendDown",
-                    "frame": {
-                        "x": 1420,
-                        "y": 1937,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "sourceSize": {
-                        "w": 558,
-                        "h": 105
-                    }
-                },
-                {
-                    "filename": "newspaper/formCloseDown",
-                    "frame": {
-                        "x": 1980,
-                        "y": 1321,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "newspaper/formCloseOver",
-                    "frame": {
-                        "x": 1980,
-                        "y": 1379,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    }
-                },
-                {
-                    "filename": "newspaper/formSend",
-                    "frame": {
-                        "x": 860,
-                        "y": 1937,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "sourceSize": {
-                        "w": 558,
-                        "h": 105
-                    }
-                },
-                {
-                    "filename": "newspaper/formClose",
-                    "frame": {
-                        "x": 1980,
-                        "y": 1263,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 56,
-                        "h": 56
-                    },
-                    "sourceSize": {
-                        "w": 56,
-                        "h": 56
-                    }
-                }
-            ]
+          "filename": "newspaper/askAuntArctic_top",
+          "frame": {
+            "x": 831,
+            "y": 2019,
+            "w": 246,
+            "h": 21
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 16,
+            "y": 1099,
+            "w": 246,
+            "h": 21
+          },
+          "sourceSize": {
+            "w": 278,
+            "h": 1120
+          }
         },
         {
-            "image": "newspaper-2.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 2040,
-                "h": 2044
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "newspaper/border",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1198,
-                        "h": 1500
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 1198,
-                        "h": 1500
-                    },
-                    "sourceSize": {
-                        "w": 1198,
-                        "h": 1500
-                    }
-                },
-                {
-                    "filename": "newspaper/secretOverlay",
-                    "frame": {
-                        "x": 1200,
-                        "y": 0,
-                        "w": 697,
-                        "h": 886
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 697,
-                        "h": 886
-                    },
-                    "sourceSize": {
-                        "w": 697,
-                        "h": 886
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_upcomingEventsButtonDown",
-                    "frame": {
-                        "x": 826,
-                        "y": 1502,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_upcomingEventsButtonOver",
-                    "frame": {
-                        "x": 826,
-                        "y": 1502,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_featureStoryButtonDown",
-                    "frame": {
-                        "x": 826,
-                        "y": 1502,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_featureStoryButtonOver",
-                    "frame": {
-                        "x": 826,
-                        "y": 1502,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/submitYourContent_sendAQuestionButtonDown",
-                    "frame": {
-                        "x": 519,
-                        "y": 1998,
-                        "w": 240,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 240,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 240,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/submitYourContent_sendAQuestionButtonOver",
-                    "frame": {
-                        "x": 761,
-                        "y": 1998,
-                        "w": 240,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 240,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 240,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/submitYourContent_sendAQuestionButton",
-                    "frame": {
-                        "x": 1079,
-                        "y": 1983,
-                        "w": 240,
-                        "h": 45
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 240,
-                        "h": 45
-                    },
-                    "sourceSize": {
-                        "w": 240,
-                        "h": 45
-                    }
-                },
-                {
-                    "filename": "newspaper/secrets_top",
-                    "frame": {
-                        "x": 0,
-                        "y": 1862,
-                        "w": 517,
-                        "h": 182
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 45,
-                        "y": 32,
-                        "w": 517,
-                        "h": 182
-                    },
-                    "sourceSize": {
-                        "w": 824,
-                        "h": 358
-                    }
-                },
-                {
-                    "filename": "newspaper/secrets",
-                    "frame": {
-                        "x": 0,
-                        "y": 1502,
-                        "w": 824,
-                        "h": 358
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 824,
-                        "h": 358
-                    },
-                    "sourceSize": {
-                        "w": 824,
-                        "h": 358
-                    }
-                },
-                {
-                    "filename": "newspaper/askAuntArctic_continuedButtonOver",
-                    "frame": {
-                        "x": 1079,
-                        "y": 1941,
-                        "w": 274,
-                        "h": 40
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 274,
-                        "h": 40
-                    },
-                    "sourceSize": {
-                        "w": 274,
-                        "h": 40
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_submitYourContentButtonDown",
-                    "frame": {
-                        "x": 1079,
-                        "y": 1891,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_submitYourContentButtonOver",
-                    "frame": {
-                        "x": 1079,
-                        "y": 1891,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_jokesAndRiddlesButtonDown",
-                    "frame": {
-                        "x": 1079,
-                        "y": 1891,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_jokesAndRiddlesButtonOver",
-                    "frame": {
-                        "x": 1079,
-                        "y": 1891,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_secretsButtonDown",
-                    "frame": {
-                        "x": 1079,
-                        "y": 1891,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront_secretsButtonOver",
-                    "frame": {
-                        "x": 1079,
-                        "y": 1891,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 48
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 48
-                    }
-                },
-                {
-                    "filename": "newspaper/supportStory",
-                    "frame": {
-                        "x": 1200,
-                        "y": 888,
-                        "w": 792,
-                        "h": 663
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 792,
-                        "h": 663
-                    },
-                    "sourceSize": {
-                        "w": 792,
-                        "h": 663
-                    }
-                },
-                {
-                    "filename": "newspaper/formCommentsTop",
-                    "frame": {
-                        "x": 1532,
-                        "y": 1553,
-                        "w": 508,
-                        "h": 458
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 508,
-                        "h": 458
-                    },
-                    "sourceSize": {
-                        "w": 508,
-                        "h": 458
-                    }
-                },
-                {
-                    "filename": "newspaper/formSendOver",
-                    "frame": {
-                        "x": 519,
-                        "y": 1891,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 558,
-                        "h": 105
-                    },
-                    "sourceSize": {
-                        "w": 558,
-                        "h": 105
-                    }
-                },
-                {
-                    "filename": "newspaper/formDone",
-                    "frame": {
-                        "x": 826,
-                        "y": 1553,
-                        "w": 704,
-                        "h": 336
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 704,
-                        "h": 336
-                    },
-                    "sourceSize": {
-                        "w": 704,
-                        "h": 336
-                    }
-                }
-            ]
+          "filename": "newspaper/askAuntArcticContinued",
+          "frame": {
+            "x": 1200,
+            "y": 591,
+            "w": 828,
+            "h": 598
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 828,
+            "h": 598
+          },
+          "sourceSize": {
+            "w": 828,
+            "h": 598
+          }
         },
         {
-            "image": "newspaper-3.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 1250,
-                "h": 1183
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "newspaper/shadow",
-                    "frame": {
-                        "x": 1094,
-                        "y": 0,
-                        "w": 156,
-                        "h": 733
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 156,
-                        "h": 733
-                    },
-                    "sourceSize": {
-                        "w": 156,
-                        "h": 733
-                    }
-                },
-                {
-                    "filename": "newspaper/jokesAndRiddles",
-                    "frame": {
-                        "x": 823,
-                        "y": 0,
-                        "w": 269,
-                        "h": 990
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 269,
-                        "h": 990
-                    },
-                    "sourceSize": {
-                        "w": 269,
-                        "h": 990
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationBack_top",
-                    "frame": {
-                        "x": 706,
-                        "y": 992,
-                        "w": 264,
-                        "h": 186
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 186
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 186
-                    }
-                },
-                {
-                    "filename": "newspaper/navigationFront",
-                    "frame": {
-                        "x": 972,
-                        "y": 992,
-                        "w": 264,
-                        "h": 186
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 264,
-                        "h": 186
-                    },
-                    "sourceSize": {
-                        "w": 264,
-                        "h": 186
-                    }
-                },
-                {
-                    "filename": "newspaper/featureStory_top",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 821,
-                        "h": 605
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 6,
-                        "y": 0,
-                        "w": 821,
-                        "h": 605
-                    },
-                    "sourceSize": {
-                        "w": 832,
-                        "h": 605
-                    }
-                },
-                {
-                    "filename": "newspaper/formComments",
-                    "frame": {
-                        "x": 0,
-                        "y": 607,
-                        "w": 704,
-                        "h": 576
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 704,
-                        "h": 576
-                    },
-                    "sourceSize": {
-                        "w": 704,
-                        "h": 576
-                    }
-                }
-            ]
+          "filename": "newspaper/background",
+          "frame": {
+            "x": 0,
+            "y": 162,
+            "w": 1198,
+            "h": 1500
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1198,
+            "h": 1500
+          },
+          "sourceSize": {
+            "w": 1198,
+            "h": 1500
+          }
+        },
+        {
+          "filename": "newspaper/close",
+          "frame": {
+            "x": 1479,
+            "y": 1969,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "newspaper/closeDown",
+          "frame": {
+            "x": 1098,
+            "y": 1752,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "newspaper/defaultHeader",
+          "frame": {
+            "x": 0,
+            "y": 1664,
+            "w": 1194,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1194,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 1194,
+            "h": 42
+          }
+        },
+        {
+          "filename": "newspaper/featureMore_closeButton2",
+          "frame": {
+            "x": 1893,
+            "y": 1997,
+            "w": 44,
+            "h": 46
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 46
+          },
+          "sourceSize": {
+            "w": 44,
+            "h": 46
+          }
+        },
+        {
+          "filename": "newspaper/featureMore_closeButton2Down",
+          "frame": {
+            "x": 2003,
+            "y": 1767,
+            "w": 44,
+            "h": 46
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 46
+          },
+          "sourceSize": {
+            "w": 44,
+            "h": 46
+          }
+        },
+        {
+          "filename": "newspaper/featureMore_closeButton2Over",
+          "frame": {
+            "x": 2003,
+            "y": 1767,
+            "w": 44,
+            "h": 46
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 46
+          },
+          "sourceSize": {
+            "w": 44,
+            "h": 46
+          }
+        },
+        {
+          "filename": "newspaper/featureStory",
+          "frame": {
+            "x": 1200,
+            "y": 162,
+            "w": 832,
+            "h": 427
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 45,
+            "w": 832,
+            "h": 427
+          },
+          "sourceSize": {
+            "w": 832,
+            "h": 605
+          }
+        },
+        {
+          "filename": "newspaper/featureStory_readMoreButton",
+          "frame": {
+            "x": 1155,
+            "y": 1969,
+            "w": 322,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 322,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 322,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/featureStory_readMoreButtonDown",
+          "frame": {
+            "x": 1522,
+            "y": 108,
+            "w": 322,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 322,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 322,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/featureStory_readMoreButtonOver",
+          "frame": {
+            "x": 831,
+            "y": 1969,
+            "w": 322,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 322,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 322,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/formDoneTop",
+          "frame": {
+            "x": 2003,
+            "y": 1735,
+            "w": 45,
+            "h": 30
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 45,
+            "h": 30
+          },
+          "sourceSize": {
+            "w": 45,
+            "h": 30
+          }
+        },
+        {
+          "filename": "newspaper/formOk",
+          "frame": {
+            "x": 1565,
+            "y": 1933,
+            "w": 326,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 326,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 326,
+            "h": 106
+          }
+        },
+        {
+          "filename": "newspaper/formOkDown",
+          "frame": {
+            "x": 1522,
+            "y": 0,
+            "w": 326,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 326,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 326,
+            "h": 106
+          }
+        },
+        {
+          "filename": "newspaper/formOkOver",
+          "frame": {
+            "x": 1565,
+            "y": 1825,
+            "w": 326,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 326,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 326,
+            "h": 106
+          }
+        },
+        {
+          "filename": "newspaper/headerBack",
+          "frame": {
+            "x": 0,
+            "y": 1708,
+            "w": 1194,
+            "h": 42
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1194,
+            "h": 42
+          },
+          "sourceSize": {
+            "w": 1194,
+            "h": 42
+          }
+        },
+        {
+          "filename": "newspaper/headerFront",
+          "frame": {
+            "x": 1196,
+            "y": 1735,
+            "w": 805,
+            "h": 88
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 132,
+            "y": 0,
+            "w": 805,
+            "h": 88
+          },
+          "sourceSize": {
+            "w": 1096,
+            "h": 135
+          }
+        },
+        {
+          "filename": "newspaper/headerFront_top",
+          "frame": {
+            "x": 0,
+            "y": 1752,
+            "w": 1096,
+            "h": 111
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 24,
+            "w": 1096,
+            "h": 111
+          },
+          "sourceSize": {
+            "w": 1096,
+            "h": 135
+          }
+        },
+        {
+          "filename": "newspaper/headerFront_weNeedYouButton",
+          "frame": {
+            "x": 1893,
+            "y": 1911,
+            "w": 144,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 144,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 144,
+            "h": 84
+          }
+        },
+        {
+          "filename": "newspaper/headerFront_weNeedYouButtonDown",
+          "frame": {
+            "x": 1893,
+            "y": 1825,
+            "w": 144,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 144,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 144,
+            "h": 84
+          }
+        },
+        {
+          "filename": "newspaper/headerFront_weNeedYouButtonOver",
+          "frame": {
+            "x": 1893,
+            "y": 1825,
+            "w": 144,
+            "h": 84
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 144,
+            "h": 84
+          },
+          "sourceSize": {
+            "w": 144,
+            "h": 84
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack",
+          "frame": {
+            "x": 1846,
+            "y": 108,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 186
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_featureStoryButton",
+          "frame": {
+            "x": 1079,
+            "y": 2019,
+            "w": 28,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 10,
+            "w": 28,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_secretsButton",
+          "frame": {
+            "x": 1109,
+            "y": 2019,
+            "w": 28,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 10,
+            "w": 28,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_submitYourContentButton",
+          "frame": {
+            "x": 1109,
+            "y": 2019,
+            "w": 28,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 10,
+            "w": 28,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_upcomingEventsButton",
+          "frame": {
+            "x": 1079,
+            "y": 2019,
+            "w": 28,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 10,
+            "w": 28,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_jokesAndRiddlesButton",
+          "frame": {
+            "x": 1139,
+            "y": 2019,
+            "w": 28,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 10,
+            "w": 28,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_secretsButton",
+          "frame": {
+            "x": 1139,
+            "y": 2019,
+            "w": 28,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 10,
+            "w": 28,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_submitYourContentButton",
+          "frame": {
+            "x": 1139,
+            "y": 2019,
+            "w": 28,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 10,
+            "w": 28,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_top",
+          "frame": {
+            "x": 1850,
+            "y": 0,
+            "w": 158,
+            "h": 158
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 47,
+            "y": 17,
+            "w": 158,
+            "h": 158
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 186
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_upcomingEventsButton",
+          "frame": {
+            "x": 1109,
+            "y": 2019,
+            "w": 28,
+            "h": 28
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 10,
+            "w": 28,
+            "h": 28
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/scrollButton",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 160
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 160
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 160
+          }
+        },
+        {
+          "filename": "newspaper/secretOverlay_closeButton2",
+          "frame": {
+            "x": 1985,
+            "y": 1997,
+            "w": 44,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 44,
+            "h": 45
+          }
+        },
+        {
+          "filename": "newspaper/secretOverlay_closeButton2Down",
+          "frame": {
+            "x": 1939,
+            "y": 1997,
+            "w": 44,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 44,
+            "h": 45
+          }
+        },
+        {
+          "filename": "newspaper/secretOverlay_closeButton2Over",
+          "frame": {
+            "x": 1939,
+            "y": 1997,
+            "w": 44,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 44,
+            "h": 45
+          }
+        },
+        {
+          "filename": "newspaper/submitYourContent",
+          "frame": {
+            "x": 0,
+            "y": 1865,
+            "w": 829,
+            "h": 169
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 829,
+            "h": 169
+          },
+          "sourceSize": {
+            "w": 829,
+            "h": 169
+          }
+        },
+        {
+          "filename": "newspaper/submitYourContent_top",
+          "frame": {
+            "x": 831,
+            "y": 1865,
+            "w": 732,
+            "h": 102
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 38,
+            "y": 35,
+            "w": 732,
+            "h": 102
+          },
+          "sourceSize": {
+            "w": 829,
+            "h": 169
+          }
+        },
+        {
+          "filename": "newspaper/upcomingEvents",
+          "frame": {
+            "x": 1200,
+            "y": 1191,
+            "w": 826,
+            "h": 542
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 826,
+            "h": 542
+          },
+          "sourceSize": {
+            "w": 826,
+            "h": 542
+          }
         }
-    ],
-    "meta": {
-        "app": "Atlas Packer",
-        "version": "1.0.0",
-        "url": "https://github.com/x7/Atlas-Packer"
+      ]
+    },
+    {
+      "image": "newspaper-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2043,
+        "h": 2042
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "newspaper/askAuntArctic",
+          "frame": {
+            "x": 1719,
+            "y": 0,
+            "w": 278,
+            "h": 1040
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 278,
+            "h": 1040
+          },
+          "sourceSize": {
+            "w": 278,
+            "h": 1120
+          }
+        },
+        {
+          "filename": "newspaper/askAuntArctic_continuedButton",
+          "frame": {
+            "x": 1583,
+            "y": 1865,
+            "w": 274,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 274,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 274,
+            "h": 40
+          }
+        },
+        {
+          "filename": "newspaper/closeOver",
+          "frame": {
+            "x": 1980,
+            "y": 1205,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "newspaper/curl",
+          "frame": {
+            "x": 1999,
+            "y": 402,
+            "w": 28,
+            "h": 402
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 28,
+            "h": 402
+          },
+          "sourceSize": {
+            "w": 28,
+            "h": 402
+          }
+        },
+        {
+          "filename": "newspaper/curlDown",
+          "frame": {
+            "x": 1999,
+            "y": 0,
+            "w": 44,
+            "h": 400
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 400
+          },
+          "sourceSize": {
+            "w": 44,
+            "h": 400
+          }
+        },
+        {
+          "filename": "newspaper/curlOver",
+          "frame": {
+            "x": 1999,
+            "y": 0,
+            "w": 44,
+            "h": 400
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 44,
+            "h": 400
+          },
+          "sourceSize": {
+            "w": 44,
+            "h": 400
+          }
+        },
+        {
+          "filename": "newspaper/dividersBack",
+          "frame": {
+            "x": 860,
+            "y": 0,
+            "w": 857,
+            "h": 1217
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 857,
+            "h": 1217
+          },
+          "sourceSize": {
+            "w": 857,
+            "h": 1217
+          }
+        },
+        {
+          "filename": "newspaper/dividersFront",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 858,
+            "h": 1972
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 858,
+            "h": 1972
+          },
+          "sourceSize": {
+            "w": 858,
+            "h": 1972
+          }
+        },
+        {
+          "filename": "newspaper/featureMore",
+          "frame": {
+            "x": 860,
+            "y": 1219,
+            "w": 1061,
+            "h": 597
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1061,
+            "h": 597
+          },
+          "sourceSize": {
+            "w": 1061,
+            "h": 597
+          }
+        },
+        {
+          "filename": "newspaper/formClose",
+          "frame": {
+            "x": 1980,
+            "y": 1379,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "newspaper/formCloseDown",
+          "frame": {
+            "x": 1980,
+            "y": 1263,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "newspaper/formCloseOver",
+          "frame": {
+            "x": 1980,
+            "y": 1321,
+            "w": 56,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 56,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 56,
+            "h": 56
+          }
+        },
+        {
+          "filename": "newspaper/formSend",
+          "frame": {
+            "x": 1420,
+            "y": 1937,
+            "w": 558,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 105
+          }
+        },
+        {
+          "filename": "newspaper/formSendDown",
+          "frame": {
+            "x": 860,
+            "y": 1937,
+            "w": 558,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 105
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_secretsButtonDown",
+          "frame": {
+            "x": 586,
+            "y": 1974,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_secretsButtonOver",
+          "frame": {
+            "x": 586,
+            "y": 1974,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_submitYourContentButtonDown",
+          "frame": {
+            "x": 586,
+            "y": 1974,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_submitYourContentButtonOver",
+          "frame": {
+            "x": 586,
+            "y": 1974,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_upcomingEventsButtonDown",
+          "frame": {
+            "x": 586,
+            "y": 1974,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_upcomingEventsButtonOver",
+          "frame": {
+            "x": 586,
+            "y": 1974,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/newsFlash",
+          "frame": {
+            "x": 1719,
+            "y": 1042,
+            "w": 274,
+            "h": 161
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 274,
+            "h": 161
+          },
+          "sourceSize": {
+            "w": 274,
+            "h": 161
+          }
+        },
+        {
+          "filename": "newspaper/secrets_secretsButton",
+          "frame": {
+            "x": 860,
+            "y": 1818,
+            "w": 721,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 721,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 721,
+            "h": 117
+          }
+        },
+        {
+          "filename": "newspaper/secrets_secretsButtonDown",
+          "frame": {
+            "x": 860,
+            "y": 1818,
+            "w": 721,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 721,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 721,
+            "h": 117
+          }
+        },
+        {
+          "filename": "newspaper/secrets_secretsButtonOver",
+          "frame": {
+            "x": 860,
+            "y": 1818,
+            "w": 721,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 721,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 721,
+            "h": 117
+          }
+        },
+        {
+          "filename": "newspaper/submitYourContent_sendAJokeOrRiddleButton",
+          "frame": {
+            "x": 1583,
+            "y": 1818,
+            "w": 291,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 291,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 291,
+            "h": 45
+          }
+        },
+        {
+          "filename": "newspaper/submitYourContent_sendAJokeOrRiddleButtonDown",
+          "frame": {
+            "x": 0,
+            "y": 1974,
+            "w": 291,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 291,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 291,
+            "h": 45
+          }
+        },
+        {
+          "filename": "newspaper/submitYourContent_sendAJokeOrRiddleButtonOver",
+          "frame": {
+            "x": 293,
+            "y": 1974,
+            "w": 291,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 291,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 291,
+            "h": 45
+          }
+        }
+      ]
+    },
+    {
+      "image": "newspaper-2.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2040,
+        "h": 2044
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "newspaper/askAuntArctic_continuedButtonOver",
+          "frame": {
+            "x": 1079,
+            "y": 1941,
+            "w": 274,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 274,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 274,
+            "h": 40
+          }
+        },
+        {
+          "filename": "newspaper/border",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1198,
+            "h": 1500
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1198,
+            "h": 1500
+          },
+          "sourceSize": {
+            "w": 1198,
+            "h": 1500
+          }
+        },
+        {
+          "filename": "newspaper/formCommentsTop",
+          "frame": {
+            "x": 1532,
+            "y": 1553,
+            "w": 508,
+            "h": 458
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 508,
+            "h": 458
+          },
+          "sourceSize": {
+            "w": 508,
+            "h": 458
+          }
+        },
+        {
+          "filename": "newspaper/formDone",
+          "frame": {
+            "x": 826,
+            "y": 1553,
+            "w": 704,
+            "h": 336
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 704,
+            "h": 336
+          },
+          "sourceSize": {
+            "w": 704,
+            "h": 336
+          }
+        },
+        {
+          "filename": "newspaper/formSendOver",
+          "frame": {
+            "x": 519,
+            "y": 1891,
+            "w": 558,
+            "h": 105
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 558,
+            "h": 105
+          },
+          "sourceSize": {
+            "w": 558,
+            "h": 105
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_featureStoryButtonDown",
+          "frame": {
+            "x": 826,
+            "y": 1502,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_featureStoryButtonOver",
+          "frame": {
+            "x": 826,
+            "y": 1502,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_upcomingEventsButtonDown",
+          "frame": {
+            "x": 826,
+            "y": 1502,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_upcomingEventsButtonOver",
+          "frame": {
+            "x": 826,
+            "y": 1502,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_jokesAndRiddlesButtonDown",
+          "frame": {
+            "x": 1079,
+            "y": 1891,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_jokesAndRiddlesButtonOver",
+          "frame": {
+            "x": 1079,
+            "y": 1891,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_secretsButtonDown",
+          "frame": {
+            "x": 1079,
+            "y": 1891,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_secretsButtonOver",
+          "frame": {
+            "x": 1079,
+            "y": 1891,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_submitYourContentButtonDown",
+          "frame": {
+            "x": 1079,
+            "y": 1891,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront_submitYourContentButtonOver",
+          "frame": {
+            "x": 1079,
+            "y": 1891,
+            "w": 264,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 48
+          }
+        },
+        {
+          "filename": "newspaper/secretOverlay",
+          "frame": {
+            "x": 1200,
+            "y": 0,
+            "w": 697,
+            "h": 886
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 697,
+            "h": 886
+          },
+          "sourceSize": {
+            "w": 697,
+            "h": 886
+          }
+        },
+        {
+          "filename": "newspaper/secrets",
+          "frame": {
+            "x": 0,
+            "y": 1502,
+            "w": 824,
+            "h": 358
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 824,
+            "h": 358
+          },
+          "sourceSize": {
+            "w": 824,
+            "h": 358
+          }
+        },
+        {
+          "filename": "newspaper/secrets_top",
+          "frame": {
+            "x": 0,
+            "y": 1862,
+            "w": 517,
+            "h": 182
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 32,
+            "w": 517,
+            "h": 182
+          },
+          "sourceSize": {
+            "w": 824,
+            "h": 358
+          }
+        },
+        {
+          "filename": "newspaper/submitYourContent_sendAQuestionButton",
+          "frame": {
+            "x": 761,
+            "y": 1998,
+            "w": 240,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 240,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 240,
+            "h": 45
+          }
+        },
+        {
+          "filename": "newspaper/submitYourContent_sendAQuestionButtonDown",
+          "frame": {
+            "x": 1079,
+            "y": 1983,
+            "w": 240,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 240,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 240,
+            "h": 45
+          }
+        },
+        {
+          "filename": "newspaper/submitYourContent_sendAQuestionButtonOver",
+          "frame": {
+            "x": 519,
+            "y": 1998,
+            "w": 240,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 240,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 240,
+            "h": 45
+          }
+        },
+        {
+          "filename": "newspaper/supportStory",
+          "frame": {
+            "x": 1200,
+            "y": 888,
+            "w": 792,
+            "h": 663
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 792,
+            "h": 663
+          },
+          "sourceSize": {
+            "w": 792,
+            "h": 663
+          }
+        }
+      ]
+    },
+    {
+      "image": "newspaper-3.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1250,
+        "h": 1183
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "newspaper/featureStory_top",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 821,
+            "h": 605
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 821,
+            "h": 605
+          },
+          "sourceSize": {
+            "w": 832,
+            "h": 605
+          }
+        },
+        {
+          "filename": "newspaper/formComments",
+          "frame": {
+            "x": 0,
+            "y": 607,
+            "w": 704,
+            "h": 576
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 704,
+            "h": 576
+          },
+          "sourceSize": {
+            "w": 704,
+            "h": 576
+          }
+        },
+        {
+          "filename": "newspaper/jokesAndRiddles",
+          "frame": {
+            "x": 823,
+            "y": 0,
+            "w": 269,
+            "h": 990
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 269,
+            "h": 990
+          },
+          "sourceSize": {
+            "w": 269,
+            "h": 990
+          }
+        },
+        {
+          "filename": "newspaper/navigationBack_top",
+          "frame": {
+            "x": 706,
+            "y": 992,
+            "w": 264,
+            "h": 186
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 186
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 186
+          }
+        },
+        {
+          "filename": "newspaper/navigationFront",
+          "frame": {
+            "x": 972,
+            "y": 992,
+            "w": 264,
+            "h": 186
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 186
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 186
+          }
+        },
+        {
+          "filename": "newspaper/shadow",
+          "frame": {
+            "x": 1094,
+            "y": 0,
+            "w": 156,
+            "h": 733
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 733
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 733
+          }
+        }
+      ]
     }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
 }

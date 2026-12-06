@@ -1,1 +1,41 @@
-{"textures":[{"image":"iceberg-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":250},"scale":1,"frames":[{"filename":"icebergAquaGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":390,"h":248},"spriteSourceSize":{"x":0,"y":0,"w":390,"h":248},"frame":{"x":1,"y":1,"w":390,"h":248}}]}]}
+{
+  "textures": [
+    {
+      "image": "iceberg-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 389,
+        "h": 248
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "icebergAquaGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 389,
+            "h": 248
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 389,
+            "h": 248
+          },
+          "sourceSize": {
+            "w": 390,
+            "h": 248
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

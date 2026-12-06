@@ -20,9 +20,9 @@ export class LoginScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "loginscreen",
-			paths: ["assets/login/loginscreen-pack.json"]
+			paths: ["assets/login/loginscreen.json"]
 		});
 
 		this.assetManager.load({

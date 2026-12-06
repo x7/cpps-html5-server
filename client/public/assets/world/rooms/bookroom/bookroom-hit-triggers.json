@@ -1,1 +1,146 @@
-{"textures":[{"image":"bookroom-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":366},"scale":1,"frames":[{"filename":"bookRoomExitTriggerPng","rotated":false,"trimmed":false,"sourceSize":{"w":202,"h":122},"spriteSourceSize":{"x":0,"y":0,"w":202,"h":122},"frame":{"x":1,"y":1,"w":202,"h":122}},{"filename":"bookroomTable100GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":160,"h":120},"spriteSourceSize":{"x":0,"y":0,"w":160,"h":120},"frame":{"x":204,"y":1,"w":160,"h":120}},{"filename":"bookroomTable101GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":162,"h":120},"spriteSourceSize":{"x":0,"y":0,"w":162,"h":120},"frame":{"x":1,"y":124,"w":162,"h":120}},{"filename":"bookroomTable102GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":162,"h":120},"spriteSourceSize":{"x":0,"y":0,"w":162,"h":120},"frame":{"x":164,"y":124,"w":162,"h":120}},{"filename":"bookroomTable103GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":160,"h":120},"spriteSourceSize":{"x":0,"y":0,"w":160,"h":120},"frame":{"x":327,"y":124,"w":160,"h":120}},{"filename":"bookroomTable104GameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":160,"h":120},"spriteSourceSize":{"x":0,"y":0,"w":160,"h":120},"frame":{"x":1,"y":245,"w":160,"h":120}}]}]}
+{
+  "textures": [
+    {
+      "image": "bookroom-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 363,
+        "h": 365
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "bookRoomExitTriggerPng",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 201,
+            "h": 121
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 201,
+            "h": 121
+          },
+          "sourceSize": {
+            "w": 202,
+            "h": 122
+          }
+        },
+        {
+          "filename": "bookroomTable100GameTrigger",
+          "frame": {
+            "x": 203,
+            "y": 0,
+            "w": 160,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 160,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 160,
+            "h": 120
+          }
+        },
+        {
+          "filename": "bookroomTable101GameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 123,
+            "w": 161,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 161,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 162,
+            "h": 120
+          }
+        },
+        {
+          "filename": "bookroomTable102GameTrigger",
+          "frame": {
+            "x": 163,
+            "y": 123,
+            "w": 161,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 161,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 162,
+            "h": 120
+          }
+        },
+        {
+          "filename": "bookroomTable103GameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 245,
+            "w": 160,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 160,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 160,
+            "h": 120
+          }
+        },
+        {
+          "filename": "bookroomTable104GameTrigger",
+          "frame": {
+            "x": 162,
+            "y": 245,
+            "w": 160,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 160,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 160,
+            "h": 120
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

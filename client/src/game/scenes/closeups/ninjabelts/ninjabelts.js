@@ -11,9 +11,9 @@ export class NinjaBeltsScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "ninjabelts",
-			paths: ["assets/closeups/ninjabelts/ninjabelts-pack.json"]
+			paths: ["assets/closeups/ninjabelts/ninjabelts.json"]
 		});
 	}
 

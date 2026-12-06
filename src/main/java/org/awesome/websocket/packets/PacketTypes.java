@@ -11,7 +11,8 @@ public enum PacketTypes {
     PLAYER_CHAT_DESTROY("player_chat_destroy"),
     THROW_SNOWBALL("throw_snowball"),
     UPDATE_CLOTHING("update_clothing"),
-    GET_INVENTORY("get_inventory");
+    GET_INVENTORY("get_inventory"),
+    BUY_ITEM("buy_item");
 
     private final String packetName;
 

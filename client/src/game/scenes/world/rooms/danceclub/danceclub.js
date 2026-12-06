@@ -28,16 +28,16 @@ export class DanceclubScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "dance_club",
-			paths: ["assets/world/rooms/danceclub/dance_club-pack.json"]
+			paths: ["assets/world/rooms/danceclub/dance_club.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "danceclub-hit-triggers",
-			paths: ["assets/world/rooms/danceclub/danceclub-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/danceclub/danceclub-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -194,6 +194,7 @@ export class DanceclubScene extends RoomScene {
 		// danceclubBoilerBtnDownOver
 		const danceclubBoilerBtnDownOver = this.add.image(912.5, 243.2, "dance_club", "Shape_143");
 		danceclubBoilerBtnDownOver.setOrigin(0, 0);
+		danceclubBoilerBtnDownOver.setDepth(187612);
 		danceclubBoilerBtnDownOver.visible = false;
 
 		// danceclubDanceBtn

@@ -27,16 +27,16 @@ export class AtticScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "attic",
-			paths: ["assets/world/rooms/attic/attic-pack.json"]
+			paths: ["assets/world/rooms/attic/attic.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "attic-hit-triggers",
-			paths: ["assets/world/rooms/attic/attic-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/attic/attic-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

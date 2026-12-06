@@ -1,1 +1,41 @@
-{"textures":[{"image":"pufflehotelroof-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":98},"scale":1,"frames":[{"filename":"pufflehotelroofElevatorTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":306,"h":96},"spriteSourceSize":{"x":0,"y":0,"w":306,"h":96},"frame":{"x":1,"y":1,"w":306,"h":96}}]}]}
+{
+  "textures": [
+    {
+      "image": "pufflehotelroof-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 305,
+        "h": 96
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "pufflehotelroofElevatorTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 305,
+            "h": 96
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 305,
+            "h": 96
+          },
+          "sourceSize": {
+            "w": 306,
+            "h": 96
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

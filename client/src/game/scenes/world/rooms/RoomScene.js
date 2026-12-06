@@ -57,6 +57,9 @@ export class RoomScene extends BaseScene {
 
         // Load interface
         this.sceneManager.launch(SCENE_INTERFACE);
+        if(this.sceneManager.isActive(SCENE_INTERFACE)) {
+            this.sceneManager.sendToTop(SCENE_INTERFACE);
+        }
 
         // add a shutdown event for stopping all music once this is called
         this.events.once("shutdown", this.audioManager.stopAllMusic, this.audioManager);

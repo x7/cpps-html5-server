@@ -43,16 +43,16 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "everydayphoningfacility",
-			paths: ["assets/world/rooms/everydayphoningfacility/everydayphoningfacility-pack.json"]
+			paths: ["assets/world/rooms/everydayphoningfacility/everydayphoningfacility.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "everydayphoningfacility-hit-triggers",
-			paths: ["assets/world/rooms/everydayphoningfacility/everydayphoningfacility-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/everydayphoningfacility/everydayphoningfacility-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

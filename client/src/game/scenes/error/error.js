@@ -16,9 +16,9 @@ export class ErrorScene extends BaseScene {
 	preload() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "error",
-			paths: ["assets/error/error-pack.json"]
+			paths: ["assets/error/error.json"]
 		});
 
 		this.assetManager.load({

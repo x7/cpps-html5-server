@@ -27,23 +27,23 @@ export class TownScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "town",
-			paths: ["assets/world/rooms/town/town-pack.json"]
+			paths: ["assets/world/rooms/town/town.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "town-hit-triggers",
-			paths: ["assets/world/rooms/town/town-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/town/town-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "town-triggers",
-			paths: ["assets/world/rooms/town/town-triggers-pack.json"]
+			paths: ["assets/world/rooms/town/town-triggers.json"]
 		});
 
 		this.assetManager.load({

@@ -11,9 +11,9 @@ export class DojoInstructionsScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojoinstructions",
-			paths: ["assets/closeups/dojoinstructions/dojoinstructions-pack.json"]
+			paths: ["assets/closeups/dojoinstructions/dojoinstructions.json"]
 		});
 
 		this.assetManager.load({

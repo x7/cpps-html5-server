@@ -11,9 +11,9 @@ export class WaterLegendScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "waterlegend",
-			paths: ["assets/closeups/waterlegend/waterlegend-pack.json"]
+			paths: ["assets/closeups/waterlegend/waterlegend.json"]
 		});
 	}
 

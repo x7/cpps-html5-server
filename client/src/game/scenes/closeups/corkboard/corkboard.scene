@@ -4,7 +4,7 @@
  "objects": [
   {
    "id": "o1",
-   "name": "corkboard_blocker",
+   "name": "corkboardBlocker",
    "x": 760,
    "y": 480,
    "angle": 0,
@@ -19,11 +19,12 @@
    "fill": "#000000",
    "fillAlpha": 0.001,
    "stroke": "#ffffff",
+   "strokeAlpha": 1,
    "strokeWidth": 0
   },
   {
    "id": "o2",
-   "name": "corkboard_board",
+   "name": "corkboardBoard",
    "x": 0,
    "y": 0,
    "angle": 0,
@@ -33,7 +34,7 @@
    "scaleX": 1,
    "scaleY": 1,
    "type": "image",
-   "asset": "assets/closeups/corkboard/corkboard.json",
+   "asset": "assets/corkboard.json",
    "frame": "corkboard/board",
    "originX": 0,
    "originY": 0,
@@ -43,7 +44,7 @@
   },
   {
    "id": "o3",
-   "name": "corkboard_close_button",
+   "name": "corkboardCloseButton",
    "x": 1455,
    "y": 47,
    "angle": 0,
@@ -53,7 +54,7 @@
    "scaleX": 1,
    "scaleY": 1,
    "type": "image",
-   "asset": "assets/closeups/corkboard/corkboard.json",
+   "asset": "assets/corkboard.json",
    "frame": "corkboard/close",
    "originX": 0,
    "originY": 0,

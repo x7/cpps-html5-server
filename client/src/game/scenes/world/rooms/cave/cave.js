@@ -23,16 +23,16 @@ export class CaveScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "cave",
-			paths: ["assets/world/rooms/cave/cave-pack.json"]
+			paths: ["assets/world/rooms/cave/cave.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "cave-hit-triggers",
-			paths: ["assets/world/rooms/cave/cave-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/cave/cave-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

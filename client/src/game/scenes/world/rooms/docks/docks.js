@@ -20,16 +20,16 @@ export class DocksScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "docks",
-			paths: ["assets/world/rooms/docks/docks-pack.json"]
+			paths: ["assets/world/rooms/docks/docks.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "docks-hit-triggers",
-			paths: ["assets/world/rooms/docks/docks-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/docks/docks-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -167,17 +167,18 @@ export class DocksScene extends RoomScene {
 
 		// docksDockCatBtn
 		const docksDockCatBtn = this.add.zone(1440.25, 889.3, 125.3, 107.8);
+		docksDockCatBtn.setDepth(950000);
 
 		// docksDockCatBtnUp
 		const docksDockCatBtnUp = this.add.image(1382.9, 841, "docks", "Shape_232");
 		docksDockCatBtnUp.setOrigin(0, 0);
-		docksDockCatBtnUp.setDepth(306090);
+		docksDockCatBtnUp.setDepth(950000);
 
 		// docksDockCatBtnDownOver
 		const docksDockCatBtnDownOver = this.add.image(1377.6, 836.5, "docks", "Shape_233");
 		docksDockCatBtnDownOver.setOrigin(0, 0);
 		docksDockCatBtnDownOver.visible = false;
-		docksDockCatBtnDownOver.setDepth(306090);
+		docksDockCatBtnDownOver.setDepth(950000);
 
 		// docksInterface236
 		const docksInterface236 = this.add.image(239, -81, "docks", "Shape_236");

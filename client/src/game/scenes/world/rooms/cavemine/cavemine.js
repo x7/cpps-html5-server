@@ -33,16 +33,16 @@ export class CaveMineScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "cavemine",
-			paths: ["assets/world/rooms/cavemine/cavemine-pack.json"]
+			paths: ["assets/world/rooms/cavemine/cavemine.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "cavemine-hit-triggers",
-			paths: ["assets/world/rooms/cavemine/cavemine-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/cavemine/cavemine-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

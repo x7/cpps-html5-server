@@ -1,8 +1,8 @@
+import { addCatalogPrice, addCatalogSecretStars, buyCatalogItem, loadCatalogSecretStars } from "../catalogHelper";
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_COVE } from "../../sceneNames";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class CoveCatalogScene extends BaseScene {
 	constructor() {
@@ -12,10 +12,12 @@ export class CoveCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "covecatalog",
-			paths: ["assets/catalogs/cove/covecatalog-pack.json"]
+			paths: ["assets/catalogs/cove/covecatalog.json"]
 		});
+
+		loadCatalogSecretStars(this);
 
 		this.assetManager.load({
 			scene: this,
@@ -37,13 +39,16 @@ export class CoveCatalogScene extends BaseScene {
 		// covecatalogDaisyBuyButton
 		const covecatalogDaisyBuyButton = this.add.image(723, 499, "covecatalog", "covecatalog/daisyBuy");
 		covecatalogDaisyBuyButton.setOrigin(0, 0);
+		addCatalogPrice(this, covecatalogDaisyBuyButton, 400);
 
 		// covecatalogFlameBuyButton
 		const covecatalogFlameBuyButton = this.add.image(889, 499, "covecatalog", "covecatalog/flameBuy");
 		covecatalogFlameBuyButton.setOrigin(0, 0);
+		addCatalogPrice(this, covecatalogFlameBuyButton, 400);
 
 		// covecatalogSecretButton
 		const covecatalogSecretButton = this.add.zone(838.5, 98.5, 101, 105);
+		addCatalogSecretStars(this, covecatalogSecretButton, "cove");
 
 		// covecatalogCloseButton
 		const covecatalogCloseButton = this.add.image(1060, 0, "covecatalog", "covecatalog/close");
@@ -71,13 +76,14 @@ export class CoveCatalogScene extends BaseScene {
 		const covecatalogSecretBuyButton = this.add.image(647, 638, "covecatalog", "covecatalog/secretBuy");
 		covecatalogSecretBuyButton.setOrigin(0, 0);
 		covecatalogSecretBuyButton.visible = false;
+		const covecatalogSecretBuyButtonPrice = addCatalogPrice(this, covecatalogSecretBuyButton, 800);
 
 		// covecatalogSecretCloseButton
 		const covecatalogSecretCloseButton = this.add.image(917, 222, "covecatalog", "covecatalog/secretX");
 		covecatalogSecretCloseButton.setOrigin(0, 0);
 		covecatalogSecretCloseButton.visible = false;
 
-		const secret = [covecatalogSecretOverlay, covecatalogSecretPanel, covecatalogSecretBuyButton, covecatalogSecretCloseButton];
+		const secret = [covecatalogSecretOverlay, covecatalogSecretPanel, covecatalogSecretBuyButton, covecatalogSecretBuyButtonPrice, covecatalogSecretCloseButton];
 
 		// Setting all interactives sprites starts here
 		covecatalogOverlay.setInteractive();
@@ -92,18 +98,15 @@ export class CoveCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		covecatalogDaisyBuyButton.on("pointerup", () => {
-			// TODO: buy item 701 (daisy surfboard)
-			showFeatureNotAdded();
+			buyCatalogItem(702);
 		});
 
 		covecatalogFlameBuyButton.on("pointerup", () => {
-			// TODO: buy item 702 (flame surfboard)
-			showFeatureNotAdded();
+			buyCatalogItem(701);
 		});
 
 		covecatalogSecretBuyButton.on("pointerup", () => {
-			// TODO: buy item 703 (silver surfboard)
-			showFeatureNotAdded();
+			buyCatalogItem(703);
 		});
 
 		covecatalogSecretButton.on("pointerup", () => {

@@ -20,9 +20,9 @@ export class TourGuideScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "tourguide",
-			paths: ["assets/closeups/tourguide/tourguide-pack.json"]
+			paths: ["assets/closeups/tourguide/tourguide.json"]
 		});
 
 		for(const font of TOUR_GUIDE_FONTS) {

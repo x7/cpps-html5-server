@@ -1,104 +1,104 @@
 {
-    "textures": [
+  "textures": [
+    {
+      "image": "fireinstructions-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 594,
+        "h": 841
+      },
+      "scale": 1,
+      "frames": [
         {
-            "image": "fireinstructions-0.webp",
-            "format": "RGBA8888",
-            "size": {
-                "w": 594,
-                "h": 841
-            },
-            "scale": 1,
-            "frames": [
-                {
-                    "filename": "fireinstructions/close",
-                    "frame": {
-                        "x": 532,
-                        "y": 0,
-                        "w": 62,
-                        "h": 62
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 62,
-                        "h": 62
-                    },
-                    "sourceSize": {
-                        "w": 62,
-                        "h": 62
-                    }
-                },
-                {
-                    "filename": "fireinstructions/paper",
-                    "frame": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 530,
-                        "h": 841
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 530,
-                        "h": 841
-                    },
-                    "sourceSize": {
-                        "w": 530,
-                        "h": 841
-                    }
-                },
-                {
-                    "filename": "fireinstructions/closeOver",
-                    "frame": {
-                        "x": 532,
-                        "y": 128,
-                        "w": 62,
-                        "h": 62
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 62,
-                        "h": 62
-                    },
-                    "sourceSize": {
-                        "w": 62,
-                        "h": 62
-                    }
-                },
-                {
-                    "filename": "fireinstructions/closeDown",
-                    "frame": {
-                        "x": 532,
-                        "y": 64,
-                        "w": 62,
-                        "h": 62
-                    },
-                    "rotated": false,
-                    "trimmed": true,
-                    "spriteSourceSize": {
-                        "x": 0,
-                        "y": 0,
-                        "w": 62,
-                        "h": 62
-                    },
-                    "sourceSize": {
-                        "w": 62,
-                        "h": 62
-                    }
-                }
-            ]
+          "filename": "fireinstructions/close",
+          "frame": {
+            "x": 532,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "fireinstructions/closeDown",
+          "frame": {
+            "x": 532,
+            "y": 128,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "fireinstructions/closeOver",
+          "frame": {
+            "x": 532,
+            "y": 64,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "fireinstructions/paper",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 530,
+            "h": 841
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 530,
+            "h": 841
+          },
+          "sourceSize": {
+            "w": 530,
+            "h": 841
+          }
         }
-    ],
-    "meta": {
-        "app": "Atlas Packer",
-        "version": "1.0.0",
-        "url": "https://github.com/x7/Atlas-Packer"
+      ]
     }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
 }

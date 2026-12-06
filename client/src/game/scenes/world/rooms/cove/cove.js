@@ -20,16 +20,16 @@ export class CoveScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "cove",
-			paths: ["assets/world/rooms/cove/cove-pack.json"]
+			paths: ["assets/world/rooms/cove/cove.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "cove-hit-triggers",
-			paths: ["assets/world/rooms/cove/cove-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/cove/cove-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -492,17 +492,18 @@ export class CoveScene extends RoomScene {
 
 		// coveCoveCatBtn
 		const coveCoveCatBtn = this.add.zone(1440.35, 890.5, 125.3, 107.8);
+		coveCoveCatBtn.setDepth(950000);
 
 		// coveCoveCatBtnUp
 		const coveCoveCatBtnUp = this.add.image(1383, 842.2, "cove", "Shape_590");
 		coveCoveCatBtnUp.setOrigin(0, 0);
-		coveCoveCatBtnUp.setDepth(311235);
+		coveCoveCatBtnUp.setDepth(950000);
 
 		// coveCoveCatBtnDownOver
 		const coveCoveCatBtnDownOver = this.add.image(1377.7, 837.7, "cove", "Shape_591");
 		coveCoveCatBtnDownOver.setOrigin(0, 0);
 		coveCoveCatBtnDownOver.visible = false;
-		coveCoveCatBtnDownOver.setDepth(311235);
+		coveCoveCatBtnDownOver.setDepth(950000);
 
 		// coveInterface594
 		const coveInterface594 = this.add.image(239, -81, "cove", "Shape_594");

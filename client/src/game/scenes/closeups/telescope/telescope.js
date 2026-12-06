@@ -11,9 +11,9 @@ export class TelescopeScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "telescope",
-			paths: ["assets/closeups/telescope/telescope-pack.json"]
+			paths: ["assets/closeups/telescope/telescope.json"]
 		});
 	}
 

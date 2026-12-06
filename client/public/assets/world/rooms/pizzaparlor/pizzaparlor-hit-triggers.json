@@ -1,1 +1,62 @@
-{"textures":[{"image":"pizzaparlor-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":42},"scale":1,"frames":[{"filename":"pizzaParlorPlazaTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":320,"h":40},"spriteSourceSize":{"x":0,"y":0,"w":320,"h":40},"frame":{"x":1,"y":1,"w":320,"h":40}},{"filename":"pizzaparlorPizzatronGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":170,"h":40},"spriteSourceSize":{"x":0,"y":0,"w":170,"h":40},"frame":{"x":322,"y":1,"w":170,"h":40}}]}]}
+{
+  "textures": [
+    {
+      "image": "pizzaparlor-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 320,
+        "h": 82
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "pizzaparlorPizzatronGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 42,
+            "w": 170,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 170,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 170,
+            "h": 40
+          }
+        },
+        {
+          "filename": "pizzaParlorPlazaTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 320,
+            "h": 40
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

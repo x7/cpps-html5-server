@@ -1,8 +1,8 @@
+import { addCatalogPrice, buyCatalogItem } from "../catalogHelper";
 import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_DOCKS } from "../../sceneNames";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class DocksCatalogScene extends BaseScene {
 	constructor() {
@@ -12,9 +12,9 @@ export class DocksCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "dockscatalog",
-			paths: ["assets/catalogs/docks/dockscatalog-pack.json"]
+			paths: ["assets/catalogs/docks/dockscatalog.json"]
 		});
 
 		this.assetManager.load({
@@ -37,10 +37,12 @@ export class DocksCatalogScene extends BaseScene {
 		// dockscatalogYellowBoardBuyButton
 		const dockscatalogYellowBoardBuyButton = this.add.image(744, 496, "dockscatalog", "dockscatalog/yellowBoardBuy");
 		dockscatalogYellowBoardBuyButton.setOrigin(0, 0);
+		addCatalogPrice(this, dockscatalogYellowBoardBuyButton, 300);
 
 		// dockscatalogPinkBoardBuyButton
 		const dockscatalogPinkBoardBuyButton = this.add.image(890, 494, "dockscatalog", "dockscatalog/pinkBoardBuy");
 		dockscatalogPinkBoardBuyButton.setOrigin(0, 0);
+		addCatalogPrice(this, dockscatalogPinkBoardBuyButton, 300);
 
 		// dockscatalogCloseButton
 		const dockscatalogCloseButton = this.add.image(1060, 0, "dockscatalog", "dockscatalog/close");
@@ -63,13 +65,11 @@ export class DocksCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		dockscatalogYellowBoardBuyButton.on("pointerup", () => {
-			// TODO: buy item 711 (yellow arrow wakeboard)
-			showFeatureNotAdded();
+			buyCatalogItem(711);
 		});
 
 		dockscatalogPinkBoardBuyButton.on("pointerup", () => {
-			// TODO: buy item 712 (pink striped wakeboard)
-			showFeatureNotAdded();
+			buyCatalogItem(712);
 		});
 
 		dockscatalogCloseButton.on("pointerup", () => {

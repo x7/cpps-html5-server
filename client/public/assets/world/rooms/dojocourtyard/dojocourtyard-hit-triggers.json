@@ -1,1 +1,62 @@
-{"textures":[{"image":"dojocourtyard-hit-triggers.webp","format":"RGBA8888","size":{"w":520,"h":285},"scale":1,"frames":[{"filename":"dojoCourtyardDojoTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":298,"h":112},"spriteSourceSize":{"x":0,"y":0,"w":298,"h":112},"frame":{"x":1,"y":172,"w":298,"h":112}},{"filename":"dojoCourtyardMineShackTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":518,"h":170},"spriteSourceSize":{"x":0,"y":0,"w":518,"h":170},"frame":{"x":1,"y":1,"w":518,"h":170}}]}]}
+{
+  "textures": [
+    {
+      "image": "dojocourtyard-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 517,
+        "h": 283
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "dojoCourtyardDojoTrigger",
+          "frame": {
+            "x": 0,
+            "y": 171,
+            "w": 297,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 297,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 112
+          }
+        },
+        {
+          "filename": "dojoCourtyardMineShackTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 517,
+            "h": 169
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 517,
+            "h": 169
+          },
+          "sourceSize": {
+            "w": 518,
+            "h": 170
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

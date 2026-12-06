@@ -1,1 +1,62 @@
-{"textures":[{"image":"cove-hit-triggers.webp","format":"RGBA8888","size":{"w":512,"h":204},"scale":1,"frames":[{"filename":"coveWavesGameTrigger","rotated":false,"trimmed":false,"sourceSize":{"w":212,"h":202},"spriteSourceSize":{"x":0,"y":0,"w":212,"h":202},"frame":{"x":1,"y":1,"w":212,"h":202}},{"filename":"coveForestExit","rotated":false,"trimmed":false,"sourceSize":{"w":212,"h":82},"spriteSourceSize":{"x":0,"y":0,"w":212,"h":82},"frame":{"x":214,"y":1,"w":212,"h":82}}]}]}
+{
+  "textures": [
+    {
+      "image": "cove-hit-triggers-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 211,
+        "h": 286
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "coveForestExit",
+          "frame": {
+            "x": 0,
+            "y": 204,
+            "w": 211,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 211,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 212,
+            "h": 82
+          }
+        },
+        {
+          "filename": "coveWavesGameTrigger",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 211,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 211,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 212,
+            "h": 202
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

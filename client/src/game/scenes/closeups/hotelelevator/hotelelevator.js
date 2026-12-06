@@ -12,9 +12,9 @@ export class HotelElevatorScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "hotelelevator",
-			paths: ["assets/closeups/hotelelevator/hotelelevator-pack.json"]
+			paths: ["assets/closeups/hotelelevator/hotelelevator.json"]
 		});
 	}
 

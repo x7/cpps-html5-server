@@ -9,7 +9,6 @@ import org.awesome.util.JsonUtil;
 import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Map;
@@ -43,24 +42,17 @@ public class InventoryModal {
         }
 
         int added = seedItems(connection);
-        System.out.println("Tables 'items' and 'inventory' are ready. Added " + added + " items");
+        System.out.println("Tables 'items' and 'inventory' are ready. Synced " + added + " items from items.json");
     }
 
     private static int seedItems(Connection connection) throws SQLException {
-        try(Statement statement = connection.createStatement(); ResultSet resultSet = statement.executeQuery("SELECT COUNT(*) FROM items")) {
-            resultSet.next();
-            if(resultSet.getInt(1) > 0) {
-                return 0;
-            }
-        }
-
         JsonNode items = JsonUtil.readJsonFile(itemsFile);
         if(items == null) {
             System.out.println("Couldn't read items.json, items table is empty");
             return 0;
         }
 
-        String sql = "INSERT INTO items (id, name, type, cost, member) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING";
+        String sql = "INSERT INTO items (id, name, type, cost, member) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, type = EXCLUDED.type, cost = EXCLUDED.cost, member = EXCLUDED.member";
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             for(Map.Entry<String, JsonNode> entry : items.properties()) {
                 JsonNode item = entry.getValue();

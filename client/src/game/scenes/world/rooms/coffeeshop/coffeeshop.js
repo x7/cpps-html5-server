@@ -31,16 +31,16 @@ export class CoffeeShopScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "coffeeshop",
-			paths: ["assets/world/rooms/coffeeshop/coffeeshop-pack.json"]
+			paths: ["assets/world/rooms/coffeeshop/coffeeshop.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "coffeeshop-hit-triggers",
-			paths: ["assets/world/rooms/coffeeshop/coffeeshop-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/coffeeshop/coffeeshop-hit-triggers.json"]
 		});
 
 		this.assetManager.load({

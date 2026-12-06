@@ -2,8 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../baseScene";
 import { SCENE_CATALOG_SKATE_PARK } from "../../sceneNames";
-import { turnCatalogPage } from "../catalogHelper";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+import { addCatalogTagIcons, buyCatalogItem, turnCatalogPage, loadCatalogTagIcons } from "../catalogHelper";
 
 export class SkateParkCatalogScene extends BaseScene {
 	constructor() {
@@ -13,9 +12,9 @@ export class SkateParkCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "sportcatalog",
-			paths: ["assets/catalogs/skatepark/sportcatalog-pack.json"]
+			paths: ["assets/catalogs/skatepark/sportcatalog.json"]
 		});
 
 		this.assetManager.load({
@@ -24,6 +23,8 @@ export class SkateParkCatalogScene extends BaseScene {
 			name: "cpBurbankSmallBold",
 			paths: ["assets/fonts/cpBurbankSmallBold.ttf"]
 		});
+
+		loadCatalogTagIcons(this);
 	}
 
 	createContent() {
@@ -304,11 +305,12 @@ export class SkateParkCatalogScene extends BaseScene {
 		skateparkcatalogCoverCoins.setOrigin(0, 0);
 
 		// skateparkcatalogCoverCoinsText
-		const skateparkcatalogCoverCoinsText = this.add.text(635.7, 935.6, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		const skateparkcatalogCoverCoinsText = this.add.text(637, 923.5, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontStyle: "italic",
 			fontSize: "26px",
-			color: "#663300"
+			color: "#663300",
+			padding: { x: 6 }
 		});
 		skateparkcatalogCoverCoinsText.setOrigin(0.5, 0.5);
 
@@ -318,11 +320,12 @@ export class SkateParkCatalogScene extends BaseScene {
 		skateparkcatalogCoins.visible = false;
 
 		// skateparkcatalogCoinsText
-		const skateparkcatalogCoinsText = this.add.text(968, 935.6, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
+		const skateparkcatalogCoinsText = this.add.text(970, 923.5, "Your Coins: " + ClientPenguin.getClient().getCoins().toLocaleString("en-US"), {
 			fontFamily: "cpBurbankSmallBold",
 			fontStyle: "italic",
 			fontSize: "26px",
-			color: "#663300"
+			color: "#663300",
+			padding: { x: 6 }
 		});
 		skateparkcatalogCoinsText.setOrigin(0.5, 0.5);
 		skateparkcatalogCoinsText.visible = false;
@@ -342,6 +345,49 @@ export class SkateParkCatalogScene extends BaseScene {
 			[skateparkcatalogPage12, skateparkcatalogItem4090BuyButton, skateparkcatalogItem4089BuyButton, skateparkcatalogItem313BuyButton, skateparkcatalogItem372BuyButton, skateparkcatalogPreviousButton, skateparkcatalogNextButton, skateparkcatalogCloseButton, skateparkcatalogCoins, skateparkcatalogCoinsText],
 			[skateparkcatalogPage13, skateparkcatalogBackCoverPreviousButton, skateparkcatalogBackCoverCloseButton]
 		];
+
+		addCatalogTagIcons(this, pages, [
+			skateparkcatalogItem3002BuyButton,
+			skateparkcatalogItem722BuyButton,
+			skateparkcatalogItem1907BuyButton,
+			skateparkcatalogItem1906BuyButton,
+			skateparkcatalogItem5472BuyButton,
+			skateparkcatalogItem5473BuyButton,
+			skateparkcatalogItem5474BuyButton,
+			skateparkcatalogItem5471BuyButton,
+			skateparkcatalogItem24204BuyButton,
+			skateparkcatalogItem24191BuyButton,
+			skateparkcatalogItem4347BuyButton,
+			skateparkcatalogItem4348BuyButton,
+			skateparkcatalogItem4349BuyButton,
+			skateparkcatalogItem4350BuyButton,
+			skateparkcatalogItem4091BuyButton,
+			skateparkcatalogItem727BuyButton,
+			skateparkcatalogItem255BuyButton,
+			skateparkcatalogItem254BuyButton,
+			skateparkcatalogItem4116BuyButton,
+			skateparkcatalogItem658BuyButton,
+			skateparkcatalogItem671BuyButton,
+			skateparkcatalogItem1079BuyButton,
+			skateparkcatalogItem5136BuyButton,
+			skateparkcatalogItem329BuyButton,
+			skateparkcatalogItem5048BuyButton,
+			skateparkcatalogItem462BuyButton,
+			skateparkcatalogItem721BuyButton,
+			skateparkcatalogItem1078BuyButton,
+			skateparkcatalogItem4115BuyButton,
+			skateparkcatalogItem720BuyButton,
+			skateparkcatalogItem463BuyButton,
+			skateparkcatalogItem726BuyButton,
+			skateparkcatalogItem5091BuyButton,
+			skateparkcatalogItem5093BuyButton,
+			skateparkcatalogItem5094BuyButton,
+			skateparkcatalogItem5092BuyButton,
+			skateparkcatalogItem4090BuyButton,
+			skateparkcatalogItem4089BuyButton,
+			skateparkcatalogItem313BuyButton,
+			skateparkcatalogItem372BuyButton
+		], []);
 
 		// Setting all interactives sprites starts here
 		skateparkcatalogOverlay.setInteractive();
@@ -400,223 +446,179 @@ export class SkateParkCatalogScene extends BaseScene {
 
 		// All interactive events start here
 		skateparkcatalogItem958BuyButton.on("pointerup", () => {
-			// TODO: buy item 958
-			showFeatureNotAdded();
+			buyCatalogItem(958);
 		});
 
 		skateparkcatalogItem993BuyButton.on("pointerup", () => {
-			// TODO: buy item 993
-			showFeatureNotAdded();
+			buyCatalogItem(993);
 		});
 
 		skateparkcatalogItem918BuyButton.on("pointerup", () => {
-			// TODO: buy item 918
-			showFeatureNotAdded();
+			buyCatalogItem(918);
 		});
 
 		skateparkcatalogItem920BuyButton.on("pointerup", () => {
-			// TODO: buy item 920
-			showFeatureNotAdded();
+			buyCatalogItem(920);
 		});
 
 		skateparkcatalogItem3002BuyButton.on("pointerup", () => {
-			// TODO: buy item 3002
-			showFeatureNotAdded();
+			buyCatalogItem(3002);
 		});
 
 		skateparkcatalogItem722BuyButton.on("pointerup", () => {
-			// TODO: buy item 722
-			showFeatureNotAdded();
+			buyCatalogItem(722);
 		});
 
 		skateparkcatalogItem1907BuyButton.on("pointerup", () => {
-			// TODO: buy item 1907
-			showFeatureNotAdded();
+			buyCatalogItem(1907);
 		});
 
 		skateparkcatalogItem1906BuyButton.on("pointerup", () => {
-			// TODO: buy item 1906
-			showFeatureNotAdded();
+			buyCatalogItem(1906);
 		});
 
 		skateparkcatalogItem5472BuyButton.on("pointerup", () => {
-			// TODO: buy item 5472
-			showFeatureNotAdded();
+			buyCatalogItem(5472);
 		});
 
 		skateparkcatalogItem5473BuyButton.on("pointerup", () => {
-			// TODO: buy item 5473
-			showFeatureNotAdded();
+			buyCatalogItem(5473);
 		});
 
 		skateparkcatalogItem5474BuyButton.on("pointerup", () => {
-			// TODO: buy item 5474
-			showFeatureNotAdded();
+			buyCatalogItem(5474);
 		});
 
 		skateparkcatalogItem5471BuyButton.on("pointerup", () => {
-			// TODO: buy item 5471
-			showFeatureNotAdded();
+			buyCatalogItem(5471);
 		});
 
 		skateparkcatalogItem24204BuyButton.on("pointerup", () => {
-			// TODO: buy item 24204
-			showFeatureNotAdded();
+			buyCatalogItem(24204);
 		});
 
 		skateparkcatalogItem24191BuyButton.on("pointerup", () => {
-			// TODO: buy item 24191
-			showFeatureNotAdded();
+			buyCatalogItem(24191);
 		});
 
 		skateparkcatalogItem4347BuyButton.on("pointerup", () => {
-			// TODO: buy item 4347
-			showFeatureNotAdded();
+			buyCatalogItem(4347);
 		});
 
 		skateparkcatalogItem4348BuyButton.on("pointerup", () => {
-			// TODO: buy item 4348
-			showFeatureNotAdded();
+			buyCatalogItem(4348);
 		});
 
 		skateparkcatalogItem4349BuyButton.on("pointerup", () => {
-			// TODO: buy item 4349
-			showFeatureNotAdded();
+			buyCatalogItem(4349);
 		});
 
 		skateparkcatalogItem4350BuyButton.on("pointerup", () => {
-			// TODO: buy item 4350
-			showFeatureNotAdded();
+			buyCatalogItem(4350);
 		});
 
 		skateparkcatalogItem4091BuyButton.on("pointerup", () => {
-			// TODO: buy item 4091
-			showFeatureNotAdded();
+			buyCatalogItem(4091);
 		});
 
 		skateparkcatalogItem727BuyButton.on("pointerup", () => {
-			// TODO: buy item 727
-			showFeatureNotAdded();
+			buyCatalogItem(727);
 		});
 
 		skateparkcatalogItem255BuyButton.on("pointerup", () => {
-			// TODO: buy item 255
-			showFeatureNotAdded();
+			buyCatalogItem(255);
 		});
 
 		skateparkcatalogItem254BuyButton.on("pointerup", () => {
-			// TODO: buy item 254
-			showFeatureNotAdded();
+			buyCatalogItem(254);
 		});
 
 		skateparkcatalogItem4116BuyButton.on("pointerup", () => {
-			// TODO: buy item 4116
-			showFeatureNotAdded();
+			buyCatalogItem(4116);
 		});
 
 		skateparkcatalogItem658BuyButton.on("pointerup", () => {
-			// TODO: buy item 658
-			showFeatureNotAdded();
+			buyCatalogItem(658);
 		});
 
 		skateparkcatalogItem671BuyButton.on("pointerup", () => {
-			// TODO: buy item 671
-			showFeatureNotAdded();
+			buyCatalogItem(671);
 		});
 
 		skateparkcatalogItem1079BuyButton.on("pointerup", () => {
-			// TODO: buy item 1079
-			showFeatureNotAdded();
+			buyCatalogItem(1079);
 		});
 
 		skateparkcatalogItem5136BuyButton.on("pointerup", () => {
-			// TODO: buy item 5136
-			showFeatureNotAdded();
+			buyCatalogItem(5136);
 		});
 
 		skateparkcatalogItem329BuyButton.on("pointerup", () => {
-			// TODO: buy item 329
-			showFeatureNotAdded();
+			buyCatalogItem(329);
 		});
 
 		skateparkcatalogItem5048BuyButton.on("pointerup", () => {
-			// TODO: buy item 5048
-			showFeatureNotAdded();
+			buyCatalogItem(5048);
 		});
 
 		skateparkcatalogItem462BuyButton.on("pointerup", () => {
-			// TODO: buy item 462
-			showFeatureNotAdded();
+			buyCatalogItem(462);
 		});
 
 		skateparkcatalogItem721BuyButton.on("pointerup", () => {
-			// TODO: buy item 721
-			showFeatureNotAdded();
+			buyCatalogItem(721);
 		});
 
 		skateparkcatalogItem1078BuyButton.on("pointerup", () => {
-			// TODO: buy item 1078
-			showFeatureNotAdded();
+			buyCatalogItem(1078);
 		});
 
 		skateparkcatalogItem4115BuyButton.on("pointerup", () => {
-			// TODO: buy item 4115
-			showFeatureNotAdded();
+			buyCatalogItem(4115);
 		});
 
 		skateparkcatalogItem720BuyButton.on("pointerup", () => {
-			// TODO: buy item 720
-			showFeatureNotAdded();
+			buyCatalogItem(720);
 		});
 
 		skateparkcatalogItem463BuyButton.on("pointerup", () => {
-			// TODO: buy item 463
-			showFeatureNotAdded();
+			buyCatalogItem(463);
 		});
 
 		skateparkcatalogItem726BuyButton.on("pointerup", () => {
-			// TODO: buy item 726
-			showFeatureNotAdded();
+			buyCatalogItem(726);
 		});
 
 		skateparkcatalogItem5091BuyButton.on("pointerup", () => {
-			// TODO: buy item 5091
-			showFeatureNotAdded();
+			buyCatalogItem(5091);
 		});
 
 		skateparkcatalogItem5093BuyButton.on("pointerup", () => {
-			// TODO: buy item 5093
-			showFeatureNotAdded();
+			buyCatalogItem(5093);
 		});
 
 		skateparkcatalogItem5094BuyButton.on("pointerup", () => {
-			// TODO: buy item 5094
-			showFeatureNotAdded();
+			buyCatalogItem(5094);
 		});
 
 		skateparkcatalogItem5092BuyButton.on("pointerup", () => {
-			// TODO: buy item 5092
-			showFeatureNotAdded();
+			buyCatalogItem(5092);
 		});
 
 		skateparkcatalogItem4090BuyButton.on("pointerup", () => {
-			// TODO: buy item 4090
-			showFeatureNotAdded();
+			buyCatalogItem(4090);
 		});
 
 		skateparkcatalogItem4089BuyButton.on("pointerup", () => {
-			// TODO: buy item 4089
-			showFeatureNotAdded();
+			buyCatalogItem(4089);
 		});
 
 		skateparkcatalogItem313BuyButton.on("pointerup", () => {
-			// TODO: buy item 313
-			showFeatureNotAdded();
+			buyCatalogItem(313);
 		});
 
 		skateparkcatalogItem372BuyButton.on("pointerup", () => {
-			// TODO: buy item 372
-			showFeatureNotAdded();
+			buyCatalogItem(372);
 		});
 
 		skateparkcatalogCoverNextButton.on("pointerup", () => {

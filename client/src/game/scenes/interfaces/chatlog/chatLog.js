@@ -11,9 +11,9 @@ export class InterfaceChatLogScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "chatlog",
-            paths: ["assets/interfaces/chatlog/chatlog-pack.json"]
+            paths: ["assets/interfaces/chatlog/chatlog.json"]
         });
 
         this.assetManager.load({

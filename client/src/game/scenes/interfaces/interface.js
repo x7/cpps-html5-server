@@ -22,9 +22,9 @@ export class InterfaceScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "interface",
-            paths: ["assets/interfaces/ui/interface-pack.json"]
+            paths: ["assets/interfaces/ui/interface.json"]
         });
 
         this.assetManager.load({
@@ -36,9 +36,9 @@ export class InterfaceScene extends BaseScene {
 
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "crosshair",
-            paths: ["assets/interfaces/crosshair/crosshair-pack.json"]
+            paths: ["assets/interfaces/crosshair/crosshair.json"]
         });
 
         this.assetManager.load({

@@ -10,9 +10,9 @@ export class InterfaceModeratorScene extends BaseScene {
     preloadContent() {
         this.assetManager.load({
             scene: this,
-            type: ASSET_TYPES.PACK,
+            type: ASSET_TYPES.MULTIATLAS,
             name: "moderator",
-            paths: ["assets/interfaces/moderator/moderator-pack.json"]
+            paths: ["assets/interfaces/moderator/moderator.json"]
         });
     }
 

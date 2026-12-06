@@ -28,9 +28,9 @@ export class AdoptCatalogScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "adoptcatalog",
-			paths: ["assets/catalogs/adopt/adoptcatalog-pack.json"]
+			paths: ["assets/catalogs/adopt/adoptcatalog.json"]
 		});
 
 		this.assetManager.load({

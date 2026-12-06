@@ -4,7 +4,7 @@
  "objects": [
   {
    "id": "o1",
-   "name": "rockhoppernote_blocker",
+   "name": "rockhoppernoteBlocker",
    "x": 760,
    "y": 480,
    "angle": 0,
@@ -19,11 +19,12 @@
    "fill": "#000000",
    "fillAlpha": 0.001,
    "stroke": "#ffffff",
+   "strokeAlpha": 1,
    "strokeWidth": 0
   },
   {
    "id": "o2",
-   "name": "rockhoppernote_note",
+   "name": "rockhoppernoteNote",
    "x": 415,
    "y": 42,
    "angle": 0,
@@ -33,7 +34,7 @@
    "scaleX": 1,
    "scaleY": 1,
    "type": "image",
-   "asset": "assets/closeups/rockhoppernote/rockhoppernote.json",
+   "asset": "assets/rockhoppernote.json",
    "frame": "rockhoppernote/note",
    "originX": 0,
    "originY": 0,
@@ -43,7 +44,7 @@
   },
   {
    "id": "o3",
-   "name": "rockhoppernote_close_button",
+   "name": "rockhoppernoteCloseButton",
    "x": 1019,
    "y": 49,
    "angle": 0,
@@ -53,7 +54,7 @@
    "scaleX": 1,
    "scaleY": 1,
    "type": "image",
-   "asset": "assets/closeups/rockhoppernote/rockhoppernote.json",
+   "asset": "assets/rockhoppernote.json",
    "frame": "rockhoppernote/close",
    "originX": 0,
    "originY": 0,

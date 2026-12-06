@@ -18,16 +18,16 @@ export class DojoCourtYardScene extends RoomScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojocourtyard",
-			paths: ["assets/world/rooms/dojocourtyard/dojocourtyard-pack.json"]
+			paths: ["assets/world/rooms/dojocourtyard/dojocourtyard.json"]
 		});
 
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojocourtyard-hit-triggers",
-			paths: ["assets/world/rooms/dojocourtyard/dojocourtyard-hit-triggers-pack.json"]
+			paths: ["assets/world/rooms/dojocourtyard/dojocourtyard-hit-triggers.json"]
 		});
 
 		this.assetManager.load({
@@ -156,12 +156,14 @@ export class DojoCourtYardScene extends RoomScene {
 		const dojocourtyardCardIconBtn = this.add.image(1342.4, 819.5, "dojocourtyard", "Shape_408");
 		dojocourtyardCardIconBtn.setOrigin(0, 0);
 		dojocourtyardCardIconBtn.alpha = 0.001;
+		dojocourtyardCardIconBtn.setDepth(950000);
 
 		// dojocourtyardCardIconBtnUp
 		const dojocourtyardCardIconBtnUp = this.add.image(1350.9, 820.9, "dojocourtyard", "DefineSprite_405");
 		dojocourtyardCardIconBtnUp.setOrigin(0, 0);
 		dojocourtyardCardIconBtnUp.scaleX = 0.7;
 		dojocourtyardCardIconBtnUp.scaleY = 0.7;
+		dojocourtyardCardIconBtnUp.setDepth(950000);
 
 		// dojocourtyardCardIconBtnDownOver
 		const dojocourtyardCardIconBtnDownOver = this.add.image(1344.67, 818.45, "dojocourtyard", "DefineSprite_407");
@@ -169,6 +171,7 @@ export class DojoCourtYardScene extends RoomScene {
 		dojocourtyardCardIconBtnDownOver.scaleX = 0.7;
 		dojocourtyardCardIconBtnDownOver.scaleY = 0.7;
 		dojocourtyardCardIconBtnDownOver.visible = false;
+		dojocourtyardCardIconBtnDownOver.setDepth(950000);
 
 		// dojocourtyardInterface410
 		const dojocourtyardInterface410 = this.add.image(239, -81, "dojocourtyard", "Shape_410");

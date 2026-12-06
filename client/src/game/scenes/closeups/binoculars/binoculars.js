@@ -12,9 +12,9 @@ export class BinocularsScene extends BaseScene {
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
-			type: ASSET_TYPES.PACK,
+			type: ASSET_TYPES.MULTIATLAS,
 			name: "binoculars",
-			paths: ["assets/closeups/binoculars/binoculars-pack.json"]
+			paths: ["assets/closeups/binoculars/binoculars.json"]
 		});
 	}
 
