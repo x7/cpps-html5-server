@@ -1,0 +1,1953 @@
+{
+  "textures": [
+    {
+      "image": "pizza-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2048,
+        "h": 2048
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_7",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1522,
+            "h": 962
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1522,
+            "h": 962
+          },
+          "sourceSize": {
+            "w": 1522,
+            "h": 962
+          }
+        },
+        {
+          "filename": "DefineSprite_48",
+          "frame": {
+            "x": 1755,
+            "y": 1862,
+            "w": 118,
+            "h": 179
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 118,
+            "h": 179
+          },
+          "sourceSize": {
+            "w": 118,
+            "h": 179
+          }
+        },
+        {
+          "filename": "DefineSprite_62",
+          "frame": {
+            "x": 1524,
+            "y": 231,
+            "w": 298,
+            "h": 277
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 277
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 277
+          }
+        },
+        {
+          "filename": "DefineSprite_68/DefineSprite_68_0001",
+          "frame": {
+            "x": 1824,
+            "y": 368,
+            "w": 42,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 30,
+            "w": 42,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_68/DefineSprite_68_0002",
+          "frame": {
+            "x": 2005,
+            "y": 1500,
+            "w": 42,
+            "h": 115
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 22,
+            "w": 42,
+            "h": 115
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_68/DefineSprite_68_0003",
+          "frame": {
+            "x": 1875,
+            "y": 1862,
+            "w": 42,
+            "h": 125
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 12,
+            "w": 42,
+            "h": 125
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_68/DefineSprite_68_0004",
+          "frame": {
+            "x": 2005,
+            "y": 1365,
+            "w": 42,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 42,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_68/DefineSprite_68_0005",
+          "frame": {
+            "x": 1824,
+            "y": 231,
+            "w": 42,
+            "h": 135
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 42,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_70",
+          "frame": {
+            "x": 1881,
+            "y": 0,
+            "w": 153,
+            "h": 413
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 153,
+            "h": 413
+          },
+          "sourceSize": {
+            "w": 153,
+            "h": 413
+          }
+        },
+        {
+          "filename": "DefineSprite_72",
+          "frame": {
+            "x": 1803,
+            "y": 510,
+            "w": 245,
+            "h": 853
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 245,
+            "h": 853
+          },
+          "sourceSize": {
+            "w": 245,
+            "h": 853
+          }
+        },
+        {
+          "filename": "DefineSprite_74",
+          "frame": {
+            "x": 1521,
+            "y": 1017,
+            "w": 250,
+            "h": 187
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 250,
+            "h": 187
+          },
+          "sourceSize": {
+            "w": 250,
+            "h": 187
+          }
+        },
+        {
+          "filename": "DefineSprite_80/DefineSprite_80_0001",
+          "frame": {
+            "x": 675,
+            "y": 1922,
+            "w": 82,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 82,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 82,
+            "h": 74
+          }
+        },
+        {
+          "filename": "DefineSprite_80/DefineSprite_80_0002",
+          "frame": {
+            "x": 675,
+            "y": 1922,
+            "w": 82,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 82,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 82,
+            "h": 74
+          }
+        },
+        {
+          "filename": "DefineSprite_80/DefineSprite_80_0003",
+          "frame": {
+            "x": 423,
+            "y": 1922,
+            "w": 82,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 82,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 82,
+            "h": 74
+          }
+        },
+        {
+          "filename": "DefineSprite_80/DefineSprite_80_0004",
+          "frame": {
+            "x": 423,
+            "y": 1922,
+            "w": 82,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 82,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 82,
+            "h": 74
+          }
+        },
+        {
+          "filename": "DefineSprite_80/DefineSprite_80_0005",
+          "frame": {
+            "x": 507,
+            "y": 1922,
+            "w": 82,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 82,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 82,
+            "h": 74
+          }
+        },
+        {
+          "filename": "DefineSprite_80/DefineSprite_80_0006",
+          "frame": {
+            "x": 507,
+            "y": 1922,
+            "w": 82,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 82,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 82,
+            "h": 74
+          }
+        },
+        {
+          "filename": "DefineSprite_80/DefineSprite_80_0007",
+          "frame": {
+            "x": 591,
+            "y": 1922,
+            "w": 82,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 82,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 82,
+            "h": 74
+          }
+        },
+        {
+          "filename": "DefineSprite_80/DefineSprite_80_0008",
+          "frame": {
+            "x": 591,
+            "y": 1922,
+            "w": 82,
+            "h": 74
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 82,
+            "h": 74
+          },
+          "sourceSize": {
+            "w": 82,
+            "h": 74
+          }
+        },
+        {
+          "filename": "DefineSprite_99",
+          "frame": {
+            "x": 1524,
+            "y": 0,
+            "w": 355,
+            "h": 229
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 34,
+            "w": 355,
+            "h": 229
+          },
+          "sourceSize": {
+            "w": 355,
+            "h": 263
+          }
+        },
+        {
+          "filename": "DefineSprite_109/DefineSprite_109_0001",
+          "frame": {
+            "x": 178,
+            "y": 1922,
+            "w": 131,
+            "h": 51
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 131,
+            "h": 51
+          },
+          "sourceSize": {
+            "w": 131,
+            "h": 51
+          }
+        },
+        {
+          "filename": "DefineSprite_111",
+          "frame": {
+            "x": 1524,
+            "y": 510,
+            "w": 277,
+            "h": 147
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 277,
+            "h": 147
+          },
+          "sourceSize": {
+            "w": 277,
+            "h": 147
+          }
+        },
+        {
+          "filename": "DefineSprite_112",
+          "frame": {
+            "x": 0,
+            "y": 1922,
+            "w": 176,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 176,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 112
+          }
+        },
+        {
+          "filename": "pizza60222Idle0001",
+          "frame": {
+            "x": 759,
+            "y": 1964,
+            "w": 6,
+            "h": 21
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 6,
+            "h": 21
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0002",
+          "frame": {
+            "x": 759,
+            "y": 1964,
+            "w": 6,
+            "h": 21
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 6,
+            "h": 21
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0003",
+          "frame": {
+            "x": 785,
+            "y": 1938,
+            "w": 8,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 8,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0004",
+          "frame": {
+            "x": 785,
+            "y": 1938,
+            "w": 8,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 8,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0005",
+          "frame": {
+            "x": 767,
+            "y": 1964,
+            "w": 6,
+            "h": 16
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 16
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0006",
+          "frame": {
+            "x": 767,
+            "y": 1964,
+            "w": 6,
+            "h": 16
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 16
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0007",
+          "frame": {
+            "x": 423,
+            "y": 1998,
+            "w": 4,
+            "h": 22
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 4,
+            "h": 22
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0008",
+          "frame": {
+            "x": 423,
+            "y": 1998,
+            "w": 4,
+            "h": 22
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 4,
+            "h": 22
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0009",
+          "frame": {
+            "x": 775,
+            "y": 1958,
+            "w": 6,
+            "h": 15
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 15
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0010",
+          "frame": {
+            "x": 775,
+            "y": 1958,
+            "w": 6,
+            "h": 15
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 15
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0011",
+          "frame": {
+            "x": 795,
+            "y": 1938,
+            "w": 6,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0012",
+          "frame": {
+            "x": 795,
+            "y": 1938,
+            "w": 6,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0013",
+          "frame": {
+            "x": 775,
+            "y": 1938,
+            "w": 8,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 8,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza60222Idle0014",
+          "frame": {
+            "x": 775,
+            "y": 1938,
+            "w": 8,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 8,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0001",
+          "frame": {
+            "x": 759,
+            "y": 1964,
+            "w": 6,
+            "h": 21
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 6,
+            "h": 21
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0002",
+          "frame": {
+            "x": 759,
+            "y": 1964,
+            "w": 6,
+            "h": 21
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 6,
+            "h": 21
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0003",
+          "frame": {
+            "x": 785,
+            "y": 1938,
+            "w": 8,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 8,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0004",
+          "frame": {
+            "x": 785,
+            "y": 1938,
+            "w": 8,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 8,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0005",
+          "frame": {
+            "x": 767,
+            "y": 1964,
+            "w": 6,
+            "h": 16
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 16
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0006",
+          "frame": {
+            "x": 767,
+            "y": 1964,
+            "w": 6,
+            "h": 16
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 16
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0007",
+          "frame": {
+            "x": 423,
+            "y": 1998,
+            "w": 4,
+            "h": 22
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 4,
+            "h": 22
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0008",
+          "frame": {
+            "x": 423,
+            "y": 1998,
+            "w": 4,
+            "h": 22
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 4,
+            "h": 22
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0009",
+          "frame": {
+            "x": 775,
+            "y": 1958,
+            "w": 6,
+            "h": 15
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 15
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0010",
+          "frame": {
+            "x": 775,
+            "y": 1958,
+            "w": 6,
+            "h": 15
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 15
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0011",
+          "frame": {
+            "x": 795,
+            "y": 1938,
+            "w": 6,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0012",
+          "frame": {
+            "x": 795,
+            "y": 1938,
+            "w": 6,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0013",
+          "frame": {
+            "x": 775,
+            "y": 1938,
+            "w": 8,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 8,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6022Idle0014",
+          "frame": {
+            "x": 775,
+            "y": 1938,
+            "w": 8,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 8,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza602Idle0001",
+          "frame": {
+            "x": 1755,
+            "y": 1702,
+            "w": 169,
+            "h": 158
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 169,
+            "h": 158
+          },
+          "sourceSize": {
+            "w": 169,
+            "h": 158
+          }
+        },
+        {
+          "filename": "pizza6032Idle0001",
+          "frame": {
+            "x": 759,
+            "y": 1964,
+            "w": 6,
+            "h": 21
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 6,
+            "h": 21
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0002",
+          "frame": {
+            "x": 759,
+            "y": 1964,
+            "w": 6,
+            "h": 21
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 6,
+            "h": 21
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0003",
+          "frame": {
+            "x": 785,
+            "y": 1938,
+            "w": 8,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 8,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0004",
+          "frame": {
+            "x": 785,
+            "y": 1938,
+            "w": 8,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 8,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0005",
+          "frame": {
+            "x": 767,
+            "y": 1964,
+            "w": 6,
+            "h": 16
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 16
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0006",
+          "frame": {
+            "x": 767,
+            "y": 1964,
+            "w": 6,
+            "h": 16
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 6,
+            "h": 16
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0007",
+          "frame": {
+            "x": 423,
+            "y": 1998,
+            "w": 4,
+            "h": 22
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 4,
+            "h": 22
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0008",
+          "frame": {
+            "x": 423,
+            "y": 1998,
+            "w": 4,
+            "h": 22
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 4,
+            "h": 22
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0009",
+          "frame": {
+            "x": 775,
+            "y": 1958,
+            "w": 6,
+            "h": 15
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 15
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0010",
+          "frame": {
+            "x": 775,
+            "y": 1958,
+            "w": 6,
+            "h": 15
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 7,
+            "w": 6,
+            "h": 15
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0011",
+          "frame": {
+            "x": 795,
+            "y": 1938,
+            "w": 6,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0012",
+          "frame": {
+            "x": 795,
+            "y": 1938,
+            "w": 6,
+            "h": 17
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 17
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0013",
+          "frame": {
+            "x": 775,
+            "y": 1938,
+            "w": 8,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 8,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza6032Idle0014",
+          "frame": {
+            "x": 775,
+            "y": 1938,
+            "w": 8,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 8,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 8,
+            "h": 22
+          }
+        },
+        {
+          "filename": "pizza603Idle0001",
+          "frame": {
+            "x": 1755,
+            "y": 1702,
+            "w": 169,
+            "h": 158
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 169,
+            "h": 158
+          },
+          "sourceSize": {
+            "w": 169,
+            "h": 158
+          }
+        },
+        {
+          "filename": "pizza60Idle0001",
+          "frame": {
+            "x": 1755,
+            "y": 1702,
+            "w": 169,
+            "h": 158
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 169,
+            "h": 158
+          },
+          "sourceSize": {
+            "w": 169,
+            "h": 158
+          }
+        },
+        {
+          "filename": "pizzaBackgroundIdle0001",
+          "frame": {
+            "x": 0,
+            "y": 964,
+            "w": 1519,
+            "h": 956
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1519,
+            "h": 956
+          },
+          "sourceSize": {
+            "w": 1519,
+            "h": 956
+          }
+        },
+        {
+          "filename": "Shape_26",
+          "frame": {
+            "x": 759,
+            "y": 1922,
+            "w": 14,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 14,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 14,
+            "h": 40
+          }
+        },
+        {
+          "filename": "Shape_27",
+          "frame": {
+            "x": 807,
+            "y": 1922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "Shape_28",
+          "frame": {
+            "x": 775,
+            "y": 1922,
+            "w": 14,
+            "h": 14
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 14,
+            "h": 14
+          },
+          "sourceSize": {
+            "w": 14,
+            "h": 14
+          }
+        },
+        {
+          "filename": "Shape_29",
+          "frame": {
+            "x": 0,
+            "y": 2036,
+            "w": 13,
+            "h": 12
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 13,
+            "h": 12
+          },
+          "sourceSize": {
+            "w": 13,
+            "h": 12
+          }
+        },
+        {
+          "filename": "Shape_30",
+          "frame": {
+            "x": 791,
+            "y": 1922,
+            "w": 14,
+            "h": 14
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 14,
+            "h": 14
+          },
+          "sourceSize": {
+            "w": 14,
+            "h": 14
+          }
+        },
+        {
+          "filename": "Shape_31",
+          "frame": {
+            "x": 843,
+            "y": 1922,
+            "w": 9,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 10
+          }
+        },
+        {
+          "filename": "Shape_32",
+          "frame": {
+            "x": 819,
+            "y": 1922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "Shape_33",
+          "frame": {
+            "x": 1868,
+            "y": 231,
+            "w": 11,
+            "h": 11
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 11,
+            "h": 11
+          },
+          "sourceSize": {
+            "w": 11,
+            "h": 11
+          }
+        },
+        {
+          "filename": "Shape_34",
+          "frame": {
+            "x": 831,
+            "y": 1922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "Shape_35",
+          "frame": {
+            "x": 1868,
+            "y": 244,
+            "w": 11,
+            "h": 11
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 11,
+            "h": 11
+          },
+          "sourceSize": {
+            "w": 11,
+            "h": 11
+          }
+        },
+        {
+          "filename": "Shape_37",
+          "frame": {
+            "x": 1926,
+            "y": 1702,
+            "w": 122,
+            "h": 334
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 122,
+            "h": 334
+          },
+          "sourceSize": {
+            "w": 122,
+            "h": 334
+          }
+        },
+        {
+          "filename": "Shape_39",
+          "frame": {
+            "x": 1772,
+            "y": 1365,
+            "w": 231,
+            "h": 335
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 231,
+            "h": 335
+          },
+          "sourceSize": {
+            "w": 231,
+            "h": 335
+          }
+        },
+        {
+          "filename": "Shape_42",
+          "frame": {
+            "x": 1524,
+            "y": 659,
+            "w": 252,
+            "h": 356
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 252,
+            "h": 356
+          },
+          "sourceSize": {
+            "w": 252,
+            "h": 356
+          }
+        },
+        {
+          "filename": "Shape_43",
+          "frame": {
+            "x": 1521,
+            "y": 1569,
+            "w": 232,
+            "h": 340
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 232,
+            "h": 340
+          },
+          "sourceSize": {
+            "w": 232,
+            "h": 340
+          }
+        },
+        {
+          "filename": "Shape_45",
+          "frame": {
+            "x": 1521,
+            "y": 1206,
+            "w": 249,
+            "h": 361
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 249,
+            "h": 361
+          },
+          "sourceSize": {
+            "w": 249,
+            "h": 361
+          }
+        },
+        {
+          "filename": "Shape_83",
+          "frame": {
+            "x": 311,
+            "y": 1922,
+            "w": 110,
+            "h": 98
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 110,
+            "h": 98
+          },
+          "sourceSize": {
+            "w": 110,
+            "h": 98
+          }
+        }
+      ]
+    },
+    {
+      "image": "pizza-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 362,
+        "h": 317
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "Shape_36",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 118,
+            "h": 317
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 118,
+            "h": 317
+          },
+          "sourceSize": {
+            "w": 118,
+            "h": 317
+          }
+        },
+        {
+          "filename": "Shape_40",
+          "frame": {
+            "x": 120,
+            "y": 0,
+            "w": 89,
+            "h": 264
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 89,
+            "h": 264
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 264
+          }
+        },
+        {
+          "filename": "Shape_41",
+          "frame": {
+            "x": 211,
+            "y": 0,
+            "w": 87,
+            "h": 269
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 87,
+            "h": 269
+          },
+          "sourceSize": {
+            "w": 87,
+            "h": 269
+          }
+        },
+        {
+          "filename": "Shape_44",
+          "frame": {
+            "x": 300,
+            "y": 0,
+            "w": 62,
+            "h": 272
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 272
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 272
+          }
+        }
+      ]
+    },
+    {
+      "image": "pizza-2.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 254,
+        "h": 347
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "pizzaPizzatronBtnStates0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 125,
+            "h": 347
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 125,
+            "h": 347
+          },
+          "sourceSize": {
+            "w": 125,
+            "h": 347
+          }
+        },
+        {
+          "filename": "pizzaPizzatronBtnStates0002",
+          "frame": {
+            "x": 127,
+            "y": 0,
+            "w": 125,
+            "h": 347
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 125,
+            "h": 347
+          },
+          "sourceSize": {
+            "w": 125,
+            "h": 347
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

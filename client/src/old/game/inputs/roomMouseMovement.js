@@ -6,7 +6,7 @@ export class RoomMouseMovement {
         this.penguin = penguin;
 
         this.scene.input.on("pointerdown", (pointer, clickedObjects) => {
-            if(clickedObjects.length > 0) {
+            if(clickedObjects.some((obj) => obj.listenerCount("pointerup") > 0 || obj.listenerCount("pointerdown") > 0)) {
                 return;
             }
 

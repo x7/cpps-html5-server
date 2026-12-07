@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_DOCKS, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
+import { SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_DOCKS, SCENE_ROOM_GIFT_SHOP, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
 export class TownScene extends RoomScene {
@@ -226,7 +226,7 @@ export class TownScene extends RoomScene {
 		townShopExit.setOrigin(0, 0);
 		townShopExit.alpha = 0.001;
 		this.triggers.push([townShopExit, () => {
-			onJoinRoomTrigger(this, SCENE_ROOM_CLOTHES_SHOP, 1036, 520);
+			onJoinRoomTrigger(this, SCENE_ROOM_GIFT_SHOP, 1036, 520);
 		}]);
 
 		// townDockExit

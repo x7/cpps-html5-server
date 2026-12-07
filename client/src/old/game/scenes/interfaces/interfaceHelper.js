@@ -1,7 +1,6 @@
 import { showFeatureNotAdded } from '../error/errorHelper.js';
 
-// stopping mid click lets the same click reach the scenes below
-function closeMenu(scene, sceneKey) {
+export function closeMenu(scene, sceneKey) {
     scene.time.delayedCall(0, () => {
         scene.sceneManager.stop(sceneKey);
     });

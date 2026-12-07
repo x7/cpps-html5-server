@@ -1,0 +1,2090 @@
+{
+  "textures": [
+    {
+      "image": "beacon-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 3944,
+        "h": 1418
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_12",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1565,
+            "h": 1006
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1565,
+            "h": 1006
+          },
+          "sourceSize": {
+            "w": 1565,
+            "h": 1006
+          }
+        },
+        {
+          "filename": "DefineSprite_184",
+          "frame": {
+            "x": 1567,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "DefineSprite_170",
+          "frame": {
+            "x": 3089,
+            "y": 0,
+            "w": 255,
+            "h": 324
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 255,
+            "h": 324
+          },
+          "sourceSize": {
+            "w": 255,
+            "h": 324
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0001",
+          "frame": {
+            "x": 3346,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0002",
+          "frame": {
+            "x": 3646,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0003",
+          "frame": {
+            "x": 0,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0004",
+          "frame": {
+            "x": 300,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0005",
+          "frame": {
+            "x": 600,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0006",
+          "frame": {
+            "x": 900,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0007",
+          "frame": {
+            "x": 1200,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0008",
+          "frame": {
+            "x": 1500,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0009",
+          "frame": {
+            "x": 1800,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0010",
+          "frame": {
+            "x": 2100,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0011",
+          "frame": {
+            "x": 2400,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0012",
+          "frame": {
+            "x": 2700,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0013",
+          "frame": {
+            "x": 3000,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0014",
+          "frame": {
+            "x": 3300,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0015",
+          "frame": {
+            "x": 3600,
+            "y": 1008,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0016",
+          "frame": {
+            "x": 0,
+            "y": 1214,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0017",
+          "frame": {
+            "x": 300,
+            "y": 1214,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_62/DefineSprite_62_0018",
+          "frame": {
+            "x": 600,
+            "y": 1214,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "DefineSprite_165",
+          "frame": {
+            "x": 900,
+            "y": 1214,
+            "w": 144,
+            "h": 198
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 144,
+            "h": 198
+          },
+          "sourceSize": {
+            "w": 144,
+            "h": 198
+          }
+        },
+        {
+          "filename": "Shape_65",
+          "frame": {
+            "x": 1046,
+            "y": 1214,
+            "w": 173,
+            "h": 185
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 173,
+            "h": 185
+          },
+          "sourceSize": {
+            "w": 173,
+            "h": 185
+          }
+        },
+        {
+          "filename": "Shape_68",
+          "frame": {
+            "x": 1221,
+            "y": 1214,
+            "w": 175,
+            "h": 185
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 175,
+            "h": 185
+          },
+          "sourceSize": {
+            "w": 175,
+            "h": 185
+          }
+        },
+        {
+          "filename": "DefineSprite_174",
+          "frame": {
+            "x": 1398,
+            "y": 1214,
+            "w": 95,
+            "h": 180
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 95,
+            "h": 180
+          },
+          "sourceSize": {
+            "w": 95,
+            "h": 180
+          }
+        },
+        {
+          "filename": "DefineSprite_53",
+          "frame": {
+            "x": 1495,
+            "y": 1214,
+            "w": 298,
+            "h": 170
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 170
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 170
+          }
+        },
+        {
+          "filename": "DefineSprite_47/DefineSprite_47_0001",
+          "frame": {
+            "x": 1795,
+            "y": 1214,
+            "w": 193,
+            "h": 135
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 193,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 193,
+            "h": 135
+          }
+        },
+        {
+          "filename": "DefineSprite_179",
+          "frame": {
+            "x": 1990,
+            "y": 1214,
+            "w": 191,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 191,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 191,
+            "h": 133
+          }
+        },
+        {
+          "filename": "DefineSprite_181",
+          "frame": {
+            "x": 2183,
+            "y": 1214,
+            "w": 286,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 286,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 286,
+            "h": 133
+          }
+        },
+        {
+          "filename": "Shape_63",
+          "frame": {
+            "x": 2471,
+            "y": 1214,
+            "w": 287,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 133
+          }
+        },
+        {
+          "filename": "DefineSprite_32",
+          "frame": {
+            "x": 2760,
+            "y": 1214,
+            "w": 33,
+            "h": 114
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 33,
+            "h": 114
+          },
+          "sourceSize": {
+            "w": 33,
+            "h": 114
+          }
+        },
+        {
+          "filename": "Shape_103",
+          "frame": {
+            "x": 2795,
+            "y": 1214,
+            "w": 75,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 75,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 75,
+            "h": 112
+          }
+        },
+        {
+          "filename": "beaconLightlarge2Idle0001",
+          "frame": {
+            "x": 2872,
+            "y": 1214,
+            "w": 54,
+            "h": 97
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 23,
+            "w": 54,
+            "h": 97
+          },
+          "sourceSize": {
+            "w": 79,
+            "h": 122
+          }
+        },
+        {
+          "filename": "DefineSprite_177",
+          "frame": {
+            "x": 2928,
+            "y": 1214,
+            "w": 176,
+            "h": 90
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 176,
+            "h": 90
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 90
+          }
+        },
+        {
+          "filename": "DefineSprite_23",
+          "frame": {
+            "x": 3106,
+            "y": 1214,
+            "w": 10,
+            "h": 68
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 68
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 68
+          }
+        },
+        {
+          "filename": "DefineSprite_172",
+          "frame": {
+            "x": 3118,
+            "y": 1214,
+            "w": 800,
+            "h": 15
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 800,
+            "h": 15
+          },
+          "sourceSize": {
+            "w": 800,
+            "h": 15
+          }
+        },
+        {
+          "filename": "DefineSprite_67",
+          "frame": {
+            "x": 3920,
+            "y": 1214,
+            "w": 12,
+            "h": 12
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 12,
+            "h": 12
+          },
+          "sourceSize": {
+            "w": 12,
+            "h": 12
+          }
+        }
+      ]
+    },
+    {
+      "image": "beacon-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1956,
+        "h": 1302
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_17/DefineSprite_17_0001",
+          "frame": {
+            "x": 0,
+            "y": 713,
+            "w": 1300,
+            "h": 589
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1300,
+            "h": 589
+          },
+          "sourceSize": {
+            "w": 1300,
+            "h": 589
+          }
+        },
+        {
+          "filename": "DefineSprite_44",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1487,
+            "h": 711
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1487,
+            "h": 711
+          },
+          "sourceSize": {
+            "w": 1487,
+            "h": 711
+          }
+        },
+        {
+          "filename": "beaconLightlarge2CoverIdle0001",
+          "frame": {
+            "x": 1302,
+            "y": 713,
+            "w": 654,
+            "h": 520
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 654,
+            "h": 520
+          },
+          "sourceSize": {
+            "w": 654,
+            "h": 520
+          }
+        }
+      ]
+    },
+    {
+      "image": "beacon-2.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 760,
+        "h": 750
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "beaconLightlargeIdle0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 760,
+            "h": 750
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 760,
+            "h": 750
+          },
+          "sourceSize": {
+            "w": 760,
+            "h": 750
+          }
+        }
+      ]
+    },
+    {
+      "image": "beacon-3.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 4008,
+        "h": 1688
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "beaconLampFront0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 760,
+            "h": 685
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 760,
+            "h": 685
+          },
+          "sourceSize": {
+            "w": 760,
+            "h": 685
+          }
+        },
+        {
+          "filename": "beaconLampFront0002",
+          "frame": {
+            "x": 762,
+            "y": 0,
+            "w": 760,
+            "h": 685
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 760,
+            "h": 685
+          },
+          "sourceSize": {
+            "w": 760,
+            "h": 685
+          }
+        },
+        {
+          "filename": "beaconFloorStates0001",
+          "frame": {
+            "x": 1524,
+            "y": 0,
+            "w": 1300,
+            "h": 589
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1300,
+            "h": 589
+          },
+          "sourceSize": {
+            "w": 1300,
+            "h": 589
+          }
+        },
+        {
+          "filename": "beaconFloorStates0002",
+          "frame": {
+            "x": 0,
+            "y": 687,
+            "w": 1300,
+            "h": 589
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1300,
+            "h": 589
+          },
+          "sourceSize": {
+            "w": 1300,
+            "h": 589
+          }
+        },
+        {
+          "filename": "beaconLampBack0001",
+          "frame": {
+            "x": 1302,
+            "y": 687,
+            "w": 602,
+            "h": 403
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 403
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 403
+          }
+        },
+        {
+          "filename": "beaconLampBack0002",
+          "frame": {
+            "x": 1906,
+            "y": 687,
+            "w": 602,
+            "h": 403
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 602,
+            "h": 403
+          },
+          "sourceSize": {
+            "w": 602,
+            "h": 403
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0001",
+          "frame": {
+            "x": 2510,
+            "y": 687,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0002",
+          "frame": {
+            "x": 2810,
+            "y": 687,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0003",
+          "frame": {
+            "x": 3110,
+            "y": 687,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0004",
+          "frame": {
+            "x": 3410,
+            "y": 687,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0005",
+          "frame": {
+            "x": 3710,
+            "y": 687,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0006",
+          "frame": {
+            "x": 0,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0007",
+          "frame": {
+            "x": 300,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0008",
+          "frame": {
+            "x": 600,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0009",
+          "frame": {
+            "x": 900,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0010",
+          "frame": {
+            "x": 1200,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0011",
+          "frame": {
+            "x": 1500,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0012",
+          "frame": {
+            "x": 1800,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0013",
+          "frame": {
+            "x": 2100,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0014",
+          "frame": {
+            "x": 2400,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0015",
+          "frame": {
+            "x": 2700,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0016",
+          "frame": {
+            "x": 3000,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0017",
+          "frame": {
+            "x": 3300,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0018",
+          "frame": {
+            "x": 3600,
+            "y": 1278,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconJetpackBtnStates0019",
+          "frame": {
+            "x": 0,
+            "y": 1484,
+            "w": 298,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 298,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 298,
+            "h": 204
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0001",
+          "frame": {
+            "x": 300,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0002",
+          "frame": {
+            "x": 407,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0003",
+          "frame": {
+            "x": 514,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0004",
+          "frame": {
+            "x": 621,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0005",
+          "frame": {
+            "x": 728,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0006",
+          "frame": {
+            "x": 835,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0007",
+          "frame": {
+            "x": 942,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0008",
+          "frame": {
+            "x": 1049,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0009",
+          "frame": {
+            "x": 1156,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0010",
+          "frame": {
+            "x": 1263,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0011",
+          "frame": {
+            "x": 1370,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0012",
+          "frame": {
+            "x": 1477,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0013",
+          "frame": {
+            "x": 1584,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0014",
+          "frame": {
+            "x": 1691,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0015",
+          "frame": {
+            "x": 1798,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0016",
+          "frame": {
+            "x": 1905,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0017",
+          "frame": {
+            "x": 2012,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0018",
+          "frame": {
+            "x": 2119,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0019",
+          "frame": {
+            "x": 2226,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0020",
+          "frame": {
+            "x": 2333,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0021",
+          "frame": {
+            "x": 2440,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0022",
+          "frame": {
+            "x": 2547,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0023",
+          "frame": {
+            "x": 2654,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0024",
+          "frame": {
+            "x": 2761,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0025",
+          "frame": {
+            "x": 2868,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0026",
+          "frame": {
+            "x": 2975,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0027",
+          "frame": {
+            "x": 3082,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0028",
+          "frame": {
+            "x": 3189,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconLampSwitch0029",
+          "frame": {
+            "x": 3296,
+            "y": 1484,
+            "w": 105,
+            "h": 159
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 105,
+            "h": 159
+          },
+          "sourceSize": {
+            "w": 105,
+            "h": 159
+          }
+        },
+        {
+          "filename": "beaconStairsStates0001",
+          "frame": {
+            "x": 3403,
+            "y": 1484,
+            "w": 193,
+            "h": 136
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 193,
+            "h": 136
+          },
+          "sourceSize": {
+            "w": 193,
+            "h": 136
+          }
+        },
+        {
+          "filename": "beaconStairsStates0002",
+          "frame": {
+            "x": 3598,
+            "y": 1484,
+            "w": 193,
+            "h": 136
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 193,
+            "h": 136
+          },
+          "sourceSize": {
+            "w": 193,
+            "h": 136
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

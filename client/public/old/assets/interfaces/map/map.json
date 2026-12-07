@@ -1,0 +1,681 @@
+{
+ "textures": [
+  {
+   "image": "map-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 1085,
+    "h": 730
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "map/map",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 1085,
+      "h": 730
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1085,
+      "h": 730
+     },
+     "sourceSize": {
+      "w": 1085,
+      "h": 730
+     }
+    }
+   ]
+  },
+  {
+   "image": "map-1.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 2048,
+    "h": 377
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "map/beachUp",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 149,
+      "h": 163
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 149,
+      "h": 163
+     },
+     "sourceSize": {
+      "w": 149,
+      "h": 163
+     }
+    },
+    {
+     "filename": "map/beachOver",
+     "frame": {
+      "x": 151,
+      "y": 0,
+      "w": 149,
+      "h": 163
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 149,
+      "h": 163
+     },
+     "sourceSize": {
+      "w": 149,
+      "h": 163
+     }
+    },
+    {
+     "filename": "map/mtnUp",
+     "frame": {
+      "x": 302,
+      "y": 0,
+      "w": 292,
+      "h": 155
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 292,
+      "h": 155
+     },
+     "sourceSize": {
+      "w": 292,
+      "h": 155
+     }
+    },
+    {
+     "filename": "map/mtnOver",
+     "frame": {
+      "x": 596,
+      "y": 0,
+      "w": 292,
+      "h": 155
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 292,
+      "h": 155
+     },
+     "sourceSize": {
+      "w": 292,
+      "h": 155
+     }
+    },
+    {
+     "filename": "map/dockUp",
+     "frame": {
+      "x": 890,
+      "y": 0,
+      "w": 218,
+      "h": 136
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 218,
+      "h": 136
+     },
+     "sourceSize": {
+      "w": 218,
+      "h": 136
+     }
+    },
+    {
+     "filename": "map/dockOver",
+     "frame": {
+      "x": 1110,
+      "y": 0,
+      "w": 218,
+      "h": 136
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 218,
+      "h": 136
+     },
+     "sourceSize": {
+      "w": 218,
+      "h": 136
+     }
+    },
+    {
+     "filename": "map/plazaUp",
+     "frame": {
+      "x": 1330,
+      "y": 0,
+      "w": 241,
+      "h": 131
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 241,
+      "h": 131
+     },
+     "sourceSize": {
+      "w": 241,
+      "h": 131
+     }
+    },
+    {
+     "filename": "map/plazaOver",
+     "frame": {
+      "x": 1573,
+      "y": 0,
+      "w": 241,
+      "h": 131
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 241,
+      "h": 131
+     },
+     "sourceSize": {
+      "w": 241,
+      "h": 131
+     }
+    },
+    {
+     "filename": "map/villageUp",
+     "frame": {
+      "x": 1816,
+      "y": 0,
+      "w": 166,
+      "h": 122
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 166,
+      "h": 122
+     },
+     "sourceSize": {
+      "w": 166,
+      "h": 122
+     }
+    },
+    {
+     "filename": "map/villageOver",
+     "frame": {
+      "x": 0,
+      "y": 165,
+      "w": 166,
+      "h": 122
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 166,
+      "h": 122
+     },
+     "sourceSize": {
+      "w": 166,
+      "h": 122
+     }
+    },
+    {
+     "filename": "map/townUp",
+     "frame": {
+      "x": 168,
+      "y": 165,
+      "w": 275,
+      "h": 121
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 275,
+      "h": 121
+     },
+     "sourceSize": {
+      "w": 275,
+      "h": 121
+     }
+    },
+    {
+     "filename": "map/townOver",
+     "frame": {
+      "x": 445,
+      "y": 165,
+      "w": 275,
+      "h": 121
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 275,
+      "h": 121
+     },
+     "sourceSize": {
+      "w": 275,
+      "h": 121
+     }
+    },
+    {
+     "filename": "map/rinkUp",
+     "frame": {
+      "x": 722,
+      "y": 165,
+      "w": 218,
+      "h": 111
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 218,
+      "h": 111
+     },
+     "sourceSize": {
+      "w": 218,
+      "h": 111
+     }
+    },
+    {
+     "filename": "map/rinkOver",
+     "frame": {
+      "x": 942,
+      "y": 165,
+      "w": 218,
+      "h": 111
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 218,
+      "h": 111
+     },
+     "sourceSize": {
+      "w": 218,
+      "h": 111
+     }
+    },
+    {
+     "filename": "map/fortsUp",
+     "frame": {
+      "x": 1162,
+      "y": 165,
+      "w": 109,
+      "h": 107
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 107
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 107
+     }
+    },
+    {
+     "filename": "map/fortsOver",
+     "frame": {
+      "x": 1273,
+      "y": 165,
+      "w": 109,
+      "h": 107
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 107
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 107
+     }
+    },
+    {
+     "filename": "map/shackUp",
+     "frame": {
+      "x": 1384,
+      "y": 165,
+      "w": 120,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 120,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 120,
+      "h": 89
+     }
+    },
+    {
+     "filename": "map/shackOver",
+     "frame": {
+      "x": 1506,
+      "y": 165,
+      "w": 120,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 120,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 120,
+      "h": 89
+     }
+    },
+    {
+     "filename": "map/dojoextUp",
+     "frame": {
+      "x": 1628,
+      "y": 165,
+      "w": 129,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 129,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 129,
+      "h": 88
+     }
+    },
+    {
+     "filename": "map/dojoextOver",
+     "frame": {
+      "x": 1759,
+      "y": 165,
+      "w": 129,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 129,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 129,
+      "h": 88
+     }
+    },
+    {
+     "filename": "map/forestUp",
+     "frame": {
+      "x": 0,
+      "y": 289,
+      "w": 186,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 186,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 186,
+      "h": 88
+     }
+    },
+    {
+     "filename": "map/forestOver",
+     "frame": {
+      "x": 188,
+      "y": 289,
+      "w": 186,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 186,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 186,
+      "h": 88
+     }
+    },
+    {
+     "filename": "map/coveUp",
+     "frame": {
+      "x": 376,
+      "y": 289,
+      "w": 130,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 130,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 130,
+      "h": 84
+     }
+    },
+    {
+     "filename": "map/coveOver",
+     "frame": {
+      "x": 508,
+      "y": 289,
+      "w": 130,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 130,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 130,
+      "h": 84
+     }
+    },
+    {
+     "filename": "map/iglooUp",
+     "frame": {
+      "x": 640,
+      "y": 289,
+      "w": 66,
+      "h": 61
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 66,
+      "h": 61
+     },
+     "sourceSize": {
+      "w": 66,
+      "h": 61
+     }
+    },
+    {
+     "filename": "map/iglooOver",
+     "frame": {
+      "x": 708,
+      "y": 289,
+      "w": 66,
+      "h": 61
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 66,
+      "h": 61
+     },
+     "sourceSize": {
+      "w": 66,
+      "h": 61
+     }
+    },
+    {
+     "filename": "map/closeUp",
+     "frame": {
+      "x": 776,
+      "y": 289,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "map/closeOver",
+     "frame": {
+      "x": 834,
+      "y": 289,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "map/bergUp",
+     "frame": {
+      "x": 892,
+      "y": 289,
+      "w": 111,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 111,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 111,
+      "h": 49
+     }
+    },
+    {
+     "filename": "map/bergOver",
+     "frame": {
+      "x": 1005,
+      "y": 289,
+      "w": 111,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 111,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 111,
+      "h": 49
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "app": "cpps",
+  "version": "1"
+ }
+}

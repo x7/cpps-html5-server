@@ -1,0 +1,4158 @@
+{
+  "textures": [
+    {
+      "image": "shipnest-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2048,
+        "h": 2048
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_7",
+          "frame": {
+            "x": 0,
+            "y": 989,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "DefineSprite_17",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1536,
+            "h": 987
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1536,
+            "h": 987
+          },
+          "sourceSize": {
+            "w": 1536,
+            "h": 987
+          }
+        },
+        {
+          "filename": "DefineSprite_23/DefineSprite_23_0001",
+          "frame": {
+            "x": 1796,
+            "y": 1855,
+            "w": 147,
+            "h": 161
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 147,
+            "h": 161
+          },
+          "sourceSize": {
+            "w": 147,
+            "h": 161
+          }
+        },
+        {
+          "filename": "DefineSprite_27",
+          "frame": {
+            "x": 0,
+            "y": 1963,
+            "w": 83,
+            "h": 76
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 83,
+            "h": 76
+          },
+          "sourceSize": {
+            "w": 83,
+            "h": 76
+          }
+        },
+        {
+          "filename": "DefineSprite_90",
+          "frame": {
+            "x": 1522,
+            "y": 1855,
+            "w": 272,
+            "h": 106
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 272,
+            "h": 106
+          },
+          "sourceSize": {
+            "w": 272,
+            "h": 106
+          }
+        },
+        {
+          "filename": "shipnest675Idle0001",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0001",
+          "frame": {
+            "x": 1998,
+            "y": 590,
+            "w": 45,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 31,
+            "y": 10,
+            "w": 45,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0002",
+          "frame": {
+            "x": 2005,
+            "y": 0,
+            "w": 42,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 38,
+            "y": 15,
+            "w": 42,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0003",
+          "frame": {
+            "x": 2005,
+            "y": 47,
+            "w": 40,
+            "h": 46
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 20,
+            "w": 40,
+            "h": 46
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0004",
+          "frame": {
+            "x": 1998,
+            "y": 512,
+            "w": 47,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 37,
+            "y": 18,
+            "w": 47,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0005",
+          "frame": {
+            "x": 85,
+            "y": 2018,
+            "w": 54,
+            "h": 30
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 30,
+            "y": 16,
+            "w": 54,
+            "h": 30
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0006",
+          "frame": {
+            "x": 2005,
+            "y": 95,
+            "w": 40,
+            "h": 33
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 34,
+            "y": 13,
+            "w": 40,
+            "h": 33
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0007",
+          "frame": {
+            "x": 2005,
+            "y": 337,
+            "w": 35,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 36,
+            "y": 11,
+            "w": 35,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0008",
+          "frame": {
+            "x": 2005,
+            "y": 130,
+            "w": 39,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 28,
+            "y": 16,
+            "w": 39,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0009",
+          "frame": {
+            "x": 1998,
+            "y": 551,
+            "w": 46,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 18,
+            "y": 23,
+            "w": 46,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0010",
+          "frame": {
+            "x": 2005,
+            "y": 209,
+            "w": 37,
+            "h": 37
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 24,
+            "y": 22,
+            "w": 37,
+            "h": 37
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0011",
+          "frame": {
+            "x": 2005,
+            "y": 248,
+            "w": 36,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 25,
+            "y": 20,
+            "w": 36,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0012",
+          "frame": {
+            "x": 2005,
+            "y": 295,
+            "w": 36,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 24,
+            "y": 23,
+            "w": 36,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0013",
+          "frame": {
+            "x": 2005,
+            "y": 169,
+            "w": 38,
+            "h": 38
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 20,
+            "y": 25,
+            "w": 38,
+            "h": 38
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0014",
+          "frame": {
+            "x": 2005,
+            "y": 376,
+            "w": 35,
+            "h": 34
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 35,
+            "w": 35,
+            "h": 34
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0015",
+          "frame": {
+            "x": 2005,
+            "y": 412,
+            "w": 32,
+            "h": 36
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 37,
+            "w": 32,
+            "h": 36
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0016",
+          "frame": {
+            "x": 85,
+            "y": 1963,
+            "w": 29,
+            "h": 38
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 39,
+            "w": 29,
+            "h": 38
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0017",
+          "frame": {
+            "x": 1945,
+            "y": 1855,
+            "w": 27,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 50,
+            "w": 27,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0018",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0019",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0020",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0021",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0022",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0023",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0024",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0025",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0026",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0027",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0028",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0029",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0030",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0031",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0032",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0033",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0034",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0035",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0036",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0037",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0038",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0039",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0040",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0041",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest675Oldshipnest55Over0042",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 80
+          }
+        },
+        {
+          "filename": "shipnest67Idle0001",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0001",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0002",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0003",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0004",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0005",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0006",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0007",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0008",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0009",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0010",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0011",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0012",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0013",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0014",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0015",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0016",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0017",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0018",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0019",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0020",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0021",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0022",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0023",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0025",
+          "frame": {
+            "x": 1538,
+            "y": 485,
+            "w": 458,
+            "h": 400
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 67,
+            "w": 458,
+            "h": 400
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0029",
+          "frame": {
+            "x": 1522,
+            "y": 1377,
+            "w": 450,
+            "h": 476
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 11,
+            "y": 19,
+            "w": 450,
+            "h": 476
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0030",
+          "frame": {
+            "x": 1538,
+            "y": 0,
+            "w": 465,
+            "h": 483
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 12,
+            "w": 465,
+            "h": 483
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0031",
+          "frame": {
+            "x": 1538,
+            "y": 887,
+            "w": 450,
+            "h": 488
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 10,
+            "w": 450,
+            "h": 488
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0034",
+          "frame": {
+            "x": 1998,
+            "y": 485,
+            "w": 48,
+            "h": 25
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 128,
+            "w": 48,
+            "h": 25
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0035",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0036",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0037",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0038",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0039",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0040",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0041",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0042",
+          "frame": {
+            "x": 2047,
+            "y": 47,
+            "w": 1,
+            "h": 1
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1,
+            "h": 1
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "Shape_84",
+          "frame": {
+            "x": 1974,
+            "y": 1377,
+            "w": 62,
+            "h": 530
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 530
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 530
+          }
+        }
+      ]
+    },
+    {
+      "image": "shipnest-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2045,
+        "h": 2044
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0001",
+          "frame": {
+            "x": 424,
+            "y": 1460,
+            "w": 333,
+            "h": 249
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 0,
+            "w": 333,
+            "h": 249
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0002",
+          "frame": {
+            "x": 785,
+            "y": 1231,
+            "w": 332,
+            "h": 251
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 332,
+            "h": 251
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0003",
+          "frame": {
+            "x": 424,
+            "y": 1711,
+            "w": 329,
+            "h": 253
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 0,
+            "w": 329,
+            "h": 253
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0004",
+          "frame": {
+            "x": 1119,
+            "y": 1231,
+            "w": 328,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 0,
+            "w": 328,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0005",
+          "frame": {
+            "x": 1093,
+            "y": 1487,
+            "w": 328,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 0,
+            "w": 328,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0006",
+          "frame": {
+            "x": 755,
+            "y": 1739,
+            "w": 329,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 0,
+            "w": 329,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0007",
+          "frame": {
+            "x": 759,
+            "y": 1484,
+            "w": 332,
+            "h": 253
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 1,
+            "w": 332,
+            "h": 253
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0008",
+          "frame": {
+            "x": 449,
+            "y": 1204,
+            "w": 334,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 0,
+            "w": 334,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0009",
+          "frame": {
+            "x": 889,
+            "y": 724,
+            "w": 337,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 1,
+            "y": 0,
+            "w": 337,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0010",
+          "frame": {
+            "x": 1390,
+            "y": 0,
+            "w": 338,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 338,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0011",
+          "frame": {
+            "x": 1027,
+            "y": 213,
+            "w": 338,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 338,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0012",
+          "frame": {
+            "x": 1367,
+            "y": 256,
+            "w": 338,
+            "h": 254
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 338,
+            "h": 254
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0013",
+          "frame": {
+            "x": 886,
+            "y": 469,
+            "w": 338,
+            "h": 253
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 338,
+            "h": 253
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_82/DefineSprite_82_0014",
+          "frame": {
+            "x": 889,
+            "y": 980,
+            "w": 336,
+            "h": 249
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 2,
+            "y": 0,
+            "w": 336,
+            "h": 249
+          },
+          "sourceSize": {
+            "w": 338,
+            "h": 254
+          }
+        },
+        {
+          "filename": "DefineSprite_88",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1025,
+            "h": 306
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1025,
+            "h": 306
+          },
+          "sourceSize": {
+            "w": 1025,
+            "h": 306
+          }
+        },
+        {
+          "filename": "shipnest673Idle0001",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0001",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0002",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0003",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0004",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0005",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0006",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0007",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0008",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0009",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0010",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0011",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0012",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0013",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0014",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0015",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0016",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0017",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0018",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0019",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0020",
+          "frame": {
+            "x": 1561,
+            "y": 715,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0021",
+          "frame": {
+            "x": 1730,
+            "y": 205,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0022",
+          "frame": {
+            "x": 1561,
+            "y": 918,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0023",
+          "frame": {
+            "x": 1228,
+            "y": 967,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0024",
+          "frame": {
+            "x": 1363,
+            "y": 1743,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 28,
+            "y": 6,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0025",
+          "frame": {
+            "x": 1496,
+            "y": 1121,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 36,
+            "y": 8,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0026",
+          "frame": {
+            "x": 1449,
+            "y": 1324,
+            "w": 266,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 39,
+            "y": 8,
+            "w": 266,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0027",
+          "frame": {
+            "x": 1423,
+            "y": 1528,
+            "w": 266,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 38,
+            "y": 8,
+            "w": 266,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0028",
+          "frame": {
+            "x": 1764,
+            "y": 1121,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 36,
+            "y": 8,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0029",
+          "frame": {
+            "x": 1717,
+            "y": 1324,
+            "w": 266,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 33,
+            "y": 7,
+            "w": 266,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0031",
+          "frame": {
+            "x": 1691,
+            "y": 1528,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 22,
+            "y": 4,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0032",
+          "frame": {
+            "x": 1691,
+            "y": 1731,
+            "w": 266,
+            "h": 200
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 17,
+            "y": 3,
+            "w": 266,
+            "h": 200
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0042",
+          "frame": {
+            "x": 1560,
+            "y": 512,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0021",
+          "frame": {
+            "x": 1829,
+            "y": 857,
+            "w": 216,
+            "h": 217
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 89,
+            "y": 35,
+            "w": 216,
+            "h": 217
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0022",
+          "frame": {
+            "x": 1829,
+            "y": 633,
+            "w": 209,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 95,
+            "y": 33,
+            "w": 209,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0023",
+          "frame": {
+            "x": 1828,
+            "y": 408,
+            "w": 207,
+            "h": 223
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 96,
+            "y": 33,
+            "w": 207,
+            "h": 223
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0024",
+          "frame": {
+            "x": 1027,
+            "y": 0,
+            "w": 361,
+            "h": 211
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 22,
+            "y": 38,
+            "w": 361,
+            "h": 211
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0025",
+          "frame": {
+            "x": 1226,
+            "y": 512,
+            "w": 332,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 46,
+            "y": 42,
+            "w": 332,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0026",
+          "frame": {
+            "x": 1730,
+            "y": 0,
+            "w": 303,
+            "h": 203
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 65,
+            "y": 44,
+            "w": 303,
+            "h": 203
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0027",
+          "frame": {
+            "x": 1086,
+            "y": 1743,
+            "w": 275,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 80,
+            "y": 45,
+            "w": 275,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0024",
+          "frame": {
+            "x": 0,
+            "y": 1743,
+            "w": 359,
+            "h": 301
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 16,
+            "y": 102,
+            "w": 359,
+            "h": 301
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0026",
+          "frame": {
+            "x": 449,
+            "y": 807,
+            "w": 438,
+            "h": 395
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 64,
+            "w": 438,
+            "h": 395
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0027",
+          "frame": {
+            "x": 0,
+            "y": 1297,
+            "w": 422,
+            "h": 444
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 11,
+            "y": 43,
+            "w": 422,
+            "h": 444
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0028",
+          "frame": {
+            "x": 0,
+            "y": 819,
+            "w": 447,
+            "h": 476
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 13,
+            "y": 25,
+            "w": 447,
+            "h": 476
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0032",
+          "frame": {
+            "x": 447,
+            "y": 308,
+            "w": 437,
+            "h": 497
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 23,
+            "y": 7,
+            "w": 437,
+            "h": 497
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "shipnest67Oldshipnest55Over0033",
+          "frame": {
+            "x": 0,
+            "y": 308,
+            "w": 445,
+            "h": 509
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 18,
+            "y": 0,
+            "w": 445,
+            "h": 509
+          },
+          "sourceSize": {
+            "w": 469,
+            "h": 509
+          }
+        },
+        {
+          "filename": "Shape_68",
+          "frame": {
+            "x": 1228,
+            "y": 718,
+            "w": 331,
+            "h": 247
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 331,
+            "h": 247
+          },
+          "sourceSize": {
+            "w": 331,
+            "h": 247
+          }
+        }
+      ]
+    },
+    {
+      "image": "shipnest-2.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1590,
+        "h": 1646
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_25",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 250,
+            "h": 226
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 250,
+            "h": 226
+          },
+          "sourceSize": {
+            "w": 250,
+            "h": 226
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0030",
+          "frame": {
+            "x": 520,
+            "y": 204,
+            "w": 265,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 29,
+            "y": 6,
+            "w": 265,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0033",
+          "frame": {
+            "x": 252,
+            "y": 0,
+            "w": 266,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 0,
+            "w": 266,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0034",
+          "frame": {
+            "x": 520,
+            "y": 0,
+            "w": 266,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 9,
+            "y": 0,
+            "w": 266,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0035",
+          "frame": {
+            "x": 1056,
+            "y": 0,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 0,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0036",
+          "frame": {
+            "x": 1324,
+            "y": 0,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0037",
+          "frame": {
+            "x": 787,
+            "y": 204,
+            "w": 265,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 0,
+            "w": 265,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0038",
+          "frame": {
+            "x": 1056,
+            "y": 203,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 0,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0039",
+          "frame": {
+            "x": 788,
+            "y": 0,
+            "w": 266,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 0,
+            "w": 266,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0040",
+          "frame": {
+            "x": 1324,
+            "y": 203,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 12,
+            "y": 1,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest673Oldshipnest55Over0041",
+          "frame": {
+            "x": 252,
+            "y": 204,
+            "w": 266,
+            "h": 201
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 2,
+            "w": 266,
+            "h": 201
+          },
+          "sourceSize": {
+            "w": 312,
+            "h": 220
+          }
+        },
+        {
+          "filename": "shipnest674Idle0001",
+          "frame": {
+            "x": 1054,
+            "y": 406,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0001",
+          "frame": {
+            "x": 1310,
+            "y": 406,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0002",
+          "frame": {
+            "x": 1310,
+            "y": 406,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0003",
+          "frame": {
+            "x": 1310,
+            "y": 406,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0004",
+          "frame": {
+            "x": 1310,
+            "y": 406,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0005",
+          "frame": {
+            "x": 0,
+            "y": 407,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0006",
+          "frame": {
+            "x": 256,
+            "y": 407,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0007",
+          "frame": {
+            "x": 512,
+            "y": 407,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0008",
+          "frame": {
+            "x": 768,
+            "y": 407,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0009",
+          "frame": {
+            "x": 1024,
+            "y": 613,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0010",
+          "frame": {
+            "x": 1280,
+            "y": 613,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0011",
+          "frame": {
+            "x": 0,
+            "y": 820,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0012",
+          "frame": {
+            "x": 0,
+            "y": 1027,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0013",
+          "frame": {
+            "x": 0,
+            "y": 1234,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0014",
+          "frame": {
+            "x": 0,
+            "y": 1441,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0015",
+          "frame": {
+            "x": 256,
+            "y": 614,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0016",
+          "frame": {
+            "x": 512,
+            "y": 614,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0017",
+          "frame": {
+            "x": 768,
+            "y": 614,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0018",
+          "frame": {
+            "x": 1024,
+            "y": 820,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0019",
+          "frame": {
+            "x": 1024,
+            "y": 820,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0020",
+          "frame": {
+            "x": 1013,
+            "y": 1234,
+            "w": 230,
+            "h": 211
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 80,
+            "y": 37,
+            "w": 230,
+            "h": 211
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0028",
+          "frame": {
+            "x": 512,
+            "y": 1028,
+            "w": 248,
+            "h": 207
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 92,
+            "y": 44,
+            "w": 248,
+            "h": 207
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0029",
+          "frame": {
+            "x": 1280,
+            "y": 820,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 86,
+            "y": 44,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0030",
+          "frame": {
+            "x": 256,
+            "y": 1027,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 81,
+            "y": 43,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0031",
+          "frame": {
+            "x": 256,
+            "y": 821,
+            "w": 254,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 75,
+            "y": 42,
+            "w": 254,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0032",
+          "frame": {
+            "x": 0,
+            "y": 614,
+            "w": 254,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 69,
+            "y": 40,
+            "w": 254,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0033",
+          "frame": {
+            "x": 1280,
+            "y": 1027,
+            "w": 254,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 65,
+            "y": 39,
+            "w": 254,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0034",
+          "frame": {
+            "x": 1280,
+            "y": 1233,
+            "w": 254,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 61,
+            "y": 38,
+            "w": 254,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0035",
+          "frame": {
+            "x": 512,
+            "y": 821,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 60,
+            "y": 37,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0036",
+          "frame": {
+            "x": 768,
+            "y": 821,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 59,
+            "y": 37,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0037",
+          "frame": {
+            "x": 256,
+            "y": 1234,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 59,
+            "y": 37,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0038",
+          "frame": {
+            "x": 512,
+            "y": 1439,
+            "w": 254,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 61,
+            "y": 38,
+            "w": 254,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0039",
+          "frame": {
+            "x": 256,
+            "y": 1441,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 63,
+            "y": 38,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0040",
+          "frame": {
+            "x": 768,
+            "y": 1028,
+            "w": 254,
+            "h": 204
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 65,
+            "y": 39,
+            "w": 254,
+            "h": 204
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0041",
+          "frame": {
+            "x": 1024,
+            "y": 1027,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "shipnest674Oldshipnest55Over0042",
+          "frame": {
+            "x": 1054,
+            "y": 406,
+            "w": 254,
+            "h": 205
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 39,
+            "w": 254,
+            "h": 205
+          },
+          "sourceSize": {
+            "w": 408,
+            "h": 287
+          }
+        },
+        {
+          "filename": "Shape_54",
+          "frame": {
+            "x": 762,
+            "y": 1234,
+            "w": 249,
+            "h": 203
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 249,
+            "h": 203
+          },
+          "sourceSize": {
+            "w": 249,
+            "h": 203
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

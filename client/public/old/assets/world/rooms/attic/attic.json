@@ -1,0 +1,514 @@
+{
+  "textures": [
+    {
+      "image": "attic-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1960,
+        "h": 1946
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_7",
+          "frame": {
+            "x": 0,
+            "y": 986,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "DefineSprite_24",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1576,
+            "h": 984
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1576,
+            "h": 984
+          },
+          "sourceSize": {
+            "w": 1576,
+            "h": 984
+          }
+        },
+        {
+          "filename": "DefineSprite_26",
+          "frame": {
+            "x": 1675,
+            "y": 1541,
+            "w": 181,
+            "h": 108
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 181,
+            "h": 108
+          },
+          "sourceSize": {
+            "w": 181,
+            "h": 108
+          }
+        },
+        {
+          "filename": "DefineSprite_28",
+          "frame": {
+            "x": 1522,
+            "y": 1328,
+            "w": 236,
+            "h": 124
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 236,
+            "h": 124
+          },
+          "sourceSize": {
+            "w": 236,
+            "h": 124
+          }
+        },
+        {
+          "filename": "DefineSprite_39/DefineSprite_39_0001",
+          "frame": {
+            "x": 1760,
+            "y": 1405,
+            "w": 152,
+            "h": 134
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 152,
+            "h": 134
+          },
+          "sourceSize": {
+            "w": 204,
+            "h": 179
+          }
+        },
+        {
+          "filename": "DefineSprite_44/DefineSprite_44_0001",
+          "frame": {
+            "x": 1522,
+            "y": 1586,
+            "w": 139,
+            "h": 114
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 37,
+            "y": 17,
+            "w": 139,
+            "h": 114
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 173
+          }
+        },
+        {
+          "filename": "DefineSprite_47/DefineSprite_47_0001",
+          "frame": {
+            "x": 1760,
+            "y": 1279,
+            "w": 167,
+            "h": 124
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 8,
+            "w": 167,
+            "h": 124
+          },
+          "sourceSize": {
+            "w": 175,
+            "h": 162
+          }
+        },
+        {
+          "filename": "DefineSprite_50/DefineSprite_50_0001",
+          "frame": {
+            "x": 1522,
+            "y": 1454,
+            "w": 151,
+            "h": 130
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 17,
+            "w": 151,
+            "h": 130
+          },
+          "sourceSize": {
+            "w": 184,
+            "h": 173
+          }
+        },
+        {
+          "filename": "DefineSprite_52",
+          "frame": {
+            "x": 1742,
+            "y": 1025,
+            "w": 176,
+            "h": 252
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 176,
+            "h": 252
+          },
+          "sourceSize": {
+            "w": 176,
+            "h": 252
+          }
+        },
+        {
+          "filename": "DefineSprite_64",
+          "frame": {
+            "x": 1578,
+            "y": 0,
+            "w": 325,
+            "h": 725
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 325,
+            "h": 725
+          },
+          "sourceSize": {
+            "w": 325,
+            "h": 725
+          }
+        },
+        {
+          "filename": "attic58Idle0001",
+          "frame": {
+            "x": 1522,
+            "y": 1025,
+            "w": 218,
+            "h": 301
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 218,
+            "h": 301
+          },
+          "sourceSize": {
+            "w": 218,
+            "h": 301
+          }
+        },
+        {
+          "filename": "Shape_31",
+          "frame": {
+            "x": 1920,
+            "y": 0,
+            "w": 40,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 40,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 40,
+            "h": 40
+          }
+        },
+        {
+          "filename": "Shape_56",
+          "frame": {
+            "x": 1578,
+            "y": 727,
+            "w": 264,
+            "h": 296
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 264,
+            "h": 296
+          },
+          "sourceSize": {
+            "w": 264,
+            "h": 296
+          }
+        }
+      ]
+    },
+    {
+      "image": "attic-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1528,
+        "h": 137
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "atticTable200States0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 152,
+            "h": 137
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 152,
+            "h": 137
+          },
+          "sourceSize": {
+            "w": 152,
+            "h": 137
+          }
+        },
+        {
+          "filename": "atticTable200States0002",
+          "frame": {
+            "x": 154,
+            "y": 0,
+            "w": 152,
+            "h": 137
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 152,
+            "h": 137
+          },
+          "sourceSize": {
+            "w": 152,
+            "h": 137
+          }
+        },
+        {
+          "filename": "atticTable201States0001",
+          "frame": {
+            "x": 308,
+            "y": 0,
+            "w": 149,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 132
+          }
+        },
+        {
+          "filename": "atticTable201States0002",
+          "frame": {
+            "x": 459,
+            "y": 0,
+            "w": 149,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 132
+          }
+        },
+        {
+          "filename": "atticTable202States0001",
+          "frame": {
+            "x": 610,
+            "y": 0,
+            "w": 137,
+            "h": 115
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 137,
+            "h": 115
+          },
+          "sourceSize": {
+            "w": 137,
+            "h": 115
+          }
+        },
+        {
+          "filename": "atticTable202States0002",
+          "frame": {
+            "x": 749,
+            "y": 0,
+            "w": 137,
+            "h": 115
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 137,
+            "h": 115
+          },
+          "sourceSize": {
+            "w": 137,
+            "h": 115
+          }
+        },
+        {
+          "filename": "atticTable203States0001",
+          "frame": {
+            "x": 888,
+            "y": 0,
+            "w": 149,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 132
+          }
+        },
+        {
+          "filename": "atticTable203States0002",
+          "frame": {
+            "x": 1039,
+            "y": 0,
+            "w": 149,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 149,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 149,
+            "h": 132
+          }
+        },
+        {
+          "filename": "atticTable204States0001",
+          "frame": {
+            "x": 1190,
+            "y": 0,
+            "w": 167,
+            "h": 125
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 167,
+            "h": 125
+          },
+          "sourceSize": {
+            "w": 167,
+            "h": 125
+          }
+        },
+        {
+          "filename": "atticTable204States0002",
+          "frame": {
+            "x": 1359,
+            "y": 0,
+            "w": 167,
+            "h": 125
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 167,
+            "h": 125
+          },
+          "sourceSize": {
+            "w": 167,
+            "h": 125
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

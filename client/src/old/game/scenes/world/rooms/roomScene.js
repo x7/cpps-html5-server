@@ -72,11 +72,15 @@ export class RoomScene extends BaseScene {
     }
 
     playMusic(key) {
-        const music = this.sound.add(key, { loop: true });
-        music.play();
+        this.playSound(key, true);
+    }
+
+    playSound(key, loop = false) {
+        const sound = this.sound.add(key, { loop });
+        sound.play();
 
         this.events.once("shutdown", () => {
-            music.destroy();
+            sound.destroy();
         });
     }
 

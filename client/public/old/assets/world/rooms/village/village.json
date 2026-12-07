@@ -1,0 +1,5247 @@
+{
+  "textures": [
+    {
+      "image": "village-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2048,
+        "h": 2048
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_53",
+          "frame": {
+            "x": 0,
+            "y": 1987,
+            "w": 76,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 76,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 76,
+            "h": 61
+          }
+        },
+        {
+          "filename": "DefineSprite_55",
+          "frame": {
+            "x": 583,
+            "y": 1972,
+            "w": 261,
+            "h": 72
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 261,
+            "h": 72
+          },
+          "sourceSize": {
+            "w": 261,
+            "h": 72
+          }
+        },
+        {
+          "filename": "DefineSprite_57",
+          "frame": {
+            "x": 583,
+            "y": 1708,
+            "w": 519,
+            "h": 156
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 519,
+            "h": 156
+          },
+          "sourceSize": {
+            "w": 519,
+            "h": 156
+          }
+        },
+        {
+          "filename": "DefineSprite_77",
+          "frame": {
+            "x": 1751,
+            "y": 1119,
+            "w": 72,
+            "h": 82
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 72,
+            "h": 82
+          },
+          "sourceSize": {
+            "w": 72,
+            "h": 82
+          }
+        },
+        {
+          "filename": "DefineSprite_83/DefineSprite_83_0001",
+          "frame": {
+            "x": 583,
+            "y": 1866,
+            "w": 43,
+            "h": 104
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 30,
+            "w": 43,
+            "h": 104
+          },
+          "sourceSize": {
+            "w": 43,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_83/DefineSprite_83_0002",
+          "frame": {
+            "x": 1619,
+            "y": 192,
+            "w": 42,
+            "h": 115
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 22,
+            "w": 42,
+            "h": 115
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_83/DefineSprite_83_0003",
+          "frame": {
+            "x": 1575,
+            "y": 192,
+            "w": 42,
+            "h": 125
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 12,
+            "w": 42,
+            "h": 125
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_83/DefineSprite_83_0004",
+          "frame": {
+            "x": 1300,
+            "y": 1845,
+            "w": 42,
+            "h": 133
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 4,
+            "w": 42,
+            "h": 133
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_83/DefineSprite_83_0005",
+          "frame": {
+            "x": 1300,
+            "y": 1708,
+            "w": 42,
+            "h": 135
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 42,
+            "h": 135
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 137
+          }
+        },
+        {
+          "filename": "DefineSprite_96",
+          "frame": {
+            "x": 1751,
+            "y": 919,
+            "w": 166,
+            "h": 198
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 166,
+            "h": 198
+          },
+          "sourceSize": {
+            "w": 166,
+            "h": 198
+          }
+        },
+        {
+          "filename": "DefineSprite_99",
+          "frame": {
+            "x": 1575,
+            "y": 919,
+            "w": 174,
+            "h": 208
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 208
+          },
+          "sourceSize": {
+            "w": 174,
+            "h": 208
+          }
+        },
+        {
+          "filename": "DefineSprite_106",
+          "frame": {
+            "x": 1919,
+            "y": 953,
+            "w": 129,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 129,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 129,
+            "h": 48
+          }
+        },
+        {
+          "filename": "DefineSprite_109",
+          "frame": {
+            "x": 1575,
+            "y": 1129,
+            "w": 35,
+            "h": 79
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 35,
+            "h": 79
+          },
+          "sourceSize": {
+            "w": 35,
+            "h": 79
+          }
+        },
+        {
+          "filename": "DefineSprite_114",
+          "frame": {
+            "x": 1349,
+            "y": 1656,
+            "w": 659,
+            "h": 350
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 659,
+            "h": 350
+          },
+          "sourceSize": {
+            "w": 659,
+            "h": 350
+          }
+        },
+        {
+          "filename": "DefineSprite_116",
+          "frame": {
+            "x": 0,
+            "y": 1210,
+            "w": 581,
+            "h": 775
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 581,
+            "h": 775
+          },
+          "sourceSize": {
+            "w": 581,
+            "h": 775
+          }
+        },
+        {
+          "filename": "DefineSprite_118",
+          "frame": {
+            "x": 1765,
+            "y": 693,
+            "w": 218,
+            "h": 112
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 218,
+            "h": 112
+          },
+          "sourceSize": {
+            "w": 218,
+            "h": 112
+          }
+        },
+        {
+          "filename": "DefineSprite_120",
+          "frame": {
+            "x": 846,
+            "y": 1866,
+            "w": 242,
+            "h": 116
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 242,
+            "h": 116
+          },
+          "sourceSize": {
+            "w": 242,
+            "h": 116
+          }
+        },
+        {
+          "filename": "DefineSprite_122",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1684,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1684,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 1684,
+            "h": 190
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0169",
+          "frame": {
+            "x": 1349,
+            "y": 1210,
+            "w": 697,
+            "h": 444
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 67,
+            "y": 101,
+            "w": 697,
+            "h": 444
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0179",
+          "frame": {
+            "x": 583,
+            "y": 1210,
+            "w": 764,
+            "h": 496
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 49,
+            "w": 764,
+            "h": 496
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackgroundIdle0001",
+          "frame": {
+            "x": 0,
+            "y": 192,
+            "w": 1573,
+            "h": 1016
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1573,
+            "h": 1016
+          },
+          "sourceSize": {
+            "w": 1573,
+            "h": 1016
+          }
+        },
+        {
+          "filename": "villageEpfbuildingIdle0001",
+          "frame": {
+            "x": 1686,
+            "y": 0,
+            "w": 332,
+            "h": 691
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 332,
+            "h": 691
+          },
+          "sourceSize": {
+            "w": 332,
+            "h": 691
+          }
+        },
+        {
+          "filename": "Shape_59",
+          "frame": {
+            "x": 1919,
+            "y": 807,
+            "w": 62,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 144
+          }
+        },
+        {
+          "filename": "Shape_60",
+          "frame": {
+            "x": 1985,
+            "y": 693,
+            "w": 62,
+            "h": 156
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 156
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 156
+          }
+        },
+        {
+          "filename": "Shape_61",
+          "frame": {
+            "x": 1104,
+            "y": 1708,
+            "w": 194,
+            "h": 262
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 194,
+            "h": 262
+          },
+          "sourceSize": {
+            "w": 194,
+            "h": 262
+          }
+        },
+        {
+          "filename": "Shape_110",
+          "frame": {
+            "x": 2010,
+            "y": 1656,
+            "w": 35,
+            "h": 81
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 35,
+            "h": 81
+          },
+          "sourceSize": {
+            "w": 35,
+            "h": 81
+          }
+        },
+        {
+          "filename": "Shape_111",
+          "frame": {
+            "x": 1575,
+            "y": 693,
+            "w": 188,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 188,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 188,
+            "h": 224
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2033,
+        "h": 2031
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_125",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 941
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 941
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 941
+          }
+        },
+        {
+          "filename": "villageBackground2CoverIdle0001",
+          "frame": {
+            "x": 1522,
+            "y": 0,
+            "w": 369,
+            "h": 559
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 369,
+            "h": 559
+          },
+          "sourceSize": {
+            "w": 369,
+            "h": 559
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0001",
+          "frame": {
+            "x": 0,
+            "y": 943,
+            "w": 636,
+            "h": 545
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 128,
+            "y": 0,
+            "w": 636,
+            "h": 545
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0002",
+          "frame": {
+            "x": 0,
+            "y": 1490,
+            "w": 629,
+            "h": 541
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 135,
+            "y": 4,
+            "w": 629,
+            "h": 541
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0003",
+          "frame": {
+            "x": 631,
+            "y": 1490,
+            "w": 622,
+            "h": 537
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 142,
+            "y": 8,
+            "w": 622,
+            "h": 537
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0004",
+          "frame": {
+            "x": 638,
+            "y": 943,
+            "w": 616,
+            "h": 532
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 148,
+            "y": 13,
+            "w": 616,
+            "h": 532
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0005",
+          "frame": {
+            "x": 1255,
+            "y": 1477,
+            "w": 609,
+            "h": 527
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 155,
+            "y": 18,
+            "w": 609,
+            "h": 527
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0006",
+          "frame": {
+            "x": 1256,
+            "y": 943,
+            "w": 603,
+            "h": 521
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 161,
+            "y": 24,
+            "w": 603,
+            "h": 521
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "Shape_100",
+          "frame": {
+            "x": 1866,
+            "y": 561,
+            "w": 167,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 167,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 167,
+            "h": 190
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-2.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1946,
+        "h": 2018
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0007",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 598,
+            "h": 515
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 166,
+            "y": 30,
+            "w": 598,
+            "h": 515
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0008",
+          "frame": {
+            "x": 0,
+            "y": 517,
+            "w": 592,
+            "h": 509
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 172,
+            "y": 36,
+            "w": 592,
+            "h": 509
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0009",
+          "frame": {
+            "x": 600,
+            "y": 0,
+            "w": 587,
+            "h": 503
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 177,
+            "y": 42,
+            "w": 587,
+            "h": 503
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0010",
+          "frame": {
+            "x": 0,
+            "y": 1028,
+            "w": 581,
+            "h": 497
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 183,
+            "y": 48,
+            "w": 581,
+            "h": 497
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0011",
+          "frame": {
+            "x": 0,
+            "y": 1527,
+            "w": 575,
+            "h": 491
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 189,
+            "y": 54,
+            "w": 575,
+            "h": 491
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0012",
+          "frame": {
+            "x": 600,
+            "y": 505,
+            "w": 570,
+            "h": 485
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 194,
+            "y": 60,
+            "w": 570,
+            "h": 485
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0013",
+          "frame": {
+            "x": 594,
+            "y": 992,
+            "w": 564,
+            "h": 479
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 66,
+            "w": 564,
+            "h": 479
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0014",
+          "frame": {
+            "x": 583,
+            "y": 1473,
+            "w": 564,
+            "h": 473
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 72,
+            "w": 564,
+            "h": 473
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0175",
+          "frame": {
+            "x": 1160,
+            "y": 1469,
+            "w": 735,
+            "h": 478
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 29,
+            "y": 67,
+            "w": 735,
+            "h": 478
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0176",
+          "frame": {
+            "x": 1172,
+            "y": 984,
+            "w": 742,
+            "h": 483
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 22,
+            "y": 62,
+            "w": 742,
+            "h": 483
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0177",
+          "frame": {
+            "x": 1189,
+            "y": 494,
+            "w": 750,
+            "h": 488
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 57,
+            "w": 750,
+            "h": 488
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0178",
+          "frame": {
+            "x": 1189,
+            "y": 0,
+            "w": 757,
+            "h": 492
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 53,
+            "w": 757,
+            "h": 492
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-3.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2047,
+        "h": 1823
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0015",
+          "frame": {
+            "x": 1455,
+            "y": 0,
+            "w": 564,
+            "h": 467
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 78,
+            "w": 564,
+            "h": 467
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0016",
+          "frame": {
+            "x": 1448,
+            "y": 470,
+            "w": 564,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 85,
+            "w": 564,
+            "h": 460
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0163",
+          "frame": {
+            "x": 1386,
+            "y": 934,
+            "w": 661,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 103,
+            "y": 131,
+            "w": 661,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0164",
+          "frame": {
+            "x": 1380,
+            "y": 1362,
+            "w": 667,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 97,
+            "y": 131,
+            "w": 667,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0166",
+          "frame": {
+            "x": 705,
+            "y": 934,
+            "w": 679,
+            "h": 426
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 85,
+            "y": 119,
+            "w": 679,
+            "h": 426
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0167",
+          "frame": {
+            "x": 693,
+            "y": 1385,
+            "w": 685,
+            "h": 432
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 79,
+            "y": 113,
+            "w": 685,
+            "h": 432
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0168",
+          "frame": {
+            "x": 0,
+            "y": 1385,
+            "w": 691,
+            "h": 438
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 73,
+            "y": 107,
+            "w": 691,
+            "h": 438
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0170",
+          "frame": {
+            "x": 0,
+            "y": 933,
+            "w": 703,
+            "h": 450
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 61,
+            "y": 95,
+            "w": 703,
+            "h": 450
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0171",
+          "frame": {
+            "x": 0,
+            "y": 475,
+            "w": 709,
+            "h": 456
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 55,
+            "y": 89,
+            "w": 709,
+            "h": 456
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0172",
+          "frame": {
+            "x": 731,
+            "y": 470,
+            "w": 715,
+            "h": 462
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 49,
+            "y": 83,
+            "w": 715,
+            "h": 462
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0173",
+          "frame": {
+            "x": 731,
+            "y": 0,
+            "w": 722,
+            "h": 468
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 42,
+            "y": 77,
+            "w": 722,
+            "h": 468
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0174",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 729,
+            "h": 473
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 72,
+            "w": 729,
+            "h": 473
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-4.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1981,
+        "h": 1704
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0017",
+          "frame": {
+            "x": 1251,
+            "y": 1248,
+            "w": 564,
+            "h": 456
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 89,
+            "w": 564,
+            "h": 456
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0087",
+          "frame": {
+            "x": 1271,
+            "y": 832,
+            "w": 628,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 628,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0088",
+          "frame": {
+            "x": 1319,
+            "y": 416,
+            "w": 632,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 632,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0089",
+          "frame": {
+            "x": 638,
+            "y": 832,
+            "w": 631,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 631,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0090",
+          "frame": {
+            "x": 626,
+            "y": 1254,
+            "w": 623,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 623,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0157",
+          "frame": {
+            "x": 0,
+            "y": 1254,
+            "w": 624,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 140,
+            "y": 131,
+            "w": 624,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0158",
+          "frame": {
+            "x": 0,
+            "y": 838,
+            "w": 630,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 134,
+            "y": 131,
+            "w": 630,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0159",
+          "frame": {
+            "x": 0,
+            "y": 422,
+            "w": 636,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 128,
+            "y": 131,
+            "w": 636,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0160",
+          "frame": {
+            "x": 675,
+            "y": 416,
+            "w": 642,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 122,
+            "y": 131,
+            "w": 642,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0161",
+          "frame": {
+            "x": 1332,
+            "y": 0,
+            "w": 649,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 115,
+            "y": 131,
+            "w": 649,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0162",
+          "frame": {
+            "x": 675,
+            "y": 0,
+            "w": 655,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 109,
+            "y": 131,
+            "w": 655,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0165",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 673,
+            "h": 420
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 91,
+            "y": 125,
+            "w": 673,
+            "h": 420
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-5.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1821,
+        "h": 1760
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0018",
+          "frame": {
+            "x": 0,
+            "y": 429,
+            "w": 564,
+            "h": 449
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 96,
+            "w": 564,
+            "h": 449
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0019",
+          "frame": {
+            "x": 0,
+            "y": 880,
+            "w": 564,
+            "h": 442
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 103,
+            "w": 564,
+            "h": 442
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0020",
+          "frame": {
+            "x": 0,
+            "y": 1324,
+            "w": 564,
+            "h": 436
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 109,
+            "w": 564,
+            "h": 436
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0084",
+          "frame": {
+            "x": 566,
+            "y": 1261,
+            "w": 596,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 596,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0085",
+          "frame": {
+            "x": 1179,
+            "y": 832,
+            "w": 605,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 605,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0086",
+          "frame": {
+            "x": 1204,
+            "y": 0,
+            "w": 617,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 617,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0091",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 601,
+            "h": 427
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 601,
+            "h": 427
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0092",
+          "frame": {
+            "x": 603,
+            "y": 0,
+            "w": 599,
+            "h": 427
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 599,
+            "h": 427
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0153",
+          "frame": {
+            "x": 1173,
+            "y": 1248,
+            "w": 598,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 166,
+            "y": 131,
+            "w": 598,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0154",
+          "frame": {
+            "x": 566,
+            "y": 845,
+            "w": 605,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 159,
+            "y": 131,
+            "w": 605,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0155",
+          "frame": {
+            "x": 566,
+            "y": 429,
+            "w": 611,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 153,
+            "y": 131,
+            "w": 611,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0156",
+          "frame": {
+            "x": 1204,
+            "y": 416,
+            "w": 617,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 147,
+            "y": 131,
+            "w": 617,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-6.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1724,
+        "h": 1708
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0021",
+          "frame": {
+            "x": 0,
+            "y": 852,
+            "w": 564,
+            "h": 429
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 116,
+            "w": 564,
+            "h": 429
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0022",
+          "frame": {
+            "x": 0,
+            "y": 1283,
+            "w": 564,
+            "h": 422
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 123,
+            "w": 564,
+            "h": 422
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0083",
+          "frame": {
+            "x": 566,
+            "y": 852,
+            "w": 581,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 581,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0093",
+          "frame": {
+            "x": 1160,
+            "y": 0,
+            "w": 564,
+            "h": 431
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 431
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0094",
+          "frame": {
+            "x": 1160,
+            "y": 433,
+            "w": 564,
+            "h": 431
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 431
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0095",
+          "frame": {
+            "x": 594,
+            "y": 0,
+            "w": 564,
+            "h": 434
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 434
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0096",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 434
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 434
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0097",
+          "frame": {
+            "x": 1149,
+            "y": 866,
+            "w": 564,
+            "h": 426
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 426
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0098",
+          "frame": {
+            "x": 566,
+            "y": 1268,
+            "w": 564,
+            "h": 426
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 426
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0150",
+          "frame": {
+            "x": 1132,
+            "y": 1294,
+            "w": 580,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 184,
+            "y": 131,
+            "w": 580,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0151",
+          "frame": {
+            "x": 566,
+            "y": 436,
+            "w": 586,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 178,
+            "y": 131,
+            "w": 586,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0152",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 592,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 172,
+            "y": 131,
+            "w": 592,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-7.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1708,
+        "h": 1663
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0023",
+          "frame": {
+            "x": 1144,
+            "y": 0,
+            "w": 564,
+            "h": 415
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 130,
+            "w": 564,
+            "h": 415
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0024",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0025",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0026",
+          "frame": {
+            "x": 1132,
+            "y": 417,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0027",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0028",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0029",
+          "frame": {
+            "x": 1132,
+            "y": 833,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0030",
+          "frame": {
+            "x": 0,
+            "y": 1249,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0031",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0032",
+          "frame": {
+            "x": 1132,
+            "y": 1249,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0148",
+          "frame": {
+            "x": 575,
+            "y": 0,
+            "w": 567,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 197,
+            "y": 131,
+            "w": 567,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0149",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 573,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 191,
+            "y": 131,
+            "w": 573,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-8.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1696,
+        "h": 1662
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0033",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0034",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0035",
+          "frame": {
+            "x": 1132,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0036",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0037",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0038",
+          "frame": {
+            "x": 0,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0039",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0040",
+          "frame": {
+            "x": 1132,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0041",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0042",
+          "frame": {
+            "x": 1132,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0043",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0044",
+          "frame": {
+            "x": 1132,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-9.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1696,
+        "h": 1662
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0045",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0046",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0047",
+          "frame": {
+            "x": 1132,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0048",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0049",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0050",
+          "frame": {
+            "x": 0,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0051",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0052",
+          "frame": {
+            "x": 1132,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0053",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0054",
+          "frame": {
+            "x": 1132,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0055",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0056",
+          "frame": {
+            "x": 1132,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-10.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1696,
+        "h": 1662
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0057",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0058",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0059",
+          "frame": {
+            "x": 1132,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0060",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0061",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0062",
+          "frame": {
+            "x": 0,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0063",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0064",
+          "frame": {
+            "x": 1132,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0065",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0066",
+          "frame": {
+            "x": 1132,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0067",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0068",
+          "frame": {
+            "x": 1132,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-11.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1696,
+        "h": 1662
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0069",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0070",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0071",
+          "frame": {
+            "x": 1132,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0072",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0073",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0074",
+          "frame": {
+            "x": 0,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0075",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0076",
+          "frame": {
+            "x": 1132,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0077",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0078",
+          "frame": {
+            "x": 1132,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0079",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0080",
+          "frame": {
+            "x": 1132,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-12.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1696,
+        "h": 1662
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0081",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0082",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0099",
+          "frame": {
+            "x": 1132,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0100",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0101",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0102",
+          "frame": {
+            "x": 0,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0103",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0104",
+          "frame": {
+            "x": 1132,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0105",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0106",
+          "frame": {
+            "x": 1132,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0107",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0108",
+          "frame": {
+            "x": 1132,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-13.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1696,
+        "h": 1662
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0109",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0110",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0111",
+          "frame": {
+            "x": 1132,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0112",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0113",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0114",
+          "frame": {
+            "x": 0,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0115",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0116",
+          "frame": {
+            "x": 1132,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0117",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0118",
+          "frame": {
+            "x": 1132,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0119",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0120",
+          "frame": {
+            "x": 1132,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-14.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1696,
+        "h": 1662
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0121",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0122",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0123",
+          "frame": {
+            "x": 1132,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0124",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0125",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0126",
+          "frame": {
+            "x": 0,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0127",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0128",
+          "frame": {
+            "x": 1132,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0129",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0130",
+          "frame": {
+            "x": 1132,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0131",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0132",
+          "frame": {
+            "x": 1132,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-15.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1696,
+        "h": 1662
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0133",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0134",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0135",
+          "frame": {
+            "x": 1132,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0136",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0137",
+          "frame": {
+            "x": 0,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0138",
+          "frame": {
+            "x": 0,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0139",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0140",
+          "frame": {
+            "x": 1132,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0141",
+          "frame": {
+            "x": 566,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0142",
+          "frame": {
+            "x": 1132,
+            "y": 832,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0143",
+          "frame": {
+            "x": 566,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0144",
+          "frame": {
+            "x": 1132,
+            "y": 1248,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-16.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1130,
+        "h": 830
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2Idle0145",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0146",
+          "frame": {
+            "x": 0,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0147",
+          "frame": {
+            "x": 566,
+            "y": 0,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0180",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0181",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0182",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0183",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0184",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0185",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0186",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0187",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0188",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0189",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0190",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0191",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0192",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0193",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0194",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0195",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0196",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0197",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0198",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0199",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0200",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0201",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0202",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0203",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0204",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0205",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0206",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0207",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0208",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0209",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        },
+        {
+          "filename": "villageBackground2Idle0210",
+          "frame": {
+            "x": 566,
+            "y": 416,
+            "w": 564,
+            "h": 414
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 200,
+            "y": 131,
+            "w": 564,
+            "h": 414
+          },
+          "sourceSize": {
+            "w": 837,
+            "h": 565
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-17.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 352,
+        "h": 208
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageTourBtnStates0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 208
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 208
+          },
+          "sourceSize": {
+            "w": 174,
+            "h": 208
+          }
+        },
+        {
+          "filename": "villageTourBtnStates0002",
+          "frame": {
+            "x": 176,
+            "y": 0,
+            "w": 174,
+            "h": 208
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 174,
+            "h": 208
+          },
+          "sourceSize": {
+            "w": 174,
+            "h": 208
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

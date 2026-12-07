@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { showFeatureNotAdded } from '../error/errorHelper.js';
-import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS } from '../sceneNames.js';
+import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAP } from '../sceneNames.js';
 
 export class InterfaceScene extends BaseScene {
 	constructor() {
@@ -277,7 +277,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceMap.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_MAP);
 		});
 
 		interfaceMod.on("pointerup", () => {
