@@ -1,0 +1,3832 @@
+{
+  "textures": [
+    {
+      "image": "plaza-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2043,
+        "h": 2035
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_7",
+          "frame": {
+            "x": 0,
+            "y": 1015,
+            "w": 1522,
+            "h": 962
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1522,
+            "h": 962
+          },
+          "sourceSize": {
+            "w": 1522,
+            "h": 962
+          }
+        },
+        {
+          "filename": "DefineSprite_110",
+          "frame": {
+            "x": 1725,
+            "y": 1353,
+            "w": 202,
+            "h": 325
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 202,
+            "h": 325
+          },
+          "sourceSize": {
+            "w": 202,
+            "h": 325
+          }
+        },
+        {
+          "filename": "DefineSprite_129/DefineSprite_129_0001",
+          "frame": {
+            "x": 1911,
+            "y": 1680,
+            "w": 129,
+            "h": 187
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 129,
+            "h": 187
+          },
+          "sourceSize": {
+            "w": 129,
+            "h": 187
+          }
+        },
+        {
+          "filename": "DefineSprite_133",
+          "frame": {
+            "x": 1564,
+            "y": 721,
+            "w": 258,
+            "h": 207
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 258,
+            "h": 207
+          },
+          "sourceSize": {
+            "w": 258,
+            "h": 207
+          }
+        },
+        {
+          "filename": "DefineSprite_135",
+          "frame": {
+            "x": 1564,
+            "y": 930,
+            "w": 144,
+            "h": 70
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 144,
+            "h": 70
+          },
+          "sourceSize": {
+            "w": 144,
+            "h": 70
+          }
+        },
+        {
+          "filename": "DefineSprite_137",
+          "frame": {
+            "x": 1524,
+            "y": 1353,
+            "w": 199,
+            "h": 532
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 199,
+            "h": 532
+          },
+          "sourceSize": {
+            "w": 199,
+            "h": 532
+          }
+        },
+        {
+          "filename": "DefineSprite_139",
+          "frame": {
+            "x": 0,
+            "y": 1979,
+            "w": 155,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 155,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 155,
+            "h": 56
+          }
+        },
+        {
+          "filename": "plazaBackground2CoverIdle0001",
+          "frame": {
+            "x": 1524,
+            "y": 1015,
+            "w": 519,
+            "h": 336
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 519,
+            "h": 336
+          },
+          "sourceSize": {
+            "w": 519,
+            "h": 344
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0001",
+          "frame": {
+            "x": 1524,
+            "y": 1887,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0002",
+          "frame": {
+            "x": 1524,
+            "y": 1887,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0003",
+          "frame": {
+            "x": 1564,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0004",
+          "frame": {
+            "x": 1564,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0005",
+          "frame": {
+            "x": 1564,
+            "y": 103,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0006",
+          "frame": {
+            "x": 1564,
+            "y": 103,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0007",
+          "frame": {
+            "x": 1564,
+            "y": 206,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0008",
+          "frame": {
+            "x": 1564,
+            "y": 206,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0009",
+          "frame": {
+            "x": 1564,
+            "y": 309,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0010",
+          "frame": {
+            "x": 1564,
+            "y": 309,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0011",
+          "frame": {
+            "x": 1564,
+            "y": 412,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0012",
+          "frame": {
+            "x": 1564,
+            "y": 412,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0013",
+          "frame": {
+            "x": 1564,
+            "y": 515,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0014",
+          "frame": {
+            "x": 1564,
+            "y": 515,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0015",
+          "frame": {
+            "x": 1564,
+            "y": 618,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground2Idle0016",
+          "frame": {
+            "x": 1564,
+            "y": 618,
+            "w": 429,
+            "h": 101
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 429,
+            "h": 101
+          },
+          "sourceSize": {
+            "w": 433,
+            "h": 101
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0001",
+          "frame": {
+            "x": 1982,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0002",
+          "frame": {
+            "x": 1982,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0003",
+          "frame": {
+            "x": 1982,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0004",
+          "frame": {
+            "x": 1982,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0005",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0006",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0007",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0008",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0009",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground3Idle0010",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0001",
+          "frame": {
+            "x": 1935,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0002",
+          "frame": {
+            "x": 1935,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0003",
+          "frame": {
+            "x": 1935,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0004",
+          "frame": {
+            "x": 1935,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0005",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0006",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0007",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0008",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0009",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground4Idle0010",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0001",
+          "frame": {
+            "x": 1935,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0002",
+          "frame": {
+            "x": 1935,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0003",
+          "frame": {
+            "x": 1935,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0004",
+          "frame": {
+            "x": 1935,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0005",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0006",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0007",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0008",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0009",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground5Idle0010",
+          "frame": {
+            "x": 1959,
+            "y": 922,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0001",
+          "frame": {
+            "x": 1982,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0002",
+          "frame": {
+            "x": 1982,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0003",
+          "frame": {
+            "x": 1982,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0004",
+          "frame": {
+            "x": 1982,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0005",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0006",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0007",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0008",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0009",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground6Idle0010",
+          "frame": {
+            "x": 1981,
+            "y": 944,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7CoverIdle0001",
+          "frame": {
+            "x": 1955,
+            "y": 1869,
+            "w": 84,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 29,
+            "y": 6,
+            "w": 84,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 153,
+            "h": 138
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0001",
+          "frame": {
+            "x": 1959,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0002",
+          "frame": {
+            "x": 1959,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0003",
+          "frame": {
+            "x": 1959,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0004",
+          "frame": {
+            "x": 1959,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0005",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0006",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0007",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0008",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0009",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground7Idle0010",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0001",
+          "frame": {
+            "x": 1959,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0002",
+          "frame": {
+            "x": 1959,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0003",
+          "frame": {
+            "x": 1959,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0004",
+          "frame": {
+            "x": 1959,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0005",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0006",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0007",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0008",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0009",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground8Idle0010",
+          "frame": {
+            "x": 1970,
+            "y": 945,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0001",
+          "frame": {
+            "x": 1981,
+            "y": 955,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0002",
+          "frame": {
+            "x": 1981,
+            "y": 955,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0003",
+          "frame": {
+            "x": 1981,
+            "y": 955,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0004",
+          "frame": {
+            "x": 1981,
+            "y": 955,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0005",
+          "frame": {
+            "x": 1959,
+            "y": 956,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0006",
+          "frame": {
+            "x": 1959,
+            "y": 956,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0007",
+          "frame": {
+            "x": 1959,
+            "y": 956,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0008",
+          "frame": {
+            "x": 1959,
+            "y": 956,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0009",
+          "frame": {
+            "x": 1959,
+            "y": 956,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground9Idle0010",
+          "frame": {
+            "x": 1959,
+            "y": 956,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0001",
+          "frame": {
+            "x": 1959,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0002",
+          "frame": {
+            "x": 1959,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0003",
+          "frame": {
+            "x": 1959,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0004",
+          "frame": {
+            "x": 1959,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0005",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0006",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0007",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0008",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0009",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground10Idle0010",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0001",
+          "frame": {
+            "x": 1911,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0002",
+          "frame": {
+            "x": 1911,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0003",
+          "frame": {
+            "x": 1911,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0004",
+          "frame": {
+            "x": 1911,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0005",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0006",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0007",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0008",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0009",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground11Idle0010",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0001",
+          "frame": {
+            "x": 1911,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0002",
+          "frame": {
+            "x": 1911,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0003",
+          "frame": {
+            "x": 1911,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0004",
+          "frame": {
+            "x": 1911,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0005",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0006",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0007",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0008",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0009",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground12Idle0010",
+          "frame": {
+            "x": 1923,
+            "y": 1869,
+            "w": 10,
+            "h": 10
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 10
+          },
+          "sourceSize": {
+            "w": 10,
+            "h": 10
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0001",
+          "frame": {
+            "x": 1959,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0002",
+          "frame": {
+            "x": 1959,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0003",
+          "frame": {
+            "x": 1959,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0004",
+          "frame": {
+            "x": 1959,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0005",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0006",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0007",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0008",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0009",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground13Idle0010",
+          "frame": {
+            "x": 1970,
+            "y": 934,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14CoverIdle0001",
+          "frame": {
+            "x": 1929,
+            "y": 1475,
+            "w": 84,
+            "h": 128
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 39,
+            "y": 6,
+            "w": 84,
+            "h": 128
+          },
+          "sourceSize": {
+            "w": 153,
+            "h": 134
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0001",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0002",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0003",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0004",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0005",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0006",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0007",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0008",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0009",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground14Idle0010",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0001",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0002",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0003",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0004",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0005",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0006",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0007",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0008",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0009",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground15Idle0010",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0001",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0002",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0003",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0004",
+          "frame": {
+            "x": 1971,
+            "y": 922,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0005",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0006",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0007",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0008",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0009",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackground16Idle0010",
+          "frame": {
+            "x": 1981,
+            "y": 933,
+            "w": 9,
+            "h": 9
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 9,
+            "h": 9
+          },
+          "sourceSize": {
+            "w": 9,
+            "h": 9
+          }
+        },
+        {
+          "filename": "plazaBackgroundIdle0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1562,
+            "h": 1013
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1562,
+            "h": 1013
+          },
+          "sourceSize": {
+            "w": 1562,
+            "h": 1013
+          }
+        },
+        {
+          "filename": "Shape_62",
+          "frame": {
+            "x": 1929,
+            "y": 1353,
+            "w": 109,
+            "h": 120
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 109,
+            "h": 120
+          },
+          "sourceSize": {
+            "w": 109,
+            "h": 120
+          }
+        },
+        {
+          "filename": "Shape_113",
+          "frame": {
+            "x": 1725,
+            "y": 1680,
+            "w": 184,
+            "h": 200
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 184,
+            "h": 200
+          },
+          "sourceSize": {
+            "w": 184,
+            "h": 200
+          }
+        },
+        {
+          "filename": "Shape_117",
+          "frame": {
+            "x": 1824,
+            "y": 721,
+            "w": 209,
+            "h": 199
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 209,
+            "h": 199
+          },
+          "sourceSize": {
+            "w": 209,
+            "h": 199
+          }
+        },
+        {
+          "filename": "Shape_119",
+          "frame": {
+            "x": 1929,
+            "y": 1605,
+            "w": 107,
+            "h": 40
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 107,
+            "h": 40
+          },
+          "sourceSize": {
+            "w": 107,
+            "h": 40
+          }
+        },
+        {
+          "filename": "Shape_120",
+          "frame": {
+            "x": 1710,
+            "y": 930,
+            "w": 106,
+            "h": 39
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 106,
+            "h": 39
+          },
+          "sourceSize": {
+            "w": 106,
+            "h": 39
+          }
+        },
+        {
+          "filename": "Shape_121",
+          "frame": {
+            "x": 1824,
+            "y": 922,
+            "w": 133,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 133,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 133,
+            "h": 83
+          }
+        }
+      ]
+    },
+    {
+      "image": "plaza-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 414,
+        "h": 404
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_131",
+          "frame": {
+            "x": 0,
+            "y": 169,
+            "w": 136,
+            "h": 209
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 136,
+            "h": 209
+          },
+          "sourceSize": {
+            "w": 136,
+            "h": 209
+          }
+        },
+        {
+          "filename": "Shape_59",
+          "frame": {
+            "x": 138,
+            "y": 169,
+            "w": 89,
+            "h": 119
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 89,
+            "h": 119
+          },
+          "sourceSize": {
+            "w": 89,
+            "h": 119
+          }
+        },
+        {
+          "filename": "Shape_60",
+          "frame": {
+            "x": 138,
+            "y": 290,
+            "w": 91,
+            "h": 114
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 91,
+            "h": 114
+          },
+          "sourceSize": {
+            "w": 91,
+            "h": 114
+          }
+        },
+        {
+          "filename": "Shape_61",
+          "frame": {
+            "x": 231,
+            "y": 266,
+            "w": 66,
+            "h": 126
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 66,
+            "h": 126
+          },
+          "sourceSize": {
+            "w": 66,
+            "h": 126
+          }
+        },
+        {
+          "filename": "Shape_111",
+          "frame": {
+            "x": 323,
+            "y": 168,
+            "w": 91,
+            "h": 94
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 91,
+            "h": 94
+          },
+          "sourceSize": {
+            "w": 91,
+            "h": 94
+          }
+        },
+        {
+          "filename": "Shape_112",
+          "frame": {
+            "x": 229,
+            "y": 168,
+            "w": 92,
+            "h": 96
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 92,
+            "h": 96
+          },
+          "sourceSize": {
+            "w": 92,
+            "h": 96
+          }
+        },
+        {
+          "filename": "Shape_115",
+          "frame": {
+            "x": 191,
+            "y": 0,
+            "w": 190,
+            "h": 166
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 190,
+            "h": 166
+          },
+          "sourceSize": {
+            "w": 190,
+            "h": 166
+          }
+        },
+        {
+          "filename": "Shape_116",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 189,
+            "h": 167
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 189,
+            "h": 167
+          },
+          "sourceSize": {
+            "w": 189,
+            "h": 167
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

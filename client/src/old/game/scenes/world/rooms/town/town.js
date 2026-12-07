@@ -1,11 +1,12 @@
-import { BaseScene } from '../../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
-import { SCENE_ROOM_TOWN } from '../../../sceneNames.js';
+import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_DOCKS, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
+import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
-export class TownScene extends BaseScene {
+export class TownScene extends RoomScene {
 	constructor() {
-		super(SCENE_ROOM_TOWN);
+		super(SCENE_ROOM_TOWN, "Town");
 	}
 
 	init(data) {
@@ -13,11 +14,27 @@ export class TownScene extends BaseScene {
 	}
 
 	preloadContent() {
+		super.preloadContent();
+
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "town",
 			paths: ["assets/world/rooms/town/town.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.AUDIO,
+			name: "town_music",
+			paths: ["assets/world/rooms/town/town_music.mp3"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.IMAGE,
+			name: "town_walking_trigger",
+			paths: ["assets/world/rooms/town/town_walking_trigger.png"]
 		});
 	}
 
@@ -99,66 +116,127 @@ export class TownScene extends BaseScene {
 		town102.setOrigin(0, 0);
 		town102.scaleX = 1.1264;
 		town102.scaleY = 1.1232;
+		town102.setDepth(275663);
 
 		// town1022
 		const town1022 = this.add.image(251.9498, 449.1005, "town", "DefineSprite_102");
 		town1022.setOrigin(0, 0);
 		town1022.scaleX = -1.0137;
 		town1022.scaleY = 1.0108;
+		town1022.setDepth(263107);
 
 		// town109
 		const town109 = this.add.sprite(518, -74.1, "town", "town109Idle0001");
 		town109.setOrigin(0, 0);
+		town109.setDepth(43406);
 
 		// town111
 		const town111 = this.add.image(1104.4, 538.4, "town", "DefineSprite_111");
 		town111.setOrigin(0, 0);
+		town111.setDepth(289572);
 
 		// town113
 		const town113 = this.add.image(933.5, 390.5, "town", "DefineSprite_113");
 		town113.setOrigin(0, 0);
+		town113.setDepth(216487);
 
 		// town115
 		const town115 = this.add.image(907, 418.4, "town", "DefineSprite_115");
 		town115.setOrigin(0, 0);
+		town115.setDepth(239474);
 
 		// town118
 		const town118 = this.add.image(432.3, 437.9, "town", "DefineSprite_118");
 		town118.setOrigin(0, 0);
+		town118.setDepth(258246);
 
 		// town119
 		const town119 = this.add.image(359.6, 479, "town", "DefineSprite_119");
 		town119.setOrigin(0, 0);
+		town119.setDepth(257199);
 
 		// town123
 		const town123 = this.add.image(396, 490.3, "town", "DefineSprite_123");
 		town123.setOrigin(0, 0);
+		town123.setDepth(281229);
 
 		// townDanceCanopy
 		const townDanceCanopy = this.add.sprite(628.9, 258.2, "town", "DefineSprite_133/DefineSprite_133_0001");
 		townDanceCanopy.setOrigin(0, 0);
 		townDanceCanopy.visible = false;
+		townDanceCanopy.setDepth(233346);
 
 		// townDanceCanopy124
 		const townDanceCanopy124 = this.add.image(636.3, 367.8, "town", "Shape_124");
 		townDanceCanopy124.setOrigin(0, 0);
+		townDanceCanopy124.setDepth(233346);
 
 		// townDanceCanopy125
 		const townDanceCanopy125 = this.add.image(628.9, 258.2, "town", "Shape_125");
 		townDanceCanopy125.setOrigin(0, 0);
+		townDanceCanopy125.setDepth(233346);
 
 		// townDanceCanopy132
 		const townDanceCanopy132 = this.add.sprite(646.2, 348, "town", "DefineSprite_132/DefineSprite_132_0001");
 		townDanceCanopy132.setOrigin(0, 0);
 		townDanceCanopy132.visible = false;
+		townDanceCanopy132.setDepth(233346);
 
 		// townDanceCanopy126
 		const townDanceCanopy126 = this.add.image(647.8, 348.8, "town", "Shape_126");
 		townDanceCanopy126.setOrigin(0, 0);
+		townDanceCanopy126.setDepth(233346);
 
 		// townForeground
 		const townForeground = this.add.image(-62.1, 414.5, "town", "DefineSprite_137");
 		townForeground.setOrigin(0, 0);
+		townForeground.setDepth(FOREGROUND_DEPTH);
+
+		// townWalkingTrigger
+		const townWalkingTrigger = this.add.image(760, 480, "town_walking_trigger");
+		townWalkingTrigger.alpha = 0.001;
+		this.collisionMap = this.createCollisionMap(this, 760, 480, "town_walking_trigger");
+
+		// townCoffeeExit
+		const townCoffeeExit = this.add.image(467.6, 331.4, "town", "DefineSprite_95");
+		townCoffeeExit.setOrigin(0, 0);
+		townCoffeeExit.alpha = 0.001;
+		this.triggers.push([townCoffeeExit, () => {
+			onJoinRoomTrigger(this, SCENE_ROOM_COFFEE_SHOP, 700, 450);
+		}]);
+
+		// townFortsExit
+		const townFortsExit = this.add.image(1178.4, 389, "town", "DefineSprite_97");
+		townFortsExit.setOrigin(0, 0);
+		townFortsExit.alpha = 0.001;
+		this.triggers.push([townFortsExit, () => {
+			onJoinRoomTrigger(this, SCENE_ROOM_SNOW_FORTS, 360, 520);
+		}]);
+
+		// townDanceExit
+		const townDanceExit = this.add.image(642, 318, "town", "DefineSprite_99");
+		townDanceExit.setOrigin(0, 0);
+		townDanceExit.alpha = 0.001;
+		this.triggers.push([townDanceExit, () => {
+			onJoinRoomTrigger(this, SCENE_ROOM_DANCE_CLUB, 300, 560);
+		}]);
+
+		// townShopExit
+		const townShopExit = this.add.image(982, 398, "town", "DefineSprite_99");
+		townShopExit.setOrigin(0, 0);
+		townShopExit.alpha = 0.001;
+		this.triggers.push([townShopExit, () => {
+			onJoinRoomTrigger(this, SCENE_ROOM_CLOTHES_SHOP, 1036, 520);
+		}]);
+
+		// townDockExit
+		const townDockExit = this.add.image(339.8, 389, "town", "DefineSprite_97");
+		townDockExit.setOrigin(0, 0);
+		townDockExit.scaleX = -1.0015;
+		townDockExit.alpha = 0.001;
+		this.triggers.push([townDockExit, () => {
+			onJoinRoomTrigger(this, SCENE_ROOM_DOCKS, 1200, 400);
+		}]);
 
 		// Creating animations starts here
 		createAnimation({
@@ -208,6 +286,18 @@ export class TownScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		townShopBtn.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(1010, 466);
+		});
+
+		townCoffeeBtn.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(550, 450);
+		});
+
+		townDanceBtn.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(684, 410);
+		});
+
 		townShopBtn.on("pointerover", () => {
 			townShopBtnUp.visible = false;
 			townShopBtnDownOver.visible = true;
@@ -252,5 +342,9 @@ export class TownScene extends BaseScene {
 			townDanceCanopy126.visible = true;
 		});
 		// All interactive events end here
+
+		this.playMusic("town_music");
+
+		super.createContent(760, 620);
 	}
 }

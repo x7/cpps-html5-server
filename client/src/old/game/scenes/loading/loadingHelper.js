@@ -21,13 +21,13 @@ export function hideLoading(scene, callback = null) {
     });
 }
 
-export function switchScene(scene, goToScene, text = null) {
+export function switchScene(scene, goToScene, text = null, data = {}) {
     showInputs(scene.game);
     hideLoadingScene(scene.sceneManager, {
         "currentScene": scene.scene.key,
         "goToScene": goToScene,
         "goToSceneText": text,
-        "goToSceneData": {},
+        "goToSceneData": data,
         "callback": null
     });
 }

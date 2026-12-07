@@ -1,0 +1,1007 @@
+{
+  "textures": [
+    {
+      "image": "forts-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1947,
+        "h": 1963
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_7",
+          "frame": {
+            "x": 0,
+            "y": 982,
+            "w": 1520,
+            "h": 906
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 906
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 906
+          }
+        },
+        {
+          "filename": "DefineSprite_62",
+          "frame": {
+            "x": 1522,
+            "y": 987,
+            "w": 316,
+            "h": 216
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 316,
+            "h": 216
+          },
+          "sourceSize": {
+            "w": 316,
+            "h": 216
+          }
+        },
+        {
+          "filename": "DefineSprite_84",
+          "frame": {
+            "x": 1522,
+            "y": 1610,
+            "w": 214,
+            "h": 190
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 214,
+            "h": 190
+          },
+          "sourceSize": {
+            "w": 214,
+            "h": 190
+          }
+        },
+        {
+          "filename": "DefineSprite_86",
+          "frame": {
+            "x": 1861,
+            "y": 1054,
+            "w": 65,
+            "h": 45
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 65,
+            "h": 45
+          },
+          "sourceSize": {
+            "w": 65,
+            "h": 45
+          }
+        },
+        {
+          "filename": "DefineSprite_89",
+          "frame": {
+            "x": 1522,
+            "y": 1802,
+            "w": 255,
+            "h": 143
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 255,
+            "h": 143
+          },
+          "sourceSize": {
+            "w": 255,
+            "h": 143
+          }
+        },
+        {
+          "filename": "DefineSprite_150",
+          "frame": {
+            "x": 1522,
+            "y": 1205,
+            "w": 289,
+            "h": 217
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 289,
+            "h": 217
+          },
+          "sourceSize": {
+            "w": 289,
+            "h": 217
+          }
+        },
+        {
+          "filename": "DefineSprite_152",
+          "frame": {
+            "x": 1522,
+            "y": 1424,
+            "w": 275,
+            "h": 184
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 275,
+            "h": 184
+          },
+          "sourceSize": {
+            "w": 275,
+            "h": 184
+          }
+        },
+        {
+          "filename": "DefineSprite_154",
+          "frame": {
+            "x": 1613,
+            "y": 402,
+            "w": 141,
+            "h": 583
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 141,
+            "h": 583
+          },
+          "sourceSize": {
+            "w": 141,
+            "h": 583
+          }
+        },
+        {
+          "filename": "forts822Idle0001",
+          "frame": {
+            "x": 1861,
+            "y": 652,
+            "w": 82,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 82,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0002",
+          "frame": {
+            "x": 1861,
+            "y": 552,
+            "w": 84,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 84,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0003",
+          "frame": {
+            "x": 1861,
+            "y": 856,
+            "w": 83,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 0,
+            "w": 83,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0004",
+          "frame": {
+            "x": 1861,
+            "y": 703,
+            "w": 82,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 0,
+            "w": 82,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0005",
+          "frame": {
+            "x": 1779,
+            "y": 1883,
+            "w": 80,
+            "h": 51
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 0,
+            "w": 80,
+            "h": 51
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0006",
+          "frame": {
+            "x": 992,
+            "y": 1890,
+            "w": 80,
+            "h": 53
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 0,
+            "w": 80,
+            "h": 53
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0007",
+          "frame": {
+            "x": 1156,
+            "y": 1890,
+            "w": 77,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 13,
+            "y": 0,
+            "w": 77,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0008",
+          "frame": {
+            "x": 836,
+            "y": 1890,
+            "w": 76,
+            "h": 59
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 0,
+            "w": 76,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0009",
+          "frame": {
+            "x": 350,
+            "y": 1890,
+            "w": 72,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 18,
+            "y": 0,
+            "w": 72,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0010",
+          "frame": {
+            "x": 682,
+            "y": 1890,
+            "w": 75,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 0,
+            "w": 75,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0011",
+          "frame": {
+            "x": 1756,
+            "y": 402,
+            "w": 77,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 13,
+            "y": 0,
+            "w": 77,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0012",
+          "frame": {
+            "x": 180,
+            "y": 1890,
+            "w": 83,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 2,
+            "w": 83,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0013",
+          "frame": {
+            "x": 0,
+            "y": 1890,
+            "w": 88,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 88,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0014",
+          "frame": {
+            "x": 498,
+            "y": 1890,
+            "w": 90,
+            "h": 51
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 90,
+            "h": 51
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0015",
+          "frame": {
+            "x": 1314,
+            "y": 1890,
+            "w": 84,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 0,
+            "w": 84,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts822Idle0016",
+          "frame": {
+            "x": 1861,
+            "y": 956,
+            "w": 84,
+            "h": 47
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 2,
+            "w": 84,
+            "h": 47
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts82Idle0001",
+          "frame": {
+            "x": 1779,
+            "y": 1610,
+            "w": 24,
+            "h": 271
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 271
+          },
+          "sourceSize": {
+            "w": 24,
+            "h": 271
+          }
+        },
+        {
+          "filename": "forts872Idle0001",
+          "frame": {
+            "x": 1861,
+            "y": 754,
+            "w": 82,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 82,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0002",
+          "frame": {
+            "x": 1861,
+            "y": 602,
+            "w": 84,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 0,
+            "w": 84,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0003",
+          "frame": {
+            "x": 1861,
+            "y": 906,
+            "w": 83,
+            "h": 48
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 7,
+            "y": 0,
+            "w": 83,
+            "h": 48
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0004",
+          "frame": {
+            "x": 1861,
+            "y": 805,
+            "w": 82,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 0,
+            "w": 82,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0005",
+          "frame": {
+            "x": 1861,
+            "y": 499,
+            "w": 80,
+            "h": 51
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 8,
+            "y": 0,
+            "w": 80,
+            "h": 51
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0006",
+          "frame": {
+            "x": 1074,
+            "y": 1890,
+            "w": 80,
+            "h": 53
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 10,
+            "y": 0,
+            "w": 80,
+            "h": 53
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0007",
+          "frame": {
+            "x": 1235,
+            "y": 1890,
+            "w": 77,
+            "h": 55
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 13,
+            "y": 0,
+            "w": 77,
+            "h": 55
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0008",
+          "frame": {
+            "x": 914,
+            "y": 1890,
+            "w": 76,
+            "h": 59
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 14,
+            "y": 0,
+            "w": 76,
+            "h": 59
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0009",
+          "frame": {
+            "x": 424,
+            "y": 1890,
+            "w": 72,
+            "h": 64
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 18,
+            "y": 0,
+            "w": 72,
+            "h": 64
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0010",
+          "frame": {
+            "x": 759,
+            "y": 1890,
+            "w": 75,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 15,
+            "y": 0,
+            "w": 75,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0011",
+          "frame": {
+            "x": 1756,
+            "y": 464,
+            "w": 77,
+            "h": 60
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 13,
+            "y": 0,
+            "w": 77,
+            "h": 60
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0012",
+          "frame": {
+            "x": 265,
+            "y": 1890,
+            "w": 83,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 2,
+            "w": 83,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0013",
+          "frame": {
+            "x": 90,
+            "y": 1890,
+            "w": 88,
+            "h": 56
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 88,
+            "h": 56
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0014",
+          "frame": {
+            "x": 590,
+            "y": 1890,
+            "w": 90,
+            "h": 51
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 90,
+            "h": 51
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0015",
+          "frame": {
+            "x": 1400,
+            "y": 1890,
+            "w": 84,
+            "h": 49
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 4,
+            "y": 0,
+            "w": 84,
+            "h": 49
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts872Idle0016",
+          "frame": {
+            "x": 1861,
+            "y": 1005,
+            "w": 84,
+            "h": 47
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 6,
+            "y": 2,
+            "w": 84,
+            "h": 47
+          },
+          "sourceSize": {
+            "w": 90,
+            "h": 64
+          }
+        },
+        {
+          "filename": "forts87Idle0001",
+          "frame": {
+            "x": 1779,
+            "y": 1610,
+            "w": 24,
+            "h": 271
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 24,
+            "h": 271
+          },
+          "sourceSize": {
+            "w": 24,
+            "h": 271
+          }
+        },
+        {
+          "filename": "fortsBackgroundIdle0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1611,
+            "h": 980
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1611,
+            "h": 980
+          },
+          "sourceSize": {
+            "w": 1611,
+            "h": 980
+          }
+        },
+        {
+          "filename": "fortsClocktowerIdle0001",
+          "frame": {
+            "x": 1613,
+            "y": 0,
+            "w": 332,
+            "h": 400
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 332,
+            "h": 400
+          },
+          "sourceSize": {
+            "w": 332,
+            "h": 400
+          }
+        },
+        {
+          "filename": "Shape_90",
+          "frame": {
+            "x": 1893,
+            "y": 402,
+            "w": 54,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 54,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 54,
+            "h": 83
+          }
+        },
+        {
+          "filename": "Shape_91",
+          "frame": {
+            "x": 992,
+            "y": 1945,
+            "w": 49,
+            "h": 18
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 49,
+            "h": 18
+          },
+          "sourceSize": {
+            "w": 49,
+            "h": 18
+          }
+        },
+        {
+          "filename": "Shape_92",
+          "frame": {
+            "x": 1840,
+            "y": 402,
+            "w": 51,
+            "h": 95
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 51,
+            "h": 95
+          },
+          "sourceSize": {
+            "w": 51,
+            "h": 95
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

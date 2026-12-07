@@ -3,23 +3,7 @@ import { displayError } from "../error/errorHelper.js";
 import { CREATE_TERMS, CREATE_NAME_MISSING, CREATE_NAME_SHORT, CREATE_PASSWORD_SHORT } from "../error/errorTypes.js";
 import { MIN_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, getLengthError, toTitleCase } from "../inputHelper.js";
 import { postApi } from "../../../network/apiHelper.js";
-
-const PENGUIN_COLORS = {
-    1: 0x003366,
-    2: 0x009900,
-    3: 0xff3299,
-    4: 0x333333,
-    5: 0xcc0000,
-    6: 0xff6500,
-    7: 0xffcc00,
-    8: 0x650099,
-    9: 0x996600,
-    10: 0xff6565,
-    11: 0x006600,
-    12: 0x0099cc,
-    13: 0x8ae302,
-    15: 0x02a797
-};
+import { getColorTint } from "../../penguin/penguin.js";
 
 const RULES_LANGUAGES = [
     { name: "English", code: "En", buttonX: 1120, buttonY: 814, textX: 1159, textY: 833, termsX: 739.6, termsWidth: 125.3 },
@@ -90,7 +74,7 @@ export function selectPenguinColor(scene, colorId = 1) {
 
     scene.penguinColor = colorId;
     scene.swatchSelected.setPosition(swatch.x - 4, swatch.y - 4);
-    scene.penguinBodies.forEach((body) => body.setTint(PENGUIN_COLORS[colorId]).setTintMode(Phaser.TintModes.FILL));
+    scene.penguinBodies.forEach((body) => body.setTint(getColorTint(colorId)).setTintMode(Phaser.TintModes.FILL));
 }
 
 export function submitChoose(scene) {

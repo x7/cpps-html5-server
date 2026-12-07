@@ -22,3 +22,7 @@ export const CREATE_NAME_MISSING = "create_name_missing";
 export const CREATE_NAME_SHORT = "create_name_short";
 export const CREATE_PASSWORD_SHORT = "create_password_short";
 // Create errors end here
+
+// Interface errors start here
+export const FEATURE_NOT_ADDED = "feature_not_added";
+// Interface errors end here

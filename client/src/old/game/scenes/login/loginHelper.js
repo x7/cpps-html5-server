@@ -4,6 +4,7 @@ import { MIN_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, getLengthError, toTitleCase, 
 import { showLoading, hideLoading, switchScene } from "../loading/loadingHelper.js";
 import { SCENE_SERVER_SELECTION } from "../sceneNames.js";
 import { postApi } from "../../../network/apiHelper.js";
+import { ClientPenguin } from "../../penguin/clientPenguin.js";
 
 export function setCheckbox(checkbox, checked, over = false) {
     const frame = checked ? "login/checkboxChecked" : "login/checkbox";
@@ -89,6 +90,9 @@ export async function submitLogin(scene) {
         });
         return;
     }
+
+    const client = ClientPenguin.createClient(response.data.username);
+    client.setColor(response.data.color);
 
     switchScene(scene, SCENE_SERVER_SELECTION);
 }
