@@ -6,7 +6,9 @@ import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { addWidgetDrag } from '../interfaceHelper.js';
-import { addSortRowEvents, closeSortMenu, showInventory, showLastInventoryState, toggleSortMenu } from './playerCardHelper.js';
+import { addSortRowEvents, closeSortMenu, drawPaperDoll, showInventory, showLastInventoryState, toggleSortMenu } from './playerCardHelper.js';
+import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
+import { sendGetInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
 import { SCENE_INTERFACE_PLAYER_CARD } from '../../sceneNames.js';
 
@@ -39,6 +41,9 @@ export class InterfacePlayerCardScene extends BaseScene {
 		// playercardGrid
 		const playercardGrid = this.add.image(690, 188, "playercard", "playercard/grid");
 		playercardGrid.setOrigin(0, 0);
+
+		// playercardInventory
+		const playercardInventory = this.add.container(0, 0);
 
 		// playercardBackButton
 		const playercardBackButton = this.add.image(1092, 180, "playercard", "playercard/back");
@@ -210,6 +215,9 @@ export class InterfacePlayerCardScene extends BaseScene {
 			playercardBadgeRibbon
 		]);
 
+		// playercardPhoto
+		const playercardPhoto = this.add.container(0, 0);
+
 		// playercardBody
 		const playercardBody = this.add.image(309, 319, "playercard", "playercard/body");
 		playercardBody.setOrigin(0, 0);
@@ -219,6 +227,9 @@ export class InterfacePlayerCardScene extends BaseScene {
 		// playercardOutline
 		const playercardOutline = this.add.image(303, 316, "playercard", "playercard/outline");
 		playercardOutline.setOrigin(0, 0);
+
+		// playercardItems
+		const playercardItems = this.add.container(0, 0);
 
 		// playercardName
 		const playercardName = this.add.text(443.6, 190, client.getUsername(), { fontFamily: "Arial", fontSize: "32px", fontStyle: "bold", color: "#000000" });
@@ -247,6 +258,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 			playercardBackground,
 			playercardBackgroundOpen,
 			playercardGrid,
+			playercardInventory,
 			playercardBackButton,
 			playercardNextButton,
 			playercardSortMenu,
@@ -254,9 +266,11 @@ export class InterfacePlayerCardScene extends BaseScene {
 			playercardSortText,
 			playercardTabClosed,
 			playercardTabOpen,
+			playercardPhoto,
 			playercardBadge,
 			playercardBody,
 			playercardOutline,
+			playercardItems,
 			playercardName,
 			playercardCoins,
 			playercardStamps,
@@ -332,7 +346,11 @@ export class InterfacePlayerCardScene extends BaseScene {
 		this.sortText = playercardSortText;
 		this.sortMenu = { menu: playercardSortMenu, other: playercardSortOther, arrowHighlight: playercardSortArrowHighlight };
 		this.closedParts = [playercardBackground, playercardTabClosed];
-		this.openParts = [playercardBackgroundOpen, playercardTabOpen, playercardGrid, playercardBackButton, playercardNextButton, playercardSortButton, playercardSortText];
+		this.openParts = [playercardBackgroundOpen, playercardTabOpen, playercardGrid, playercardInventory, playercardBackButton, playercardNextButton, playercardSortButton, playercardSortText];
+		this.paperDoll = { photo: playercardPhoto, body: playercardBody, items: playercardItems };
+		this.inventoryGrid = playercardInventory;
+		this.inventoryPage = 0;
+		this.pageButtons = { back: playercardBackButton, next: playercardNextButton };
 		// Setting global instances ends here
 
 		// Setting all interactives sprites starts here
@@ -380,6 +398,14 @@ export class InterfacePlayerCardScene extends BaseScene {
 			toggleSortMenu(this);
 		});
 
+		playercardBackButton.on("pointerup", () => {
+			changeInventoryPage(this, -1);
+		});
+
+		playercardNextButton.on("pointerup", () => {
+			changeInventoryPage(this, 1);
+		});
+
 		playercardStampsButton.on("pointerup", () => {
 			showFeatureNotAdded();
 		});
@@ -415,8 +441,18 @@ export class InterfacePlayerCardScene extends BaseScene {
 		// All interactive events end here
 
 		// TODO: hide the badge for non members once old has membership
+		drawPaperDoll(this);
 		showLastInventoryState(this);
+		sendGetInventoryPacket();
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE_PLAYER_CARD);
+	}
+
+	refreshPaperDoll() {
+		drawPaperDoll(this);
+	}
+
+	refreshInventory() {
+		drawInventory(this);
 	}
 }

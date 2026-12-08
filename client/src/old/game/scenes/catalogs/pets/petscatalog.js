@@ -1,6 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
-import { addCatalogButtonStates, addCatalogSecretStars, buyCatalogItem, createCatalogClip, goToCatalogPage, loadCatalogSecretStars, refreshCatalogInput, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
+import { addCatalogButtonStates, addCatalogSecretStars, createCatalogClip, goToCatalogPage, loadCatalogSecretStars, refreshCatalogInput, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
+import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CATALOG_PETS } from '../../sceneNames.js';
 
@@ -1340,31 +1341,31 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage2Buy1Button, petscatalogPage2Buy1, "petscatalog/page2Buy1");
 
 		petscatalogPage2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage2Buy2Button, petscatalogPage2Buy2, "petscatalog/page2Buy2");
 
 		petscatalogPage2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage2Buy3Button, petscatalogPage2Buy3, "petscatalog/page2Buy3");
 
 		petscatalogPage2Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage2Buy4Button, petscatalogPage2Buy4, "petscatalog/page2Buy4");
 
 		petscatalogPage2Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage2Buy5Button, petscatalogPage2Buy5, "petscatalog/page2Buy5");
 
 		petscatalogPage2Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage2PreviousButton, petscatalogPage2Previous, "petscatalog/page2Previous");
@@ -1392,7 +1393,7 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage2SecretClipFrame2BuyButton, petscatalogPage2SecretClipFrame2Buy, "petscatalog/page2SecretClipFrame2Buy");
 
 		petscatalogPage2SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage2SecretClipFrame2Secret2Button, petscatalogPage2SecretClipFrame2Secret2, "petscatalog/page2SecretClipFrame2Secret2");
@@ -1410,31 +1411,31 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage3Buy1Button, petscatalogPage3Buy1, "petscatalog/page3Buy1");
 
 		petscatalogPage3Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage3Buy2Button, petscatalogPage3Buy2, "petscatalog/page3Buy2");
 
 		petscatalogPage3Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage3Buy3Button, petscatalogPage3Buy3, "petscatalog/page3Buy3");
 
 		petscatalogPage3Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage3Buy4Button, petscatalogPage3Buy4, "petscatalog/page3Buy4");
 
 		petscatalogPage3Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage3Buy5Button, petscatalogPage3Buy5, "petscatalog/page3Buy5");
 
 		petscatalogPage3Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage3PreviousButton, petscatalogPage3Previous, "petscatalog/page3Previous");
@@ -1458,31 +1459,31 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage4Buy1Button, petscatalogPage4Buy1, "petscatalog/page4Buy1");
 
 		petscatalogPage4Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage4Buy2Button, petscatalogPage4Buy2, "petscatalog/page4Buy2");
 
 		petscatalogPage4Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage4Buy3Button, petscatalogPage4Buy3, "petscatalog/page4Buy3");
 
 		petscatalogPage4Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage4Buy4Button, petscatalogPage4Buy4, "petscatalog/page4Buy4");
 
 		petscatalogPage4Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage4Buy5Button, petscatalogPage4Buy5, "petscatalog/page4Buy5");
 
 		petscatalogPage4Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage4PreviousButton, petscatalogPage4Previous, "petscatalog/page4Previous");
@@ -1506,43 +1507,43 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage5Buy1Button, petscatalogPage5Buy1, "petscatalog/page5Buy1");
 
 		petscatalogPage5Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy2Button, petscatalogPage5Buy2, "petscatalog/page5Buy2");
 
 		petscatalogPage5Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy3Button, petscatalogPage5Buy3, "petscatalog/page5Buy3");
 
 		petscatalogPage5Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy4Button, petscatalogPage5Buy4, "petscatalog/page5Buy4");
 
 		petscatalogPage5Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy5Button, petscatalogPage5Buy5, "petscatalog/page5Buy5");
 
 		petscatalogPage5Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy6Button, petscatalogPage5Buy6, "petscatalog/page5Buy6");
 
 		petscatalogPage5Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy7Button, petscatalogPage5Buy7, "petscatalog/page5Buy7");
 
 		petscatalogPage5Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5PreviousButton, petscatalogPage5Previous, "petscatalog/page5Previous");
@@ -1570,19 +1571,19 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage5SecretClipFrame2Buy1Button, petscatalogPage5SecretClipFrame2Buy1, "petscatalog/page5SecretClipFrame2Buy1");
 
 		petscatalogPage5SecretClipFrame2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5SecretClipFrame2Buy2Button, petscatalogPage5SecretClipFrame2Buy2, "petscatalog/page5SecretClipFrame2Buy2");
 
 		petscatalogPage5SecretClipFrame2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5SecretClipFrame2Buy3Button, petscatalogPage5SecretClipFrame2Buy3, "petscatalog/page5SecretClipFrame2Buy3");
 
 		petscatalogPage5SecretClipFrame2Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage5SecretClipFrame2Secret2Button, petscatalogPage5SecretClipFrame2Secret2, "petscatalog/page5SecretClipFrame2Secret2");
@@ -1612,67 +1613,67 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage6Buy1Button, petscatalogPage6Buy1, "petscatalog/page6Buy1");
 
 		petscatalogPage6Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy2Button, petscatalogPage6Buy2, "petscatalog/page6Buy2");
 
 		petscatalogPage6Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy3Button, petscatalogPage6Buy3, "petscatalog/page6Buy3");
 
 		petscatalogPage6Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy4Button, petscatalogPage6Buy4, "petscatalog/page6Buy4");
 
 		petscatalogPage6Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy5Button, petscatalogPage6Buy5, "petscatalog/page6Buy5");
 
 		petscatalogPage6Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy6Button, petscatalogPage6Buy6, "petscatalog/page6Buy6");
 
 		petscatalogPage6Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy7Button, petscatalogPage6Buy7, "petscatalog/page6Buy7");
 
 		petscatalogPage6Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy8Button, petscatalogPage6Buy8, "petscatalog/page6Buy8");
 
 		petscatalogPage6Buy8Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy9Button, petscatalogPage6Buy9, "petscatalog/page6Buy9");
 
 		petscatalogPage6Buy9Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy10Button, petscatalogPage6Buy10, "petscatalog/page6Buy10");
 
 		petscatalogPage6Buy10Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy11Button, petscatalogPage6Buy11, "petscatalog/page6Buy11");
 
 		petscatalogPage6Buy11Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6PreviousButton, petscatalogPage6Previous, "petscatalog/page6Previous");
@@ -1700,13 +1701,13 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage6SecretClipFrame2Buy1Button, petscatalogPage6SecretClipFrame2Buy1, "petscatalog/page6SecretClipFrame2Buy1");
 
 		petscatalogPage6SecretClipFrame2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6SecretClipFrame2Buy2Button, petscatalogPage6SecretClipFrame2Buy2, "petscatalog/page6SecretClipFrame2Buy2");
 
 		petscatalogPage6SecretClipFrame2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage6SecretClipFrame2Secret2Button, petscatalogPage6SecretClipFrame2Secret2, "petscatalog/page6SecretClipFrame2Secret2");
@@ -1724,49 +1725,49 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage7Buy1Button, petscatalogPage7Buy1, "petscatalog/page7Buy1");
 
 		petscatalogPage7Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy2Button, petscatalogPage7Buy2, "petscatalog/page7Buy2");
 
 		petscatalogPage7Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy3Button, petscatalogPage7Buy3, "petscatalog/page7Buy3");
 
 		petscatalogPage7Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy4Button, petscatalogPage7Buy4, "petscatalog/page7Buy4");
 
 		petscatalogPage7Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy5Button, petscatalogPage7Buy5, "petscatalog/page7Buy5");
 
 		petscatalogPage7Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy6Button, petscatalogPage7Buy6, "petscatalog/page7Buy6");
 
 		petscatalogPage7Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy7Button, petscatalogPage7Buy7, "petscatalog/page7Buy7");
 
 		petscatalogPage7Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy8Button, petscatalogPage7Buy8, "petscatalog/page7Buy8");
 
 		petscatalogPage7Buy8Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(petscatalogPage7PreviousButton, petscatalogPage7Previous, "petscatalog/page7Previous");

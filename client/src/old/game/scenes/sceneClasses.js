@@ -4,6 +4,7 @@ import { StartScene } from "./start/start.js";
 import { LoginScene } from "./login/login.js";
 import { CreateScene } from "./create/create.js";
 import { ErrorScene } from "./error/error.js";
+import { PromptScene } from "./prompt/prompt.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { InterfaceScene } from "./interfaces/interface.js";
 import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
@@ -74,6 +75,7 @@ export const classScenes = {
     "loginscene": LoginScene,
     "createscene": CreateScene,
     "errorscene": ErrorScene,
+    "promptscene": PromptScene,
     "serverselectionscene": ServerSelectionScene,
     "interfacescene": InterfaceScene,
     "interfaceemojiscene": InterfaceEmojiScene,

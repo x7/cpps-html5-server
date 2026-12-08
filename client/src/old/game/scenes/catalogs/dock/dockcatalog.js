@@ -86,13 +86,13 @@ export class DockCatalogScene extends BaseScene {
 		addCatalogButtonStates(dockcatalogPage1Buy1Button, dockcatalogPage1Buy1, "dockcatalog/page1Buy1");
 
 		dockcatalogPage1Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(711);
 		});
 
 		addCatalogButtonStates(dockcatalogPage1Buy2Button, dockcatalogPage1Buy2, "dockcatalog/page1Buy2");
 
 		dockcatalogPage1Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(712);
 		});
 
 		addCatalogButtonStates(dockcatalogPage1CloseButton, dockcatalogPage1Close, "dockcatalog/page1Close");

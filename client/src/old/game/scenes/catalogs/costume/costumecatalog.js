@@ -666,19 +666,19 @@ export class CostumeCatalogScene extends BaseScene {
 		addCatalogButtonStates(costumecatalogPage2Buy1Button, costumecatalogPage2Buy1, "costumecatalog/page2Buy1");
 
 		costumecatalogPage2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1116);
 		});
 
 		addCatalogButtonStates(costumecatalogPage2Buy2Button, costumecatalogPage2Buy2, "costumecatalog/page2Buy2");
 
 		costumecatalogPage2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(2016);
 		});
 
 		addCatalogButtonStates(costumecatalogPage2Buy3Button, costumecatalogPage2Buy3, "costumecatalog/page2Buy3");
 
 		costumecatalogPage2Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4192);
 		});
 
 		addCatalogButtonStates(costumecatalogPage2PreviousButton, costumecatalogPage2Previous, "costumecatalog/page2Previous");
@@ -718,19 +718,19 @@ export class CostumeCatalogScene extends BaseScene {
 		addCatalogButtonStates(costumecatalogPage3Buy1Button, costumecatalogPage3Buy1, "costumecatalog/page3Buy1");
 
 		costumecatalogPage3Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1114);
 		});
 
 		addCatalogButtonStates(costumecatalogPage3Buy2Button, costumecatalogPage3Buy2, "costumecatalog/page3Buy2");
 
 		costumecatalogPage3Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4190);
 		});
 
 		addCatalogButtonStates(costumecatalogPage3Buy3Button, costumecatalogPage3Buy3, "costumecatalog/page3Buy3");
 
 		costumecatalogPage3Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6033);
 		});
 
 		addCatalogButtonStates(costumecatalogPage3PreviousButton, costumecatalogPage3Previous, "costumecatalog/page3Previous");
@@ -754,43 +754,43 @@ export class CostumeCatalogScene extends BaseScene {
 		addCatalogButtonStates(costumecatalogPage4Buy1Button, costumecatalogPage4Buy1, "costumecatalog/page4Buy1");
 
 		costumecatalogPage4Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1115);
 		});
 
 		addCatalogButtonStates(costumecatalogPage4Buy2Button, costumecatalogPage4Buy2, "costumecatalog/page4Buy2");
 
 		costumecatalogPage4Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4191);
 		});
 
 		addCatalogButtonStates(costumecatalogPage4Buy3Button, costumecatalogPage4Buy3, "costumecatalog/page4Buy3");
 
 		costumecatalogPage4Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1117);
 		});
 
 		addCatalogButtonStates(costumecatalogPage4Buy4Button, costumecatalogPage4Buy4, "costumecatalog/page4Buy4");
 
 		costumecatalogPage4Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4194);
 		});
 
 		addCatalogButtonStates(costumecatalogPage4Buy5Button, costumecatalogPage4Buy5, "costumecatalog/page4Buy5");
 
 		costumecatalogPage4Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6034);
 		});
 
 		addCatalogButtonStates(costumecatalogPage4Buy6Button, costumecatalogPage4Buy6, "costumecatalog/page4Buy6");
 
 		costumecatalogPage4Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(2017);
 		});
 
 		addCatalogButtonStates(costumecatalogPage4Buy7Button, costumecatalogPage4Buy7, "costumecatalog/page4Buy7");
 
 		costumecatalogPage4Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3041);
 		});
 
 		addCatalogButtonStates(costumecatalogPage4PreviousButton, costumecatalogPage4Previous, "costumecatalog/page4Previous");
@@ -818,7 +818,7 @@ export class CostumeCatalogScene extends BaseScene {
 		addCatalogButtonStates(costumecatalogPage4SecretClipFrame2BuyButton, costumecatalogPage4SecretClipFrame2Buy, "costumecatalog/page4SecretClipFrame2Buy");
 
 		costumecatalogPage4SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4015);
 		});
 
 		addCatalogButtonStates(costumecatalogPage4SecretClipFrame2Secret2Button, costumecatalogPage4SecretClipFrame2Secret2, "costumecatalog/page4SecretClipFrame2Secret2");
@@ -830,19 +830,19 @@ export class CostumeCatalogScene extends BaseScene {
 		addCatalogButtonStates(costumecatalogPage5Buy1Button, costumecatalogPage5Buy1, "costumecatalog/page5Buy1");
 
 		costumecatalogPage5Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9056);
 		});
 
 		addCatalogButtonStates(costumecatalogPage5Buy2Button, costumecatalogPage5Buy2, "costumecatalog/page5Buy2");
 
 		costumecatalogPage5Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(489);
 		});
 
 		addCatalogButtonStates(costumecatalogPage5Buy3Button, costumecatalogPage5Buy3, "costumecatalog/page5Buy3");
 
 		costumecatalogPage5Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1272);
 		});
 
 		addCatalogButtonStates(costumecatalogPage5PreviousButton, costumecatalogPage5Previous, "costumecatalog/page5Previous");

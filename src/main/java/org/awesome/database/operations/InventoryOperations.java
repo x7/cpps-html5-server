@@ -12,11 +12,11 @@ import java.util.List;
 import java.util.Map;
 
 public class InventoryOperations {
-    public static List<Map<String, Integer>> getInventory(int userId) {
+    public static List<Map<String, Integer>> getInventory(String schema, int userId) {
         String sql = "SELECT item_id, type FROM inventory WHERE user_id = ? ORDER BY type, item_id";
         List<Map<String, Integer>> items = new ArrayList<>();
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, userId);
 
@@ -36,10 +36,10 @@ public class InventoryOperations {
         return items;
     }
 
-    public static boolean hasItem(int userId, int itemId, int type) {
+    public static boolean hasItem(String schema, int userId, int itemId, int type) {
         String sql = "SELECT 1 FROM inventory WHERE user_id = ? AND item_id = ? AND type = ?";
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, userId);
             statement.setInt(2, itemId);
@@ -55,10 +55,10 @@ public class InventoryOperations {
         }
     }
 
-    public static ItemData getItem(int itemId) {
+    public static ItemData getItem(String schema, int itemId) {
         String sql = "SELECT id, name, type, cost, member FROM items WHERE id = ?";
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, itemId);
 
@@ -76,7 +76,7 @@ public class InventoryOperations {
         }
     }
 
-    public static int buyItem(int userId, ItemData item) {
+    public static int buyItem(String schema, int userId, ItemData item) {
         String sql = """
             WITH added AS (
                 INSERT INTO inventory (user_id, type, item_id)
@@ -87,7 +87,7 @@ public class InventoryOperations {
             UPDATE penguins SET coins = coins - ? WHERE id IN (SELECT user_id FROM added) RETURNING coins
         """;
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, userId);
             statement.setInt(2, item.type());

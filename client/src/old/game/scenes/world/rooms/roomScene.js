@@ -70,6 +70,7 @@ export class RoomScene extends BaseScene {
 
         const player = new Penguin(data.username);
         player.setColor(data.color);
+        player.setItems(data.items);
         player.createPenguin(this, data.x, data.y);
         this.players.set(data.username, player);
     }

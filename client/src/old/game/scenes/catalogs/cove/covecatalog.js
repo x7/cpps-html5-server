@@ -139,13 +139,13 @@ export class CoveCatalogScene extends BaseScene {
 		addCatalogButtonStates(covecatalogPage1Buy1Button, covecatalogPage1Buy1, "covecatalog/page1Buy1");
 
 		covecatalogPage1Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(702);
 		});
 
 		addCatalogButtonStates(covecatalogPage1Buy2Button, covecatalogPage1Buy2, "covecatalog/page1Buy2");
 
 		covecatalogPage1Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(701);
 		});
 
 		addCatalogButtonStates(covecatalogPage1CloseButton, covecatalogPage1Close, "covecatalog/page1Close");
@@ -157,7 +157,7 @@ export class CoveCatalogScene extends BaseScene {
 		addCatalogButtonStates(covecatalogPage1SecretClipFrame2BuyButton, covecatalogPage1SecretClipFrame2Buy, "covecatalog/page1SecretClipFrame2Buy");
 
 		covecatalogPage1SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(703);
 		});
 
 		addCatalogButtonStates(covecatalogPage1SecretClipFrame2SecretButton, covecatalogPage1SecretClipFrame2Secret, "covecatalog/page1SecretClipFrame2Secret");

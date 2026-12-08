@@ -4,6 +4,14 @@ import { addCatalogButtonStates, addCatalogSecretStars, buyCatalogItem, createCa
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CATALOG_CLOTHING } from '../../sceneNames.js';
 
+const TSHIRT_ITEMS = [
+	[4241, 4242, 4158, 4177, 4176],
+	[4245, 4246, 4163, 4178, 4179],
+	[4247, 4248, 4168, 4180, 4181],
+	[4243, 4244, 4174, 4171, 4175],
+	[4249, 4250, 4253, 4251, 4252]
+];
+
 export class ClothingCatalogScene extends BaseScene {
 	constructor() {
 		super(SCENE_CATALOG_CLOTHING);
@@ -5423,7 +5431,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy2Button, clothingcatalogPage2Buy2, "clothingcatalog/page2Buy2");
@@ -5433,7 +5441,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(2);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy3Button, clothingcatalogPage2Buy3, "clothingcatalog/page2Buy3");
@@ -5443,7 +5451,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy4Button, clothingcatalogPage2Buy4, "clothingcatalog/page2Buy4");
@@ -5453,7 +5461,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy5Button, clothingcatalogPage2Buy5, "clothingcatalog/page2Buy5");
@@ -5463,7 +5471,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(7);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy6Button, clothingcatalogPage2Buy6, "clothingcatalog/page2Buy6");
@@ -5473,7 +5481,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(8);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy7Button, clothingcatalogPage2Buy7, "clothingcatalog/page2Buy7");
@@ -5483,7 +5491,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(10);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy8Button, clothingcatalogPage2Buy8, "clothingcatalog/page2Buy8");
@@ -5493,7 +5501,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy8Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(11);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy9Button, clothingcatalogPage2Buy9, "clothingcatalog/page2Buy9");
@@ -5503,7 +5511,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy9Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy10Button, clothingcatalogPage2Buy10, "clothingcatalog/page2Buy10");
@@ -5513,7 +5521,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy10Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy11Button, clothingcatalogPage2Buy11, "clothingcatalog/page2Buy11");
@@ -5523,7 +5531,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy11Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy12Button, clothingcatalogPage2Buy12, "clothingcatalog/page2Buy12");
@@ -5533,7 +5541,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy12Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(12);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy13Button, clothingcatalogPage2Buy13, "clothingcatalog/page2Buy13");
@@ -5543,7 +5551,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy13Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(13);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2Buy14Button, clothingcatalogPage2Buy14, "clothingcatalog/page2Buy14");
@@ -5553,7 +5561,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage2Buy14Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(15);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2PreviousButton, clothingcatalogPage2Previous, "clothingcatalog/page2Previous");
@@ -5581,7 +5589,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage2SecretClipFrame2BuyButton, clothingcatalogPage2SecretClipFrame2Buy, "clothingcatalog/page2SecretClipFrame2Buy");
 
 		clothingcatalogPage2SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(452);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2SecretClipFrame2Secret2Button, clothingcatalogPage2SecretClipFrame2Secret2, "clothingcatalog/page2SecretClipFrame2Secret2");
@@ -5597,7 +5605,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage2SecretClipFrame3BuyButton, clothingcatalogPage2SecretClipFrame3Buy, "clothingcatalog/page2SecretClipFrame3Buy");
 
 		clothingcatalogPage2SecretClipFrame3BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(456);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage2SecretClipFrame3Secret2Button, clothingcatalogPage2SecretClipFrame3Secret2, "clothingcatalog/page2SecretClipFrame3Secret2");
@@ -5620,7 +5628,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage3BuyButton, clothingcatalogPage3Buy, "clothingcatalog/page3Buy");
 
 		clothingcatalogPage3BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(TSHIRT_ITEMS[this.catalogVars.colourChoice ?? 0][this.catalogVars.symbolChoice ?? 0]);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage3Tshirtbuilt1Button, clothingcatalogPage3Tshirtbuilt1, "clothingcatalog/page3Tshirtbuilt1");
@@ -5714,43 +5722,43 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage4Buy1Button, clothingcatalogPage4Buy1, "clothingcatalog/page4Buy1");
 
 		clothingcatalogPage4Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4293);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage4Buy2Button, clothingcatalogPage4Buy2, "clothingcatalog/page4Buy2");
 
 		clothingcatalogPage4Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5002);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage4Buy3Button, clothingcatalogPage4Buy3, "clothingcatalog/page4Buy3");
 
 		clothingcatalogPage4Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6059);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage4Buy4Button, clothingcatalogPage4Buy4, "clothingcatalog/page4Buy4");
 
 		clothingcatalogPage4Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1210);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage4Buy5Button, clothingcatalogPage4Buy5, "clothingcatalog/page4Buy5");
 
 		clothingcatalogPage4Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(380);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage4Buy6Button, clothingcatalogPage4Buy6, "clothingcatalog/page4Buy6");
 
 		clothingcatalogPage4Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1060);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage4Buy7Button, clothingcatalogPage4Buy7, "clothingcatalog/page4Buy7");
 
 		clothingcatalogPage4Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4134);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage4PreviousButton, clothingcatalogPage4Previous, "clothingcatalog/page4Previous");
@@ -5774,43 +5782,43 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage5Buy1Button, clothingcatalogPage5Buy1, "clothingcatalog/page5Buy1");
 
 		clothingcatalogPage5Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4294);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage5Buy2Button, clothingcatalogPage5Buy2, "clothingcatalog/page5Buy2");
 
 		clothingcatalogPage5Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6060);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage5Buy3Button, clothingcatalogPage5Buy3, "clothingcatalog/page5Buy3");
 
 		clothingcatalogPage5Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1211);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage5Buy4Button, clothingcatalogPage5Buy4, "clothingcatalog/page5Buy4");
 
 		clothingcatalogPage5Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(2029);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage5Buy5Button, clothingcatalogPage5Buy5, "clothingcatalog/page5Buy5");
 
 		clothingcatalogPage5Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1212);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage5Buy6Button, clothingcatalogPage5Buy6, "clothingcatalog/page5Buy6");
 
 		clothingcatalogPage5Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5088);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage5Buy7Button, clothingcatalogPage5Buy7, "clothingcatalog/page5Buy7");
 
 		clothingcatalogPage5Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4295);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage5PreviousButton, clothingcatalogPage5Previous, "clothingcatalog/page5Previous");
@@ -5838,7 +5846,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage5SecretClipFrame2BuyButton, clothingcatalogPage5SecretClipFrame2Buy, "clothingcatalog/page5SecretClipFrame2Buy");
 
 		clothingcatalogPage5SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3026);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage5SecretClipFrame2Light12Button, clothingcatalogPage5SecretClipFrame2Light12, "clothingcatalog/page5SecretClipFrame2Light12");
@@ -5856,37 +5864,37 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage6Buy1Button, clothingcatalogPage6Buy1, "clothingcatalog/page6Buy1");
 
 		clothingcatalogPage6Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(657);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage6Buy2Button, clothingcatalogPage6Buy2, "clothingcatalog/page6Buy2");
 
 		clothingcatalogPage6Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1085);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage6Buy3Button, clothingcatalogPage6Buy3, "clothingcatalog/page6Buy3");
 
 		clothingcatalogPage6Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4296);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage6Buy4Button, clothingcatalogPage6Buy4, "clothingcatalog/page6Buy4");
 
 		clothingcatalogPage6Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4107);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage6Buy5Button, clothingcatalogPage6Buy5, "clothingcatalog/page6Buy5");
 
 		clothingcatalogPage6Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(307);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage6Buy6Button, clothingcatalogPage6Buy6, "clothingcatalog/page6Buy6");
 
 		clothingcatalogPage6Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(360);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage6PreviousButton, clothingcatalogPage6Previous, "clothingcatalog/page6Previous");
@@ -5910,55 +5918,55 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage7Buy1Button, clothingcatalogPage7Buy1, "clothingcatalog/page7Buy1");
 
 		clothingcatalogPage7Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4146);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Buy2Button, clothingcatalogPage7Buy2, "clothingcatalog/page7Buy2");
 
 		clothingcatalogPage7Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1106);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Buy3Button, clothingcatalogPage7Buy3, "clothingcatalog/page7Buy3");
 
 		clothingcatalogPage7Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(2014);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Buy4Button, clothingcatalogPage7Buy4, "clothingcatalog/page7Buy4");
 
 		clothingcatalogPage7Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3038);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Buy5Button, clothingcatalogPage7Buy5, "clothingcatalog/page7Buy5");
 
 		clothingcatalogPage7Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(289);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Buy6Button, clothingcatalogPage7Buy6, "clothingcatalog/page7Buy6");
 
 		clothingcatalogPage7Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1091);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Buy7Button, clothingcatalogPage7Buy7, "clothingcatalog/page7Buy7");
 
 		clothingcatalogPage7Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3033);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Buy8Button, clothingcatalogPage7Buy8, "clothingcatalog/page7Buy8");
 
 		clothingcatalogPage7Buy8Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4123);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Buy9Button, clothingcatalogPage7Buy9, "clothingcatalog/page7Buy9");
 
 		clothingcatalogPage7Buy9Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(482);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7PreviousButton, clothingcatalogPage7Previous, "clothingcatalog/page7Previous");
@@ -5986,7 +5994,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage7SecretClipFrame2BuyButton, clothingcatalogPage7SecretClipFrame2Buy, "clothingcatalog/page7SecretClipFrame2Buy");
 
 		clothingcatalogPage7SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4186);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7SecretClipFrame2Light12Button, clothingcatalogPage7SecretClipFrame2Light12, "clothingcatalog/page7SecretClipFrame2Light12");
@@ -6014,7 +6022,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage7Secret1ClipFrame2BuyButton, clothingcatalogPage7Secret1ClipFrame2Buy, "clothingcatalog/page7Secret1ClipFrame2Buy");
 
 		clothingcatalogPage7Secret1ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1205);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage7Secret1ClipFrame2Light12Button, clothingcatalogPage7Secret1ClipFrame2Light12, "clothingcatalog/page7Secret1ClipFrame2Light12");
@@ -6032,31 +6040,31 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage8Buy1Button, clothingcatalogPage8Buy1, "clothingcatalog/page8Buy1");
 
 		clothingcatalogPage8Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4285);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage8Buy2Button, clothingcatalogPage8Buy2, "clothingcatalog/page8Buy2");
 
 		clothingcatalogPage8Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4284);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage8Buy3Button, clothingcatalogPage8Buy3, "clothingcatalog/page8Buy3");
 
 		clothingcatalogPage8Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1204);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage8Buy4Button, clothingcatalogPage8Buy4, "clothingcatalog/page8Buy4");
 
 		clothingcatalogPage8Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1203);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage8Buy5Button, clothingcatalogPage8Buy5, "clothingcatalog/page8Buy5");
 
 		clothingcatalogPage8Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4283);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage8PreviousButton, clothingcatalogPage8Previous, "clothingcatalog/page8Previous");
@@ -6090,13 +6098,13 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage8SecretClipFrame2Buy1Button, clothingcatalogPage8SecretClipFrame2Buy1, "clothingcatalog/page8SecretClipFrame2Buy1");
 
 		clothingcatalogPage8SecretClipFrame2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4133);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage8SecretClipFrame2Buy2Button, clothingcatalogPage8SecretClipFrame2Buy2, "clothingcatalog/page8SecretClipFrame2Buy2");
 
 		clothingcatalogPage8SecretClipFrame2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1100);
 		});
 
 		addCatalogSecretStars(this, clothingcatalogPage8Secret1Button, "default");
@@ -6112,7 +6120,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage8Secret1ClipFrame2BuyButton, clothingcatalogPage8Secret1ClipFrame2Buy, "clothingcatalog/page8Secret1ClipFrame2Buy");
 
 		clothingcatalogPage8Secret1ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5087);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage8Secret1ClipFrame2Light12Button, clothingcatalogPage8Secret1ClipFrame2Light12, "clothingcatalog/page8Secret1ClipFrame2Light12");
@@ -6130,13 +6138,13 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage9Buy1Button, clothingcatalogPage9Buy1, "clothingcatalog/page9Buy1");
 
 		clothingcatalogPage9Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(241);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage9Buy2Button, clothingcatalogPage9Buy2, "clothingcatalog/page9Buy2");
 
 		clothingcatalogPage9Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4149);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage9PreviousButton, clothingcatalogPage9Previous, "clothingcatalog/page9Previous");
@@ -6164,7 +6172,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage9SecretClipFrame2BuyButton, clothingcatalogPage9SecretClipFrame2Buy, "clothingcatalog/page9SecretClipFrame2Buy");
 
 		clothingcatalogPage9SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5011);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage9SecretClipFrame2Light12Button, clothingcatalogPage9SecretClipFrame2Light12, "clothingcatalog/page9SecretClipFrame2Light12");
@@ -6198,7 +6206,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage9Secret2ClipFrame2BuyButton, clothingcatalogPage9Secret2ClipFrame2Buy, "clothingcatalog/page9Secret2ClipFrame2Buy");
 
 		clothingcatalogPage9Secret2ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(483);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage9Secret2ClipFrame2Light12Button, clothingcatalogPage9Secret2ClipFrame2Light12, "clothingcatalog/page9Secret2ClipFrame2Light12");
@@ -6214,7 +6222,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage9Secret1ClipFrame2BuyButton, clothingcatalogPage9Secret1ClipFrame2Buy, "clothingcatalog/page9Secret1ClipFrame2Buy");
 
 		clothingcatalogPage9Secret1ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3035);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage9Secret1ClipFrame2Light12Button, clothingcatalogPage9Secret1ClipFrame2Light12, "clothingcatalog/page9Secret1ClipFrame2Light12");
@@ -6226,37 +6234,37 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage10Buy1Button, clothingcatalogPage10Buy1, "clothingcatalog/page10Buy1");
 
 		clothingcatalogPage10Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1202);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10Buy2Button, clothingcatalogPage10Buy2, "clothingcatalog/page10Buy2");
 
 		clothingcatalogPage10Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4287);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10Buy3Button, clothingcatalogPage10Buy3, "clothingcatalog/page10Buy3");
 
 		clothingcatalogPage10Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4286);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10Buy4Button, clothingcatalogPage10Buy4, "clothingcatalog/page10Buy4");
 
 		clothingcatalogPage10Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(447);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10Buy5Button, clothingcatalogPage10Buy5, "clothingcatalog/page10Buy5");
 
 		clothingcatalogPage10Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(284);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10Buy6Button, clothingcatalogPage10Buy6, "clothingcatalog/page10Buy6");
 
 		clothingcatalogPage10Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(370);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10PreviousButton, clothingcatalogPage10Previous, "clothingcatalog/page10Previous");
@@ -6284,13 +6292,13 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage10SecretClipFrame2Buy1Button, clothingcatalogPage10SecretClipFrame2Buy1, "clothingcatalog/page10SecretClipFrame2Buy1");
 
 		clothingcatalogPage10SecretClipFrame2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1026);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10SecretClipFrame2Buy2Button, clothingcatalogPage10SecretClipFrame2Buy2, "clothingcatalog/page10SecretClipFrame2Buy2");
 
 		clothingcatalogPage10SecretClipFrame2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4041);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10SecretClipFrame2Light12Button, clothingcatalogPage10SecretClipFrame2Light12, "clothingcatalog/page10SecretClipFrame2Light12");
@@ -6312,7 +6320,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage10Secret1ClipFrame2BuyButton, clothingcatalogPage10Secret1ClipFrame2Buy, "clothingcatalog/page10Secret1ClipFrame2Buy");
 
 		clothingcatalogPage10Secret1ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4042);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage10Secret1ClipFrame2Light12Button, clothingcatalogPage10Secret1ClipFrame2Light12, "clothingcatalog/page10Secret1ClipFrame2Light12");
@@ -6330,43 +6338,43 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage11Buy1Button, clothingcatalogPage11Buy1, "clothingcatalog/page11Buy1");
 
 		clothingcatalogPage11Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1206);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage11Buy2Button, clothingcatalogPage11Buy2, "clothingcatalog/page11Buy2");
 
 		clothingcatalogPage11Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(2028);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage11Buy3Button, clothingcatalogPage11Buy3, "clothingcatalog/page11Buy3");
 
 		clothingcatalogPage11Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4288);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage11Buy4Button, clothingcatalogPage11Buy4, "clothingcatalog/page11Buy4");
 
 		clothingcatalogPage11Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4147);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage11Buy5Button, clothingcatalogPage11Buy5, "clothingcatalog/page11Buy5");
 
 		clothingcatalogPage11Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1105);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage11Buy6Button, clothingcatalogPage11Buy6, "clothingcatalog/page11Buy6");
 
 		clothingcatalogPage11Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4145);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage11Buy7Button, clothingcatalogPage11Buy7, "clothingcatalog/page11Buy7");
 
 		clothingcatalogPage11Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6010);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage11PreviousButton, clothingcatalogPage11Previous, "clothingcatalog/page11Previous");
@@ -6394,7 +6402,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage11SecretClipFrame2BuyButton, clothingcatalogPage11SecretClipFrame2Buy, "clothingcatalog/page11SecretClipFrame2Buy");
 
 		clothingcatalogPage11SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6058);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage11SecretClipFrame2Light12Button, clothingcatalogPage11SecretClipFrame2Light12, "clothingcatalog/page11SecretClipFrame2Light12");
@@ -6412,31 +6420,31 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage12Buy1Button, clothingcatalogPage12Buy1, "clothingcatalog/page12Buy1");
 
 		clothingcatalogPage12Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6053);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage12Buy2Button, clothingcatalogPage12Buy2, "clothingcatalog/page12Buy2");
 
 		clothingcatalogPage12Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4276);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage12Buy3Button, clothingcatalogPage12Buy3, "clothingcatalog/page12Buy3");
 
 		clothingcatalogPage12Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4275);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage12Buy4Button, clothingcatalogPage12Buy4, "clothingcatalog/page12Buy4");
 
 		clothingcatalogPage12Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(373);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage12Buy5Button, clothingcatalogPage12Buy5, "clothingcatalog/page12Buy5");
 
 		clothingcatalogPage12Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5082);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage12PreviousButton, clothingcatalogPage12Previous, "clothingcatalog/page12Previous");
@@ -6470,13 +6478,13 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage12Secret3ClipFrame2Buy1Button, clothingcatalogPage12Secret3ClipFrame2Buy1, "clothingcatalog/page12Secret3ClipFrame2Buy1");
 
 		clothingcatalogPage12Secret3ClipFrame2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1111);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage12Secret3ClipFrame2Buy2Button, clothingcatalogPage12Secret3ClipFrame2Buy2, "clothingcatalog/page12Secret3ClipFrame2Buy2");
 
 		clothingcatalogPage12Secret3ClipFrame2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4023);
 		});
 
 		addCatalogSecretStars(this, clothingcatalogPage12SecretButton, "default");
@@ -6488,37 +6496,37 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage13Buy1Button, clothingcatalogPage13Buy1, "clothingcatalog/page13Buy1");
 
 		clothingcatalogPage13Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4277);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage13Buy2Button, clothingcatalogPage13Buy2, "clothingcatalog/page13Buy2");
 
 		clothingcatalogPage13Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1195);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage13Buy3Button, clothingcatalogPage13Buy3, "clothingcatalog/page13Buy3");
 
 		clothingcatalogPage13Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5083);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage13Buy4Button, clothingcatalogPage13Buy4, "clothingcatalog/page13Buy4");
 
 		clothingcatalogPage13Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(6054);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage13Buy5Button, clothingcatalogPage13Buy5, "clothingcatalog/page13Buy5");
 
 		clothingcatalogPage13Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4024);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage13Buy6Button, clothingcatalogPage13Buy6, "clothingcatalog/page13Buy6");
 
 		clothingcatalogPage13Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1050);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage13PreviousButton, clothingcatalogPage13Previous, "clothingcatalog/page13Previous");
@@ -6546,7 +6554,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage13Secret11ClipFrame2BuyButton, clothingcatalogPage13Secret11ClipFrame2Buy, "clothingcatalog/page13Secret11ClipFrame2Buy");
 
 		clothingcatalogPage13Secret11ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3019);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage13Secret11ClipFrame2Light12Button, clothingcatalogPage13Secret11ClipFrame2Light12, "clothingcatalog/page13Secret11ClipFrame2Light12");
@@ -6564,43 +6572,43 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage14Buy1Button, clothingcatalogPage14Buy1, "clothingcatalog/page14Buy1");
 
 		clothingcatalogPage14Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1193);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14Buy2Button, clothingcatalogPage14Buy2, "clothingcatalog/page14Buy2");
 
 		clothingcatalogPage14Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1110);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14Buy3Button, clothingcatalogPage14Buy3, "clothingcatalog/page14Buy3");
 
 		clothingcatalogPage14Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1194);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14Buy4Button, clothingcatalogPage14Buy4, "clothingcatalog/page14Buy4");
 
 		clothingcatalogPage14Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3004);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14Buy5Button, clothingcatalogPage14Buy5, "clothingcatalog/page14Buy5");
 
 		clothingcatalogPage14Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5001);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14Buy6Button, clothingcatalogPage14Buy6, "clothingcatalog/page14Buy6");
 
 		clothingcatalogPage14Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3018);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14Buy7Button, clothingcatalogPage14Buy7, "clothingcatalog/page14Buy7");
 
 		clothingcatalogPage14Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3030);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14PreviousButton, clothingcatalogPage14Previous, "clothingcatalog/page14Previous");
@@ -6634,7 +6642,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage14Secret4ClipFrame2BuyButton, clothingcatalogPage14Secret4ClipFrame2Buy, "clothingcatalog/page14Secret4ClipFrame2Buy");
 
 		clothingcatalogPage14Secret4ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3013);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14Secret4ClipFrame2Light12Button, clothingcatalogPage14Secret4ClipFrame2Light12, "clothingcatalog/page14Secret4ClipFrame2Light12");
@@ -6656,7 +6664,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage14Secret5ClipFrame2BuyButton, clothingcatalogPage14Secret5ClipFrame2Buy, "clothingcatalog/page14Secret5ClipFrame2Buy");
 
 		clothingcatalogPage14Secret5ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3012);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage14Secret5ClipFrame2Light12Button, clothingcatalogPage14Secret5ClipFrame2Light12, "clothingcatalog/page14Secret5ClipFrame2Light12");
@@ -6668,25 +6676,25 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage15Buy1Button, clothingcatalogPage15Buy1, "clothingcatalog/page15Buy1");
 
 		clothingcatalogPage15Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(308);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage15Buy2Button, clothingcatalogPage15Buy2, "clothingcatalog/page15Buy2");
 
 		clothingcatalogPage15Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(131);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage15Buy3Button, clothingcatalogPage15Buy3, "clothingcatalog/page15Buy3");
 
 		clothingcatalogPage15Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(239);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage15Buy4Button, clothingcatalogPage15Buy4, "clothingcatalog/page15Buy4");
 
 		clothingcatalogPage15Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(262);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage15PreviousButton, clothingcatalogPage15Previous, "clothingcatalog/page15Previous");
@@ -6720,19 +6728,19 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage15Secret3ClipFrame2Buy1Button, clothingcatalogPage15Secret3ClipFrame2Buy1, "clothingcatalog/page15Secret3ClipFrame2Buy1");
 
 		clothingcatalogPage15Secret3ClipFrame2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(457);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage15Secret3ClipFrame2Buy2Button, clothingcatalogPage15Secret3ClipFrame2Buy2, "clothingcatalog/page15Secret3ClipFrame2Buy2");
 
 		clothingcatalogPage15Secret3ClipFrame2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(833);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage15Secret3ClipFrame2Buy3Button, clothingcatalogPage15Secret3ClipFrame2Buy3, "clothingcatalog/page15Secret3ClipFrame2Buy3");
 
 		clothingcatalogPage15Secret3ClipFrame2Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(362);
 		});
 
 		addCatalogSecretStars(this, clothingcatalogPage15SecretButton, "default");
@@ -6744,43 +6752,43 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage16Buy1Button, clothingcatalogPage16Buy1, "clothingcatalog/page16Buy1");
 
 		clothingcatalogPage16Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1187);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16Buy2Button, clothingcatalogPage16Buy2, "clothingcatalog/page16Buy2");
 
 		clothingcatalogPage16Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4272);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16Buy3Button, clothingcatalogPage16Buy3, "clothingcatalog/page16Buy3");
 
 		clothingcatalogPage16Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1186);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16Buy4Button, clothingcatalogPage16Buy4, "clothingcatalog/page16Buy4");
 
 		clothingcatalogPage16Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4271);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16Buy5Button, clothingcatalogPage16Buy5, "clothingcatalog/page16Buy5");
 
 		clothingcatalogPage16Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1185);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16Buy6Button, clothingcatalogPage16Buy6, "clothingcatalog/page16Buy6");
 
 		clothingcatalogPage16Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4270);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16Buy7Button, clothingcatalogPage16Buy7, "clothingcatalog/page16Buy7");
 
 		clothingcatalogPage16Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3058);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16PreviousButton, clothingcatalogPage16Previous, "clothingcatalog/page16Previous");
@@ -6814,7 +6822,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage16SecretClip1Frame2BuyButton, clothingcatalogPage16SecretClip1Frame2Buy, "clothingcatalog/page16SecretClip1Frame2Buy");
 
 		clothingcatalogPage16SecretClip1Frame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1013);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16SecretClip1Frame2Light12Button, clothingcatalogPage16SecretClip1Frame2Light12, "clothingcatalog/page16SecretClip1Frame2Light12");
@@ -6836,7 +6844,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage16Secret1ClipFrame2BuyButton, clothingcatalogPage16Secret1ClipFrame2Buy, "clothingcatalog/page16Secret1ClipFrame2Buy");
 
 		clothingcatalogPage16Secret1ClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4016);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16Secret1ClipFrame2Light12Button, clothingcatalogPage16Secret1ClipFrame2Light12, "clothingcatalog/page16Secret1ClipFrame2Light12");
@@ -6852,7 +6860,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage16SecretClip2Frame2BuyButton, clothingcatalogPage16SecretClip2Frame2Buy, "clothingcatalog/page16SecretClip2Frame2Buy");
 
 		clothingcatalogPage16SecretClip2Frame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1013);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage16SecretClip2Frame2Light12Button, clothingcatalogPage16SecretClip2Frame2Light12, "clothingcatalog/page16SecretClip2Frame2Light12");
@@ -6864,37 +6872,37 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage17Buy1Button, clothingcatalogPage17Buy1, "clothingcatalog/page17Buy1");
 
 		clothingcatalogPage17Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(789);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage17Buy2Button, clothingcatalogPage17Buy2, "clothingcatalog/page17Buy2");
 
 		clothingcatalogPage17Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(666);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage17Buy3Button, clothingcatalogPage17Buy3, "clothingcatalog/page17Buy3");
 
 		clothingcatalogPage17Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(788);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage17Buy4Button, clothingcatalogPage17Buy4, "clothingcatalog/page17Buy4");
 
 		clothingcatalogPage17Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(715);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage17Buy5Button, clothingcatalogPage17Buy5, "clothingcatalog/page17Buy5");
 
 		clothingcatalogPage17Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1188);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage17Buy6Button, clothingcatalogPage17Buy6, "clothingcatalog/page17Buy6");
 
 		clothingcatalogPage17Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4273);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage17PreviousButton, clothingcatalogPage17Previous, "clothingcatalog/page17Previous");
@@ -6928,7 +6936,7 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage17SecretClipFrame2BuyButton, clothingcatalogPage17SecretClipFrame2Buy, "clothingcatalog/page17SecretClipFrame2Buy");
 
 		clothingcatalogPage17SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(716);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage17SecretClipFrame2Light12Button, clothingcatalogPage17SecretClipFrame2Light12, "clothingcatalog/page17SecretClipFrame2Light12");
@@ -6940,37 +6948,37 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage18Buy1Button, clothingcatalogPage18Buy1, "clothingcatalog/page18Buy1");
 
 		clothingcatalogPage18Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3006);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage18Buy2Button, clothingcatalogPage18Buy2, "clothingcatalog/page18Buy2");
 
 		clothingcatalogPage18Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4017);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage18Buy3Button, clothingcatalogPage18Buy3, "clothingcatalog/page18Buy3");
 
 		clothingcatalogPage18Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1014);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage18Buy4Button, clothingcatalogPage18Buy4, "clothingcatalog/page18Buy4");
 
 		clothingcatalogPage18Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1093);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage18Buy5Button, clothingcatalogPage18Buy5, "clothingcatalog/page18Buy5");
 
 		clothingcatalogPage18Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(718);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage18Buy6Button, clothingcatalogPage18Buy6, "clothingcatalog/page18Buy6");
 
 		clothingcatalogPage18Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4128);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage18PreviousButton, clothingcatalogPage18Previous, "clothingcatalog/page18Previous");
@@ -6998,7 +7006,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage19Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(405);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage19Buy2Button, clothingcatalogPage19Buy2, "clothingcatalog/page19Buy2");
@@ -7008,7 +7016,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage19Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(280);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage19Buy3Button, clothingcatalogPage19Buy3, "clothingcatalog/page19Buy3");
@@ -7018,7 +7026,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage19Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(436);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage19Buy4Button, clothingcatalogPage19Buy4, "clothingcatalog/page19Buy4");
@@ -7028,7 +7036,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage19Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4274);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage19Buy5Button, clothingcatalogPage19Buy5, "clothingcatalog/page19Buy5");
@@ -7038,7 +7046,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage19Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(406);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage19Buy6Button, clothingcatalogPage19Buy6, "clothingcatalog/page19Buy6");
@@ -7048,7 +7056,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage19Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(279);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage19Buy7Button, clothingcatalogPage19Buy7, "clothingcatalog/page19Buy7");
@@ -7058,7 +7066,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage19Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(435);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage19Buy8Button, clothingcatalogPage19Buy8, "clothingcatalog/page19Buy8");
@@ -7068,7 +7076,7 @@ export class ClothingCatalogScene extends BaseScene {
 		});
 
 		clothingcatalogPage19Buy8Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(296);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage19PreviousButton, clothingcatalogPage19Previous, "clothingcatalog/page19Previous");
@@ -7092,43 +7100,43 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage20Buy1Button, clothingcatalogPage20Buy1, "clothingcatalog/page20Buy1");
 
 		clothingcatalogPage20Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(930);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage20Buy2Button, clothingcatalogPage20Buy2, "clothingcatalog/page20Buy2");
 
 		clothingcatalogPage20Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(908);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage20Buy3Button, clothingcatalogPage20Buy3, "clothingcatalog/page20Buy3");
 
 		clothingcatalogPage20Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(936);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage20Buy4Button, clothingcatalogPage20Buy4, "clothingcatalog/page20Buy4");
 
 		clothingcatalogPage20Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(985);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage20Buy5Button, clothingcatalogPage20Buy5, "clothingcatalog/page20Buy5");
 
 		clothingcatalogPage20Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(309);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage20Buy6Button, clothingcatalogPage20Buy6, "clothingcatalog/page20Buy6");
 
 		clothingcatalogPage20Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(472);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage20Buy7Button, clothingcatalogPage20Buy7, "clothingcatalog/page20Buy7");
 
 		clothingcatalogPage20Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(227);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage20PreviousButton, clothingcatalogPage20Previous, "clothingcatalog/page20Previous");
@@ -7152,49 +7160,49 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage21Buy1Button, clothingcatalogPage21Buy1, "clothingcatalog/page21Buy1");
 
 		clothingcatalogPage21Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9079);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage21Buy2Button, clothingcatalogPage21Buy2, "clothingcatalog/page21Buy2");
 
 		clothingcatalogPage21Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(932);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage21Buy3Button, clothingcatalogPage21Buy3, "clothingcatalog/page21Buy3");
 
 		clothingcatalogPage21Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9000);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage21Buy4Button, clothingcatalogPage21Buy4, "clothingcatalog/page21Buy4");
 
 		clothingcatalogPage21Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9052);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage21Buy5Button, clothingcatalogPage21Buy5, "clothingcatalog/page21Buy5");
 
 		clothingcatalogPage21Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9081);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage21Buy6Button, clothingcatalogPage21Buy6, "clothingcatalog/page21Buy6");
 
 		clothingcatalogPage21Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9082);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage21Buy7Button, clothingcatalogPage21Buy7, "clothingcatalog/page21Buy7");
 
 		clothingcatalogPage21Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9048);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage21Buy8Button, clothingcatalogPage21Buy8, "clothingcatalog/page21Buy8");
 
 		clothingcatalogPage21Buy8Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(9046);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage21PreviousButton, clothingcatalogPage21Previous, "clothingcatalog/page21Previous");
@@ -7218,145 +7226,145 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage22Buy1Button, clothingcatalogPage22Buy1, "clothingcatalog/page22Buy1");
 
 		clothingcatalogPage22Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(500);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy2Button, clothingcatalogPage22Buy2, "clothingcatalog/page22Buy2");
 
 		clothingcatalogPage22Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(502);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy3Button, clothingcatalogPage22Buy3, "clothingcatalog/page22Buy3");
 
 		clothingcatalogPage22Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(510);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy4Button, clothingcatalogPage22Buy4, "clothingcatalog/page22Buy4");
 
 		clothingcatalogPage22Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(504);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy5Button, clothingcatalogPage22Buy5, "clothingcatalog/page22Buy5");
 
 		clothingcatalogPage22Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(505);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy6Button, clothingcatalogPage22Buy6, "clothingcatalog/page22Buy6");
 
 		clothingcatalogPage22Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(506);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy7Button, clothingcatalogPage22Buy7, "clothingcatalog/page22Buy7");
 
 		clothingcatalogPage22Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(540);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy8Button, clothingcatalogPage22Buy8, "clothingcatalog/page22Buy8");
 
 		clothingcatalogPage22Buy8Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(530);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy9Button, clothingcatalogPage22Buy9, "clothingcatalog/page22Buy9");
 
 		clothingcatalogPage22Buy9Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(508);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy10Button, clothingcatalogPage22Buy10, "clothingcatalog/page22Buy10");
 
 		clothingcatalogPage22Buy10Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(509);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy11Button, clothingcatalogPage22Buy11, "clothingcatalog/page22Buy11");
 
 		clothingcatalogPage22Buy11Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(531);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy12Button, clothingcatalogPage22Buy12, "clothingcatalog/page22Buy12");
 
 		clothingcatalogPage22Buy12Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(511);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy13Button, clothingcatalogPage22Buy13, "clothingcatalog/page22Buy13");
 
 		clothingcatalogPage22Buy13Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(528);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy14Button, clothingcatalogPage22Buy14, "clothingcatalog/page22Buy14");
 
 		clothingcatalogPage22Buy14Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(545);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy15Button, clothingcatalogPage22Buy15, "clothingcatalog/page22Buy15");
 
 		clothingcatalogPage22Buy15Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(534);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy16Button, clothingcatalogPage22Buy16, "clothingcatalog/page22Buy16");
 
 		clothingcatalogPage22Buy16Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(541);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy17Button, clothingcatalogPage22Buy17, "clothingcatalog/page22Buy17");
 
 		clothingcatalogPage22Buy17Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(527);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy18Button, clothingcatalogPage22Buy18, "clothingcatalog/page22Buy18");
 
 		clothingcatalogPage22Buy18Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(507);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy19Button, clothingcatalogPage22Buy19, "clothingcatalog/page22Buy19");
 
 		clothingcatalogPage22Buy19Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(529);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy20Button, clothingcatalogPage22Buy20, "clothingcatalog/page22Buy20");
 
 		clothingcatalogPage22Buy20Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(503);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy21Button, clothingcatalogPage22Buy21, "clothingcatalog/page22Buy21");
 
 		clothingcatalogPage22Buy21Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(533);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy22Button, clothingcatalogPage22Buy22, "clothingcatalog/page22Buy22");
 
 		clothingcatalogPage22Buy22Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(524);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy23Button, clothingcatalogPage22Buy23, "clothingcatalog/page22Buy23");
 
 		clothingcatalogPage22Buy23Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(535);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22Buy24Button, clothingcatalogPage22Buy24, "clothingcatalog/page22Buy24");
 
 		clothingcatalogPage22Buy24Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(536);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage22PreviousButton, clothingcatalogPage22Previous, "clothingcatalog/page22Previous");
@@ -7380,127 +7388,127 @@ export class ClothingCatalogScene extends BaseScene {
 		addCatalogButtonStates(clothingcatalogPage23Buy1Button, clothingcatalogPage23Buy1, "clothingcatalog/page23Buy1");
 
 		clothingcatalogPage23Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(537);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy2Button, clothingcatalogPage23Buy2, "clothingcatalog/page23Buy2");
 
 		clothingcatalogPage23Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(512);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy3Button, clothingcatalogPage23Buy3, "clothingcatalog/page23Buy3");
 
 		clothingcatalogPage23Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(543);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy4Button, clothingcatalogPage23Buy4, "clothingcatalog/page23Buy4");
 
 		clothingcatalogPage23Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(522);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy5Button, clothingcatalogPage23Buy5, "clothingcatalog/page23Buy5");
 
 		clothingcatalogPage23Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(523);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy6Button, clothingcatalogPage23Buy6, "clothingcatalog/page23Buy6");
 
 		clothingcatalogPage23Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(538);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy7Button, clothingcatalogPage23Buy7, "clothingcatalog/page23Buy7");
 
 		clothingcatalogPage23Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(544);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy8Button, clothingcatalogPage23Buy8, "clothingcatalog/page23Buy8");
 
 		clothingcatalogPage23Buy8Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(516);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy9Button, clothingcatalogPage23Buy9, "clothingcatalog/page23Buy9");
 
 		clothingcatalogPage23Buy9Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(513);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy10Button, clothingcatalogPage23Buy10, "clothingcatalog/page23Buy10");
 
 		clothingcatalogPage23Buy10Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(525);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy11Button, clothingcatalogPage23Buy11, "clothingcatalog/page23Buy11");
 
 		clothingcatalogPage23Buy11Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(514);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy12Button, clothingcatalogPage23Buy12, "clothingcatalog/page23Buy12");
 
 		clothingcatalogPage23Buy12Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(515);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy13Button, clothingcatalogPage23Buy13, "clothingcatalog/page23Buy13");
 
 		clothingcatalogPage23Buy13Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(526);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy14Button, clothingcatalogPage23Buy14, "clothingcatalog/page23Buy14");
 
 		clothingcatalogPage23Buy14Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(517);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy15Button, clothingcatalogPage23Buy15, "clothingcatalog/page23Buy15");
 
 		clothingcatalogPage23Buy15Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(542);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy16Button, clothingcatalogPage23Buy16, "clothingcatalog/page23Buy16");
 
 		clothingcatalogPage23Buy16Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(521);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy17Button, clothingcatalogPage23Buy17, "clothingcatalog/page23Buy17");
 
 		clothingcatalogPage23Buy17Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(520);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy18Button, clothingcatalogPage23Buy18, "clothingcatalog/page23Buy18");
 
 		clothingcatalogPage23Buy18Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(519);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy19Button, clothingcatalogPage23Buy19, "clothingcatalog/page23Buy19");
 
 		clothingcatalogPage23Buy19Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(539);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy20Button, clothingcatalogPage23Buy20, "clothingcatalog/page23Buy20");
 
 		clothingcatalogPage23Buy20Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(518);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23Buy21Button, clothingcatalogPage23Buy21, "clothingcatalog/page23Buy21");
 
 		clothingcatalogPage23Buy21Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(501);
 		});
 
 		addCatalogButtonStates(clothingcatalogPage23PreviousButton, clothingcatalogPage23Previous, "clothingcatalog/page23Previous");

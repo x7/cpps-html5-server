@@ -4,8 +4,8 @@
    "image": "playercard-0.webp",
    "format": "RGBA8888",
    "size": {
-    "w": 2046,
-    "h": 2035
+    "w": 2035,
+    "h": 2019
    },
    "scale": 1,
    "frames": [
@@ -241,9 +241,51 @@
      }
     },
     {
-     "filename": "playercard/badge",
+     "filename": "playercard/slot",
      "frame": {
       "x": 1429,
+      "y": 689,
+      "w": 124,
+      "h": 124
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 124,
+      "h": 124
+     },
+     "sourceSize": {
+      "w": 124,
+      "h": 124
+     }
+    },
+    {
+     "filename": "playercard/slotOver",
+     "frame": {
+      "x": 1555,
+      "y": 689,
+      "w": 124,
+      "h": 124
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 124,
+      "h": 124
+     },
+     "sourceSize": {
+      "w": 124,
+      "h": 124
+     }
+    },
+    {
+     "filename": "playercard/badge",
+     "frame": {
+      "x": 1681,
       "y": 689,
       "w": 95,
       "h": 81
@@ -264,7 +306,7 @@
     {
      "filename": "playercard/badgeBack_1",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -285,7 +327,7 @@
     {
      "filename": "playercard/badgeFront_1",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -306,7 +348,7 @@
     {
      "filename": "playercard/badgeFront_24",
      "frame": {
-      "x": 1678,
+      "x": 1930,
       "y": 689,
       "w": 72,
       "h": 77
@@ -327,8 +369,8 @@
     {
      "filename": "playercard/badgeFront_25",
      "frame": {
-      "x": 1752,
-      "y": 689,
+      "x": 0,
+      "y": 1207,
       "w": 72,
       "h": 77
      },
@@ -348,8 +390,8 @@
     {
      "filename": "playercard/badgeFront_26",
      "frame": {
-      "x": 1826,
-      "y": 689,
+      "x": 74,
+      "y": 1207,
       "w": 72,
       "h": 77
      },
@@ -369,8 +411,8 @@
     {
      "filename": "playercard/badgeFront_27",
      "frame": {
-      "x": 1900,
-      "y": 689,
+      "x": 148,
+      "y": 1207,
       "w": 72,
       "h": 77
      },
@@ -390,8 +432,8 @@
     {
      "filename": "playercard/badgeFront_28",
      "frame": {
-      "x": 1974,
-      "y": 689,
+      "x": 222,
+      "y": 1207,
       "w": 72,
       "h": 77
      },
@@ -411,7 +453,7 @@
     {
      "filename": "playercard/badgeFront_29",
      "frame": {
-      "x": 0,
+      "x": 296,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -432,7 +474,7 @@
     {
      "filename": "playercard/badgeFront_30",
      "frame": {
-      "x": 74,
+      "x": 370,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -453,7 +495,7 @@
     {
      "filename": "playercard/badgeFront_31",
      "frame": {
-      "x": 148,
+      "x": 444,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -474,7 +516,7 @@
     {
      "filename": "playercard/badgeFront_32",
      "frame": {
-      "x": 222,
+      "x": 518,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -495,7 +537,7 @@
     {
      "filename": "playercard/badgeFront_33",
      "frame": {
-      "x": 296,
+      "x": 592,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -516,7 +558,7 @@
     {
      "filename": "playercard/badgeFront_34",
      "frame": {
-      "x": 370,
+      "x": 666,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -537,7 +579,7 @@
     {
      "filename": "playercard/badgeFront_35",
      "frame": {
-      "x": 444,
+      "x": 740,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -558,7 +600,7 @@
     {
      "filename": "playercard/badgeFront_36",
      "frame": {
-      "x": 518,
+      "x": 814,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -579,7 +621,7 @@
     {
      "filename": "playercard/badgeFront_37",
      "frame": {
-      "x": 592,
+      "x": 888,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -600,7 +642,7 @@
     {
      "filename": "playercard/badgeFront_38",
      "frame": {
-      "x": 666,
+      "x": 962,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -621,7 +663,7 @@
     {
      "filename": "playercard/badgeFront_39",
      "frame": {
-      "x": 740,
+      "x": 1036,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -642,7 +684,7 @@
     {
      "filename": "playercard/badgeFront_40",
      "frame": {
-      "x": 814,
+      "x": 1110,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -663,7 +705,7 @@
     {
      "filename": "playercard/badgeFront_41",
      "frame": {
-      "x": 888,
+      "x": 1184,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -684,7 +726,7 @@
     {
      "filename": "playercard/badgeFront_42",
      "frame": {
-      "x": 962,
+      "x": 1258,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -705,7 +747,7 @@
     {
      "filename": "playercard/badgeFront_43",
      "frame": {
-      "x": 1036,
+      "x": 1332,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -726,7 +768,7 @@
     {
      "filename": "playercard/badgeFront_44",
      "frame": {
-      "x": 1110,
+      "x": 1406,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -747,7 +789,7 @@
     {
      "filename": "playercard/badgeFront_45",
      "frame": {
-      "x": 1184,
+      "x": 1480,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -768,7 +810,7 @@
     {
      "filename": "playercard/badgeFront_46",
      "frame": {
-      "x": 1258,
+      "x": 1554,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -789,7 +831,7 @@
     {
      "filename": "playercard/badgeFront_47",
      "frame": {
-      "x": 1332,
+      "x": 1628,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -810,7 +852,7 @@
     {
      "filename": "playercard/badgeFront_48",
      "frame": {
-      "x": 1406,
+      "x": 1702,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -831,7 +873,7 @@
     {
      "filename": "playercard/badgeFront_49",
      "frame": {
-      "x": 1480,
+      "x": 1776,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -852,7 +894,7 @@
     {
      "filename": "playercard/badgeFront_50",
      "frame": {
-      "x": 1554,
+      "x": 1850,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -873,7 +915,7 @@
     {
      "filename": "playercard/badgeFront_51",
      "frame": {
-      "x": 1628,
+      "x": 1924,
       "y": 1207,
       "w": 72,
       "h": 77
@@ -894,8 +936,8 @@
     {
      "filename": "playercard/badgeFront_52",
      "frame": {
-      "x": 1702,
-      "y": 1207,
+      "x": 0,
+      "y": 1286,
       "w": 72,
       "h": 77
      },
@@ -915,8 +957,8 @@
     {
      "filename": "playercard/badgeFront_53",
      "frame": {
-      "x": 1776,
-      "y": 1207,
+      "x": 74,
+      "y": 1286,
       "w": 72,
       "h": 77
      },
@@ -936,8 +978,8 @@
     {
      "filename": "playercard/badgeFront_54",
      "frame": {
-      "x": 1850,
-      "y": 1207,
+      "x": 148,
+      "y": 1286,
       "w": 72,
       "h": 77
      },
@@ -957,8 +999,8 @@
     {
      "filename": "playercard/badgeFront_55",
      "frame": {
-      "x": 1924,
-      "y": 1207,
+      "x": 222,
+      "y": 1286,
       "w": 72,
       "h": 77
      },
@@ -978,7 +1020,7 @@
     {
      "filename": "playercard/badgeFront_56",
      "frame": {
-      "x": 0,
+      "x": 296,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -999,7 +1041,7 @@
     {
      "filename": "playercard/badgeFront_57",
      "frame": {
-      "x": 74,
+      "x": 370,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1020,7 +1062,7 @@
     {
      "filename": "playercard/badgeFront_58",
      "frame": {
-      "x": 148,
+      "x": 444,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1041,7 +1083,7 @@
     {
      "filename": "playercard/badgeFront_59",
      "frame": {
-      "x": 222,
+      "x": 518,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1062,7 +1104,7 @@
     {
      "filename": "playercard/badgeFront_60",
      "frame": {
-      "x": 296,
+      "x": 592,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1083,7 +1125,7 @@
     {
      "filename": "playercard/badgeFront_61",
      "frame": {
-      "x": 370,
+      "x": 666,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1104,7 +1146,7 @@
     {
      "filename": "playercard/badgeFront_62",
      "frame": {
-      "x": 444,
+      "x": 740,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1125,7 +1167,7 @@
     {
      "filename": "playercard/badgeFront_63",
      "frame": {
-      "x": 518,
+      "x": 814,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1146,7 +1188,7 @@
     {
      "filename": "playercard/badgeFront_64",
      "frame": {
-      "x": 592,
+      "x": 888,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1167,7 +1209,7 @@
     {
      "filename": "playercard/badgeFront_65",
      "frame": {
-      "x": 666,
+      "x": 962,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1188,7 +1230,7 @@
     {
      "filename": "playercard/badgeFront_66",
      "frame": {
-      "x": 740,
+      "x": 1036,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1209,7 +1251,7 @@
     {
      "filename": "playercard/badgeFront_67",
      "frame": {
-      "x": 814,
+      "x": 1110,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1230,7 +1272,7 @@
     {
      "filename": "playercard/badgeFront_68",
      "frame": {
-      "x": 888,
+      "x": 1184,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1251,7 +1293,7 @@
     {
      "filename": "playercard/badgeFront_69",
      "frame": {
-      "x": 962,
+      "x": 1258,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1272,7 +1314,7 @@
     {
      "filename": "playercard/badgeFront_70",
      "frame": {
-      "x": 1036,
+      "x": 1332,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1293,7 +1335,7 @@
     {
      "filename": "playercard/badgeFront_71",
      "frame": {
-      "x": 1110,
+      "x": 1406,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1314,7 +1356,7 @@
     {
      "filename": "playercard/badgeFront_72",
      "frame": {
-      "x": 1184,
+      "x": 1480,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1335,7 +1377,7 @@
     {
      "filename": "playercard/badgeFront_73",
      "frame": {
-      "x": 1258,
+      "x": 1554,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1356,7 +1398,7 @@
     {
      "filename": "playercard/badgeFront_74",
      "frame": {
-      "x": 1332,
+      "x": 1628,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1377,7 +1419,7 @@
     {
      "filename": "playercard/badgeFront_75",
      "frame": {
-      "x": 1406,
+      "x": 1702,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1398,7 +1440,7 @@
     {
      "filename": "playercard/badgeFront_76",
      "frame": {
-      "x": 1480,
+      "x": 1776,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1419,7 +1461,7 @@
     {
      "filename": "playercard/badgeFront_77",
      "frame": {
-      "x": 1554,
+      "x": 1850,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1440,7 +1482,7 @@
     {
      "filename": "playercard/badgeFront_78",
      "frame": {
-      "x": 1628,
+      "x": 1924,
       "y": 1286,
       "w": 72,
       "h": 77
@@ -1461,8 +1503,8 @@
     {
      "filename": "playercard/badgeFront_79",
      "frame": {
-      "x": 1702,
-      "y": 1286,
+      "x": 0,
+      "y": 1365,
       "w": 72,
       "h": 77
      },
@@ -1482,8 +1524,8 @@
     {
      "filename": "playercard/badgeFront_80",
      "frame": {
-      "x": 1776,
-      "y": 1286,
+      "x": 74,
+      "y": 1365,
       "w": 72,
       "h": 77
      },
@@ -1503,8 +1545,8 @@
     {
      "filename": "playercard/badgeFront_81",
      "frame": {
-      "x": 1850,
-      "y": 1286,
+      "x": 148,
+      "y": 1365,
       "w": 72,
       "h": 77
      },
@@ -1524,8 +1566,8 @@
     {
      "filename": "playercard/badgeFront_82",
      "frame": {
-      "x": 1924,
-      "y": 1286,
+      "x": 222,
+      "y": 1365,
       "w": 72,
       "h": 77
      },
@@ -1545,7 +1587,7 @@
     {
      "filename": "playercard/badgeFront_83",
      "frame": {
-      "x": 0,
+      "x": 296,
       "y": 1365,
       "w": 72,
       "h": 77
@@ -1566,7 +1608,7 @@
     {
      "filename": "playercard/badgeFront_84",
      "frame": {
-      "x": 74,
+      "x": 370,
       "y": 1365,
       "w": 72,
       "h": 77
@@ -1587,7 +1629,7 @@
     {
      "filename": "playercard/badgeFront_85",
      "frame": {
-      "x": 148,
+      "x": 444,
       "y": 1365,
       "w": 72,
       "h": 77
@@ -1608,7 +1650,7 @@
     {
      "filename": "playercard/badgeFront_86",
      "frame": {
-      "x": 222,
+      "x": 518,
       "y": 1365,
       "w": 72,
       "h": 77
@@ -1629,7 +1671,7 @@
     {
      "filename": "playercard/badgeFront_87",
      "frame": {
-      "x": 296,
+      "x": 592,
       "y": 1365,
       "w": 72,
       "h": 77
@@ -1650,7 +1692,7 @@
     {
      "filename": "playercard/badgeFront_88",
      "frame": {
-      "x": 370,
+      "x": 666,
       "y": 1365,
       "w": 72,
       "h": 77
@@ -1671,7 +1713,7 @@
     {
      "filename": "playercard/badgeStars_1",
      "frame": {
-      "x": 444,
+      "x": 740,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1692,7 +1734,7 @@
     {
      "filename": "playercard/badgeStars_2",
      "frame": {
-      "x": 518,
+      "x": 814,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1713,7 +1755,7 @@
     {
      "filename": "playercard/badgeStars_3",
      "frame": {
-      "x": 592,
+      "x": 888,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1734,7 +1776,7 @@
     {
      "filename": "playercard/badgeStars_4",
      "frame": {
-      "x": 666,
+      "x": 962,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1755,7 +1797,7 @@
     {
      "filename": "playercard/badgeStars_5",
      "frame": {
-      "x": 740,
+      "x": 1036,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1776,7 +1818,7 @@
     {
      "filename": "playercard/badgeStars_6",
      "frame": {
-      "x": 814,
+      "x": 1110,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1797,7 +1839,7 @@
     {
      "filename": "playercard/badgeStars_7",
      "frame": {
-      "x": 888,
+      "x": 1184,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1818,7 +1860,7 @@
     {
      "filename": "playercard/badgeStars_8",
      "frame": {
-      "x": 962,
+      "x": 1258,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1839,7 +1881,7 @@
     {
      "filename": "playercard/badgeStars_9",
      "frame": {
-      "x": 1036,
+      "x": 1332,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1860,7 +1902,7 @@
     {
      "filename": "playercard/badgeStars_10",
      "frame": {
-      "x": 1110,
+      "x": 1406,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1881,7 +1923,7 @@
     {
      "filename": "playercard/badgeStars_11",
      "frame": {
-      "x": 1184,
+      "x": 1480,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1902,7 +1944,7 @@
     {
      "filename": "playercard/badgeStars_12",
      "frame": {
-      "x": 1258,
+      "x": 1554,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1923,7 +1965,7 @@
     {
      "filename": "playercard/badgeStars_13",
      "frame": {
-      "x": 1332,
+      "x": 1628,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1944,7 +1986,7 @@
     {
      "filename": "playercard/badgeStars_14",
      "frame": {
-      "x": 1406,
+      "x": 1702,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1965,7 +2007,7 @@
     {
      "filename": "playercard/badgeStars_15",
      "frame": {
-      "x": 1480,
+      "x": 1776,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -1986,7 +2028,7 @@
     {
      "filename": "playercard/badgeStars_16",
      "frame": {
-      "x": 1554,
+      "x": 1850,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -2007,7 +2049,7 @@
     {
      "filename": "playercard/badgeStars_17",
      "frame": {
-      "x": 1628,
+      "x": 1924,
       "y": 1365,
       "w": 72,
       "h": 76
@@ -2028,8 +2070,8 @@
     {
      "filename": "playercard/badgeStars_18",
      "frame": {
-      "x": 1702,
-      "y": 1365,
+      "x": 0,
+      "y": 1444,
       "w": 72,
       "h": 76
      },
@@ -2049,8 +2091,8 @@
     {
      "filename": "playercard/badgeStars_19",
      "frame": {
-      "x": 1776,
-      "y": 1365,
+      "x": 74,
+      "y": 1444,
       "w": 72,
       "h": 76
      },
@@ -2070,8 +2112,8 @@
     {
      "filename": "playercard/badgeStars_20",
      "frame": {
-      "x": 1850,
-      "y": 1365,
+      "x": 148,
+      "y": 1444,
       "w": 72,
       "h": 76
      },
@@ -2091,8 +2133,8 @@
     {
      "filename": "playercard/badgeStars_21",
      "frame": {
-      "x": 1924,
-      "y": 1365,
+      "x": 222,
+      "y": 1444,
       "w": 72,
       "h": 76
      },
@@ -2112,7 +2154,7 @@
     {
      "filename": "playercard/badgeStars_22",
      "frame": {
-      "x": 0,
+      "x": 296,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2133,7 +2175,7 @@
     {
      "filename": "playercard/badgeStars_23",
      "frame": {
-      "x": 74,
+      "x": 370,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2154,7 +2196,7 @@
     {
      "filename": "playercard/badgeStars_24",
      "frame": {
-      "x": 148,
+      "x": 444,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2175,7 +2217,7 @@
     {
      "filename": "playercard/badgeStars_25",
      "frame": {
-      "x": 222,
+      "x": 518,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2196,7 +2238,7 @@
     {
      "filename": "playercard/badgeStars_26",
      "frame": {
-      "x": 296,
+      "x": 592,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2217,7 +2259,7 @@
     {
      "filename": "playercard/badgeStars_27",
      "frame": {
-      "x": 370,
+      "x": 666,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2238,7 +2280,7 @@
     {
      "filename": "playercard/badgeStars_28",
      "frame": {
-      "x": 444,
+      "x": 740,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2259,7 +2301,7 @@
     {
      "filename": "playercard/badgeStars_29",
      "frame": {
-      "x": 518,
+      "x": 814,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2280,7 +2322,7 @@
     {
      "filename": "playercard/badgeStars_30",
      "frame": {
-      "x": 592,
+      "x": 888,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2301,7 +2343,7 @@
     {
      "filename": "playercard/badgeStars_31",
      "frame": {
-      "x": 666,
+      "x": 962,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2322,7 +2364,7 @@
     {
      "filename": "playercard/badgeStars_32",
      "frame": {
-      "x": 740,
+      "x": 1036,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2343,7 +2385,7 @@
     {
      "filename": "playercard/badgeStars_33",
      "frame": {
-      "x": 814,
+      "x": 1110,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2364,7 +2406,7 @@
     {
      "filename": "playercard/badgeStars_34",
      "frame": {
-      "x": 888,
+      "x": 1184,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2385,7 +2427,7 @@
     {
      "filename": "playercard/badgeStars_35",
      "frame": {
-      "x": 962,
+      "x": 1258,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2406,7 +2448,7 @@
     {
      "filename": "playercard/badgeStars_36",
      "frame": {
-      "x": 1036,
+      "x": 1332,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2427,7 +2469,7 @@
     {
      "filename": "playercard/badgeStars_37",
      "frame": {
-      "x": 1110,
+      "x": 1406,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2448,7 +2490,7 @@
     {
      "filename": "playercard/badgeStars_38",
      "frame": {
-      "x": 1184,
+      "x": 1480,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2469,7 +2511,7 @@
     {
      "filename": "playercard/badgeStars_39",
      "frame": {
-      "x": 1258,
+      "x": 1554,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2490,7 +2532,7 @@
     {
      "filename": "playercard/badgeStars_40",
      "frame": {
-      "x": 1332,
+      "x": 1628,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2511,7 +2553,7 @@
     {
      "filename": "playercard/badgeStars_41",
      "frame": {
-      "x": 1406,
+      "x": 1702,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2532,7 +2574,7 @@
     {
      "filename": "playercard/badgeStars_42",
      "frame": {
-      "x": 1480,
+      "x": 1776,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2553,7 +2595,7 @@
     {
      "filename": "playercard/badgeStars_43",
      "frame": {
-      "x": 1554,
+      "x": 1850,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2574,7 +2616,7 @@
     {
      "filename": "playercard/badgeStars_44",
      "frame": {
-      "x": 1628,
+      "x": 1924,
       "y": 1444,
       "w": 72,
       "h": 76
@@ -2595,8 +2637,8 @@
     {
      "filename": "playercard/badgeStars_45",
      "frame": {
-      "x": 1702,
-      "y": 1444,
+      "x": 0,
+      "y": 1522,
       "w": 72,
       "h": 76
      },
@@ -2616,8 +2658,8 @@
     {
      "filename": "playercard/badgeStars_46",
      "frame": {
-      "x": 1776,
-      "y": 1444,
+      "x": 74,
+      "y": 1522,
       "w": 72,
       "h": 76
      },
@@ -2637,8 +2679,8 @@
     {
      "filename": "playercard/badgeStars_47",
      "frame": {
-      "x": 1850,
-      "y": 1444,
+      "x": 148,
+      "y": 1522,
       "w": 72,
       "h": 76
      },
@@ -2658,8 +2700,8 @@
     {
      "filename": "playercard/badgeStars_48",
      "frame": {
-      "x": 1924,
-      "y": 1444,
+      "x": 222,
+      "y": 1522,
       "w": 72,
       "h": 76
      },
@@ -2679,7 +2721,7 @@
     {
      "filename": "playercard/badgeStars_49",
      "frame": {
-      "x": 0,
+      "x": 296,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2700,7 +2742,7 @@
     {
      "filename": "playercard/badgeStars_50",
      "frame": {
-      "x": 74,
+      "x": 370,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2721,7 +2763,7 @@
     {
      "filename": "playercard/badgeStars_51",
      "frame": {
-      "x": 148,
+      "x": 444,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2742,7 +2784,7 @@
     {
      "filename": "playercard/badgeStars_52",
      "frame": {
-      "x": 222,
+      "x": 518,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2763,7 +2805,7 @@
     {
      "filename": "playercard/badgeStars_53",
      "frame": {
-      "x": 296,
+      "x": 592,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2784,7 +2826,7 @@
     {
      "filename": "playercard/badgeStars_54",
      "frame": {
-      "x": 370,
+      "x": 666,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2805,7 +2847,7 @@
     {
      "filename": "playercard/badgeStars_55",
      "frame": {
-      "x": 444,
+      "x": 740,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2826,7 +2868,7 @@
     {
      "filename": "playercard/badgeStars_56",
      "frame": {
-      "x": 518,
+      "x": 814,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2847,7 +2889,7 @@
     {
      "filename": "playercard/badgeStars_57",
      "frame": {
-      "x": 592,
+      "x": 888,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2868,7 +2910,7 @@
     {
      "filename": "playercard/badgeStars_58",
      "frame": {
-      "x": 666,
+      "x": 962,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2889,7 +2931,7 @@
     {
      "filename": "playercard/badgeStars_59",
      "frame": {
-      "x": 740,
+      "x": 1036,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2910,7 +2952,7 @@
     {
      "filename": "playercard/badgeStars_60",
      "frame": {
-      "x": 814,
+      "x": 1110,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2931,7 +2973,7 @@
     {
      "filename": "playercard/badgeStars_61",
      "frame": {
-      "x": 888,
+      "x": 1184,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2952,7 +2994,7 @@
     {
      "filename": "playercard/badgeStars_62",
      "frame": {
-      "x": 962,
+      "x": 1258,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2973,7 +3015,7 @@
     {
      "filename": "playercard/badgeStars_63",
      "frame": {
-      "x": 1036,
+      "x": 1332,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -2994,7 +3036,7 @@
     {
      "filename": "playercard/badgeStars_64",
      "frame": {
-      "x": 1110,
+      "x": 1406,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -3015,7 +3057,7 @@
     {
      "filename": "playercard/badgeStars_65",
      "frame": {
-      "x": 1184,
+      "x": 1480,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -3036,7 +3078,7 @@
     {
      "filename": "playercard/badgeStars_66",
      "frame": {
-      "x": 1258,
+      "x": 1554,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -3057,7 +3099,7 @@
     {
      "filename": "playercard/badgeStars_67",
      "frame": {
-      "x": 1332,
+      "x": 1628,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -3078,7 +3120,7 @@
     {
      "filename": "playercard/badgeStars_68",
      "frame": {
-      "x": 1406,
+      "x": 1702,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -3099,7 +3141,7 @@
     {
      "filename": "playercard/badgeStars_69",
      "frame": {
-      "x": 1480,
+      "x": 1776,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -3120,7 +3162,7 @@
     {
      "filename": "playercard/badgeStars_70",
      "frame": {
-      "x": 1554,
+      "x": 1850,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -3141,7 +3183,7 @@
     {
      "filename": "playercard/badgeStars_71",
      "frame": {
-      "x": 1628,
+      "x": 1924,
       "y": 1522,
       "w": 72,
       "h": 76
@@ -3162,8 +3204,8 @@
     {
      "filename": "playercard/badgeStars_72",
      "frame": {
-      "x": 1702,
-      "y": 1522,
+      "x": 0,
+      "y": 1600,
       "w": 72,
       "h": 76
      },
@@ -3183,8 +3225,8 @@
     {
      "filename": "playercard/badgeStars_73",
      "frame": {
-      "x": 1776,
-      "y": 1522,
+      "x": 74,
+      "y": 1600,
       "w": 72,
       "h": 76
      },
@@ -3204,8 +3246,8 @@
     {
      "filename": "playercard/badgeStars_74",
      "frame": {
-      "x": 1850,
-      "y": 1522,
+      "x": 148,
+      "y": 1600,
       "w": 72,
       "h": 76
      },
@@ -3225,8 +3267,8 @@
     {
      "filename": "playercard/badgeStars_75",
      "frame": {
-      "x": 1924,
-      "y": 1522,
+      "x": 222,
+      "y": 1600,
       "w": 72,
       "h": 76
      },
@@ -3246,7 +3288,7 @@
     {
      "filename": "playercard/badgeStars_76",
      "frame": {
-      "x": 0,
+      "x": 296,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3267,7 +3309,7 @@
     {
      "filename": "playercard/badgeStars_77",
      "frame": {
-      "x": 74,
+      "x": 370,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3288,7 +3330,7 @@
     {
      "filename": "playercard/badgeStars_78",
      "frame": {
-      "x": 148,
+      "x": 444,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3309,7 +3351,7 @@
     {
      "filename": "playercard/badgeStars_79",
      "frame": {
-      "x": 222,
+      "x": 518,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3330,7 +3372,7 @@
     {
      "filename": "playercard/badgeStars_80",
      "frame": {
-      "x": 296,
+      "x": 592,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3351,7 +3393,7 @@
     {
      "filename": "playercard/badgeStars_81",
      "frame": {
-      "x": 370,
+      "x": 666,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3372,7 +3414,7 @@
     {
      "filename": "playercard/badgeStars_82",
      "frame": {
-      "x": 444,
+      "x": 740,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3393,7 +3435,7 @@
     {
      "filename": "playercard/badgeStars_83",
      "frame": {
-      "x": 518,
+      "x": 814,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3414,7 +3456,7 @@
     {
      "filename": "playercard/badgeStars_84",
      "frame": {
-      "x": 592,
+      "x": 888,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3435,7 +3477,7 @@
     {
      "filename": "playercard/badgeStars_85",
      "frame": {
-      "x": 666,
+      "x": 962,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3456,7 +3498,7 @@
     {
      "filename": "playercard/badgeStars_86",
      "frame": {
-      "x": 740,
+      "x": 1036,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3477,7 +3519,7 @@
     {
      "filename": "playercard/badgeStars_87",
      "frame": {
-      "x": 814,
+      "x": 1110,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3498,7 +3540,7 @@
     {
      "filename": "playercard/badgeStars_88",
      "frame": {
-      "x": 888,
+      "x": 1184,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3519,7 +3561,7 @@
     {
      "filename": "playercard/badgeStars_89",
      "frame": {
-      "x": 962,
+      "x": 1258,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3540,7 +3582,7 @@
     {
      "filename": "playercard/badgeStars_90",
      "frame": {
-      "x": 1036,
+      "x": 1332,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3561,7 +3603,7 @@
     {
      "filename": "playercard/badgeStars_91",
      "frame": {
-      "x": 1110,
+      "x": 1406,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3582,7 +3624,7 @@
     {
      "filename": "playercard/badgeStars_92",
      "frame": {
-      "x": 1184,
+      "x": 1480,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3603,7 +3645,7 @@
     {
      "filename": "playercard/badgeStars_93",
      "frame": {
-      "x": 1258,
+      "x": 1554,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3624,7 +3666,7 @@
     {
      "filename": "playercard/badgeStars_94",
      "frame": {
-      "x": 1332,
+      "x": 1628,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3645,7 +3687,7 @@
     {
      "filename": "playercard/badgeStars_95",
      "frame": {
-      "x": 1406,
+      "x": 1702,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3666,7 +3708,7 @@
     {
      "filename": "playercard/badgeStars_96",
      "frame": {
-      "x": 1480,
+      "x": 1776,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3687,7 +3729,7 @@
     {
      "filename": "playercard/badgeStars_97",
      "frame": {
-      "x": 1554,
+      "x": 1850,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3708,7 +3750,7 @@
     {
      "filename": "playercard/badgeStars_98",
      "frame": {
-      "x": 1628,
+      "x": 1924,
       "y": 1600,
       "w": 72,
       "h": 76
@@ -3729,8 +3771,8 @@
     {
      "filename": "playercard/badgeStars_99",
      "frame": {
-      "x": 1702,
-      "y": 1600,
+      "x": 0,
+      "y": 1678,
       "w": 72,
       "h": 76
      },
@@ -3750,8 +3792,8 @@
     {
      "filename": "playercard/badgeStars_100",
      "frame": {
-      "x": 1776,
-      "y": 1600,
+      "x": 74,
+      "y": 1678,
       "w": 72,
       "h": 76
      },
@@ -3771,8 +3813,8 @@
     {
      "filename": "playercard/badgeStars_101",
      "frame": {
-      "x": 1850,
-      "y": 1600,
+      "x": 148,
+      "y": 1678,
       "w": 72,
       "h": 76
      },
@@ -3792,8 +3834,8 @@
     {
      "filename": "playercard/badgeStars_102",
      "frame": {
-      "x": 1924,
-      "y": 1600,
+      "x": 222,
+      "y": 1678,
       "w": 72,
       "h": 76
      },
@@ -3813,7 +3855,7 @@
     {
      "filename": "playercard/badgeStars_103",
      "frame": {
-      "x": 0,
+      "x": 296,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -3834,7 +3876,7 @@
     {
      "filename": "playercard/badgeStars_104",
      "frame": {
-      "x": 74,
+      "x": 370,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -3855,7 +3897,7 @@
     {
      "filename": "playercard/badgeStars_105",
      "frame": {
-      "x": 148,
+      "x": 444,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -3876,7 +3918,7 @@
     {
      "filename": "playercard/badgeStars_106",
      "frame": {
-      "x": 222,
+      "x": 518,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -3897,7 +3939,7 @@
     {
      "filename": "playercard/badgeStars_107",
      "frame": {
-      "x": 296,
+      "x": 592,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -3918,7 +3960,7 @@
     {
      "filename": "playercard/badgeStars_108",
      "frame": {
-      "x": 370,
+      "x": 666,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -3939,7 +3981,7 @@
     {
      "filename": "playercard/badgeStars_109",
      "frame": {
-      "x": 444,
+      "x": 740,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -3960,7 +4002,7 @@
     {
      "filename": "playercard/badgeStars_110",
      "frame": {
-      "x": 518,
+      "x": 814,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -3981,7 +4023,7 @@
     {
      "filename": "playercard/badgeStars_111",
      "frame": {
-      "x": 592,
+      "x": 888,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4002,7 +4044,7 @@
     {
      "filename": "playercard/badgeStars_112",
      "frame": {
-      "x": 666,
+      "x": 962,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4023,7 +4065,7 @@
     {
      "filename": "playercard/badgeStars_113",
      "frame": {
-      "x": 740,
+      "x": 1036,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4044,7 +4086,7 @@
     {
      "filename": "playercard/badgeStars_114",
      "frame": {
-      "x": 814,
+      "x": 1110,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4065,7 +4107,7 @@
     {
      "filename": "playercard/badgeStars_115",
      "frame": {
-      "x": 888,
+      "x": 1184,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4086,7 +4128,7 @@
     {
      "filename": "playercard/badgeStars_116",
      "frame": {
-      "x": 962,
+      "x": 1258,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4107,7 +4149,7 @@
     {
      "filename": "playercard/badgeStars_117",
      "frame": {
-      "x": 1036,
+      "x": 1332,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4128,7 +4170,7 @@
     {
      "filename": "playercard/badgeStars_118",
      "frame": {
-      "x": 1110,
+      "x": 1406,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4149,7 +4191,7 @@
     {
      "filename": "playercard/badgeStars_119",
      "frame": {
-      "x": 1184,
+      "x": 1480,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4170,7 +4212,7 @@
     {
      "filename": "playercard/badgeStars_120",
      "frame": {
-      "x": 1258,
+      "x": 1554,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4191,7 +4233,7 @@
     {
      "filename": "playercard/badgeStars_121",
      "frame": {
-      "x": 1332,
+      "x": 1628,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4212,7 +4254,7 @@
     {
      "filename": "playercard/badgeStars_122",
      "frame": {
-      "x": 1406,
+      "x": 1702,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4233,7 +4275,7 @@
     {
      "filename": "playercard/badgeStars_123",
      "frame": {
-      "x": 1480,
+      "x": 1776,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4254,7 +4296,7 @@
     {
      "filename": "playercard/badgeStars_124",
      "frame": {
-      "x": 1554,
+      "x": 1850,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4275,7 +4317,7 @@
     {
      "filename": "playercard/badgeStars_125",
      "frame": {
-      "x": 1628,
+      "x": 1924,
       "y": 1678,
       "w": 72,
       "h": 76
@@ -4296,8 +4338,8 @@
     {
      "filename": "playercard/badgeStars_126",
      "frame": {
-      "x": 1702,
-      "y": 1678,
+      "x": 0,
+      "y": 1756,
       "w": 72,
       "h": 76
      },
@@ -4317,8 +4359,8 @@
     {
      "filename": "playercard/badgeStars_127",
      "frame": {
-      "x": 1776,
-      "y": 1678,
+      "x": 74,
+      "y": 1756,
       "w": 72,
       "h": 76
      },
@@ -4338,8 +4380,8 @@
     {
      "filename": "playercard/badgeStars_128",
      "frame": {
-      "x": 1850,
-      "y": 1678,
+      "x": 148,
+      "y": 1756,
       "w": 72,
       "h": 76
      },
@@ -4359,8 +4401,8 @@
     {
      "filename": "playercard/badgeStars_129",
      "frame": {
-      "x": 1924,
-      "y": 1678,
+      "x": 222,
+      "y": 1756,
       "w": 72,
       "h": 76
      },
@@ -4380,7 +4422,7 @@
     {
      "filename": "playercard/badgeStars_130",
      "frame": {
-      "x": 0,
+      "x": 296,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4401,7 +4443,7 @@
     {
      "filename": "playercard/badgeStars_131",
      "frame": {
-      "x": 74,
+      "x": 370,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4422,7 +4464,7 @@
     {
      "filename": "playercard/badgeStars_132",
      "frame": {
-      "x": 148,
+      "x": 444,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4443,7 +4485,7 @@
     {
      "filename": "playercard/badgeStars_133",
      "frame": {
-      "x": 222,
+      "x": 518,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4464,7 +4506,7 @@
     {
      "filename": "playercard/badgeStars_134",
      "frame": {
-      "x": 296,
+      "x": 592,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4485,7 +4527,7 @@
     {
      "filename": "playercard/badgeStars_135",
      "frame": {
-      "x": 370,
+      "x": 666,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4506,7 +4548,7 @@
     {
      "filename": "playercard/badgeStars_136",
      "frame": {
-      "x": 444,
+      "x": 740,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4527,7 +4569,7 @@
     {
      "filename": "playercard/badgeStars_137",
      "frame": {
-      "x": 518,
+      "x": 814,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4548,7 +4590,7 @@
     {
      "filename": "playercard/badgeStars_138",
      "frame": {
-      "x": 592,
+      "x": 888,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4569,7 +4611,7 @@
     {
      "filename": "playercard/badgeStars_139",
      "frame": {
-      "x": 666,
+      "x": 962,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4590,7 +4632,7 @@
     {
      "filename": "playercard/badgeStars_140",
      "frame": {
-      "x": 740,
+      "x": 1036,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4611,7 +4653,7 @@
     {
      "filename": "playercard/badgeStars_141",
      "frame": {
-      "x": 814,
+      "x": 1110,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4632,7 +4674,7 @@
     {
      "filename": "playercard/badgeStars_142",
      "frame": {
-      "x": 888,
+      "x": 1184,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4653,7 +4695,7 @@
     {
      "filename": "playercard/badgeStars_143",
      "frame": {
-      "x": 962,
+      "x": 1258,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4674,7 +4716,7 @@
     {
      "filename": "playercard/badgeStars_144",
      "frame": {
-      "x": 1036,
+      "x": 1332,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4695,7 +4737,7 @@
     {
      "filename": "playercard/badgeStars_145",
      "frame": {
-      "x": 1110,
+      "x": 1406,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4716,7 +4758,7 @@
     {
      "filename": "playercard/badgeStars_146",
      "frame": {
-      "x": 1184,
+      "x": 1480,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4737,7 +4779,7 @@
     {
      "filename": "playercard/badgeStars_147",
      "frame": {
-      "x": 1258,
+      "x": 1554,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4758,7 +4800,7 @@
     {
      "filename": "playercard/badgeStars_148",
      "frame": {
-      "x": 1332,
+      "x": 1628,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4779,7 +4821,7 @@
     {
      "filename": "playercard/badgeStars_149",
      "frame": {
-      "x": 1406,
+      "x": 1702,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4800,7 +4842,7 @@
     {
      "filename": "playercard/badgeStars_150",
      "frame": {
-      "x": 1480,
+      "x": 1776,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4821,7 +4863,7 @@
     {
      "filename": "playercard/badgeStars_151",
      "frame": {
-      "x": 1554,
+      "x": 1850,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4842,7 +4884,7 @@
     {
      "filename": "playercard/badgeStars_152",
      "frame": {
-      "x": 1628,
+      "x": 1924,
       "y": 1756,
       "w": 72,
       "h": 76
@@ -4863,90 +4905,6 @@
     {
      "filename": "playercard/badgeStars_153",
      "frame": {
-      "x": 1702,
-      "y": 1756,
-      "w": 72,
-      "h": 76
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 72,
-      "h": 76
-     },
-     "sourceSize": {
-      "w": 72,
-      "h": 76
-     }
-    },
-    {
-     "filename": "playercard/badgeStars_154",
-     "frame": {
-      "x": 1776,
-      "y": 1756,
-      "w": 72,
-      "h": 76
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 72,
-      "h": 76
-     },
-     "sourceSize": {
-      "w": 72,
-      "h": 76
-     }
-    },
-    {
-     "filename": "playercard/badgeStars_155",
-     "frame": {
-      "x": 1850,
-      "y": 1756,
-      "w": 72,
-      "h": 76
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 72,
-      "h": 76
-     },
-     "sourceSize": {
-      "w": 72,
-      "h": 76
-     }
-    },
-    {
-     "filename": "playercard/badgeStars_156",
-     "frame": {
-      "x": 1924,
-      "y": 1756,
-      "w": 72,
-      "h": 76
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 72,
-      "h": 76
-     },
-     "sourceSize": {
-      "w": 72,
-      "h": 76
-     }
-    },
-    {
-     "filename": "playercard/badgeStars_157",
-     "frame": {
       "x": 0,
       "y": 1834,
       "w": 72,
@@ -4966,7 +4924,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_158",
+     "filename": "playercard/badgeStars_154",
      "frame": {
       "x": 74,
       "y": 1834,
@@ -4987,7 +4945,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_159",
+     "filename": "playercard/badgeStars_155",
      "frame": {
       "x": 148,
       "y": 1834,
@@ -5008,7 +4966,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_160",
+     "filename": "playercard/badgeStars_156",
      "frame": {
       "x": 222,
       "y": 1834,
@@ -5029,7 +4987,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_161",
+     "filename": "playercard/badgeStars_157",
      "frame": {
       "x": 296,
       "y": 1834,
@@ -5050,7 +5008,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_162",
+     "filename": "playercard/badgeStars_158",
      "frame": {
       "x": 370,
       "y": 1834,
@@ -5071,7 +5029,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_163",
+     "filename": "playercard/badgeStars_159",
      "frame": {
       "x": 444,
       "y": 1834,
@@ -5092,7 +5050,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_164",
+     "filename": "playercard/badgeStars_160",
      "frame": {
       "x": 518,
       "y": 1834,
@@ -5113,7 +5071,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_165",
+     "filename": "playercard/badgeStars_161",
      "frame": {
       "x": 592,
       "y": 1834,
@@ -5134,7 +5092,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_166",
+     "filename": "playercard/badgeStars_162",
      "frame": {
       "x": 666,
       "y": 1834,
@@ -5155,7 +5113,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_167",
+     "filename": "playercard/badgeStars_163",
      "frame": {
       "x": 740,
       "y": 1834,
@@ -5176,7 +5134,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_168",
+     "filename": "playercard/badgeStars_164",
      "frame": {
       "x": 814,
       "y": 1834,
@@ -5197,7 +5155,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_169",
+     "filename": "playercard/badgeStars_165",
      "frame": {
       "x": 888,
       "y": 1834,
@@ -5218,7 +5176,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_170",
+     "filename": "playercard/badgeStars_166",
      "frame": {
       "x": 962,
       "y": 1834,
@@ -5239,7 +5197,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_171",
+     "filename": "playercard/badgeStars_167",
      "frame": {
       "x": 1036,
       "y": 1834,
@@ -5260,7 +5218,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_172",
+     "filename": "playercard/badgeStars_168",
      "frame": {
       "x": 1110,
       "y": 1834,
@@ -5281,7 +5239,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_173",
+     "filename": "playercard/badgeStars_169",
      "frame": {
       "x": 1184,
       "y": 1834,
@@ -5302,7 +5260,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_174",
+     "filename": "playercard/badgeStars_170",
      "frame": {
       "x": 1258,
       "y": 1834,
@@ -5323,7 +5281,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_175",
+     "filename": "playercard/badgeStars_171",
      "frame": {
       "x": 1332,
       "y": 1834,
@@ -5344,7 +5302,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_176",
+     "filename": "playercard/badgeStars_172",
      "frame": {
       "x": 1406,
       "y": 1834,
@@ -5365,7 +5323,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_177",
+     "filename": "playercard/badgeStars_173",
      "frame": {
       "x": 1480,
       "y": 1834,
@@ -5386,7 +5344,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_178",
+     "filename": "playercard/badgeStars_174",
      "frame": {
       "x": 1554,
       "y": 1834,
@@ -5407,7 +5365,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_179",
+     "filename": "playercard/badgeStars_175",
      "frame": {
       "x": 1628,
       "y": 1834,
@@ -5428,7 +5386,7 @@
      }
     },
     {
-     "filename": "playercard/badgeStars_180",
+     "filename": "playercard/badgeStars_176",
      "frame": {
       "x": 1702,
       "y": 1834,
@@ -5449,10 +5407,94 @@
      }
     },
     {
-     "filename": "playercard/menuRowOver",
+     "filename": "playercard/badgeStars_177",
      "frame": {
       "x": 1776,
       "y": 1834,
+      "w": 72,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 72,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 72,
+      "h": 76
+     }
+    },
+    {
+     "filename": "playercard/badgeStars_178",
+     "frame": {
+      "x": 1850,
+      "y": 1834,
+      "w": 72,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 72,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 72,
+      "h": 76
+     }
+    },
+    {
+     "filename": "playercard/badgeStars_179",
+     "frame": {
+      "x": 1924,
+      "y": 1834,
+      "w": 72,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 72,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 72,
+      "h": 76
+     }
+    },
+    {
+     "filename": "playercard/badgeStars_180",
+     "frame": {
+      "x": 0,
+      "y": 1912,
+      "w": 72,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 72,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 72,
+      "h": 76
+     }
+    },
+    {
+     "filename": "playercard/menuRowOver",
+     "frame": {
+      "x": 74,
+      "y": 1912,
       "w": 260,
       "h": 61
      },
@@ -5472,7 +5514,7 @@
     {
      "filename": "playercard/menuArrowRowOver",
      "frame": {
-      "x": 0,
+      "x": 336,
       "y": 1912,
       "w": 260,
       "h": 61
@@ -5493,7 +5535,7 @@
     {
      "filename": "playercard/stamps",
      "frame": {
-      "x": 262,
+      "x": 598,
       "y": 1912,
       "w": 57,
       "h": 57
@@ -5514,7 +5556,7 @@
     {
      "filename": "playercard/stampsOver",
      "frame": {
-      "x": 321,
+      "x": 657,
       "y": 1912,
       "w": 57,
       "h": 57
@@ -5535,7 +5577,7 @@
     {
      "filename": "playercard/next",
      "frame": {
-      "x": 380,
+      "x": 716,
       "y": 1912,
       "w": 56,
       "h": 57
@@ -5556,7 +5598,7 @@
     {
      "filename": "playercard/nextOver",
      "frame": {
-      "x": 438,
+      "x": 774,
       "y": 1912,
       "w": 56,
       "h": 57
@@ -5577,7 +5619,7 @@
     {
      "filename": "playercard/nextDown",
      "frame": {
-      "x": 496,
+      "x": 832,
       "y": 1912,
       "w": 56,
       "h": 57
@@ -5598,7 +5640,7 @@
     {
      "filename": "playercard/back",
      "frame": {
-      "x": 554,
+      "x": 890,
       "y": 1912,
       "w": 56,
       "h": 57
@@ -5619,7 +5661,7 @@
     {
      "filename": "playercard/backOver",
      "frame": {
-      "x": 612,
+      "x": 948,
       "y": 1912,
       "w": 56,
       "h": 57
@@ -5640,7 +5682,7 @@
     {
      "filename": "playercard/backDown",
      "frame": {
-      "x": 670,
+      "x": 1006,
       "y": 1912,
       "w": 56,
       "h": 57
@@ -5661,7 +5703,7 @@
     {
      "filename": "playercard/close",
      "frame": {
-      "x": 728,
+      "x": 1064,
       "y": 1912,
       "w": 56,
       "h": 56
@@ -5682,7 +5724,7 @@
     {
      "filename": "playercard/closeOver",
      "frame": {
-      "x": 786,
+      "x": 1122,
       "y": 1912,
       "w": 56,
       "h": 56
@@ -5703,7 +5745,7 @@
     {
      "filename": "playercard/closeDown",
      "frame": {
-      "x": 844,
+      "x": 1180,
       "y": 1912,
       "w": 56,
       "h": 56
@@ -5724,7 +5766,7 @@
     {
      "filename": "playercard/sort",
      "frame": {
-      "x": 902,
+      "x": 1238,
       "y": 1912,
       "w": 296,
       "h": 48
@@ -5745,7 +5787,7 @@
     {
      "filename": "playercard/sortOver",
      "frame": {
-      "x": 1200,
+      "x": 1536,
       "y": 1912,
       "w": 296,
       "h": 48
@@ -5766,7 +5808,7 @@
     {
      "filename": "playercard/stampsIcon",
      "frame": {
-      "x": 1498,
+      "x": 1834,
       "y": 1912,
       "w": 35,
       "h": 35
@@ -5787,7 +5829,7 @@
     {
      "filename": "playercard/badgeShine_1",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -5808,8 +5850,8 @@
     {
      "filename": "playercard/badgeShine_34",
      "frame": {
-      "x": 1632,
-      "y": 1912,
+      "x": 0,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5829,8 +5871,8 @@
     {
      "filename": "playercard/badgeShine_35",
      "frame": {
-      "x": 1729,
-      "y": 1912,
+      "x": 97,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5850,8 +5892,8 @@
     {
      "filename": "playercard/badgeShine_36",
      "frame": {
-      "x": 1826,
-      "y": 1912,
+      "x": 194,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5871,8 +5913,8 @@
     {
      "filename": "playercard/badgeShine_37",
      "frame": {
-      "x": 1923,
-      "y": 1912,
+      "x": 291,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5892,8 +5934,8 @@
     {
      "filename": "playercard/badgeShine_38",
      "frame": {
-      "x": 0,
-      "y": 1975,
+      "x": 388,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5913,8 +5955,8 @@
     {
      "filename": "playercard/badgeShine_39",
      "frame": {
-      "x": 97,
-      "y": 1975,
+      "x": 485,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5934,8 +5976,8 @@
     {
      "filename": "playercard/badgeShine_40",
      "frame": {
-      "x": 194,
-      "y": 1975,
+      "x": 582,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5955,8 +5997,8 @@
     {
      "filename": "playercard/badgeShine_41",
      "frame": {
-      "x": 291,
-      "y": 1975,
+      "x": 679,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5976,8 +6018,8 @@
     {
      "filename": "playercard/badgeShine_42",
      "frame": {
-      "x": 388,
-      "y": 1975,
+      "x": 776,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -5997,8 +6039,8 @@
     {
      "filename": "playercard/badgeShine_43",
      "frame": {
-      "x": 485,
-      "y": 1975,
+      "x": 873,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6018,8 +6060,8 @@
     {
      "filename": "playercard/badgeShine_44",
      "frame": {
-      "x": 582,
-      "y": 1975,
+      "x": 970,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6039,8 +6081,8 @@
     {
      "filename": "playercard/badgeShine_45",
      "frame": {
-      "x": 679,
-      "y": 1975,
+      "x": 1067,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6060,8 +6102,8 @@
     {
      "filename": "playercard/badgeShine_46",
      "frame": {
-      "x": 776,
-      "y": 1975,
+      "x": 1164,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6081,8 +6123,8 @@
     {
      "filename": "playercard/badgeShine_47",
      "frame": {
-      "x": 873,
-      "y": 1975,
+      "x": 1261,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6102,8 +6144,8 @@
     {
      "filename": "playercard/badgeShine_48",
      "frame": {
-      "x": 970,
-      "y": 1975,
+      "x": 1358,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6123,8 +6165,8 @@
     {
      "filename": "playercard/badgeShine_49",
      "frame": {
-      "x": 1067,
-      "y": 1975,
+      "x": 1455,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6144,8 +6186,8 @@
     {
      "filename": "playercard/badgeShine_50",
      "frame": {
-      "x": 1164,
-      "y": 1975,
+      "x": 1552,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6165,8 +6207,8 @@
     {
      "filename": "playercard/badgeShine_51",
      "frame": {
-      "x": 1261,
-      "y": 1975,
+      "x": 1649,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6186,8 +6228,8 @@
     {
      "filename": "playercard/badgeShine_52",
      "frame": {
-      "x": 1358,
-      "y": 1975,
+      "x": 1746,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6207,8 +6249,8 @@
     {
      "filename": "playercard/badgeShine_53",
      "frame": {
-      "x": 1455,
-      "y": 1975,
+      "x": 1843,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6228,92 +6270,8 @@
     {
      "filename": "playercard/badgeShine_54",
      "frame": {
-      "x": 1552,
-      "y": 1975,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_55",
-     "frame": {
-      "x": 1649,
-      "y": 1975,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_56",
-     "frame": {
-      "x": 1746,
-      "y": 1975,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_57",
-     "frame": {
-      "x": 1843,
-      "y": 1975,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_58",
-     "frame": {
       "x": 1940,
-      "y": 1975,
+      "y": 1990,
       "w": 95,
       "h": 29
      },
@@ -6331,451 +6289,31 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_59",
+     "filename": "playercard/slotDown",
      "frame": {
-      "x": 0,
-      "y": 2006,
-      "w": 95,
-      "h": 29
+      "x": 1555,
+      "y": 689,
+      "w": 124,
+      "h": 124
      },
      "rotated": false,
      "trimmed": false,
      "spriteSourceSize": {
       "x": 0,
       "y": 0,
-      "w": 95,
-      "h": 29
+      "w": 124,
+      "h": 124
      },
      "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_60",
-     "frame": {
-      "x": 97,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_61",
-     "frame": {
-      "x": 194,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_62",
-     "frame": {
-      "x": 291,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_63",
-     "frame": {
-      "x": 388,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_64",
-     "frame": {
-      "x": 485,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_65",
-     "frame": {
-      "x": 582,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_66",
-     "frame": {
-      "x": 679,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_67",
-     "frame": {
-      "x": 776,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_68",
-     "frame": {
-      "x": 873,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_69",
-     "frame": {
-      "x": 970,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_70",
-     "frame": {
-      "x": 1067,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_71",
-     "frame": {
-      "x": 1164,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_72",
-     "frame": {
-      "x": 1261,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_73",
-     "frame": {
-      "x": 1358,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_74",
-     "frame": {
-      "x": 1455,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_75",
-     "frame": {
-      "x": 1552,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_76",
-     "frame": {
-      "x": 1649,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_77",
-     "frame": {
-      "x": 1746,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_78",
-     "frame": {
-      "x": 1843,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
-     }
-    },
-    {
-     "filename": "playercard/badgeShine_79",
-     "frame": {
-      "x": 1940,
-      "y": 2006,
-      "w": 95,
-      "h": 29
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 95,
-      "h": 29
-     },
-     "sourceSize": {
-      "w": 95,
-      "h": 29
+      "w": 124,
+      "h": 124
      }
     },
     {
      "filename": "playercard/menuOtherRowOver",
      "frame": {
-      "x": 1776,
-      "y": 1834,
+      "x": 74,
+      "y": 1912,
       "w": 260,
       "h": 61
      },
@@ -6795,7 +6333,7 @@
     {
      "filename": "playercard/badgeShine_2",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6816,7 +6354,7 @@
     {
      "filename": "playercard/badgeShine_3",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6837,7 +6375,7 @@
     {
      "filename": "playercard/badgeShine_4",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6858,7 +6396,7 @@
     {
      "filename": "playercard/badgeShine_5",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6879,7 +6417,7 @@
     {
      "filename": "playercard/badgeShine_6",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6900,7 +6438,7 @@
     {
      "filename": "playercard/badgeShine_7",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6921,7 +6459,7 @@
     {
      "filename": "playercard/badgeShine_8",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6942,7 +6480,7 @@
     {
      "filename": "playercard/badgeShine_9",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6963,7 +6501,7 @@
     {
      "filename": "playercard/badgeShine_10",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -6984,7 +6522,7 @@
     {
      "filename": "playercard/badgeShine_11",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7005,7 +6543,7 @@
     {
      "filename": "playercard/badgeShine_12",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7026,7 +6564,7 @@
     {
      "filename": "playercard/badgeShine_13",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7047,7 +6585,7 @@
     {
      "filename": "playercard/badgeShine_14",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7068,7 +6606,7 @@
     {
      "filename": "playercard/badgeShine_15",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7089,7 +6627,7 @@
     {
      "filename": "playercard/badgeShine_16",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7110,7 +6648,7 @@
     {
      "filename": "playercard/badgeShine_17",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7131,7 +6669,7 @@
     {
      "filename": "playercard/badgeShine_18",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7152,7 +6690,7 @@
     {
      "filename": "playercard/badgeShine_19",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7173,7 +6711,7 @@
     {
      "filename": "playercard/badgeShine_20",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7194,7 +6732,7 @@
     {
      "filename": "playercard/badgeShine_21",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7215,7 +6753,7 @@
     {
      "filename": "playercard/badgeShine_22",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7236,7 +6774,7 @@
     {
      "filename": "playercard/badgeShine_23",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7257,7 +6795,7 @@
     {
      "filename": "playercard/badgeShine_24",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7278,7 +6816,7 @@
     {
      "filename": "playercard/badgeShine_25",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7299,7 +6837,7 @@
     {
      "filename": "playercard/badgeShine_26",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7320,7 +6858,7 @@
     {
      "filename": "playercard/badgeShine_27",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7341,7 +6879,7 @@
     {
      "filename": "playercard/badgeShine_28",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7362,7 +6900,7 @@
     {
      "filename": "playercard/badgeShine_29",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7383,7 +6921,7 @@
     {
      "filename": "playercard/badgeShine_30",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7404,7 +6942,7 @@
     {
      "filename": "playercard/badgeShine_31",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7425,7 +6963,7 @@
     {
      "filename": "playercard/badgeShine_32",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7446,7 +6984,7 @@
     {
      "filename": "playercard/badgeShine_33",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7467,7 +7005,7 @@
     {
      "filename": "playercard/badgeShine_99",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7488,7 +7026,7 @@
     {
      "filename": "playercard/badgeShine_100",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7509,7 +7047,7 @@
     {
      "filename": "playercard/badgeShine_101",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7530,7 +7068,7 @@
     {
      "filename": "playercard/badgeShine_102",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7551,7 +7089,7 @@
     {
      "filename": "playercard/badgeShine_103",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7572,7 +7110,7 @@
     {
      "filename": "playercard/badgeShine_104",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7593,7 +7131,7 @@
     {
      "filename": "playercard/badgeShine_105",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7614,7 +7152,7 @@
     {
      "filename": "playercard/badgeShine_106",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7635,7 +7173,7 @@
     {
      "filename": "playercard/badgeShine_107",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7656,7 +7194,7 @@
     {
      "filename": "playercard/badgeShine_108",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7677,7 +7215,7 @@
     {
      "filename": "playercard/badgeShine_109",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7698,7 +7236,7 @@
     {
      "filename": "playercard/badgeShine_110",
      "frame": {
-      "x": 1535,
+      "x": 1871,
       "y": 1912,
       "w": 95,
       "h": 29
@@ -7719,7 +7257,7 @@
     {
      "filename": "playercard/badgeBack_2",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7740,7 +7278,7 @@
     {
      "filename": "playercard/badgeBack_3",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7761,7 +7299,7 @@
     {
      "filename": "playercard/badgeBack_4",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7782,7 +7320,7 @@
     {
      "filename": "playercard/badgeBack_5",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7803,7 +7341,7 @@
     {
      "filename": "playercard/badgeBack_6",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7824,7 +7362,7 @@
     {
      "filename": "playercard/badgeBack_7",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7845,7 +7383,7 @@
     {
      "filename": "playercard/badgeBack_8",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7866,7 +7404,7 @@
     {
      "filename": "playercard/badgeBack_9",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7887,7 +7425,7 @@
     {
      "filename": "playercard/badgeBack_10",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7908,7 +7446,7 @@
     {
      "filename": "playercard/badgeBack_11",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7929,7 +7467,7 @@
     {
      "filename": "playercard/badgeBack_12",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7950,7 +7488,7 @@
     {
      "filename": "playercard/badgeBack_13",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7971,7 +7509,7 @@
     {
      "filename": "playercard/badgeBack_14",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -7992,7 +7530,7 @@
     {
      "filename": "playercard/badgeBack_15",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8013,7 +7551,7 @@
     {
      "filename": "playercard/badgeBack_16",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8034,7 +7572,7 @@
     {
      "filename": "playercard/badgeBack_17",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8055,7 +7593,7 @@
     {
      "filename": "playercard/badgeBack_18",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8076,7 +7614,7 @@
     {
      "filename": "playercard/badgeBack_19",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8097,7 +7635,7 @@
     {
      "filename": "playercard/badgeBack_20",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8118,7 +7656,7 @@
     {
      "filename": "playercard/badgeBack_21",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8139,7 +7677,7 @@
     {
      "filename": "playercard/badgeBack_22",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8160,7 +7698,7 @@
     {
      "filename": "playercard/badgeBack_23",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8181,7 +7719,7 @@
     {
      "filename": "playercard/badgeBack_24",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8202,7 +7740,7 @@
     {
      "filename": "playercard/badgeBack_25",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8223,7 +7761,7 @@
     {
      "filename": "playercard/badgeBack_26",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8244,7 +7782,7 @@
     {
      "filename": "playercard/badgeBack_27",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8265,7 +7803,7 @@
     {
      "filename": "playercard/badgeBack_28",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8286,7 +7824,7 @@
     {
      "filename": "playercard/badgeBack_29",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8307,7 +7845,7 @@
     {
      "filename": "playercard/badgeBack_30",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8328,7 +7866,7 @@
     {
      "filename": "playercard/badgeBack_31",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8349,7 +7887,7 @@
     {
      "filename": "playercard/badgeBack_32",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8370,7 +7908,7 @@
     {
      "filename": "playercard/badgeBack_33",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8391,7 +7929,7 @@
     {
      "filename": "playercard/badgeBack_34",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8412,7 +7950,7 @@
     {
      "filename": "playercard/badgeBack_35",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8433,7 +7971,7 @@
     {
      "filename": "playercard/badgeBack_36",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8454,7 +7992,7 @@
     {
      "filename": "playercard/badgeBack_37",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8475,7 +8013,7 @@
     {
      "filename": "playercard/badgeBack_38",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8496,7 +8034,7 @@
     {
      "filename": "playercard/badgeBack_39",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8517,7 +8055,7 @@
     {
      "filename": "playercard/badgeBack_40",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8538,7 +8076,7 @@
     {
      "filename": "playercard/badgeBack_41",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8559,7 +8097,7 @@
     {
      "filename": "playercard/badgeBack_42",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8580,7 +8118,7 @@
     {
      "filename": "playercard/badgeBack_43",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8601,7 +8139,7 @@
     {
      "filename": "playercard/badgeBack_44",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8622,7 +8160,7 @@
     {
      "filename": "playercard/badgeBack_45",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8643,7 +8181,7 @@
     {
      "filename": "playercard/badgeBack_46",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8664,7 +8202,7 @@
     {
      "filename": "playercard/badgeBack_47",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8685,7 +8223,7 @@
     {
      "filename": "playercard/badgeBack_48",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8706,7 +8244,7 @@
     {
      "filename": "playercard/badgeBack_49",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8727,7 +8265,7 @@
     {
      "filename": "playercard/badgeBack_50",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8748,7 +8286,7 @@
     {
      "filename": "playercard/badgeBack_51",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8769,7 +8307,7 @@
     {
      "filename": "playercard/badgeBack_52",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8790,7 +8328,7 @@
     {
      "filename": "playercard/badgeBack_53",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8811,7 +8349,7 @@
     {
      "filename": "playercard/badgeBack_54",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8832,7 +8370,7 @@
     {
      "filename": "playercard/badgeBack_55",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8853,7 +8391,7 @@
     {
      "filename": "playercard/badgeBack_56",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8874,7 +8412,7 @@
     {
      "filename": "playercard/badgeBack_57",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8895,7 +8433,7 @@
     {
      "filename": "playercard/badgeBack_58",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8916,7 +8454,7 @@
     {
      "filename": "playercard/badgeBack_59",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8937,7 +8475,7 @@
     {
      "filename": "playercard/badgeBack_60",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8958,7 +8496,7 @@
     {
      "filename": "playercard/badgeBack_61",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -8979,7 +8517,7 @@
     {
      "filename": "playercard/badgeBack_62",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9000,7 +8538,7 @@
     {
      "filename": "playercard/badgeBack_63",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9021,7 +8559,7 @@
     {
      "filename": "playercard/badgeBack_64",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9042,7 +8580,7 @@
     {
      "filename": "playercard/badgeBack_65",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9063,7 +8601,7 @@
     {
      "filename": "playercard/badgeBack_66",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9084,7 +8622,7 @@
     {
      "filename": "playercard/badgeBack_67",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9105,7 +8643,7 @@
     {
      "filename": "playercard/badgeBack_68",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9126,7 +8664,7 @@
     {
      "filename": "playercard/badgeBack_69",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9147,7 +8685,7 @@
     {
      "filename": "playercard/badgeBack_70",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9168,7 +8706,7 @@
     {
      "filename": "playercard/badgeBack_71",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9189,7 +8727,7 @@
     {
      "filename": "playercard/badgeBack_72",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9210,7 +8748,7 @@
     {
      "filename": "playercard/badgeBack_73",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9231,7 +8769,7 @@
     {
      "filename": "playercard/badgeBack_74",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9252,7 +8790,7 @@
     {
      "filename": "playercard/badgeBack_75",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9273,7 +8811,7 @@
     {
      "filename": "playercard/badgeBack_76",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9294,7 +8832,7 @@
     {
      "filename": "playercard/badgeBack_77",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9315,7 +8853,7 @@
     {
      "filename": "playercard/badgeBack_78",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9336,7 +8874,7 @@
     {
      "filename": "playercard/badgeBack_79",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9357,7 +8895,7 @@
     {
      "filename": "playercard/badgeBack_80",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9378,7 +8916,7 @@
     {
      "filename": "playercard/badgeBack_81",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9399,7 +8937,7 @@
     {
      "filename": "playercard/badgeBack_82",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9420,7 +8958,7 @@
     {
      "filename": "playercard/badgeBack_83",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9441,7 +8979,7 @@
     {
      "filename": "playercard/badgeBack_84",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9462,7 +9000,7 @@
     {
      "filename": "playercard/badgeBack_85",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9483,7 +9021,7 @@
     {
      "filename": "playercard/badgeBack_86",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9504,7 +9042,7 @@
     {
      "filename": "playercard/badgeBack_87",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9525,7 +9063,7 @@
     {
      "filename": "playercard/badgeBack_88",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9546,7 +9084,7 @@
     {
      "filename": "playercard/badgeBack_89",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9567,7 +9105,7 @@
     {
      "filename": "playercard/badgeBack_90",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9588,7 +9126,7 @@
     {
      "filename": "playercard/badgeBack_91",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9609,7 +9147,7 @@
     {
      "filename": "playercard/badgeBack_92",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9630,7 +9168,7 @@
     {
      "filename": "playercard/badgeBack_93",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9651,7 +9189,7 @@
     {
      "filename": "playercard/badgeBack_94",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9672,7 +9210,7 @@
     {
      "filename": "playercard/badgeBack_95",
      "frame": {
-      "x": 1526,
+      "x": 1778,
       "y": 689,
       "w": 76,
       "h": 81
@@ -9693,7 +9231,7 @@
     {
      "filename": "playercard/badgeFront_2",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9714,7 +9252,7 @@
     {
      "filename": "playercard/badgeFront_3",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9735,7 +9273,7 @@
     {
      "filename": "playercard/badgeFront_4",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9756,7 +9294,7 @@
     {
      "filename": "playercard/badgeFront_5",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9777,7 +9315,7 @@
     {
      "filename": "playercard/badgeFront_6",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9798,7 +9336,7 @@
     {
      "filename": "playercard/badgeFront_7",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9819,7 +9357,7 @@
     {
      "filename": "playercard/badgeFront_8",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9840,7 +9378,7 @@
     {
      "filename": "playercard/badgeFront_9",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9861,7 +9399,7 @@
     {
      "filename": "playercard/badgeFront_10",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9882,7 +9420,7 @@
     {
      "filename": "playercard/badgeFront_11",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9903,7 +9441,7 @@
     {
      "filename": "playercard/badgeFront_12",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9924,7 +9462,7 @@
     {
      "filename": "playercard/badgeFront_13",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9945,7 +9483,7 @@
     {
      "filename": "playercard/badgeFront_14",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9966,7 +9504,7 @@
     {
      "filename": "playercard/badgeFront_15",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -9987,7 +9525,7 @@
     {
      "filename": "playercard/badgeFront_16",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10008,7 +9546,7 @@
     {
      "filename": "playercard/badgeFront_17",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10029,7 +9567,7 @@
     {
      "filename": "playercard/badgeFront_18",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10050,7 +9588,7 @@
     {
      "filename": "playercard/badgeFront_19",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10071,7 +9609,7 @@
     {
      "filename": "playercard/badgeFront_20",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10092,7 +9630,7 @@
     {
      "filename": "playercard/badgeFront_21",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10113,7 +9651,7 @@
     {
      "filename": "playercard/badgeFront_22",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10134,7 +9672,7 @@
     {
      "filename": "playercard/badgeFront_23",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10155,7 +9693,7 @@
     {
      "filename": "playercard/badgeFront_89",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10176,7 +9714,7 @@
     {
      "filename": "playercard/badgeFront_90",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10197,7 +9735,7 @@
     {
      "filename": "playercard/badgeFront_91",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10218,7 +9756,7 @@
     {
      "filename": "playercard/badgeFront_92",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10239,7 +9777,7 @@
     {
      "filename": "playercard/badgeFront_93",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10260,7 +9798,7 @@
     {
      "filename": "playercard/badgeFront_94",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10281,7 +9819,7 @@
     {
      "filename": "playercard/badgeFront_95",
      "frame": {
-      "x": 1604,
+      "x": 1856,
       "y": 689,
       "w": 72,
       "h": 77
@@ -10306,12 +9844,12 @@
    "format": "RGBA8888",
    "size": {
     "w": 2038,
-    "h": 144
+    "h": 176
    },
    "scale": 1,
    "frames": [
     {
-     "filename": "playercard/badgeShine_80",
+     "filename": "playercard/badgeShine_55",
      "frame": {
       "x": 0,
       "y": 0,
@@ -10332,7 +9870,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_81",
+     "filename": "playercard/badgeShine_56",
      "frame": {
       "x": 97,
       "y": 0,
@@ -10353,7 +9891,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_82",
+     "filename": "playercard/badgeShine_57",
      "frame": {
       "x": 194,
       "y": 0,
@@ -10374,7 +9912,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_83",
+     "filename": "playercard/badgeShine_58",
      "frame": {
       "x": 291,
       "y": 0,
@@ -10395,7 +9933,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_84",
+     "filename": "playercard/badgeShine_59",
      "frame": {
       "x": 388,
       "y": 0,
@@ -10416,7 +9954,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_85",
+     "filename": "playercard/badgeShine_60",
      "frame": {
       "x": 485,
       "y": 0,
@@ -10437,7 +9975,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_86",
+     "filename": "playercard/badgeShine_61",
      "frame": {
       "x": 582,
       "y": 0,
@@ -10458,7 +9996,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_87",
+     "filename": "playercard/badgeShine_62",
      "frame": {
       "x": 679,
       "y": 0,
@@ -10479,7 +10017,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_88",
+     "filename": "playercard/badgeShine_63",
      "frame": {
       "x": 776,
       "y": 0,
@@ -10500,7 +10038,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_89",
+     "filename": "playercard/badgeShine_64",
      "frame": {
       "x": 873,
       "y": 0,
@@ -10521,7 +10059,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_90",
+     "filename": "playercard/badgeShine_65",
      "frame": {
       "x": 970,
       "y": 0,
@@ -10542,7 +10080,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_91",
+     "filename": "playercard/badgeShine_66",
      "frame": {
       "x": 1067,
       "y": 0,
@@ -10563,7 +10101,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_92",
+     "filename": "playercard/badgeShine_67",
      "frame": {
       "x": 1164,
       "y": 0,
@@ -10584,7 +10122,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_93",
+     "filename": "playercard/badgeShine_68",
      "frame": {
       "x": 1261,
       "y": 0,
@@ -10605,7 +10143,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_94",
+     "filename": "playercard/badgeShine_69",
      "frame": {
       "x": 1358,
       "y": 0,
@@ -10626,7 +10164,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_95",
+     "filename": "playercard/badgeShine_70",
      "frame": {
       "x": 1455,
       "y": 0,
@@ -10647,7 +10185,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_96",
+     "filename": "playercard/badgeShine_71",
      "frame": {
       "x": 1552,
       "y": 0,
@@ -10668,7 +10206,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_97",
+     "filename": "playercard/badgeShine_72",
      "frame": {
       "x": 1649,
       "y": 0,
@@ -10689,7 +10227,7 @@
      }
     },
     {
-     "filename": "playercard/badgeShine_98",
+     "filename": "playercard/badgeShine_73",
      "frame": {
       "x": 1746,
       "y": 0,
@@ -10710,10 +10248,535 @@
      }
     },
     {
-     "filename": "playercard/badgeRibbon_1",
+     "filename": "playercard/badgeShine_74",
      "frame": {
       "x": 1843,
       "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_75",
+     "frame": {
+      "x": 1940,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_76",
+     "frame": {
+      "x": 0,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_77",
+     "frame": {
+      "x": 97,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_78",
+     "frame": {
+      "x": 194,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_79",
+     "frame": {
+      "x": 291,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_80",
+     "frame": {
+      "x": 388,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_81",
+     "frame": {
+      "x": 485,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_82",
+     "frame": {
+      "x": 582,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_83",
+     "frame": {
+      "x": 679,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_84",
+     "frame": {
+      "x": 776,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_85",
+     "frame": {
+      "x": 873,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_86",
+     "frame": {
+      "x": 970,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_87",
+     "frame": {
+      "x": 1067,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_88",
+     "frame": {
+      "x": 1164,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_89",
+     "frame": {
+      "x": 1261,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_90",
+     "frame": {
+      "x": 1358,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_91",
+     "frame": {
+      "x": 1455,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_92",
+     "frame": {
+      "x": 1552,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_93",
+     "frame": {
+      "x": 1649,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_94",
+     "frame": {
+      "x": 1746,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_95",
+     "frame": {
+      "x": 1843,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_96",
+     "frame": {
+      "x": 1940,
+      "y": 31,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_97",
+     "frame": {
+      "x": 0,
+      "y": 62,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeShine_98",
+     "frame": {
+      "x": 97,
+      "y": 62,
+      "w": 95,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 29
+     }
+    },
+    {
+     "filename": "playercard/badgeRibbon_1",
+     "frame": {
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10733,8 +10796,8 @@
     {
      "filename": "playercard/badgeRibbon_36",
      "frame": {
-      "x": 1928,
-      "y": 0,
+      "x": 279,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10754,8 +10817,8 @@
     {
      "filename": "playercard/badgeRibbon_37",
      "frame": {
-      "x": 0,
-      "y": 31,
+      "x": 364,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10775,8 +10838,8 @@
     {
      "filename": "playercard/badgeRibbon_38",
      "frame": {
-      "x": 85,
-      "y": 31,
+      "x": 449,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10796,8 +10859,8 @@
     {
      "filename": "playercard/badgeRibbon_39",
      "frame": {
-      "x": 170,
-      "y": 31,
+      "x": 534,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10817,8 +10880,8 @@
     {
      "filename": "playercard/badgeRibbon_40",
      "frame": {
-      "x": 255,
-      "y": 31,
+      "x": 619,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10838,8 +10901,8 @@
     {
      "filename": "playercard/badgeRibbon_41",
      "frame": {
-      "x": 340,
-      "y": 31,
+      "x": 704,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10859,8 +10922,8 @@
     {
      "filename": "playercard/badgeRibbon_42",
      "frame": {
-      "x": 425,
-      "y": 31,
+      "x": 789,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10880,8 +10943,8 @@
     {
      "filename": "playercard/badgeRibbon_43",
      "frame": {
-      "x": 510,
-      "y": 31,
+      "x": 874,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10901,8 +10964,8 @@
     {
      "filename": "playercard/badgeRibbon_44",
      "frame": {
-      "x": 595,
-      "y": 31,
+      "x": 959,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10922,8 +10985,8 @@
     {
      "filename": "playercard/badgeRibbon_45",
      "frame": {
-      "x": 680,
-      "y": 31,
+      "x": 1044,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10943,8 +11006,8 @@
     {
      "filename": "playercard/badgeRibbon_46",
      "frame": {
-      "x": 765,
-      "y": 31,
+      "x": 1129,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10964,8 +11027,8 @@
     {
      "filename": "playercard/badgeRibbon_47",
      "frame": {
-      "x": 850,
-      "y": 31,
+      "x": 1214,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -10985,8 +11048,8 @@
     {
      "filename": "playercard/badgeRibbon_48",
      "frame": {
-      "x": 935,
-      "y": 31,
+      "x": 1299,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -11006,8 +11069,8 @@
     {
      "filename": "playercard/badgeRibbon_49",
      "frame": {
-      "x": 1020,
-      "y": 31,
+      "x": 1384,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -11027,8 +11090,8 @@
     {
      "filename": "playercard/badgeRibbon_50",
      "frame": {
-      "x": 1105,
-      "y": 31,
+      "x": 1469,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -11048,8 +11111,8 @@
     {
      "filename": "playercard/badgeRibbon_51",
      "frame": {
-      "x": 1190,
-      "y": 31,
+      "x": 1554,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -11069,8 +11132,8 @@
     {
      "filename": "playercard/badgeRibbon_52",
      "frame": {
-      "x": 1275,
-      "y": 31,
+      "x": 1639,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -11090,8 +11153,8 @@
     {
      "filename": "playercard/badgeRibbon_53",
      "frame": {
-      "x": 1360,
-      "y": 31,
+      "x": 1724,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -11111,8 +11174,8 @@
     {
      "filename": "playercard/badgeRibbon_54",
      "frame": {
-      "x": 1445,
-      "y": 31,
+      "x": 1809,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -11132,8 +11195,8 @@
     {
      "filename": "playercard/badgeRibbon_55",
      "frame": {
-      "x": 1530,
-      "y": 31,
+      "x": 1894,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -11153,8 +11216,8 @@
     {
      "filename": "playercard/badgeRibbon_56",
      "frame": {
-      "x": 1615,
-      "y": 31,
+      "x": 0,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11174,8 +11237,8 @@
     {
      "filename": "playercard/badgeRibbon_57",
      "frame": {
-      "x": 1700,
-      "y": 31,
+      "x": 85,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11195,8 +11258,8 @@
     {
      "filename": "playercard/badgeRibbon_58",
      "frame": {
-      "x": 1785,
-      "y": 31,
+      "x": 170,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11216,8 +11279,8 @@
     {
      "filename": "playercard/badgeRibbon_59",
      "frame": {
-      "x": 1870,
-      "y": 31,
+      "x": 255,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11237,8 +11300,8 @@
     {
      "filename": "playercard/badgeRibbon_60",
      "frame": {
-      "x": 1955,
-      "y": 31,
+      "x": 340,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11258,8 +11321,8 @@
     {
      "filename": "playercard/badgeRibbon_61",
      "frame": {
-      "x": 0,
-      "y": 61,
+      "x": 425,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11279,8 +11342,8 @@
     {
      "filename": "playercard/badgeRibbon_62",
      "frame": {
-      "x": 85,
-      "y": 61,
+      "x": 510,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11300,8 +11363,8 @@
     {
      "filename": "playercard/badgeRibbon_63",
      "frame": {
-      "x": 170,
-      "y": 61,
+      "x": 595,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11321,8 +11384,8 @@
     {
      "filename": "playercard/badgeRibbon_64",
      "frame": {
-      "x": 255,
-      "y": 61,
+      "x": 680,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11342,8 +11405,8 @@
     {
      "filename": "playercard/badgeRibbon_65",
      "frame": {
-      "x": 340,
-      "y": 61,
+      "x": 765,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11363,8 +11426,8 @@
     {
      "filename": "playercard/badgeRibbon_66",
      "frame": {
-      "x": 425,
-      "y": 61,
+      "x": 850,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11384,8 +11447,8 @@
     {
      "filename": "playercard/badgeRibbon_67",
      "frame": {
-      "x": 510,
-      "y": 61,
+      "x": 935,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11405,8 +11468,8 @@
     {
      "filename": "playercard/badgeRibbon_68",
      "frame": {
-      "x": 595,
-      "y": 61,
+      "x": 1020,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11426,8 +11489,8 @@
     {
      "filename": "playercard/badgeRibbon_69",
      "frame": {
-      "x": 680,
-      "y": 61,
+      "x": 1105,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11447,8 +11510,8 @@
     {
      "filename": "playercard/badgeRibbon_70",
      "frame": {
-      "x": 765,
-      "y": 61,
+      "x": 1190,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11468,8 +11531,8 @@
     {
      "filename": "playercard/badgeRibbon_71",
      "frame": {
-      "x": 850,
-      "y": 61,
+      "x": 1275,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11489,8 +11552,8 @@
     {
      "filename": "playercard/badgeRibbon_72",
      "frame": {
-      "x": 935,
-      "y": 61,
+      "x": 1360,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11510,8 +11573,8 @@
     {
      "filename": "playercard/badgeRibbon_73",
      "frame": {
-      "x": 1020,
-      "y": 61,
+      "x": 1445,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11531,8 +11594,8 @@
     {
      "filename": "playercard/badgeRibbon_74",
      "frame": {
-      "x": 1105,
-      "y": 61,
+      "x": 1530,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11552,8 +11615,8 @@
     {
      "filename": "playercard/badgeRibbon_75",
      "frame": {
-      "x": 1190,
-      "y": 61,
+      "x": 1615,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11573,8 +11636,8 @@
     {
      "filename": "playercard/badgeRibbon_76",
      "frame": {
-      "x": 1275,
-      "y": 61,
+      "x": 1700,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11594,8 +11657,8 @@
     {
      "filename": "playercard/badgeRibbon_77",
      "frame": {
-      "x": 1360,
-      "y": 61,
+      "x": 1785,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11615,8 +11678,8 @@
     {
      "filename": "playercard/badgeRibbon_78",
      "frame": {
-      "x": 1445,
-      "y": 61,
+      "x": 1870,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11636,8 +11699,8 @@
     {
      "filename": "playercard/badgeRibbon_79",
      "frame": {
-      "x": 1530,
-      "y": 61,
+      "x": 1955,
+      "y": 93,
       "w": 83,
       "h": 28
      },
@@ -11657,8 +11720,8 @@
     {
      "filename": "playercard/badgeRibbon_80",
      "frame": {
-      "x": 1615,
-      "y": 61,
+      "x": 0,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11678,8 +11741,8 @@
     {
      "filename": "playercard/badgeRibbon_81",
      "frame": {
-      "x": 1700,
-      "y": 61,
+      "x": 85,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11699,8 +11762,8 @@
     {
      "filename": "playercard/badgeRibbon_82",
      "frame": {
-      "x": 1785,
-      "y": 61,
+      "x": 170,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11720,8 +11783,8 @@
     {
      "filename": "playercard/badgeRibbon_83",
      "frame": {
-      "x": 1870,
-      "y": 61,
+      "x": 255,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11741,8 +11804,8 @@
     {
      "filename": "playercard/badgeRibbon_84",
      "frame": {
-      "x": 1955,
-      "y": 61,
+      "x": 340,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11762,8 +11825,8 @@
     {
      "filename": "playercard/badgeRibbon_85",
      "frame": {
-      "x": 0,
-      "y": 91,
+      "x": 425,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11783,8 +11846,8 @@
     {
      "filename": "playercard/badgeRibbon_86",
      "frame": {
-      "x": 85,
-      "y": 91,
+      "x": 510,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11804,8 +11867,8 @@
     {
      "filename": "playercard/badgeRibbon_87",
      "frame": {
-      "x": 170,
-      "y": 91,
+      "x": 595,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11825,8 +11888,8 @@
     {
      "filename": "playercard/badgeRibbon_88",
      "frame": {
-      "x": 255,
-      "y": 91,
+      "x": 680,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11846,8 +11909,8 @@
     {
      "filename": "playercard/badgeRibbon_89",
      "frame": {
-      "x": 340,
-      "y": 91,
+      "x": 765,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11867,8 +11930,8 @@
     {
      "filename": "playercard/badgeRibbon_90",
      "frame": {
-      "x": 425,
-      "y": 91,
+      "x": 850,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11888,8 +11951,8 @@
     {
      "filename": "playercard/badgeRibbon_91",
      "frame": {
-      "x": 510,
-      "y": 91,
+      "x": 935,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11909,8 +11972,8 @@
     {
      "filename": "playercard/badgeRibbon_92",
      "frame": {
-      "x": 595,
-      "y": 91,
+      "x": 1020,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11930,8 +11993,8 @@
     {
      "filename": "playercard/badgeRibbon_93",
      "frame": {
-      "x": 680,
-      "y": 91,
+      "x": 1105,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11951,8 +12014,8 @@
     {
      "filename": "playercard/badgeRibbon_94",
      "frame": {
-      "x": 765,
-      "y": 91,
+      "x": 1190,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11972,8 +12035,8 @@
     {
      "filename": "playercard/badgeRibbon_95",
      "frame": {
-      "x": 850,
-      "y": 91,
+      "x": 1275,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -11993,8 +12056,8 @@
     {
      "filename": "playercard/badgeRibbon_96",
      "frame": {
-      "x": 935,
-      "y": 91,
+      "x": 1360,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -12014,8 +12077,8 @@
     {
      "filename": "playercard/badgeRibbon_97",
      "frame": {
-      "x": 1020,
-      "y": 91,
+      "x": 1445,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -12035,8 +12098,8 @@
     {
      "filename": "playercard/badgeRibbon_98",
      "frame": {
-      "x": 1105,
-      "y": 91,
+      "x": 1530,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -12056,8 +12119,8 @@
     {
      "filename": "playercard/badgeRibbon_99",
      "frame": {
-      "x": 1190,
-      "y": 91,
+      "x": 1615,
+      "y": 123,
       "w": 83,
       "h": 28
      },
@@ -12077,8 +12140,8 @@
     {
      "filename": "playercard/sortText_head",
      "frame": {
-      "x": 1275,
-      "y": 91,
+      "x": 1700,
+      "y": 123,
       "w": 139,
       "h": 23
      },
@@ -12098,8 +12161,8 @@
     {
      "filename": "playercard/sortText_face",
      "frame": {
-      "x": 1416,
-      "y": 91,
+      "x": 1841,
+      "y": 123,
       "w": 139,
       "h": 23
      },
@@ -12119,8 +12182,8 @@
     {
      "filename": "playercard/sortText_neck",
      "frame": {
-      "x": 1557,
-      "y": 91,
+      "x": 0,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12140,8 +12203,8 @@
     {
      "filename": "playercard/sortText_body",
      "frame": {
-      "x": 1698,
-      "y": 91,
+      "x": 141,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12161,8 +12224,8 @@
     {
      "filename": "playercard/sortText_hand",
      "frame": {
-      "x": 1839,
-      "y": 91,
+      "x": 282,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12182,8 +12245,8 @@
     {
      "filename": "playercard/sortText_feet",
      "frame": {
-      "x": 0,
-      "y": 121,
+      "x": 423,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12203,8 +12266,8 @@
     {
      "filename": "playercard/sortText_colour",
      "frame": {
-      "x": 141,
-      "y": 121,
+      "x": 564,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12224,8 +12287,8 @@
     {
      "filename": "playercard/sortText_other",
      "frame": {
-      "x": 282,
-      "y": 121,
+      "x": 705,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12245,8 +12308,8 @@
     {
      "filename": "playercard/sortText_all",
      "frame": {
-      "x": 423,
-      "y": 121,
+      "x": 846,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12266,8 +12329,8 @@
     {
      "filename": "playercard/sortText_flag",
      "frame": {
-      "x": 564,
-      "y": 121,
+      "x": 987,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12287,8 +12350,8 @@
     {
      "filename": "playercard/sortText_award",
      "frame": {
-      "x": 705,
-      "y": 121,
+      "x": 1128,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12308,8 +12371,8 @@
     {
      "filename": "playercard/sortText_photo",
      "frame": {
-      "x": 846,
-      "y": 121,
+      "x": 1269,
+      "y": 153,
       "w": 139,
       "h": 23
      },
@@ -12329,8 +12392,8 @@
     {
      "filename": "playercard/badgeRibbon_2",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12350,8 +12413,8 @@
     {
      "filename": "playercard/badgeRibbon_3",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12371,8 +12434,8 @@
     {
      "filename": "playercard/badgeRibbon_4",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12392,8 +12455,8 @@
     {
      "filename": "playercard/badgeRibbon_5",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12413,8 +12476,8 @@
     {
      "filename": "playercard/badgeRibbon_6",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12434,8 +12497,8 @@
     {
      "filename": "playercard/badgeRibbon_7",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12455,8 +12518,8 @@
     {
      "filename": "playercard/badgeRibbon_8",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12476,8 +12539,8 @@
     {
      "filename": "playercard/badgeRibbon_9",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12497,8 +12560,8 @@
     {
      "filename": "playercard/badgeRibbon_10",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12518,8 +12581,8 @@
     {
      "filename": "playercard/badgeRibbon_11",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12539,8 +12602,8 @@
     {
      "filename": "playercard/badgeRibbon_12",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12560,8 +12623,8 @@
     {
      "filename": "playercard/badgeRibbon_13",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12581,8 +12644,8 @@
     {
      "filename": "playercard/badgeRibbon_14",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12602,8 +12665,8 @@
     {
      "filename": "playercard/badgeRibbon_15",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12623,8 +12686,8 @@
     {
      "filename": "playercard/badgeRibbon_16",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12644,8 +12707,8 @@
     {
      "filename": "playercard/badgeRibbon_17",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12665,8 +12728,8 @@
     {
      "filename": "playercard/badgeRibbon_18",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12686,8 +12749,8 @@
     {
      "filename": "playercard/badgeRibbon_19",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12707,8 +12770,8 @@
     {
      "filename": "playercard/badgeRibbon_20",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12728,8 +12791,8 @@
     {
      "filename": "playercard/badgeRibbon_21",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12749,8 +12812,8 @@
     {
      "filename": "playercard/badgeRibbon_22",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12770,8 +12833,8 @@
     {
      "filename": "playercard/badgeRibbon_23",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12791,8 +12854,8 @@
     {
      "filename": "playercard/badgeRibbon_24",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12812,8 +12875,8 @@
     {
      "filename": "playercard/badgeRibbon_25",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12833,8 +12896,8 @@
     {
      "filename": "playercard/badgeRibbon_26",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12854,8 +12917,8 @@
     {
      "filename": "playercard/badgeRibbon_27",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12875,8 +12938,8 @@
     {
      "filename": "playercard/badgeRibbon_28",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12896,8 +12959,8 @@
     {
      "filename": "playercard/badgeRibbon_29",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12917,8 +12980,8 @@
     {
      "filename": "playercard/badgeRibbon_30",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12938,8 +13001,8 @@
     {
      "filename": "playercard/badgeRibbon_31",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12959,8 +13022,8 @@
     {
      "filename": "playercard/badgeRibbon_32",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -12980,8 +13043,8 @@
     {
      "filename": "playercard/badgeRibbon_33",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13001,8 +13064,8 @@
     {
      "filename": "playercard/badgeRibbon_34",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13022,8 +13085,8 @@
     {
      "filename": "playercard/badgeRibbon_35",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13043,8 +13106,8 @@
     {
      "filename": "playercard/badgeRibbon_100",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13064,8 +13127,8 @@
     {
      "filename": "playercard/badgeRibbon_101",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13085,8 +13148,8 @@
     {
      "filename": "playercard/badgeRibbon_102",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13106,8 +13169,8 @@
     {
      "filename": "playercard/badgeRibbon_103",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13127,8 +13190,8 @@
     {
      "filename": "playercard/badgeRibbon_104",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13148,8 +13211,8 @@
     {
      "filename": "playercard/badgeRibbon_105",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13169,8 +13232,8 @@
     {
      "filename": "playercard/badgeRibbon_106",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13190,8 +13253,8 @@
     {
      "filename": "playercard/badgeRibbon_107",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13211,8 +13274,8 @@
     {
      "filename": "playercard/badgeRibbon_108",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13232,8 +13295,8 @@
     {
      "filename": "playercard/badgeRibbon_109",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },
@@ -13253,8 +13316,8 @@
     {
      "filename": "playercard/badgeRibbon_110",
      "frame": {
-      "x": 1843,
-      "y": 0,
+      "x": 194,
+      "y": 62,
       "w": 83,
       "h": 28
      },

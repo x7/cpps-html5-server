@@ -10,24 +10,35 @@ let errors = null;
 let errorCallback = null;
 
 export function displayError({ errorMessage = null, key = null, replacements = {}, callback = null }) {
-    const game = getGameManager().getGame();
-    if(errors == null) {
-        errors = game.cache.json.get("error-json");
-    }
-
-    let error = errors[key] ?? errors[DEFAULT_ERROR];
+    let error = getError(key);
     if(errorMessage) {
         error = { "text": errorMessage, "code": "" };
     }
 
-    let text = error.text;
-    for(const [placeholder, value] of Object.entries(replacements)) {
-        text = text.replaceAll(placeholder, value);
+    errorCallback = callback;
+    hideInputs(getGameManager().getGame());
+    getSceneManager().launch(SCENE_ERROR, { "message": replaceAll(error.text, replacements), "code": error.code });
+}
+
+export function getErrorText(key, replacements = {}) {
+    return replaceAll(getError(key).text, replacements);
+}
+
+function getError(key) {
+    if(errors == null) {
+        errors = getGameManager().getGame().cache.json.get("error-json");
     }
 
-    errorCallback = callback;
-    hideInputs(game);
-    getSceneManager().launch(SCENE_ERROR, { "message": text, "code": error.code });
+    return errors[key] ?? errors[DEFAULT_ERROR];
+}
+
+function replaceAll(text, replacements) {
+    let ret = text;
+    for(const [placeholder, value] of Object.entries(replacements)) {
+        ret = ret.replaceAll(placeholder, value);
+    }
+
+    return ret;
 }
 
 export function placeErrorMessage(text) {

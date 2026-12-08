@@ -8,6 +8,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.awesome.websocket.packets.VerifyPacket;
@@ -17,7 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.BUY_ITEM)
+@PacketInfo(packetType = PacketTypes.BUY_ITEM, old = true)
 public class BuyItemPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -27,14 +28,16 @@ public class BuyItemPacket implements PacketHandler {
             return;
         }
 
-        String roomUsername = VerifyPacket.getPacketUsername(data);
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(jwt.get("username").toString());
-        ItemData item = InventoryOperations.getItem(number.intValue());
+        GameWorld world = GameWorld.fromPacket(packet);
+        String schema = world.getSchema();
+        String roomUsername = world.getUser(VerifyPacket.getPacketUsername(data));
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, jwt.get("username").toString());
+        ItemData item = InventoryOperations.getItem(schema, number.intValue());
         if(penguin == null) {
             return;
         }
 
-        ErrorKey error = checkPurchase(penguin, item);
+        ErrorKey error = checkPurchase(schema, penguin, item);
         if(error != null) {
             send(messagingTemplate, roomUsername, createResponse(error, item, penguin.getCoins()));
             return;
@@ -45,7 +48,7 @@ public class BuyItemPacket implements PacketHandler {
             return;
         }
 
-        int coins = InventoryOperations.buyItem(penguin.getId(), item);
+        int coins = InventoryOperations.buyItem(schema, penguin.getId(), item);
         if(coins < 0) {
             send(messagingTemplate, roomUsername, createResponse(ErrorKey.NOT_ENOUGH_COINS, item, penguin.getCoins()));
             return;
@@ -56,12 +59,12 @@ public class BuyItemPacket implements PacketHandler {
         send(messagingTemplate, roomUsername, response);
     }
 
-    private ErrorKey checkPurchase(PenguinData penguin, ItemData item) {
+    private ErrorKey checkPurchase(String schema, PenguinData penguin, ItemData item) {
         if(item == null) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 
-        if(InventoryOperations.hasItem(penguin.getId(), item.id(), item.type())) {
+        if(InventoryOperations.hasItem(schema, penguin.getId(), item.id(), item.type())) {
             return ErrorKey.ITEM_IN_HOUSE;
         }
 

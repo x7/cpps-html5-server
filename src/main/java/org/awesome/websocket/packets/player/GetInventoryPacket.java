@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.InventoryOperations;
+import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.awesome.websocket.packets.VerifyPacket;
@@ -13,7 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.GET_INVENTORY)
+@PacketInfo(packetType = PacketTypes.GET_INVENTORY, old = true)
 public class GetInventoryPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -23,11 +24,12 @@ public class GetInventoryPacket implements PacketHandler {
             return;
         }
 
+        GameWorld world = GameWorld.fromPacket(packet);
         int userId = Integer.parseInt(jwt.get("user_id").toString());
-        String roomUsername = VerifyPacket.getPacketUsername(data);
+        String roomUsername = world.getUser(VerifyPacket.getPacketUsername(data));
 
         Map<String, Object> response = new HashMap<>();
-        response.put("items", InventoryOperations.getInventory(userId));
+        response.put("items", InventoryOperations.getInventory(world.getSchema(), userId));
         messagingTemplate.convertAndSendToUser(roomUsername, "/queue/inventory", response);
     }
 }

@@ -1,6 +1,7 @@
 import { createChatBubble, createEmoteBubble } from "./chatBubble.js";
 import SnowballManager from "./snowballManager.js";
 import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
+import { WORLD_SLOTS, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing.js";
 
 const PENGUIN_COLORS = {
     1: 0x003366,
@@ -33,6 +34,8 @@ export class Penguin {
     constructor(username) {
         this.username = username;
         this.color = 1;
+        this.items = getEmptyItems();
+        this.clothing = {};
         this.pose = "down";
         this.actionFrame = null;
         this.penguinContainer = null;
@@ -63,6 +66,7 @@ export class Penguin {
         this.body.setTint(getColorTint(this.color));
         this.overlay = scene.add.sprite(0, 0, "penguin", "penguin/overlay/0");
         this.penguinContainer.add([this.body, this.overlay]);
+        this.createClothing(scene);
 
         if(this.isLocalPlayer()) {
             this.body.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -206,11 +210,82 @@ export class Penguin {
             this.overlay.stop();
             this.body.setFrame(`penguin/body/${frame - 1}`);
             this.overlay.setFrame(`penguin/overlay/${frame - 1}`);
+            this.syncClothing();
             return;
         }
 
         this.body.play(getFrameAnimation(this.body.scene, "body", frame));
         this.overlay.play(getFrameAnimation(this.overlay.scene, "overlay", frame));
+    }
+
+    createClothing(scene) {
+        this.clothing = {};
+        for(const slot of WORLD_SLOTS) {
+            const sprite = scene.add.sprite(0, 0, "penguin", "penguin/body/0");
+            sprite.visible = false;
+            sprite.slot = slot;
+            this.penguinContainer.add(sprite);
+            this.clothing[slot] = sprite;
+            this.applyItem(slot);
+        }
+
+        this.body.on("animationstart", this.syncClothing, this);
+        this.body.on("animationrestart", this.syncClothing, this);
+        this.body.on("animationupdate", this.syncClothing, this);
+    }
+
+    getItems() {
+        return this.items;
+    }
+
+    setItems(items) {
+        this.items = { ...getEmptyItems(), ...items };
+    }
+
+    setItem(slot, itemId) {
+        this.items[slot] = itemId;
+        if(this.penguinContainer == null || this.clothing[slot] == null) {
+            return;
+        }
+
+        this.applyItem(slot);
+    }
+
+    applyItem(slot) {
+        const sprite = this.clothing[slot];
+        const itemId = this.items[slot];
+        sprite.visible = false;
+        if(!itemId) {
+            return;
+        }
+
+        loadSpriteItem(sprite.scene, itemId, () => {
+            if(this.items[slot] !== itemId || sprite.scene == null) {
+                return;
+            }
+
+            sprite.setTexture(`clothing_${itemId}`);
+            sprite.itemId = itemId;
+            this.syncSlot(sprite);
+        });
+    }
+
+    syncClothing() {
+        for(const slot of WORLD_SLOTS) {
+            this.syncSlot(this.clothing[slot]);
+        }
+    }
+
+    syncSlot(sprite) {
+        if(sprite == null || sprite.itemId == null || this.items[sprite.slot] !== sprite.itemId) {
+            return;
+        }
+
+        const frame = getItemFrame(sprite.texture, sprite.itemId, this.body.frame.name);
+        sprite.visible = frame != null;
+        if(frame != null) {
+            sprite.setFrame(frame);
+        }
     }
 
     updateDepth() {

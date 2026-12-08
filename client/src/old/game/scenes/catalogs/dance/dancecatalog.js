@@ -140,37 +140,37 @@ export class DanceCatalogScene extends BaseScene {
 		addCatalogButtonStates(dancecatalogPage1Buy1Button, dancecatalogPage1Buy1, "dancecatalog/page1Buy1");
 
 		dancecatalogPage1Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5038);
 		});
 
 		addCatalogButtonStates(dancecatalogPage1Buy2Button, dancecatalogPage1Buy2, "dancecatalog/page1Buy2");
 
 		dancecatalogPage1Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5037);
 		});
 
 		addCatalogButtonStates(dancecatalogPage1Buy3Button, dancecatalogPage1Buy3, "dancecatalog/page1Buy3");
 
 		dancecatalogPage1Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5039);
 		});
 
 		addCatalogButtonStates(dancecatalogPage1Buy4Button, dancecatalogPage1Buy4, "dancecatalog/page1Buy4");
 
 		dancecatalogPage1Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5070);
 		});
 
 		addCatalogButtonStates(dancecatalogPage1Buy5Button, dancecatalogPage1Buy5, "dancecatalog/page1Buy5");
 
 		dancecatalogPage1Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5072);
 		});
 
 		addCatalogButtonStates(dancecatalogPage1Buy6Button, dancecatalogPage1Buy6, "dancecatalog/page1Buy6");
 
 		dancecatalogPage1Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5071);
 		});
 
 		addCatalogButtonStates(dancecatalogPage1CloseButton, dancecatalogPage1Close, "dancecatalog/page1Close");

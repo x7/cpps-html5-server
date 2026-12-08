@@ -102,19 +102,19 @@ export class MtnCatalogScene extends BaseScene {
 		addCatalogButtonStates(mtncatalogPage1Buy1Button, mtncatalogPage1Buy1, "mtncatalog/page1Buy1");
 
 		mtncatalogPage1Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5021);
 		});
 
 		addCatalogButtonStates(mtncatalogPage1Buy2Button, mtncatalogPage1Buy2, "mtncatalog/page1Buy2");
 
 		mtncatalogPage1Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5046);
 		});
 
 		addCatalogButtonStates(mtncatalogPage1Buy3Button, mtncatalogPage1Buy3, "mtncatalog/page1Buy3");
 
 		mtncatalogPage1Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5047);
 		});
 
 		addCatalogButtonStates(mtncatalogPage1CloseButton, mtncatalogPage1Close, "mtncatalog/page1Close");

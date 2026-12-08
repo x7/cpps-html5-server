@@ -1,6 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
-import { addCatalogButtonStates, buyCatalogItem, createCatalogClip, goToCatalogPage, refreshCatalogInput, setCatalogClipFrame, setCatalogHitArea } from '../catalogHelper.js';
+import { addCatalogButtonStates, createCatalogClip, goToCatalogPage, refreshCatalogInput, setCatalogClipFrame, setCatalogHitArea } from '../catalogHelper.js';
+import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CATALOG_ADOPT } from '../../sceneNames.js';
 
@@ -1107,13 +1108,13 @@ export class AdoptCatalogScene extends BaseScene {
 		addCatalogButtonStates(adoptcatalogPage3Buy1Button, adoptcatalogPage3Buy1, "adoptcatalog/page3Buy1");
 
 		adoptcatalogPage3Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage3Buy2Button, adoptcatalogPage3Buy2, "adoptcatalog/page3Buy2");
 
 		adoptcatalogPage3Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage3PreviousButton, adoptcatalogPage3Previous, "adoptcatalog/page3Previous");
@@ -1137,13 +1138,13 @@ export class AdoptCatalogScene extends BaseScene {
 		addCatalogButtonStates(adoptcatalogPage4Buy1Button, adoptcatalogPage4Buy1, "adoptcatalog/page4Buy1");
 
 		adoptcatalogPage4Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage4Buy2Button, adoptcatalogPage4Buy2, "adoptcatalog/page4Buy2");
 
 		adoptcatalogPage4Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage4PreviousButton, adoptcatalogPage4Previous, "adoptcatalog/page4Previous");
@@ -1167,13 +1168,13 @@ export class AdoptCatalogScene extends BaseScene {
 		addCatalogButtonStates(adoptcatalogPage5Buy1Button, adoptcatalogPage5Buy1, "adoptcatalog/page5Buy1");
 
 		adoptcatalogPage5Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage5Buy2Button, adoptcatalogPage5Buy2, "adoptcatalog/page5Buy2");
 
 		adoptcatalogPage5Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage5PreviousButton, adoptcatalogPage5Previous, "adoptcatalog/page5Previous");
@@ -1197,13 +1198,13 @@ export class AdoptCatalogScene extends BaseScene {
 		addCatalogButtonStates(adoptcatalogPage6Buy1Button, adoptcatalogPage6Buy1, "adoptcatalog/page6Buy1");
 
 		adoptcatalogPage6Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage6Buy2Button, adoptcatalogPage6Buy2, "adoptcatalog/page6Buy2");
 
 		adoptcatalogPage6Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage6PreviousButton, adoptcatalogPage6Previous, "adoptcatalog/page6Previous");
@@ -1227,13 +1228,13 @@ export class AdoptCatalogScene extends BaseScene {
 		addCatalogButtonStates(adoptcatalogPage7Buy1Button, adoptcatalogPage7Buy1, "adoptcatalog/page7Buy1");
 
 		adoptcatalogPage7Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage7Buy2Button, adoptcatalogPage7Buy2, "adoptcatalog/page7Buy2");
 
 		adoptcatalogPage7Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(adoptcatalogPage7PreviousButton, adoptcatalogPage7Previous, "adoptcatalog/page7Previous");

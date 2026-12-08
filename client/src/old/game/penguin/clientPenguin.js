@@ -13,6 +13,7 @@ export class ClientPenguin extends Penguin {
         this.id = null;
         this.token = null;
         this.currentRoom = null;
+        this.inventory = [];
     }
 
     isLocalPlayer() {
@@ -69,6 +70,14 @@ export class ClientPenguin extends Penguin {
 
     setToken(token) {
         this.token = token;
+    }
+
+    getInventory() {
+        return this.inventory;
+    }
+
+    setInventory(inventory) {
+        this.inventory = inventory;
     }
 
     getCurrentRoom() {

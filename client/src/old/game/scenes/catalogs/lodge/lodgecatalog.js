@@ -75,7 +75,7 @@ export class LodgeCatalogScene extends BaseScene {
 		addCatalogButtonStates(lodgecatalogPage1BuyButton, lodgecatalogPage1Buy, "lodgecatalog/page1Buy");
 
 		lodgecatalogPage1BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(321);
 		});
 
 		addCatalogButtonStates(lodgecatalogPage1CloseButton, lodgecatalogPage1Close, "lodgecatalog/page1Close");

@@ -705,19 +705,19 @@ export class LightCatalogScene extends BaseScene {
 		addCatalogButtonStates(lightcatalogPage2Buy1Button, lightcatalogPage2Buy1, "lightcatalog/page2Buy1");
 
 		lightcatalogPage2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(293);
 		});
 
 		addCatalogButtonStates(lightcatalogPage2Buy2Button, lightcatalogPage2Buy2, "lightcatalog/page2Buy2");
 
 		lightcatalogPage2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(233);
 		});
 
 		addCatalogButtonStates(lightcatalogPage2Buy3Button, lightcatalogPage2Buy3, "lightcatalog/page2Buy3");
 
 		lightcatalogPage2Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5063);
 		});
 
 		addCatalogButtonStates(lightcatalogPage2PreviousButton, lightcatalogPage2Previous, "lightcatalog/page2Previous");
@@ -745,7 +745,7 @@ export class LightCatalogScene extends BaseScene {
 		addCatalogButtonStates(lightcatalogPage2SecretClipFrame2BuyButton, lightcatalogPage2SecretClipFrame2Buy, "lightcatalog/page2SecretClipFrame2Buy");
 
 		lightcatalogPage2SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(343);
 		});
 
 		addCatalogButtonStates(lightcatalogPage2SecretClipFrame2Secret2Button, lightcatalogPage2SecretClipFrame2Secret2, "lightcatalog/page2SecretClipFrame2Secret2");
@@ -761,7 +761,7 @@ export class LightCatalogScene extends BaseScene {
 		addCatalogButtonStates(lightcatalogPage2SecretClipFrame3BuyButton, lightcatalogPage2SecretClipFrame3Buy, "lightcatalog/page2SecretClipFrame3Buy");
 
 		lightcatalogPage2SecretClipFrame3BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(732);
 		});
 
 		addCatalogButtonStates(lightcatalogPage2SecretClipFrame3Secret2Button, lightcatalogPage2SecretClipFrame3Secret2, "lightcatalog/page2SecretClipFrame3Secret2");
@@ -779,43 +779,43 @@ export class LightCatalogScene extends BaseScene {
 		addCatalogButtonStates(lightcatalogPage3Buy1Button, lightcatalogPage3Buy1, "lightcatalog/page3Buy1");
 
 		lightcatalogPage3Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(729);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3Buy2Button, lightcatalogPage3Buy2, "lightcatalog/page3Buy2");
 
 		lightcatalogPage3Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5064);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3Buy3Button, lightcatalogPage3Buy3, "lightcatalog/page3Buy3");
 
 		lightcatalogPage3Buy3Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(234);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3Buy4Button, lightcatalogPage3Buy4, "lightcatalog/page3Buy4");
 
 		lightcatalogPage3Buy4Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5014);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3Buy5Button, lightcatalogPage3Buy5, "lightcatalog/page3Buy5");
 
 		lightcatalogPage3Buy5Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(340);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3Buy6Button, lightcatalogPage3Buy6, "lightcatalog/page3Buy6");
 
 		lightcatalogPage3Buy6Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5066);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3Buy7Button, lightcatalogPage3Buy7, "lightcatalog/page3Buy7");
 
 		lightcatalogPage3Buy7Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(180);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3PreviousButton, lightcatalogPage3Previous, "lightcatalog/page3Previous");
@@ -843,7 +843,7 @@ export class LightCatalogScene extends BaseScene {
 		addCatalogButtonStates(lightcatalogPage3SecretClipFrame2BuyButton, lightcatalogPage3SecretClipFrame2Buy, "lightcatalog/page3SecretClipFrame2Buy");
 
 		lightcatalogPage3SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(343);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3SecretClipFrame2Secret2Button, lightcatalogPage3SecretClipFrame2Secret2, "lightcatalog/page3SecretClipFrame2Secret2");
@@ -859,7 +859,7 @@ export class LightCatalogScene extends BaseScene {
 		addCatalogButtonStates(lightcatalogPage3SecretClipFrame3BuyButton, lightcatalogPage3SecretClipFrame3Buy, "lightcatalog/page3SecretClipFrame3Buy");
 
 		lightcatalogPage3SecretClipFrame3BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(732);
 		});
 
 		addCatalogButtonStates(lightcatalogPage3SecretClipFrame3Secret2Button, lightcatalogPage3SecretClipFrame3Secret2, "lightcatalog/page3SecretClipFrame3Secret2");

@@ -27,6 +27,7 @@ export function receiveJoinRoomPacket(response) {
     }
 
     client.setColor(roomData.color);
+    client.setItems(roomData.items);
     client.setCoins(roomData.coins);
     client.setCurrentRoom(roomData.room);
 

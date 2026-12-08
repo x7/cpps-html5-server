@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addCatalogButtonStates, addCatalogSecretStars, buyCatalogItem, createCatalogClip, goToCatalogPage, loadCatalogSecretStars, refreshCatalogInput, setCatalogClipFrame, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
+import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CATALOG_NINJA } from '../../sceneNames.js';
 
@@ -1362,7 +1363,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage2BuyButton, ninjacatalogPage2Buy, "ninjacatalog/page2Buy");
 
 		ninjacatalogPage2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(3032);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage2NextButton, ninjacatalogPage2Next, "ninjacatalog/page2Next");
@@ -1386,7 +1387,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage3BuyButton, ninjacatalogPage3Buy, "ninjacatalog/page3Buy");
 
 		ninjacatalogPage3BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4132);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage3NextButton, ninjacatalogPage3Next, "ninjacatalog/page3Next");
@@ -1410,7 +1411,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage4BuyButton, ninjacatalogPage4Buy, "ninjacatalog/page4Buy");
 
 		ninjacatalogPage4BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4034);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage4NextButton, ninjacatalogPage4Next, "ninjacatalog/page4Next");
@@ -1434,7 +1435,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage5BuyButton, ninjacatalogPage5Buy, "ninjacatalog/page5Buy");
 
 		ninjacatalogPage5BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5040);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage5NextButton, ninjacatalogPage5Next, "ninjacatalog/page5Next");
@@ -1458,7 +1459,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage6BuyButton, ninjacatalogPage6Buy, "ninjacatalog/page6Buy");
 
 		ninjacatalogPage6BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4075);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage6NextButton, ninjacatalogPage6Next, "ninjacatalog/page6Next");
@@ -1482,7 +1483,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage7BuyButton, ninjacatalogPage7Buy, "ninjacatalog/page7Buy");
 
 		ninjacatalogPage7BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(ninjacatalogPage7NextButton, ninjacatalogPage7Next, "ninjacatalog/page7Next");
@@ -1506,7 +1507,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage8BuyButton, ninjacatalogPage8Buy, "ninjacatalog/page8Buy");
 
 		ninjacatalogPage8BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(ninjacatalogPage8NextButton, ninjacatalogPage8Next, "ninjacatalog/page8Next");
@@ -1530,7 +1531,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage9BuyButton, ninjacatalogPage9Buy, "ninjacatalog/page9Buy");
 
 		ninjacatalogPage9BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(ninjacatalogPage9NextButton, ninjacatalogPage9Next, "ninjacatalog/page9Next");
@@ -1554,7 +1555,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage10BuyButton, ninjacatalogPage10Buy, "ninjacatalog/page10Buy");
 
 		ninjacatalogPage10BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			showFeatureNotAdded();
 		});
 
 		addCatalogButtonStates(ninjacatalogPage10NextButton, ninjacatalogPage10Next, "ninjacatalog/page10Next");
@@ -1578,7 +1579,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage11BuyButton, ninjacatalogPage11Buy, "ninjacatalog/page11Buy");
 
 		ninjacatalogPage11BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(5012);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage11NextButton, ninjacatalogPage11Next, "ninjacatalog/page11Next");
@@ -1602,13 +1603,13 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage12Buy1Button, ninjacatalogPage12Buy1, "ninjacatalog/page12Buy1");
 
 		ninjacatalogPage12Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1230);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage12Buy2Button, ninjacatalogPage12Buy2, "ninjacatalog/page12Buy2");
 
 		ninjacatalogPage12Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4332);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage12NextButton, ninjacatalogPage12Next, "ninjacatalog/page12Next");
@@ -1642,13 +1643,13 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage12SecretClipFrame2Buy1Button, ninjacatalogPage12SecretClipFrame2Buy1, "ninjacatalog/page12SecretClipFrame2Buy1");
 
 		ninjacatalogPage12SecretClipFrame2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1231);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage12SecretClipFrame2Buy2Button, ninjacatalogPage12SecretClipFrame2Buy2, "ninjacatalog/page12SecretClipFrame2Buy2");
 
 		ninjacatalogPage12SecretClipFrame2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4333);
 		});
 
 		addCatalogSecretStars(this, ninjacatalogPage12SecretButton, "default");
@@ -1660,13 +1661,13 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage13Buy1Button, ninjacatalogPage13Buy1, "ninjacatalog/page13Buy1");
 
 		ninjacatalogPage13Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4337);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage13Buy2Button, ninjacatalogPage13Buy2, "ninjacatalog/page13Buy2");
 
 		ninjacatalogPage13Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1232);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage13NextButton, ninjacatalogPage13Next, "ninjacatalog/page13Next");
@@ -1706,19 +1707,19 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage13SecretClipFrame2Buy1Button, ninjacatalogPage13SecretClipFrame2Buy1, "ninjacatalog/page13SecretClipFrame2Buy1");
 
 		ninjacatalogPage13SecretClipFrame2Buy1Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(1233);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage13SecretClipFrame2Buy2Button, ninjacatalogPage13SecretClipFrame2Buy2, "ninjacatalog/page13SecretClipFrame2Buy2");
 
 		ninjacatalogPage13SecretClipFrame2Buy2Button.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4336);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage14BuyButton, ninjacatalogPage14Buy, "ninjacatalog/page14Buy");
 
 		ninjacatalogPage14BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4335);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage14NextButton, ninjacatalogPage14Next, "ninjacatalog/page14Next");
@@ -1752,7 +1753,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage14SecretClipFrame2BuyButton, ninjacatalogPage14SecretClipFrame2Buy, "ninjacatalog/page14SecretClipFrame2Buy");
 
 		ninjacatalogPage14SecretClipFrame2BuyButton.on("pointerup", () => {
-			buyCatalogItem();
+			buyCatalogItem(4334);
 		});
 
 		addCatalogSecretStars(this, ninjacatalogPage14SecretButton, "default");

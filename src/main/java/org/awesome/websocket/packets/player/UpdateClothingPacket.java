@@ -8,8 +8,8 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ItemType;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
+import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
-import org.awesome.game.world.RoomManager;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.awesome.websocket.packets.VerifyPacket;
@@ -20,7 +20,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.UPDATE_CLOTHING)
+@PacketInfo(packetType = PacketTypes.UPDATE_CLOTHING, old = true)
 public class UpdateClothingPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -35,19 +35,21 @@ public class UpdateClothingPacket implements PacketHandler {
             return;
         }
 
+        GameWorld world = GameWorld.fromPacket(packet);
+        String schema = world.getSchema();
         int itemId = number.intValue();
         int userId = Integer.parseInt(jwt.get("user_id").toString());
-        if(itemId > 0 && !InventoryOperations.hasItem(userId, itemId, ItemType.fromSlot(slot).getId())) {
+        if(itemId > 0 && !InventoryOperations.hasItem(schema, userId, itemId, ItemType.fromSlot(slot).getId())) {
             return;
         }
 
         String username = jwt.get("username").toString();
-        if(!PenguinOperations.updateItem(username, slot, itemId)) {
+        if(!PenguinOperations.updateItem(schema, username, slot, itemId)) {
             return;
         }
 
         String roomUsername = VerifyPacket.getPacketUsername(data);
-        Room room = RoomManager.MODERN.getRoomByPlayerUsername(roomUsername);
+        Room room = world.getRoomManager().getRoomByPlayerUsername(roomUsername);
         Player player = room == null ? null : room.getPlayerByUsername(roomUsername);
         if(player != null) {
             player.setItem(slot, itemId);
@@ -60,6 +62,6 @@ public class UpdateClothingPacket implements PacketHandler {
         response.put("penguin", penguin);
         response.put("slot", slot);
         response.put("item_id", itemId);
-        messagingTemplate.convertAndSend("/client/update_clothing", Optional.of(response));
+        messagingTemplate.convertAndSend(world.getTopic("update_clothing"), Optional.of(response));
     }
 }

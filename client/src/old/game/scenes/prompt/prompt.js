@@ -1,0 +1,161 @@
+import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
+import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
+import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
+import { createAnimation } from '../../../../shared/animations/animations.js';
+import { addPromptIcon, closePrompt, showPromptStyle } from './promptHelper.js';
+import { SCENE_PROMPT } from '../sceneNames.js';
+
+export class PromptScene extends BaseScene {
+	constructor() {
+		super(SCENE_PROMPT);
+	}
+
+	init(data = {}) {
+		super.init(data);
+
+		this.promptStyle = data.style;
+		this.promptMessage = data.message;
+		this.promptItem = data.itemId;
+		this.onConfirm = data.onConfirm;
+	}
+
+	preloadContent() {
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "prompt",
+			paths: ["assets/interfaces/prompt/prompt.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.FONT,
+			name: "cpArialNarrow",
+			paths: ["assets/fonts/cpArialNarrow.ttf"]
+		});
+	}
+
+	createContent() {
+		const messageStyle = { fontFamily: "cpArialNarrow", fontSize: "32px", color: "#000000", align: "center", wordWrap: { width: 562 } };
+		const buttonStyle = { fontFamily: "cpArialNarrow", fontSize: "40px", fontStyle: "bold", color: "#ffffff" };
+
+		// promptCover
+		const promptCover = this.add.image(0, 0, "prompt", "prompt/cover");
+		promptCover.setOrigin(0, 0);
+
+		// promptShopWindow
+		const promptShopWindow = this.add.image(406, 148, "prompt", "prompt/shopWindow");
+		promptShopWindow.setOrigin(0, 0);
+
+		// promptOkWindow
+		const promptOkWindow = this.add.image(406, 219, "prompt", "prompt/okWindow");
+		promptOkWindow.setOrigin(0, 0);
+
+		// promptWarnWindow
+		const promptWarnWindow = this.add.image(406, 219, "prompt", "prompt/warnWindow");
+		promptWarnWindow.setOrigin(0, 0);
+
+		// promptYesButton
+		const promptYesButton = this.add.image(552, 558, "prompt", "prompt/shopButton");
+		promptYesButton.setOrigin(0, 0);
+
+		// promptNoButton
+		const promptNoButton = this.add.image(772, 558, "prompt", "prompt/shopButton");
+		promptNoButton.setOrigin(0, 0);
+
+		// promptOkButton
+		const promptOkButton = this.add.image(601, 386, "prompt", "prompt/okButton");
+		promptOkButton.setOrigin(0, 0);
+
+		// promptWarnButton
+		const promptWarnButton = this.add.image(601, 386, "prompt", "prompt/warnButton");
+		promptWarnButton.setOrigin(0, 0);
+
+		// promptWait
+		const promptWait = this.add.sprite(721, 342, "prompt", "prompt/wait_1");
+		promptWait.setOrigin(0, 0);
+
+		// promptShopMessage
+		const promptShopMessage = this.add.text(760.9, 411.3, this.promptMessage, messageStyle);
+		promptShopMessage.setOrigin(0.5, 0);
+
+		// promptMessage
+		const promptMessage = this.add.text(760, 279.3, this.promptMessage, messageStyle);
+		promptMessage.setOrigin(0.5, 0);
+
+		// promptYesText
+		const promptYesText = this.add.text(651, 588, "Yes", buttonStyle);
+		promptYesText.setOrigin(0.5, 0);
+
+		// promptNoText
+		const promptNoText = this.add.text(871, 588, "No", buttonStyle);
+		promptNoText.setOrigin(0.5, 0);
+
+		// promptOkText
+		const promptOkText = this.add.text(760, 416, "Ok", buttonStyle);
+		promptOkText.setOrigin(0.5, 0);
+
+		// promptIcon
+		const promptIcon = this.add.container(763, 299);
+
+		// Creating animations starts here
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "prompt_wait",
+			"phaserAnimationKey": "prompt_wait_play",
+			"textureKey": "prompt",
+			"framePrefix": "prompt/wait_",
+			"frames": Array.from({ length: 20 }, (_, i) => i + 1),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		promptWait.play("prompt_wait_play");
+		// Creating animations ends here
+
+		// Setting global instances starts here
+		this.promptStyles = {
+			shop: [promptShopWindow, promptYesButton, promptNoButton, promptShopMessage, promptYesText, promptNoText, promptIcon],
+			ok: [promptOkWindow, promptOkButton, promptMessage, promptOkText],
+			warn: [promptWarnWindow, promptWarnButton, promptMessage, promptOkText],
+			wait: [promptOkWindow, promptWait]
+		};
+		// Setting global instances ends here
+
+		// Setting all interactives sprites starts here
+		promptCover.setInteractive();
+		promptYesButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		promptNoButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		promptOkButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		promptWarnButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		// Setting all interactives sprites ends here
+
+		// All interactive events start here
+		addButtonStates(promptYesButton, "prompt/shopButton");
+		addButtonStates(promptNoButton, "prompt/shopButton");
+		addButtonStates(promptOkButton, "prompt/okButton");
+		addButtonStates(promptWarnButton, "prompt/warnButton");
+
+		promptYesButton.on("pointerup", () => {
+			this.onConfirm(this.promptItem);
+		});
+
+		promptNoButton.on("pointerup", () => {
+			closePrompt();
+		});
+
+		promptOkButton.on("pointerup", () => {
+			closePrompt();
+		});
+
+		promptWarnButton.on("pointerup", () => {
+			closePrompt();
+		});
+		// All interactive events end here
+
+		showPromptStyle(this, this.promptStyle);
+		addPromptIcon(this, promptIcon, this.promptItem);
+
+		this.sceneManager.sendToTop(SCENE_PROMPT);
+	}
+}

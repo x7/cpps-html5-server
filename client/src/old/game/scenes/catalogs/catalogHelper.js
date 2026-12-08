@@ -1,8 +1,6 @@
 import Phaser from 'phaser';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { animationExist, createAnimation } from '../../../../shared/animations/animations.js';
-import { displayError } from '../error/errorHelper.js';
-import { ITEM_NOT_AVAILABLE } from '../error/errorTypes.js';
 
 const SECRET_STARS_X = -52;
 const SECRET_STARS_Y = -64;
@@ -196,6 +194,4 @@ function hideSecretStars(stars) {
     stars.visible = false;
 }
 
-export function buyCatalogItem() {
-    displayError({ key: ITEM_NOT_AVAILABLE });
-}
+export { buyItem as buyCatalogItem } from '../prompt/buyItemHelper.js';

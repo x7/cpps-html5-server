@@ -1,0 +1,722 @@
+{
+ "textures": [
+  {
+   "image": "prompt-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 1998,
+    "h": 1981
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "prompt/cover",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 960
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 960
+     },
+     "sourceSize": {
+      "w": 1520,
+      "h": 960
+     }
+    },
+    {
+     "filename": "prompt/shopWindow",
+     "frame": {
+      "x": 0,
+      "y": 962,
+      "w": 708,
+      "h": 585
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 708,
+      "h": 585
+     },
+     "sourceSize": {
+      "w": 708,
+      "h": 585
+     }
+    },
+    {
+     "filename": "prompt/okWindow",
+     "frame": {
+      "x": 710,
+      "y": 962,
+      "w": 708,
+      "h": 324
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 708,
+      "h": 324
+     },
+     "sourceSize": {
+      "w": 708,
+      "h": 324
+     }
+    },
+    {
+     "filename": "prompt/warnWindow",
+     "frame": {
+      "x": 0,
+      "y": 1549,
+      "w": 708,
+      "h": 324
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 708,
+      "h": 324
+     },
+     "sourceSize": {
+      "w": 708,
+      "h": 324
+     }
+    },
+    {
+     "filename": "prompt/shopButton",
+     "frame": {
+      "x": 710,
+      "y": 1549,
+      "w": 198,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 198,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 198,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/shopButtonOver",
+     "frame": {
+      "x": 910,
+      "y": 1549,
+      "w": 198,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 198,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 198,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/shopButtonDown",
+     "frame": {
+      "x": 1110,
+      "y": 1549,
+      "w": 198,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 198,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 198,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/okButton",
+     "frame": {
+      "x": 1310,
+      "y": 1549,
+      "w": 318,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 318,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 318,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/okButtonOver",
+     "frame": {
+      "x": 1630,
+      "y": 1549,
+      "w": 318,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 318,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 318,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/okButtonDown",
+     "frame": {
+      "x": 0,
+      "y": 1875,
+      "w": 318,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 318,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 318,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/warnButton",
+     "frame": {
+      "x": 320,
+      "y": 1875,
+      "w": 318,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 318,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 318,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/warnButtonOver",
+     "frame": {
+      "x": 640,
+      "y": 1875,
+      "w": 318,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 318,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 318,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/warnButtonDown",
+     "frame": {
+      "x": 960,
+      "y": 1875,
+      "w": 318,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 318,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 318,
+      "h": 106
+     }
+    },
+    {
+     "filename": "prompt/wait_1",
+     "frame": {
+      "x": 1280,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_2",
+     "frame": {
+      "x": 1360,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_3",
+     "frame": {
+      "x": 1440,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_4",
+     "frame": {
+      "x": 1520,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_5",
+     "frame": {
+      "x": 1600,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_6",
+     "frame": {
+      "x": 1680,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_7",
+     "frame": {
+      "x": 1760,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_8",
+     "frame": {
+      "x": 1840,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_9",
+     "frame": {
+      "x": 1920,
+      "y": 1875,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    }
+   ]
+  },
+  {
+   "image": "prompt-1.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 878,
+    "h": 78
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "prompt/wait_10",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_11",
+     "frame": {
+      "x": 80,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_12",
+     "frame": {
+      "x": 160,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_13",
+     "frame": {
+      "x": 240,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_14",
+     "frame": {
+      "x": 320,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_15",
+     "frame": {
+      "x": 400,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_16",
+     "frame": {
+      "x": 480,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_17",
+     "frame": {
+      "x": 560,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_18",
+     "frame": {
+      "x": 640,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_19",
+     "frame": {
+      "x": 720,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    },
+    {
+     "filename": "prompt/wait_20",
+     "frame": {
+      "x": 800,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 78
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "app": "build_prompt.py"
+ }
+}

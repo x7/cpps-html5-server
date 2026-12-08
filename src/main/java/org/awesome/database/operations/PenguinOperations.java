@@ -108,14 +108,14 @@ public class PenguinOperations {
     }
 
     // slot has to come from PenguinData.ITEM_SLOTS, it goes straight into the sql
-    public static boolean updateItem(String username, String slot, int itemId) {
+    public static boolean updateItem(String schema, String username, String slot, int itemId) {
         if(!PenguinData.ITEM_SLOTS.contains(slot)) {
             return false;
         }
 
         String sql = "UPDATE penguins SET " + slot + " = ? WHERE LOWER(username) = LOWER(?);";
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, itemId);
             statement.setString(2, username);

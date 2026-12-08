@@ -12,6 +12,9 @@ import { receiveChatPacket } from "./world/chatPacket.js";
 import { receivePlayAnimationPacket } from "./penguin/playAnimationPacket.js";
 import { receiveThrowSnowballPacket } from "./penguin/throwSnowballPacket.js";
 import { receiveDisconnectPacket } from "./world/disconnectPacket.js";
+import { receiveUpdateClothingPacket } from "./penguin/updateClothingPacket.js";
+import { receiveInventoryPacket } from "./penguin/inventoryPacket.js";
+import { receiveBuyItemPacket } from "./penguin/buyItemPacket.js";
 
 const TOPIC_PACKETS = [
     [packets.CLIENT_LEAVE_ROOM, receiveLeaveRoomPacket],
@@ -20,12 +23,15 @@ const TOPIC_PACKETS = [
     [packets.CLIENT_CHAT, receiveChatPacket],
     [packets.CLIENT_PLAY_ANIMATION, receivePlayAnimationPacket],
     [packets.CLIENT_THROW_SNOWBALL, receiveThrowSnowballPacket],
-    [packets.CLIENT_DISCONNECT, receiveDisconnectPacket]
+    [packets.CLIENT_DISCONNECT, receiveDisconnectPacket],
+    [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket]
 ];
 
 const USER_PACKETS = {
     "join_server": receiveJoinServerPacket,
-    "join_room": receiveJoinRoomPacket
+    "join_room": receiveJoinRoomPacket,
+    "inventory": receiveInventoryPacket,
+    "buy_item": receiveBuyItemPacket
 };
 
 // Handles registering all packet events
