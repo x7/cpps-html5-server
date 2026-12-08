@@ -35,6 +35,8 @@ public class MovementPacket implements PacketHandler {
 
         player.setX(x);
         player.setY(y);
+        player.setPose(pose);
+        player.setAnimation(null);
         System.out.println(player);
 
         Map<String, Object> returnData = new HashMap<>();

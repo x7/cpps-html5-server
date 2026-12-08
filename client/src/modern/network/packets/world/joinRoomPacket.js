@@ -61,6 +61,7 @@ export function receiveJoinRoomPacket(response) {
             serverPenguin.setOutfit(player.color, player.items);
             serverPenguin.setMember(player.member);
             room.addPlayer(serverPenguin, player.x, player.y, false, room.getRoomName());
+            restoreAnimation(serverPenguin, player.animation);
         }
 
         eventEmitter.deleteEvent("scene-spawn-player-event");
@@ -87,4 +88,12 @@ export function sendJoinRoomPacket(roomId, x = null, y = null) {
     displayLoading(sceneManager.getCurrentScene(), "Loading Room");
     sendGatewayPacket(PACKET_JOIN_ROOM, { "room_id": roomId, "x": x, "y": y });
     sendGatewayPacket(PACKET_LEAVE_ROOM, { "room_id": sceneManager.getCurrentScene().scene.key });
+}
+
+function restoreAnimation(penguin, animation) {
+    if(animation == null) {
+        return;
+    }
+
+    penguin.playAnimation(animation.animationKey, animation.body, animation.overlay);
 }

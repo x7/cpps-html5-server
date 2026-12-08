@@ -1,6 +1,7 @@
 package org.awesome.game.world;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import org.awesome.dto.Player;
 import org.awesome.util.JsonUtil;
 import org.awesome.util.file.FileHelper;
 
@@ -83,6 +84,15 @@ public class RoomManager {
         }
 
         return room;
+    }
+
+    public Player getPlayer(String username) {
+        Room room = getRoomByPlayerUsername(username);
+        if(room == null) {
+            return null;
+        }
+
+        return room.getPlayerByUsername(username);
     }
 
     public Map<String, Room> getAllRooms() {

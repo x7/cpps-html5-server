@@ -2,9 +2,11 @@ package org.awesome.websocket.packets.player;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.dto.Player;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
+import org.awesome.websocket.packets.VerifyPacket;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.handler.annotation.SendTo;
@@ -33,6 +35,12 @@ public class PlayAnimationPacket implements PacketHandler {
         returnData.put("overlay",overlay);
         returnData.put("penguin", penguinData);
 
-        messagingTemplate.convertAndSend(GameWorld.fromPacket(packet).getTopic("play_animation"), Optional.of(returnData));
+        GameWorld world = GameWorld.fromPacket(packet);
+        Player player = world.getRoomManager().getPlayer(VerifyPacket.getPacketUsername(data));
+        if(player != null && !animationKey.startsWith("penguin_waddle_")) {
+            player.setAnimation(Map.of("animationKey", animationKey, "body", body, "overlay", overlay));
+        }
+
+        messagingTemplate.convertAndSend(world.getTopic("play_animation"), Optional.of(returnData));
     }
 }

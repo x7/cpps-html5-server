@@ -9,6 +9,8 @@ public class Player {
     private int color;
     private boolean member;
     private Map<String, Integer> items;
+    private String pose = "down";
+    private Map<String, Object> animation;
 
     public Player(String username, double x, double y, int color, boolean member, Map<String, Integer> items) {
         this.username = username;
@@ -57,5 +59,21 @@ public class Player {
 
     public void setItem(String slot, int itemId) {
         items.put(slot, itemId);
+    }
+
+    public String getPose() {
+        return pose;
+    }
+
+    public void setPose(String pose) {
+        this.pose = pose;
+    }
+
+    public Map<String, Object> getAnimation() {
+        return animation;
+    }
+
+    public void setAnimation(Map<String, Object> animation) {
+        this.animation = animation;
     }
 }

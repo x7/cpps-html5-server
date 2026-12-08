@@ -72,6 +72,7 @@ export class RoomScene extends BaseScene {
         player.setColor(data.color);
         player.setItems(data.items);
         player.createPenguin(this, data.x, data.y);
+        player.restoreState(data.pose, data.animation);
         this.players.set(data.username, player);
     }
 

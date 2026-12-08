@@ -25,6 +25,8 @@ const SIT_FRAME_OFFSET = 16;
 const THROW_FRAMES = [27, 28, 29, 30];
 const BUBBLE_DURATION = 125 * 1000 / 24;
 
+export const SIT_PREFIX = "sit_";
+
 const ACTIONS = {
     wave: { frame: 25, repeat: 0 },
     dance: { frame: 26, repeat: -1 }
@@ -176,6 +178,28 @@ export class Penguin {
 
     playAction(name) {
         this.startAction(ACTIONS[name].frame);
+    }
+
+    playAnimation(key) {
+        const pose = key.startsWith(SIT_PREFIX) ? key.slice(SIT_PREFIX.length) : null;
+        if(isPose(pose)) {
+            this.sitDown(pose);
+            return;
+        }
+
+        if(isAction(key)) {
+            this.playAction(key);
+        }
+    }
+
+    restoreState(pose, animation) {
+        if(isPose(pose)) {
+            this.setPose(pose);
+        }
+
+        if(animation != null) {
+            this.playAnimation(animation.animationKey);
+        }
     }
 
     startAction(frame) {
@@ -331,11 +355,11 @@ export class Penguin {
     }
 }
 
-export function isAction(name) {
+function isAction(name) {
     return Object.hasOwn(ACTIONS, name);
 }
 
-export function isPose(pose) {
+function isPose(pose) {
     return Object.hasOwn(POSE_FRAMES, pose);
 }
 
