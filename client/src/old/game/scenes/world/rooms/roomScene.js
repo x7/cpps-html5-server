@@ -90,6 +90,10 @@ export class RoomScene extends BaseScene {
         this.players.delete(username);
     }
 
+    getUsernames() {
+        return [this.client.getUsername(), ...this.players.keys()];
+    }
+
     getPlayer(username) {
         return this.players.get(username);
     }

@@ -13,4 +13,6 @@ public @interface PacketInfo {
     PacketTypes packetType();
 
     boolean old() default false;
+
+    boolean modern() default true;
 }

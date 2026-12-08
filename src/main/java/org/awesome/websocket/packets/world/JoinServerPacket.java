@@ -4,6 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.friends.FriendManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Server;
 import org.awesome.websocket.packets.PacketHandler;
@@ -43,6 +44,7 @@ public class JoinServerPacket implements PacketHandler {
         response.put("server_name", server.getDisplayName());
         response.put("age", PenguinOperations.getPenguinAge(world.getSchema(), username));
         send(messagingTemplate, user, response);
+        FriendManager.notifyFriends(world, username, messagingTemplate);
     }
 
     // errorKey null means it worked

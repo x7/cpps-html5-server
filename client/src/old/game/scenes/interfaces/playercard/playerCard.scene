@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 44,
+ "nextId": 61,
  "objects": [
   {
    "id": "o1",
@@ -24,6 +24,26 @@
   },
   {
    "id": "o2",
+   "name": "playercardBackgroundOther",
+   "x": 212,
+   "y": 113,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/cardOther",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o3",
    "name": "playercardBackgroundOpen",
    "x": 212,
    "y": 113,
@@ -43,7 +63,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o3",
+   "id": "o4",
    "name": "playercardGrid",
    "x": 690,
    "y": 188,
@@ -63,7 +83,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o4",
+   "id": "o5",
    "name": "playercardBackButton",
    "x": 1092,
    "y": 180,
@@ -83,7 +103,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o5",
+   "id": "o6",
    "name": "playercardNextButton",
    "x": 1092,
    "y": 650,
@@ -103,7 +123,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o6",
+   "id": "o7",
    "name": "playercardSortBack",
    "x": 760,
    "y": 480,
@@ -117,7 +137,7 @@
    "type": "zone"
   },
   {
-   "id": "o7",
+   "id": "o8",
    "name": "playercardSortSafe",
    "x": 760,
    "y": 720,
@@ -131,7 +151,7 @@
    "type": "zone"
   },
   {
-   "id": "o8",
+   "id": "o9",
    "name": "playercardSortMainMenu",
    "x": 772,
    "y": 145,
@@ -151,7 +171,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o9",
+   "id": "o10",
    "name": "playercardSortHighlight",
    "x": 772,
    "y": 145,
@@ -171,7 +191,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o10",
+   "id": "o11",
    "name": "playercardSortHeadRow",
    "x": 904,
    "y": 176,
@@ -185,7 +205,7 @@
    "type": "zone"
   },
   {
-   "id": "o11",
+   "id": "o12",
    "name": "playercardSortFaceRow",
    "x": 904,
    "y": 240,
@@ -199,7 +219,7 @@
    "type": "zone"
   },
   {
-   "id": "o12",
+   "id": "o13",
    "name": "playercardSortNeckRow",
    "x": 904,
    "y": 304,
@@ -213,7 +233,7 @@
    "type": "zone"
   },
   {
-   "id": "o13",
+   "id": "o14",
    "name": "playercardSortBodyRow",
    "x": 904,
    "y": 368,
@@ -227,7 +247,7 @@
    "type": "zone"
   },
   {
-   "id": "o14",
+   "id": "o15",
    "name": "playercardSortHandRow",
    "x": 904,
    "y": 432,
@@ -241,7 +261,7 @@
    "type": "zone"
   },
   {
-   "id": "o15",
+   "id": "o16",
    "name": "playercardSortFeetRow",
    "x": 904,
    "y": 496,
@@ -255,7 +275,7 @@
    "type": "zone"
   },
   {
-   "id": "o16",
+   "id": "o17",
    "name": "playercardSortColourRow",
    "x": 904,
    "y": 560,
@@ -269,7 +289,7 @@
    "type": "zone"
   },
   {
-   "id": "o17",
+   "id": "o18",
    "name": "playercardSortOtherRow",
    "x": 904,
    "y": 628,
@@ -283,7 +303,7 @@
    "type": "zone"
   },
   {
-   "id": "o18",
+   "id": "o19",
    "name": "playercardSortAllRow",
    "x": 904,
    "y": 692,
@@ -297,7 +317,7 @@
    "type": "zone"
   },
   {
-   "id": "o19",
+   "id": "o20",
    "name": "playercardSortArrowHighlight",
    "x": 772,
    "y": 597,
@@ -317,7 +337,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o20",
+   "id": "o21",
    "name": "playercardSortMainText",
    "x": 844,
    "y": 166,
@@ -337,7 +357,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o21",
+   "id": "o22",
    "name": "playercardSortOtherMenu",
    "x": 1036,
    "y": 529,
@@ -357,7 +377,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o22",
+   "id": "o23",
    "name": "playercardSortOtherHighlight",
    "x": 1036,
    "y": 529,
@@ -377,7 +397,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o23",
+   "id": "o24",
    "name": "playercardSortFlagRow",
    "x": 1168,
    "y": 560,
@@ -391,7 +411,7 @@
    "type": "zone"
   },
   {
-   "id": "o24",
+   "id": "o25",
    "name": "playercardSortAwardRow",
    "x": 1168,
    "y": 628,
@@ -405,7 +425,7 @@
    "type": "zone"
   },
   {
-   "id": "o25",
+   "id": "o26",
    "name": "playercardSortPhotoRow",
    "x": 1168,
    "y": 692,
@@ -419,7 +439,7 @@
    "type": "zone"
   },
   {
-   "id": "o26",
+   "id": "o27",
    "name": "playercardSortOtherText",
    "x": 1101,
    "y": 550,
@@ -439,7 +459,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o27",
+   "id": "o28",
    "name": "playercardSortButton",
    "x": 754,
    "y": 736,
@@ -459,7 +479,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o28",
+   "id": "o29",
    "name": "playercardSortText",
    "x": 837,
    "y": 750,
@@ -479,7 +499,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o29",
+   "id": "o30",
    "name": "playercardTabClosed",
    "x": 664,
    "y": 216,
@@ -499,7 +519,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o30",
+   "id": "o31",
    "name": "playercardTabOpen",
    "x": 1162,
    "y": 216,
@@ -519,7 +539,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o31",
+   "id": "o32",
    "name": "playercardBadgeShine",
    "x": 241,
    "y": 231,
@@ -539,7 +559,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o32",
+   "id": "o33",
    "name": "playercardBadgeBack",
    "x": 251,
    "y": 182,
@@ -559,7 +579,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o33",
+   "id": "o34",
    "name": "playercardBadgeStars",
    "x": 253,
    "y": 184,
@@ -579,7 +599,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o34",
+   "id": "o35",
    "name": "playercardBadgeFront",
    "x": 253,
    "y": 184,
@@ -599,7 +619,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o35",
+   "id": "o36",
    "name": "playercardBadgeRibbon",
    "x": 247,
    "y": 224,
@@ -619,7 +639,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o36",
+   "id": "o37",
    "name": "playercardBody",
    "x": 309,
    "y": 319,
@@ -640,7 +660,7 @@
    "tintFill": true
   },
   {
-   "id": "o37",
+   "id": "o38",
    "name": "playercardOutline",
    "x": 303,
    "y": 316,
@@ -660,7 +680,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o38",
+   "id": "o39",
    "name": "playercardName",
    "x": 443.6,
    "y": 190,
@@ -694,7 +714,7 @@
    "fontStyle": "bold"
   },
   {
-   "id": "o39",
+   "id": "o40",
    "name": "playercardCoins",
    "x": 318.7,
    "y": 667.2,
@@ -727,7 +747,7 @@
    "originY": 0
   },
   {
-   "id": "o40",
+   "id": "o41",
    "name": "playercardStamps",
    "x": 318.7,
    "y": 714.2,
@@ -760,7 +780,7 @@
    "originY": 0
   },
   {
-   "id": "o41",
+   "id": "o42",
    "name": "playercardStampsButton",
    "x": 255,
    "y": 699,
@@ -780,7 +800,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o42",
+   "id": "o43",
    "name": "playercardStampsIcon",
    "x": 267,
    "y": 710,
@@ -800,7 +820,327 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o43",
+   "id": "o44",
+   "name": "playercardBuddyOff",
+   "x": 236,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/buddyOff",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o45",
+   "name": "playercardBuddyAdd",
+   "x": 236,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/buddyAdd",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o46",
+   "name": "playercardBuddyRemove",
+   "x": 236,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/buddyRemove",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o47",
+   "name": "playercardProfileOff",
+   "x": 296,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/profileOff",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o48",
+   "name": "playercardProfileOn",
+   "x": 296,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/profileOn",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o49",
+   "name": "playercardHomeOff",
+   "x": 356,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/homeOff",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o50",
+   "name": "playercardHomeOn",
+   "x": 356,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/homeOn",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o51",
+   "name": "playercardMailOff",
+   "x": 416,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/mailOff",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o52",
+   "name": "playercardMailOn",
+   "x": 416,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/mailOn",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o53",
+   "name": "playercardStampbookOff",
+   "x": 476,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/stampbookOff",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o54",
+   "name": "playercardStampbookOn",
+   "x": 476,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/stampbookOn",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o55",
+   "name": "playercardIgnoreOff",
+   "x": 536,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/ignoreOff",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o56",
+   "name": "playercardIgnoreAdd",
+   "x": 536,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/ignoreAdd",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o57",
+   "name": "playercardIgnoreRemove",
+   "x": 536,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/ignoreRemove",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o58",
+   "name": "playercardReportOff",
+   "x": 596,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/reportOff",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o59",
+   "name": "playercardReportOn",
+   "x": 596,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/reportOn",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o60",
    "name": "playercardCloseButton",
    "x": 592,
    "y": 180,

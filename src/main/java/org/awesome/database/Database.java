@@ -70,7 +70,7 @@ public class Database {
 
         for(String schema : SCHEMAS) {
             System.out.println("Setting up the '" + schema + "' tables");
-            runInitMethods(initMethods, getDatabase(schema));
+            runInitMethods(initMethods, schema);
         }
     }
 
@@ -112,8 +112,14 @@ public class Database {
         System.out.println("Moved " + tables.size() + " tables from public to " + MODERN + ": " + String.join(", ", tables));
     }
 
-    private static void runInitMethods(List<Method> initMethods, Connection connection) {
+    private static void runInitMethods(List<Method> initMethods, String schema) {
+        Connection connection = getDatabase(schema);
         for(Method method : initMethods) {
+            String onlySchema = method.getAnnotation(DatabaseInit.class).schema();
+            if(!onlySchema.isEmpty() && !onlySchema.equals(schema)) {
+                continue;
+            }
+
             try {
                 method.setAccessible(true);
                 method.invoke(null, connection);

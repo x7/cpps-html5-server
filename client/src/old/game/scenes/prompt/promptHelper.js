@@ -1,21 +1,14 @@
 import { getGameManager, getSceneManager } from '../../../main.js';
 import { hideInputs, showInputs } from '../inputHelper.js';
+import { showScene } from '../sceneHelper.js';
 import { loadItemIcon } from '../../penguin/penguinClothing.js';
 import { SCENE_PROMPT } from '../sceneNames.js';
 
 const ICON_SCALE = 2;
 
 export function showPrompt(style, message = "", itemId = null, onConfirm = null) {
-    const sceneManager = getSceneManager();
-    const data = { style, message, itemId, onConfirm, launchScene: true };
-
     hideInputs(getGameManager().getGame());
-    if(sceneManager.isActive(SCENE_PROMPT)) {
-        sceneManager.restart(SCENE_PROMPT, data);
-        return;
-    }
-
-    sceneManager.launch(SCENE_PROMPT, data);
+    showScene(SCENE_PROMPT, { style, message, itemId, onConfirm });
 }
 
 export function closePrompt() {

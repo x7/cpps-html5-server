@@ -63,6 +63,14 @@ export class PromptScene extends BaseScene {
 		const promptNoButton = this.add.image(772, 558, "prompt", "prompt/shopButton");
 		promptNoButton.setOrigin(0, 0);
 
+		// promptQuestionYesButton
+		const promptQuestionYesButton = this.add.image(552, 386, "prompt", "prompt/shopButton");
+		promptQuestionYesButton.setOrigin(0, 0);
+
+		// promptQuestionNoButton
+		const promptQuestionNoButton = this.add.image(772, 386, "prompt", "prompt/shopButton");
+		promptQuestionNoButton.setOrigin(0, 0);
+
 		// promptOkButton
 		const promptOkButton = this.add.image(601, 386, "prompt", "prompt/okButton");
 		promptOkButton.setOrigin(0, 0);
@@ -91,6 +99,14 @@ export class PromptScene extends BaseScene {
 		const promptNoText = this.add.text(871, 588, "No", buttonStyle);
 		promptNoText.setOrigin(0.5, 0);
 
+		// promptQuestionYesText
+		const promptQuestionYesText = this.add.text(651, 416, "Yes", buttonStyle);
+		promptQuestionYesText.setOrigin(0.5, 0);
+
+		// promptQuestionNoText
+		const promptQuestionNoText = this.add.text(871, 416, "No", buttonStyle);
+		promptQuestionNoText.setOrigin(0.5, 0);
+
 		// promptOkText
 		const promptOkText = this.add.text(760, 416, "Ok", buttonStyle);
 		promptOkText.setOrigin(0.5, 0);
@@ -116,6 +132,7 @@ export class PromptScene extends BaseScene {
 		// Setting global instances starts here
 		this.promptStyles = {
 			shop: [promptShopWindow, promptYesButton, promptNoButton, promptShopMessage, promptYesText, promptNoText, promptIcon],
+			question: [promptOkWindow, promptQuestionYesButton, promptQuestionNoButton, promptMessage, promptQuestionYesText, promptQuestionNoText],
 			ok: [promptOkWindow, promptOkButton, promptMessage, promptOkText],
 			warn: [promptWarnWindow, promptWarnButton, promptMessage, promptOkText],
 			wait: [promptOkWindow, promptWait]
@@ -126,6 +143,8 @@ export class PromptScene extends BaseScene {
 		promptCover.setInteractive();
 		promptYesButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		promptNoButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		promptQuestionYesButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		promptQuestionNoButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		promptOkButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		promptWarnButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
@@ -133,24 +152,22 @@ export class PromptScene extends BaseScene {
 		// All interactive events start here
 		addButtonStates(promptYesButton, "prompt/shopButton");
 		addButtonStates(promptNoButton, "prompt/shopButton");
+		addButtonStates(promptQuestionYesButton, "prompt/shopButton");
+		addButtonStates(promptQuestionNoButton, "prompt/shopButton");
 		addButtonStates(promptOkButton, "prompt/okButton");
 		addButtonStates(promptWarnButton, "prompt/warnButton");
 
-		promptYesButton.on("pointerup", () => {
-			this.onConfirm(this.promptItem);
-		});
+		for(const button of [promptYesButton, promptQuestionYesButton]) {
+			button.on("pointerup", () => {
+				this.onConfirm(this.promptItem);
+			});
+		}
 
-		promptNoButton.on("pointerup", () => {
-			closePrompt();
-		});
-
-		promptOkButton.on("pointerup", () => {
-			closePrompt();
-		});
-
-		promptWarnButton.on("pointerup", () => {
-			closePrompt();
-		});
+		for(const button of [promptNoButton, promptQuestionNoButton, promptOkButton, promptWarnButton]) {
+			button.on("pointerup", () => {
+				closePrompt();
+			});
+		}
 		// All interactive events end here
 
 		showPromptStyle(this, this.promptStyle);

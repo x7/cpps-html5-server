@@ -57,7 +57,10 @@ public class PacketRegistry {
                     PacketTypes packetTypes = packetInfo.packetType();
                     String packetTypeName = packetTypes.getPacketName();
 
-                    registerPacket(GameWorld.MODERN, packetTypeName, packetHandler);
+                    if(packetInfo.modern()) {
+                        registerPacket(GameWorld.MODERN, packetTypeName, packetHandler);
+                    }
+
                     if(packetInfo.old()) {
                         registerPacket(GameWorld.OLD, packetTypeName, packetHandler);
                     }

@@ -6,6 +6,7 @@ import { getSceneManager } from "../../../main.js";
 import { PACKET_JOIN_SERVER } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { sendJoinRoomPacket } from "./joinRoomPacket.js";
+import { sendGetFriendsPacket } from "../friends/friendPacket.js";
 
 export function receiveJoinServerPacket(response) {
     const packet = parsePacket(response.body);
@@ -14,6 +15,7 @@ export function receiveJoinServerPacket(response) {
         client.setServerName(packet.server_name);
         client.setAge(packet.age);
 
+        sendGetFriendsPacket();
         sendJoinRoomPacket(SCENE_ROOM_TOWN);
         return;
     }

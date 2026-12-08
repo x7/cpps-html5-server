@@ -9,4 +9,7 @@ import java.lang.annotation.Target;
 @Target(ElementType.METHOD)
 public @interface DatabaseInit {
     int order() default 0;
+
+    // empty runs it on every schema
+    String schema() default "";
 }

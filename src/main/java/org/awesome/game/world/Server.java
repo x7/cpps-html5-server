@@ -45,6 +45,16 @@ public class Server {
         players.remove(username);
     }
 
+    public boolean hasPlayer(String username) {
+        for(String player : players) {
+            if(player.equalsIgnoreCase(username)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public Set<String> getPlayers() {
         return players;
     }

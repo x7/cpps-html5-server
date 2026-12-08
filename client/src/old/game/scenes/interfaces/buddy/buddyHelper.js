@@ -1,0 +1,225 @@
+import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { closePrompt, showPrompt } from '../../prompt/promptHelper.js';
+import { getErrorText } from '../../error/errorHelper.js';
+import { BUDDY_LIMIT } from '../../error/errorTypes.js';
+import { getOpenScene } from '../../sceneHelper.js';
+import { getOpenPlayerCard } from '../playercard/playerCardHelper.js';
+import { getRoom } from '../../../../network/packets/packetUtil.js';
+import { sendFriendAcceptPacket, sendFriendRemovePacket, sendFriendRequestPacket, sendGetFriendsPacket } from '../../../../network/packets/friends/friendPacket.js';
+import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY } from '../../sceneNames.js';
+
+const MAX_BUDDIES = 100;
+const ROWS_PER_PAGE = 8;
+const ONLINE_TIME = 10000;
+const LONG_ONLINE_TEXT = 18;
+const BOUNCE_TIME = 208;
+
+const BUDDY_TEXT = {
+    request: "Would you like to be buddies with %name%?",
+    requestSent: "Your buddy request has been sent.",
+    question: "%name% would like to be your buddy. Do you accept?",
+    accepted: "%name% has accepted your buddy request.",
+    remove: "Are you sure you want to remove %name% from your buddy list?",
+    removed: "%name% has been removed from your buddy list.",
+    online: "%name% is online"
+};
+
+const LIST_TITLES = { buddy: "Buddy List", online: "Online List", ignore: "Ignore List" };
+
+const buddyRequests = [];
+
+export function getRelationship(username) {
+    const client = ClientPenguin.getClient();
+    if(username.toLowerCase() === client.getUsername().toLowerCase()) {
+        return "Player";
+    }
+
+    const buddy = client.getBuddy(username);
+    if(!buddy) {
+        return "None";
+    }
+
+    if(buddy.online) {
+        return "Online";
+    }
+
+    return "Offline";
+}
+
+export function askAddBuddy(username) {
+    if(ClientPenguin.getClient().getBuddies().length >= MAX_BUDDIES) {
+        showPrompt("warn", getErrorText(BUDDY_LIMIT));
+        return;
+    }
+
+    showPrompt("question", getText("request", username), null, () => {
+        showPrompt("ok", BUDDY_TEXT.requestSent);
+        sendFriendRequestPacket(username);
+    });
+}
+
+export function askRemoveBuddy(username) {
+    showPrompt("question", getText("remove", username), null, () => {
+        showPrompt("ok", getText("removed", username));
+        sendFriendRemovePacket(username);
+    });
+}
+
+export function addBuddyRequest(username) {
+    queueRequest("request", username);
+}
+
+export function addBuddyAccepted(username) {
+    queueRequest("accepted", username);
+}
+
+export function showBuddyRequest() {
+    const request = buddyRequests.pop();
+    updateRequestIcon();
+    if(!request) {
+        return;
+    }
+
+    if(request.action === "accepted") {
+        showPrompt("ok", getText("accepted", request.username));
+        return;
+    }
+
+    showPrompt("question", getText("question", request.username), null, () => {
+        closePrompt();
+        sendFriendAcceptPacket(request.username);
+    });
+}
+
+export function refreshBuddyViews() {
+    getOpenScene(SCENE_INTERFACE_BUDDY)?.refreshList();
+    getOpenPlayerCard()?.refreshActions();
+}
+
+export function showBuddyRequestIcon(scene) {
+    const { icon, y } = scene.buddyRequest;
+    const shown = buddyRequests.length > 0;
+
+    icon.visible = shown;
+    icon.input.enabled = shown;
+    if(shown) {
+        bounce(scene, icon, y - 100, y);
+    }
+}
+
+export function showBuddyOnline(username) {
+    const scene = getOpenScene(SCENE_INTERFACE);
+    if(!scene) {
+        return;
+    }
+
+    const msg = getText("online", username);
+    const popup = scene.buddyOnline;
+
+    popup.short.visible = msg.length <= LONG_ONLINE_TEXT;
+    popup.long.visible = !popup.short.visible;
+    popup.text.setText(msg);
+    popup.container.visible = true;
+    bounce(scene, popup.container, 40, 0);
+
+    scene.buddyOnlineTimer?.remove();
+    scene.buddyOnlineTimer = scene.time.delayedCall(ONLINE_TIME, () => {
+        popup.container.visible = false;
+    });
+}
+
+export function showBuddyList(scene, list) {
+    scene.listType = list;
+    scene.listPage = 0;
+    drawBuddyList(scene);
+
+    if(list === "buddy") {
+        sendGetFriendsPacket();
+    }
+}
+
+export function changeBuddyPage(scene, step) {
+    const page = scene.listPage + step;
+    if(page < 0 || page * ROWS_PER_PAGE >= getListNames(scene.listType).length) {
+        return;
+    }
+
+    scene.listPage = page;
+    drawBuddyList(scene);
+}
+
+export function drawBuddyList(scene) {
+    const names = getListNames(scene.listType);
+    const start = scene.listPage * ROWS_PER_PAGE;
+    const page = names.slice(start, start + ROWS_PER_PAGE);
+
+    for(let idx = 0; idx < scene.rows.length; idx++) {
+        setBuddyRow(scene.rows[idx], page[idx]);
+    }
+
+    scene.title.setText(LIST_TITLES[scene.listType]);
+    scene.total.setText(`${names.length}/${MAX_BUDDIES}`);
+    scene.total.visible = scene.listType === "buddy";
+    scene.pageButtons.back.input.enabled = scene.listPage > 0;
+    scene.pageButtons.next.input.enabled = start + ROWS_PER_PAGE < names.length;
+}
+
+function getText(key, username) {
+    return BUDDY_TEXT[key].replace("%name%", username);
+}
+
+function queueRequest(action, username) {
+    buddyRequests.push({ action, username });
+    updateRequestIcon();
+}
+
+function updateRequestIcon() {
+    const scene = getOpenScene(SCENE_INTERFACE);
+    if(scene) {
+        showBuddyRequestIcon(scene);
+    }
+}
+
+function bounce(scene, target, from, to) {
+    scene.tweens.add({ targets: target, y: { from, to }, duration: BOUNCE_TIME, ease: "Bounce.easeOut" });
+}
+
+function setBuddyRow(row, username) {
+    const shown = username != null;
+
+    row.username = username;
+    row.button.input.enabled = shown;
+    row.status.visible = shown;
+    row.name.visible = shown;
+    if(!shown) {
+        row.button.setFrame("buddy/row");
+        return;
+    }
+
+    row.name.setText(username);
+    row.status.setFrame(`buddy/status${getRelationship(username)}`);
+}
+
+function getListNames(list) {
+    if(list === "online") {
+        return getRoom()?.getUsernames() ?? [];
+    }
+
+
+    if(list !== "buddy") {
+        return [];
+    }
+
+    const buddies = [...ClientPenguin.getClient().getBuddies()];
+    buddies.sort(sortBuddies);
+
+    return buddies.map((buddy) => buddy.username);
+}
+
+function sortBuddies(a, b) {
+    if(a.online !== b.online) {
+        return a.online ? -1 : 1;
+    }
+
+    return a.username.localeCompare(b.username);
+}

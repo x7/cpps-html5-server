@@ -10,11 +10,8 @@ export function sendUpdateClothingPacket(slot, itemId) {
 export function receiveUpdateClothingPacket(response) {
     const packet = parsePacket(response.body);
     const client = ClientPenguin.getClient();
-    if(packet.penguin.username !== client.getUsername()) {
-        getOtherPlayer(packet)?.setItem(packet.slot, packet.item_id);
-        return;
-    }
+    const penguin = packet.penguin.username === client.getUsername() ? client : getOtherPlayer(packet);
 
-    client.setItem(packet.slot, packet.item_id);
+    penguin?.setItem(packet.slot, packet.item_id);
     getOpenPlayerCard()?.refreshPaperDoll();
 }

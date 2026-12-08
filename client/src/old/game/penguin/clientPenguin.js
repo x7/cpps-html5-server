@@ -14,6 +14,7 @@ export class ClientPenguin extends Penguin {
         this.token = null;
         this.currentRoom = null;
         this.inventory = [];
+        this.buddies = [];
     }
 
     isLocalPlayer() {
@@ -78,6 +79,41 @@ export class ClientPenguin extends Penguin {
 
     setInventory(inventory) {
         this.inventory = inventory;
+    }
+
+    getBuddies() {
+        return this.buddies;
+    }
+
+    setBuddies(buddies) {
+        this.buddies = buddies;
+    }
+
+    getBuddy(username) {
+        const name = username.toLowerCase();
+
+        return this.buddies.find((buddy) => buddy.username.toLowerCase() === name);
+    }
+
+    isBuddy(username) {
+        return this.getBuddy(username) != null;
+    }
+
+    addBuddy(buddy) {
+        this.removeBuddy(buddy.username);
+        this.buddies.push(buddy);
+    }
+
+    removeBuddy(username) {
+        const name = username.toLowerCase();
+        this.buddies = this.buddies.filter((buddy) => buddy.username.toLowerCase() !== name);
+    }
+
+    setBuddyOnline(username, online) {
+        const buddy = this.getBuddy(username);
+        if(buddy) {
+            buddy.online = online;
+        }
     }
 
     getCurrentRoom() {

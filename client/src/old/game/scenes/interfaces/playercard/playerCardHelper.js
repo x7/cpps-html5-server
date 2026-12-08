@@ -1,5 +1,9 @@
-import { getSceneManager } from '../../../../main.js';
 import { SCENE_INTERFACE_PLAYER_CARD } from '../../sceneNames.js';
+import { getOpenScene, showScene } from '../../sceneHelper.js';
+import { getRelationship } from '../buddy/buddyHelper.js';
+import { getRoom } from '../../../../network/packets/packetUtil.js';
+import { sendGetPlayerPacket } from '../../../../network/packets/penguin/playerPacket.js';
+import { sendGetInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { WORLD_SLOTS, loadClothingTexture, loadImageTexture, loadItemIcon } from '../../../penguin/penguinClothing.js';
@@ -11,20 +15,78 @@ const PAPER_DOLL = { x: 441.5, y: 445.8 };
 const PHOTO = { x: 236.1, y: 240 };
 const PIN = { x: 288.5, y: 326, scale: 0.66 };
 
+// which variant of each button the other player's card shows, from updatePlayerWidgetMenu
+const CARD_ACTIONS = {
+    None: { buddy: "Add", profile: "Off", home: "Off", mail: "On", stampbook: "On", ignore: "Add", report: "On" },
+    Online: { buddy: "Remove", profile: "On", home: "On", mail: "On", stampbook: "On", ignore: "Off", report: "On" },
+    Offline: { buddy: "Remove", profile: "Off", home: "On", mail: "On", stampbook: "On", ignore: "Off", report: "On" }
+};
+
 let inventoryOpen = true;
 let sortType = "all";
 
-export function showPlayerCard() {
-    getSceneManager().launch(SCENE_INTERFACE_PLAYER_CARD);
+// player is { username, color, items } for someone else, null for your own card
+export function showPlayerCard(player = null) {
+    showScene(SCENE_INTERFACE_PLAYER_CARD, { player });
+}
+
+export function openPlayerCard(username) {
+    if(getRelationship(username) === "Player") {
+        showPlayerCard();
+        return;
+    }
+
+    const player = getRoom()?.getPlayer(username);
+    if(!player) {
+        sendGetPlayerPacket(username);
+        return;
+    }
+
+    showPlayerCard({ username: player.getUsername(), color: player.getColor(), items: player.getItems() });
 }
 
 export function getOpenPlayerCard() {
-    const sceneManager = getSceneManager();
-    if(!sceneManager.isActive(SCENE_INTERFACE_PLAYER_CARD)) {
-        return null;
+    return getOpenScene(SCENE_INTERFACE_PLAYER_CARD);
+}
+
+export function isLocalCard(scene) {
+    return scene.cardPlayer == null;
+}
+
+export function getCardPlayer(scene) {
+    if(!isLocalCard(scene)) {
+        return scene.cardPlayer;
     }
 
-    return sceneManager.get(SCENE_INTERFACE_PLAYER_CARD);
+    const client = ClientPenguin.getClient();
+
+    return { username: client.getUsername(), color: client.getColor(), items: client.getItems() };
+}
+
+export function showCardMode(scene) {
+    const local = isLocalCard(scene);
+    setPartsShown(scene.localParts, local);
+    setPartsShown(scene.otherParts, !local);
+    drawPaperDoll(scene);
+    drawCardActions(scene);
+
+    if(!local) {
+        setPartsShown([...scene.closedParts, ...scene.openParts], false);
+        closeSortMenu(scene);
+        return;
+    }
+
+    showLastInventoryState(scene);
+    sendGetInventoryPacket();
+}
+
+export function drawCardActions(scene) {
+    const variants = isLocalCard(scene) ? {} : CARD_ACTIONS[getRelationship(scene.cardPlayer.username)];
+    for(const [name, images] of Object.entries(scene.cardActions)) {
+        for(const [variant, image] of Object.entries(images)) {
+            setPartsShown([image], variants?.[name] === variant);
+        }
+    }
 }
 
 export function showInventory(scene, open) {
@@ -56,13 +118,14 @@ function setPartsShown(parts, shown) {
 
 // paper doll
 export function drawPaperDoll(scene) {
-    const client = ClientPenguin.getClient();
-    const items = client.getItems();
+    const player = getCardPlayer(scene);
+    const items = player.items;
     const paperDoll = scene.paperDoll;
+    scene.paperDollDraw = (scene.paperDollDraw ?? 0) + 1;
 
     paperDoll.photo.removeAll(true);
     paperDoll.items.removeAll(true);
-    paperDoll.body.setTint(getColorTint(client.getColor()));
+    paperDoll.body.setTint(getColorTint(player.color));
 
     if(items.background) {
         addPhoto(scene, paperDoll.photo, items.background);
@@ -81,37 +144,53 @@ export function drawPaperDoll(scene) {
 
 function addPhoto(scene, parent, itemId) {
     const key = `photo_${itemId}`;
-    loadImageTexture(scene, key, `assets/clothing/photos/${itemId}.webp`, () => {
+    loadImageTexture(scene, key, `assets/clothing/photos/${itemId}.webp`, whenCurrent(scene, parent, () => {
         const photo = scene.add.image(PHOTO.x, PHOTO.y, key);
         photo.setOrigin(0, 0);
-        addRemoveOnClick(photo, "background");
+        addRemoveOnClick(scene, photo, "background");
         parent.add(photo);
-    });
+    }));
 }
 
 function addPaperItem(scene, parent, slot, itemId) {
     const key = `paper_${itemId}`;
-    loadClothingTexture(scene, key, `assets/clothing/paper/${itemId}.json`, "assets/clothing/paper", () => {
+    loadClothingTexture(scene, key, `assets/clothing/paper/${itemId}.json`, "assets/clothing/paper", whenCurrent(scene, parent, () => {
         const paper = scene.add.image(PAPER_DOLL.x, PAPER_DOLL.y, key, `paper/${itemId}`);
         paper.depth = WORLD_SLOTS.indexOf(slot);
-        addRemoveOnClick(paper, slot);
+        addRemoveOnClick(scene, paper, slot);
         parent.add(paper);
         parent.sort("depth");
-    });
+    }));
 }
 
 function addPin(scene, parent, itemId) {
-    loadItemIcon(scene, itemId, () => {
+    loadItemIcon(scene, itemId, whenCurrent(scene, parent, () => {
         const pin = scene.add.image(PIN.x, PIN.y, `icons_${itemId}`, `icons/${itemId}`);
         pin.setScale(PIN.scale);
         pin.depth = WORLD_SLOTS.length;
-        addRemoveOnClick(pin, "pin");
+        addRemoveOnClick(scene, pin, "pin");
         parent.add(pin);
         parent.sort("depth");
-    });
+    }));
 }
 
-function addRemoveOnClick(image, slot) {
+// skips loads that finish after the card was redrawn or closed
+function whenCurrent(scene, parent, callback) {
+    const draw = scene.paperDollDraw;
+
+    return () => {
+        if(parent.active && draw === scene.paperDollDraw) {
+            callback();
+        }
+    };
+}
+
+// only your own items come off
+function addRemoveOnClick(scene, image, slot) {
+    if(!isLocalCard(scene)) {
+        return;
+    }
+
     image.setInteractive({ pixelPerfect: true, useHandCursor: true });
     image.on("pointerup", () => {
         sendUpdateClothingPacket(slot, 0);

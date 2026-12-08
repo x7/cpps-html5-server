@@ -1,6 +1,6 @@
 import { createChatBubble, createEmoteBubble } from "./chatBubble.js";
 import SnowballManager from "./snowballManager.js";
-import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
+import { openPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
 import { WORLD_SLOTS, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing.js";
 
 const PENGUIN_COLORS = {
@@ -68,12 +68,10 @@ export class Penguin {
         this.penguinContainer.add([this.body, this.overlay]);
         this.createClothing(scene);
 
-        if(this.isLocalPlayer()) {
-            this.body.setInteractive({ pixelPerfect: true, useHandCursor: true });
-            this.body.on("pointerup", () => {
-                showPlayerCard();
-            });
-        }
+        this.body.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        this.body.on("pointerup", () => {
+            openPlayerCard(this.getUsername());
+        });
 
         this.body.on("animationcomplete", () => {
             this.onActionComplete();

@@ -59,6 +59,16 @@ public class ServerManager {
         }
     }
 
+    public boolean isOnline(String username) {
+        for(Server server : servers.values()) {
+            if(server.hasPlayer(username)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public List<Map<String, Object>> getServerList() {
         loadServers();
 

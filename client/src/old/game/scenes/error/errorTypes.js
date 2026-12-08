@@ -26,6 +26,7 @@ export const CREATE_PASSWORD_SHORT = "create_password_short";
 
 // Interface errors start here
 export const FEATURE_NOT_ADDED = "feature_not_added";
+export const BUDDY_LIMIT = "buddy_limit";
 // Interface errors end here
 
 // Catalog errors start here

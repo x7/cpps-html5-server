@@ -6,6 +6,7 @@ import { createAnimation } from '../../../../shared/animations/animations.js';
 import { showFeatureNotAdded } from '../error/errorHelper.js';
 import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, throwAtCrosshair } from './interfaceHelper.js';
 import { showPlayerCard } from './playercard/playerCardHelper.js';
+import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
 export class InterfaceScene extends BaseScene {
@@ -23,6 +24,13 @@ export class InterfaceScene extends BaseScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "interface",
 			paths: ["assets/interfaces/ui/interface.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "buddy",
+			paths: ["assets/interfaces/buddy/buddy.json"]
 		});
 
 		this.assetManager.load({
@@ -162,6 +170,27 @@ export class InterfaceScene extends BaseScene {
 		const interfaceNewsNew = this.add.image(57, 72, "interface", "interface/newsNew");
 		interfaceNewsNew.setOrigin(0, 0);
 
+		// interfaceBuddyRequest
+		const interfaceBuddyRequest = this.add.image(231, 34, "buddy", "buddy/request");
+		interfaceBuddyRequest.setOrigin(0, 0);
+		interfaceBuddyRequest.visible = false;
+
+		// interfaceBuddyOnlineShort
+		const interfaceBuddyOnlineShort = this.add.image(1018, 822, "buddy", "buddy/onlineShort");
+		interfaceBuddyOnlineShort.setOrigin(0, 0);
+
+		// interfaceBuddyOnlineLong
+		const interfaceBuddyOnlineLong = this.add.image(958, 822, "buddy", "buddy/onlineLong");
+		interfaceBuddyOnlineLong.setOrigin(0, 0);
+
+		// interfaceBuddyOnlineText
+		const interfaceBuddyOnlineText = this.add.text(1148, 848, "", { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#000000", align: "center" });
+		interfaceBuddyOnlineText.setOrigin(0.5, 0.5);
+
+		// interfaceBuddyOnline
+		const interfaceBuddyOnline = this.add.container(0, 0, [interfaceBuddyOnlineShort, interfaceBuddyOnlineLong, interfaceBuddyOnlineText]);
+		interfaceBuddyOnline.visible = false;
+
 		// interfaceCrosshair
 		const interfaceCrosshair = this.add.image(760, 480, "chat", "chat/crosshair");
 		interfaceCrosshair.visible = false;
@@ -193,6 +222,8 @@ export class InterfaceScene extends BaseScene {
 		this.newsNew = interfaceNewsNew;
 		this.chatText = interfaceChatText;
 		this.crosshair = interfaceCrosshair;
+		this.buddyRequest = { icon: interfaceBuddyRequest, y: interfaceBuddyRequest.y };
+		this.buddyOnline = { container: interfaceBuddyOnline, short: interfaceBuddyOnlineShort, long: interfaceBuddyOnlineLong, text: interfaceBuddyOnlineText };
 		// Setting global instances ends here
 
 		// Creating animations starts here
@@ -225,6 +256,7 @@ export class InterfaceScene extends BaseScene {
 		interfaceMod.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceMail.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceNews.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		interfaceBuddyRequest.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceCrosshair.setInteractive({ hitArea: new Phaser.Geom.Rectangle(24, 24, 120, 120), hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
@@ -242,6 +274,7 @@ export class InterfaceScene extends BaseScene {
 		addButtonStates(interfaceMap, "interface/map");
 		addButtonStates(interfaceMail, "interface/mail");
 		addButtonStates(interfaceNews, "interface/news");
+		addButtonStates(interfaceBuddyRequest, "buddy/request");
 
 		interfaceMod.on("pointerover", () => {
 			interfaceMod.play("interfaceModOverAnimationPlay");
@@ -309,6 +342,10 @@ export class InterfaceScene extends BaseScene {
 			this.sceneManager.launch(SCENE_INTERFACE_NEWSPAPER);
 		});
 
+		interfaceBuddyRequest.on("pointerup", () => {
+			showBuddyRequest();
+		});
+
 		interfaceCrosshair.on("pointerup", () => {
 			throwAtCrosshair(interfaceCrosshair);
 		});
@@ -322,6 +359,7 @@ export class InterfaceScene extends BaseScene {
 		});
 		// input events end here
 
+		showBuddyRequestIcon(this);
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 	}
 }
