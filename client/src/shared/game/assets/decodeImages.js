@@ -14,6 +14,11 @@ Phaser.Loader.FileTypes.ImageFile.prototype.onProcess = function() {
         this.onProcessComplete();
     }).catch(() => {
         File.revokeObjectURL(this.data);
+        if(this.data.naturalWidth > 0) {
+            this.onProcessComplete();
+            return;
+        }
+
         this.onProcessError();
     });
 };

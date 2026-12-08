@@ -53,6 +53,8 @@ import { AtticScene } from "./world/rooms/attic/attic.js";
 import { EverydayPhoningFacilityScene } from "./world/rooms/agentlobbymulti/agentlobbymulti.js";
 import { DojoScene } from "./world/rooms/dojo/dojo.js";
 import { DojoHideoutScene } from "./world/rooms/dojohide/dojohide.js";
+import { FireDojoScene } from "./world/rooms/dojofire/dojofire.js";
+import { WaterDojoScene } from "./world/rooms/dojowater/dojowater.js";
 import { RecyclingPlantScene } from "./world/rooms/eco/eco.js";
 import { MineScene } from "./world/rooms/mine/mine.js";
 import { CaveScene } from "./world/rooms/cave/cave.js";
@@ -126,6 +128,8 @@ export const classScenes = {
     "everydayphoningfacilityscene": EverydayPhoningFacilityScene,
     "dojoscene": DojoScene,
     "dojohideoutscene": DojoHideoutScene,
+    "firedojoscene": FireDojoScene,
+    "waterdojoscene": WaterDojoScene,
     "recyclingplantscene": RecyclingPlantScene,
     "minescene": MineScene,
     "cavescene": CaveScene,

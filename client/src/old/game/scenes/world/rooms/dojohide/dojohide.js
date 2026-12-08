@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_NINJA, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { isPathOpen, playPathSounds } from './dojohideHelper.js';
 
 export class DojoHideoutScene extends RoomScene {
 	constructor() {
@@ -36,6 +37,41 @@ export class DojoHideoutScene extends RoomScene {
 			type: ASSET_TYPES.IMAGE,
 			name: "dojohide_walking_trigger",
 			paths: ["assets/world/rooms/dojohide/dojohide_walking_trigger.png"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.AUDIO,
+			name: "dojohide_sound_268",
+			paths: ["assets/world/rooms/dojohide/dojohide_sound_268.mp3"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.AUDIO,
+			name: "dojohide_sound_273",
+			paths: ["assets/world/rooms/dojohide/dojohide_sound_273.mp3"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.AUDIO,
+			name: "dojohide_sound_282",
+			paths: ["assets/world/rooms/dojohide/dojohide_sound_282.mp3"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.AUDIO,
+			name: "dojohide_sound_288",
+			paths: ["assets/world/rooms/dojohide/dojohide_sound_288.mp3"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.AUDIO,
+			name: "dojohide_sound_344",
+			paths: ["assets/world/rooms/dojohide/dojohide_sound_344.mp3"]
 		});
 
 		this.assetManager.load({
@@ -760,12 +796,22 @@ export class DojoHideoutScene extends RoomScene {
 			onJoinRoomTrigger(this, SCENE_ROOM_DOJO_COURTYARD, 260, 720);
 		}]);
 
+		const joinWaterDojo = () => {
+			if(!isPathOpen(dojohidePathwaterstate)) {
+				return;
+			}
+
+			onJoinRoomTrigger(this, SCENE_ROOM_WATER_DOJO, 760, 700);
+		};
+
+		this.triggers.push([dojohidePathwaterstate, joinWaterDojo]);
+
 		// dojohideNinjaTrigger
 		const dojohideNinjaTrigger = this.add.image(600, 359, "dojohide", "trigger/ninja");
 		dojohideNinjaTrigger.setOrigin(0, 0);
 		dojohideNinjaTrigger.alpha = 0.001;
 		this.triggers.push([dojohideNinjaTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_NINJA);
 		}]);
 
 		// dojohideFireExit
@@ -773,16 +819,18 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideFireExit.setOrigin(0, 0);
 		dojohideFireExit.alpha = 0.001;
 		this.triggers.push([dojohideFireExit, () => {
-			onJoinRoomTrigger(this, SCENE_ROOM_FIRE_DOJO, 1480, 400);
+			if(!isPathOpen(dojohidePathfire)) {
+				return;
+			}
+
+			onJoinRoomTrigger(this, SCENE_ROOM_FIRE_DOJO, 1280, 620);
 		}]);
 
 		// dojohideWaterExit
 		const dojohideWaterExit = this.add.image(608, 510, "dojohide", "trigger/water");
 		dojohideWaterExit.setOrigin(0, 0);
 		dojohideWaterExit.alpha = 0.001;
-		this.triggers.push([dojohideWaterExit, () => {
-			onJoinRoomTrigger(this, SCENE_ROOM_WATER_DOJO, 760, 740);
-		}]);
+		this.triggers.push([dojohideWaterExit, joinWaterDojo]);
 
 		// Creating animations starts here
 		createAnimation({
@@ -1652,6 +1700,10 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideNinjaBtn.on("pointerout", () => {
 			dojohideNinjaBtnStates.setFrame("dojohideNinjaBtnStates0001");
 		});
+
+		playPathSounds(this, dojohidePathfire);
+		playPathSounds(this, dojohidePathwaterstate);
+
 		dojohideStonefireBtn.on("pointerup", () => {
 			if(dojohidePathfire.anims.isPlaying && dojohidePathfire.anims.currentFrame.index < 126) {
 				return;

@@ -227,7 +227,29 @@
     "spawn_x": 780,
     "spawn_y": 790,
     "door_spawns": [
-      [380, 420]
+      [380, 420],
+      [360, 700],
+      [760, 650]
+    ]
+  },
+  "FireDojoScene": {
+    "display_name": "Fire Dojo",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 1280,
+    "spawn_y": 620,
+    "door_spawns": [
+      [1280, 620]
+    ]
+  },
+  "WaterDojoScene": {
+    "display_name": "Water Dojo",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 700,
+    "door_spawns": [
+      [760, 700]
     ]
   },
   "RecyclingPlantScene": {
