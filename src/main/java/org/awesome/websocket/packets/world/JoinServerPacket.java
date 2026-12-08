@@ -4,8 +4,8 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Server;
-import org.awesome.game.world.ServerManager;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -14,33 +14,35 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.JOIN_SERVER)
+@PacketInfo(packetType = PacketTypes.JOIN_SERVER, old = true)
 public class JoinServerPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
         Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
         String username = penguinData.get("username").toString();
+        GameWorld world = GameWorld.fromPacket(packet);
+        String user = world.getUser(username);
 
-        Server server = ServerManager.MODERN.getServer(String.valueOf(data.get("server_id")));
+        Server server = world.getServerManager().getServer(String.valueOf(data.get("server_id")));
         if(server == null) {
-            send(messagingTemplate, username, createResponse(ErrorKey.SERVER_CONNECTION_FAILED));
+            send(messagingTemplate, user, createResponse(ErrorKey.SERVER_CONNECTION_FAILED));
             return;
         }
 
         if(server.isFull()) {
-            send(messagingTemplate, username, createResponse(ErrorKey.SERVER_FULL));
+            send(messagingTemplate, user, createResponse(ErrorKey.SERVER_FULL));
             return;
         }
 
-        ServerManager.MODERN.removePlayer(username);
+        world.getServerManager().removePlayer(username);
         server.addPlayer(username);
         System.out.println(username + " joined " + server.getDisplayName());
 
         Map<String, Object> response = createResponse(null);
         response.put("server_name", server.getDisplayName());
-        response.put("age", PenguinOperations.getPenguinAge(username));
-        send(messagingTemplate, username, response);
+        response.put("age", PenguinOperations.getPenguinAge(world.getSchema(), username));
+        send(messagingTemplate, user, response);
     }
 
     // errorKey null means it worked

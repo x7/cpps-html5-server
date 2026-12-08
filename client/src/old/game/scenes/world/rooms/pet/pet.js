@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA } from '../../../sceneNames.js';
+import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PETS, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
@@ -911,11 +911,11 @@ export class PetShopScene extends RoomScene {
 		});
 
 		petAdoptBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_ADOPT);
 		});
 
 		petPetsBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_PETS);
 		});
 		petFishbowlBtn.on("pointerover", () => {
 			petFishbowl.play("petFishbowlJumpPlay");

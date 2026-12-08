@@ -1,9 +1,12 @@
+import Phaser from 'phaser';
 import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { showFeatureNotAdded } from '../error/errorHelper.js';
-import { SCENE_INTERFACE, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAP } from '../sceneNames.js';
+import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, throwAtCrosshair } from './interfaceHelper.js';
+import { showPlayerCard } from './playercard/playerCardHelper.js';
+import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
 export class InterfaceScene extends BaseScene {
 	constructor() {
@@ -20,6 +23,13 @@ export class InterfaceScene extends BaseScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "interface",
 			paths: ["assets/interfaces/ui/interface.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "chat",
+			paths: ["assets/interfaces/chat/chat.json"]
 		});
 
 		this.assetManager.load({
@@ -152,6 +162,10 @@ export class InterfaceScene extends BaseScene {
 		const interfaceNewsNew = this.add.image(57, 72, "interface", "interface/newsNew");
 		interfaceNewsNew.setOrigin(0, 0);
 
+		// interfaceCrosshair
+		const interfaceCrosshair = this.add.image(760, 480, "chat", "chat/crosshair");
+		interfaceCrosshair.visible = false;
+
 		// Dom elements start here
 		const interfaceChatText = this.add.dom(490, 899, "input", `
 			width: 500px;
@@ -178,6 +192,7 @@ export class InterfaceScene extends BaseScene {
 		this.log = interfaceLog;
 		this.newsNew = interfaceNewsNew;
 		this.chatText = interfaceChatText;
+		this.crosshair = interfaceCrosshair;
 		// Setting global instances ends here
 
 		// Creating animations starts here
@@ -210,6 +225,7 @@ export class InterfaceScene extends BaseScene {
 		interfaceMod.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceMail.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceNews.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		interfaceCrosshair.setInteractive({ hitArea: new Phaser.Geom.Rectangle(24, 24, 120, 120), hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
@@ -237,7 +253,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceSafeChatButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_SAFE);
 		});
 
 		interfaceEmoteButton.on("pointerup", () => {
@@ -249,19 +265,19 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceSnowballButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			showCrosshair();
 		});
 
 		interfaceChatSendButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			sendChatMessage(this.chatText);
 		});
 
 		interfacePlayerButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			showPlayerCard();
 		});
 
 		interfaceBuddyButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_BUDDY);
 		});
 
 		interfaceIglooButton.on("pointerup", () => {
@@ -269,7 +285,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceHelpButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_SETTINGS);
 		});
 
 		interfaceLogTab.on("pointerup", () => {
@@ -281,7 +297,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceMod.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_MODERATOR);
 		});
 
 		interfaceMail.on("pointerup", () => {
@@ -289,9 +305,22 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceNews.on("pointerup", () => {
-			showFeatureNotAdded();
+			interfaceNewsNew.visible = false;
+			this.sceneManager.launch(SCENE_INTERFACE_NEWSPAPER);
+		});
+
+		interfaceCrosshair.on("pointerup", () => {
+			throwAtCrosshair(interfaceCrosshair);
 		});
 		// All interactive events end here
+
+		// input events start here
+		addChatInputEvents(this);
+
+		this.input.on("pointermove", (pointer) => {
+			moveCrosshair(interfaceCrosshair, pointer.worldX, pointer.worldY);
+		});
+		// input events end here
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 	}

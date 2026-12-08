@@ -1,9 +1,8 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_BEACH, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from '../../../sceneNames.js';
+import { SCENE_CATALOG_LIGHT, SCENE_ROOM_BEACH, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class LightHouseScene extends RoomScene {
 	constructor() {
@@ -3451,11 +3450,11 @@ export class LightHouseScene extends RoomScene {
 		});
 
 		lightMusicCatBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_LIGHT);
 		});
 
 		lightMusicCatObjBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_LIGHT);
 		});
 
 		lightBeachBtn.on("pointerup", () => {

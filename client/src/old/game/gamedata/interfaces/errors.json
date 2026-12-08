@@ -79,8 +79,16 @@
         "text": "Sorry this server is full. Please select another server.",
         "code": "c103"
     },
+    "room_not_available": {
+        "text": "This room is still under development. Try again later.",
+        "code": ""
+    },
     "feature_not_added": {
         "text": "This feature is currently under development. Check back soon!",
+        "code": ""
+    },
+    "item_not_available": {
+        "text": "This item is not currently available.",
         "code": ""
     }
 }

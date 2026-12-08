@@ -49,7 +49,7 @@ export class SkiVillageScene extends RoomScene {
 		villageBackground2.setOrigin(0, 0);
 
 		// villageBackground2Cover
-		const villageBackground2Cover = this.add.image(-7.0004, 381.5349, "village", "villageBackground2CoverIdle0001");
+		const villageBackground2Cover = this.add.image(-9.0004, 381.5349, "village", "villageBackground2CoverIdle0001");
 		villageBackground2Cover.setOrigin(0, 0);
 
 		// village53
@@ -120,8 +120,8 @@ export class SkiVillageScene extends RoomScene {
 		villageTourBtnStates.setDepth(238398);
 
 		// villageLangTours1
-		const villageLangTours1 = this.add.image(735.4003, 308.1307, "village", "DefineSprite_106");
-		villageLangTours1.setOrigin(0, 0);
+		const villageLangTours1 = this.add.image(799.9003, 332.1307, "village", "DefineSprite_106");
+		villageLangTours1.setOrigin(0.5, 0.5);
 		villageLangTours1.setDepth(238398);
 
 		// villageLodgeBtn
@@ -261,10 +261,14 @@ export class SkiVillageScene extends RoomScene {
 		});
 		villageTourBtn.on("pointerover", () => {
 			villageTourBtnStates.setFrame("villageTourBtnStates0002");
+			villageLangTours1.setScale(1.05);
+			villageLangTours1.y = 327.9307;
 		});
 
 		villageTourBtn.on("pointerout", () => {
 			villageTourBtnStates.setFrame("villageTourBtnStates0001");
+			villageLangTours1.setScale(1);
+			villageLangTours1.y = 332.1307;
 		});
 		// All interactive events end here
 

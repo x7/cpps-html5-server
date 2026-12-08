@@ -47,7 +47,7 @@ public class UpdateClothingPacket implements PacketHandler {
         }
 
         String roomUsername = VerifyPacket.getPacketUsername(data);
-        Room room = RoomManager.getRoomByPlayerUsername(roomUsername);
+        Room room = RoomManager.MODERN.getRoomByPlayerUsername(roomUsername);
         Player player = room == null ? null : room.getPlayerByUsername(roomUsername);
         if(player != null) {
             player.setItem(slot, itemId);

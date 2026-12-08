@@ -5,6 +5,8 @@ import org.awesome.database.operations.ModerationOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ApiResponse;
 import org.awesome.dto.PenguinData;
+import org.awesome.game.world.GameWorld;
+import org.awesome.util.JwtUtil;
 import org.springframework.http.HttpStatus;
 
 import java.util.Map;
@@ -25,7 +27,8 @@ public class OldLoginService {
 
         ModerationOperations.addLogin(Database.OLD, penguin.getId(), penguin.getUsername(), ip);
 
-        // TODO: hand out a token once the old world servers exist
-        return new ApiResponse(Map.of("username", penguin.getUsername(), "color", penguin.getColor()), HttpStatus.OK);
+        Map<String, String> tokens = JwtUtil.createJwt(penguin.getUsername(), penguin.getId(), GameWorld.OLD);
+
+        return new ApiResponse(Map.of("username", penguin.getUsername(), "id", penguin.getId(), "color", penguin.getColor(), "access_token", tokens.get("accessToken")), HttpStatus.OK);
     }
 }

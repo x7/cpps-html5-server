@@ -3,7 +3,8 @@ package org.awesome.websocket.packets.player;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.dto.Player;
-import org.awesome.game.world.RoomManager;
+import org.awesome.game.world.GameWorld;
+import org.awesome.game.world.Room;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -14,7 +15,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.MOVEMENT)
+@PacketInfo(packetType = PacketTypes.MOVEMENT, old = true)
 public class MovementPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -25,7 +26,13 @@ public class MovementPacket implements PacketHandler {
         String pose = data.get("pose").toString();
         Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
 
-        Player player = RoomManager.getRoom(roomName).getPlayerByUsername(penguinData.get("username").toString());
+        GameWorld world = GameWorld.fromPacket(packet);
+        Room room = world.getRoomManager().getRoom(roomName);
+        Player player = room == null ? null : room.getPlayerByUsername(penguinData.get("username").toString());
+        if(player == null) {
+            return;
+        }
+
         player.setX(x);
         player.setY(y);
         System.out.println(player);
@@ -37,6 +44,6 @@ public class MovementPacket implements PacketHandler {
         returnData.put("penguin", penguinData);
 
         System.out.println("received packet");
-        messagingTemplate.convertAndSend("/client/player_movement", Optional.of(returnData));
+        messagingTemplate.convertAndSend(world.getTopic("player_movement"), Optional.of(returnData));
     }
 }

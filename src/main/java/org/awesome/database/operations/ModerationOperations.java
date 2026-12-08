@@ -111,7 +111,11 @@ public class ModerationOperations {
     }
 
     public static void addChat(String username, String room, String message, String status) {
-        update("INSERT INTO chat_log (username, room, message, status) VALUES (?, ?, ?, ?)", username, room, message, status);
+        addChat(Database.MODERN, username, room, message, status);
+    }
+
+    public static void addChat(String schema, String username, String room, String message, String status) {
+        update(Database.getDatabase(schema), "INSERT INTO chat_log (username, room, message, status) VALUES (?, ?, ?, ?)", username, room, message, status);
     }
 
     public static List<Map<String, Object>> getChat(String username, String status, String search, int beforeId, int limit) {

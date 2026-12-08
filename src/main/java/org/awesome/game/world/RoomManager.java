@@ -3,7 +3,6 @@ package org.awesome.game.world;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.util.JsonUtil;
 import org.awesome.util.file.FileHelper;
-import org.springframework.boot.jackson.autoconfigure.JacksonProperties;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -12,11 +11,20 @@ import java.util.List;
 import java.util.Map;
 
 public class RoomManager {
-    private static final Path roomConfig = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "rooms.json");
-    private static JsonNode roomConfigCache = null;
-    private static final Map<String, Room> rooms = new HashMap<>();
+    private static final Path DATA = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data");
 
-    public static void addRoom(String roomName) {
+    public static final RoomManager MODERN = new RoomManager(DATA.resolve("rooms.json"));
+    public static final RoomManager OLD = new RoomManager(DATA.resolve("old").resolve("rooms.json"));
+
+    private final Path roomConfig;
+    private JsonNode roomConfigCache = null;
+    private final Map<String, Room> rooms = new HashMap<>();
+
+    private RoomManager(Path roomConfig) {
+        this.roomConfig = roomConfig;
+    }
+
+    public void addRoom(String roomName) {
         if(rooms.containsKey(roomName)) {
             return;
         }
@@ -52,7 +60,7 @@ public class RoomManager {
         rooms.put(roomName, room);
     }
 
-    public static Room getRoom(String roomName) {
+    public Room getRoom(String roomName) {
         if(!rooms.containsKey(roomName)) {
             return null;
         }
@@ -60,7 +68,7 @@ public class RoomManager {
         return rooms.get(roomName);
     }
 
-    public static Room getRoomByPlayerUsername(String username) {
+    public Room getRoomByPlayerUsername(String username) {
         if(rooms.isEmpty()) {
             return null;
         }
@@ -77,7 +85,7 @@ public class RoomManager {
         return room;
     }
 
-    public static Map<String, Room> getAllRooms() {
+    public Map<String, Room> getAllRooms() {
         return rooms;
     }
 }

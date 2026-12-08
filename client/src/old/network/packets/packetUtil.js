@@ -1,0 +1,50 @@
+import { ClientPenguin } from "../../game/penguin/clientPenguin.js";
+import { getSceneManager } from "../../main.js";
+import { getManager } from "../network.js";
+import { SERVER_VERIFY_PACKET } from "../topics.js";
+
+export function createPacket(name, data) {
+    const client = ClientPenguin.getClient();
+
+    data["penguin"] = { "username": client.getUsername(), "id": client.getId() };
+    data["token"] = client.getToken();
+    data["currentRoom"] = client.getCurrentRoom();
+
+    return JSON.stringify({ name, data });
+}
+
+export function parsePacket(packet) {
+    return JSON.parse(packet);
+}
+
+export function sendGatewayPacket(type, data = {}) {
+    const manager = getManager();
+    if(manager == null) {
+        return;
+    }
+
+    data["packet_type"] = type;
+    manager.send(SERVER_VERIFY_PACKET, data);
+}
+
+export function getRoom() {
+    const room = getSceneManager().get(ClientPenguin.getClient().getCurrentRoom());
+    if(room == null || room.players == null) {
+        return null;
+    }
+
+    return room;
+}
+
+export function getOtherPlayer(packet) {
+    const username = packet.penguin.username;
+    if(username === ClientPenguin.getClient().getUsername()) {
+        return null;
+    }
+
+    return getRoom()?.getPlayer(username) ?? null;
+}
+
+export function removePlayerByUsername(username) {
+    getRoom()?.removePlayer(username);
+}

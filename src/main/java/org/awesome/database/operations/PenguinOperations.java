@@ -54,13 +54,17 @@ public class PenguinOperations {
     }
 
     public static int getPenguinAge(String username) {
+        return getPenguinAge(Database.MODERN, username);
+    }
+
+    public static int getPenguinAge(String schema, String username) {
         String sql = """
             SELECT CURRENT_DATE - created_at::date
             FROM penguins
             WHERE LOWER(username) = LOWER(?);
         """;
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, username);
 

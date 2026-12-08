@@ -2,6 +2,7 @@ package org.awesome.websocket.packets.player;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -16,7 +17,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.PLAY_ANIMATION)
+@PacketInfo(packetType = PacketTypes.PLAY_ANIMATION, old = true)
 public class PlayAnimationPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -32,6 +33,6 @@ public class PlayAnimationPacket implements PacketHandler {
         returnData.put("overlay",overlay);
         returnData.put("penguin", penguinData);
 
-        messagingTemplate.convertAndSend("/client/play_animation", Optional.of(returnData));
+        messagingTemplate.convertAndSend(GameWorld.fromPacket(packet).getTopic("play_animation"), Optional.of(returnData));
     }
 }

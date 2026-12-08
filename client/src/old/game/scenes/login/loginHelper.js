@@ -1,9 +1,10 @@
 import { displayError } from "../error/errorHelper.js";
-import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_USERNAME_TOO_SHORT, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_PASSWORD_TOO_SHORT, LOGIN_USERNAME_NOT_FOUND, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes.js";
+import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_USERNAME_TOO_SHORT, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_PASSWORD_TOO_SHORT, LOGIN_USERNAME_NOT_FOUND, LOGIN_INFORMATION_DOESNT_MATCH, SERVER_CONNECTION_FAILED } from "../error/errorTypes.js";
 import { MIN_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, getLengthError, toTitleCase, hideInputs, showInputs } from "../inputHelper.js";
 import { showLoading, hideLoading, switchScene } from "../loading/loadingHelper.js";
 import { SCENE_SERVER_SELECTION } from "../sceneNames.js";
 import { postApi } from "../../../network/apiHelper.js";
+import { connect } from "../../../network/network.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 
 export function setCheckbox(checkbox, checked, over = false) {
@@ -91,8 +92,18 @@ export async function submitLogin(scene) {
         return;
     }
 
+    const connected = await connect(response.data.username).then(() => true, () => false);
+    if(!connected) {
+        hideLoading(scene, () => {
+            displayError({ key: SERVER_CONNECTION_FAILED });
+        });
+        return;
+    }
+
     const client = ClientPenguin.createClient(response.data.username);
     client.setColor(response.data.color);
+    client.setId(response.data.id);
+    client.setToken(response.data.access_token);
 
     switchScene(scene, SCENE_SERVER_SELECTION);
 }

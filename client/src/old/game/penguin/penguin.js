@@ -1,3 +1,7 @@
+import { createChatBubble, createEmoteBubble } from "./chatBubble.js";
+import SnowballManager from "./snowballManager.js";
+import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
+
 const PENGUIN_COLORS = {
     1: 0x003366,
     2: 0x009900,
@@ -15,15 +19,29 @@ const PENGUIN_COLORS = {
     15: 0x02a797
 };
 
+const POSE_FRAMES = { down: 1, bottom_left: 2, left: 3, top_left: 4, up: 5, top_right: 6, right: 7, bottom_right: 8 };
+const SIT_FRAME_OFFSET = 16;
+const THROW_FRAMES = [27, 28, 29, 30];
+const BUBBLE_DURATION = 125 * 1000 / 24;
+
+const ACTIONS = {
+    wave: { frame: 25, repeat: 0 },
+    dance: { frame: 26, repeat: -1 }
+};
+
 export class Penguin {
     constructor(username) {
         this.username = username;
         this.color = 1;
         this.pose = "down";
+        this.actionFrame = null;
         this.penguinContainer = null;
         this.labels = null;
         this.body = null;
         this.overlay = null;
+        this.chatBubble = null;
+        this.bubbleTimer = null;
+        this.snowballManager = null;
     }
 
     createPenguin(scene, x, y) {
@@ -46,10 +64,23 @@ export class Penguin {
         this.overlay = scene.add.sprite(0, 0, "penguin", "penguin/overlay/0");
         this.penguinContainer.add([this.body, this.overlay]);
 
+        if(this.isLocalPlayer()) {
+            this.body.setInteractive({ pixelPerfect: true, useHandCursor: true });
+            this.body.on("pointerup", () => {
+                showPlayerCard();
+            });
+        }
+
+        this.body.on("animationcomplete", () => {
+            this.onActionComplete();
+        });
+
         const nickname = scene.add.text(0, 27, this.username, { fontFamily: "Arial", fontSize: "24px", color: "#000000" });
         nickname.setOrigin(0.5, 0);
         this.labels = scene.add.container(x, y, [nickname]);
         this.labels.setDepth(labelDepth);
+
+        this.snowballManager = new SnowballManager(scene, this);
 
         this.updateDepth();
         this.setPose("down");
@@ -60,28 +91,113 @@ export class Penguin {
             return;
         }
 
+        this.removeChatBubble();
         this.penguinContainer.destroy();
         this.labels.destroy();
         this.penguinContainer = null;
         this.labels = null;
     }
 
-    getPose(x, y) {
-        const poses = ["down", "bottom_left", "left", "top_left", "up", "top_right", "right", "bottom_right"];
+    showChat(message, part = 0) {
+        const parts = message.split("|");
+        const bubble = createChatBubble(this.labels.scene, parts[part]);
 
-        let angle = Math.trunc(Math.atan2(y - this.getY(), x - this.getX()) * 180 / Math.PI - 90);
+        this.setChatBubble(bubble, () => {
+            if(part + 1 < parts.length) {
+                this.showChat(message, part + 1);
+                return;
+            }
+
+            this.removeChatBubble();
+        });
+    }
+
+    showEmote(emote) {
+        const bubble = createEmoteBubble(this.labels.scene, emote);
+
+        this.setChatBubble(bubble, () => {
+            this.removeChatBubble();
+        });
+    }
+
+    setChatBubble(bubble, onDone) {
+        this.removeChatBubble();
+        this.chatBubble = bubble;
+        this.labels.add(bubble);
+        this.bubbleTimer = this.labels.scene.time.delayedCall(BUBBLE_DURATION, onDone);
+    }
+
+    removeChatBubble() {
+        if(this.chatBubble == null) {
+            return;
+        }
+
+        this.bubbleTimer.remove();
+        this.chatBubble.destroy();
+        this.chatBubble = null;
+    }
+
+    getPoseToPointer(pointer) {
+        return this.getPose(pointer.worldX, pointer.worldY + 80);
+    }
+
+    getPose(x, y) {
+        const poses = Object.keys(POSE_FRAMES);
+        const idx = Math.round(this.getAngle(x, y) / 45) % poses.length;
+
+        return poses[idx];
+    }
+
+    getAngle(x, y) {
+        const dx = x - this.getX();
+        const dy = y - this.getY();
+        const degrees = Math.atan2(dy, dx) * 180 / Math.PI;
+
+        let angle = Math.trunc(degrees - 90);
         if(angle < 0) {
             angle += 360;
         }
 
-        return poses[Math.round(angle / 45) % 8];
+        return angle;
     }
 
     setPose(pose) {
-        const frames = { down: 1, bottom_left: 2, left: 3, top_left: 4, up: 5, top_right: 6, right: 7, bottom_right: 8 };
-
         this.pose = pose;
-        this.playFrame(frames[pose]);
+        this.actionFrame = null;
+        this.playFrame(POSE_FRAMES[pose]);
+    }
+
+    sitDown(pose) {
+        this.startAction(POSE_FRAMES[pose] + SIT_FRAME_OFFSET);
+        this.pose = pose;
+    }
+
+    playAction(name) {
+        this.startAction(ACTIONS[name].frame);
+    }
+
+    startAction(frame) {
+        this.penguinContainer.scene.movementManager.cancelMovement(this);
+        this.actionFrame = frame;
+        this.playFrame(frame);
+    }
+
+    isPlayingAction() {
+        return this.actionFrame != null;
+    }
+
+    throwSnowball(x, y) {
+        const idx = Math.floor(this.getAngle(x, y) / 90) % THROW_FRAMES.length;
+        this.startAction(THROW_FRAMES[idx]);
+        this.snowballManager.throwSnowball(x, y);
+    }
+
+    isThrowing() {
+        return THROW_FRAMES.includes(this.actionFrame);
+    }
+
+    onActionComplete() {
+        this.setPose("down");
     }
 
     playFrame(frame) {
@@ -142,6 +258,14 @@ export class Penguin {
     }
 }
 
+export function isAction(name) {
+    return Object.hasOwn(ACTIONS, name);
+}
+
+export function isPose(pose) {
+    return Object.hasOwn(POSE_FRAMES, pose);
+}
+
 export function getColorTint(color) {
     return PENGUIN_COLORS[color] ?? PENGUIN_COLORS[1];
 }
@@ -158,7 +282,17 @@ function getFrameAnimation(scene, layer, frame) {
         frames.push({ key: "penguin", frame: `penguin/${layer}/${frame - 1};${sub}` });
     }
 
-    scene.anims.create({ key: key, frames: frames, frameRate: 24, repeat: -1 });
+    scene.anims.create({ key: key, frames: frames, frameRate: 24, repeat: getFrameRepeat(frame) });
 
     return key;
+}
+
+function getFrameRepeat(frame) {
+    if(THROW_FRAMES.includes(frame)) {
+        return 0;
+    }
+
+    const action = Object.values(ACTIONS).find((act) => act.frame == frame);
+
+    return action?.repeat ?? -1;
 }

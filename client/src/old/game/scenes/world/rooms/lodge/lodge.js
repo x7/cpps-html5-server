@@ -1,10 +1,9 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
+import { SCENE_CATALOG_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class SkiLodgeScene extends RoomScene {
 	constructor() {
@@ -476,11 +475,11 @@ export class SkiLodgeScene extends RoomScene {
 		});
 
 		lodgeLodgeCatBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_LODGE);
 		});
 
 		lodgeLodgeCatObjBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_LODGE);
 		});
 		lodgeFishBtn.on("pointerover", () => {
 			lodgeFishBtnStates.play("lodgeFishBtnStatesOverPlay");

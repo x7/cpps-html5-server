@@ -609,27 +609,6 @@
           }
         },
         {
-          "filename": "villageBackground2CoverIdle0001",
-          "frame": {
-            "x": 1522,
-            "y": 0,
-            "w": 369,
-            "h": 559
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 369,
-            "h": 559
-          },
-          "sourceSize": {
-            "w": 369,
-            "h": 559
-          }
-        },
-        {
           "filename": "villageBackground2Idle0001",
           "frame": {
             "x": 0,
@@ -5234,6 +5213,38 @@
           "sourceSize": {
             "w": 174,
             "h": 208
+          }
+        }
+      ]
+    },
+    {
+      "image": "village-18.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 371,
+        "h": 560
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "villageBackground2CoverIdle0001",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 371,
+            "h": 560
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 371,
+            "h": 560
+          },
+          "sourceSize": {
+            "w": 371,
+            "h": 560
           }
         }
       ]

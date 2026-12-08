@@ -12,12 +12,16 @@ import java.util.Map;
 
 public class SessionOperations {
     public static boolean addSession(String username, int userId, String refreshToken) {
+        return addSession(Database.MODERN, username, userId, refreshToken);
+    }
+
+    public static boolean addSession(String schema, String username, int userId, String refreshToken) {
         String sql = """
             INSERT INTO sessions (user_id, username, refresh_token)
             VALUES (?, ?, ?);
         """;
 
-        Connection connection = Database.getDatabase();
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, userId);
             statement.setString(2, username);

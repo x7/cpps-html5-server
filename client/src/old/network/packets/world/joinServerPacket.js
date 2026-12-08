@@ -1,0 +1,28 @@
+import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
+import { displayError } from "../../../game/scenes/error/errorHelper.js";
+import { hideLoading } from "../../../game/scenes/loading/loadingHelper.js";
+import { SCENE_ROOM_TOWN } from "../../../game/scenes/sceneNames.js";
+import { getSceneManager } from "../../../main.js";
+import { PACKET_JOIN_SERVER } from "../../packetTypes.js";
+import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { sendJoinRoomPacket } from "./joinRoomPacket.js";
+
+export function receiveJoinServerPacket(response) {
+    const packet = parsePacket(response.body);
+    if(packet.success) {
+        const client = ClientPenguin.getClient();
+        client.setServerName(packet.server_name);
+        client.setAge(packet.age);
+
+        sendJoinRoomPacket(SCENE_ROOM_TOWN);
+        return;
+    }
+
+    hideLoading(getSceneManager().getCurrentScene(), () => {
+        displayError({ key: packet.errorKey });
+    });
+}
+
+export function sendJoinServerPacket(serverId) {
+    sendGatewayPacket(PACKET_JOIN_SERVER, { "server_id": serverId });
+}

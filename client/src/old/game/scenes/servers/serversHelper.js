@@ -1,19 +1,20 @@
-import serverData from "../../gamedata/servers/servers.json";
+import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { displayError } from "../error/errorHelper.js";
 import { SERVER_FULL } from "../error/errorTypes.js";
-import { showLoading, switchScene } from "../loading/loadingHelper.js";
-import { SCENE_ROOM_TOWN } from "../sceneNames.js";
+import { showLoading } from "../loading/loadingHelper.js";
+import { getManager } from "../../../network/network.js";
+import { subscribePackets } from "../../../network/packets/registerPackets.js";
+import { sendJoinServerPacket } from "../../../network/packets/world/joinServerPacket.js";
 
-const ROW = serverData.row;
-const MORE = serverData.more;
+const FULL_POPULATION = 6;
+const SUGGESTED_COUNT = 5;
+const MORE_PER_PAGE = 22;
 
 export function createSuggestedWorlds(scene, view) {
-    const suggested = serverData.suggested;
-    const worlds = scene.servers.slice(0, suggested.count);
-
-    worlds.forEach((world, idx) => {
-        view.add(createWorldRow(scene, world, suggested.x, suggested.y + idx * suggested.stepY));
-    });
+    const count = Math.min(scene.servers.length, SUGGESTED_COUNT);
+    for(let i = 0; i < count; i++) {
+        view.add(createWorldRow(scene, scene.servers[i], 374, 178 + i * 102));
+    }
 }
 
 export function showMoreServers(scene, visible) {
@@ -27,7 +28,7 @@ export function showMoreServers(scene, visible) {
 
 export function changeMorePage(scene, step) {
     const page = scene.morePage + step;
-    const lastPage = Math.ceil(scene.servers.length / MORE.perPage) - 1;
+    const lastPage = Math.ceil(scene.servers.length / MORE_PER_PAGE) - 1;
     if(page < 0 || page > lastPage) {
         return;
     }
@@ -37,30 +38,36 @@ export function changeMorePage(scene, step) {
 }
 
 function showMorePage(scene) {
-    const start = scene.morePage * MORE.perPage;
     const sorted = [...scene.servers].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+    const start = scene.morePage * MORE_PER_PAGE;
+    const worlds = sorted.slice(start, start + MORE_PER_PAGE);
 
     scene.moreList.removeAll(true);
-    sorted.slice(start, start + MORE.perPage).forEach((world, idx) => {
-        const row = createWorldRow(scene, world, (idx % MORE.columns) * MORE.stepX, Math.floor(idx / MORE.columns) * MORE.stepY);
-        row.setScale(MORE.scaleX, MORE.scaleY);
+    for(let i = 0; i < worlds.length; i++) {
+        const x = (i % 2) * 533.9;
+        const y = Math.floor(i / 2) * 66.8;
+
+        const row = createWorldRow(scene, worlds[i], x, y);
+        row.setScale(0.6623, 0.6614);
         scene.moreList.add(row);
-    });
+    }
 }
 
 function createWorldRow(scene, world, x, y) {
-    const row = addRowImage(scene, ROW.row, "worldRow");
-    const hover = addRowImage(scene, ROW.row, "worldRowHover");
-    const pop = addRowImage(scene, ROW.pop, "worldPop" + world.population);
-    const buddy = addRowImage(scene, ROW.buddy, world.buddies ? "worldBuddyOnline" : "worldBuddyOffline");
-    const safeChat = addRowImage(scene, ROW.safeChat, "worldSafeChat");
+    const row = addRowImage(scene, -3, -3, "worldRow");
+    const hover = addRowImage(scene, -3, -3, "worldRowHover");
     hover.visible = false;
+
+    const pop = addRowImage(scene, 476, -7, "worldPop" + world.population);
+    const buddy = addRowImage(scene, 19, 16, world.buddies ? "worldBuddyOnline" : "worldBuddyOffline");
+    const safeChat = addRowImage(scene, 424, 19, "worldSafeChat");
     safeChat.visible = world.safeChat;
 
-    const name = scene.add.text(ROW.name.x, ROW.name.y, world.name, { fontFamily: "Arial", fontSize: ROW.name.fontSize + "px", color: "#ffffff" });
-    fitText(name, ROW.name.maxWidth);
+    const name = scene.add.text(95, 17, world.name, { fontFamily: "Arial", fontSize: "50px", color: "#ffffff" });
+    fitText(name, 303);
 
     row.setInteractive({ pixelPerfect: true, useHandCursor: true });
+
     row.on("pointerover", () => {
         hover.visible = true;
     });
@@ -76,8 +83,8 @@ function createWorldRow(scene, world, x, y) {
     return scene.add.container(x, y, [row, hover, pop, buddy, safeChat, name]);
 }
 
-function addRowImage(scene, pos, frame) {
-    const img = scene.add.image(pos.x, pos.y, "servers", "servers/" + frame);
+function addRowImage(scene, x, y, frame) {
+    const img = scene.add.image(x, y, "servers", "servers/" + frame);
     img.setOrigin(0, 0);
 
     return img;
@@ -85,7 +92,7 @@ function addRowImage(scene, pos, frame) {
 
 function fitText(text, maxWidth) {
     const height = text.height;
-    let size = parseInt(text.style.fontSize);
+    let size = 50;
     while(text.width > maxWidth) {
         size--;
         text.setFontSize(size);
@@ -95,11 +102,12 @@ function fitText(text, maxWidth) {
 }
 
 function joinWorld(scene, world) {
-    if(world.population >= serverData.fullPopulation) {
+    if(world.population >= FULL_POPULATION) {
         displayError({ key: SERVER_FULL });
         return;
     }
 
     showLoading(scene, "Joining " + world.name);
-    switchScene(scene, SCENE_ROOM_TOWN, "Joining Town");
+    subscribePackets(getManager(), ClientPenguin.getClient().getUsername());
+    sendJoinServerPacket(world.id);
 }

@@ -9,6 +9,23 @@ import { InterfaceScene } from "./interfaces/interface.js";
 import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
 import { InterfaceDanceScene } from "./interfaces/dance/dance.js";
 import { InterfaceMapScene } from "./interfaces/map/map.js";
+import { InterfaceSafeScene } from "./interfaces/safe/safe.js";
+import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
+import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
+import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
+import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
+import { InterfaceBuddyScene } from "./interfaces/buddy/buddy.js";
+import { AdoptCatalogScene } from "./catalogs/adopt/adoptcatalog.js";
+import { ClothingCatalogScene } from "./catalogs/clothing/clothingcatalog.js";
+import { CostumeCatalogScene } from "./catalogs/costume/costumecatalog.js";
+import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
+import { DanceCatalogScene } from "./catalogs/dance/dancecatalog.js";
+import { DockCatalogScene } from "./catalogs/dock/dockcatalog.js";
+import { LightCatalogScene } from "./catalogs/light/lightcatalog.js";
+import { LodgeCatalogScene } from "./catalogs/lodge/lodgecatalog.js";
+import { MtnCatalogScene } from "./catalogs/mtn/mtncatalog.js";
+import { NinjaCatalogScene } from "./catalogs/ninja/ninjacatalog.js";
+import { PetsCatalogScene } from "./catalogs/pets/petscatalog.js";
 import { TownScene } from "./world/rooms/town/town.js";
 import { SnowFortsScene } from "./world/rooms/forts/forts.js";
 import { DocksScene } from "./world/rooms/dock/dock.js";
@@ -19,6 +36,7 @@ import { CoveScene } from "./world/rooms/cove/cove.js";
 import { LightHouseScene } from "./world/rooms/light/light.js";
 import { BeaconScene } from "./world/rooms/beacon/beacon.js";
 import { IceRinkScene } from "./world/rooms/rink/rink.js";
+import { StadiumScene } from "./world/rooms/stadium/stadium.js";
 import { MineShackScene } from "./world/rooms/shack/shack.js";
 import { IceBergScene } from "./world/rooms/berg/berg.js";
 import { SkiVillageScene } from "./world/rooms/village/village.js";
@@ -61,6 +79,23 @@ export const classScenes = {
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacedancescene": InterfaceDanceScene,
     "interfacemapscene": InterfaceMapScene,
+    "interfacesafescene": InterfaceSafeScene,
+    "interfaceplayercardscene": InterfacePlayerCardScene,
+    "interfacesettingsscene": InterfaceSettingsScene,
+    "interfacenewspaperscene": InterfaceNewspaperScene,
+    "interfacemoderatorscene": InterfaceModeratorScene,
+    "interfacebuddyscene": InterfaceBuddyScene,
+    "adoptcatalogscene": AdoptCatalogScene,
+    "clothingcatalogscene": ClothingCatalogScene,
+    "costumecatalogscene": CostumeCatalogScene,
+    "covecatalogscene": CoveCatalogScene,
+    "dancecatalogscene": DanceCatalogScene,
+    "dockcatalogscene": DockCatalogScene,
+    "lightcatalogscene": LightCatalogScene,
+    "lodgecatalogscene": LodgeCatalogScene,
+    "mtncatalogscene": MtnCatalogScene,
+    "ninjacatalogscene": NinjaCatalogScene,
+    "petscatalogscene": PetsCatalogScene,
     "townscene": TownScene,
     "snowfortsscene": SnowFortsScene,
     "docksscene": DocksScene,
@@ -71,6 +106,7 @@ export const classScenes = {
     "lighthousescene": LightHouseScene,
     "beaconscene": BeaconScene,
     "icerinkscene": IceRinkScene,
+    "stadiumscene": StadiumScene,
     "mineshackscene": MineShackScene,
     "icebergscene": IceBergScene,
     "skivillagescene": SkiVillageScene,

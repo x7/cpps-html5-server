@@ -4,7 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.dto.Player;
 import org.awesome.game.world.Room;
-import org.awesome.game.world.RoomManager;
+import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -16,7 +16,7 @@ import java.util.Optional;
 import java.util.Set;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.LEAVE_ROOM)
+@PacketInfo(packetType = PacketTypes.LEAVE_ROOM, old = true)
 public class LeaveRoomPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -24,7 +24,8 @@ public class LeaveRoomPacket implements PacketHandler {
         String roomId = data.get("room_id").toString();
         Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
 
-        Room room = RoomManager.getRoom(roomId);
+        GameWorld world = GameWorld.fromPacket(packet);
+        Room room = world.getRoomManager().getRoom(roomId);
         if(room == null) {
             return;
         }
@@ -38,7 +39,8 @@ public class LeaveRoomPacket implements PacketHandler {
 
                 Map<String, Object> newUser = new HashMap<>();
                 newUser.put("penguin", penguinData);
-                messagingTemplate.convertAndSend("/client/leave_room", Optional.of(newUser));
+                newUser.put("room", roomId);
+                messagingTemplate.convertAndSend(world.getTopic("leave_room"), Optional.of(newUser));
                 System.out.println("sent remove packet to " + player1.getUsername());
             }
         }

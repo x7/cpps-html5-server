@@ -1,6 +1,7 @@
 package org.awesome.websocket.packets;
 
 import io.jsonwebtoken.Claims;
+import org.awesome.game.world.GameWorld;
 import org.awesome.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -56,6 +57,16 @@ public class VerifyPacket {
         }
 
         return jwt;
+    }
+
+    public static boolean isWorldPacket(Map<String, Object> data, GameWorld world) {
+        if(world == GameWorld.MODERN) {
+            return true;
+        }
+
+        Claims jwt = getPacketClaims(data);
+
+        return jwt != null && world == GameWorld.fromName(String.valueOf(jwt.get("game")));
     }
 
     public static String getPacketUsername(Map<String, Object> data) {

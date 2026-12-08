@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_PLAZA, SCENE_ROOM_STAGE } from '../../../sceneNames.js';
+import { SCENE_CATALOG_COSTUME, SCENE_ROOM_PLAZA, SCENE_ROOM_STAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
@@ -1186,7 +1186,7 @@ export class StageScene extends RoomScene {
 		});
 
 		stageCostumeBtn2.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_COSTUME);
 		});
 
 		stageScriptBtn.on("pointerup", () => {

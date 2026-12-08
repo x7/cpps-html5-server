@@ -1,10 +1,9 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
+import { SCENE_CATALOG_DANCE, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class DanceClubScene extends RoomScene {
 	constructor() {
@@ -1142,11 +1141,11 @@ export class DanceClubScene extends RoomScene {
 		});
 
 		danceDanceCatBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_DANCE);
 		});
 
 		danceDanceCatObjBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_DANCE);
 		});
 
 		danceDjBtn.on("pointerup", () => {

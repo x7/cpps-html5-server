@@ -1,5 +1,9 @@
 import { Client } from '@stomp/stompjs';
-import { NetworkManager } from './networkManager';
+import { NetworkManager } from '../../shared/network/networkManager.js';
+import packetRegistry from './packets/packetRegistry.js';
+import { registerPackets } from './packets/registerPackets.js';
+import { registerAllNetworkListeners } from './connection/connectionListeners.js';
+import { createPacket } from './packets/packetUtil.js';
 import eventEmitter from '../util/eventEmitter';
 import { getWebSocketUrl } from "../../shared/network/serverUrl";
 
@@ -14,7 +18,12 @@ export function connect(username) {
             connectHeaders: { username }
         });
 
-        clientManager = new NetworkManager(client);
+        clientManager = new NetworkManager(client, {
+            packetRegistry: packetRegistry,
+            registerPackets: registerPackets,
+            registerListeners: registerAllNetworkListeners,
+            createPacket: createPacket
+        });
         clientManager.activate();
 
         eventEmitter.removeAllListeners("websocket_connected");

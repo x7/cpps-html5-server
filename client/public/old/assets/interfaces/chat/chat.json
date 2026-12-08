@@ -1,0 +1,963 @@
+{
+ "textures": [
+  {
+   "image": "chat-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 1990,
+    "h": 337
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "chat/crosshair",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 168,
+      "h": 168
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 168,
+      "h": 168
+     },
+     "sourceSize": {
+      "w": 168,
+      "h": 168
+     }
+    },
+    {
+     "filename": "chat/balloon",
+     "frame": {
+      "x": 170,
+      "y": 0,
+      "w": 260,
+      "h": 82
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 82
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 82
+     }
+    },
+    {
+     "filename": "chat/emote1",
+     "frame": {
+      "x": 432,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote2",
+     "frame": {
+      "x": 497,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote3",
+     "frame": {
+      "x": 562,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote4",
+     "frame": {
+      "x": 627,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote5",
+     "frame": {
+      "x": 692,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote6",
+     "frame": {
+      "x": 757,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote7",
+     "frame": {
+      "x": 822,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote8",
+     "frame": {
+      "x": 887,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote9",
+     "frame": {
+      "x": 952,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote10",
+     "frame": {
+      "x": 1017,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote11",
+     "frame": {
+      "x": 1082,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote12",
+     "frame": {
+      "x": 1147,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote13",
+     "frame": {
+      "x": 1212,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote14",
+     "frame": {
+      "x": 1277,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote15",
+     "frame": {
+      "x": 1342,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote16",
+     "frame": {
+      "x": 1407,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote17",
+     "frame": {
+      "x": 1472,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote18",
+     "frame": {
+      "x": 1537,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote19",
+     "frame": {
+      "x": 1602,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote20",
+     "frame": {
+      "x": 1667,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote21",
+     "frame": {
+      "x": 1732,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote22",
+     "frame": {
+      "x": 1797,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote23",
+     "frame": {
+      "x": 1862,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote24",
+     "frame": {
+      "x": 1927,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote25",
+     "frame": {
+      "x": 0,
+      "y": 170,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote26",
+     "frame": {
+      "x": 65,
+      "y": 170,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote27",
+     "frame": {
+      "x": 130,
+      "y": 170,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote28",
+     "frame": {
+      "x": 195,
+      "y": 170,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote29",
+     "frame": {
+      "x": 260,
+      "y": 170,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/emote30",
+     "frame": {
+      "x": 325,
+      "y": 170,
+      "w": 63,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 63,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 63,
+      "h": 62
+     }
+    },
+    {
+     "filename": "chat/safeItem",
+     "frame": {
+      "x": 390,
+      "y": 170,
+      "w": 260,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 60
+     }
+    },
+    {
+     "filename": "chat/safeItemOver",
+     "frame": {
+      "x": 652,
+      "y": 170,
+      "w": 260,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 60
+     }
+    },
+    {
+     "filename": "chat/safeItemMenu",
+     "frame": {
+      "x": 914,
+      "y": 170,
+      "w": 260,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 60
+     }
+    },
+    {
+     "filename": "chat/safeItemMenuOver",
+     "frame": {
+      "x": 1176,
+      "y": 170,
+      "w": 260,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 60
+     }
+    },
+    {
+     "filename": "chat/safeItemWide",
+     "frame": {
+      "x": 1438,
+      "y": 170,
+      "w": 524,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 524,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 524,
+      "h": 60
+     }
+    },
+    {
+     "filename": "chat/safeItemWideOver",
+     "frame": {
+      "x": 0,
+      "y": 234,
+      "w": 524,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 524,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 524,
+      "h": 60
+     }
+    },
+    {
+     "filename": "chat/safeItemWideMenu",
+     "frame": {
+      "x": 526,
+      "y": 234,
+      "w": 524,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 524,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 524,
+      "h": 60
+     }
+    },
+    {
+     "filename": "chat/safeItemWideMenuOver",
+     "frame": {
+      "x": 1052,
+      "y": 234,
+      "w": 524,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 524,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 524,
+      "h": 60
+     }
+    },
+    {
+     "filename": "chat/pointer",
+     "frame": {
+      "x": 1578,
+      "y": 234,
+      "w": 260,
+      "h": 41
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 41
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 41
+     }
+    },
+    {
+     "filename": "chat/pointerEmote",
+     "frame": {
+      "x": 0,
+      "y": 296,
+      "w": 260,
+      "h": 41
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 41
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 41
+     }
+    },
+    {
+     "filename": "chat/ball",
+     "frame": {
+      "x": 262,
+      "y": 296,
+      "w": 22,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 22,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 22,
+      "h": 22
+     }
+    },
+    {
+     "filename": "chat/ballLanded",
+     "frame": {
+      "x": 286,
+      "y": 296,
+      "w": 22,
+      "h": 18
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 22,
+      "h": 18
+     },
+     "sourceSize": {
+      "w": 22,
+      "h": 18
+     }
+    },
+    {
+     "filename": "chat/ballShadow",
+     "frame": {
+      "x": 310,
+      "y": 296,
+      "w": 20,
+      "h": 10
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 20,
+      "h": 10
+     },
+     "sourceSize": {
+      "w": 20,
+      "h": 10
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "app": "build_chat.py"
+ }
+}

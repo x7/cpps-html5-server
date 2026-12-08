@@ -1,0 +1,249 @@
+{
+ "textures": [
+  {
+   "image": "settings-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 2003,
+    "h": 659
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "settings/background",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 708,
+      "h": 601
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 708,
+      "h": 601
+     },
+     "sourceSize": {
+      "w": 708,
+      "h": 601
+     }
+    },
+    {
+     "filename": "settings/manage",
+     "frame": {
+      "x": 710,
+      "y": 0,
+      "w": 558,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 558,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 558,
+      "h": 106
+     }
+    },
+    {
+     "filename": "settings/manageOver",
+     "frame": {
+      "x": 1270,
+      "y": 0,
+      "w": 558,
+      "h": 106
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 558,
+      "h": 106
+     },
+     "sourceSize": {
+      "w": 558,
+      "h": 106
+     }
+    },
+    {
+     "filename": "settings/close",
+     "frame": {
+      "x": 1830,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "settings/closeOver",
+     "frame": {
+      "x": 1888,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "settings/ignore",
+     "frame": {
+      "x": 1946,
+      "y": 0,
+      "w": 57,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 57,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 57,
+      "h": 56
+     }
+    },
+    {
+     "filename": "settings/ignoreOver",
+     "frame": {
+      "x": 0,
+      "y": 603,
+      "w": 57,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 57,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 57,
+      "h": 56
+     }
+    },
+    {
+     "filename": "settings/checkbox",
+     "frame": {
+      "x": 59,
+      "y": 603,
+      "w": 54,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 54,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 54,
+      "h": 54
+     }
+    },
+    {
+     "filename": "settings/checkboxChecked",
+     "frame": {
+      "x": 115,
+      "y": 603,
+      "w": 54,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 54,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 54,
+      "h": 54
+     }
+    },
+    {
+     "filename": "settings/manageText",
+     "frame": {
+      "x": 171,
+      "y": 603,
+      "w": 261,
+      "h": 38
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 261,
+      "h": 38
+     },
+     "sourceSize": {
+      "w": 261,
+      "h": 38
+     }
+    },
+    {
+     "filename": "settings/skull",
+     "frame": {
+      "x": 434,
+      "y": 603,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "app": "build_card_settings.py"
+ }
+}

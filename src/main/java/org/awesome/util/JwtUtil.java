@@ -6,6 +6,7 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.operations.SessionOperations;
+import org.awesome.game.world.GameWorld;
 import org.awesome.util.config.ConfigHelper;
 
 import javax.crypto.SecretKey;
@@ -34,6 +35,10 @@ public class JwtUtil {
     }
 
     public static Map<String, String> createJwt(String username, int id) {
+        return createJwt(username, id, GameWorld.MODERN);
+    }
+
+    public static Map<String, String> createJwt(String username, int id, GameWorld world) {
         SecretKey key = secretKey;
         Date issuedAt = new Date();
 
@@ -48,6 +53,7 @@ public class JwtUtil {
                 .claim("username", username)
                 .claim("user_id", id)
                 .claim("type", "access")
+                .claim("game", world.name().toLowerCase())
                 .id(UUID.randomUUID().toString())
                 .signWith(key)
                 .compact();
@@ -65,7 +71,7 @@ public class JwtUtil {
                 .signWith(key)
                 .compact();
 
-        boolean addSession = SessionOperations.addSession(username, id, refreshToken);
+        boolean addSession = SessionOperations.addSession(world.getSchema(), username, id, refreshToken);
         if(!addSession) {
             // We will still pass the user the token so they can enjoy 15 minutes of waddling around club penguin before being forced offline
             System.out.println("Failed to add session to database this is bad.");

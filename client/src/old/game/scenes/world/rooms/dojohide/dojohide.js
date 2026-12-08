@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
+import { SCENE_CATALOG_NINJA, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
@@ -22,6 +22,13 @@ export class DojoHideoutScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "dojohide",
 			paths: ["assets/world/rooms/dojohide/dojohide.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "dojohidepath",
+			paths: ["assets/world/rooms/dojohide/dojohidepath.json"]
 		});
 
 		this.assetManager.load({
@@ -209,9 +216,14 @@ export class DojoHideoutScene extends RoomScene {
 		dojohide245.setDepth(248531);
 
 		// dojohidePathfirestate
-		const dojohidePathfirestate = this.add.sprite(-21.5, 247, "dojohide", "DefineSprite_346/DefineSprite_346_0001");
+		const dojohidePathfirestate = this.add.image(0, 793, "dojohidepath", "dojohidePathfireBase");
 		dojohidePathfirestate.setOrigin(0, 0);
 		dojohidePathfirestate.setDepth(244106);
+
+		// dojohidePathfire
+		const dojohidePathfire = this.add.sprite(0, 182, "dojohidepath", "dojohidePathfire0001");
+		dojohidePathfire.setOrigin(0, 0);
+		dojohidePathfire.setDepth(244106);
 
 		// dojohide349
 		const dojohide349 = this.add.image(-21.5, 657.2, "dojohide", "DefineSprite_349");
@@ -381,6 +393,11 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideStonefireBtnDown2.visible = false;
 		dojohideStonefireBtnDown2.setDepth(273211);
 
+		// dojohideStonefireFloor
+		const dojohideStonefireFloor = this.add.image(364, 564, "dojohidepath", "dojohideStonefireFloor");
+		dojohideStonefireFloor.setOrigin(0, 0);
+		dojohideStonefireFloor.setDepth(273211);
+
 		// dojohideStonewater
 		const dojohideStonewater = this.add.image(1024.8, -100.6, "dojohide", "dojohideStonewaterIdle0001");
 		dojohideStonewater.setOrigin(0, 0);
@@ -494,6 +511,11 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideStonewaterBtnDown2.scaleX = 1.075;
 		dojohideStonewaterBtnDown2.visible = false;
 		dojohideStonewaterBtnDown2.setDepth(274556);
+
+		// dojohideStonewaterFloor
+		const dojohideStonewaterFloor = this.add.image(1025, 566, "dojohidepath", "dojohideStonewaterFloor");
+		dojohideStonewaterFloor.setOrigin(0, 0);
+		dojohideStonewaterFloor.setDepth(274556);
 
 		// dojohideGameBtn
 		const dojohideGameBtn = this.add.image(203.2, 789.4, "dojohide", "Shape_496");
@@ -721,7 +743,7 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideCardsBtnDownOver.setDepth(FOREGROUND_DEPTH);
 
 		// dojohidePathwaterstate
-		const dojohidePathwaterstate = this.add.sprite(492.5, -62, "dojohide", "DefineSprite_661/DefineSprite_661_0001");
+		const dojohidePathwaterstate = this.add.sprite(502, 185, "dojohidepath", "dojohidePathwater0001");
 		dojohidePathwaterstate.setOrigin(0, 0);
 		dojohidePathwaterstate.setDepth(279303);
 
@@ -1365,6 +1387,28 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideStonewaterBtnUp462.visible = true;
 		dojohideStonewaterBtnUp462.play("dojohideStonewaterBtnUp462AnimationPlay");
 		dojohideStonewaterBtnUp463.visible = true;
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "dojohidePathfireRise",
+			"phaserAnimationKey": "dojohidePathfireRisePlay",
+			"textureKey": "dojohidepath",
+			"framePrefix": "dojohidePathfire",
+			"frames": [...Array.from({ length: 139 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "dojohidePathwaterRise",
+			"phaserAnimationKey": "dojohidePathwaterRisePlay",
+			"textureKey": "dojohidepath",
+			"framePrefix": "dojohidePathwater",
+			"frames": [...Array.from({ length: 139 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
 		// Creating animations ends here
 
 		// Setting all interactives sprites starts here
@@ -1547,7 +1591,7 @@ export class DojoHideoutScene extends RoomScene {
 		});
 
 		dojohideNinjaBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_NINJA);
 		});
 
 		dojohideCardsBtn.on("pointerup", () => {
@@ -1607,6 +1651,21 @@ export class DojoHideoutScene extends RoomScene {
 
 		dojohideNinjaBtn.on("pointerout", () => {
 			dojohideNinjaBtnStates.setFrame("dojohideNinjaBtnStates0001");
+		});
+		dojohideStonefireBtn.on("pointerup", () => {
+			if(dojohidePathfire.anims.isPlaying && dojohidePathfire.anims.currentFrame.index < 126) {
+				return;
+			}
+
+			dojohidePathfire.play("dojohidePathfireRisePlay");
+		});
+
+		dojohideStonewaterBtn.on("pointerup", () => {
+			if(dojohidePathwaterstate.anims.isPlaying && dojohidePathwaterstate.anims.currentFrame.index < 126) {
+				return;
+			}
+
+			dojohidePathwaterstate.play("dojohidePathwaterRisePlay");
 		});
 		// All interactive events end here
 

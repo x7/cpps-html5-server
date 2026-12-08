@@ -1,7 +1,7 @@
 package org.awesome.websocket.events;
 
 import org.awesome.game.world.Room;
-import org.awesome.game.world.RoomManager;
+import org.awesome.game.world.GameWorld;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -30,14 +30,16 @@ public class Disconnect {
 
         Map.Entry<String, String> firstEntry = session.entrySet().iterator().next();
         Connect.deleteSession(firstEntry.getKey());
+        GameWorld world = GameWorld.fromUser(firstEntry.getKey());
+        String username = GameWorld.getUsername(firstEntry.getKey());
         Map<String, Object> a = new HashMap<>();
-        a.put("username", firstEntry.getKey());
+        a.put("username", username);
 
-        Room room = RoomManager.getRoomByPlayerUsername(firstEntry.getKey());
+        Room room = world.getRoomManager().getRoomByPlayerUsername(username);
         if(room != null) {
-            room.removePlayer(room.getPlayerByUsername(firstEntry.getKey()));
+            room.removePlayer(room.getPlayerByUsername(username));
         }
 
-        messagingTemplate.convertAndSend("/client/disconnect", Optional.of(a));
+        messagingTemplate.convertAndSend(world.getTopic("disconnect"), Optional.of(a));
     }
 }

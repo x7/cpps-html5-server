@@ -1,8 +1,10 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { Penguin } from '../../../penguin/penguin.js';
 import MovementManager from '../../../penguin/movementManager.js';
 import { RoomMouseMovement } from '../../../inputs/roomMouseMovement.js';
+import { RoomKeyPressed } from '../../../inputs/roomKeyPressed.js';
 import { SCENE_INTERFACE } from '../../sceneNames.js';
 
 export const FOREGROUND_DEPTH = 900000;
@@ -19,6 +21,8 @@ export class RoomScene extends BaseScene {
         this.spawnY = data.y;
         this.triggers = [];
         this.startUpdate = false;
+        this.players = new Map();
+        this.waitingPlayers = data.players ?? [];
     }
 
     preloadContent() {
@@ -36,6 +40,13 @@ export class RoomScene extends BaseScene {
 
         this.movementManager = new MovementManager(this);
         this.roomMouseMovement = new RoomMouseMovement(this, this.client);
+        this.roomKeyPressed = new RoomKeyPressed(this, this.client);
+
+        const waiting = this.waitingPlayers;
+        this.waitingPlayers = null;
+        for(const player of waiting) {
+            this.addPlayer(player);
+        }
 
         this.sceneManager.launch(SCENE_INTERFACE);
         this.startUpdate = true;
@@ -47,6 +58,39 @@ export class RoomScene extends BaseScene {
         }
 
         this.movementManager.update(this.game.loop.delta);
+    }
+
+    addPlayer(data) {
+        if(this.waitingPlayers != null) {
+            this.waitingPlayers.push(data);
+            return;
+        }
+
+        this.removePlayer(data.username);
+
+        const player = new Penguin(data.username);
+        player.setColor(data.color);
+        player.createPenguin(this, data.x, data.y);
+        this.players.set(data.username, player);
+    }
+
+    removePlayer(username) {
+        if(this.waitingPlayers != null) {
+            this.waitingPlayers = this.waitingPlayers.filter((player) => player.username !== username);
+            return;
+        }
+
+        const player = this.players.get(username);
+        if(player == null) {
+            return;
+        }
+
+        player.deletePenguin();
+        this.players.delete(username);
+    }
+
+    getPlayer(username) {
+        return this.players.get(username);
     }
 
     checkTriggers() {
@@ -72,7 +116,23 @@ export class RoomScene extends BaseScene {
     }
 
     playMusic(key) {
-        this.playSound(key, true);
+        this.music = this.playSound(key, true);
+        this.updateMusic();
+    }
+
+    updateMusic() {
+        if(this.music == null) {
+            return;
+        }
+
+        if(ClientPenguin.getClient().musicMuted) {
+            this.music.stop();
+            return;
+        }
+
+        if(!this.music.isPlaying) {
+            this.music.play();
+        }
     }
 
     playSound(key, loop = false) {
@@ -82,6 +142,8 @@ export class RoomScene extends BaseScene {
         this.events.once("shutdown", () => {
             sound.destroy();
         });
+
+        return sound;
     }
 
     createCollisionMap(scene, x, y, key) {

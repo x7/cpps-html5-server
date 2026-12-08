@@ -1,4 +1,5 @@
 import { onWalkingTrigger } from "../scenes/world/triggers/walkingTrigger.js";
+import { sendMovementPacket } from "../../network/packets/penguin/movementPacket.js";
 
 export class RoomMouseMovement {
     constructor(scene, penguin) {
@@ -14,11 +15,11 @@ export class RoomMouseMovement {
         });
 
         this.scene.input.on("pointermove", (pointer) => {
-            if(scene.movementManager.isMoving(penguin)) {
+            if(scene.movementManager.isMoving(penguin) || penguin.isPlayingAction()) {
                 return;
             }
 
-            const pose = penguin.getPose(pointer.worldX, pointer.worldY + 80);
+            const pose = penguin.getPoseToPointer(pointer);
             if(pose == penguin.pose) {
                 return;
             }
@@ -36,5 +37,6 @@ export class RoomMouseMovement {
         }
 
         this.scene.movementManager.moveTo(this.penguin, target.x, target.y);
+        sendMovementPacket(Math.round(target.x), Math.round(target.y), this.penguin.getPose(target.x, target.y));
     }
 }

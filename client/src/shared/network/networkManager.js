@@ -1,13 +1,12 @@
-import { registerAllNetworkListeners } from "./connection/connectionListeners";
-import packetRegistry from "./packets/packetRegistry";
-import { createPacket } from "./packets/packetUtil";
-import { registerPackets } from "./packets/registerPackets";
-
 export class NetworkManager {
     subscribedListeners = new Map();
 
-    constructor(client) {
+    constructor(client, { packetRegistry, registerPackets, registerListeners, createPacket }) {
         this.client = client;
+        this.packetRegistry = packetRegistry;
+        this.registerPackets = registerPackets;
+        this.registerListeners = registerListeners;
+        this.createPacket = createPacket;
     }
 
     getClient() {
@@ -21,7 +20,7 @@ export class NetworkManager {
             return;
         }
 
-        const packetCallback = packetRegistry.getPacket(topic);
+        const packetCallback = this.packetRegistry.getPacket(topic);
         if(!packetCallback) {
             console.log(`Packet ${topic} was not found cannot add packet listener`);
             return;
@@ -34,7 +33,7 @@ export class NetworkManager {
 
     subscribeUserQueue(username, queue, packetCallback) {
         const topic = `/user/${username}/queue/${queue}`;
-        packetRegistry.addPacket(topic, packetCallback);
+        this.packetRegistry.addPacket(topic, packetCallback);
         this.subscribe(topic);
     }
 
@@ -57,7 +56,7 @@ export class NetworkManager {
             return;
         }
 
-        const packet = createPacket(topic, data);
+        const packet = this.createPacket(topic, data);
         if(!packet) {
             console.log("Invalid packet data");
             return;
@@ -72,10 +71,10 @@ export class NetworkManager {
             return;
         }
 
-        registerAllNetworkListeners(this.client);
+        this.registerListeners(this.client);
 
-        if(packetRegistry.getAllPackets().size === 0) {
-            registerPackets();
+        if(this.packetRegistry.getAllPackets().size === 0) {
+            this.registerPackets();
         }
 
         this.client.activate();

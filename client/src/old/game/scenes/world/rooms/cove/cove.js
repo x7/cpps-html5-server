@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from '../../../sceneNames.js';
+import { SCENE_CATALOG_COVE, SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from '../../../sceneNames.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -310,11 +310,11 @@ export class CoveScene extends RoomScene {
 		});
 
 		coveCoveCatObjBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_COVE);
 		});
 
 		coveCoveCatBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_COVE);
 		});
 
 		coveWavesBtn.on("pointerover", () => {

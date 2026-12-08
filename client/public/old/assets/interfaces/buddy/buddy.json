@@ -1,0 +1,312 @@
+{
+ "textures": [
+  {
+   "image": "buddy-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 464,
+    "h": 1379
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "buddy/background",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 464,
+      "h": 649
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 464,
+      "h": 649
+     },
+     "sourceSize": {
+      "w": 464,
+      "h": 649
+     }
+    },
+    {
+     "filename": "buddy/icons",
+     "frame": {
+      "x": 0,
+      "y": 651,
+      "w": 150,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 150,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 150,
+      "h": 30
+     }
+    },
+    {
+     "filename": "buddy/close",
+     "frame": {
+      "x": 0,
+      "y": 683,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/closeOver",
+     "frame": {
+      "x": 0,
+      "y": 741,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/closeDown",
+     "frame": {
+      "x": 0,
+      "y": 799,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/buddy",
+     "frame": {
+      "x": 0,
+      "y": 857,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/buddyOver",
+     "frame": {
+      "x": 0,
+      "y": 915,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/buddyDown",
+     "frame": {
+      "x": 0,
+      "y": 973,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/ignore",
+     "frame": {
+      "x": 0,
+      "y": 1031,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/ignoreOver",
+     "frame": {
+      "x": 0,
+      "y": 1089,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/ignoreDown",
+     "frame": {
+      "x": 0,
+      "y": 1147,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/online",
+     "frame": {
+      "x": 0,
+      "y": 1205,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/onlineOver",
+     "frame": {
+      "x": 0,
+      "y": 1263,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "buddy/onlineDown",
+     "frame": {
+      "x": 0,
+      "y": 1321,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "app": "build_buddy.py"
+ }
+}

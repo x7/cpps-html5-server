@@ -1,0 +1,1570 @@
+[
+    {
+        "message": "Hello",
+        "id": 1,
+        "menu": [
+            {
+                "message": "Hi",
+                "id": 100,
+                "menu": [
+                    {
+                        "message": "Hi there!",
+                        "id": 101
+                    },
+                    {
+                        "message": "Hi everyone",
+                        "id": 102
+                    }
+                ]
+            },
+            {
+                "message": "Greetings",
+                "id": 120,
+                "menu": [
+                    {
+                        "message": "Greetings everyone",
+                        "id": 121
+                    },
+                    {
+                        "message": "Greetings Earthling",
+                        "id": 122
+                    }
+                ]
+            },
+            {
+                "message": "Welcome",
+                "id": 130,
+                "menu": [
+                    {
+                        "message": "Welcome to my igloo",
+                        "id": 131
+                    },
+                    {
+                        "message": "Welcome back!",
+                        "id": 132
+                    }
+                ]
+            },
+            {
+                "message": "Hey there!",
+                "id": 140
+            },
+            {
+                "message": "What's up?",
+                "id": 150,
+                "menu": [
+                    {
+                        "message": "How are you doing?",
+                        "id": 151
+                    },
+                    {
+                        "message": "How's it going?",
+                        "id": 152
+                    },
+                    {
+                        "message": "What's new?",
+                        "id": 153
+                    }
+                ]
+            },
+            {
+                "message": "Good day",
+                "id": 160,
+                "menu": [
+                    {
+                        "message": "Good morning",
+                        "id": 161
+                    },
+                    {
+                        "message": "Good afternoon",
+                        "id": 162
+                    },
+                    {
+                        "message": "Good night",
+                        "id": 163
+                    },
+                    {
+                        "message": "Good evening",
+                        "id": 164
+                    }
+                ]
+            },
+            {
+                "message": "Silly",
+                "id": 170,
+                "menu": [
+                    {
+                        "message": "Hulloo",
+                        "id": 171
+                    },
+                    {
+                        "message": "Waz up?",
+                        "id": 172
+                    },
+                    {
+                        "message": "Ahoy!",
+                        "id": 173
+                    },
+                    {
+                        "message": "Come in agent!",
+                        "id": 174
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "message": "Goodbye",
+        "id": 2,
+        "menu": [
+            {
+                "message": "Later",
+                "id": 210,
+                "menu": [
+                    {
+                        "message": "See you tomorrow",
+                        "id": 211
+                    },
+                    {
+                        "message": "See you later",
+                        "id": 212
+                    }
+                ]
+            },
+            {
+                "message": "Bye",
+                "id": 220
+            },
+            {
+                "message": "I'll be right back",
+                "id": 230
+            },
+            {
+                "message": "I have to go",
+                "id": 240
+            },
+            {
+                "message": "Farewell",
+                "id": 250,
+                "menu": [
+                    {
+                        "message": "Take care",
+                        "id": 251
+                    },
+                    {
+                        "message": "Have a nice day!",
+                        "id": 252
+                    },
+                    {
+                        "message": "Good luck!",
+                        "id": 253
+                    },
+                    {
+                        "message": "Enjoy!",
+                        "id": 254
+                    },
+                    {
+                        "message": "Cheers",
+                        "id": 255
+                    },
+                    {
+                        "message": "Ta ta for now!",
+                        "id": 256
+                    }
+                ]
+            },
+            {
+                "message": "Peace!",
+                "id": 260
+            }
+        ]
+    },
+    {
+        "message": "Friend",
+        "id": 3,
+        "menu": [
+            {
+                "message": "Wanna be friends?",
+                "id": 300
+            },
+            {
+                "message": "Follow me",
+                "id": 310,
+                "menu": [
+                    {
+                        "message": "Come to my igloo",
+                        "id": 311
+                    },
+                    {
+                        "message": "Party at my place!",
+                        "id": 312
+                    }
+                ]
+            },
+            {
+                "message": "I like ...",
+                "id": 320,
+                "menu": [
+                    {
+                        "message": "I like your outfit!",
+                        "id": 321
+                    },
+                    {
+                        "message": "I like your igloo!",
+                        "id": 322
+                    },
+                    {
+                        "message": "I like your puffles!",
+                        "id": 323
+                    },
+                    {
+                        "message": "I like your hair!",
+                        "id": 324
+                    }
+                ]
+            },
+            {
+                "message": "Thank you",
+                "id": 330,
+                "menu": [
+                    {
+                        "message": "Thanks for playing",
+                        "id": 331
+                    },
+                    {
+                        "message": "Thanks for visiting",
+                        "id": 332
+                    },
+                    {
+                        "message": "No, thank you",
+                        "id": 333
+                    }
+                ]
+            },
+            {
+                "message": "No problem",
+                "id": 340
+            },
+            {
+                "message": "You are ...",
+                "id": 350,
+                "wide": 2,
+                "menu": [
+                    {
+                        "message": "You are great!",
+                        "id": 351
+                    },
+                    {
+                        "message": "You are cool!",
+                        "id": 352
+                    },
+                    {
+                        "message": "You are funny!",
+                        "id": 353
+                    },
+                    {
+                        "message": "You are silly!",
+                        "id": 354
+                    },
+                    {
+                        "message": "You are awesome!",
+                        "id": 355
+                    },
+                    {
+                        "message": "You are a good friend!",
+                        "id": 356
+                    }
+                ]
+            },
+            {
+                "message": "Igloo",
+                "id": 360,
+                "wide": 2,
+                "menu": [
+                    {
+                        "message": "Cool igloo!",
+                        "id": 361
+                    },
+                    {
+                        "message": "Great decorating!",
+                        "id": 362
+                    },
+                    {
+                        "message": "Awesome design",
+                        "id": 363
+                    },
+                    {
+                        "message": "I like your igloo",
+                        "id": 364
+                    },
+                    {
+                        "message": "Great party!",
+                        "id": 365
+                    },
+                    {
+                        "message": "Thanks for coming to my party!",
+                        "id": 366
+                    },
+                    {
+                        "message": "Your puffles look hungry.",
+                        "id": 367
+                    }
+                ]
+            },
+            {
+                "message": "Sorry",
+                "id": 370,
+                "menu": [
+                    {
+                        "message": "Sorry, I am busy",
+                        "id": 371
+                    },
+                    {
+                        "message": "Sorry, I need to go",
+                        "id": 372
+                    },
+                    {
+                        "message": "Please forgive me",
+                        "id": 373
+                    },
+                    {
+                        "message": "I forgive you",
+                        "id": 374
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "message": "Questions",
+        "id": 4,
+        "menu": [
+            {
+                "message": "What?",
+                "id": 400,
+                "wide": 2,
+                "menu": [
+                    {
+                        "message": "What is your favorite animal?",
+                        "id": 401
+                    },
+                    {
+                        "message": "What is your favorite game?",
+                        "id": 402
+                    },
+                    {
+                        "message": "What is your favorite sport?",
+                        "id": 403
+                    },
+                    {
+                        "message": "What is your favorite music?",
+                        "id": 405
+                    },
+                    {
+                        "message": "What are your hobbies?",
+                        "id": 407
+                    }
+                ]
+            },
+            {
+                "message": "Where?",
+                "id": 410,
+                "wide": 2,
+                "menu": [
+                    {
+                        "message": "Where do you want to go?",
+                        "id": 412
+                    },
+                    {
+                        "message": "Where are you going?",
+                        "id": 413
+                    },
+                    {
+                        "message": "Where did you find that?",
+                        "id": 414
+                    },
+                    {
+                        "message": "Where did you find that pin?",
+                        "id": 415
+                    }
+                ]
+            },
+            {
+                "message": "When?",
+                "id": 420,
+                "menu": [
+                    {
+                        "message": "When is your party?",
+                        "id": 421
+                    },
+                    {
+                        "message": "When are rehearsals?",
+                        "id": 422
+                    }
+                ]
+            },
+            {
+                "message": "How are you today?",
+                "id": 430
+            },
+            {
+                "message": "Can I have a tour?",
+                "id": 450
+            },
+            {
+                "message": "EPF",
+                "id": 460,
+                "wide": 2,
+                "menu": [
+                    {
+                        "message": "Psst. I want to be a secret agent. Where’s the HQ?",
+                        "id": 461
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "message": "Answers",
+        "id": 5,
+        "menu": [
+            {
+                "message": "Animals",
+                "id": 10000,
+                "menu": [
+                    {
+                        "message": "Cats",
+                        "id": 10100,
+                        "menu": [
+                            {
+                                "message": "Lion",
+                                "id": 10101
+                            },
+                            {
+                                "message": "Tiger",
+                                "id": 10102
+                            },
+                            {
+                                "message": "Leopard",
+                                "id": 10103
+                            },
+                            {
+                                "message": "Cheetah",
+                                "id": 10104
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Dogs",
+                        "id": 10200,
+                        "menu": [
+                            {
+                                "message": "Beagle",
+                                "id": 10201
+                            },
+                            {
+                                "message": "Collie",
+                                "id": 10202
+                            },
+                            {
+                                "message": "Dalmatian",
+                                "id": 10203
+                            },
+                            {
+                                "message": "Poodle",
+                                "id": 10204
+                            },
+                            {
+                                "message": "Spaniel",
+                                "id": 10205
+                            },
+                            {
+                                "message": "Shepherd",
+                                "id": 10206
+                            },
+                            {
+                                "message": "Terrier",
+                                "id": 10207
+                            },
+                            {
+                                "message": "Retriever",
+                                "id": 10208
+                            },
+                            {
+                                "message": "Wolf",
+                                "id": 10209
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Horses",
+                        "id": 10300
+                    },
+                    {
+                        "message": "Reptiles",
+                        "id": 10400,
+                        "menu": [
+                            {
+                                "message": "Lizard",
+                                "id": 10410
+                            },
+                            {
+                                "message": "Turtle",
+                                "id": 10420
+                            },
+                            {
+                                "message": "Snake",
+                                "id": 10430
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Hamster",
+                        "id": 10500
+                    },
+                    {
+                        "message": "Monkey",
+                        "id": 10600
+                    },
+                    {
+                        "message": "Bears",
+                        "id": 10700
+                    },
+                    {
+                        "message": "Fish",
+                        "id": 10800,
+                        "menu": [
+                            {
+                                "message": "Goldfish",
+                                "id": 10810
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Birds",
+                        "id": 10900,
+                        "menu": [
+                            {
+                                "message": "Penguin",
+                                "id": 10901
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Elephants",
+                        "id": 11000
+                    },
+                    {
+                        "message": "Puffles",
+                        "id": 12000,
+                        "wide": 2,
+                        "menu": [
+                            {
+                                "message": "Cute puffles",
+                                "id": 12001
+                            },
+                            {
+                                "message": "Cool puffles",
+                                "id": 12002
+                            },
+                            {
+                                "message": "Your puffles are hungry",
+                                "id": 12003
+                            },
+                            {
+                                "message": "Let's walk our puffles",
+                                "id": 12004
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "message": "Games",
+                "id": 50000,
+                "menu": [
+                    {
+                        "message": "Astro Barrier",
+                        "id": 51100
+                    },
+                    {
+                        "message": "Aqua Grabber",
+                        "id": 51150
+                    },
+                    {
+                        "message": "Bean Counters",
+                        "id": 51300
+                    },
+                    {
+                        "message": "Cart Surfer",
+                        "id": 51320
+                    },
+                    {
+                        "message": "Catchin Waves",
+                        "id": 51321
+                    },
+                    {
+                        "message": "Find Four",
+                        "id": 51330
+                    },
+                    {
+                        "message": "Hydro-Hopper",
+                        "id": 51200
+                    },
+                    {
+                        "message": "Ice Fishing",
+                        "id": 51350
+                    },
+                    {
+                        "message": "Jet Pack Adventure",
+                        "id": 51360
+                    },
+                    {
+                        "message": "Mancala",
+                        "id": 51400
+                    }
+                ]
+            },
+            {
+                "message": "More Games",
+                "id": 52000,
+                "menu": [
+                    {
+                        "message": "Pizzatron 3000",
+                        "id": 51450
+                    },
+                    {
+                        "message": "Sled Racing",
+                        "id": 51500
+                    },
+                    {
+                        "message": "Puffle Round-Up",
+                        "id": 51600
+                    },
+                    {
+                        "message": "Thin Ice",
+                        "id": 51700
+                    },
+                    {
+                        "message": "Treasure Hunt",
+                        "id": 51750
+                    },
+                    {
+                        "message": "DJ3K",
+                        "id": 51760
+                    }
+                ]
+            },
+            {
+                "message": "Sports",
+                "id": 20000,
+                "menu": [
+                    {
+                        "message": "Hockey",
+                        "id": 20100
+                    },
+                    {
+                        "message": "Baseball",
+                        "id": 20200
+                    },
+                    {
+                        "message": "Basketball",
+                        "id": 20300
+                    },
+                    {
+                        "message": "Football",
+                        "id": 20400
+                    },
+                    {
+                        "message": "Soccer",
+                        "id": 20500
+                    },
+                    {
+                        "message": "Volleyball",
+                        "id": 20600
+                    },
+                    {
+                        "message": "Water sports",
+                        "id": 20700,
+                        "menu": [
+                            {
+                                "message": "Water Ski",
+                                "id": 20710
+                            },
+                            {
+                                "message": "Wakeboard",
+                                "id": 20720
+                            },
+                            {
+                                "message": "Ski Biscuit",
+                                "id": 20730
+                            },
+                            {
+                                "message": "Swimming",
+                                "id": 20740
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Winter Sports",
+                        "id": 20800,
+                        "menu": [
+                            {
+                                "message": "Skiing",
+                                "id": 20810,
+                                "menu": [
+                                    {
+                                        "message": "Cross Country",
+                                        "id": 20811
+                                    },
+                                    {
+                                        "message": "Downhill",
+                                        "id": 20812
+                                    }
+                                ]
+                            },
+                            {
+                                "message": "Sledding",
+                                "id": 20820
+                            },
+                            {
+                                "message": "Snowboard",
+                                "id": 20830
+                            },
+                            {
+                                "message": "Skating",
+                                "id": 20840
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Adventure",
+                        "id": 20900,
+                        "menu": [
+                            {
+                                "message": "Hiking",
+                                "id": 20910
+                            },
+                            {
+                                "message": "Rock Climbing",
+                                "id": 20920
+                            },
+                            {
+                                "message": "Fishing",
+                                "id": 20930
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "message": "Music",
+                "id": 40000,
+                "menu": [
+                    {
+                        "message": "Country",
+                        "id": 41000
+                    },
+                    {
+                        "message": "Jazz",
+                        "id": 42000
+                    },
+                    {
+                        "message": "Rap",
+                        "id": 43000
+                    },
+                    {
+                        "message": "Hip-Hop",
+                        "id": 44000
+                    },
+                    {
+                        "message": "Classical",
+                        "id": 45000
+                    },
+                    {
+                        "message": "Pop",
+                        "id": 46000
+                    },
+                    {
+                        "message": "Rock",
+                        "id": 47000
+                    },
+                    {
+                        "message": "Techno",
+                        "id": 48000
+                    }
+                ]
+            },
+            {
+                "message": "Hobbies",
+                "id": 60000,
+                "menu": [
+                    {
+                        "message": "Reading",
+                        "id": 61000,
+                        "menu": [
+                            {
+                                "message": "Fiction books",
+                                "id": 61100
+                            },
+                            {
+                                "message": "Non-fiction books",
+                                "id": 61200
+                            },
+                            {
+                                "message": "Comics",
+                                "id": 61300
+                            },
+                            {
+                                "message": "Magazines",
+                                "id": 61400
+                            }
+                        ]
+                    },
+                    {
+                        "message": "The Internet",
+                        "id": 62000
+                    },
+                    {
+                        "message": "Dance",
+                        "id": 63000,
+                        "menu": [
+                            {
+                                "message": "Ballet",
+                                "id": 63100
+                            },
+                            {
+                                "message": "Tap dance",
+                                "id": 63200
+                            },
+                            {
+                                "message": "Jazz dance",
+                                "id": 63300
+                            },
+                            {
+                                "message": "Hip Hop dance",
+                                "id": 63400
+                            },
+                            {
+                                "message": "Modern dance",
+                                "id": 63500
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Gymnastics",
+                        "id": 64000
+                    },
+                    {
+                        "message": "Martial Arts",
+                        "id": 65000,
+                        "menu": [
+                            {
+                                "message": "Karate",
+                                "id": 65100
+                            },
+                            {
+                                "message": "Judo",
+                                "id": 65200
+                            },
+                            {
+                                "message": "Tae Kwon Do",
+                                "id": 65300
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Listening to music",
+                        "id": 66000
+                    },
+                    {
+                        "message": "Music Lessons",
+                        "id": 67000,
+                        "menu": [
+                            {
+                                "message": "Playing piano",
+                                "id": 67100
+                            },
+                            {
+                                "message": "Playing guitar",
+                                "id": 67200
+                            },
+                            {
+                                "message": "Playing the drums",
+                                "id": 67300
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Arts and Crafts",
+                        "id": 68000
+                    },
+                    {
+                        "message": "Hanging Out",
+                        "id": 69000
+                    }
+                ]
+            },
+            {
+                "message": "Location",
+                "id": 80000,
+                "menu": [
+                    {
+                        "message": "USA",
+                        "id": 81000
+                    },
+                    {
+                        "message": "Canada",
+                        "id": 82000
+                    },
+                    {
+                        "message": "Mexico",
+                        "id": 82100
+                    },
+                    {
+                        "message": "Central America",
+                        "id": 82200,
+                        "menu": [
+                            {
+                                "message": "Costa Rica",
+                                "id": 82201
+                            },
+                            {
+                                "message": "Haiti",
+                                "id": 82202
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Europe",
+                        "id": 83000,
+                        "menu": [
+                            {
+                                "message": "UK",
+                                "id": 83010,
+                                "menu": [
+                                    {
+                                        "message": "England",
+                                        "id": 83011
+                                    },
+                                    {
+                                        "message": "Scotland",
+                                        "id": 83012
+                                    },
+                                    {
+                                        "message": "Wales",
+                                        "id": 83013
+                                    },
+                                    {
+                                        "message": "Ireland",
+                                        "id": 83014
+                                    }
+                                ]
+                            },
+                            {
+                                "message": "France",
+                                "id": 83020
+                            },
+                            {
+                                "message": "Germany",
+                                "id": 83030
+                            },
+                            {
+                                "message": "Spain",
+                                "id": 83040
+                            },
+                            {
+                                "message": "Italy",
+                                "id": 83050
+                            },
+                            {
+                                "message": "Poland",
+                                "id": 83060
+                            },
+                            {
+                                "message": "Switzerland",
+                                "id": 83070
+                            },
+                            {
+                                "message": "Greece",
+                                "id": 83080
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Asia",
+                        "id": 84000,
+                        "menu": [
+                            {
+                                "message": "China",
+                                "id": 84010
+                            },
+                            {
+                                "message": "India",
+                                "id": 84020
+                            },
+                            {
+                                "message": "Indonesia",
+                                "id": 84030
+                            },
+                            {
+                                "message": "Japan",
+                                "id": 84040
+                            },
+                            {
+                                "message": "Russia",
+                                "id": 84050
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Australia",
+                        "id": 85000,
+                        "menu": [
+                            {
+                                "message": "New South Wales",
+                                "id": 85010
+                            },
+                            {
+                                "message": "Northern Territory",
+                                "id": 85020
+                            },
+                            {
+                                "message": "Queensland",
+                                "id": 85030
+                            },
+                            {
+                                "message": "South Australia",
+                                "id": 85040
+                            },
+                            {
+                                "message": "Tasmania",
+                                "id": 85050
+                            },
+                            {
+                                "message": "Victoria",
+                                "id": 85060
+                            },
+                            {
+                                "message": "Western Australia",
+                                "id": 85070
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Africa",
+                        "id": 86000
+                    },
+                    {
+                        "message": "Middle East",
+                        "id": 87000
+                    },
+                    {
+                        "message": "South America",
+                        "id": 88000,
+                        "menu": [
+                            {
+                                "message": "Argentina",
+                                "id": 88010
+                            },
+                            {
+                                "message": "Brazil",
+                                "id": 88020
+                            },
+                            {
+                                "message": "Chile",
+                                "id": 88030
+                            },
+                            {
+                                "message": "Uruguay",
+                                "id": 88040
+                            },
+                            {
+                                "message": "Paraguay",
+                                "id": 88050
+                            },
+                            {
+                                "message": "Ecuador",
+                                "id": 88060
+                            },
+                            {
+                                "message": "Peru",
+                                "id": 88070
+                            },
+                            {
+                                "message": "Colombia",
+                                "id": 88080
+                            },
+                            {
+                                "message": "Venezuela",
+                                "id": 88090
+                            }
+                        ]
+                    },
+                    {
+                        "message": "Club Penguin",
+                        "id": 89000,
+                        "menu": [
+                            {
+                                "message": "Town Center",
+                                "id": 89010,
+                                "menu": [
+                                    {
+                                        "message": "Coffee Shop",
+                                        "id": 89011
+                                    },
+                                    {
+                                        "message": "Book Room",
+                                        "id": 89012
+                                    },
+                                    {
+                                        "message": "Dance Club",
+                                        "id": 89013
+                                    },
+                                    {
+                                        "message": "Lounge",
+                                        "id": 89014
+                                    },
+                                    {
+                                        "message": "Clothes Shop",
+                                        "id": 89015
+                                    },
+                                    {
+                                        "message": "Boiler Room",
+                                        "id": 89016
+                                    }
+                                ]
+                            },
+                            {
+                                "message": "Ski Village",
+                                "id": 89020,
+                                "menu": [
+                                    {
+                                        "message": "E.P.F.",
+                                        "id": 100154
+                                    },
+                                    {
+                                        "message": "Ski Lodge",
+                                        "id": 89022
+                                    },
+                                    {
+                                        "message": "Lodge Attic",
+                                        "id": 89023
+                                    },
+                                    {
+                                        "message": "Ski Hill",
+                                        "id": 89024
+                                    }
+                                ]
+                            },
+                            {
+                                "message": "The Plaza",
+                                "id": 89030,
+                                "menu": [
+                                    {
+                                        "message": "Pet Shop",
+                                        "id": 89031
+                                    },
+                                    {
+                                        "message": "The Stage",
+                                        "id": 89033
+                                    },
+                                    {
+                                        "message": "Pizza Parlor",
+                                        "id": 89032
+                                    },
+                                    {
+                                        "message": "The Forest",
+                                        "id": 89034
+                                    },
+                                    {
+                                        "message": "The Cove",
+                                        "id": 89035
+                                    }
+                                ]
+                            },
+                            {
+                                "message": "The Beach",
+                                "id": 89040,
+                                "menu": [
+                                    {
+                                        "message": "The Lighthouse",
+                                        "id": 89041
+                                    },
+                                    {
+                                        "message": "Beacon",
+                                        "id": 89042
+                                    },
+                                    {
+                                        "message": "The Migrator",
+                                        "id": 89043
+                                    }
+                                ]
+                            },
+                            {
+                                "message": "Underground",
+                                "id": 89050,
+                                "menu": [
+                                    {
+                                        "message": "The Pool",
+                                        "id": 89051
+                                    },
+                                    {
+                                        "message": "The Mine",
+                                        "id": 89052
+                                    }
+                                ]
+                            },
+                            {
+                                "message": "Other",
+                                "id": 89080,
+                                "menu": [
+                                    {
+                                        "message": "Dock",
+                                        "id": 89081
+                                    },
+                                    {
+                                        "message": "Snow Forts",
+                                        "id": 89082
+                                    },
+                                    {
+                                        "message": "Stadium",
+                                        "id": 89083
+                                    },
+                                    {
+                                        "message": "Iceberg",
+                                        "id": 89084
+                                    },
+                                    {
+                                        "message": "Mine Shack",
+                                        "id": 89085
+                                    }
+                                ]
+                            },
+                            {
+                                "message": "Your igloo",
+                                "id": 89086
+                            },
+                            {
+                                "message": "My igloo",
+                                "id": 89087
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "message": "Mood",
+                "id": 90000,
+                "menu": [
+                    {
+                        "message": "Good",
+                        "id": 90100
+                    },
+                    {
+                        "message": "Great!",
+                        "id": 90200
+                    },
+                    {
+                        "message": "All right",
+                        "id": 90300
+                    },
+                    {
+                        "message": "Not bad",
+                        "id": 90400
+                    }
+                ]
+            },
+            {
+                "message": "Boy",
+                "id": 99998
+            },
+            {
+                "message": "Girl",
+                "id": 99999
+            }
+        ]
+    },
+    {
+        "message": "Game",
+        "id": 6,
+        "action": "game",
+        "wide": 2,
+        "menu": [
+            {
+                "message": "Want to play a game?",
+                "id": 600
+            },
+            {
+                "message": "Want to play Sled Racing?",
+                "id": 601
+            },
+            {
+                "message": "Want to play Mancala?",
+                "id": 602
+            },
+            {
+                "message": "Want to play Find Four?",
+                "id": 603
+            },
+            {
+                "message": "Want to play Hockey?",
+                "id": 604
+            },
+            {
+                "message": "Good game!",
+                "id": 620
+            },
+            {
+                "message": "Good move!",
+                "id": 630
+            },
+            {
+                "message": "Play again?",
+                "id": 640
+            },
+            {
+                "message": "Tag!",
+                "id": 650,
+                "menu": [
+                    {
+                        "message": "Tag, you're it!",
+                        "id": 651
+                    },
+                    {
+                        "message": "You're it!",
+                        "id": 652
+                    }
+                ]
+            },
+            {
+                "message": "Hide and Seek",
+                "id": 660,
+                "wide": 2,
+                "menu": [
+                    {
+                        "message": "I found you!",
+                        "id": 661
+                    },
+                    {
+                        "message": "Ready or not, here I come!",
+                        "id": 662
+                    },
+                    {
+                        "message": "You found me!",
+                        "id": 663
+                    },
+                    {
+                        "message": "10, 9, 8, 7, 6, 5, 4, 3, 2, 1!",
+                        "id": 664
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "message": "Activities",
+        "id": 7,
+        "menu": [
+            {
+                "message": "Tell a joke",
+                "id": 701,
+                "action": "joke"
+            },
+            {
+                "message": "Give a tour",
+                "id": 702,
+                "action": "tour"
+            },
+            {
+                "message": "Contest",
+                "id": 736,
+                "menu": [
+                    {
+                        "message": "Contest at my igloo",
+                        "id": 737
+                    }
+                ]
+            },
+            {
+                "message": "Colors!",
+                "id": 738,
+                "wide": 2,
+                "menu": [
+                    {
+                        "message": "Everyone turn red!",
+                        "id": 739
+                    },
+                    {
+                        "message": "Everyone turn yellow!",
+                        "id": 740
+                    },
+                    {
+                        "message": "Everyone turn blue!",
+                        "id": 741
+                    },
+                    {
+                        "message": "Everyone turn green!",
+                        "id": 742
+                    },
+                    {
+                        "message": "Everyone turn pink!",
+                        "id": 743
+                    },
+                    {
+                        "message": "Everyone turn black!",
+                        "id": 744
+                    },
+                    {
+                        "message": "Everyone turn purple!",
+                        "id": 745
+                    },
+                    {
+                        "message": "Everyone turn orange!",
+                        "id": 746
+                    }
+                ]
+            },
+            {
+                "message": "Time",
+                "id": 750,
+                "menu": [
+                    {
+                        "message": "In 5 minutes",
+                        "id": 751
+                    },
+                    {
+                        "message": "In 10 minutes",
+                        "id": 752
+                    },
+                    {
+                        "message": "In 15 minutes",
+                        "id": 753
+                    },
+                    {
+                        "message": "In 30 minutes",
+                        "id": 754
+                    },
+                    {
+                        "message": "In an hour",
+                        "id": 755
+                    },
+                    {
+                        "message": "Today",
+                        "id": 756
+                    },
+                    {
+                        "message": "Tomorrow",
+                        "id": 757
+                    },
+                    {
+                        "message": "Yesterday",
+                        "id": 758
+                    }
+                ]
+            },
+            {
+                "message": "Days of the week",
+                "id": 790,
+                "menu": [
+                    {
+                        "message": "Monday",
+                        "id": 791
+                    },
+                    {
+                        "message": "Tuesday",
+                        "id": 792
+                    },
+                    {
+                        "message": "Wednesday",
+                        "id": 793
+                    },
+                    {
+                        "message": "Thursday",
+                        "id": 794
+                    },
+                    {
+                        "message": "Friday",
+                        "id": 795
+                    },
+                    {
+                        "message": "Saturday",
+                        "id": 796
+                    },
+                    {
+                        "message": "Sunday",
+                        "id": 797
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "message": "Grub!",
+        "id": 8,
+        "menu": [
+            {
+                "message": "That was not nice",
+                "id": 801
+            },
+            {
+                "message": "Please go away",
+                "id": 802
+            },
+            {
+                "message": "Stop that!",
+                "id": 803
+            },
+            {
+                "message": "Nevermind",
+                "id": 804
+            },
+            {
+                "message": "Aaaaaah!",
+                "id": 805
+            },
+            {
+                "message": "Shiver me timbers",
+                "id": 806
+            }
+        ]
+    },
+    {
+        "message": "Hurray!",
+        "id": 10,
+        "menu": [
+            {
+                "message": "Woo hoo!",
+                "id": 851
+            },
+            {
+                "message": "All right!",
+                "id": 852
+            },
+            {
+                "message": "Yay!",
+                "id": 853
+            },
+            {
+                "message": "Great performance!",
+                "id": 854
+            },
+            {
+                "message": "Great job!",
+                "id": 855
+            }
+        ]
+    },
+    {
+        "message": "Yes",
+        "id": 20
+    },
+    {
+        "message": "No",
+        "id": 21
+    },
+    {
+        "message": "Ok",
+        "id": 22
+    }
+]

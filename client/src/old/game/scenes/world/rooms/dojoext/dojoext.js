@@ -545,6 +545,17 @@ export class DojoCourtyardScene extends RoomScene {
 			"repeat": 0
 		});
 
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "dojoextSlabDoor",
+			"phaserAnimationKey": "dojoextSlabDoorPlay",
+			"textureKey": "dojoext",
+			"framePrefix": "dojoextSlab",
+			"frames": ["Over"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
 		// Creating animations ends here
 
 		// Setting all interactives sprites starts here
@@ -570,10 +581,20 @@ export class DojoCourtyardScene extends RoomScene {
 		});
 		dojoextSlabBtn.on("pointerover", () => {
 			dojoextSlab.play("dojoextSlabOpenPlay");
+			dojoextSlab.chain("dojoextSlabDoorPlay");
 		});
 
 		dojoextSlabBtn.on("pointerout", () => {
+			dojoextSlab.chain();
 			dojoextSlab.play("dojoextSlabClosePlay");
+		});
+
+		dojoextSlabBtn.on("pointerup", () => {
+			if(dojoextSlab.frame.name !== "dojoextSlabOver") {
+				return;
+			}
+
+			this.roomMouseMovement.movePlayer(280, 680);
 		});
 		// All interactive events end here
 

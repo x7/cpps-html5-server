@@ -14,6 +14,7 @@ export const LOGIN_INFORMATION_DOESNT_MATCH = "login_information_doesnt_match";
 
 // Server errors start here
 export const SERVER_FULL = "server_full";
+export const ROOM_NOT_AVAILABLE = "room_not_available";
 // Server errors end here
 
 // Create errors start here
@@ -26,3 +27,7 @@ export const CREATE_PASSWORD_SHORT = "create_password_short";
 // Interface errors start here
 export const FEATURE_NOT_ADDED = "feature_not_added";
 // Interface errors end here
+
+// Catalog errors start here
+export const ITEM_NOT_AVAILABLE = "item_not_available";
+// Catalog errors end here

@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_GIFT_SHOP, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
+import { SCENE_CATALOG_CLOTHING, SCENE_ROOM_GIFT_SHOP, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
@@ -252,7 +252,7 @@ export class GiftShopScene extends RoomScene {
 		});
 
 		shopClothingBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_CLOTHING);
 		});
 
 		shopRedemptionBtn.on("pointerup", () => {

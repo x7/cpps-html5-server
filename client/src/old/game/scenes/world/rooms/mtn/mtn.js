@@ -1,9 +1,8 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
+import { SCENE_CATALOG_MTN, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class SkiHillScene extends RoomScene {
 	constructor() {
@@ -304,11 +303,11 @@ export class SkiHillScene extends RoomScene {
 		});
 
 		mtnMtnCatBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_MTN);
 		});
 
 		mtnMtnCatObjBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_MTN);
 		});
 
 		mtnGameBtn.on("pointerup", () => {

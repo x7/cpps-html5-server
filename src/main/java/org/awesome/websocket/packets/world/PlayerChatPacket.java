@@ -1,16 +1,14 @@
 package org.awesome.websocket.packets.world;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.ModerationOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.game.world.Room;
-import org.awesome.game.world.RoomManager;
+import org.awesome.game.world.GameWorld;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.moderation.ModerationManager;
-import org.awesome.game.world.EmojiManager;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -20,7 +18,7 @@ import java.util.Map;
 import java.util.Optional;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.PLAYER_CHAT)
+@PacketInfo(packetType = PacketTypes.PLAYER_CHAT, old = true)
 public class PlayerChatPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -28,44 +26,43 @@ public class PlayerChatPacket implements PacketHandler {
         Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
         String message = data.get("message").toString();
         String emoji = data.get("emoji").toString();
+        GameWorld world = GameWorld.fromPacket(packet);
 
-        if(!emoji.isEmpty()) {
-            JsonNode emojiNode = EmojiManager.getEmoji(emoji);
-            if(emojiNode == null || !emojiNode.get("available").asBoolean()) {
-                return;
-            }
+        if(!emoji.isEmpty() && !world.isEmoteAvailable(emoji)) {
+            return;
         }
 
         String username = penguinData.get("username").toString();
-        String room = getRoomName(data.get("currentRoom"));
+        String room = getRoomName(world, data.get("currentRoom"));
         String banWord = ChatFilter.findBanWord(message);
-        if(banWord != null) {
+        // TODO: old has no bans yet, its ban words are only blocked
+        if(banWord != null && world == GameWorld.MODERN) {
             String status = handleBanWord(messagingTemplate, username, banWord, message);
             ModerationOperations.addChat(username, room, message, status);
             return;
         }
 
         // if the word is bad we only send it back to the original client not the others
-        if(ChatFilter.isBlocked(message)) {
-            ModerationOperations.addChat(username, room, message, "blocked");
-            sendToSender(messagingTemplate, username, "banned_message", "message", message);
+        if(banWord != null || ChatFilter.isBlocked(message)) {
+            ModerationOperations.addChat(world.getSchema(), username, room, message, "blocked");
+            sendToSender(messagingTemplate, world.getUser(username), "banned_message", "message", message);
             return;
         }
 
         if(!message.isEmpty()) {
-            ModerationOperations.addChat(username, room, message, "sent");
+            ModerationOperations.addChat(world.getSchema(), username, room, message, "sent");
         }
 
         Map<String, Object> chatMessage = new HashMap<>();
         chatMessage.put("penguin", penguinData);
         chatMessage.put("emoji", emoji);
         chatMessage.put("message", message);
-        messagingTemplate.convertAndSend("/client/player_chat", Optional.of(chatMessage));
+        messagingTemplate.convertAndSend(world.getTopic("player_chat"), Optional.of(chatMessage));
     }
 
     // each user gets 3 warnings will save this in a database later so its stored and not reset on each join
-    private String getRoomName(Object roomKey) {
-        Room room = RoomManager.getRoom(String.valueOf(roomKey));
+    private String getRoomName(GameWorld world, Object roomKey) {
+        Room room = world.getRoomManager().getRoom(String.valueOf(roomKey));
         if(room == null) {
             return String.valueOf(roomKey);
         }

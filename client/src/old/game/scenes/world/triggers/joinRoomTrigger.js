@@ -1,15 +1,11 @@
-import { showLoading, switchScene } from "../../loading/loadingHelper.js";
 import { showFeatureNotAdded } from "../../error/errorHelper.js";
+import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket.js";
 
-export function onJoinRoomTrigger(scene, room, x, y) {
-    const nextRoom = scene.sceneManager.get(room);
-    if(nextRoom == null) {
+export function onJoinRoomTrigger(scene, room, x = null, y = null) {
+    if(scene.sceneManager.get(room) == null) {
         showFeatureNotAdded();
         return;
     }
 
-    const text = "Joining " + nextRoom.roomName;
-
-    showLoading(scene, text);
-    switchScene(scene, room, text, { x: x, y: y });
+    sendJoinRoomPacket(room, x, y);
 }

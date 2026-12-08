@@ -77,7 +77,7 @@ public class ModerationManager {
             return null;
         }
 
-        Room room = RoomManager.getRoomByPlayerUsername(onlineName);
+        Room room = RoomManager.MODERN.getRoomByPlayerUsername(onlineName);
         if(room == null) {
             return null;
         }

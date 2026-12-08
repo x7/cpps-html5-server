@@ -1,0 +1,437 @@
+{
+  "TownScene": {
+    "display_name": "Town",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 620,
+    "door_spawns": [
+      [368, 640],
+      [580, 520],
+      [680, 520],
+      [932, 560],
+      [1240, 660]
+    ]
+  },
+  "SnowFortsScene": {
+    "display_name": "Snow Forts",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 960,
+    "spawn_y": 620,
+    "door_spawns": [
+      [360, 520],
+      [560, 400],
+      [1284, 720]
+    ]
+  },
+  "DocksScene": {
+    "display_name": "Dock",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 800,
+    "spawn_y": 400,
+    "door_spawns": [
+      [240, 420],
+      [436, 280],
+      [1200, 400]
+    ]
+  },
+  "BeachScene": {
+    "display_name": "Beach",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 840,
+    "spawn_y": 680,
+    "door_spawns": [
+      [550, 490],
+      [712, 444],
+      [920, 360],
+      [950, 430]
+    ]
+  },
+  "PlazaScene": {
+    "display_name": "Plaza",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 680,
+    "door_spawns": [
+      [264, 676],
+      [384, 620],
+      [582, 588],
+      [840, 500],
+      [1110, 580],
+      [1240, 660]
+    ]
+  },
+  "ForestScene": {
+    "display_name": "Forest",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 430,
+    "door_spawns": [
+      [270, 430],
+      [470, 690],
+      [1190, 750],
+      [1340, 430]
+    ]
+  },
+  "CoveScene": {
+    "display_name": "Cove",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 840,
+    "spawn_y": 480,
+    "door_spawns": [
+      [520, 416]
+    ]
+  },
+  "LightHouseScene": {
+    "display_name": "Lighthouse",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 800,
+    "spawn_y": 600,
+    "door_spawns": [
+      [640, 620],
+      [1360, 730]
+    ]
+  },
+  "BeaconScene": {
+    "display_name": "Beacon",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 720,
+    "spawn_y": 800,
+    "door_spawns": [
+      [350, 810]
+    ]
+  },
+  "IceRinkScene": {
+    "display_name": "Ice Rink",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 780,
+    "spawn_y": 560,
+    "door_spawns": [
+      [780, 340]
+    ]
+  },
+  "StadiumScene": {
+    "display_name": "Stadium",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 770,
+    "spawn_y": 400
+  },
+  "MineShackScene": {
+    "display_name": "Mine Shack",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 680,
+    "door_spawns": [
+      [244, 506],
+      [500, 800]
+    ]
+  },
+  "IceBergScene": {
+    "display_name": "Iceberg",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 640,
+    "spawn_y": 480
+  },
+  "SkiVillageScene": {
+    "display_name": "Ski Village",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 800,
+    "spawn_y": 640,
+    "door_spawns": [
+      [450, 750],
+      [480, 560],
+      [1068, 540],
+      [1152, 510],
+      [1300, 760]
+    ]
+  },
+  "SkiHillScene": {
+    "display_name": "Ski Hill",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 440,
+    "door_spawns": [
+      [840, 320]
+    ]
+  },
+  "DojoCourtyardScene": {
+    "display_name": "Dojo Courtyard",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 780,
+    "spawn_y": 790,
+    "door_spawns": [
+      [260, 720],
+      [780, 640]
+    ]
+  },
+  "SkiLodgeScene": {
+    "display_name": "Ski Lodge",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 580,
+    "door_spawns": [
+      [320, 640],
+      [1146, 562]
+    ]
+  },
+  "AtticScene": {
+    "display_name": "Lodge Attic",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 966,
+    "spawn_y": 560,
+    "door_spawns": [
+      [966, 560]
+    ]
+  },
+  "EverydayPhoningFacilityScene": {
+    "display_name": "Everyday Phoning Facility",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 300,
+    "spawn_y": 610,
+    "door_spawns": [
+      [270, 600]
+    ]
+  },
+  "DojoScene": {
+    "display_name": "Dojo",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 400,
+    "spawn_y": 680,
+    "door_spawns": [
+      [400, 660]
+    ]
+  },
+  "DojoHideoutScene": {
+    "display_name": "Ninja Hideout",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 780,
+    "spawn_y": 790,
+    "door_spawns": [
+      [380, 420]
+    ]
+  },
+  "RecyclingPlantScene": {
+    "display_name": "Recycling Plant",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 260,
+    "spawn_y": 578,
+    "door_spawns": [
+      [240, 560]
+    ]
+  },
+  "MineScene": {
+    "display_name": "Mine",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 720,
+    "spawn_y": 600,
+    "door_spawns": [
+      [308, 554],
+      [800, 400],
+      [1176, 572]
+    ]
+  },
+  "CaveScene": {
+    "display_name": "Underground Pool",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 780,
+    "spawn_y": 700,
+    "door_spawns": [
+      [328, 646],
+      [1180, 614],
+      [1244, 720]
+    ]
+  },
+  "CaveMineScene": {
+    "display_name": "Cave Mine",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 190,
+    "spawn_y": 520,
+    "door_spawns": [
+      [216, 594],
+      [1318, 560]
+    ]
+  },
+  "BoilerRoomScene": {
+    "display_name": "Boiler Room",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 780,
+    "spawn_y": 700,
+    "door_spawns": [
+      [624, 616],
+      [1120, 640]
+    ]
+  },
+  "CoffeeShopScene": {
+    "display_name": "Coffee Shop",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 640,
+    "spawn_y": 480,
+    "door_spawns": [
+      [700, 450],
+      [1120, 800]
+    ]
+  },
+  "BookRoomScene": {
+    "display_name": "Book Room",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 1260,
+    "spawn_y": 560,
+    "door_spawns": [
+      [1200, 580]
+    ]
+  },
+  "DanceClubScene": {
+    "display_name": "Night Club",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 360,
+    "spawn_y": 560,
+    "door_spawns": [
+      [300, 560],
+      [980, 560],
+      [1200, 792]
+    ]
+  },
+  "LoungeScene": {
+    "display_name": "Lounge",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 1180,
+    "spawn_y": 620,
+    "door_spawns": [
+      [860, 600]
+    ]
+  },
+  "GiftShopScene": {
+    "display_name": "Gift Shop",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 1000,
+    "spawn_y": 560,
+    "door_spawns": [
+      [1036, 520]
+    ]
+  },
+  "PetShopScene": {
+    "display_name": "Pet Shop",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 828,
+    "spawn_y": 520,
+    "door_spawns": [
+      [828, 520]
+    ]
+  },
+  "StageScene": {
+    "display_name": "Stage",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 240,
+    "spawn_y": 660,
+    "door_spawns": [
+      [210, 660]
+    ]
+  },
+  "PizzaParlorScene": {
+    "display_name": "Pizza Parlor",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 800,
+    "spawn_y": 556,
+    "door_spawns": [
+      [828, 500]
+    ]
+  },
+  "PirateShipScene": {
+    "display_name": "Migrator",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 920,
+    "spawn_y": 460,
+    "door_spawns": [
+      [740, 520],
+      [830, 496],
+      [880, 600]
+    ]
+  },
+  "ShipHoldScene": {
+    "display_name": "Ship Hold",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 1220,
+    "spawn_y": 780,
+    "door_spawns": [
+      [1184, 528],
+      [1220, 780]
+    ]
+  },
+  "ShipQuartersScene": {
+    "display_name": "Captain's Quarters",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 250,
+    "spawn_y": 450,
+    "door_spawns": [
+      [250, 450]
+    ]
+  },
+  "ShipNestScene": {
+    "display_name": "Crow's Nest",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 786,
+    "spawn_y": 540,
+    "door_spawns": [
+      [786, 540]
+    ]
+  },
+  "HiddenLakeScene": {
+    "display_name": "Hidden Lake",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 314,
+    "spawn_y": 580,
+    "door_spawns": [
+      [200, 550],
+      [440, 320],
+      [1100, 640]
+    ]
+  },
+  "UnderwaterScene": {
+    "display_name": "Underwater",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 190,
+    "spawn_y": 520,
+    "door_spawns": [
+      [540, 474]
+    ]
+  }
+}

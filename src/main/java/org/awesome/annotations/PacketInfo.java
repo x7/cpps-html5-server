@@ -11,4 +11,6 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 public @interface PacketInfo {
     PacketTypes packetType();
+
+    boolean old() default false;
 }
