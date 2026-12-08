@@ -27,6 +27,10 @@ public class RequestHelper {
         return value instanceof String text ? text : "";
     }
 
+    public static boolean getBoolean(Map<String, Object> body, String key) {
+        return Boolean.TRUE.equals(body.get(key));
+    }
+
     public static int getInt(Map<String, Object> body, String key) {
         Object value = body.get(key);
 

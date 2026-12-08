@@ -1,10 +1,11 @@
 import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
-import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
+import { addButtonStates, addHoverAnimation } from '../../../../shared/game/scenes/buttonHelper.js';
 import { restrictInput } from '../inputHelper.js';
 import { loadScene } from '../loading/loadingHelper.js';
-import { setCheckbox, toggleRememberMe, toggleRememberPassword, showPrompt, savePassword, submitLogin } from './loginHelper.js';
+import { setCheckbox, toggleRememberMe, toggleRememberPassword, showPrompt, savePassword, submitLogin, SAVED_CLIENT } from './loginHelper.js';
+import { showFirstView, showNewPlayer, forgetPenguin, dropSavedToken } from '../../../../shared/game/login/savedPenguinViews.js';
 import { SCENE_CREATE, SCENE_LOGIN, SCENE_START_SCREEN } from '../sceneNames.js';
 
 export class LoginScene extends BaseScene {
@@ -18,6 +19,20 @@ export class LoginScene extends BaseScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "login",
 			paths: ["assets/login/login.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "saved",
+			paths: ["assets/login/saved/saved.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.FONT,
+			name: "cpCCFaceFrontBoldItalic",
+			paths: ["assets/fonts/cpCCFaceFrontBoldItalic.ttf"]
 		});
 	}
 
@@ -49,14 +64,6 @@ export class LoginScene extends BaseScene {
 		const loginButton = this.add.image(604, 357, "login", "login/loginButton");
 		loginButton.setOrigin(0, 0);
 
-		// loginRememberMeCheckbox
-		const loginRememberMeCheckbox = this.add.image(544, 218, "login", "login/checkbox");
-		loginRememberMeCheckbox.setOrigin(0, 0);
-
-		// loginRememberPasswordCheckbox
-		const loginRememberPasswordCheckbox = this.add.image(544, 274, "login", "login/checkbox");
-		loginRememberPasswordCheckbox.setOrigin(0, 0);
-
 		// loginLabels
 		const loginLabels = this.add.image(577, 395, "login", "login/labels");
 		loginLabels.setOrigin(0, 0);
@@ -72,6 +79,83 @@ export class LoginScene extends BaseScene {
 		// loginBackHit
 		const loginBackHit = this.add.zone(542.9, 764.9, 432, 72);
 		loginBackHit.setOrigin(0, 0);
+
+		// loginNewPlayer
+		const loginNewPlayer = this.add.container(0, 0, [loginPage, loginCreateAccountOver, loginForgotOver, loginBackOver, loginButton, loginLabels, loginCreateAccountHit, loginForgotHit, loginBackHit]);
+
+		// loginSelectionCards
+		const loginSelectionCards = this.add.container(0, 0);
+
+		// loginSelectionDifferentOver
+		const loginSelectionDifferentOver = this.add.sprite(434, 834, "saved", "saved/differentOver0001");
+		loginSelectionDifferentOver.setOrigin(0, 0);
+		loginSelectionDifferentOver.visible = false;
+
+		// loginSelectionDifferentText
+		const loginSelectionDifferentText = this.add.image(605, 862, "saved", "saved/differentText");
+		loginSelectionDifferentText.setOrigin(0, 0);
+
+		// loginSelectionDifferentHit
+		const loginSelectionDifferentHit = this.add.zone(446.9, 838.8, 632, 72);
+		loginSelectionDifferentHit.setOrigin(0, 0);
+
+		// loginSelection
+		const loginSelection = this.add.container(0, 0, [loginSelectionCards, loginSelectionDifferentOver, loginSelectionDifferentText, loginSelectionDifferentHit]);
+		loginSelection.visible = false;
+
+		// loginPlayerFrame
+		const loginPlayerFrame = this.add.image(236, 90, "saved", "saved/loginCard");
+		loginPlayerFrame.setOrigin(0, 0);
+
+		// loginPlayerCard
+		const loginPlayerCard = this.add.container(0, 0);
+
+		// loginPlayerSignIn
+		const loginPlayerSignIn = this.add.image(781, 431, "saved", "saved/signIn");
+		loginPlayerSignIn.setOrigin(0, 0);
+
+		// loginPlayerForgotOver
+		const loginPlayerForgotOver = this.add.sprite(741, 561, "saved", "saved/linkOver0001");
+		loginPlayerForgotOver.setOrigin(0, 0);
+		loginPlayerForgotOver.visible = false;
+
+		// loginPlayerRemoveOver
+		const loginPlayerRemoveOver = this.add.sprite(741, 621, "saved", "saved/linkOver0001");
+		loginPlayerRemoveOver.setOrigin(0, 0);
+		loginPlayerRemoveOver.visible = false;
+
+		// loginPlayerDifferentOver
+		const loginPlayerDifferentOver = this.add.sprite(432, 835, "saved", "saved/loginDifferentOver0001");
+		loginPlayerDifferentOver.setOrigin(0, 0);
+		loginPlayerDifferentOver.visible = false;
+
+		// loginPlayerStatic
+		const loginPlayerStatic = this.add.image(605, 169, "saved", "saved/loginStatic");
+		loginPlayerStatic.setOrigin(0, 0);
+
+		// loginPlayerForgotHit
+		const loginPlayerForgotHit = this.add.zone(645.5, 564.9, 632, 72);
+		loginPlayerForgotHit.setOrigin(0, 0);
+
+		// loginPlayerRemoveHit
+		const loginPlayerRemoveHit = this.add.zone(645.5, 624.9, 632, 72);
+		loginPlayerRemoveHit.setOrigin(0, 0);
+
+		// loginPlayerDifferentHit
+		const loginPlayerDifferentHit = this.add.zone(444.9, 838.9, 632, 72);
+		loginPlayerDifferentHit.setOrigin(0, 0);
+
+		// loginPlayer
+		const loginPlayer = this.add.container(0, 0, [loginPlayerFrame, loginPlayerCard, loginPlayerSignIn, loginPlayerForgotOver, loginPlayerRemoveOver, loginPlayerDifferentOver, loginPlayerStatic, loginPlayerForgotHit, loginPlayerRemoveHit, loginPlayerDifferentHit]);
+		loginPlayer.visible = false;
+
+		// loginRememberMeCheckbox
+		const loginRememberMeCheckbox = this.add.image(544, 218, "login", "login/checkbox");
+		loginRememberMeCheckbox.setOrigin(0, 0);
+
+		// loginRememberPasswordCheckbox
+		const loginRememberPasswordCheckbox = this.add.image(544, 274, "login", "login/checkbox");
+		loginRememberPasswordCheckbox.setOrigin(0, 0);
 
 		// loginPublicBlocker
 		const loginPublicBlocker = this.add.image(0, 0, "login", "login/blocker");
@@ -196,6 +280,39 @@ export class LoginScene extends BaseScene {
 
 		createAnimation({
 			"scene": this,
+			"logicalAnimationKey": "login_saved_link_over",
+			"phaserAnimationKey": "login_saved_link_over_play",
+			"textureKey": "saved",
+			"framePrefix": "saved/linkOver",
+			"frames": Array.from({ length: 3 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "login_saved_different_over",
+			"phaserAnimationKey": "login_saved_different_over_play",
+			"textureKey": "saved",
+			"framePrefix": "saved/differentOver",
+			"frames": Array.from({ length: 3 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "login_saved_login_different_over",
+			"phaserAnimationKey": "login_saved_login_different_over_play",
+			"textureKey": "saved",
+			"framePrefix": "saved/loginDifferentOver",
+			"frames": Array.from({ length: 3 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
 			"logicalAnimationKey": "login_save_box",
 			"phaserAnimationKey": "login_save_box_play",
 			"textureKey": "login",
@@ -214,6 +331,9 @@ export class LoginScene extends BaseScene {
 		this.publicPrompt = loginPublicPrompt;
 		this.savePrompt = loginSavePrompt;
 		this.saveBox = loginSaveBox;
+		this.loginViews = { newPlayer: loginNewPlayer, selection: loginSelection, player: loginPlayer };
+		this.selectionCards = loginSelectionCards;
+		this.playerCard = loginPlayerCard;
 		// Setting global instances ends here
 
 		// Setting all interactives sprites starts here
@@ -231,6 +351,11 @@ export class LoginScene extends BaseScene {
 		loginNoSaveButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		loginCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		loginLearnMoreButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		loginSelectionDifferentHit.setInteractive({ useHandCursor: true });
+		loginPlayerSignIn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		loginPlayerForgotHit.setInteractive({ useHandCursor: true });
+		loginPlayerRemoveHit.setInteractive({ useHandCursor: true });
+		loginPlayerDifferentHit.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
@@ -241,6 +366,14 @@ export class LoginScene extends BaseScene {
 		addButtonStates(loginNoSaveButton, "login/noSaveButton");
 		addButtonStates(loginCloseButton, "login/closeButton");
 		addButtonStates(loginLearnMoreButton, "login/learnMoreButton");
+		addButtonStates(loginPlayerSignIn, "saved/signIn");
+		addHoverAnimation(loginCreateAccountHit, loginCreateAccountOver, "login_create_account_over_play");
+		addHoverAnimation(loginForgotHit, loginForgotOver, "login_forgot_over_play");
+		addHoverAnimation(loginBackHit, loginBackOver, "login_back_over_play");
+		addHoverAnimation(loginSelectionDifferentHit, loginSelectionDifferentOver, "login_saved_different_over_play");
+		addHoverAnimation(loginPlayerForgotHit, loginPlayerForgotOver, "login_saved_link_over_play");
+		addHoverAnimation(loginPlayerRemoveHit, loginPlayerRemoveOver, "login_saved_link_over_play");
+		addHoverAnimation(loginPlayerDifferentHit, loginPlayerDifferentOver, "login_saved_login_different_over_play");
 
 		loginButton.on("pointerup", () => {
 			submitLogin(this);
@@ -270,39 +403,12 @@ export class LoginScene extends BaseScene {
 			toggleRememberPassword(this);
 		});
 
-		loginCreateAccountHit.on("pointerover", () => {
-			loginCreateAccountOver.visible = true;
-			loginCreateAccountOver.play("login_create_account_over_play");
-		});
-
-		loginCreateAccountHit.on("pointerout", () => {
-			loginCreateAccountOver.visible = false;
-		});
-
 		loginCreateAccountHit.on("pointerup", () => {
 			loadScene(this, SCENE_CREATE, "Loading Create Penguin");
 		});
 
-		loginForgotHit.on("pointerover", () => {
-			loginForgotOver.visible = true;
-			loginForgotOver.play("login_forgot_over_play");
-		});
-
-		loginForgotHit.on("pointerout", () => {
-			loginForgotOver.visible = false;
-		});
-
 		loginForgotHit.on("pointerup", () => {
 			// TODO: open the forgot password page
-		});
-
-		loginBackHit.on("pointerover", () => {
-			loginBackOver.visible = true;
-			loginBackOver.play("login_back_over_play");
-		});
-
-		loginBackHit.on("pointerout", () => {
-			loginBackOver.visible = false;
 		});
 
 		loginBackHit.on("pointerup", () => {
@@ -332,6 +438,26 @@ export class LoginScene extends BaseScene {
 		loginLearnMoreButton.on("pointerup", () => {
 			
 		});
+
+		loginSelectionDifferentHit.on("pointerup", () => {
+			showNewPlayer(this, SAVED_CLIENT);
+		});
+
+		loginPlayerSignIn.on("pointerup", () => {
+			submitLogin(this);
+		});
+
+		loginPlayerForgotHit.on("pointerup", () => {
+			// TODO: open the forgot password page
+		});
+
+		loginPlayerRemoveHit.on("pointerup", () => {
+			forgetPenguin(this, SAVED_CLIENT);
+		});
+
+		loginPlayerDifferentHit.on("pointerup", () => {
+			showNewPlayer(this, SAVED_CLIENT);
+		});
 		// All interactive events end here
 
 		// Dom elements events start here
@@ -345,6 +471,10 @@ export class LoginScene extends BaseScene {
 			}
 		});
 
+		loginPasswordInput.node.addEventListener("beforeinput", () => {
+			dropSavedToken(this, SAVED_CLIENT);
+		});
+
 		loginPasswordInput.node.addEventListener("keydown", (event) => {
 			if(event.key == "Enter") {
 				submitLogin(this);
@@ -352,6 +482,6 @@ export class LoginScene extends BaseScene {
 		});
 		// Dom elements events end here
 
-		loginUsernameInput.node.focus();
+		showFirstView(this, SAVED_CLIENT);
 	}
 }

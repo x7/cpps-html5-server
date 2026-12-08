@@ -33,3 +33,14 @@ export function setHitBar(button, x, y, width, height) {
         useHandCursor: true
     });
 }
+
+export function addHoverAnimation(hit, over, animKey) {
+    hit.on("pointerover", () => {
+        over.visible = true;
+        over.play(animKey);
+    });
+
+    hit.on("pointerout", () => {
+        over.visible = false;
+    });
+}

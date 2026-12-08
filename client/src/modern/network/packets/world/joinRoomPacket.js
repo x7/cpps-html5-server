@@ -9,6 +9,7 @@ import { clearChatLog } from "../../../game/scenes/interfaces/interfaceHelper.js
 import eventEmitter from "../../../util/eventEmitter.js";
 import { getSceneManager } from "../../../main.js";
 import { displayError } from "../../../game/scenes/error/errorHelper.js";
+import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js";
 
 let joiningRoom = null;
 
@@ -36,6 +37,7 @@ export function receiveJoinRoomPacket(response) {
     const penguin = ClientPenguin.getClient();
 
     penguin.setOutfit(roomData.color, roomData.items);
+    saveRoomPenguin(roomData.color, roomData.items);
     penguin.setMember(roomData.member);
     penguin.setCoins(roomData.coins);
     clearChatLog(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG));

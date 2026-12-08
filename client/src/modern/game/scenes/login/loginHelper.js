@@ -1,10 +1,41 @@
 import { connect, getManager } from "../../../network/network.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { displayError } from "../error/errorHelper";
-import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED } from "../error/errorTypes";
+import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
-import { SCENE_LOGIN, SCENE_SERVER_SELECTION } from "../sceneNames.js";
+import { SCENE_LOGIN, SCENE_SERVER_SELECTION, SCENE_START_SCREEN } from "../sceneNames.js";
 import { getApiUrl } from "../../../../shared/network/serverUrl";
+import { getColorTint, loadClothingTexture } from "../../penguin/penguinClothing.js";
+import { getLoginRequest, rememberLogin } from "../../../../shared/game/login/savedPenguins.js";
+import { dropSavedToken } from "../../../../shared/game/login/savedPenguinViews.js";
+
+const FIELD_SPOTS = {
+    newPlayer: {
+        rememberMe: { x: 544.5, y: 278.4 },
+        rememberPassword: { x: 544.5, y: 334.4 },
+        password: { x: 833, y: 246.4 }
+    },
+    player: {
+        rememberMe: { x: 792.3, y: 290 },
+        rememberPassword: { x: 792.3, y: 346 },
+        password: { x: 989, y: 239.8 }
+    }
+};
+
+export const SAVED_CLIENT = {
+    game: "modern",
+    font: "cpCCComicrazyBoldItal",
+    tint: getColorTint,
+    loadTexture: loadClothingTexture,
+    placeFields: placeSavedFields,
+    setFields: setSavedFields,
+    clearPassword: (scene) => {
+        scene.password = "";
+        scene.hiddenPassword = "";
+        scene.passwordInput.node.value = "";
+    },
+    goToStart
+};
 
 export async function login({ username, password, scene }) {
     const validUsername = validateUsername(username);
@@ -22,19 +53,23 @@ export async function login({ username, password, scene }) {
     hideDomElements(scene);
     displayLoading(SCENE_LOGIN, `Logging in as ${username}`);
 
+    const rememberPassword = scene.login_remember_password_checkbox_ticked.visible;
+    const loginRequest = getLoginRequest(scene, username, password, rememberPassword);
+
     try {
-        const request = await fetch(getApiUrl("login"), {
+        const request = await fetch(getApiUrl(loginRequest.path), {
             method: 'POST',
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                "username": username,
-                "password": password
-            })
+            body: JSON.stringify(loginRequest.body)
         });
 
         const response = await request.json();
+
+        if(response.errorKey == LOGIN_INFORMATION_DOESNT_MATCH) {
+            dropSavedToken(scene, SAVED_CLIENT);
+        }
 
         if(request.status !== 200) {
             removeLoading({
@@ -53,6 +88,7 @@ export async function login({ username, password, scene }) {
         const expirationDate = response.data.expire_data;
 
         await connect(username);
+        rememberLogin(scene, SAVED_CLIENT.game, username, response.data, scene.login_remember_me_computer_checkbox_ticked.visible);
 
         const networkManager = getManager();
         const connection = networkManager.getClient();
@@ -116,5 +152,54 @@ export function enableRememberMeBoxes(scene) {
 
     if(!scene.login_remember_password_checkbox_ticked.visible) {
         scene.login_remember_password_checkbox_ticked.visible = true;
+    }
+}
+
+export function goToStart() {
+    displayLoading(SCENE_LOGIN, "Loading Start");
+    removeLoading({
+        currentScene: SCENE_LOGIN,
+        goToScene: SCENE_START_SCREEN,
+        goToSceneText: null,
+        callback: null
+    });
+}
+
+function placeSavedFields(scene, view) {
+    const spots = FIELD_SPOTS[view];
+    scene.penguinInput.setVisible(view == "newPlayer");
+    scene.passwordInput.setVisible(spots != null);
+    setChecked(scene.rememberMeChecks, null);
+    setChecked(scene.rememberPasswordChecks, null);
+    if(spots == null) {
+        return;
+    }
+
+    moveChecks(scene.rememberMeChecks, spots.rememberMe);
+    moveChecks(scene.rememberPasswordChecks, spots.rememberPassword);
+    scene.passwordInput.setPosition(spots.password.x, spots.password.y);
+}
+
+function setSavedFields(scene, username, password, remember, rememberPassword) {
+    scene.username = username;
+    scene.password = password;
+    scene.hiddenPassword = "*".repeat(password.length);
+    scene.penguinInput.node.value = username;
+    scene.passwordInput.node.value = scene.hiddenPassword;
+    setChecked(scene.rememberMeChecks, remember);
+    setChecked(scene.rememberPasswordChecks, rememberPassword);
+
+    const input = username ? scene.passwordInput : scene.penguinInput;
+    input.node.focus();
+}
+
+function setChecked(checks, checked) {
+    checks[0].visible = checked === false;
+    checks[1].visible = checked === true;
+}
+
+function moveChecks(checks, spot) {
+    for(const check of checks) {
+        check.setPosition(spot.x, spot.y);
     }
 }

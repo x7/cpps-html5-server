@@ -4,6 +4,7 @@ import { hideLoading, showLoading, switchScene } from "../../../game/scenes/load
 import { getSceneManager } from "../../../main.js";
 import { PACKET_JOIN_ROOM, PACKET_LEAVE_ROOM } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js";
 
 let joiningRoom = null;
 
@@ -29,6 +30,7 @@ export function receiveJoinRoomPacket(response) {
     client.setColor(roomData.color);
     client.setMember(roomData.member);
     client.setItems(roomData.items);
+    saveRoomPenguin(roomData.color, roomData.items);
     client.setCoins(roomData.coins);
     client.setCurrentRoom(roomData.room);
 
