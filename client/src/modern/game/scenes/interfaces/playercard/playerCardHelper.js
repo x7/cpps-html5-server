@@ -8,9 +8,23 @@ import { WORLD_SLOTS, getColorTint, loadClothingTexture, loadImageTexture } from
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
 import { resetInventoryPage } from "./inventoryHelper";
 
+let cardPosition = { x: 0, y: 0 };
+
+export function placePlayerCard(container) {
+    container.setPosition(cardPosition.x, cardPosition.y);
+}
+
+export function movePlayerCard(container, x, y) {
+    container.setPosition(x, y);
+    cardPosition = { x: x, y: y };
+}
+
 export function showPlayerCard(username, isMine) {
     const sceneManager = getSceneManager();
     const data = { username: username, isMine: isMine, launchScene: true };
+    if(getOpenPlayerCard(username) != null) {
+        return;
+    }
 
     if(sceneManager.isActive(SCENE_INTERFACE_PLAYER_CARD)) {
         sceneManager.restart(SCENE_INTERFACE_PLAYER_CARD, data);

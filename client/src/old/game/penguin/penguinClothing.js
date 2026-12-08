@@ -35,8 +35,8 @@ export function loadSpriteItem(scene, itemId, callback) {
     loadClothingTexture(scene, `clothing_${itemId}`, `${path}/${itemId}.json`, path, callback);
 }
 
-export function loadItemIcon(scene, itemId, callback) {
-    loadClothingTexture(scene, `icons_${itemId}`, `assets/clothing/icons/${itemId}.json`, "assets/clothing/icons", callback);
+export function loadItemIcon(scene, itemId, callback, folder = "icons") {
+    loadClothingTexture(scene, `${folder}_${itemId}`, `assets/clothing/${folder}/${itemId}.json`, `assets/clothing/${folder}`, callback);
 }
 
 export function getItemFrame(texture, itemId, bodyFrame) {

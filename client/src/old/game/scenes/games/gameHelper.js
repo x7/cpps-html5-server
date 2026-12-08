@@ -1,0 +1,32 @@
+import { hideInputs, showInputs } from '../inputHelper.js';
+
+export function hideRoom(scene) {
+    scene.pausedSounds = scene.sound.getAllPlaying();
+    for(const sound of scene.pausedSounds) {
+        sound.pause();
+    }
+
+    scene.hiddenScenes = [];
+    for(const otherScene of scene.scene.manager.getScenes(true)) {
+        if(otherScene === scene || !otherScene.sys.settings.visible) {
+            continue;
+        }
+
+        otherScene.sys.setVisible(false);
+        scene.hiddenScenes.push(otherScene);
+    }
+
+    hideInputs(scene.game);
+}
+
+export function showRoom(scene) {
+    for(const sound of scene.pausedSounds) {
+        sound.resume();
+    }
+
+    for(const hiddenScene of scene.hiddenScenes) {
+        hiddenScene.sys.setVisible(true);
+    }
+
+    showInputs(scene.game);
+}

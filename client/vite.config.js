@@ -2,7 +2,6 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const GAMES = ["modern", "old"];
-const DEFAULT_GAME = "modern";
 
 function findGame(path, host) {
     const name = path.split("/")[1];
@@ -25,14 +24,13 @@ const sitePages = {
         server.middlewares.use((request, response, next) => {
             const [path, query] = request.url.split("?");
             const game = findGame(path, request.headers.host ?? "");
+            const search = query ? `?${query}` : "";
             if(game == null && path === "/") {
-                response.writeHead(302, { Location: `/${DEFAULT_GAME}/` });
-                response.end();
-                return;
+                request.url = "/src/home/index.html" + search;
             }
 
             if(game != null) {
-                request.url = `/src/${game}/index.html` + (query ? `?${query}` : "");
+                request.url = `/src/${game}/index.html` + search;
             }
 
             if(path.startsWith("/admin") && !path.includes(".") && path !== "/admin/") {
@@ -44,7 +42,7 @@ const sitePages = {
     },
     generateBundle(options, bundle) {
         for(const file of Object.values(bundle)) {
-            file.fileName = file.fileName.replace(/^src\/(\w+)\/index\.html$/, "$1/index.html");
+            file.fileName = file.fileName.replace(/^src\/home\/index\.html$/, "index.html").replace(/^src\/(\w+)\/index\.html$/, "$1/index.html");
         }
     }
 };
@@ -60,6 +58,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 ...Object.fromEntries(GAMES.map((game) => [game, `src/${game}/index.html`])),
+                home: "src/home/index.html",
                 admin: "admin/index.html"
             }
         }

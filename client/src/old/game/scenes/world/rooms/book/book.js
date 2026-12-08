@@ -3,6 +3,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { onGameTrigger } from '../../triggers/gameTrigger.js';
 
 export class BookRoomScene extends RoomScene {
 	constructor() {
@@ -526,6 +527,26 @@ export class BookRoomScene extends RoomScene {
 		bookFrameBtn.on("pointerup", () => {
 			showFeatureNotAdded();
 		});
+		bookGameBtn.on("pointerup", () => {
+			onGameTrigger(this, "mancala");
+		});
+
+		bookGameBtn2.on("pointerup", () => {
+			onGameTrigger(this, "mancala");
+		});
+
+		bookGameBtn3.on("pointerup", () => {
+			onGameTrigger(this, "mancala");
+		});
+
+		bookGameBtn4.on("pointerup", () => {
+			onGameTrigger(this, "mancala");
+		});
+
+		bookGameBtn5.on("pointerup", () => {
+			onGameTrigger(this, "mancala");
+		});
+
 		bookGameBtn2.on("pointerover", () => {
 			bookTable100States.setFrame("bookTable100States0002");
 		});

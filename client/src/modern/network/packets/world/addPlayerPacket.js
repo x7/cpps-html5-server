@@ -1,21 +1,37 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import ServerPenguin from "../../../game/penguin/serverPenguin";
 import { roomManager } from "../../../game/rooms/roomManager";
-import { parsePacket } from "../packetUtil";
+import { isCurrentRoom, parsePacket } from "../packetUtil";
 
 export function receiveAddPlayerPacket(response) {
     const packet = parsePacket(response.body);
-    if(packet.username === ClientPenguin.getClient().getUsername()) {
+    if(packet.username === ClientPenguin.getClient().getUsername() || !isCurrentRoom(packet)) {
         return;
     }
 
-    const room = roomManager.getRoom();
-    if(room == null) {
+    addServerPlayer(roomManager.getRoom(), packet);
+}
+
+export function addServerPlayer(room, data) {
+    room.removeByUsername(data.username);
+    if(!room.isSpawned()) {
+        room.addWaiting(data);
         return;
     }
 
-    const penguin = new ServerPenguin(packet.username);
-    penguin.setOutfit(packet.color, packet.items);
-    penguin.setMember(packet.member);
-    room.addPlayer(penguin, packet.x, packet.y, false, room.getRoomName());
+    const penguin = new ServerPenguin(data.username);
+    penguin.setOutfit(data.color, data.items);
+    penguin.setMember(data.member);
+    room.addPlayer(penguin, data.x, data.y, false, room.getRoomName());
+
+    const animation = data.animation;
+    if(animation != null) {
+        penguin.playAnimation(animation.animationKey, animation.body, animation.overlay);
+    }
+}
+
+export function spawnWaitingPlayers(room) {
+    for(const data of room.takeWaiting()) {
+        addServerPlayer(room, data);
+    }
 }

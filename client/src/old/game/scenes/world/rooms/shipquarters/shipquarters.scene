@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 819,
+ "nextId": 827,
  "objects": [
   {
    "id": "o1",
@@ -15177,6 +15177,166 @@
   },
   {
    "id": "o760",
+   "name": "shipquartersTable300Trigger",
+   "x": 429.3,
+   "y": 579.01,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.1,
+   "scaleY": 1.1,
+   "type": "image",
+   "asset": "assets/shipquarters.json",
+   "frame": "DefineSprite_334",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o761",
+   "name": "shipquartersTable301Trigger",
+   "x": 671.3,
+   "y": 613.01,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.1,
+   "scaleY": 1.1,
+   "type": "image",
+   "asset": "assets/shipquarters.json",
+   "frame": "DefineSprite_334",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o762",
+   "name": "shipquartersTable302Trigger",
+   "x": 907.3,
+   "y": 597.01,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.1,
+   "scaleY": 1.1,
+   "type": "image",
+   "asset": "assets/shipquarters.json",
+   "frame": "DefineSprite_334",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o763",
+   "name": "shipquartersTable303Trigger",
+   "x": 149.4,
+   "y": 704.91,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.1,
+   "scaleY": 1.1,
+   "type": "image",
+   "asset": "assets/shipquarters.json",
+   "frame": "DefineSprite_334",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o764",
+   "name": "shipquartersTable304Trigger",
+   "x": 381.34,
+   "y": 742.81,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.2824,
+   "scaleY": 1.2022,
+   "type": "image",
+   "asset": "assets/shipquarters.json",
+   "frame": "DefineSprite_334",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o765",
+   "name": "shipquartersTable305Trigger",
+   "x": 657.4,
+   "y": 770.91,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.2952,
+   "scaleY": 1.1,
+   "type": "image",
+   "asset": "assets/shipquarters.json",
+   "frame": "DefineSprite_334",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o766",
+   "name": "shipquartersTable306Trigger",
+   "x": 957.23,
+   "y": 746.93,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.1972,
+   "scaleY": 1.1404,
+   "type": "image",
+   "asset": "assets/shipquarters.json",
+   "frame": "DefineSprite_334",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o767",
+   "name": "shipquartersTable307Trigger",
+   "x": 1171.3,
+   "y": 675.01,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.1,
+   "scaleY": 1.1,
+   "type": "image",
+   "asset": "assets/shipquarters.json",
+   "frame": "DefineSprite_334",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o768",
    "name": "shipquarters218",
    "x": 902.4,
    "y": 297.8,
@@ -15196,7 +15356,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o761",
+   "id": "o769",
    "name": "shipquarters271",
    "x": 196.3,
    "y": 79.5,
@@ -15216,7 +15376,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o762",
+   "id": "o770",
    "name": "shipquartersGameBtnUp",
    "x": 403.4,
    "y": 584.3,
@@ -15236,7 +15396,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o763",
+   "id": "o771",
    "name": "shipquartersGameBtnDownOver",
    "x": 396.71,
    "y": 582.11,
@@ -15256,7 +15416,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o764",
+   "id": "o772",
    "name": "shipquartersGameBtnDownOver2",
    "x": 434.74,
    "y": 589.54,
@@ -15276,7 +15436,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o765",
+   "id": "o773",
    "name": "shipquarters221",
    "x": 536.1,
    "y": 390.3,
@@ -15296,7 +15456,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o766",
+   "id": "o774",
    "name": "shipquarters212",
    "x": 1169.9,
    "y": 239.6,
@@ -15316,7 +15476,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o767",
+   "id": "o775",
    "name": "shipquarters231",
    "x": 237.4,
    "y": 371,
@@ -15336,7 +15496,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o768",
+   "id": "o776",
    "name": "shipquarters249",
    "x": 824.1,
    "y": 375.4,
@@ -15356,7 +15516,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o769",
+   "id": "o777",
    "name": "shipquarters223",
    "x": 594.6,
    "y": 424.8,
@@ -15376,7 +15536,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o770",
+   "id": "o778",
    "name": "shipquarters214",
    "x": 1408.9,
    "y": 325.9,
@@ -15396,7 +15556,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o771",
+   "id": "o779",
    "name": "shipquarters225",
    "x": 677.5,
    "y": 441.8,
@@ -15416,7 +15576,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o772",
+   "id": "o780",
    "name": "shipquarters207",
    "x": -3,
    "y": 80.3,
@@ -15436,7 +15596,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o773",
+   "id": "o781",
    "name": "shipquarters269",
    "x": 484.8,
    "y": 371.2,
@@ -15456,7 +15616,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o774",
+   "id": "o782",
    "name": "shipquarters216",
    "x": 1408.7,
    "y": 436.2,
@@ -15476,7 +15636,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o775",
+   "id": "o783",
    "name": "shipquartersTable300",
    "x": 632.3055,
    "y": 581.61,
@@ -15496,7 +15656,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o776",
+   "id": "o784",
    "name": "shipquartersGameBtn",
    "x": 407,
    "y": 589,
@@ -15516,7 +15676,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o777",
+   "id": "o785",
    "name": "shipquartersGameBtn2Up",
    "x": 662.2,
    "y": 621.6,
@@ -15536,7 +15696,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o778",
+   "id": "o786",
    "name": "shipquartersGameBtn2DownOver",
    "x": 656.21,
    "y": 616.11,
@@ -15556,7 +15716,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o779",
+   "id": "o787",
    "name": "shipquartersGameBtn2DownOver2",
    "x": 677.24,
    "y": 622.54,
@@ -15576,7 +15736,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o780",
+   "id": "o788",
    "name": "shipquarters242",
    "x": -11.5,
    "y": 442.1,
@@ -15596,7 +15756,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o781",
+   "id": "o789",
    "name": "shipquarters260",
    "x": 1156.4,
    "y": 434.7,
@@ -15616,7 +15776,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o782",
+   "id": "o790",
    "name": "shipquartersTable302",
    "x": 1106.4515,
    "y": 585.656,
@@ -15636,7 +15796,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o783",
+   "id": "o791",
    "name": "shipquartersGameBtn3",
    "x": 899.1,
    "y": 604.1,
@@ -15656,7 +15816,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o784",
+   "id": "o792",
    "name": "shipquartersGameBtn4Up",
    "x": 130.7,
    "y": 700.8,
@@ -15676,7 +15836,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o785",
+   "id": "o793",
    "name": "shipquartersGameBtn4DownOver",
    "x": 124.31,
    "y": 694.01,
@@ -15696,7 +15856,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o786",
+   "id": "o794",
    "name": "shipquartersGameBtn4DownOver2",
    "x": 149.24,
    "y": 707.34,
@@ -15716,7 +15876,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o787",
+   "id": "o795",
    "name": "shipquartersTable301",
    "x": 866.4036,
    "y": 616.11,
@@ -15736,7 +15896,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o788",
+   "id": "o796",
    "name": "shipquartersGameBtn2",
    "x": 663.1,
    "y": 624.1,
@@ -15756,7 +15916,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o789",
+   "id": "o797",
    "name": "shipquartersGameBtn3Up",
    "x": 896.2,
    "y": 591.8,
@@ -15776,7 +15936,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o790",
+   "id": "o798",
    "name": "shipquartersGameBtn3DownOver",
    "x": 890.11,
    "y": 585.656,
@@ -15796,7 +15956,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o791",
+   "id": "o799",
    "name": "shipquartersGameBtn3DownOver2",
    "x": 920.34,
    "y": 595.84,
@@ -15816,7 +15976,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o792",
+   "id": "o800",
    "name": "shipquarters263",
    "x": 1390.2,
    "y": 622.9,
@@ -15836,7 +15996,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o793",
+   "id": "o801",
    "name": "shipquartersTable307",
    "x": 1378.8935,
    "y": 672.11,
@@ -15856,7 +16016,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o794",
+   "id": "o802",
    "name": "shipquartersGameBtn8",
    "x": 1158.9,
    "y": 678.8,
@@ -15876,7 +16036,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o795",
+   "id": "o803",
    "name": "shipquartersTable303",
    "x": 351.8915,
    "y": 694.01,
@@ -15896,7 +16056,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o796",
+   "id": "o804",
    "name": "shipquartersGameBtn4",
    "x": 132.6,
    "y": 702.3,
@@ -15916,7 +16076,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o797",
+   "id": "o805",
    "name": "shipquartersGameBtn5Up",
    "x": 368.2,
    "y": 730.1,
@@ -15936,7 +16096,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o798",
+   "id": "o806",
    "name": "shipquartersGameBtn5DownOver",
    "x": 361.21,
    "y": 722.692,
@@ -15956,7 +16116,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o799",
+   "id": "o807",
    "name": "shipquartersGameBtn5DownOver2",
    "x": 381.74,
    "y": 743.64,
@@ -15976,7 +16136,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o800",
+   "id": "o808",
    "name": "shipquarters265",
    "x": 1406.5,
    "y": 652.5,
@@ -15996,7 +16156,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o801",
+   "id": "o809",
    "name": "shipquartersTable304",
    "x": 607.7654,
    "y": 722.692,
@@ -16016,7 +16176,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o802",
+   "id": "o810",
    "name": "shipquartersGameBtn5",
    "x": 370.1,
    "y": 733.4,
@@ -16036,7 +16196,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o803",
+   "id": "o811",
    "name": "shipquartersGameBtn6Up",
    "x": 639.4,
    "y": 767.9,
@@ -16056,7 +16216,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o804",
+   "id": "o812",
    "name": "shipquartersGameBtn6DownOver",
    "x": 632.11,
    "y": 761.61,
@@ -16076,7 +16236,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o805",
+   "id": "o813",
    "name": "shipquartersGameBtn6DownOver2",
    "x": 662.34,
    "y": 767.74,
@@ -16096,7 +16256,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o806",
+   "id": "o814",
    "name": "shipquartersTable306",
    "x": 1177.1831,
    "y": 730.61,
@@ -16116,7 +16276,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o807",
+   "id": "o815",
    "name": "shipquartersGameBtn7",
    "x": 939.8,
    "y": 738.3,
@@ -16136,7 +16296,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o808",
+   "id": "o816",
    "name": "shipquartersGameBtn8Up",
    "x": 1156,
    "y": 678.3,
@@ -16156,7 +16316,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o809",
+   "id": "o817",
    "name": "shipquartersGameBtn8DownOver",
    "x": 1149.51,
    "y": 672.11,
@@ -16176,7 +16336,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o810",
+   "id": "o818",
    "name": "shipquartersGameBtn8Up2",
    "x": 1297.4,
    "y": 713.7,
@@ -16196,7 +16356,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o811",
+   "id": "o819",
    "name": "shipquartersGameBtn8DownOver2",
    "x": 1170.24,
    "y": 683.44,
@@ -16216,7 +16376,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o812",
+   "id": "o820",
    "name": "shipquarters267",
    "x": 1432.8,
    "y": 735.9,
@@ -16236,7 +16396,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o813",
+   "id": "o821",
    "name": "shipquartersTable305",
    "x": 891.5674,
    "y": 761.61,
@@ -16256,7 +16416,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o814",
+   "id": "o822",
    "name": "shipquartersGameBtn6",
    "x": 640.3,
    "y": 769.4,
@@ -16276,7 +16436,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o815",
+   "id": "o823",
    "name": "shipquartersGameBtn7Up",
    "x": 938.9,
    "y": 737.8,
@@ -16296,7 +16456,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o816",
+   "id": "o824",
    "name": "shipquartersGameBtn7DownOver",
    "x": 932.01,
    "y": 730.61,
@@ -16316,7 +16476,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o817",
+   "id": "o825",
    "name": "shipquartersGameBtn7Up2",
    "x": 1071.4,
    "y": 786.6,
@@ -16336,7 +16496,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o818",
+   "id": "o826",
    "name": "shipquartersGameBtn7DownOver2",
    "x": 950.34,
    "y": 747.44,

@@ -40,6 +40,12 @@ export class PizzaParlorScene extends RoomScene {
 	}
 
 	createContent() {
+		// pizzaEdges
+		const pizzaEdges = this.add.image(0, 0, "pizza", "pizzaBackgroundIdle0001");
+		pizzaEdges.setOrigin(0, 0);
+		pizzaEdges.scaleX = 1.0026;
+		pizzaEdges.scaleY = 1.0042;
+
 		// pizzaBackground
 		const pizzaBackground = this.add.image(4, 2.001, "pizza", "pizzaBackgroundIdle0001");
 		pizzaBackground.setOrigin(0, 0);

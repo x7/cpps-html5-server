@@ -19,6 +19,7 @@ export class RoomScene extends BaseScene {
         this.triggers = [];
         this.hitTriggers = [];
         this.triggerSteps = {};
+        this.triggerWalks = {};
         this.physicsSteps = 0;
         this.startUpdate = false;
     }

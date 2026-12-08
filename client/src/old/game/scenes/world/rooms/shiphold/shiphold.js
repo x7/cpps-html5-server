@@ -1,6 +1,7 @@
+import Phaser from 'phaser';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from '../../../sceneNames.js';
+import { SCENE_CATALOG_PIRATE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
@@ -126,6 +127,8 @@ export class ShipHoldScene extends RoomScene {
 		shipholdCatalogueBtnUp.setOrigin(0, 0);
 		shipholdCatalogueBtnUp.scaleX = 1.0809;
 		shipholdCatalogueBtnUp.scaleY = 1.0809;
+		shipholdCatalogueBtnUp.setTintMode(Phaser.TintModes.FILL);
+		shipholdCatalogueBtnUp.setTint(0xffffff);
 		shipholdCatalogueBtnUp.setDepth(FOREGROUND_DEPTH);
 
 		// shipholdCatalogueBtnDownOver
@@ -134,6 +137,8 @@ export class ShipHoldScene extends RoomScene {
 		shipholdCatalogueBtnDownOver.scaleX = 1.0809;
 		shipholdCatalogueBtnDownOver.scaleY = 1.0809;
 		shipholdCatalogueBtnDownOver.angle = -15.0001;
+		shipholdCatalogueBtnDownOver.setTintMode(Phaser.TintModes.FILL);
+		shipholdCatalogueBtnDownOver.setTint(0xffffff);
 		shipholdCatalogueBtnDownOver.visible = false;
 		shipholdCatalogueBtnDownOver.setDepth(FOREGROUND_DEPTH);
 
@@ -178,7 +183,7 @@ export class ShipHoldScene extends RoomScene {
 		shipholdPirateTrigger.setOrigin(0, 0);
 		shipholdPirateTrigger.alpha = 0.001;
 		this.triggers.push([shipholdPirateTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_PIRATE);
 		}]);
 
 		// shipholdDoorExit
@@ -229,7 +234,7 @@ export class ShipHoldScene extends RoomScene {
 		});
 
 		shipholdCatalogueBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_PIRATE);
 		});
 		// All interactive events end here
 

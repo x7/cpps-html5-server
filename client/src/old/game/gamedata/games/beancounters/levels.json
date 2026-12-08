@@ -1,0 +1,167 @@
+{
+    "normal": [
+        {"bagsToUnload": 20, "points": {"caught": 2, "stacked": 3}},
+        {"bagsToUnload": 30, "points": {"caught": 4, "stacked": 6}},
+        {"bagsToUnload": 40, "points": {"caught": 6, "stacked": 9}},
+        {"bagsToUnload": 50, "points": {"caught": 8, "stacked": 12}},
+        {"bagsToUnload": 60, "points": {"caught": 10, "stacked": 15}}
+    ],
+    "hard": [
+        {
+            "colors": "monochrome",
+            "bagsToUnload": 20,
+            "shields": 0,
+            "points": {"caught": 4, "stacked": 10.5, "wrongReturned": 2.5, "wrongStacked": -2.5}
+        },
+        {
+            "colors": "monochrome",
+            "bagsToUnload": 30,
+            "shields": 1,
+            "points": {"caught": 10, "stacked": 15, "wrongReturned": 5, "wrongStacked": -5}
+        },
+        {
+            "colors": "complementary",
+            "bagsToUnload": 40,
+            "shields": 1,
+            "points": {"caught": 15, "stacked": 22.5, "wrongReturned": 7.5, "wrongStacked": -7.5}
+        },
+        {
+            "colors": "complementary",
+            "bagsToUnload": 50,
+            "shields": 2,
+            "points": {"caught": 20, "stacked": 30, "wrongReturned": 10, "wrongStacked": -10}
+        },
+        {
+            "colors": "complementary",
+            "bagsToUnload": 60,
+            "shields": 2,
+            "points": {"caught": 25, "stacked": 37.5, "wrongReturned": 12.5, "wrongStacked": -12.5}
+        }
+    ],
+    "expert": [
+        {
+            "colors": "complementary",
+            "bagsToUnload": 20,
+            "shields": 0,
+            "points": {"caught": 6, "stacked": 9, "wrongReturned": 3, "wrongStacked": -3}
+        },
+        {
+            "colors": "complementary",
+            "bagsToUnload": 30,
+            "shields": 1,
+            "points": {"caught": 12, "stacked": 18, "wrongReturned": 6, "wrongStacked": -6}
+        },
+        {
+            "colors": "analogous",
+            "bagsToUnload": 40,
+            "shields": 2,
+            "points": {"caught": 18, "stacked": 27, "wrongReturned": 9, "wrongStacked": -9}
+        },
+        {
+            "colors": "analogous",
+            "bagsToUnload": 50,
+            "shields": 2,
+            "points": {"caught": 24, "stacked": 36, "wrongReturned": 12, "wrongStacked": -12}
+        },
+        {
+            "colors": "analogous",
+            "bagsToUnload": 60,
+            "shields": 2,
+            "points": {"caught": 30, "stacked": 45, "wrongReturned": 15, "wrongStacked": -15}
+        }
+    ],
+    "extreme": [
+        {
+            "colors": "primary",
+            "bagsToUnload": 20,
+            "shields": 0,
+            "points": {"caught": 10, "stacked": 15, "wrongReturned": 5, "wrongStacked": -5}
+        },
+        {
+            "colors": "secondary",
+            "bagsToUnload": 30,
+            "shields": 1,
+            "points": {"caught": 20, "stacked": 30, "wrongReturned": 10, "wrongStacked": -10}
+        },
+        {
+            "colors": "cool",
+            "bagsToUnload": 40,
+            "shields": 2,
+            "points": {"caught": 30, "stacked": 45, "wrongReturned": 15, "wrongStacked": -15}
+        },
+        {
+            "colors": "warm",
+            "bagsToUnload": 50,
+            "shields": 3,
+            "points": {"caught": 40, "stacked": 60, "wrongReturned": 20, "wrongStacked": -20}
+        },
+        {
+            "colors": "tertiary",
+            "bagsToUnload": 60,
+            "shields": 3,
+            "points": {"caught": 50, "stacked": 75, "wrongReturned": 25, "wrongStacked": -25}
+        }
+    ],
+    "hazards": [
+        {
+            "type": "anvil",
+            "fromLevel": 2,
+            "pengFrame": 8,
+            "sound": "sound_anvil"
+        },
+        {
+            "type": "fish",
+            "fromLevel": 3,
+            "pengFrame": 9,
+            "sound": "sound_fish"
+        },
+        {
+            "type": "flower",
+            "fromLevel": 4,
+            "pengFrame": 10,
+            "sound": "sound_vase"
+        }
+    ],
+    "startState": {
+        "level": 1,
+        "score": 0,
+        "lives": 3,
+        "heldColors": [],
+        "rightStacked": 0,
+        "wrongStacked": 0,
+        "stackX": 0,
+        "stackY": 0,
+        "bagDropsLeft": 10,
+        "maxBagDrops": 10,
+        "bagActivity": 10,
+        "maxAirborne": 1,
+        "airborne": 0,
+        "spawnCount": 1,
+        "oneUpReady": true,
+        "shieldReady": true,
+        "shieldCount": 0,
+        "shieldMax": 0,
+        "shieldActive": false,
+        "shieldTime": 0,
+        "fishCount": 0,
+        "fishMax": 2,
+        "hazardsOut": {},
+        "lostLife": false,
+        "truckUnloaded": false,
+        "tickTime": 0,
+        "levelUpFrame": 0,
+        "tryAgainFrame": 0,
+        "matchColorsFrame": 0,
+        "truckFrame": 0,
+        "returnFrame": 0,
+        "pengFrame": 1,
+        "cryTick": 0,
+        "pengX": 783,
+        "stackFrame": 1,
+        "effects": {},
+        "targetColors": [],
+        "otherColors": [],
+        "items": [],
+        "stackBags": []
+    }
+}

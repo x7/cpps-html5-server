@@ -5,7 +5,8 @@ import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js'
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { showFeatureNotAdded } from '../error/errorHelper.js';
 import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, throwAtCrosshair } from './interfaceHelper.js';
-import { showPlayerCard } from './playercard/playerCardHelper.js';
+import { showMemberIcon, showPlayerCard } from './playercard/playerCardHelper.js';
+import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
@@ -114,9 +115,12 @@ export class InterfaceScene extends BaseScene {
 		interfaceActionIcon.setOrigin(0, 0);
 
 		// interfacePlayerIcon
-		// TODO: member frame
 		const interfacePlayerIcon = this.add.image(1070, 905, "interface", "interface/dockPlayerIcon");
 		interfacePlayerIcon.setOrigin(0, 0);
+
+		// interfacePlayerIconMember
+		const interfacePlayerIconMember = this.add.image(1072, 908, "interface", "interface/dockPlayerIconMember");
+		interfacePlayerIconMember.setOrigin(0, 0);
 
 		// interfaceChatBox
 		const interfaceChatBox = this.add.image(463, 895, "interface", "interface/chatBox");
@@ -222,6 +226,7 @@ export class InterfaceScene extends BaseScene {
 		this.newsNew = interfaceNewsNew;
 		this.chatText = interfaceChatText;
 		this.crosshair = interfaceCrosshair;
+		this.playerIcon = { member: interfacePlayerIconMember, free: interfacePlayerIcon };
 		this.buddyRequest = { icon: interfaceBuddyRequest, y: interfaceBuddyRequest.y };
 		this.buddyOnline = { container: interfaceBuddyOnline, short: interfaceBuddyOnlineShort, long: interfaceBuddyOnlineLong, text: interfaceBuddyOnlineText };
 		// Setting global instances ends here
@@ -360,6 +365,7 @@ export class InterfaceScene extends BaseScene {
 		// input events end here
 
 		showBuddyRequestIcon(this);
+		showMemberIcon(this.playerIcon, ClientPenguin.getClient().isMember());
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 	}
 }

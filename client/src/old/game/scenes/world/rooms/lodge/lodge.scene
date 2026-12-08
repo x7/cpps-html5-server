@@ -1,9 +1,29 @@
 {
  "version": 2,
- "nextId": 47,
+ "nextId": 48,
  "objects": [
   {
    "id": "o1",
+   "name": "lodgeEdges",
+   "x": -14.4,
+   "y": 0,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1.0021,
+   "type": "image",
+   "asset": "assets/lodge.json",
+   "frame": "lodgeBackgroundIdle0001",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o2",
    "name": "lodge11",
    "x": 761.1,
    "y": 247.7,
@@ -23,7 +43,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o2",
+   "id": "o3",
    "name": "lodgeBackground",
    "x": -14.4,
    "y": 2,
@@ -43,7 +63,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o3",
+   "id": "o4",
    "name": "lodgeBackground2",
    "x": 1288.9,
    "y": 439.6,
@@ -63,7 +83,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o4",
+   "id": "o5",
    "name": "lodgeWalkingTrigger",
    "x": 760,
    "y": 348,
@@ -82,7 +102,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o5",
+   "id": "o6",
    "name": "lodgeVillageExit",
    "x": 289.2,
    "y": 564.9,
@@ -102,7 +122,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o6",
+   "id": "o7",
    "name": "lodgeFishTrigger",
    "x": 858.9,
    "y": 416,
@@ -122,7 +142,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o7",
+   "id": "o8",
    "name": "lodgeAtticExit",
    "x": 1127.9,
    "y": 417,
@@ -142,7 +162,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o8",
+   "id": "o9",
    "name": "lodgeAtticBtn",
    "x": 1163.9,
    "y": 2,
@@ -162,7 +182,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o9",
+   "id": "o10",
    "name": "lodgeFishBtn",
    "x": 999.05,
    "y": 294.95,
@@ -176,7 +196,7 @@
    "type": "zone"
   },
   {
-   "id": "o10",
+   "id": "o11",
    "name": "lodgeFishBtnStates",
    "x": 879,
    "y": 116,
@@ -196,7 +216,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o11",
+   "id": "o12",
    "name": "lodge102",
    "x": 740.6,
    "y": 221.5,
@@ -216,7 +236,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o12",
+   "id": "o13",
    "name": "lodgeCash",
    "x": 452.6,
    "y": 197.8,
@@ -236,7 +256,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o13",
+   "id": "o14",
    "name": "lodge99",
    "x": 505.3998,
    "y": 234.2005,
@@ -256,7 +276,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o14",
+   "id": "o15",
    "name": "lodgeLureBtn",
    "x": 800.3391,
    "y": 378.3834,
@@ -276,7 +296,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o15",
+   "id": "o16",
    "name": "lodgeLureBtnUp",
    "x": 804.7011,
    "y": 393.0011,
@@ -296,7 +316,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o16",
+   "id": "o17",
    "name": "lodgeLureBtnDownOver",
    "x": 810.4949,
    "y": 410.8154,
@@ -316,7 +336,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o17",
+   "id": "o18",
    "name": "lodgeLureBtnDownOver2",
    "x": 826.3935,
    "y": 415.2107,
@@ -336,7 +356,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o18",
+   "id": "o19",
    "name": "lodgeLureBtnDownOver3",
    "x": 845.7232,
    "y": 415.5212,
@@ -356,7 +376,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o19",
+   "id": "o20",
    "name": "lodgeLureBtnDownOver4",
    "x": 841.7274,
    "y": 420.5159,
@@ -376,7 +396,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o20",
+   "id": "o21",
    "name": "lodgeLureBtnDownOver5",
    "x": 851.7168,
    "y": 421.5148,
@@ -396,7 +416,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o21",
+   "id": "o22",
    "name": "lodgeLureBtnDownOver6",
    "x": 816.0539,
    "y": 423.9534,
@@ -416,7 +436,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o22",
+   "id": "o23",
    "name": "lodgeLureBtnDownOver7",
    "x": 833.736,
    "y": 421.5148,
@@ -436,7 +456,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o23",
+   "id": "o24",
    "name": "lodgeLureBtnDownOver8",
    "x": 796.4099,
    "y": 378.1503,
@@ -456,7 +476,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o24",
+   "id": "o25",
    "name": "lodgeLureBtnDownOverUp",
    "x": 800.2529,
    "y": 401.872,
@@ -476,7 +496,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o25",
+   "id": "o26",
    "name": "lodgeVillageBtn",
    "x": 119.15,
    "y": 460.9,
@@ -490,7 +510,7 @@
    "type": "zone"
   },
   {
-   "id": "o26",
+   "id": "o27",
    "name": "lodgeVillageBtnDownOver",
    "x": 82.1,
    "y": 308.4,
@@ -510,7 +530,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o27",
+   "id": "o28",
    "name": "lodgeVillageBtnUp",
    "x": 78.5,
    "y": 303.7,
@@ -530,7 +550,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o28",
+   "id": "o29",
    "name": "lodgeVillageBtnDownOver2",
    "x": 77.5,
    "y": 321.5,
@@ -550,7 +570,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o29",
+   "id": "o30",
    "name": "lodgeTable205",
    "x": 678.9,
    "y": 426.4,
@@ -570,7 +590,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o30",
+   "id": "o31",
    "name": "lodgeTable205States",
    "x": 527,
    "y": 424,
@@ -590,7 +610,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o31",
+   "id": "o32",
    "name": "lodgeGameBtn",
    "x": 637.3,
    "y": 426.7,
@@ -610,7 +630,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o32",
+   "id": "o33",
    "name": "lodgeLodgeCatObjBtn",
    "x": 821.3314,
    "y": 247.9118,
@@ -630,7 +650,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o33",
+   "id": "o34",
    "name": "lodgeLodgeCatObjBtnUp",
    "x": 827.1215,
    "y": 247.7896,
@@ -650,7 +670,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o34",
+   "id": "o35",
    "name": "lodgeLodgeCatObjBtnDownOver",
    "x": 827.0688,
    "y": 245.2939,
@@ -670,7 +690,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o35",
+   "id": "o36",
    "name": "lodgeLodgeCatObjBtnDownOverUp",
    "x": 844.605,
    "y": 243.3257,
@@ -690,7 +710,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o36",
+   "id": "o37",
    "name": "lodge59",
    "x": 1169.3,
    "y": 683.2,
@@ -710,7 +730,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o37",
+   "id": "o38",
    "name": "lodgeTable206",
    "x": 647,
    "y": 684.8336,
@@ -730,7 +750,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o38",
+   "id": "o39",
    "name": "lodgeTable206States",
    "x": 510,
    "y": 701,
@@ -750,7 +770,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o39",
+   "id": "o40",
    "name": "lodgeGameBtn2",
    "x": 621.3,
    "y": 698.7,
@@ -770,7 +790,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o40",
+   "id": "o41",
    "name": "lodgeTable207",
    "x": 1110.9,
    "y": 713.2722,
@@ -790,7 +810,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o41",
+   "id": "o42",
    "name": "lodgeTable207States",
    "x": 944,
    "y": 720,
@@ -810,7 +830,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o42",
+   "id": "o43",
    "name": "lodgeGameBtn3",
    "x": 1061.3,
    "y": 718.7,
@@ -830,7 +850,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o43",
+   "id": "o44",
    "name": "lodgeChair",
    "x": 1218.2,
    "y": 624.2,
@@ -850,7 +870,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o44",
+   "id": "o45",
    "name": "lodgeLodgeCatBtn",
    "x": 1446.25,
    "y": 897,
@@ -864,7 +884,7 @@
    "type": "zone"
   },
   {
-   "id": "o45",
+   "id": "o46",
    "name": "lodgeLodgeCatBtnUp",
    "x": 1388.9,
    "y": 848.7,
@@ -884,7 +904,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o46",
+   "id": "o47",
    "name": "lodgeLodgeCatBtnDownOver",
    "x": 1383.6,
    "y": 844.2,

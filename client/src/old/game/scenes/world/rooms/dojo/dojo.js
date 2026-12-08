@@ -264,6 +264,38 @@ export class DojoScene extends RoomScene {
 			onGameTrigger(this, "sensei");
 		}]);
 
+		// dojoWaddle200Trigger
+		const dojoWaddle200Trigger = this.add.image(511.45, 645, "dojo", "DefineSprite_152");
+		dojoWaddle200Trigger.setOrigin(0, 0);
+		dojoWaddle200Trigger.alpha = 0.001;
+		this.triggers.push([dojoWaddle200Trigger, () => {
+			onGameTrigger(this, "cardjitsu");
+		}]);
+
+		// dojoWaddle201Trigger
+		const dojoWaddle201Trigger = this.add.image(825.58, 644.9, "dojo", "DefineSprite_154");
+		dojoWaddle201Trigger.setOrigin(0, 0);
+		dojoWaddle201Trigger.alpha = 0.001;
+		this.triggers.push([dojoWaddle201Trigger, () => {
+			onGameTrigger(this, "cardjitsu");
+		}]);
+
+		// dojoWaddle202Trigger
+		const dojoWaddle202Trigger = this.add.image(229.92, 746.2, "dojo", "DefineSprite_156");
+		dojoWaddle202Trigger.setOrigin(0, 0);
+		dojoWaddle202Trigger.alpha = 0.001;
+		this.triggers.push([dojoWaddle202Trigger, () => {
+			onGameTrigger(this, "cardjitsu");
+		}]);
+
+		// dojoWaddle203Trigger
+		const dojoWaddle203Trigger = this.add.image(1044.9, 745.9, "dojo", "DefineSprite_158");
+		dojoWaddle203Trigger.setOrigin(0, 0);
+		dojoWaddle203Trigger.alpha = 0.001;
+		this.triggers.push([dojoWaddle203Trigger, () => {
+			onGameTrigger(this, "cardjitsu");
+		}]);
+
 		// Creating animations starts here
 		createAnimation({
 			"scene": this,

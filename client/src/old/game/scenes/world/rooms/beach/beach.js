@@ -69,7 +69,7 @@ export class BeachScene extends RoomScene {
 		beachLightBtnUp.setOrigin(0, 0);
 
 		// beachLightBtnDownOver
-		const beachLightBtnDownOver = this.add.image(407.8, 232.7, "beach", "Shape_59");
+		const beachLightBtnDownOver = this.add.image(405, 233, "beach", "Shape_59");
 		beachLightBtnDownOver.setOrigin(0, 0);
 		beachLightBtnDownOver.visible = false;
 

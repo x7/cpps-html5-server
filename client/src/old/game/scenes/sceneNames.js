@@ -28,6 +28,7 @@ export const SCENE_CATALOG_LODGE = "LodgeCatalogScene";
 export const SCENE_CATALOG_MTN = "MtnCatalogScene";
 export const SCENE_CATALOG_NINJA = "NinjaCatalogScene";
 export const SCENE_CATALOG_PETS = "PetsCatalogScene";
+export const SCENE_CATALOG_PIRATE = "PirateCatalogScene";
 export const SCENE_ROOM_TOWN = "TownScene";
 export const SCENE_ROOM_SNOW_FORTS = "SnowFortsScene";
 export const SCENE_ROOM_DOCKS = "DocksScene";
@@ -72,3 +73,7 @@ export const SCENE_ROOM_EPF_COMMAND_ROOM = "EpfCommandRoomScene";
 export const SCENE_ROOM_FIRE_DOJO = "FireDojoScene";
 export const SCENE_ROOM_WATER_DOJO = "WaterDojoScene";
 export const SCENE_ROOM_SPORT_SHOP = "SportShopScene";
+
+export const SCENE_GAME_BEAN_COUNTERS = "BeanCountersScene";
+export const SCENE_GAME_THIN_ICE = "ThinIceScene";
+export const SCENE_GAME_ASTRO_BARRIER = "AstroBarrierScene";

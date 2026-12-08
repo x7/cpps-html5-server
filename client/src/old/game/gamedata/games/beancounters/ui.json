@@ -1,0 +1,233 @@
+{
+    "text": {
+        "play": "PLAY",
+        "instructions": "INSTRUCTIONS",
+        "start": "START",
+        "next": "NEXT",
+        "back": "BACK",
+        "hard": "HARD",
+        "expert": "EXPERT",
+        "extreme": "EXTREME",
+        "lives": "LIVES:",
+        "truck": "TRUCK:",
+        "score": "SCORE:",
+        "bagDrops": "BAG DROPS:",
+        "truckUnloaded": "TRUCK UNLOADED!!",
+        "nextTruck": "NEXT TRUCK!!",
+        "tryAgain": "TRY AGAIN...",
+        "gameOver": "GAME OVER",
+        "matchColors": "MATCH COLORS",
+        "congratulations": "CONGRATULATIONS!!!",
+        "bonus": "All the trucks have been unloaded! You are a perfect employee! You get a 60 coin bonus!",
+        "getPaid": "CLICK HERE to GET PAID!!!"
+    },
+    "instructions": {
+        "normal": [
+            {
+                "title": "MOVE",
+                "x": 685,
+                "y": 88,
+                "bodyY": 168,
+                "text": "Move penguin to catch bags."
+            },
+            {
+                "title": "TOO HEAVY",
+                "x": 1345,
+                "y": 88,
+                "bodyY": 168,
+                "text": "Bags get heavy!\nDon't hold too many."
+            },
+            {
+                "title": "DROP OFF BAGS",
+                "x": 655,
+                "y": 504,
+                "bodyY": 584,
+                "text": "Drop off bags at the platform."
+            },
+            {
+                "title": "WATCH OUT",
+                "x": 1345,
+                "y": 504,
+                "bodyY": 584,
+                "text": "Careful what you catch!"
+            }
+        ],
+        "advanced": [
+            [
+                {
+                    "title": "MOVE",
+                    "x": 655,
+                    "y": 88,
+                    "bodyY": 168,
+                    "text": "Move penguin to catch jellybean bags."
+                },
+                {
+                    "title": "TOO HEAVY",
+                    "x": 1345,
+                    "y": 88,
+                    "bodyY": 168,
+                    "text": "Even jellybeans get heavy! Don't hold too many."
+                },
+                {
+                    "title": "MATCH & TOSS",
+                    "x": 655,
+                    "y": 504,
+                    "bodyY": 584,
+                    "text": "Throw matching bags on the platform. Toss the wrong color bags back."
+                },
+                {
+                    "title": "WATCH OUT",
+                    "x": 1345,
+                    "y": 504,
+                    "bodyY": 584,
+                    "text": "Careful what you catch. (Hint: some things help you!)"
+                }
+            ],
+            [
+                {
+                    "title": "HUE",
+                    "x": 655,
+                    "y": 88,
+                    "bodyY": 188,
+                    "text": "Sort bags of jelly beans that have one color called hues."
+                },
+                {
+                    "title": "COMPLEMENTARY COLORS",
+                    "x": 1345,
+                    "y": 88,
+                    "bodyY": 240,
+                    "text": "Sort bags into complementary colors. These colors are across from each other."
+                }
+            ],
+            [
+                {
+                    "title": "ANALOGOUS COLORS",
+                    "x": 655,
+                    "y": 88,
+                    "bodyY": 240,
+                    "text": "Sort bags into analogous colors. These colors come in sets of three and are next to each other."
+                },
+                {
+                    "title": "COMPLEMENTARY COLORS",
+                    "x": 1345,
+                    "y": 88,
+                    "bodyY": 240,
+                    "text": "Sort bags into complementary colors. These colors are across from each other."
+                }
+            ],
+            [
+                {
+                    "title": "PRIMARY COLORS",
+                    "x": 655,
+                    "y": 88,
+                    "bodyY": 168,
+                    "text": "Sort bags into primary colors. Primary colors are red, yellow and blue."
+                },
+                {
+                    "title": "SECONDARY COLORS",
+                    "x": 1345,
+                    "y": 88,
+                    "bodyY": 168,
+                    "text": "Sort bags into secondary colors (green, orange and violet). Secondary colors are made by mixing two primary colors."
+                },
+                {
+                    "title": "TERTIARY COLORS",
+                    "x": 655,
+                    "y": 484,
+                    "bodyY": 564,
+                    "text": "Sort bags into tertiary colors Red-Orange, Blue-Green, Yellow-Orange). Tertiary colors are made by combining a primary color with a secondary color that is not its complementary color."
+                },
+                {
+                    "title": "WARM/COOL COLORS",
+                    "x": 1345,
+                    "y": 484,
+                    "bodyY": 564,
+                    "text": "Sort bags into warm and cool colors. Warm colors are more like red. Cooler colors are more like blue."
+                }
+            ]
+        ]
+    },
+    "styles": {
+        "button": {
+            "fontFamily": "Klickclack",
+            "fontSize": "36px",
+            "color": "#ffffff",
+            "stroke": "#402a14",
+            "strokeThickness": 5
+        },
+        "hud": {
+            "fontFamily": "Klickclack",
+            "fontSize": "42px",
+            "color": "#ffffff",
+            "stroke": "#000000",
+            "strokeThickness": 5
+        },
+        "banner": {
+            "fontFamily": "Klickclack",
+            "fontSize": "96px",
+            "color": "#ffffff",
+            "stroke": "#000000",
+            "strokeThickness": 8,
+            "align": "center"
+        },
+        "instructionTitle": {
+            "fontFamily": "Klickclack",
+            "fontSize": "48px",
+            "color": "#ffffff",
+            "stroke": "#003366",
+            "strokeThickness": 6,
+            "align": "right"
+        },
+        "instructionBody": {
+            "fontFamily": "cpBurbankSmallBold",
+            "fontSize": "26px",
+            "color": "#000000",
+            "align": "right",
+            "wordWrap": {"width": 380}
+        },
+        "winTitle": {
+            "fontFamily": "Klickclack",
+            "fontSize": "70px",
+            "color": "#ffffff",
+            "stroke": "#003399",
+            "strokeThickness": 6
+        },
+        "winBonus": {
+            "fontFamily": "cpBurbankSmallBold",
+            "fontSize": "36px",
+            "color": "#003399",
+            "align": "center",
+            "wordWrap": {"width": 780}
+        },
+        "winPaid": {
+            "fontFamily": "Klickclack",
+            "fontSize": "48px",
+            "color": "#ffffff",
+            "stroke": "#003399",
+            "strokeThickness": 5
+        },
+        "penalty": {
+            "fontFamily": "Klickclack",
+            "fontSize": "40px",
+            "color": "#ffffff",
+            "stroke": "#000000",
+            "strokeThickness": 5
+        }
+    },
+    "sounds": [
+        "sound_anvil",
+        "sound_beanbagLand",
+        "sound_beanbagPlace",
+        "sound_boing",
+        "sound_fish",
+        "sound_poof",
+        "sound_powerUpPickUp",
+        "sound_splop",
+        "sound_switch",
+        "sound_toonhit",
+        "sound_truck",
+        "sound_truckReverse",
+        "sound_vase",
+        "music_101"
+    ]
+}

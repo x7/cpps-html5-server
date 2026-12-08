@@ -3,6 +3,7 @@ import { createAnimation } from '../../../../../../shared/animations/animations.
 import { RoomScene } from '../roomScene.js';
 import { SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
+import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class ShipQuartersScene extends RoomScene {
@@ -4162,6 +4163,86 @@ export class ShipQuartersScene extends RoomScene {
 			onJoinRoomTrigger(this, SCENE_ROOM_SHIP_HOLD, 1184, 528);
 		}]);
 
+		// shipquartersTable300Trigger
+		const shipquartersTable300Trigger = this.add.image(429.3, 579.01, "shipquarters", "DefineSprite_334");
+		shipquartersTable300Trigger.setOrigin(0, 0);
+		shipquartersTable300Trigger.scaleX = 1.1;
+		shipquartersTable300Trigger.scaleY = 1.1;
+		shipquartersTable300Trigger.alpha = 0.001;
+		this.triggers.push([shipquartersTable300Trigger, () => {
+			onGameTrigger(this, "treasurehunt");
+		}]);
+
+		// shipquartersTable301Trigger
+		const shipquartersTable301Trigger = this.add.image(671.3, 613.01, "shipquarters", "DefineSprite_334");
+		shipquartersTable301Trigger.setOrigin(0, 0);
+		shipquartersTable301Trigger.scaleX = 1.1;
+		shipquartersTable301Trigger.scaleY = 1.1;
+		shipquartersTable301Trigger.alpha = 0.001;
+		this.triggers.push([shipquartersTable301Trigger, () => {
+			onGameTrigger(this, "treasurehunt");
+		}]);
+
+		// shipquartersTable302Trigger
+		const shipquartersTable302Trigger = this.add.image(907.3, 597.01, "shipquarters", "DefineSprite_334");
+		shipquartersTable302Trigger.setOrigin(0, 0);
+		shipquartersTable302Trigger.scaleX = 1.1;
+		shipquartersTable302Trigger.scaleY = 1.1;
+		shipquartersTable302Trigger.alpha = 0.001;
+		this.triggers.push([shipquartersTable302Trigger, () => {
+			onGameTrigger(this, "treasurehunt");
+		}]);
+
+		// shipquartersTable303Trigger
+		const shipquartersTable303Trigger = this.add.image(149.4, 704.91, "shipquarters", "DefineSprite_334");
+		shipquartersTable303Trigger.setOrigin(0, 0);
+		shipquartersTable303Trigger.scaleX = 1.1;
+		shipquartersTable303Trigger.scaleY = 1.1;
+		shipquartersTable303Trigger.alpha = 0.001;
+		this.triggers.push([shipquartersTable303Trigger, () => {
+			onGameTrigger(this, "treasurehunt");
+		}]);
+
+		// shipquartersTable304Trigger
+		const shipquartersTable304Trigger = this.add.image(381.34, 742.81, "shipquarters", "DefineSprite_334");
+		shipquartersTable304Trigger.setOrigin(0, 0);
+		shipquartersTable304Trigger.scaleX = 1.2824;
+		shipquartersTable304Trigger.scaleY = 1.2022;
+		shipquartersTable304Trigger.alpha = 0.001;
+		this.triggers.push([shipquartersTable304Trigger, () => {
+			onGameTrigger(this, "treasurehunt");
+		}]);
+
+		// shipquartersTable305Trigger
+		const shipquartersTable305Trigger = this.add.image(657.4, 770.91, "shipquarters", "DefineSprite_334");
+		shipquartersTable305Trigger.setOrigin(0, 0);
+		shipquartersTable305Trigger.scaleX = 1.2952;
+		shipquartersTable305Trigger.scaleY = 1.1;
+		shipquartersTable305Trigger.alpha = 0.001;
+		this.triggers.push([shipquartersTable305Trigger, () => {
+			onGameTrigger(this, "treasurehunt");
+		}]);
+
+		// shipquartersTable306Trigger
+		const shipquartersTable306Trigger = this.add.image(957.23, 746.93, "shipquarters", "DefineSprite_334");
+		shipquartersTable306Trigger.setOrigin(0, 0);
+		shipquartersTable306Trigger.scaleX = 1.1972;
+		shipquartersTable306Trigger.scaleY = 1.1404;
+		shipquartersTable306Trigger.alpha = 0.001;
+		this.triggers.push([shipquartersTable306Trigger, () => {
+			onGameTrigger(this, "treasurehunt");
+		}]);
+
+		// shipquartersTable307Trigger
+		const shipquartersTable307Trigger = this.add.image(1171.3, 675.01, "shipquarters", "DefineSprite_334");
+		shipquartersTable307Trigger.setOrigin(0, 0);
+		shipquartersTable307Trigger.scaleX = 1.1;
+		shipquartersTable307Trigger.scaleY = 1.1;
+		shipquartersTable307Trigger.alpha = 0.001;
+		this.triggers.push([shipquartersTable307Trigger, () => {
+			onGameTrigger(this, "treasurehunt");
+		}]);
+
 		// Creating animations starts here
 		createAnimation({
 			"scene": this,
@@ -4836,6 +4917,38 @@ export class ShipQuartersScene extends RoomScene {
 
 		shipquartersPinboardBtn.on("pointerup", () => {
 			showFeatureNotAdded();
+		});
+
+		shipquartersGameBtn.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(508, 600);
+		});
+
+		shipquartersGameBtn2.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(758, 634);
+		});
+
+		shipquartersGameBtn3.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(986, 622);
+		});
+
+		shipquartersGameBtn4.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(232, 714);
+		});
+
+		shipquartersGameBtn5.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(490, 746);
+		});
+
+		shipquartersGameBtn6.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(760, 786);
+		});
+
+		shipquartersGameBtn7.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(1040, 756);
+		});
+
+		shipquartersGameBtn8.on("pointerup", () => {
+			this.roomMouseMovement.movePlayer(1258, 692);
 		});
 		// All interactive events end here
 

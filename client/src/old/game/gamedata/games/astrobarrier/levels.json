@@ -1,0 +1,2241 @@
+{
+    "rules": {
+        "lastLevel": 40,
+        "frameRate": 24,
+        "shipMin": 48,
+        "shipMax": 352,
+        "shipStep": 5,
+        "shipY": 459.9,
+        "bulletSpeed": 24,
+        "bulletTop": 60,
+        "turretBulletSpeed": 30,
+        "messageTicks": 57,
+        "maxTicksPerFrame": 5,
+        "shotBonus": 10,
+        "winBonusPerLife": 50,
+        "pointsPerCoin": 10
+    },
+    "board": {"x": 484.1, "y": 78.8, "scale": 1.4, "spriteScale": 0.7},
+    "introLevels": [7, 11, 16, 31],
+    "secretLevelCount": 10,
+    "secretExits": {"1": {"level": 16, "id": "intro16"}, "2": {"level": 31, "id": "level31"}},
+    "skipLevels": {"one": 10, "two": 20, "three": 30},
+    "directions": {"up": [0, -1], "right": [1, 0], "down": [0, 1], "left": [-1, 0]},
+    "turretFrames": {"up": 1, "right": 2, "down": 3, "left": 4, "destroyed": 5},
+    "orangeBlockFrames": 18,
+    "secretFrames": {"idle": 13, "gone": 20},
+    "hitRules": {
+        "target": {"frame": 2, "score": 10, "sound": "barrierHit", "volume": 0.6},
+        "slide": {"frame": 2, "score": 25, "sound": "slide", "volume": 0.6},
+        "bonus": {"frame": 2, "score": 500, "sound": "startgame", "volume": 0.5}
+    },
+    "startState": {
+        "level": 1,
+        "displayLevel": 1,
+        "levelId": "level1",
+        "lives": 2,
+        "score": 0,
+        "savedScore": 0,
+        "levelsStarted": 1,
+        "secretSet": 0,
+        "shots": 8,
+        "hitsNeeded": 4,
+        "ammo": 8,
+        "hits": 0,
+        "shipX": 200,
+        "shipDestroyed": false,
+        "levelCleared": false,
+        "screen": "playing",
+        "message": "",
+        "messageTimer": 0
+    },
+    "levels": [
+        {
+            "id": "level1",
+            "shots": 8,
+            "hits": 4,
+            "decor": [
+                {"frame": "trackStraight", "pos": [200, 184]},
+                {"frame": "trackStraight", "pos": [200, 243.95]},
+                {"frame": "trackStraight", "pos": [200, 303.95]},
+                {"frame": "trackStraight", "pos": [200, 124]}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "pos": [88, 303.9], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "target", "art": "target", "pos": [88, 243.9], "path": [[1, 40.8, -0.5], [31, 262, -0.5], [71, -33, -0.5], [81, 40.8, -0.5]]},
+                {"type": "target", "art": "target", "pos": [88, 184], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "target", "art": "target", "pos": [88, 124], "path": [[1, 40.8, -0.5], [31, 262, -0.5], [71, -33, -0.5], [81, 40.8, -0.5]]}
+            ]
+        },
+        {
+            "id": "level2",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackDip", "pos": [200, 140]},
+                {"frame": "trackStraight", "pos": [200, 216]},
+                {"frame": "trackDip", "pos": [200, 287.95], "matrix": [-1, 0, 0, -1]}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "pos": [85, 216.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [52, 323.9],
+                    "path": [
+                        [1, 0, 0],
+                        [7, 44.4, 0],
+                        [13, 44, -56],
+                        [41, 252, -56],
+                        [47, 251.6, 0],
+                        [53, 296, 0],
+                        [59, 251.6, 0],
+                        [65, 252, -56],
+                        [93, 44, -56],
+                        [99, 44.4, 0],
+                        [105, 0, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [348, 104],
+                    "path": [
+                        [1, 44, -56],
+                        [29, 252, -56],
+                        [35, 251.6, 0],
+                        [41, 296, 0],
+                        [47, 251.6, 0],
+                        [53, 252, -56],
+                        [81, 44, -56],
+                        [87, 44.4, 0],
+                        [93, 0, 0],
+                        [99, 44.4, 0],
+                        [105, 44, -56]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "block", "art": "block", "pos": [200, 335.9]}
+            ]
+        },
+        {
+            "id": "level3",
+            "shots": 7,
+            "hits": 3,
+            "decor": [{"frame": "trackStraight", "pos": [200, 243.95]}, {"frame": "trackStraight", "pos": [200, 303.95]}, {"frame": "trackStraight", "pos": [200, 124]}],
+            "targets": [
+                {"type": "target", "art": "targetWide", "pos": [85, 124.5], "path": [[1, -33, -0.5], [37, 232.5, -0.5], [73, -33, -0.5]]},
+                {"type": "target", "art": "target", "pos": [83.2, 244.4], "path": [[1, 40.8, -0.5], [31, 262, -0.5], [71, -33, -0.5], [81, 40.8, -0.5]]},
+                {"type": "target", "art": "targetSmall", "pos": [85, 304.4], "path": [[1, -40, 0], [61, 272, 0], [121, -40, 0]]}
+            ]
+        },
+        {
+            "id": "level4",
+            "shots": 9,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackStraightThick", "pos": [336, 104]},
+                {"frame": "trackStraightThick", "pos": [64, 279.95], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackStraight", "pos": [200, 363.95]}
+            ],
+            "targets": [
+                {"type": "target", "art": "targetSmall", "pos": [44, 279.9], "path": [[1, 0, 0], [37, 176, 0], [73, 0, 0]]},
+                {"type": "target", "art": "targetSmall", "pos": [180, 104], "path": [[1, 48.9, 0], [27, 176, 0], [63, 0, 0], [73, 48.9, 0]]},
+                {"type": "target", "art": "target", "pos": [85, 364.4], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "block", "art": "block", "pos": [124, 104]},
+                {"type": "block", "art": "block", "pos": [276, 279.9], "matrix": [-1, 0, 0, -1]}
+            ]
+        },
+        {
+            "id": "level5",
+            "shots": 5,
+            "hits": 2,
+            "decor": [{"frame": "trackCupThick", "pos": [200, 128]}, {"frame": "trackCup", "pos": [200, 64]}],
+            "targets": [
+                {
+                    "type": "target",
+                    "art": "targetWide",
+                    "pos": [76, 72],
+                    "path": [[1, -12, 24], [16, -12, 176], [41, 236, 176], [56, 236, 24], [71, 236, 176], [96, -12, 176], [111, -12, 24]]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [268, 88],
+                    "path": [[1, 0, 0], [21, 0, 100], [51, -136, 100], [71, -136, 0], [91, -136, 100], [121, 0, 100], [141, 0, 0]]
+                },
+                {"type": "block", "art": "blockWide", "pos": [92, 323.9]},
+                {"type": "block", "art": "blockWide", "pos": [308, 323.9]}
+            ]
+        },
+        {
+            "id": "level6",
+            "shots": 5,
+            "hits": 3,
+            "decor": [{"frame": "trackDip", "pos": [200, 335.95]}, {"frame": "trackCupThick", "pos": [200, 239.95]}, {"frame": "trackStraight", "pos": [200, 88]}],
+            "targets": [
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [348, 299.9],
+                    "path": [
+                        [1, 44, -56],
+                        [29, 252, -56],
+                        [35, 251.6, 0],
+                        [41, 296, 0],
+                        [47, 251.6, 0],
+                        [53, 252, -56],
+                        [81, 44, -56],
+                        [87, 44.4, 0],
+                        [93, 0, 0],
+                        [99, 44.4, 0],
+                        [105, 44, -56]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [268, 200],
+                    "path": [[1, 0, 0], [21, 0, 100], [51, -136, 100], [71, -136, 0], [91, -136, 100], [121, 0, 100], [141, 0, 0]]
+                },
+                {"type": "target", "art": "targetSmall", "pos": [85, 88.5], "path": [[1, -40, 0], [61, 272, 0], [121, -40, 0]]},
+                {"type": "block", "art": "block", "pos": [132, 144]},
+                {"type": "block", "art": "block", "pos": [264, 144]}
+            ]
+        },
+        {
+            "id": "intro7",
+            "intro": true,
+            "shots": 5,
+            "hits": 5,
+            "decor": [],
+            "targets": [{"type": "extraLife", "art": "extraLife", "pos": [232, 293.9]}, {"type": "target", "art": "target", "pos": [168, 293.9]}]
+        },
+        {
+            "id": "level7",
+            "shots": 4,
+            "hits": 2,
+            "decor": [{"frame": "trackStraight", "pos": [200, 144]}, {"frame": "trackDip", "pos": [200, 232], "matrix": [-1, 0, 0, -1]}],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [124, 331.9]},
+                {"type": "block", "art": "block", "pos": [276, 331.9]},
+                {"type": "extraLife", "art": "extraLife", "pos": [85, 144.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [52, 267.9],
+                    "path": [
+                        [1, 0, 0],
+                        [7, 44.4, 0],
+                        [13, 44, -56],
+                        [41, 252, -56],
+                        [47, 251.6, 0],
+                        [53, 296, 0],
+                        [59, 251.6, 0],
+                        [65, 252, -56],
+                        [93, 44, -56],
+                        [99, 44.4, 0],
+                        [105, 0, 0]
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "level8",
+            "shots": 7,
+            "hits": 4,
+            "decor": [
+                {"frame": "trackSlope", "pos": [200, 194]},
+                {"frame": "trackStraightBold", "pos": [312, 144]},
+                {"frame": "trackStraightBold", "pos": [312, 343.95]},
+                {"frame": "trackStraightBold", "pos": [100, 343.95]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [200, 144]},
+                {"type": "block", "art": "block", "pos": [200, 343.9]},
+                {"type": "block", "art": "block", "pos": [44, 243.9]},
+                {"type": "target", "art": "targetWide", "pos": [276, 343.9], "path": [[1, -12, 0], [21, 48, 0], [41, -12, 0]]},
+                {"type": "target", "art": "target", "pos": [348, 144], "path": [[1, 0, 0], [16, -84, 0], [31, 0, 0]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [80, 144],
+                    "path": [[1, 0, 0], [7, -28, 0], [13, 0, 0], [37, 100, 100], [67, 268, 100], [97, 100, 100], [121, 0, 0]]
+                },
+                {"type": "target", "art": "targetSmall", "pos": [144, 343.9], "path": [[1, 0, 0], [11, -100, 0], [21, 0, 0]]}
+            ]
+        },
+        {
+            "id": "level9",
+            "shots": 4,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackStraightBold", "pos": [312, 108]},
+                {"frame": "trackCupThick", "pos": [132, 204]},
+                {"frame": "trackSlope", "pos": [200, 291.95], "matrix": [-1, 0, 0, 1]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [200, 108]},
+                {"type": "block", "art": "block", "pos": [64, 108]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [320, 241.9],
+                    "path": [[1, 0, 0], [7, -28, 0], [13, 0, 0], [37, 100, 100], [67, 268, 100], [97, 100, 100], [121, 0, 0]],
+                    "matrix": [-1, 0, 0, 1]
+                },
+                {"type": "target", "art": "targetWide", "pos": [276, 108], "path": [[1, -12, 0], [21, 48, 0], [41, -12, 0]]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [200, 164],
+                    "path": [[1, 0, 0], [21, 0, 100], [51, -136, 100], [71, -136, 0], [91, -136, 100], [121, 0, 100], [141, 0, 0]]
+                }
+            ]
+        },
+        {
+            "id": "level10",
+            "shots": 8,
+            "hits": 5,
+            "decor": [
+                {"frame": "trackTee", "pos": [200, 112]},
+                {"frame": "trackLoop", "pos": [96, 301.95]},
+                {"frame": "trackLoop", "pos": [96, 190]},
+                {"frame": "trackLoop", "pos": [304, 301.95]},
+                {"frame": "trackLoop", "pos": [304, 190]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [96, 327.9]},
+                {"type": "block", "art": "block", "pos": [200, 327.9]},
+                {"type": "block", "art": "blockSmall", "pos": [96, 216]},
+                {"type": "block", "art": "blockSmall", "pos": [304, 327.9]},
+                {"type": "block", "art": "blockSmall", "pos": [304, 216]},
+                {
+                    "type": "extraLife",
+                    "art": "extraLife",
+                    "pos": [52, 112],
+                    "path": [[1, 0, 0], [26, 148, 0], [51, 148, 152], [76, 148, 0], [101, 296, 0], [126, 148, 0], [151, 148, 152], [176, 148, 0], [201, 0, 0]]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [136, 327.9],
+                    "path": [
+                        [1, 0, 0],
+                        [3, 8, 0],
+                        [17, 8, -56],
+                        [41, -88, -56],
+                        [55, -88, 0],
+                        [57, -80, 0],
+                        [59, -88, 0],
+                        [73, -88, -56],
+                        [97, 8, -56],
+                        [111, 8, 0],
+                        [113, 0, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [136, 216],
+                    "path": [
+                        [1, -80, 0],
+                        [3, -88, 0],
+                        [17, -88, -56],
+                        [41, 8, -56],
+                        [55, 8, 0],
+                        [57, 0, 0],
+                        [59, 8, 0],
+                        [73, 8, -56],
+                        [97, -88, -56],
+                        [111, -88, 0],
+                        [113, -80, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [344, 327.9],
+                    "path": [
+                        [1, -80, 0],
+                        [3, -88, 0],
+                        [17, -88, -56],
+                        [41, 8, -56],
+                        [55, 8, 0],
+                        [57, 0, 0],
+                        [59, 8, 0],
+                        [73, 8, -56],
+                        [97, -88, -56],
+                        [111, -88, 0],
+                        [113, -80, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [344, 216],
+                    "path": [
+                        [1, 0, 0],
+                        [3, 8, 0],
+                        [17, 8, -56],
+                        [41, -88, -56],
+                        [55, -88, 0],
+                        [57, -80, 0],
+                        [59, -88, 0],
+                        [73, -88, -56],
+                        [97, 8, -56],
+                        [111, 8, 0],
+                        [113, 0, 0]
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "intro11",
+            "intro": true,
+            "shots": 8,
+            "hits": 5,
+            "decor": [],
+            "targets": [
+                {"type": "target", "art": "target", "pos": [316, 148]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [316, 235.9]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [200, 148]},
+                {"type": "secret", "art": "secret", "pos": [89, 147.4]}
+            ]
+        },
+        {
+            "id": "level11",
+            "shots": 5,
+            "hits": 2,
+            "decor": [
+                {"frame": "trackStraightThick", "pos": [148, 243.95], "matrix": [0, 1, -1, 0]},
+                {"frame": "trackStraightThick", "pos": [252, 243.95], "matrix": [0, 1, -1, 0]}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [252, 319.9]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [200, 116]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [148, 319.9]},
+                {"type": "target", "art": "target", "pos": [148, 96], "path": [[1, 0, 0], [26, 0, 160], [51, 0, 0]]},
+                {"type": "target", "art": "target", "pos": [252, 96], "path": [[1, 0, 0], [26, 0, 160], [51, 0, 0]]}
+            ]
+        },
+        {
+            "id": "level12",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackStraightBold", "pos": [312, 311.95]},
+                {"frame": "trackStraight", "pos": [200, 96]},
+                {"frame": "trackStraightBold", "pos": [100, 200]}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [128, 311.9]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [348, 232]},
+                {"type": "block", "art": "block", "pos": [200, 200]},
+                {"type": "target", "art": "targetWide", "pos": [85, 96.5], "path": [[1, -33, -0.5], [37, 232.5, -0.5], [73, -33, -0.5]]},
+                {"type": "target", "art": "targetWide", "pos": [276, 311.9], "path": [[1, -12, 0], [21, 48, 0], [41, -12, 0]]},
+                {"type": "target", "art": "targetSmall", "pos": [144, 200], "path": [[1, 0, 0], [11, -100, 0], [21, 0, 0]]},
+                {"type": "block", "art": "block", "pos": [200, 311.9]},
+                {"type": "block", "art": "block", "pos": [56, 311.9]}
+            ]
+        },
+        {
+            "id": "level13",
+            "shots": 4,
+            "hits": 3,
+            "decor": [{"frame": "trackStraight", "pos": [200, 235.95]}, {"frame": "trackStraight", "pos": [200, 108]}, {"frame": "trackStraight", "pos": [200, 363.95]}],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [96, 172]},
+                {"type": "block", "art": "blockWide", "pos": [304, 172]},
+                {"type": "block", "art": "block", "pos": [132, 299.9]},
+                {"type": "block", "art": "block", "pos": [268, 299.9]},
+                {"type": "target", "art": "targetWide", "pos": [85, 236.4], "path": [[1, -33, -0.5], [37, 232.5, -0.5], [73, -33, -0.5]]},
+                {"type": "target", "art": "targetWide", "pos": [200, 363.9], "path": [[1, -12, 0], [21, -148, 0], [61, 124, 0], [81, -12, 0]]},
+                {"type": "target", "art": "target", "pos": [87.2, 108.5], "path": [[1, 40.8, -0.5], [31, 262, -0.5], [71, -33, -0.5], [81, 40.8, -0.5]]}
+            ]
+        },
+        {
+            "id": "level14",
+            "shots": 7,
+            "hits": 4,
+            "decor": [
+                {"frame": "trackStraightBold", "pos": [312, 100]},
+                {"frame": "trackStraightBold", "pos": [100, 100]},
+                {"frame": "trackBracket", "pos": [92, 267.95]},
+                {"frame": "trackBracket", "pos": [308, 267.95], "matrix": [-1, 0, 0, -1]}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [56, 267.9]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [344, 267.9]},
+                {"type": "block", "art": "block", "pos": [200, 100]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [356, 379.9],
+                    "path": [
+                        [1, 0, 0],
+                        [7, -36, 0],
+                        [27, -116, -80],
+                        [38, -116, -144],
+                        [58, -36, -224],
+                        [64, 0, -224],
+                        [70, -36, -224],
+                        [90, -116, -144],
+                        [101, -116, -80],
+                        [121, -36, 0],
+                        [127, 0, 0]
+                    ]
+                },
+                {"type": "target", "art": "targetSmall", "pos": [144, 100], "path": [[1, 0, 0], [11, -100, 0], [21, 0, 0]]},
+                {"type": "target", "art": "target", "pos": [348, 100], "path": [[1, 0, 0], [16, -84, 0], [31, 0, 0]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [44, 156],
+                    "path": [
+                        [1, -8, 0],
+                        [5, -36, 0],
+                        [24, -116, -80],
+                        [35, -116, -144],
+                        [54, -36, -224],
+                        [58, -8, -224],
+                        [62, -36, -224],
+                        [81, -116, -144],
+                        [92, -116, -80],
+                        [111, -36, 0],
+                        [115, -8, 0]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [200, 180]}
+            ]
+        },
+        {
+            "id": "level15",
+            "shots": 6,
+            "hits": 3,
+            "decor": [{"frame": "trackStraight", "pos": [200, 96]}, {"frame": "trackDip", "pos": [200, 224]}, {"frame": "trackStraightBold", "pos": [100, 307.95]}],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [172, 144]},
+                {"type": "block", "art": "blockSmall", "pos": [228, 144]},
+                {"type": "block", "art": "blockSmall", "pos": [284, 144]},
+                {"type": "block", "art": "blockSmall", "pos": [340, 144]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [200, 307.9]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [284, 307.9]},
+                {"type": "target", "art": "targetWide", "pos": [64, 307.9], "path": [[1, -12, 0], [21, 48, 0], [41, -12, 0]]},
+                {"type": "target", "art": "target", "pos": [85, 96.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [348, 188],
+                    "path": [
+                        [1, 0, 0],
+                        [7, 44.4, 0],
+                        [13, 44, -56],
+                        [41, 252, -56],
+                        [47, 251.6, 0],
+                        [53, 296, 0],
+                        [59, 251.6, 0],
+                        [65, 252, -56],
+                        [93, 44, -56],
+                        [99, 44.4, 0],
+                        [105, 0, 0]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "block", "art": "blockSmall", "pos": [60, 144]},
+                {"type": "block", "art": "blockSmall", "pos": [116, 144]}
+            ]
+        },
+        {"id": "intro16", "intro": true, "shots": 6, "hits": 5, "decor": [], "targets": [{"type": "yellow", "art": "yellowTarget", "pos": [200, 229.4]}]},
+        {
+            "id": "level16",
+            "shots": 9,
+            "hits": 5,
+            "decor": [
+                {"frame": "trackStraight", "pos": [200, 184]},
+                {"frame": "trackStraight", "pos": [200, 243.95]},
+                {"frame": "trackStraight", "pos": [200, 303.95]},
+                {"frame": "trackStraight", "pos": [200, 124]}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "pos": [85, 304.4], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "extraLife", "art": "extraLife", "pos": [85, 184.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "target", "art": "target", "pos": [85, 244.4], "path": [[1, 40.8, -0.5], [31, 262, -0.5], [71, -33, -0.5], [81, 40.8, -0.5]]},
+                {"type": "yellow", "art": "yellowTarget", "pos": [52, 124], "path": [[1, 74, 0], [31, 296, 0], [71, 0, 0], [81, 74, 0]]}
+            ]
+        },
+        {
+            "id": "level17",
+            "shots": 9,
+            "hits": 6,
+            "decor": [
+                {"frame": "trackDipShallow", "pos": [200, 383.95]},
+                {"frame": "trackTee", "pos": [200, 96]},
+                {"frame": "trackLoop", "pos": [96, 190]},
+                {"frame": "trackLoop", "pos": [304, 190]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [304, 216]},
+                {
+                    "type": "yellow",
+                    "art": "yellowTargetSmall",
+                    "pos": [52, 343.9],
+                    "path": [
+                        [1, -8, 0],
+                        [11, 60, 0],
+                        [19, 100, 40],
+                        [33, 196, 40],
+                        [41, 236, 0],
+                        [51, 304, 0],
+                        [61, 236, 0],
+                        [69, 196, 40],
+                        [83, 100, 40],
+                        [91, 60, 0],
+                        [101, -8, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [136, 216],
+                    "path": [
+                        [1, -80, 0],
+                        [3, -88, 0],
+                        [17, -88, -56],
+                        [41, 8, -56],
+                        [55, 8, 0],
+                        [57, 0, 0],
+                        [59, 8, 0],
+                        [73, 8, -56],
+                        [97, -88, -56],
+                        [111, -88, 0],
+                        [113, -80, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [344, 216],
+                    "path": [
+                        [1, 0, 0],
+                        [3, 8, 0],
+                        [17, 8, -56],
+                        [41, -88, -56],
+                        [55, -88, 0],
+                        [57, -80, 0],
+                        [59, -88, 0],
+                        [73, -88, -56],
+                        [97, 8, -56],
+                        [111, 8, 0],
+                        [113, 0, 0]
+                    ]
+                },
+                {
+                    "type": "yellow",
+                    "art": "yellowTarget",
+                    "pos": [52, 96],
+                    "path": [[1, 0, 0], [26, 148, 0], [51, 148, 152], [76, 148, 0], [101, 296, 0], [126, 148, 0], [151, 148, 152], [176, 148, 0], [201, 0, 0]]
+                },
+                {"type": "block", "art": "block", "pos": [200, 311.9]},
+                {"type": "block", "art": "blockSmall", "pos": [96, 216]}
+            ]
+        },
+        {
+            "id": "level18",
+            "shots": 5,
+            "hits": 3,
+            "decor": [{"frame": "trackCircle", "pos": [200, 243.95]}, {"frame": "trackCircleThick", "pos": [200, 243.95]}, {"frame": "trackLoop", "pos": [200, 245.95]}],
+            "targets": [
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [44, 243.9],
+                    "path": [
+                        [1, 0, 0],
+                        [4, 2.2, 28.8],
+                        [7, 9.8, 56.9],
+                        [10, 22.9, 83],
+                        [13, 40.6, 106],
+                        [15, 54.5, 119.5],
+                        [17, 69.8, 131.3],
+                        [20, 95.3, 145.2],
+                        [23, 123.2, 153.8],
+                        [26, 152.2, 156.8],
+                        [29, 181.1, 155.1],
+                        [32, 209.3, 148],
+                        [35, 235.6, 135.4],
+                        [38, 259, 118],
+                        [40, 272.7, 104.3],
+                        [42, 284.8, 89.2],
+                        [45, 299.1, 64],
+                        [48, 308.1, 36.2],
+                        [51, 312, 7.3],
+                        [54, 309.9, -25.8],
+                        [57, 302.4, -54.2],
+                        [60, 289.2, -80.8],
+                        [63, 271.1, -104.2],
+                        [65, 257.1, -117.9],
+                        [67, 241.5, -129.8],
+                        [70, 215.5, -143.8],
+                        [73, 187.2, -152.2],
+                        [76, 157.7, -155.1],
+                        [79, 128.4, -152.9],
+                        [82, 100, -145.2],
+                        [85, 73.5, -131.9],
+                        [88, 50.1, -113.8],
+                        [90, 36.5, -99.6],
+                        [92, 24.7, -84],
+                        [95, 10.9, -57.9],
+                        [98, 2.6, -29.4],
+                        [101, 0, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [88, 243.9],
+                    "path": [
+                        [1, 224, 0],
+                        [2, 224, 8.7],
+                        [4, 221.4, 25.9],
+                        [6, 216, 42.6],
+                        [8, 207.8, 58.2],
+                        [11, 191.2, 78.7],
+                        [13, 178.1, 90.1],
+                        [16, 155.3, 103],
+                        [18, 138.5, 108.4],
+                        [21, 112.3, 111.2],
+                        [24, 86.3, 108.5],
+                        [26, 69.7, 103.2],
+                        [28, 54, 95.2],
+                        [31, 33.4, 78.7],
+                        [34, 16.9, 58.4],
+                        [36, 8.8, 42.9],
+                        [38, 3.4, 26.1],
+                        [41, 0, 0],
+                        [44, 3.1, -26.8],
+                        [46, 8.4, -43.5],
+                        [48, 16.6, -59.3],
+                        [51, 33.1, -80],
+                        [53, 46.4, -91.5],
+                        [56, 69.3, -104.5],
+                        [59, 95, -111.5],
+                        [61, 112.7, -112.8],
+                        [64, 138.8, -109.8],
+                        [66, 155.6, -104.5],
+                        [68, 171.3, -96.2],
+                        [71, 191.9, -79.6],
+                        [74, 208.3, -59],
+                        [76, 216.3, -43.3],
+                        [79, 223.2, -17.6],
+                        [81, 224, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [240, 271.9],
+                    "path": [
+                        [1, 0, 0],
+                        [3, 8, 0],
+                        [17, 8, -56],
+                        [41, -88, -56],
+                        [55, -88, 0],
+                        [57, -80, 0],
+                        [59, -88, 0],
+                        [73, -88, -56],
+                        [97, 8, -56],
+                        [111, 8, 0],
+                        [113, 0, 0]
+                    ]
+                },
+                {"type": "block", "art": "blockSmall", "pos": [200, 271.9]}
+            ]
+        },
+        {
+            "id": "level19",
+            "shots": 8,
+            "hits": 6,
+            "decor": [
+                {"frame": "trackSlope", "pos": [200, 253.95]},
+                {"frame": "trackSlope", "pos": [200, 202], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackStraight", "pos": [200, 100]},
+                {"frame": "trackStraight", "pos": [200, 355.95]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [344, 176]},
+                {"type": "target", "art": "targetWide", "pos": [200, 355.9], "path": [[1, -12, 0], [21, -148, 0], [61, 124, 0], [81, -12, 0]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [80, 204],
+                    "path": [[1, 0, 0], [7, -28, 0], [13, 0, 0], [37, 100, 100], [67, 268, 100], [97, 100, 100], [121, 0, 0]]
+                },
+                {"type": "yellow", "art": "yellowTargetWide", "pos": [336, 100], "path": [[1, -12, 0], [51, -284, 0], [101, -12, 0]]},
+                {
+                    "type": "yellow",
+                    "art": "yellowTarget",
+                    "pos": [320, 251.9],
+                    "path": [[1, 0, 0], [7, -28, 0], [13, 0, 0], [37, 100, 100], [67, 268, 100], [97, 100, 100], [121, 0, 0]],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "block", "art": "block", "pos": [56, 279.9]},
+                {"type": "block", "art": "block", "pos": [200, 228]}
+            ]
+        },
+        {
+            "id": "level20",
+            "shots": 6,
+            "hits": 4,
+            "decor": [
+                {"frame": "trackStraightThick", "pos": [200, 311.95]},
+                {"frame": "trackStraightThick", "pos": [200, 255.95]},
+                {"frame": "trackStraightBold", "pos": [100, 172]},
+                {"frame": "trackStraightThick", "pos": [344, 243.95], "matrix": [0, 1, -1, 0]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [276, 283.9], "matrix": [0, 1, -1, 0]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [132, 104]},
+                {"type": "target", "art": "target", "pos": [52, 255.9], "path": [[1, 0, 0], [26, 0, 160], [51, 0, 0]], "matrix": [0, -1, 1, 0]},
+                {"type": "extraLife", "art": "extraLifeWide", "pos": [124, 172], "path": [[1, -12, 0], [31, -72, 0], [61, -12, 0]]},
+                {"type": "target", "art": "targetWide", "pos": [200, 311.9], "path": [[1, -128.6, 0], [6, -148, 0], [41, -12, 0], [71, -128.6, 0]]},
+                {"type": "block", "art": "block", "pos": [200, 172]},
+                {"type": "target", "art": "targetSmall", "pos": [344, 88], "path": [[1, 0, 0], [37, 176, 0], [73, 0, 0]], "matrix": [0, 1, -1, 0]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [344, 319.9]}
+            ]
+        },
+        {
+            "id": "level21",
+            "shots": 3,
+            "hits": 2,
+            "decor": [{"frame": "trackMaze", "pos": [200, 188]}],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [300, 339.9]},
+                {"type": "block", "art": "block", "pos": [200, 220]},
+                {
+                    "type": "yellow",
+                    "art": "yellowTarget",
+                    "pos": [56, 279.9],
+                    "path": [
+                        [1, 0, 0],
+                        [16, 0, -60],
+                        [37, 84, -60],
+                        [52, 84, -120],
+                        [73, 0, -120],
+                        [89, 0, -184],
+                        [129, 120, -184],
+                        [145, 120, -120],
+                        [156, 164, -120],
+                        [172, 164, -184],
+                        [181, 200, -184],
+                        [197, 200, -120],
+                        [206, 236, -120],
+                        [222, 236, -184],
+                        [235, 288, -184],
+                        [260, 288, -84],
+                        [280, 208, -84],
+                        [290, 208, -44],
+                        [310, 288, -44],
+                        [321, 288, 0],
+                        [346, 0, 0]
+                    ]
+                },
+                {"type": "block", "art": "blockWide", "pos": [100, 339.9]}
+            ]
+        },
+        {
+            "id": "level22",
+            "shots": 6,
+            "hits": 4,
+            "decor": [
+                {"frame": "trackDip", "pos": [200, 355.95]},
+                {"frame": "trackDip", "pos": [200, 228], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackStraightThick", "pos": [268, 100]},
+                {"frame": "trackStraight", "pos": [200, 156]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [56, 100]},
+                {"type": "block", "art": "block", "pos": [344, 100]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [52, 263.9],
+                    "path": [
+                        [1, 0, 0],
+                        [7, 44.4, 0],
+                        [13, 44, -56],
+                        [41, 252, -56],
+                        [47, 251.6, 0],
+                        [53, 296, 0],
+                        [59, 251.6, 0],
+                        [65, 252, -56],
+                        [93, 44, -56],
+                        [99, 44.4, 0],
+                        [105, 0, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [348, 319.9],
+                    "path": [
+                        [1, 44, -56],
+                        [29, 252, -56],
+                        [35, 251.6, 0],
+                        [41, 296, 0],
+                        [47, 251.6, 0],
+                        [53, 252, -56],
+                        [81, 44, -56],
+                        [87, 44.4, 0],
+                        [93, 0, 0],
+                        [99, 44.4, 0],
+                        [105, 44, -56]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "target", "art": "targetWide", "pos": [268.6, 100], "path": [[1, -128.6, 0], [6, -148, 0], [41, -12, 0], [71, -128.6, 0]]},
+                {"type": "extraLife", "art": "extraLifeSmall", "pos": [44, 156], "path": [[1, 0, 0], [41, 312, 0], [81, 0, 0]]},
+                {"type": "block", "art": "blockWide", "pos": [200, 291.9]}
+            ]
+        },
+        {
+            "id": "level23",
+            "shots": 10,
+            "hits": 6,
+            "decor": [
+                {"frame": "trackStraight", "pos": [200, 100]},
+                {"frame": "trackHook", "pos": [94, 206]},
+                {"frame": "trackCornerUp", "pos": [274, 261.95]},
+                {"frame": "trackCornerDown", "pos": [342, 351.95]},
+                {"frame": "trackCornerShort", "pos": [148, 369.95]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [272, 172]},
+                {"type": "block", "art": "block", "pos": [128, 172]},
+                {"type": "block", "art": "block", "pos": [272, 315.9]},
+                {"type": "block", "art": "block", "pos": [128, 315.9]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [56, 315.9]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [344, 172]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [200, 172]},
+                {"type": "yellow", "art": "yellowTargetWide", "pos": [336, 100], "path": [[1, -12, 0], [51, -284, 0], [101, -12, 0]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [64, 172],
+                    "path": [[1, 0, 0], [3, -8, 0], [21, -8, 72], [39, 64, 72], [41, 64, 64], [43, 64, 72], [61, -8, 72], [79, -8, 0], [81, 0, 0]]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [344, 235.9],
+                    "path": [[1, 0, 0], [3, 0, 8], [25, -144, 8], [41, -144, 80], [43, -136, 80], [45, -144, 80], [61, -144, 8], [82, 0, 8], [84, 0, 0]]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [328, 315.9],
+                    "path": [[1, 16, 0], [4, 0, 0], [7, 16, 0], [23, 16, 72], [26, 28, 72], [29, 16, 72], [46, 16, 0]]
+                },
+                {"type": "target", "art": "targetSmall", "pos": [272, 371.9], "path": [[1, 0, 0], [7, 0, 16], [37, -228, 16], [67, 0, 16], [73, 0, 0]]}
+            ]
+        },
+        {
+            "id": "level24",
+            "shots": 8,
+            "hits": 4,
+            "decor": [
+                {"frame": "trackStraightJoint", "pos": [200, 184]},
+                {"frame": "trackStraightJoint", "pos": [200, 243.95]},
+                {"frame": "trackStraightJoint", "pos": [200, 304]},
+                {"frame": "trackStraightJoint", "pos": [200, 124]}
+            ],
+            "targets": [
+                {"type": "slide", "art": "slideTarget", "pos": [200, 304], "path": [[1, 0, 0], [31, -124, 0], [91, 124, 0], [121, 0, 0]]},
+                {"type": "slide", "art": "slideTarget", "pos": [200, 124], "path": [[1, 0, 0], [31, -124, 0], [91, 124, 0], [121, 0, 0]]},
+                {"type": "slide", "art": "slideTarget", "pos": [52, 244], "path": [[1, 24, 0], [61, 272, 0], [121, 24, 0]]},
+                {"type": "slide", "art": "slideTarget", "pos": [348, 184], "path": [[1, 24, 0], [61, 272, 0], [121, 24, 0]], "matrix": [-1, 0, 0, -1]}
+            ]
+        },
+        {
+            "id": "level25",
+            "shots": 7,
+            "hits": 4,
+            "decor": [
+                {"frame": "trackStraightBoldJoint", "pos": [100, 324]},
+                {"frame": "trackStraightBoldJoint", "pos": [312, 180]},
+                {"frame": "trackStraightJoint", "pos": [200, 252]},
+                {"frame": "trackStraight", "pos": [200, 104]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [200, 180]},
+                {"type": "slide", "art": "slideTarget", "pos": [200, 252], "path": [[1, 0, 0], [31, -124, 0], [91, 124, 0], [121, 0, 0]]},
+                {"type": "slide", "art": "slideTarget", "pos": [76, 324], "path": [[1, 0, 0], [16, 36, 0], [31, 0, 0]]},
+                {"type": "slide", "art": "slideTarget", "pos": [324, 180], "path": [[1, 0, 0], [16, 36, 0], [31, 0, 0]], "matrix": [-1, 0, 0, -1]},
+                {"type": "extraLife", "art": "extraLife", "pos": [85, 104.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "block", "art": "block", "pos": [200, 324]}
+            ]
+        },
+        {
+            "id": "level26",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackCorner", "pos": [268, 128]},
+                {"frame": "trackCupThick", "pos": [200, 128]},
+                {"frame": "trackCorner", "pos": [168, 212], "matrix": [0, 1, -1, 0]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [104, 236]},
+                {"type": "block", "art": "blockSmall", "pos": [248, 280]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [268, 88],
+                    "path": [[1, 0, 0], [21, 0, 100], [51, -136, 100], [71, -136, 0], [91, -136, 100], [121, 0, 100], [141, 0, 0]]
+                },
+                {"type": "slide", "art": "slideTarget", "pos": [60, 92], "path": [[1, 0, 20], [31, 0, 188], [51, 116, 188], [71, 0, 188], [101, 0, 20]]},
+                {"type": "slide", "art": "slideTarget", "pos": [336, 92], "path": [[1, 0, 20], [21, 0, 144], [51, -160, 144], [81, 0, 144], [101, 0, 20]]},
+                {"type": "block", "art": "blockWide", "pos": [96, 376]},
+                {"type": "block", "art": "blockWide", "pos": [304, 376]}
+            ]
+        },
+        {
+            "id": "level27",
+            "shots": 8,
+            "hits": 4,
+            "decor": [
+                {"frame": "trackArc", "pos": [208, 208]},
+                {"frame": "trackArc", "pos": [192, 204], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackStraightBoldJoint", "pos": [100, 376]},
+                {"frame": "trackStraightBoldJoint", "pos": [312, 376]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [96, 240]},
+                {"type": "block", "art": "blockSmall", "pos": [304, 172]},
+                {"type": "block", "art": "block", "pos": [200, 376]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [190.8, 201.2],
+                    "path": [
+                        [1, -113.2, -14.8],
+                        [4, -109.2, -33.6],
+                        [6, -104.8, -45.7],
+                        [8, -99, -57.1],
+                        [11, -87.7, -72.9],
+                        [14, -74.2, -86.5],
+                        [16, -64.2, -94.5],
+                        [19, -47.5, -104],
+                        [21, -35.5, -108.7],
+                        [23, -23.1, -111.8],
+                        [26, -3.9, -114],
+                        [29, 15.2, -113.1],
+                        [31, 27.9, -110.8],
+                        [34, 46.1, -104.7],
+                        [36, 57.5, -98.7],
+                        [38, 68.2, -91.5],
+                        [41, 82.5, -78.6],
+                        [43, 73.3, -87.4],
+                        [46, 57.7, -98.6],
+                        [49, 40.4, -107],
+                        [51, 28.1, -110.8],
+                        [54, 8.9, -113.7],
+                        [56, -3.9, -114],
+                        [59, -22.9, -111.9],
+                        [61, -35.4, -108.7],
+                        [64, -53.1, -101.2],
+                        [66, -64.2, -94.5],
+                        [68, -74.3, -86.5],
+                        [71, -87.8, -72.8],
+                        [74, -98.9, -57.2],
+                        [76, -104.8, -45.8],
+                        [79, -110.9, -27.5],
+                        [81, -113.2, -14.8]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [207.4, 212],
+                    "path": [
+                        [1, 72.5, -88],
+                        [4, 56.2, -99.5],
+                        [6, 44.2, -105.5],
+                        [8, 31.6, -109.8],
+                        [10, 18.4, -112.7],
+                        [13, -1.6, -114],
+                        [15, -14.8, -113.2],
+                        [17, -27.9, -110.8],
+                        [19, -40.7, -106.8],
+                        [21, -52.9, -101.3],
+                        [23, -64.3, -94.3],
+                        [25, -74.8, -86],
+                        [28, -88.8, -71.7],
+                        [30, -96.6, -61],
+                        [32, -103.2, -49.3],
+                        [34, -108.2, -36.9],
+                        [36, -111.7, -24],
+                        [38, -108.2, -36.9],
+                        [40, -103.2, -49.3],
+                        [42, -96.6, -61],
+                        [44, -88.7, -71.8],
+                        [46, -79.6, -81.6],
+                        [49, -64.3, -94.3],
+                        [51, -53, -101.3],
+                        [53, -40.8, -106.8],
+                        [55, -27.9, -110.8],
+                        [57, -14.8, -113.2],
+                        [59, -1.4, -114],
+                        [62, 18.5, -112.7],
+                        [64, 31.5, -109.8],
+                        [66, 44.1, -105.5],
+                        [68, 56.1, -99.5],
+                        [71, 72.5, -88]
+                    ]
+                },
+                {"type": "slide", "art": "slideTarget", "pos": [76, 376], "path": [[1, 0, 0], [16, 36, 0], [31, 0, 0]]},
+                {"type": "slide", "art": "slideTarget", "pos": [324, 376], "path": [[1, 0, 0], [16, 36, 0], [31, 0, 0]], "matrix": [-1, 0, 0, -1]}
+            ]
+        },
+        {
+            "id": "level28",
+            "shots": 5,
+            "hits": 3,
+            "decor": [{"frame": "trackStraightJoint", "pos": [200, 336]}, {"frame": "trackStraight", "pos": [200, 112]}],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [128, 268]},
+                {"type": "block", "art": "blockWide", "pos": [232, 268]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [320, 268]},
+                {"type": "block", "art": "blockSmall", "pos": [356, 268]},
+                {"type": "slide", "art": "slideTarget", "pos": [52, 336], "path": [[1, 24, 0], [61, 272, 0], [121, 24, 0]]},
+                {"type": "yellow", "art": "yellowTarget", "pos": [52, 112], "path": [[1, 74, 0], [31, 296, 0], [71, 0, 0], [81, 74, 0]]},
+                {"type": "block", "art": "block", "pos": [60, 268]}
+            ]
+        },
+        {
+            "id": "level29",
+            "shots": 7,
+            "hits": 5,
+            "decor": [
+                {"frame": "trackStraight", "pos": [200, 96]},
+                {"frame": "trackStraightJoint", "pos": [200, 384]},
+                {"frame": "trackDipShallow", "pos": [200, 180], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackDipShallow", "pos": [200, 304]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [116, 340]},
+                {"type": "block", "art": "blockSmall", "pos": [172, 144]},
+                {"type": "block", "art": "blockSmall", "pos": [228, 144]},
+                {"type": "block", "art": "blockSmall", "pos": [284, 340]},
+                {"type": "block", "art": "blockSmall", "pos": [340, 144]},
+                {"type": "block", "art": "blockSmall", "pos": [200, 340]},
+                {"type": "target", "art": "target", "pos": [85, 96.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {
+                    "type": "yellow",
+                    "art": "yellowTargetSmall",
+                    "pos": [348, 220],
+                    "path": [
+                        [1, -8, 0],
+                        [11, 60, 0],
+                        [19, 100, 40],
+                        [33, 196, 40],
+                        [41, 236, 0],
+                        [51, 304, 0],
+                        [61, 236, 0],
+                        [69, 196, 40],
+                        [83, 100, 40],
+                        [91, 60, 0],
+                        [101, -8, 0]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [52, 264],
+                    "path": [
+                        [1, -8, 0],
+                        [10, 60, 0],
+                        [17, 100, 40],
+                        [30, 196, 40],
+                        [37, 236, 0],
+                        [46, 304, 0],
+                        [55, 236, 0],
+                        [62, 196, 40],
+                        [75, 100, 40],
+                        [82, 60, 0],
+                        [91, -8, 0]
+                    ]
+                },
+                {"type": "slide", "art": "slideTarget", "pos": [200, 384], "path": [[1, 0, 0], [31, -124, 0], [91, 124, 0], [121, 0, 0]]},
+                {"type": "block", "art": "blockSmall", "pos": [60, 144]}
+            ]
+        },
+        {
+            "id": "level30",
+            "shots": 9,
+            "hits": 6,
+            "decor": [
+                {"frame": "trackCornerUp", "pos": [202, 262]},
+                {"frame": "trackCornerShort", "pos": [326, 192], "matrix": [0, 1, 1, 0]},
+                {"frame": "trackCornerShort", "pos": [148, 118], "matrix": [1, 0, 0, -1]},
+                {"frame": "trackCornerDown", "pos": [58, 208], "matrix": [1, 0, 0, -1]},
+                {"frame": "trackStraightJoint", "pos": [200, 380]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [236, 316]},
+                {"type": "block", "art": "blockWide", "pos": [239.3, 172]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [148, 172]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [340, 380]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [60, 380]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [112, 172]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [328, 316],
+                    "path": [[1, 0, 0], [7, 0, 16], [37, -228, 16], [67, 0, 16], [73, 0, 0]],
+                    "matrix": [0, 1, 1, 0]
+                },
+                {
+                    "type": "yellow",
+                    "art": "yellowTargetSmall",
+                    "pos": [44, 244],
+                    "path": [[1, 16, 0], [5, 0, 0], [9, 16, 0], [27, 16, 72], [31, 28, 72], [35, 16, 72], [54, 16, 0]],
+                    "matrix": [1, 0, 0, -1]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [272, 116],
+                    "path": [[1, 0, 0], [7, 0, 16], [37, -228, 16], [67, 0, 16], [73, 0, 0]],
+                    "matrix": [1, 0, 0, -1]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [272, 236],
+                    "path": [[1, 0, 0], [3, 0, 8], [25, -144, 8], [41, -144, 80], [43, -136, 80], [45, -144, 80], [61, -144, 8], [82, 0, 8], [84, 0, 0]]
+                },
+                {"type": "slide", "art": "slideTarget", "pos": [52, 380], "path": [[1, 24, 0], [61, 272, 0], [121, 24, 0]]}
+            ]
+        },
+        {
+            "id": "intro31",
+            "intro": true,
+            "shots": 9,
+            "hits": 6,
+            "turretDirection": "right",
+            "decor": [],
+            "targets": [
+                {"type": "turret", "art": "turret", "pos": [52, 100]},
+                {"type": "block", "art": "blockWide", "pos": [304, 296]},
+                {"type": "target", "art": "target", "pos": [344, 100]},
+                {"type": "secret", "art": "secret", "pos": [281.9, 97.2]}
+            ]
+        },
+        {
+            "id": "level31",
+            "shots": 5,
+            "hits": 3,
+            "turretDirection": "up",
+            "decor": [
+                {"frame": "trackStraightBold", "pos": [340, 144], "matrix": [0, 1, -1, 0]},
+                {"frame": "trackStraightBold", "pos": [100, 104]},
+                {"frame": "trackSlope", "pos": [200, 266]}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "pos": [340, 180], "path": [[1, 0, 0], [16, -84, 0], [31, 0, 0]], "matrix": [0, 1, -1, 0]},
+                {"type": "turret", "art": "turret", "pos": [52, 160]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [80, 216],
+                    "path": [[1, 0, 0], [7, -28, 0], [13, 0, 0], [37, 100, 100], [67, 268, 100], [97, 100, 100], [121, 0, 0]]
+                },
+                {"type": "block", "art": "blockSmall", "pos": [184, 104]},
+                {"type": "target", "art": "targetWide", "pos": [64, 104], "path": [[1, -12, 0], [21, 48, 0], [41, -12, 0]]},
+                {"type": "block", "art": "block", "pos": [340, 244]}
+            ]
+        },
+        {
+            "id": "level32",
+            "shots": 7,
+            "hits": 3,
+            "turretDirection": "up",
+            "decor": [
+                {"frame": "trackStraightThick", "pos": [336, 164]},
+                {"frame": "trackStraightThick", "pos": [64, 279.95], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackStraight", "pos": [200, 363.95]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [124, 164]},
+                {"type": "turret", "art": "turret", "pos": [200, 104]},
+                {"type": "target", "art": "targetSmall", "pos": [44, 279.9], "path": [[1, 0, 0], [37, 176, 0], [73, 0, 0]]},
+                {"type": "target", "art": "targetSmall", "pos": [180, 164], "path": [[1, 48.9, 0], [27, 176, 0], [63, 0, 0], [73, 48.9, 0]]},
+                {"type": "target", "art": "target", "pos": [85, 364.4], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "block", "art": "block", "pos": [276, 279.9], "matrix": [-1, 0, 0, -1]}
+            ]
+        },
+        {
+            "id": "level33",
+            "shots": 5,
+            "hits": 2,
+            "turretDirection": "down",
+            "decor": [
+                {"frame": "trackStraightBold", "pos": [68, 144], "matrix": [0, 1, -1, 0]},
+                {"frame": "trackCornerShort", "pos": [226, 192], "matrix": [0, 1, -1, 0]}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [136, 172]},
+                {"type": "block", "art": "blockWide", "pos": [100, 244]},
+                {"type": "turret", "art": "turret", "pos": [304, 180]},
+                {"type": "target", "art": "target", "pos": [68, 180], "path": [[1, 0, 0], [16, -84, 0], [31, 0, 0]], "matrix": [0, 1, -1, 0]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [216, 316],
+                    "path": [[1, 0, 0], [5, 0, -8], [65, -220, -8], [125, 0, -8], [129, 0, 0]],
+                    "matrix": [0, 1, 1, 0]
+                },
+                {"type": "block", "art": "blockSmall", "pos": [264, 316]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [348, 180]}
+            ]
+        },
+        {
+            "id": "level34",
+            "shots": 5,
+            "hits": 3,
+            "turretDirection": "down",
+            "decor": [
+                {"frame": "trackLoop", "pos": [116, 269.95]},
+                {"frame": "trackLoop", "pos": [116, 158]},
+                {"frame": "trackStraightThick", "pos": [320, 244], "matrix": [0, 1, -1, 0]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [116, 295.9]},
+                {"type": "turret", "art": "turret", "pos": [320, 356]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [156, 295.9],
+                    "path": [
+                        [1, 0, 0],
+                        [3, 8, 0],
+                        [17, 8, -56],
+                        [41, -88, -56],
+                        [55, -88, 0],
+                        [57, -80, 0],
+                        [59, -88, 0],
+                        [73, -88, -56],
+                        [97, 8, -56],
+                        [111, 8, 0],
+                        [113, 0, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [156, 184],
+                    "path": [
+                        [1, -80, 0],
+                        [3, -88, 0],
+                        [17, -88, -56],
+                        [41, 8, -56],
+                        [55, 8, 0],
+                        [57, 0, 0],
+                        [59, 8, 0],
+                        [73, 8, -56],
+                        [97, -88, -56],
+                        [111, -88, 0],
+                        [113, -80, 0]
+                    ]
+                },
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [320, 304]},
+                {"type": "block", "art": "blockSmall", "pos": [116, 184]},
+                {"type": "target", "art": "targetSmall", "pos": [320, 88], "path": [[1, 0, 0], [37, 176, 0], [73, 0, 0]], "matrix": [0, 1, -1, 0]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [156, 356]}
+            ]
+        },
+        {
+            "id": "level35",
+            "shots": 6,
+            "hits": 4,
+            "turretDirection": "up",
+            "decor": [
+                {"frame": "trackStraight", "pos": [200, 404]},
+                {"frame": "trackStraight", "pos": [200, 264]},
+                {"frame": "trackStraight", "pos": [200, 140]},
+                {"frame": "blockWide1", "pos": [96, 200]},
+                {"frame": "blockWide1", "pos": [304, 200]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [304, 328]},
+                {"type": "target", "art": "targetSmall", "pos": [316, 140], "path": [[1, -40, 0], [61, 272, 0], [121, -40, 0]], "matrix": [-1, 0, 0, -1]},
+                {"type": "yellow", "art": "yellowTargetSmall", "pos": [348, 404], "path": [[1, -8, 0], [41, 304, 0], [81, -8, 0]], "matrix": [-1, 0, 0, -1]},
+                {"type": "extraLife", "art": "extraLifeSmall", "pos": [44, 264], "path": [[1, 0, 0], [41, 312, 0], [81, 0, 0]]},
+                {"type": "turret", "art": "turret", "pos": [200, 88]},
+                {"type": "block", "art": "blockWide", "pos": [96, 328]}
+            ]
+        },
+        {
+            "id": "level36",
+            "shots": 6,
+            "hits": 4,
+            "turretDirection": "left",
+            "decor": [
+                {"frame": "trackCorner", "pos": [168, 128]},
+                {"frame": "trackCornerShort", "pos": [148, 314]},
+                {"frame": "trackStraightThick", "pos": [332, 244], "matrix": [0, 1, -1, 0]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [272, 276]},
+                {"type": "block", "art": "block", "pos": [120, 400]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [120, 284]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [272, 324],
+                    "path": [[1, 0, 0], [5, 0, -8], [65, -220, -8], [125, 0, -8], [129, 0, 0]],
+                    "matrix": [1, 0, 0, -1]
+                },
+                {"type": "yellow", "art": "yellowTargetSmall", "pos": [332, 264], "path": [[1, 0, -88], [16, 0, -176], [46, 0, 0], [61, 0, -88]]},
+                {"type": "slide", "art": "slideTarget", "pos": [236, 92], "path": [[1, 0, 20], [21, 0, 144], [51, -160, 144], [81, 0, 144], [101, 0, 20]]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [332, 304]},
+                {"type": "turret", "art": "turret", "pos": [120, 120]}
+            ]
+        },
+        {
+            "id": "level37",
+            "shots": 6,
+            "hits": 4,
+            "turretDirection": "up",
+            "decor": [{"frame": "trackBracket", "pos": [92, 208]}, {"frame": "trackBracket", "pos": [308, 208], "matrix": [-1, 0, 0, -1]}],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [60, 368]},
+                {"type": "block", "art": "blockSmall", "pos": [340, 368]},
+                {
+                    "type": "yellow",
+                    "art": "yellowTargetSmall",
+                    "pos": [44, 96],
+                    "path": [
+                        [1, 0, 0],
+                        [7, -36, 0],
+                        [27, -116, -80],
+                        [38, -116, -144],
+                        [58, -36, -224],
+                        [64, 0, -224],
+                        [70, -36, -224],
+                        [90, -116, -144],
+                        [101, -116, -80],
+                        [121, -36, 0],
+                        [127, 0, 0]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {
+                    "type": "yellow",
+                    "art": "yellowTarget",
+                    "pos": [356, 320],
+                    "path": [
+                        [1, -8, 0],
+                        [5, -36, 0],
+                        [20, -116, -80],
+                        [31, -116, -144],
+                        [46, -36, -224],
+                        [50, -8, -224],
+                        [54, -36, -224],
+                        [69, -116, -144],
+                        [80, -116, -80],
+                        [95, -36, 0],
+                        [99, -8, 0]
+                    ]
+                },
+                {"type": "turret", "art": "turret", "pos": [200, 116]}
+            ]
+        },
+        {
+            "id": "level38",
+            "shots": 5,
+            "hits": 2,
+            "turretDirection": "up",
+            "decor": [{"frame": "trackStraightBold", "pos": [208, 96]}],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [112, 96]},
+                {"type": "block", "art": "blockSmall", "pos": [292, 96]},
+                {"type": "target", "art": "targetSmall", "pos": [152, 96], "path": [[1, 0, 0], [31, 100, 0], [61, 0, 0]]},
+                {"type": "block", "art": "blockWide", "pos": [116, 380]},
+                {"type": "block", "art": "blockWide", "pos": [284, 380]},
+                {"type": "turret", "art": "turret", "pos": [160, 140]},
+                {"type": "slide", "art": "slideTarget", "pos": [160, 320]}
+            ]
+        },
+        {
+            "id": "level39",
+            "shots": 9,
+            "hits": 5,
+            "turretDirection": "left",
+            "decor": [
+                {"frame": "trackStraight", "pos": [200, 168]},
+                {"frame": "trackCornerDown", "pos": [130, 344]},
+                {"frame": "trackStraightThick", "pos": [336, 104]},
+                {"frame": "trackHook", "pos": [310, 342]}
+            ],
+            "targets": [
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [280, 308],
+                    "path": [[1, 0, 0], [3, -8, 0], [21, -8, 72], [39, 64, 72], [41, 64, 64], [43, 64, 72], [61, -8, 72], [79, -8, 0], [81, 0, 0]]
+                },
+                {"type": "block", "art": "blockSmall", "pos": [184, 380]},
+                {"type": "block", "art": "blockWide", "pos": [144, 228]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [228, 380]},
+                {"type": "block", "art": "blockWide", "pos": [308, 228]},
+                {"type": "block", "art": "blockSmall", "pos": [140, 104]},
+                {"type": "block", "art": "block", "pos": [344, 308]},
+                {"type": "block", "art": "block", "pos": [60, 308]},
+                {
+                    "type": "yellow",
+                    "art": "yellowTargetSmall",
+                    "pos": [116, 308],
+                    "path": [[1, 16, 0], [5, 0, 0], [9, 16, 0], [27, 16, 72], [31, 28, 72], [35, 16, 72], [54, 16, 0]]
+                },
+                {"type": "extraLife", "art": "extraLife", "pos": [85, 168.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "turret", "art": "turret", "pos": [52, 96]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [48, 228]},
+                {"type": "target", "art": "targetWide", "pos": [336.6, 104], "path": [[1, -128.6, 0], [6, -148, 0], [41, -12, 0], [71, -128.6, 0]]}
+            ]
+        },
+        {
+            "id": "level40",
+            "shots": 9,
+            "hits": 7,
+            "turretDirection": "up",
+            "decor": [
+                {"frame": "trackCornerDown", "pos": [146, 248]},
+                {"frame": "trackCornerDown", "pos": [254, 248], "matrix": [-1, 0, 0, 1]},
+                {"frame": "trackCornerDown", "pos": [254, 144], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackCornerDown", "pos": [146, 144], "matrix": [1, 0, 0, -1]},
+                {"frame": "trackStraight", "pos": [200, 368]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [200, 284]},
+                {"type": "block", "art": "blockSmall", "pos": [200, 108]},
+                {"type": "block", "art": "block", "pos": [76, 196]},
+                {"type": "block", "art": "block", "pos": [324, 196]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [132, 212],
+                    "path": [[1, 16, 0], [4, 0, 0], [7, 16, 0], [23, 16, 72], [26, 28, 72], [29, 16, 72], [46, 16, 0]]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [236, 108],
+                    "path": [[1, 16, 0], [4, 0, 0], [7, 16, 0], [23, 16, 72], [26, 28, 72], [29, 16, 72], [46, 16, 0]]
+                },
+                {
+                    "type": "yellow",
+                    "art": "yellowTargetSmall",
+                    "pos": [268, 212],
+                    "path": [[1, 0, 0], [6, -16, 0], [21, -16, 72], [26, -28, 72], [31, -16, 72], [46, -16, 0], [51, 0, 0]]
+                },
+                {
+                    "type": "yellow",
+                    "art": "yellowTargetSmall",
+                    "pos": [132, 180],
+                    "path": [[1, 16, 0], [5, 0, 0], [9, 16, 0], [27, 16, 72], [31, 28, 72], [35, 16, 72], [54, 16, 0]],
+                    "matrix": [1, 0, 0, -1]
+                },
+                {"type": "turret", "art": "turret", "pos": [76, 136]},
+                {"type": "target", "art": "target", "pos": [85, 368.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]}
+            ]
+        },
+        {
+            "id": "secret1-1",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackStraightBold", "pos": [200, 220], "matrix": [0, 1, -1, 0]},
+                {"frame": "trackStraightBold", "pos": [200, 380]},
+                {"frame": "trackDiagonal", "pos": [146, 162]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [200, 108]},
+                {"type": "block", "art": "blockSmall", "pos": [104, 380]},
+                {"type": "block", "art": "blockSmall", "pos": [284, 380]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [356, 88]},
+                {"type": "block", "art": "blockSmall", "pos": [104, 204]},
+                {"type": "target", "art": "targetSmall", "pos": [132, 176], "path": [[1, 0, 0], [7, 24, -24], [13, 0, 0]]},
+                {"type": "target", "art": "target", "pos": [236, 380], "path": [[1, 0, 0], [16, -84, 0], [31, 0, 0]]},
+                {"type": "target", "art": "targetSmall", "pos": [200, 264], "path": [[1, 0, 0], [11, -100, 0], [21, 0, 0]], "matrix": [0, 1, -1, 0]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [200, 320.4]}
+            ]
+        },
+        {
+            "id": "secret1-2",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackCornerUp", "pos": [178, 322]},
+                {"frame": "trackCupThick", "pos": [179.3, 167.35], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackStraightBold", "pos": [256, 376]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [248, 248]},
+                {"type": "block", "art": "blockSmall", "pos": [160, 376]},
+                {"type": "block", "art": "blockSmall", "pos": [112, 248]},
+                {"type": "block", "art": "blockSmall", "pos": [340, 376]},
+                {"type": "target", "art": "target", "pos": [292, 376], "path": [[1, 0, 0], [16, -84, 0], [31, 0, 0]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [248, 296],
+                    "path": [[1, 0, 0], [3, 0, 8], [25, -144, 8], [41, -144, 80], [43, -136, 80], [45, -144, 80], [61, -144, 8], [82, 0, 8], [84, 0, 0]]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [112, 208],
+                    "path": [[1, 0, 0], [21, 0, 100], [51, -136, 100], [71, -136, 0], [91, -136, 100], [121, 0, 100], [141, 0, 0]],
+                    "matrix": [-1, 0, 0, -1]
+                }
+            ]
+        },
+        {
+            "id": "secret1-3",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackCornerShort", "pos": [212, 362]},
+                {"frame": "trackCornerShort", "pos": [212, 114], "matrix": [1, 0, 0, -1]},
+                {"frame": "trackTeeSide", "pos": [250, 236]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [336, 152]},
+                {"type": "block", "art": "blockSmall", "pos": [68, 96]},
+                {"type": "block", "art": "block", "pos": [128, 236]},
+                {"type": "target", "art": "targetSmall", "pos": [336, 364], "path": [[1, 0, 0], [7, 0, 16], [37, -228, 16], [67, 0, 16], [73, 0, 0]]},
+                {"type": "target", "art": "target", "pos": [336, 104], "path": [[1, 0, 0], [5, 0, -8], [65, -220, -8], [125, 0, -8], [129, 0, 0]]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [336, 236],
+                    "path": [[1, 0, 0], [11, 0, -36], [21, 0, 0], [56, -144, 0], [91, 0, 0], [101, 0, 36], [111, 0, 0]]
+                },
+                {"type": "block", "art": "blockSmall", "pos": [336, 320]},
+                {"type": "block", "art": "blockSmall", "pos": [68, 380]}
+            ]
+        },
+        {
+            "id": "secret1-4",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackDiagonal", "pos": [146, 162]},
+                {"frame": "trackStraightBold", "pos": [200, 216]},
+                {"frame": "trackStraightThick", "pos": [284, 336], "matrix": [0, 1, -1, 0]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [236, 108]},
+                {"type": "block", "art": "block", "pos": [88, 216]},
+                {"type": "block", "art": "blockSmall", "pos": [284, 216]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [284, 396]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [244, 168]},
+                {"type": "target", "art": "targetWide", "pos": [164, 216], "path": [[1, -12, 0], [21, 48, 0], [41, -12, 0]]},
+                {"type": "target", "art": "targetSmall", "pos": [284, 248], "path": [[1, 0, 0], [11, -100, 0], [21, 0, 0]], "matrix": [0, -1, 1, 0]},
+                {"type": "target", "art": "targetSmall", "pos": [132, 176], "path": [[1, 0, 0], [7, 24, -24], [13, 0, 0]]}
+            ]
+        },
+        {
+            "id": "secret1-5",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackArc", "pos": [192, 300], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackArc", "pos": [208, 312]},
+                {"frame": "trackStraightBold", "pos": [208, 96]},
+                {"frame": "trackStraightBold", "pos": [96, 256], "matrix": [0, 1, -1, 0]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [96, 136], "matrix": [0, 1, -1, 0]},
+                {"type": "block", "art": "blockSmall", "pos": [292, 96]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [209.2, 314.9],
+                    "path": [
+                        [1, -113.2, -14.8],
+                        [4, -109.2, -33.6],
+                        [6, -104.8, -45.7],
+                        [8, -99, -57.1],
+                        [11, -87.7, -72.9],
+                        [14, -74.2, -86.5],
+                        [16, -64.2, -94.5],
+                        [19, -47.5, -104],
+                        [21, -35.5, -108.7],
+                        [23, -23.1, -111.8],
+                        [26, -3.9, -114],
+                        [29, 15.2, -113.1],
+                        [31, 27.9, -110.8],
+                        [34, 46.1, -104.7],
+                        [36, 57.5, -98.7],
+                        [38, 68.2, -91.5],
+                        [41, 82.5, -78.6],
+                        [43, 73.3, -87.4],
+                        [46, 57.7, -98.6],
+                        [49, 40.4, -107],
+                        [51, 28.1, -110.8],
+                        [54, 8.9, -113.7],
+                        [56, -3.9, -114],
+                        [59, -22.9, -111.9],
+                        [61, -35.4, -108.7],
+                        [64, -53.1, -101.2],
+                        [66, -64.2, -94.5],
+                        [68, -74.3, -86.5],
+                        [71, -87.8, -72.8],
+                        [74, -98.9, -57.2],
+                        [76, -104.8, -45.8],
+                        [79, -110.9, -27.5],
+                        [81, -113.2, -14.8]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [190.8, 297.1],
+                    "path": [
+                        [1, 72.5, -88],
+                        [4, 56.2, -99.5],
+                        [6, 44.2, -105.5],
+                        [8, 31.6, -109.8],
+                        [10, 18.4, -112.7],
+                        [13, -1.6, -114],
+                        [15, -14.8, -113.2],
+                        [17, -27.9, -110.8],
+                        [19, -40.7, -106.8],
+                        [21, -52.9, -101.3],
+                        [23, -64.3, -94.3],
+                        [25, -74.8, -86],
+                        [28, -88.8, -71.7],
+                        [30, -96.6, -61],
+                        [32, -103.2, -49.3],
+                        [34, -108.2, -36.9],
+                        [36, -111.7, -24],
+                        [38, -108.2, -36.9],
+                        [40, -103.2, -49.3],
+                        [42, -96.6, -61],
+                        [44, -88.7, -71.8],
+                        [46, -79.6, -81.6],
+                        [49, -64.3, -94.3],
+                        [51, -53, -101.3],
+                        [53, -40.8, -106.8],
+                        [55, -27.9, -110.8],
+                        [57, -14.8, -113.2],
+                        [59, -1.4, -114],
+                        [62, 18.5, -112.7],
+                        [64, 31.5, -109.8],
+                        [66, 44.1, -105.5],
+                        [68, 56.1, -99.5],
+                        [71, 72.5, -88]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "target", "art": "targetWide", "pos": [172, 96], "path": [[1, -12, 0], [21, 48, 0], [41, -12, 0]]},
+                {"type": "block", "art": "blockSmall", "pos": [304, 272]}
+            ]
+        },
+        {
+            "id": "secret1-6",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackTeeSide", "pos": [182, 248], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackArc", "pos": [192, 292], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackDiagonal", "pos": [138, 122]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [96, 164], "matrix": [-1, 0, 0, -1]},
+                {"type": "block", "art": "blockSmall", "pos": [96, 332], "matrix": [-1, 0, 0, -1]},
+                {"type": "block", "art": "block", "pos": [304, 248], "matrix": [-1, 0, 0, -1]},
+                {"type": "block", "art": "blockSmall", "pos": [180, 96], "matrix": [-1, 0, 0, -1]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [232, 96]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [136, 332]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [190, 290],
+                    "path": [
+                        [1, -113.2, -14.8],
+                        [4, -109.2, -33.6],
+                        [6, -104.8, -45.7],
+                        [8, -99, -57.1],
+                        [11, -87.7, -72.9],
+                        [14, -74.2, -86.5],
+                        [16, -64.2, -94.5],
+                        [19, -47.5, -104],
+                        [21, -35.5, -108.7],
+                        [23, -23.1, -111.8],
+                        [26, -3.9, -114],
+                        [29, 15.2, -113.1],
+                        [31, 27.9, -110.8],
+                        [34, 46.1, -104.7],
+                        [36, 57.5, -98.7],
+                        [38, 68.2, -91.5],
+                        [41, 82.5, -78.6],
+                        [43, 73.3, -87.4],
+                        [46, 57.7, -98.6],
+                        [49, 40.4, -107],
+                        [51, 28.1, -110.8],
+                        [54, 8.9, -113.7],
+                        [56, -3.9, -114],
+                        [59, -22.9, -111.9],
+                        [61, -35.4, -108.7],
+                        [64, -53.1, -101.2],
+                        [66, -64.2, -94.5],
+                        [68, -74.3, -86.5],
+                        [71, -87.8, -72.8],
+                        [74, -98.9, -57.2],
+                        [76, -104.8, -45.8],
+                        [79, -110.9, -27.5],
+                        [81, -113.2, -14.8]
+                    ],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [96, 248],
+                    "path": [[1, 0, 0], [11, 0, -36], [21, 0, 0], [56, -144, 0], [91, 0, 0], [101, 0, 36], [111, 0, 0]],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "target", "art": "targetSmall", "pos": [124, 136], "path": [[1, 0, 0], [7, 24, -24], [13, 0, 0]]}
+            ]
+        },
+        {
+            "id": "secret1-7",
+            "shots": 5,
+            "hits": 2,
+            "decor": [{"frame": "trackStraightThick", "pos": [268, 156]}, {"frame": "trackStraight", "pos": [200, 96]}],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [296, 196]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [264, 232]},
+                {"type": "block", "art": "blockSmall", "pos": [232, 268]},
+                {"type": "block", "art": "blockSmall", "pos": [200, 304]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [168, 340]},
+                {"type": "block", "art": "blockSmall", "pos": [136, 376]},
+                {"type": "block", "art": "blockSmall", "pos": [104, 412]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [40, 212]},
+                {"type": "block", "art": "block", "pos": [356, 384]},
+                {"type": "block", "art": "blockSmall", "pos": [72, 156]},
+                {"type": "target", "art": "targetWide", "pos": [200, 96], "path": [[1, -12, 0], [21, -148, 0], [61, 124, 0], [81, -12, 0]]},
+                {"type": "target", "art": "target", "pos": [120, 156], "path": [[1, 0, 0], [26, 0, 160], [51, 0, 0]], "matrix": [0, -1, 1, 0]},
+                {"type": "block", "art": "blockSmall", "pos": [328, 156]}
+            ]
+        },
+        {
+            "id": "secret1-8",
+            "shots": 4,
+            "hits": 3,
+            "decor": [{"frame": "trackLoop", "pos": [200, 302]}, {"frame": "trackLoop", "pos": [200, 190.05]}, {"frame": "trackRectangle", "pos": [200, 244]}],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [200, 328]},
+                {"type": "block", "art": "blockSmall", "pos": [200, 216.1]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [240, 328],
+                    "path": [
+                        [1, -80, 0],
+                        [3, -88, 0],
+                        [17, -88, -56],
+                        [41, 8, -56],
+                        [55, 8, 0],
+                        [57, 0, 0],
+                        [59, 8, 0],
+                        [73, 8, -56],
+                        [97, -88, -56],
+                        [111, -88, 0],
+                        [113, -80, 0]
+                    ]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [240, 216.1],
+                    "path": [
+                        [1, 0, 0],
+                        [3, 8, 0],
+                        [17, 8, -56],
+                        [41, -88, -56],
+                        [55, -88, 0],
+                        [57, -80, 0],
+                        [59, -88, 0],
+                        [73, -88, -56],
+                        [97, 8, -56],
+                        [111, 8, 0],
+                        [113, 0, 0]
+                    ]
+                },
+                {"type": "target", "art": "target", "pos": [308, 388], "path": [[1, 0, 0], [41, 0, -288], [71, -216, -288], [111, -216, 0], [141, 0, 0]]}
+            ]
+        },
+        {
+            "id": "secret1-9",
+            "shots": 4,
+            "hits": 3,
+            "decor": [{"frame": "trackTeeSide", "pos": [242, 244]}, {"frame": "trackCornerShort", "pos": [204, 370]}, {"frame": "trackArc", "pos": [232, 200]}],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "pos": [328, 160]},
+                {"type": "block", "art": "block", "pos": [120, 244]},
+                {"type": "block", "art": "blockSmall", "pos": [60, 388]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [328, 244],
+                    "path": [[1, 0, 0], [11, 0, -36], [21, 0, 0], [56, -144, 0], [91, 0, 0], [101, 0, 36], [111, 0, 0]]
+                },
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [328, 380],
+                    "path": [[1, 0, 0], [5, 0, -8], [65, -220, -8], [125, 0, -8], [129, 0, 0]],
+                    "matrix": [1, 0, 0, -1]
+                },
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [234, 202],
+                    "path": [
+                        [1, -113.2, -14.8],
+                        [4, -109.2, -33.6],
+                        [6, -104.8, -45.7],
+                        [8, -99, -57.1],
+                        [11, -87.7, -72.9],
+                        [14, -74.2, -86.5],
+                        [16, -64.2, -94.5],
+                        [19, -47.5, -104],
+                        [21, -35.5, -108.7],
+                        [23, -23.1, -111.8],
+                        [26, -3.9, -114],
+                        [29, 15.2, -113.1],
+                        [31, 27.9, -110.8],
+                        [34, 46.1, -104.7],
+                        [36, 57.5, -98.7],
+                        [38, 68.2, -91.5],
+                        [41, 82.5, -78.6],
+                        [43, 73.3, -87.4],
+                        [46, 57.7, -98.6],
+                        [49, 40.4, -107],
+                        [51, 28.1, -110.8],
+                        [54, 8.9, -113.7],
+                        [56, -3.9, -114],
+                        [59, -22.9, -111.9],
+                        [61, -35.4, -108.7],
+                        [64, -53.1, -101.2],
+                        [66, -64.2, -94.5],
+                        [68, -74.3, -86.5],
+                        [71, -87.8, -72.8],
+                        [74, -98.9, -57.2],
+                        [76, -104.8, -45.8],
+                        [79, -110.9, -27.5],
+                        [81, -113.2, -14.8]
+                    ]
+                },
+                {"type": "block", "art": "blockSmall", "pos": [328, 328]}
+            ]
+        },
+        {
+            "id": "secret1-10",
+            "shots": 5,
+            "hits": 1,
+            "decor": [{"frame": "trackCircle", "pos": [200, 244]}],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [200, 244]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [44, 244],
+                    "path": [
+                        [1, 64.2, 126.4],
+                        [3, 49.2, 113.8],
+                        [6, 29.7, 91.9],
+                        [9, 14.5, 66.8],
+                        [11, 7.2, 48.5],
+                        [13, 2.5, 29.4],
+                        [16, 0, 0],
+                        [19, 2.5, -29.1],
+                        [21, 7.2, -48.1],
+                        [24, 18.9, -75.2],
+                        [26, 29.6, -91.8],
+                        [28, 42.2, -106.8],
+                        [31, 64.1, -126.3],
+                        [34, 89.2, -141.5],
+                        [36, 107.5, -148.8],
+                        [38, 126.6, -153.4],
+                        [41, 156, -156],
+                        [44, 185.2, -153.5],
+                        [46, 204.2, -148.8],
+                        [49, 231.2, -137.2],
+                        [51, 247.8, -126.4],
+                        [53, 262.8, -113.8],
+                        [56, 282.3, -91.9],
+                        [59, 297.5, -66.8],
+                        [61, 304.8, -48.5],
+                        [63, 309.4, -29.4],
+                        [66, 312, 0],
+                        [69, 309.5, 29.1],
+                        [71, 304.9, 48.1],
+                        [74, 293.1, 75.2],
+                        [76, 282.4, 91.7],
+                        [78, 269.8, 106.7],
+                        [81, 247.9, 126.3]
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "secret2-1",
+            "shots": 10,
+            "hits": 1,
+            "turretDirection": "right",
+            "turretMove": "followShip",
+            "decor": [{"frame": "trackCupThick", "pos": [200, 156], "matrix": [-1, 0, 0, -1]}],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [200, 252]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [268, 252]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [132, 320]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [200, 320]},
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [268, 320]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [340, 396]},
+                {"type": "turret", "art": "turret", "pos": [60, 396]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [132, 196],
+                    "path": [[1, 0, 0], [21, 0, 100], [51, -136, 100], [71, -136, 0], [91, -136, 100], [121, 0, 100], [141, 0, 0]],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [132, 252]}
+            ]
+        },
+        {
+            "id": "secret2-2",
+            "shots": 10,
+            "hits": 6,
+            "turretDirection": "left",
+            "decor": [
+                {"frame": "trackStraightThick", "pos": [200, 320]},
+                {"frame": "trackStraight", "pos": [200, 396]},
+                {"frame": "trackStraightBold", "pos": [100, 244]},
+                {"frame": "trackStraightBold", "pos": [200, 144], "matrix": [0, 1, -1, 0]},
+                {"frame": "trackStraightThick", "pos": [276, 244], "matrix": [0, 1, -1, 0]},
+                {"frame": "trackLoop", "pos": [104, 146]}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "pos": [200, 244]},
+                {"type": "block", "art": "blockSmall", "pos": [104, 172]},
+                {"type": "target", "art": "targetSmall", "pos": [84, 396], "path": [[1, -40, 0], [61, 272, 0], [121, -40, 0]]},
+                {"type": "target", "art": "target", "pos": [136, 244], "path": [[1, 0, 0], [16, -84, 0], [31, 0, 0]]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [144, 172],
+                    "path": [
+                        [1, -80, 0],
+                        [3, -88, 0],
+                        [17, -88, -56],
+                        [41, 8, -56],
+                        [55, 8, 0],
+                        [57, 0, 0],
+                        [59, 8, 0],
+                        [73, 8, -56],
+                        [97, -88, -56],
+                        [111, -88, 0],
+                        [113, -80, 0]
+                    ]
+                },
+                {"type": "target", "art": "target", "pos": [276, 96], "path": [[1, 0, 0], [26, 0, 160], [51, 0, 0]]},
+                {"type": "target", "art": "target", "pos": [200, 180], "path": [[1, 0, 0], [16, -84, 0], [31, 0, 0]], "matrix": [0, 1, -1, 0]},
+                {"type": "turret", "art": "turret", "pos": [356, 144]},
+                {"type": "target", "art": "targetWide", "pos": [64, 320], "path": [[1, -12, 0], [101, 124, 0]]},
+                {"type": "block", "art": "block", "pos": [276, 320]}
+            ]
+        },
+        {
+            "id": "secret2-3",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"frame": "trackStraightJoint", "pos": [200, 235.95]},
+                {"frame": "trackStraight", "pos": [200, 108]},
+                {"frame": "trackStraight", "pos": [200, 363.95]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [100, 300]},
+                {"type": "block", "art": "blockWide", "pos": [300, 300]},
+                {"type": "target", "art": "target", "pos": [85, 364.5], "path": [[1, -33, -0.5], [41, 262, -0.5], [81, -33, -0.5]]},
+                {"type": "target", "art": "targetSmall", "pos": [84, 108], "path": [[1, -40, 0], [61, 272, 0], [121, -40, 0]]},
+                {"type": "block", "art": "blockWide", "pos": [100, 172]},
+                {"type": "slide", "art": "slideTarget", "pos": [52, 236], "path": [[1, 24, 0], [61, 272, 0], [121, 24, 0]]},
+                {"type": "block", "art": "blockWide", "pos": [300, 172]}
+            ]
+        },
+        {
+            "id": "secret2-4",
+            "shots": 4,
+            "hits": 4,
+            "turretDirection": "right",
+            "decor": [
+                {"frame": "trackHook", "pos": [310, 134], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackLoop", "pos": [240, 250]},
+                {"frame": "trackStraightThick", "pos": [120, 148], "matrix": [0, -1, 1, 0]},
+                {"frame": "blockSmall1", "pos": [120, 88]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [240, 328]},
+                {"type": "block", "art": "blockSmall", "pos": [240, 276]},
+                {"type": "block", "art": "blockSmall", "pos": [312, 384]},
+                {"type": "block", "art": "blockSmall", "pos": [120, 344]},
+                {
+                    "type": "target",
+                    "art": "target",
+                    "pos": [340, 168],
+                    "path": [[1, 0, 0], [3, -8, 0], [21, -8, 72], [39, 64, 72], [41, 64, 64], [43, 64, 72], [61, -8, 72], [79, -8, 0], [81, 0, 0]],
+                    "matrix": [-1, 0, 0, -1]
+                },
+                {"type": "turret", "art": "turret", "pos": [56, 172]},
+                {"type": "block", "art": "block", "pos": [276, 168]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [280, 276],
+                    "path": [
+                        [1, -80, 0],
+                        [3, -88, 0],
+                        [17, -88, -56],
+                        [41, 8, -56],
+                        [55, 8, 0],
+                        [57, 0, 0],
+                        [59, 8, 0],
+                        [73, 8, -56],
+                        [97, -88, -56],
+                        [111, -88, 0],
+                        [113, -80, 0]
+                    ]
+                },
+                {"type": "yellow", "art": "yellowTargetSmall", "pos": [120, 304], "path": [[1, 0, -88], [16, 0, -176], [46, 0, 0], [61, 0, -88]]}
+            ]
+        },
+        {
+            "id": "secret2-5",
+            "shots": 7,
+            "hits": 2,
+            "turretDirection": "down",
+            "turretMove": "followShipDown",
+            "decor": [{"frame": "trackStraight", "pos": [200, 384]}],
+            "targets": [
+                {"type": "turret", "art": "turret", "pos": [200, 104]},
+                {"type": "yellow", "art": "yellowTargetSmall", "pos": [52, 384], "path": [[1, -8, 0], [41, 304, 0], [81, -8, 0]]}
+            ]
+        },
+        {
+            "id": "secret2-6",
+            "shots": 7,
+            "hits": 5,
+            "turretDirection": "right",
+            "decor": [
+                {"frame": "trackDiagonal", "pos": [142, 306], "matrix": [-1, 0, 0, -1]},
+                {"frame": "trackStraightBold", "pos": [100, 264]},
+                {"frame": "trackDiagonalBend", "pos": [200, 166], "matrix": [1, 0, 0, -1]},
+                {"frame": "trackCornerDown", "pos": [58, 132], "matrix": [1, 0, 0, -1]}
+            ],
+            "targets": [
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [184, 364]},
+                {"type": "target", "art": "targetSmall", "pos": [132, 316], "path": [[1, 0, 0], [7, 24, -24], [13, 0, 0]]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [184, 264]},
+                {"type": "block", "art": "blockSmall", "pos": [112, 96]},
+                {
+                    "type": "target",
+                    "art": "targetSmall",
+                    "pos": [76, 96],
+                    "path": [[1, 16, 0], [4, 0, 0], [7, 16, 0], [23, 16, 72], [26, 28, 72], [29, 16, 72], [46, 16, 0]],
+                    "matrix": [-1, 0, 0, 1]
+                },
+                {"type": "turret", "art": "turret", "pos": [300, 200]},
+                {"type": "block", "art": "blockWide", "pos": [92, 364]},
+                {
+                    "type": "yellow",
+                    "art": "yellowTarget",
+                    "pos": [80, 216],
+                    "path": [[1, 0, 0], [7, -28, 0], [13, 0, 0], [37, 100, 100], [43, 100, 124], [49, 100, 100], [65, 0, 0]],
+                    "matrix": [1, 0, 0, -1]
+                },
+                {"type": "extraLife", "art": "extraLifeSmall", "pos": [44, 264], "path": [[1, 0, 0], [36, 100, 0], [71, 0, 0]]}
+            ]
+        },
+        {
+            "id": "secret2-7",
+            "shots": 5,
+            "hits": 4,
+            "turretDirection": "right",
+            "decor": [{"frame": "trackStraight", "pos": [200, 192]}, {"frame": "trackStraight", "pos": [200, 136]}, {"frame": "trackStraightBold", "pos": [312, 248]}],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "pos": [60, 316]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "pos": [356, 372]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "pos": [216, 248]},
+                {"type": "target", "art": "targetSmall", "pos": [84, 136], "path": [[1, -40, 0], [61, 272, 0], [121, -40, 0]]},
+                {"type": "turret", "art": "turret", "pos": [60, 248]},
+                {"type": "block", "art": "blockWide", "pos": [164, 316]},
+                {"type": "yellow", "art": "yellowTargetWide", "pos": [336, 248], "path": [[1, -12, 0], [21, -72, 0], [41, -12, 0]]},
+                {"type": "target", "art": "targetSmall", "pos": [84, 192], "path": [[1, -40, 0], [61, 272, 0], [121, -40, 0]]},
+                {"type": "block", "art": "blockWide", "pos": [304, 316]}
+            ]
+        },
+        {
+            "id": "secret2-8",
+            "shots": 9,
+            "hits": 5,
+            "decor": [{"frame": "trackMaze", "pos": [200, 188]}],
+            "targets": [{"type": "block", "art": "block", "pos": [200, 220]}, {"type": "train", "art": "train", "pos": [40, 264]}]
+        },
+        {
+            "id": "secret2-9",
+            "shots": 2,
+            "hits": 4,
+            "turretDirection": "left",
+            "turretMove": "circle",
+            "decor": [
+                {"frame": "trackStraight", "pos": [200, 128]},
+                {"frame": "trackStraightBold", "pos": [100, 284]},
+                {"frame": "trackStraightBold", "pos": [312, 284]}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "pos": [100, 212]},
+                {"type": "block", "art": "blockWide", "pos": [300, 213.4]},
+                {"type": "block", "art": "block", "pos": [200, 284]},
+                {"type": "yellow", "art": "yellowTarget", "pos": [54, 128], "path": [[1, 74, 0], [31, 296, 0], [71, 0, 0], [81, 74, 0]]},
+                {"type": "target", "art": "targetSmall", "pos": [356, 283.5], "path": [[1, 0, 0], [31, 100, 0], [61, 0, 0]], "matrix": [-1, 0, 0, -1]},
+                {"type": "turret", "art": "turret", "pos": [200, 216]},
+                {"type": "target", "art": "targetSmall", "pos": [44, 284], "path": [[1, 0, 0], [31, 100, 0], [61, 0, 0]]}
+            ]
+        },
+        {
+            "id": "secret2-10",
+            "shots": 2,
+            "hits": 6,
+            "decor": [],
+            "targets": [
+                {"type": "bonus", "art": "bonus", "pos": [64, 108]},
+                {"type": "bonus", "art": "bonus", "pos": [132, 108]},
+                {"type": "bonus", "art": "bonus", "pos": [200, 108]},
+                {"type": "bonus", "art": "bonus", "pos": [268, 108]},
+                {"type": "bonus", "art": "bonus", "pos": [336, 108]}
+            ]
+        }
+    ]
+}

@@ -1,10 +1,10 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
-import ServerPenguin from "../../../game/penguin/serverPenguin";
 import { roomManager } from "../../../game/rooms/roomManager";
 import { displayLoading, removeLoading } from "../../../game/scenes/loading/loadingHelper";
 import { SCENE_INTERFACE_CHAT_LOG, SCENE_MAP } from "../../../game/scenes/sceneNames";
 import { PACKET_JOIN_ROOM, PACKET_LEAVE_ROOM } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { addServerPlayer, spawnWaitingPlayers } from "./addPlayerPacket.js";
 import { clearChatLog } from "../../../game/scenes/interfaces/interfaceHelper.js";
 import eventEmitter from "../../../util/eventEmitter.js";
 import { getSceneManager } from "../../../main.js";
@@ -42,6 +42,9 @@ export function receiveJoinRoomPacket(response) {
     roomManager.setRoom(roomName);
     const room = roomManager.getRoom();
     penguin.setCurrentRoom(room.getRoomName());
+    for(const player of players) {
+        addServerPlayer(room, player);
+    }
 
     removeLoading({
         currentScene: getSceneManager().getCurrentScene(),
@@ -53,17 +56,10 @@ export function receiveJoinRoomPacket(response) {
 
     room.addPlayer(penguin, roomX, roomY, true, room.getRoomName());
 
+    eventEmitter.off("scene-spawn-player-event");
     eventEmitter.on("scene-spawn-player-event", (scene) => {
         penguin.createPenguin(scene, roomX, roomY);
-
-        for(const player of players) {
-            const serverPenguin = new ServerPenguin(player.username);
-            serverPenguin.setOutfit(player.color, player.items);
-            serverPenguin.setMember(player.member);
-            room.addPlayer(serverPenguin, player.x, player.y, false, room.getRoomName());
-            restoreAnimation(serverPenguin, player.animation);
-        }
-
+        spawnWaitingPlayers(room);
         eventEmitter.deleteEvent("scene-spawn-player-event");
     });
 }
@@ -88,12 +84,4 @@ export function sendJoinRoomPacket(roomId, x = null, y = null) {
     displayLoading(sceneManager.getCurrentScene(), "Loading Room");
     sendGatewayPacket(PACKET_JOIN_ROOM, { "room_id": roomId, "x": x, "y": y });
     sendGatewayPacket(PACKET_LEAVE_ROOM, { "room_id": sceneManager.getCurrentScene().scene.key });
-}
-
-function restoreAnimation(penguin, animation) {
-    if(animation == null) {
-        return;
-    }
-
-    penguin.playAnimation(animation.animationKey, animation.body, animation.overlay);
 }

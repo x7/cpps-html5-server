@@ -226,6 +226,10 @@ export class InterfacePlayerCardScene extends BaseScene {
 			playercardBadgeRibbon
 		]);
 
+		// playercardBadgeFree
+		const playercardBadgeFree = this.add.image(243, 185, "playercard", "playercard/badgeFree");
+		playercardBadgeFree.setOrigin(0, 0);
+
 		// playercardPhoto
 		const playercardPhoto = this.add.container(0, 0);
 
@@ -344,6 +348,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 			playercardTabOpen,
 			playercardPhoto,
 			playercardBadge,
+			playercardBadgeFree,
 			playercardBody,
 			playercardOutline,
 			playercardItems,
@@ -441,6 +446,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 		this.openParts = [playercardBackgroundOpen, playercardTabOpen, playercardGrid, playercardInventory, playercardBackButton, playercardNextButton, playercardSortButton, playercardSortText];
 		this.localParts = [playercardCoins, playercardStamps, playercardStampsButton, playercardStampsIcon];
 		this.otherParts = [playercardBackgroundOther];
+		this.badge = { member: playercardBadge, free: playercardBadgeFree };
 		this.cardActions = {
 			buddy: { Off: playercardBuddyOff, Add: playercardBuddyAdd, Remove: playercardBuddyRemove },
 			profile: { Off: playercardProfileOff, On: playercardProfileOn },
@@ -578,7 +584,6 @@ export class InterfacePlayerCardScene extends BaseScene {
 		addSortRowEvents(this, playercardSortPhotoRow, playercardSortOtherHighlight, "photo", true);
 		// All interactive events end here
 
-		// TODO: hide the badge for non members once old has membership
 		showCardMode(this);
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE_PLAYER_CARD);

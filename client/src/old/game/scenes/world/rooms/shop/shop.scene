@@ -1,9 +1,29 @@
 {
  "version": 2,
- "nextId": 24,
+ "nextId": 25,
  "objects": [
   {
    "id": "o1",
+   "name": "shopEdges",
+   "x": -7.9072,
+   "y": 0,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1.0026,
+   "scaleY": 1.0084,
+   "type": "image",
+   "asset": "assets/shop.json",
+   "frame": "shopBackgroundIdle0001",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o2",
    "name": "shopBackground",
    "x": -7.9072,
    "y": 4,
@@ -23,7 +43,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o2",
+   "id": "o3",
    "name": "shopCurtainBtn",
    "x": 384.9232,
    "y": 280.7662,
@@ -43,7 +63,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o3",
+   "id": "o4",
    "name": "shopCurtainBtnUp",
    "x": 386.8234,
    "y": 283.4659,
@@ -63,7 +83,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o4",
+   "id": "o5",
    "name": "shopCurtainBtnDownOver",
    "x": 386.6233,
    "y": 283.4659,
@@ -83,7 +103,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o5",
+   "id": "o6",
    "name": "shopChest",
    "x": 516.2527,
    "y": 389.444,
@@ -103,7 +123,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o6",
+   "id": "o7",
    "name": "shopChestStates",
    "x": 516,
    "y": 394,
@@ -123,7 +143,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o7",
+   "id": "o8",
    "name": "shopWalkingTrigger",
    "x": 760,
    "y": 411,
@@ -142,7 +162,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o8",
+   "id": "o9",
    "name": "shopTownExit",
    "x": 1009.1998,
    "y": 371.9,
@@ -162,7 +182,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o9",
+   "id": "o10",
    "name": "shopClothingTrigger",
    "x": 192,
    "y": 488,
@@ -182,7 +202,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o10",
+   "id": "o11",
    "name": "shopRedemptionTrigger",
    "x": 534.3307,
    "y": 437.7187,
@@ -202,7 +222,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o11",
+   "id": "o12",
    "name": "shopTownBtn",
    "x": 1022.1,
    "y": 142.3,
@@ -222,7 +242,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o12",
+   "id": "o13",
    "name": "shopTownBtnStates",
    "x": 1016,
    "y": 140,
@@ -242,7 +262,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o13",
+   "id": "o14",
    "name": "shop78",
    "x": 2,
    "y": 188.2,
@@ -262,7 +282,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o14",
+   "id": "o15",
    "name": "shop77",
    "x": 2.0002,
    "y": 188.1002,
@@ -282,7 +302,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o15",
+   "id": "o16",
    "name": "shop93",
    "x": 1208.8,
    "y": 460.8,
@@ -302,7 +322,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o16",
+   "id": "o17",
    "name": "shop932",
    "x": 1208.639,
    "y": 348.9978,
@@ -322,7 +342,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o17",
+   "id": "o18",
    "name": "shop82",
    "x": 1375.8996,
    "y": 514.0001,
@@ -342,7 +362,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o18",
+   "id": "o19",
    "name": "shop92",
    "x": 1220.4,
    "y": 416,
@@ -362,7 +382,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o19",
+   "id": "o20",
    "name": "shop95",
    "x": -2.5,
    "y": 850.4,
@@ -382,7 +402,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o20",
+   "id": "o21",
    "name": "shopClothingBtn",
    "x": 1405.55,
    "y": 873.65,
@@ -396,7 +416,7 @@
    "type": "zone"
   },
   {
-   "id": "o21",
+   "id": "o22",
    "name": "shopClothingBtnStates",
    "x": 1329,
    "y": 816,
@@ -416,7 +436,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o22",
+   "id": "o23",
    "name": "shopRedemptionBtn",
    "x": 1397.8758,
    "y": 763.0076,
@@ -430,7 +450,7 @@
    "type": "zone"
   },
   {
-   "id": "o23",
+   "id": "o24",
    "name": "shopRedemptionBtnStates",
    "x": 1323,
    "y": 705,

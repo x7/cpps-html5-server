@@ -22,11 +22,17 @@ const CARD_ACTIONS = {
     Offline: { buddy: "Remove", profile: "Off", home: "On", mail: "On", stampbook: "On", ignore: "Off", report: "On" }
 };
 
-let inventoryOpen = true;
+let inventoryOpen = false;
 let sortType = "all";
 
-// player is { username, color, items } for someone else, null for your own card
+// player is { username, color, member, items } for someone else, null for your own card
 export function showPlayerCard(player = null) {
+    const card = getOpenPlayerCard();
+    const username = player?.username ?? ClientPenguin.getClient().getUsername();
+    if(card != null && getCardPlayer(card).username === username) {
+        return;
+    }
+
     showScene(SCENE_INTERFACE_PLAYER_CARD, { player });
 }
 
@@ -42,7 +48,7 @@ export function openPlayerCard(username) {
         return;
     }
 
-    showPlayerCard({ username: player.getUsername(), color: player.getColor(), items: player.getItems() });
+    showPlayerCard({ username: player.getUsername(), color: player.getColor(), member: player.isMember(), items: player.getItems() });
 }
 
 export function getOpenPlayerCard() {
@@ -60,7 +66,12 @@ export function getCardPlayer(scene) {
 
     const client = ClientPenguin.getClient();
 
-    return { username: client.getUsername(), color: client.getColor(), items: client.getItems() };
+    return { username: client.getUsername(), color: client.getColor(), member: client.isMember(), items: client.getItems() };
+}
+
+export function showMemberIcon(icons, member) {
+    icons.member.setVisible(member);
+    icons.free.setVisible(!member);
 }
 
 export function showCardMode(scene) {
@@ -69,6 +80,7 @@ export function showCardMode(scene) {
     setPartsShown(scene.otherParts, !local);
     drawPaperDoll(scene);
     drawCardActions(scene);
+    showMemberIcon(scene.badge, getCardPlayer(scene).member);
 
     if(!local) {
         setPartsShown([...scene.closedParts, ...scene.openParts], false);

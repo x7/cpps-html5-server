@@ -995,27 +995,6 @@
             "w": 71,
             "h": 144
           }
-        },
-        {
-          "filename": "Shape_59",
-          "frame": {
-            "x": 1972,
-            "y": 752,
-            "w": 69,
-            "h": 151
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 69,
-            "h": 151
-          },
-          "sourceSize": {
-            "w": 69,
-            "h": 151
-          }
         }
       ]
     },
@@ -9878,6 +9857,38 @@
           "sourceSize": {
             "w": 52,
             "h": 56
+          }
+        }
+      ]
+    },
+    {
+      "image": "beach-3.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 71,
+        "h": 151
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "Shape_59",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 71,
+            "h": 151
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 71,
+            "h": 151
+          },
+          "sourceSize": {
+            "w": 71,
+            "h": 151
           }
         }
       ]

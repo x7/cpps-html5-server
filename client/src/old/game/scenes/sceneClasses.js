@@ -5,6 +5,9 @@ import { LoginScene } from "./login/login.js";
 import { CreateScene } from "./create/create.js";
 import { ErrorScene } from "./error/error.js";
 import { PromptScene } from "./prompt/prompt.js";
+import { BeanCountersScene } from "./games/beancounters/beancounters.js";
+import { ThinIceScene } from "./games/thinice/thinice.js";
+import { AstroBarrierScene } from "./games/astrobarrier/astrobarrier.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { InterfaceScene } from "./interfaces/interface.js";
 import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
@@ -27,6 +30,7 @@ import { LodgeCatalogScene } from "./catalogs/lodge/lodgecatalog.js";
 import { MtnCatalogScene } from "./catalogs/mtn/mtncatalog.js";
 import { NinjaCatalogScene } from "./catalogs/ninja/ninjacatalog.js";
 import { PetsCatalogScene } from "./catalogs/pets/petscatalog.js";
+import { PirateCatalogScene } from "./catalogs/pirate/piratecatalog.js";
 import { TownScene } from "./world/rooms/town/town.js";
 import { SnowFortsScene } from "./world/rooms/forts/forts.js";
 import { DocksScene } from "./world/rooms/dock/dock.js";
@@ -98,6 +102,7 @@ export const classScenes = {
     "mtncatalogscene": MtnCatalogScene,
     "ninjacatalogscene": NinjaCatalogScene,
     "petscatalogscene": PetsCatalogScene,
+    "piratecatalogscene": PirateCatalogScene,
     "townscene": TownScene,
     "snowfortsscene": SnowFortsScene,
     "docksscene": DocksScene,
@@ -137,5 +142,8 @@ export const classScenes = {
     "shipquartersscene": ShipQuartersScene,
     "shipnestscene": ShipNestScene,
     "hiddenlakescene": HiddenLakeScene,
-    "underwaterscene": UnderwaterScene
+    "underwaterscene": UnderwaterScene,
+    "beancountersscene": BeanCountersScene,
+    "thinicescene": ThinIceScene,
+    "astrobarrierscene": AstroBarrierScene
 };

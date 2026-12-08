@@ -7974,7 +7974,7 @@
    "image": "playercard-1.webp",
    "format": "RGBA8888",
    "size": {
-    "w": 2038,
+    "w": 2046,
     "h": 367
    },
    "scale": 1,
@@ -8127,9 +8127,30 @@
      }
     },
     {
-     "filename": "playercard/menuRowOver",
+     "filename": "playercard/badgeFree",
      "frame": {
       "x": 518,
+      "y": 0,
+      "w": 74,
+      "h": 70
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 74,
+      "h": 70
+     },
+     "sourceSize": {
+      "w": 74,
+      "h": 70
+     }
+    },
+    {
+     "filename": "playercard/menuRowOver",
+     "frame": {
+      "x": 594,
       "y": 0,
       "w": 260,
       "h": 61
@@ -8150,7 +8171,7 @@
     {
      "filename": "playercard/menuArrowRowOver",
      "frame": {
-      "x": 780,
+      "x": 856,
       "y": 0,
       "w": 260,
       "h": 61
@@ -8171,7 +8192,7 @@
     {
      "filename": "playercard/stamps",
      "frame": {
-      "x": 1042,
+      "x": 1118,
       "y": 0,
       "w": 57,
       "h": 57
@@ -8192,7 +8213,7 @@
     {
      "filename": "playercard/stampsOver",
      "frame": {
-      "x": 1101,
+      "x": 1177,
       "y": 0,
       "w": 57,
       "h": 57
@@ -8213,7 +8234,7 @@
     {
      "filename": "playercard/next",
      "frame": {
-      "x": 1160,
+      "x": 1236,
       "y": 0,
       "w": 56,
       "h": 57
@@ -8234,7 +8255,7 @@
     {
      "filename": "playercard/nextOver",
      "frame": {
-      "x": 1218,
+      "x": 1294,
       "y": 0,
       "w": 56,
       "h": 57
@@ -8255,7 +8276,7 @@
     {
      "filename": "playercard/nextDown",
      "frame": {
-      "x": 1276,
+      "x": 1352,
       "y": 0,
       "w": 56,
       "h": 57
@@ -8276,7 +8297,7 @@
     {
      "filename": "playercard/back",
      "frame": {
-      "x": 1334,
+      "x": 1410,
       "y": 0,
       "w": 56,
       "h": 57
@@ -8297,7 +8318,7 @@
     {
      "filename": "playercard/backOver",
      "frame": {
-      "x": 1392,
+      "x": 1468,
       "y": 0,
       "w": 56,
       "h": 57
@@ -8318,7 +8339,7 @@
     {
      "filename": "playercard/backDown",
      "frame": {
-      "x": 1450,
+      "x": 1526,
       "y": 0,
       "w": 56,
       "h": 57
@@ -8339,7 +8360,7 @@
     {
      "filename": "playercard/close",
      "frame": {
-      "x": 1508,
+      "x": 1584,
       "y": 0,
       "w": 56,
       "h": 56
@@ -8360,7 +8381,7 @@
     {
      "filename": "playercard/closeOver",
      "frame": {
-      "x": 1566,
+      "x": 1642,
       "y": 0,
       "w": 56,
       "h": 56
@@ -8381,7 +8402,7 @@
     {
      "filename": "playercard/closeDown",
      "frame": {
-      "x": 1624,
+      "x": 1700,
       "y": 0,
       "w": 56,
       "h": 56
@@ -8402,7 +8423,7 @@
     {
      "filename": "playercard/buddyOff",
      "frame": {
-      "x": 1682,
+      "x": 1758,
       "y": 0,
       "w": 56,
       "h": 56
@@ -8423,7 +8444,7 @@
     {
      "filename": "playercard/buddyAdd",
      "frame": {
-      "x": 1740,
+      "x": 1816,
       "y": 0,
       "w": 56,
       "h": 56
@@ -8444,7 +8465,7 @@
     {
      "filename": "playercard/buddyAddOver",
      "frame": {
-      "x": 1798,
+      "x": 1874,
       "y": 0,
       "w": 56,
       "h": 56
@@ -8465,7 +8486,7 @@
     {
      "filename": "playercard/buddyAddDown",
      "frame": {
-      "x": 1856,
+      "x": 1932,
       "y": 0,
       "w": 56,
       "h": 56
@@ -8486,7 +8507,7 @@
     {
      "filename": "playercard/buddyRemove",
      "frame": {
-      "x": 1914,
+      "x": 1990,
       "y": 0,
       "w": 56,
       "h": 56
@@ -8507,27 +8528,6 @@
     {
      "filename": "playercard/buddyRemoveOver",
      "frame": {
-      "x": 1972,
-      "y": 0,
-      "w": 56,
-      "h": 56
-     },
-     "rotated": false,
-     "trimmed": false,
-     "spriteSourceSize": {
-      "x": 0,
-      "y": 0,
-      "w": 56,
-      "h": 56
-     },
-     "sourceSize": {
-      "w": 56,
-      "h": 56
-     }
-    },
-    {
-     "filename": "playercard/buddyRemoveDown",
-     "frame": {
       "x": 0,
       "y": 78,
       "w": 56,
@@ -8547,7 +8547,7 @@
      }
     },
     {
-     "filename": "playercard/homeOff",
+     "filename": "playercard/buddyRemoveDown",
      "frame": {
       "x": 58,
       "y": 78,
@@ -8568,7 +8568,7 @@
      }
     },
     {
-     "filename": "playercard/homeOn",
+     "filename": "playercard/homeOff",
      "frame": {
       "x": 116,
       "y": 78,
@@ -8589,7 +8589,7 @@
      }
     },
     {
-     "filename": "playercard/homeOnOver",
+     "filename": "playercard/homeOn",
      "frame": {
       "x": 174,
       "y": 78,
@@ -8610,7 +8610,7 @@
      }
     },
     {
-     "filename": "playercard/homeOnDown",
+     "filename": "playercard/homeOnOver",
      "frame": {
       "x": 232,
       "y": 78,
@@ -8631,7 +8631,7 @@
      }
     },
     {
-     "filename": "playercard/ignoreOff",
+     "filename": "playercard/homeOnDown",
      "frame": {
       "x": 290,
       "y": 78,
@@ -8652,7 +8652,7 @@
      }
     },
     {
-     "filename": "playercard/ignoreAdd",
+     "filename": "playercard/ignoreOff",
      "frame": {
       "x": 348,
       "y": 78,
@@ -8673,7 +8673,7 @@
      }
     },
     {
-     "filename": "playercard/ignoreAddOver",
+     "filename": "playercard/ignoreAdd",
      "frame": {
       "x": 406,
       "y": 78,
@@ -8694,7 +8694,7 @@
      }
     },
     {
-     "filename": "playercard/ignoreAddDown",
+     "filename": "playercard/ignoreAddOver",
      "frame": {
       "x": 464,
       "y": 78,
@@ -8715,7 +8715,7 @@
      }
     },
     {
-     "filename": "playercard/ignoreRemove",
+     "filename": "playercard/ignoreAddDown",
      "frame": {
       "x": 522,
       "y": 78,
@@ -8736,7 +8736,7 @@
      }
     },
     {
-     "filename": "playercard/ignoreRemoveOver",
+     "filename": "playercard/ignoreRemove",
      "frame": {
       "x": 580,
       "y": 78,
@@ -8757,7 +8757,7 @@
      }
     },
     {
-     "filename": "playercard/ignoreRemoveDown",
+     "filename": "playercard/ignoreRemoveOver",
      "frame": {
       "x": 638,
       "y": 78,
@@ -8778,7 +8778,7 @@
      }
     },
     {
-     "filename": "playercard/reportOff",
+     "filename": "playercard/ignoreRemoveDown",
      "frame": {
       "x": 696,
       "y": 78,
@@ -8799,7 +8799,7 @@
      }
     },
     {
-     "filename": "playercard/reportOn",
+     "filename": "playercard/reportOff",
      "frame": {
       "x": 754,
       "y": 78,
@@ -8820,7 +8820,7 @@
      }
     },
     {
-     "filename": "playercard/reportOnOver",
+     "filename": "playercard/reportOn",
      "frame": {
       "x": 812,
       "y": 78,
@@ -8841,7 +8841,7 @@
      }
     },
     {
-     "filename": "playercard/reportOnDown",
+     "filename": "playercard/reportOnOver",
      "frame": {
       "x": 870,
       "y": 78,
@@ -8862,7 +8862,7 @@
      }
     },
     {
-     "filename": "playercard/profileOff",
+     "filename": "playercard/reportOnDown",
      "frame": {
       "x": 928,
       "y": 78,
@@ -8883,7 +8883,7 @@
      }
     },
     {
-     "filename": "playercard/profileOn",
+     "filename": "playercard/profileOff",
      "frame": {
       "x": 986,
       "y": 78,
@@ -8904,7 +8904,7 @@
      }
     },
     {
-     "filename": "playercard/profileOnOver",
+     "filename": "playercard/profileOn",
      "frame": {
       "x": 1044,
       "y": 78,
@@ -8925,7 +8925,7 @@
      }
     },
     {
-     "filename": "playercard/profileOnDown",
+     "filename": "playercard/profileOnOver",
      "frame": {
       "x": 1102,
       "y": 78,
@@ -8946,7 +8946,7 @@
      }
     },
     {
-     "filename": "playercard/mailOff",
+     "filename": "playercard/profileOnDown",
      "frame": {
       "x": 1160,
       "y": 78,
@@ -8967,7 +8967,7 @@
      }
     },
     {
-     "filename": "playercard/mailOn",
+     "filename": "playercard/mailOff",
      "frame": {
       "x": 1218,
       "y": 78,
@@ -8988,7 +8988,7 @@
      }
     },
     {
-     "filename": "playercard/mailOnOver",
+     "filename": "playercard/mailOn",
      "frame": {
       "x": 1276,
       "y": 78,
@@ -9009,7 +9009,7 @@
      }
     },
     {
-     "filename": "playercard/mailOnDown",
+     "filename": "playercard/mailOnOver",
      "frame": {
       "x": 1334,
       "y": 78,
@@ -9030,7 +9030,7 @@
      }
     },
     {
-     "filename": "playercard/stampbookOff",
+     "filename": "playercard/mailOnDown",
      "frame": {
       "x": 1392,
       "y": 78,
@@ -9051,7 +9051,7 @@
      }
     },
     {
-     "filename": "playercard/stampbookOn",
+     "filename": "playercard/stampbookOff",
      "frame": {
       "x": 1450,
       "y": 78,
@@ -9072,7 +9072,7 @@
      }
     },
     {
-     "filename": "playercard/stampbookOnOver",
+     "filename": "playercard/stampbookOn",
      "frame": {
       "x": 1508,
       "y": 78,
@@ -9093,7 +9093,7 @@
      }
     },
     {
-     "filename": "playercard/stampbookOnDown",
+     "filename": "playercard/stampbookOnOver",
      "frame": {
       "x": 1566,
       "y": 78,
@@ -9114,9 +9114,30 @@
      }
     },
     {
-     "filename": "playercard/sort",
+     "filename": "playercard/stampbookOnDown",
      "frame": {
       "x": 1624,
+      "y": 78,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "playercard/sort",
+     "frame": {
+      "x": 1682,
       "y": 78,
       "w": 296,
       "h": 48
@@ -12182,7 +12203,7 @@
     {
      "filename": "playercard/menuOtherRowOver",
      "frame": {
-      "x": 518,
+      "x": 594,
       "y": 0,
       "w": 260,
       "h": 61

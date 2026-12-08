@@ -4,7 +4,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
-import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin } from "./playerCardHelper";
+import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin, movePlayerCard, placePlayerCard } from "./playerCardHelper";
 import { SORT_MENU } from "./playerCardData";
 import { createAnimation } from "../../../../../shared/animations/animations";
 import { showFeatureNotAdded } from "../../error/errorHelper";
@@ -46,6 +46,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 
         // playercardContainer
         const playercardContainer = this.add.container(0, 0);
+        placePlayerCard(playercardContainer);
 
         // playercardBackground
         let backgroundFrame = "playercard/cardOther";
@@ -124,8 +125,7 @@ export class InterfacePlayerCardScene extends BaseScene {
                 return;
             }
 
-            playercardContainer.x = pointer.x - this.drag.x;
-            playercardContainer.y = pointer.y - this.drag.y;
+            movePlayerCard(playercardContainer, pointer.x - this.drag.x, pointer.y - this.drag.y);
         });
 
         this.input.on("pointerup", () => {

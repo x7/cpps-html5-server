@@ -41,15 +41,13 @@ export function getOtherPlayer(packet) {
 }
 
 export function removePlayerByUsername(username) {
-    const room = roomManager.getRoom();
-    if(room == null) {
-        return;
-    }
+    roomManager.getRoom()?.removeByUsername(username);
+}
 
-    const player = room.getPlayerByUsername(username);
-    if(player == null) {
-        return;
-    }
+export function isCurrentRoom(packet) {
+    return packet.room != null && packet.room === roomManager.getRoom()?.getRoomName();
+}
 
-    room.removePlayer(player);
+export function getWaitingPlayer(packet) {
+    return roomManager.getRoom()?.getWaiting(packet.penguin.username) ?? null;
 }

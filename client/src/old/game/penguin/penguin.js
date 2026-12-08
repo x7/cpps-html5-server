@@ -36,6 +36,7 @@ export class Penguin {
     constructor(username) {
         this.username = username;
         this.color = 1;
+        this.member = true;
         this.items = getEmptyItems();
         this.clothing = {};
         this.pose = "down";
@@ -333,6 +334,14 @@ export class Penguin {
 
     setColor(color) {
         this.color = color;
+    }
+
+    isMember() {
+        return this.member;
+    }
+
+    setMember(member) {
+        this.member = member;
     }
 
     getX() {

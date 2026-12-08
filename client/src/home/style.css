@@ -1,0 +1,203 @@
+@font-face {
+    font-family: "Burbank";
+    src: url("/modern/assets/fonts/cpBurbankSmallBold.ttf") format("truetype");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "Burbank";
+    src: url("/modern/assets/fonts/cpBurbankSmall.ttf") format("truetype");
+    font-weight: 400;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    position: relative;
+    overflow: hidden;
+    font-family: "Burbank", "Trebuchet MS", sans-serif;
+    color: #fff;
+    background: #063a6e;
+}
+
+.top {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.logo {
+    display: block;
+    width: 300px;
+    height: auto;
+    filter: drop-shadow(0 4px 0 rgba(6, 58, 110, 0.55));
+}
+
+.tagline {
+    padding: 6px 18px;
+    border-radius: 999px;
+    background: #063a6e;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.islands {
+    display: flex;
+    height: 100%;
+}
+
+.island {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+    transition: flex-grow 0.35s ease;
+}
+
+.island + .island {
+    border-left: 6px solid #fff;
+}
+
+.island-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.islands:hover .island {
+    flex-grow: 0.8;
+}
+
+.islands:hover .island-art {
+    filter: saturate(0.6) brightness(0.8);
+}
+
+.islands .island:hover {
+    flex-grow: 1.25;
+}
+
+.islands .island:hover .island-art {
+    filter: none;
+    transform: scale(1.04);
+}
+
+.island-info {
+    position: absolute;
+    left: 50%;
+    bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: min(380px, calc(100% - 48px));
+    padding: 24px 28px 28px;
+    border: 4px solid #063a6e;
+    border-radius: 22px;
+    background: #fff;
+    color: #063a6e;
+    text-align: center;
+    box-shadow: 0 6px 0 #063a6e;
+    transform: translateX(-50%);
+}
+
+.island-year {
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: #d9ecfb;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.island-info h2 {
+    font-size: 40px;
+    line-height: 1;
+}
+
+.island-info p {
+    font-size: 18px;
+    color: #31597f;
+}
+
+.play {
+    margin-top: 12px;
+    padding: 12px 44px;
+    border: 3px solid #063a6e;
+    border-radius: 999px;
+    background: #ffcc00;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: inset 0 -5px 0 #e0a100;
+    transition: transform 0.12s ease;
+}
+
+.island:hover .play {
+    background: #ffd633;
+    transform: translateY(-2px);
+}
+
+.island:active .play {
+    transform: translateY(1px);
+    box-shadow: inset 0 -2px 0 #e0a100;
+}
+
+@media (max-width: 760px) {
+    body {
+        overflow: auto;
+    }
+
+    .top {
+        top: 16px;
+    }
+
+    .logo {
+        width: 200px;
+    }
+
+    .islands {
+        flex-direction: column;
+        min-height: 100%;
+    }
+
+    .island {
+        min-height: 50vh;
+    }
+
+    .island + .island {
+        border-left: 0;
+        border-top: 6px solid #fff;
+    }
+
+    .islands:hover .island,
+    .islands .island:hover {
+        flex-grow: 1;
+    }
+
+    .island-info {
+        bottom: 24px;
+        padding: 16px 20px 20px;
+    }
+
+    .island-info h2 {
+        font-size: 32px;
+    }
+}

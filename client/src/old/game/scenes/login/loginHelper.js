@@ -8,10 +8,13 @@ import { connect } from "../../../network/network.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 
 export function setCheckbox(checkbox, checked, over = false) {
-    const frame = checked ? "login/checkboxChecked" : "login/checkbox";
-
     checkbox.checked = checked;
-    checkbox.setFrame(over ? frame + "Over" : frame);
+    if(checked) {
+        checkbox.setFrame("login/checkboxChecked");
+        return;
+    }
+
+    checkbox.setFrame(over ? "login/checkboxOver" : "login/checkbox");
 }
 
 export function toggleRememberMe(scene) {

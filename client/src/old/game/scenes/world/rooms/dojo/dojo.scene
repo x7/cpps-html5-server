@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 42,
+ "nextId": 46,
  "objects": [
   {
    "id": "o1",
@@ -397,6 +397,86 @@
   },
   {
    "id": "o21",
+   "name": "dojoWaddle200Trigger",
+   "x": 511.45,
+   "y": 645,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/dojo.json",
+   "frame": "DefineSprite_152",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o22",
+   "name": "dojoWaddle201Trigger",
+   "x": 825.58,
+   "y": 644.9,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/dojo.json",
+   "frame": "DefineSprite_154",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o23",
+   "name": "dojoWaddle202Trigger",
+   "x": 229.92,
+   "y": 746.2,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/dojo.json",
+   "frame": "DefineSprite_156",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o24",
+   "name": "dojoWaddle203Trigger",
+   "x": 1044.9,
+   "y": 745.9,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/dojo.json",
+   "frame": "DefineSprite_158",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o25",
    "name": "dojoMapBtn",
    "x": 409.05,
    "y": 505.1761,
@@ -410,7 +490,7 @@
    "type": "zone"
   },
   {
-   "id": "o22",
+   "id": "o26",
    "name": "dojoMapBtnStates",
    "x": 357,
    "y": 420,
@@ -430,7 +510,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o23",
+   "id": "o27",
    "name": "dojoSensei",
    "x": 965,
    "y": 372.7,
@@ -450,7 +530,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o24",
+   "id": "o28",
    "name": "dojoSenseiAnim",
    "x": 973,
    "y": 372,
@@ -470,7 +550,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o25",
+   "id": "o29",
    "name": "dojo77",
    "x": 918.4,
    "y": 438.7,
@@ -490,7 +570,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o26",
+   "id": "o30",
    "name": "dojo7762",
    "x": 918.4,
    "y": 540.2,
@@ -510,7 +590,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o27",
+   "id": "o31",
    "name": "dojo7775",
    "x": 935,
    "y": 438.7,
@@ -530,7 +610,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o28",
+   "id": "o32",
    "name": "dojo777565",
    "x": 935,
    "y": 547,
@@ -550,7 +630,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o29",
+   "id": "o33",
    "name": "dojo777571",
    "x": 936.7598,
    "y": 438.7,
@@ -570,7 +650,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o30",
+   "id": "o34",
    "name": "dojo777574",
    "x": 937.6875,
    "y": 521.35,
@@ -590,7 +670,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o31",
+   "id": "o35",
    "name": "dojo7776",
    "x": 926.8,
    "y": 551.1,
@@ -610,7 +690,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o32",
+   "id": "o36",
    "name": "dojo61",
    "x": 1198.9,
    "y": 452.7,
@@ -630,7 +710,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o33",
+   "id": "o37",
    "name": "dojoGameBtn3",
    "x": 516.4,
    "y": 674.6183,
@@ -650,7 +730,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o34",
+   "id": "o38",
    "name": "dojoGameBtn3States",
    "x": 509,
    "y": 671,
@@ -670,7 +750,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o35",
+   "id": "o39",
    "name": "dojoGameBtn4",
    "x": 829.9,
    "y": 674.6183,
@@ -690,7 +770,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o36",
+   "id": "o40",
    "name": "dojoGameBtn4States",
    "x": 822,
    "y": 671,
@@ -710,7 +790,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o37",
+   "id": "o41",
    "name": "dojoGameBtn",
    "x": 229.8,
    "y": 775.4183,
@@ -730,7 +810,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o38",
+   "id": "o42",
    "name": "dojoGameBtnStates",
    "x": 222,
    "y": 772,
@@ -750,7 +830,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o39",
+   "id": "o43",
    "name": "dojoGameBtn2",
    "x": 1062,
    "y": 774.4183,
@@ -770,7 +850,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o40",
+   "id": "o44",
    "name": "dojoGameBtn2States",
    "x": 1054,
    "y": 770,
@@ -790,7 +870,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o41",
+   "id": "o45",
    "name": "dojoInterface",
    "x": 1342.4,
    "y": 819.2993,

@@ -40,6 +40,12 @@ export class CoffeeShopScene extends RoomScene {
 	}
 
 	createContent() {
+		// coffeeEdges
+		const coffeeEdges = this.add.image(0, 0, "coffee", "DefineSprite_18");
+		coffeeEdges.setOrigin(0, 0);
+		coffeeEdges.scaleX = 1.0026;
+		coffeeEdges.scaleY = 1.0077;
+
 		// coffeeBackground18
 		const coffeeBackground18 = this.add.image(3.9, 7.4, "coffee", "DefineSprite_18");
 		coffeeBackground18.setOrigin(0, 0);

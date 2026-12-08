@@ -97,7 +97,7 @@ export class DanceClubScene extends RoomScene {
 		danceDanceposter.setOrigin(0, 0);
 
 		// danceDanceposterOutline
-		const danceDanceposterOutline = this.add.sprite(1105, 219, "dance", "danceDanceposterOutline0001");
+		const danceDanceposterOutline = this.add.sprite(1108, 223, "dance", "danceDanceposterOutline0001");
 		danceDanceposterOutline.setOrigin(0, 0);
 		danceDanceposterOutline.visible = false;
 

@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 61,
+ "nextId": 62,
  "objects": [
   {
    "id": "o1",
@@ -640,6 +640,26 @@
   },
   {
    "id": "o37",
+   "name": "playercardBadgeFree",
+   "x": 243,
+   "y": 185,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/badgeFree",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o38",
    "name": "playercardBody",
    "x": 309,
    "y": 319,
@@ -660,7 +680,7 @@
    "tintFill": true
   },
   {
-   "id": "o38",
+   "id": "o39",
    "name": "playercardOutline",
    "x": 303,
    "y": 316,
@@ -680,7 +700,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o39",
+   "id": "o40",
    "name": "playercardName",
    "x": 443.6,
    "y": 190,
@@ -714,7 +734,7 @@
    "fontStyle": "bold"
   },
   {
-   "id": "o40",
+   "id": "o41",
    "name": "playercardCoins",
    "x": 318.7,
    "y": 667.2,
@@ -747,7 +767,7 @@
    "originY": 0
   },
   {
-   "id": "o41",
+   "id": "o42",
    "name": "playercardStamps",
    "x": 318.7,
    "y": 714.2,
@@ -780,7 +800,7 @@
    "originY": 0
   },
   {
-   "id": "o42",
+   "id": "o43",
    "name": "playercardStampsButton",
    "x": 255,
    "y": 699,
@@ -800,7 +820,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o43",
+   "id": "o44",
    "name": "playercardStampsIcon",
    "x": 267,
    "y": 710,
@@ -820,7 +840,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o44",
+   "id": "o45",
    "name": "playercardBuddyOff",
    "x": 236,
    "y": 680,
@@ -840,7 +860,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o45",
+   "id": "o46",
    "name": "playercardBuddyAdd",
    "x": 236,
    "y": 680,
@@ -860,7 +880,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o46",
+   "id": "o47",
    "name": "playercardBuddyRemove",
    "x": 236,
    "y": 680,
@@ -880,7 +900,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o47",
+   "id": "o48",
    "name": "playercardProfileOff",
    "x": 296,
    "y": 680,
@@ -900,7 +920,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o48",
+   "id": "o49",
    "name": "playercardProfileOn",
    "x": 296,
    "y": 680,
@@ -920,7 +940,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o49",
+   "id": "o50",
    "name": "playercardHomeOff",
    "x": 356,
    "y": 680,
@@ -940,7 +960,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o50",
+   "id": "o51",
    "name": "playercardHomeOn",
    "x": 356,
    "y": 680,
@@ -960,7 +980,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o51",
+   "id": "o52",
    "name": "playercardMailOff",
    "x": 416,
    "y": 680,
@@ -980,7 +1000,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o52",
+   "id": "o53",
    "name": "playercardMailOn",
    "x": 416,
    "y": 680,
@@ -1000,7 +1020,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o53",
+   "id": "o54",
    "name": "playercardStampbookOff",
    "x": 476,
    "y": 680,
@@ -1020,7 +1040,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o54",
+   "id": "o55",
    "name": "playercardStampbookOn",
    "x": 476,
    "y": 680,
@@ -1040,7 +1060,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o55",
+   "id": "o56",
    "name": "playercardIgnoreOff",
    "x": 536,
    "y": 680,
@@ -1060,7 +1080,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o56",
+   "id": "o57",
    "name": "playercardIgnoreAdd",
    "x": 536,
    "y": 680,
@@ -1080,7 +1100,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o57",
+   "id": "o58",
    "name": "playercardIgnoreRemove",
    "x": 536,
    "y": 680,
@@ -1100,7 +1120,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o58",
+   "id": "o59",
    "name": "playercardReportOff",
    "x": 596,
    "y": 680,
@@ -1120,7 +1140,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o59",
+   "id": "o60",
    "name": "playercardReportOn",
    "x": 596,
    "y": 680,
@@ -1140,7 +1160,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o60",
+   "id": "o61",
    "name": "playercardCloseButton",
    "x": 592,
    "y": 180,

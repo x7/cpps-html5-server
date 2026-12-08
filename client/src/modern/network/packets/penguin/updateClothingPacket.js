@@ -1,7 +1,7 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { getOpenPlayerCard } from "../../../game/scenes/interfaces/playercard/playerCardHelper";
 import { PACKET_UPDATE_CLOTHING } from "../../packetTypes";
-import { getOtherPlayer, parsePacket, sendGatewayPacket } from "../packetUtil";
+import { getOtherPlayer, getWaitingPlayer, parsePacket, sendGatewayPacket } from "../packetUtil";
 
 export function sendUpdateClothingPacket(slot, itemId) {
     sendGatewayPacket(PACKET_UPDATE_CLOTHING, { "slot": slot, "item_id": itemId });
@@ -9,6 +9,12 @@ export function sendUpdateClothingPacket(slot, itemId) {
 
 export function receiveUpdateClothingPacket(response) {
     const packet = parsePacket(response.body);
+    const waiting = getWaitingPlayer(packet);
+    if(waiting != null) {
+        waiting.items = { ...waiting.items, [packet.slot]: packet.item_id };
+        return;
+    }
+
     const client = ClientPenguin.getClient();
     let player = getOtherPlayer(packet);
     if(packet.penguin.username === client.getUsername()) {

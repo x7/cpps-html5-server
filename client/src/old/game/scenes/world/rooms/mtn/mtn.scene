@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 34,
+ "nextId": 38,
  "objects": [
   {
    "id": "o1",
@@ -103,6 +103,86 @@
   },
   {
    "id": "o6",
+   "name": "mtnWaddle100Trigger",
+   "x": 191.4,
+   "y": 470.02,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 0.4289,
+   "type": "image",
+   "asset": "assets/mtn.json",
+   "frame": "DefineSprite_50",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o7",
+   "name": "mtnWaddle101Trigger",
+   "x": 489.95,
+   "y": 613.42,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/mtn.json",
+   "frame": "DefineSprite_52",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o8",
+   "name": "mtnWaddle102Trigger",
+   "x": 794.72,
+   "y": 660.36,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/mtn.json",
+   "frame": "DefineSprite_54",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o9",
+   "name": "mtnWaddle103Trigger",
+   "x": 992.01,
+   "y": 569.98,
+   "angle": 0,
+   "alpha": 0.001,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/mtn.json",
+   "frame": "DefineSprite_56",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o10",
    "name": "mtn77",
    "x": 473.6732,
    "y": 184.821,
@@ -122,7 +202,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o7",
+   "id": "o11",
    "name": "mtnPole",
    "x": 574.5,
    "y": 84,
@@ -142,7 +222,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o8",
+   "id": "o12",
    "name": "mtnMtnCatObjBtn",
    "x": 488.4091,
    "y": 210.5385,
@@ -162,7 +242,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o9",
+   "id": "o13",
    "name": "mtnMtnCatObjBtnUp",
    "x": 494.1992,
    "y": 210.4163,
@@ -182,7 +262,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o10",
+   "id": "o14",
    "name": "mtnMtnCatObjBtnDownOver",
    "x": 494.1465,
    "y": 207.9205,
@@ -202,7 +282,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o11",
+   "id": "o15",
    "name": "mtnMtnCatObjBtnDownOverUp",
    "x": 511.6827,
    "y": 205.9524,
@@ -222,7 +302,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o12",
+   "id": "o16",
    "name": "mtnWaddle10059",
    "x": 446.375,
    "y": 582.775,
@@ -242,7 +322,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o13",
+   "id": "o17",
    "name": "mtnWaddle100592",
    "x": 386.375,
    "y": 544.775,
@@ -262,7 +342,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o14",
+   "id": "o18",
    "name": "mtnWaddle100593",
    "x": 326.375,
    "y": 506.775,
@@ -282,7 +362,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o15",
+   "id": "o19",
    "name": "mtnSeat0",
    "x": 208.9,
    "y": 481.6,
@@ -302,7 +382,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o16",
+   "id": "o20",
    "name": "mtnSeat1",
    "x": 264.9,
    "y": 511.6,
@@ -322,7 +402,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o17",
+   "id": "o21",
    "name": "mtnSeat2",
    "x": 320.9,
    "y": 549.6,
@@ -342,7 +422,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o18",
+   "id": "o22",
    "name": "mtnSeat3",
    "x": 380.9,
    "y": 579.6,
@@ -362,7 +442,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o19",
+   "id": "o23",
    "name": "mtnGameBtn",
    "x": 217.3,
    "y": 471.4,
@@ -382,7 +462,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o20",
+   "id": "o24",
    "name": "mtnPenguinrun",
    "x": 440,
    "y": 488.5,
@@ -402,7 +482,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o21",
+   "id": "o25",
    "name": "mtnWaddle1032",
    "x": 1018.9,
    "y": 590.5,
@@ -422,7 +502,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o22",
+   "id": "o26",
    "name": "mtnWaddle1032Empty",
    "x": 1086,
    "y": 624,
@@ -442,7 +522,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o23",
+   "id": "o27",
    "name": "mtnGameBtn4",
    "x": 1018.9,
    "y": 590.5,
@@ -462,7 +542,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o24",
+   "id": "o28",
    "name": "mtnWaddle1012",
    "x": 494.1,
    "y": 629.6,
@@ -482,7 +562,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o25",
+   "id": "o29",
    "name": "mtnWaddle1012Empty",
    "x": 551,
    "y": 659,
@@ -502,7 +582,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o26",
+   "id": "o30",
    "name": "mtnGameBtn2",
    "x": 494.1,
    "y": 644,
@@ -522,7 +602,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o27",
+   "id": "o31",
    "name": "mtnWaddle1022",
    "x": 801.1,
    "y": 709,
@@ -542,7 +622,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o28",
+   "id": "o32",
    "name": "mtnWaddle1022Empty",
    "x": 886,
    "y": 716,
@@ -562,7 +642,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o29",
+   "id": "o33",
    "name": "mtnGameBtn3",
    "x": 809.5,
    "y": 711.1,
@@ -582,7 +662,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o30",
+   "id": "o34",
    "name": "mtnExpress",
    "x": 996.2,
    "y": 703.2,
@@ -602,7 +682,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o31",
+   "id": "o35",
    "name": "mtnMtnCatBtn",
    "x": 1438.25,
    "y": 903.3,
@@ -616,7 +696,7 @@
    "type": "zone"
   },
   {
-   "id": "o32",
+   "id": "o36",
    "name": "mtnMtnCatBtnUp",
    "x": 1380.9,
    "y": 855,
@@ -636,7 +716,7 @@
    "tint": "#ffffff"
   },
   {
-   "id": "o33",
+   "id": "o37",
    "name": "mtnMtnCatBtnDownOver",
    "x": 1375.6,
    "y": 850.5,

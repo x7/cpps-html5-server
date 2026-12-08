@@ -20,6 +20,7 @@ const WADDLE_ANIMATIONS = {
 export default class MovementManager {
     constructor() {
         this.walks = new Map();
+        this.clientWalks = 0;
         this.speed = 3;
         this.frameTime = 1000 / 60;
         this.frameDeltas = [];
@@ -31,8 +32,13 @@ export default class MovementManager {
         this.walks.set(penguin, { pose: pose.toLowerCase(), x: x, y: y, animationPlaying: false });
 
         if(penguin instanceof ClientPenguin) {
+            this.clientWalks += 1;
             sendMovementPacket(x, y, pose);
         }
+    }
+
+    getClientWalks() {
+        return this.clientWalks;
     }
 
     isMoving(penguin) {
@@ -51,11 +57,32 @@ export default class MovementManager {
 
         this.walks.delete(penguin);
         penguin.stopAnimation();
-        penguin.setPose(walk.pose);
+        this.finishPose(penguin, walk);
 
         if(penguin instanceof ClientPenguin) {
             getManager().send(SERVER_VERIFY_PACKET, { "packet_type": PACKET_STOP_ANIMATION });
         }
+    }
+
+    playAfterWalk(penguin, animation) {
+        const walk = this.walks.get(penguin);
+        if(walk == null) {
+            return false;
+        }
+
+        walk.endAnimation = animation;
+
+        return true;
+    }
+
+    finishPose(penguin, walk) {
+        const end = walk.endAnimation;
+        if(end == null) {
+            penguin.setPose(walk.pose);
+            return;
+        }
+
+        penguin.playAnimation(end.animationKey, end.body, end.overlay);
     }
 
     stopForEmote(penguin) {

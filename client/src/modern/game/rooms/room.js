@@ -8,6 +8,37 @@ export class Room {
         this.scene = null;
         this.sceneManager = getSceneManager();
         this.players = [];
+        this.spawned = false;
+        this.waiting = new Map();
+    }
+
+    isSpawned() {
+        return this.spawned;
+    }
+
+    addWaiting(data) {
+        this.waiting.set(data.username, data);
+    }
+
+    takeWaiting() {
+        const ret = [...this.waiting.values()];
+        this.spawned = true;
+        this.waiting.clear();
+
+        return ret;
+    }
+
+    getWaiting(username) {
+        return this.waiting.get(username);
+    }
+
+    removeByUsername(username) {
+        this.waiting.delete(username);
+
+        const player = this.getPlayerByUsername(username);
+        if(player != null) {
+            this.removePlayer(player);
+        }
     }
 
     addPlayer(player, x, y, client, scene) {

@@ -40,6 +40,11 @@ export class SkiLodgeScene extends RoomScene {
 	}
 
 	createContent() {
+		// lodgeEdges
+		const lodgeEdges = this.add.image(-14.4, 0, "lodge", "lodgeBackgroundIdle0001");
+		lodgeEdges.setOrigin(0, 0);
+		lodgeEdges.scaleY = 1.0021;
+
 		// lodge11
 		const lodge11 = this.add.image(761.1, 247.7, "lodge", "DefineShape_11");
 		lodge11.setOrigin(0, 0);
@@ -488,6 +493,18 @@ export class SkiLodgeScene extends RoomScene {
 		lodgeFishBtn.on("pointerout", () => {
 			lodgeFishBtnStates.stop();
 			lodgeFishBtnStates.setFrame("lodgeFishBtnStates0001");
+		});
+
+		lodgeGameBtn.on("pointerup", () => {
+			onGameTrigger(this, "findfour");
+		});
+
+		lodgeGameBtn2.on("pointerup", () => {
+			onGameTrigger(this, "findfour");
+		});
+
+		lodgeGameBtn3.on("pointerup", () => {
+			onGameTrigger(this, "findfour");
 		});
 
 		lodgeGameBtn.on("pointerover", () => {

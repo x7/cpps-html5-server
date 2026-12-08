@@ -40,6 +40,12 @@ export class GiftShopScene extends RoomScene {
 	}
 
 	createContent() {
+		// shopEdges
+		const shopEdges = this.add.image(-7.9072, 0, "shop", "shopBackgroundIdle0001");
+		shopEdges.setOrigin(0, 0);
+		shopEdges.scaleX = 1.0026;
+		shopEdges.scaleY = 1.0084;
+
 		// shopBackground
 		const shopBackground = this.add.image(-7.9072, 4, "shop", "shopBackgroundIdle0001");
 		shopBackground.setOrigin(0, 0);
@@ -164,7 +170,7 @@ export class GiftShopScene extends RoomScene {
 		shopClothingTrigger.setOrigin(0, 0);
 		shopClothingTrigger.alpha = 0.001;
 		this.triggers.push([shopClothingTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_CLOTHING);
 		}]);
 
 		// shopRedemptionTrigger

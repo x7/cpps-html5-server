@@ -1,9 +1,17 @@
 import { getSceneManager } from "../../../main";
 import { PACKET_PLAYER_MOVEMENT } from "../../packetTypes";
-import { getOtherPlayer, parsePacket, sendGatewayPacket } from "../packetUtil";
+import { getOtherPlayer, getWaitingPlayer, parsePacket, sendGatewayPacket } from "../packetUtil";
 
 export function receiveMovementPacket(response) {
     const packet = parsePacket(response.body);
+    const waiting = getWaitingPlayer(packet);
+    if(waiting != null) {
+        waiting.x = packet.x;
+        waiting.y = packet.y;
+        waiting.animation = null;
+        return;
+    }
+
     const player = getOtherPlayer(packet);
     if(player == null) {
         return;

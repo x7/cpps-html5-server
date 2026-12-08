@@ -7,9 +7,9 @@ import org.awesome.util.file.FileHelper;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class RoomManager {
     private static final Path DATA = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data");
@@ -19,13 +19,13 @@ public class RoomManager {
 
     private final Path roomConfig;
     private JsonNode roomConfigCache = null;
-    private final Map<String, Room> rooms = new HashMap<>();
+    private final Map<String, Room> rooms = new ConcurrentHashMap<>();
 
     private RoomManager(Path roomConfig) {
         this.roomConfig = roomConfig;
     }
 
-    public void addRoom(String roomName) {
+    public synchronized void addRoom(String roomName) {
         if(rooms.containsKey(roomName)) {
             return;
         }

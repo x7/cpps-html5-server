@@ -1,0 +1,39 @@
+{
+    "wheel": {
+        "redViolet": "#cc00af",
+        "violet": "#ba00ff",
+        "blueViolet": "#7308a5",
+        "blue": "#0000ff",
+        "blueGreen": "#00aeae",
+        "green": "#007900",
+        "yellowGreen": "#00ff00",
+        "yellow": "#ffff00",
+        "yellowOrange": "#feb300",
+        "orange": "#ff7f00",
+        "redOrange": "#ff4600",
+        "red": "#ff0000"
+    },
+    "sets": {
+        "complementary": [
+            ["red", "yellowGreen"],
+            ["redViolet", "yellowGreen"],
+            ["yellow", "violet"],
+            ["blueViolet", "yellowOrange"],
+            ["blue", "orange"],
+            ["redOrange", "blueGreen"]
+        ],
+        "analogous": [
+            ["redOrange", "red", "redViolet"],
+            ["blueViolet", "blue", "blueGreen"],
+            ["yellowGreen", "yellow", "yellowOrange"],
+            ["yellowOrange", "orange", "redOrange"],
+            ["redViolet", "violet", "blueViolet"],
+            ["blueGreen", "green", "yellowGreen"]
+        ],
+        "warm": ["yellow", "yellowOrange", "orange", "redOrange", "red", "redViolet"],
+        "cool": ["violet", "blueViolet", "blue", "blueGreen", "green", "yellowGreen"],
+        "primary": ["red", "blue", "yellow"],
+        "secondary": ["green", "violet", "orange"],
+        "tertiary": ["redViolet", "redOrange", "blueGreen", "blueViolet", "yellowGreen", "yellowOrange"]
+    }
+}

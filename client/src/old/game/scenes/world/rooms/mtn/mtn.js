@@ -3,6 +3,7 @@ import { createAnimation } from '../../../../../../shared/animations/animations.
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_MTN, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
+import { onGameTrigger } from '../../triggers/gameTrigger.js';
 
 export class SkiHillScene extends RoomScene {
 	constructor() {
@@ -242,6 +243,39 @@ export class SkiHillScene extends RoomScene {
 		mtnVillageExit.alpha = 0.001;
 		this.triggers.push([mtnVillageExit, () => {
 			onJoinRoomTrigger(this, SCENE_ROOM_SKI_VILLAGE, 480, 560);
+		}]);
+
+		// mtnWaddle100Trigger
+		const mtnWaddle100Trigger = this.add.image(191.4, 470.02, "mtn", "DefineSprite_50");
+		mtnWaddle100Trigger.setOrigin(0, 0);
+		mtnWaddle100Trigger.scaleY = 0.4289;
+		mtnWaddle100Trigger.alpha = 0.001;
+		this.triggers.push([mtnWaddle100Trigger, () => {
+			onGameTrigger(this, "sled");
+		}]);
+
+		// mtnWaddle101Trigger
+		const mtnWaddle101Trigger = this.add.image(489.95, 613.42, "mtn", "DefineSprite_52");
+		mtnWaddle101Trigger.setOrigin(0, 0);
+		mtnWaddle101Trigger.alpha = 0.001;
+		this.triggers.push([mtnWaddle101Trigger, () => {
+			onGameTrigger(this, "sled");
+		}]);
+
+		// mtnWaddle102Trigger
+		const mtnWaddle102Trigger = this.add.image(794.72, 660.36, "mtn", "DefineSprite_54");
+		mtnWaddle102Trigger.setOrigin(0, 0);
+		mtnWaddle102Trigger.alpha = 0.001;
+		this.triggers.push([mtnWaddle102Trigger, () => {
+			onGameTrigger(this, "sled");
+		}]);
+
+		// mtnWaddle103Trigger
+		const mtnWaddle103Trigger = this.add.image(992.01, 569.98, "mtn", "DefineSprite_56");
+		mtnWaddle103Trigger.setOrigin(0, 0);
+		mtnWaddle103Trigger.alpha = 0.001;
+		this.triggers.push([mtnWaddle103Trigger, () => {
+			onGameTrigger(this, "sled");
 		}]);
 
 		// Creating animations starts here
