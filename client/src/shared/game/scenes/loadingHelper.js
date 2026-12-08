@@ -1,3 +1,5 @@
+import Phaser from "phaser";
+
 let isLoadingRunning = false;
 
 export function showLoadingScene(sceneManager, currentScene, text) {
@@ -67,4 +69,18 @@ export function updateCurrentLoadingText(sceneManager, text) {
     }
 
     sceneManager.getCurrentScene().text = text;
+}
+
+export function isLoadingPopupDone(scene) {
+    const target = scene.sceneManager.get(scene.target);
+    if(target == null) {
+        return true;
+    }
+
+    return target.sys.settings.status === Phaser.Scenes.RUNNING;
+}
+
+export function closeLoadingPopup(scene) {
+    scene.sceneManager.stop(scene.target);
+    scene.sceneManager.stop(scene.scene.key);
 }

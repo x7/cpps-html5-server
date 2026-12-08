@@ -159,6 +159,13 @@ export class SceneManager {
 
     }
 
+    showLoadingPopup(scene, sceneId, popupScene) {
+        this.launch(popupScene, { target: sceneId });
+        scene.events.once("create", () => {
+            this.stop(popupScene);
+        });
+    }
+
     pause(sceneId) {
         const scene = this.get(sceneId);
         if(scene == null) {

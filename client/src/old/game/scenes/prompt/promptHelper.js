@@ -4,8 +4,6 @@ import { showScene } from '../sceneHelper.js';
 import { loadItemIcon } from '../../penguin/penguinClothing.js';
 import { SCENE_PROMPT } from '../sceneNames.js';
 
-const ICON_SCALE = 2;
-
 export function showPrompt(style, message = "", itemId = null, onConfirm = null) {
     hideInputs(getGameManager().getGame());
     showScene(SCENE_PROMPT, { style, message, itemId, onConfirm });
@@ -43,8 +41,7 @@ export function addPromptIcon(scene, container, itemId) {
             return;
         }
 
-        const icon = scene.add.image(0, 0, `icons_${itemId}`, `icons/${itemId}`);
-        icon.setScale(ICON_SCALE);
+        const icon = scene.add.image(0, 0, `icons_large_${itemId}`, `icons/${itemId}`);
         container.add(icon);
-    });
+    }, "icons_large");
 }

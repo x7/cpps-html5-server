@@ -1,4 +1,3 @@
-import Phaser from "phaser";
 import * as sceneNames from "../../sceneNames";
 
 const POPUP_SCENE_PREFIXES = [
@@ -44,13 +43,4 @@ function hasPopupPrefix(name) {
     }
 
     return false;
-}
-
-export function isLoadingPopupDone(scene) {
-    const target = scene.sceneManager.get(scene.target);
-    if(target == null) {
-        return true;
-    }
-
-    return target.sys.settings.status === Phaser.Scenes.RUNNING;
 }

@@ -19,18 +19,9 @@ export class SceneManager extends BaseSceneManager {
     }
 
     onLaunch(scene, sceneId) {
-        this.showLoadingPopup(scene, sceneId);
-    }
-
-    showLoadingPopup(scene, sceneId) {
-        if(!needsLoadingPopup(sceneId)) {
-            return;
+        if(needsLoadingPopup(sceneId)) {
+            this.showLoadingPopup(scene, sceneId, SCENE_LOADING_POPUP);
         }
-
-        this.launch(SCENE_LOADING_POPUP, { target: sceneId });
-        scene.events.once("create", () => {
-            this.stop(SCENE_LOADING_POPUP);
-        });
     }
 
     onSendToTop(scene, sceneId) {

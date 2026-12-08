@@ -1,5 +1,6 @@
 import { PreloadScene } from "./preload/preload.js";
 import { LoadingScene } from "./loading/loading.js";
+import { LoadingPopupScene } from "./loading/loadingpopup/loadingPopup.js";
 import { StartScene } from "./start/start.js";
 import { LoginScene } from "./login/login.js";
 import { CreateScene } from "./create/create.js";
@@ -75,6 +76,7 @@ import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 export const classScenes = {
     "preloadscene": PreloadScene,
     "loadingscene": LoadingScene,
+    "loadingpopupscene": LoadingPopupScene,
     "startscene": StartScene,
     "loginscene": LoginScene,
     "createscene": CreateScene,

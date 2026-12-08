@@ -1,6 +1,7 @@
 // Scene names start here
 export const SCENE_PRELOAD = "PreloadScene";
 export const SCENE_LOADING = "LoadingScene";
+export const SCENE_LOADING_POPUP = "LoadingPopupScene";
 export const SCENE_START_SCREEN = "StartScene";
 export const SCENE_LOGIN = "LoginScene";
 export const SCENE_CREATE = "CreateScene";

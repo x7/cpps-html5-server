@@ -3,7 +3,7 @@ import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_LOADING_POPUP } from "../../sceneNames";
 import { updateProgress } from "../loadingHelper";
-import { isLoadingPopupDone } from "./loadingPopupHelper";
+import { closeLoadingPopup, isLoadingPopupDone } from "../../../../../shared/game/scenes/loadingHelper";
 
 export class LoadingPopupScene extends BaseScene {
     constructor() {
@@ -77,8 +77,7 @@ export class LoadingPopupScene extends BaseScene {
         addButtonStates(loadingpopupCloseButton, "loadingpopup/close");
 
         loadingpopupCloseButton.on("pointerup", () => {
-            this.sceneManager.stop(this.target);
-            this.sceneManager.stop(SCENE_LOADING_POPUP);
+            closeLoadingPopup(this);
         });
         // All interactive events end here
 

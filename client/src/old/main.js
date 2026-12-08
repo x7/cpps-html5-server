@@ -1,9 +1,8 @@
 import Phaser from 'phaser';
 import '../shared/game/assets/decodeImages.js';
-import { SceneManager } from '../shared/game/scenes/sceneManager.js';
+import { SceneManager } from './game/scenes/sceneManager.js';
 import { AssetManager } from '../shared/game/assets/assetManager.js';
 import { GameManager } from '../shared/game/gameManager.js';
-import { classScenes } from './game/scenes/sceneClasses.js';
 import * as SceneNames from './game/scenes/sceneNames.js';
 
 const config = {
@@ -36,7 +35,7 @@ const config = {
 const game = new Phaser.Game(config);
 
 const gameManager = new GameManager(game);
-const sceneManager = new SceneManager(game, classScenes, SceneNames.SCENE_LOADING);
+const sceneManager = new SceneManager(game);
 const assetManager = new AssetManager(game);
 
 game.registry.set("gameManager", gameManager);
