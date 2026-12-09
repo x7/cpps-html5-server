@@ -2,6 +2,7 @@ import { ClientPenguin } from "../../game/penguin/clientPenguin.js";
 import { getSceneManager } from "../../main.js";
 import { getManager } from "../network.js";
 import { SERVER_VERIFY_PACKET } from "../topics.js";
+import { getRoomScene } from "../../../shared/game/igloo/iglooHelper.js";
 
 export function createPacket(name, data) {
     const client = ClientPenguin.getClient();
@@ -28,8 +29,8 @@ export function sendGatewayPacket(type, data = {}) {
 }
 
 export function getRoom() {
-    const room = getSceneManager().get(ClientPenguin.getClient().getCurrentRoom());
-    if(room == null || room.players == null) {
+    const room = getSceneManager().get(getRoomScene(ClientPenguin.getClient().getCurrentRoom()));
+    if(room == null || (room.players == null && room.waitingPlayers == null)) {
         return null;
     }
 

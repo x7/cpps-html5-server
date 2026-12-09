@@ -17,6 +17,9 @@ public class RoomManager {
     public static final RoomManager MODERN = new RoomManager(DATA.resolve("rooms.json"));
     public static final RoomManager OLD = new RoomManager(DATA.resolve("old").resolve("rooms.json"));
 
+    public static final String IGLOO_PREFIX = "igloo:";
+    private static final String IGLOO_CONFIG = "IglooScene";
+
     private final Path roomConfig;
     private JsonNode roomConfigCache = null;
     private final Map<String, Room> rooms = new ConcurrentHashMap<>();
@@ -40,7 +43,8 @@ public class RoomManager {
             roomConfigCache = JsonUtil.readJsonFile(roomConfig);
         }
 
-        JsonNode roomData = roomConfigCache.get(roomName);
+        String configName = isIgloo(roomName) ? IGLOO_CONFIG : roomName;
+        JsonNode roomData = roomConfigCache.get(configName);
         if(roomData == null) {
             System.out.println("The room " + roomName + " does not exist in the config cannot create room");
             return;
@@ -61,12 +65,34 @@ public class RoomManager {
         rooms.put(roomName, room);
     }
 
+    public static boolean isIgloo(String roomName) {
+        return roomName.startsWith(IGLOO_PREFIX);
+    }
+
+    public static String getIglooOwner(String roomName) {
+        return roomName.substring(IGLOO_PREFIX.length());
+    }
+
     public Room getRoom(String roomName) {
         if(!rooms.containsKey(roomName)) {
             return null;
         }
 
         return rooms.get(roomName);
+    }
+
+    public synchronized Room addPlayer(Room room, Player player) {
+        Room live = rooms.computeIfAbsent(room.getRoomName(), name -> room);
+        live.addPlayer(player);
+
+        return live;
+    }
+
+    public synchronized void removePlayer(Room room, Player player) {
+        room.removePlayer(player);
+        if(isIgloo(room.getRoomName()) && room.getPlayersInRoom().isEmpty()) {
+            rooms.remove(room.getRoomName(), room);
+        }
     }
 
     public Room getRoomByPlayerUsername(String username) {

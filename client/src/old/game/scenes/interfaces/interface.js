@@ -9,6 +9,7 @@ import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, show
 import { getUnreadMail } from '../../../network/packets/penguin/mailPacket.js';
 import { showMemberIcon, showPlayerCard } from './playercard/playerCardHelper.js';
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
+import { onJoinIglooTrigger } from '../world/triggers/joinRoomTrigger.js';
 import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
 import { playNextStamp } from '../../../../shared/game/scenes/stampbook/stampEarnedHelper.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
@@ -396,7 +397,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceIglooButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			onJoinIglooTrigger(ClientPenguin.getClient().getUsername());
 		});
 
 		interfaceHelpButton.on("pointerup", () => {

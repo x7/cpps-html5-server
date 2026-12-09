@@ -38,7 +38,7 @@ public class Disconnect {
 
         Room room = world.getRoomManager().getRoomByPlayerUsername(username);
         if(room != null) {
-            room.removePlayer(room.getPlayerByUsername(username));
+            world.getRoomManager().removePlayer(room, room.getPlayerByUsername(username));
         }
 
         messagingTemplate.convertAndSend(world.getTopic("disconnect"), Optional.of(a));

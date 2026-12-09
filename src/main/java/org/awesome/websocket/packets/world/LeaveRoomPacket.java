@@ -32,7 +32,7 @@ public class LeaveRoomPacket implements PacketHandler {
             return;
         }
 
-        room.removePlayer(player);
+        world.getRoomManager().removePlayer(room, player);
 
         Map<String, Object> penguin = new HashMap<>();
         penguin.put("username", username);

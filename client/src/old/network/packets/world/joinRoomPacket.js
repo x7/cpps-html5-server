@@ -5,6 +5,7 @@ import { getSceneManager } from "../../../main.js";
 import { PACKET_JOIN_ROOM, PACKET_LEAVE_ROOM } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js";
+import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
 
 let joiningRoom = null;
 
@@ -34,7 +35,10 @@ export function receiveJoinRoomPacket(response) {
     client.setCoins(roomData.coins);
     client.setCurrentRoom(roomData.room);
 
-    switchScene(current, roomData.room, `Joining ${roomData.roomDisplayName}`, { x: roomData.x, y: roomData.y, players: roomData.users });
+    const scene = getRoomScene(roomData.room);
+    getSceneManager().get(scene).waitingPlayers = roomData.users;
+
+    switchScene(current, scene, `Joining ${roomData.roomDisplayName}`, { x: roomData.x, y: roomData.y });
 }
 
 export function sendJoinRoomPacket(roomId, x = null, y = null) {
@@ -45,6 +49,6 @@ export function sendJoinRoomPacket(roomId, x = null, y = null) {
     const scene = getSceneManager().getCurrentScene();
 
     joiningRoom = roomId;
-    showLoading(scene, "Joining " + (scene.sceneManager.get(roomId)?.roomName ?? ""));
+    showLoading(scene, "Joining " + (scene.sceneManager.get(getRoomScene(roomId))?.roomName ?? ""));
     sendGatewayPacket(PACKET_JOIN_ROOM, { "room_id": roomId, "x": x, "y": y });
 }

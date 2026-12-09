@@ -6,7 +6,7 @@ import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { addWidgetDrag } from '../interfaceHelper.js';
-import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu } from './playerCardHelper.js';
+import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu, visitIgloo } from './playerCardHelper.js';
 import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
 import { askAddBuddy, askRemoveBuddy } from '../buddy/buddyHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
@@ -564,8 +564,12 @@ export class InterfacePlayerCardScene extends BaseScene {
 			openPostcards(this);
 		});
 
-		// TODO: profile, igloo, ignore and report
-		for(const button of [playercardProfileOn, playercardHomeOn, playercardIgnoreAdd, playercardIgnoreRemove, playercardReportOn]) {
+		playercardHomeOn.on("pointerup", () => {
+			visitIgloo(this);
+		});
+
+		// TODO: profile, ignore and report
+		for(const button of [playercardProfileOn, playercardIgnoreAdd, playercardIgnoreRemove, playercardReportOn]) {
 			button.on("pointerup", () => {
 				showFeatureNotAdded();
 			});

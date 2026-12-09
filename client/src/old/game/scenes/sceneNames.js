@@ -73,6 +73,7 @@ export const SCENE_ROOM_SHIP_QUARTERS = "ShipQuartersScene";
 export const SCENE_ROOM_SHIP_NEST = "ShipNestScene";
 export const SCENE_ROOM_HIDDEN_LAKE = "HiddenLakeScene";
 export const SCENE_ROOM_UNDERWATER = "UnderwaterScene";
+export { SCENE_ROOM_IGLOO } from "../../../shared/game/igloo/iglooHelper.js";
 export const SCENE_ROOM_EPF_COMMAND_ROOM = "EpfCommandRoomScene";
 export const SCENE_ROOM_FIRE_DOJO = "FireDojoScene";
 export const SCENE_ROOM_WATER_DOJO = "WaterDojoScene";

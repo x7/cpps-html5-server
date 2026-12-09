@@ -22,7 +22,6 @@ export class RoomScene extends BaseScene {
         this.triggers = [];
         this.startUpdate = false;
         this.players = new Map();
-        this.waitingPlayers = data.players ?? [];
     }
 
     preloadContent() {
@@ -42,7 +41,7 @@ export class RoomScene extends BaseScene {
         this.roomMouseMovement = new RoomMouseMovement(this, this.client);
         this.roomKeyPressed = new RoomKeyPressed(this, this.client);
 
-        const waiting = this.waitingPlayers;
+        const waiting = this.waitingPlayers ?? [];
         this.waitingPlayers = null;
         for(const player of waiting) {
             this.addPlayer(player);

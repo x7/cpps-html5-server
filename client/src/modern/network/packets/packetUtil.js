@@ -3,6 +3,7 @@ import { roomManager } from "../../game/rooms/roomManager";
 import { getSceneManager } from "../../main";
 import { getManager } from "../network";
 import { SERVER_VERIFY_PACKET } from "../topics";
+import { getRoomScene } from "../../../shared/game/igloo/iglooHelper";
 
 export function createPacket(name, data) {
     const clientPenguin = ClientPenguin.getClient();
@@ -12,9 +13,19 @@ export function createPacket(name, data) {
 
     data["penguin"] = { "username": username, "id": id };
     data["token"] = token;
-    data["currentRoom"] = getSceneManager().getCurrentScene().scene.key;
+    data["currentRoom"] = getCurrentRoomId();
 
     return JSON.stringify({ name, data });
+}
+
+export function getCurrentRoomId() {
+    const key = getSceneManager().getCurrentScene().scene.key;
+    const room = ClientPenguin.getClient().getCurrentRoom();
+    if(getRoomScene(room) === key) {
+        return room;
+    }
+
+    return key;
 }
 
 export function parsePacket(packet) {

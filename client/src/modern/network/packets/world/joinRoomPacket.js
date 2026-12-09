@@ -3,13 +3,14 @@ import { roomManager } from "../../../game/rooms/roomManager";
 import { displayLoading, removeLoading } from "../../../game/scenes/loading/loadingHelper";
 import { SCENE_INTERFACE_CHAT_LOG, SCENE_MAP } from "../../../game/scenes/sceneNames";
 import { PACKET_JOIN_ROOM, PACKET_LEAVE_ROOM } from "../../packetTypes.js";
-import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { getCurrentRoomId, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { addServerPlayer, spawnWaitingPlayers } from "./addPlayerPacket.js";
 import { clearChatLog } from "../../../game/scenes/interfaces/interfaceHelper.js";
 import eventEmitter from "../../../util/eventEmitter.js";
 import { getSceneManager } from "../../../main.js";
 import { displayError } from "../../../game/scenes/error/errorHelper.js";
 import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js";
+import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
 
 let joiningRoom = null;
 
@@ -50,7 +51,7 @@ export function receiveJoinRoomPacket(response) {
 
     removeLoading({
         currentScene: getSceneManager().getCurrentScene(),
-        goToScene: roomName,
+        goToScene: getRoomScene(roomName),
         goToSceneText: `Joining ${roomData.roomDisplayName}`,
         goToSceneData: { "players": players },
         callback: null
@@ -85,5 +86,5 @@ export function sendJoinRoomPacket(roomId, x = null, y = null) {
     joiningRoom = roomId;
     displayLoading(sceneManager.getCurrentScene(), "Loading Room");
     sendGatewayPacket(PACKET_JOIN_ROOM, { "room_id": roomId, "x": x, "y": y });
-    sendGatewayPacket(PACKET_LEAVE_ROOM, { "room_id": sceneManager.getCurrentScene().scene.key });
+    sendGatewayPacket(PACKET_LEAVE_ROOM, { "room_id": getCurrentRoomId() });
 }

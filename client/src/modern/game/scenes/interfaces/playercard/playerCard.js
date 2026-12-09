@@ -11,7 +11,9 @@ import { showFeatureNotAdded } from "../../error/errorHelper";
 import { closeHint, showHint } from "../../hintHelper";
 import { changeInventoryPage, createInventoryGrid, drawInventory } from "./inventoryHelper";
 import { sendGetInventoryPacket } from "../../../../network/packets/penguin/inventoryPacket";
-import { clickBuddyButton, getBuddyButton } from "../friends/friendsHelper";
+import { clickBuddyButton, getBuddyButton, isFriend } from "../friends/friendsHelper";
+import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
+import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper";
 import { countStamps } from "../../../../../shared/game/scenes/stampbook/stampbookHelper";
 import stampsData from "../../../gamedata/interfaces/stamps.json";
 
@@ -25,6 +27,7 @@ export class InterfacePlayerCardScene extends BaseScene {
         this.username = data.username;
         this.isMine = data.isMine;
         this.buddyButton = null;
+        this.homeButton = null;
         this.inventoryOpen = false;
         this.inventoryType = ClientPenguin.getClient().inventoryType;
     }
@@ -280,6 +283,7 @@ export class InterfacePlayerCardScene extends BaseScene {
     createOtherCardButtons(container) {
         const buttons = [
             { name: "buddy", x: 262.1 },
+            { name: "home", x: 382, hint: "visit_igloo_hint" },
             { name: "mail", x: 442, hint: "postcard_hint" },
             { name: "stamps", x: 502, hint: "stampbook_hint" },
             { name: "ignore", x: 562, hint: "ignore_hint" },
@@ -313,6 +317,10 @@ export class InterfacePlayerCardScene extends BaseScene {
             if(button.name === "buddy") {
                 this.buddyButton = image;
             }
+
+            if(button.name === "home") {
+                this.homeButton = image;
+            }
         }
 
         this.refreshBuddyButton();
@@ -343,6 +351,12 @@ export class InterfacePlayerCardScene extends BaseScene {
             return;
         }
 
+        if(button.name === "home") {
+            this.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
+            onJoinRoomTrigger(getIglooRoom(this.username));
+            return;
+        }
+
         if(button.name !== "buddy") {
             showFeatureNotAdded();
             return;
@@ -354,6 +368,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 
     refreshBuddyButton() {
         this.buddyButton?.setFrame(this.getButtonFrame({ name: "buddy" }));
+        this.homeButton?.setVisible(isFriend(this.username));
     }
 
     refreshPaperDoll() {

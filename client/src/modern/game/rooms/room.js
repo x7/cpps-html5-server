@@ -1,6 +1,7 @@
 import { getSceneManager } from "../../main";
 import { getManager } from "../../network/network";
 import { CLIENT_ADD_PLAYER, CLIENT_MOVE_TOPIC } from "../../network/topics";
+import { getRoomScene } from "../../../shared/game/igloo/iglooHelper";
 
 export class Room {
     constructor(room) {
@@ -59,7 +60,7 @@ export class Room {
             return;
         }
 
-        const a = this.sceneManager.get(scene);
+        const a = this.sceneManager.get(getRoomScene(scene));
         player.createPenguin(a, x, y);
         console.log(`created player ${player}`)
         player.setX(x);

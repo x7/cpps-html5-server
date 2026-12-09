@@ -66,7 +66,6 @@ export function openStampBook(scene) {
     const sceneManager = getSceneManager();
     const editable = scene.isMine && ClientPenguin.getClient().isMember();
 
-    sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
     sceneManager.launch(SCENE_INTERFACE_STAMP_BOOK, { username: scene.username, editable: editable });
 }
 

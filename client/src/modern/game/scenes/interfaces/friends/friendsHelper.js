@@ -223,7 +223,7 @@ export function getKnownPenguin(username) {
     };
 }
 
-function isFriend(username) {
+export function isFriend(username) {
     const player = players.get(username.toLowerCase());
     return player != null && friends.has(player.id);
 }

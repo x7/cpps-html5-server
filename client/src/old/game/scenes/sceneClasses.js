@@ -77,6 +77,7 @@ import { ShipQuartersScene } from "./world/rooms/shipquarters/shipquarters.js";
 import { ShipNestScene } from "./world/rooms/shipnest/shipnest.js";
 import { HiddenLakeScene } from "./world/rooms/lake/lake.js";
 import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
+import { IglooScene } from "./world/rooms/igloo/igloo.js";
 
 export const classScenes = {
     "preloadscene": PreloadScene,
@@ -155,6 +156,7 @@ export const classScenes = {
     "shipnestscene": ShipNestScene,
     "hiddenlakescene": HiddenLakeScene,
     "underwaterscene": UnderwaterScene,
+    "iglooscene": IglooScene,
     "beancountersscene": BeanCountersScene,
     "thinicescene": ThinIceScene,
     "astrobarrierscene": AstroBarrierScene

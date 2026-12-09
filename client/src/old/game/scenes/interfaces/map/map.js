@@ -1,6 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
+import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { onJoinIglooTrigger } from '../../world/triggers/joinRoomTrigger.js';
 import { closeMenu } from '../interfaceHelper.js';
 import { addMapButtonEvents, joinRoomFromMap } from './mapHelper.js';
 import { SCENE_INTERFACE_MAP, SCENE_ROOM_BEACH, SCENE_ROOM_COVE, SCENE_ROOM_DOCKS, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FOREST, SCENE_ROOM_ICE_BERG, SCENE_ROOM_ICE_RINK, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_PLAZA, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from '../../sceneNames.js';
@@ -163,7 +164,7 @@ export class InterfaceMapScene extends BaseScene {
 
 		addMapButtonEvents(mapIgloosButton, () => {
 			closeMenu(this, SCENE_INTERFACE_MAP);
-			showFeatureNotAdded();
+			onJoinIglooTrigger(ClientPenguin.getClient().getUsername());
 		});
 
 		addMapButtonEvents(mapCloseButton, () => {

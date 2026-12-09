@@ -39,6 +39,7 @@ export const SCENE_ROOM_DOJO = "DojoScene";
 export const SCENE_ROOM_FIRE_DOJO = "FireDojoScene";
 export const SCENE_ROOM_WATER_DOJO = "WaterDojoScene";
 export const SCENE_ROOM_UNDERWATER = "UnderwaterScene";
+export { SCENE_ROOM_IGLOO } from "../../../shared/game/igloo/iglooHelper.js";
 export const SCENE_INTERFACE = "InterfaceScene";
 export const SCENE_INTERFACE_CHAT_LOG = "InterfaceChatLogScene";
 export const SCENE_INTERFACE_DANCE = "InterfaceDanceScene";

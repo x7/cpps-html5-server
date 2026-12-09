@@ -117,6 +117,7 @@ import { CloudForestScene } from "./world/rooms/cloudforest/cloudforest.js";
 import { ShipQuartersScene } from "./world/rooms/shipquarters/shipquarters.js";
 import { StadiumScene } from "./world/rooms/stadium/stadium.js";
 import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
+import { IglooScene } from "./world/rooms/igloo/igloo.js";
 
 export const classScenes = {
     "gamepromptscene": GamePromptScene,
@@ -165,6 +166,7 @@ export const classScenes = {
     "firedojoscene": FireDojoScene,
     "waterdojoscene": WaterDojoScene,
     "underwaterscene": UnderwaterScene,
+    "iglooscene": IglooScene,
     "interfacedancescene": InterfaceDanceScene,
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacequickchatscene": InterfaceQuickChatScene,

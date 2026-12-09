@@ -1,0 +1,125 @@
+{
+  "textures": [
+    {
+      "image": "igloo-0.png",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1519,
+        "h": 1929
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "iglooBackground",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 883,
+            "h": 756
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 883,
+            "h": 756
+          },
+          "sourceSize": {
+            "w": 883,
+            "h": 756
+          }
+        },
+        {
+          "filename": "iglooDoor",
+          "frame": {
+            "x": 113,
+            "y": 1720,
+            "w": 111,
+            "h": 206
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 111,
+            "h": 206
+          },
+          "sourceSize": {
+            "w": 111,
+            "h": 209
+          }
+        },
+        {
+          "filename": "iglooDoorOver",
+          "frame": {
+            "x": 0,
+            "y": 1720,
+            "w": 111,
+            "h": 209
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 111,
+            "h": 209
+          },
+          "sourceSize": {
+            "w": 111,
+            "h": 209
+          }
+        },
+        {
+          "filename": "iglooLocation",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1519,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1519,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "iglooMapTrigger",
+          "frame": {
+            "x": 226,
+            "y": 1720,
+            "w": 156,
+            "h": 121
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 156,
+            "h": 121
+          },
+          "sourceSize": {
+            "w": 156,
+            "h": 121
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

@@ -64,8 +64,7 @@ export class RoomMouseMovemenet {
                 return;
             }
 
-            penguin.setPose(penguinPose, false, true);
-            scene.movementManager.moveTo(penguin, penguinPose, pointer.worldX, pointer.worldY);
+            this.movePlayer(clickX, clickY);
         });
 
         // Change the penguin pose based on the players mouse movement
@@ -83,5 +82,12 @@ export class RoomMouseMovemenet {
 
             penguin.setPose(penguinPose, false);
         });
+    }
+
+    movePlayer(x, y) {
+        const pose = this.penguin.getPose(x, y);
+
+        this.penguin.setPose(pose, false, true);
+        this.scene.movementManager.moveTo(this.penguin, pose, x, y);
     }
 }

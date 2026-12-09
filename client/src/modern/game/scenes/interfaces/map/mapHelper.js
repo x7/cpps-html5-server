@@ -1,6 +1,8 @@
 import { addHint } from "../../hintHelper";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket";
+import { ClientPenguin } from "../../../penguin/clientPenguin";
+import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper";
 import {
     SCENE_ROOM_BEACH,
     SCENE_ROOM_BEACON,
@@ -116,7 +118,9 @@ const MAP_HINTS = {
     "cat4_14": "w.map.igloos"
 };
 
-const UNDER_DEVELOPMENT = ["room14Hover", "room15Hover", "cat3_5", "cat4_14", "cat4_15"];
+const UNDER_DEVELOPMENT = ["room14Hover", "cat3_5", "cat4_14"];
+
+const OWN_IGLOO = ["room15Hover", "cat4_15"];
 
 const MAP_DESTINATIONS = {
     "cat1_1": SCENE_ROOM_SKI_HILL,
@@ -276,7 +280,7 @@ export function addMapNavigation(scene) {
             continue;
         }
 
-        const destination = MAP_DESTINATIONS[object.frame.name];
+        const destination = getDestination(object.frame.name);
         if(destination == null) {
             continue;
         }
@@ -286,6 +290,14 @@ export function addMapNavigation(scene) {
             sendJoinRoomPacket(destination);
         });
     }
+}
+
+function getDestination(frame) {
+    if(OWN_IGLOO.includes(frame)) {
+        return getIglooRoom(ClientPenguin.getClient().getUsername());
+    }
+
+    return MAP_DESTINATIONS[frame];
 }
 
 export function addMapHints(scene) {

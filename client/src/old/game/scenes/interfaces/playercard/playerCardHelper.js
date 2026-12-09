@@ -9,6 +9,7 @@ import { getColorTint } from '../../../penguin/penguin.js';
 import { WORLD_SLOTS, loadClothingTexture, loadImageTexture, loadItemIcon } from '../../../penguin/penguinClothing.js';
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
 import { drawInventory, resetInventoryPage } from './inventoryHelper.js';
+import { onJoinIglooTrigger } from '../../world/triggers/joinRoomTrigger.js';
 
 // where the swf paper_doll_mc, photo_mc and flag_mc sit on the 2x card
 const PAPER_DOLL = { x: 441.5, y: 445.8 };
@@ -73,7 +74,6 @@ export function openStampBook(scene) {
     const player = getCardPlayer(scene);
     const editable = isLocalCard(scene) && player.member;
 
-    scene.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
     showScene(SCENE_INTERFACE_STAMP_BOOK, { username: player.username, editable: editable });
 }
 
@@ -82,6 +82,13 @@ export function openPostcards(scene) {
 
     scene.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
     showScene(SCENE_INTERFACE_POSTCARDS, { recipient: player.username });
+}
+
+export function visitIgloo(scene) {
+    const player = getCardPlayer(scene);
+
+    scene.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
+    onJoinIglooTrigger(player.username);
 }
 
 export function showMemberIcon(icons, member) {
