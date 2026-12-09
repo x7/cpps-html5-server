@@ -130,7 +130,7 @@ export class CaveScene extends RoomScene {
 		// cave70
 		const cave70 = this.add.image(345.7, 450.5, "cave", "DefineSprite_70");
 		cave70.setOrigin(0, 0);
-		cave70.setDepth(243189);
+		cave70.setDepth(243216);
 
 		// caveBoilerBtn
 		const caveBoilerBtn = this.add.zone(169.05, 459, 142.5, 346.2);

@@ -1,4 +1,4 @@
-import { SCENE_INTERFACE_PLAYER_CARD } from '../../sceneNames.js';
+import { SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_STAMP_BOOK } from '../../sceneNames.js';
 import { getOpenScene, showScene } from '../../sceneHelper.js';
 import { getRelationship } from '../buddy/buddyHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
@@ -67,6 +67,14 @@ export function getCardPlayer(scene) {
     const client = ClientPenguin.getClient();
 
     return { username: client.getUsername(), color: client.getColor(), member: client.isMember(), items: client.getItems() };
+}
+
+export function openStampBook(scene) {
+    const player = getCardPlayer(scene);
+    const editable = isLocalCard(scene) && player.member;
+
+    scene.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
+    showScene(SCENE_INTERFACE_STAMP_BOOK, { username: player.username, editable: editable });
 }
 
 export function showMemberIcon(icons, member) {

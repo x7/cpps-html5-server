@@ -17,6 +17,7 @@ import { InterfaceMapScene } from "./interfaces/map/map.js";
 import { InterfaceSafeScene } from "./interfaces/safe/safe.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
+import { InterfaceStampBookScene } from "./interfaces/stampbook/stampbook.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceBuddyScene } from "./interfaces/buddy/buddy.js";
@@ -92,6 +93,7 @@ export const classScenes = {
     "interfacesafescene": InterfaceSafeScene,
     "interfaceplayercardscene": InterfacePlayerCardScene,
     "interfacesettingsscene": InterfaceSettingsScene,
+    "interfacestampbookscene": InterfaceStampBookScene,
     "interfacenewspaperscene": InterfaceNewspaperScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
     "interfacebuddyscene": InterfaceBuddyScene,

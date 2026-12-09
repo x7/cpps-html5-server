@@ -186,7 +186,7 @@ export function dragChatLog(scene, y) {
 
     scene.chatLog.y = Math.min(Math.max(y, top), bottom);
     scene.chatLogDragged = true;
-    scene.chatLogOpen = true;
+    scene.chatLogOpen = scene.chatLog.y > top;
     updateChatLog(scene);
 }
 

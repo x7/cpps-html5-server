@@ -21,6 +21,7 @@ const FIND_ERRORS = {
 const friends = new Map();
 const requests = new Map();
 const players = new Map();
+let loginRequestsShown = false;
 
 function remember(player) {
     players.set(player.username.toLowerCase(), player);
@@ -65,10 +66,22 @@ export function setFriendList(list, pending) {
 
     for(const player of pending) {
         requests.set(player.id, remember(player));
-        notify("request", player);
     }
 
+    loginRequestsShown = false;
     refreshFriends();
+    showLoginRequests(getFriendsScene());
+}
+
+export function showLoginRequests(scene) {
+    if(scene == null || loginRequestsShown) {
+        return;
+    }
+
+    loginRequestsShown = true;
+    for(const player of requests.values()) {
+        queueNotification(scene, { type: "request", player: player });
+    }
 }
 
 export function addFriend(friend) {

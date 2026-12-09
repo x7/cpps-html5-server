@@ -6,7 +6,7 @@ import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { addWidgetDrag } from '../interfaceHelper.js';
-import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, showCardMode, showInventory, toggleSortMenu } from './playerCardHelper.js';
+import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, openStampBook, showCardMode, showInventory, toggleSortMenu } from './playerCardHelper.js';
 import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
 import { askAddBuddy, askRemoveBuddy } from '../buddy/buddyHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
@@ -535,7 +535,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 		});
 
 		playercardStampsButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			openStampBook(this);
 		});
 
 		playercardCloseButton.on("pointerup", () => {

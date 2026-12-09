@@ -313,18 +313,21 @@ export class PizzaParlorScene extends RoomScene {
 		const pizzaparlorRegister = this.add.sprite(288.1, 265.3, "pizzaparlor", "DefineSprite_207/DefineSprite_207_0001");
 		pizzaparlorRegister.setOrigin(0, 0);
 		pizzaparlorRegister.visible = false;
+		pizzaparlorRegister.setDepth(221183);
 
 		// pizzaparlorRegister196
 		const pizzaparlorRegister196 = this.add.image(296.0075, 313.8286, "pizzaparlor", "DefineSprite_196");
 		pizzaparlorRegister196.setOrigin(0, 0);
 		pizzaparlorRegister196.scaleX = 0.444;
 		pizzaparlorRegister196.scaleY = 0.444;
+		pizzaparlorRegister196.setDepth(221183);
 
 		// pizzaparlorRegister204
 		const pizzaparlorRegister204 = this.add.sprite(288.1259, 282.3511, "pizzaparlor", "DefineSprite_204/DefineSprite_204_0001");
 		pizzaparlorRegister204.setOrigin(0, 0);
 		pizzaparlorRegister204.scaleX = 0.444;
 		pizzaparlorRegister204.scaleY = 0.444;
+		pizzaparlorRegister204.setDepth(221183);
 		pizzaparlorRegister204.visible = false;
 
 		// pizzaparlorRegister206
@@ -332,12 +335,14 @@ export class PizzaParlorScene extends RoomScene {
 		pizzaparlorRegister206.setOrigin(0, 0);
 		pizzaparlorRegister206.scaleX = 0.444;
 		pizzaparlorRegister206.scaleY = 0.444;
+		pizzaparlorRegister206.setDepth(221183);
 		pizzaparlorRegister206.visible = false;
 
 		// pizzaparlorRegisterBtn
 		const pizzaparlorRegisterBtn = this.add.image(296, 313, "pizzaparlor", "Shape_208");
 		pizzaparlorRegisterBtn.setOrigin(0, 0);
 		pizzaparlorRegisterBtn.alpha = 0.001;
+		pizzaparlorRegisterBtn.setDepth(221183);
 
 		// pizzaparlor212
 		const pizzaparlor212 = this.add.image(457.2, 400.2, "pizzaparlor", "DefineSprite_212");

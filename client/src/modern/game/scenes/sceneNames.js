@@ -50,6 +50,7 @@ export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
 export const SCENE_INTERFACE_NINJA_PROGRESS = "InterfaceNinjaProgressScene";
 export const SCENE_INTERFACE_PLAYER_CARD = "InterfacePlayerCardScene";
 export const SCENE_INTERFACE_FRIENDS = "InterfaceFriendsScene";
+export const SCENE_INTERFACE_STAMP_BOOK = "InterfaceStampBookScene";
 export const SCENE_INTERFACE_NEWSPAPER = "InterfaceNewspaperScene";
 export const SCENE_CLOSEUP_BINOCULARS = "BinocularsScene";
 export const SCENE_CLOSEUP_TELESCOPE = "TelescopeScene";

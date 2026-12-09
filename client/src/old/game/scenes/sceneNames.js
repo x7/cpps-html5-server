@@ -15,6 +15,7 @@ export const SCENE_INTERFACE_MAP = "InterfaceMapScene";
 export const SCENE_INTERFACE_SAFE = "InterfaceSafeScene";
 export const SCENE_INTERFACE_PLAYER_CARD = "InterfacePlayerCardScene";
 export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
+export const SCENE_INTERFACE_STAMP_BOOK = "InterfaceStampBookScene";
 export const SCENE_INTERFACE_NEWSPAPER = "InterfaceNewspaperScene";
 export const SCENE_INTERFACE_MODERATOR = "InterfaceModeratorScene";
 export const SCENE_INTERFACE_BUDDY = "InterfaceBuddyScene";

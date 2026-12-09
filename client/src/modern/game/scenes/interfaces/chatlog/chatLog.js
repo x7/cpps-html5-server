@@ -59,7 +59,7 @@ export class InterfaceChatLogScene extends BaseScene {
             dragChatLog(this, pointer.worldY - 13);
         });
 
-        chatLogTab.on("pointerup", () => {
+        chatLogTab.on("dragend", () => {
             releaseChatLog(this);
         });
 

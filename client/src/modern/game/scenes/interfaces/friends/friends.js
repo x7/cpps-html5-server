@@ -3,9 +3,9 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_FRIENDS } from "../../sceneNames";
-import { answerRequest, findPlayer, getRequestList } from "./friendsHelper";
+import { answerRequest, findPlayer, showLoginRequests } from "./friendsHelper";
 import { showPlayerCard } from "../playercard/playerCardHelper";
-import { hideBubble, queueNotification, setTextResolution } from "./friendsBubble";
+import { hideBubble, setTextResolution } from "./friendsBubble";
 import { PANEL_SCALE, closeFind, createButton, createClip, createFoundItem, createTile, createTiles, layoutPanel, showFilter, textStyle, togglePanel, updateClips, updateFindText } from "./friendsPanel";
 import { createSlider, stepSlider } from "./friendsSlider";
 
@@ -442,9 +442,7 @@ export class InterfaceFriendsScene extends BaseScene {
         this.sys.game.domContainer.style.display = "block";
         layoutPanel(this);
 
-        for(const player of getRequestList()) {
-            queueNotification(this, { type: "request", player: player });
-        }
+        showLoginRequests(this);
 
         this.sceneManager.sendToTop(SCENE_INTERFACE_FRIENDS);
     }
