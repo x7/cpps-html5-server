@@ -5,6 +5,7 @@ import { ClientPenguin } from "../../penguin/clientPenguin";
 import emojiShortcuts from "../../gamedata/chat/emojiShortcuts.json";
 import { showPlayerCard } from "./playercard/playerCardHelper";
 import { isTypingInText } from "../../inputs/textFocus";
+import { bounceIcons } from "../../../../shared/game/scenes/mail/mailHelper.js";
 
 export function sendChatMessage(chatInput) {
     const message = chatInput.node.value;
@@ -221,4 +222,18 @@ function setChatLogArrow(scene) {
     }
 
     scene.chatLogTab.setFrame("chatlog/tabclosed");
+}
+
+export function showNewMail(scene, count, bounce) {
+    const { badge, text } = scene.mailBadge;
+    const twoDigits = count > 9;
+    badge.visible = count > 0;
+    text.visible = count > 0;
+    badge.setFrame(twoDigits ? "newmail/badge_2" : "newmail/badge_1");
+    text.setText(count);
+    text.x = twoDigits ? 201.5 : 207.5;
+
+    if(bounce) {
+        bounceIcons(scene, [...scene.mailIcons, badge, text]);
+    }
 }

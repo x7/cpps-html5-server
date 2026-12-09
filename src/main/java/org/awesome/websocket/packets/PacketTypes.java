@@ -22,7 +22,12 @@ public enum PacketTypes {
     FIND_PLAYER("find_player"),
     GET_PLAYER("get_player"),
     GET_STAMPS("get_stamps"),
-    GET_RECENT_STAMPS("get_recent_stamps");
+    GET_RECENT_STAMPS("get_recent_stamps"),
+    GET_MAIL("get_mail"),
+    SEND_MAIL("send_mail"),
+    DELETE_MAIL("delete_mail"),
+    DELETE_MAIL_FROM("delete_mail_from"),
+    READ_MAIL("read_mail");
 
     private final String packetName;
 

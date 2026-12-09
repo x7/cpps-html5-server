@@ -14,6 +14,7 @@ import { receiveWarningPacket } from '../../../../network/packets/world/warningP
 import { receiveInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket';
 import { receiveBuyItemPacket } from "../../../../network/packets/penguin/buyItemPacket.js";
 import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacket } from "../../../../network/packets/penguin/stampPacket.js";
+import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "../../../../network/packets/penguin/mailPacket.js";
 import { displayError } from '../../error/errorHelper';
 import { SERVER_FULL } from '../../error/errorTypes';
 import { receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from '../../../../network/packets/friends/friendPacket';
@@ -290,6 +291,9 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "stamp_earned", receiveStampEarnedPacket);
 		networkManager.subscribeUserQueue(client.username, "stamps", receiveStampsPacket);
 		networkManager.subscribeUserQueue(client.username, "recent_stamps", receiveRecentStampsPacket);
+		networkManager.subscribeUserQueue(client.username, "mail", receiveMailPacket);
+		networkManager.subscribeUserQueue(client.username, "receive_mail", receiveNewMailPacket);
+		networkManager.subscribeUserQueue(client.username, "send_mail", receiveSendMailPacket);
 		for(const [queue, callback] of Object.entries(FRIEND_QUEUES)) {
 			networkManager.subscribeUserQueue(client.username, queue, callback);
 		}

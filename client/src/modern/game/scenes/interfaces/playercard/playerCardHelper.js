@@ -1,5 +1,6 @@
 import { getSceneManager } from "../../../../main";
-import { SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_STAMP_BOOK } from "../../sceneNames";
+import { SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_POSTCARDS, SCENE_INTERFACE_STAMP_BOOK } from "../../sceneNames";
+import { showScene } from "../../sceneHelper";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { MENU_ITEM, MENU_TEXT, OTHER_MENU, PAPER_DOLL, SORT_MENU } from "./playerCardData";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
@@ -67,6 +68,11 @@ export function openStampBook(scene) {
 
     sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
     sceneManager.launch(SCENE_INTERFACE_STAMP_BOOK, { username: scene.username, editable: editable });
+}
+
+export function openPostcards(scene) {
+    getSceneManager().stop(SCENE_INTERFACE_PLAYER_CARD);
+    showScene(SCENE_INTERFACE_POSTCARDS, { recipient: scene.username });
 }
 
 export function getCardPenguin(username, isMine) {

@@ -4,12 +4,14 @@ import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { showFeatureNotAdded } from '../error/errorHelper.js';
-import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, throwAtCrosshair } from './interfaceHelper.js';
+import { showScene } from '../sceneHelper.js';
+import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, showNewMail, throwAtCrosshair } from './interfaceHelper.js';
+import { getUnreadMail } from '../../../network/packets/penguin/mailPacket.js';
 import { showMemberIcon, showPlayerCard } from './playercard/playerCardHelper.js';
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
 import { playNextStamp } from '../../../../shared/game/scenes/stampbook/stampEarnedHelper.js';
-import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
+import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
 export class InterfaceScene extends BaseScene {
 	constructor() {
@@ -68,6 +70,20 @@ export class InterfaceScene extends BaseScene {
 			type: ASSET_TYPES.FONT,
 			name: "cpCCComicrazyBoldItal",
 			paths: ["assets/fonts/cpCCComicrazyBoldItal.ttf"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "newmail",
+			paths: ["assets/interfaces/ui/newmail/newmail.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.FONT,
+			name: "cpBurbankBigRegBold",
+			paths: ["assets/fonts/cpBurbankBigRegBold.ttf"]
 		});
 	}
 
@@ -190,6 +206,16 @@ export class InterfaceScene extends BaseScene {
 		const interfaceMail = this.add.image(131, 7, "interface", "interface/mail");
 		interfaceMail.setOrigin(0, 0);
 
+		// interfaceMailBadge
+		const interfaceMailBadge = this.add.image(187, 21, "newmail", "newmail/badge_1");
+		interfaceMailBadge.setOrigin(0, 0);
+		interfaceMailBadge.visible = false;
+
+		// interfaceMailCount
+		const interfaceMailCount = this.add.text(206.5, 24.6, "", { fontFamily: "cpBurbankBigRegBold", fontSize: "24px", color: "#ffffff", align: "center" });
+		interfaceMailCount.setOrigin(0.5, 0);
+		interfaceMailCount.visible = false;
+
 		// interfaceNews
 		const interfaceNews = this.add.image(33, 29, "interface", "interface/news");
 		interfaceNews.setOrigin(0, 0);
@@ -272,6 +298,8 @@ export class InterfaceScene extends BaseScene {
 		// Setting global instances starts here
 		this.log = interfaceLog;
 		this.newsNew = interfaceNewsNew;
+		this.mailIcon = interfaceMail;
+		this.mailBadge = { badge: interfaceMailBadge, text: interfaceMailCount };
 		this.chatText = interfaceChatText;
 		this.crosshair = interfaceCrosshair;
 		this.playerIcon = { member: interfacePlayerIconMember, free: interfacePlayerIcon };
@@ -388,7 +416,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceMail.on("pointerup", () => {
-			showFeatureNotAdded();
+			showScene(SCENE_INTERFACE_MAIL);
 		});
 
 		interfaceNews.on("pointerup", () => {
@@ -416,6 +444,7 @@ export class InterfaceScene extends BaseScene {
 		showBuddyRequestIcon(this);
 		showMemberIcon(this.playerIcon, ClientPenguin.getClient().isMember());
 		playNextStamp(this);
+		showNewMail(this, getUnreadMail(), false);
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 	}
 }

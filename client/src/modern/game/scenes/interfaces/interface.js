@@ -1,12 +1,14 @@
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { addHint } from "../hintHelper";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene";
-import { handleEmojiShortcut, moveSnowballCrosshair, sendChatMessage, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { handleEmojiShortcut, moveSnowballCrosshair, sendChatMessage, showNewMail, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { getUnreadMail } from "../../../network/packets/penguin/mailPacket";
 import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
-import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
+import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
 import { showFeatureNotAdded } from "../error/errorHelper";
+import { showScene } from "../sceneHelper";
 import { toggleFriends } from "./friends/friendsHelper";
 import { playNextStamp } from "../../../../shared/game/scenes/stampbook/stampEarnedHelper";
 
@@ -76,6 +78,20 @@ export class InterfaceScene extends BaseScene {
             type: ASSET_TYPES.FONT,
             name: "cpCCComicrazyBoldItal",
             paths: ["assets/fonts/cpCCComicrazyBoldItal.ttf"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "newmail",
+            paths: ["assets/interfaces/ui/newmail/newmail.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.FONT,
+            name: "cpBurbankSmallBold",
+            paths: ["assets/fonts/cpBurbankSmallBold.ttf"]
         });
     }
 
@@ -212,6 +228,16 @@ export class InterfaceScene extends BaseScene {
 		const interfaceMailHovered = this.add.image(176, 56.5, "interface", "interface_mail_icon0002.png");
 		interfaceMailHovered.visible = false;
 
+		// interfaceMailBadge
+		const interfaceMailBadge = this.add.image(175, 21, "newmail", "newmail/badge_1");
+		interfaceMailBadge.setOrigin(0, 0);
+		interfaceMailBadge.visible = false;
+
+		// interfaceMailCount
+		const interfaceMailCount = this.add.text(207.5, 23, "", { fontFamily: "cpBurbankSmallBold", fontSize: "24px", color: "#ffffff", align: "center" });
+		interfaceMailCount.setOrigin(0.5, 0);
+		interfaceMailCount.visible = false;
+
 		// interfaceModeratorHovered
 		const interfaceModeratorHovered = this.add.image(1426, 80, "interface", "interface_moderator_icon_hover.png");
 		interfaceModeratorHovered.visible = false;
@@ -220,6 +246,8 @@ export class InterfaceScene extends BaseScene {
 		const interfaceCrosshair = this.add.image(760, 480, "crosshair", "crosshair/crosshair");
 		interfaceCrosshair.visible = false;
 		this.crosshair = interfaceCrosshair;
+		this.mailIcons = [interfaceMailNotHovered, interfaceMailHovered];
+		this.mailBadge = { badge: interfaceMailBadge, text: interfaceMailCount };
 
 		// stampEarned
 		const stampEarned = this.add.container(772.8, -154.4);
@@ -526,7 +554,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceMailNotHovered.on("pointerup", () => {
-			showFeatureNotAdded();
+			showScene(SCENE_INTERFACE_MAIL);
 		});
 
 		interfaceModeratorNotHovered.on("pointerover", () => {
@@ -564,6 +592,7 @@ export class InterfaceScene extends BaseScene {
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 		this.sceneManager.launch(SCENE_INTERFACE_CHAT_LOG);
 		playNextStamp(this);
+		showNewMail(this, getUnreadMail(), false);
 		this.sceneManager.launch(SCENE_INTERFACE_FRIENDS);
         this.events.once("shutdown", this.shutdown, this);
     }

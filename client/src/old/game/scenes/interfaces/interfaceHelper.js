@@ -5,6 +5,7 @@ import safeMessages from '../../gamedata/chat/safeMessages.json';
 import jokes from '../../gamedata/chat/jokes.json';
 import { sendChatPacket } from '../../../network/packets/world/chatPacket.js';
 import { sendThrowSnowballPacket } from '../../../network/packets/penguin/throwSnowballPacket.js';
+import { bounceIcons } from '../../../../shared/game/scenes/mail/mailHelper.js';
 
 export function closeMenu(scene, sceneKey) {
     scene.time.delayedCall(0, () => {
@@ -214,4 +215,15 @@ export function addWidgetDrag(scene, widget, handle) {
     scene.input.on("pointerup", () => {
         drag = null;
     });
+}
+
+export function showNewMail(scene, count, bounce) {
+    const { badge, text } = scene.mailBadge;
+    badge.visible = count > 0;
+    text.visible = count > 0;
+    text.setText(count);
+
+    if(bounce) {
+        bounceIcons(scene, [scene.mailIcon, badge, text]);
+    }
 }

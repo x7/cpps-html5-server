@@ -18,6 +18,8 @@ import { InterfaceSafeScene } from "./interfaces/safe/safe.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
 import { InterfaceStampBookScene } from "./interfaces/stampbook/stampbook.js";
+import { InterfaceMailScene } from "./interfaces/mail/mail.js";
+import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceBuddyScene } from "./interfaces/buddy/buddy.js";
@@ -94,6 +96,8 @@ export const classScenes = {
     "interfaceplayercardscene": InterfacePlayerCardScene,
     "interfacesettingsscene": InterfaceSettingsScene,
     "interfacestampbookscene": InterfaceStampBookScene,
+    "interfacemailscene": InterfaceMailScene,
+    "interfacepostcardsscene": InterfacePostcardsScene,
     "interfacenewspaperscene": InterfaceNewspaperScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
     "interfacebuddyscene": InterfaceBuddyScene,

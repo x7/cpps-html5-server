@@ -17,6 +17,7 @@ import { receiveInventoryPacket } from "./penguin/inventoryPacket.js";
 import { receiveBuyItemPacket } from "./penguin/buyItemPacket.js";
 import { receivePlayerPacket } from "./penguin/playerPacket.js";
 import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
+import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "./penguin/mailPacket.js";
 import { receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
 const TOPIC_PACKETS = [
@@ -39,6 +40,9 @@ const USER_PACKETS = {
     "stamp_earned": receiveStampEarnedPacket,
     "stamps": receiveStampsPacket,
     "recent_stamps": receiveRecentStampsPacket,
+    "mail": receiveMailPacket,
+    "receive_mail": receiveNewMailPacket,
+    "send_mail": receiveSendMailPacket,
     "friends": receiveFriendsPacket,
     "friend_request": receiveFriendRequestPacket,
     "friend_add": receiveFriendAddPacket,

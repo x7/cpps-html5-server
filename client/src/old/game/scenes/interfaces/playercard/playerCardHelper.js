@@ -1,4 +1,4 @@
-import { SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_STAMP_BOOK } from '../../sceneNames.js';
+import { SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_POSTCARDS, SCENE_INTERFACE_STAMP_BOOK } from '../../sceneNames.js';
 import { getOpenScene, showScene } from '../../sceneHelper.js';
 import { getRelationship } from '../buddy/buddyHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
@@ -75,6 +75,13 @@ export function openStampBook(scene) {
 
     scene.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
     showScene(SCENE_INTERFACE_STAMP_BOOK, { username: player.username, editable: editable });
+}
+
+export function openPostcards(scene) {
+    const player = getCardPlayer(scene);
+
+    scene.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
+    showScene(SCENE_INTERFACE_POSTCARDS, { recipient: player.username });
 }
 
 export function showMemberIcon(icons, member) {
