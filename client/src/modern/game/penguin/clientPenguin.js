@@ -21,6 +21,7 @@ export class ClientPenguin extends Penguin {
         this.coins = 0;
 
         this.age = 0;
+        this.stamps = [];
         this.serverName = "";
         this.inventoryType = "all";
         // TODO: load these from the server
@@ -108,6 +109,24 @@ export class ClientPenguin extends Penguin {
 
     setAge(age) {
         this.age = age;
+    }
+
+    getStamps() {
+        return this.stamps;
+    }
+
+    setStamps(stamps) {
+        this.stamps = stamps;
+    }
+
+    addStamp(stampId) {
+        if(this.stamps.includes(stampId)) {
+            return false;
+        }
+
+        this.stamps.push(stampId);
+
+        return true;
     }
 
     getEpfMedals() {

@@ -8,6 +8,7 @@ import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, thro
 import { showMemberIcon, showPlayerCard } from './playercard/playerCardHelper.js';
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
+import { playNextStamp } from '../../../../shared/game/scenes/stampbook/stampEarnedHelper.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
 export class InterfaceScene extends BaseScene {
@@ -47,9 +48,32 @@ export class InterfaceScene extends BaseScene {
 			name: "cpBurbankSmall",
 			paths: ["assets/fonts/cpBurbankSmall.ttf"]
 		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "stampearned",
+			paths: ["assets/interfaces/stampearned/stampearned.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.AUDIO,
+			name: "stampearned_sound",
+			paths: ["assets/interfaces/stampearned/stampearned.mp3"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.FONT,
+			name: "cpCCComicrazyBoldItal",
+			paths: ["assets/fonts/cpCCComicrazyBoldItal.ttf"]
+		});
 	}
 
 	createContent() {
+		const stampEarnedStyle = { fontFamily: "cpCCComicrazyBoldItal", fontSize: "22px", color: "#ffffff" };
+
 		// interfaceDockBar
 		const interfaceDockBar = this.add.image(188, 870, "interface", "interface/dockBar");
 		interfaceDockBar.setOrigin(0, 0);
@@ -199,6 +223,30 @@ export class InterfaceScene extends BaseScene {
 		const interfaceCrosshair = this.add.image(760, 480, "chat", "chat/crosshair");
 		interfaceCrosshair.visible = false;
 
+		// stampEarned
+		const stampEarned = this.add.container(773.8, -156.1);
+		stampEarned.visible = false;
+
+		// stampEarnedPanel
+		const stampEarnedPanel = this.add.container(0, -150);
+		stampEarned.add(stampEarnedPanel);
+
+		// stampEarnedBackground
+		const stampEarnedBackground = this.add.image(0, 0, "stampearned", "stampearned/panel");
+		stampEarnedPanel.add(stampEarnedBackground);
+
+		// stampEarnedIcon
+		const stampEarnedIcon = this.add.image(0, 0, "stampearned", "stampearned/activities/1");
+		stampEarnedPanel.add(stampEarnedIcon);
+
+		// stampEarnedTitle
+		const stampEarnedTitle = this.add.text(215.4, 188, "Stamp Earned!", stampEarnedStyle);
+		stampEarnedPanel.add(stampEarnedTitle);
+
+		// stampEarnedText
+		const stampEarnedText = this.add.text(215.4, 228, "", stampEarnedStyle);
+		stampEarnedPanel.add(stampEarnedText);
+
 		// Dom elements start here
 		const interfaceChatText = this.add.dom(490, 899, "input", `
 			width: 500px;
@@ -229,6 +277,7 @@ export class InterfaceScene extends BaseScene {
 		this.playerIcon = { member: interfacePlayerIconMember, free: interfacePlayerIcon };
 		this.buddyRequest = { icon: interfaceBuddyRequest, y: interfaceBuddyRequest.y };
 		this.buddyOnline = { container: interfaceBuddyOnline, short: interfaceBuddyOnlineShort, long: interfaceBuddyOnlineLong, text: interfaceBuddyOnlineText };
+		this.stampEarned = { root: stampEarned, panel: stampEarnedPanel, icon: stampEarnedIcon, text: stampEarnedText };
 		// Setting global instances ends here
 
 		// Creating animations starts here
@@ -366,6 +415,7 @@ export class InterfaceScene extends BaseScene {
 
 		showBuddyRequestIcon(this);
 		showMemberIcon(this.playerIcon, ClientPenguin.getClient().isMember());
+		playNextStamp(this);
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 	}
 }

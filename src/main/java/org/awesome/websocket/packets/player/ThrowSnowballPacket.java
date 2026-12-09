@@ -5,6 +5,7 @@ import org.awesome.annotations.RegisterPacket;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
+import org.awesome.websocket.packets.VerifyPacket;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.HashMap;
@@ -24,6 +25,12 @@ public class ThrowSnowballPacket implements PacketHandler {
         returnData.put("y", data.get("y"));
         returnData.put("penguin", penguinData);
 
-        messagingTemplate.convertAndSend(GameWorld.fromPacket(packet).getTopic("throw_snowball"), Optional.of(returnData));
+        GameWorld world = GameWorld.fromPacket(packet);
+        messagingTemplate.convertAndSend(world.getTopic("throw_snowball"), Optional.of(returnData));
+        if(VerifyPacket.getPacketClaims(data) == null || !(data.get("x") instanceof Number x) || !(data.get("y") instanceof Number y)) {
+            return;
+        }
+
+        world.getStampManager().onSnowball(world, VerifyPacket.getPacketUsername(data), x.doubleValue(), y.doubleValue(), messagingTemplate);
     }
 }

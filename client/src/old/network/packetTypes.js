@@ -13,3 +13,5 @@ export const PACKET_FRIEND_REQUEST = "old_friend_request";
 export const PACKET_FRIEND_ACCEPT = "old_friend_accept";
 export const PACKET_FRIEND_REMOVE = "old_friend_remove";
 export const PACKET_GET_PLAYER = "old_get_player";
+export const PACKET_GET_STAMPS = "old_get_stamps";
+export const PACKET_GET_RECENT_STAMPS = "old_get_recent_stamps";

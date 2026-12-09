@@ -20,7 +20,9 @@ public enum PacketTypes {
     FRIEND_REJECT("friend_reject"),
     FRIEND_BEST("friend_best"),
     FIND_PLAYER("find_player"),
-    GET_PLAYER("get_player");
+    GET_PLAYER("get_player"),
+    GET_STAMPS("get_stamps"),
+    GET_RECENT_STAMPS("get_recent_stamps");
 
     private final String packetName;
 

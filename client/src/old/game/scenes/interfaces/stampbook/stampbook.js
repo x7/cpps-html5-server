@@ -2,7 +2,9 @@ import Phaser from 'phaser';
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { CONTENTS_PAGE, clickStartCurl, createBook, createContents, createCoverText, createTabs, nextPage, openBook, previousPage, scrollList, showCover } from '../../../../../shared/game/scenes/stampbook/stampbookHelper.js';
+import { CONTENTS_PAGE, clickStartCurl, createBook, createContents, createCoverText, createTabs, nextPage, openBook, previousPage, closeRecentStamps, pageRecentList, scrollList, showCover } from '../../../../../shared/game/scenes/stampbook/stampbookHelper.js';
+import { createPolaroids } from '../../../../../shared/game/scenes/stampbook/polaroidHelper.js';
+import { loadStampBook } from '../../../../network/packets/penguin/stampPacket.js';
 import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { SCENE_INTERFACE_STAMP_BOOK } from '../../sceneNames.js';
 import stampsData from '../../../gamedata/interfaces/stamps.json';
@@ -26,6 +28,13 @@ export class InterfaceStampBookScene extends BaseScene {
 			paths: ["assets/interfaces/stampbook/stampbook.json"]
 		});
 
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "stampbookRecent",
+			paths: ["assets/interfaces/stampbook/recent.json"]
+		});
+
 		for(const font of ["cpBurbankSmall", "cpBurbankSmallBold", "cpBurbankBgWdBold", "cpPumpkinJF", "cpBurbankBigRegBlack"]) {
 			this.assetManager.load({
 				scene: this,
@@ -40,6 +49,7 @@ export class InterfaceStampBookScene extends BaseScene {
 		this.book = createBook(stampsData);
 		this.page = CONTENTS_PAGE;
 		this.listPage = 0;
+		this.owned = new Set();
 		this.listLabelY = 14.3;
 		this.styles = {
 			name: { fontFamily: "cpBurbankBigRegBlack", fontSize: "112px" },
@@ -47,6 +57,7 @@ export class InterfaceStampBookScene extends BaseScene {
 			list: { fontFamily: "cpBurbankSmallBold", fontSize: "26px" }
 		};
 		const titleStyle = { fontFamily: "cpPumpkinJF", fontSize: "60px", color: "#666666" };
+		const recentTextStyle = { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#ffffff", align: "center", lineSpacing: 6 };
 
 		// stampbookBlocker
 		const stampbookBlocker = this.add.zone(0, 0, 1520, 960);
@@ -222,26 +233,23 @@ export class InterfaceStampBookScene extends BaseScene {
 		stampsPolaroids.setOrigin(0, 0);
 		stampsView.add(stampsPolaroids);
 
-		// stampsPolaroidNote
-		const stampsPolaroidNote = this.add.container(0, 0);
-		stampsPolaroidNote.setAlpha(0.4);
-		stampsView.add(stampsPolaroidNote);
+		// stampsPolaroid3
+		const stampsPolaroid3 = this.add.container(1127.5, 577);
+		stampsPolaroid3.setAngle(10.5);
+		stampsPolaroid3.setScale(0.999);
+		stampsView.add(stampsPolaroid3);
 
-		// stampsPolaroidLogo
-		const stampsPolaroidLogo = this.add.image(1228, 324, "stampbook", "stampbook/polaroidLogo");
-		stampsPolaroidLogo.setOrigin(0, 0);
-		stampsPolaroidNote.add(stampsPolaroidLogo);
+		// stampsPolaroid2
+		const stampsPolaroid2 = this.add.container(938, 441.5);
+		stampsPolaroid2.setAngle(-18.54);
+		stampsPolaroid2.setScale(0.999);
+		stampsView.add(stampsPolaroid2);
 
-		// stampsPolaroidCount
-		const stampsPolaroidCount = this.add.text(1228.2, 327.7, "", { fontFamily: "cpBurbankSmallBold", fontSize: "22px", color: "#666666" });
-		stampsPolaroidCount.setOrigin(1, 0);
-		stampsPolaroidCount.setAngle(10.5);
-		stampsPolaroidNote.add(stampsPolaroidCount);
-
-		// stampsPolaroidHover
-		const stampsPolaroidHover = this.add.zone(0, 0, 1520, 960);
-		stampsPolaroidHover.setOrigin(0, 0);
-		stampsView.add(stampsPolaroidHover);
+		// stampsPolaroid1
+		const stampsPolaroid1 = this.add.container(1139.5, 202.5);
+		stampsPolaroid1.setAngle(10.5);
+		stampsPolaroid1.setScale(0.999);
+		stampsView.add(stampsPolaroid1);
 
 		// stampsScrollUp
 		const stampsScrollUp = this.add.image(887.8, 229.5, "stampbook", "stampbook/scrollUp");
@@ -251,10 +259,89 @@ export class InterfaceStampBookScene extends BaseScene {
 		const stampsScrollDown = this.add.image(887.8, 749.7, "stampbook", "stampbook/scrollDown");
 		stampsView.add(stampsScrollDown);
 
+		// pinsView
+		const pinsView = this.add.container(0, 0);
+		inside.add(pinsView);
+
+		// pinsTitle
+		const pinsTitle = this.add.text(298.9, 86.9, "Pins", titleStyle);
+		pinsView.add(pinsTitle);
+
+		// pinsHeader
+		const pinsHeader = this.add.image(232.4, 128.5, "stampbook", "stampbook/header/9001");
+		pinsView.add(pinsHeader);
+
+		// recentView
+		const recentView = this.add.container(0, 0);
+		recentView.visible = false;
+
+		// recentBlocker
+		const recentBlocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.6);
+		recentBlocker.setOrigin(0, 0);
+		recentView.add(recentBlocker);
+
+		// recentBox
+		const recentBox = this.add.container(392, 0);
+		recentView.add(recentBox);
+
+		// recentTop
+		const recentTop = this.add.image(0, 0, "stampbookRecent", "recent/top");
+		recentTop.setOrigin(0, 0);
+		recentBox.add(recentTop);
+
+		// recentMiddle
+		const recentMiddle = this.add.image(0, 0, "stampbookRecent", "recent/middle");
+		recentMiddle.setOrigin(0, 0);
+		recentBox.add(recentMiddle);
+
+		// recentBottom
+		const recentBottom = this.add.image(0, 0, "stampbookRecent", "recent/bottom");
+		recentBottom.setOrigin(0, 0);
+		recentBox.add(recentBottom);
+
+		// recentTitle
+		const recentTitle = this.add.text(366.9, 38.2, "Your New Stamps", { fontFamily: "cpBurbankSmallBold", fontSize: "50px", color: "#ffffff" });
+		recentTitle.setOrigin(0.5, 0);
+		recentBox.add(recentTitle);
+
+		// recentDescription
+		const recentDescription = this.add.text(367, 94.2, "These are your recently earned stamps:", { ...recentTextStyle, wordWrap: { width: 698 } });
+		recentDescription.setOrigin(0.5, 0);
+		recentBox.add(recentDescription);
+
+		// recentList
+		const recentList = this.add.container(0, 184);
+		recentBox.add(recentList);
+
+		// recentListBg
+		const recentListBg = this.add.image(0, 0, "stampbookRecent", "recent/list1");
+		recentListBg.setOrigin(0, 0);
+		recentList.add(recentListBg);
+
+		// recentItems
+		const recentItems = this.add.container(0, 0);
+		recentList.add(recentItems);
+
+		// recentLeft
+		const recentLeft = this.add.image(28, 228, "stampbookRecent", "recent/left");
+		recentList.add(recentLeft);
+
+		// recentRight
+		const recentRight = this.add.image(812, 228, "stampbookRecent", "recent/right");
+		recentList.add(recentRight);
+
+		// recentCongrats
+		const recentCongrats = this.add.text(366.6, 0, "", recentTextStyle);
+		recentCongrats.setOrigin(0.5, 0);
+		recentBox.add(recentCongrats);
+
+		// recentClose
+		const recentClose = this.add.image(686.6, 50.2, "stampbookRecent", "recent/close");
+		recentBox.add(recentClose);
+
 		// descBox
 		const descBox = this.add.container(0, 0);
 		descBox.visible = false;
-		stampsView.add(descBox);
 
 		// descLeft
 		const descLeft = this.add.image(0, 0, "stampbook", "stampbook/descLeft");
@@ -280,18 +367,6 @@ export class InterfaceStampBookScene extends BaseScene {
 		const descText = this.add.text(23, 58.7, "", { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#595959", wordWrap: { width: 248 } });
 		descBox.add(descText);
 
-		// pinsView
-		const pinsView = this.add.container(0, 0);
-		inside.add(pinsView);
-
-		// pinsTitle
-		const pinsTitle = this.add.text(298.9, 86.9, "Pins", titleStyle);
-		pinsView.add(pinsTitle);
-
-		// pinsHeader
-		const pinsHeader = this.add.image(232.4, 128.5, "stampbook", "stampbook/header/9001");
-		pinsView.add(pinsHeader);
-
 		this.cover = cover;
 		this.inside = inside;
 		this.insidePage = insidePage;
@@ -313,9 +388,6 @@ export class InterfaceStampBookScene extends BaseScene {
 		this.stampsTitle = stampsTitle;
 		this.stampsHeader = stampsHeader;
 		this.stampsList = stampsList;
-		this.stampsPolaroidNote = stampsPolaroidNote;
-		this.stampsPolaroidCount = stampsPolaroidCount;
-		this.stampsPolaroidHover = stampsPolaroidHover;
 		this.stampsScrollUp = stampsScrollUp;
 		this.stampsScrollDown = stampsScrollDown;
 		this.descBox = descBox;
@@ -325,6 +397,17 @@ export class InterfaceStampBookScene extends BaseScene {
 		this.descTitle = descTitle;
 		this.descText = descText;
 		this.pinsView = pinsView;
+		this.recentView = recentView;
+		this.recentBox = recentBox;
+		this.recentTop = recentTop;
+		this.recentMiddle = recentMiddle;
+		this.recentBottom = recentBottom;
+		this.recentList = recentList;
+		this.recentListBg = recentListBg;
+		this.recentItems = recentItems;
+		this.recentLeft = recentLeft;
+		this.recentRight = recentRight;
+		this.recentCongrats = recentCongrats;
 
 		createTabs(this);
 		createContents(this);
@@ -342,11 +425,10 @@ export class InterfaceStampBookScene extends BaseScene {
 		subScrollDown.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		stampsScrollUp.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		stampsScrollDown.setInteractive({ pixelPerfect: true, useHandCursor: true });
-		stampsPolaroidHover.setInteractive({
-			hitArea: new Phaser.Geom.Polygon([1139.5, 202.5, 1356.8, 242.8, 1316.5, 460.1, 1099.2, 419.8]),
-			hitAreaCallback: Phaser.Geom.Polygon.Contains,
-			useHandCursor: true
-		});
+		recentBlocker.setInteractive();
+		recentClose.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		recentLeft.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		recentRight.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
@@ -360,6 +442,9 @@ export class InterfaceStampBookScene extends BaseScene {
 		addButtonStates(stampsScrollUp, "stampbook/scrollUp");
 		addButtonStates(stampsScrollDown, "stampbook/scrollDown");
 		addButtonStates(startCurl, "stampbook/startCurl");
+		addButtonStates(recentClose, "recent/close");
+		addButtonStates(recentLeft, "recent/left");
+		addButtonStates(recentRight, "recent/right");
 
 		coverClasp.on("pointerup", () => {
 			openBook(this);
@@ -405,16 +490,22 @@ export class InterfaceStampBookScene extends BaseScene {
 			scrollList(this, 1);
 		});
 
-		stampsPolaroidHover.on("pointerover", () => {
-			stampsPolaroidNote.setAlpha(1);
+		recentClose.on("pointerup", () => {
+			closeRecentStamps(this);
 		});
 
-		stampsPolaroidHover.on("pointerout", () => {
-			stampsPolaroidNote.setAlpha(0.4);
+		recentLeft.on("pointerup", () => {
+			pageRecentList(this, -1);
+		});
+
+		recentRight.on("pointerup", () => {
+			pageRecentList(this, 1);
 		});
 		// All interactive events end here
 
+		createPolaroids(this, [stampsPolaroid1, stampsPolaroid2, stampsPolaroid3]);
 		showCover(this);
+		loadStampBook(this);
 		this.sceneManager.sendToTop(SCENE_INTERFACE_STAMP_BOOK);
 	}
 }

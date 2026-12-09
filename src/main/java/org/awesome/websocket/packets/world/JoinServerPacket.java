@@ -38,13 +38,16 @@ public class JoinServerPacket implements PacketHandler {
 
         world.getServerManager().removePlayer(username);
         server.addPlayer(username);
+        world.getStampManager().forget(username);
         System.out.println(username + " joined " + server.getDisplayName());
 
+        int age = PenguinOperations.getPenguinAge(world.getSchema(), username);
         Map<String, Object> response = createResponse(null);
         response.put("server_name", server.getDisplayName());
-        response.put("age", PenguinOperations.getPenguinAge(world.getSchema(), username));
+        response.put("age", age);
         send(messagingTemplate, user, response);
         FriendManager.notifyFriends(world, username, messagingTemplate);
+        world.getStampManager().onJoinServer(world, username, age, messagingTemplate);
     }
 
     // errorKey null means it worked

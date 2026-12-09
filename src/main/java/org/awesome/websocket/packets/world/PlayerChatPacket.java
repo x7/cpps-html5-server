@@ -58,6 +58,9 @@ public class PlayerChatPacket implements PacketHandler {
         chatMessage.put("emoji", emoji);
         chatMessage.put("message", message);
         messagingTemplate.convertAndSend(world.getTopic("player_chat"), Optional.of(chatMessage));
+        if(!emoji.isEmpty()) {
+            world.getStampManager().onEmote(world, username, emoji, messagingTemplate);
+        }
     }
 
     // each user gets 3 warnings will save this in a database later so its stored and not reset on each join

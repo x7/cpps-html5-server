@@ -97,6 +97,7 @@ public class JoinRoomPacket implements PacketHandler {
         System.out.println("sent join room packet for " + penguinData.get("username"));
         messagingTemplate.convertAndSendToUser(user, "/queue/join_room", response);
         FriendManager.notifyRoomChange(world, username, messagingTemplate);
+        world.getStampManager().onJoinRoom(world, username, room, messagingTemplate);
     }
 
     private Integer toInt(Object value) {

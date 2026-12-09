@@ -14,6 +14,7 @@ export class ClientPenguin extends Penguin {
         this.token = null;
         this.currentRoom = null;
         this.inventory = [];
+        this.stamps = [];
         this.buddies = [];
     }
 
@@ -79,6 +80,24 @@ export class ClientPenguin extends Penguin {
 
     setInventory(inventory) {
         this.inventory = inventory;
+    }
+
+    getStamps() {
+        return this.stamps;
+    }
+
+    setStamps(stamps) {
+        this.stamps = stamps;
+    }
+
+    addStamp(stampId) {
+        if(this.stamps.includes(stampId)) {
+            return false;
+        }
+
+        this.stamps.push(stampId);
+
+        return true;
     }
 
     getBuddies() {

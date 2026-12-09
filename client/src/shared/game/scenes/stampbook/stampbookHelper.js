@@ -1,6 +1,10 @@
 import { addButtonStates } from "../buttonHelper.js";
+import { showPolaroids } from "./polaroidHelper.js";
 
 export const CONTENTS_PAGE = -1;
+const RECENT_PER_PAGE = 4;
+const RECENT_ROWS = [[1], [2], [3], [2, 2], [3, 2], [3, 3]];
+const RECENT_PAGE_SPOTS = [[120, 73.5], [210, 73.5], [120, 153.5], [210, 153.5]];
 
 export function createBook(data) {
     const categories = [...data.categories, { id: 9001, name: "Pins", pins: true }];
@@ -12,16 +16,49 @@ export function createBook(data) {
 
     pages.push({ id: 10000, mystery: true });
 
-    return { categories: categories, pages: pages, total: countStamps(categories) };
+    return { categories, pages };
 }
 
-function countStamps(categories) {
+export function countStamps(categories, owned = null) {
     let total = 0;
     for(const category of categories) {
-        total += (category.stamps?.length ?? 0) + countStamps(category.categories ?? []);
+        const stamps = category.stamps ?? [];
+        total += owned ? stamps.filter((stamp) => owned.has(stamp.id)).length : stamps.length;
+        total += countStamps(category.categories ?? [], owned);
     }
 
     return total;
+}
+
+export function findStamp(categories, id, main = null) {
+    for(const category of categories) {
+        const stamp = category.stamps?.find((item) => item.id === id);
+        if(stamp) {
+            return { ...stamp, category: main ?? category.id };
+        }
+
+        const found = findStamp(category.categories ?? [], id, main ?? category.id);
+        if(found) {
+            return found;
+        }
+    }
+
+    return null;
+}
+
+function stampTotal(scene, categories) {
+    return `${countStamps(categories, scene.owned)}/${countStamps(categories)}`;
+}
+
+export function setOwnedStamps(scene, stamps) {
+    scene.owned = new Set(stamps);
+    for(const field of scene.coverStamps) {
+        field.setText(`Total Stamps ${stampTotal(scene, scene.book.categories)}`);
+    }
+
+    if(scene.inside.visible) {
+        showPage(scene, scene.page);
+    }
 }
 
 function addEmbossedText(scene, container, x, y, text, style, depth) {
@@ -41,14 +78,14 @@ export function createCoverText(scene, container, username) {
     const name = addEmbossedText(scene, container, 261.9, 678.2, username, scene.styles.name, 4);
     const nameBottom = Math.max(...name.map((field) => field.y + field.height));
 
-    // TODO: real stamp count once collecting is in
-    const stamps = addEmbossedText(scene, container, nameBottom - 22.7, 807.3, `Total Stamps 0/${scene.book.total}`, scene.styles.stamps, 1.3);
-    for(const field of stamps) {
+    scene.coverStamps = addEmbossedText(scene, container, nameBottom - 22.7, 807.3, "", scene.styles.stamps, 1.3);
+    for(const field of scene.coverStamps) {
         field.setOrigin(1, 0);
     }
 }
 
 export function showCover(scene) {
+    hideDescription(scene);
     scene.cover.visible = true;
     scene.inside.visible = false;
 }
@@ -191,7 +228,7 @@ function showPage(scene, page) {
     }
 
     if(!category) {
-        setHeader(scene, "Total Stamps:", `0/${scene.book.total}`);
+        setHeader(scene, "Total Stamps:", stampTotal(scene, scene.book.categories));
         return;
     }
 
@@ -206,7 +243,7 @@ function showPage(scene, page) {
         return;
     }
 
-    const total = `0/${countStamps([category])}`;
+    const total = stampTotal(scene, [category]);
     if(category.categories) {
         setHeader(scene, `${category.name} Stamps:`, total);
         scene.subTitle.setText(category.name);
@@ -220,9 +257,7 @@ function showPage(scene, page) {
     setHeader(scene, `${category.name}:`, total);
     scene.stampsTitle.setText(category.name);
     scene.stampsHeader.setFrame(`stampbook/header/${category.id}`);
-    scene.stampsPolaroidNote.visible = category.polaroid != null;
-    scene.stampsPolaroidHover.visible = category.polaroid != null;
-    scene.stampsPolaroidCount.setText(category.polaroid ?? "");
+    showPolaroids(scene, category);
     scene.stampsView.visible = true;
     fillList(scene);
 }
@@ -262,7 +297,10 @@ function fillList(scene) {
     }
 
     const hasNext = fillPage(scene, scene.stampsList, category.stamps, 16, (stamp, idx) => {
-        return createStamp(scene, stamp, 58 + (idx % 4) * 176, 54 + Math.floor(idx / 4) * 168);
+        const x = 58 + (idx % 4) * 176;
+        const y = 54 + Math.floor(idx / 4) * 168;
+
+        return createStamp(scene, stamp, x, y, () => [scene.stampsList.x + x - 144, scene.stampsList.y + y - 212]);
     });
 
     scene.stampsScrollUp.visible = hasPrev;
@@ -271,12 +309,14 @@ function fillList(scene) {
     setEnabled(scene.stampsScrollDown, "stampbook/scrollDown", hasNext);
 }
 
-function createStamp(scene, stamp, x, y) {
-    const image = scene.add.image(x, y, "stampbook", `stampbook/stampLocked/${stamp.id}`);
+function createStamp(scene, stamp, x, y, getBoxPosition) {
+    const frame = scene.owned.has(stamp.id) ? "stamp" : "stampLocked";
+    const image = scene.add.image(x, y, "stampbook", `stampbook/${frame}/${stamp.id}`);
     image.setInteractive({ pixelPerfect: true, useHandCursor: true });
 
     image.on("pointerover", () => {
-        showDescription(scene, stamp, scene.stampsList.x + x, scene.stampsList.y + y);
+        const [boxX, boxY] = getBoxPosition(image);
+        showDescription(scene, stamp, boxX, boxY);
     });
 
     image.on("pointerout", () => {
@@ -287,7 +327,7 @@ function createStamp(scene, stamp, x, y) {
 }
 
 function showDescription(scene, stamp, x, y) {
-    scene.descBox.setPosition(x - 144, y - 212);
+    scene.descBox.setPosition(x, y);
     scene.descTitle.setText(stamp.name);
 
     const width = Math.max(scene.descTitle.width + 100, 256);
@@ -308,4 +348,95 @@ function showDescription(scene, stamp, x, y) {
 
 function hideDescription(scene) {
     scene.descBox.visible = false;
+}
+
+export function showRecentStamps(scene, ids) {
+    const stamps = ids.map((id) => findStamp(scene.book.categories, id)).filter((stamp) => stamp != null);
+    if(stamps.length === 0) {
+        return;
+    }
+
+    scene.recentStamps = stamps;
+    scene.recentPage = 0;
+    scene.recentCongrats.setText(`Congratulations on earning\n ${stamps.length} ${stamps.length === 1 ? "stamp" : "stamps"}!`);
+
+    const height = stamps.length > 6 ? layoutRecentList(scene) : layoutRecentGrid(scene);
+    const bottomHeight = scene.recentBottom.frame.cutHeight;
+
+    scene.recentMiddle.y = scene.recentTop.frame.cutHeight;
+    scene.recentMiddle.scaleY = (height - scene.recentMiddle.y - bottomHeight) / scene.recentMiddle.frame.cutHeight;
+    scene.recentBottom.y = height - bottomHeight;
+    scene.recentBox.setPosition(392, ((480 - height / 2) >> 1) * 2);
+    scene.recentView.visible = true;
+}
+
+function layoutRecentGrid(scene) {
+    const count = scene.recentStamps.length;
+    const rows = RECENT_ROWS[count - 1];
+    const cols = Math.max(...rows);
+    const width = cols * 80 + 10;
+    const height = rows.length * 75.5 + 10;
+
+    const spots = [];
+    rows.forEach((perRow, row) => {
+        const left = 35 + (cols - perRow) * 40;
+        for(let i = 0; i < perRow; i++) {
+            spots.push([left + i * 80, 32.75 + row * 75.5]);
+        }
+    });
+
+    scene.recentList.setPosition(Math.floor((367 - width) / 2) * 2, 184);
+    scene.recentListBg.setFrame(`recent/list${Math.min(count, 5)}`);
+    scene.recentListBg.setPosition(0, 0);
+    scene.recentLeft.visible = false;
+    scene.recentRight.visible = false;
+    fillRecent(scene, scene.recentStamps, spots, 20, 20);
+
+    scene.recentCongrats.y = 184 + height * 2 + 20;
+
+    return scene.recentCongrats.y + scene.recentCongrats.height + 20;
+}
+
+function layoutRecentList(scene) {
+    scene.recentList.setPosition(36, 220);
+    scene.recentListBg.setFrame("recent/listmore");
+    scene.recentListBg.setPosition(80, 0);
+    scene.recentLeft.setPosition(28.5, 224.5);
+    scene.recentRight.setPosition(631.5, 224.5);
+    pageRecentList(scene, 0);
+
+    scene.recentCongrats.y = 220 + scene.recentListBg.height + 20;
+
+    return scene.recentCongrats.y + scene.recentCongrats.height + 20;
+}
+
+export function pageRecentList(scene, dir) {
+    scene.recentPage += dir;
+    hideDescription(scene);
+
+    const start = scene.recentPage * RECENT_PER_PAGE;
+    fillRecent(scene, scene.recentStamps.slice(start, start + RECENT_PER_PAGE), RECENT_PAGE_SPOTS, 0, 0);
+    scene.recentLeft.visible = scene.recentPage > 0;
+    scene.recentRight.visible = start + RECENT_PER_PAGE < scene.recentStamps.length;
+}
+
+function fillRecent(scene, stamps, spots, offsetX, offsetY) {
+    scene.recentItems.removeAll(true);
+    scene.recentItems.setPosition(offsetX, offsetY);
+    stamps.forEach((stamp, idx) => {
+        const [x, y] = spots[idx];
+        const image = createStamp(scene, stamp, x * 2, y * 2, (item) => {
+            const left = scene.recentBox.x + scene.recentList.x + x * 2 - item.displayWidth + 10;
+            const top = scene.recentBox.y + scene.recentList.y + y * 2 - item.displayHeight / 2;
+
+            return [left, top - 140];
+        });
+        scene.recentItems.add(image);
+    });
+}
+
+export function closeRecentStamps(scene) {
+    hideDescription(scene);
+    scene.recentItems.removeAll(true);
+    scene.recentView.visible = false;
 }

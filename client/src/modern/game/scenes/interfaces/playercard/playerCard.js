@@ -12,6 +12,8 @@ import { closeHint, showHint } from "../../hintHelper";
 import { changeInventoryPage, createInventoryGrid, drawInventory } from "./inventoryHelper";
 import { sendGetInventoryPacket } from "../../../../network/packets/penguin/inventoryPacket";
 import { clickBuddyButton, getBuddyButton } from "../friends/friendsHelper";
+import { countStamps } from "../../../../../shared/game/scenes/stampbook/stampbookHelper";
+import stampsData from "../../../gamedata/interfaces/stamps.json";
 
 export class InterfacePlayerCardScene extends BaseScene {
     constructor() {
@@ -151,7 +153,7 @@ export class InterfacePlayerCardScene extends BaseScene {
         container.add(playercardCoins);
 
         // playercardStamps
-        const playercardStamps = this.add.text(298, 714, "Your Stamps: 0/355", textStyle);
+        const playercardStamps = this.add.text(298, 714, `Your Stamps: ${client.getStamps().length}/${countStamps(stampsData.categories)}`, textStyle);
         container.add(playercardStamps);
 
         // playercardInventory
@@ -331,6 +333,11 @@ export class InterfacePlayerCardScene extends BaseScene {
     }
 
     clickCardButton(button) {
+        if(button.name === "stamps") {
+            openStampBook(this);
+            return;
+        }
+
         if(button.name !== "buddy") {
             showFeatureNotAdded();
             return;

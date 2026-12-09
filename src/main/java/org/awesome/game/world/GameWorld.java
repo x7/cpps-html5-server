@@ -2,23 +2,26 @@ package org.awesome.game.world;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.Database;
+import org.awesome.game.stamps.StampManager;
 
 import java.util.Map;
 
 public enum GameWorld {
-    MODERN(Database.MODERN, "", ServerManager.MODERN, RoomManager.MODERN),
-    OLD(Database.OLD, "old", ServerManager.OLD, RoomManager.OLD);
+    MODERN(Database.MODERN, "", ServerManager.MODERN, RoomManager.MODERN, StampManager.MODERN),
+    OLD(Database.OLD, "old", ServerManager.OLD, RoomManager.OLD, StampManager.OLD);
 
     private final String schema;
     private final String prefix;
     private final ServerManager serverManager;
     private final RoomManager roomManager;
+    private final StampManager stampManager;
 
-    GameWorld(String schema, String prefix, ServerManager serverManager, RoomManager roomManager) {
+    GameWorld(String schema, String prefix, ServerManager serverManager, RoomManager roomManager, StampManager stampManager) {
         this.schema = schema;
         this.prefix = prefix;
         this.serverManager = serverManager;
         this.roomManager = roomManager;
+        this.stampManager = stampManager;
     }
 
     public String getSchema() {
@@ -31,6 +34,10 @@ public enum GameWorld {
 
     public RoomManager getRoomManager() {
         return roomManager;
+    }
+
+    public StampManager getStampManager() {
+        return stampManager;
     }
 
     public String getTopic(String name) {

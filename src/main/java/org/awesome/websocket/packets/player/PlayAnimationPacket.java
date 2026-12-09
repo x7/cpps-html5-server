@@ -42,5 +42,8 @@ public class PlayAnimationPacket implements PacketHandler {
         }
 
         messagingTemplate.convertAndSend(world.getTopic("play_animation"), Optional.of(returnData));
+        if(player != null) {
+            world.getStampManager().onDance(world, player.getUsername(), world.getRoomManager().getRoomByPlayerUsername(player.getUsername()), messagingTemplate);
+        }
     }
 }

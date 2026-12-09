@@ -18,3 +18,5 @@ export const PACKET_FRIEND_REJECT = "friend_reject";
 export const PACKET_FRIEND_REMOVE = "friend_remove";
 export const PACKET_FRIEND_BEST = "friend_best";
 export const PACKET_FIND_PLAYER = "find_player";
+export const PACKET_GET_STAMPS = "get_stamps";
+export const PACKET_GET_RECENT_STAMPS = "get_recent_stamps";

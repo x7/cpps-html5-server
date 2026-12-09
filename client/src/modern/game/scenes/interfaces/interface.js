@@ -8,6 +8,7 @@ import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
 import { showFeatureNotAdded } from "../error/errorHelper";
 import { toggleFriends } from "./friends/friendsHelper";
+import { playNextStamp } from "../../../../shared/game/scenes/stampbook/stampEarnedHelper";
 
 // TODO: Fix chat input
 
@@ -55,9 +56,32 @@ export class InterfaceScene extends BaseScene {
             name: "cpBurbankSmall",
             paths: ["assets/fonts/cpBurbankSmall.ttf"]
         });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "stampearned",
+            paths: ["assets/interfaces/stampearned/stampearned.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.AUDIO,
+            name: "stampearned_sound",
+            paths: ["assets/interfaces/stampearned/stampearned.mp3"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.FONT,
+            name: "cpCCComicrazyBoldItal",
+            paths: ["assets/fonts/cpCCComicrazyBoldItal.ttf"]
+        });
     }
 
     createContent() {
+		const stampEarnedStyle = { fontFamily: "cpCCComicrazyBoldItal", fontSize: "22px", color: "#ffffff" };
+
 		// interfaceMainInterfaceBarPng
 		const interfaceMainInterfaceBarPng = this.add.image(760, 915, "interface", "interface_main_interface_bar.png");
 
@@ -196,6 +220,34 @@ export class InterfaceScene extends BaseScene {
 		const interfaceCrosshair = this.add.image(760, 480, "crosshair", "crosshair/crosshair");
 		interfaceCrosshair.visible = false;
 		this.crosshair = interfaceCrosshair;
+
+		// stampEarned
+		const stampEarned = this.add.container(772.8, -154.4);
+		stampEarned.visible = false;
+
+		// stampEarnedPanel
+		const stampEarnedPanel = this.add.container(0, -150);
+		stampEarned.add(stampEarnedPanel);
+
+		// stampEarnedBackground
+		const stampEarnedBackground = this.add.image(0, 0, "stampearned", "stampearned/panel");
+		stampEarnedPanel.add(stampEarnedBackground);
+
+		// stampEarnedIcon
+		const stampEarnedIcon = this.add.image(0, 0, "stampearned", "stampearned/activities/1");
+		stampEarnedPanel.add(stampEarnedIcon);
+
+		// stampEarnedTitle
+		const stampEarnedTitle = this.add.text(214.6, 196.8, "Stamp Earned!", stampEarnedStyle);
+		stampEarnedTitle.setOrigin(0, 0.5);
+		stampEarnedPanel.add(stampEarnedTitle);
+
+		// stampEarnedText
+		const stampEarnedText = this.add.text(212.6, 240.9, "", stampEarnedStyle);
+		stampEarnedText.setOrigin(0, 0.5);
+		stampEarnedPanel.add(stampEarnedText);
+
+		this.stampEarned = { root: stampEarned, panel: stampEarnedPanel, icon: stampEarnedIcon, text: stampEarnedText };
 
         // Dom elements start here
 		this.chatInput = this.add.dom(521, 903, 'input', {
@@ -511,6 +563,7 @@ export class InterfaceScene extends BaseScene {
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 		this.sceneManager.launch(SCENE_INTERFACE_CHAT_LOG);
+		playNextStamp(this);
 		this.sceneManager.launch(SCENE_INTERFACE_FRIENDS);
         this.events.once("shutdown", this.shutdown, this);
     }

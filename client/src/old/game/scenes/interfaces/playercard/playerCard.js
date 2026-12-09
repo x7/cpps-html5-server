@@ -11,6 +11,8 @@ import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
 import { askAddBuddy, askRemoveBuddy } from '../buddy/buddyHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
 import { SCENE_INTERFACE_PLAYER_CARD } from '../../sceneNames.js';
+import { countStamps } from '../../../../../shared/game/scenes/stampbook/stampbookHelper.js';
+import stampsData from '../../../gamedata/interfaces/stamps.json';
 
 export class InterfacePlayerCardScene extends BaseScene {
 	constructor() {
@@ -254,7 +256,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 		const playercardCoins = this.add.text(318.7, 667.2, `Your Coins: ${client.getCoins()}`, textStyle);
 
 		// playercardStamps
-		const playercardStamps = this.add.text(318.7, 714.2, "Your Stamps: 0/355", textStyle);
+		const playercardStamps = this.add.text(318.7, 714.2, `Your Stamps: ${client.getStamps().length}/${countStamps(stampsData.categories)}`, textStyle);
 
 		// playercardStampsButton
 		const playercardStampsButton = this.add.image(255, 699, "playercard", "playercard/stamps");
@@ -554,8 +556,12 @@ export class InterfacePlayerCardScene extends BaseScene {
 			askRemoveBuddy(player.username);
 		});
 
-		// TODO: profile, igloo, mail, stamp book, ignore and report
-		for(const button of [playercardProfileOn, playercardHomeOn, playercardMailOn, playercardStampbookOn, playercardIgnoreAdd, playercardIgnoreRemove, playercardReportOn]) {
+		playercardStampbookOn.on("pointerup", () => {
+			openStampBook(this);
+		});
+
+		// TODO: profile, igloo, mail, ignore and report
+		for(const button of [playercardProfileOn, playercardHomeOn, playercardMailOn, playercardIgnoreAdd, playercardIgnoreRemove, playercardReportOn]) {
 			button.on("pointerup", () => {
 				showFeatureNotAdded();
 			});

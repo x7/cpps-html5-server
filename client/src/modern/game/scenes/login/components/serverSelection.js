@@ -13,6 +13,7 @@ import { receiveModerationPacket } from '../../../../network/packets/world/moder
 import { receiveWarningPacket } from '../../../../network/packets/world/warningPacket';
 import { receiveInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket';
 import { receiveBuyItemPacket } from "../../../../network/packets/penguin/buyItemPacket.js";
+import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacket } from "../../../../network/packets/penguin/stampPacket.js";
 import { displayError } from '../../error/errorHelper';
 import { SERVER_FULL } from '../../error/errorTypes';
 import { receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from '../../../../network/packets/friends/friendPacket';
@@ -286,6 +287,9 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "warning", receiveWarningPacket);
 		networkManager.subscribeUserQueue(client.username, "inventory", receiveInventoryPacket);
 		networkManager.subscribeUserQueue(client.username, "buy_item", receiveBuyItemPacket);
+		networkManager.subscribeUserQueue(client.username, "stamp_earned", receiveStampEarnedPacket);
+		networkManager.subscribeUserQueue(client.username, "stamps", receiveStampsPacket);
+		networkManager.subscribeUserQueue(client.username, "recent_stamps", receiveRecentStampsPacket);
 		for(const [queue, callback] of Object.entries(FRIEND_QUEUES)) {
 			networkManager.subscribeUserQueue(client.username, queue, callback);
 		}

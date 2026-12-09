@@ -7,6 +7,7 @@ import { PACKET_JOIN_SERVER } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { sendJoinRoomPacket } from "./joinRoomPacket.js";
 import { sendGetFriendsPacket } from "../friends/friendPacket.js";
+import { sendGetStampsPacket } from "../penguin/stampPacket.js";
 
 export function receiveJoinServerPacket(response) {
     const packet = parsePacket(response.body);
@@ -16,6 +17,7 @@ export function receiveJoinServerPacket(response) {
         client.setAge(packet.age);
 
         sendGetFriendsPacket();
+        sendGetStampsPacket(client.getUsername());
         sendJoinRoomPacket(SCENE_ROOM_TOWN);
         return;
     }
