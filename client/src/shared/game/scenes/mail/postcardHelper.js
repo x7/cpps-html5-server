@@ -88,7 +88,8 @@ function setLoading(spinner, shown) {
 function addSenderName(scene, holder, name, from) {
     const style = { fontFamily: name.font, fontSize: `${name.size}px`, color: name.color };
     const origin = TEXT_ORIGIN[name.align];
-    const text = scene.add.text(name.x + name.w * origin, name.y, from, style);
+    const x = name.x + 4 + (name.w - 8) * origin;
+    const text = scene.add.text(x, name.y, from, style);
     text.setOrigin(origin, 0);
     holder.add(text);
 }
