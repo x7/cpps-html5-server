@@ -3,23 +3,11 @@ import { getOpenScene } from '../../sceneHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
 import { getRelationship } from '../buddy/buddyHelper.js';
 import { openPlayerCard } from '../playercard/playerCardHelper.js';
-import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 
 let messages = [];
 
 export function addChatLogMessage(username, message) {
-    messages.push({ username, message, blocked: false });
-    refreshChatLog();
-}
-
-export function markChatLogBlocked(message) {
-    const me = ClientPenguin.getClient().getUsername();
-    const msg = messages.findLast((entry) => entry.username === me && entry.message === message);
-    if(!msg) {
-        return;
-    }
-
-    msg.blocked = true;
+    messages.push({ username, message });
     refreshChatLog();
 }
 
@@ -127,11 +115,9 @@ function drawChatLog(scene) {
     }
 }
 
-// TODO: 2011 also showed mod actions as "SERVER: ..." lines
 function drawLine(line, msg) {
     line.username = msg?.username ?? null;
     line.text.setText(msg ? `${msg.username}: ${msg.message}` : "");
-    line.text.setColor(msg?.blocked ? "#ff0000" : "#000000");
     line.highlight.alpha = 0.001;
 
     if(!msg || !canOpenCard(msg.username)) {

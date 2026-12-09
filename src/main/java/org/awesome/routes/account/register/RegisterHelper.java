@@ -16,8 +16,8 @@ public class RegisterHelper {
         return email.length() <= 254 && email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
     }
 
-    public static boolean isNameBlocked(String username) {
-        return ChatFilter.isBlocked(username) || ChatFilter.findBanWord(username) != null;
+    public static boolean isNameBlocked(ChatFilter filter, String username) {
+        return filter.isBlocked(username) || filter.findBanWord(username) != null;
     }
 
     public static boolean hasAgreed(Map<String, Object> body) {

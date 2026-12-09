@@ -2,6 +2,7 @@ package org.awesome.routes.account.register.modern;
 
 import org.awesome.database.Database;
 import org.awesome.dto.ApiResponse;
+import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.errors.ErrorKey;
 import org.springframework.http.HttpStatus;
 
@@ -61,7 +62,7 @@ public class RegisterService {
             return ErrorKey.CREATE_NAME_LETTER;
         }
 
-        if(!username.matches("^[a-zA-Z0-9]{4,16}$") || isNameBlocked(username)) {
+        if(!username.matches("^[a-zA-Z0-9]{4,16}$") || isNameBlocked(ChatFilter.MODERN, username)) {
             return ErrorKey.CREATE_NAME_NOT_ALLOWED;
         }
 

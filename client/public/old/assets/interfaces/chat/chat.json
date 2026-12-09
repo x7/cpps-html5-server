@@ -5,7 +5,7 @@
    "format": "RGBA8888",
    "size": {
     "w": 1990,
-    "h": 337
+    "h": 421
    },
    "scale": 1,
    "frames": [
@@ -952,6 +952,48 @@
      "sourceSize": {
       "w": 20,
       "h": 10
+     }
+    },
+    {
+     "filename": "chat/balloonBanned",
+     "frame": {
+      "x": 0,
+      "y": 339,
+      "w": 260,
+      "h": 82
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 82
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 82
+     }
+    },
+    {
+     "filename": "chat/pointerBanned",
+     "frame": {
+      "x": 262,
+      "y": 339,
+      "w": 260,
+      "h": 41
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 260,
+      "h": 41
+     },
+     "sourceSize": {
+      "w": 260,
+      "h": 41
      }
     }
    ]

@@ -1,6 +1,6 @@
 const POINTER_Y = -96;
 
-export function createChatBubble(scene, text) {
+export function createChatBubble(scene, text, banned = false) {
     const message = scene.add.text(0, 0, text, {
         fontFamily: "cpBurbankSmall",
         fontSize: "24px",
@@ -17,14 +17,15 @@ export function createChatBubble(scene, text) {
     const height = lines * 24 + 22;
     message.y = POINTER_Y - height + 38 - metrics.ascent;
 
-    const bubble = createBubble(scene, 256, height, "chat/pointer", 116);
+    const suffix = banned ? "Banned" : "";
+    const bubble = createBubble(scene, 256, height, `chat/balloon${suffix}`, `chat/pointer${suffix}`, 116);
     bubble.add(message);
 
     return bubble;
 }
 
 export function createEmoteBubble(scene, emote) {
-    const bubble = createBubble(scene, 128, 68, "chat/pointerEmote", 56);
+    const bubble = createBubble(scene, 128, 68, "chat/balloon", "chat/pointerEmote", 56);
 
     const icon = scene.add.image(-33, POINTER_Y - 58, "chat", `chat/emote${emote}`);
     icon.setOrigin(0, 0);
@@ -33,8 +34,8 @@ export function createEmoteBubble(scene, emote) {
     return bubble;
 }
 
-function createBubble(scene, width, height, pointerFrame, pointerRight) {
-    const box = scene.add.nineslice(0, POINTER_Y, "chat", "chat/balloon", width, height, 33, 48, 18, 2);
+function createBubble(scene, width, height, balloonFrame, pointerFrame, pointerRight) {
+    const box = scene.add.nineslice(0, POINTER_Y, "chat", balloonFrame, width, height, 33, 48, 18, 2);
     box.setOrigin(0.5, 1);
 
     const pointer = scene.add.nineslice(0, POINTER_Y, "chat", pointerFrame, width, 0, 21, pointerRight);

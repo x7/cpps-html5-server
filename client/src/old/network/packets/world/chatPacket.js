@@ -1,6 +1,6 @@
 import { PACKET_PLAYER_CHAT } from "../../packetTypes.js";
 import { getOtherPlayer, parsePacket, sendGatewayPacket } from "../packetUtil.js";
-import { markChatLogBlocked } from "../../../game/scenes/interfaces/chatlog/chatLogHelper.js";
+import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
 
 export function receiveChatPacket(response) {
     const packet = parsePacket(response.body);
@@ -19,7 +19,7 @@ export function receiveChatPacket(response) {
 
 export function receiveBannedMessagePacket(response) {
     const packet = parsePacket(response.body);
-    markChatLogBlocked(packet.message.split("|").join(" "));
+    ClientPenguin.getClient().showBannedChat(packet.message.split("|").join(" "));
 }
 
 export function sendChatPacket(message, emoji = "") {

@@ -10,22 +10,31 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class ChatFilter {
-    private static final Path bannedWordsConfig = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "banned_words.json");
+    private static final Path dataFolder = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data");
+    public static final ChatFilter MODERN = new ChatFilter(dataFolder.resolve("banned_words.json"));
+    public static final ChatFilter OLD = new ChatFilter(dataFolder.resolve("old", "banned_words.json"));
+
     public static final int AUTO_BAN_HOURS = 24;
     public static final int MAX_WARNINGS = 3;
     private static final Map<String, Integer> warnings = new ConcurrentHashMap<>(); // username > warnings
-    private static final Set<String> blockedWords = new HashSet<>();
-    private static final Set<String> banWords = new HashSet<>();
-    private static boolean loaded = false;
 
-    private static void loadWords() {
+    private final Path bannedWordsConfig;
+    private final Set<String> blockedWords = new HashSet<>();
+    private final Set<String> banWords = new HashSet<>();
+    private boolean loaded = false;
+
+    private ChatFilter(Path bannedWordsConfig) {
+        this.bannedWordsConfig = bannedWordsConfig;
+    }
+
+    private synchronized void loadWords() {
         if(loaded) {
             return;
         }
 
         JsonNode config = JsonUtil.readJsonFile(bannedWordsConfig);
         if(config == null) {
-            System.out.println("Banned words config does not exist. Chat wont be filtered");
+            System.out.println("Banned words config " + bannedWordsConfig + " does not exist. Chat wont be filtered");
             return;
         }
 
@@ -34,7 +43,7 @@ public class ChatFilter {
         loaded = true;
     }
 
-    private static void addWords(JsonNode list, Set<String> words) {
+    private void addWords(JsonNode list, Set<String> words) {
         if(list == null) {
             return;
         }
@@ -45,7 +54,7 @@ public class ChatFilter {
     }
 
     // checks each word so "class" doesnt get caught by "ass"
-    private static String findWord(String message, Set<String> words) {
+    private String findWord(String message, Set<String> words) {
         loadWords();
 
         String[] messageWords = message.toLowerCase().split("[^a-z0-9]+");
@@ -58,11 +67,11 @@ public class ChatFilter {
         return null;
     }
 
-    public static boolean isBlocked(String message) {
+    public boolean isBlocked(String message) {
         return findWord(message, blockedWords) != null;
     }
 
-    public static String findBanWord(String message) {
+    public String findBanWord(String message) {
         return findWord(message, banWords);
     }
 

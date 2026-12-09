@@ -2,6 +2,7 @@ package org.awesome.routes.account.register.old;
 
 import org.awesome.database.Database;
 import org.awesome.dto.ApiResponse;
+import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.errors.ErrorKey;
 import org.springframework.http.HttpStatus;
 
@@ -57,7 +58,7 @@ public class OldRegisterService {
             return ErrorKey.CREATE_NAME_SHORT;
         }
 
-        if(username.length() > MAX_NAME_LENGTH || !username.matches("^[a-zA-Z0-9 ]+$") || isNameBlocked(username)) {
+        if(username.length() > MAX_NAME_LENGTH || !username.matches("^[a-zA-Z0-9 ]+$") || isNameBlocked(ChatFilter.OLD, username)) {
             return ErrorKey.CREATE_NAME_NOT_ALLOWED;
         }
 

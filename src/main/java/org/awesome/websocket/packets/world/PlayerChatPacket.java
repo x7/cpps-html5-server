@@ -34,8 +34,9 @@ public class PlayerChatPacket implements PacketHandler {
 
         String username = penguinData.get("username").toString();
         String room = getRoomName(world, data.get("currentRoom"));
-        String banWord = ChatFilter.findBanWord(message);
-        // TODO: old has no bans yet, its ban words are only blocked
+        ChatFilter filter = world.getChatFilter();
+        String banWord = filter.findBanWord(message);
+        // TODO: old has no warnings or bans yet, its ban words are only blocked
         if(banWord != null && world == GameWorld.MODERN) {
             String status = handleBanWord(messagingTemplate, username, banWord, message);
             ModerationOperations.addChat(username, room, message, status);
@@ -43,7 +44,7 @@ public class PlayerChatPacket implements PacketHandler {
         }
 
         // if the word is bad we only send it back to the original client not the others
-        if(banWord != null || ChatFilter.isBlocked(message)) {
+        if(banWord != null || filter.isBlocked(message)) {
             ModerationOperations.addChat(world.getSchema(), username, room, message, "blocked");
             sendToSender(messagingTemplate, world.getUser(username), "banned_message", "message", message);
             return;

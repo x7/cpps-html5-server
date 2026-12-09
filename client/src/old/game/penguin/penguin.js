@@ -122,15 +122,15 @@ export class Penguin {
         });
     }
 
-    showEmote(emote) {
-        const bubble = createEmoteBubble(this.labels.scene, emote);
-
-        this.setChatBubble(bubble, () => {
-            this.removeChatBubble();
-        });
+    showBannedChat(message) {
+        this.setChatBubble(createChatBubble(this.labels.scene, message, true));
     }
 
-    setChatBubble(bubble, onDone) {
+    showEmote(emote) {
+        this.setChatBubble(createEmoteBubble(this.labels.scene, emote));
+    }
+
+    setChatBubble(bubble, onDone = () => this.removeChatBubble()) {
         this.removeChatBubble();
         this.chatBubble = bubble;
         this.labels.add(bubble);

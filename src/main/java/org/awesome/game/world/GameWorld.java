@@ -2,26 +2,29 @@ package org.awesome.game.world;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.Database;
+import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.stamps.StampManager;
 
 import java.util.Map;
 
 public enum GameWorld {
-    MODERN(Database.MODERN, "", ServerManager.MODERN, RoomManager.MODERN, StampManager.MODERN),
-    OLD(Database.OLD, "old", ServerManager.OLD, RoomManager.OLD, StampManager.OLD);
+    MODERN(Database.MODERN, "", ServerManager.MODERN, RoomManager.MODERN, StampManager.MODERN, ChatFilter.MODERN),
+    OLD(Database.OLD, "old", ServerManager.OLD, RoomManager.OLD, StampManager.OLD, ChatFilter.OLD);
 
     private final String schema;
     private final String prefix;
     private final ServerManager serverManager;
     private final RoomManager roomManager;
     private final StampManager stampManager;
+    private final ChatFilter chatFilter;
 
-    GameWorld(String schema, String prefix, ServerManager serverManager, RoomManager roomManager, StampManager stampManager) {
+    GameWorld(String schema, String prefix, ServerManager serverManager, RoomManager roomManager, StampManager stampManager, ChatFilter chatFilter) {
         this.schema = schema;
         this.prefix = prefix;
         this.serverManager = serverManager;
         this.roomManager = roomManager;
         this.stampManager = stampManager;
+        this.chatFilter = chatFilter;
     }
 
     public String getSchema() {
@@ -38,6 +41,10 @@ public enum GameWorld {
 
     public StampManager getStampManager() {
         return stampManager;
+    }
+
+    public ChatFilter getChatFilter() {
+        return chatFilter;
     }
 
     public String getTopic(String name) {
