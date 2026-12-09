@@ -42,7 +42,7 @@ public class Disconnect {
         }
 
         messagingTemplate.convertAndSend(world.getTopic("disconnect"), Optional.of(a));
-        FriendManager.clearRequests(username);
+        FriendManager.clearRequests(world, username);
         FriendManager.notifyFriends(world, username, messagingTemplate);
     }
 }

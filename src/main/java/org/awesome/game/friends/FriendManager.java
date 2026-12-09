@@ -2,65 +2,26 @@ package org.awesome.game.friends;
 
 import org.awesome.database.operations.FriendOperations;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.FriendEntry;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.world.GameWorld;
+import org.awesome.game.world.Room;
+import org.awesome.game.world.Server;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class FriendManager {
     public static final int MAX_FRIENDS = 100;
-    private static final Map<String, Set<String>> requests = new ConcurrentHashMap<>();
-    public static boolean hasFriends(GameWorld world) {
-        return world == GameWorld.OLD;
+
+    public static boolean keepsRequests(GameWorld world) {
+        return world == GameWorld.MODERN;
     }
 
-    public static void addRequest(String from, String to) {
-        requests.computeIfAbsent(to.toLowerCase(), key -> ConcurrentHashMap.newKeySet()).add(from.toLowerCase());
-    }
-
-    public static boolean takeRequest(String from, String to) {
-        Set<String> pending = requests.get(to.toLowerCase());
-
-        return pending != null && pending.remove(from.toLowerCase());
-    }
-
-    public static void clearRequests(String username) {
-        String name = username.toLowerCase();
-        requests.remove(name);
-        for(Set<String> pending : requests.values()) {
-            pending.remove(name);
-        }
-    }
-
-    public static boolean isOnline(GameWorld world, String username) {
-        return world.getServerManager().isOnline(username);
-    }
-
-    public static List<Map<String, Object>> getFriendList(GameWorld world, int userId) {
-        List<Map<String, Object>> ret = new ArrayList<>();
-        for(String friend : FriendOperations.getFriends(world.getSchema(), userId)) {
-            ret.add(createFriend(world, friend));
-        }
-
-        return ret;
-    }
-
-    public static Map<String, Object> createFriend(GameWorld world, String username) {
-        Map<String, Object> friend = new HashMap<>();
-        friend.put("username", username);
-        friend.put("online", isOnline(world, username));
-
-        return friend;
-    }
-
-    public static void notifyFriends(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
-        if(!hasFriends(world)) {
+    public static void clearRequests(GameWorld world, String username) {
+        if(keepsRequests(world)) {
             return;
         }
 
@@ -69,11 +30,82 @@ public class FriendManager {
             return;
         }
 
+        FriendOperations.clearRequests(world.getSchema(), penguin.getId());
+    }
+
+    public static boolean isOnline(GameWorld world, String username) {
+        return world.getServerManager().isOnline(username);
+    }
+
+    public static List<Map<String, Object>> getFriendList(GameWorld world, int userId) {
+        List<Map<String, Object>> ret = new ArrayList<>();
+        for(FriendEntry entry : FriendOperations.getFriends(world.getSchema(), userId)) {
+            Map<String, Object> friend = createFriend(world, entry.username());
+            friend.put("best", entry.best());
+            ret.add(friend);
+        }
+
+        return ret;
+    }
+
+    public static List<Map<String, Object>> getRequestList(GameWorld world, int userId) {
+        List<Map<String, Object>> ret = new ArrayList<>();
+        for(FriendEntry entry : FriendOperations.getRequests(world.getSchema(), userId)) {
+            ret.add(createPlayer(PenguinOperations.getPenguinByUsername(world.getSchema(), entry.username())));
+        }
+
+        return ret;
+    }
+
+    public static Map<String, Object> createPlayer(PenguinData penguin) {
+        Map<String, Object> player = new HashMap<>();
+        player.put("id", penguin.getId());
+        player.put("username", penguin.getUsername());
+        player.put("color", penguin.getColor());
+        player.put("member", penguin.isMember());
+        player.put("items", penguin.getItems());
+
+        return player;
+    }
+
+    public static Map<String, Object> createFriend(GameWorld world, String username) {
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
+        Map<String, Object> friend = createPlayer(penguin);
+        Server server = world.getServerManager().getPlayerServer(username);
+        friend.put("online", server != null);
+        if(server == null) {
+            return friend;
+        }
+
+        friend.put("server", server.getId());
+        Room room = world.getRoomManager().getRoomByPlayerUsername(username);
+        if(room != null) {
+            friend.put("room", room.getRoomName());
+            friend.put("roomName", room.getDisplayName());
+        }
+
+        return friend;
+    }
+
+    public static void notifyFriends(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
+        if(penguin == null) {
+            return;
+        }
+
         Map<String, Object> status = createFriend(world, penguin.getUsername());
-        for(String friend : FriendOperations.getFriends(world.getSchema(), penguin.getId())) {
-            if(isOnline(world, friend)) {
-                messagingTemplate.convertAndSendToUser(world.getUser(friend), "/queue/friend_online", status);
+        for(FriendEntry friend : FriendOperations.getFriends(world.getSchema(), penguin.getId())) {
+            if(isOnline(world, friend.username())) {
+                messagingTemplate.convertAndSendToUser(world.getUser(friend.username()), "/queue/friend_online", status);
             }
         }
+    }
+
+    public static void notifyRoomChange(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
+        if(world != GameWorld.MODERN) {
+            return;
+        }
+
+        notifyFriends(world, username, messagingTemplate);
     }
 }

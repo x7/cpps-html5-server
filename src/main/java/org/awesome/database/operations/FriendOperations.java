@@ -1,6 +1,7 @@
 package org.awesome.database.operations;
 
 import org.awesome.database.Database;
+import org.awesome.dto.FriendEntry;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,29 +10,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FriendOperations {
-    public static List<String> getFriends(String schema, int userId) {
+    public static List<FriendEntry> getFriends(String schema, int userId) {
         String sql = """
-            SELECT penguins.username FROM friends
+            SELECT penguins.id, penguins.username, friends.best_friend FROM friends
             JOIN penguins ON penguins.id = friends.friend_id
             WHERE friends.user_id = ?
             ORDER BY LOWER(penguins.username)
         """;
-        List<String> friends = new ArrayList<>();
 
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, userId);
+        return queryEntries(schema, sql, userId);
+    }
 
-            try(ResultSet resultSet = statement.executeQuery()) {
-                while(resultSet.next()) {
-                    friends.add(resultSet.getString(1));
-                }
-            }
-        } catch (Exception error) {
-            System.out.println("Error pulling friends for user " + userId + ": " + error);
-        }
+    public static List<FriendEntry> getRequests(String schema, int userId) {
+        String sql = """
+            SELECT penguins.id, penguins.username, FALSE FROM friend_requests
+            JOIN penguins ON penguins.id = friend_requests.requester_id
+            WHERE friend_requests.user_id = ?
+            ORDER BY friend_requests.created_at
+        """;
 
-        return friends;
+        return queryEntries(schema, sql, userId);
     }
 
     public static int countFriends(String schema, int userId) {
@@ -45,13 +43,52 @@ public class FriendOperations {
     public static boolean addFriend(String schema, int userId, int friendId) {
         String sql = "INSERT INTO friends (user_id, friend_id) VALUES (?, ?), (?, ?) ON CONFLICT DO NOTHING";
 
-        return update(schema, sql, userId, friendId, friendId, userId);
+        return execute(schema, sql, userId, friendId, friendId, userId) >= 0;
     }
 
     public static boolean removeFriend(String schema, int userId, int friendId) {
         String sql = "DELETE FROM friends WHERE (user_id = ? AND friend_id = ?) OR (user_id = ? AND friend_id = ?)";
 
-        return update(schema, sql, userId, friendId, friendId, userId);
+        return execute(schema, sql, userId, friendId, friendId, userId) >= 0;
+    }
+
+    public static boolean toggleBestFriend(String schema, int userId, int friendId) {
+        String sql = "UPDATE friends SET best_friend = NOT best_friend WHERE user_id = ? AND friend_id = ?";
+
+        return execute(schema, sql, userId, friendId) > 0;
+    }
+
+    public static boolean addRequest(String schema, int userId, int requesterId) {
+        String sql = "INSERT INTO friend_requests (user_id, requester_id) VALUES (?, ?) ON CONFLICT DO NOTHING";
+
+        return execute(schema, sql, userId, requesterId) > 0;
+    }
+
+    public static boolean takeRequest(String schema, int userId, int requesterId) {
+        return execute(schema, "DELETE FROM friend_requests WHERE user_id = ? AND requester_id = ?", userId, requesterId) > 0;
+    }
+
+    public static void clearRequests(String schema, int userId) {
+        execute(schema, "DELETE FROM friend_requests WHERE user_id = ? OR requester_id = ?", userId, userId);
+    }
+
+    private static List<FriendEntry> queryEntries(String schema, String sql, int userId) {
+        List<FriendEntry> entries = new ArrayList<>();
+
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, userId);
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                while(resultSet.next()) {
+                    entries.add(new FriendEntry(resultSet.getInt(1), resultSet.getString(2), resultSet.getBoolean(3)));
+                }
+            }
+        } catch(Exception error) {
+            System.out.println("Error pulling friends for user " + userId + ": " + error);
+        }
+
+        return entries;
     }
 
     private static int queryInt(String schema, String sql, int... params) {
@@ -62,22 +99,21 @@ public class FriendOperations {
             try(ResultSet resultSet = statement.executeQuery()) {
                 return resultSet.next() ? resultSet.getInt(1) : 0;
             }
-        } catch (Exception error) {
+        } catch(Exception error) {
             System.out.println("Error reading friends: " + error);
             return 0;
         }
     }
 
-    private static boolean update(String schema, String sql, int... params) {
+    private static int execute(String schema, String sql, int... params) {
         Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             setParams(statement, params);
-            statement.executeUpdate();
 
-            return true;
-        } catch (Exception error) {
+            return statement.executeUpdate();
+        } catch(Exception error) {
             System.out.println("Error updating friends: " + error);
-            return false;
+            return -1;
         }
     }
 

@@ -22,6 +22,7 @@ public class LoginService {
         Map<String, String> jwtToken = JwtUtil.createJwt(penguin.getUsername(), penguin.getId());
 
         Map<String, Object> data = new HashMap<>();
+        data.put("username", penguin.getUsername());
         data.put("access_token", jwtToken.get("accessToken"));
         data.put("refresh_token", jwtToken.get("refreshToken"));
         data.put("expire_date", jwtToken.get("expire_date"));

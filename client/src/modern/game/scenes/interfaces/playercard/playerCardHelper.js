@@ -7,6 +7,7 @@ import { roomManager } from "../../../rooms/roomManager";
 import { WORLD_SLOTS, getColorTint, loadClothingTexture, loadImageTexture } from "../../../penguin/penguinClothing";
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
 import { resetInventoryPage } from "./inventoryHelper";
+import { getKnownPenguin } from "../friends/friendsHelper";
 
 let cardPosition = { x: 0, y: 0 };
 
@@ -65,12 +66,12 @@ export function getCardPenguin(username, isMine) {
         return ClientPenguin.getClient();
     }
 
-    const room = roomManager.getRoom();
-    if(room == null) {
-        return null;
+    const player = roomManager.getRoom()?.getPlayerByUsername(username);
+    if(player != null) {
+        return player;
     }
 
-    return room.getPlayerByUsername(username);
+    return getKnownPenguin(username);
 }
 
 export function drawPaperDoll(scene, penguin) {

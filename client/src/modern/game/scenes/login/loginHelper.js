@@ -86,13 +86,14 @@ export async function login({ username, password, scene }) {
         const token = response.data.access_token;
         const refreshToken = response.data.refresh_token;
         const expirationDate = response.data.expire_data;
+        const accountName = response.data.username;
 
-        await connect(username);
-        rememberLogin(scene, SAVED_CLIENT.game, username, response.data, scene.login_remember_me_computer_checkbox_ticked.visible);
+        await connect(accountName);
+        rememberLogin(scene, SAVED_CLIENT.game, accountName, response.data, scene.login_remember_me_computer_checkbox_ticked.visible);
 
         const networkManager = getManager();
         const connection = networkManager.getClient();
-        const penguinClient = ClientPenguin.createClient(username, connection);
+        const penguinClient = ClientPenguin.createClient(accountName, connection);
         penguinClient.setToken(token);
         penguinClient.setRefreshToken(refreshToken);
         penguinClient.setTokenExpireDate(expirationDate);

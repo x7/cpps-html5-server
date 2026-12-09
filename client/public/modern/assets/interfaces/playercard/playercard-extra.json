@@ -4,7 +4,7 @@
       "image": "playercard-extra-0.webp",
       "format": "RGBA8888",
       "size": {
-        "w": 966,
+        "w": 1084,
         "h": 955
       },
       "scale": 1,
@@ -14,6 +14,27 @@
           "frame": {
             "x": 909,
             "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/buddyRemove",
+          "frame": {
+            "x": 909,
+            "y": 413,
             "w": 57,
             "h": 57
           },
@@ -2170,6 +2191,342 @@
           "sourceSize": {
             "w": 82,
             "h": 80
+          }
+        },
+        {
+          "filename": "buttons/homeOver",
+          "frame": {
+            "x": 967,
+            "y": 118,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/ignoreOver",
+          "frame": {
+            "x": 967,
+            "y": 295,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/reportOver",
+          "frame": {
+            "x": 967,
+            "y": 354,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/profileOver",
+          "frame": {
+            "x": 967,
+            "y": 59,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/mailOver",
+          "frame": {
+            "x": 967,
+            "y": 177,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/stampsOver",
+          "frame": {
+            "x": 967,
+            "y": 236,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/buddyOver",
+          "frame": {
+            "x": 967,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/buddyRemoveOver",
+          "frame": {
+            "x": 967,
+            "y": 413,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/homeDown",
+          "frame": {
+            "x": 1026,
+            "y": 118,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/ignoreDown",
+          "frame": {
+            "x": 1026,
+            "y": 295,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/reportDown",
+          "frame": {
+            "x": 1026,
+            "y": 354,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/profileDown",
+          "frame": {
+            "x": 1026,
+            "y": 59,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/mailDown",
+          "frame": {
+            "x": 1026,
+            "y": 177,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/stampsDown",
+          "frame": {
+            "x": 1026,
+            "y": 236,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/buddyDown",
+          "frame": {
+            "x": 1026,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/buddyRemoveDown",
+          "frame": {
+            "x": 1026,
+            "y": 413,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
           }
         }
       ]

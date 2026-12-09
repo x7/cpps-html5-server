@@ -15,10 +15,21 @@ import { receiveInventoryPacket } from '../../../../network/packets/penguin/inve
 import { receiveBuyItemPacket } from "../../../../network/packets/penguin/buyItemPacket.js";
 import { displayError } from '../../error/errorHelper';
 import { SERVER_FULL } from '../../error/errorTypes';
+import { receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from '../../../../network/packets/friends/friendPacket';
 
 const FULL_POPULATION = 6;
 const SUGGESTED_COUNT = 5;
 const SERVERS_PER_PAGE = 22;
+
+const FRIEND_QUEUES = {
+	"friends": receiveFriendsPacket,
+	"friend_request": receiveFriendRequestPacket,
+	"friend_add": receiveFriendAddPacket,
+	"friend_remove": receiveFriendRemovePacket,
+	"friend_online": receiveFriendOnlinePacket,
+	"friend_error": receiveFriendErrorPacket,
+	"find_player": receiveFindPlayerPacket
+};
 
 const SUGGESTED_LAYOUT = {
 	prefix: "server-selection",
@@ -275,6 +286,10 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "warning", receiveWarningPacket);
 		networkManager.subscribeUserQueue(client.username, "inventory", receiveInventoryPacket);
 		networkManager.subscribeUserQueue(client.username, "buy_item", receiveBuyItemPacket);
+		for(const [queue, callback] of Object.entries(FRIEND_QUEUES)) {
+			networkManager.subscribeUserQueue(client.username, queue, callback);
+		}
+
 		networkManager.subscribe(CLIENT_ADD_PLAYER);
 		networkManager.subscribe(CLIENT_PLAY_ANIMATION)
 		networkManager.subscribe(CLIENT_STOP_ANIMATION);

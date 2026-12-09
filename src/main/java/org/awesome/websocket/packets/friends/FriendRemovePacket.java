@@ -10,7 +10,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.FRIEND_REMOVE, old = true, modern = false)
+@PacketInfo(packetType = PacketTypes.FRIEND_REMOVE, old = true, modern = true)
 public class FriendRemovePacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {

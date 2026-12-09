@@ -5,8 +5,9 @@ import { handleEmojiShortcut, moveSnowballCrosshair, sendChatMessage, throwSnowb
 import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
-import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
+import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
 import { showFeatureNotAdded } from "../error/errorHelper";
+import { toggleFriends } from "./friends/friendsHelper";
 
 // TODO: Fix chat input
 
@@ -417,7 +418,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceBottomBarFriendsButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			toggleFriends();
 		});
 
 		interfaceBottomBarIglooButton.on("pointerover", () => {
@@ -510,11 +511,13 @@ export class InterfaceScene extends BaseScene {
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 		this.sceneManager.launch(SCENE_INTERFACE_CHAT_LOG);
+		this.sceneManager.launch(SCENE_INTERFACE_FRIENDS);
         this.events.once("shutdown", this.shutdown, this);
     }
 
     shutdown() {
         this.sceneManager.stop(SCENE_INTERFACE_CHAT_LOG);
+        this.sceneManager.stop(SCENE_INTERFACE_FRIENDS);
         document.removeEventListener("pointerdown", this.blurChatInput);
         this.chatInput.destroy();
     }

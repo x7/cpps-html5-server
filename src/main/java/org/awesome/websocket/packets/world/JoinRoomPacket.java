@@ -6,6 +6,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.friends.FriendManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.websocket.packets.PacketHandler;
@@ -95,6 +96,7 @@ public class JoinRoomPacket implements PacketHandler {
 
         System.out.println("sent join room packet for " + penguinData.get("username"));
         messagingTemplate.convertAndSendToUser(user, "/queue/join_room", response);
+        FriendManager.notifyRoomChange(world, username, messagingTemplate);
     }
 
     private Integer toInt(Object value) {

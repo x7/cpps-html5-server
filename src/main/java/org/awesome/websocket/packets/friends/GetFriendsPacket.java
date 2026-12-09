@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.GET_FRIENDS, old = true, modern = false)
+@PacketInfo(packetType = PacketTypes.GET_FRIENDS, old = true, modern = true)
 public class GetFriendsPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -29,6 +29,7 @@ public class GetFriendsPacket implements PacketHandler {
 
         Map<String, Object> response = new HashMap<>();
         response.put("friends", FriendManager.getFriendList(world, userId));
+        response.put("pending", FriendManager.getRequestList(world, userId));
         messagingTemplate.convertAndSendToUser(world.getUser(VerifyPacket.getPacketUsername(data)), "/queue/friends", response);
     }
 }

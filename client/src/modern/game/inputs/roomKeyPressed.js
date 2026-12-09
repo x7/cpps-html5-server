@@ -1,6 +1,7 @@
 import { SCENE_INTERFACE } from "../scenes/sceneNames";
 import { toggleSnowballCrosshair } from "../scenes/interfaces/interfaceHelper";
 import { PENGUIN_DANCE_DEFAULT, PENGUIN_DANCE_WAVE } from "../../animations/animationKeys";
+import { isTypingInText } from "./textFocus";
 
 export class RoomKeyPressed {
     constructor(scene, penguin) {
@@ -54,8 +55,7 @@ export class RoomKeyPressed {
     }
 
     canUseShortcuts() {
-        const focused = document.activeElement;
-        if(focused != null && (focused.tagName == "INPUT" || focused.tagName == "TEXTAREA")) {
+        if(isTypingInText()) {
             return false;
         }
 

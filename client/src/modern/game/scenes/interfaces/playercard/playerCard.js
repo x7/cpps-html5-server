@@ -11,6 +11,7 @@ import { showFeatureNotAdded } from "../../error/errorHelper";
 import { closeHint, showHint } from "../../hintHelper";
 import { changeInventoryPage, createInventoryGrid, drawInventory } from "./inventoryHelper";
 import { sendGetInventoryPacket } from "../../../../network/packets/penguin/inventoryPacket";
+import { clickBuddyButton, getBuddyButton } from "../friends/friendsHelper";
 
 export class InterfacePlayerCardScene extends BaseScene {
     constructor() {
@@ -21,6 +22,7 @@ export class InterfacePlayerCardScene extends BaseScene {
         super.init(data);
         this.username = data.username;
         this.isMine = data.isMine;
+        this.buddyButton = null;
         this.inventoryOpen = false;
         this.inventoryType = ClientPenguin.getClient().inventoryType;
     }
@@ -257,23 +259,25 @@ export class InterfacePlayerCardScene extends BaseScene {
         playercardBadge.setOrigin(0, 0);
         container.add(playercardBadge);
 
-        createAnimation({
-            "scene": this,
-            "logicalAnimationKey": "playercard_member_badge",
-            "phaserAnimationKey": "playercard_member_badge_play",
-            "textureKey": "playercard-extra",
-            "framePrefix": "memberBadge/memberBadge_",
-            "frames": Array.from({ length: 110 }, (_, i) => String(i % 95 + 1).padStart(4, "0")),
-            "frameRate": 24,
-            "repeat": -1
-        });
+        if(!this.anims.exists("playercard_member_badge_play")) {
+            createAnimation({
+                "scene": this,
+                "logicalAnimationKey": "playercard_member_badge",
+                "phaserAnimationKey": "playercard_member_badge_play",
+                "textureKey": "playercard-extra",
+                "framePrefix": "memberBadge/memberBadge_",
+                "frames": Array.from({ length: 110 }, (_, i) => String(i % 95 + 1).padStart(4, "0")),
+                "frameRate": 24,
+                "repeat": -1
+            });
+        }
 
         playercardBadge.play("playercard_member_badge_play");
     }
 
     createOtherCardButtons(container) {
         const buttons = [
-            { name: "buddy", x: 262.1, hint: "add_friend_hint" },
+            { name: "buddy", x: 262.1 },
             { name: "mail", x: 442, hint: "postcard_hint" },
             { name: "stamps", x: 502, hint: "stampbook_hint" },
             { name: "ignore", x: 562, hint: "ignore_hint" },
@@ -286,17 +290,58 @@ export class InterfacePlayerCardScene extends BaseScene {
             container.add(image);
 
             image.on("pointerover", () => {
-                showHint(this, button.hint, container.x + button.x, container.y + 657);
+                image.setFrame(this.getButtonFrame(button, "Over"));
+                showHint(this, this.getButtonHint(button), container.x + button.x, container.y + 657);
             });
 
             image.on("pointerout", () => {
+                image.setFrame(this.getButtonFrame(button));
                 closeHint(this);
             });
 
-            image.on("pointerup", () => {
-                showFeatureNotAdded();
+            image.on("pointerdown", () => {
+                image.setFrame(this.getButtonFrame(button, "Down"));
             });
+
+            image.on("pointerup", () => {
+                image.setFrame(this.getButtonFrame(button));
+                this.clickCardButton(button);
+            });
+
+            if(button.name === "buddy") {
+                this.buddyButton = image;
+            }
         }
+
+        this.refreshBuddyButton();
+    }
+
+    getButtonFrame(button, state = "") {
+        const name = button.name === "buddy" ? getBuddyButton(this.username).frame : button.name;
+
+        return `buttons/${name}${state}`;
+    }
+
+    getButtonHint(button) {
+        if(button.name !== "buddy") {
+            return button.hint;
+        }
+
+        return getBuddyButton(this.username).hint;
+    }
+
+    clickCardButton(button) {
+        if(button.name !== "buddy") {
+            showFeatureNotAdded();
+            return;
+        }
+
+        closeHint(this);
+        clickBuddyButton(this.username);
+    }
+
+    refreshBuddyButton() {
+        this.buddyButton?.setFrame(this.getButtonFrame({ name: "buddy" }));
     }
 
     refreshPaperDoll() {

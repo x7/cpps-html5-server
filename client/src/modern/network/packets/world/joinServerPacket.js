@@ -6,6 +6,7 @@ import { SCENE_ROOM_TOWN } from "../../../game/scenes/sceneNames";
 import { PACKET_JOIN_SERVER } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 import { sendJoinRoomPacket } from "./joinRoomPacket";
+import { sendGetFriendsPacket } from "../friends/friendPacket";
 
 export function receiveJoinServerPacket(response) {
     const packet = parsePacket(response.body);
@@ -13,6 +14,7 @@ export function receiveJoinServerPacket(response) {
         const client = ClientPenguin.getClient();
         client.setServerName(packet.server_name);
         client.setAge(packet.age);
+        sendGetFriendsPacket();
         sendJoinRoomPacket(SCENE_ROOM_TOWN);
         return;
     }

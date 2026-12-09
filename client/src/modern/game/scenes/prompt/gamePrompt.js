@@ -17,6 +17,8 @@ export class GamePromptScene extends BaseScene {
         super.init(data);
         this.promptMessage = data.message;
         this.targetScene = data.targetScene;
+        this.onConfirm = data.onConfirm;
+        this.promptType = data.type ?? "question";
     }
 
     preloadContent() {
@@ -57,16 +59,33 @@ export class GamePromptScene extends BaseScene {
         });
         promptMessage.setOrigin(0.5, 0.5);
 
+        this.addButtons();
+        this.sceneManager.sendToTop(SCENE_GAME_PROMPT);
+    }
+
+    addButtons() {
+        if(this.promptType === "ok") {
+            this.addPromptButton(659, 384, "Ok", () => this.sceneManager.stop(SCENE_GAME_PROMPT));
+            return;
+        }
+
         this.addPromptButton(549, 384, "Yes", () => {
             this.sceneManager.stop(SCENE_GAME_PROMPT);
-            this.sceneManager.launch(this.targetScene);
+            this.confirm();
         });
 
         this.addPromptButton(769, 384, "No", () => {
             this.sceneManager.stop(SCENE_GAME_PROMPT);
         });
+    }
 
-        this.sceneManager.sendToTop(SCENE_GAME_PROMPT);
+    confirm() {
+        if(this.onConfirm) {
+            this.onConfirm();
+            return;
+        }
+
+        this.sceneManager.launch(this.targetScene);
     }
 
     addPromptButton(x, y, label, onClick) {

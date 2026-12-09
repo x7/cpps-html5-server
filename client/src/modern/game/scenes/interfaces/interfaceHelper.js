@@ -4,6 +4,7 @@ import { sendChatPacket } from "../../../network/packets/world/chatPacket";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import emojiShortcuts from "../../gamedata/chat/emojiShortcuts.json";
 import { showPlayerCard } from "./playercard/playerCardHelper";
+import { isTypingInText } from "../../inputs/textFocus";
 
 export function sendChatMessage(chatInput) {
     const message = chatInput.node.value;
@@ -22,7 +23,7 @@ export function sendEmoji(emoji) {
 }
 
 export function handleEmojiShortcut(scene, event) {
-    if(document.activeElement === scene.chatInput.node) {
+    if(isTypingInText()) {
         return;
     }
 

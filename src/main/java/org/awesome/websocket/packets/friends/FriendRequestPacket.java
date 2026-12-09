@@ -3,6 +3,8 @@ package org.awesome.websocket.packets.friends;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.FriendOperations;
+import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.PenguinData;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -11,7 +13,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.FRIEND_REQUEST, old = true, modern = false)
+@PacketInfo(packetType = PacketTypes.FRIEND_REQUEST, old = true, modern = true)
 public class FriendRequestPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -21,7 +23,8 @@ public class FriendRequestPacket implements PacketHandler {
         }
 
         String target = friend.target().getUsername();
-        if(!FriendManager.isOnline(friend.world(), target)) {
+        boolean online = FriendManager.isOnline(friend.world(), target);
+        if(!online && !FriendManager.keepsRequests(friend.world())) {
             return;
         }
 
@@ -33,7 +36,11 @@ public class FriendRequestPacket implements PacketHandler {
             return;
         }
 
-        FriendManager.addRequest(friend.username(), target);
-        friend.send(messagingTemplate, target, "friend_request", Map.of("username", friend.username()));
+        if(!FriendOperations.addRequest(friend.schema(), friend.target().getId(), friend.userId()) || !online) {
+            return;
+        }
+
+        PenguinData sender = PenguinOperations.getPenguinByUsername(friend.schema(), friend.username());
+        friend.send(messagingTemplate, target, "friend_request", FriendManager.createPlayer(sender));
     }
 }

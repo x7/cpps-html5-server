@@ -20,7 +20,10 @@ export const OTHER_MENU = [
 export const PAPER_DOLL = {
     origin: { x: 441.5, y: 445.8 },
     photo: { x: 236.1, y: 240 },
-    pin: { x: 288.5, y: 326, scale: 0.66 }
+    pin: { x: 288.5, y: 326, scale: 0.66 },
+    body: { x: 307, y: 317 },
+    outline: { x: 301, y: 314 },
+    crop: { x: 236, y: 238, size: 411 }
 };
 
 export const MENU_ITEM = { x: 769, y: 143, width: 266, rowHeight: 64, otherOffset: 264 };

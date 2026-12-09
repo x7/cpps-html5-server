@@ -24,7 +24,7 @@ export class ClientPenguin extends Penguin {
         this.serverName = "";
         this.inventoryType = "all";
         // TODO: load these from the server
-        this.buddyCount = 20;
+        this.buddyCount = 0;
         this.maxBuddies = 100;
         this.musicMuted = false;
         this.soundMuted = false;
@@ -128,6 +128,10 @@ export class ClientPenguin extends Penguin {
 
     getBuddyCount() {
         return this.buddyCount;
+    }
+
+    setBuddyCount(buddyCount) {
+        this.buddyCount = buddyCount;
     }
 
     getMaxBuddies() {

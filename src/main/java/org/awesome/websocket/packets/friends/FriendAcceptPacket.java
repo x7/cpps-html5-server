@@ -12,7 +12,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.FRIEND_ACCEPT, old = true, modern = false)
+@PacketInfo(packetType = PacketTypes.FRIEND_ACCEPT, old = true, modern = true)
 public class FriendAcceptPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
@@ -22,7 +22,7 @@ public class FriendAcceptPacket implements PacketHandler {
         }
 
         String requester = friend.target().getUsername();
-        if(!FriendManager.takeRequest(requester, friend.username())) {
+        if(!FriendOperations.takeRequest(friend.schema(), friend.userId(), friend.target().getId())) {
             return;
         }
 
@@ -34,6 +34,8 @@ public class FriendAcceptPacket implements PacketHandler {
         if(!FriendOperations.addFriend(friend.schema(), friend.userId(), friend.target().getId())) {
             return;
         }
+
+        FriendOperations.takeRequest(friend.schema(), friend.target().getId(), friend.userId());
 
         Map<String, Object> added = FriendManager.createFriend(friend.world(), requester);
         added.put("accepted", false);
