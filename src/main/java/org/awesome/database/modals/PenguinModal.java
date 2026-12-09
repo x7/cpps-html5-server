@@ -37,7 +37,24 @@ public class PenguinModal {
         convertPenguinColor(connection);
         addMissingColumns(connection);
         hashPlainPasswords(connection);
+        createFirstPenguin(connection);
         System.out.println("Table 'penguins' is ready.");
+    }
+
+    private static void createFirstPenguin(Connection connection) throws SQLException {
+        try(Statement statement = connection.createStatement(); ResultSet resultSet = statement.executeQuery("SELECT COUNT(*) FROM penguins")) {
+            resultSet.next();
+            if(resultSet.getInt(1) > 0) {
+                return;
+            }
+        }
+
+        try(PreparedStatement statement = connection.prepareStatement("INSERT INTO penguins (username, password, email_address) VALUES ('admin', ?, 'admin@localhost')")) {
+            statement.setString(1, PasswordHelper.hashPassword("admin"));
+            statement.executeUpdate();
+        }
+
+        System.out.println("Created the first penguin. Username: admin Password: admin (change it before going public)");
     }
 
     private static void convertPenguinColor(Connection connection) throws SQLException {

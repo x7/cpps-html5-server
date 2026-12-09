@@ -4,7 +4,6 @@ import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
 import org.awesome.util.PasswordHelper;
 
-import java.security.SecureRandom;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -84,23 +83,11 @@ public class ModerationModal {
             }
         }
 
-        String password = createPassword();
         try(PreparedStatement statement = connection.prepareStatement("INSERT INTO moderators (username, password, role) VALUES ('admin', ?, 'admin')")) {
-            statement.setString(1, PasswordHelper.hashPassword(password));
+            statement.setString(1, PasswordHelper.hashPassword("admin"));
             statement.executeUpdate();
         }
 
-        System.out.println("Created the first moderation panel account. Username: admin Password: " + password + " (change it in the panel)");
-    }
-
-    private static String createPassword() {
-        String letters = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";
-        SecureRandom random = new SecureRandom();
-        StringBuilder password = new StringBuilder();
-        for(int i = 0; i < 16; i++) {
-            password.append(letters.charAt(random.nextInt(letters.length())));
-        }
-
-        return password.toString();
+        System.out.println("Created the first moderation panel account. Username: admin Password: admin (change it in the panel)");
     }
 }
