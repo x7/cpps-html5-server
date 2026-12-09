@@ -1,6 +1,7 @@
 package org.awesome.database.operations;
 
 import org.awesome.database.Database;
+import org.awesome.dto.PenguinData;
 import org.awesome.util.PasswordHelper;
 
 import java.sql.Connection;
@@ -14,8 +15,18 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class ModerationOperations {
+    public static final int PLAYERS_PER_PAGE = 24;
+
+    private static final String ITEMS = getItemColumns("");
+    private static final String PENGUIN_ITEMS = getItemColumns("p.");
+
+    private static String getItemColumns(String table) {
+        return PenguinData.ITEM_SLOTS.stream().map(slot -> table + slot).collect(Collectors.joining(", "));
+    }
+
     public static Map<String, Object> getModerator(String username) {
         List<Map<String, Object>> rows = query("SELECT id, username, password, role FROM moderators WHERE LOWER(username) = LOWER(?)", username);
         if(rows.isEmpty()) {
@@ -41,12 +52,20 @@ public class ModerationOperations {
         return query("SELECT id, username, role, created_at, last_login_at FROM moderators ORDER BY id");
     }
 
-    public static List<Map<String, Object>> searchPenguins(String search) {
-        return query("SELECT id, username, color FROM penguins WHERE username ILIKE ? ORDER BY LOWER(username) LIMIT 50", "%" + search + "%");
+    public static List<Map<String, Object>> searchPenguins(String search, int page) {
+        String sql = "SELECT id, username, color, " + ITEMS + " FROM penguins WHERE username ILIKE ? ORDER BY id LIMIT ? OFFSET ?";
+
+        return query(sql, "%" + search + "%", PLAYERS_PER_PAGE, (page - 1) * PLAYERS_PER_PAGE);
+    }
+
+    public static int countPenguins(String search) {
+        List<Map<String, Object>> rows = query("SELECT COUNT(*) AS total FROM penguins WHERE username ILIKE ?", "%" + search + "%");
+
+        return ((Number) rows.getFirst().get("total")).intValue();
     }
 
     public static Map<String, Object> getPenguin(int id) {
-        List<Map<String, Object>> rows = query("SELECT id, username, email_address, color, head, face, neck, body, hand, feet, pin, background FROM penguins WHERE id = ?", id);
+        List<Map<String, Object>> rows = query("SELECT id, username, email_address, color, " + ITEMS + " FROM penguins WHERE id = ?", id);
         if(rows.isEmpty()) {
             return null;
         }
@@ -120,12 +139,12 @@ public class ModerationOperations {
 
     public static List<Map<String, Object>> getChat(String username, String status, String search, int beforeId, int limit) {
         String sql = """
-            SELECT c.id, c.username, c.room, c.message, c.status, c.created_at, p.id AS penguin_id, p.color
+            SELECT c.id, c.username, c.room, c.message, c.status, c.created_at, p.id AS penguin_id, p.color, %s
             FROM chat_log c LEFT JOIN penguins p ON LOWER(p.username) = LOWER(c.username)
             WHERE c.id < ? AND (? = '' OR LOWER(c.username) = LOWER(?)) AND (? = '' OR c.status = ?)
             AND (? = '' OR c.message ILIKE ? OR c.username ILIKE ?)
             ORDER BY c.id DESC LIMIT ?
-        """;
+        """.formatted(PENGUIN_ITEMS);
         String like = "%" + search + "%";
 
         return query(sql, beforeId, username, username, status, status, search, like, like, limit);
@@ -173,14 +192,14 @@ public class ModerationOperations {
 
     public static List<Map<String, Object>> getSameIpPenguins(int penguinId) {
         String sql = """
-            SELECT p.id, p.username, p.color, MAX(other.logged_in_at) AS last_seen, ARRAY_TO_STRING(ARRAY_AGG(DISTINCT other.ip), ', ') AS ips
+            SELECT p.id, p.username, p.color, %s, MAX(other.logged_in_at) AS last_seen, ARRAY_TO_STRING(ARRAY_AGG(DISTINCT other.ip), ', ') AS ips
             FROM login_history mine
             JOIN login_history other ON other.ip = mine.ip AND other.penguin_id <> mine.penguin_id
             JOIN penguins p ON p.id = other.penguin_id
             WHERE mine.penguin_id = ?
-            GROUP BY p.id, p.username, p.color
+            GROUP BY p.id
             ORDER BY last_seen DESC LIMIT 30
-        """;
+        """.formatted(PENGUIN_ITEMS);
 
         return query(sql, penguinId);
     }

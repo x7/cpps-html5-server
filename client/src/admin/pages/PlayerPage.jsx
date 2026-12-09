@@ -57,7 +57,7 @@ export default function PlayerPage({ id, notify }) {
 
             <section className="hero">
                 <div className="hero-card">
-                    <Penguin color={player.color} size={230} />
+                    <Penguin penguin={player} size={230} />
                 </div>
 
                 <div className="hero-info">
@@ -202,7 +202,7 @@ function SameIp({ penguins }) {
             {penguins.map((penguin) => (
                 <li key={penguin.id}>
                     <a href={"/admin/players/" + penguin.id}>
-                        <Penguin color={penguin.color} size={44} />
+                        <Penguin penguin={penguin} size={44} />
                         <span className="player-name">{penguin.username}</span>
                     </a>
                     <span className="mono">{penguin.ips}</span>

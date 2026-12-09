@@ -82,17 +82,28 @@ public class AdminController {
     }
 
     @GetMapping("/players")
-    public ResponseEntity<?> searchPlayers(HttpServletRequest request, @RequestParam(defaultValue = "") String search) {
+    public ResponseEntity<?> searchPlayers(HttpServletRequest request, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "1") int page) {
         if(AdminSecurity.getModerator(request) == null) {
             return notSignedIn();
         }
 
-        List<Map<String, Object>> players = ModerationOperations.searchPenguins(search.trim());
+        String name = search.trim();
+        int total = ModerationOperations.countPenguins(name);
+        int pages = Math.max(1, (total + ModerationOperations.PLAYERS_PER_PAGE - 1) / ModerationOperations.PLAYERS_PER_PAGE);
+        int current = Math.clamp(page, 1, pages);
+
+        List<Map<String, Object>> players = ModerationOperations.searchPenguins(name, current);
         for(Map<String, Object> player : players) {
             addStatus(player);
         }
 
-        return ok(players);
+        Map<String, Object> result = new HashMap<>();
+        result.put("players", players);
+        result.put("total", total);
+        result.put("page", current);
+        result.put("pages", pages);
+
+        return ok(result);
     }
 
     @GetMapping("/stats")
@@ -124,6 +135,7 @@ public class AdminController {
             player.put("id", penguin.getId());
             player.put("username", penguin.getUsername());
             player.put("color", penguin.getColor());
+            player.putAll(penguin.getItems());
             player.put("room", ModerationManager.get().getRoomName(username));
             players.add(player);
         }

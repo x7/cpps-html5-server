@@ -1,5 +1,9 @@
 import { useEffect, useRef } from "react";
 import playerColors from "../../modern/game/gamedata/interfaces/playerColors.json";
+import { PAPER_DOLL } from "../../modern/game/scenes/interfaces/playercard/playerCardData.js";
+import { WORLD_SLOTS } from "../../modern/game/penguin/penguinClothing.js";
+
+const CLOTHING = "/modern/assets/clothing";
 
 const SHEETS = {
     playercard: "/modern/assets/interfaces/playercard/playercard-0.webp",
@@ -17,19 +21,43 @@ const COLOR_IDS = {
     peach: 10, darkgreen: 11, lightblue: 12, lime: 13, gray: 14, aqua: 15, arctic: 16, lavender: 17
 };
 
-const sheets = new Map();
+const images = new Map();
 const rendered = new Map();
 
-function loadSheet(name) {
-    if(!sheets.has(name)) {
-        sheets.set(name, new Promise((resolve) => {
+function loadImage(src) {
+    if(!images.has(src)) {
+        images.set(src, new Promise((resolve) => {
             const image = new Image();
             image.onload = () => resolve(image);
-            image.src = SHEETS[name];
+            image.onerror = () => resolve(null);
+            image.src = src;
         }));
     }
 
-    return sheets.get(name);
+    return images.get(src);
+}
+
+function loadSheet(name) {
+    return loadImage(SHEETS[name]);
+}
+
+async function loadItem(folder, id) {
+    if(!id) {
+        return null;
+    }
+
+    const response = await fetch(`${CLOTHING}/${folder}/${id}.json`);
+    if(!response.ok) {
+        return null;
+    }
+
+    const atlas = (await response.json()).textures[0];
+    const image = await loadImage(`${CLOTHING}/${folder}/${atlas.image}`);
+    if(image == null) {
+        return null;
+    }
+
+    return { image, frame: atlas.frames[0] };
 }
 
 export function getColorName(color) {
@@ -77,13 +105,20 @@ function shrink(source, width, height) {
     return current;
 }
 
-async function renderPenguin(color) {
-    const image = await loadSheet("playercard");
+function drawItem(context, item, x, y, scale = 1) {
+    const { frame, sourceSize, spriteSourceSize } = item.frame;
+    const left = x + (spriteSourceSize.x - sourceSize.w / 2) * scale;
+    const top = y + (spriteSourceSize.y - sourceSize.h / 2) * scale;
+
+    context.drawImage(item.image, frame.x, frame.y, frame.w, frame.h, left, top, frame.w * scale, frame.h * scale);
+}
+
+function renderBody(image, color) {
     const outline = FRAMES.outline;
     const canvas = makeCanvas(outline.width, outline.height);
     const context = canvas.getContext("2d");
 
-    drawFrame(context, image, FRAMES.body, 6, 3);
+    drawFrame(context, image, FRAMES.body, PAPER_DOLL.body.x - PAPER_DOLL.outline.x, PAPER_DOLL.body.y - PAPER_DOLL.outline.y);
     context.globalCompositeOperation = "source-in";
     context.fillStyle = getPenguinColor(color);
     context.fillRect(0, 0, canvas.width, canvas.height);
@@ -91,6 +126,39 @@ async function renderPenguin(color) {
     drawFrame(context, image, outline, 0, 0);
 
     return canvas;
+}
+
+async function renderPenguin(penguin) {
+    const doll = PAPER_DOLL;
+    const sheet = await loadSheet("playercard");
+    const photo = penguin.background ? await loadImage(`${CLOTHING}/photos/${penguin.background}.webp`) : null;
+    const items = await Promise.all(WORLD_SLOTS.map((slot) => loadItem("paper", penguin[slot])));
+    const pin = await loadItem("icons", penguin.pin);
+
+    const canvas = makeCanvas(doll.crop.size, doll.crop.size);
+    const context = canvas.getContext("2d");
+    context.translate(-doll.crop.x, -doll.crop.y);
+
+    if(photo != null) {
+        context.drawImage(photo, doll.photo.x, doll.photo.y);
+    }
+
+    context.drawImage(renderBody(sheet, penguin.color), doll.outline.x, doll.outline.y);
+    for(const item of items) {
+        if(item != null) {
+            drawItem(context, item, doll.origin.x, doll.origin.y);
+        }
+    }
+
+    if(pin != null) {
+        drawItem(context, pin, doll.pin.x, doll.pin.y, doll.pin.scale);
+    }
+
+    return canvas;
+}
+
+function getPenguinKey(penguin) {
+    return [penguin.color, penguin.background, ...WORLD_SLOTS.map((slot) => penguin[slot]), penguin.pin].join(",");
 }
 
 async function renderBadge() {
@@ -101,20 +169,20 @@ async function renderBadge() {
     return canvas;
 }
 
-function getArt(key) {
+function getArt(key, render) {
     if(!rendered.has(key)) {
-        rendered.set(key, key === "badge" ? renderBadge() : renderPenguin(key));
+        rendered.set(key, render());
     }
 
     return rendered.get(key);
 }
 
-function ArtCanvas({ artKey, width, height, className }) {
+function ArtCanvas({ artKey, render, width, height, className }) {
     const ref = useRef(null);
 
     useEffect(() => {
         let cancelled = false;
-        getArt(artKey).then((art) => {
+        getArt(artKey, render).then((art) => {
             const canvas = ref.current;
             if(cancelled || canvas == null) {
                 return;
@@ -137,9 +205,9 @@ function ArtCanvas({ artKey, width, height, className }) {
 }
 
 export function Badge({ size }) {
-    return <ArtCanvas artKey="badge" width={size} height={size * 173 / 174} className="art" />;
+    return <ArtCanvas artKey="badge" render={renderBadge} width={size} height={size * 173 / 174} className="art" />;
 }
 
-export function Penguin({ color, size }) {
-    return <ArtCanvas artKey={String(color)} width={size * 281 / 315} height={size} className="art penguin" />;
+export function Penguin({ penguin, size }) {
+    return <ArtCanvas artKey={getPenguinKey(penguin)} render={() => renderPenguin(penguin)} width={size} height={size} className="art penguin" />;
 }

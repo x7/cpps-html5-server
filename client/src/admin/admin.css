@@ -894,6 +894,16 @@ a.tab, a.brand, a.player-card, a.room-player, a.speaker {
     margin: 22px auto 0;
 }
 
+.pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 22px;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
 .feed-bar {
     display: flex;
     align-items: center;

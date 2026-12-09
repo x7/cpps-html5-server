@@ -36,7 +36,7 @@ export default function Online({ notify }) {
                         <div className="room-players">
                             {list.map((player) => (
                                 <a key={player.id} className="room-player" href={"/admin/players/" + player.id}>
-                                    <Penguin color={player.color} size={48} />
+                                    <Penguin penguin={player} size={48} />
                                     <span>{player.username}</span>
                                 </a>
                             ))}
