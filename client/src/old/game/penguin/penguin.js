@@ -1,6 +1,7 @@
 import { createChatBubble, createEmoteBubble } from "./chatBubble.js";
 import SnowballManager from "./snowballManager.js";
 import { openPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
+import { addChatLogMessage } from "../scenes/interfaces/chatlog/chatLogHelper.js";
 import { WORLD_SLOTS, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing.js";
 
 const PENGUIN_COLORS = {
@@ -105,6 +106,10 @@ export class Penguin {
 
     showChat(message, part = 0) {
         const parts = message.split("|");
+        if(part === 0) {
+            addChatLogMessage(this.username, parts.join(" "));
+        }
+
         const bubble = createChatBubble(this.labels.scene, parts[part]);
 
         this.setChatBubble(bubble, () => {

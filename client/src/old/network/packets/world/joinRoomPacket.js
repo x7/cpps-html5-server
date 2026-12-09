@@ -6,6 +6,7 @@ import { PACKET_JOIN_ROOM, PACKET_LEAVE_ROOM } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js";
 import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
+import { clearChatLog } from "../../../game/scenes/interfaces/chatlog/chatLogHelper.js";
 
 let joiningRoom = null;
 
@@ -34,6 +35,7 @@ export function receiveJoinRoomPacket(response) {
     saveRoomPenguin(roomData.color, roomData.items);
     client.setCoins(roomData.coins);
     client.setCurrentRoom(roomData.room);
+    clearChatLog();
 
     const scene = getRoomScene(roomData.room);
     getSceneManager().get(scene).waitingPlayers = roomData.users;

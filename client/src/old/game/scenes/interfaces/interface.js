@@ -3,7 +3,6 @@ import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
-import { showFeatureNotAdded } from '../error/errorHelper.js';
 import { showScene } from '../sceneHelper.js';
 import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, showNewMail, throwAtCrosshair } from './interfaceHelper.js';
 import { getUnreadMail } from '../../../network/packets/penguin/mailPacket.js';
@@ -11,6 +10,7 @@ import { showMemberIcon, showPlayerCard } from './playercard/playerCardHelper.js
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { onJoinIglooTrigger } from '../world/triggers/joinRoomTrigger.js';
 import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
+import { createChatLog } from './chatlog/chatLogHelper.js';
 import { playNextStamp } from '../../../../shared/game/scenes/stampbook/stampEarnedHelper.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
@@ -29,6 +29,13 @@ export class InterfaceScene extends BaseScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "interface",
 			paths: ["assets/interfaces/ui/interface.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "chatlog",
+			paths: ["assets/interfaces/chatlog/chatlog.json"]
 		});
 
 		this.assetManager.load({
@@ -179,10 +186,9 @@ export class InterfaceScene extends BaseScene {
 		const interfaceChatSendIcon = this.add.image(1011, 906, "interface", "interface/dockSafeIcon");
 		interfaceChatSendIcon.setOrigin(0, 0);
 
-		// interfaceLogBack
-		const interfaceLogBack = this.add.image(366, 0, "interface", "interface/logBack");
-		interfaceLogBack.setOrigin(0, 0);
-		interfaceLogBack.visible = false;
+		// interfaceLogPanel
+		const interfaceLogPanel = this.add.image(348, -868, "chatlog", "chatlog/panel");
+		interfaceLogPanel.setOrigin(0, 0);
 
 		// interfaceLogTab
 		const interfaceLogTab = this.add.image(656, 0, "interface", "interface/logTab");
@@ -193,7 +199,7 @@ export class InterfaceScene extends BaseScene {
 		interfaceLogArrow.setOrigin(0, 0);
 
 		// interfaceLog
-		const interfaceLog = this.add.container(0, 0, [interfaceLogBack, interfaceLogTab, interfaceLogArrow]);
+		const interfaceLog = this.add.container(0, 0, [interfaceLogPanel, interfaceLogTab, interfaceLogArrow]);
 
 		// interfaceMap
 		const interfaceMap = this.add.image(40, 824, "interface", "interface/map");
@@ -354,6 +360,7 @@ export class InterfaceScene extends BaseScene {
 		addButtonStates(interfaceIglooButton, "interface/dockButton");
 		addButtonStates(interfaceHelpButton, "interface/dockButton");
 		addButtonStates(interfaceLogTab, "interface/logTab");
+		createChatLog(this, interfaceLog, interfaceLogPanel, interfaceLogTab, interfaceLogArrow);
 		addButtonStates(interfaceMap, "interface/map");
 		addButtonStates(interfaceMail, "interface/mail");
 		addButtonStates(interfaceNews, "interface/news");
@@ -402,10 +409,6 @@ export class InterfaceScene extends BaseScene {
 
 		interfaceHelpButton.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_SETTINGS);
-		});
-
-		interfaceLogTab.on("pointerup", () => {
-			showFeatureNotAdded();
 		});
 
 		interfaceMap.on("pointerup", () => {
