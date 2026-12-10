@@ -57,6 +57,9 @@ import { InterfaceMailScene } from "./interfaces/mail/mail.js";
 import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceChatLogScene } from "./interfaces/chatlog/chatLog.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
+import { IglooEditorScene } from "./interfaces/igloo/iglooEditor.js";
+import { InterfaceIglooMapScene } from "./interfaces/igloo/iglooMap.js";
+import { InterfaceBackyardInfoScene } from "./interfaces/backyard/backyardInfo.js";
 import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
@@ -76,6 +79,8 @@ import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedig
 import { EpfHandbookScene } from "./closeups/epfhandbook/epfhandbook.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
 import { PirateCatalogScene } from "./catalogs/pirate/piratecatalog.js";
+import { FurnitureCatalogScene } from "./catalogs/furniture/furniturecatalog.js";
+import { IglooCatalogScene } from "./catalogs/igloo/igloocatalog.js";
 import { SkiHillCatalogScene } from "./catalogs/skihill/skihillcatalog.js";
 import { SkiLodgeCatalogScene } from "./catalogs/skilodge/skilodgecatalog.js";
 import { DocksCatalogScene } from "./catalogs/docks/dockscatalog.js";
@@ -118,6 +123,7 @@ import { ShipQuartersScene } from "./world/rooms/shipquarters/shipquarters.js";
 import { StadiumScene } from "./world/rooms/stadium/stadium.js";
 import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 import { IglooScene } from "./world/rooms/igloo/igloo.js";
+import { BackyardScene } from "./world/rooms/backyard/backyard.js";
 
 export const classScenes = {
     "gamepromptscene": GamePromptScene,
@@ -167,6 +173,7 @@ export const classScenes = {
     "waterdojoscene": WaterDojoScene,
     "underwaterscene": UnderwaterScene,
     "iglooscene": IglooScene,
+    "backyardscene": BackyardScene,
     "interfacedancescene": InterfaceDanceScene,
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacequickchatscene": InterfaceQuickChatScene,
@@ -180,6 +187,9 @@ export const classScenes = {
     "interfacepostcardsscene": InterfacePostcardsScene,
     "interfacechatlogscene": InterfaceChatLogScene,
     "interfacenewspaperscene": InterfaceNewspaperScene,
+    "iglooeditorscene": IglooEditorScene,
+    "interfaceigloomapscene": InterfaceIglooMapScene,
+    "interfacebackyardinfoscene": InterfaceBackyardInfoScene,
     "interfacesafetyquizscene": InterfaceSafetyQuizScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
@@ -199,6 +209,8 @@ export const classScenes = {
     "epfhandbookscene": EpfHandbookScene,
     "covecatalogscene": CoveCatalogScene,
     "piratecatalogscene": PirateCatalogScene,
+    "furniturecatalogscene": FurnitureCatalogScene,
+    "igloocatalogscene": IglooCatalogScene,
     "skihillcatalogscene": SkiHillCatalogScene,
     "skilodgecatalogscene": SkiLodgeCatalogScene,
     "dockscatalogscene": DocksCatalogScene,

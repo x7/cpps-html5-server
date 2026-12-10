@@ -92,6 +92,16 @@ export class Penguin {
         this.setPose("down");
     }
 
+    setVisible(visible) {
+        if(this.penguinContainer == null) {
+            return;
+        }
+
+        this.penguinContainer.visible = visible;
+        this.labels.visible = visible;
+        this.body.input.enabled = visible;
+    }
+
     deletePenguin() {
         if(this.penguinContainer == null) {
             return;

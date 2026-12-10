@@ -36,15 +36,20 @@ public class PlayerChatPacket implements PacketHandler {
         String room = getRoomName(world, data.get("currentRoom"));
         ChatFilter filter = world.getChatFilter();
         String banWord = filter.findBanWord(message);
-        // TODO: old has no warnings or bans yet, its ban words are only blocked
         if(banWord != null && world == GameWorld.MODERN) {
             String status = handleBanWord(messagingTemplate, username, banWord, message);
             ModerationOperations.addChat(username, room, message, status);
             return;
         }
 
+        if(banWord != null) {
+            ModerationOperations.addChat(world.getSchema(), username, room, message, "banned");
+            autoBanOld(username, banWord);
+            return;
+        }
+
         // if the word is bad we only send it back to the original client not the others
-        if(banWord != null || filter.isBlocked(message)) {
+        if(filter.isBlocked(message)) {
             ModerationOperations.addChat(world.getSchema(), username, room, message, "blocked");
             sendToSender(messagingTemplate, world.getUser(username), "banned_message", "message", message);
             return;
@@ -92,6 +97,16 @@ public class PlayerChatPacket implements PacketHandler {
         ModerationManager.get().banPlayer("server", penguin.getId(), penguin.getUsername(), ChatFilter.AUTO_BAN_HOURS, "inappropriate_words", "said " + banWord);
 
         return "banned";
+    }
+
+    private void autoBanOld(String username, String banWord) {
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(GameWorld.OLD.getSchema(), username);
+        if(penguin == null) {
+            return;
+        }
+
+        System.out.println(username + " was auto banned on old for saying " + banWord);
+        ModerationManager.get().autoBanOldPlayer(penguin.getId(), penguin.getUsername(), banWord);
     }
 
     private void sendToSender(SimpMessagingTemplate messagingTemplate, String username, String queue, String key, String value) {

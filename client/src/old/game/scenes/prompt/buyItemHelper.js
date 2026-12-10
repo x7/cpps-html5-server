@@ -1,10 +1,23 @@
 import { getSceneManager } from '../../../main.js';
 import { sendBuyItemPacket } from '../../../network/packets/penguin/buyItemPacket.js';
+import { sendBuyIglooItemPacket } from '../../../network/packets/world/iglooPacket.js';
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { getErrorText } from '../error/errorHelper.js';
 import { showPrompt } from './promptHelper.js';
 
 const COINS_TEXT = /^(your coins:\s*)\d+$/i;
+
+const CATALOG_IGLOO_TYPES = {
+    Furniture: "furniture",
+    IglooUpgrade: "igloo",
+    IglooFloor: "floor"
+};
+
+const IGLOO_ITEMS = {
+    furniture: { style: "shop", icon: "furniture", label: "furniture", found: "Would you like to pick it up?" },
+    igloo: { style: "question", icon: null, label: "igloos", found: "Would you like to upgrade your igloo?" },
+    floor: { style: "question", icon: null, label: "flooring", found: "Would you like to pick it up?" }
+};
 
 export function buyItem(itemId) {
     sendBuyItemPacket(itemId, false);
@@ -27,6 +40,51 @@ export function showBuyItemPrompt(item, bought) {
 
 export function showBuyItemError(errorKey) {
     showPrompt("warn", getErrorText(errorKey, { "%type%": "this item" }));
+}
+
+export function buyIglooItem(catalogType, itemId) {
+    sendBuyIglooItemPacket(CATALOG_IGLOO_TYPES[catalogType], itemId, false);
+}
+
+function confirmBuyIglooItem(item) {
+    showPrompt("wait");
+    sendBuyIglooItemPacket(item.type, item.id, true);
+}
+
+export function showBuyIglooItemPrompt(item, bought) {
+    if(bought) {
+        showPrompt("ok", `${item.name}\nhas been added to your inventory.`);
+        return;
+    }
+
+    const igloo = IGLOO_ITEMS[item.type];
+    showPrompt(igloo.style, getIglooBuyMessage(item, igloo), item.id, () => confirmBuyIglooItem(item), igloo.icon);
+}
+
+export function showBuyIglooItemError(errorKey, item) {
+    showPrompt("warn", getErrorText(errorKey, { "%type%": IGLOO_ITEMS[item?.type]?.label ?? "this item" }));
+}
+
+export function handleBuyResponse(packet, showError, showResult) {
+    ClientPenguin.getClient().setCoins(packet.coins);
+    refreshCoinTexts();
+
+    if(!packet.success) {
+        showError(packet.errorKey, packet.item);
+        return;
+    }
+
+    showResult(packet.item, packet.bought);
+}
+
+function getIglooBuyMessage(item, igloo) {
+    if(item.cost === 0) {
+        return `You have found a ${item.name}.\n${igloo.found}`;
+    }
+
+    const coins = ClientPenguin.getClient().getCoins();
+
+    return `Would you like to buy ${item.name} for ${item.cost} coins. You currently have ${coins} coins.`;
 }
 
 function getBuyMessage(item) {

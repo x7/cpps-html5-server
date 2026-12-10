@@ -41,6 +41,7 @@ public class Disconnect {
             world.getRoomManager().removePlayer(room, room.getPlayerByUsername(username));
         }
 
+        world.getRoomManager().setIglooOpen(username, false);
         messagingTemplate.convertAndSend(world.getTopic("disconnect"), Optional.of(a));
         FriendManager.clearRequests(world, username);
         world.getStampManager().forget(username);

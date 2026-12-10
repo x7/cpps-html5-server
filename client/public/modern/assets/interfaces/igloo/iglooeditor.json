@@ -1,0 +1,1391 @@
+{
+ "textures": [
+  {
+   "image": "iglooeditor-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 4096,
+    "h": 1820
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "iglooeditor/roomFurnitureCatalogButton",
+     "frame": {
+      "x": 3949,
+      "y": 388,
+      "w": 113,
+      "h": 113
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 41,
+      "y": 0,
+      "w": 113,
+      "h": 113
+     },
+     "sourceSize": {
+      "w": 154,
+      "h": 116
+     }
+    },
+    {
+     "filename": "iglooeditor/roomFurnitureCatalogButtonOver",
+     "frame": {
+      "x": 3793,
+      "y": 388,
+      "w": 154,
+      "h": 116
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 154,
+      "h": 116
+     },
+     "sourceSize": {
+      "w": 154,
+      "h": 116
+     }
+    },
+    {
+     "filename": "iglooeditor/roomFurnitureCatalogButtonDown",
+     "frame": {
+      "x": 3793,
+      "y": 388,
+      "w": 154,
+      "h": 116
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 154,
+      "h": 116
+     },
+     "sourceSize": {
+      "w": 154,
+      "h": 116
+     }
+    },
+    {
+     "filename": "iglooeditor/roomViewerButton",
+     "frame": {
+      "x": 4002,
+      "y": 604,
+      "w": 90,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 5,
+      "y": 5,
+      "w": 90,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 99,
+      "h": 99
+     }
+    },
+    {
+     "filename": "iglooeditor/roomViewerButtonOver",
+     "frame": {
+      "x": 3949,
+      "y": 503,
+      "w": 99,
+      "h": 99
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 99,
+      "h": 99
+     },
+     "sourceSize": {
+      "w": 99,
+      "h": 99
+     }
+    },
+    {
+     "filename": "iglooeditor/roomViewerButtonDown",
+     "frame": {
+      "x": 3742,
+      "y": 506,
+      "w": 99,
+      "h": 99
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 99,
+      "h": 99
+     },
+     "sourceSize": {
+      "w": 99,
+      "h": 99
+     }
+    },
+    {
+     "filename": "iglooeditor/editorFurnitureCatalogButton",
+     "frame": {
+      "x": 3949,
+      "y": 388,
+      "w": 113,
+      "h": 113
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 41,
+      "y": 0,
+      "w": 113,
+      "h": 113
+     },
+     "sourceSize": {
+      "w": 154,
+      "h": 116
+     }
+    },
+    {
+     "filename": "iglooeditor/editorFurnitureCatalogButtonOver",
+     "frame": {
+      "x": 3793,
+      "y": 388,
+      "w": 154,
+      "h": 116
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 154,
+      "h": 116
+     },
+     "sourceSize": {
+      "w": 154,
+      "h": 116
+     }
+    },
+    {
+     "filename": "iglooeditor/editorFurnitureCatalogButtonDown",
+     "frame": {
+      "x": 3793,
+      "y": 388,
+      "w": 154,
+      "h": 116
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 154,
+      "h": 116
+     },
+     "sourceSize": {
+      "w": 154,
+      "h": 116
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarSideBarArt1",
+     "frame": {
+      "x": 3793,
+      "y": 0,
+      "w": 194,
+      "h": 386
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 194,
+      "h": 386
+     },
+     "sourceSize": {
+      "w": 194,
+      "h": 386
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarSideBarMusicButtonArt1",
+     "frame": {
+      "x": 3065,
+      "y": 969,
+      "w": 120,
+      "h": 83
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 120,
+      "h": 83
+     },
+     "sourceSize": {
+      "w": 120,
+      "h": 83
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarSideBarHideShowButtonButton1",
+     "frame": {
+      "x": 3355,
+      "y": 969,
+      "w": 135,
+      "h": 44
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 135,
+      "h": 44
+     },
+     "sourceSize": {
+      "w": 135,
+      "h": 44
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarSideBarHideShowButtonButton1Over",
+     "frame": {
+      "x": 3355,
+      "y": 969,
+      "w": 135,
+      "h": 44
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 135,
+      "h": 44
+     },
+     "sourceSize": {
+      "w": 135,
+      "h": 44
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarSideBarHideShowButtonButton1Down",
+     "frame": {
+      "x": 3355,
+      "y": 969,
+      "w": 135,
+      "h": 44
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 135,
+      "h": 44
+     },
+     "sourceSize": {
+      "w": 135,
+      "h": 44
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarSideBarHideShowButtonArt1",
+     "frame": {
+      "x": 3843,
+      "y": 587,
+      "w": 41,
+      "h": 16
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 41,
+      "h": 16
+     },
+     "sourceSize": {
+      "w": 41,
+      "h": 16
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneAllTabFrame1",
+     "frame": {
+      "x": 3162,
+      "y": 883,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneAllTabFrame2",
+     "frame": {
+      "x": 3279,
+      "y": 883,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 13,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneLocationTabFrame1",
+     "frame": {
+      "x": 3396,
+      "y": 883,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneLocationTabFrame2",
+     "frame": {
+      "x": 3513,
+      "y": 883,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 13,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneIglooBuildingTabFrame1",
+     "frame": {
+      "x": 3630,
+      "y": 883,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneIglooBuildingTabFrame2",
+     "frame": {
+      "x": 3747,
+      "y": 883,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 13,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneRoomTabFrame1",
+     "frame": {
+      "x": 3044,
+      "y": 883,
+      "w": 116,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 116,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 116,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneRoomTabFrame2",
+     "frame": {
+      "x": 2594,
+      "y": 962,
+      "w": 116,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 13,
+      "w": 116,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 116,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneFlooringTabFrame1",
+     "frame": {
+      "x": 2712,
+      "y": 962,
+      "w": 116,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 116,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 116,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneFlooringTabFrame2",
+     "frame": {
+      "x": 2830,
+      "y": 962,
+      "w": 116,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 13,
+      "w": 116,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 116,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneWallTabFrame1",
+     "frame": {
+      "x": 3864,
+      "y": 883,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneWallTabFrame2",
+     "frame": {
+      "x": 2948,
+      "y": 969,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 13,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPanePetsTabFrame1",
+     "frame": {
+      "x": 2594,
+      "y": 1048,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPanePetsTabFrame2",
+     "frame": {
+      "x": 2711,
+      "y": 1048,
+      "w": 115,
+      "h": 84
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 13,
+      "w": 115,
+      "h": 84
+     },
+     "sourceSize": {
+      "w": 115,
+      "h": 97
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarTabPaneArt1",
+     "frame": {
+      "x": 1072,
+      "y": 962,
+      "w": 1520,
+      "h": 187
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 187
+     },
+     "sourceSize": {
+      "w": 1520,
+      "h": 187
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarCloseButtonButton",
+     "frame": {
+      "x": 3989,
+      "y": 318,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarCloseButtonButtonOver",
+     "frame": {
+      "x": 2828,
+      "y": 1048,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarCloseButtonButtonDown",
+     "frame": {
+      "x": 2886,
+      "y": 1048,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarCloseButtonArt1",
+     "frame": {
+      "x": 3742,
+      "y": 472,
+      "w": 32,
+      "h": 32
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 32
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 32
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarBuyMoreFurnitureFrame2",
+     "frame": {
+      "x": 3044,
+      "y": 791,
+      "w": 534,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 534,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 602,
+      "h": 90
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarBuyMoreFurnitureFrame3",
+     "frame": {
+      "x": 3601,
+      "y": 699,
+      "w": 482,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 482,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 602,
+      "h": 90
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarBuyMoreFurnitureFrame4",
+     "frame": {
+      "x": 3580,
+      "y": 791,
+      "w": 514,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 514,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 602,
+      "h": 90
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarBuyMoreFurnitureFrame5",
+     "frame": {
+      "x": 3044,
+      "y": 699,
+      "w": 555,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 555,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 602,
+      "h": 90
+     }
+    },
+    {
+     "filename": "iglooeditor/editorTopBarBuyMoreFurnitureFrame6",
+     "frame": {
+      "x": 3398,
+      "y": 607,
+      "w": 602,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 602,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 602,
+      "h": 90
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuArt1",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 960
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 960
+     },
+     "sourceSize": {
+      "w": 1520,
+      "h": 960
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuGoToButton",
+     "frame": {
+      "x": 3722,
+      "y": 969,
+      "w": 227,
+      "h": 43
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 227,
+      "h": 43
+     },
+     "sourceSize": {
+      "w": 228,
+      "h": 43
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuGoToButtonOver",
+     "frame": {
+      "x": 3492,
+      "y": 1014,
+      "w": 227,
+      "h": 43
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 227,
+      "h": 43
+     },
+     "sourceSize": {
+      "w": 228,
+      "h": 43
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuGoToButtonDown",
+     "frame": {
+      "x": 3492,
+      "y": 969,
+      "w": 228,
+      "h": 43
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 43
+     },
+     "sourceSize": {
+      "w": 228,
+      "h": 43
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuArt2",
+     "frame": {
+      "x": 0,
+      "y": 962,
+      "w": 1070,
+      "h": 856
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1070,
+      "h": 856
+     },
+     "sourceSize": {
+      "w": 1070,
+      "h": 856
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuArt3",
+     "frame": {
+      "x": 2944,
+      "y": 1059,
+      "w": 575,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 575,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 575,
+      "h": 29
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuCloseButton",
+     "frame": {
+      "x": 3245,
+      "y": 969,
+      "w": 54,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 54,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 54,
+      "h": 54
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuCloseButtonOver",
+     "frame": {
+      "x": 3245,
+      "y": 969,
+      "w": 54,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 54,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 54,
+      "h": 54
+     }
+    },
+    {
+     "filename": "iglooeditor/editorMusicMenuCloseButtonDown",
+     "frame": {
+      "x": 3245,
+      "y": 969,
+      "w": 54,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 54,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 54,
+      "h": 54
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerArt1",
+     "frame": {
+      "x": 1522,
+      "y": 0,
+      "w": 1520,
+      "h": 960
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 960
+     },
+     "sourceSize": {
+      "w": 1520,
+      "h": 960
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewEditButton",
+     "frame": {
+      "x": 3989,
+      "y": 0,
+      "w": 104,
+      "h": 104
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 104,
+      "h": 104
+     },
+     "sourceSize": {
+      "w": 104,
+      "h": 104
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewEditButtonOver",
+     "frame": {
+      "x": 3989,
+      "y": 106,
+      "w": 104,
+      "h": 104
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 104,
+      "h": 104
+     },
+     "sourceSize": {
+      "w": 104,
+      "h": 104
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewEditButtonDown",
+     "frame": {
+      "x": 3989,
+      "y": 212,
+      "w": 104,
+      "h": 104
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 104,
+      "h": 104
+     },
+     "sourceSize": {
+      "w": 104,
+      "h": 104
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewAccessToggleButtonArt1",
+     "frame": {
+      "x": 3398,
+      "y": 472,
+      "w": 342,
+      "h": 105
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 342,
+      "h": 105
+     },
+     "sourceSize": {
+      "w": 342,
+      "h": 105
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewAccessToggleButtonSliderButton1",
+     "frame": {
+      "x": 3843,
+      "y": 506,
+      "w": 78,
+      "h": 79
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 79
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 79
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewAccessToggleButtonSliderButton1Over",
+     "frame": {
+      "x": 3981,
+      "y": 883,
+      "w": 78,
+      "h": 79
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 79
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 79
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewAccessToggleButtonSliderButton1Down",
+     "frame": {
+      "x": 3981,
+      "y": 964,
+      "w": 78,
+      "h": 79
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 79
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 79
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewAccessToggleButtonSliderArt1",
+     "frame": {
+      "x": 3301,
+      "y": 969,
+      "w": 52,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 52,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 52,
+      "h": 49
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerIglooDetailsViewArt1",
+     "frame": {
+      "x": 3044,
+      "y": 472,
+      "w": 352,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 352,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 352,
+      "h": 221
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerArt2",
+     "frame": {
+      "x": 3044,
+      "y": 0,
+      "w": 747,
+      "h": 470
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 747,
+      "h": 470
+     },
+     "sourceSize": {
+      "w": 747,
+      "h": 470
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerCloseButton",
+     "frame": {
+      "x": 3187,
+      "y": 969,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerCloseButtonOver",
+     "frame": {
+      "x": 3187,
+      "y": 969,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    },
+    {
+     "filename": "iglooeditor/viewerCloseButtonDown",
+     "frame": {
+      "x": 3187,
+      "y": 969,
+      "w": 56,
+      "h": 56
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 56
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 56
+     }
+    }
+   ]
+  },
+  {
+   "image": "iglooeditor-1.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 203,
+    "h": 216
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "iglooeditor/roomBackyardButton",
+     "frame": {
+      "x": 107,
+      "y": 0,
+      "w": 96,
+      "h": 97
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 4,
+      "y": 6,
+      "w": 96,
+      "h": 97
+     },
+     "sourceSize": {
+      "w": 105,
+      "h": 107
+     }
+    },
+    {
+     "filename": "iglooeditor/roomBackyardButtonDown",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 105,
+      "h": 107
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 105,
+      "h": 107
+     },
+     "sourceSize": {
+      "w": 105,
+      "h": 107
+     }
+    },
+    {
+     "filename": "iglooeditor/roomBackyardButtonOver",
+     "frame": {
+      "x": 0,
+      "y": 109,
+      "w": 105,
+      "h": 107
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 105,
+      "h": 107
+     },
+     "sourceSize": {
+      "w": 105,
+      "h": 107
+     }
+    }
+   ]
+  }
+ ]
+}

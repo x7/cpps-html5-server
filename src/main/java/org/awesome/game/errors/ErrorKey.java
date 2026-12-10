@@ -44,6 +44,7 @@ public enum ErrorKey {
     ROOM_FULL("room_full"),
     GAME_FULL("game_full"),
     PLAYER_IN_ROOM("player_in_room"),
+    IGLOO_CLOSED("igloo_closed"),
 
     // Moderation errors
     KICK("kick"),
@@ -68,6 +69,8 @@ public enum ErrorKey {
     NOT_ENOUGH_MEDALS("not_enough_medals"),
     ITEM_IN_HOUSE("item_in_house"),
     ITEM_NOT_EXIST("item_not_exist"),
+    DUPLICATE_IGLOO("duplicate_igloo"),
+    DUPLICATE_FLOOR("duplicate_floor"),
 
     // Buddies, puffles, igloo and stamps errors
     BUDDY_LIMIT("buddy_limit"),

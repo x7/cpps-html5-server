@@ -1,0 +1,1926 @@
+{
+ "textures": [
+  {
+   "image": "igloomap-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 4096,
+    "h": 962
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "igloomap/mapArt1",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 960
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1520,
+      "h": 960
+     },
+     "sourceSize": {
+      "w": 1520,
+      "h": 960
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardArt1",
+     "frame": {
+      "x": 1984,
+      "y": 0,
+      "w": 1139,
+      "h": 766
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1139,
+      "h": 766
+     },
+     "sourceSize": {
+      "w": 1139,
+      "h": 766
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo26",
+     "frame": {
+      "x": 3614,
+      "y": 618,
+      "w": 79,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 79,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 79,
+      "h": 72
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo7",
+     "frame": {
+      "x": 3695,
+      "y": 691,
+      "w": 78,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 72
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo11",
+     "frame": {
+      "x": 3976,
+      "y": 759,
+      "w": 78,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 72
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo4",
+     "frame": {
+      "x": 3989,
+      "y": 684,
+      "w": 79,
+      "h": 73
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 79,
+      "h": 73
+     },
+     "sourceSize": {
+      "w": 79,
+      "h": 73
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo13",
+     "frame": {
+      "x": 3814,
+      "y": 690,
+      "w": 79,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 79,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 79,
+      "h": 72
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo12",
+     "frame": {
+      "x": 3895,
+      "y": 690,
+      "w": 79,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 79,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 79,
+      "h": 72
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo25",
+     "frame": {
+      "x": 3775,
+      "y": 764,
+      "w": 78,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 72
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo2",
+     "frame": {
+      "x": 3987,
+      "y": 360,
+      "w": 88,
+      "h": 81
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 81
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 81
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo10",
+     "frame": {
+      "x": 3949,
+      "y": 0,
+      "w": 98,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 98,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 98,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo14",
+     "frame": {
+      "x": 3987,
+      "y": 443,
+      "w": 88,
+      "h": 81
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 81
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 81
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo3",
+     "frame": {
+      "x": 3850,
+      "y": 93,
+      "w": 88,
+      "h": 82
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 82
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 82
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo1",
+     "frame": {
+      "x": 3842,
+      "y": 450,
+      "w": 88,
+      "h": 81
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 81
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 81
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo0",
+     "frame": {
+      "x": 3687,
+      "y": 452,
+      "w": 88,
+      "h": 81
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 81
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 81
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo27",
+     "frame": {
+      "x": 3752,
+      "y": 368,
+      "w": 88,
+      "h": 82
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 82
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 82
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo22",
+     "frame": {
+      "x": 3554,
+      "y": 508,
+      "w": 88,
+      "h": 81
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 81
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 81
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo21",
+     "frame": {
+      "x": 3932,
+      "y": 526,
+      "w": 88,
+      "h": 81
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 81
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 81
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo9",
+     "frame": {
+      "x": 3777,
+      "y": 533,
+      "w": 88,
+      "h": 81
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 81
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 81
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo5",
+     "frame": {
+      "x": 3554,
+      "y": 329,
+      "w": 97,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 97,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 97,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo8",
+     "frame": {
+      "x": 3949,
+      "y": 92,
+      "w": 98,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 98,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 98,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo6",
+     "frame": {
+      "x": 3850,
+      "y": 184,
+      "w": 98,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 98,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 98,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo23",
+     "frame": {
+      "x": 3855,
+      "y": 764,
+      "w": 78,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 72
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo24",
+     "frame": {
+      "x": 3734,
+      "y": 616,
+      "w": 78,
+      "h": 73
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 78,
+      "h": 73
+     },
+     "sourceSize": {
+      "w": 78,
+      "h": 73
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo15",
+     "frame": {
+      "x": 3644,
+      "y": 535,
+      "w": 88,
+      "h": 81
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 81
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 81
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo16",
+     "frame": {
+      "x": 3653,
+      "y": 329,
+      "w": 97,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 97,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 97,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo29",
+     "frame": {
+      "x": 3987,
+      "y": 276,
+      "w": 88,
+      "h": 82
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 88,
+      "h": 82
+     },
+     "sourceSize": {
+      "w": 88,
+      "h": 82
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo28",
+     "frame": {
+      "x": 3950,
+      "y": 184,
+      "w": 98,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 98,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 98,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo18",
+     "frame": {
+      "x": 3554,
+      "y": 237,
+      "w": 98,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 98,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 98,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo17",
+     "frame": {
+      "x": 3850,
+      "y": 0,
+      "w": 97,
+      "h": 91
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 97,
+      "h": 91
+     },
+     "sourceSize": {
+      "w": 97,
+      "h": 91
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo20",
+     "frame": {
+      "x": 3654,
+      "y": 237,
+      "w": 98,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 98,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 98,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardIgloosIgloo19",
+     "frame": {
+      "x": 3754,
+      "y": 276,
+      "w": 98,
+      "h": 90
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 98,
+      "h": 90
+     },
+     "sourceSize": {
+      "w": 98,
+      "h": 90
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame1",
+     "frame": {
+      "x": 3708,
+      "y": 838,
+      "w": 72,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 4,
+      "y": 10,
+      "w": 72,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame2",
+     "frame": {
+      "x": 3632,
+      "y": 827,
+      "w": 74,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 10,
+      "w": 74,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame3",
+     "frame": {
+      "x": 3554,
+      "y": 823,
+      "w": 76,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 2,
+      "y": 10,
+      "w": 76,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame4",
+     "frame": {
+      "x": 3677,
+      "y": 765,
+      "w": 78,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 1,
+      "y": 10,
+      "w": 78,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame5",
+     "frame": {
+      "x": 3595,
+      "y": 761,
+      "w": 80,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 10,
+      "w": 80,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame6",
+     "frame": {
+      "x": 3474,
+      "y": 804,
+      "w": 78,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 1,
+      "y": 10,
+      "w": 78,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame7",
+     "frame": {
+      "x": 1786,
+      "y": 790,
+      "w": 72,
+      "h": 59
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 4,
+      "y": 10,
+      "w": 72,
+      "h": 59
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame8",
+     "frame": {
+      "x": 1724,
+      "y": 790,
+      "w": 60,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 10,
+      "w": 60,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame9",
+     "frame": {
+      "x": 3867,
+      "y": 615,
+      "w": 60,
+      "h": 73
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 3,
+      "w": 60,
+      "h": 73
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame10",
+     "frame": {
+      "x": 3867,
+      "y": 533,
+      "w": 60,
+      "h": 80
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 0,
+      "w": 60,
+      "h": 80
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame11",
+     "frame": {
+      "x": 3777,
+      "y": 452,
+      "w": 60,
+      "h": 79
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 0,
+      "w": 60,
+      "h": 79
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame12",
+     "frame": {
+      "x": 4022,
+      "y": 606,
+      "w": 60,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 2,
+      "w": 60,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame13",
+     "frame": {
+      "x": 3935,
+      "y": 833,
+      "w": 59,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 4,
+      "w": 59,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame14",
+     "frame": {
+      "x": 3595,
+      "y": 692,
+      "w": 59,
+      "h": 67
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 6,
+      "w": 59,
+      "h": 67
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame15",
+     "frame": {
+      "x": 3534,
+      "y": 738,
+      "w": 59,
+      "h": 61
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 9,
+      "w": 59,
+      "h": 61
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame16",
+     "frame": {
+      "x": 1660,
+      "y": 790,
+      "w": 62,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 9,
+      "y": 10,
+      "w": 62,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame17",
+     "frame": {
+      "x": 1592,
+      "y": 790,
+      "w": 66,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 7,
+      "y": 10,
+      "w": 66,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame18",
+     "frame": {
+      "x": 1522,
+      "y": 790,
+      "w": 68,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 6,
+      "y": 10,
+      "w": 68,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame19",
+     "frame": {
+      "x": 3855,
+      "y": 838,
+      "w": 70,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 5,
+      "y": 10,
+      "w": 70,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapPostcardProgressIndicatorFrame20",
+     "frame": {
+      "x": 3782,
+      "y": 838,
+      "w": 71,
+      "h": 60
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 4,
+      "y": 10,
+      "w": 71,
+      "h": 60
+     },
+     "sourceSize": {
+      "w": 80,
+      "h": 80
+     }
+    },
+    {
+     "filename": "igloomap/mapListArt1",
+     "frame": {
+      "x": 1522,
+      "y": 0,
+      "w": 460,
+      "h": 788
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 460,
+      "h": 788
+     },
+     "sourceSize": {
+      "w": 460,
+      "h": 788
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneTab2Art1",
+     "frame": {
+      "x": 3854,
+      "y": 276,
+      "w": 131,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 131,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 131,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneTab1Art1",
+     "frame": {
+      "x": 3854,
+      "y": 363,
+      "w": 131,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 131,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 131,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneTab0Art1",
+     "frame": {
+      "x": 3554,
+      "y": 421,
+      "w": 131,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 131,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 131,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneArt1",
+     "frame": {
+      "x": 3125,
+      "y": 0,
+      "w": 427,
+      "h": 618
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 427,
+      "h": 618
+     },
+     "sourceSize": {
+      "w": 427,
+      "h": 618
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSelectedTabArt1",
+     "frame": {
+      "x": 3115,
+      "y": 807,
+      "w": 131,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 131,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 131,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame1",
+     "frame": {
+      "x": 2787,
+      "y": 768,
+      "w": 66,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 5,
+      "y": 10,
+      "w": 66,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame2",
+     "frame": {
+      "x": 2716,
+      "y": 768,
+      "w": 69,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 4,
+      "y": 10,
+      "w": 69,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame3",
+     "frame": {
+      "x": 2568,
+      "y": 768,
+      "w": 72,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 2,
+      "y": 10,
+      "w": 72,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame4",
+     "frame": {
+      "x": 2491,
+      "y": 768,
+      "w": 75,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 1,
+      "y": 10,
+      "w": 75,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame5",
+     "frame": {
+      "x": 2333,
+      "y": 768,
+      "w": 77,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 10,
+      "w": 77,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame6",
+     "frame": {
+      "x": 2412,
+      "y": 768,
+      "w": 77,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 10,
+      "w": 77,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame7",
+     "frame": {
+      "x": 2642,
+      "y": 768,
+      "w": 72,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 2,
+      "y": 10,
+      "w": 72,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame8",
+     "frame": {
+      "x": 2990,
+      "y": 768,
+      "w": 61,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 8,
+      "y": 10,
+      "w": 61,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame9",
+     "frame": {
+      "x": 3125,
+      "y": 620,
+      "w": 59,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 9,
+      "y": 5,
+      "w": 59,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame10",
+     "frame": {
+      "x": 3554,
+      "y": 591,
+      "w": 58,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 9,
+      "y": 1,
+      "w": 58,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame11",
+     "frame": {
+      "x": 4022,
+      "y": 526,
+      "w": 58,
+      "h": 78
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 9,
+      "y": 0,
+      "w": 58,
+      "h": 78
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame12",
+     "frame": {
+      "x": 3929,
+      "y": 609,
+      "w": 58,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 9,
+      "y": 1,
+      "w": 58,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame13",
+     "frame": {
+      "x": 3996,
+      "y": 833,
+      "w": 58,
+      "h": 72
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 9,
+      "y": 3,
+      "w": 58,
+      "h": 72
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame14",
+     "frame": {
+      "x": 3186,
+      "y": 620,
+      "w": 58,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 9,
+      "y": 5,
+      "w": 58,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame15",
+     "frame": {
+      "x": 3474,
+      "y": 738,
+      "w": 58,
+      "h": 64
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 9,
+      "y": 7,
+      "w": 58,
+      "h": 64
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame16",
+     "frame": {
+      "x": 1860,
+      "y": 790,
+      "w": 57,
+      "h": 59
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 10,
+      "y": 9,
+      "w": 57,
+      "h": 59
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame17",
+     "frame": {
+      "x": 3053,
+      "y": 768,
+      "w": 60,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 8,
+      "y": 10,
+      "w": 60,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame18",
+     "frame": {
+      "x": 1919,
+      "y": 790,
+      "w": 63,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 7,
+      "y": 10,
+      "w": 63,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame19",
+     "frame": {
+      "x": 2923,
+      "y": 768,
+      "w": 65,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 6,
+      "y": 10,
+      "w": 65,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListTabPaneSpinningArrowClipFrame20",
+     "frame": {
+      "x": 2855,
+      "y": 768,
+      "w": 66,
+      "h": 58
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 5,
+      "y": 10,
+      "w": 66,
+      "h": 58
+     },
+     "sourceSize": {
+      "w": 77,
+      "h": 78
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerBackground",
+     "frame": {
+      "x": 3246,
+      "y": 669,
+      "w": 347,
+      "h": 67
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 347,
+      "h": 67
+     },
+     "sourceSize": {
+      "w": 347,
+      "h": 67
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerBackgroundOver",
+     "frame": {
+      "x": 3125,
+      "y": 738,
+      "w": 347,
+      "h": 67
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 347,
+      "h": 67
+     },
+     "sourceSize": {
+      "w": 347,
+      "h": 67
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerBackgroundDown",
+     "frame": {
+      "x": 1984,
+      "y": 768,
+      "w": 347,
+      "h": 67
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 347,
+      "h": 67
+     },
+     "sourceSize": {
+      "w": 347,
+      "h": 67
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerStarIcon",
+     "frame": {
+      "x": 3734,
+      "y": 577,
+      "w": 39,
+      "h": 37
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 37
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 37
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerEveryoneIcon",
+     "frame": {
+      "x": 3734,
+      "y": 535,
+      "w": 40,
+      "h": 40
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 40,
+      "h": 40
+     },
+     "sourceSize": {
+      "w": 40,
+      "h": 40
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerFriendsIcon",
+     "frame": {
+      "x": 3656,
+      "y": 692,
+      "w": 37,
+      "h": 37
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 37,
+      "h": 37
+     },
+     "sourceSize": {
+      "w": 37,
+      "h": 37
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerBestFriendsIcon",
+     "frame": {
+      "x": 3614,
+      "y": 591,
+      "w": 25,
+      "h": 25
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 25,
+      "h": 25
+     },
+     "sourceSize": {
+      "w": 25,
+      "h": 25
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerPenguinIcon",
+     "frame": {
+      "x": 3687,
+      "y": 421,
+      "w": 25,
+      "h": 29
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 25,
+      "h": 29
+     },
+     "sourceSize": {
+      "w": 25,
+      "h": 29
+     }
+    },
+    {
+     "filename": "igloomap/mapListLocalPlayerLockIcon",
+     "frame": {
+      "x": 4070,
+      "y": 684,
+      "w": 24,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 24,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloomap/mapCloseButton",
+     "frame": {
+      "x": 3814,
+      "y": 616,
+      "w": 48,
+      "h": 48
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+     },
+     "sourceSize": {
+      "w": 48,
+      "h": 48
+     }
+    },
+    {
+     "filename": "igloomap/mapCloseButtonOver",
+     "frame": {
+      "x": 3932,
+      "y": 450,
+      "w": 48,
+      "h": 48
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+     },
+     "sourceSize": {
+      "w": 48,
+      "h": 48
+     }
+    },
+    {
+     "filename": "igloomap/mapCloseButtonDown",
+     "frame": {
+      "x": 3248,
+      "y": 807,
+      "w": 48,
+      "h": 48
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 48
+     },
+     "sourceSize": {
+      "w": 48,
+      "h": 48
+     }
+    },
+    {
+     "filename": "igloomap/mapArt2",
+     "frame": {
+      "x": 3554,
+      "y": 0,
+      "w": 294,
+      "h": 235
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 294,
+      "h": 235
+     },
+     "sourceSize": {
+      "w": 294,
+      "h": 235
+     }
+    }
+   ]
+  }
+ ]
+}

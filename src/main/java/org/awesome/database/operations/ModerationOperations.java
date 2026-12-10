@@ -96,12 +96,16 @@ public class ModerationOperations {
     }
 
     public static boolean addBan(int penguinId, String moderator, String reason, Integer hours) {
+        return addBan(Database.MODERN, penguinId, moderator, reason, hours);
+    }
+
+    public static boolean addBan(String schema, int penguinId, String moderator, String reason, Integer hours) {
         Timestamp expires = null;
         if(hours != null) {
             expires = Timestamp.from(Instant.now().plusSeconds(hours * 3600L));
         }
 
-        return update("INSERT INTO bans (penguin_id, moderator, reason, expires_at) VALUES (?, ?, ?, ?)", penguinId, moderator, reason, expires);
+        return update(Database.getDatabase(schema), "INSERT INTO bans (penguin_id, moderator, reason, expires_at) VALUES (?, ?, ?, ?)", penguinId, moderator, reason, expires);
     }
 
     public static boolean revokeBans(int penguinId, String moderator) {
@@ -109,7 +113,11 @@ public class ModerationOperations {
     }
 
     public static void addLog(String moderator, String action, String target, String details) {
-        update("INSERT INTO moderation_log (moderator, action, target, details) VALUES (?, ?, ?, ?)", moderator, action, target, details);
+        addLog(Database.MODERN, moderator, action, target, details);
+    }
+
+    public static void addLog(String schema, String moderator, String action, String target, String details) {
+        update(Database.getDatabase(schema), "INSERT INTO moderation_log (moderator, action, target, details) VALUES (?, ?, ?, ?)", moderator, action, target, details);
     }
 
     public static List<Map<String, Object>> getLog(String action, String search, int beforeId, int limit) {

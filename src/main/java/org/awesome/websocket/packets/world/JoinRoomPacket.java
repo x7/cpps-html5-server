@@ -2,6 +2,9 @@ package org.awesome.websocket.packets.world;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.database.operations.FriendOperations;
+import org.awesome.database.operations.IglooLayoutOperations;
+import org.awesome.database.operations.IglooOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
@@ -46,11 +49,17 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         if(room == null || !room.isAvailable()) {
-            Map<String, Object> response = new HashMap<>();
-            response.put("packet", "join_room");
-            response.put("success", false);
-            response.put("errorKey", ErrorKey.ROOM_NOT_AVAILABLE.getKey());
-            messagingTemplate.convertAndSendToUser(user, "/queue/join_room", response);
+            sendJoinError(messagingTemplate, user, ErrorKey.ROOM_NOT_AVAILABLE);
+            return;
+        }
+
+        if(world == GameWorld.MODERN && RoomManager.isIgloo(roomId) && !canVisitIgloo(world, RoomManager.getRoomOwner(roomId), penguin)) {
+            sendJoinError(messagingTemplate, user, ErrorKey.IGLOO_CLOSED);
+            return;
+        }
+
+        if(RoomManager.isBackyard(roomId) && !RoomManager.getRoomOwner(roomId).equals(penguin.getUsername())) {
+            sendJoinError(messagingTemplate, user, ErrorKey.ROOM_NOT_AVAILABLE);
             return;
         }
 
@@ -93,6 +102,10 @@ public class JoinRoomPacket implements PacketHandler {
         returnData.put("items", player.getItems());
         returnData.put("coins", penguin.getCoins());
         returnData.put("users", players.stream().filter(other -> !other.getUsername().equals(username)).toList());
+        if(RoomManager.isIgloo(roomId)) {
+            returnData.put("igloo", IglooOperations.getIgloo(world.getSchema(), RoomManager.getRoomOwner(roomId)));
+        }
+
         response.put("data", returnData);
 
         System.out.println("sent join room packet for " + penguinData.get("username"));
@@ -101,17 +114,41 @@ public class JoinRoomPacket implements PacketHandler {
         world.getStampManager().onJoinRoom(world, username, room, messagingTemplate);
     }
 
+    private void sendJoinError(SimpMessagingTemplate messagingTemplate, String user, ErrorKey errorKey) {
+        Map<String, Object> response = new HashMap<>();
+        response.put("packet", "join_room");
+        response.put("success", false);
+        response.put("errorKey", errorKey.getKey());
+        messagingTemplate.convertAndSendToUser(user, "/queue/join_room", response);
+    }
+
+    private boolean canVisitIgloo(GameWorld world, String owner, PenguinData visitor) {
+        if(owner.equals(visitor.getUsername())) {
+            return true;
+        }
+
+        boolean locked = (boolean) IglooLayoutOperations.getActiveLayout(world.getSchema(), owner).get("locked");
+        if(!locked) {
+            return true;
+        }
+
+        PenguinData ownerPenguin = PenguinOperations.getPenguinByUsername(world.getSchema(), owner);
+
+        return ownerPenguin != null && FriendOperations.isFriend(world.getSchema(), ownerPenguin.getId(), visitor.getId());
+    }
+
     private String getRoomId(GameWorld world, String roomId) {
-        if(!RoomManager.isIgloo(roomId)) {
+        String prefix = RoomManager.getRoomPrefix(roomId);
+        if(prefix == null) {
             return roomId;
         }
 
-        PenguinData owner = PenguinOperations.getPenguinByUsername(world.getSchema(), RoomManager.getIglooOwner(roomId));
+        PenguinData owner = PenguinOperations.getPenguinByUsername(world.getSchema(), RoomManager.getRoomOwner(roomId));
         if(owner == null) {
             return null;
         }
 
-        return RoomManager.IGLOO_PREFIX + owner.getUsername();
+        return prefix + owner.getUsername();
     }
 
     private Integer toInt(Object value) {

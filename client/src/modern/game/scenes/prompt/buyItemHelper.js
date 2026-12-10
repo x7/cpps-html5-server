@@ -1,9 +1,25 @@
 import { getSceneManager } from "../../../main";
 import { sendBuyItemPacket } from "../../../network/packets/penguin/buyItemPacket";
+import { sendBuyIglooItemPacket } from "../../../network/packets/world/iglooPacket";
+import { displayError } from "../error/errorHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
-import { SCENE_BUY_ITEM_PROMPT } from "../sceneNames";
+import { SCENE_BUY_ITEM_PROMPT, SCENE_GAME_PROMPT } from "../sceneNames";
 
 const COINS_TEXT = /^(Your [Cc]oins:\s*)[\d,]+$/;
+
+const CATALOG_IGLOO_TYPES = {
+    Furniture: "furniture",
+    IglooUpgrade: "igloo",
+    IglooFloor: "floor",
+    IglooLocation: "location"
+};
+
+const IGLOO_ITEMS = {
+    furniture: { label: "furniture", icons: "assets/furniture/icons_large", found: "Would you like to pick it up?" },
+    igloo: { label: "igloos", icons: null, found: "Would you like to upgrade your igloo?" },
+    floor: { label: "flooring", icons: null, found: "Would you like to pick it up?" },
+    location: { label: "locations", icons: null, found: "Would you like to pick it up?" }
+};
 
 export function buyItem(itemId) {
     sendBuyItemPacket(itemId, false);
@@ -22,9 +38,34 @@ export function showBuyItemPrompt(item, bought) {
     getSceneManager().launch(SCENE_BUY_ITEM_PROMPT, { item: item, message: getBuyMessage(item), onConfirm: confirmBuyItem });
 }
 
-function getBuyMessage(item) {
+export function buyIglooItem(catalogType, itemId) {
+    sendBuyIglooItemPacket(CATALOG_IGLOO_TYPES[catalogType], itemId, false);
+}
+
+export function showBuyIglooItemResult(packet) {
+    ClientPenguin.getClient().setCoins(packet.coins);
+    refreshCoinTexts();
+
+    const igloo = IGLOO_ITEMS[packet.item?.type];
+    if(!packet.success) {
+        displayError({ key: packet.errorKey, replacements: { "%type%": igloo?.label ?? "this item" } });
+        return;
+    }
+
+    const item = { ...packet.item, iconPath: igloo.icons };
+    const prompt = igloo.icons == null ? SCENE_GAME_PROMPT : SCENE_BUY_ITEM_PROMPT;
+    if(packet.bought) {
+        getSceneManager().launch(prompt, { item: item, message: `${item.name}\nhas been added to your inventory.`, type: "ok" });
+        return;
+    }
+
+    const onConfirm = () => sendBuyIglooItemPacket(item.type, item.id, true);
+    getSceneManager().launch(prompt, { item: item, message: getBuyMessage(item, igloo.found), onConfirm: onConfirm });
+}
+
+function getBuyMessage(item, found = "Would you like to pick it up?") {
     if(item.cost === 0) {
-        return `You have found a ${item.name}.\nWould you like to pick it up?`;
+        return `You have found a ${item.name}.\n${found}`;
     }
 
     const coins = ClientPenguin.getClient().getCoins();

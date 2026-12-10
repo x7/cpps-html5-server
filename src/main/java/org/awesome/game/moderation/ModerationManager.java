@@ -2,6 +2,8 @@ package org.awesome.game.moderation;
 
 import jakarta.annotation.PostConstruct;
 import org.awesome.database.operations.ModerationOperations;
+import org.awesome.game.chat.ChatFilter;
+import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
 import org.awesome.websocket.DisconnectWebsocket;
@@ -38,11 +40,25 @@ public class ModerationManager {
     }
 
     public void banPlayer(String moderator, int penguinId, String username, Integer hours, String reason, String note) {
-        ModerationOperations.addBan(penguinId, moderator, reason, hours);
+        saveBan(GameWorld.MODERN, moderator, penguinId, username, hours, reason, note);
+        showPromptAndDisconnect(username, reason, hours);
+    }
+
+    public void autoBanOldPlayer(int penguinId, String username, String banWord) {
+        saveBan(GameWorld.OLD, "server", penguinId, username, ChatFilter.AUTO_BAN_HOURS, "inappropriate_words", "said " + banWord);
+
+        Map<String, Object> packet = new HashMap<>();
+        packet.put("prompt", "auto_ban");
+        packet.put("badword", banWord);
+        sendAndDisconnect(GameWorld.OLD.getUser(username), packet);
+    }
+
+    private void saveBan(GameWorld world, String moderator, int penguinId, String username, Integer hours, String reason, String note) {
+        String schema = world.getSchema();
+        ModerationOperations.addBan(schema, penguinId, moderator, reason, hours);
 
         String length = hours == null ? "permanent" : hours + " hours";
-        ModerationOperations.addLog(moderator, "ban", username, (length + ", " + reason + " " + note).trim());
-        showPromptAndDisconnect(username, reason, hours);
+        ModerationOperations.addLog(schema, moderator, "ban", username, (length + ", " + reason + " " + note).trim());
     }
 
     public void unbanPlayer(String moderator, int penguinId, String username) {
@@ -86,14 +102,18 @@ public class ModerationManager {
     }
 
     private void showPromptAndDisconnect(String username, String prompt, Integer hours) {
+        Map<String, Object> packet = new HashMap<>();
+        packet.put("prompt", prompt);
+        packet.put("hours", hours);
+        sendAndDisconnect(username, packet);
+    }
+
+    private void sendAndDisconnect(String username, Map<String, Object> packet) {
         String onlineName = getOnlineName(username);
         if(onlineName == null) {
             return;
         }
 
-        Map<String, Object> packet = new HashMap<>();
-        packet.put("prompt", prompt);
-        packet.put("hours", hours);
         messagingTemplate.convertAndSendToUser(onlineName, "/queue/moderation", packet);
 
         String sessionId = Connect.getConnections().get(onlineName);

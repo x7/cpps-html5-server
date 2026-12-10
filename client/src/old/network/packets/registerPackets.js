@@ -9,6 +9,8 @@ import { receiveLeaveRoomPacket } from "./world/leaveRoomPacket.js";
 import { receiveMovementPacket } from "./penguin/movementPacket.js";
 import { receiveAddPlayerPacket } from "./world/addPlayerPacket.js";
 import { receiveBannedMessagePacket, receiveChatPacket } from "./world/chatPacket.js";
+import { receiveModerationPacket } from "./world/moderationPacket.js";
+import { receiveBuyIglooItemPacket, receiveFurnitureListPacket, receiveIglooListPacket, receiveIglooUpdatePacket } from "./world/iglooPacket.js";
 import { receivePlayAnimationPacket } from "./penguin/playAnimationPacket.js";
 import { receiveThrowSnowballPacket } from "./penguin/throwSnowballPacket.js";
 import { receiveDisconnectPacket } from "./world/disconnectPacket.js";
@@ -49,7 +51,12 @@ const USER_PACKETS = {
     "friend_remove": receiveFriendRemovePacket,
     "friend_online": receiveFriendOnlinePacket,
     "friend_error": receiveFriendErrorPacket,
-    "banned_message": receiveBannedMessagePacket
+    "banned_message": receiveBannedMessagePacket,
+    "moderation": receiveModerationPacket,
+    "igloo_list": receiveIglooListPacket,
+    "buy_igloo_item": receiveBuyIglooItemPacket,
+    "furniture_list": receiveFurnitureListPacket,
+    "igloo_update": receiveIglooUpdatePacket
 };
 
 // Handles registering all packet events

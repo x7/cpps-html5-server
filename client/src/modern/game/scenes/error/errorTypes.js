@@ -90,6 +90,7 @@ export const REDEMPTION_CODE_EXPIRED = "redemption_code_expired";
 
 // Room errors start here
 export const ROOM_NOT_AVAILABLE = "room_not_available";
+export const IGLOO_CLOSED = "igloo_closed";
 // Room errors end here
 
 // Feature errors start here

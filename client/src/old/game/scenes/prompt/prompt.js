@@ -17,6 +17,7 @@ export class PromptScene extends BaseScene {
 		this.promptMessage = data.message;
 		this.promptItem = data.itemId;
 		this.onConfirm = data.onConfirm;
+		this.promptIconSet = data.iconSet;
 	}
 
 	preloadContent() {
@@ -171,7 +172,7 @@ export class PromptScene extends BaseScene {
 		// All interactive events end here
 
 		showPromptStyle(this, this.promptStyle);
-		addPromptIcon(this, promptIcon, this.promptItem);
+		addPromptIcon(this, promptIcon, this.promptItem, this.promptIconSet);
 
 		this.sceneManager.sendToTop(SCENE_PROMPT);
 	}

@@ -62,9 +62,16 @@ export class Room {
 
         const a = this.sceneManager.get(getRoomScene(scene));
         player.createPenguin(a, x, y);
+        player.setVisible(!a.editing);
         console.log(`created player ${player}`)
         player.setX(x);
         player.setY(y);
+    }
+
+    setPlayersVisible(visible) {
+        for(const player of this.players) {
+            player.setVisible(visible);
+        }
     }
 
     removePlayer(player) {

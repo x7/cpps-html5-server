@@ -23,10 +23,16 @@ import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceBuddyScene } from "./interfaces/buddy/buddy.js";
+import { IglooEditorScene } from "./interfaces/igloo/iglooEditor.js";
+import { InterfaceIglooMapScene } from "./interfaces/igloo/iglooMap.js";
+import { InterfaceIglooMusicScene } from "./interfaces/igloo/iglooMusic.js";
+import { InterfaceGridviewScene } from "./interfaces/gridview/gridview.js";
 import { AdoptCatalogScene } from "./catalogs/adopt/adoptcatalog.js";
 import { ClothingCatalogScene } from "./catalogs/clothing/clothingcatalog.js";
 import { CostumeCatalogScene } from "./catalogs/costume/costumecatalog.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
+import { FurnitureCatalogScene } from "./catalogs/furniture/furniturecatalog.js";
+import { IglooCatalogScene } from "./catalogs/igloo/igloocatalog.js";
 import { DanceCatalogScene } from "./catalogs/dance/dancecatalog.js";
 import { DockCatalogScene } from "./catalogs/dock/dockcatalog.js";
 import { LightCatalogScene } from "./catalogs/light/lightcatalog.js";
@@ -93,6 +99,9 @@ export const classScenes = {
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacedancescene": InterfaceDanceScene,
     "interfacemapscene": InterfaceMapScene,
+    "interfaceigloomapscene": InterfaceIglooMapScene,
+    "interfaceigloomusicscene": InterfaceIglooMusicScene,
+    "interfacegridviewscene": InterfaceGridviewScene,
     "interfacesafescene": InterfaceSafeScene,
     "interfaceplayercardscene": InterfacePlayerCardScene,
     "interfacesettingsscene": InterfaceSettingsScene,
@@ -102,10 +111,13 @@ export const classScenes = {
     "interfacenewspaperscene": InterfaceNewspaperScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
     "interfacebuddyscene": InterfaceBuddyScene,
+    "iglooeditorscene": IglooEditorScene,
     "adoptcatalogscene": AdoptCatalogScene,
     "clothingcatalogscene": ClothingCatalogScene,
     "costumecatalogscene": CostumeCatalogScene,
     "covecatalogscene": CoveCatalogScene,
+    "furniturecatalogscene": FurnitureCatalogScene,
+    "igloocatalogscene": IglooCatalogScene,
     "dancecatalogscene": DanceCatalogScene,
     "dockcatalogscene": DockCatalogScene,
     "lightcatalogscene": LightCatalogScene,

@@ -1,0 +1,56 @@
+package org.awesome.database.modals;
+
+import org.awesome.annotations.DatabaseInit;
+import org.awesome.annotations.DatabaseModal;
+import org.awesome.database.Database;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+@DatabaseModal
+public class IglooModal {
+    @DatabaseInit(order = 5, schema = Database.OLD)
+    public static void createIglooTable(Connection connection) throws SQLException {
+        String sql = """
+            CREATE TABLE IF NOT EXISTS igloos (
+                user_id INTEGER PRIMARY KEY REFERENCES penguins(id) ON DELETE CASCADE,
+                type INTEGER NOT NULL DEFAULT 1,
+                music INTEGER NOT NULL DEFAULT 0
+            );
+            ALTER TABLE igloos ADD COLUMN IF NOT EXISTS furniture JSONB NOT NULL DEFAULT '[]';
+        """;
+
+        try(Statement statement = connection.createStatement()) {
+            statement.execute(sql);
+        }
+
+        System.out.println("Table 'igloos' is ready.");
+    }
+
+    @DatabaseInit(order = 5, schema = Database.MODERN)
+    public static void createIglooLayoutTable(Connection connection) throws SQLException {
+        String sql = """
+            CREATE TABLE IF NOT EXISTS igloo_layouts (
+                id SERIAL PRIMARY KEY,
+                user_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                slot INTEGER NOT NULL,
+                building INTEGER NOT NULL DEFAULT 1,
+                location INTEGER NOT NULL DEFAULT 1,
+                flooring INTEGER NOT NULL DEFAULT 0,
+                music INTEGER NOT NULL DEFAULT 0,
+                furniture JSONB NOT NULL DEFAULT '[]',
+                locked BOOLEAN NOT NULL DEFAULT TRUE,
+                likes INTEGER NOT NULL DEFAULT 0,
+                active BOOLEAN NOT NULL DEFAULT FALSE,
+                UNIQUE (user_id, slot)
+            );
+        """;
+
+        try(Statement statement = connection.createStatement()) {
+            statement.execute(sql);
+        }
+
+        System.out.println("Table 'igloo_layouts' is ready.");
+    }
+}

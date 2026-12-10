@@ -4,6 +4,7 @@ import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPa
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper";
 import {
+    SCENE_INTERFACE_IGLOO_MAP,
     SCENE_ROOM_BEACH,
     SCENE_ROOM_BEACON,
     SCENE_ROOM_BERRY_MALL,
@@ -118,7 +119,9 @@ const MAP_HINTS = {
     "cat4_14": "w.map.igloos"
 };
 
-const UNDER_DEVELOPMENT = ["room14Hover", "cat3_5", "cat4_14"];
+const UNDER_DEVELOPMENT = ["cat3_5"];
+
+const IGLOO_MAP = ["room14Hover", "cat4_14"];
 
 const OWN_IGLOO = ["room15Hover", "cat4_15"];
 
@@ -272,11 +275,10 @@ export function addMapNavigation(scene) {
             continue;
         }
 
-        if(UNDER_DEVELOPMENT.includes(object.frame.name)) {
+        const action = getMapAction(scene, object.frame.name);
+        if(action != null) {
             object.setInteractive({ useHandCursor: true });
-            object.on("pointerup", () => {
-                showFeatureNotAdded();
-            });
+            object.on("pointerup", action);
             continue;
         }
 
@@ -290,6 +292,18 @@ export function addMapNavigation(scene) {
             sendJoinRoomPacket(destination);
         });
     }
+}
+
+function getMapAction(scene, frame) {
+    if(UNDER_DEVELOPMENT.includes(frame)) {
+        return () => showFeatureNotAdded();
+    }
+
+    if(IGLOO_MAP.includes(frame)) {
+        return () => scene.sceneManager.launch(SCENE_INTERFACE_IGLOO_MAP);
+    }
+
+    return null;
 }
 
 function getDestination(frame) {

@@ -109,6 +109,16 @@ export class Penguin {
         this.snowBallManager = new snowBallManager(scene, this);
     }
 
+    setVisible(visible) {
+        if(this.penguinContainer == null) {
+            return;
+        }
+
+        this.penguinContainer.visible = visible;
+        this.labels.visible = visible;
+        this.body.input.enabled = visible;
+    }
+
     isLocalPlayer() {
         return false;
     }

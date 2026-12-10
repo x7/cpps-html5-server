@@ -1,12 +1,17 @@
 import { getGameManager, getSceneManager } from '../../../main.js';
 import { hideInputs, showInputs } from '../inputHelper.js';
 import { showScene } from '../sceneHelper.js';
-import { loadItemIcon } from '../../penguin/penguinClothing.js';
+import { loadClothingTexture } from '../../penguin/penguinClothing.js';
 import { SCENE_PROMPT } from '../sceneNames.js';
 
-export function showPrompt(style, message = "", itemId = null, onConfirm = null) {
+const PROMPT_ICONS = {
+    clothing: { key: "icons_large", path: "assets/clothing/icons_large" },
+    furniture: { key: "furniture_icons_large", path: "assets/furniture/icons_large" }
+};
+
+export function showPrompt(style, message = "", itemId = null, onConfirm = null, iconSet = "clothing") {
     hideInputs(getGameManager().getGame());
-    showScene(SCENE_PROMPT, { style, message, itemId, onConfirm });
+    showScene(SCENE_PROMPT, { style, message, itemId, onConfirm, iconSet });
 }
 
 export function closePrompt() {
@@ -31,17 +36,19 @@ function setObjectsShown(objects, shown) {
     }
 }
 
-export function addPromptIcon(scene, container, itemId) {
-    if(itemId == null) {
+export function addPromptIcon(scene, container, itemId, iconSet) {
+    const icons = PROMPT_ICONS[iconSet];
+    if(itemId == null || icons == null) {
         return;
     }
 
-    loadItemIcon(scene, itemId, () => {
-        if(!scene.sys.isActive()) {
+    const key = `${icons.key}_${itemId}`;
+    loadClothingTexture(scene, key, `${icons.path}/${itemId}.json`, icons.path, () => {
+        if(!container.scene) {
             return;
         }
 
-        const icon = scene.add.image(0, 0, `icons_large_${itemId}`, `icons/${itemId}`);
+        const icon = scene.add.image(0, 0, key, `icons/${itemId}`);
         container.add(icon);
-    }, "icons_large");
+    });
 }

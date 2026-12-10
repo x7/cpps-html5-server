@@ -1,0 +1,6410 @@
+{
+ "textures": [
+  {
+   "image": "igloocatalog-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 4096,
+    "h": 4096
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "igloocatalog/page1Art1",
+     "frame": {
+      "x": 1179,
+      "y": 1628,
+      "w": 598,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 598,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 598,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page1Next1Over",
+     "frame": {
+      "x": 3260,
+      "y": 1855,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page1Next1Down",
+     "frame": {
+      "x": 3260,
+      "y": 1855,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page1Next1Hit",
+     "frame": {
+      "x": 3038,
+      "y": 2080,
+      "w": 143,
+      "h": 197
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 143,
+      "h": 197
+     },
+     "sourceSize": {
+      "w": 143,
+      "h": 197
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Art1",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy1",
+     "frame": {
+      "x": 2889,
+      "y": 2904,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy1Over",
+     "frame": {
+      "x": 2290,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy1Down",
+     "frame": {
+      "x": 2388,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy1Hit",
+     "frame": {
+      "x": 3038,
+      "y": 2279,
+      "w": 24,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 24,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Art2",
+     "frame": {
+      "x": 2121,
+      "y": 4011,
+      "w": 167,
+      "h": 73
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 167,
+      "h": 73
+     },
+     "sourceSize": {
+      "w": 167,
+      "h": 73
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy2",
+     "frame": {
+      "x": 3965,
+      "y": 3483,
+      "w": 95,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy2Over",
+     "frame": {
+      "x": 3965,
+      "y": 3539,
+      "w": 95,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy2Down",
+     "frame": {
+      "x": 3770,
+      "y": 3609,
+      "w": 95,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy2Hit",
+     "frame": {
+      "x": 3090,
+      "y": 2279,
+      "w": 23,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 23,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 23,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Art3",
+     "frame": {
+      "x": 1910,
+      "y": 4011,
+      "w": 209,
+      "h": 73
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 209,
+      "h": 73
+     },
+     "sourceSize": {
+      "w": 209,
+      "h": 73
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy3",
+     "frame": {
+      "x": 3770,
+      "y": 3665,
+      "w": 96,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy3Hit",
+     "frame": {
+      "x": 3038,
+      "y": 2279,
+      "w": 24,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 24,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Art4",
+     "frame": {
+      "x": 2989,
+      "y": 3350,
+      "w": 183,
+      "h": 74
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 183,
+      "h": 74
+     },
+     "sourceSize": {
+      "w": 183,
+      "h": 74
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy4Hit",
+     "frame": {
+      "x": 3064,
+      "y": 2279,
+      "w": 24,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 24,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Art5",
+     "frame": {
+      "x": 3314,
+      "y": 3770,
+      "w": 426,
+      "h": 92
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 426,
+      "h": 92
+     },
+     "sourceSize": {
+      "w": 426,
+      "h": 92
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy5Hit",
+     "frame": {
+      "x": 3090,
+      "y": 2279,
+      "w": 23,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 23,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 23,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Art6",
+     "frame": {
+      "x": 3204,
+      "y": 3875,
+      "w": 480,
+      "h": 193
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 480,
+      "h": 193
+     },
+     "sourceSize": {
+      "w": 480,
+      "h": 193
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy6Hit",
+     "frame": {
+      "x": 3090,
+      "y": 2279,
+      "w": 23,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 23,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 23,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Art7",
+     "frame": {
+      "x": 1779,
+      "y": 1628,
+      "w": 718,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 718,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 718,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Prev7",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Prev7Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Prev7Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Prev7Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Next8",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Next8Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Next8Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Next8Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Close9",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Close9Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Close9Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Close9Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Art1",
+     "frame": {
+      "x": 1179,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy1",
+     "frame": {
+      "x": 2486,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy1Over",
+     "frame": {
+      "x": 2584,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy1Down",
+     "frame": {
+      "x": 2682,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy1Hit",
+     "frame": {
+      "x": 3064,
+      "y": 2279,
+      "w": 24,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 24,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Art2",
+     "frame": {
+      "x": 2889,
+      "y": 2758,
+      "w": 416,
+      "h": 144
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 416,
+      "h": 144
+     },
+     "sourceSize": {
+      "w": 416,
+      "h": 144
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy2",
+     "frame": {
+      "x": 2780,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy2Over",
+     "frame": {
+      "x": 2878,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy2Down",
+     "frame": {
+      "x": 2976,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy2Hit",
+     "frame": {
+      "x": 3064,
+      "y": 2279,
+      "w": 24,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 24,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Art3",
+     "frame": {
+      "x": 1910,
+      "y": 3874,
+      "w": 413,
+      "h": 135
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 413,
+      "h": 135
+     },
+     "sourceSize": {
+      "w": 413,
+      "h": 135
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy3",
+     "frame": {
+      "x": 3074,
+      "y": 4022,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy3Over",
+     "frame": {
+      "x": 2660,
+      "y": 2296,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy3Down",
+     "frame": {
+      "x": 2660,
+      "y": 2352,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy3Hit",
+     "frame": {
+      "x": 3064,
+      "y": 2279,
+      "w": 24,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 24,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Art4",
+     "frame": {
+      "x": 3314,
+      "y": 3650,
+      "w": 454,
+      "h": 118
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 454,
+      "h": 118
+     },
+     "sourceSize": {
+      "w": 454,
+      "h": 118
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy4",
+     "frame": {
+      "x": 3482,
+      "y": 3350,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy4Over",
+     "frame": {
+      "x": 3174,
+      "y": 3350,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy4Down",
+     "frame": {
+      "x": 3965,
+      "y": 3427,
+      "w": 96,
+      "h": 54
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 54
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 54
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy4Hit",
+     "frame": {
+      "x": 3038,
+      "y": 2279,
+      "w": 24,
+      "h": 13
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 13
+     },
+     "sourceSize": {
+      "w": 24,
+      "h": 13
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Art5",
+     "frame": {
+      "x": 1779,
+      "y": 2417,
+      "w": 458,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 458,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 458,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Prev5",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Prev5Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Prev5Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Prev5Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Next6",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Next6Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Next6Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Next6Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Close7",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Close7Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Close7Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Close7Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Art1",
+     "frame": {
+      "x": 2989,
+      "y": 2928,
+      "w": 612,
+      "h": 420
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 612,
+      "h": 420
+     },
+     "sourceSize": {
+      "w": 612,
+      "h": 420
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Back2",
+     "frame": {
+      "x": 3172,
+      "y": 4022,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Back2Over",
+     "frame": {
+      "x": 3172,
+      "y": 4054,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Back2Down",
+     "frame": {
+      "x": 3172,
+      "y": 4054,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Back2Hit",
+     "frame": {
+      "x": 2290,
+      "y": 4011,
+      "w": 13,
+      "h": 9
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 13,
+      "h": 9
+     },
+     "sourceSize": {
+      "w": 13,
+      "h": 9
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Art2",
+     "frame": {
+      "x": 3603,
+      "y": 3192,
+      "w": 442,
+      "h": 233
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 442,
+      "h": 233
+     },
+     "sourceSize": {
+      "w": 442,
+      "h": 233
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Buy3",
+     "frame": {
+      "x": 3183,
+      "y": 2202,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Buy3Over",
+     "frame": {
+      "x": 2989,
+      "y": 3652,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Buy3Down",
+     "frame": {
+      "x": 2778,
+      "y": 2983,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page3SecretClipFrame2Buy3Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Art1",
+     "frame": {
+      "x": 2358,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Buy1",
+     "frame": {
+      "x": 2239,
+      "y": 3085,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Buy1Over",
+     "frame": {
+      "x": 2499,
+      "y": 2296,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Buy1Down",
+     "frame": {
+      "x": 3321,
+      "y": 3350,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Buy1Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Art2",
+     "frame": {
+      "x": 3537,
+      "y": 0,
+      "w": 538,
+      "h": 666
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 538,
+      "h": 666
+     },
+     "sourceSize": {
+      "w": 538,
+      "h": 666
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Buy2",
+     "frame": {
+      "x": 3321,
+      "y": 3441,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Buy2Over",
+     "frame": {
+      "x": 3321,
+      "y": 3532,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Buy2Down",
+     "frame": {
+      "x": 3482,
+      "y": 3427,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Buy2Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Art3",
+     "frame": {
+      "x": 1779,
+      "y": 2417,
+      "w": 458,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 458,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 458,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Prev3",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Prev3Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Prev3Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Prev3Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Next4",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Next4Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Next4Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Next4Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Close5",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Close5Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Close5Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Close5Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Art1",
+     "frame": {
+      "x": 2778,
+      "y": 2296,
+      "w": 613,
+      "h": 460
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 613,
+      "h": 460
+     },
+     "sourceSize": {
+      "w": 613,
+      "h": 460
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Back2",
+     "frame": {
+      "x": 3686,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Back2Over",
+     "frame": {
+      "x": 3718,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Back2Down",
+     "frame": {
+      "x": 3718,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Back2Hit",
+     "frame": {
+      "x": 2290,
+      "y": 4011,
+      "w": 13,
+      "h": 9
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 13,
+      "h": 9
+     },
+     "sourceSize": {
+      "w": 13,
+      "h": 9
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Art2",
+     "frame": {
+      "x": 3370,
+      "y": 1855,
+      "w": 120,
+      "h": 120
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 120,
+      "h": 120
+     },
+     "sourceSize": {
+      "w": 120,
+      "h": 120
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Buy3Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Art3",
+     "frame": {
+      "x": 2450,
+      "y": 3752,
+      "w": 375,
+      "h": 268
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 268
+     },
+     "sourceSize": {
+      "w": 375,
+      "h": 268
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Art1",
+     "frame": {
+      "x": 3393,
+      "y": 2004,
+      "w": 613,
+      "h": 460
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 613,
+      "h": 460
+     },
+     "sourceSize": {
+      "w": 613,
+      "h": 460
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Back2",
+     "frame": {
+      "x": 3686,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Back2Over",
+     "frame": {
+      "x": 3718,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Back2Down",
+     "frame": {
+      "x": 3718,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Back2Hit",
+     "frame": {
+      "x": 2290,
+      "y": 4011,
+      "w": 13,
+      "h": 9
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 13,
+      "h": 9
+     },
+     "sourceSize": {
+      "w": 13,
+      "h": 9
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Art2",
+     "frame": {
+      "x": 3260,
+      "y": 2078,
+      "w": 128,
+      "h": 122
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 128,
+      "h": 122
+     },
+     "sourceSize": {
+      "w": 128,
+      "h": 122
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Buy3Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Art3",
+     "frame": {
+      "x": 2827,
+      "y": 3752,
+      "w": 375,
+      "h": 268
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 375,
+      "h": 268
+     },
+     "sourceSize": {
+      "w": 375,
+      "h": 268
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Art1",
+     "frame": {
+      "x": 0,
+      "y": 814,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Buy1",
+     "frame": {
+      "x": 3482,
+      "y": 3518,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Buy1Over",
+     "frame": {
+      "x": 3643,
+      "y": 3427,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Buy1Down",
+     "frame": {
+      "x": 3643,
+      "y": 3518,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Buy1Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Art2",
+     "frame": {
+      "x": 3537,
+      "y": 668,
+      "w": 538,
+      "h": 666
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 538,
+      "h": 666
+     },
+     "sourceSize": {
+      "w": 538,
+      "h": 666
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Buy2",
+     "frame": {
+      "x": 3804,
+      "y": 3427,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Buy2Over",
+     "frame": {
+      "x": 3804,
+      "y": 3518,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Buy2Down",
+     "frame": {
+      "x": 3686,
+      "y": 3864,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Buy2Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Art3",
+     "frame": {
+      "x": 1779,
+      "y": 2417,
+      "w": 458,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 458,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 458,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Prev3",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Prev3Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Prev3Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Prev3Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Next4",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Next4Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Next4Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Next4Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Close5",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Close5Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Close5Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page5Close5Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Art1",
+     "frame": {
+      "x": 0,
+      "y": 1628,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Buy1",
+     "frame": {
+      "x": 3742,
+      "y": 3770,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Buy1Over",
+     "frame": {
+      "x": 3903,
+      "y": 3609,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Buy1Down",
+     "frame": {
+      "x": 3903,
+      "y": 3700,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Buy1Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Art2",
+     "frame": {
+      "x": 3537,
+      "y": 1336,
+      "w": 538,
+      "h": 666
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 538,
+      "h": 666
+     },
+     "sourceSize": {
+      "w": 538,
+      "h": 666
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Buy2",
+     "frame": {
+      "x": 3804,
+      "y": 3427,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Buy2Over",
+     "frame": {
+      "x": 3804,
+      "y": 3518,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Buy2Down",
+     "frame": {
+      "x": 3686,
+      "y": 3864,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Buy2Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Art3",
+     "frame": {
+      "x": 1779,
+      "y": 2417,
+      "w": 458,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 458,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 458,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Prev3",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Prev3Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Prev3Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Prev3Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Next4",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Next4Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Next4Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Next4Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Close5",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Close5Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Close5Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page6Close5Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Art1",
+     "frame": {
+      "x": 0,
+      "y": 2442,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Buy1",
+     "frame": {
+      "x": 3742,
+      "y": 3770,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Buy1Over",
+     "frame": {
+      "x": 3903,
+      "y": 3609,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Buy1Down",
+     "frame": {
+      "x": 3903,
+      "y": 3791,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Buy1Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Art2",
+     "frame": {
+      "x": 1910,
+      "y": 3206,
+      "w": 538,
+      "h": 666
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 538,
+      "h": 666
+     },
+     "sourceSize": {
+      "w": 538,
+      "h": 666
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Buy2",
+     "frame": {
+      "x": 3686,
+      "y": 3955,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Buy2Over",
+     "frame": {
+      "x": 3847,
+      "y": 3882,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Buy2Down",
+     "frame": {
+      "x": 3847,
+      "y": 3973,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Buy2Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Art3",
+     "frame": {
+      "x": 1179,
+      "y": 3256,
+      "w": 729,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 729,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 729,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Prev3",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Prev3Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Prev3Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Prev3Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Next4",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Next4Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Next4Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Next4Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Close5",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Close5Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Close5Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page7Close5Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Art1",
+     "frame": {
+      "x": 3393,
+      "y": 2466,
+      "w": 612,
+      "h": 460
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 612,
+      "h": 460
+     },
+     "sourceSize": {
+      "w": 612,
+      "h": 460
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Back2",
+     "frame": {
+      "x": 3750,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Back2Over",
+     "frame": {
+      "x": 3782,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Back2Down",
+     "frame": {
+      "x": 3782,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Back2Hit",
+     "frame": {
+      "x": 2290,
+      "y": 4011,
+      "w": 13,
+      "h": 9
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 13,
+      "h": 9
+     },
+     "sourceSize": {
+      "w": 13,
+      "h": 9
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Art2",
+     "frame": {
+      "x": 2325,
+      "y": 3874,
+      "w": 120,
+      "h": 122
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 120,
+      "h": 122
+     },
+     "sourceSize": {
+      "w": 120,
+      "h": 122
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Buy3Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Art3",
+     "frame": {
+      "x": 3603,
+      "y": 2928,
+      "w": 420,
+      "h": 262
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 420,
+      "h": 262
+     },
+     "sourceSize": {
+      "w": 420,
+      "h": 262
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Art1",
+     "frame": {
+      "x": 0,
+      "y": 3256,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Buy1Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Art2",
+     "frame": {
+      "x": 2450,
+      "y": 3085,
+      "w": 537,
+      "h": 665
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 537,
+      "h": 665
+     },
+     "sourceSize": {
+      "w": 537,
+      "h": 665
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Buy2Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Art3",
+     "frame": {
+      "x": 1779,
+      "y": 2417,
+      "w": 458,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 458,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 458,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Prev3",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Prev3Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Prev3Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Prev3Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Next4",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Next4Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Next4Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Next4Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Close5",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Close5Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Close5Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Close5Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Art1",
+     "frame": {
+      "x": 1179,
+      "y": 814,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Buy1Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Art2",
+     "frame": {
+      "x": 2239,
+      "y": 2417,
+      "w": 537,
+      "h": 666
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 537,
+      "h": 666
+     },
+     "sourceSize": {
+      "w": 537,
+      "h": 666
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Buy2Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Art3",
+     "frame": {
+      "x": 1779,
+      "y": 2417,
+      "w": 458,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 458,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 458,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Prev3",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Prev3Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Prev3Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Prev3Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Next4",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Next4Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Next4Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Next4Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Close5",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Close5Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Close5Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Close5Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Art1",
+     "frame": {
+      "x": 2358,
+      "y": 814,
+      "w": 1177,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1177,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 1177,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Buy1Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Art2",
+     "frame": {
+      "x": 2499,
+      "y": 1628,
+      "w": 537,
+      "h": 666
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 537,
+      "h": 666
+     },
+     "sourceSize": {
+      "w": 537,
+      "h": 666
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Buy2Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Art3",
+     "frame": {
+      "x": 1779,
+      "y": 2417,
+      "w": 458,
+      "h": 787
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 458,
+      "h": 787
+     },
+     "sourceSize": {
+      "w": 458,
+      "h": 787
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Prev3",
+     "frame": {
+      "x": 4047,
+      "y": 2287,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Prev3Over",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Prev3Down",
+     "frame": {
+      "x": 3204,
+      "y": 3652,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Prev3Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2004,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Next4",
+     "frame": {
+      "x": 4047,
+      "y": 2426,
+      "w": 46,
+      "h": 137
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 83,
+      "w": 46,
+      "h": 137
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Next4Over",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Next4Down",
+     "frame": {
+      "x": 3211,
+      "y": 3427,
+      "w": 108,
+      "h": 221
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 108,
+      "h": 221
+     },
+     "sourceSize": {
+      "w": 108,
+      "h": 221
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Next4Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2061,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Close5",
+     "frame": {
+      "x": 4047,
+      "y": 2146,
+      "w": 47,
+      "h": 139
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 62,
+      "y": 0,
+      "w": 47,
+      "h": 139
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Close5Over",
+     "frame": {
+      "x": 2778,
+      "y": 2758,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Close5Down",
+     "frame": {
+      "x": 2989,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Close5Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2118,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Art1",
+     "frame": {
+      "x": 2989,
+      "y": 2928,
+      "w": 612,
+      "h": 420
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 612,
+      "h": 420
+     },
+     "sourceSize": {
+      "w": 612,
+      "h": 420
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Back2",
+     "frame": {
+      "x": 3814,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Back2Over",
+     "frame": {
+      "x": 3846,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Back2Down",
+     "frame": {
+      "x": 3846,
+      "y": 4064,
+      "w": 30,
+      "h": 30
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 30
+     },
+     "sourceSize": {
+      "w": 30,
+      "h": 30
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Back2Hit",
+     "frame": {
+      "x": 2290,
+      "y": 4011,
+      "w": 13,
+      "h": 9
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 13,
+      "h": 9
+     },
+     "sourceSize": {
+      "w": 13,
+      "h": 9
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Art2",
+     "frame": {
+      "x": 3038,
+      "y": 1628,
+      "w": 482,
+      "h": 225
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 482,
+      "h": 225
+     },
+     "sourceSize": {
+      "w": 482,
+      "h": 225
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Buy3Hit",
+     "frame": {
+      "x": 2325,
+      "y": 3998,
+      "w": 39,
+      "h": 22
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 22
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 22
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Art1",
+     "frame": {
+      "x": 1179,
+      "y": 2442,
+      "w": 598,
+      "h": 812
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 598,
+      "h": 812
+     },
+     "sourceSize": {
+      "w": 598,
+      "h": 812
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Prev1",
+     "frame": {
+      "x": 4047,
+      "y": 2565,
+      "w": 47,
+      "h": 136
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 84,
+      "w": 47,
+      "h": 136
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 222
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Prev1Over",
+     "frame": {
+      "x": 3149,
+      "y": 1855,
+      "w": 109,
+      "h": 222
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 222
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 222
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Prev1Down",
+     "frame": {
+      "x": 3149,
+      "y": 1855,
+      "w": 109,
+      "h": 222
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 222
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 222
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Prev1Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2175,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Art2",
+     "frame": {
+      "x": 4042,
+      "y": 2004,
+      "w": 2,
+      "h": 3
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 3
+     },
+     "sourceSize": {
+      "w": 2,
+      "h": 3
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Close2",
+     "frame": {
+      "x": 4047,
+      "y": 2004,
+      "w": 46,
+      "h": 140
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 46,
+      "h": 140
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Close2Over",
+     "frame": {
+      "x": 3100,
+      "y": 3427,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Close2Down",
+     "frame": {
+      "x": 3038,
+      "y": 1855,
+      "w": 109,
+      "h": 223
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 109,
+      "h": 223
+     },
+     "sourceSize": {
+      "w": 109,
+      "h": 223
+     }
+    },
+    {
+     "filename": "igloocatalog/page11Close2Hit",
+     "frame": {
+      "x": 4008,
+      "y": 2232,
+      "w": 32,
+      "h": 55
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 55
+     },
+     "sourceSize": {
+      "w": 32,
+      "h": 55
+     }
+    }
+   ]
+  },
+  {
+   "image": "igloocatalog-1.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 4065,
+    "h": 110
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "igloocatalog/page2Buy3Over",
+     "frame": {
+      "x": 3381,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy3Down",
+     "frame": {
+      "x": 3479,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy4",
+     "frame": {
+      "x": 3577,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy4Over",
+     "frame": {
+      "x": 3675,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy4Down",
+     "frame": {
+      "x": 3773,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 96,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 96,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy5",
+     "frame": {
+      "x": 3871,
+      "y": 0,
+      "w": 95,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy5Over",
+     "frame": {
+      "x": 3968,
+      "y": 0,
+      "w": 95,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy5Down",
+     "frame": {
+      "x": 3381,
+      "y": 55,
+      "w": 95,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy6",
+     "frame": {
+      "x": 3478,
+      "y": 55,
+      "w": 95,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy6Over",
+     "frame": {
+      "x": 3575,
+      "y": 55,
+      "w": 95,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page2Buy6Down",
+     "frame": {
+      "x": 3672,
+      "y": 55,
+      "w": 95,
+      "h": 53
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 95,
+      "h": 53
+     },
+     "sourceSize": {
+      "w": 95,
+      "h": 53
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Buy3",
+     "frame": {
+      "x": 1932,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Buy3Over",
+     "frame": {
+      "x": 2093,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page4SecretClipFrame2Buy3Down",
+     "frame": {
+      "x": 2254,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Buy3",
+     "frame": {
+      "x": 1932,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Buy3Over",
+     "frame": {
+      "x": 2093,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page4Secret2ClipFrame2Buy3Down",
+     "frame": {
+      "x": 2254,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Buy3",
+     "frame": {
+      "x": 2415,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Buy3Over",
+     "frame": {
+      "x": 2576,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page7SecretClipFrame2Buy3Down",
+     "frame": {
+      "x": 2737,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Buy1",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Buy1Over",
+     "frame": {
+      "x": 161,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Buy1Down",
+     "frame": {
+      "x": 322,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Buy2",
+     "frame": {
+      "x": 483,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Buy2Over",
+     "frame": {
+      "x": 644,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page8Buy2Down",
+     "frame": {
+      "x": 805,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Buy1",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Buy1Over",
+     "frame": {
+      "x": 161,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Buy1Down",
+     "frame": {
+      "x": 322,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Buy2",
+     "frame": {
+      "x": 2898,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Buy2Over",
+     "frame": {
+      "x": 3059,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page9Buy2Down",
+     "frame": {
+      "x": 3220,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 88
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 88
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Buy1",
+     "frame": {
+      "x": 966,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Buy1Over",
+     "frame": {
+      "x": 1127,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Buy1Down",
+     "frame": {
+      "x": 1288,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Buy2",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Buy2Over",
+     "frame": {
+      "x": 161,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page10Buy2Down",
+     "frame": {
+      "x": 322,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Buy3",
+     "frame": {
+      "x": 1449,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Buy3Over",
+     "frame": {
+      "x": 1610,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    },
+    {
+     "filename": "igloocatalog/page10SecretClipFrame2Buy3Down",
+     "frame": {
+      "x": 1771,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 159,
+      "h": 89
+     },
+     "sourceSize": {
+      "w": 159,
+      "h": 89
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+  "textures": [
+    {
+      "image": "backyard-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2042,
+        "h": 1978
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_54",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1856,
+            "h": 1016
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1856,
+            "h": 1016
+          },
+          "sourceSize": {
+            "w": 1856,
+            "h": 1016
+          }
+        },
+        {
+          "filename": "DefineSprite_64",
+          "frame": {
+            "x": 1727,
+            "y": 1519,
+            "w": 205,
+            "h": 169
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 205,
+            "h": 169
+          },
+          "sourceSize": {
+            "w": 205,
+            "h": 169
+          }
+        },
+        {
+          "filename": "DefineSprite_66",
+          "frame": {
+            "x": 1935,
+            "y": 1273,
+            "w": 64,
+            "h": 95
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 64,
+            "h": 95
+          },
+          "sourceSize": {
+            "w": 64,
+            "h": 95
+          }
+        },
+        {
+          "filename": "DefineSprite_70",
+          "frame": {
+            "x": 1522,
+            "y": 1273,
+            "w": 210,
+            "h": 233
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 210,
+            "h": 233
+          },
+          "sourceSize": {
+            "w": 210,
+            "h": 233
+          }
+        },
+        {
+          "filename": "DefineSprite_76",
+          "frame": {
+            "x": 1522,
+            "y": 1018,
+            "w": 484,
+            "h": 253
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 484,
+            "h": 253
+          },
+          "sourceSize": {
+            "w": 484,
+            "h": 253
+          }
+        },
+        {
+          "filename": "DefineSprite_78",
+          "frame": {
+            "x": 1522,
+            "y": 1508,
+            "w": 203,
+            "h": 212
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 203,
+            "h": 212
+          },
+          "sourceSize": {
+            "w": 203,
+            "h": 212
+          }
+        },
+        {
+          "filename": "DefineSprite_84",
+          "frame": {
+            "x": 1858,
+            "y": 0,
+            "w": 184,
+            "h": 150
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 184,
+            "h": 150
+          },
+          "sourceSize": {
+            "w": 184,
+            "h": 150
+          }
+        },
+        {
+          "filename": "DefineSprite_87",
+          "frame": {
+            "x": 0,
+            "y": 1018,
+            "w": 1520,
+            "h": 960
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1520,
+            "h": 960
+          },
+          "sourceSize": {
+            "w": 1520,
+            "h": 960
+          }
+        },
+        {
+          "filename": "Shape_79",
+          "frame": {
+            "x": 1734,
+            "y": 1273,
+            "w": 199,
+            "h": 244
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 199,
+            "h": 244
+          },
+          "sourceSize": {
+            "w": 199,
+            "h": 244
+          }
+        }
+      ]
+    },
+    {
+      "image": "backyard-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1220,
+        "h": 686
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_58",
+          "frame": {
+            "x": 0,
+            "y": 462,
+            "w": 968,
+            "h": 224
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 968,
+            "h": 224
+          },
+          "sourceSize": {
+            "w": 968,
+            "h": 224
+          }
+        },
+        {
+          "filename": "DefineSprite_89",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 1220,
+            "h": 460
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 1220,
+            "h": 460
+          },
+          "sourceSize": {
+            "w": 1220,
+            "h": 460
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

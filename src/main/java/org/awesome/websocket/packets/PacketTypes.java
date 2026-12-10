@@ -27,7 +27,20 @@ public enum PacketTypes {
     SEND_MAIL("send_mail"),
     DELETE_MAIL("delete_mail"),
     DELETE_MAIL_FROM("delete_mail_from"),
-    READ_MAIL("read_mail");
+    READ_MAIL("read_mail"),
+    IGLOO_LOCK("igloo_lock"),
+    GET_IGLOO_LIST("get_igloo_list"),
+    BUY_IGLOO_ITEM("buy_igloo_item"),
+    GET_FURNITURE_LIST("get_furniture_list"),
+    UPDATE_IGLOO("update_igloo"),
+    UPDATE_IGLOO_MUSIC("update_igloo_music"),
+    UPDATE_IGLOO_FURNITURE("update_igloo_furniture"),
+    GET_IGLOO_LAYOUTS("get_igloo_layouts"),
+    UPDATE_IGLOO_LAYOUT("update_igloo_layout"),
+    ADD_IGLOO_LAYOUT("add_igloo_layout"),
+    REMOVE_IGLOO_LAYOUT("remove_igloo_layout"),
+    ACTIVATE_IGLOO_LAYOUT("activate_igloo_layout"),
+    LOCK_IGLOO_LAYOUT("lock_igloo_layout");
 
     private final String packetName;
 

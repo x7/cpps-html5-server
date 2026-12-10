@@ -30,7 +30,7 @@ export class AssetManager {
             return;
         }
 
-        if(paths[0].startsWith("assets/world/rooms/")) {
+        if(paths[0].includes("assets/world/rooms/")) {
             this.trackRoomAsset(scene, type, name);
         }
 

@@ -1,0 +1,2010 @@
+{
+ "textures": [
+  {
+   "image": "igloomap-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 4085,
+    "h": 663
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "igloomap/mapArt1",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 1064,
+      "h": 661
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1064,
+      "h": 661
+     },
+     "sourceSize": {
+      "w": 1064,
+      "h": 661
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo26",
+     "frame": {
+      "x": 3892,
+      "y": 0,
+      "w": 74,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 74,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 74,
+      "h": 68
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo7",
+     "frame": {
+      "x": 3968,
+      "y": 70,
+      "w": 73,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 73,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 73,
+      "h": 68
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo11",
+     "frame": {
+      "x": 3467,
+      "y": 78,
+      "w": 73,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 73,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 73,
+      "h": 68
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo4",
+     "frame": {
+      "x": 3542,
+      "y": 78,
+      "w": 73,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 73,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 73,
+      "h": 68
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo13",
+     "frame": {
+      "x": 3968,
+      "y": 70,
+      "w": 73,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 73,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 73,
+      "h": 68
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo12",
+     "frame": {
+      "x": 3968,
+      "y": 70,
+      "w": 73,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 73,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 73,
+      "h": 68
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo25",
+     "frame": {
+      "x": 3968,
+      "y": 0,
+      "w": 74,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 74,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 74,
+      "h": 68
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo2",
+     "frame": {
+      "x": 2958,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 77
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo10",
+     "frame": {
+      "x": 2117,
+      "y": 0,
+      "w": 92,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 92,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 92,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo14",
+     "frame": {
+      "x": 3467,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 76
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo3",
+     "frame": {
+      "x": 3552,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 76
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo1",
+     "frame": {
+      "x": 3637,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 76
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo0",
+     "frame": {
+      "x": 3043,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 77
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo27",
+     "frame": {
+      "x": 3722,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 76
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo22",
+     "frame": {
+      "x": 3807,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 76
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 76
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo21",
+     "frame": {
+      "x": 3128,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 77
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo9",
+     "frame": {
+      "x": 3213,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 77
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo5",
+     "frame": {
+      "x": 2493,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 91,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo8",
+     "frame": {
+      "x": 2586,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 91,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo6",
+     "frame": {
+      "x": 2211,
+      "y": 0,
+      "w": 92,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 92,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 92,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo23",
+     "frame": {
+      "x": 3892,
+      "y": 70,
+      "w": 74,
+      "h": 68
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 74,
+      "h": 68
+     },
+     "sourceSize": {
+      "w": 74,
+      "h": 68
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo24",
+     "frame": {
+      "x": 3617,
+      "y": 78,
+      "w": 74,
+      "h": 67
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 74,
+      "h": 67
+     },
+     "sourceSize": {
+      "w": 74,
+      "h": 67
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo15",
+     "frame": {
+      "x": 3298,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 83,
+      "h": 77
+     },
+     "sourceSize": {
+      "w": 83,
+      "h": 77
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo16",
+     "frame": {
+      "x": 2679,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 91,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo29",
+     "frame": {
+      "x": 3383,
+      "y": 0,
+      "w": 82,
+      "h": 77
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 82,
+      "h": 77
+     },
+     "sourceSize": {
+      "w": 82,
+      "h": 77
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo28",
+     "frame": {
+      "x": 2305,
+      "y": 0,
+      "w": 92,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 92,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 92,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo18",
+     "frame": {
+      "x": 2772,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 91,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo17",
+     "frame": {
+      "x": 2865,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 91,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo20",
+     "frame": {
+      "x": 2399,
+      "y": 0,
+      "w": 92,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 92,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 92,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapIgloosContainerIgloo19",
+     "frame": {
+      "x": 2493,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 91,
+      "h": 85
+     },
+     "sourceSize": {
+      "w": 91,
+      "h": 85
+     }
+    },
+    {
+     "filename": "igloomap/mapCloseButton",
+     "frame": {
+      "x": 3693,
+      "y": 78,
+      "w": 57,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 57,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 57,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/mapCloseButtonOver",
+     "frame": {
+      "x": 3752,
+      "y": 78,
+      "w": 57,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 57,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 57,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/mapCloseButtonDown",
+     "frame": {
+      "x": 3811,
+      "y": 78,
+      "w": 57,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 57,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 57,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/noteArt1",
+     "frame": {
+      "x": 1542,
+      "y": 0,
+      "w": 284,
+      "h": 228
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 284,
+      "h": 228
+     },
+     "sourceSize": {
+      "w": 284,
+      "h": 228
+     }
+    },
+    {
+     "filename": "igloomap/menuArt1",
+     "frame": {
+      "x": 1066,
+      "y": 0,
+      "w": 474,
+      "h": 630
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 474,
+      "h": 630
+     },
+     "sourceSize": {
+      "w": 474,
+      "h": 630
+     }
+    },
+    {
+     "filename": "igloomap/menuItem0McItemBtn",
+     "frame": {
+      "x": 2117,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem0McItemBtnOver",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem0McItemBtnDown",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem0McIconMcFrame1",
+     "frame": {
+      "x": 2801,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem0McIconMcFrame2",
+     "frame": {
+      "x": 2842,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem0McIconMcFrame3",
+     "frame": {
+      "x": 4043,
+      "y": 123,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 4,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem1McItemBtn",
+     "frame": {
+      "x": 2117,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem1McItemBtnOver",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem1McItemBtnDown",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem1McIconMcFrame1",
+     "frame": {
+      "x": 2883,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem1McIconMcFrame2",
+     "frame": {
+      "x": 4044,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem1McIconMcFrame3",
+     "frame": {
+      "x": 4043,
+      "y": 123,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 4,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem2McItemBtn",
+     "frame": {
+      "x": 2117,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem2McItemBtnOver",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem2McItemBtnDown",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem2McIconMcFrame1",
+     "frame": {
+      "x": 2883,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem2McIconMcFrame2",
+     "frame": {
+      "x": 4044,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem2McIconMcFrame3",
+     "frame": {
+      "x": 4043,
+      "y": 123,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 4,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem4McItemBtn",
+     "frame": {
+      "x": 2117,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem4McItemBtnOver",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem4McItemBtnDown",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem4McIconMcFrame1",
+     "frame": {
+      "x": 2801,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem4McIconMcFrame2",
+     "frame": {
+      "x": 2842,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem4McIconMcFrame3",
+     "frame": {
+      "x": 4043,
+      "y": 123,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 4,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem5McItemBtn",
+     "frame": {
+      "x": 2117,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem5McItemBtnOver",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem5McItemBtnDown",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem5McIconMcFrame1",
+     "frame": {
+      "x": 2883,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem5McIconMcFrame2",
+     "frame": {
+      "x": 4044,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem5McIconMcFrame3",
+     "frame": {
+      "x": 4043,
+      "y": 123,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 4,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem6McItemBtn",
+     "frame": {
+      "x": 2117,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem6McItemBtnOver",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem6McItemBtnDown",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem6McIconMcFrame1",
+     "frame": {
+      "x": 2801,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem6McIconMcFrame2",
+     "frame": {
+      "x": 2842,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem6McIconMcFrame3",
+     "frame": {
+      "x": 4043,
+      "y": 123,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 4,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem7McItemBtn",
+     "frame": {
+      "x": 2117,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem7McItemBtnOver",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem7McItemBtnDown",
+     "frame": {
+      "x": 2459,
+      "y": 87,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem7McIconMcFrame1",
+     "frame": {
+      "x": 2801,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem7McIconMcFrame2",
+     "frame": {
+      "x": 2842,
+      "y": 87,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem7McIconMcFrame3",
+     "frame": {
+      "x": 4043,
+      "y": 123,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 4,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuScrollDownButton",
+     "frame": {
+      "x": 3693,
+      "y": 137,
+      "w": 56,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/menuScrollDownButtonOver",
+     "frame": {
+      "x": 3617,
+      "y": 147,
+      "w": 56,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/menuScrollDownButtonDown",
+     "frame": {
+      "x": 3751,
+      "y": 137,
+      "w": 56,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/menuScrollUpButton",
+     "frame": {
+      "x": 3809,
+      "y": 137,
+      "w": 56,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/menuScrollUpButtonOver",
+     "frame": {
+      "x": 3867,
+      "y": 140,
+      "w": 56,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/menuScrollUpButtonDown",
+     "frame": {
+      "x": 3925,
+      "y": 140,
+      "w": 56,
+      "h": 57
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 56,
+      "h": 57
+     },
+     "sourceSize": {
+      "w": 56,
+      "h": 57
+     }
+    },
+    {
+     "filename": "igloomap/menuMyPlayerMcItemBtn",
+     "frame": {
+      "x": 3675,
+      "y": 199,
+      "w": 394,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 394,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 394,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuMyPlayerMcItemBtnOver",
+     "frame": {
+      "x": 2958,
+      "y": 79,
+      "w": 394,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 394,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 394,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuMyPlayerMcItemBtnDown",
+     "frame": {
+      "x": 2958,
+      "y": 79,
+      "w": 394,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 394,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 394,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuMyPlayerMcArt1",
+     "frame": {
+      "x": 3983,
+      "y": 156,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 33,
+      "h": 31
+     }
+    },
+    {
+     "filename": "igloomap/menuItem3McItemBtn",
+     "frame": {
+      "x": 2801,
+      "y": 130,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem3McItemBtnOver",
+     "frame": {
+      "x": 3143,
+      "y": 148,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem3McItemBtnDown",
+     "frame": {
+      "x": 3143,
+      "y": 148,
+      "w": 340,
+      "h": 49
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 340,
+      "h": 49
+     },
+     "sourceSize": {
+      "w": 340,
+      "h": 49
+     }
+    },
+    {
+     "filename": "igloomap/menuItem3McIconMcFrame1",
+     "frame": {
+      "x": 4044,
+      "y": 41,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem3McIconMcFrame2",
+     "frame": {
+      "x": 4043,
+      "y": 82,
+      "w": 39,
+      "h": 39
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 39,
+      "h": 39
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuItem3McIconMcFrame3",
+     "frame": {
+      "x": 4018,
+      "y": 156,
+      "w": 33,
+      "h": 31
+     },
+     "rotated": false,
+     "trimmed": true,
+     "spriteSourceSize": {
+      "x": 3,
+      "y": 4,
+      "w": 33,
+      "h": 31
+     },
+     "sourceSize": {
+      "w": 39,
+      "h": 39
+     }
+    },
+    {
+     "filename": "igloomap/menuArt2",
+     "frame": {
+      "x": 1828,
+      "y": 0,
+      "w": 287,
+      "h": 179
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 287,
+      "h": 179
+     },
+     "sourceSize": {
+      "w": 287,
+      "h": 179
+     }
+    }
+   ]
+  }
+ ]
+}

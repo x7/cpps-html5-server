@@ -14,7 +14,6 @@ import org.awesome.websocket.packets.PacketTypes;
 import org.awesome.websocket.packets.VerifyPacket;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
@@ -80,22 +79,12 @@ public class BuyItemPacket implements PacketHandler {
     }
 
     private Map<String, Object> createResponse(ErrorKey errorKey, ItemData item, int coins) {
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", errorKey == null);
-        response.put("bought", false);
-        response.put("coins", coins);
-        if(errorKey != null) {
-            response.put("errorKey", errorKey.getKey());
-        }
+        Map<String, Object> details = item == null ? null : Map.of("id", item.id(), "name", item.name(), "type", item.type(), "cost", item.cost());
 
-        if(item != null) {
-            response.put("item", Map.of("id", item.id(), "name", item.name(), "type", item.type(), "cost", item.cost()));
-        }
-
-        return response;
+        return PurchaseHelper.createResponse(errorKey, details, coins);
     }
 
     private void send(SimpMessagingTemplate messagingTemplate, String username, Map<String, Object> response) {
-        messagingTemplate.convertAndSendToUser(username, "/queue/buy_item", response);
+        PurchaseHelper.send(messagingTemplate, username, "/queue/buy_item", response);
     }
 }

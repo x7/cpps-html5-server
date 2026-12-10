@@ -20,6 +20,37 @@ export function addButtonStates(button, frame) {
     });
 }
 
+export function addTintStates(button, overTint, downTint) {
+    button.on("pointerover", () => {
+        button.setTint(overTint);
+    });
+
+    button.on("pointerout", () => {
+        button.clearTint();
+    });
+
+    button.on("pointerdown", () => {
+        button.setTint(downTint);
+    });
+
+    button.on("pointerup", () => {
+        button.setTint(overTint);
+    });
+}
+
+export function setContainerInput(container, enabled) {
+    for(const child of container.list) {
+        const shown = enabled && child.visible;
+        if(child.input) {
+            child.input.enabled = shown;
+        }
+
+        if(child.list) {
+            setContainerInput(child, shown);
+        }
+    }
+}
+
 export function setHitBar(button, x, y, width, height) {
     button.setInteractive({
         hitArea: new Phaser.Geom.Rectangle(x, y, width, height),

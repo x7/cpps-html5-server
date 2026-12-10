@@ -1,0 +1,120 @@
+{
+ "textures": [
+  {
+   "image": "backyardinfo-0.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 1855,
+    "h": 879
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "backyardinfo/promptArt1",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 1225,
+      "h": 877
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 1225,
+      "h": 877
+     },
+     "sourceSize": {
+      "w": 1225,
+      "h": 877
+     }
+    },
+    {
+     "filename": "backyardinfo/promptOkButton",
+     "frame": {
+      "x": 1227,
+      "y": 0,
+      "w": 189,
+      "h": 61
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 189,
+      "h": 61
+     },
+     "sourceSize": {
+      "w": 189,
+      "h": 61
+     }
+    },
+    {
+     "filename": "backyardinfo/promptOkButtonOver",
+     "frame": {
+      "x": 1418,
+      "y": 0,
+      "w": 189,
+      "h": 61
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 189,
+      "h": 61
+     },
+     "sourceSize": {
+      "w": 189,
+      "h": 61
+     }
+    },
+    {
+     "filename": "backyardinfo/promptOkButtonDown",
+     "frame": {
+      "x": 1609,
+      "y": 0,
+      "w": 189,
+      "h": 61
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 189,
+      "h": 61
+     },
+     "sourceSize": {
+      "w": 189,
+      "h": 61
+     }
+    },
+    {
+     "filename": "backyardinfo/promptCloseButton",
+     "frame": {
+      "x": 1800,
+      "y": 0,
+      "w": 53,
+      "h": 52
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 53,
+      "h": 52
+     },
+     "sourceSize": {
+      "w": 53,
+      "h": 52
+     }
+    }
+   ]
+  }
+ ]
+}

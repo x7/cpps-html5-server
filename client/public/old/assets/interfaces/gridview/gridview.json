@@ -1,0 +1,314 @@
+{
+  "textures": [
+    {
+      "image": "gridview-0.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1678,
+        "h": 1696
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "gridview/closeButton",
+          "frame": {
+            "x": 840,
+            "y": 1440,
+            "w": 61,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 62
+          }
+        },
+        {
+          "filename": "gridview/closeButtonDown",
+          "frame": {
+            "x": 840,
+            "y": 1504,
+            "w": 61,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 62
+          }
+        },
+        {
+          "filename": "gridview/closeButtonOver",
+          "frame": {
+            "x": 840,
+            "y": 1568,
+            "w": 61,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 61,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 61,
+            "h": 62
+          }
+        },
+        {
+          "filename": "gridview/lightbox",
+          "frame": {
+            "x": 0,
+            "y": 1680,
+            "w": 16,
+            "h": 16
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 16,
+            "h": 16
+          },
+          "sourceSize": {
+            "w": 16,
+            "h": 16
+          }
+        },
+        {
+          "filename": "gridview/scrollDown",
+          "frame": {
+            "x": 840,
+            "y": 1248,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "gridview/scrollDownDown",
+          "frame": {
+            "x": 840,
+            "y": 1312,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "gridview/scrollDownOver",
+          "frame": {
+            "x": 840,
+            "y": 1376,
+            "w": 62,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 62
+          }
+        },
+        {
+          "filename": "gridview/scrollUp",
+          "frame": {
+            "x": 840,
+            "y": 1632,
+            "w": 62,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 61
+          }
+        },
+        {
+          "filename": "gridview/scrollUpDown",
+          "frame": {
+            "x": 903,
+            "y": 1440,
+            "w": 62,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 61
+          }
+        },
+        {
+          "filename": "gridview/scrollUpOver",
+          "frame": {
+            "x": 903,
+            "y": 1503,
+            "w": 62,
+            "h": 61
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 62,
+            "h": 61
+          },
+          "sourceSize": {
+            "w": 62,
+            "h": 61
+          }
+        },
+        {
+          "filename": "gridview/thumbAvailable",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 838,
+            "h": 838
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 838,
+            "h": 838
+          },
+          "sourceSize": {
+            "w": 838,
+            "h": 838
+          }
+        },
+        {
+          "filename": "gridview/thumbBlank",
+          "frame": {
+            "x": 840,
+            "y": 840,
+            "w": 397,
+            "h": 406
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 397,
+            "h": 406
+          },
+          "sourceSize": {
+            "w": 397,
+            "h": 406
+          }
+        },
+        {
+          "filename": "gridview/thumbBox",
+          "frame": {
+            "x": 840,
+            "y": 0,
+            "w": 838,
+            "h": 838
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 838,
+            "h": 838
+          },
+          "sourceSize": {
+            "w": 838,
+            "h": 838
+          }
+        },
+        {
+          "filename": "gridview/thumbHover",
+          "frame": {
+            "x": 0,
+            "y": 840,
+            "w": 838,
+            "h": 838
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 838,
+            "h": 838
+          },
+          "sourceSize": {
+            "w": 838,
+            "h": 838
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "app": "Atlas Packer",
+    "version": "1.0.0",
+    "url": "https://github.com/x7/Atlas-Packer"
+  }
+}

@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class RoomManager {
@@ -18,11 +19,16 @@ public class RoomManager {
     public static final RoomManager OLD = new RoomManager(DATA.resolve("old").resolve("rooms.json"));
 
     public static final String IGLOO_PREFIX = "igloo:";
-    private static final String IGLOO_CONFIG = "IglooScene";
+    public static final String BACKYARD_PREFIX = "backyard:";
+    private static final Map<String, String> PLAYER_ROOM_CONFIGS = Map.of(
+            IGLOO_PREFIX, "IglooScene",
+            BACKYARD_PREFIX, "BackyardScene"
+    );
 
     private final Path roomConfig;
     private JsonNode roomConfigCache = null;
     private final Map<String, Room> rooms = new ConcurrentHashMap<>();
+    private final Set<String> openIgloos = ConcurrentHashMap.newKeySet();
 
     private RoomManager(Path roomConfig) {
         this.roomConfig = roomConfig;
@@ -43,7 +49,8 @@ public class RoomManager {
             roomConfigCache = JsonUtil.readJsonFile(roomConfig);
         }
 
-        String configName = isIgloo(roomName) ? IGLOO_CONFIG : roomName;
+        String prefix = getRoomPrefix(roomName);
+        String configName = prefix == null ? roomName : PLAYER_ROOM_CONFIGS.get(prefix);
         JsonNode roomData = roomConfigCache.get(configName);
         if(roomData == null) {
             System.out.println("The room " + roomName + " does not exist in the config cannot create room");
@@ -69,8 +76,22 @@ public class RoomManager {
         return roomName.startsWith(IGLOO_PREFIX);
     }
 
-    public static String getIglooOwner(String roomName) {
-        return roomName.substring(IGLOO_PREFIX.length());
+    public static boolean isBackyard(String roomName) {
+        return roomName.startsWith(BACKYARD_PREFIX);
+    }
+
+    public static String getRoomPrefix(String roomName) {
+        for(String prefix : PLAYER_ROOM_CONFIGS.keySet()) {
+            if(roomName.startsWith(prefix)) {
+                return prefix;
+            }
+        }
+
+        return null;
+    }
+
+    public static String getRoomOwner(String roomName) {
+        return roomName.substring(getRoomPrefix(roomName).length());
     }
 
     public Room getRoom(String roomName) {
@@ -90,7 +111,7 @@ public class RoomManager {
 
     public synchronized void removePlayer(Room room, Player player) {
         room.removePlayer(player);
-        if(isIgloo(room.getRoomName()) && room.getPlayersInRoom().isEmpty()) {
+        if(getRoomPrefix(room.getRoomName()) != null && room.getPlayersInRoom().isEmpty()) {
             rooms.remove(room.getRoomName(), room);
         }
     }
@@ -119,6 +140,26 @@ public class RoomManager {
         }
 
         return room.getPlayerByUsername(username);
+    }
+
+    public void setIglooOpen(String username, boolean open) {
+        if(!open) {
+            openIgloos.remove(username);
+            return;
+        }
+
+        openIgloos.add(username);
+    }
+
+    public List<String> getOpenIgloos() {
+        List<String> igloos = new ArrayList<>();
+        for(String username : openIgloos) {
+            if(getPlayer(username) != null) {
+                igloos.add(username);
+            }
+        }
+
+        return igloos;
     }
 
     public Map<String, Room> getAllRooms() {

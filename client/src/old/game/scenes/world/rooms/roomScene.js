@@ -20,6 +20,8 @@ export class RoomScene extends BaseScene {
         this.spawnX = data.x;
         this.spawnY = data.y;
         this.triggers = [];
+        this.music = null;
+        this.editing = false;
         this.startUpdate = false;
         this.players = new Map();
     }
@@ -73,7 +75,16 @@ export class RoomScene extends BaseScene {
         player.setItems(data.items);
         player.createPenguin(this, data.x, data.y);
         player.restoreState(data.pose, data.animation);
+        player.setVisible(!this.editing);
         this.players.set(data.username, player);
+    }
+
+    setEditing(editing) {
+        this.editing = editing;
+        this.client.setVisible(!editing);
+        for(const player of this.players.values()) {
+            player.setVisible(!editing);
+        }
     }
 
     removePlayer(username) {

@@ -159,11 +159,29 @@ export class SceneManager {
 
     }
 
-    showLoadingPopup(scene, sceneId, popupScene) {
+    showLoadingPopup(scene, sceneId, popupScene, minTime = 0) {
         this.launch(popupScene, { target: sceneId });
+        const shownAt = Date.now();
         scene.events.once("create", () => {
-            this.stop(popupScene);
+            const left = minTime - (Date.now() - shownAt);
+            if(left <= 0) {
+                this.stop(popupScene);
+                return;
+            }
+
+            this.sendToTop(popupScene);
+            setTimeout(() => {
+                this.stopLoadingPopup(popupScene, sceneId);
+            }, left);
         });
+    }
+
+    stopLoadingPopup(popupScene, sceneId) {
+        if(!this.isActive(popupScene) || this.get(popupScene).target !== sceneId) {
+            return;
+        }
+
+        this.stop(popupScene);
     }
 
     pause(sceneId) {

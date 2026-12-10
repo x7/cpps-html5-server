@@ -43,6 +43,10 @@
         "text": "Banned:\nYou are banned forever",
         "code": "s603"
     },
+    "auto_ban": {
+        "text": "Banned:\nThe server has automatically banned you for saying a bad word.\nYou Said: \"%badword%\"",
+        "code": "s610"
+    },
     "create_terms": {
         "text": "You must agree to the Club Penguin Rules and Terms of Use to create a penguin account.",
         "code": ""
@@ -105,6 +109,14 @@
     },
     "item_not_exist": {
         "text": "This item is not currently available.",
+        "code": ""
+    },
+    "duplicate_igloo": {
+        "text": "You already have this igloo.",
+        "code": ""
+    },
+    "duplicate_floor": {
+        "text": "You already have this flooring.",
         "code": ""
     },
     "item_not_available": {

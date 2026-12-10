@@ -149,4 +149,4 @@ export function addCatalogSecretStars(scene, button, variant = "default") {
     return stars;
 }
 
-export { buyItem as buyCatalogItem } from "../prompt/buyItemHelper";
+export { buyItem as buyCatalogItem, buyIglooItem } from "../prompt/buyItemHelper";
