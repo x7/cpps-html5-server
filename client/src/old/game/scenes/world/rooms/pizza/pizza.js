@@ -4,6 +4,7 @@ import { RoomScene } from '../roomScene.js';
 import { SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class PizzaParlorScene extends RoomScene {
 	constructor() {
@@ -350,6 +351,8 @@ export class PizzaParlorScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(pizzaPizzatronBtn, "pizzatron_hint", 395.9, 140);
+
 
 
 		pizzaPlazaBtn.on("pointerover", () => {

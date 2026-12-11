@@ -4,6 +4,7 @@ import { RoomScene } from '../roomScene.js';
 import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class CoffeeShopScene extends RoomScene {
 	constructor() {
@@ -459,6 +460,8 @@ export class CoffeeShopScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(coffeeBeansBtn, "beans_hint", 1011.4, 583);
+
 		coffeeBookBtn.on("pointerover", () => {
 			coffeeBookBtnDownOver.visible = true;
 		});

@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_CLOSEUP_NINJA_BELTS, SCENE_CLOSEUP_DOJO_INSTRUCTIONS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class DojoScene extends RoomScene {
 	constructor() {
@@ -373,6 +374,11 @@ export class DojoScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(dojoGameBtn, "card_hint", 357.3, 756.6);
+		addHint(dojoGameBtn2, "card_hint", 1189.3, 756.1);
+		addHint(dojoGameBtn3, "card_hint", 616.4, 649.1);
+		addHint(dojoGameBtn4, "card_hint", 929.4, 649.1);
+
 		dojoInstructionsBtn.on("pointerover", () => {
 			dojoInstructionsBtnDownOver.visible = true;
 		});

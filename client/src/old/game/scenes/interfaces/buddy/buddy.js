@@ -3,6 +3,7 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { addWidgetDrag } from '../interfaceHelper.js';
+import { addHint } from '../../hintHelper.js';
 import { openPlayerCard } from '../playercard/playerCardHelper.js';
 import { changeBuddyPage, drawBuddyList, showBuddyList } from './buddyHelper.js';
 import { SCENE_INTERFACE_BUDDY } from '../../sceneNames.js';
@@ -218,6 +219,10 @@ export class InterfaceBuddyScene extends BaseScene {
 		buddyNextButton.on("pointerup", () => {
 			changeBuddyPage(this, 1);
 		});
+
+		addHint(buddyBuddyButton, "buddy_hint", 1083.9, 642);
+		addHint(buddyOnlineButton, "online_hint", 1143.9, 642);
+		addHint(buddyIgnoreButton, "ignore_hint", 1203.9, 642);
 
 		buddyBuddyButton.on("pointerup", () => {
 			showBuddyList(this, "buddy");

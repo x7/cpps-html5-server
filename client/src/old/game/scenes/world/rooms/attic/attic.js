@@ -2,6 +2,7 @@ import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js'
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class AtticScene extends RoomScene {
 	constructor() {
@@ -191,6 +192,12 @@ export class AtticScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(atticGameBtn, "four_hint", 597.3, 530.7);
+		addHint(atticGameBtn2, "four_hint", 441.3, 662.7);
+		addHint(atticGameBtn3, "four_hint", 1141.3, 702.7);
+		addHint(atticGameBtn4, "four_hint", 857.3, 482.7);
+		addHint(atticGameBtn5, "four_hint", 797.3, 662.7);
+
 		atticGameBtn.on("pointerover", () => {
 			atticTable200States.setFrame("atticTable200States0002");
 		});

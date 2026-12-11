@@ -5,6 +5,7 @@ import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_FIRE_PATH_NOTE, SCENE_CLOSEUP_WATER_
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { isPathOpen, playPathSounds, setupPathNote, showPathNote } from './dojohideHelper.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class DojoHideoutScene extends RoomScene {
 	constructor() {
@@ -1486,6 +1487,11 @@ export class DojoHideoutScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(dojohideGameBtn, "card_hint", 330.7, 770.5);
+		addHint(dojohideGameBtn2, "card_hint", 1178.7, 772);
+		addHint(dojohideGameBtn3, "card_hint", 449, 572.9);
+		addHint(dojohideGameBtn4, "card_hint", 1071, 572.9);
+
 		dojohideDojoextBtn.on("pointerover", () => {
 			dojohideDojoextBtnUp.visible = false;
 			dojohideDojoextBtnDownOver.visible = true;

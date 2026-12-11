@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class SkiLodgeScene extends RoomScene {
 	constructor() {
@@ -407,6 +408,11 @@ export class SkiLodgeScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(lodgeGameBtn, "four_hint", 597.3, 410.7);
+		addHint(lodgeGameBtn2, "four_hint", 581.3, 682.7);
+		addHint(lodgeGameBtn3, "four_hint", 1021.3, 702.7);
+		addHint(lodgeFishBtn, "fish_hint", 953.3, 229);
+
 		lodgeLureBtn.on("pointerover", () => {
 			lodgeLureBtnUp.visible = false;
 			lodgeLureBtnDownOver.visible = true;

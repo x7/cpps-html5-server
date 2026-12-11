@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class MineScene extends RoomScene {
 	constructor() {
@@ -377,6 +378,9 @@ export class MineScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(minePinboardBtn, "rescue_hint", 559.6, 153.7);
+		addHint(mineCartBtn, "cart_hint", 1241.2, 251.2);
+
 
 
 		mineCartBtn.on("pointerover", () => {

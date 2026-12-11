@@ -2,6 +2,7 @@ import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { addWidgetDrag } from '../interfaceHelper.js';
+import { addHint } from '../../hintHelper.js';
 import { buyPuffleTreat, closePuffleWidget, drawPuffleWidget, sendPuffleAction, showPuffleTray } from './puffleWidgetHelper.js';
 import { SCENE_INTERFACE_PUFFLE } from '../../sceneNames.js';
 
@@ -185,6 +186,11 @@ export class InterfacePuffleScene extends BaseScene {
 
 		addWidgetDrag(this, puffleWidgetContainer, puffleWidgetBase);
 		addWidgetDrag(this, puffleWidgetContainer, puffleWidgetTray);
+
+		addHint(puffleWidgetPlayButton, "play_puffle_hint", 150, 528);
+		addHint(puffleWidgetRestButton, "rest_puffle_hint", 210, 528);
+		addHint(puffleWidgetFeedButton, "feed_puffle_hint", 270, 528);
+		addHint(puffleWidgetWalkButton, "walk_puffle_hint", 332, 528);
 
 		puffleWidgetPlayButton.on("pointerup", () => {
 			sendPuffleAction(this, "play");

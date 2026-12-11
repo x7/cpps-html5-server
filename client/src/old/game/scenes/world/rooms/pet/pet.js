@@ -5,6 +5,7 @@ import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PETS, SCENE_ROOM_PET_SHOP, SCENE_ROO
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class PetShopScene extends RoomScene {
 	constructor() {
@@ -768,6 +769,8 @@ export class PetShopScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(petRoundupBtn, "roundup_hint", 1422, 288.1);
+
 		petBackground250.on("pointerover", () => {
 			petBackground250Up.visible = false;
 			petBackground250Up2.visible = false;

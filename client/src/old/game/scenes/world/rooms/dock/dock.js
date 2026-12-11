@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_DOCK, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class DocksScene extends RoomScene {
 	constructor() {
@@ -251,6 +252,8 @@ export class DocksScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(dockBoatBtn, "hydro_hint", 225.9, 585.8);
+
 		dockBoatBtn.on("pointerup", () => {
 			this.roomMouseMovement.movePlayer(236, 648);
 		});

@@ -5,6 +5,7 @@ import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_WATER_DOJO, SCENE_CLOSEUP_WATER_INS
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class WaterDojoScene extends RoomScene {
 	constructor() {
@@ -976,6 +977,11 @@ export class WaterDojoScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(dojowaterGameBtn, "water_hint", 349.9, 483.1);
+		addHint(dojowaterGameBtn2, "water_hint", 1170.1, 483.1);
+		addHint(dojowaterGameBtn3, "water_hint", 529.6, 543.6);
+		addHint(dojowaterGameBtn4, "water_hint", 992.4, 543.6);
+
 		dojowaterPosterBtn.on("pointerover", () => {
 			dojowaterPosterBtnDownOver.visible = true;
 		});

@@ -4,6 +4,7 @@ import { RoomScene } from '../roomScene.js';
 import { SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS, SCENE_CLOSEUP_TREASURE_HUNT_HELP, SCENE_CLOSEUP_CORKBOARD } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class ShipQuartersScene extends RoomScene {
 	constructor() {
@@ -4395,6 +4396,15 @@ export class ShipQuartersScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(shipquartersGameBtn, "treasurehunt_hint", 525, 559);
+		addHint(shipquartersGameBtn2, "treasurehunt_hint", 760.8, 591);
+		addHint(shipquartersGameBtn3, "treasurehunt_hint", 978.8, 571);
+		addHint(shipquartersGameBtn4, "treasurehunt_hint", 235.3, 687.2);
+		addHint(shipquartersGameBtn5, "treasurehunt_hint", 500.8, 729.3);
+		addHint(shipquartersGameBtn6, "treasurehunt_hint", 760, 750.4);
+		addHint(shipquartersGameBtn7, "treasurehunt_hint", 1029.5, 729.2);
+		addHint(shipquartersGameBtn8, "treasurehunt_hint", 1236.6, 661.7);
+
 		shipquartersShipholdBtn.on("pointerover", () => {
 			shipquartersShipholdBtnUp.visible = false;
 			shipquartersShipholdBtnUp2.visible = false;

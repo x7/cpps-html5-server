@@ -4,6 +4,7 @@ import { RoomScene } from '../roomScene.js';
 import { SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class LoungeScene extends RoomScene {
 	constructor() {
@@ -251,6 +252,9 @@ export class LoungeScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(loungeThiniceBtn, "thinice_hint", 610.8, 331.2);
+		addHint(loungeAstroBtn, "astro_hint", 1026.9, 322);
+
 		loungeThiniceBtn.on("pointerover", () => {
 			loungeThiniceBtnUp.visible = false;
 			loungeThiniceBtnUp2.visible = false;

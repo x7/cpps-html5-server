@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_MTN, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class SkiHillScene extends RoomScene {
 	constructor() {
@@ -314,6 +315,11 @@ export class SkiHillScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(mtnGameBtn, "sled_hint", 339.3, 503.3);
+		addHint(mtnGameBtn2, "sled_hint", 614.1, 640);
+		addHint(mtnGameBtn3, "sled_hint", 902.7, 694.7);
+		addHint(mtnGameBtn4, "sled_hint", 1127.3, 595.7);
+
 		mtnMtnCatObjBtn.on("pointerover", () => {
 			mtnMtnCatObjBtnUp.visible = false;
 			mtnMtnCatObjBtnDownOver.visible = true;

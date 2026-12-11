@@ -5,6 +5,7 @@ import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_CLOSEUP_FIRE_INSTR
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class FireDojoScene extends RoomScene {
 	constructor() {
@@ -1086,6 +1087,11 @@ export class FireDojoScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(dojofireGameBtn, "fire_hint", 475.3, 469.2);
+		addHint(dojofireGameBtn2, "fire_hint", 1041.4, 469.4);
+		addHint(dojofireGameBtn3, "fire_hint", 463.7, 704.2);
+		addHint(dojofireGameBtn4, "fire_hint", 1053.7, 704.2);
+
 		dojofirePosterBtn.on("pointerover", () => {
 			dojofirePosterBtnDownOver.visible = true;
 		});

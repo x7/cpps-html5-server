@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_COVE, SCENE_ROOM_COVE, SCENE_ROOM_FOREST, SCENE_CLOSEUP_BINOCULARS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class CoveScene extends RoomScene {
 	constructor() {
@@ -300,6 +301,8 @@ export class CoveScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(coveWavesBtn, "waves_hint", 1323.4, 380.2);
+
 		coveWavesBtn.on("pointerup", () => {
 			this.roomMouseMovement.movePlayer(1260, 500);
 		});

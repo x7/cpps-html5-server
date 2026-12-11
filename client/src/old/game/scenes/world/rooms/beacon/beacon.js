@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE, SCENE_CLOSEUP_TELESCOPE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class BeaconScene extends RoomScene {
 	constructor() {
@@ -408,6 +409,8 @@ export class BeaconScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(beaconJetpackBtn, "jetpack_hint", 1326.9, 535.7);
+
 
 
 

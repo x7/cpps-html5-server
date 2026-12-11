@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class BoilerRoomScene extends RoomScene {
 	constructor() {
@@ -190,6 +191,8 @@ export class BoilerRoomScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(boilerCab1, "archives_hint", 807.2, 320.6);
+
 
 
 		boilerArchivesBtn.on("pointerover", () => {

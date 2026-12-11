@@ -6,6 +6,7 @@ import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { addWidgetDrag } from '../interfaceHelper.js';
+import { addHint } from '../../hintHelper.js';
 import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu, visitIgloo } from './playerCardHelper.js';
 import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
 import { askAddBuddy, askRemoveBuddy } from '../buddy/buddyHelper.js';
@@ -547,6 +548,17 @@ export class InterfacePlayerCardScene extends BaseScene {
 		addWidgetDrag(this, playercardContainer, playercardBackground);
 		addWidgetDrag(this, playercardContainer, playercardBackgroundOpen);
 		addWidgetDrag(this, playercardContainer, playercardBackgroundOther);
+
+		addHint(playercardBuddyAdd, "add_buddy_hint", 264.1, 652);
+		addHint(playercardBuddyRemove, "remove_buddy_hint", 264.1, 652);
+		addHint(playercardProfileOn, "profile_hint", 324.1, 652);
+		addHint(playercardHomeOn, "visit_home_hint", 384, 652);
+		addHint(playercardMailOn, "send_mail_hint", 444, 652);
+		addHint(playercardStampbookOn, "stamp_book_hint", 504, 652);
+		addHint(playercardIgnoreAdd, "add_ignore_hint", 564, 652);
+		addHint(playercardIgnoreRemove, "remove_ignore_hint", 564, 652);
+		addHint(playercardReportOn, "report_player_hint", 624, 652);
+		addHint(playercardStampsButton, "stamp_book_hint", 283.9, 671.8);
 
 		playercardBuddyAdd.on("pointerup", () => {
 			askAddBuddy(player.username);

@@ -9,6 +9,7 @@ import { getUnreadMail } from '../../../network/packets/penguin/mailPacket.js';
 import { showMemberIcon, showPlayerCard } from './playercard/playerCardHelper.js';
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { onJoinIglooTrigger } from '../world/triggers/joinRoomTrigger.js';
+import { addHint } from '../hintHelper.js';
 import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
 import { createChatLog } from './chatlog/chatLogHelper.js';
 import { playNextStamp } from '../../../../shared/game/scenes/stampbook/stampEarnedHelper.js';
@@ -36,6 +37,13 @@ export class InterfaceScene extends BaseScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "chatlog",
 			paths: ["assets/interfaces/chatlog/chatlog.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.IMAGE,
+			name: "hint",
+			paths: ["assets/interfaces/hint/hint.png"]
 		});
 
 		this.assetManager.load({
@@ -374,6 +382,16 @@ export class InterfaceScene extends BaseScene {
 			interfaceMod.stop();
 			interfaceMod.setFrame("interface/mod");
 		});
+
+		addHint(interfaceSafeChatButton, "safe_hint", 246.4, 866.6);
+		addHint(interfaceEmoteButton, "emote_hint", 306.4, 866.6);
+		addHint(interfaceActionButton, "action_hint", 366.4, 866.6);
+		addHint(interfaceSnowballButton, "throw_hint", 426.4, 866.6);
+		addHint(interfaceChatSendButton, "send_hint", 1026.4, 866.6);
+		addHint(interfacePlayerButton, "player_hint", 1086.4, 866.6);
+		addHint(interfaceBuddyButton, "buddy_hint", 1146.4, 866.6);
+		addHint(interfaceIglooButton, "home_hint", 1206.4, 866.6);
+		addHint(interfaceHelpButton, "help_hint", 1266.4, 866.6);
 
 		interfaceSafeChatButton.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_SAFE);

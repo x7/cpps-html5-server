@@ -3,6 +3,7 @@ import { createAnimation } from '../../../../../../shared/animations/animations.
 import { RoomScene } from '../roomScene.js';
 import { SCENE_ROOM_ICE_BERG } from '../../../sceneNames.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class IceBergScene extends RoomScene {
 	constructor() {
@@ -126,6 +127,8 @@ export class IceBergScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(bergAqua, "aqua_hint", 1247.8, 238);
+
 		bergAqua.on("pointerover", () => {
 			bergAqua.chain();
 			bergAqua.play("bergAquaAquaOverInPlay");

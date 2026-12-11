@@ -4,6 +4,7 @@ import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_CLOSEUP_MANCALA_HEL
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class BookRoomScene extends RoomScene {
 	constructor() {
@@ -450,6 +451,12 @@ export class BookRoomScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(bookGameBtn, "mancala_hint", 941, 362.6);
+		addHint(bookGameBtn2, "mancala_hint", 641, 362.6);
+		addHint(bookGameBtn3, "mancala_hint", 421, 562.6);
+		addHint(bookGameBtn4, "mancala_hint", 1201, 662.6);
+		addHint(bookGameBtn5, "mancala_hint", 793.7, 597.7);
+
 		bookBook1Btn.on("pointerover", () => {
 			bookBook1BtnUp.visible = false;
 			bookBook1BtnDownOver.visible = true;

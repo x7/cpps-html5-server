@@ -4,6 +4,7 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_DANCE, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { addHint } from '../../../hintHelper.js';
 
 export class DanceClubScene extends RoomScene {
 	constructor() {
@@ -976,6 +977,9 @@ export class DanceClubScene extends RoomScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		addHint(danceDjBtn, "mixmaster_hint", 525.9, 162);
+		addHint(danceTableBtn, "dancing_hint", 1107.9, 356);
+
 		danceTownBtn.on("pointerover", () => {
 			danceTownBtnUp.visible = false;
 			danceTownBtnUp2.visible = false;
