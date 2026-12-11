@@ -109,3 +109,4 @@ export const SCENE_GAME_BEAN_COUNTERS = "BeanCountersScene";
 export const SCENE_GAME_THIN_ICE = "ThinIceScene";
 export const SCENE_GAME_ASTRO_BARRIER = "AstroBarrierScene";
 export const SCENE_GAME_CART_SURFER = "CartSurferScene";
+export const SCENE_GAME_PUFFLE_ROUNDUP = "PuffleRoundupScene";

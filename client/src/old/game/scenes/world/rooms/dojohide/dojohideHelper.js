@@ -92,3 +92,10 @@ export function playPathSounds(scene, path) {
     path.on("animationstart", onFrame);
     path.on("animationupdate", onFrame);
 }
+
+export function hidePath(objects) {
+    for(let i = 0; i < objects.length; i++) {
+        objects[i].visible = false;
+        objects[i].disableInteractive();
+    }
+}

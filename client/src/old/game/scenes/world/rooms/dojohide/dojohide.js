@@ -4,12 +4,14 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_FIRE_PATH_NOTE, SCENE_CLOSEUP_WATER_PATH_NOTE, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
-import { isPathOpen, playPathSounds, setupPathNote, showPathNote } from './dojohideHelper.js';
+import { hidePath, isPathOpen, playPathSounds, setupPathNote, showPathNote } from './dojohideHelper.js';
 import { addHint } from '../../../hintHelper.js';
 
 export class DojoHideoutScene extends RoomScene {
 	constructor() {
 		super(SCENE_ROOM_DOJO_HIDEOUT, "Ninja Hideout");
+		this.fire = true;
+		this.water = true;
 	}
 
 	init(data) {
@@ -1747,6 +1749,59 @@ export class DojoHideoutScene extends RoomScene {
 			showPathNote(this, SCENE_CLOSEUP_WATER_PATH_NOTE);
 		});
 		// All interactive events end here
+
+		if(!this.fire) {
+			hidePath([
+				dojohideStonefire,
+				dojohideStonefire2,
+				dojohideStonefire3,
+				dojohideStonefire4,
+				dojohideStonefire5,
+				dojohideStonefire5Cover,
+				dojohideStonefire6,
+				dojohideStonefire7,
+				dojohideStonefire8,
+				dojohideStonefire9,
+				dojohideStonefire10,
+				dojohideStonefire11,
+				dojohideStonefire11Cover,
+				dojohideStonefireBtn,
+				dojohideStonefireBtnUp,
+				dojohideStonefireBtnOver,
+				dojohideStonefireBtnDown,
+				dojohideStonefireBtnUp412,
+				dojohideStonefireBtnUp427,
+				dojohideStonefireBtnUp428,
+				dojohideStonefireBtnOver2,
+				dojohideStonefireBtnDown2
+			]);
+		}
+
+		if(!this.water) {
+			hidePath([
+				dojohideStonewater,
+				dojohideStonewater2,
+				dojohideStonewater3,
+				dojohideStonewater4,
+				dojohideStonewater5,
+				dojohideStonewater6,
+				dojohideStonewater7,
+				dojohideStonewater8,
+				dojohideStonewater9,
+				dojohideStonewater10,
+				dojohideStonewater11,
+				dojohideStonewater11Cover,
+				dojohideStonewaterBtn,
+				dojohideStonewaterBtnUp,
+				dojohideStonewaterBtnOver,
+				dojohideStonewaterBtnDown,
+				dojohideStonewaterBtnUp449,
+				dojohideStonewaterBtnUp462,
+				dojohideStonewaterBtnUp463,
+				dojohideStonewaterBtnOver2,
+				dojohideStonewaterBtnDown2
+			]);
+		}
 
 		this.playMusic("dojohide_music");
 

@@ -10,6 +10,7 @@ import { BeanCountersScene } from "./games/beancounters/beancounters.js";
 import { ThinIceScene } from "./games/thinice/thinice.js";
 import { AstroBarrierScene } from "./games/astrobarrier/astrobarrier.js";
 import { CartSurferScene } from "./games/cartsurfer/cartsurfer.js";
+import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { InterfaceScene } from "./interfaces/interface.js";
 import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
@@ -213,5 +214,6 @@ export const classScenes = {
     "beancountersscene": BeanCountersScene,
     "thinicescene": ThinIceScene,
     "astrobarrierscene": AstroBarrierScene,
-    "cartsurferscene": CartSurferScene
+    "cartsurferscene": CartSurferScene,
+    "puffleroundupscene": PuffleRoundupScene
 };
