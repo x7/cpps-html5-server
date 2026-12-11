@@ -16,28 +16,29 @@ import static org.awesome.websocket.packets.redemption.RedemptionHelper.BOOK_ATT
 import static org.awesome.websocket.packets.redemption.RedemptionHelper.BOOK_QUESTION_QUEUE;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.GET_BOOK_QUESTION, old = true, modern = false)
+@PacketInfo(packetType = PacketTypes.GET_BOOK_QUESTION, old = true)
 public class GetBookQuestionPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        PenguinData penguin = RedemptionHelper.getPenguin(data);
+        PenguinData penguin = RedemptionHelper.getPenguin(packet, data);
         if(penguin == null || !(data.get("book_id") instanceof Number bookId)) {
             return;
         }
 
+        String schema = RedemptionHelper.getSchema(packet);
         String user = RedemptionHelper.getUser(packet, data);
-        if(RedemptionOperations.hasRedeemedBook(bookId.intValue(), penguin.getId())) {
+        if(RedemptionOperations.hasRedeemedBook(schema, bookId.intValue(), penguin.getId())) {
             RedemptionHelper.sendError(messagingTemplate, user, BOOK_QUESTION_QUEUE, ErrorKey.REDEMPTION_BOOK_ALREADY_REDEEMED);
             return;
         }
 
-        if(BOOK_ATTEMPTS.isLocked(penguin.getId())) {
+        if(BOOK_ATTEMPTS.isLocked(user)) {
             RedemptionHelper.sendError(messagingTemplate, user, BOOK_QUESTION_QUEUE, ErrorKey.REDEMPTION_BOOK_TOO_MANY_ATTEMPTS);
             return;
         }
 
-        BookQuestion question = RedemptionOperations.getRandomQuestion(bookId.intValue());
+        BookQuestion question = RedemptionOperations.getRandomQuestion(schema, bookId.intValue());
         if(question == null) {
             RedemptionHelper.sendError(messagingTemplate, user, BOOK_QUESTION_QUEUE, ErrorKey.REDEMPTION_BOOK_ID_NOT_EXIST);
             return;

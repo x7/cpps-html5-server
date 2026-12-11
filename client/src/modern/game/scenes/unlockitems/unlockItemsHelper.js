@@ -1,9 +1,13 @@
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
+import { getSceneManager } from '../../../main.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
-import { SCENE_SERVER_SELECTION } from '../sceneNames.js';
+import { SCENE_ERROR, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../sceneNames.js';
 import { displayError } from '../error/errorHelper.js';
+import { sendBookQuestionPacket } from '../../../network/packets/penguin/redemptionPacket.js';
 
 const ATLAS = "unlockitems";
+const SPINNER_ANIMATION = "unlock-items-spinner";
+const WAITING_SCENES = [SCENE_UNLOCK_ITEMS_ENTER_CODE, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_BOOK_QUESTION];
 
 export function frameName(name) {
 	return `unlock-items/${name}`;
@@ -22,6 +26,19 @@ export function loadUnlockItemsAssets(scene) {
 		type: ASSET_TYPES.BITMAP_FONT,
 		name: "BurbankSmallBold",
 		paths: ["assets/fonts/BurbankSmallBold.png", "assets/fonts/BurbankSmallBold.xml"]
+	});
+}
+
+export function createAnimation(scene, key, name, frames, repeat) {
+	if(scene.anims.exists(key)) {
+		return;
+	}
+
+	scene.anims.create({
+		key: key,
+		frames: scene.anims.generateFrameNames(ATLAS, { prefix: frameName(name), start: frames[0], end: frames[1], zeroPad: 4 }),
+		frameRate: 24,
+		repeat: repeat
 	});
 }
 
@@ -106,8 +123,85 @@ export function closeUnlockItems(scene) {
 	});
 }
 
-export function showUnlockItemsError(scene, message) {
-	displayError({ errorMessage: message });
+export function showWait(scene) {
+	if(scene.wait == null) {
+		scene.wait = createWaitView(scene);
+	}
+
+	scene.wait.view.visible = true;
+	scene.wait.spinner.play(SPINNER_ANIMATION);
+	setInputsVisible(scene, false);
+}
+
+function hideWait(scene) {
+	scene.wait.view.visible = false;
+	scene.wait.spinner.stop();
+}
+
+function setInputsVisible(scene, visible) {
+	scene.game.domContainer.style.display = visible ? "block" : "none";
+}
+
+export function showUnlockItemsError(scene, key) {
+	setInputsVisible(scene, false);
+	displayError({ key: key });
+
+	getSceneManager().get(SCENE_ERROR).events.once("shutdown", () => {
+		setInputsVisible(scene, true);
+	});
+}
+
+function createWaitView(scene) {
+	const block = addImage(scene, 0, 0, "background");
+	block.setInteractive();
+
+	const chest = addImage(scene, 0, 0, "chest0001");
+	const badge = addImage(scene, 35, 34, "badge");
+
+	createAnimation(scene, SPINNER_ANIMATION, "spinner", [1, 20], -1);
+	const spinner = scene.add.sprite(719, 627, ATLAS, frameName("spinner0001"));
+	spinner.setOrigin(0, 0);
+
+	scene.events.once("shutdown", () => {
+		scene.wait = null;
+	});
+
+	return { view: scene.add.container(0, 0, [block, chest, badge, spinner]), spinner: spinner };
+}
+
+export function getWaitingScene() {
+	const sceneManager = getSceneManager();
+	const key = WAITING_SCENES.find((key) => sceneManager.isActive(key) && sceneManager.get(key).wait?.view.visible);
+
+	return key == null ? null : sceneManager.get(key);
+}
+
+export function requestBookQuestion(scene, bookId) {
+	scene.bookId = bookId;
+	showWait(scene);
+	sendBookQuestionPacket(bookId);
+}
+
+export function handleBookQuestion(scene, packet) {
+	hideWait(scene);
+
+	if(!packet.success) {
+		showUnlockItemsError(scene, packet.errorKey);
+		return;
+	}
+
+	goToUnlockScene(scene, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, { bookId: scene.bookId, question: packet.question });
+}
+
+export function handleRedeemResponse(scene, packet) {
+	hideWait(scene);
+
+	if(!packet.success) {
+		showUnlockItemsError(scene, packet.errorKey);
+		return;
+	}
+
+	goToUnlockScene(scene, SCENE_UNLOCK_ITEMS_EARNED, { awards: packet.awards, coins: packet.coins });
 }
 
 export function createTextInput(scene, x, y, { maxLength = 16, pattern = null, onSubmit = null } = {}) {

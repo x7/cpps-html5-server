@@ -161,7 +161,7 @@ export class RedemptionScene extends BaseScene {
 		redemptionWaitBlock.setOrigin(0, 0);
 
 		// redemptionSpinner
-		const redemptionSpinner = this.add.sprite(725, 408, "redemption", "redemption/spinner0001");
+		const redemptionSpinner = this.add.sprite(719, 399, "redemption", "redemption/spinner0001");
 		redemptionSpinner.setOrigin(0, 0);
 
 		// redemptionWaitView

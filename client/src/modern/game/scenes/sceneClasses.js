@@ -22,6 +22,7 @@ import { UnlockItemsScene } from "./unlockitems/start/unlockItemsStart.js";
 import { UnlockItemsEnterCodeScene } from "./unlockitems/entercode/unlockItemsEnterCode.js";
 import { UnlockItemsChooseBookScene } from "./unlockitems/choosebook/unlockItemsChooseBook.js";
 import { UnlockItemsBookQuestionScene } from "./unlockitems/bookquestion/unlockItemsBookQuestion.js";
+import { UnlockItemsEarnedScene } from "./unlockitems/earned/unlockItemsEarned.js";
 import { MapScene } from "./interfaces/map/map.js";
 import { InterfaceScene } from "./interfaces/interface";
 import { DanceclubScene } from "./world/rooms/danceclub/danceclub.js";
@@ -156,6 +157,7 @@ export const classScenes = {
     "unlockitemsentercodescene": UnlockItemsEnterCodeScene,
     "unlockitemschoosebookscene": UnlockItemsChooseBookScene,
     "unlockitemsbookquestionscene": UnlockItemsBookQuestionScene,
+    "unlockitemsearnedscene": UnlockItemsEarnedScene,
     "townscene": TownScene,
     "interfacescene": InterfaceScene,
     "mapscene": MapScene,

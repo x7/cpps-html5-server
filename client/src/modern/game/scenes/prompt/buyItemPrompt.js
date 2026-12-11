@@ -1,4 +1,4 @@
-import { loadClothingTexture } from "../../penguin/penguinClothing";
+import { CLOTHING_ICONS, loadIcon } from "../../penguin/penguinClothing";
 import { SCENE_BUY_ITEM_PROMPT } from "../sceneNames";
 import { GamePromptScene } from "./gamePrompt";
 
@@ -49,29 +49,11 @@ export class BuyItemPromptScene extends GamePromptScene {
         this.addPromptButton(770, 557, "No", () => this.close());
     }
 
-    async addItemIcon() {
-        if(this.item.iconPath != null) {
-            await this.loadIcon(this.item.iconPath, this.item.iconPrefix, 1);
-            return;
-        }
-
-        if(await this.loadIcon("assets/clothing/icons_large", "icons_large", 1)) {
-            return;
-        }
-
-        await this.loadIcon("assets/clothing/icons", "icons", 2);
-    }
-
-    async loadIcon(path, prefix, scale) {
+    addItemIcon() {
         const id = this.item.id;
-        const key = `${prefix}_${id}`;
-        const url = `${path}/${id}.json`;
-        const res = await fetch(url, { method: "HEAD" });
-        if(!res.headers.get("content-type")?.includes("json")) {
-            return false;
-        }
+        const sources = this.item.iconPath == null ? CLOTHING_ICONS : [{ path: this.item.iconPath, prefix: this.item.iconPrefix, scale: 1 }];
 
-        loadClothingTexture(this, key, url, path, () => {
+        loadIcon(this, id, sources, (key, scale) => {
             if(!this.sys.isActive()) {
                 return;
             }
@@ -79,8 +61,6 @@ export class BuyItemPromptScene extends GamePromptScene {
             const icon = this.add.image(763, 299, key, `icons/${id}`);
             icon.setScale(scale);
         });
-
-        return true;
     }
 
     close() {

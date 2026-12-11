@@ -16,6 +16,7 @@ export const SCENE_UNLOCK_ITEMS = "UnlockItemsScene";
 export const SCENE_UNLOCK_ITEMS_ENTER_CODE = "UnlockItemsEnterCodeScene";
 export const SCENE_UNLOCK_ITEMS_CHOOSE_BOOK = "UnlockItemsChooseBookScene";
 export const SCENE_UNLOCK_ITEMS_BOOK_QUESTION = "UnlockItemsBookQuestionScene";
+export const SCENE_UNLOCK_ITEMS_EARNED = "UnlockItemsEarnedScene";
 export const SCENE_MAP = "MapScene";
 export const SCENE_ROOM_TOWN = "TownScene";
 export const SCENE_ROOM_DANCE_CLUB = "DanceClubScene";

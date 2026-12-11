@@ -16,7 +16,7 @@ import java.util.Map;
 import static org.awesome.websocket.packets.redemption.RedemptionHelper.REDEMPTION_QUEUE;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.REDEEM_CODE, old = true, modern = false)
+@PacketInfo(packetType = PacketTypes.REDEEM_CODE, old = true)
 public class RedeemCodePacket implements PacketHandler {
     private static final int MIN_LENGTH = 8;
     private static final int MAX_LENGTH = 16;
@@ -25,11 +25,12 @@ public class RedeemCodePacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        PenguinData penguin = RedemptionHelper.getPenguin(data);
+        PenguinData penguin = RedemptionHelper.getPenguin(packet, data);
         if(penguin == null || !(data.get("code") instanceof String text)) {
             return;
         }
 
+        String schema = RedemptionHelper.getSchema(packet);
         String user = RedemptionHelper.getUser(packet, data);
         String code = text.trim().toUpperCase();
         ErrorKey error = checkLength(code);
@@ -38,30 +39,30 @@ public class RedeemCodePacket implements PacketHandler {
             return;
         }
 
-        if(attempts.isLocked(penguin.getId())) {
+        if(attempts.isLocked(user)) {
             RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, ErrorKey.REDEMPTION_TOO_MANY_ATTEMPTS);
             return;
         }
 
-        RedemptionCode redemption = code.matches("[A-Z0-9]+") ? RedemptionOperations.getCode(code) : null;
+        RedemptionCode redemption = code.matches("[A-Z0-9]+") ? RedemptionOperations.getCode(schema, code) : null;
         if(redemption == null) {
-            boolean locked = attempts.addFailure(penguin.getId());
+            boolean locked = attempts.addFailure(user);
             RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, locked ? ErrorKey.REDEMPTION_TOO_MANY_ATTEMPTS : ErrorKey.REDEMPTION_CODE_NOT_FOUND);
             return;
         }
 
-        error = checkCode(penguin.getId(), redemption);
+        error = checkCode(schema, penguin.getId(), redemption);
         if(error != null) {
             RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, error);
             return;
         }
 
-        if(!RedemptionOperations.redeemCode(penguin.getId(), redemption)) {
+        if(!RedemptionOperations.redeemCode(schema, penguin.getId(), redemption)) {
             RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, ErrorKey.REDEMPTION_CODE_ALREADY_REDEEMED);
             return;
         }
 
-        attempts.clear(penguin.getId());
+        attempts.clear(user);
         RedemptionHelper.send(messagingTemplate, user, REDEMPTION_QUEUE, RedemptionHelper.createResponse(null, redemption.items(), redemption.coins()));
     }
 
@@ -77,16 +78,16 @@ public class RedeemCodePacket implements PacketHandler {
         return null;
     }
 
-    private ErrorKey checkCode(int userId, RedemptionCode code) {
+    private ErrorKey checkCode(String schema, int userId, RedemptionCode code) {
         if(code.expired()) {
             return ErrorKey.REDEMPTION_CODE_EXPIRED;
         }
 
-        if(code.usedUp() || RedemptionOperations.hasRedeemedCode(code.id(), userId)) {
+        if(code.usedUp() || RedemptionOperations.hasRedeemedCode(schema, code.id(), userId)) {
             return ErrorKey.REDEMPTION_CODE_ALREADY_REDEEMED;
         }
 
-        if(code.coins() <= 0 && RedemptionOperations.countMissingItems(userId, code.items()) == 0) {
+        if(code.coins() <= 0 && RedemptionOperations.countMissingItems(schema, userId, code.items()) == 0) {
             return ErrorKey.REDEMPTION_ALREADY_HAVE_ITEM;
         }
 

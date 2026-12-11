@@ -1,6 +1,6 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
-import { SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../../sceneNames.js';
-import { addImage, createChestBackground, frameName, goToUnlockScene, loadUnlockItemsAssets } from '../unlockItemsHelper.js';
+import { SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../../sceneNames.js';
+import { addImage, createChestBackground, frameName, goToUnlockScene, loadUnlockItemsAssets, requestBookQuestion } from '../unlockItemsHelper.js';
 
 const BOOKS = [
 	[1, 1], [2, 2], [3, 4], [4, 6], [5, 7], [6, 8], [7, 9], [11, 14], [8, 10], [9, 11], [10, 12],
@@ -68,7 +68,7 @@ export class UnlockItemsChooseBookScene extends BaseScene {
 		});
 
 		holder.on("pointerup", () => {
-			goToUnlockScene(this, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, { bookId: holder.bookId });
+			requestBookQuestion(this, holder.bookId);
 		});
 
 		return { holder, cover };

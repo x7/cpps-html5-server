@@ -15,7 +15,7 @@ public class RedemptionOperations {
     private static final String CODE_CLAIM = "INSERT INTO redemption_redeemed (code_id, user_id) VALUES (?, ?)";
     private static final String BOOK_CLAIM = "INSERT INTO redemption_redeemed_books (book_id, user_id) VALUES (?, ?)";
 
-    public static RedemptionCode getCode(String code) {
+    public static RedemptionCode getCode(String schema, String code) {
         String sql = """
             SELECT c.id, c.items, c.coins, COALESCE(c.expires_at < NOW(), FALSE),
                 c.max_uses IS NOT NULL AND (SELECT COUNT(*) FROM redemption_redeemed r WHERE r.code_id = c.id) >= c.max_uses
@@ -23,7 +23,7 @@ public class RedemptionOperations {
             WHERE UPPER(c.code) = UPPER(?)
         """;
 
-        Connection connection = Database.getDatabase(Database.OLD);
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, code);
 
@@ -43,10 +43,10 @@ public class RedemptionOperations {
         }
     }
 
-    public static BookQuestion getRandomQuestion(int bookId) {
+    public static BookQuestion getRandomQuestion(String schema, int bookId) {
         String sql = "SELECT id, page, line, word FROM redemption_book_questions WHERE book_id = ? ORDER BY RANDOM() LIMIT 1";
 
-        Connection connection = Database.getDatabase(Database.OLD);
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, bookId);
 
@@ -64,10 +64,10 @@ public class RedemptionOperations {
         }
     }
 
-    public static String getAnswer(int bookId, int questionId) {
+    public static String getAnswer(String schema, int bookId, int questionId) {
         String sql = "SELECT answer FROM redemption_book_questions WHERE book_id = ? AND id = ?";
 
-        Connection connection = Database.getDatabase(Database.OLD);
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, bookId);
             statement.setInt(2, questionId);
@@ -82,16 +82,16 @@ public class RedemptionOperations {
         }
     }
 
-    public static boolean hasRedeemedCode(int codeId, int userId) {
-        return isClaimed("SELECT 1 FROM redemption_redeemed WHERE code_id = ? AND user_id = ?", codeId, userId);
+    public static boolean hasRedeemedCode(String schema, int codeId, int userId) {
+        return isClaimed(schema, "SELECT 1 FROM redemption_redeemed WHERE code_id = ? AND user_id = ?", codeId, userId);
     }
 
-    public static boolean hasRedeemedBook(int bookId, int userId) {
-        return isClaimed("SELECT 1 FROM redemption_redeemed_books WHERE book_id = ? AND user_id = ?", bookId, userId);
+    public static boolean hasRedeemedBook(String schema, int bookId, int userId) {
+        return isClaimed(schema, "SELECT 1 FROM redemption_redeemed_books WHERE book_id = ? AND user_id = ?", bookId, userId);
     }
 
-    private static boolean isClaimed(String sql, int id, int userId) {
-        Connection connection = Database.getDatabase(Database.OLD);
+    private static boolean isClaimed(String schema, String sql, int id, int userId) {
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, id);
             statement.setInt(2, userId);
@@ -106,13 +106,13 @@ public class RedemptionOperations {
         }
     }
 
-    public static int countMissingItems(int userId, List<Integer> items) {
+    public static int countMissingItems(String schema, int userId, List<Integer> items) {
         String sql = """
             SELECT COUNT(*) FROM items i
             WHERE i.id = ANY(?) AND NOT EXISTS (SELECT 1 FROM inventory v WHERE v.user_id = ? AND v.item_id = i.id)
         """;
 
-        Connection connection = Database.getDatabase(Database.OLD);
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setArray(1, toArray(connection, items));
             statement.setInt(2, userId);
@@ -127,15 +127,15 @@ public class RedemptionOperations {
         }
     }
 
-    public static boolean redeemCode(int userId, RedemptionCode code) {
-        return claimRewards(CODE_CLAIM, code.id(), userId, code.items(), code.coins());
+    public static boolean redeemCode(String schema, int userId, RedemptionCode code) {
+        return claimRewards(schema, CODE_CLAIM, code.id(), userId, code.items(), code.coins());
     }
 
-    public static boolean redeemBook(int userId, int bookId, List<Integer> items, int coins) {
-        return claimRewards(BOOK_CLAIM, bookId, userId, items, coins);
+    public static boolean redeemBook(String schema, int userId, int bookId, List<Integer> items, int coins) {
+        return claimRewards(schema, BOOK_CLAIM, bookId, userId, items, coins);
     }
 
-    private static boolean claimRewards(String claim, int id, int userId, List<Integer> items, int coins) {
+    private static boolean claimRewards(String schema, String claim, int id, int userId, List<Integer> items, int coins) {
         String sql = """
             WITH claim AS (
                 %s
@@ -151,7 +151,7 @@ public class RedemptionOperations {
             SELECT COUNT(*) FROM claim
         """.formatted(claim);
 
-        Connection connection = Database.getDatabase(Database.OLD);
+        Connection connection = Database.getDatabase(schema);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, id);
             statement.setInt(2, userId);

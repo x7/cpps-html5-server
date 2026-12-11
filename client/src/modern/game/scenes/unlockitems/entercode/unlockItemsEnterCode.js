@@ -1,7 +1,10 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../../sceneNames.js';
-import { addImage, createChestBackground, createTextInput, goToUnlockScene, loadUnlockItemsAssets, setupButton, showUnlockItemsError } from '../unlockItemsHelper.js';
+import { addImage, createChestBackground, createTextInput, goToUnlockScene, loadUnlockItemsAssets, setupButton, showUnlockItemsError, showWait } from '../unlockItemsHelper.js';
+import { REDEMPTION_CODE_TOO_SHORT } from '../../error/errorTypes.js';
+import { sendRedeemCodePacket } from '../../../../network/packets/penguin/redemptionPacket.js';
 
+const CODE_MIN_LENGTH = 8;
 const CODE_MAX_LENGTH = 16;
 
 export class UnlockItemsEnterCodeScene extends BaseScene {
@@ -38,7 +41,13 @@ export class UnlockItemsEnterCodeScene extends BaseScene {
 		if(code.length == 0) {
 			return;
 		}
-s
-		showUnlockItemsError(this, "Sorry, that code is not valid. Please check it and try again.");
+
+		if(code.length < CODE_MIN_LENGTH) {
+			showUnlockItemsError(this, REDEMPTION_CODE_TOO_SHORT);
+			return;
+		}
+
+		showWait(this);
+		sendRedeemCodePacket(code.toUpperCase());
 	}
 }

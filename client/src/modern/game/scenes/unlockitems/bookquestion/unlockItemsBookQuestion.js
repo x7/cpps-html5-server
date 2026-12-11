@@ -1,6 +1,10 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK } from '../../sceneNames.js';
-import { addImage, createChestBackground, createTextInput, goToUnlockScene, loadUnlockItemsAssets, setupButton, showUnlockItemsError } from '../unlockItemsHelper.js';
+import { addImage, createChestBackground, createTextInput, goToUnlockScene, loadUnlockItemsAssets, setupButton, showUnlockItemsError, showWait } from '../unlockItemsHelper.js';
+import { REDEMPTION_WRONG_BOOK_ANSWER } from '../../error/errorTypes.js';
+import { sendBookAnswerPacket } from '../../../../network/packets/penguin/redemptionPacket.js';
+
+const QUESTION_TEXT = "What word is on page %0, %1 %2 from the left on line %3?";
 
 export class UnlockItemsBookQuestionScene extends BaseScene {
 	constructor() {
@@ -9,7 +13,8 @@ export class UnlockItemsBookQuestionScene extends BaseScene {
 
 	init(data) {
 		super.init(data);
-		this.bookId = data.bookId ?? null;
+		this.bookId = data.bookId;
+		this.question = data.question;
 	}
 
 	preloadContent() {
@@ -27,10 +32,9 @@ export class UnlockItemsBookQuestionScene extends BaseScene {
 
 		addImage(this, 547, 535, "questionText");
 
-		// TODO: the question comes from the server (per book)
 		const question = this.add.bitmapText(608, 534, "BurbankSmallBold", "", 22);
 		question.setMaxWidth(330);
-		question.text = "What is the first word on page 1?";
+		question.text = this.getQuestionText();
 
 		const answerInput = createTextInput(this, 763, 621, {
 			maxLength: 32,
@@ -58,12 +62,21 @@ export class UnlockItemsBookQuestionScene extends BaseScene {
 		answerInput.node.focus();
 	}
 
+	getQuestionText() {
+		const words = this.question.word == 1 ? "word" : "words";
+		const values = [this.question.page, this.question.word, words, this.question.line];
+
+		return QUESTION_TEXT.replace(/%(\d)/g, (_, idx) => values[idx]);
+	}
+
 	submitAnswer(answer) {
-		if(answer.trim().length == 0) {
+		const text = answer.trim().toLowerCase();
+		if(text.length == 0) {
+			showUnlockItemsError(this, REDEMPTION_WRONG_BOOK_ANSWER);
 			return;
 		}
 
-		// TODO: check the answer for this.bookId on the server
-		showUnlockItemsError(this, "Incorrect");
+		showWait(this);
+		sendBookAnswerPacket(this.bookId, this.question.id, text);
 	}
 }

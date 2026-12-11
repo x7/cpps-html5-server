@@ -25,6 +25,28 @@ export function loadClothingTexture(scene, key, url, path, callback) {
     }
 }
 
+export const CLOTHING_ICONS = [
+    { path: "assets/clothing/icons_large", prefix: "icons_large", scale: 1 },
+    { path: "assets/clothing/icons", prefix: "icons", scale: 2 }
+];
+
+export async function loadIcon(scene, id, sources, callback) {
+    for(const source of sources) {
+        const url = `${source.path}/${id}.json`;
+        const res = await fetch(url, { method: "HEAD" });
+        if(!res.headers.get("content-type")?.includes("json")) {
+            continue;
+        }
+
+        const key = `${source.prefix}_${id}`;
+        loadClothingTexture(scene, key, url, source.path, () => callback(key, source.scale));
+
+        return true;
+    }
+
+    return false;
+}
+
 export function loadImageTexture(scene, key, url, callback) {
     if(scene.textures.exists(key)) {
         callback();

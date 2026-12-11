@@ -15,10 +15,19 @@ import java.util.Map;
 
 @DatabaseModal
 public class RedemptionModal {
-    private static final Path booksFile = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "old", "redemption_books.json");
+    private static final Path booksFile = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "redemption_books.json");
 
     @DatabaseInit(order = 4, schema = Database.OLD)
-    public static void createRedemptionTables(Connection connection) throws SQLException {
+    public static void createOldRedemptionTables(Connection connection) throws SQLException {
+        createRedemptionTables(connection);
+    }
+
+    @DatabaseInit(order = 4, schema = Database.MODERN)
+    public static void createModernRedemptionTables(Connection connection) throws SQLException {
+        createRedemptionTables(connection);
+    }
+
+    private static void createRedemptionTables(Connection connection) throws SQLException {
         String sql = """
             CREATE TABLE IF NOT EXISTS redemption_codes (
                 id SERIAL PRIMARY KEY,

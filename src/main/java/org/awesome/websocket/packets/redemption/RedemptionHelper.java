@@ -1,7 +1,6 @@
 package org.awesome.websocket.packets.redemption;
 
 import io.jsonwebtoken.Claims;
-import org.awesome.database.Database;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
@@ -19,13 +18,17 @@ public class RedemptionHelper {
     public static final String BOOK_QUESTION_QUEUE = "/queue/book_question";
     public static final RedemptionAttempts BOOK_ATTEMPTS = new RedemptionAttempts();
 
-    public static PenguinData getPenguin(Map<String, Object> data) {
+    public static PenguinData getPenguin(Map<String, Object> packet, Map<String, Object> data) {
         Claims jwt = VerifyPacket.getPacketClaims(data);
         if(jwt == null) {
             return null;
         }
 
-        return PenguinOperations.getPenguinByUsername(Database.OLD, jwt.get("username").toString());
+        return PenguinOperations.getPenguinByUsername(getSchema(packet), jwt.get("username").toString());
+    }
+
+    public static String getSchema(Map<String, Object> packet) {
+        return GameWorld.fromPacket(packet).getSchema();
     }
 
     public static String getUser(Map<String, Object> packet, Map<String, Object> data) {

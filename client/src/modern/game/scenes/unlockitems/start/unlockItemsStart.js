@@ -1,6 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { SCENE_UNLOCK_ITEMS, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../../sceneNames.js';
-import { addImage, createChestBackground, frameName, goToUnlockScene, loadUnlockItemsAssets } from '../unlockItemsHelper.js';
+import { addImage, createAnimation, createChestBackground, goToUnlockScene, loadUnlockItemsAssets } from '../unlockItemsHelper.js';
+import { subscribeRedemptionPackets } from '../../../../network/packets/penguin/redemptionPacket.js';
 
 export class UnlockItemsScene extends BaseScene {
 	constructor() {
@@ -21,15 +22,8 @@ export class UnlockItemsScene extends BaseScene {
 		addImage(this, 460, 553, "panel");
 		addImage(this, 527, 506, "startText");
 
-		if(!this.anims.exists("unlock-items-chest-open")) {
-			this.anims.create({
-				key: "unlock-items-chest-open",
-				frames: this.anims.generateFrameNames("unlockitems", { prefix: frameName("chest"), start: 2, end: 26, zeroPad: 4 }),
-				frameRate: 24,
-				repeat: 0
-			});
-		}
-
+		createAnimation(this, "unlock-items-chest-open", "chest", [2, 26], 0);
 		chest.play("unlock-items-chest-open");
+		subscribeRedemptionPackets();
 	}
 }
