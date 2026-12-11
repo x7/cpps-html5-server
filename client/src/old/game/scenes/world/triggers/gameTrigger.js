@@ -1,12 +1,13 @@
 import { showFeatureNotAdded } from "../../error/errorHelper.js";
 import { closePrompt, showPrompt } from "../../prompt/promptHelper.js";
-import { SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_BEAN_COUNTERS, SCENE_GAME_CART_SURFER, SCENE_GAME_PUFFLE_ROUNDUP, SCENE_GAME_THIN_ICE } from "../../sceneNames.js";
+import { SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_BEAN_COUNTERS, SCENE_GAME_CART_SURFER, SCENE_GAME_ICE_FISHING, SCENE_GAME_PUFFLE_ROUNDUP, SCENE_GAME_THIN_ICE } from "../../sceneNames.js";
 
 const GAMES = {
     beans: { scene: SCENE_GAME_BEAN_COUNTERS, prompt: "Would you like to play\nBean Counters?" },
     thinice: { scene: SCENE_GAME_THIN_ICE, prompt: "Would you like to play\nThin Ice?" },
     astro: { scene: SCENE_GAME_ASTRO_BARRIER, prompt: "Would you like to play\nAstro Barrier?" },
     cart: { scene: SCENE_GAME_CART_SURFER, prompt: "Would you like to go\nCart Surfing?" },
+    fish: { scene: SCENE_GAME_ICE_FISHING, prompt: "Would you like to go\nIce Fishing?" },
     roundup: { scene: SCENE_GAME_PUFFLE_ROUNDUP, prompt: "Would you like to play\nPuffle Roundup?" }
 };
 

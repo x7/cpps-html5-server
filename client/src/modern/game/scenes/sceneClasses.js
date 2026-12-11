@@ -3,6 +3,8 @@ import { ThinIceScene } from "./games/thinice/thinice.js";
 import { AstroBarrierScene } from "./games/astrobarrier/astrobarrier.js";
 import { CartSurferScene } from "./games/cartsurfer/cartsurfer.js";
 import { PuffleScapeScene } from "./games/pufflescape/pufflescape.js";
+import { PuffleLaunchScene } from "./games/pufflelaunch/pufflelaunch.js";
+import { IceFishingScene } from "./games/icefishing/icefishing.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { BuyItemPromptScene } from "./prompt/buyItemPrompt.js";
 import { PreloadAssetsScene } from "./preload/PreloadAssetsScene.js";
@@ -142,6 +144,8 @@ export const classScenes = {
     "astrobarrierscene": AstroBarrierScene,
     "cartsurferscene": CartSurferScene,
     "pufflescapescene": PuffleScapeScene,
+    "pufflelaunchscene": PuffleLaunchScene,
+    "icefishingscene": IceFishingScene,
     "preloadassetsscene": PreloadAssetsScene,
     "loadingscene": LoadingScene,
     "loadingpopupscene": LoadingPopupScene,

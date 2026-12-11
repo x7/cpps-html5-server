@@ -2,11 +2,11 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CATALOG_SKI_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
+import { SCENE_CATALOG_SKI_LODGE, SCENE_GAME_ICE_FISHING, SCENE_ROOM_ATTIC, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_LODGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger, onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"skilodge_sfx_DoorLClose.mp3",
@@ -522,7 +522,7 @@ export class SkiLodgeScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_VILLAGE, 882, 530);
 		}]);
 		this.triggers.push([skilodgeFishGameTrigger, () => {
-			onGameTrigger(this, "skilodge_fish_game_trigger");
+			onGamePromptTrigger(this, "skilodge_fish_game_trigger", "Would you like to go\nIce Fishing?", SCENE_GAME_ICE_FISHING);
 		}]);
 
 		this.triggers.push([skilodgeTable205GameTrigger, () => {
