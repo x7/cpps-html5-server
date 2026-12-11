@@ -1,9 +1,8 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
-import { SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT } from '../../../sceneNames.js';
+import { SCENE_INTERFACE_MAP, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class DojoCourtyardScene extends RoomScene {
 	constructor() {
@@ -507,7 +506,7 @@ export class DojoCourtyardScene extends RoomScene {
 		dojoextMapTrigger.setOrigin(0, 0);
 		dojoextMapTrigger.alpha = 0.001;
 		this.triggers.push([dojoextMapTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_MAP);
 		}]);
 
 		// Creating animations starts here

@@ -1,18 +1,23 @@
 import { showFeatureNotAdded } from "../../error/errorHelper.js";
-import { SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_BEAN_COUNTERS, SCENE_GAME_THIN_ICE } from "../../sceneNames.js";
+import { closePrompt, showPrompt } from "../../prompt/promptHelper.js";
+import { SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_BEAN_COUNTERS, SCENE_GAME_CART_SURFER, SCENE_GAME_THIN_ICE } from "../../sceneNames.js";
 
-const GAME_SCENES = {
-    beans: SCENE_GAME_BEAN_COUNTERS,
-    thinice: SCENE_GAME_THIN_ICE,
-    astro: SCENE_GAME_ASTRO_BARRIER
+const GAMES = {
+    beans: { scene: SCENE_GAME_BEAN_COUNTERS, prompt: "Would you like to play\nBean Counters?" },
+    thinice: { scene: SCENE_GAME_THIN_ICE, prompt: "Would you like to play\nThin Ice?" },
+    astro: { scene: SCENE_GAME_ASTRO_BARRIER, prompt: "Would you like to play\nAstro Barrier?" },
+    cart: { scene: SCENE_GAME_CART_SURFER, prompt: "Would you like to go\nCart Surfing?" }
 };
 
 export function onGameTrigger(scene, game) {
-    const sceneId = GAME_SCENES[game];
-    if(sceneId == null) {
+    const info = GAMES[game];
+    if(info == null) {
         showFeatureNotAdded();
         return;
     }
 
-    scene.sceneManager.launch(sceneId);
+    showPrompt("question", info.prompt, null, () => {
+        closePrompt();
+        scene.sceneManager.launch(info.scene);
+    });
 }

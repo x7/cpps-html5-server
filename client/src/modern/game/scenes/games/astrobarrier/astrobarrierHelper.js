@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import uiData from "../../../gamedata/games/astrobarrier/ui.json";
 import levelData from "../../../gamedata/games/astrobarrier/levels.json";
 import { SCENE_GAME_ASTRO_BARRIER } from "../../sceneNames";
+import { hideRoom, showRoom } from "../gameHelper";
 
 const board = levelData.board;
 const strings = uiData.strings;
@@ -277,30 +278,11 @@ export function smoothMotion(scene, progress) {
 }
 
 export function setupGame(scene) {
-    scene.pausedRoomMusic = Array.from(scene.audioManager.musicPlaying.keys());
-    for(const key of scene.pausedRoomMusic) {
-        scene.audioManager.pause(key);
-    }
-
-    scene.hiddenScenes = [];
-    for(const otherScene of scene.scene.manager.getScenes(true)) {
-        if(otherScene === scene || !otherScene.sys.settings.visible) {
-            continue;
-        }
-
-        otherScene.sys.setVisible(false);
-        scene.hiddenScenes.push(otherScene);
-    }
+    hideRoom(scene);
 }
 
 export function closeGame(scene) {
-    for(const key of scene.pausedRoomMusic) {
-        scene.audioManager.resume(key);
-    }
-
-    for(const hiddenScene of scene.hiddenScenes) {
-        hiddenScene.sys.setVisible(true);
-    }
+    showRoom(scene);
 
     scene.sceneManager.stop(SCENE_GAME_ASTRO_BARRIER);
 }

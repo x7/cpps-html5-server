@@ -99,7 +99,7 @@ export class InterfacePuffleScene extends BaseScene {
 		puffleWidgetIcons.setOrigin(0, 0);
 
 		// puffleWidgetName
-		const puffleWidgetName = this.add.text(233.5, 54, "", nameStyle);
+		const puffleWidgetName = this.add.text(233.5, 76, "", nameStyle);
 		puffleWidgetName.setOrigin(0.5, 0);
 
 		// puffleWidgetCloseButton
@@ -115,7 +115,7 @@ export class InterfacePuffleScene extends BaseScene {
 		puffleWidgetTabButtonOpen.setOrigin(0, 0);
 
 		// puffleWidgetContainer
-		const puffleWidgetContainer = this.add.container(250, 140, [
+		const puffleWidgetContainer = this.add.container(250, 118, [
 			puffleWidgetTray,
 			puffleWidgetGumButton,
 			puffleWidgetCookieButton,

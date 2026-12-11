@@ -130,4 +130,5 @@ export const SCENE_BUY_ITEM_PROMPT = "BuyItemPromptScene";
 export const SCENE_GAME_BEAN_COUNTERS = "BeanCountersScene";
 export const SCENE_GAME_THIN_ICE = "ThinIceScene";
 export const SCENE_GAME_ASTRO_BARRIER = "AstroBarrierScene";
+export const SCENE_GAME_CART_SURFER = "CartSurferScene";
 // Scene names end here

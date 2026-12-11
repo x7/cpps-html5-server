@@ -107,7 +107,7 @@ export class RoomKeyPressed {
     }
 
     canUseShortcuts() {
-        if(this.scene.editing || CONTENT_SCENES.some((key) => getSceneManager().isActive(key))) {
+        if(this.scene.editing || !this.scene.input.enabled || CONTENT_SCENES.some((key) => getSceneManager().isActive(key))) {
             return false;
         }
 

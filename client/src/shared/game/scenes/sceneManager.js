@@ -169,8 +169,10 @@ export class SceneManager {
                 return;
             }
 
+            scene.sys.setVisible(false);
             this.sendToTop(popupScene);
             setTimeout(() => {
+                scene.sys.setVisible(true);
                 this.stopLoadingPopup(popupScene, sceneId);
             }, left);
         });

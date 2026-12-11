@@ -2,10 +2,10 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
+import { SCENE_GAME_CART_SURFER, SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"mine_sfx_LightOff.mp3",
@@ -361,7 +361,7 @@ export class MineScene extends RoomScene {
 		}]);
 
 		this.triggers.push([mineCartSurferGameTrigger, () => {
-			onGameTrigger(this, "mine_cart_surfer_game_trigger");
+			onGamePromptTrigger(this, "mine_cart_surfer_game_trigger", "Would you like to go\nCart Surfing?", SCENE_GAME_CART_SURFER);
 		}]);
 		// Setting triggers ends here
 

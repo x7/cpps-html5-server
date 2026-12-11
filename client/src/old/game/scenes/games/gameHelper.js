@@ -13,6 +13,7 @@ export function hideRoom(scene) {
         }
 
         otherScene.sys.setVisible(false);
+        otherScene.input.enabled = false;
         scene.hiddenScenes.push(otherScene);
     }
 
@@ -26,6 +27,7 @@ export function showRoom(scene) {
 
     for(const hiddenScene of scene.hiddenScenes) {
         hiddenScene.sys.setVisible(true);
+        hiddenScene.input.enabled = true;
     }
 
     showInputs(scene.game);

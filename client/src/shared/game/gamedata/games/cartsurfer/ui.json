@@ -1,0 +1,961 @@
+{
+    "width": 1520,
+    "height": 960,
+    "frameRate": 24,
+    "game": {
+        "x": 760,
+        "y": 479.4
+    },
+    "cart": {
+        "x": 2.7,
+        "y": 286.2
+    },
+    "point": {
+        "x": 746.9,
+        "y": 261.4,
+        "frames": [
+            null,
+            null,
+            {
+                "x": 0.0,
+                "y": 100.0,
+                "scale": 0.5
+            },
+            {
+                "x": 0.0,
+                "y": 56.4,
+                "scale": 0.7188
+            },
+            {
+                "x": 0.0,
+                "y": 25.0,
+                "scale": 0.875
+            },
+            {
+                "x": 0.0,
+                "y": 6.4,
+                "scale": 0.9688
+            },
+            {
+                "x": 0.0,
+                "y": 0.0,
+                "scale": 1.0
+            },
+            {
+                "x": 0.0,
+                "y": -2.2,
+                "scale": 1.0111
+            },
+            {
+                "x": 0.0,
+                "y": -4.4,
+                "scale": 1.0222
+            },
+            {
+                "x": 0.0,
+                "y": -6.7,
+                "scale": 1.0333
+            },
+            {
+                "x": 0.0,
+                "y": -8.9,
+                "scale": 1.0444
+            },
+            {
+                "x": 0.0,
+                "y": -11.1,
+                "scale": 1.0555
+            },
+            {
+                "x": 0.0,
+                "y": -13.3,
+                "scale": 1.0667
+            },
+            {
+                "x": 0.0,
+                "y": -15.6,
+                "scale": 1.0778
+            },
+            {
+                "x": 0.0,
+                "y": -17.8,
+                "scale": 1.0889
+            },
+            {
+                "x": 0.0,
+                "y": -20.0,
+                "scale": 1.1
+            },
+            {
+                "x": 0.0,
+                "y": -120.0,
+                "scale": 2.2
+            }
+        ]
+    },
+    "messages": {
+        "restartFrame": 20,
+        "readyFrame": 50,
+        "restartDoneFrame": 65,
+        "waitFrame": 60,
+        "endFrame": 71,
+        "frames": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.5
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.595
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.68
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.755
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.82
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.875
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.92
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.955
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.98
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.995
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 1.0
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 1.0
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 1.0
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 1.0
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 1.0
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 1.0
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.98
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.92
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.82
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.68
+            },
+            {
+                "x": 0,
+                "y": 0,
+                "scale": 0.5
+            },
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+        ]
+    },
+    "lives": {
+        "x": 124.8,
+        "y": 110.7,
+        "scale": 0.81697,
+        "icons": [
+            {
+                "x": -31.8,
+                "y": 3.9
+            },
+            {
+                "x": 36.2,
+                "y": 3.9
+            },
+            {
+                "x": 104.2,
+                "y": 3.9
+            }
+        ]
+    },
+    "images": {
+        "startBack": {
+            "x": 1,
+            "y": 0
+        },
+        "startBackBody": {
+            "x": 155,
+            "y": 36
+        },
+        "startText": {
+            "x": 1146,
+            "y": 748
+        },
+        "startPlay": {
+            "x": 1071,
+            "y": 717
+        },
+        "startPlayOver": {
+            "x": 1071,
+            "y": 717
+        },
+        "startPlayDown": {
+            "x": 1071,
+            "y": 717
+        },
+        "startInstructions": {
+            "x": 1071,
+            "y": 828
+        },
+        "startInstructionsOver": {
+            "x": 1071,
+            "y": 828
+        },
+        "startInstructionsDown": {
+            "x": 1071,
+            "y": 828
+        },
+        "instructions": {
+            "x": 32,
+            "y": 30
+        },
+        "instructionsBody": {
+            "x": 432,
+            "y": 110
+        },
+        "instructionsPlayText": {
+            "x": 1261.0,
+            "y": 819.5
+        },
+        "instructionsPlay": {
+            "x": 1179,
+            "y": 791
+        },
+        "instructionsPlayOver": {
+            "x": 1179,
+            "y": 791
+        },
+        "instructionsPlayDown": {
+            "x": 1179,
+            "y": 791
+        },
+        "lifeIcon": {
+            "x": 351,
+            "y": 343,
+            "originX": 400.0,
+            "originY": 400.0
+        },
+        "exit": {
+            "x": 1441,
+            "y": 25
+        },
+        "exitOver": {
+            "x": 1441,
+            "y": 25
+        },
+        "exitDown": {
+            "x": 1441,
+            "y": 25
+        },
+        "restartMessage": {
+            "x": 398,
+            "y": 284,
+            "originX": 760.0,
+            "originY": 367.3
+        },
+        "title": {
+            "x": 965,
+            "y": 55
+        }
+    },
+    "texts": {
+        "instructions": [
+            {
+                "key": "help_spacebar",
+                "font": "cpBurbankSmall",
+                "size": 20.0,
+                "color": "#333333",
+                "align": "center",
+                "x": 131,
+                "y": 788,
+                "width": 158,
+                "height": 40,
+                "leading": 0.0,
+                "wrap": false,
+                "valign": "center"
+            },
+            {
+                "key": "move_title",
+                "font": "cpBurbankSmallBold",
+                "size": 56.0,
+                "color": "#252325",
+                "align": "left",
+                "x": 100.0,
+                "y": 104.6,
+                "width": 443.9,
+                "height": 74.1,
+                "leading": 4.0,
+                "wrap": true
+            },
+            {
+                "key": "move_content",
+                "font": "cpBurbankSmallBold",
+                "size": 28.0,
+                "color": "#000000",
+                "align": "left",
+                "x": 99.6,
+                "y": 167.4,
+                "width": 279.3,
+                "height": 151.6,
+                "leading": -4.0,
+                "wrap": true
+            },
+            {
+                "key": "jump_title",
+                "font": "cpBurbankSmallBold",
+                "size": 56.0,
+                "color": "#252325",
+                "align": "left",
+                "x": 100.2,
+                "y": 529.0,
+                "width": 620.0,
+                "height": 74.1,
+                "leading": 4.0,
+                "wrap": true
+            },
+            {
+                "key": "jump_content",
+                "font": "cpBurbankSmallBold",
+                "size": 28.0,
+                "color": "#000000",
+                "align": "left",
+                "x": 100.1,
+                "y": 593.0,
+                "width": 268.8,
+                "height": 187.9,
+                "leading": -6.0,
+                "wrap": true
+            },
+            {
+                "key": "stand_title",
+                "font": "cpBurbankSmallBold",
+                "size": 56.0,
+                "color": "#252325",
+                "align": "right",
+                "x": 1007.4,
+                "y": 102.9,
+                "width": 425.3,
+                "height": 74.1,
+                "leading": 4.0,
+                "wrap": true
+            },
+            {
+                "key": "stand_content",
+                "font": "cpBurbankSmallBold",
+                "size": 28.0,
+                "color": "#000000",
+                "align": "left",
+                "x": 1184.3,
+                "y": 162.7,
+                "width": 266.5,
+                "height": 156.3,
+                "leading": -4.0,
+                "wrap": true
+            },
+            {
+                "key": "crash_content",
+                "font": "cpBurbankSmallBold",
+                "size": 28.0,
+                "color": "#000000",
+                "align": "left",
+                "x": 1184.3,
+                "y": 593.6,
+                "width": 264.5,
+                "height": 197.3,
+                "leading": -4.0,
+                "wrap": true
+            },
+            {
+                "key": "crash_title",
+                "font": "cpBurbankSmallBold",
+                "size": 56.0,
+                "color": "#252325",
+                "align": "right",
+                "x": 1068.7,
+                "y": 528.7,
+                "width": 357.9,
+                "height": 74.1,
+                "leading": 4.0,
+                "wrap": true
+            },
+            {
+                "key": "move_title",
+                "font": "cpBurbankSmallBold",
+                "size": 56.0,
+                "color": "#ffffff",
+                "align": "left",
+                "x": 94.9,
+                "y": 99.5,
+                "width": 443.9,
+                "height": 74.1,
+                "leading": 4.0,
+                "wrap": true
+            },
+            {
+                "key": "jump_title",
+                "font": "cpBurbankSmallBold",
+                "size": 56.0,
+                "color": "#ffffff",
+                "align": "left",
+                "x": 95.1,
+                "y": 523.9,
+                "width": 620.0,
+                "height": 74.1,
+                "leading": 4.0,
+                "wrap": true
+            },
+            {
+                "key": "stand_title",
+                "font": "cpBurbankSmallBold",
+                "size": 56.0,
+                "color": "#ffffff",
+                "align": "right",
+                "x": 1002.3,
+                "y": 97.8,
+                "width": 425.3,
+                "height": 74.1,
+                "leading": 4.0,
+                "wrap": true
+            },
+            {
+                "key": "crash_title",
+                "font": "cpBurbankSmallBold",
+                "size": 56.0,
+                "color": "#ffffff",
+                "align": "right",
+                "x": 1063.6,
+                "y": 523.6,
+                "width": 357.9,
+                "height": 74.1,
+                "leading": 4.0,
+                "wrap": true
+            }
+        ],
+        "score": {
+            "score2": {
+                "key": "score2",
+                "font": "cpBurbankSmall",
+                "size": 68.0,
+                "color": "#000000",
+                "align": "right",
+                "x": 1149.0,
+                "y": 91.7,
+                "width": 277.2,
+                "height": 104.7,
+                "leading": 0.0,
+                "wrap": false
+            },
+            "score1": {
+                "key": "score1",
+                "font": "cpBurbankSmall",
+                "size": 68.0,
+                "color": "#ffffff",
+                "align": "right",
+                "x": 1149.0,
+                "y": 91.7,
+                "width": 277.2,
+                "height": 104.7,
+                "leading": 0.0,
+                "wrap": false
+            },
+            "score_label": {
+                "key": "score_label",
+                "font": "cpBurbankSmall",
+                "size": 24.0,
+                "color": "#ffffff",
+                "align": "right",
+                "x": 863.2,
+                "y": 116.3,
+                "width": 282.2,
+                "height": 46.0,
+                "leading": 0.0,
+                "wrap": false
+            }
+        },
+        "point": {
+            "key": "points",
+            "font": "cpBurbankSmallBold",
+            "size": 96.0,
+            "color": "#d0e2fd",
+            "align": "center",
+            "x": -252.5,
+            "y": -53.7,
+            "width": 504.9,
+            "height": 138.4,
+            "leading": 0.0,
+            "wrap": false,
+            "outline": {
+                "color": "#000000",
+                "thickness": 8,
+                "blur": 10.0
+            }
+        }
+    },
+    "strings": {
+        "help_left": "To lean left, hold down the left arrow key.",
+        "help_right": "To lean right, hold down the right arrow key.",
+        "help_toolong": "Watch out! If you lean for too long, you might tip over!",
+        "help_curve": "When you see a curve coming, lean over or you will lose your balance.",
+        "help_updown": "The up and down arrows will change how you're riding the cart.",
+        "help_space": "Press the \t\t\t to jump.\n\nCombine keys to get new moves and earn more points! But be careful, because you can't do tricks during turns.",
+        "help_spacebar": "space bar",
+        "score_score": "SCORE:",
+        "restart": "PRESS SPACEBAR TO CONTINUE",
+        "ui_play": "PLAY",
+        "ui_instruction": "INSTRUCTIONS",
+        "ui_nextpage": "NEXT PAGE",
+        "move_title": "MOVE",
+        "stand_title": "STAND",
+        "jump_title": "JUMP",
+        "crash_title": "CRASH",
+        "move_content": "Use the left and right keys to lean the cart.",
+        "stand_content": "Up and down keys change how you ride the cart.",
+        "jump_content": "Press space to jump. Combine moves to earn more points.",
+        "crash_content": "Be careful! If you lean too far you'll crash."
+    },
+    "mines": [
+        [
+            1,
+            1,
+            4,
+            2,
+            1,
+            5,
+            3,
+            1,
+            1,
+            4,
+            2,
+            5,
+            3,
+            1,
+            1,
+            1,
+            4,
+            2,
+            4,
+            2,
+            1,
+            1,
+            5,
+            3,
+            5,
+            3,
+            1,
+            1,
+            6
+        ],
+        [
+            1,
+            1,
+            5,
+            3,
+            1,
+            4,
+            2,
+            5,
+            3,
+            1,
+            4,
+            2,
+            1,
+            1,
+            1,
+            4,
+            2,
+            1,
+            5,
+            3,
+            4,
+            2,
+            1,
+            1,
+            5,
+            3,
+            1,
+            1,
+            6
+        ],
+        [
+            1,
+            1,
+            1,
+            5,
+            3,
+            1,
+            1,
+            1,
+            4,
+            2,
+            1,
+            4,
+            2,
+            1,
+            5,
+            3,
+            4,
+            2,
+            1,
+            5,
+            3,
+            1,
+            4,
+            2,
+            5,
+            3,
+            1,
+            1,
+            6
+        ],
+        [
+            1,
+            1,
+            5,
+            3,
+            1,
+            4,
+            2,
+            1,
+            1,
+            4,
+            2,
+            1,
+            5,
+            3,
+            1,
+            4,
+            2,
+            5,
+            3,
+            5,
+            3,
+            1,
+            1,
+            4,
+            2,
+            4,
+            2,
+            1,
+            1,
+            6
+        ],
+        [
+            1,
+            1,
+            1,
+            5,
+            3,
+            4,
+            2,
+            1,
+            4,
+            2,
+            1,
+            1,
+            5,
+            3,
+            1,
+            5,
+            3,
+            4,
+            2,
+            1,
+            5,
+            3,
+            1,
+            1,
+            4,
+            2,
+            1,
+            1,
+            6
+        ]
+    ],
+    "rules": {
+        "lives": 4,
+        "maxStanceCounter": 24,
+        "maxGrindMoveCounter": 28,
+        "maxSlideMoveCounter": 32,
+        "maxMoveCounter": 38,
+        "wobbleMargin": 10,
+        "minMoveCounter": 10,
+        "cornerBonus": 10,
+        "frames": {
+            "none": 1,
+            "surfing": 5,
+            "wheelie": 10,
+            "jumping": 14
+        },
+        "trickDone": {
+            "olie": "surfing",
+            "handstand": "surfing",
+            "backflip": "none",
+            "spin": "none",
+            "flap": "none",
+            "slam": "none",
+            "running": "none"
+        },
+        "scores": {
+            "olie": 20,
+            "backflip": 100,
+            "slam": 30,
+            "spin": 80,
+            "handstand": 80,
+            "flap": 50,
+            "running": 80,
+            "grind": 80,
+            "slide": 40,
+            "lean": 10
+        },
+        "cartFrames": {
+            "leftCrash": 21,
+            "midCrash": 22,
+            "rightCrash": 23,
+            "enter": 24
+        }
+    },
+    "keyOrder": [
+        {
+            "code": 37,
+            "key": "left"
+        },
+        {
+            "code": 39,
+            "key": "right"
+        },
+        {
+            "code": 38,
+            "key": "up"
+        },
+        {
+            "code": 40,
+            "key": "down"
+        },
+        {
+            "code": 32,
+            "key": "space"
+        }
+    ],
+    "keyActions": {
+        "surfing": {
+            "left": {
+                "type": "move",
+                "name": "slide",
+                "cart": 7
+            },
+            "right": {
+                "type": "move",
+                "name": "slide",
+                "cart": 8
+            },
+            "space": {
+                "type": "trick",
+                "name": "olie",
+                "cart": 6
+            },
+            "up": {
+                "type": "trick",
+                "name": "handstand",
+                "cart": 18
+            },
+            "down": {
+                "type": "noStance"
+            }
+        },
+        "wheelie": {
+            "left": {
+                "type": "move",
+                "name": "grind",
+                "cart": 12
+            },
+            "right": {
+                "type": "move",
+                "name": "grind",
+                "cart": 13
+            },
+            "down": {
+                "type": "trick",
+                "name": "running",
+                "cart": 20
+            },
+            "space": {
+                "type": "trick",
+                "name": "backflip",
+                "cart": 11
+            },
+            "up": {
+                "type": "noStance"
+            }
+        },
+        "jumping": {
+            "left": {
+                "type": "trick",
+                "name": "spin",
+                "cart": 15
+            },
+            "right": {
+                "type": "trick",
+                "name": "spin",
+                "cart": 16
+            },
+            "up": {
+                "type": "trick",
+                "name": "flap",
+                "cart": 17
+            },
+            "down": {
+                "type": "trick",
+                "name": "slam",
+                "cart": 19
+            }
+        },
+        "none": {
+            "left": {
+                "type": "move",
+                "name": "lean",
+                "cart": 2
+            },
+            "right": {
+                "type": "move",
+                "name": "lean",
+                "cart": 3
+            },
+            "up": {
+                "type": "stance",
+                "name": "surfing",
+                "cart": 4
+            },
+            "down": {
+                "type": "stance",
+                "name": "wheelie",
+                "cart": 9
+            },
+            "space": {
+                "type": "stance",
+                "name": "jumping",
+                "cart": 14
+            }
+        }
+    },
+    "sounds": [
+        "ding",
+        "lean"
+    ]
+}

@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import uiData from "../../../gamedata/games/thinice/ui.json";
 import levelData from "../../../gamedata/games/thinice/levels.json";
 import { SCENE_GAME_THIN_ICE } from "../../sceneNames";
+import { hideRoom, showRoom } from "../gameHelper";
 
 const gameData = uiData.game;
 const instructionData = uiData.instructions;
@@ -147,36 +148,17 @@ export function showInstructions(scene, page) {
 }
 
 export function setupGame(scene) {
-    scene.pausedRoomMusic = Array.from(scene.audioManager.musicPlaying.keys());
-    for(const key of scene.pausedRoomMusic) {
-        scene.audioManager.pause(key);
-    }
-
     scene.music = scene.sound.add("music", { loop: true, volume: 0.6 });
     scene.music.play();
 
-    scene.hiddenScenes = [];
-    for(const otherScene of scene.scene.manager.getScenes(true)) {
-        if(otherScene === scene || !otherScene.sys.settings.visible) {
-            continue;
-        }
-
-        otherScene.sys.setVisible(false);
-        scene.hiddenScenes.push(otherScene);
-    }
+    hideRoom(scene);
 }
 
 export function closeGame(scene) {
     scene.music.stop();
     scene.music.destroy();
 
-    for(const key of scene.pausedRoomMusic) {
-        scene.audioManager.resume(key);
-    }
-
-    for(const hiddenScene of scene.hiddenScenes) {
-        hiddenScene.sys.setVisible(true);
-    }
+    showRoom(scene);
 
     scene.sceneManager.stop(SCENE_GAME_THIN_ICE);
 }

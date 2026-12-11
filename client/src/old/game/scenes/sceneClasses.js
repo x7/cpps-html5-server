@@ -9,6 +9,7 @@ import { PromptScene } from "./prompt/prompt.js";
 import { BeanCountersScene } from "./games/beancounters/beancounters.js";
 import { ThinIceScene } from "./games/thinice/thinice.js";
 import { AstroBarrierScene } from "./games/astrobarrier/astrobarrier.js";
+import { CartSurferScene } from "./games/cartsurfer/cartsurfer.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { InterfaceScene } from "./interfaces/interface.js";
 import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
@@ -211,5 +212,6 @@ export const classScenes = {
     "iglooscene": IglooScene,
     "beancountersscene": BeanCountersScene,
     "thinicescene": ThinIceScene,
-    "astrobarrierscene": AstroBarrierScene
+    "astrobarrierscene": AstroBarrierScene,
+    "cartsurferscene": CartSurferScene
 };

@@ -160,7 +160,7 @@ export class Puffle extends RoomPuffle {
             return;
         }
 
-        sendPuffleCarePacket(this.data.id, action);
+        sendPuffleCarePacket(this.data.id, kind ?? action);
     }
 
     requestWalk() {
