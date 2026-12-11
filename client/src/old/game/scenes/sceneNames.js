@@ -8,6 +8,7 @@ export const SCENE_CREATE = "CreateScene";
 export const SCENE_ERROR = "ErrorScene";
 export const SCENE_PROMPT = "PromptScene";
 export const SCENE_SERVER_SELECTION = "ServerSelectionScene";
+export const SCENE_REDEMPTION = "RedemptionScene";
 export const SCENE_INTERFACE = "InterfaceScene";
 export const SCENE_INTERFACE_EMOJIS = "InterfaceEmojiScene";
 export const SCENE_INTERFACE_DANCE = "InterfaceDanceScene";

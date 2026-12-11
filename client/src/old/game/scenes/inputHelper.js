@@ -5,8 +5,8 @@ const BLOCKED_NAME_CHARACTERS = /[^A-Za-z0-9 ]/g;
 
 let fakeTexts = [];
 
-export function restrictInput(node) {
-    const value = node.value.replace(BLOCKED_NAME_CHARACTERS, "");
+export function restrictInput(node, blocked = BLOCKED_NAME_CHARACTERS) {
+    const value = node.value.replace(blocked, "");
     if(value == node.value) {
         return;
     }
@@ -60,7 +60,8 @@ function drawInputText(scene, input) {
     const style = getComputedStyle(node);
     const value = node.type == "password" ? "•".repeat(node.value.length) : node.value;
 
-    const text = scene.add.text(input.x, input.y + parseFloat(style.height) / 2, value, { fontFamily: style.fontFamily, fontSize: style.fontSize, color: style.color });
+    const fontStyle = parseInt(style.fontWeight) >= 600 ? "bold" : "normal";
+    const text = scene.add.text(input.x, input.y + parseFloat(style.height) / 2, value, { fontFamily: style.fontFamily, fontSize: style.fontSize, fontStyle: fontStyle, color: style.color });
     text.setOrigin(0, 0.5);
 
     if(style.textAlign == "center") {

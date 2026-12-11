@@ -12,6 +12,7 @@ import { AstroBarrierScene } from "./games/astrobarrier/astrobarrier.js";
 import { CartSurferScene } from "./games/cartsurfer/cartsurfer.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
+import { RedemptionScene } from "./redemption/redemption.js";
 import { InterfaceScene } from "./interfaces/interface.js";
 import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
 import { InterfaceDanceScene } from "./interfaces/dance/dance.js";
@@ -117,6 +118,7 @@ export const classScenes = {
     "errorscene": ErrorScene,
     "promptscene": PromptScene,
     "serverselectionscene": ServerSelectionScene,
+    "redemptionscene": RedemptionScene,
     "interfacescene": InterfaceScene,
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacedancescene": InterfaceDanceScene,

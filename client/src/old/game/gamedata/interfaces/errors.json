@@ -134,5 +134,49 @@
     "item_not_available": {
         "text": "This item is not currently available.",
         "code": ""
+    },
+    "redemption_already_have_item": {
+        "text": "You already have this item.",
+        "code": ""
+    },
+    "redemption_code_not_found": {
+        "text": "The code you have entered is incorrect.",
+        "code": ""
+    },
+    "redemption_code_already_redeemed": {
+        "text": "The code you entered has already been used.",
+        "code": ""
+    },
+    "redemption_too_many_attempts": {
+        "text": "An incorrect code has been entered 5 times. Please try again in\n45 minutes.",
+        "code": ""
+    },
+    "redemption_code_too_short": {
+        "text": "The code is too short.\nIt must be at least 9 characters.",
+        "code": ""
+    },
+    "redemption_code_too_long": {
+        "text": "The code is too long.\nIt must be 16 characters or shorter.",
+        "code": ""
+    },
+    "redemption_code_expired": {
+        "text": "The code you have entered has expired",
+        "code": ""
+    },
+    "redemption_book_id_not_exist": {
+        "text": "That book does not exist.",
+        "code": ""
+    },
+    "redemption_book_already_redeemed": {
+        "text": "You have already unlocked this book.",
+        "code": ""
+    },
+    "redemption_wrong_book_answer": {
+        "text": "You have entered an incorrect answer.",
+        "code": ""
+    },
+    "redemption_book_too_many_attempts": {
+        "text": "An incorrect answer has been entered 5 times. Please try again later.",
+        "code": ""
     }
 }

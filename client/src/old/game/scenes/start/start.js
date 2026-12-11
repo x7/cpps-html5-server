@@ -119,6 +119,10 @@ export class StartScene extends BaseScene {
 		startCreatePenguin.on("pointerup", () => {
 			loadScene(this, SCENE_CREATE, "Loading Create Penguin");
 		});
+
+		startBadge.on("pointerup", () => {
+			loadScene(this, SCENE_LOGIN, "Loading Login Screen", { redemption: true });
+		});
 		// All interactive events end here
 	}
 }

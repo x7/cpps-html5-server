@@ -47,7 +47,10 @@ public enum PacketTypes {
     PUFFLE_MOVE("puffle_move"),
     PUFFLE_FRAME("puffle_frame"),
     PUFFLE_WALK("puffle_walk"),
-    PUFFLE("puffle");
+    PUFFLE("puffle"),
+    REDEEM_CODE("redeem_code"),
+    GET_BOOK_QUESTION("get_book_question"),
+    SEND_BOOK_ANSWER("send_book_answer");
 
     private final String packetName;
 

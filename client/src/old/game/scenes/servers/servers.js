@@ -4,7 +4,8 @@ import { createAnimation } from '../../../../shared/animations/animations.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { getApiUrl } from '../../../../shared/network/serverUrl.js';
 import { createSuggestedWorlds, showMoreServers, changeMorePage } from './serversHelper.js';
-import { SCENE_SERVER_SELECTION } from '../sceneNames.js';
+import { loadScene } from '../loading/loadingHelper.js';
+import { SCENE_REDEMPTION, SCENE_SERVER_SELECTION } from '../sceneNames.js';
 
 export class ServerSelectionScene extends BaseScene {
 	constructor() {
@@ -130,7 +131,7 @@ export class ServerSelectionScene extends BaseScene {
 		});
 
 		serversRedemption.on("pointerup", () => {
-			// TODO: open the redemption page
+			loadScene(this, SCENE_REDEMPTION, "Loading Content");
 		});
 
 		serversMoreClose.on("pointerup", () => {

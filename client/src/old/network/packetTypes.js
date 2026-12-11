@@ -33,3 +33,6 @@ export const PACKET_PUFFLE_INTERACT = "old_puffle_interact";
 export const PACKET_PUFFLE_MOVE = "old_puffle_move";
 export const PACKET_PUFFLE_FRAME = "old_puffle_frame";
 export const PACKET_PUFFLE_WALK = "old_puffle_walk";
+export const PACKET_REDEEM_CODE = "old_redeem_code";
+export const PACKET_GET_BOOK_QUESTION = "old_get_book_question";
+export const PACKET_SEND_BOOK_ANSWER = "old_send_book_answer";

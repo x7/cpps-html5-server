@@ -1,9 +1,9 @@
 import { showLoadingScene, hideLoadingScene } from "../../../../shared/game/scenes/loadingHelper.js";
 import { hideInputs, showInputs } from "../inputHelper.js";
 
-export function loadScene(scene, goToScene, text) {
+export function loadScene(scene, goToScene, text, data = {}) {
     showLoading(scene, text);
-    switchScene(scene, goToScene);
+    switchScene(scene, goToScene, null, data);
 }
 
 export function showLoading(scene, text) {

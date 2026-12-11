@@ -13,6 +13,12 @@ export class LoginScene extends BaseScene {
 		super(SCENE_LOGIN);
 	}
 
+	init(data) {
+		super.init(data);
+
+		this.redemption = data.redemption == true;
+	}
+
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
@@ -26,6 +32,13 @@ export class LoginScene extends BaseScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "saved",
 			paths: ["assets/login/saved/saved.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "loginRedemption",
+			paths: ["assets/login/redemption/redemption.json"]
 		});
 
 		this.assetManager.load({
@@ -80,8 +93,13 @@ export class LoginScene extends BaseScene {
 		const loginBackHit = this.add.zone(542.9, 764.9, 432, 72);
 		loginBackHit.setOrigin(0, 0);
 
+		// loginRedemptionTitle
+		const loginRedemptionTitle = this.add.image(503, 85, "loginRedemption", "login/redemptionTitle");
+		loginRedemptionTitle.setOrigin(0, 0);
+		loginRedemptionTitle.visible = this.redemption;
+
 		// loginNewPlayer
-		const loginNewPlayer = this.add.container(0, 0, [loginPage, loginCreateAccountOver, loginForgotOver, loginBackOver, loginButton, loginLabels, loginCreateAccountHit, loginForgotHit, loginBackHit]);
+		const loginNewPlayer = this.add.container(0, 0, [loginPage, loginCreateAccountOver, loginForgotOver, loginBackOver, loginButton, loginLabels, loginCreateAccountHit, loginForgotHit, loginBackHit, loginRedemptionTitle]);
 
 		// loginSelectionCards
 		const loginSelectionCards = this.add.container(0, 0);
@@ -148,6 +166,11 @@ export class LoginScene extends BaseScene {
 		// loginPlayer
 		const loginPlayer = this.add.container(0, 0, [loginPlayerFrame, loginPlayerCard, loginPlayerSignIn, loginPlayerForgotOver, loginPlayerRemoveOver, loginPlayerDifferentOver, loginPlayerStatic, loginPlayerForgotHit, loginPlayerRemoveHit, loginPlayerDifferentHit]);
 		loginPlayer.visible = false;
+
+		// loginRedemptionBadge
+		const loginRedemptionBadge = this.add.image(27, 33, "loginRedemption", "login/redemptionBadge");
+		loginRedemptionBadge.setOrigin(0, 0);
+		loginRedemptionBadge.visible = this.redemption;
 
 		// loginRememberMeCheckbox
 		const loginRememberMeCheckbox = this.add.image(544, 218, "login", "login/checkbox");
