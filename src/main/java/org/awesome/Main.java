@@ -11,6 +11,11 @@ public class Main {
     public static String environment = "development";
 
     public static void main(String[] args) {
+        String env = System.getenv("CPPS_ENVIRONMENT");
+        if(env != null && !env.isBlank()) {
+            environment = env;
+        }
+
         // first check config
         if(!ConfigCheck.checkConfig()) {
             System.exit(1);

@@ -24,6 +24,8 @@ You'll need JDK 24, Node.js and a PostgreSQL database.
 
 Fill in the `development` section of `src/main/java/org/awesome/config.json` with your database details and a `jwt_secret`. If the file isn't there it gets created the first time you run the server. The tables are made for you when it connects: one set in the `modern` schema and one in the `old` schema.
 
+To run with the `production` section instead, set `CPPS_ENVIRONMENT=production` before starting the server.
+
 Then from the project folder run:
 
 ```
