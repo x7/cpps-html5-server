@@ -128,5 +128,31 @@ public class PenguinOperations {
         }
     }
 
+    public static boolean isNewspaperRead(String schema, int userId) {
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement("SELECT newspaper_read FROM penguins WHERE id = ?")) {
+            statement.setInt(1, userId);
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() && resultSet.getBoolean(1);
+            }
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error checking the newspaper for user " + userId);
+            return true;
+        }
+    }
+
+    public static void setNewspaperRead(String schema, int userId) {
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement("UPDATE penguins SET newspaper_read = TRUE WHERE id = ?")) {
+            statement.setInt(1, userId);
+            statement.executeUpdate();
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error marking the newspaper read for user " + userId);
+        }
+    }
+
     // TODO: getPenguinById, updatePenguin, deletePenguin and getAllPenguins
 }

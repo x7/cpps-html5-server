@@ -36,3 +36,5 @@ export const PACKET_PUFFLE_WALK = "old_puffle_walk";
 export const PACKET_REDEEM_CODE = "old_redeem_code";
 export const PACKET_GET_BOOK_QUESTION = "old_get_book_question";
 export const PACKET_SEND_BOOK_ANSWER = "old_send_book_answer";
+export const PACKET_GET_NEWSPAPER = "old_get_newspaper";
+export const PACKET_READ_NEWSPAPER = "old_read_newspaper";

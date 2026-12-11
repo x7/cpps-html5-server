@@ -38,3 +38,5 @@ export const PACKET_PUFFLE = "puffle";
 export const PACKET_REDEEM_CODE = "redeem_code";
 export const PACKET_GET_BOOK_QUESTION = "get_book_question";
 export const PACKET_SEND_BOOK_ANSWER = "send_book_answer";
+export const PACKET_GET_NEWSPAPER = "get_newspaper";
+export const PACKET_READ_NEWSPAPER = "read_newspaper";

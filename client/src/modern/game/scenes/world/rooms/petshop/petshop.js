@@ -2,13 +2,13 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
+import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_GAME_PUFFLE_SCAPE, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { startPuffleBounce, stopPuffleBounce } from "./petshopHelper";
 import { PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger, onGameTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"petshop_sfx_DoorMiddleClose.mp3",
@@ -2051,7 +2051,7 @@ export class PetShopScene extends RoomScene {
 		}]);
 
 		this.triggers.push([petshopPufflescapeGameTrigger, () => {
-			onGameTrigger(this, "petshop_pufflescape_game_trigger");
+			onGamePromptTrigger(this, "petshop_pufflescape_game_trigger", "Would you like to play Puffle Scape?", SCENE_GAME_PUFFLE_SCAPE);
 		}]);
 		// Setting triggers ends here
 

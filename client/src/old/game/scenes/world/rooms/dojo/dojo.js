@@ -5,6 +5,7 @@ import { SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_CLOSEUP_NINJA_BELTS, 
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { addHint } from '../../../hintHelper.js';
+import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class DojoScene extends RoomScene {
 	constructor() {
@@ -231,12 +232,22 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn4States.setOrigin(0, 0);
 		dojoGameBtn4States.setDepth(327464);
 
-		// dojoInterface
-		const dojoInterface = this.add.sprite(1342.4, 819.2993, "dojo", "DefineSprite_191/DefineSprite_191_0001");
-		dojoInterface.setOrigin(0, 0);
-		dojoInterface.scaleX = 0.999;
-		dojoInterface.scaleY = 1.001;
-		dojoInterface.setDepth(FOREGROUND_DEPTH);
+		// dojoCardsBtn
+		const dojoCardsBtn = this.add.image(1340, 817, "dojo", "cardIconHit");
+		dojoCardsBtn.setOrigin(0, 0);
+		dojoCardsBtn.alpha = 0.001;
+		dojoCardsBtn.setDepth(FOREGROUND_DEPTH);
+
+		// dojoCardsBtnUp
+		const dojoCardsBtnUp = this.add.image(1348, 818, "dojo", "cardIconUp");
+		dojoCardsBtnUp.setOrigin(0, 0);
+		dojoCardsBtnUp.setDepth(FOREGROUND_DEPTH);
+
+		// dojoCardsBtnOver
+		const dojoCardsBtnOver = this.add.image(1342, 816, "dojo", "cardIconOver");
+		dojoCardsBtnOver.setOrigin(0, 0);
+		dojoCardsBtnOver.visible = false;
+		dojoCardsBtnOver.setDepth(FOREGROUND_DEPTH);
 
 		// dojoSenseiBtn
 		const dojoSenseiBtn = this.add.zone(965.0, 391.5, 246.5, 217.0);
@@ -370,10 +381,25 @@ export class DojoScene extends RoomScene {
 		dojoGameBtn2.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		dojoGameBtn3.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		dojoGameBtn4.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		dojoCardsBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		dojoSenseiBtn.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		dojoCardsBtn.on("pointerover", () => {
+			dojoCardsBtnUp.visible = false;
+			dojoCardsBtnOver.visible = true;
+		});
+
+		dojoCardsBtn.on("pointerout", () => {
+			dojoCardsBtnUp.visible = true;
+			dojoCardsBtnOver.visible = false;
+		});
+
+		dojoCardsBtn.on("pointerup", () => {
+			showFeatureNotAdded();
+		});
+
 		addHint(dojoGameBtn, "card_hint", 357.3, 756.6);
 		addHint(dojoGameBtn2, "card_hint", 1189.3, 756.1);
 		addHint(dojoGameBtn3, "card_hint", 616.4, 649.1);

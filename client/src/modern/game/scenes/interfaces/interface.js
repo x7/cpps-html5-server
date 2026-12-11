@@ -13,6 +13,7 @@ import { showScene } from "../sceneHelper";
 import { toggleFriends } from "./friends/friendsHelper";
 import { playNextStamp } from "../../../../shared/game/scenes/stampbook/stampEarnedHelper";
 import { createTricksHud, destroyTricksHud, openTricksHud } from "./puffle/tricksHudHelper";
+import { sendGetNewspaperPacket, sendReadNewspaperPacket } from "../../../network/packets/penguin/newspaperPacket";
 
 // TODO: Fix chat input
 
@@ -233,6 +234,11 @@ export class InterfaceScene extends BaseScene {
 		const interfaceNewspaperHovered = this.add.image(78, 70.5, "interface", "interface_newspaper_icon0002.png");
 		interfaceNewspaperHovered.visible = false;
 
+		// interfaceNewspaperNew
+		const interfaceNewspaperNew = this.add.image(55, 69, "interface", "interface_newspaper_new.png");
+		interfaceNewspaperNew.setOrigin(0, 0);
+		interfaceNewspaperNew.visible = false;
+
 		// interfaceMailHovered
 		const interfaceMailHovered = this.add.image(176, 56.5, "interface", "interface_mail_icon0002.png");
 		interfaceMailHovered.visible = false;
@@ -255,6 +261,7 @@ export class InterfaceScene extends BaseScene {
 		const interfaceCrosshair = this.add.image(760, 480, "crosshair", "crosshair/crosshair");
 		interfaceCrosshair.visible = false;
 		this.crosshair = interfaceCrosshair;
+		this.newspaperNew = interfaceNewspaperNew;
 		this.mailIcons = [interfaceMailNotHovered, interfaceMailHovered];
 		this.mailBadge = { badge: interfaceMailBadge, text: interfaceMailCount };
 
@@ -549,6 +556,11 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceNewspaperNotHover.on("pointerdown", () => {
+			if(interfaceNewspaperNew.visible) {
+				interfaceNewspaperNew.visible = false;
+				sendReadNewspaperPacket();
+			}
+
 			this.sceneManager.launch(SCENE_INTERFACE_NEWSPAPER);
 		});
 
@@ -599,6 +611,7 @@ export class InterfaceScene extends BaseScene {
         // All interactive events ends here
 
 		createTricksHud(this, interfaceBottomBarPuffleIcon);
+		sendGetNewspaperPacket();
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 		this.sceneManager.launch(SCENE_INTERFACE_CHAT_LOG);

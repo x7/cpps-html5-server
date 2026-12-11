@@ -2,6 +2,7 @@ import { BeanCountersScene } from "./games/beancounters/beancounters.js";
 import { ThinIceScene } from "./games/thinice/thinice.js";
 import { AstroBarrierScene } from "./games/astrobarrier/astrobarrier.js";
 import { CartSurferScene } from "./games/cartsurfer/cartsurfer.js";
+import { PuffleScapeScene } from "./games/pufflescape/pufflescape.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { BuyItemPromptScene } from "./prompt/buyItemPrompt.js";
 import { PreloadAssetsScene } from "./preload/PreloadAssetsScene.js";
@@ -140,6 +141,7 @@ export const classScenes = {
     "thinicescene": ThinIceScene,
     "astrobarrierscene": AstroBarrierScene,
     "cartsurferscene": CartSurferScene,
+    "pufflescapescene": PuffleScapeScene,
     "preloadassetsscene": PreloadAssetsScene,
     "loadingscene": LoadingScene,
     "loadingpopupscene": LoadingPopupScene,

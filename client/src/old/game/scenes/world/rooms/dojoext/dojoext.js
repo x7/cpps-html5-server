@@ -1,8 +1,9 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
-import { RoomScene } from '../roomScene.js';
+import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_INTERFACE_MAP, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
+import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class DojoCourtyardScene extends RoomScene {
 	constructor() {
@@ -509,6 +510,23 @@ export class DojoCourtyardScene extends RoomScene {
 			this.sceneManager.launch(SCENE_INTERFACE_MAP);
 		}]);
 
+		// dojoextCardsBtn
+		const dojoextCardsBtn = this.add.image(1340, 817, "dojoext", "cardIconHit");
+		dojoextCardsBtn.setOrigin(0, 0);
+		dojoextCardsBtn.alpha = 0.001;
+		dojoextCardsBtn.setDepth(FOREGROUND_DEPTH);
+
+		// dojoextCardsBtnUp
+		const dojoextCardsBtnUp = this.add.image(1348, 818, "dojoext", "cardIconUp");
+		dojoextCardsBtnUp.setOrigin(0, 0);
+		dojoextCardsBtnUp.setDepth(FOREGROUND_DEPTH);
+
+		// dojoextCardsBtnOver
+		const dojoextCardsBtnOver = this.add.image(1342, 816, "dojoext", "cardIconOver");
+		dojoextCardsBtnOver.setOrigin(0, 0);
+		dojoextCardsBtnOver.visible = false;
+		dojoextCardsBtnOver.setDepth(FOREGROUND_DEPTH);
+
 		// Creating animations starts here
 		createAnimation({
 			"scene": this,
@@ -560,9 +578,24 @@ export class DojoCourtyardScene extends RoomScene {
 		// Setting all interactives sprites starts here
 		dojoextDojoBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		dojoextSlabBtn.setInteractive({ useHandCursor: false });
+		dojoextCardsBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		dojoextCardsBtn.on("pointerover", () => {
+			dojoextCardsBtnUp.visible = false;
+			dojoextCardsBtnOver.visible = true;
+		});
+
+		dojoextCardsBtn.on("pointerout", () => {
+			dojoextCardsBtnUp.visible = true;
+			dojoextCardsBtnOver.visible = false;
+		});
+
+		dojoextCardsBtn.on("pointerup", () => {
+			showFeatureNotAdded();
+		});
+
 		dojoextDojoBtn.on("pointerover", () => {
 			dojoextDojoBtnUp.visible = false;
 			dojoextDojoBtnDownOver.visible = true;

@@ -6,6 +6,7 @@ import { gameOver, handleKeyDown, handleKeyUp, render, resetGameState, startPlay
 
 const ASSET_PATH = "/shared/assets/games/cartsurfer";
 const FONTS = ["cpBurbankSmall", "cpBurbankSmallBold"];
+const CAPTURE_KEYS = [32, 37, 38, 39, 40];
 
 export class CartSurferScene extends BaseScene {
     constructor(key) {
@@ -176,13 +177,17 @@ export class CartSurferScene extends BaseScene {
             gameOver(this);
         });
 
-        this.input.keyboard.addCapture([32, 37, 38, 39, 40]);
+        this.input.keyboard.addCapture(CAPTURE_KEYS);
         this.input.keyboard.on("keydown", (event) => {
             handleKeyDown(this, event);
         });
 
         this.input.keyboard.on("keyup", (event) => {
             handleKeyUp(this, event);
+        });
+
+        this.events.once("shutdown", () => {
+            this.input.keyboard.removeCapture(CAPTURE_KEYS);
         });
         // All interactive events end here
 

@@ -4536,6 +4536,80 @@
           }
         }
       ]
+    },
+    {
+      "image": "dojo-2.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 476,
+        "h": 119
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "cardIconUp",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 148,
+            "h": 114
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 148,
+            "h": 114
+          },
+          "sourceSize": {
+            "w": 148,
+            "h": 114
+          }
+        },
+        {
+          "filename": "cardIconOver",
+          "frame": {
+            "x": 150,
+            "y": 0,
+            "w": 160,
+            "h": 117
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 160,
+            "h": 117
+          },
+          "sourceSize": {
+            "w": 160,
+            "h": 117
+          }
+        },
+        {
+          "filename": "cardIconHit",
+          "frame": {
+            "x": 312,
+            "y": 0,
+            "w": 164,
+            "h": 119
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 164,
+            "h": 119
+          },
+          "sourceSize": {
+            "w": 164,
+            "h": 119
+          }
+        }
+      ]
     }
   ],
   "meta": {

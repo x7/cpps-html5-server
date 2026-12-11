@@ -13,6 +13,7 @@ import { addHint } from '../hintHelper.js';
 import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
 import { createChatLog } from './chatlog/chatLogHelper.js';
 import { playNextStamp } from '../../../../shared/game/scenes/stampbook/stampEarnedHelper.js';
+import { sendGetNewspaperPacket, sendReadNewspaperPacket } from '../../../network/packets/penguin/newspaperPacket.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
 export class InterfaceScene extends BaseScene {
@@ -238,6 +239,7 @@ export class InterfaceScene extends BaseScene {
 		// interfaceNewsNew
 		const interfaceNewsNew = this.add.image(57, 72, "interface", "interface/newsNew");
 		interfaceNewsNew.setOrigin(0, 0);
+		interfaceNewsNew.visible = false;
 
 		// interfaceBuddyRequest
 		const interfaceBuddyRequest = this.add.image(231, 34, "buddy", "buddy/request");
@@ -442,7 +444,11 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceNews.on("pointerup", () => {
-			interfaceNewsNew.visible = false;
+			if(interfaceNewsNew.visible) {
+				interfaceNewsNew.visible = false;
+				sendReadNewspaperPacket();
+			}
+
 			this.sceneManager.launch(SCENE_INTERFACE_NEWSPAPER);
 		});
 
@@ -467,6 +473,7 @@ export class InterfaceScene extends BaseScene {
 		showMemberIcon(this.playerIcon, ClientPenguin.getClient().isMember());
 		playNextStamp(this);
 		showNewMail(this, getUnreadMail(), false);
+		sendGetNewspaperPacket();
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 	}
 }

@@ -4,7 +4,6 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PETS, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { addHint } from '../../../hintHelper.js';
 
 export class PetShopScene extends RoomScene {
@@ -503,7 +502,7 @@ export class PetShopScene extends RoomScene {
 		petAdoptTrigger.setOrigin(0, 0);
 		petAdoptTrigger.alpha = 0.001;
 		this.triggers.push([petAdoptTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_ADOPT);
 		}]);
 
 		// Creating animations starts here

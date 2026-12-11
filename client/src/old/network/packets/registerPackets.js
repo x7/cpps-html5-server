@@ -10,6 +10,7 @@ import { receiveMovementPacket } from "./penguin/movementPacket.js";
 import { receiveAddPlayerPacket } from "./world/addPlayerPacket.js";
 import { receiveBannedMessagePacket, receiveChatPacket } from "./world/chatPacket.js";
 import { receiveModerationPacket } from "./world/moderationPacket.js";
+import { receiveNewspaperPacket } from "./penguin/newspaperPacket.js";
 import { receiveBuyIglooItemPacket, receiveFurnitureListPacket, receiveIglooListPacket, receiveIglooUpdatePacket } from "./world/iglooPacket.js";
 import { receivePlayAnimationPacket } from "./penguin/playAnimationPacket.js";
 import { receiveThrowSnowballPacket } from "./penguin/throwSnowballPacket.js";
@@ -60,7 +61,8 @@ const USER_PACKETS = {
     "igloo_update": receiveIglooUpdatePacket,
     "adopt_puffle": receiveAdoptPufflePacket,
     "puffle_update": receivePuffleUpdatePacket,
-    "puffle_move": receivePuffleMovePacket
+    "puffle_move": receivePuffleMovePacket,
+    "newspaper": receiveNewspaperPacket
 };
 
 // Handles registering all packet events

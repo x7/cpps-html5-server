@@ -2068,6 +2068,38 @@
           }
         }
       ]
+    },
+    {
+      "image": "interface-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 94,
+        "h": 54
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "interface_newspaper_new.png",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 94,
+            "h": 54
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 94,
+            "h": 54
+          },
+          "sourceSize": {
+            "w": 94,
+            "h": 54
+          }
+        }
+      ]
     }
   ],
   "meta": {
