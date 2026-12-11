@@ -1,22 +1,63 @@
 import { getGameManager, getSceneManager } from '../../../main.js';
-import { hideInputs, showInputs } from '../inputHelper.js';
+import { getVisibleInputs, hideInputs, showInputs } from '../inputHelper.js';
 import { showScene } from '../sceneHelper.js';
 import { loadClothingTexture } from '../../penguin/penguinClothing.js';
 import { SCENE_PROMPT } from '../sceneNames.js';
 
 const PROMPT_ICONS = {
     clothing: { key: "icons_large", path: "assets/clothing/icons_large" },
-    furniture: { key: "furniture_icons_large", path: "assets/furniture/icons_large" }
+    furniture: { key: "furniture_icons_large", path: "assets/furniture/icons_large" },
+    puffle: { key: "puffle_icons", path: "assets/puffles/icons" }
 };
 
+let hiddenInputs = null;
+
 export function showPrompt(style, message = "", itemId = null, onConfirm = null, iconSet = "clothing") {
-    hideInputs(getGameManager().getGame());
+    const game = getGameManager().getGame();
+    restoreHiddenInputs(game);
+    hideInputs(game);
     showScene(SCENE_PROMPT, { style, message, itemId, onConfirm, iconSet });
 }
 
 export function closePrompt() {
+    const game = getGameManager().getGame();
     getSceneManager().stop(SCENE_PROMPT);
-    showInputs(getGameManager().getGame());
+    restoreHiddenInputs(game);
+    showInputs(game);
+}
+
+export function showPromptInput(scene, input, style) {
+    if(style !== "input") {
+        return;
+    }
+
+    const game = getGameManager().getGame();
+    hiddenInputs = [];
+    for(const other of game.scene.getScenes(true)) {
+        if(other !== scene) {
+            hiddenInputs.push(...getVisibleInputs(other));
+        }
+    }
+
+    for(const other of hiddenInputs) {
+        other.visible = false;
+    }
+
+    game.domContainer.style.display = "";
+    input.node.focus();
+}
+
+function restoreHiddenInputs(game) {
+    if(hiddenInputs == null) {
+        return;
+    }
+
+    game.domContainer.style.display = "none";
+    for(const input of hiddenInputs) {
+        input.visible = true;
+    }
+
+    hiddenInputs = null;
 }
 
 export function showPromptStyle(scene, style) {

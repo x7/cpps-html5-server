@@ -9,6 +9,10 @@ import { WORLD_SLOTS, getColorTint, loadClothingTexture, loadImageTexture } from
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
 import { resetInventoryPage } from "./inventoryHelper";
 import { getKnownPenguin } from "../friends/friendsHelper";
+import { getPuffleColour } from "../../../puffles/puffleHelper";
+import { sendPuffleActionPacket } from "../../../../network/packets/puffle/pufflePacket";
+
+const PUFFLE_PAPER = { key: "pufflepaper", url: "assets/puffles/paper/pufflepaper.json", path: "assets/puffles/paper" };
 
 let cardPosition = { x: 0, y: 0 };
 
@@ -111,6 +115,11 @@ export function drawPaperDoll(scene, penguin) {
     if(items.pin) {
         addPin(scene, paperDoll.items, items.pin);
     }
+
+    const puffle = roomManager.getRoom()?.getPlayerByUsername(penguin.getUsername())?.puffle;
+    if(puffle != null) {
+        addPufflePaper(scene, paperDoll.items, puffle);
+    }
 }
 
 function addPhoto(scene, parent, itemId) {
@@ -145,6 +154,25 @@ function addPin(scene, parent, itemId) {
         addRemoveOnClick(scene, pin, "pin");
         parent.add(pin);
         parent.sort("depth");
+    });
+}
+
+function addPufflePaper(scene, parent, puffle) {
+    loadClothingTexture(scene, PUFFLE_PAPER.key, PUFFLE_PAPER.url, PUFFLE_PAPER.path, () => {
+        // TODO: puffle hats go in the paper's hatBackground_mc/hatForeground_mc once hats are added
+        const paper = scene.add.image(PAPER_DOLL.origin.x, PAPER_DOLL.origin.y, PUFFLE_PAPER.key, `paper/${getPuffleColour(puffle)}`);
+        paper.setOrigin(0.5, 0.5);
+        paper.depth = WORLD_SLOTS.length;
+        parent.add(paper);
+        parent.sort("depth");
+        if(!scene.isMine) {
+            return;
+        }
+
+        paper.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        paper.on("pointerup", () => {
+            sendPuffleActionPacket(puffle.id, "walk", { walking: false });
+        });
     });
 }
 

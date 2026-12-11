@@ -29,3 +29,7 @@ export function getRoomScene(room) {
 export function isOwnIgloo(penguin) {
     return penguin.getCurrentRoom() === getIglooRoom(penguin.getUsername());
 }
+
+export function getRoomOwner(room) {
+    return room.substring(room.indexOf(":") + 1);
+}

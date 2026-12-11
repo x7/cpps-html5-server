@@ -1,12 +1,10 @@
 import { getSceneManager } from "../../../main.js";
 import { PACKET_BUY_IGLOO_ITEM, PACKET_GET_FURNITURE_LIST, PACKET_GET_IGLOO_LIST, PACKET_IGLOO_LOCK, PACKET_UPDATE_IGLOO, PACKET_UPDATE_IGLOO_FURNITURE, PACKET_UPDATE_IGLOO_MUSIC } from "../../packetTypes.js";
-import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { getOwnerIgloo, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { showIglooList } from "../../../game/scenes/interfaces/igloo/iglooMapHelper.js";
 import { setFurnitureList } from "../../../game/scenes/interfaces/igloo/iglooEditorHelper.js";
-import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE_IGLOO_MAP, SCENE_ROOM_IGLOO } from "../../../game/scenes/sceneNames.js";
+import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE_IGLOO_MAP } from "../../../game/scenes/sceneNames.js";
 import { updateIgloo } from "../../../game/scenes/world/rooms/igloo/iglooRoomHelper.js";
-import { getIglooRoom } from "../../../../shared/game/igloo/iglooHelper.js";
-import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
 import { handleBuyResponse, showBuyIglooItemError, showBuyIglooItemPrompt } from "../../../game/scenes/prompt/buyItemHelper.js";
 
 export function sendIglooLockPacket(locked) {
@@ -53,12 +51,12 @@ export function receiveIglooListPacket(response) {
 
 export function receiveIglooUpdatePacket(response) {
     const packet = parsePacket(response.body);
-    const sceneManager = getSceneManager();
-    if(ClientPenguin.getClient().getCurrentRoom() !== getIglooRoom(packet.owner) || !sceneManager.isActive(SCENE_ROOM_IGLOO)) {
+    const scene = getOwnerIgloo(packet.owner);
+    if(scene == null) {
         return;
     }
 
-    updateIgloo(sceneManager.get(SCENE_ROOM_IGLOO), packet.igloo);
+    updateIgloo(scene, packet.igloo);
 }
 
 export function receiveFurnitureListPacket(response) {

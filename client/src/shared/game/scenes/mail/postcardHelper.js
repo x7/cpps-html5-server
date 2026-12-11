@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from "../../assets/assetTypes.js";
 
 const POSTCARD_PATH = "/shared/assets/postcards";
-const POSTCARD_FONTS = ["cpCCFaceFront", "cpCCFaceFrontItal", "cpCCFaceFrontBoldItal"];
+const POSTCARD_FONTS = ["cpCCFaceFront", "cpCCFaceFrontItal", "cpCCFaceFrontBoldItal", "cpComicSansBold"];
 const TEXT_ORIGIN = { left: 0, center: 0.5, right: 1 };
 const MAIL_SCENES = ["InterfaceMailScene", "InterfacePostcardsScene"];
 
@@ -85,11 +85,11 @@ function setLoading(spinner, shown) {
     }
 }
 
-function addSenderName(scene, holder, name, from) {
-    const style = { fontFamily: name.font, fontSize: `${name.size}px`, color: name.color };
-    const origin = TEXT_ORIGIN[name.align];
-    const x = name.x + 4 + (name.w - 8) * origin;
-    const text = scene.add.text(x, name.y, from, style);
+function addCardText(scene, holder, field, value) {
+    const style = { fontFamily: field.font, fontSize: `${field.size}px`, color: field.color };
+    const origin = TEXT_ORIGIN[field.align];
+    const x = field.x + 4 + (field.w - 8) * origin;
+    const text = scene.add.text(x, field.y, value, style);
     text.setOrigin(origin, 0);
     holder.add(text);
 }
@@ -158,7 +158,11 @@ export function drawPostcard(scene, holder, id, from, options = {}) {
         setLoading(options.loading, false);
 
         if(meta.name) {
-            addSenderName(scene, holder, meta.name, from);
+            addCardText(scene, holder, meta.name, from);
+        }
+
+        if(meta.details && options.details) {
+            addCardText(scene, holder, meta.details, options.details);
         }
 
         if(meta.button && options.joinRoom) {

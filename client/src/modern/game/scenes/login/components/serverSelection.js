@@ -18,6 +18,7 @@ import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "
 import { displayError } from '../../error/errorHelper';
 import { SERVER_FULL } from '../../error/errorTypes';
 import { IGLOO_QUEUES } from '../../../../network/packets/world/iglooPacket';
+import { PUFFLE_QUEUES } from '../../../../network/packets/puffle/pufflePacket';
 import { receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from '../../../../network/packets/friends/friendPacket';
 
 const FULL_POPULATION = 6;
@@ -295,7 +296,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "mail", receiveMailPacket);
 		networkManager.subscribeUserQueue(client.username, "receive_mail", receiveNewMailPacket);
 		networkManager.subscribeUserQueue(client.username, "send_mail", receiveSendMailPacket);
-		for(const [queue, callback] of Object.entries({ ...FRIEND_QUEUES, ...IGLOO_QUEUES })) {
+		for(const [queue, callback] of Object.entries({ ...FRIEND_QUEUES, ...IGLOO_QUEUES, ...PUFFLE_QUEUES })) {
 			networkManager.subscribeUserQueue(client.username, queue, callback);
 		}
 

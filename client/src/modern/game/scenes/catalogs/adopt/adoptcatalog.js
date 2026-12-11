@@ -2,7 +2,7 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+import { showAdoptDialog } from "./adoptDialogHelper";
 import { SCENE_CATALOG_ADOPT, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../sceneNames";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import adoptData from "../../../gamedata/catalogs/adopt.json";
@@ -330,7 +330,7 @@ export class AdoptCatalogScene extends BaseScene {
 
 		adoptButton.on("pointerup", () => {
 			adoptButton.setFrame("adopt_over");
-			showFeatureNotAdded();
+			showAdoptDialog(this, this.selectedPuffle);
 		});
 
 		adoptBackText.on("pointerover", () => {

@@ -3,6 +3,7 @@ import SnowballManager from "./snowballManager.js";
 import { openPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
 import { addChatLogMessage } from "../scenes/interfaces/chatlog/chatLogHelper.js";
 import { WORLD_SLOTS, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing.js";
+import { advanceTick } from "../../../shared/game/penguin/frameHelper.js";
 
 const PENGUIN_COLORS = {
     1: 0x003366,
@@ -40,6 +41,7 @@ export class Penguin {
         this.member = true;
         this.items = getEmptyItems();
         this.clothing = {};
+        this.itemTick = { pose: null, count: 1 };
         this.pose = "down";
         this.actionFrame = null;
         this.penguinContainer = null;
@@ -309,6 +311,7 @@ export class Penguin {
     }
 
     syncClothing() {
+        this.advanceItemTick();
         for(const slot of WORLD_SLOTS) {
             this.syncSlot(this.clothing[slot]);
         }
@@ -319,11 +322,15 @@ export class Penguin {
             return;
         }
 
-        const frame = getItemFrame(sprite.texture, sprite.itemId, this.body.frame.name);
+        const frame = getItemFrame(sprite.texture, sprite.itemId, this.body.frame.name, this.itemTick.count);
         sprite.visible = frame != null;
         if(frame != null) {
             sprite.setFrame(frame);
         }
+    }
+
+    advanceItemTick() {
+        this.itemTick = advanceTick(this.itemTick, this.body);
     }
 
     updateDepth() {

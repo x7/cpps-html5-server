@@ -11,6 +11,7 @@ public class Player {
     private Map<String, Integer> items;
     private String pose = "down";
     private Map<String, Object> animation;
+    private Map<String, Object> puffle;
 
     public Player(String username, double x, double y, int color, boolean member, Map<String, Integer> items) {
         this.username = username;
@@ -75,5 +76,13 @@ public class Player {
 
     public void setAnimation(Map<String, Object> animation) {
         this.animation = animation;
+    }
+
+    public Map<String, Object> getPuffle() {
+        return puffle;
+    }
+
+    public void setPuffle(Map<String, Object> puffle) {
+        this.puffle = puffle;
     }
 }

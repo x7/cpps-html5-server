@@ -4,6 +4,7 @@ import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE, SCENE_ROOM_IGLOO } from '../../../
 import { ClientPenguin } from '../../../../penguin/clientPenguin.js';
 import { launchIglooEditor } from '../../../../../../shared/game/igloo/iglooEditorHelper.js';
 import { DEFAULT_IGLOO, createIglooLayers, queueIglooAssets } from './iglooRoomHelper.js';
+import { createIglooPuffles, queuePuffleAssets } from '../../../../puffles/puffleRoomHelper.js';
 
 export class IglooScene extends RoomScene {
 	constructor() {
@@ -13,6 +14,7 @@ export class IglooScene extends RoomScene {
 	init(data) {
 		super.init(data);
 		this.igloo = { ...DEFAULT_IGLOO, ...data.igloo };
+		this.puffleList = data.puffles ?? [];
 	}
 
 	preloadContent() {
@@ -26,6 +28,7 @@ export class IglooScene extends RoomScene {
 		});
 
 		queueIglooAssets(this, this.igloo);
+		queuePuffleAssets(this, this.puffleList);
 	}
 
 	createContent() {
@@ -35,6 +38,7 @@ export class IglooScene extends RoomScene {
 
 		createIglooLayers(this);
 		this.iglooLayers.foreground.setDepth(FOREGROUND_DEPTH);
+		createIglooPuffles(this);
 
 		super.createContent(760, 640);
 

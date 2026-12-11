@@ -2,7 +2,8 @@ import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
-import { addPromptIcon, closePrompt, showPromptStyle } from './promptHelper.js';
+import { addPromptIcon, closePrompt, showPromptInput, showPromptStyle } from './promptHelper.js';
+import { restrictInput } from '../inputHelper.js';
 import { SCENE_PROMPT } from '../sceneNames.js';
 
 export class PromptScene extends BaseScene {
@@ -80,6 +81,14 @@ export class PromptScene extends BaseScene {
 		const promptWarnButton = this.add.image(601, 386, "prompt", "prompt/warnButton");
 		promptWarnButton.setOrigin(0, 0);
 
+		// promptContinueButton
+		const promptContinueButton = this.add.image(601, 558, "prompt", "prompt/okButton");
+		promptContinueButton.setOrigin(0, 0);
+
+		// promptCloseButton
+		const promptCloseButton = this.add.image(1025, 175, "prompt", "prompt/closeButton");
+		promptCloseButton.setOrigin(0, 0);
+
 		// promptWait
 		const promptWait = this.add.sprite(721, 342, "prompt", "prompt/wait_1");
 		promptWait.setOrigin(0, 0);
@@ -112,8 +121,21 @@ export class PromptScene extends BaseScene {
 		const promptOkText = this.add.text(760, 416, "Ok", buttonStyle);
 		promptOkText.setOrigin(0.5, 0);
 
+		// promptContinueText
+		const promptContinueText = this.add.text(760, 588, "Continue", buttonStyle);
+		promptContinueText.setOrigin(0.5, 0);
+
 		// promptIcon
 		const promptIcon = this.add.container(763, 299);
+
+		// Dom elements start here
+		const promptInput = this.add.dom(557, 474, "input", "font-family: cpArialNarrow, Arial, sans-serif; background: #ffffff; border: 2px solid #000000; outline: none; padding: 0; margin: 0; box-sizing: border-box; width: 406px; height: 54px; line-height: 50px; font-size: 40px; text-align: center; color: #000000; caret-color: #000000;");
+		promptInput.setOrigin(0, 0);
+		promptInput.node.type = "text";
+		promptInput.node.autocomplete = "off";
+		promptInput.node.spellcheck = false;
+		promptInput.node.maxLength = 12;
+		// Dom elements end here
 
 		// Creating animations starts here
 		createAnimation({
@@ -136,7 +158,8 @@ export class PromptScene extends BaseScene {
 			question: [promptOkWindow, promptQuestionYesButton, promptQuestionNoButton, promptMessage, promptQuestionYesText, promptQuestionNoText],
 			ok: [promptOkWindow, promptOkButton, promptMessage, promptOkText],
 			warn: [promptWarnWindow, promptWarnButton, promptMessage, promptOkText],
-			wait: [promptOkWindow, promptWait]
+			wait: [promptOkWindow, promptWait],
+			input: [promptShopWindow, promptContinueButton, promptCloseButton, promptShopMessage, promptContinueText, promptIcon, promptInput]
 		};
 		// Setting global instances ends here
 
@@ -148,6 +171,8 @@ export class PromptScene extends BaseScene {
 		promptQuestionNoButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		promptOkButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		promptWarnButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		promptContinueButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		promptCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
@@ -157,6 +182,8 @@ export class PromptScene extends BaseScene {
 		addButtonStates(promptQuestionNoButton, "prompt/shopButton");
 		addButtonStates(promptOkButton, "prompt/okButton");
 		addButtonStates(promptWarnButton, "prompt/warnButton");
+		addButtonStates(promptContinueButton, "prompt/okButton");
+		addButtonStates(promptCloseButton, "prompt/closeButton");
 
 		for(const button of [promptYesButton, promptQuestionYesButton]) {
 			button.on("pointerup", () => {
@@ -164,15 +191,26 @@ export class PromptScene extends BaseScene {
 			});
 		}
 
-		for(const button of [promptNoButton, promptQuestionNoButton, promptOkButton, promptWarnButton]) {
+		promptContinueButton.on("pointerup", () => {
+			this.onConfirm(promptInput.node.value);
+		});
+
+		for(const button of [promptNoButton, promptQuestionNoButton, promptOkButton, promptWarnButton, promptCloseButton]) {
 			button.on("pointerup", () => {
 				closePrompt();
 			});
 		}
 		// All interactive events end here
 
+		// Dom elements events start here
+		promptInput.node.addEventListener("input", () => {
+			restrictInput(promptInput.node);
+		});
+		// Dom elements events end here
+
 		showPromptStyle(this, this.promptStyle);
 		addPromptIcon(this, promptIcon, this.promptItem, this.promptIconSet);
+		showPromptInput(this, promptInput, this.promptStyle);
 
 		this.sceneManager.sendToTop(SCENE_PROMPT);
 	}

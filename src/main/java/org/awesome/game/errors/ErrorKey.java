@@ -76,6 +76,8 @@ public enum ErrorKey {
     BUDDY_LIMIT("buddy_limit"),
     PUFFLE_LIMIT_M("puffle_limit_m"),
     PUFFLE_LIMIT_NM("puffle_limit_nm"),
+    MAX_PUFFLE_CARE_ITEM("max_puffle_care_item"),
+    MAX_PUFFLE_HAT_ITEM("max_puffle_hat_item"),
     MAX_IGLOO_FURNITURE_ERROR("max_igloo_furniture_error"),
     MAX_STAMPBOOK_COVER_ITEMS("max_stampbook_cover_items"),
 

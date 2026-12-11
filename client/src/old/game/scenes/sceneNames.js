@@ -17,6 +17,7 @@ export const SCENE_INTERFACE_IGLOO_MUSIC = "InterfaceIglooMusicScene";
 export const SCENE_INTERFACE_GRIDVIEW = "InterfaceGridviewScene";
 export const SCENE_INTERFACE_SAFE = "InterfaceSafeScene";
 export const SCENE_INTERFACE_PLAYER_CARD = "InterfacePlayerCardScene";
+export const SCENE_INTERFACE_PUFFLE = "InterfacePuffleScene";
 export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
 export const SCENE_INTERFACE_STAMP_BOOK = "InterfaceStampBookScene";
 export const SCENE_INTERFACE_MAIL = "InterfaceMailScene";

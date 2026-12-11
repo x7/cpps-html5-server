@@ -38,11 +38,15 @@ export function hideInputs(game) {
     }
 
     for(const scene of game.scene.getScenes(true)) {
-        const inputs = scene.children.list.filter((child) => child.node?.tagName == "INPUT" && child.visible);
+        const inputs = getVisibleInputs(scene);
         inputs.forEach((input) => fakeTexts.push(drawInputText(scene, input)));
     }
 
     game.domContainer.style.display = "none";
+}
+
+export function getVisibleInputs(scene) {
+    return scene.children.list.filter((child) => child.node?.tagName == "INPUT" && child.visible);
 }
 
 export function showInputs(game) {

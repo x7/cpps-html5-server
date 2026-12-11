@@ -33,3 +33,10 @@ export const BUDDY_LIMIT = "buddy_limit";
 // Catalog errors start here
 export const ITEM_NOT_AVAILABLE = "item_not_available";
 // Catalog errors end here
+
+// Puffle errors start here
+export const NOT_MEMBER = "not_member";
+export const NOT_ENOUGH_COINS = "not_enough_coins";
+export const PUFFLE_LIMIT_M = "puffle_limit_m";
+export const PUFFLE_LIMIT_NM = "puffle_limit_nm";
+// Puffle errors end here

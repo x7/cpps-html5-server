@@ -68,6 +68,7 @@ export function drawMail(scene) {
 
     scene.count.setText(`MESSAGE\n${scene.mailPos + 1} of  ${scene.mail.length}`);
     drawPostcard(scene, scene.card, mail.postcard_id, getSender(mail), {
+        details: mail.details,
         loading: scene.cardLoading,
         joinRoom: scene.joinRoom,
         error: () => {

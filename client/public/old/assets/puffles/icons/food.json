@@ -1,0 +1,41 @@
+{
+ "textures": [
+  {
+   "image": "food.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 164,
+    "h": 194
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "icons/food",
+     "rotated": false,
+     "trimmed": true,
+     "sourceSize": {
+      "w": 480,
+      "h": 480
+     },
+     "spriteSourceSize": {
+      "x": 158,
+      "y": 143,
+      "w": 164,
+      "h": 194
+     },
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 164,
+      "h": 194
+     }
+    }
+   ]
+  }
+ ],
+ "meta": {
+  "app": "Atlas Packer",
+  "version": "1.0.0",
+  "url": "https://github.com/x7/Atlas-Packer"
+ }
+}

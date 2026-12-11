@@ -1,6 +1,6 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
-import { addCatalogButtonStates, addCatalogSecretStars, createCatalogClip, goToCatalogPage, loadCatalogSecretStars, refreshCatalogInput, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
+import { addCatalogButtonStates, addCatalogSecretStars, buyIglooItem, createCatalogClip, goToCatalogPage, loadCatalogSecretStars, refreshCatalogInput, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
 import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CATALOG_PETS } from '../../sceneNames.js';
@@ -1341,31 +1341,31 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage2Buy1Button, petscatalogPage2Buy1, "petscatalog/page2Buy1");
 
 		petscatalogPage2Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 603);
 		});
 
 		addCatalogButtonStates(petscatalogPage2Buy2Button, petscatalogPage2Buy2, "petscatalog/page2Buy2");
 
 		petscatalogPage2Buy2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 211);
 		});
 
 		addCatalogButtonStates(petscatalogPage2Buy3Button, petscatalogPage2Buy3, "petscatalog/page2Buy3");
 
 		petscatalogPage2Buy3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 226);
 		});
 
 		addCatalogButtonStates(petscatalogPage2Buy4Button, petscatalogPage2Buy4, "petscatalog/page2Buy4");
 
 		petscatalogPage2Buy4Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 215);
 		});
 
 		addCatalogButtonStates(petscatalogPage2Buy5Button, petscatalogPage2Buy5, "petscatalog/page2Buy5");
 
 		petscatalogPage2Buy5Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 617);
 		});
 
 		addCatalogButtonStates(petscatalogPage2PreviousButton, petscatalogPage2Previous, "petscatalog/page2Previous");
@@ -1393,7 +1393,7 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage2SecretClipFrame2BuyButton, petscatalogPage2SecretClipFrame2Buy, "petscatalog/page2SecretClipFrame2Buy");
 
 		petscatalogPage2SecretClipFrame2BuyButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 220);
 		});
 
 		addCatalogButtonStates(petscatalogPage2SecretClipFrame2Secret2Button, petscatalogPage2SecretClipFrame2Secret2, "petscatalog/page2SecretClipFrame2Secret2");
@@ -1507,43 +1507,43 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage5Buy1Button, petscatalogPage5Buy1, "petscatalog/page5Buy1");
 
 		petscatalogPage5Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 207);
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy2Button, petscatalogPage5Buy2, "petscatalog/page5Buy2");
 
 		petscatalogPage5Buy2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 206);
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy3Button, petscatalogPage5Buy3, "petscatalog/page5Buy3");
 
 		petscatalogPage5Buy3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 208);
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy4Button, petscatalogPage5Buy4, "petscatalog/page5Buy4");
 
 		petscatalogPage5Buy4Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 209);
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy5Button, petscatalogPage5Buy5, "petscatalog/page5Buy5");
 
 		petscatalogPage5Buy5Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 618);
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy6Button, petscatalogPage5Buy6, "petscatalog/page5Buy6");
 
 		petscatalogPage5Buy6Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 228);
 		});
 
 		addCatalogButtonStates(petscatalogPage5Buy7Button, petscatalogPage5Buy7, "petscatalog/page5Buy7");
 
 		petscatalogPage5Buy7Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 665);
 		});
 
 		addCatalogButtonStates(petscatalogPage5PreviousButton, petscatalogPage5Previous, "petscatalog/page5Previous");
@@ -1571,19 +1571,19 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage5SecretClipFrame2Buy1Button, petscatalogPage5SecretClipFrame2Buy1, "petscatalog/page5SecretClipFrame2Buy1");
 
 		petscatalogPage5SecretClipFrame2Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 204);
 		});
 
 		addCatalogButtonStates(petscatalogPage5SecretClipFrame2Buy2Button, petscatalogPage5SecretClipFrame2Buy2, "petscatalog/page5SecretClipFrame2Buy2");
 
 		petscatalogPage5SecretClipFrame2Buy2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 223);
 		});
 
 		addCatalogButtonStates(petscatalogPage5SecretClipFrame2Buy3Button, petscatalogPage5SecretClipFrame2Buy3, "petscatalog/page5SecretClipFrame2Buy3");
 
 		petscatalogPage5SecretClipFrame2Buy3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 233);
 		});
 
 		addCatalogButtonStates(petscatalogPage5SecretClipFrame2Secret2Button, petscatalogPage5SecretClipFrame2Secret2, "petscatalog/page5SecretClipFrame2Secret2");
@@ -1613,67 +1613,67 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage6Buy1Button, petscatalogPage6Buy1, "petscatalog/page6Buy1");
 
 		petscatalogPage6Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 222);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy2Button, petscatalogPage6Buy2, "petscatalog/page6Buy2");
 
 		petscatalogPage6Buy2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 201);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy3Button, petscatalogPage6Buy3, "petscatalog/page6Buy3");
 
 		petscatalogPage6Buy3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 619);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy4Button, petscatalogPage6Buy4, "petscatalog/page6Buy4");
 
 		petscatalogPage6Buy4Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 200);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy5Button, petscatalogPage6Buy5, "petscatalog/page6Buy5");
 
 		petscatalogPage6Buy5Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 221);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy6Button, petscatalogPage6Buy6, "petscatalog/page6Buy6");
 
 		petscatalogPage6Buy6Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 203);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy7Button, petscatalogPage6Buy7, "petscatalog/page6Buy7");
 
 		petscatalogPage6Buy7Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 227);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy8Button, petscatalogPage6Buy8, "petscatalog/page6Buy8");
 
 		petscatalogPage6Buy8Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 212);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy9Button, petscatalogPage6Buy9, "petscatalog/page6Buy9");
 
 		petscatalogPage6Buy9Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 225);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy10Button, petscatalogPage6Buy10, "petscatalog/page6Buy10");
 
 		petscatalogPage6Buy10Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 214);
 		});
 
 		addCatalogButtonStates(petscatalogPage6Buy11Button, petscatalogPage6Buy11, "petscatalog/page6Buy11");
 
 		petscatalogPage6Buy11Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 682);
 		});
 
 		addCatalogButtonStates(petscatalogPage6PreviousButton, petscatalogPage6Previous, "petscatalog/page6Previous");
@@ -1701,13 +1701,13 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage6SecretClipFrame2Buy1Button, petscatalogPage6SecretClipFrame2Buy1, "petscatalog/page6SecretClipFrame2Buy1");
 
 		petscatalogPage6SecretClipFrame2Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 202);
 		});
 
 		addCatalogButtonStates(petscatalogPage6SecretClipFrame2Buy2Button, petscatalogPage6SecretClipFrame2Buy2, "petscatalog/page6SecretClipFrame2Buy2");
 
 		petscatalogPage6SecretClipFrame2Buy2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 232);
 		});
 
 		addCatalogButtonStates(petscatalogPage6SecretClipFrame2Secret2Button, petscatalogPage6SecretClipFrame2Secret2, "petscatalog/page6SecretClipFrame2Secret2");

@@ -9,10 +9,10 @@ import { onJoinRoomTrigger } from "../world/triggers/joinRoomTrigger";
 import { getIglooRoom } from "../../../../shared/game/igloo/iglooHelper";
 import { getHasSafetyQuizReward } from "./safetyquiz/safetyquizHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_SAFETY_QUIZ, SCENE_INTERFACE_SETTINGS, SCENE_MAP } from "../sceneNames";
-import { showFeatureNotAdded } from "../error/errorHelper";
 import { showScene } from "../sceneHelper";
 import { toggleFriends } from "./friends/friendsHelper";
 import { playNextStamp } from "../../../../shared/game/scenes/stampbook/stampEarnedHelper";
+import { createTricksHud, destroyTricksHud, openTricksHud } from "./puffle/tricksHudHelper";
 
 // TODO: Fix chat input
 
@@ -38,6 +38,13 @@ export class InterfaceScene extends BaseScene {
             type: ASSET_TYPES.AUDIO,
             name: "emote_toot",
             paths: ["assets/interfaces/ui/emote_toot.mp3"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "trickshud",
+            paths: ["assets/interfaces/trickshud/trickshud.json"]
         });
 
         this.assetManager.load({
@@ -397,7 +404,7 @@ export class InterfaceScene extends BaseScene {
 		});
 
 		interfaceBottomBarPuffleButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			openTricksHud(this);
 		});
 
 		interfaceBottomBarEmojiButton.on("pointerover", () => {
@@ -591,6 +598,8 @@ export class InterfaceScene extends BaseScene {
 		});
         // All interactive events ends here
 
+		createTricksHud(this, interfaceBottomBarPuffleIcon);
+
 		this.sceneManager.sendToTop(SCENE_INTERFACE);
 		this.sceneManager.launch(SCENE_INTERFACE_CHAT_LOG);
 		playNextStamp(this);
@@ -600,6 +609,7 @@ export class InterfaceScene extends BaseScene {
     }
 
     shutdown() {
+        destroyTricksHud(this);
         this.sceneManager.stop(SCENE_INTERFACE_CHAT_LOG);
         this.sceneManager.stop(SCENE_INTERFACE_FRIENDS);
         document.removeEventListener("pointerdown", this.blurChatInput);

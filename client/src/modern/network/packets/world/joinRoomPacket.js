@@ -41,6 +41,7 @@ export function receiveJoinRoomPacket(response) {
     saveRoomPenguin(roomData.color, roomData.items);
     penguin.setMember(roomData.member);
     penguin.setCoins(roomData.coins);
+    penguin.setPuffle(roomData.puffle);
     clearChatLog(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG));
     roomManager.setRoom(roomName);
     const room = roomManager.getRoom();
@@ -53,7 +54,7 @@ export function receiveJoinRoomPacket(response) {
         currentScene: getSceneManager().getCurrentScene(),
         goToScene: getRoomScene(roomName),
         goToSceneText: `Joining ${roomData.roomDisplayName}`,
-        goToSceneData: { "players": players, "igloo": roomData.igloo },
+        goToSceneData: { "players": players, "igloo": roomData.igloo, "puffles": roomData.puffles },
         callback: null
     });
 

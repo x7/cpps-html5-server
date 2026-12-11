@@ -51,7 +51,7 @@ export class BuyItemPromptScene extends GamePromptScene {
 
     async addItemIcon() {
         if(this.item.iconPath != null) {
-            await this.loadIcon(this.item.iconPath, "furniture_icons_large", 1);
+            await this.loadIcon(this.item.iconPath, this.item.iconPrefix, 1);
             return;
         }
 

@@ -5,6 +5,7 @@ import { sendMovementPacket } from "../../network/packets/penguin/movementPacket
 import { SERVER_VERIFY_PACKET } from "../../network/topics";
 import { PACKET_STOP_ANIMATION } from "../../network/packetTypes";
 import { ClientPenguin } from "./clientPenguin";
+import { onPlayerMoveDone } from "../puffles/puffleTrickHelper";
 
 const WADDLE_ANIMATIONS = {
     "left": animationKeys.PENGUIN_WADDLE_LEFT,
@@ -142,6 +143,7 @@ export default class MovementManager {
             penguin.setX(walk.x);
             penguin.setY(walk.y);
             this.cancelMovement(penguin);
+            onPlayerMoveDone(penguin);
             return;
         }
 

@@ -4,7 +4,13 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { closeHint } from "../../../hintHelper";
 import { SCENE_INTERFACE_BACKYARD_INFO } from "../../../sceneNames";
 
+const PET_AREA = [776, 550, 1188, 460];
+
 let seenBackyard = false;
+
+export function getBackyardPetArea() {
+    return PET_AREA;
+}
 
 export function joinBackyard() {
     joinOwnRoom(getBackyardRoom);

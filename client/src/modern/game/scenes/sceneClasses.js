@@ -60,6 +60,12 @@ import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
 import { IglooEditorScene } from "./interfaces/igloo/iglooEditor.js";
 import { InterfaceIglooMapScene } from "./interfaces/igloo/iglooMap.js";
 import { InterfaceBackyardInfoScene } from "./interfaces/backyard/backyardInfo.js";
+import { InterfacePuffleRadialScene } from "./interfaces/puffle/radialMenu.js";
+import { AdoptDialogScene } from "./catalogs/adopt/adoptDialog.js";
+import { AdoptCongratsScene } from "./catalogs/adopt/adoptCongrats.js";
+import { InterfaceFirstDigScene } from "./interfaces/puffle/firstDig.js";
+import { InterfaceTreasureNoticeScene } from "./interfaces/puffle/treasureNotice.js";
+import { InterfacePuffleCareScene } from "./interfaces/puffle/puffleCare.js";
 import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
@@ -190,6 +196,12 @@ export const classScenes = {
     "iglooeditorscene": IglooEditorScene,
     "interfaceigloomapscene": InterfaceIglooMapScene,
     "interfacebackyardinfoscene": InterfaceBackyardInfoScene,
+    "interfacepuffleradialscene": InterfacePuffleRadialScene,
+    "adoptdialogscene": AdoptDialogScene,
+    "adoptcongratsscene": AdoptCongratsScene,
+    "interfacefirstdigscene": InterfaceFirstDigScene,
+    "interfacetreasurenoticescene": InterfaceTreasureNoticeScene,
+    "interfacepufflecarescene": InterfacePuffleCareScene,
     "interfacesafetyquizscene": InterfaceSafetyQuizScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,

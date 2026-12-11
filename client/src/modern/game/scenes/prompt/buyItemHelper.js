@@ -1,6 +1,7 @@
 import { getSceneManager } from "../../../main";
 import { sendBuyItemPacket } from "../../../network/packets/penguin/buyItemPacket";
 import { sendBuyIglooItemPacket } from "../../../network/packets/world/iglooPacket";
+import { sendPufflePacket } from "../../../network/packets/puffle/pufflePacket";
 import { displayError } from "../error/errorHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
 import { SCENE_BUY_ITEM_PROMPT, SCENE_GAME_PROMPT } from "../sceneNames";
@@ -13,6 +14,8 @@ const CATALOG_IGLOO_TYPES = {
     IglooFloor: "floor",
     IglooLocation: "location"
 };
+
+const PUFFLE_ICONS = { path: "assets/puffles/buyicons", prefix: "puffle_buy_icons" };
 
 const IGLOO_ITEMS = {
     furniture: { label: "furniture", icons: "assets/furniture/icons_large", found: "Would you like to pick it up?" },
@@ -52,7 +55,7 @@ export function showBuyIglooItemResult(packet) {
         return;
     }
 
-    const item = { ...packet.item, iconPath: igloo.icons };
+    const item = { ...packet.item, iconPath: igloo.icons, iconPrefix: "furniture_icons_large" };
     const prompt = igloo.icons == null ? SCENE_GAME_PROMPT : SCENE_BUY_ITEM_PROMPT;
     if(packet.bought) {
         getSceneManager().launch(prompt, { item: item, message: `${item.name}\nhas been added to your inventory.`, type: "ok" });
@@ -61,6 +64,25 @@ export function showBuyIglooItemResult(packet) {
 
     const onConfirm = () => sendBuyIglooItemPacket(item.type, item.id, true);
     getSceneManager().launch(prompt, { item: item, message: getBuyMessage(item, igloo.found), onConfirm: onConfirm });
+}
+
+export function buyPuffleItem(itemId) {
+    sendPufflePacket("buy_info", { item_id: itemId });
+}
+
+export function showBuyPuffleItemPrompt(info) {
+    if(info.errorKey != null) {
+        displayError({ key: info.errorKey });
+        return;
+    }
+
+    const item = { id: info.item_id, name: info.name, cost: info.cost, iconPath: PUFFLE_ICONS.path, iconPrefix: PUFFLE_ICONS.prefix };
+    const onConfirm = () => sendPufflePacket("buy", { item_id: item.id });
+    getSceneManager().launch(SCENE_BUY_ITEM_PROMPT, { item: item, message: getBuyMessage(item), onConfirm: onConfirm });
+}
+
+export function showPuffleItemBought(name) {
+    getSceneManager().launch(SCENE_GAME_PROMPT, { message: `${name} has been added to your inventory.`, type: "ok" });
 }
 
 function getBuyMessage(item, found = "Would you like to pick it up?") {

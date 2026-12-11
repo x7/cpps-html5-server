@@ -4,6 +4,7 @@ import { sendGetFurnitureListPacket, sendUpdateIglooFurniturePacket, sendUpdateI
 import { getLayout, loadThen, queueFurnitureAssets } from '../../../../../shared/game/igloo/iglooFurniture.js';
 import { placeFurniture, setFurnitureEditing } from '../../world/rooms/igloo/iglooFurnitureEdit.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_GRIDVIEW, SCENE_ROOM_IGLOO } from '../../sceneNames.js';
+import { setPufflesEditing } from '../../../puffles/puffleRoomHelper.js';
 
 const FURNITURE_SORTS = { room: 1, wall: 2, floor: 3, puffle: 4 };
 const FURNITURE_ICONS = { key: "furniture_icons_large", path: "assets/furniture/icons_large" };
@@ -115,6 +116,7 @@ function setRoomEditing(scene, editing) {
     const room = getIglooRoom(scene);
     room.setEditing(editing);
     setFurnitureEditing(room, editing);
+    setPufflesEditing(room, editing);
 
     return room;
 }

@@ -369,3 +369,7 @@ function getFloorKey(id) {
 function getMusicKey(id) {
     return `igloo_music_${id}`;
 }
+
+export function getPetArea(scene) {
+    return IGLOO_BUILDINGS[getRenderedBuilding(scene.igloo.building)].pet;
+}

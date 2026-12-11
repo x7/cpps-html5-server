@@ -111,13 +111,13 @@ export class SceneManager {
 
     }
 
-    run(sceneId) {
+    run(sceneId, data) {
         const scene = this.get(sceneId);
         if(scene == null) {
             return;
         }
 
-        this.game.scene.run(sceneId);
+        this.game.scene.run(sceneId, data);
     }
 
     sleep(sceneId) {

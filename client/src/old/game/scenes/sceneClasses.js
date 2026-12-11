@@ -16,6 +16,7 @@ import { InterfaceDanceScene } from "./interfaces/dance/dance.js";
 import { InterfaceMapScene } from "./interfaces/map/map.js";
 import { InterfaceSafeScene } from "./interfaces/safe/safe.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
+import { InterfacePuffleScene } from "./interfaces/puffle/puffleWidget.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
 import { InterfaceStampBookScene } from "./interfaces/stampbook/stampbook.js";
 import { InterfaceMailScene } from "./interfaces/mail/mail.js";
@@ -104,6 +105,7 @@ export const classScenes = {
     "interfacegridviewscene": InterfaceGridviewScene,
     "interfacesafescene": InterfaceSafeScene,
     "interfaceplayercardscene": InterfacePlayerCardScene,
+    "interfacepufflescene": InterfacePuffleScene,
     "interfacesettingsscene": InterfaceSettingsScene,
     "interfacestampbookscene": InterfaceStampBookScene,
     "interfacemailscene": InterfaceMailScene,

@@ -54,6 +54,15 @@ public class MailManager {
         return null;
     }
 
+    public static void sendSystemPostcard(GameWorld world, int recipientId, String recipient, int postcardId, String details, SimpMessagingTemplate messagingTemplate) {
+        MailItem mail = MailOperations.sendSystemMail(world.getSchema(), recipientId, postcardId, details, MAX_MAIL);
+        if(mail == null) {
+            return;
+        }
+
+        messagingTemplate.convertAndSendToUser(world.getUser(recipient), "/queue/receive_mail", mail.toMap());
+    }
+
     public static List<Map<String, Object>> getMail(GameWorld world, int userId) {
         return MailOperations.getMail(world.getSchema(), userId).stream().map(MailItem::toMap).toList();
     }

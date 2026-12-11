@@ -9,6 +9,7 @@ import { sendJoinRoomPacket } from "./joinRoomPacket";
 import { sendGetFriendsPacket } from "../friends/friendPacket";
 import { sendGetStampsPacket } from "../penguin/stampPacket";
 import { sendGetMailPacket } from "../penguin/mailPacket";
+import { sendPufflePacket } from "../puffle/pufflePacket";
 
 export function receiveJoinServerPacket(response) {
     const packet = parsePacket(response.body);
@@ -19,6 +20,7 @@ export function receiveJoinServerPacket(response) {
         sendGetFriendsPacket();
         sendGetStampsPacket(client.getUsername());
         sendGetMailPacket();
+        sendPufflePacket("list");
         sendJoinRoomPacket(SCENE_ROOM_TOWN);
         return;
     }

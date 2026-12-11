@@ -40,7 +40,14 @@ public enum PacketTypes {
     ADD_IGLOO_LAYOUT("add_igloo_layout"),
     REMOVE_IGLOO_LAYOUT("remove_igloo_layout"),
     ACTIVATE_IGLOO_LAYOUT("activate_igloo_layout"),
-    LOCK_IGLOO_LAYOUT("lock_igloo_layout");
+    LOCK_IGLOO_LAYOUT("lock_igloo_layout"),
+    ADOPT_PUFFLE("adopt_puffle"),
+    PUFFLE_CARE("puffle_care"),
+    PUFFLE_INTERACT("puffle_interact"),
+    PUFFLE_MOVE("puffle_move"),
+    PUFFLE_FRAME("puffle_frame"),
+    PUFFLE_WALK("puffle_walk"),
+    PUFFLE("puffle");
 
     private final String packetName;
 

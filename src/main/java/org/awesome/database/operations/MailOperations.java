@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MailOperations {
+    public static final String SYSTEM_SENDER = "sys";
     private static final String COLUMNS = "id, COALESCE(sender_id, 0), sender_name, postcard_id, details, (EXTRACT(EPOCH FROM sent_at) * 1000)::BIGINT, read";
 
     public static List<MailItem> getMail(String schema, int userId) {
@@ -78,6 +79,31 @@ public class MailOperations {
         } catch (Exception error) {
             System.out.println(error);
             System.out.println("Error sending postcard " + postcardId + " from " + senderId + " to " + recipientId);
+            return null;
+        }
+    }
+
+    public static MailItem sendSystemMail(String schema, int recipientId, int postcardId, String details, int maxMail) {
+        String sql = """
+            INSERT INTO mail (recipient_id, sender_name, postcard_id, details)
+            SELECT ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM mail WHERE recipient_id = ?) < ?
+            RETURNING\s""" + COLUMNS;
+
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, recipientId);
+            statement.setString(2, SYSTEM_SENDER);
+            statement.setInt(3, postcardId);
+            statement.setString(4, details);
+            statement.setInt(5, recipientId);
+            statement.setInt(6, maxMail);
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? readItem(resultSet) : null;
+            }
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error sending system postcard " + postcardId + " to " + recipientId);
             return null;
         }
     }

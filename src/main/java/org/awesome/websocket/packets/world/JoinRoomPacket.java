@@ -10,6 +10,8 @@ import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.game.puffles.PuffleManager;
+import org.awesome.game.puffles.modern.ModernPuffleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
@@ -71,6 +73,10 @@ public class JoinRoomPacket implements PacketHandler {
 
         int[] spawn = room.getSpawn(toInt(data.get("x")), toInt(data.get("y")));
         Player player = new Player(username, spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), new HashMap<>(penguin.getItems()));
+        if(world == GameWorld.MODERN) {
+            player.setPuffle(ModernPuffleManager.getWalkingPuffle(penguin));
+        }
+
         room = world.getRoomManager().addPlayer(room, player);
 
         // send to every other client in the room but the person sending the join room packet
@@ -84,6 +90,7 @@ public class JoinRoomPacket implements PacketHandler {
             newUser.put("color", player.getColor());
             newUser.put("member", player.isMember());
             newUser.put("items", player.getItems());
+            newUser.put("puffle", player.getPuffle());
             messagingTemplate.convertAndSend(world.getTopic("add_player"), Optional.of(newUser));
         }
 
@@ -100,10 +107,19 @@ public class JoinRoomPacket implements PacketHandler {
         returnData.put("color", player.getColor());
         returnData.put("member", player.isMember());
         returnData.put("items", player.getItems());
+        returnData.put("puffle", player.getPuffle());
         returnData.put("coins", penguin.getCoins());
         returnData.put("users", players.stream().filter(other -> !other.getUsername().equals(username)).toList());
         if(RoomManager.isIgloo(roomId)) {
             returnData.put("igloo", IglooOperations.getIgloo(world.getSchema(), RoomManager.getRoomOwner(roomId)));
+        }
+
+        if(world == GameWorld.OLD && RoomManager.isIgloo(roomId)) {
+            returnData.put("puffles", PuffleManager.getIglooPuffles(world, RoomManager.getRoomOwner(roomId)));
+        }
+
+        if(world == GameWorld.MODERN && (RoomManager.isIgloo(roomId) || RoomManager.isBackyard(roomId))) {
+            returnData.put("puffles", ModernPuffleManager.getRoomPuffles(RoomManager.getRoomOwner(roomId), RoomManager.isBackyard(roomId)));
         }
 
         response.put("data", returnData);

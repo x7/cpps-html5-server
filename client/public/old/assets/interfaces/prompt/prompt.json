@@ -714,6 +714,80 @@
      }
     }
    ]
+  },
+  {
+   "image": "prompt-2.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 190,
+    "h": 62
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "prompt/closeButton",
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 62,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 62,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 62,
+      "h": 62
+     }
+    },
+    {
+     "filename": "prompt/closeButtonOver",
+     "frame": {
+      "x": 64,
+      "y": 0,
+      "w": 62,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 62,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 62,
+      "h": 62
+     }
+    },
+    {
+     "filename": "prompt/closeButtonDown",
+     "frame": {
+      "x": 128,
+      "y": 0,
+      "w": 62,
+      "h": 62
+     },
+     "rotated": false,
+     "trimmed": false,
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 62,
+      "h": 62
+     },
+     "sourceSize": {
+      "w": 62,
+      "h": 62
+     }
+    }
+   ]
   }
  ],
  "meta": {

@@ -2,7 +2,8 @@ import { ClientPenguin } from "../../game/penguin/clientPenguin.js";
 import { getSceneManager } from "../../main.js";
 import { getManager } from "../network.js";
 import { SERVER_VERIFY_PACKET } from "../topics.js";
-import { getRoomScene } from "../../../shared/game/igloo/iglooHelper.js";
+import { getIglooRoom, getRoomScene } from "../../../shared/game/igloo/iglooHelper.js";
+import { SCENE_ROOM_IGLOO } from "../../game/scenes/sceneNames.js";
 
 export function createPacket(name, data) {
     const client = ClientPenguin.getClient();
@@ -48,4 +49,13 @@ export function getOtherPlayer(packet) {
 
 export function removePlayerByUsername(username) {
     getRoom()?.removePlayer(username);
+}
+
+export function getOwnerIgloo(owner) {
+    const sceneManager = getSceneManager();
+    if(ClientPenguin.getClient().getCurrentRoom() !== getIglooRoom(owner) || !sceneManager.isActive(SCENE_ROOM_IGLOO)) {
+        return null;
+    }
+
+    return sceneManager.get(SCENE_ROOM_IGLOO);
 }

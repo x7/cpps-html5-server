@@ -11,6 +11,7 @@ import { addChatLogMessage } from "../scenes/interfaces/interfaceHelper";
 import { SCENE_INTERFACE_CHAT_LOG } from "../scenes/sceneNames";
 import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper";
 import { WORLD_SLOTS, getColorTint, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing";
+import { WalkingPuffle } from "../puffles/walkingPuffle";
 
 const PLAYER_DEPTH = 901;
 const LABEL_DEPTH = 1000000;
@@ -39,6 +40,8 @@ export class Penguin {
         this.items = getEmptyItems();
         this.clothing = {};
         this.member = true;
+        this.puffle = null;
+        this.walkingPuffle = new WalkingPuffle(this);
 
         // chat bubble config
         this.chatBubbleX = 0;
@@ -96,6 +99,7 @@ export class Penguin {
         this.penguinContainer.add(this.body);
         this.penguinContainer.add(this.overlay);
         this.createClothing(scene);
+        this.walkingPuffle.setPuffle(this.puffle);
 
         this.playersUsername = this.scene.add.text(0, 20, this.username, { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#000000" });
         this.playersUsername.setOrigin(0.5, 0);
@@ -193,6 +197,17 @@ export class Penguin {
         for(const slot of WORLD_SLOTS) {
             this.syncSlot(this.clothing[slot]);
         }
+
+        this.walkingPuffle.sync();
+    }
+
+    getPuffle() {
+        return this.puffle;
+    }
+
+    setPuffle(puffle) {
+        this.puffle = puffle;
+        this.walkingPuffle.setPuffle(puffle);
     }
 
     syncSlot(sprite) {
@@ -213,6 +228,7 @@ export class Penguin {
         }
 
         console.log(`deleted ${this.username}`)
+        this.walkingPuffle.destroy();
         this.penguinContainer.destroy();
         this.labels.destroy();
         this.penguinContainer = null;
@@ -277,17 +293,20 @@ export class Penguin {
     }
 
     sendChatEmoji(emoji) {
+        const emojiData = this.sceneManager.getCurrentScene().cache.json.get("emoji-json");
+        this.showEmoteFrame(emojiData[emoji].texture_key, emojiData[emoji].texture_frame);
+        if(emojiData[emoji].sound != null) {
+            this.scene.audioManager.play(emojiData[emoji].sound);
+        }
+    }
+
+    showEmoteFrame(textureKey, frame) {
         if(this.currentChat != null) {
             this.currentChat.destroy();
         }
 
         this.createChatBubble(128, 68, "interface_bottom_chat_emote.png", 56, "interface_top_chat.png");
-
-        const emojiData = this.sceneManager.getCurrentScene().cache.json.get("emoji-json");
-        this.emoji = this.scene.add.sprite(this.chatBubbleX, this.chatBubblePointerY - 23.6, emojiData[emoji].texture_key, emojiData[emoji].texture_frame);
-        if(emojiData[emoji].sound != null) {
-            this.scene.audioManager.play(emojiData[emoji].sound);
-        }
+        this.emoji = this.scene.add.sprite(this.chatBubbleX, this.chatBubblePointerY - 23.6, textureKey, frame);
 
         this.currentChat = this.scene.add.container(0, 0, [this.chatBubble, this.emoji]);
         this.labels.add(this.currentChat);
