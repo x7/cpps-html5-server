@@ -1,10 +1,9 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD } from '../../../sceneNames.js';
+import { SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_CLOSEUP_NINJA_BELTS, SCENE_CLOSEUP_DOJO_INSTRUCTIONS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class DojoScene extends RoomScene {
 	constructor() {
@@ -405,11 +404,11 @@ export class DojoScene extends RoomScene {
 		});
 
 		dojoPosterBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_NINJA_BELTS);
 		});
 
 		dojoInstructionsBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_DOJO_INSTRUCTIONS);
 		});
 
 		dojoGameBtn3.on("pointerup", () => {

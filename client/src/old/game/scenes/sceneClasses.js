@@ -42,6 +42,23 @@ import { MtnCatalogScene } from "./catalogs/mtn/mtncatalog.js";
 import { NinjaCatalogScene } from "./catalogs/ninja/ninjacatalog.js";
 import { PetsCatalogScene } from "./catalogs/pets/petscatalog.js";
 import { PirateCatalogScene } from "./catalogs/pirate/piratecatalog.js";
+import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
+import { TelescopeScene } from "./closeups/telescope/telescope.js";
+import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js";
+import { TreasureHuntHelpScene } from "./closeups/treasurehunthelp/treasurehunthelp.js";
+import { CorkboardScene } from "./closeups/corkboard/corkboard.js";
+import { ClockTowerScene } from "./closeups/clocktower/clocktower.js";
+import { NinjaBeltsScene } from "./closeups/ninjabelts/ninjabelts.js";
+import { DojoInstructionsScene } from "./closeups/dojoinstructions/dojoinstructions.js";
+import { FireInstructionsScene } from "./closeups/fireinstructions/fireinstructions.js";
+import { WaterInstructionsScene } from "./closeups/waterinstructions/waterinstructions.js";
+import { FireLegendScene } from "./closeups/firelegend/firelegend.js";
+import { WaterLegendScene } from "./closeups/waterlegend/waterlegend.js";
+import { FirePathNoteScene } from "./closeups/firepathnote/firepathnote.js";
+import { WaterPathNoteScene } from "./closeups/waterpathnote/waterpathnote.js";
+import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
+import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
+import { MancalaHelpScene } from "./closeups/mancalahelp/mancalahelp.js";
 import { TownScene } from "./world/rooms/town/town.js";
 import { SnowFortsScene } from "./world/rooms/forts/forts.js";
 import { DocksScene } from "./world/rooms/dock/dock.js";
@@ -128,6 +145,23 @@ export const classScenes = {
     "ninjacatalogscene": NinjaCatalogScene,
     "petscatalogscene": PetsCatalogScene,
     "piratecatalogscene": PirateCatalogScene,
+    "binocularsscene": BinocularsScene,
+    "telescopescene": TelescopeScene,
+    "rockhoppernotescene": RockhopperNoteScene,
+    "treasurehunthelpscene": TreasureHuntHelpScene,
+    "corkboardscene": CorkboardScene,
+    "clocktowerscene": ClockTowerScene,
+    "ninjabeltsscene": NinjaBeltsScene,
+    "dojoinstructionsscene": DojoInstructionsScene,
+    "fireinstructionsscene": FireInstructionsScene,
+    "waterinstructionsscene": WaterInstructionsScene,
+    "firelegendscene": FireLegendScene,
+    "waterlegendscene": WaterLegendScene,
+    "firepathnotescene": FirePathNoteScene,
+    "waterpathnotescene": WaterPathNoteScene,
+    "caveminedigposterscene": CaveMineDigPosterScene,
+    "tourguidescene": TourGuideScene,
+    "mancalahelpscene": MancalaHelpScene,
     "townscene": TownScene,
     "snowfortsscene": SnowFortsScene,
     "docksscene": DocksScene,

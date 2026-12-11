@@ -2,7 +2,7 @@ import { createAnimation } from "../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CLOSEUP_BINOCULARS } from "../../sceneNames";
-import { playRandomBoat } from "./binocularsHelper";
+import { playRandomBoat } from "../../../../../shared/game/scenes/closeups/binocularsHelper";
 
 export class BinocularsScene extends BaseScene {
 	constructor() {

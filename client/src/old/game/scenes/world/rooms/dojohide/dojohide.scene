@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 133,
+ "nextId": 135,
  "objects": [
   {
    "id": "o1",
@@ -1780,6 +1780,34 @@
    "flipX": false,
    "flipY": false,
    "tint": "#ffffff"
+  },
+  {
+   "id": "o133",
+   "name": "dojohideNotefireBtn",
+   "x": 293.1,
+   "y": 595,
+   "angle": 0,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 42.2,
+   "height": 199.6,
+   "type": "zone"
+  },
+  {
+   "id": "o134",
+   "name": "dojohideNotewaterBtn",
+   "x": 763.8,
+   "y": 508.2,
+   "angle": 0,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 109,
+   "height": 156,
+   "type": "zone"
   },
   {
    "id": "o90",

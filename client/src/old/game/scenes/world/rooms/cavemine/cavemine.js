@@ -1,9 +1,8 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from '../../../sceneNames.js';
+import { SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE, SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class CaveMineScene extends RoomScene {
 	constructor() {
@@ -523,7 +522,7 @@ export class CaveMineScene extends RoomScene {
 
 
 		cavemineDig2signBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER);
 		});
 		cavemineDig2signBtn.on("pointerover", () => {
 			cavemineDig2signBtnStates.setFrame("cavemineDig2signBtnStates0002");

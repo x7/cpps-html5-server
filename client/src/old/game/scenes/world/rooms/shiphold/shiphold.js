@@ -1,9 +1,8 @@
 import Phaser from 'phaser';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_CATALOG_PIRATE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from '../../../sceneNames.js';
+import { SCENE_CATALOG_PIRATE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS, SCENE_CLOSEUP_ROCKHOPPER_NOTE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class ShipHoldScene extends RoomScene {
 	constructor() {
@@ -230,7 +229,7 @@ export class ShipHoldScene extends RoomScene {
 		});
 
 		shipholdNoteBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_ROCKHOPPER_NOTE);
 		});
 
 		shipholdCatalogueBtn.on("pointerup", () => {

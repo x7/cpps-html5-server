@@ -1,10 +1,9 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
-import { SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from '../../../sceneNames.js';
+import { SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS, SCENE_CLOSEUP_TREASURE_HUNT_HELP, SCENE_CLOSEUP_CORKBOARD } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class ShipQuartersScene extends RoomScene {
 	constructor() {
@@ -4912,11 +4911,11 @@ export class ShipQuartersScene extends RoomScene {
 		});
 
 		shipquartersPaperBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_TREASURE_HUNT_HELP);
 		});
 
 		shipquartersPinboardBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_CORKBOARD);
 		});
 
 		shipquartersGameBtn.on("pointerup", () => {

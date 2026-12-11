@@ -1,10 +1,9 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from '../../../sceneNames.js';
+import { SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE, SCENE_CLOSEUP_TELESCOPE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class BeaconScene extends RoomScene {
 	constructor() {
@@ -336,7 +335,7 @@ export class BeaconScene extends RoomScene {
 		beaconTelescopeTrigger.setOrigin(0, 0);
 		beaconTelescopeTrigger.alpha = 0.001;
 		this.triggers.push([beaconTelescopeTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_TELESCOPE);
 		}]);
 
 		// beaconLightExit
@@ -413,7 +412,7 @@ export class BeaconScene extends RoomScene {
 
 
 		beaconTelescopeBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_TELESCOPE);
 		});
 
 		beaconJetpackBtn.on("pointerup", () => {

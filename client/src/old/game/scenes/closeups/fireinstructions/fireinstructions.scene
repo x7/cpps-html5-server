@@ -1,0 +1,72 @@
+{
+ "version": 2,
+ "nextId": 4,
+ "objects": [
+  {
+   "id": "o1",
+   "name": "fireinstructionsBlocker",
+   "x": 760,
+   "y": 480,
+   "angle": 0,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 1520,
+   "height": 960,
+   "type": "zone"
+  },
+  {
+   "id": "o2",
+   "name": "fireinstructionsArt",
+   "x": 479,
+   "y": 91,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/fireinstructions.json",
+   "frame": "fireinstructions/art",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o3",
+   "name": "fireinstructionsCloseButton",
+   "x": 975,
+   "y": 104,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/fireinstructions.json",
+   "frame": "fireinstructions/close",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  }
+ ],
+ "interactions": [],
+ "lists": [],
+ "settings": {},
+ "width": 1520,
+ "height": 960,
+ "background": "#1e2229",
+ "meta": {
+  "app": "Phaser Scene Editor",
+  "version": "1.1.0",
+  "url": "https://github.com/x7/Phaser-Editor",
+  "contentType": "phaser-scene-editor.scene"
+ }
+}

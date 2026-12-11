@@ -1,8 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
-import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_PLAZA, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_PLAZA, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN, SCENE_CLOSEUP_CLOCK_TOWER } from '../../../sceneNames.js';
 import { updateClockTower } from './fortsHelper.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -231,7 +230,7 @@ export class SnowFortsScene extends RoomScene {
 
 		// All interactive events start here
 		fortsClockBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_CLOCK_TOWER);
 		});
 
 		fortsClockBtn.on("pointerover", () => {

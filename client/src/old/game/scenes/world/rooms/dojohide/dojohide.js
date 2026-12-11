@@ -1,10 +1,10 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_CATALOG_NINJA, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
+import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_FIRE_PATH_NOTE, SCENE_CLOSEUP_WATER_PATH_NOTE, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
-import { isPathOpen, playPathSounds } from './dojohideHelper.js';
+import { isPathOpen, playPathSounds, setupPathNote, showPathNote } from './dojohideHelper.js';
 
 export class DojoHideoutScene extends RoomScene {
 	constructor() {
@@ -783,6 +783,14 @@ export class DojoHideoutScene extends RoomScene {
 		dojohidePathwaterstate.setOrigin(0, 0);
 		dojohidePathwaterstate.setDepth(279303);
 
+		// dojohideNotefireBtn
+		const dojohideNotefireBtn = this.add.zone(293.1, 595, 42.2, 199.6);
+		dojohideNotefireBtn.setDepth(244107);
+
+		// dojohideNotewaterBtn
+		const dojohideNotewaterBtn = this.add.zone(763.8, 508.2, 109, 156);
+		dojohideNotewaterBtn.setDepth(279304);
+
 		// dojohideWalkingTrigger
 		const dojohideWalkingTrigger = this.add.image(760, 258.5, "dojohide_walking_trigger");
 		dojohideWalkingTrigger.alpha = 0.001;
@@ -1473,6 +1481,8 @@ export class DojoHideoutScene extends RoomScene {
 		dojohideGameBtn4.setInteractive({ useHandCursor: true });
 		dojohideNinjaBtn.setInteractive({ useHandCursor: true });
 		dojohideCardsBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		dojohideNotefireBtn.setInteractive({ useHandCursor: true });
+		dojohideNotewaterBtn.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
@@ -1718,6 +1728,17 @@ export class DojoHideoutScene extends RoomScene {
 			}
 
 			dojohidePathwaterstate.play("dojohidePathwaterRisePlay");
+		});
+
+		setupPathNote(dojohidePathfire, dojohideNotefireBtn, "dojohidePathfireRisePlay");
+		setupPathNote(dojohidePathwaterstate, dojohideNotewaterBtn, "dojohidePathwaterRisePlay");
+
+		dojohideNotefireBtn.on("pointerup", () => {
+			showPathNote(this, SCENE_CLOSEUP_FIRE_PATH_NOTE);
+		});
+
+		dojohideNotewaterBtn.on("pointerup", () => {
+			showPathNote(this, SCENE_CLOSEUP_WATER_PATH_NOTE);
 		});
 		// All interactive events end here
 

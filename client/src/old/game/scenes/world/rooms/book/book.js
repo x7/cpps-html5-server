@@ -1,6 +1,6 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP } from '../../../sceneNames.js';
+import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_CLOSEUP_MANCALA_HELP } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -513,7 +513,7 @@ export class BookRoomScene extends RoomScene {
 		});
 
 		bookMancalaBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_MANCALA_HELP);
 		});
 
 		bookBook1Btn.on("pointerup", () => {

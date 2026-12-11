@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
+import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_WATER_DOJO, SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
@@ -1023,11 +1023,11 @@ export class WaterDojoScene extends RoomScene {
 		});
 
 		dojowaterPosterBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_WATER_LEGEND);
 		});
 
 		dojowaterPosterBtn2.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_WATER_INSTRUCTIONS);
 		});
 
 		dojowaterCardsBtn.on("pointerup", () => {
