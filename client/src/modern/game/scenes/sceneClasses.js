@@ -5,6 +5,7 @@ import { CartSurferScene } from "./games/cartsurfer/cartsurfer.js";
 import { PuffleScapeScene } from "./games/pufflescape/pufflescape.js";
 import { PuffleLaunchScene } from "./games/pufflelaunch/pufflelaunch.js";
 import { IceFishingScene } from "./games/icefishing/icefishing.js";
+import { HydroHopperScene } from "./games/hydrohopper/hydrohopper.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { BuyItemPromptScene } from "./prompt/buyItemPrompt.js";
 import { PreloadAssetsScene } from "./preload/PreloadAssetsScene.js";
@@ -146,6 +147,7 @@ export const classScenes = {
     "pufflescapescene": PuffleScapeScene,
     "pufflelaunchscene": PuffleLaunchScene,
     "icefishingscene": IceFishingScene,
+    "hydrohopperscene": HydroHopperScene,
     "preloadassetsscene": PreloadAssetsScene,
     "loadingscene": LoadingScene,
     "loadingpopupscene": LoadingPopupScene,

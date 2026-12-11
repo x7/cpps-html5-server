@@ -135,4 +135,5 @@ export const SCENE_GAME_CART_SURFER = "CartSurferScene";
 export const SCENE_GAME_PUFFLE_SCAPE = "PuffleScapeScene";
 export const SCENE_GAME_PUFFLE_LAUNCH = "PuffleLaunchScene";
 export const SCENE_GAME_ICE_FISHING = "IceFishingScene";
+export const SCENE_GAME_HYDRO_HOPPER = "HydroHopperScene";
 // Scene names end here

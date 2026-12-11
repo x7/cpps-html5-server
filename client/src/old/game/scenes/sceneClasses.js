@@ -11,6 +11,7 @@ import { ThinIceScene } from "./games/thinice/thinice.js";
 import { AstroBarrierScene } from "./games/astrobarrier/astrobarrier.js";
 import { CartSurferScene } from "./games/cartsurfer/cartsurfer.js";
 import { IceFishingScene } from "./games/icefishing/icefishing.js";
+import { HydroHopperScene } from "./games/hydrohopper/hydrohopper.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { RedemptionScene } from "./redemption/redemption.js";
@@ -219,5 +220,6 @@ export const classScenes = {
     "astrobarrierscene": AstroBarrierScene,
     "cartsurferscene": CartSurferScene,
     "icefishingscene": IceFishingScene,
+    "hydrohopperscene": HydroHopperScene,
     "puffleroundupscene": PuffleRoundupScene
 };

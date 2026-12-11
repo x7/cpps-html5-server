@@ -2,11 +2,11 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CATALOG_DOCKS, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
+import { SCENE_CATALOG_DOCKS, SCENE_GAME_HYDRO_HOPPER, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOCKS_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 export class DocksScene extends RoomScene {
 	constructor() {
@@ -309,7 +309,7 @@ export class DocksScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_TOWN, 190, 640);
 		}]);
 		this.triggers.push([docksHydroGameTrigger, () => {
-			onGameTrigger(this, "docks_hydro_game_trigger");
+			onGamePromptTrigger(this, "docks_hydro_game_trigger", "Would you like to play\nHydro Hopper?", SCENE_GAME_HYDRO_HOPPER);
 		}]);
 		// Setting triggers ends here
 

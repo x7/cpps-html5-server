@@ -111,4 +111,5 @@ export const SCENE_GAME_THIN_ICE = "ThinIceScene";
 export const SCENE_GAME_ASTRO_BARRIER = "AstroBarrierScene";
 export const SCENE_GAME_CART_SURFER = "CartSurferScene";
 export const SCENE_GAME_ICE_FISHING = "IceFishingScene";
+export const SCENE_GAME_HYDRO_HOPPER = "HydroHopperScene";
 export const SCENE_GAME_PUFFLE_ROUNDUP = "PuffleRoundupScene";
