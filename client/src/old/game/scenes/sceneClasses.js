@@ -17,6 +17,7 @@ import { InterfaceMapScene } from "./interfaces/map/map.js";
 import { InterfaceSafeScene } from "./interfaces/safe/safe.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfacePuffleScene } from "./interfaces/puffle/puffleWidget.js";
+import { InterfaceScriptScene } from "./interfaces/script/scriptWidget.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
 import { InterfaceStampBookScene } from "./interfaces/stampbook/stampbook.js";
 import { InterfaceMailScene } from "./interfaces/mail/mail.js";
@@ -44,6 +45,7 @@ import { PetsCatalogScene } from "./catalogs/pets/petscatalog.js";
 import { PirateCatalogScene } from "./catalogs/pirate/piratecatalog.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
+import { FairyFablesScene } from "./closeups/fairyfables/fairyfables.js";
 import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js";
 import { TreasureHuntHelpScene } from "./closeups/treasurehunthelp/treasurehunthelp.js";
 import { CorkboardScene } from "./closeups/corkboard/corkboard.js";
@@ -123,6 +125,7 @@ export const classScenes = {
     "interfacesafescene": InterfaceSafeScene,
     "interfaceplayercardscene": InterfacePlayerCardScene,
     "interfacepufflescene": InterfacePuffleScene,
+    "interfacescriptscene": InterfaceScriptScene,
     "interfacesettingsscene": InterfaceSettingsScene,
     "interfacestampbookscene": InterfaceStampBookScene,
     "interfacemailscene": InterfaceMailScene,
@@ -147,6 +150,7 @@ export const classScenes = {
     "piratecatalogscene": PirateCatalogScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
+    "fairyfablesscene": FairyFablesScene,
     "rockhoppernotescene": RockhopperNoteScene,
     "treasurehunthelpscene": TreasureHuntHelpScene,
     "corkboardscene": CorkboardScene,

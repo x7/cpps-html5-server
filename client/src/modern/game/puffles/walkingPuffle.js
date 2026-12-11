@@ -105,6 +105,10 @@ export class WalkingPuffle {
         return Date.now() < this.busyUntil;
     }
 
+    restartTick() {
+        this.tick = { pose: null, count: 1 };
+    }
+
     sync() {
         if(this.sprite == null) {
             return;

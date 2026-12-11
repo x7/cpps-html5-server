@@ -269,8 +269,8 @@ export class Penguin {
             this.applyItem(slot);
         }
 
-        this.body.on("animationstart", this.syncClothing, this);
-        this.body.on("animationrestart", this.syncClothing, this);
+        this.body.on("animationstart", this.restartClothing, this);
+        this.body.on("animationrestart", this.restartClothing, this);
         this.body.on("animationupdate", this.syncClothing, this);
     }
 
@@ -308,6 +308,11 @@ export class Penguin {
             sprite.itemId = itemId;
             this.syncSlot(sprite);
         });
+    }
+
+    restartClothing() {
+        this.itemTick = { pose: null, count: 1 };
+        this.syncClothing();
     }
 
     syncClothing() {

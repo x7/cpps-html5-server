@@ -1,0 +1,40 @@
+export function playStageClip(clip, keys) {
+    if(clip.anims.isPlaying) {
+        return;
+    }
+
+    const key = keys[clip.frame.name];
+    if(key != null) {
+        clip.play(key);
+    }
+}
+
+export function toggleStageFish(fish) {
+    const swimming = fish.some((item) => item.swim.visible);
+    for(const item of fish) {
+        item.swim.visible = !swimming;
+        item.still.visible = swimming;
+        if(!swimming) {
+            item.swim.play("stageFishSwimPlay");
+        }
+    }
+}
+
+export function playStagePuffle(clip, idle) {
+    if(clip.visible) {
+        return;
+    }
+
+    showStagePuffle(clip, idle, false);
+    clip.play("stagePuffleJumpPlay");
+    clip.once("animationcomplete", () => {
+        showStagePuffle(clip, idle, true);
+    });
+}
+
+function showStagePuffle(clip, idle, shown) {
+    clip.visible = !shown;
+    for(const part of idle) {
+        part.visible = shown;
+    }
+}

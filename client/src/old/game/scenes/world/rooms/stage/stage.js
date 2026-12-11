@@ -1,9 +1,9 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_CATALOG_COSTUME, SCENE_ROOM_PLAZA, SCENE_ROOM_STAGE } from '../../../sceneNames.js';
+import { SCENE_CATALOG_COSTUME, SCENE_CLOSEUP_FAIRY_FABLES, SCENE_INTERFACE_SCRIPT, SCENE_ROOM_PLAZA, SCENE_ROOM_STAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { playStageClip, playStagePuffle, toggleStageFish } from './stageHelper.js';
 
 export class StageScene extends RoomScene {
 	constructor() {
@@ -22,6 +22,13 @@ export class StageScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "stage",
 			paths: ["assets/world/rooms/stage/stage.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "stageprops",
+			paths: ["assets/world/rooms/stage/stageprops.json"]
 		});
 
 		this.assetManager.load({
@@ -365,39 +372,27 @@ export class StageScene extends RoomScene {
 		stage1922.scaleY = 1.0008;
 		stage1922.setDepth(435710);
 
-		// stageFish
-		const stageFish = this.add.sprite(930.1, 571.6, "stage", "DefineSprite_223/DefineSprite_223_0001");
-		stageFish.setOrigin(0, 0);
-		stageFish.visible = false;
-		stageFish.setDepth(277498);
+		// stageFishSwim
+		const stageFishSwim = this.add.sprite(0, 0, "stageprops", "stageprops/fish0001");
+		stageFishSwim.setOrigin(0, 0);
+		stageFishSwim.visible = false;
+		stageFishSwim.setDepth(277498);
 
 		// stageFish193
 		const stageFish193 = this.add.image(996.9, 571.6, "stage", "Shape_193");
 		stageFish193.setOrigin(0, 0);
 		stageFish193.setDepth(277498);
 
-		// stageFish222
-		const stageFish222 = this.add.sprite(930.1007, 571.6009, "stage", "DefineSprite_222/DefineSprite_222_0001");
-		stageFish222.setOrigin(0, 0);
-		stageFish222.visible = false;
-		stageFish222.setDepth(277498);
-
-		// stageFish2
-		const stageFish2 = this.add.sprite(700.5, 569.4, "stage", "DefineSprite_224/DefineSprite_224_0001");
-		stageFish2.setOrigin(0, 0);
-		stageFish2.visible = false;
-		stageFish2.setDepth(276384);
+		// stageFish2Swim
+		const stageFish2Swim = this.add.sprite(-229.6, -2.2, "stageprops", "stageprops/fish0001");
+		stageFish2Swim.setOrigin(0, 0);
+		stageFish2Swim.visible = false;
+		stageFish2Swim.setDepth(276384);
 
 		// stageFish2193
 		const stageFish2193 = this.add.image(767.3, 569.4, "stage", "Shape_193");
 		stageFish2193.setOrigin(0, 0);
 		stageFish2193.setDepth(276384);
-
-		// stageFish2222
-		const stageFish2222 = this.add.sprite(700.5007, 569.4009, "stage", "DefineSprite_222/DefineSprite_222_0001");
-		stageFish2222.setOrigin(0, 0);
-		stageFish2222.visible = false;
-		stageFish2222.setDepth(276384);
 
 		// stage82
 		const stage82 = this.add.image(822.0853, 444.2074, "stage", "DefineShape_82");
@@ -748,10 +743,8 @@ export class StageScene extends RoomScene {
 		stage2505.setDepth(317540);
 
 		// stageBookblue
-		const stageBookblue = this.add.image(350.0551, 246.9702, "stage", "stageBookblueIdle0001");
+		const stageBookblue = this.add.sprite(0, 0, "stageprops", "stageprops/bookblue0001");
 		stageBookblue.setOrigin(0, 0);
-		stageBookblue.scaleX = 0.124;
-		stageBookblue.scaleY = 0.1063;
 		stageBookblue.setDepth(140182);
 
 		// stage269
@@ -780,6 +773,12 @@ export class StageScene extends RoomScene {
 		stagePuffle2Cover.scaleY = 0.3886;
 		stagePuffle2Cover.setDepth(94175);
 
+		// stagePuffleClip
+		const stagePuffleClip = this.add.sprite(0, 0, "stageprops", "stageprops/puffle0001");
+		stagePuffleClip.setOrigin(0, 0);
+		stagePuffleClip.visible = false;
+		stagePuffleClip.setDepth(94175);
+
 		// stage304
 		const stage304 = this.add.image(672.0602, 328.8345, "stage", "DefineSprite_304");
 		stage304.setOrigin(0, 0);
@@ -798,14 +797,12 @@ export class StageScene extends RoomScene {
 		stage308.setDepth(173283);
 
 		// stageBookgreen
-		const stageBookgreen = this.add.image(269.0856, 258.0051, "stage", "stageBookgreenIdle0001");
+		const stageBookgreen = this.add.sprite(0, 0, "stageprops", "stageprops/bookgreen0001");
 		stageBookgreen.setOrigin(0, 0);
-		stageBookgreen.scaleX = 0.1634;
-		stageBookgreen.scaleY = 0.1401;
 		stageBookgreen.setDepth(174164);
 
 		// stageSun
-		const stageSun = this.add.image(884.9723, -278.7428, "stage", "stageSunIdle0001");
+		const stageSun = this.add.sprite(0, 0, "stageprops", "stageprops/sun0001");
 		stageSun.setOrigin(0, 0);
 		stageSun.setDepth(4447);
 
@@ -815,6 +812,12 @@ export class StageScene extends RoomScene {
 		stageStereo.scaleX = 1.1547;
 		stageStereo.scaleY = 1.1547;
 		stageStereo.setDepth(73273);
+
+		// stageStereoOn
+		const stageStereoOn = this.add.sprite(0, 0, "stageprops", "stageprops/stereo0001");
+		stageStereoOn.setOrigin(0, 0);
+		stageStereoOn.visible = false;
+		stageStereoOn.setDepth(73273);
 
 		// stage361
 		const stage361 = this.add.sprite(481.9397, 251.9415, "stage", "DefineSprite_361/DefineSprite_361_0001");
@@ -833,7 +836,7 @@ export class StageScene extends RoomScene {
 		stage352.setDepth(191264);
 
 		// stageTreefall
-		const stageTreefall = this.add.sprite(735.8, 427.3, "stage", "DefineSprite_374/DefineSprite_374_0001");
+		const stageTreefall = this.add.sprite(0, 0, "stageprops", "stageprops/treefall0001");
 		stageTreefall.setOrigin(0, 0);
 		stageTreefall.setDepth(273393);
 
@@ -860,7 +863,7 @@ export class StageScene extends RoomScene {
 		stage2407.setDepth(248590);
 
 		// stageUnicorninside
-		const stageUnicorninside = this.add.sprite(586.4, -165, "stage", "DefineSprite_401/DefineSprite_401_0001");
+		const stageUnicorninside = this.add.sprite(0, 0, "stageprops", "stageprops/unicorn0001");
 		stageUnicorninside.setOrigin(0, 0);
 		stageUnicorninside.setDepth(204538);
 
@@ -873,7 +876,7 @@ export class StageScene extends RoomScene {
 		stage2506.setDepth(319510);
 
 		// stageTrunkMcStates
-		const stageTrunkMcStates = this.add.sprite(1260.4, 537.9, "stage", "DefineSprite_429/DefineSprite_429_0001");
+		const stageTrunkMcStates = this.add.sprite(0, 0, "stageprops", "stageprops/trunk0001");
 		stageTrunkMcStates.setOrigin(0, 0);
 		stageTrunkMcStates.setDepth(301635);
 
@@ -884,9 +887,49 @@ export class StageScene extends RoomScene {
 		stageCostumeBtn.setDepth(301635);
 
 		// stageSwitchbox
-		const stageSwitchbox = this.add.image(641.9, 764.7729, "stage", "stageSwitchboxIdle0001");
+		const stageSwitchbox = this.add.image(0, 0, "stageprops", "stageprops/switchbox0001");
 		stageSwitchbox.setOrigin(0, 0);
 		stageSwitchbox.setDepth(427379);
+
+		// stageSwitch0
+		const stageSwitch0 = this.add.sprite(0, 0, "stageprops", "stageprops/switch00001");
+		stageSwitch0.setOrigin(0, 0);
+		stageSwitch0.setDepth(427379);
+
+		// stageSwitch1
+		const stageSwitch1 = this.add.sprite(0, 0, "stageprops", "stageprops/switch10001");
+		stageSwitch1.setOrigin(0, 0);
+		stageSwitch1.setDepth(427379);
+
+		// stageSwitch2
+		const stageSwitch2 = this.add.sprite(0, 0, "stageprops", "stageprops/switch20001");
+		stageSwitch2.setOrigin(0, 0);
+		stageSwitch2.setDepth(427379);
+
+		// stageSwitch3
+		const stageSwitch3 = this.add.sprite(0, 0, "stageprops", "stageprops/switch30001");
+		stageSwitch3.setOrigin(0, 0);
+		stageSwitch3.setDepth(427379);
+
+		// stageSwitch4
+		const stageSwitch4 = this.add.sprite(0, 0, "stageprops", "stageprops/switch40001");
+		stageSwitch4.setOrigin(0, 0);
+		stageSwitch4.setDepth(427379);
+
+		// stageSwitch5
+		const stageSwitch5 = this.add.sprite(0, 0, "stageprops", "stageprops/switch50001");
+		stageSwitch5.setOrigin(0, 0);
+		stageSwitch5.setDepth(427379);
+
+		// stageSwitch6
+		const stageSwitch6 = this.add.sprite(0, 0, "stageprops", "stageprops/switch60001");
+		stageSwitch6.setOrigin(0, 0);
+		stageSwitch6.setDepth(427379);
+
+		// stageSwitch7
+		const stageSwitch7 = this.add.sprite(0, 0, "stageprops", "stageprops/switch70001");
+		stageSwitch7.setOrigin(0, 0);
+		stageSwitch7.setDepth(427379);
 
 		// stageSwitchClip1438
 		const stageSwitchClip1438 = this.add.image(708.0955, 787.446, "stage", "Shape_437");
@@ -1043,7 +1086,7 @@ export class StageScene extends RoomScene {
 		stageCostumeTrigger.setOrigin(0, 0);
 		stageCostumeTrigger.alpha = 0.001;
 		this.triggers.push([stageCostumeTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_COSTUME);
 		}]);
 
 		// Creating animations starts here
@@ -1102,14 +1145,252 @@ export class StageScene extends RoomScene {
 			"repeat": -1
 		});
 
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageTrunkOpen",
+			"phaserAnimationKey": "stageTrunkOpenPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/trunk",
+			"frames": Array.from({ length: 16 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageTrunkClose",
+			"phaserAnimationKey": "stageTrunkClosePlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/trunk",
+			"frames": [...Array.from({ length: 15 }, (_, i) => String(i + 18).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSunRise",
+			"phaserAnimationKey": "stageSunRisePlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/sun",
+			"frames": Array.from({ length: 36 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSunSet",
+			"phaserAnimationKey": "stageSunSetPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/sun",
+			"frames": [...Array.from({ length: 13 }, (_, i) => String(i + 38).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageTreefallFall",
+			"phaserAnimationKey": "stageTreefallFallPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/treefall",
+			"frames": Array.from({ length: 22 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageTreefallReset",
+			"phaserAnimationKey": "stageTreefallResetPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/treefall",
+			"frames": ["0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageBookgreenFall",
+			"phaserAnimationKey": "stageBookgreenFallPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/bookgreen",
+			"frames": Array.from({ length: 42 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageBookgreenReset",
+			"phaserAnimationKey": "stageBookgreenResetPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/bookgreen",
+			"frames": ["0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageBookblueOpen",
+			"phaserAnimationKey": "stageBookblueOpenPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/bookblue",
+			"frames": Array.from({ length: 88 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageBookblueReset",
+			"phaserAnimationKey": "stageBookblueResetPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/bookblue",
+			"frames": ["0090", "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageUnicornFly",
+			"phaserAnimationKey": "stageUnicornFlyPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/unicorn",
+			"frames": [...Array.from({ length: 115 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stagePuffleJump",
+			"phaserAnimationKey": "stagePuffleJumpPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/puffle",
+			"frames": Array.from({ length: 94 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageStereoOn",
+			"phaserAnimationKey": "stageStereoOnPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/stereo",
+			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageFishSwim",
+			"phaserAnimationKey": "stageFishSwimPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/fish",
+			"frames": Array.from({ length: 155 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSwitch0Press",
+			"phaserAnimationKey": "stageSwitch0PressPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/switch0",
+			"frames": [...Array.from({ length: 17 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSwitch1Press",
+			"phaserAnimationKey": "stageSwitch1PressPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/switch1",
+			"frames": Array.from({ length: 12 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSwitch2Press",
+			"phaserAnimationKey": "stageSwitch2PressPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/switch2",
+			"frames": [...Array.from({ length: 75 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSwitch3Press",
+			"phaserAnimationKey": "stageSwitch3PressPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/switch3",
+			"frames": [...Array.from({ length: 11 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSwitch4Press",
+			"phaserAnimationKey": "stageSwitch4PressPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/switch4",
+			"frames": [...Array.from({ length: 38 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSwitch5Press",
+			"phaserAnimationKey": "stageSwitch5PressPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/switch5",
+			"frames": [...Array.from({ length: 12 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSwitch6Press",
+			"phaserAnimationKey": "stageSwitch6PressPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/switch6",
+			"frames": [...Array.from({ length: 13 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "stageSwitch7Press",
+			"phaserAnimationKey": "stageSwitch7PressPlay",
+			"textureKey": "stageprops",
+			"framePrefix": "stageprops/switch7",
+			"frames": [...Array.from({ length: 12 }, (_, i) => String(i + 2).padStart(4, "0")), "0001"],
+			"frameRate": 24,
+			"repeat": 0
+		});
+
 		stageBackground2.play("stageBackground2IdlePlay");
 		stageBackground3.play("stageBackground3IdlePlay");
 		stageBackground4.play("stageBackground4IdlePlay");
 		stageBackground5.play("stageBackground5IdlePlay");
-		stageFish193.visible = true;
-		stageFish222.visible = false;
-		stageFish2193.visible = true;
-		stageFish2222.visible = false;
 		stagePuffle2.play("stagePuffle2IdlePlay");
 		// Creating animations ends here
 
@@ -1190,11 +1471,52 @@ export class StageScene extends RoomScene {
 		});
 
 		stageScriptBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_SCRIPT);
 		});
 
 		stageStorybookBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CLOSEUP_FAIRY_FABLES);
+		});
+		stageCostumeBtn.on("pointerover", () => {
+			stageTrunkMcStates.play("stageTrunkOpenPlay");
+		});
+		stageCostumeBtn.on("pointerout", () => {
+			stageTrunkMcStates.play("stageTrunkClosePlay");
+		});
+		// TODO: Stage Crew stamp (9) once all 8 switches have been pressed
+		stageSwitchClip0477.on("pointerup", () => {
+			stageSwitch0.play("stageSwitch0PressPlay");
+			toggleStageFish([{ still: stageFish193, swim: stageFishSwim }, { still: stageFish2193, swim: stageFish2Swim }]);
+		});
+		stageSwitchClip1438.on("pointerup", () => {
+			stageSwitch1.play("stageSwitch1PressPlay");
+			stageStereo.visible = false;
+			stageStereoOn.visible = true;
+			stageStereoOn.play("stageStereoOnPlay", true);
+		});
+		stageSwitchClip2448.on("pointerup", () => {
+			stageSwitch2.play("stageSwitch2PressPlay");
+			playStageClip(stageSun, { "stageprops/sun0001": "stageSunRisePlay", "stageprops/sun0037": "stageSunSetPlay" });
+		});
+		stageSwitchClip3454.on("pointerup", () => {
+			stageSwitch3.play("stageSwitch3PressPlay");
+			playStageClip(stageTreefall, { "stageprops/treefall0001": "stageTreefallFallPlay", "stageprops/treefall0023": "stageTreefallResetPlay" });
+		});
+		stageSwitchClip4460.on("pointerup", () => {
+			stageSwitch4.play("stageSwitch4PressPlay");
+			playStageClip(stageUnicorninside, { "stageprops/unicorn0001": "stageUnicornFlyPlay" });
+		});
+		stageSwitchClip5473.on("pointerup", () => {
+			stageSwitch5.play("stageSwitch5PressPlay");
+			playStageClip(stageBookgreen, { "stageprops/bookgreen0001": "stageBookgreenFallPlay", "stageprops/bookgreen0043": "stageBookgreenResetPlay" });
+		});
+		stageSwitchClip6469.on("pointerup", () => {
+			stageSwitch6.play("stageSwitch6PressPlay");
+			playStageClip(stageBookblue, { "stageprops/bookblue0001": "stageBookblueOpenPlay", "stageprops/bookblue0089": "stageBookblueResetPlay" });
+		});
+		stageSwitchClip7441.on("pointerup", () => {
+			stageSwitch7.play("stageSwitch7PressPlay");
+			playStagePuffle(stagePuffleClip, [stagePuffle, stagePuffle2, stagePuffle2Cover]);
 		});
 		// All interactive events end here
 
