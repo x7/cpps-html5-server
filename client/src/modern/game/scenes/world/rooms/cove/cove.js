@@ -2,11 +2,11 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CATALOG_COVE, SCENE_CLOSEUP_BINOCULARS, SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from "../../../sceneNames";
+import { SCENE_CATALOG_COVE, SCENE_CLOSEUP_BINOCULARS, SCENE_GAME_CATCHIN_WAVES, SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { COVE_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 export class CoveScene extends RoomScene {
 	constructor() {
@@ -567,10 +567,8 @@ export class CoveScene extends RoomScene {
 		}]);
 
 		this.triggers.push([coveWavesGameTrigger, () => {
-			onGameTrigger(this, "cove_waves_game_trigger");
+			onGamePromptTrigger(this, "cove_waves_game_trigger", "Would you like to\ncatch some waves?", SCENE_GAME_CATCHIN_WAVES);
 		}]);
-
-		// TODO: waves_mc doesn't go anywhere yet
 
 		// Setting all interactives sprites starts here
 		coveCoveCatObjBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });

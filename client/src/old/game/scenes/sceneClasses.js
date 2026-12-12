@@ -13,6 +13,7 @@ import { CartSurferScene } from "./games/cartsurfer/cartsurfer.js";
 import { IceFishingScene } from "./games/icefishing/icefishing.js";
 import { HydroHopperScene } from "./games/hydrohopper/hydrohopper.js";
 import { DanceContestScene } from "./games/dancecontest/dancecontest.js";
+import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { RedemptionScene } from "./redemption/redemption.js";
@@ -223,5 +224,6 @@ export const classScenes = {
     "icefishingscene": IceFishingScene,
     "hydrohopperscene": HydroHopperScene,
     "dancecontestscene": DanceContestScene,
+    "catchinwavesscene": CatchinWavesScene,
     "puffleroundupscene": PuffleRoundupScene
 };
