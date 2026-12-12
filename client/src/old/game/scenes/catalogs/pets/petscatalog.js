@@ -1,9 +1,9 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addCatalogButtonStates, addCatalogSecretStars, buyIglooItem, createCatalogClip, goToCatalogPage, loadCatalogSecretStars, refreshCatalogInput, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CATALOG_PETS } from '../../sceneNames.js';
+import { buyPuffleCareItem } from '../../prompt/buyPuffleHelper.js';
 
 export class PetsCatalogScene extends BaseScene {
 	constructor() {
@@ -1411,31 +1411,31 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage3Buy1Button, petscatalogPage3Buy1, "petscatalog/page3Buy1");
 
 		petscatalogPage3Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(14);
 		});
 
 		addCatalogButtonStates(petscatalogPage3Buy2Button, petscatalogPage3Buy2, "petscatalog/page3Buy2");
 
 		petscatalogPage3Buy2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(15);
 		});
 
 		addCatalogButtonStates(petscatalogPage3Buy3Button, petscatalogPage3Buy3, "petscatalog/page3Buy3");
 
 		petscatalogPage3Buy3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(16);
 		});
 
 		addCatalogButtonStates(petscatalogPage3Buy4Button, petscatalogPage3Buy4, "petscatalog/page3Buy4");
 
 		petscatalogPage3Buy4Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(18);
 		});
 
 		addCatalogButtonStates(petscatalogPage3Buy5Button, petscatalogPage3Buy5, "petscatalog/page3Buy5");
 
 		petscatalogPage3Buy5Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(17);
 		});
 
 		addCatalogButtonStates(petscatalogPage3PreviousButton, petscatalogPage3Previous, "petscatalog/page3Previous");
@@ -1459,31 +1459,31 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage4Buy1Button, petscatalogPage4Buy1, "petscatalog/page4Buy1");
 
 		petscatalogPage4Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(22);
 		});
 
 		addCatalogButtonStates(petscatalogPage4Buy2Button, petscatalogPage4Buy2, "petscatalog/page4Buy2");
 
 		petscatalogPage4Buy2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(23);
 		});
 
 		addCatalogButtonStates(petscatalogPage4Buy3Button, petscatalogPage4Buy3, "petscatalog/page4Buy3");
 
 		petscatalogPage4Buy3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(19);
 		});
 
 		addCatalogButtonStates(petscatalogPage4Buy4Button, petscatalogPage4Buy4, "petscatalog/page4Buy4");
 
 		petscatalogPage4Buy4Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(21);
 		});
 
 		addCatalogButtonStates(petscatalogPage4Buy5Button, petscatalogPage4Buy5, "petscatalog/page4Buy5");
 
 		petscatalogPage4Buy5Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(20);
 		});
 
 		addCatalogButtonStates(petscatalogPage4PreviousButton, petscatalogPage4Previous, "petscatalog/page4Previous");
@@ -1725,49 +1725,49 @@ export class PetsCatalogScene extends BaseScene {
 		addCatalogButtonStates(petscatalogPage7Buy1Button, petscatalogPage7Buy1, "petscatalog/page7Buy1");
 
 		petscatalogPage7Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(12);
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy2Button, petscatalogPage7Buy2, "petscatalog/page7Buy2");
 
 		petscatalogPage7Buy2Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(13);
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy3Button, petscatalogPage7Buy3, "petscatalog/page7Buy3");
 
 		petscatalogPage7Buy3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(24);
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy4Button, petscatalogPage7Buy4, "petscatalog/page7Buy4");
 
 		petscatalogPage7Buy4Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(25);
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy5Button, petscatalogPage7Buy5, "petscatalog/page7Buy5");
 
 		petscatalogPage7Buy5Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(10);
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy6Button, petscatalogPage7Buy6, "petscatalog/page7Buy6");
 
 		petscatalogPage7Buy6Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(26);
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy7Button, petscatalogPage7Buy7, "petscatalog/page7Buy7");
 
 		petscatalogPage7Buy7Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(9);
 		});
 
 		addCatalogButtonStates(petscatalogPage7Buy8Button, petscatalogPage7Buy8, "petscatalog/page7Buy8");
 
 		petscatalogPage7Buy8Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyPuffleCareItem(11);
 		});
 
 		addCatalogButtonStates(petscatalogPage7PreviousButton, petscatalogPage7Previous, "petscatalog/page7Previous");

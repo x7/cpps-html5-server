@@ -14,6 +14,7 @@ export class ClientPenguin extends Penguin {
         this.session = null;
         this.currentRoom = null;
         this.inventory = [];
+        this.careItems = {};
         this.stamps = [];
         this.buddies = [];
     }
@@ -80,6 +81,22 @@ export class ClientPenguin extends Penguin {
 
     setInventory(inventory) {
         this.inventory = inventory;
+    }
+
+    getCareItems() {
+        return this.careItems;
+    }
+
+    setCareItems(items) {
+        this.careItems = items ?? {};
+    }
+
+    getCareItemCount(rootId) {
+        return this.careItems[rootId] ?? 0;
+    }
+
+    useCareItem(rootId) {
+        this.careItems[rootId] = this.getCareItemCount(rootId) - 1;
     }
 
     getStamps() {

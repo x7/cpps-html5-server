@@ -4,6 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.InventoryOperations;
+import org.awesome.database.operations.PuffleOperations;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -30,6 +31,7 @@ public class GetInventoryPacket implements PacketHandler {
 
         Map<String, Object> response = new HashMap<>();
         response.put("items", InventoryOperations.getInventory(world.getSchema(), userId));
+        response.put("careItems", PuffleOperations.getCareItems(world.getSchema(), userId));
         messagingTemplate.convertAndSendToUser(roomUsername, "/queue/inventory", response);
     }
 }

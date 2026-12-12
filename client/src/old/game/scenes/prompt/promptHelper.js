@@ -7,7 +7,8 @@ import { SCENE_PROMPT } from '../sceneNames.js';
 const PROMPT_ICONS = {
     clothing: { key: "icons_large", path: "assets/clothing/icons_large" },
     furniture: { key: "furniture_icons_large", path: "assets/furniture/icons_large" },
-    puffle: { key: "puffle_icons", path: "assets/puffles/icons" }
+    puffle: { key: "puffle_icons", path: "assets/puffles/icons" },
+    care: { key: "puffle_care_icons", path: "assets/puffles/care_icons" }
 };
 
 let hiddenInputs = null;

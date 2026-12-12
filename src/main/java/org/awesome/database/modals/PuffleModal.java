@@ -26,13 +26,19 @@ public class PuffleModal {
                 adopted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
             CREATE INDEX IF NOT EXISTS puffles_owner ON puffles (owner_id);
+            CREATE TABLE IF NOT EXISTS puffle_items (
+                owner_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                item_id INTEGER NOT NULL,
+                quantity INTEGER NOT NULL DEFAULT 1,
+                PRIMARY KEY (owner_id, item_id)
+            );
         """;
 
         try(Statement statement = connection.createStatement()) {
             statement.execute(sql);
         }
 
-        System.out.println("Table 'puffles' is ready.");
+        System.out.println("Tables 'puffles' and 'puffle_items' are ready.");
     }
 
     @DatabaseInit(order = 4, schema = Database.MODERN)

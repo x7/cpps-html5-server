@@ -7,7 +7,9 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PuffleOperations {
     private static final String COLUMNS = "id, owner_id, name, type, health, hunger, rest, walking, hungry_notified";
@@ -73,6 +75,81 @@ public class PuffleOperations {
         }
 
         return null;
+    }
+
+    public static Map<Integer, Integer> getCareItems(String schema, int ownerId) {
+        Map<Integer, Integer> items = new HashMap<>();
+        String sql = "SELECT item_id, quantity FROM puffle_items WHERE owner_id = ? AND quantity > 0";
+
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, ownerId);
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                while(resultSet.next()) {
+                    items.put(resultSet.getInt(1), resultSet.getInt(2));
+                }
+            }
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error pulling puffle items for user " + ownerId);
+        }
+
+        return items;
+    }
+
+    public static int buyCareItem(String schema, int ownerId, int rootId, int quantity, int maxQuantity, int cost) {
+        String sql = """
+            WITH paid AS (
+                UPDATE penguins SET coins = coins - ?
+                WHERE id = ? AND coins >= ?
+                AND COALESCE((SELECT quantity FROM puffle_items WHERE owner_id = ? AND item_id = ?), 0) + ? <= ?
+                RETURNING coins
+            ), added AS (
+                INSERT INTO puffle_items (owner_id, item_id, quantity)
+                SELECT ?, ?, ? FROM paid
+                ON CONFLICT (owner_id, item_id) DO UPDATE SET quantity = puffle_items.quantity + EXCLUDED.quantity
+            )
+            SELECT coins FROM paid
+        """;
+
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, cost);
+            statement.setInt(2, ownerId);
+            statement.setInt(3, cost);
+            statement.setInt(4, ownerId);
+            statement.setInt(5, rootId);
+            statement.setInt(6, quantity);
+            statement.setInt(7, maxQuantity);
+            statement.setInt(8, ownerId);
+            statement.setInt(9, rootId);
+            statement.setInt(10, quantity);
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? resultSet.getInt(1) : -1;
+            }
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error buying puffle item " + rootId + " for user " + ownerId);
+            return -1;
+        }
+    }
+
+    public static boolean useCareItem(String schema, int ownerId, int rootId) {
+        String sql = "UPDATE puffle_items SET quantity = quantity - 1 WHERE owner_id = ? AND item_id = ? AND quantity > 0";
+
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, ownerId);
+            statement.setInt(2, rootId);
+
+            return statement.executeUpdate() > 0;
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error using puffle item " + rootId + " for user " + ownerId);
+            return false;
+        }
     }
 
     public static void setStats(String schema, PuffleData puffle) {

@@ -12,6 +12,7 @@ import org.awesome.game.mail.MailManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
+import org.awesome.websocket.packets.player.PurchaseHelper;
 import org.awesome.websocket.packets.player.UpdateClothingPacket;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -49,6 +50,7 @@ public class PuffleManager {
     private static final Set<Integer> NOTIFY_FRAMES = Set.of(26, 32, 33);
     private static final String UPDATE_QUEUE = "/queue/puffle_update";
     private static final String MOVE_QUEUE = "/queue/puffle_move";
+    private static final String BUY_CARE_QUEUE = "/queue/buy_puffle_care_item";
 
     private static final Map<Integer, int[]> positions = new ConcurrentHashMap<>();
     private final ScheduledExecutorService decay = Executors.newSingleThreadScheduledExecutor();
@@ -107,7 +109,12 @@ public class PuffleManager {
             return;
         }
 
-        if("play".equals(action) && !PuffleCare.canPlay(puffle)) {
+        if(("play".equals(action) || PuffleCareItem.SUPER_PLAY.equals(action)) && !PuffleCare.canPlay(puffle)) {
+            return;
+        }
+
+        care = withCareItem(world, userId, action, puffle, care, data);
+        if(care == null) {
             return;
         }
 
@@ -118,6 +125,63 @@ public class PuffleManager {
 
         update.put("frame", PuffleCare.getFrame(action, puffle));
         sendToRoom(world, username, UPDATE_QUEUE, update, messagingTemplate);
+    }
+
+    public static void buyCareItem(GameWorld world, int userId, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
+        if(penguin == null || !(data.get("item_id") instanceof Number itemId)) {
+            return;
+        }
+
+        PuffleCareItem item = PuffleCareItem.ITEMS.get(itemId.intValue());
+        ErrorKey error = checkCareItem(world, penguin, item);
+        boolean bought = error == null && Boolean.TRUE.equals(data.get("confirm"));
+        int coins = bought ? PuffleOperations.buyCareItem(world.getSchema(), userId, item.rootId(), item.quantity(), item.maxQuantity(), item.cost()) : penguin.getCoins();
+        if(coins < 0) {
+            error = ErrorKey.NOT_ENOUGH_COINS;
+            coins = penguin.getCoins();
+            bought = false;
+        }
+
+        Map<String, Object> response = PurchaseHelper.createResponse(error, item == null ? null : item.toResponse(), coins);
+        response.put("bought", bought);
+        response.put("careItems", PuffleOperations.getCareItems(world.getSchema(), userId));
+        PurchaseHelper.send(messagingTemplate, world.getUser(username), BUY_CARE_QUEUE, response);
+    }
+
+    private static ErrorKey checkCareItem(GameWorld world, PenguinData penguin, PuffleCareItem item) {
+        if(item == null) {
+            return ErrorKey.ITEM_NOT_EXIST;
+        }
+
+        if(item.member() && !penguin.isMember()) {
+            return ErrorKey.NOT_MEMBER;
+        }
+
+        int owned = PuffleOperations.getCareItems(world.getSchema(), penguin.getId()).getOrDefault(item.rootId(), 0);
+        if(owned + item.quantity() > item.maxQuantity()) {
+            return item.maxQuantity() == 1 ? ErrorKey.ITEM_IN_HOUSE : ErrorKey.MAX_PUFFLE_CARE_ITEM;
+        }
+
+        if(penguin.getCoins() < item.cost()) {
+            return ErrorKey.NOT_ENOUGH_COINS;
+        }
+
+        return null;
+    }
+
+    private static PuffleCare withCareItem(GameWorld world, int userId, String action, PuffleData puffle, PuffleCare care, Map<String, Object> data) {
+        boolean toy = PuffleCareItem.SUPER_PLAY.equals(action);
+        PuffleCareItem item = data.get("item_id") instanceof Number id ? PuffleCareItem.byRoot(id.intValue()) : null;
+        if(item == null || !item.worksOn(action, puffle.type())) {
+            return toy ? null : care;
+        }
+
+        if(toy) {
+            return PuffleOperations.getCareItems(world.getSchema(), userId).containsKey(item.rootId()) ? care : null;
+        }
+
+        return PuffleOperations.useCareItem(world.getSchema(), userId, item.rootId()) ? care.free() : care;
     }
 
     public static void interact(GameWorld world, int userId, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {

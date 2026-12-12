@@ -1,5 +1,5 @@
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
-import { sendAdoptPufflePacket } from '../../../network/packets/penguin/pufflePacket.js';
+import { sendAdoptPufflePacket, sendBuyPuffleCareItemPacket } from '../../../network/packets/penguin/pufflePacket.js';
 import { getErrorText } from '../error/errorHelper.js';
 import { NOT_ENOUGH_COINS, PUFFLE_LIMIT_M, PUFFLE_LIMIT_NM } from '../error/errorTypes.js';
 import { closePrompt, showPrompt } from './promptHelper.js';
@@ -52,6 +52,22 @@ export function buyPuffleCare(action, onBuy) {
         closePrompt();
         onBuy();
     }, "puffle");
+}
+
+export function buyPuffleCareItem(itemId) {
+    sendBuyPuffleCareItemPacket(itemId, false);
+}
+
+export function showCareItemPrompt(item, bought) {
+    if(bought) {
+        showPrompt("ok", `${item.name}\nhas been added to your inventory.`);
+        return;
+    }
+
+    showPrompt("shop", `Would you like to buy ${item.name} for ${item.cost} coins. ${getCoinsMessage()}`, item.id, () => {
+        showPrompt("wait");
+        sendBuyPuffleCareItemPacket(item.id, true);
+    }, "care");
 }
 
 export function showCareError(errorKey) {

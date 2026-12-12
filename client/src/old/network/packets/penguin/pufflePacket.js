@@ -1,16 +1,28 @@
-import { PACKET_ADOPT_PUFFLE, PACKET_PUFFLE_CARE, PACKET_PUFFLE_FRAME, PACKET_PUFFLE_INTERACT, PACKET_PUFFLE_MOVE, PACKET_PUFFLE_WALK } from "../../packetTypes.js";
+import { PACKET_ADOPT_PUFFLE, PACKET_BUY_PUFFLE_CARE_ITEM, PACKET_PUFFLE_CARE, PACKET_PUFFLE_FRAME, PACKET_PUFFLE_INTERACT, PACKET_PUFFLE_MOVE, PACKET_PUFFLE_WALK } from "../../packetTypes.js";
 import { getOwnerIgloo, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
-import { showAdoptResult, showCareError } from "../../../game/scenes/prompt/buyPuffleHelper.js";
-import { refreshCoinTexts } from "../../../game/scenes/prompt/buyItemHelper.js";
+import { showAdoptResult, showCareError, showCareItemPrompt } from "../../../game/scenes/prompt/buyPuffleHelper.js";
+import { handleBuyResponse, refreshCoinTexts } from "../../../game/scenes/prompt/buyItemHelper.js";
+import { refreshPuffleToy } from "../../../game/scenes/interfaces/puffle/puffleWidgetHelper.js";
 import { movePuffle, showPuffleFrame, updatePuffle } from "../../../game/puffles/puffleRoomHelper.js";
 
 export function sendAdoptPufflePacket(type, name, confirm) {
     sendGatewayPacket(PACKET_ADOPT_PUFFLE, { "type": type, "name": name, "confirm": confirm });
 }
 
-export function sendPuffleCarePacket(puffleId, action) {
-    sendGatewayPacket(PACKET_PUFFLE_CARE, { "puffle_id": puffleId, "action": action });
+export function sendPuffleCarePacket(puffleId, action, itemId = null) {
+    sendGatewayPacket(PACKET_PUFFLE_CARE, { "puffle_id": puffleId, "action": action, "item_id": itemId });
+}
+
+export function sendBuyPuffleCareItemPacket(itemId, confirm) {
+    sendGatewayPacket(PACKET_BUY_PUFFLE_CARE_ITEM, { "item_id": itemId, "confirm": confirm });
+}
+
+export function receiveBuyPuffleCareItemPacket(response) {
+    const packet = parsePacket(response.body);
+    ClientPenguin.getClient().setCareItems(packet.careItems);
+    refreshPuffleToy();
+    handleBuyResponse(packet, showCareError, showCareItemPrompt);
 }
 
 export function sendPuffleInteractPacket(puffleId, kind, furniture, self) {

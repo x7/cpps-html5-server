@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { addWidgetDrag } from '../interfaceHelper.js';
 import { addHint } from '../../hintHelper.js';
-import { buyPuffleTreat, closePuffleWidget, drawPuffleWidget, sendPuffleAction, showPuffleTray } from './puffleWidgetHelper.js';
+import { buyPuffleTreat, closePuffleWidget, drawPuffleWidget, loadPuffleToys, sendPuffleAction, showPuffleTray } from './puffleWidgetHelper.js';
 import { SCENE_INTERFACE_PUFFLE } from '../../sceneNames.js';
 
 export class InterfacePuffleScene extends BaseScene {
@@ -58,6 +58,9 @@ export class InterfacePuffleScene extends BaseScene {
 		// puffleWidgetTrayIcons
 		const puffleWidgetTrayIcons = this.add.image(0, 0, "pufflewidget", "pufflewidget/tabIcons");
 		puffleWidgetTrayIcons.setOrigin(0, 0);
+
+		// puffleWidgetToySlot
+		const puffleWidgetToySlot = this.add.container(546, 406);
 
 		// puffleWidgetBase
 		const puffleWidgetBase = this.add.image(0, 0, "pufflewidget", "pufflewidget/base");
@@ -124,6 +127,7 @@ export class InterfacePuffleScene extends BaseScene {
 			puffleWidgetBathButton,
 			puffleWidgetTraySlots,
 			puffleWidgetTrayIcons,
+			puffleWidgetToySlot,
 			puffleWidgetBase,
 			puffleWidgetHungerBar,
 			puffleWidgetHealthBar,
@@ -149,8 +153,10 @@ export class InterfacePuffleScene extends BaseScene {
 			puffleWidgetBathButton,
 			puffleWidgetTraySlots,
 			puffleWidgetTrayIcons,
+			puffleWidgetToySlot,
 			puffleWidgetTabButtonOpen
 		];
+		this.toySlot = puffleWidgetToySlot;
 		this.tabButton = puffleWidgetTabButton;
 		this.bars = { hunger: puffleWidgetHungerBar, health: puffleWidgetHealthBar, rest: puffleWidgetRestBar };
 		this.paper = puffleWidgetPaper;
@@ -239,6 +245,7 @@ export class InterfacePuffleScene extends BaseScene {
 
 		showPuffleTray(this, false);
 		drawPuffleWidget(this);
+		loadPuffleToys();
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE_PUFFLE);
 	}

@@ -154,13 +154,13 @@ export class Puffle extends RoomPuffle {
         sendPuffleCarePacket(this.data.id, "play");
     }
 
-    requestCare(action) {
+    requestCare(action, itemId = null) {
         const kind = CARE_INTERACTIONS[action];
-        if(kind != null && this.requestInteraction(kind, false)) {
+        if(kind != null && itemId == null && this.requestInteraction(kind, false)) {
             return;
         }
 
-        sendPuffleCarePacket(this.data.id, kind ?? action);
+        sendPuffleCarePacket(this.data.id, kind ?? action, itemId);
     }
 
     requestWalk() {

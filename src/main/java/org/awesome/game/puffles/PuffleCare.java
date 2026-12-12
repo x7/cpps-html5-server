@@ -15,7 +15,8 @@ public record PuffleCare(int cost, UnaryOperator<PuffleData> effect) {
         "feed", new PuffleCare(10, puffle -> change(puffle, 0, random(15, 40), 0)),
         "bath", new PuffleCare(5, puffle -> change(puffle, random(15, 40), 0, random(5, 15))),
         "gum", new PuffleCare(5, puffle -> change(puffle, 0, random(5, 15), 0)),
-        "cookie", new PuffleCare(5, puffle -> change(puffle, 0, random(5, 15), 0))
+        "cookie", new PuffleCare(5, puffle -> change(puffle, 0, random(5, 15), 0)),
+        "superplay", new PuffleCare(0, puffle -> change(puffle, 25, -random(10, 20), -random(10, 20)))
     );
 
     public static final Map<String, PuffleCare> INTERACTIONS = Map.of(
@@ -24,10 +25,14 @@ public record PuffleCare(int cost, UnaryOperator<PuffleData> effect) {
         "feed", new PuffleCare(10, puffle -> change(puffle, 0, random(20, 50), 0))
     );
 
-    private static final Map<String, Integer> FRAMES = Map.of("rest", 25, "feed", 31, "bath", 34, "gum", 29, "cookie", 30);
+    private static final Map<String, Integer> FRAMES = Map.of("rest", 25, "feed", 31, "bath", 34, "gum", 29, "cookie", 30, "superplay", 28);
     private static final int NORMAL_PLAY = 27;
     private static final int SUPER_PLAY = 28;
     private static final int GREAT_PLAY = 35;
+
+    public PuffleCare free() {
+        return new PuffleCare(0, effect);
+    }
 
     public static boolean canPlay(PuffleData puffle) {
         return puffle.rest() >= 20 && puffle.health() >= 10;
