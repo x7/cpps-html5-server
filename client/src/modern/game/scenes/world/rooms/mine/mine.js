@@ -2,10 +2,10 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_GAME_CART_SURFER, SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
+import { SCENE_GAME_CART_SURFER, SCENE_GAME_PUFFLE_RESCUE, SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"mine_sfx_LightOff.mp3",
@@ -357,7 +357,7 @@ export class MineScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_CAVE_MINE, 220, 660);
 		}]);
 		this.triggers.push([minePuffleRescueGameTrigger, () => {
-			onGameTrigger(this, "mine_puffle_rescue_game_trigger");
+			onGamePromptTrigger(this, "mine_puffle_rescue_game_trigger", "Would you like to play\nPuffle Rescue?", SCENE_GAME_PUFFLE_RESCUE);
 		}]);
 
 		this.triggers.push([mineCartSurferGameTrigger, () => {
