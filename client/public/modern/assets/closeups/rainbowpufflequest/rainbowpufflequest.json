@@ -1,0 +1,2951 @@
+{
+    "textures": [
+        {
+            "image": "rainbowpufflequest-0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 2048,
+                "h": 2048
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "rainbowpufflequest/background",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusBanner",
+                    "frame": {
+                        "x": 956,
+                        "y": 1637,
+                        "w": 470,
+                        "h": 244
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 978,
+                        "y": 87,
+                        "w": 470,
+                        "h": 244
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusBannerText",
+                    "frame": {
+                        "x": 0,
+                        "y": 1876,
+                        "w": 406,
+                        "h": 82
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1012,
+                        "y": 229,
+                        "w": 406,
+                        "h": 82
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusLight1",
+                    "frame": {
+                        "x": 0,
+                        "y": 2022,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1257,
+                        "y": 432,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusLight2",
+                    "frame": {
+                        "x": 130,
+                        "y": 2022,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1257,
+                        "y": 432,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusLight3",
+                    "frame": {
+                        "x": 1584,
+                        "y": 2019,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1257,
+                        "y": 432,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusLight4",
+                    "frame": {
+                        "x": 1714,
+                        "y": 2019,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1257,
+                        "y": 432,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusLight5",
+                    "frame": {
+                        "x": 1844,
+                        "y": 2019,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1257,
+                        "y": 432,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusPanelCoinsAvailable",
+                    "frame": {
+                        "x": 1522,
+                        "y": 675,
+                        "w": 469,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 977,
+                        "y": 357,
+                        "w": 469,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusPanelCoinsUnavailable",
+                    "frame": {
+                        "x": 1428,
+                        "y": 1637,
+                        "w": 469,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 977,
+                        "y": 357,
+                        "w": 469,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/close",
+                    "frame": {
+                        "x": 1987,
+                        "y": 0,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1445,
+                        "y": 19,
+                        "w": 57,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/rainbowLight1",
+                    "frame": {
+                        "x": 260,
+                        "y": 2022,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1260,
+                        "y": 711,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/rainbowLight2",
+                    "frame": {
+                        "x": 1346,
+                        "y": 2021,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1260,
+                        "y": 711,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/rainbowPanelAvailable",
+                    "frame": {
+                        "x": 0,
+                        "y": 1637,
+                        "w": 476,
+                        "h": 237
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 973,
+                        "y": 611,
+                        "w": 476,
+                        "h": 237
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/rainbowPanelUnavailable",
+                    "frame": {
+                        "x": 478,
+                        "y": 1637,
+                        "w": 476,
+                        "h": 237
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 973,
+                        "y": 611,
+                        "w": 476,
+                        "h": 237
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CheckComplete",
+                    "frame": {
+                        "x": 1346,
+                        "y": 1883,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 75,
+                        "y": 63,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CheckCompleting",
+                    "frame": {
+                        "x": 1346,
+                        "y": 1956,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 75,
+                        "y": 71,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CheckNotComplete",
+                    "frame": {
+                        "x": 1346,
+                        "y": 1956,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 75,
+                        "y": 71,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1Claim",
+                    "frame": {
+                        "x": 0,
+                        "y": 962,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1ClaimTinted",
+                    "frame": {
+                        "x": 465,
+                        "y": 962,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CoinsAvailable",
+                    "frame": {
+                        "x": 1190,
+                        "y": 1883,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 84,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CoinsCollected",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1529,
+                        "w": 142,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 95,
+                        "y": 220,
+                        "w": 142,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CoinsCollectedTinted",
+                    "frame": {
+                        "x": 1899,
+                        "y": 1631,
+                        "w": 142,
+                        "h": 100
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 95,
+                        "y": 220,
+                        "w": 142,
+                        "h": 100
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1Complete",
+                    "frame": {
+                        "x": 930,
+                        "y": 962,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CompleteTinted",
+                    "frame": {
+                        "x": 1522,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1GoThere",
+                    "frame": {
+                        "x": 0,
+                        "y": 1960,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1GoThereDown",
+                    "frame": {
+                        "x": 1522,
+                        "y": 887,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1GoThereOver",
+                    "frame": {
+                        "x": 1691,
+                        "y": 887,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1GoThereTinted",
+                    "frame": {
+                        "x": 169,
+                        "y": 1960,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1ItemCollected",
+                    "frame": {
+                        "x": 720,
+                        "y": 1876,
+                        "w": 154,
+                        "h": 170
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 291,
+                        "y": 191,
+                        "w": 154,
+                        "h": 170
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1ItemCollectedTinted",
+                    "frame": {
+                        "x": 1428,
+                        "y": 1849,
+                        "w": 154,
+                        "h": 170
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 291,
+                        "y": 191,
+                        "w": 154,
+                        "h": 170
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1Ready",
+                    "frame": {
+                        "x": 1395,
+                        "y": 962,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CoinsCollected",
+                    "frame": {
+                        "x": 1899,
+                        "y": 1733,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 97,
+                        "y": 221,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CoinsUnavailable",
+                    "frame": {
+                        "x": 876,
+                        "y": 1883,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 220,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CoinsUnavailableTinted",
+                    "frame": {
+                        "x": 1033,
+                        "y": 1883,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 220,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2GoThere",
+                    "frame": {
+                        "x": 0,
+                        "y": 1960,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2GoThereDown",
+                    "frame": {
+                        "x": 1522,
+                        "y": 887,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2GoThereOver",
+                    "frame": {
+                        "x": 1691,
+                        "y": 887,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2GoThereTinted",
+                    "frame": {
+                        "x": 169,
+                        "y": 1960,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2ItemCollected",
+                    "frame": {
+                        "x": 1584,
+                        "y": 1849,
+                        "w": 153,
+                        "h": 168
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 293,
+                        "y": 191,
+                        "w": 153,
+                        "h": 168
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2ItemCollectedTinted",
+                    "frame": {
+                        "x": 1739,
+                        "y": 1849,
+                        "w": 153,
+                        "h": 168
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 293,
+                        "y": 191,
+                        "w": 153,
+                        "h": 168
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CoinsCollected",
+                    "frame": {
+                        "x": 1899,
+                        "y": 1733,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 97,
+                        "y": 221,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CoinsUnavailable",
+                    "frame": {
+                        "x": 876,
+                        "y": 1883,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 220,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CoinsUnavailableTinted",
+                    "frame": {
+                        "x": 1033,
+                        "y": 1883,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 87,
+                        "y": 220,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3GoThere",
+                    "frame": {
+                        "x": 0,
+                        "y": 1960,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3GoThereDown",
+                    "frame": {
+                        "x": 1522,
+                        "y": 887,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3GoThereOver",
+                    "frame": {
+                        "x": 1691,
+                        "y": 887,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3GoThereTinted",
+                    "frame": {
+                        "x": 169,
+                        "y": 1960,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3ItemAvailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 887,
+                        "w": 180,
+                        "h": 212
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 298,
+                        "y": 153,
+                        "w": 180,
+                        "h": 212
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3ItemAvailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1101,
+                        "w": 180,
+                        "h": 212
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 298,
+                        "y": 153,
+                        "w": 180,
+                        "h": 212
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3ItemCollected",
+                    "frame": {
+                        "x": 408,
+                        "y": 1876,
+                        "w": 154,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 294,
+                        "y": 187,
+                        "w": 154,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3ItemCollectedTinted",
+                    "frame": {
+                        "x": 564,
+                        "y": 1876,
+                        "w": 154,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 294,
+                        "y": 187,
+                        "w": 154,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3ItemUnavailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1315,
+                        "w": 179,
+                        "h": 212
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 297,
+                        "y": 153,
+                        "w": 179,
+                        "h": 212
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CoinsCollected",
+                    "frame": {
+                        "x": 1899,
+                        "y": 1733,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 96,
+                        "y": 221,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CoinsUnavailable",
+                    "frame": {
+                        "x": 876,
+                        "y": 1883,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 86,
+                        "y": 220,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CoinsUnavailableTinted",
+                    "frame": {
+                        "x": 1033,
+                        "y": 1883,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 86,
+                        "y": 220,
+                        "w": 155,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4GoThere",
+                    "frame": {
+                        "x": 0,
+                        "y": 1960,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4GoThereDown",
+                    "frame": {
+                        "x": 1522,
+                        "y": 887,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4GoThereOver",
+                    "frame": {
+                        "x": 1691,
+                        "y": 887,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4GoThereTinted",
+                    "frame": {
+                        "x": 169,
+                        "y": 1960,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 195,
+                        "y": 627,
+                        "w": 167,
+                        "h": 60
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4ItemCollected",
+                    "frame": {
+                        "x": 1894,
+                        "y": 1849,
+                        "w": 154,
+                        "h": 168
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 294,
+                        "y": 191,
+                        "w": 154,
+                        "h": 168
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                }
+            ]
+        },
+        {
+            "image": "rainbowpufflequest-1.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 2040,
+                "h": 2047
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "rainbowpufflequest/task1CoinsAvailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1900,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 84,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1ItemAvailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 214,
+                        "w": 180,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 295,
+                        "y": 155,
+                        "w": 180,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1ItemAvailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 426,
+                        "w": 180,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 295,
+                        "y": 155,
+                        "w": 180,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1ItemUnavailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1060,
+                        "w": 179,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 294,
+                        "y": 156,
+                        "w": 179,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1ItemUnavailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1271,
+                        "w": 179,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 294,
+                        "y": 156,
+                        "w": 179,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1ReadyTinted",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2Claim",
+                    "frame": {
+                        "x": 0,
+                        "y": 675,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2ClaimTinted",
+                    "frame": {
+                        "x": 0,
+                        "y": 1350,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2Complete",
+                    "frame": {
+                        "x": 465,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CompleteTinted",
+                    "frame": {
+                        "x": 930,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2ItemAvailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1482,
+                        "w": 180,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 296,
+                        "y": 158,
+                        "w": 180,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2ItemAvailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1691,
+                        "w": 180,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 296,
+                        "y": 158,
+                        "w": 180,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2NotReady",
+                    "frame": {
+                        "x": 1395,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2NotReadyTinted",
+                    "frame": {
+                        "x": 465,
+                        "y": 675,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2Ready",
+                    "frame": {
+                        "x": 465,
+                        "y": 1350,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2ReadyTinted",
+                    "frame": {
+                        "x": 930,
+                        "y": 675,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3Claim",
+                    "frame": {
+                        "x": 930,
+                        "y": 1350,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3ClaimTinted",
+                    "frame": {
+                        "x": 1395,
+                        "y": 675,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3Complete",
+                    "frame": {
+                        "x": 1395,
+                        "y": 1350,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3ItemUnavailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 0,
+                        "w": 179,
+                        "h": 212
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 297,
+                        "y": 153,
+                        "w": 179,
+                        "h": 212
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4ItemAvailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 638,
+                        "w": 180,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 298,
+                        "y": 156,
+                        "w": 180,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4ItemAvailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 849,
+                        "w": 180,
+                        "h": 209
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 298,
+                        "y": 156,
+                        "w": 180,
+                        "h": 209
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                }
+            ]
+        },
+        {
+            "image": "rainbowpufflequest-2.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 2039,
+                "h": 2044
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "rainbowpufflequest/task1CheckCompleteTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1705,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 75,
+                        "y": 63,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CheckCompletingTinted",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1851,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 75,
+                        "y": 71,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CheckNotCompleteTinted",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1851,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 75,
+                        "y": 71,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CoinsUnavailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1008,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 85,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task1CoinsUnavailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1157,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 85,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CheckComplete",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1705,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 62,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CheckCompleteTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1778,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 62,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CheckCompleting",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1916,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CheckCompletingTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1981,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CheckNotComplete",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1916,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CheckNotCompleteTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1981,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CoinsAvailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1306,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 86,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CoinsAvailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1455,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 86,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2CoinsCollectedTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1604,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 97,
+                        "y": 221,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2ItemUnavailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 0,
+                        "w": 179,
+                        "h": 208
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 295,
+                        "y": 157,
+                        "w": 179,
+                        "h": 208
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task2ItemUnavailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 210,
+                        "w": 179,
+                        "h": 208
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 295,
+                        "y": 157,
+                        "w": 179,
+                        "h": 208
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CheckComplete",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1705,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 62,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CheckCompleteTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1778,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 62,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CheckCompleting",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1916,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CheckCompletingTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1981,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CheckNotComplete",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1916,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CheckNotCompleteTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1981,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CoinsAvailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1306,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 86,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CoinsAvailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1455,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 86,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CoinsCollectedTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1604,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 97,
+                        "y": 221,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3CompleteTinted",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3NotReady",
+                    "frame": {
+                        "x": 0,
+                        "y": 675,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3NotReadyTinted",
+                    "frame": {
+                        "x": 0,
+                        "y": 1350,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3Ready",
+                    "frame": {
+                        "x": 465,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task3ReadyTinted",
+                    "frame": {
+                        "x": 930,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CheckComplete",
+                    "frame": {
+                        "x": 1941,
+                        "y": 1778,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 62,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CheckCompleteTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1851,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 62,
+                        "w": 79,
+                        "h": 71
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CheckCompleting",
+                    "frame": {
+                        "x": 1926,
+                        "y": 1981,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CheckNotComplete",
+                    "frame": {
+                        "x": 1926,
+                        "y": 1981,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4Claim",
+                    "frame": {
+                        "x": 1395,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4ClaimTinted",
+                    "frame": {
+                        "x": 465,
+                        "y": 675,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CoinsAvailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1306,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 85,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CoinsAvailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1455,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 85,
+                        "y": 219,
+                        "w": 154,
+                        "h": 147
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CoinsCollectedTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 1604,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 96,
+                        "y": 221,
+                        "w": 142,
+                        "h": 99
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4Complete",
+                    "frame": {
+                        "x": 465,
+                        "y": 1350,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CompleteTinted",
+                    "frame": {
+                        "x": 930,
+                        "y": 675,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4ItemCollectedTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 838,
+                        "w": 154,
+                        "h": 168
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 294,
+                        "y": 191,
+                        "w": 154,
+                        "h": 168
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4ItemUnavailable",
+                    "frame": {
+                        "x": 1860,
+                        "y": 420,
+                        "w": 179,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 297,
+                        "y": 158,
+                        "w": 179,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4ItemUnavailableTinted",
+                    "frame": {
+                        "x": 1860,
+                        "y": 629,
+                        "w": 179,
+                        "h": 207
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 297,
+                        "y": 158,
+                        "w": 179,
+                        "h": 207
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4NotReady",
+                    "frame": {
+                        "x": 930,
+                        "y": 1350,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4NotReadyTinted",
+                    "frame": {
+                        "x": 1395,
+                        "y": 675,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4Ready",
+                    "frame": {
+                        "x": 1395,
+                        "y": 1350,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                }
+            ]
+        },
+        {
+            "image": "rainbowpufflequest-3.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 934,
+                "h": 673
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "rainbowpufflequest/bonusPanelItemAvailable",
+                    "frame": {
+                        "x": 465,
+                        "y": 0,
+                        "w": 469,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 977,
+                        "y": 357,
+                        "w": 469,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/bonusPanelItemUnavailable",
+                    "frame": {
+                        "x": 465,
+                        "y": 212,
+                        "w": 469,
+                        "h": 210
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 977,
+                        "y": 357,
+                        "w": 469,
+                        "h": 210
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/rainbowLight3",
+                    "frame": {
+                        "x": 465,
+                        "y": 489,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1260,
+                        "y": 711,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/rainbowLight4",
+                    "frame": {
+                        "x": 531,
+                        "y": 424,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1260,
+                        "y": 711,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/rainbowLight5",
+                    "frame": {
+                        "x": 531,
+                        "y": 451,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1260,
+                        "y": 711,
+                        "w": 128,
+                        "h": 25
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CheckCompletingTinted",
+                    "frame": {
+                        "x": 465,
+                        "y": 424,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4CheckNotCompleteTinted",
+                    "frame": {
+                        "x": 465,
+                        "y": 424,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 76,
+                        "y": 70,
+                        "w": 64,
+                        "h": 63
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowpufflequest/task4ReadyTinted",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 48,
+                        "y": 44,
+                        "w": 463,
+                        "h": 673
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

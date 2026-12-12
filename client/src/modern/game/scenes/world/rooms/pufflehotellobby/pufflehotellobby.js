@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../../sceneNames";
+import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
@@ -827,7 +827,7 @@ export class PuffleHotelLobby extends RoomScene {
 		});
 
 		pufflehotellobbyQuestButton.on("pointerup", () => {
-			// TODO: showContentPopup()
+			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST);
 		});
 
 		pufflehotellobbyElevatorBtn.on("pointerover", () => {
@@ -851,7 +851,7 @@ export class PuffleHotelLobby extends RoomScene {
 		});
 
 		pufflehotellobbyQuestBtn.on("pointerup", () => {
-			// TODO: showContentPopup()
+			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST);
 		});
 		// All interactive events end here
 

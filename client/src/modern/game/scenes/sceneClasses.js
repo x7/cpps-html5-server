@@ -91,6 +91,8 @@ import { FireInstructionsScene } from "./closeups/fireinstructions/fireinstructi
 import { NinjaBeltsScene } from "./closeups/ninjabelts/ninjabelts.js";
 import { DojoInstructionsScene } from "./closeups/dojoinstructions/dojoinstructions.js";
 import { HotelElevatorScene } from "./closeups/hotelelevator/hotelelevator.js";
+import { RainbowCannonPromptScene } from "./closeups/rainbowcannonprompt/rainbowcannonprompt.js";
+import { RainbowPuffleQuestScene } from "./closeups/rainbowpufflequest/rainbowpufflequest.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
 import { EpfHandbookScene } from "./closeups/epfhandbook/epfhandbook.js";
@@ -238,6 +240,8 @@ export const classScenes = {
     "ninjabeltsscene": NinjaBeltsScene,
     "dojoinstructionsscene": DojoInstructionsScene,
     "hotelelevatorscene": HotelElevatorScene,
+    "rainbowcannonpromptscene": RainbowCannonPromptScene,
+    "rainbowpufflequestscene": RainbowPuffleQuestScene,
     "tourguidescene": TourGuideScene,
     "caveminedigposterscene": CaveMineDigPosterScene,
     "epfhandbookscene": EpfHandbookScene,

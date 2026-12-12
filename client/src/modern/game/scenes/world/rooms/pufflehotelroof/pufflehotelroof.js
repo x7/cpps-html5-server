@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_ROOM_PUFFLE_HOTEL_ROOF } from "../../../sceneNames";
+import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_CANNON_PROMPT, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PUFFLE_HOTEL_ROOF } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { PUFFLE_HOTEL_ROOF_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -673,6 +673,10 @@ export class PuffleHotelRoof extends RoomScene {
 		const pufflehotelroofElevatorTrigger = this.add.image(19, 567, "pufflehotelroof-hit-triggers", "pufflehotelroofElevatorTrigger");
 		pufflehotelroofElevatorTrigger.visible = false;
 
+		// pufflehotelroofCannonTrigger
+		const pufflehotelroofCannonTrigger = this.add.image(1428, 521, "pufflehotelroof-hit-triggers", "pufflehotelroofCannonTrigger");
+		pufflehotelroofCannonTrigger.visible = false;
+
 		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_hotel_roof_walking_trigger");
 
 		// Setting triggers starts here
@@ -682,6 +686,11 @@ export class PuffleHotelRoof extends RoomScene {
 
 		this.triggers.push([pufflehotelroofElevatorTrigger, () => {
 			onCatalogTrigger(this, SCENE_CLOSEUP_HOTEL_ELEVATOR);
+		}]);
+
+		this.triggers.push([pufflehotelroofCannonTrigger, () => {
+			// TODO: fire the cannon to the cloud forest once the quest tasks are done
+			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_CANNON_PROMPT);
 		}]);
 		// Setting triggers ends here
 
@@ -803,7 +812,7 @@ export class PuffleHotelRoof extends RoomScene {
 		});
 
 		pufflehotelroofQuestButton.on("pointerup", () => {
-			// TODO: showContent()
+			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST);
 		});
 		// All interactive events end here
 

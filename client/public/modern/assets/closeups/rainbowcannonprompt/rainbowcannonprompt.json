@@ -1,0 +1,125 @@
+{
+    "textures": [
+        {
+            "image": "rainbowcannonprompt-0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1493,
+                "h": 1105
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "rainbowcannonprompt/closeButton",
+                    "frame": {
+                        "x": 238,
+                        "y": 1020,
+                        "w": 56,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 56,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 56,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "rainbowcannonprompt/okButton",
+                    "frame": {
+                        "x": 0,
+                        "y": 935,
+                        "w": 236,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 236,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 236,
+                        "h": 84
+                    }
+                },
+                {
+                    "filename": "rainbowcannonprompt/okButtonDown",
+                    "frame": {
+                        "x": 238,
+                        "y": 935,
+                        "w": 236,
+                        "h": 83
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 236,
+                        "h": 83
+                    },
+                    "sourceSize": {
+                        "w": 236,
+                        "h": 84
+                    }
+                },
+                {
+                    "filename": "rainbowcannonprompt/okButtonOver",
+                    "frame": {
+                        "x": 0,
+                        "y": 1021,
+                        "w": 236,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 236,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 236,
+                        "h": 84
+                    }
+                },
+                {
+                    "filename": "rainbowcannonprompt/window",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1493,
+                        "h": 933
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1493,
+                        "h": 933
+                    },
+                    "sourceSize": {
+                        "w": 1493,
+                        "h": 933
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

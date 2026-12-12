@@ -1,7 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_ROOM_PUFFLE_HOTEL_SPA } from "../../../sceneNames";
+import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PUFFLE_HOTEL_SPA } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { PUFFLE_HOTEL_SPA_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -843,7 +843,7 @@ export class PuffleHotelSpa extends RoomScene {
 		});
 
 		pufflehotelspaQuestButton.on("pointerup", () => {
-			// TODO: showContent()
+			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST);
 		});
 		// All interactive events end here
 
