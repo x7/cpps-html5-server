@@ -115,4 +115,5 @@ export const SCENE_GAME_HYDRO_HOPPER = "HydroHopperScene";
 export const SCENE_GAME_DANCE_CONTEST = "DanceContestScene";
 export const SCENE_GAME_CATCHIN_WAVES = "CatchinWavesScene";
 export const SCENE_GAME_PUFFLE_RESCUE = "PuffleRescueScene";
+export const SCENE_GAME_JET_PACK_ADVENTURE = "JetPackAdventureScene";
 export const SCENE_GAME_PUFFLE_ROUNDUP = "PuffleRoundupScene";

@@ -2,11 +2,11 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CLOSEUP_TELESCOPE, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
+import { SCENE_CLOSEUP_TELESCOPE, SCENE_GAME_JET_PACK_ADVENTURE, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { BEACON_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"beacon_sfx_PlatformClose.mp3",
@@ -255,7 +255,7 @@ export class BeaconScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_LIGHT_HOUSE, 1360, 730);
 		}]);
 		this.triggers.push([beaconJetpackGameTrigger, () => {
-			onGameTrigger(this, "beacon_jetpack_game_trigger");
+			onGamePromptTrigger(this, "beacon_jetpack_game_trigger", "Would you like to play\nJet Pack Adventure?", SCENE_GAME_JET_PACK_ADVENTURE);
 		}]);
 		// Setting triggers ends here
 

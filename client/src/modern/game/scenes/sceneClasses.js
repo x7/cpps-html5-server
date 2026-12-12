@@ -9,6 +9,7 @@ import { HydroHopperScene } from "./games/hydrohopper/hydrohopper.js";
 import { DanceContestScene } from "./games/dancecontest/dancecontest.js";
 import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
+import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { BuyItemPromptScene } from "./prompt/buyItemPrompt.js";
 import { PreloadAssetsScene } from "./preload/PreloadAssetsScene.js";
@@ -154,6 +155,7 @@ export const classScenes = {
     "dancecontestscene": DanceContestScene,
     "catchinwavesscene": CatchinWavesScene,
     "pufflerescuescene": PuffleRescueScene,
+    "jetpackadventurescene": JetPackAdventureScene,
     "preloadassetsscene": PreloadAssetsScene,
     "loadingscene": LoadingScene,
     "loadingpopupscene": LoadingPopupScene,
