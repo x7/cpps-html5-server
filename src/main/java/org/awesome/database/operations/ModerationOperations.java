@@ -19,6 +19,7 @@ import java.util.stream.Collectors;
 
 public class ModerationOperations {
     public static final int PLAYERS_PER_PAGE = 24;
+    public static final int ITEMS_PER_PAGE = 30;
 
     private static final String ITEMS = getItemColumns("");
     private static final String PENGUIN_ITEMS = getItemColumns("p.");
@@ -65,12 +66,91 @@ public class ModerationOperations {
     }
 
     public static Map<String, Object> getPenguin(String schema, int id) {
-        List<Map<String, Object>> rows = query(Database.getDatabase(schema), "SELECT id, username, email_address, color, " + ITEMS + " FROM penguins WHERE id = ?", id);
+        List<Map<String, Object>> rows = query(Database.getDatabase(schema), "SELECT id, username, email_address, color, coins, " + ITEMS + " FROM penguins WHERE id = ?", id);
         if(rows.isEmpty()) {
             return null;
         }
 
         return rows.getFirst();
+    }
+
+    public static List<Map<String, Object>> searchInventory(String schema, int penguinId, int type, String search, int page) {
+        String sql = """
+            SELECT i.id, i.name, i.type, i.cost, i.member
+            FROM inventory inv JOIN items i ON i.id = inv.item_id
+            WHERE inv.user_id = ? AND (? = 0 OR i.type = ?) AND i.name ILIKE ?
+            ORDER BY i.type, i.name, i.id LIMIT ? OFFSET ?
+        """;
+
+        return query(Database.getDatabase(schema), sql, penguinId, type, type, "%" + search + "%", ITEMS_PER_PAGE, (page - 1) * ITEMS_PER_PAGE);
+    }
+
+    public static int countInventory(String schema, int penguinId, int type, String search) {
+        String sql = """
+            SELECT COUNT(*) AS total
+            FROM inventory inv JOIN items i ON i.id = inv.item_id
+            WHERE inv.user_id = ? AND (? = 0 OR i.type = ?) AND i.name ILIKE ?
+        """;
+        List<Map<String, Object>> rows = query(Database.getDatabase(schema), sql, penguinId, type, type, "%" + search + "%");
+
+        return ((Number) rows.getFirst().get("total")).intValue();
+    }
+
+    public static boolean setCoins(String schema, int penguinId, int coins) {
+        return update(Database.getDatabase(schema), "UPDATE penguins SET coins = ? WHERE id = ?", coins, penguinId);
+    }
+
+    public static List<Map<String, Object>> searchItems(String schema, int penguinId, String search) {
+        String sql = """
+            SELECT i.id, i.name, i.type,
+            EXISTS (SELECT 1 FROM inventory inv WHERE inv.user_id = ? AND inv.item_id = i.id) AS owned
+            FROM items i
+            WHERE i.name ILIKE ? OR CAST(i.id AS TEXT) = ?
+            ORDER BY LOWER(i.name) = LOWER(?) DESC, i.name LIMIT 15
+        """;
+
+        return query(Database.getDatabase(schema), sql, penguinId, "%" + search + "%", search, search);
+    }
+
+    public static boolean addInventoryItem(String schema, int penguinId, int itemId, int type) {
+        return update(Database.getDatabase(schema), "INSERT INTO inventory (user_id, type, item_id) VALUES (?, ?, ?)", penguinId, type, itemId);
+    }
+
+    public static boolean removeInventoryItem(String schema, int penguinId, int itemId) {
+        return update(Database.getDatabase(schema), "DELETE FROM inventory WHERE user_id = ? AND item_id = ?", penguinId, itemId);
+    }
+
+    public static void unequipItem(String schema, int penguinId, int itemId, int type) {
+        String column = getSlotColumn(type);
+        if(column == null) {
+            return;
+        }
+
+        String empty = column.equals("color") ? "1" : "0";
+        update(Database.getDatabase(schema), "UPDATE penguins SET " + column + " = " + empty + " WHERE id = ? AND " + column + " = ?", penguinId, itemId);
+    }
+
+    private static String getSlotColumn(int type) {
+        if(type == 10) {
+            return "color";
+        }
+
+        if(type < 1 || type > PenguinData.ITEM_SLOTS.size()) {
+            return null;
+        }
+
+        return PenguinData.ITEM_SLOTS.get(type - 1);
+    }
+
+    public static List<Map<String, Object>> getInventoryCounts(String schema, int penguinId) {
+        String sql = """
+            SELECT i.type, COUNT(*) AS total
+            FROM inventory inv JOIN items i ON i.id = inv.item_id
+            WHERE inv.user_id = ?
+            GROUP BY i.type ORDER BY i.type
+        """;
+
+        return query(Database.getDatabase(schema), sql, penguinId);
     }
 
     public static Map<String, Object> getActiveBan(String schema, int penguinId) {

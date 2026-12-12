@@ -161,6 +161,20 @@ function getPenguinKey(penguin) {
     return [penguin.color, penguin.background, ...WORLD_SLOTS.map((slot) => penguin[slot]), penguin.pin].join(",");
 }
 
+async function renderIcon(id) {
+    const item = await loadItem("icons", id);
+    if(item == null) {
+        return makeCanvas(1, 1);
+    }
+
+    const { frame } = item.frame;
+    const side = Math.max(frame.w, frame.h);
+    const canvas = makeCanvas(side, side);
+    canvas.getContext("2d").drawImage(item.image, frame.x, frame.y, frame.w, frame.h, (side - frame.w) / 2, (side - frame.h) / 2, frame.w, frame.h);
+
+    return canvas;
+}
+
 async function renderBadge() {
     const image = await loadSheet("moderator");
     const canvas = makeCanvas(FRAMES.badge.width, FRAMES.badge.height);
@@ -206,6 +220,10 @@ function ArtCanvas({ artKey, render, width, height, className }) {
 
 export function Badge({ size }) {
     return <ArtCanvas artKey="badge" render={renderBadge} width={size} height={size * 173 / 174} className="art" />;
+}
+
+export function ItemIcon({ id, size }) {
+    return <ArtCanvas artKey={"icon:" + id} render={() => renderIcon(id)} width={size} height={size} className="art item-icon" />;
 }
 
 export function Penguin({ penguin, size }) {

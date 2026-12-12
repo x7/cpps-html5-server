@@ -83,6 +83,9 @@ export const LOG_ACTIONS = [
     { key: "unban", label: "Unbans" },
     { key: "kick", label: "Kicks" },
     { key: "reset warnings", label: "Warnings" },
+    { key: "set coins", label: "Coins" },
+    { key: "give item", label: "Items given" },
+    { key: "remove item", label: "Items removed" },
     { key: "login", label: "Sign ins" },
     { key: "add moderator", label: "Staff" }
 ];

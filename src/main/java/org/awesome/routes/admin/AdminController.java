@@ -1,8 +1,10 @@
 package org.awesome.routes.admin;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.ModerationOperations;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.moderation.ModerationManager;
@@ -30,6 +32,7 @@ import java.util.Map;
 @RequestMapping("/api/admin")
 public class AdminController {
     private static final String PANEL_HEADER = "X-Cpps-Admin";
+    private static final long MAX_COINS = 1_000_000_000L;
 
     @PostMapping("/login")
     public ResponseEntity<?> login(HttpServletRequest request, @RequestBody Map<String, Object> body) {
@@ -92,7 +95,7 @@ public class AdminController {
         String schema = gameWorld.getSchema();
         String name = search.trim();
         int total = ModerationOperations.countPenguins(schema, name);
-        int pages = Math.max(1, (total + ModerationOperations.PLAYERS_PER_PAGE - 1) / ModerationOperations.PLAYERS_PER_PAGE);
+        int pages = pageCount(total, ModerationOperations.PLAYERS_PER_PAGE);
         int current = Math.clamp(page, 1, pages);
 
         List<Map<String, Object>> players = ModerationOperations.searchPenguins(schema, name, current);
@@ -179,6 +182,110 @@ public class AdminController {
         player.put("maxWarnings", ChatFilter.MAX_WARNINGS);
 
         return ok(player);
+    }
+
+    @GetMapping("/players/{id}/inventory")
+    public ResponseEntity<?> getInventory(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "0") int type, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "modern") String world) {
+        if(AdminSecurity.getModerator(request) == null) {
+            return notSignedIn();
+        }
+
+        String schema = GameWorld.fromName(world).getSchema();
+        String name = search.trim();
+        int total = ModerationOperations.countInventory(schema, id, type, name);
+        int pages = pageCount(total, ModerationOperations.ITEMS_PER_PAGE);
+        int current = Math.clamp(page, 1, pages);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("items", ModerationOperations.searchInventory(schema, id, type, name, current));
+        result.put("counts", ModerationOperations.getInventoryCounts(schema, id));
+        result.put("total", total);
+        result.put("page", current);
+        result.put("pages", pages);
+
+        return ok(result);
+    }
+
+    @GetMapping("/players/{id}/items")
+    public ResponseEntity<?> searchItems(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "modern") String world) {
+        if(!isAdmin(AdminSecurity.getModerator(request))) {
+            return error("Only admins can do this", HttpStatus.FORBIDDEN);
+        }
+
+        String name = search.trim();
+        if(name.isEmpty()) {
+            return ok(List.of());
+        }
+
+        return ok(ModerationOperations.searchItems(GameWorld.fromName(world).getSchema(), id, name));
+    }
+
+    @PostMapping("/players/{id}/coins")
+    public ResponseEntity<?> setCoins(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body, @RequestParam(defaultValue = "modern") String world) {
+        Target target = findTarget(request, id, world);
+        if(target.error() != null) {
+            return target.error();
+        }
+
+        String schema = target.schema();
+        String username = target.player().get("username").toString();
+
+        if(!(body.get("coins") instanceof Number number) || number.longValue() < 0 || number.longValue() > MAX_COINS) {
+            return error("Coins have to be between 0 and 1,000,000,000", HttpStatus.BAD_REQUEST);
+        }
+
+        int coins = number.intValue();
+        ModerationOperations.setCoins(schema, id, coins);
+        ModerationOperations.addLog(schema, name(target.moderator()), "set coins", username, target.player().get("coins") + " to " + coins);
+
+        return done();
+    }
+
+    @PostMapping("/players/{id}/inventory/add")
+    public ResponseEntity<?> giveItem(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body, @RequestParam(defaultValue = "modern") String world) {
+        Target target = findTarget(request, id, world);
+        if(target.error() != null) {
+            return target.error();
+        }
+
+        String schema = target.schema();
+        String username = target.player().get("username").toString();
+
+        ItemData item = readItem(schema, body.get("itemId"));
+        if(item == null) {
+            return error("That item doesnt exist", HttpStatus.BAD_REQUEST);
+        }
+
+        if(InventoryOperations.hasItem(schema, id, item.id(), item.type())) {
+            return error("They already own that item", HttpStatus.BAD_REQUEST);
+        }
+
+        ModerationOperations.addInventoryItem(schema, id, item.id(), item.type());
+        ModerationOperations.addLog(schema, name(target.moderator()), "give item", username, item.name() + " (#" + item.id() + ")");
+
+        return done();
+    }
+
+    @PostMapping("/players/{id}/inventory/remove")
+    public ResponseEntity<?> removeItem(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body, @RequestParam(defaultValue = "modern") String world) {
+        Target target = findTarget(request, id, world);
+        if(target.error() != null) {
+            return target.error();
+        }
+
+        String schema = target.schema();
+        String username = target.player().get("username").toString();
+
+        ItemData item = readItem(schema, body.get("itemId"));
+        if(item == null || !InventoryOperations.hasItem(schema, id, item.id(), item.type())) {
+            return error("They dont own that item", HttpStatus.BAD_REQUEST);
+        }
+
+        ModerationOperations.removeInventoryItem(schema, id, item.id());
+        ModerationOperations.unequipItem(schema, id, item.id(), item.type());
+        ModerationOperations.addLog(schema, name(target.moderator()), "remove item", username, item.name() + " (#" + item.id() + ")");
+
+        return done();
     }
 
     @PostMapping("/players/{id}/warnings/reset")
@@ -395,6 +502,36 @@ public class AdminController {
         player.put("online", ModerationManager.get().isOnline(world, username));
         player.put("room", ModerationManager.get().getRoomName(world, username));
         player.put("activeBan", ModerationOperations.getActiveBan(world.getSchema(), (int) player.get("id")));
+    }
+
+    private record Target(Map<String, Object> moderator, String schema, Map<String, Object> player, ResponseEntity<?> error) {
+    }
+
+    private Target findTarget(HttpServletRequest request, int id, String world) {
+        Map<String, Object> moderator = getActingModerator(request);
+        if(!isAdmin(moderator)) {
+            return new Target(null, null, null, error("Only admins can do this", HttpStatus.FORBIDDEN));
+        }
+
+        String schema = GameWorld.fromName(world).getSchema();
+        Map<String, Object> player = ModerationOperations.getPenguin(schema, id);
+        if(player == null) {
+            return new Target(null, null, null, error("Player not found", HttpStatus.NOT_FOUND));
+        }
+
+        return new Target(moderator, schema, player, null);
+    }
+
+    private ItemData readItem(String schema, Object value) {
+        if(!(value instanceof Number number)) {
+            return null;
+        }
+
+        return InventoryOperations.getItem(schema, number.intValue());
+    }
+
+    private int pageCount(int total, int perPage) {
+        return Math.max(1, (total + perPage - 1) / perPage);
     }
 
     private long onlineCount(GameWorld world) {
