@@ -1,23 +1,25 @@
 package org.awesome.websocket;
 
-import org.springframework.context.annotation.Bean;
+import org.awesome.auth.PlayerPrincipal;
+import org.awesome.auth.PlayerTokens;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
 import org.springframework.messaging.simp.config.ChannelRegistration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.messaging.simp.stomp.StompCommand;
+import org.springframework.messaging.simp.stomp.StompEncoder;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
-import org.springframework.messaging.simp.user.SimpUserRegistry;
 import org.springframework.messaging.support.ChannelInterceptor;
 import org.springframework.messaging.support.MessageHeaderAccessor;
 import org.springframework.web.socket.CloseStatus;
+import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
 import org.springframework.web.socket.config.annotation.*;
 import org.springframework.web.socket.handler.WebSocketHandlerDecorator;
 import org.springframework.web.socket.handler.WebSocketHandlerDecoratorFactory;
-import org.springframework.web.socket.messaging.DefaultSimpUserRegistry;
 
+import java.io.IOException;
 import java.security.Principal;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -26,6 +28,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public static final Map<String, WebSocketSession> WS_SESSIONS = new ConcurrentHashMap<>();
+    private static final String USER_PREFIX = "/user/";
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
@@ -69,60 +72,64 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         registration.interceptors(new ChannelInterceptor() {
             @Override
             public Message<?> preSend(Message<?> message, MessageChannel channel) {
-                StompHeaderAccessor accessor =
-                        MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
-
-                if(StompCommand.CONNECT.equals(accessor.getCommand())) {
-                    String username = accessor.getFirstNativeHeader("username");
-                    System.out.println("=== CONNECT - Setting Principal ===");
-                    System.out.println("Username: " + username);
-
-                    if(username != null) {
-                        Principal principal = new Principal() {
-                            @Override
-                            public String getName() {
-                                return username;
-                            }
-
-                            @Override
-                            public String toString() {
-                                return username;
-                            }
-                        };
-                        accessor.setUser(principal);
-                        System.out.println("Principal set: " + principal.getName());
-                    }
+                StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
+                if(accessor == null) {
+                    return message;
                 }
 
-                if (StompCommand.SUBSCRIBE.equals(accessor.getCommand())) {
-                    System.out.println("=== SUBSCRIBE ===");
-                    System.out.println("Destination: " + accessor.getDestination());
-                    System.out.println("User.getName(): " + (accessor.getUser() != null ? accessor.getUser().getName() : "null"));
+                if(StompCommand.CONNECT.equals(accessor.getCommand())) {
+                    return authenticate(message, accessor);
+                }
+
+                if(StompCommand.SUBSCRIBE.equals(accessor.getCommand()) && !canSubscribe(accessor)) {
+                    System.out.println("Blocked " + accessor.getUser() + " from subscribing to " + accessor.getDestination());
+                    return null;
                 }
 
                 return message;
             }
         });
-//        registration.interceptors(new ChannelInterceptor() {
-//            @Override
-//            public Message<?> preSend(Message<?> message, MessageChannel channel) {
-//                StompHeaderAccessor accessor = MessageHeaderAccessor.getAccessor(message, StompHeaderAccessor.class);
-//                if (accessor == null) {
-//                    return message;
-//                }
-//
-//                if(StompCommand.CONNECT.equals(accessor.getCommand())) {
-//                    String username = accessor.getFirstNativeHeader("username");
-//                    if (username != null && !username.isBlank()) {
-//                        Principal principal = () -> username;
-//                        System.out.println(principal.getName());
-//                        accessor.setUser(principal);
-//                    }
-//                }
-//
-//                return message;
-//            }
-//        });
+    }
+
+    private static Message<?> authenticate(Message<?> message, StompHeaderAccessor accessor) {
+        PlayerPrincipal player = PlayerTokens.readAccessToken(accessor.getFirstNativeHeader("token"));
+        if(player == null) {
+            rejectConnection(accessor.getSessionId(), "Invalid or expired token");
+            return null;
+        }
+
+        accessor.setUser(player);
+
+        return message;
+    }
+
+    private static boolean canSubscribe(StompHeaderAccessor accessor) {
+        String destination = accessor.getDestination();
+        if(destination == null || !destination.startsWith(USER_PREFIX)) {
+            return true;
+        }
+
+        Principal user = accessor.getUser();
+
+        return user != null && destination.startsWith(USER_PREFIX + user.getName() + "/");
+    }
+
+    private static void rejectConnection(String sessionId, String reason) {
+        WebSocketSession session = WS_SESSIONS.get(sessionId);
+        if(session == null) {
+            return;
+        }
+
+        StompHeaderAccessor errorFrame = StompHeaderAccessor.create(StompCommand.ERROR);
+        errorFrame.setMessage(reason);
+        byte[] frame = new StompEncoder().encode(errorFrame.getMessageHeaders(), new byte[0]);
+
+        try {
+            session.sendMessage(new TextMessage(frame));
+            session.close(CloseStatus.POLICY_VIOLATION);
+        } catch(IOException error) {
+            System.out.println("Failed to reject connection " + sessionId);
+        }
     }
 
     @Override

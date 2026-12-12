@@ -10,12 +10,12 @@ import { getWebSocketUrl } from "../../shared/network/serverUrl";
 let client = null;
 let clientManager = null;
 
-export function connect(username) {
+export function connect(token) {
     return new Promise((resolve, reject) => {
         client = new Client({
             brokerURL: getWebSocketUrl(),
             reconnectDelay: 0,
-            connectHeaders: { username }
+            connectHeaders: { token }
         });
 
         clientManager = new NetworkManager(client, {

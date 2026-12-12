@@ -27,7 +27,7 @@ public class ThrowSnowballPacket implements PacketHandler {
 
         GameWorld world = GameWorld.fromPacket(packet);
         messagingTemplate.convertAndSend(world.getTopic("throw_snowball"), Optional.of(returnData));
-        if(VerifyPacket.getPacketClaims(data) == null || !(data.get("x") instanceof Number x) || !(data.get("y") instanceof Number y)) {
+        if(VerifyPacket.getPlayer(data) == null || !(data.get("x") instanceof Number x) || !(data.get("y") instanceof Number y)) {
             return;
         }
 

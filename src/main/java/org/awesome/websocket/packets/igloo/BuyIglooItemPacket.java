@@ -1,8 +1,8 @@
 package org.awesome.websocket.packets.igloo;
 
-import io.jsonwebtoken.Claims;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.IglooInventoryOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.IglooItemData;
@@ -26,15 +26,15 @@ public class BuyIglooItemPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Claims jwt = VerifyPacket.getPacketClaims(data);
-        if(jwt == null || !(data.get("item_id") instanceof Number number) || !(data.get("type") instanceof String type)) {
+        PlayerPrincipal player = VerifyPacket.getPlayer(data);
+        if(player == null || !(data.get("item_id") instanceof Number number) || !(data.get("type") instanceof String type)) {
             return;
         }
 
         GameWorld world = GameWorld.fromPacket(packet);
         String schema = world.getSchema();
         String user = world.getUser(VerifyPacket.getPacketUsername(data));
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, jwt.get("username").toString());
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, player.username());
         IglooItemData item = IglooInventoryOperations.getItem(schema, type, number.intValue());
         if(penguin == null) {
             return;

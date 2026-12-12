@@ -8,6 +8,7 @@ import { getApiUrl } from "../../../../shared/network/serverUrl";
 import { getColorTint, loadClothingTexture } from "../../penguin/penguinClothing.js";
 import { getLoginRequest, rememberLogin } from "../../../../shared/game/login/savedPenguins.js";
 import { dropSavedToken } from "../../../../shared/game/login/savedPenguinViews.js";
+import { PlayerSession } from "../../../../shared/network/playerSession.js";
 
 const FIELD_SPOTS = {
     newPlayer: {
@@ -83,20 +84,20 @@ export async function login({ username, password, scene }) {
             return;
         }
 
-        const token = response.data.access_token;
-        const refreshToken = response.data.refresh_token;
-        const expirationDate = response.data.expire_data;
         const accountName = response.data.username;
+        const session = new PlayerSession("");
+        session.start(response.data);
 
-        await connect(accountName);
+        await connect(session.getAccessToken()).catch((error) => {
+            session.stop();
+            throw error;
+        });
         rememberLogin(scene, SAVED_CLIENT.game, accountName, response.data, scene.login_remember_me_computer_checkbox_ticked.visible);
 
         const networkManager = getManager();
         const connection = networkManager.getClient();
         const penguinClient = ClientPenguin.createClient(accountName, connection);
-        penguinClient.setToken(token);
-        penguinClient.setRefreshToken(refreshToken);
-        penguinClient.setTokenExpireDate(expirationDate);
+        penguinClient.setSession(session);
 
         removeLoading({
             "currentScene": SCENE_LOGIN,

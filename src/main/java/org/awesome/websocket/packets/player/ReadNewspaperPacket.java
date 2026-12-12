@@ -1,8 +1,8 @@
 package org.awesome.websocket.packets.player;
 
-import io.jsonwebtoken.Claims;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
@@ -18,12 +18,12 @@ public class ReadNewspaperPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Claims jwt = VerifyPacket.getPacketClaims(data);
-        if(jwt == null) {
+        PlayerPrincipal player = VerifyPacket.getPlayer(data);
+        if(player == null) {
             return;
         }
 
-        int userId = Integer.parseInt(jwt.get("user_id").toString());
+        int userId = player.id();
         PenguinOperations.setNewspaperRead(GameWorld.fromPacket(packet).getSchema(), userId);
     }
 }

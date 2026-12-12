@@ -1,8 +1,8 @@
 package org.awesome.websocket.packets.igloo;
 
-import io.jsonwebtoken.Claims;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.IglooInventoryOperations;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
@@ -19,13 +19,13 @@ public class GetFurnitureListPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Claims jwt = VerifyPacket.getPacketClaims(data);
-        if(jwt == null) {
+        PlayerPrincipal player = VerifyPacket.getPlayer(data);
+        if(player == null) {
             return;
         }
 
         GameWorld world = GameWorld.fromPacket(packet);
-        int userId = Integer.parseInt(jwt.get("user_id").toString());
+        int userId = player.id();
 
         Map<String, Object> response = new HashMap<>();
         response.put("furniture", IglooInventoryOperations.getFurniture(world.getSchema(), userId));

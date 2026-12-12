@@ -1,6 +1,6 @@
 package org.awesome.websocket.packets.puffle;
 
-import io.jsonwebtoken.Claims;
+import org.awesome.auth.PlayerPrincipal;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.VerifyPacket;
@@ -14,12 +14,12 @@ public abstract class PufflePacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Claims jwt = VerifyPacket.getPacketClaims(data);
-        if(jwt == null) {
+        PlayerPrincipal player = VerifyPacket.getPlayer(data);
+        if(player == null) {
             return;
         }
 
-        int userId = Integer.parseInt(jwt.get("user_id").toString());
+        int userId = player.id();
         handle(GameWorld.fromPacket(packet), userId, VerifyPacket.getPacketUsername(data), data, messagingTemplate);
     }
 }

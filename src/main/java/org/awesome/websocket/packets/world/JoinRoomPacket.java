@@ -17,7 +17,6 @@ import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.awesome.websocket.packets.VerifyPacket;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.*;
@@ -33,8 +32,6 @@ public class JoinRoomPacket implements PacketHandler {
         GameWorld world = GameWorld.fromPacket(packet);
         String roomId = getRoomId(world, data.get("room_id").toString());
         String user = world.getUser(penguinData.get("username").toString());
-
-        VerifyPacket.validateCredentials(data.get("token").toString());
 
         System.out.println("Received a join room packet to join room " + roomId);
 

@@ -14,10 +14,7 @@ export class ClientPenguin extends Penguin {
         this.client = this;
         this.currentRoom = null;
 
-        // JWT Token
-        this.token = null;
-        this.refreshToken = null;
-        this.tokenExpire = null;
+        this.session = null;
         this.coins = 0;
 
         this.age = 0;
@@ -165,28 +162,12 @@ export class ClientPenguin extends Penguin {
         this.currentRoom = newRoom;
     }
 
-    setToken(token) {
-        this.token = token;
+    setSession(session) {
+        this.session = session;
     }
 
     getToken() {
-        return this.token;
-    }
-
-    setRefreshToken(refreshToken) {
-        this.refreshToken = refreshToken;
-    }
-
-    getRefreshToken() {
-        return this.refreshToken;
-    }
-
-    setTokenExpireDate(expireDate) {
-        this.tokenExpire = expireDate;
-    }
-
-    getTokenExpireDate() {
-        return this.tokenExpire;
+        return this.session?.getAccessToken() ?? null;
     }
 
     static getClient() {

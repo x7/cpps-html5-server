@@ -11,7 +11,7 @@ export class ClientPenguin extends Penguin {
         this.serverName = "";
         this.musicMuted = false;
         this.id = null;
-        this.token = null;
+        this.session = null;
         this.currentRoom = null;
         this.inventory = [];
         this.stamps = [];
@@ -67,11 +67,11 @@ export class ClientPenguin extends Penguin {
     }
 
     getToken() {
-        return this.token;
+        return this.session?.getAccessToken() ?? null;
     }
 
-    setToken(token) {
-        this.token = token;
+    setSession(session) {
+        this.session = session;
     }
 
     getInventory() {

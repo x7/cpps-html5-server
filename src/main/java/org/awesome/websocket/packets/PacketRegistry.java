@@ -15,16 +15,15 @@ public class PacketRegistry {
     private static final Map<String, PacketHandler> registeredPackets = new HashMap<>();
     private static final Map<String, GameWorld> packetWorlds = new HashMap<>();
 
-    public static void getPacketResponse(String packetName, Map<String, Object> packet, SimpMessagingTemplate simpMessagingTemplate, SimpUserRegistry userRegistry) {
+    public static void getPacketResponse(String packetName, Map<String, Object> packet, GameWorld playerWorld, SimpMessagingTemplate simpMessagingTemplate, SimpUserRegistry userRegistry) {
         if(!registeredPackets.containsKey(packetName)) {
             System.out.println("PACKET FAILED " + packetName);
             return;
         }
 
         GameWorld world = packetWorlds.get(packetName);
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        if(!VerifyPacket.isWorldPacket(data, world)) {
-            System.out.println("PACKET FAILED " + packetName + " has no " + world + " token");
+        if(world != playerWorld) {
+            System.out.println("PACKET FAILED " + packetName + " is not a " + playerWorld + " packet");
             return;
         }
 

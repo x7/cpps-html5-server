@@ -1,8 +1,8 @@
 package org.awesome.websocket.packets.player;
 
-import io.jsonwebtoken.Claims;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ItemType;
@@ -26,8 +26,8 @@ public class UpdateClothingPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Claims jwt = VerifyPacket.getPacketClaims(data);
-        if(jwt == null) {
+        PlayerPrincipal player = VerifyPacket.getPlayer(data);
+        if(player == null) {
             return;
         }
 
@@ -39,7 +39,7 @@ public class UpdateClothingPacket implements PacketHandler {
         GameWorld world = GameWorld.fromPacket(packet);
         String schema = world.getSchema();
         int itemId = number.intValue();
-        int userId = Integer.parseInt(jwt.get("user_id").toString());
+        int userId = player.id();
         if(itemId > 0 && !InventoryOperations.hasItem(schema, userId, itemId, ItemType.fromSlot(slot).getId())) {
             return;
         }

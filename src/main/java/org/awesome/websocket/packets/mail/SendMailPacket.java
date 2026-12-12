@@ -1,8 +1,8 @@
 package org.awesome.websocket.packets.mail;
 
-import io.jsonwebtoken.Claims;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.mail.MailManager;
@@ -21,14 +21,14 @@ public class SendMailPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Claims jwt = VerifyPacket.getPacketClaims(data);
-        if(jwt == null || !(data.get("postcard_id") instanceof Number postcardId)) {
+        PlayerPrincipal player = VerifyPacket.getPlayer(data);
+        if(player == null || !(data.get("postcard_id") instanceof Number postcardId)) {
             return;
         }
 
         GameWorld world = GameWorld.fromPacket(packet);
         String schema = world.getSchema();
-        PenguinData sender = PenguinOperations.getPenguinByUsername(schema, jwt.get("username").toString());
+        PenguinData sender = PenguinOperations.getPenguinByUsername(schema, player.username());
         if(sender == null) {
             return;
         }

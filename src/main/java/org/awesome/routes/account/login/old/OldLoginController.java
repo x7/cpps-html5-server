@@ -24,6 +24,11 @@ public class OldLoginController {
         return respond(OldLoginService.tokenLogin(body, RequestHelper.getClientIp(request)));
     }
 
+    @PostMapping("/api/old/login/refresh")
+    public ResponseEntity<?> refresh(@RequestBody Map<String, Object> body) {
+        return respond(OldLoginService.refresh(body));
+    }
+
     @PostMapping("/api/old/login/forget")
     public ResponseEntity<?> forget(@RequestBody Map<String, Object> body) {
         return respond(LoginHelper.forgetSavedLogin(Database.OLD, body));

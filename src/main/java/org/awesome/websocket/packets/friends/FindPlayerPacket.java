@@ -19,7 +19,7 @@ public class FindPlayerPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        if(VerifyPacket.getPacketClaims(data) == null) {
+        if(VerifyPacket.getPlayer(data) == null) {
             return;
         }
 

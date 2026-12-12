@@ -10,12 +10,12 @@ export const OLD_USER = "old:";
 
 let clientManager = null;
 
-export function connect(username) {
+export function connect(token) {
     return new Promise((resolve, reject) => {
         const client = new Client({
             brokerURL: getWebSocketUrl(),
             reconnectDelay: 0,
-            connectHeaders: { username: OLD_USER + username }
+            connectHeaders: { token }
         });
 
         clientManager = new NetworkManager(client, {

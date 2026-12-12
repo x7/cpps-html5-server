@@ -4,7 +4,6 @@ import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.DisconnectWebsocket;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
-import org.springframework.messaging.Message;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.messaging.SessionConnectedEvent;
@@ -21,12 +20,12 @@ public class Connect {
 
     @EventListener
     public void onWebsocketConnect(SessionConnectedEvent event) {
-        StompHeaderAccessor headerAccessor = StompHeaderAccessor.wrap(event.getMessage());
-        Message<?> connectMessage = (Message<?>) headerAccessor.getHeader("simpConnectMessage");
-        StompHeaderAccessor connectHeaders = StompHeaderAccessor.wrap(connectMessage);
-        Map<String, List<String>> nativeHeaders = (Map<String, List<String>>) connectHeaders.getHeader(StompHeaderAccessor.NATIVE_HEADERS);
-        String username = nativeHeaders.get("username").toString().replace("[", "").replace("]", "");
-        String sessionId = connectHeaders.getSessionId();
+        if(event.getUser() == null) {
+            return;
+        }
+
+        String username = event.getUser().getName();
+        String sessionId = StompHeaderAccessor.wrap(event.getMessage()).getSessionId();
 
         if(connections.containsKey(username)) {
             disconnectWebsocket.kickSession(connections.get(username));

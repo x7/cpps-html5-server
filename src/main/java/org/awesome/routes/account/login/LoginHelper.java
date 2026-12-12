@@ -1,11 +1,14 @@
 package org.awesome.routes.account.login;
 
+import org.awesome.auth.PlayerTokens;
+import org.awesome.auth.TokenPair;
 import org.awesome.database.operations.ModerationOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.database.operations.SavedLoginOperations;
 import org.awesome.dto.ApiResponse;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.world.GameWorld;
 import org.awesome.util.PasswordHelper;
 import org.awesome.util.RequestHelper;
 import org.springframework.http.HttpStatus;
@@ -33,6 +36,27 @@ public class LoginHelper {
         return login(schema, body, ip, loginData, (player) -> SavedLoginOperations.consumeSavedLogin(schema, player.getId(), token));
     }
 
+    public static Map<String, Object> getLoginData(GameWorld world, PenguinData penguin) {
+        TokenPair tokens = PlayerTokens.create(world, penguin);
+        if(tokens == null) {
+            return null;
+        }
+
+        Map<String, Object> data = tokens.toMap();
+        data.put("username", penguin.getUsername());
+
+        return data;
+    }
+
+    public static ApiResponse refresh(GameWorld world, Map<String, Object> body) {
+        TokenPair tokens = PlayerTokens.refresh(world, RequestHelper.getString(body, "refresh_token"));
+        if(tokens == null) {
+            return new ApiResponse(ErrorKey.LOGIN_FAILED, HttpStatus.UNAUTHORIZED);
+        }
+
+        return new ApiResponse(tokens.toMap(), HttpStatus.OK);
+    }
+
     private static ApiResponse login(String schema, Map<String, Object> body, String ip, Function<PenguinData, Map<String, Object>> loginData, Predicate<PenguinData> credentialCheck) {
         String username = RequestHelper.getString(body, "username").trim();
         PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, username);
@@ -41,9 +65,14 @@ public class LoginHelper {
             return loginError;
         }
 
+        Map<String, Object> tokenData = loginData.apply(penguin);
+        if(tokenData == null) {
+            return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
         ModerationOperations.addLogin(schema, penguin.getId(), penguin.getUsername(), ip);
 
-        Map<String, Object> data = new HashMap<>(loginData.apply(penguin));
+        Map<String, Object> data = new HashMap<>(tokenData);
         if(RequestHelper.getBoolean(body, "remember_password")) {
             addSavedToken(schema, data, penguin.getId(), RequestHelper.getString(body, "password"));
         }

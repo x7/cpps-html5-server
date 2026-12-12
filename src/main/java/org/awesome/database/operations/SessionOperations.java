@@ -7,15 +7,9 @@ import org.awesome.util.PasswordHelper;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.HashMap;
-import java.util.Map;
 
 public class SessionOperations {
-    public static boolean addSession(String username, int userId, String refreshToken) {
-        return addSession(Database.MODERN, username, userId, refreshToken);
-    }
-
-    public static boolean addSession(String schema, String username, int userId, String refreshToken) {
+    public static boolean addSession(String schema, int userId, String username, String refreshToken) {
         String sql = """
             INSERT INTO sessions (user_id, username, refresh_token)
             VALUES (?, ?, ?);
@@ -29,7 +23,7 @@ public class SessionOperations {
             statement.executeUpdate();
 
             return true;
-        } catch (Exception error) {
+        } catch(Exception error) {
             System.out.println(error);
             System.out.println("Error adding a value to sessions table");
 
@@ -37,49 +31,30 @@ public class SessionOperations {
         }
     }
 
-    public static Map<String, Object> getSession(String refreshToken) {
+    public static String consumeSession(String schema, String refreshToken) {
         String sql = """
-            SELECT user_id, username
-            FROM sessions
-            WHERE refresh_token = ? AND created_at > NOW() - make_interval(days => ?);
+            DELETE FROM sessions
+            WHERE refresh_token = ? AND created_at > NOW() - make_interval(days => ?)
+            RETURNING username;
         """;
 
-        Connection connection = Database.getDatabase();
-        try(PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.setString(1, PasswordHelper.hashToken(refreshToken));
-            preparedStatement.setInt(2, SessionModal.SESSION_DAYS);
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, PasswordHelper.hashToken(refreshToken));
+            statement.setInt(2, SessionModal.SESSION_DAYS);
 
-            try(ResultSet resultSet = preparedStatement.executeQuery()) {
+            try(ResultSet resultSet = statement.executeQuery()) {
                 if(!resultSet.next()) {
-                    System.out.println("No session found for the given refresh token");
                     return null;
                 }
 
-                Map<String, Object> result = new HashMap<>();
-                result.put("user_id", resultSet.getInt(1));
-                result.put("username", resultSet.getString(2));
-
-                return result;
+                return resultSet.getString(1);
             }
-        } catch (Exception error) {
+        } catch(Exception error) {
             System.out.println(error);
-            System.out.println("Error pulling session data");
+            System.out.println("Error reading session");
+
             return null;
-        }
-    }
-
-    public static boolean deleteSession(String refreshToken) {
-        String sql = "DELETE FROM sessions WHERE refresh_token = ?";
-
-        Connection connection = Database.getDatabase();
-        try(PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.setString(1, PasswordHelper.hashToken(refreshToken));
-
-            return preparedStatement.executeUpdate() > 0;
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error deleting session");
-            return false;
         }
     }
 }

@@ -1,8 +1,8 @@
 package org.awesome.websocket.packets.player;
 
-import io.jsonwebtoken.Claims;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ItemData;
@@ -22,15 +22,15 @@ public class BuyItemPacket implements PacketHandler {
     @Override
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Claims jwt = VerifyPacket.getPacketClaims(data);
-        if(jwt == null || !(data.get("item_id") instanceof Number number)) {
+        PlayerPrincipal player = VerifyPacket.getPlayer(data);
+        if(player == null || !(data.get("item_id") instanceof Number number)) {
             return;
         }
 
         GameWorld world = GameWorld.fromPacket(packet);
         String schema = world.getSchema();
         String roomUsername = world.getUser(VerifyPacket.getPacketUsername(data));
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, jwt.get("username").toString());
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, player.username());
         ItemData item = InventoryOperations.getItem(schema, number.intValue());
         if(penguin == null) {
             return;

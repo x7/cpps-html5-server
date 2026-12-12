@@ -10,6 +10,7 @@ import { getColorTint } from "../../penguin/penguin.js";
 import { loadClothingTexture } from "../../penguin/penguinClothing.js";
 import { getLoginRequest, rememberLogin } from "../../../../shared/game/login/savedPenguins.js";
 import { dropSavedToken } from "../../../../shared/game/login/savedPenguinViews.js";
+import { PlayerSession } from "../../../../shared/network/playerSession.js";
 
 const FIELD_SPOTS = {
     newPlayer: {
@@ -128,8 +129,12 @@ export async function submitLogin(scene) {
         return;
     }
 
-    const connected = await connect(response.data.username).then(() => true, () => false);
+    const session = new PlayerSession("old/");
+    session.start(response.data);
+
+    const connected = await connect(session.getAccessToken()).then(() => true, () => false);
     if(!connected) {
+        session.stop();
         hideLoading(scene, () => {
             displayError({ key: SERVER_CONNECTION_FAILED });
         });
@@ -141,7 +146,7 @@ export async function submitLogin(scene) {
     const client = ClientPenguin.createClient(response.data.username);
     client.setColor(response.data.color);
     client.setId(response.data.id);
-    client.setToken(response.data.access_token);
+    client.setSession(session);
 
     switchScene(scene, scene.redemption ? SCENE_REDEMPTION : SCENE_SERVER_SELECTION);
 }
