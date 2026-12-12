@@ -98,7 +98,7 @@ public class ModerationManager {
             return null;
         }
 
-        Room room = world.getRoomManager().getRoomByPlayerUsername(onlineName);
+        Room room = world.getRoomManager().getRoomByPlayerUsername(GameWorld.getUsername(onlineName));
         if(room == null) {
             return null;
         }
