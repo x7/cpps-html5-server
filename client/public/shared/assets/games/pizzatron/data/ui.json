@@ -1,0 +1,285 @@
+{
+    "width": 1520,
+    "height": 960,
+    "frameRate": 24,
+    "stageScale": 2,
+    "background": "#ffffff",
+    "defaultColor": "#003366",
+    "atlas": "pizzatron",
+    "commonGroups": ["common"],
+    "music": {
+        "clips": ["music20_1", "music20_2", "music20_3"],
+        "volume": 0.5
+    },
+    "sounds": {
+        "Hsound243": "Hsound243.mp3",
+        "Qsound243": "Qsound243.mp3",
+        "music20_1": "music20_1.mp3",
+        "music20_2": "music20_2.mp3",
+        "music20_3": "music20_3.mp3",
+        "sound230": "sound230.mp3",
+        "sound585": "sound585.mp3",
+        "sound587": "sound587.mp3",
+        "2": "sound_2.mp3",
+        "3": "sound_3.mp3",
+        "4": "sound_4.mp3",
+        "squirt": "sound_squirt.mp3",
+        "zip": "sound_zip.mp3"
+    },
+    "fonts": ["cpBurbankSmall", "cpBurbankSmallBold", "cpBurbankBgWdBold"],
+    "strings": {
+        "help_make": "Make pizza to match the orders on the screen.",
+        "help_sauce": "Pick your sauce and spread it over the entire pizza.",
+        "help_pick": "PICK UP THE SAUCE WITH YOUR MOUSE, THEN KEEP HOLDING DOWN ON THE MOUSE BUTTON TO SPREAD THE SAUCE AROUND ON THE PIZZA.",
+        "help_drag": "Drag toppings onto your pizza to match the order.",
+        "help_number": "MAKE SURE YOU PUT THE RIGHT NUMBER OF SEAWEED, SHRIMP, SQUID, AND FISH ON THE PIZZAS, DEPENDING ON WHAT PIZZA HAS BEEN ORDERED.",
+        "help_perfect": "IF YOU MAKE MANY PERFECT PIZZAS IN A ROW, YOU WILL EARN TIPS FOR YOUR AWESOME PIZZA-MAKING SKILLS.",
+        "help_job": "HAVE FUN AT YOUR NEW JOB!",
+        "orders_title": "ORDERS",
+        "sauces_title": "SAUCES",
+        "toppings_title": "TOPPINGS",
+        "pizza_cheese": "CHEESE PIZZA",
+        "pizza_hotcheese": "HOT CHEESE PIZZA",
+        "pizza_seaweed": "SEAWEED PIZZA",
+        "pizza_spicyseaweed": "SPICY SEAWEED PIZZA",
+        "pizza_shrimp": "SHRIMP PIZZA",
+        "pizza_hotshrimp": "HOT SHRIMP PIZZA",
+        "pizza_squid": "SQUID PIZZA",
+        "pizza_spicysquid": "SPICY SQUID PIZZA",
+        "pizza_fish": "FISH PIZZA",
+        "pizza_flamethrowerfish": "FLAMETHROWER FISH PIZZA",
+        "pizza_seaweedshrimp": "SEAWEED-SHRIMP PIZZA",
+        "pizza_hotseaweedshrimp": "HOT SEAWEED-SHRIMP PIZZA",
+        "pizza_fishdish": "FISH DISH PIZZA",
+        "pizza_hotfishdish": "HOT FISH DISH PIZZA",
+        "pizza_seaweedsquid": "SEAWEED-SQUID PIZZA",
+        "pizza_hotseaweedsquid": "HOT SEAWEED-SQUID PIZZA",
+        "pizza_fishshrimp": "FISH SHRIMP PIZZA",
+        "pizza_hotfishshrimp": "HOT FISH SHRIMP PIZZA",
+        "pizza_seaweedfish": "SEAWEED FISH PIZZA",
+        "pizza_hotseaweedfish": "HOT SEAWEED FISH PIZZA",
+        "pizza_shrimpsquid": "SHRIMP SQUID PIZZA",
+        "pizza_hotshrimpsquid": "HOT SHRIMP SQUID PIZZA",
+        "pizza_supreme": "SUPREME PIZZA",
+        "pizza_supremesizzle": "SUPREME SIZZLE PIZZA",
+        "pizza_chocolatesprinkle": "CHOCOLATE SPRINKLE PIZZA",
+        "pizza_pinkicing": "PINK ICING SPRINKLE",
+        "pizza_liquorice": "LIQUORICE PIZZA",
+        "pizza_pinkliquorice": "PINK LIQUORICE PIZZA",
+        "pizza_chocolate": "CHOCOLATE PIZZA",
+        "pizza_pinkchocolate": "PINK CHOCOLATE PIZZA",
+        "pizza_marshmallow": "MARSHMALLOW PIZZA",
+        "pizza_pinkmarshmallow": "PINK MARSHMALLOW PIZZA",
+        "pizza_jellybean": "JELLY BEAN PIZZA",
+        "pizza_pinkjellybean": "PINK JELLY BEAN PIZZA",
+        "pizza_liquoricechip": "LIQUORICE-CHIP PIZZA",
+        "pizza_pinkliquoricechip": "PINK LIQUORICE-CHIP PIZZA",
+        "pizza_marshmallowjelly": "MARSHMALLOW JELLY PIZZA",
+        "pizza_pinkmarshmallowjelly": "PINK MARSHMALLOW JELLY PIZZA",
+        "pizza_liquoricemarshmallow": "LIQUORICE MARSHMALLOW PIZZA",
+        "pizza_pinkliquoricemarshmallow": "PINK LIQUORICE MARSHMALLOW PIZZA",
+        "pizza_jellychip": "JELLY CHIP PIZZA",
+        "pizza_pinkjellychip": "PINK JELLY CHIP PIZZA",
+        "pizza_liquoricejelly": "LIQUORICE JELLY PIZZA",
+        "pizza_pinkliquoricejelly": "PINK LIQUORICE JELLY PIZZA",
+        "pizza_marshmallowchip": "MARSHMALLOW CHIP PIZZA",
+        "pizza_pinkmarshmallowchip": "PINK MARSHMALLOW CHIP PIZZA",
+        "pizza_chocolatesugar": "CHOCOLATE SUGAR PIZZA",
+        "pizza_pinksugar": "PINK SUGAR PIZZA",
+        "topping_cheese": "CHEESE",
+        "topping_pizzasauce": "PIZZA SAUCE",
+        "topping_hotsauce": "HOT SAUCE",
+        "topping_seaweed": "SEAWEED",
+        "topping_seaweeds": "SEAWEED",
+        "topping_shrimp": "SHRIMP",
+        "topping_shrimps": "SHRIMP",
+        "topping_squid": "SQUID",
+        "topping_squids": "SQUID",
+        "topping_fish": "FISH",
+        "topping_fishies": "FISH",
+        "topping_sprinkles": "SPRINKLES",
+        "topping_chocolatesauce": "CHOCOLATE SAUCE",
+        "topping_pinkicing": "PINK ICING",
+        "topping_liquorice": "LIQUORICE",
+        "topping_liquorices": "LIQUORICE",
+        "topping_chocolatechips": "CHOCOLATE CHIPS",
+        "topping_chocolatechip": "CHOCOLATE CHIP",
+        "topping_marshmallows": "MARSHMALLOWS",
+        "topping_marshmallow": "MARSHMALLOW",
+        "topping_jellybeans": "JELLY BEANS",
+        "topping_jellybean": "JELLY BEAN",
+        "status_made": "PIZZAS MADE",
+        "status_left": "PIZZAS LEFT",
+        "status_mistakes": "MISTAKES",
+        "score_done": "DONE!",
+        "score_tip": "TIP!",
+        "score_coins": "COINS",
+        "score_score": "SCORE",
+        "score_perfectscore": "PERFECT SCORE",
+        "score_sold": "PIZZAS SOLD",
+        "score_sales": "SALES",
+        "score_tips": "TIPS",
+        "score_total": "TOTAL",
+        "title_instructions": "INSTRUCTIONS",
+        "ui_start": "START",
+        "ui_play": "PLAY",
+        "ui_next": "NEXT",
+        "ui_back": "BACK",
+        "ui_done": "DONE"
+    },
+    "startState": {
+        "speedboost": 0,
+        "score": 0,
+        "tips": 0,
+        "coins": 0,
+        "failures": 0,
+        "handicap": 0,
+        "possibleorders": 2,
+        "maxpossibleorders": 24,
+        "splatN": -300,
+        "toppingsN": -300,
+        "dropN": 1001,
+        "ingredient": "none",
+        "mouseisdown": false,
+        "normalsaucePLACED": false,
+        "hotsaucePLACED": false,
+        "cheesePLACED": false,
+        "toppings": [0, 0, 0, 0],
+        "toppingframe": 1,
+        "perfectpizza": false,
+        "order": 1,
+        "ordersmade": 0,
+        "pizzasmade": 0,
+        "pizzasleft": 40,
+        "normalsauceREQUESTED": false,
+        "hotsauceREQUESTED": false,
+        "cheeseREQUESTED": false,
+        "topping1REQUESTED": false,
+        "Ntopping1REQUESTED": 0,
+        "topping2REQUESTED": false,
+        "Ntopping2REQUESTED": 0,
+        "topping3REQUESTED": false,
+        "Ntopping3REQUESTED": 0,
+        "topping4REQUESTED": false,
+        "Ntopping4REQUESTED": 0,
+        "thrown": [false, false, false, false, false, false, false],
+        "messOfKitchen": false,
+        "earnedFoodFiasco": false,
+        "consecutivePizzas": 0,
+        "streak": [],
+        "orderCounts": [0, 0, 0, 0],
+        "quit": false,
+        "gameplay": true
+    },
+    "speeds": [
+        {
+            "max": -2,
+            "normal": 1,
+            "candy": 2
+        },
+        {
+            "max": -1,
+            "normal": 2,
+            "candy": 3
+        },
+        {
+            "max": 4,
+            "normal": 3,
+            "candy": 4
+        },
+        {
+            "max": 8,
+            "normal": 4,
+            "candy": 5
+        },
+        {
+            "max": 13,
+            "normal": 5,
+            "candy": 6
+        },
+        {
+            "max": 19,
+            "normal": 6,
+            "candy": 7
+        },
+        {
+            "max": 26,
+            "normal": 7,
+            "candy": 8
+        },
+        {
+            "max": 34,
+            "normal": 8,
+            "candy": 9
+        }
+    ],
+    "combos": [
+        {
+            "need": 30,
+            "frame": "combo35",
+            "tip": 35
+        },
+        {
+            "need": 25,
+            "frame": "combo30",
+            "tip": 30
+        },
+        {
+            "need": 20,
+            "frame": "combo25",
+            "tip": 25
+        },
+        {
+            "need": 15,
+            "frame": "combo20",
+            "tip": 20
+        },
+        {
+            "need": 10,
+            "frame": "combo15",
+            "tip": 15
+        },
+        {
+            "need": 5,
+            "frame": "combo10",
+            "tip": 10
+        }
+    ],
+    "stamps": {
+        "candy": 394,
+        "foodFiasco": 392,
+        "streaks": {
+            "20": 396,
+            "30": 406,
+            "40": 408
+        },
+        "candyPerfect": 410,
+        "orders": [
+            {
+                "order": 6,
+                "candy": false,
+                "stamp": 398
+            },
+            {
+                "order": 8,
+                "candy": false,
+                "stamp": 402
+            },
+            {
+                "order": 9,
+                "candy": true,
+                "stamp": 400
+            },
+            {
+                "order": 8,
+                "candy": true,
+                "stamp": 404
+            }
+        ]
+    },
+    "sauceParts": ["toppart", "bottompart", "leftpart", "midrightpart", "midleftpart", "rightpart"],
+    "toppingKinds": {
+        "normal": ["seaweed", "shrimp", "squid", "fish"],
+        "candy": ["liquorice", "chocolatechip", "marshmellow", "jellybean"]
+    }
+}

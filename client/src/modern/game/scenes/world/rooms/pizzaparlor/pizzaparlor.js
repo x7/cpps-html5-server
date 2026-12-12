@@ -2,11 +2,11 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from "../../../sceneNames";
+import { SCENE_GAME_PIZZATRON, SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PIZZA_PARLOR_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 const ROOM_SOUNDS = [
 	"pizzaparlor_sfx_DoorFrontClose.mp3",
@@ -543,7 +543,7 @@ export class PizzaParlorScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_PLAZA, 1270, 600);
 		}]);
 		this.triggers.push([pizzaparlorPizzatronGameTrigger, () => {
-			onGameTrigger(this, "pizzaparlor_pizzatron_game_trigger");
+			onGamePromptTrigger(this, "pizzaparlor_pizzatron_game_trigger", "Would you like to play\nPizzatron 3000?", SCENE_GAME_PIZZATRON);
 		}]);
 		// Setting triggers ends here
 

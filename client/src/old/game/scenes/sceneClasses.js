@@ -16,6 +16,7 @@ import { DanceContestScene } from "./games/dancecontest/dancecontest.js";
 import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
 import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
+import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { RedemptionScene } from "./redemption/redemption.js";
@@ -229,5 +230,6 @@ export const classScenes = {
     "catchinwavesscene": CatchinWavesScene,
     "pufflerescuescene": PuffleRescueScene,
     "jetpackadventurescene": JetPackAdventureScene,
+    "pizzatronscene": PizzatronScene,
     "puffleroundupscene": PuffleRoundupScene
 };
