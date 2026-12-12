@@ -9,6 +9,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public class ServerManager {
     private static final Path DATA = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data");
@@ -73,7 +74,7 @@ public class ServerManager {
         return null;
     }
 
-    public List<Map<String, Object>> getServerList() {
+    public List<Map<String, Object>> getServerList(Set<String> buddies) {
         loadServers();
 
         List<Map<String, Object>> serverList = new ArrayList<>();
@@ -83,11 +84,21 @@ public class ServerManager {
             serverData.put("name", server.getDisplayName());
             serverData.put("population", getPopulation(server));
             serverData.put("safeChat", server.isSafeChatOnly());
-            serverData.put("buddies", false); // TODO: true when a buddy is online there
+            serverData.put("buddies", hasBuddy(server, buddies));
             serverList.add(serverData);
         }
 
         return serverList;
+    }
+
+    private static boolean hasBuddy(Server server, Set<String> buddies) {
+        for(String player : server.getPlayers()) {
+            if(buddies.contains(player.toLowerCase())) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // 1-5 bars like the original, 6 is full

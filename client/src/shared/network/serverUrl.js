@@ -21,3 +21,13 @@ export function getWebSocketUrl() {
 
     return `${protocol}://${getServerHost()}/ws`;
 }
+
+// the token lets the server mark worlds where a buddy is online
+export function loadServerList(scene, key, path, token) {
+    scene.cache.json.remove(key);
+    scene.load.json({
+        key: key,
+        url: getApiUrl(path),
+        xhrSettings: { headers: { "Authorization": `Bearer ${token}` } }
+    });
+}

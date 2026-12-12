@@ -2,7 +2,8 @@ import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
-import { getApiUrl } from '../../../../shared/network/serverUrl.js';
+import { loadServerList } from '../../../../shared/network/serverUrl.js';
+import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { createSuggestedWorlds, showMoreServers, changeMorePage } from './serversHelper.js';
 import { loadScene } from '../loading/loadingHelper.js';
 import { SCENE_REDEMPTION, SCENE_SERVER_SELECTION } from '../sceneNames.js';
@@ -34,7 +35,7 @@ export class ServerSelectionScene extends BaseScene {
 			paths: ["assets/servers/servers.json"]
 		});
 
-		this.load.json("serverList", getApiUrl("old/servers"));
+		loadServerList(this, "serverList", "old/servers", ClientPenguin.getClient()?.getToken());
 	}
 
 	createContent() {

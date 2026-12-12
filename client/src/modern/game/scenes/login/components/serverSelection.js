@@ -6,7 +6,7 @@ import { connect, getManager } from '../../../../network/network';
 import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_THROW_SNOWBALL, CLIENT_UPDATE_CLOTHING } from '../../../../network/topics';
 import { ClientPenguin } from '../../../penguin/clientPenguin';
 import { receiveJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket';
-import { getApiUrl } from '../../../../../shared/network/serverUrl';
+import { loadServerList } from '../../../../../shared/network/serverUrl';
 import { receiveJoinServerPacket, sendJoinServerPacket } from '../../../../network/packets/world/joinServerPacket';
 import { receiveBannedMessagePacket } from '../../../../network/packets/world/bannedMessagePacket';
 import { receiveModerationPacket } from '../../../../network/packets/world/moderationPacket';
@@ -89,7 +89,7 @@ export class ServerSelectionScene extends BaseScene {
 			paths: ["assets/login/serverselection.json"]
 		});
 
-		this.load.json("servers", getApiUrl("servers"));
+		loadServerList(this, "servers", "servers", ClientPenguin.getClient()?.getToken());
 	}
 
 	createContent() {
