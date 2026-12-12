@@ -40,6 +40,7 @@ export class Penguin {
         this.items = getEmptyItems();
         this.clothing = {};
         this.member = true;
+        this.membershipBadge = 1;
         this.puffle = null;
         this.walkingPuffle = new WalkingPuffle(this);
 
@@ -150,6 +151,14 @@ export class Penguin {
 
     isMember() {
         return this.member;
+    }
+
+    setMembershipBadge(badge) {
+        this.membershipBadge = badge ?? 1;
+    }
+
+    getMembershipBadge() {
+        return this.membershipBadge;
     }
 
     setOutfit(color, items) {

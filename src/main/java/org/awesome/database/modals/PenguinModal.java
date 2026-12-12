@@ -25,6 +25,7 @@ public class PenguinModal {
                 color INTEGER NOT NULL DEFAULT 1,
                 coins INTEGER NOT NULL DEFAULT 500,
                 membership INTEGER NOT NULL DEFAULT 1,
+                membership_badge_status INTEGER NOT NULL DEFAULT 1,
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
             CREATE UNIQUE INDEX IF NOT EXISTS penguins_username_unique ON penguins (LOWER(username));
@@ -106,6 +107,7 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS background INTEGER NOT NULL DEFAULT 0;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS coins INTEGER NOT NULL DEFAULT 500;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS membership INTEGER NOT NULL DEFAULT 1;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS membership_badge_status INTEGER NOT NULL DEFAULT 1;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS newspaper_read BOOLEAN NOT NULL DEFAULT FALSE;
         """;

@@ -260,10 +260,25 @@ export class InterfacePlayerCardScene extends BaseScene {
             return;
         }
 
-        const playercardBadge = this.add.sprite(239.5, 180.5, "playercard-extra", "memberBadge/memberBadge_0001");
+        const level = penguin == null ? 1 : penguin.getMembershipBadge();
+
+        // playercardBadge
+        const playercardBadge = this.add.sprite(243.5, 179.5, "playercard-extra", "memberBadge/memberBadge_0001");
         playercardBadge.setOrigin(0, 0);
         container.add(playercardBadge);
 
+        // playercardBadgeChevron
+        const playercardBadgeChevron = this.add.sprite(243.5, 179.5, "playercard-extra", "memberBadge/memberBadge_0001");
+        playercardBadgeChevron.setOrigin(0, 0);
+        playercardBadgeChevron.visible = level >= 2 && level <= 5;
+        container.add(playercardBadgeChevron);
+
+        // playercardBadgeRibbon
+        const playercardBadgeRibbon = this.add.sprite(243.5, 179.5, "playercard-extra", "memberBadge/ribbon_0001");
+        playercardBadgeRibbon.setOrigin(0, 0);
+        container.add(playercardBadgeRibbon);
+
+        // Creating animations starts here
         if(!this.anims.exists("playercard_member_badge_play")) {
             createAnimation({
                 "scene": this,
@@ -271,13 +286,45 @@ export class InterfacePlayerCardScene extends BaseScene {
                 "phaserAnimationKey": "playercard_member_badge_play",
                 "textureKey": "playercard-extra",
                 "framePrefix": "memberBadge/memberBadge_",
-                "frames": Array.from({ length: 110 }, (_, i) => String(i % 95 + 1).padStart(4, "0")),
+                "frames": Array.from({ length: 110 }, (_, i) => String(i + 1).padStart(4, "0")),
+                "frameRate": 24,
+                "repeat": -1
+            });
+        }
+
+        if(!this.anims.exists("playercard_member_ribbon_play")) {
+            createAnimation({
+                "scene": this,
+                "logicalAnimationKey": "playercard_member_ribbon",
+                "phaserAnimationKey": "playercard_member_ribbon_play",
+                "textureKey": "playercard-extra",
+                "framePrefix": "memberBadge/ribbon_",
+                "frames": Array.from({ length: 110 }, (_, i) => String(i + 1).padStart(4, "0")),
                 "frameRate": 24,
                 "repeat": -1
             });
         }
 
         playercardBadge.play("playercard_member_badge_play");
+        playercardBadgeRibbon.play("playercard_member_ribbon_play");
+        if(playercardBadgeChevron.visible) {
+            if(!this.anims.exists(`playercard_member_chevron${level}_play`)) {
+                createAnimation({
+                    "scene": this,
+                    "logicalAnimationKey": `playercard_member_chevron${level}`,
+                    "phaserAnimationKey": `playercard_member_chevron${level}_play`,
+                    "textureKey": "playercard-extra",
+                    "framePrefix": `memberBadge/chevron${level}_`,
+                    "frames": Array.from({ length: 110 }, (_, i) => String(i + 1).padStart(4, "0")),
+                    "frameRate": 24,
+                    "repeat": -1
+                });
+            }
+
+            playercardBadgeChevron.play(`playercard_member_chevron${level}_play`);
+        }
+
+        // Creating animations ends here
     }
 
     createOtherCardButtons(container) {

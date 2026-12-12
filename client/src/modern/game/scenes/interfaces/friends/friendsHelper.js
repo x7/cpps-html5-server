@@ -219,7 +219,8 @@ export function getKnownPenguin(username) {
     return {
         getItems: () => player.items,
         getColor: () => player.color,
-        isMember: () => player.member
+        isMember: () => player.member,
+        getMembershipBadge: () => player.membershipBadge ?? 1
     };
 }
 

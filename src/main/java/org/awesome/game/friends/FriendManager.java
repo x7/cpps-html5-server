@@ -63,6 +63,7 @@ public class FriendManager {
         player.put("username", penguin.getUsername());
         player.put("color", penguin.getColor());
         player.put("member", penguin.isMember());
+        player.put("membershipBadge", penguin.getMembershipBadge());
         player.put("items", penguin.getItems());
 
         return player;

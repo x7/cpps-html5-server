@@ -22,6 +22,7 @@ export function addServerPlayer(room, data) {
     const penguin = new ServerPenguin(data.username);
     penguin.setOutfit(data.color, data.items);
     penguin.setMember(data.member);
+    penguin.setMembershipBadge(data.membershipBadge);
     penguin.setPuffle(data.puffle);
     room.addPlayer(penguin, data.x, data.y, false, room.getRoomName());
 

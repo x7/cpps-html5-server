@@ -69,7 +69,7 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         int[] spawn = room.getSpawn(toInt(data.get("x")), toInt(data.get("y")));
-        Player player = new Player(username, spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), new HashMap<>(penguin.getItems()));
+        Player player = new Player(username, spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), penguin.getMembershipBadge(), new HashMap<>(penguin.getItems()));
         if(world == GameWorld.MODERN) {
             player.setPuffle(ModernPuffleManager.getWalkingPuffle(penguin));
         }
@@ -86,6 +86,7 @@ public class JoinRoomPacket implements PacketHandler {
             newUser.put("y", player.getY());
             newUser.put("color", player.getColor());
             newUser.put("member", player.isMember());
+            newUser.put("membershipBadge", player.getMembershipBadge());
             newUser.put("items", player.getItems());
             newUser.put("puffle", player.getPuffle());
             messagingTemplate.convertAndSend(world.getTopic("add_player"), Optional.of(newUser));
@@ -103,6 +104,7 @@ public class JoinRoomPacket implements PacketHandler {
         returnData.put("penguin", data.get("penguin"));
         returnData.put("color", player.getColor());
         returnData.put("member", player.isMember());
+        returnData.put("membershipBadge", player.getMembershipBadge());
         returnData.put("items", player.getItems());
         returnData.put("puffle", player.getPuffle());
         returnData.put("coins", penguin.getCoins());

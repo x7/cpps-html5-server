@@ -40,6 +40,7 @@ export function receiveJoinRoomPacket(response) {
     penguin.setOutfit(roomData.color, roomData.items);
     saveRoomPenguin(roomData.color, roomData.items);
     penguin.setMember(roomData.member);
+    penguin.setMembershipBadge(roomData.membershipBadge);
     penguin.setCoins(roomData.coins);
     penguin.setPuffle(roomData.puffle);
     clearChatLog(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG));

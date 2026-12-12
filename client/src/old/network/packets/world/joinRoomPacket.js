@@ -31,6 +31,7 @@ export function receiveJoinRoomPacket(response) {
 
     client.setColor(roomData.color);
     client.setMember(roomData.member);
+    client.setMembershipBadge(roomData.membershipBadge);
     client.setItems(roomData.items);
     saveRoomPenguin(roomData.color, roomData.items);
     client.setCoins(roomData.coins);

@@ -26,7 +26,7 @@ const CARD_ACTIONS = {
 let inventoryOpen = false;
 let sortType = "all";
 
-// player is { username, color, member, items } for someone else, null for your own card
+// player is { username, color, member, membershipBadge, items } for someone else, null for your own card
 export function showPlayerCard(player = null) {
     const card = getOpenPlayerCard();
     const username = player?.username ?? ClientPenguin.getClient().getUsername();
@@ -49,7 +49,7 @@ export function openPlayerCard(username) {
         return;
     }
 
-    showPlayerCard({ username: player.getUsername(), color: player.getColor(), member: player.isMember(), items: player.getItems() });
+    showPlayerCard({ username: player.getUsername(), color: player.getColor(), member: player.isMember(), membershipBadge: player.getMembershipBadge(), items: player.getItems() });
 }
 
 export function getOpenPlayerCard() {
@@ -67,7 +67,7 @@ export function getCardPlayer(scene) {
 
     const client = ClientPenguin.getClient();
 
-    return { username: client.getUsername(), color: client.getColor(), member: client.isMember(), items: client.getItems() };
+    return { username: client.getUsername(), color: client.getColor(), member: client.isMember(), membershipBadge: client.getMembershipBadge(), items: client.getItems() };
 }
 
 export function openStampBook(scene) {
@@ -96,6 +96,17 @@ export function showMemberIcon(icons, member) {
     icons.free.setVisible(!member);
 }
 
+export function showBadgeChevron(chevron, level) {
+    const visible = level >= 2 && level <= 5;
+    chevron.setVisible(visible);
+    if(!visible) {
+        chevron.stop();
+        return;
+    }
+
+    chevron.play(`playercard_badgeChevron${level}_play`, true);
+}
+
 export function showCardMode(scene) {
     const local = isLocalCard(scene);
     setPartsShown(scene.localParts, local);
@@ -103,6 +114,7 @@ export function showCardMode(scene) {
     drawPaperDoll(scene);
     drawCardActions(scene);
     showMemberIcon(scene.badge, getCardPlayer(scene).member);
+    showBadgeChevron(scene.badgeChevron, getCardPlayer(scene).membershipBadge);
 
     if(!local) {
         setPartsShown([...scene.closedParts, ...scene.openParts], false);

@@ -39,6 +39,7 @@ export class Penguin {
         this.username = username;
         this.color = 1;
         this.member = true;
+        this.membershipBadge = 1;
         this.items = getEmptyItems();
         this.clothing = {};
         this.itemTick = { pose: null, count: 1 };
@@ -369,6 +370,14 @@ export class Penguin {
 
     setMember(member) {
         this.member = member;
+    }
+
+    getMembershipBadge() {
+        return this.membershipBadge;
+    }
+
+    setMembershipBadge(badge) {
+        this.membershipBadge = badge ?? 1;
     }
 
     getX() {

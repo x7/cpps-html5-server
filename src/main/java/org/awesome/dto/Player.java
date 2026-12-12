@@ -8,17 +8,19 @@ public class Player {
     private double y;
     private int color;
     private boolean member;
+    private int membershipBadge;
     private Map<String, Integer> items;
     private String pose = "down";
     private Map<String, Object> animation;
     private Map<String, Object> puffle;
 
-    public Player(String username, double x, double y, int color, boolean member, Map<String, Integer> items) {
+    public Player(String username, double x, double y, int color, boolean member, int membershipBadge, Map<String, Integer> items) {
         this.username = username;
         this.x = x;
         this.y = y;
         this.color = color;
         this.member = member;
+        this.membershipBadge = membershipBadge;
         this.items = items;
     }
 
@@ -48,6 +50,10 @@ public class Player {
 
     public boolean isMember() {
         return member;
+    }
+
+    public int getMembershipBadge() {
+        return membershipBadge;
     }
 
     public int getColor() {

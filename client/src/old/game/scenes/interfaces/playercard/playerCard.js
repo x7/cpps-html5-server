@@ -216,6 +216,11 @@ export class InterfacePlayerCardScene extends BaseScene {
 		const playercardBadgeFront = this.add.sprite(253, 184, "playercard", "playercard/badgeFront_1");
 		playercardBadgeFront.setOrigin(0, 0);
 
+		// playercardBadgeChevron
+		const playercardBadgeChevron = this.add.sprite(259, 239, "playercard", "playercard/badgeChevron2_1");
+		playercardBadgeChevron.setOrigin(0, 0);
+		playercardBadgeChevron.visible = false;
+
 		// playercardBadgeRibbon
 		const playercardBadgeRibbon = this.add.sprite(247, 224, "playercard", "playercard/badgeRibbon_1");
 		playercardBadgeRibbon.setOrigin(0, 0);
@@ -226,6 +231,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 			playercardBadgeBack,
 			playercardBadgeStars,
 			playercardBadgeFront,
+			playercardBadgeChevron,
 			playercardBadgeRibbon
 		]);
 
@@ -435,6 +441,50 @@ export class InterfacePlayerCardScene extends BaseScene {
 			"repeat": -1
 		});
 
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "playercard_badgeChevron2",
+			"phaserAnimationKey": "playercard_badgeChevron2_play",
+			"textureKey": "playercard",
+			"framePrefix": "playercard/badgeChevron2_",
+			"frames": Array.from({ length: 110 }, (_, i) => i + 1),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "playercard_badgeChevron3",
+			"phaserAnimationKey": "playercard_badgeChevron3_play",
+			"textureKey": "playercard",
+			"framePrefix": "playercard/badgeChevron3_",
+			"frames": Array.from({ length: 110 }, (_, i) => i + 1),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "playercard_badgeChevron4",
+			"phaserAnimationKey": "playercard_badgeChevron4_play",
+			"textureKey": "playercard",
+			"framePrefix": "playercard/badgeChevron4_",
+			"frames": Array.from({ length: 110 }, (_, i) => i + 1),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "playercard_badgeChevron5",
+			"phaserAnimationKey": "playercard_badgeChevron5_play",
+			"textureKey": "playercard",
+			"framePrefix": "playercard/badgeChevron5_",
+			"frames": Array.from({ length: 110 }, (_, i) => i + 1),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
 		playercardBadgeShine.play("playercard_badgeShine_play");
 		playercardBadgeBack.play("playercard_badgeBack_play");
 		playercardBadgeStars.play("playercard_badgeStars_play");
@@ -450,6 +500,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 		this.localParts = [playercardCoins, playercardStamps, playercardStampsButton, playercardStampsIcon];
 		this.otherParts = [playercardBackgroundOther];
 		this.badge = { member: playercardBadge, free: playercardBadgeFree };
+		this.badgeChevron = playercardBadgeChevron;
 		this.cardActions = {
 			buddy: { Off: playercardBuddyOff, Add: playercardBuddyAdd, Remove: playercardBuddyRemove },
 			profile: { Off: playercardProfileOff, On: playercardProfileOn },
