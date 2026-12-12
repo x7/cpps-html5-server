@@ -1,4 +1,16 @@
 const BASE = "/api/admin";
+const WORLD_KEY = "admin-world";
+
+let currentWorld = localStorage.getItem(WORLD_KEY) ?? "modern";
+
+export function getWorld() {
+    return currentWorld;
+}
+
+export function setWorld(world) {
+    currentWorld = world;
+    localStorage.setItem(WORLD_KEY, world);
+}
 
 export async function request(method, path, body) {
     const options = {
@@ -10,7 +22,8 @@ export async function request(method, path, body) {
         options.body = JSON.stringify(body);
     }
 
-    const response = await fetch(BASE + path, options);
+    const sep = path.includes("?") ? "&" : "?";
+    const response = await fetch(BASE + path + sep + "world=" + currentWorld, options);
     const data = await response.json().catch(() => ({}));
     if(response.status === 401 && path !== "/login") {
         window.dispatchEvent(new Event("moderation-signed-out"));

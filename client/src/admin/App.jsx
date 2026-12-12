@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { request } from "./api.js";
+import { request, getWorld, setWorld } from "./api.js";
 import Login from "./pages/Login.jsx";
 import Players from "./pages/Players.jsx";
 import PlayerPage from "./pages/PlayerPage.jsx";
@@ -11,12 +11,17 @@ import Account from "./pages/Account.jsx";
 import { Badge } from "./components/Art.jsx";
 
 const PAGES = [
-    { key: "players", label: "Players", component: Players },
-    { key: "online", label: "Online", component: Online },
-    { key: "chat", label: "Chat", component: Chat },
-    { key: "log", label: "Log", component: Log },
+    { key: "players", label: "Players", component: Players, world: true },
+    { key: "online", label: "Online", component: Online, world: true },
+    { key: "chat", label: "Chat", component: Chat, world: true },
+    { key: "log", label: "Log", component: Log, world: true },
     { key: "staff", label: "Staff", component: Staff, adminOnly: true },
     { key: "account", label: "Account", component: Account }
+];
+
+const WORLDS = [
+    { key: "modern", label: "Modern" },
+    { key: "old", label: "Old" }
 ];
 
 function readRoute() {
@@ -43,6 +48,7 @@ export default function App() {
     const [moderator, setModerator] = useState(undefined);
     const [route, setRoute] = useState(readRoute());
     const [toast, setToast] = useState(null);
+    const [world, setWorldState] = useState(getWorld());
 
     useEffect(() => {
         request("GET", "/me").then(setModerator).catch(() => setModerator(null));
@@ -100,6 +106,11 @@ export default function App() {
         setModerator(null);
     };
 
+    const changeWorld = (value) => {
+        setWorld(value);
+        setWorldState(value);
+    };
+
     const pages = PAGES.filter((page) => !page.adminOnly || moderator.role === "admin");
     const page = pages.find((entry) => entry.key === route.page) ?? pages[0];
     const Page = page.key === "players" && route.id != null ? PlayerPage : page.component;
@@ -125,6 +136,15 @@ export default function App() {
                     </nav>
 
                     <div className="me">
+                        {page.world && (
+                            <div className="world-switch" role="group" aria-label="Game world">
+                                {WORLDS.map((entry) => (
+                                    <button key={entry.key} className={entry.key === world ? "world-opt on" : "world-opt"} onClick={() => changeWorld(entry.key)}>
+                                        {entry.label}
+                                    </button>
+                                ))}
+                            </div>
+                        )}
                         <span className="me-name">{moderator.username}</span>
                         <span className={"role role-" + moderator.role}>{moderator.role}</span>
                         <button className="signout" onClick={logout}>Sign out</button>
@@ -133,7 +153,7 @@ export default function App() {
             </header>
 
             <main className="content">
-                <Page key={page.key + route.id} id={route.id} moderator={moderator} notify={notify} />
+                <Page key={page.key + route.id + world} id={route.id} moderator={moderator} notify={notify} />
             </main>
 
             {toast != null && <div key={toast.id} className={"toast toast-" + toast.kind}>{toast.text}</div>}

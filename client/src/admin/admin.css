@@ -312,6 +312,34 @@ select {
     color: #fff;
 }
 
+.world-switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    margin-right: 4px;
+}
+
+.world-opt {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.world-opt:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.world-opt.on {
+    color: #4a3000;
+    background: linear-gradient(180deg, #ffe17a, var(--coin));
+    box-shadow: 0 2px 0 var(--coin-edge);
+}
+
 .me-name {
     font-weight: 700;
 }

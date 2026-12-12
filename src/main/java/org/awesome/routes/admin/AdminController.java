@@ -6,6 +6,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.moderation.ModerationManager;
+import org.awesome.game.world.GameWorld;
 import org.awesome.util.JwtUtil;
 import org.awesome.websocket.events.Connect;
 import org.springframework.http.CacheControl;
@@ -82,19 +83,21 @@ public class AdminController {
     }
 
     @GetMapping("/players")
-    public ResponseEntity<?> searchPlayers(HttpServletRequest request, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "1") int page) {
+    public ResponseEntity<?> searchPlayers(HttpServletRequest request, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "modern") String world) {
         if(AdminSecurity.getModerator(request) == null) {
             return notSignedIn();
         }
 
+        GameWorld gameWorld = GameWorld.fromName(world);
+        String schema = gameWorld.getSchema();
         String name = search.trim();
-        int total = ModerationOperations.countPenguins(name);
+        int total = ModerationOperations.countPenguins(schema, name);
         int pages = Math.max(1, (total + ModerationOperations.PLAYERS_PER_PAGE - 1) / ModerationOperations.PLAYERS_PER_PAGE);
         int current = Math.clamp(page, 1, pages);
 
-        List<Map<String, Object>> players = ModerationOperations.searchPenguins(name, current);
+        List<Map<String, Object>> players = ModerationOperations.searchPenguins(schema, name, current);
         for(Map<String, Object> player : players) {
-            addStatus(player);
+            addStatus(gameWorld, player);
         }
 
         Map<String, Object> result = new HashMap<>();
@@ -107,26 +110,33 @@ public class AdminController {
     }
 
     @GetMapping("/stats")
-    public ResponseEntity<?> getStats(HttpServletRequest request) {
+    public ResponseEntity<?> getStats(HttpServletRequest request, @RequestParam(defaultValue = "modern") String world) {
         if(AdminSecurity.getModerator(request) == null) {
             return notSignedIn();
         }
 
-        Map<String, Object> stats = ModerationOperations.getStats();
-        stats.put("online", Connect.getConnections().size());
+        GameWorld gameWorld = GameWorld.fromName(world);
+        Map<String, Object> stats = ModerationOperations.getStats(gameWorld.getSchema());
+        stats.put("online", onlineCount(gameWorld));
 
         return ok(stats);
     }
 
     @GetMapping("/online")
-    public ResponseEntity<?> onlinePlayers(HttpServletRequest request) {
+    public ResponseEntity<?> onlinePlayers(HttpServletRequest request, @RequestParam(defaultValue = "modern") String world) {
         if(AdminSecurity.getModerator(request) == null) {
             return notSignedIn();
         }
 
+        GameWorld gameWorld = GameWorld.fromName(world);
         List<Map<String, Object>> players = new ArrayList<>();
-        for(String username : Connect.getConnections().keySet()) {
-            PenguinData penguin = PenguinOperations.getPenguinByUsername(username);
+        for(String key : Connect.getConnections().keySet()) {
+            if(GameWorld.fromUser(key) != gameWorld) {
+                continue;
+            }
+
+            String username = GameWorld.getUsername(key);
+            PenguinData penguin = PenguinOperations.getPenguinByUsername(gameWorld.getSchema(), username);
             if(penguin == null) {
                 continue;
             }
@@ -136,7 +146,7 @@ public class AdminController {
             player.put("username", penguin.getUsername());
             player.put("color", penguin.getColor());
             player.putAll(penguin.getItems());
-            player.put("room", ModerationManager.get().getRoomName(username));
+            player.put("room", ModerationManager.get().getRoomName(gameWorld, username));
             players.add(player);
         }
 
@@ -144,25 +154,27 @@ public class AdminController {
     }
 
     @GetMapping("/players/{id}")
-    public ResponseEntity<?> getPlayer(HttpServletRequest request, @PathVariable int id) {
+    public ResponseEntity<?> getPlayer(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
         if(AdminSecurity.getModerator(request) == null) {
             return notSignedIn();
         }
 
-        Map<String, Object> player = ModerationOperations.getPenguin(id);
+        GameWorld gameWorld = GameWorld.fromName(world);
+        String schema = gameWorld.getSchema();
+        Map<String, Object> player = ModerationOperations.getPenguin(schema, id);
         if(player == null) {
             return error("Player not found", HttpStatus.NOT_FOUND);
         }
 
         String username = player.get("username").toString();
-        addStatus(player);
-        player.put("bans", ModerationOperations.getBans(id));
-        player.put("logins", ModerationOperations.getLogins(id));
-        player.put("loginCounts", ModerationOperations.getLoginCounts(id));
-        player.put("sameIp", ModerationOperations.getSameIpPenguins(id));
-        player.put("actions", ModerationOperations.getLogForTarget(username));
-        player.put("chat", ModerationOperations.getChat(username, "", "", Integer.MAX_VALUE, 150));
-        player.put("chatCounts", ModerationOperations.getChatCounts(username));
+        addStatus(gameWorld, player);
+        player.put("bans", ModerationOperations.getBans(schema, id));
+        player.put("logins", ModerationOperations.getLogins(schema, id));
+        player.put("loginCounts", ModerationOperations.getLoginCounts(schema, id));
+        player.put("sameIp", ModerationOperations.getSameIpPenguins(schema, id));
+        player.put("actions", ModerationOperations.getLogForTarget(schema, username));
+        player.put("chat", ModerationOperations.getChat(schema, username, "", "", Integer.MAX_VALUE, 150));
+        player.put("chatCounts", ModerationOperations.getChatCounts(schema, username));
         player.put("warnings", ChatFilter.getWarnings(username));
         player.put("maxWarnings", ChatFilter.MAX_WARNINGS);
 
@@ -170,41 +182,45 @@ public class AdminController {
     }
 
     @PostMapping("/players/{id}/warnings/reset")
-    public ResponseEntity<?> resetWarnings(HttpServletRequest request, @PathVariable int id) {
+    public ResponseEntity<?> resetWarnings(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
         Map<String, Object> moderator = getActingModerator(request);
         if(moderator == null) {
             return notSignedIn();
         }
 
-        Map<String, Object> player = ModerationOperations.getPenguin(id);
+        GameWorld gameWorld = GameWorld.fromName(world);
+        Map<String, Object> player = ModerationOperations.getPenguin(gameWorld.getSchema(), id);
         if(player == null) {
             return error("Player not found", HttpStatus.NOT_FOUND);
         }
 
         String username = player.get("username").toString();
         ChatFilter.clearWarnings(username);
-        ModerationOperations.addLog(name(moderator), "reset warnings", username, "");
+        ModerationOperations.addLog(gameWorld.getSchema(), name(moderator), "reset warnings", username, "");
 
         return done();
     }
 
     @GetMapping("/chat")
-    public ResponseEntity<?> getChat(HttpServletRequest request, @RequestParam(defaultValue = "") String status, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "0") int before) {
+    public ResponseEntity<?> getChat(HttpServletRequest request, @RequestParam(defaultValue = "") String status, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "0") int before, @RequestParam(defaultValue = "modern") String world) {
         if(AdminSecurity.getModerator(request) == null) {
             return notSignedIn();
         }
 
-        return ok(ModerationOperations.getChat("", status, search.trim(), before > 0 ? before : Integer.MAX_VALUE, 100));
+        GameWorld gameWorld = GameWorld.fromName(world);
+
+        return ok(ModerationOperations.getChat(gameWorld.getSchema(), "", status, search.trim(), before > 0 ? before : Integer.MAX_VALUE, 100));
     }
 
     @PostMapping("/players/{id}/ban")
-    public ResponseEntity<?> banPlayer(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body) {
+    public ResponseEntity<?> banPlayer(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body, @RequestParam(defaultValue = "modern") String world) {
         Map<String, Object> moderator = getActingModerator(request);
         if(moderator == null) {
             return notSignedIn();
         }
 
-        Map<String, Object> player = ModerationOperations.getPenguin(id);
+        GameWorld gameWorld = GameWorld.fromName(world);
+        Map<String, Object> player = ModerationOperations.getPenguin(gameWorld.getSchema(), id);
         if(player == null) {
             return error("Player not found", HttpStatus.NOT_FOUND);
         }
@@ -224,41 +240,43 @@ public class AdminController {
             return error("Keep the note under 300 characters", HttpStatus.BAD_REQUEST);
         }
 
-        ModerationManager.get().banPlayer(name(moderator), id, player.get("username").toString(), hours, reason, note);
+        ModerationManager.get().banPlayer(gameWorld, name(moderator), id, player.get("username").toString(), hours, reason, note);
 
         return done();
     }
 
     @PostMapping("/players/{id}/unban")
-    public ResponseEntity<?> unbanPlayer(HttpServletRequest request, @PathVariable int id) {
+    public ResponseEntity<?> unbanPlayer(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
         Map<String, Object> moderator = getActingModerator(request);
         if(moderator == null) {
             return notSignedIn();
         }
 
-        Map<String, Object> player = ModerationOperations.getPenguin(id);
+        GameWorld gameWorld = GameWorld.fromName(world);
+        Map<String, Object> player = ModerationOperations.getPenguin(gameWorld.getSchema(), id);
         if(player == null) {
             return error("Player not found", HttpStatus.NOT_FOUND);
         }
 
-        ModerationManager.get().unbanPlayer(name(moderator), id, player.get("username").toString());
+        ModerationManager.get().unbanPlayer(gameWorld, name(moderator), id, player.get("username").toString());
 
         return done();
     }
 
     @PostMapping("/players/{id}/kick")
-    public ResponseEntity<?> kickPlayer(HttpServletRequest request, @PathVariable int id) {
+    public ResponseEntity<?> kickPlayer(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
         Map<String, Object> moderator = getActingModerator(request);
         if(moderator == null) {
             return notSignedIn();
         }
 
-        Map<String, Object> player = ModerationOperations.getPenguin(id);
+        GameWorld gameWorld = GameWorld.fromName(world);
+        Map<String, Object> player = ModerationOperations.getPenguin(gameWorld.getSchema(), id);
         if(player == null) {
             return error("Player not found", HttpStatus.NOT_FOUND);
         }
 
-        if(!ModerationManager.get().kickPlayer(name(moderator), player.get("username").toString())) {
+        if(!ModerationManager.get().kickPlayer(gameWorld, name(moderator), player.get("username").toString())) {
             return error("That player isnt online", HttpStatus.BAD_REQUEST);
         }
 
@@ -266,12 +284,14 @@ public class AdminController {
     }
 
     @GetMapping("/log")
-    public ResponseEntity<?> getLog(HttpServletRequest request, @RequestParam(defaultValue = "") String action, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "0") int before) {
+    public ResponseEntity<?> getLog(HttpServletRequest request, @RequestParam(defaultValue = "") String action, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "0") int before, @RequestParam(defaultValue = "modern") String world) {
         if(AdminSecurity.getModerator(request) == null) {
             return notSignedIn();
         }
 
-        return ok(ModerationOperations.getLog(action, search.trim(), before > 0 ? before : Integer.MAX_VALUE, 60));
+        GameWorld gameWorld = GameWorld.fromName(world);
+
+        return ok(ModerationOperations.getLog(gameWorld.getSchema(), action, search.trim(), before > 0 ? before : Integer.MAX_VALUE, 60));
     }
 
     @PostMapping("/password")
@@ -370,11 +390,15 @@ public class AdminController {
         return data;
     }
 
-    private void addStatus(Map<String, Object> player) {
+    private void addStatus(GameWorld world, Map<String, Object> player) {
         String username = player.get("username").toString();
-        player.put("online", ModerationManager.get().getOnlineName(username) != null);
-        player.put("room", ModerationManager.get().getRoomName(username));
-        player.put("activeBan", ModerationOperations.getActiveBan((int) player.get("id")));
+        player.put("online", ModerationManager.get().isOnline(world, username));
+        player.put("room", ModerationManager.get().getRoomName(world, username));
+        player.put("activeBan", ModerationOperations.getActiveBan(world.getSchema(), (int) player.get("id")));
+    }
+
+    private long onlineCount(GameWorld world) {
+        return Connect.getConnections().keySet().stream().filter(key -> GameWorld.fromUser(key) == world).count();
     }
 
     private ResponseEntity<?> ok(Object body) {

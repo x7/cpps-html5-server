@@ -37,7 +37,7 @@ public class PlayerChatPacket implements PacketHandler {
         ChatFilter filter = world.getChatFilter();
         String banWord = filter.findBanWord(message);
         if(banWord != null && world == GameWorld.MODERN) {
-            String status = handleBanWord(messagingTemplate, username, banWord, message);
+            String status = handleBanWord(world, messagingTemplate, username, banWord, message);
             ModerationOperations.addChat(username, room, message, status);
             return;
         }
@@ -79,7 +79,7 @@ public class PlayerChatPacket implements PacketHandler {
         return room.getDisplayName();
     }
 
-    private String handleBanWord(SimpMessagingTemplate messagingTemplate, String username, String banWord, String message) {
+    private String handleBanWord(GameWorld world, SimpMessagingTemplate messagingTemplate, String username, String banWord, String message) {
         int warnings = ChatFilter.addWarning(username);
         if(warnings <= ChatFilter.MAX_WARNINGS) {
             System.out.println(username + " was warned (" + warnings + "/" + ChatFilter.MAX_WARNINGS + ") for saying " + banWord);
@@ -94,7 +94,7 @@ public class PlayerChatPacket implements PacketHandler {
         }
 
         System.out.println(username + " was auto banned for saying " + banWord);
-        ModerationManager.get().banPlayer("server", penguin.getId(), penguin.getUsername(), ChatFilter.AUTO_BAN_HOURS, "inappropriate_words", "said " + banWord);
+        ModerationManager.get().banPlayer(world, "server", penguin.getId(), penguin.getUsername(), ChatFilter.AUTO_BAN_HOURS, "inappropriate_words", "said " + banWord);
 
         return "banned";
     }

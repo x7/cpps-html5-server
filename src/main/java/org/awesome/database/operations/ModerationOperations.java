@@ -52,29 +52,25 @@ public class ModerationOperations {
         return query("SELECT id, username, role, created_at, last_login_at FROM moderators ORDER BY id");
     }
 
-    public static List<Map<String, Object>> searchPenguins(String search, int page) {
+    public static List<Map<String, Object>> searchPenguins(String schema, String search, int page) {
         String sql = "SELECT id, username, color, " + ITEMS + " FROM penguins WHERE username ILIKE ? ORDER BY id LIMIT ? OFFSET ?";
 
-        return query(sql, "%" + search + "%", PLAYERS_PER_PAGE, (page - 1) * PLAYERS_PER_PAGE);
+        return query(Database.getDatabase(schema), sql, "%" + search + "%", PLAYERS_PER_PAGE, (page - 1) * PLAYERS_PER_PAGE);
     }
 
-    public static int countPenguins(String search) {
-        List<Map<String, Object>> rows = query("SELECT COUNT(*) AS total FROM penguins WHERE username ILIKE ?", "%" + search + "%");
+    public static int countPenguins(String schema, String search) {
+        List<Map<String, Object>> rows = query(Database.getDatabase(schema), "SELECT COUNT(*) AS total FROM penguins WHERE username ILIKE ?", "%" + search + "%");
 
         return ((Number) rows.getFirst().get("total")).intValue();
     }
 
-    public static Map<String, Object> getPenguin(int id) {
-        List<Map<String, Object>> rows = query("SELECT id, username, email_address, color, " + ITEMS + " FROM penguins WHERE id = ?", id);
+    public static Map<String, Object> getPenguin(String schema, int id) {
+        List<Map<String, Object>> rows = query(Database.getDatabase(schema), "SELECT id, username, email_address, color, " + ITEMS + " FROM penguins WHERE id = ?", id);
         if(rows.isEmpty()) {
             return null;
         }
 
         return rows.getFirst();
-    }
-
-    public static Map<String, Object> getActiveBan(int penguinId) {
-        return getActiveBan(Database.MODERN, penguinId);
     }
 
     public static Map<String, Object> getActiveBan(String schema, int penguinId) {
@@ -91,8 +87,8 @@ public class ModerationOperations {
         return rows.getFirst();
     }
 
-    public static List<Map<String, Object>> getBans(int penguinId) {
-        return query("SELECT id, moderator, reason, expires_at, created_at, revoked_by, revoked_at FROM bans WHERE penguin_id = ? ORDER BY created_at DESC", penguinId);
+    public static List<Map<String, Object>> getBans(String schema, int penguinId) {
+        return query(Database.getDatabase(schema), "SELECT id, moderator, reason, expires_at, created_at, revoked_by, revoked_at FROM bans WHERE penguin_id = ? ORDER BY created_at DESC", penguinId);
     }
 
     public static boolean addBan(int penguinId, String moderator, String reason, Integer hours) {
@@ -108,8 +104,8 @@ public class ModerationOperations {
         return update(Database.getDatabase(schema), "INSERT INTO bans (penguin_id, moderator, reason, expires_at) VALUES (?, ?, ?, ?)", penguinId, moderator, reason, expires);
     }
 
-    public static boolean revokeBans(int penguinId, String moderator) {
-        return update("UPDATE bans SET revoked_by = ?, revoked_at = NOW() WHERE penguin_id = ? AND revoked_at IS NULL", moderator, penguinId);
+    public static boolean revokeBans(String schema, int penguinId, String moderator) {
+        return update(Database.getDatabase(schema), "UPDATE bans SET revoked_by = ?, revoked_at = NOW() WHERE penguin_id = ? AND revoked_at IS NULL", moderator, penguinId);
     }
 
     public static void addLog(String moderator, String action, String target, String details) {
@@ -120,7 +116,7 @@ public class ModerationOperations {
         update(Database.getDatabase(schema), "INSERT INTO moderation_log (moderator, action, target, details) VALUES (?, ?, ?, ?)", moderator, action, target, details);
     }
 
-    public static List<Map<String, Object>> getLog(String action, String search, int beforeId, int limit) {
+    public static List<Map<String, Object>> getLog(String schema, String action, String search, int beforeId, int limit) {
         String sql = """
             SELECT l.id, l.moderator, l.action, l.target, l.details, l.created_at, p.id AS target_id
             FROM moderation_log l LEFT JOIN penguins p ON LOWER(p.username) = LOWER(l.target)
@@ -130,11 +126,11 @@ public class ModerationOperations {
         """;
         String like = "%" + search + "%";
 
-        return query(sql, beforeId, action, action, search, like, like, like, limit);
+        return query(Database.getDatabase(schema), sql, beforeId, action, action, search, like, like, like, limit);
     }
 
-    public static List<Map<String, Object>> getLogForTarget(String username) {
-        return query("SELECT id, moderator, action, details, created_at FROM moderation_log WHERE LOWER(target) = LOWER(?) AND action <> 'login' ORDER BY id DESC LIMIT 100", username);
+    public static List<Map<String, Object>> getLogForTarget(String schema, String username) {
+        return query(Database.getDatabase(schema), "SELECT id, moderator, action, details, created_at FROM moderation_log WHERE LOWER(target) = LOWER(?) AND action <> 'login' ORDER BY id DESC LIMIT 100", username);
     }
 
     public static void addChat(String username, String room, String message, String status) {
@@ -145,7 +141,7 @@ public class ModerationOperations {
         update(Database.getDatabase(schema), "INSERT INTO chat_log (username, room, message, status) VALUES (?, ?, ?, ?)", username, room, message, status);
     }
 
-    public static List<Map<String, Object>> getChat(String username, String status, String search, int beforeId, int limit) {
+    public static List<Map<String, Object>> getChat(String schema, String username, String status, String search, int beforeId, int limit) {
         String sql = """
             SELECT c.id, c.username, c.room, c.message, c.status, c.created_at, p.id AS penguin_id, p.color, %s
             FROM chat_log c LEFT JOIN penguins p ON LOWER(p.username) = LOWER(c.username)
@@ -155,16 +151,16 @@ public class ModerationOperations {
         """.formatted(PENGUIN_ITEMS);
         String like = "%" + search + "%";
 
-        return query(sql, beforeId, username, username, status, status, search, like, like, limit);
+        return query(Database.getDatabase(schema), sql, beforeId, username, username, status, status, search, like, like, limit);
     }
 
-    public static Map<String, Object> getChatCounts(String username) {
-        List<Map<String, Object>> rows = query("SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status <> 'sent') AS flagged FROM chat_log WHERE LOWER(username) = LOWER(?)", username);
+    public static Map<String, Object> getChatCounts(String schema, String username) {
+        List<Map<String, Object>> rows = query(Database.getDatabase(schema), "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE status <> 'sent') AS flagged FROM chat_log WHERE LOWER(username) = LOWER(?)", username);
 
         return rows.getFirst();
     }
 
-    public static Map<String, Object> getStats() {
+    public static Map<String, Object> getStats(String schema) {
         String sql = """
             SELECT
                 (SELECT COUNT(*) FROM penguins) AS players,
@@ -173,7 +169,7 @@ public class ModerationOperations {
                 (SELECT COUNT(*) FROM chat_log WHERE status <> 'sent' AND created_at > NOW() - INTERVAL '24 hours') AS flagged_today
         """;
 
-        return query(sql).getFirst();
+        return query(Database.getDatabase(schema), sql).getFirst();
     }
 
     public static void addLogin(int penguinId, String username, String ip) {
@@ -184,21 +180,21 @@ public class ModerationOperations {
         update(Database.getDatabase(schema), "INSERT INTO login_history (penguin_id, username, ip) VALUES (?, ?, ?)", penguinId, username, ip);
     }
 
-    public static List<Map<String, Object>> getLogins(int penguinId) {
-        return query("SELECT id, ip, logged_in_at AS created_at FROM login_history WHERE penguin_id = ? ORDER BY id DESC LIMIT 100", penguinId);
+    public static List<Map<String, Object>> getLogins(String schema, int penguinId) {
+        return query(Database.getDatabase(schema), "SELECT id, ip, logged_in_at AS created_at FROM login_history WHERE penguin_id = ? ORDER BY id DESC LIMIT 100", penguinId);
     }
 
-    public static Map<String, Object> getLoginCounts(int penguinId) {
+    public static Map<String, Object> getLoginCounts(String schema, int penguinId) {
         String sql = """
             SELECT COUNT(*) AS total, COUNT(DISTINCT ip) AS ips,
             COUNT(*) FILTER (WHERE logged_in_at > NOW() - INTERVAL '7 days') AS week
             FROM login_history WHERE penguin_id = ?
         """;
 
-        return query(sql, penguinId).getFirst();
+        return query(Database.getDatabase(schema), sql, penguinId).getFirst();
     }
 
-    public static List<Map<String, Object>> getSameIpPenguins(int penguinId) {
+    public static List<Map<String, Object>> getSameIpPenguins(String schema, int penguinId) {
         String sql = """
             SELECT p.id, p.username, p.color, %s, MAX(other.logged_in_at) AS last_seen, ARRAY_TO_STRING(ARRAY_AGG(DISTINCT other.ip), ', ') AS ips
             FROM login_history mine
@@ -209,7 +205,7 @@ public class ModerationOperations {
             ORDER BY last_seen DESC LIMIT 30
         """.formatted(PENGUIN_ITEMS);
 
-        return query(sql, penguinId);
+        return query(Database.getDatabase(schema), sql, penguinId);
     }
 
     private static List<Map<String, Object>> query(String sql, Object... values) {
