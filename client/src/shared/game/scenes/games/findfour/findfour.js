@@ -1,41 +1,20 @@
-import { BaseScene } from '../../baseScene.js';
 import { ASSET_TYPES } from '../../../assets/assetTypes.js';
 import { addWidgetDrag } from '../../widgetDrag.js';
+import { FRAME_MS, ROW_TURN, ROW_WAIT, TABLE_FONT, TableGameScene } from '../tables/tableGame.js';
 
 const ASSET_PATH = "/shared/assets/games/findfour";
 const ATLAS = "findfour";
-const FONT = "cpCCFaceFront";
 const WIDTH = 7;
 const HEIGHT = 6;
 const SPACE = 48.6;
-const FRAME_MS = 1000 / 24;
-const OVER_DELAY = 1500;
-const SPIN_FRAMES = 20;
 
 // coin y per frame of the original coindrop clip, frame 1 is above the board
 const DROP_Y = [-40, 0, 48, 98, 146, 194, 242];
 
-const ROW_EMPTY = 0;
-const ROW_WAIT = 4;
-const ROW_TURN = 14;
-const NAME_COLORS = { [ROW_WAIT]: "#d5f1ff", [ROW_TURN]: "#ffffff" };
-
-export class FindFourScene extends BaseScene {
+export class FindFourScene extends TableGameScene {
 	constructor(key) {
 		super(key);
-	}
-
-	init(data = {}) {
-		super.init(data);
-		this.room = data.room;
-		this.table = data.table;
-		this.seat = data.seat;
-		this.names = data.names ?? ["", ""];
-		this.board = data.board ?? [];
-		this.turn = data.turn ?? 0;
-		this.started = data.started ?? false;
-		this.over = false;
-		this.closed = false;
+		this.nameColors = { [ROW_WAIT]: "#d5f1ff", [ROW_TURN]: "#ffffff" };
 	}
 
 	preloadContent() {
@@ -49,8 +28,8 @@ export class FindFourScene extends BaseScene {
 		this.assetManager.load({
 			scene: this,
 			type: ASSET_TYPES.FONT,
-			name: FONT,
-			paths: [`/shared/assets/fonts/${FONT}.ttf`]
+			name: TABLE_FONT,
+			paths: [`/shared/assets/fonts/${TABLE_FONT}.ttf`]
 		});
 
 		this.load.audio("findfour_drop", `${ASSET_PATH}/findfour_drop.mp3`);
@@ -59,7 +38,7 @@ export class FindFourScene extends BaseScene {
 	}
 
 	createContent() {
-		this.createAnimations();
+		const spin = this.createSpinAnimation(ATLAS);
 
 		// fourBackground
 		const fourBackground = this.add.image(0, 0, ATLAS, "background");
@@ -69,20 +48,20 @@ export class FindFourScene extends BaseScene {
 
 		// fourSpinner0
 		const fourSpinner0 = this.add.sprite(78.9, 436, ATLAS, "spinner:0");
-		fourSpinner0.play("findfour_spin");
+		fourSpinner0.play(spin);
 
 		// fourName0
-		const fourName0 = this.add.text(122.8, 415, "", { fontFamily: FONT, fontSize: "32px", color: "#ffffff" });
+		const fourName0 = this.add.text(122.8, 415, "", { fontFamily: TABLE_FONT, fontSize: "32px", color: "#ffffff" });
 
 		// fourPlayer1
 		const fourPlayer1 = this.add.image(0, 0, ATLAS, "player1:0");
 
 		// fourSpinner1
 		const fourSpinner1 = this.add.sprite(78.9, 496, ATLAS, "spinner:0");
-		fourSpinner1.play("findfour_spin");
+		fourSpinner1.play(spin);
 
 		// fourName1
-		const fourName1 = this.add.text(122.8, 475, "", { fontFamily: FONT, fontSize: "32px", color: "#ffffff" });
+		const fourName1 = this.add.text(122.8, 475, "", { fontFamily: TABLE_FONT, fontSize: "32px", color: "#ffffff" });
 
 		// fourGame
 		const fourGame = this.add.container(58, 98);
@@ -121,7 +100,7 @@ export class FindFourScene extends BaseScene {
 
 		// Setting all interactives sprites starts here
 		fourBackground.setInteractive({ pixelPerfect: true });
-		fourCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		this.bindCloseButton(fourCloseButton);
 		for(let idx = 0; idx < WIDTH; idx++) {
 			const column = this.add.zone(idx * SPACE - 23, -54, 46, 320).setOrigin(0, 0);
 			column.setInteractive({ useHandCursor: true });
@@ -131,23 +110,6 @@ export class FindFourScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		fourCloseButton.on("pointerover", () => {
-			fourCloseButton.setFrame("close/over");
-		});
-
-		fourCloseButton.on("pointerout", () => {
-			fourCloseButton.setFrame("close/up");
-		});
-
-		fourCloseButton.on("pointerdown", () => {
-			fourCloseButton.setFrame("close/down");
-		});
-
-		fourCloseButton.on("pointerup", () => {
-			fourCloseButton.setFrame("close/up");
-			this.clickClose();
-		});
-
 		this.columns.forEach((column, idx) => {
 			column.on("pointerover", () => {
 				this.hover.x = idx * SPACE;
@@ -173,19 +135,6 @@ export class FindFourScene extends BaseScene {
 		}
 
 		this.sceneManager.sendToTop(this.scene.key);
-	}
-
-	createAnimations() {
-		if(this.anims.exists("findfour_spin")) {
-			return;
-		}
-
-		this.anims.create({
-			key: "findfour_spin",
-			frames: this.anims.generateFrameNames(ATLAS, { prefix: "spinner:", start: 0, end: SPIN_FRAMES - 1 }),
-			frameRate: 24,
-			repeat: -1
-		});
 	}
 
 	setupBoard() {
@@ -226,10 +175,6 @@ export class FindFourScene extends BaseScene {
 		});
 	}
 
-	isMyTurn() {
-		return this.started && !this.over && this.seat === this.turn;
-	}
-
 	isColumnFull(x) {
 		return this.board[x * HEIGHT] > 0;
 	}
@@ -248,77 +193,23 @@ export class FindFourScene extends BaseScene {
 	}
 
 	setTurn(turn) {
-		this.turn = turn;
-		this.setRow(0, turn === 0 ? ROW_TURN : ROW_WAIT);
-		this.setRow(1, turn === 1 ? ROW_TURN : ROW_WAIT);
+		super.setTurn(turn);
 		this.hover.visible = this.hover.visible && this.isMyTurn();
 		if(this.seat >= 0) {
 			this.hover.setFrame(`coin${this.seat + 1}`);
 		}
 	}
 
-	setRow(seat, frame) {
-		const row = this.rows[seat];
-		const name = this.names[seat];
-		const shown = name !== "" ? frame : ROW_EMPTY;
-		row.art.setFrame(`${row.prefix}:${shown}`);
-		row.name.visible = shown !== ROW_EMPTY;
-		row.spinner.visible = shown === ROW_EMPTY;
-		row.name.setText(name.toUpperCase());
-		row.name.setColor(NAME_COLORS[shown] ?? "#ffffff");
-	}
-
-	updateRows() {
-		this.setRow(0, ROW_WAIT);
-		this.setRow(1, ROW_WAIT);
-	}
-
-	receiveUpdate(packet) {
-		this.names[packet.seat] = packet.name;
-		this.updateRows();
-	}
-
-	receiveStart() {
-		this.started = true;
-		this.setTurn(0);
-	}
-
 	receiveMove(packet) {
 		this.dropCoin(packet.seat + 1, packet.x, packet.y);
 	}
 
-	receiveOver(packet) {
-		this.over = true;
+	onGameOver(packet) {
 		this.hover.visible = false;
 		if(!packet.draw) {
 			this.sound.play("findfour_win", { volume: 0.5 });
 		}
 
-		this.time.delayedCall(OVER_DELAY, () => this.close(false));
-	}
-
-	receiveClose(packet) {
-		this.over = true;
-		this.showQuitMessage(`${packet.name} has left the game.`);
-		this.close(false);
-	}
-
-	clickClose() {
-		if(!this.started || this.over || this.seat < 0) {
-			this.close(!this.over);
-			return;
-		}
-
-		this.askQuit(() => this.close(true));
-	}
-
-	close(sendLeave) {
-		if(this.closed) {
-			return;
-		}
-
-		this.closed = true;
-		this.leaveTable(sendLeave);
-		this.sceneManager.stop(this.scene.key);
+		this.closeLater();
 	}
 }

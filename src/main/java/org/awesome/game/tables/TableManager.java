@@ -15,16 +15,19 @@ import java.util.Optional;
 public class TableManager {
     private static final String LODGE = "SkiLodgeScene";
     private static final String ATTIC = "AtticScene";
+    private static final String BOOK = "BookRoomScene";
 
     private static final Map<GameWorld, TableWorld> worlds = new EnumMap<>(GameWorld.class);
 
     static {
         for(GameWorld world : GameWorld.values()) {
             TableWorld state = new TableWorld();
-            state.add(LODGE, 205, 206, 207);
-            state.add(ATTIC, 200, 201, 202, 203);
+            state.add(LODGE, FourTable::new, 205, 206, 207);
+            state.add(ATTIC, FourTable::new, 200, 201, 202, 203);
+            state.add(BOOK, MancalaTable::new, 100, 101, 103, 104);
             if(world == GameWorld.OLD) {
-                state.add(ATTIC, 204);
+                state.add(ATTIC, FourTable::new, 204);
+                state.add(BOOK, MancalaTable::new, 102);
             }
 
             worlds.put(world, state);
@@ -33,7 +36,7 @@ public class TableManager {
 
     public static synchronized Map<String, Object> getTables(GameWorld world, String roomName) {
         Map<String, Object> ret = new LinkedHashMap<>();
-        for(FourTable table : worlds.get(world).tables().values()) {
+        for(Table table : worlds.get(world).tables().values()) {
             if(table.room().equals(roomName)) {
                 ret.put(String.valueOf(table.id()), table.count());
             }
@@ -44,7 +47,7 @@ public class TableManager {
 
     public static synchronized void joinTable(GameWorld world, String username, int id, SimpMessagingTemplate messagingTemplate) {
         TableWorld state = worlds.get(world);
-        FourTable table = state.tables().get(id);
+        Table table = state.tables().get(id);
         Room room = world.getRoomManager().getRoomByPlayerUsername(username);
         if(table == null || room == null || !room.getRoomName().equals(table.room()) || state.members().containsKey(username)) {
             return;
@@ -71,7 +74,7 @@ public class TableManager {
 
     public static synchronized void leaveTable(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
         TableWorld state = worlds.get(world);
-        FourTable table = state.members().remove(username);
+        Table table = state.members().remove(username);
         if(table == null) {
             return;
         }
@@ -96,26 +99,25 @@ public class TableManager {
         broadcastTable(world, table, messagingTemplate);
     }
 
-    public static synchronized void sendMove(GameWorld world, String username, int column, SimpMessagingTemplate messagingTemplate) {
-        FourTable table = worlds.get(world).members().get(username);
+    public static synchronized void sendMove(GameWorld world, String username, int value, SimpMessagingTemplate messagingTemplate) {
+        Table table = worlds.get(world).members().get(username);
         if(table == null) {
             return;
         }
 
-        int seat = table.seatOf(username);
-        int row = table.drop(seat, column);
-        if(row < 0) {
+        Map<String, Object> move = table.move(table.seatOf(username), value);
+        if(move == null) {
             return;
         }
 
-        sendToTable(world, table, null, "table_move", Map.of("seat", seat, "x", column, "y", row), messagingTemplate);
+        sendToTable(world, table, null, "table_move", move, messagingTemplate);
 
-        boolean win = table.isWin(column, row);
-        if(!win && !table.isFull()) {
+        Map<String, Object> result = table.getResult();
+        if(result == null) {
             return;
         }
 
-        sendToTable(world, table, null, "table_over", Map.of("draw", !win), messagingTemplate);
+        sendToTable(world, table, null, "table_over", result, messagingTemplate);
         closeTable(world, table, messagingTemplate);
     }
 
@@ -123,8 +125,8 @@ public class TableManager {
         leaveTable(world, username, messagingTemplate);
     }
 
-    private static void closeTable(GameWorld world, FourTable table, SimpMessagingTemplate messagingTemplate) {
-        Map<String, FourTable> members = worlds.get(world).members();
+    private static void closeTable(GameWorld world, Table table, SimpMessagingTemplate messagingTemplate) {
+        Map<String, Table> members = worlds.get(world).members();
         for(String member : table.members()) {
             members.remove(member);
         }
@@ -133,7 +135,7 @@ public class TableManager {
         broadcastTable(world, table, messagingTemplate);
     }
 
-    private static void sendJoin(GameWorld world, String username, FourTable table, int seat, SimpMessagingTemplate messagingTemplate) {
+    private static void sendJoin(GameWorld world, String username, Table table, int seat, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> ret = new HashMap<>();
         ret.put("table", table.id());
         ret.put("seat", seat);
@@ -144,7 +146,7 @@ public class TableManager {
         messagingTemplate.convertAndSendToUser(world.getUser(username), "/queue/join_table", ret);
     }
 
-    private static void sendToTable(GameWorld world, FourTable table, String skip, String queue, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
+    private static void sendToTable(GameWorld world, Table table, String skip, String queue, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
         List<String> members = table.members();
         for(String member : members) {
             if(member.equals(skip)) {
@@ -155,7 +157,7 @@ public class TableManager {
         }
     }
 
-    private static void broadcastTable(GameWorld world, FourTable table, SimpMessagingTemplate messagingTemplate) {
+    private static void broadcastTable(GameWorld world, Table table, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> update = new HashMap<>();
         update.put("room", table.room());
         update.put("table", table.id());

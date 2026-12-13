@@ -6,7 +6,7 @@ import { SCENE_ROOM_ATTIC, SCENE_ROOM_BOX_DIMENSION, SCENE_ROOM_SKI_LODGE } from
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { ATTIC_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { preloadFourTables } from "../../../../../../shared/game/tables/fourTables.js";
+import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
 import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
 
 const ROOM_SOUNDS = [
@@ -63,7 +63,7 @@ export class AtticScene extends RoomScene {
 			"paths": [`assets/world/rooms/attic/${ATTIC_ROOM_MUSIC}.mp3`]
 		});
 
-		preloadFourTables(this);
+		preloadTables(this);
 	}
 
 	createContent() {
@@ -705,7 +705,7 @@ export class AtticScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		setupTables(this, "modern_attic", { 200: atticTable20022, 201: atticTable20122, 202: atticTable20222, 203: atticTable20322 });
+		setupTables(this, "modern_attic", { 200: atticTable20022, 201: atticTable20122, 202: atticTable20222, 203: atticTable20322 }, "four");
 
 		this.audioManager.play(ATTIC_ROOM_MUSIC);
 

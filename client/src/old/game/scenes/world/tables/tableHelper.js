@@ -1,10 +1,12 @@
 import { ClientPenguin } from "../../../penguin/clientPenguin.js";
 import { closePrompt, showPrompt } from "../../prompt/promptHelper.js";
-import { askJoinFourTable, setupFourTables } from "../../../../../shared/game/tables/fourTables.js";
+import { askJoinTable, setupRoomTables } from "../../../../../shared/game/tables/roomTables.js";
 import { sendGetTablesPacket, sendJoinTablePacket, sendLeaveTablePacket } from "../../../../network/packets/world/tablePacket.js";
-import { SCENE_GAME_FIND_FOUR } from "../../sceneNames.js";
+import { SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA } from "../../sceneNames.js";
 
-// seat and done spots from the Oct 2011 lodge/attic table clips
+const GAME_SCENES = { four: SCENE_GAME_FIND_FOUR, mancala: SCENE_GAME_MANCALA };
+
+// seat and done spots from the Oct 2011 lodge/attic/book table clips
 const TABLES = {
     200: { table: [600.9, 633.5], seats: [[539.4, 592.2], [649.5, 664.9]], done: [[474.9, 669.6], [591.3, 725.5]], poses: ["bottom_right", "top_left"] },
     201: { table: [860.9, 593.5], seats: [[804.4, 548.5], [904.6, 613.7]], done: [[750.6, 619.8], [872.3, 658.4]], poses: ["bottom_right", "top_left"] },
@@ -13,14 +15,20 @@ const TABLES = {
     204: { table: [1140.9, 813.5], seats: [[1071.8, 824.6], [1201, 772.2]], done: [[1110.4, 875.7], [1239.8, 855.7]], poses: ["top_right", "bottom_left"] },
     205: { table: [600.9, 513.5], seats: [[539.4, 472.2], [649.5, 544.9]], done: [[474.9, 549.6], [591.3, 605.5]], poses: ["bottom_right", "top_left"] },
     206: { table: [620.9, 793.5], seats: [[636.3, 751.8], [533.4, 813.7]], done: [[687.4, 819.8], [565.7, 858.4]], poses: ["bottom_left", "top_right"] },
-    207: { table: [1020.9, 813.5], seats: [[951.8, 824.6], [1081, 772.2]], done: [[990.4, 875.7], [1119.8, 855.7]], poses: ["top_right", "bottom_left"] }
+    207: { table: [1020.9, 813.5], seats: [[951.8, 824.6], [1081, 772.2]], done: [[990.4, 875.7], [1119.8, 855.7]], poses: ["top_right", "bottom_left"] },
+    100: { table: [642.6, 449.4], seats: [[582.6, 409.4], [702.6, 481.4]], done: [[542.6, 489.4], [622.6, 541.4]], poses: ["bottom_right", "top_left"] },
+    101: { table: [942.6, 449.4], seats: [[882.6, 409.4], [1002.6, 481.4]], done: [[842.6, 489.4], [922.6, 541.4]], poses: ["bottom_right", "top_left"] },
+    102: { table: [422.6, 649.4], seats: [[362.6, 609.4], [482.6, 681.4]], done: [[322.6, 689.4], [402.6, 741.4]], poses: ["bottom_right", "top_left"] },
+    103: { table: [795.3, 684.5], seats: [[735.2, 644.4], [855.2, 716.4]], done: [[695.2, 724.4], [775.2, 776.4]], poses: ["bottom_right", "top_left"] },
+    104: { table: [1202.6, 749.4], seats: [[1142.6, 709.4], [1262.6, 781.4]], done: [[1102.6, 789.4], [1182.6, 841.4]], poses: ["bottom_right", "top_left"] }
 };
 
-function createApi(prefix) {
+function createApi(prefix, game) {
     return {
         prefix: prefix,
+        game: game,
         tables: TABLES,
-        gameScene: SCENE_GAME_FIND_FOUR,
+        gameScene: GAME_SCENES[game],
         walkTo: (scene, x, y, onArrive) => scene.roomMouseMovement.walkTo(x, y, onArrive),
         lock: (scene, locked) => {
             scene.roomMouseMovement.locked = locked;
@@ -38,8 +46,8 @@ function createApi(prefix) {
     };
 }
 
-export function setupTables(scene, prefix, art) {
-    setupFourTables(scene, createApi(prefix), art);
+export function setupTables(scene, prefix, art, game) {
+    setupRoomTables(scene, createApi(prefix, game), art);
 }
 
 export function onTableClick(scene, id) {
@@ -48,5 +56,5 @@ export function onTableClick(scene, id) {
     }
 
     const [x, y] = TABLES[id].table;
-    scene.roomMouseMovement.walkTo(x, y, () => askJoinFourTable(scene, id));
+    scene.roomMouseMovement.walkTo(x, y, () => askJoinTable(scene, id));
 }

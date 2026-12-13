@@ -19,6 +19,7 @@ import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
 import { SledRacingScene } from "./games/sledracing/sledracing.js";
 import { FindFourScene } from "./games/findfour/findfour.js";
+import { MancalaScene } from "./games/mancala/mancala.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
@@ -241,5 +242,6 @@ export const classScenes = {
     "puffleroundupscene": PuffleRoundupScene,
     "sledracingscene": SledRacingScene,
     "findfourscene": FindFourScene,
+    "mancalascene": MancalaScene,
     "aquagrabberscene": AquaGrabberScene
 };

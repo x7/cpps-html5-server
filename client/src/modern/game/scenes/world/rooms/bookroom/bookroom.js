@@ -5,7 +5,8 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
+import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
 
 const ROOM_SOUNDS = [
 	"bookroom_sfx_BookClose.mp3",
@@ -54,6 +55,8 @@ export class BookRoomScene extends RoomScene {
 				paths: ["assets/world/rooms/bookroom/" + file]
 			});
 		}
+
+		preloadTables(this);
 	}
 
 	createContent() {
@@ -581,23 +584,19 @@ export class BookRoomScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_COFFEE_SHOP, 1270, 630);
 		}]);
 		this.triggers.push([bookroomTable100GameTrigger, () => {
-			onGameTrigger(this, "bookroom_table100_game_trigger");
+			onTableTrigger(this, 100);
 		}]);
 
 		this.triggers.push([bookroomTable101GameTrigger, () => {
-			onGameTrigger(this, "bookroom_table101_game_trigger");
-		}]);
-
-		this.triggers.push([bookroomTable102GameTrigger, () => {
-			onGameTrigger(this, "bookroom_table102_game_trigger");
+			onTableTrigger(this, 101);
 		}]);
 
 		this.triggers.push([bookroomTable103GameTrigger, () => {
-			onGameTrigger(this, "bookroom_table103_game_trigger");
+			onTableTrigger(this, 103);
 		}]);
 
 		this.triggers.push([bookroomTable104GameTrigger, () => {
-			onGameTrigger(this, "bookroom_table104_game_trigger");
+			onTableTrigger(this, 104);
 		}]);
 		// Setting triggers ends here
 
@@ -696,6 +695,22 @@ export class BookRoomScene extends RoomScene {
 			this.audioManager.play("bookroom_sfx_BookClose");
 		});
 
+		bookroomGameBtn.on("pointerup", () => {
+			onTableClick(this, 101);
+		});
+
+		bookroomGameBtn2.on("pointerup", () => {
+			onTableClick(this, 100);
+		});
+
+		bookroomGameBtn4.on("pointerup", () => {
+			onTableClick(this, 104);
+		});
+
+		bookroomGameBtn5.on("pointerup", () => {
+			onTableClick(this, 103);
+		});
+
 		bookroomMancalaBtn.on("pointerup", () => {
 			// TODO: showContent("mancala_help")
 		});
@@ -712,6 +727,8 @@ export class BookRoomScene extends RoomScene {
 			// TODO: showContent("ugc_wall")
 		});
 		// All interactive events end here
+
+		setupTables(this, "modern_book", { 100: bookroomTable100, 101: bookroomTable101, 103: bookroomTable103, 104: bookroomTable104 }, "mancala");
 
 		super.createContent(this);
 	}

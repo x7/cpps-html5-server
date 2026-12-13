@@ -143,6 +143,7 @@ export const SCENE_GAME_ICE_FISHING = "IceFishingScene";
 export const SCENE_GAME_HYDRO_HOPPER = "HydroHopperScene";
 export const SCENE_GAME_SLED_RACING = "SledRacingScene";
 export const SCENE_GAME_FIND_FOUR = "FindFourScene";
+export const SCENE_GAME_MANCALA = "MancalaScene";
 export const SCENE_GAME_DANCE_CONTEST = "DanceContestScene";
 export const SCENE_GAME_CATCHIN_WAVES = "CatchinWavesScene";
 export const SCENE_GAME_PUFFLE_RESCUE = "PuffleRescueScene";

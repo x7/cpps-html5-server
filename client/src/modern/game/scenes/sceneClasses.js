@@ -148,6 +148,7 @@ import { IglooScene } from "./world/rooms/igloo/igloo.js";
 import { BackyardScene } from "./world/rooms/backyard/backyard.js";
 import { SledRacingScene } from "./games/sledracing/sledracing.js";
 import { FindFourScene } from "./games/findfour/findfour.js";
+import { MancalaScene } from "./games/mancala/mancala.js";
 import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
 
 export const classScenes = {
@@ -164,6 +165,7 @@ export const classScenes = {
     "hydrohopperscene": HydroHopperScene,
     "sledracingscene": SledRacingScene,
     "findfourscene": FindFourScene,
+    "mancalascene": MancalaScene,
     "interfacewaddlescene": InterfaceWaddleScene,
     "dancecontestscene": DanceContestScene,
     "catchinwavesscene": CatchinWavesScene,

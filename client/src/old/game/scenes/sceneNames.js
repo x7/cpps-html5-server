@@ -122,4 +122,5 @@ export const SCENE_GAME_PIZZATRON = "PizzatronScene";
 export const SCENE_GAME_PUFFLE_ROUNDUP = "PuffleRoundupScene";
 export const SCENE_GAME_SLED_RACING = "SledRacingScene";
 export const SCENE_GAME_FIND_FOUR = "FindFourScene";
+export const SCENE_GAME_MANCALA = "MancalaScene";
 export const SCENE_GAME_AQUA_GRABBER = "AquaGrabberScene";

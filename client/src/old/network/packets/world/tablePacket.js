@@ -1,13 +1,15 @@
 import { PACKET_GET_TABLES, PACKET_JOIN_TABLE, PACKET_LEAVE_TABLE, PACKET_TABLE_MOVE } from "../../packetTypes.js";
 import { getRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
-import { createFourGameQueues, onJoinFourTable, updateFourTable } from "../../../../shared/game/tables/fourTables.js";
+import { createTableGameQueues, onJoinTable, updateRoomTable } from "../../../../shared/game/tables/roomTables.js";
 import { getSceneManager } from "../../../main.js";
-import { SCENE_GAME_FIND_FOUR } from "../../../game/scenes/sceneNames.js";
+import { SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA } from "../../../game/scenes/sceneNames.js";
+
+const GAME_SCENES = [SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA];
 
 function getTableRoom(packet) {
     const room = getRoom();
-    if(room?.fourTables == null) {
+    if(room?.roomTables == null) {
         return null;
     }
 
@@ -26,7 +28,7 @@ export function receiveGetTablesPacket(response) {
     }
 
     for(const [id, count] of Object.entries(packet.tables)) {
-        updateFourTable(room, id, count);
+        updateRoomTable(room, id, count);
     }
 }
 
@@ -37,7 +39,7 @@ export function receiveUpdateTablePacket(response) {
         return;
     }
 
-    updateFourTable(room, packet.table, packet.count);
+    updateRoomTable(room, packet.table, packet.count);
 }
 
 export function receiveJoinTablePacket(response) {
@@ -47,22 +49,23 @@ export function receiveJoinTablePacket(response) {
         return;
     }
 
-    onJoinFourTable(room, packet);
+    onJoinTable(room, packet);
 }
 
-function getFourScene() {
+function getGameScene() {
     const sceneManager = getSceneManager();
-    if(!sceneManager.isActive(SCENE_GAME_FIND_FOUR)) {
+    const key = GAME_SCENES.find((name) => sceneManager.isActive(name));
+    if(key == null) {
         return null;
     }
 
-    return sceneManager.get(SCENE_GAME_FIND_FOUR);
+    return sceneManager.get(key);
 }
 
 export const TABLE_QUEUES = {
     "get_tables": receiveGetTablesPacket,
     "join_table": receiveJoinTablePacket,
-    ...createFourGameQueues(getFourScene, parsePacket)
+    ...createTableGameQueues(getGameScene, parsePacket)
 };
 
 export function sendGetTablesPacket(room) {
@@ -77,6 +80,6 @@ export function sendLeaveTablePacket() {
     sendGatewayPacket(PACKET_LEAVE_TABLE);
 }
 
-export function sendTableMovePacket(column) {
-    sendGatewayPacket(PACKET_TABLE_MOVE, { "column": column });
+export function sendTableMovePacket(move) {
+    sendGatewayPacket(PACKET_TABLE_MOVE, { "move": move });
 }

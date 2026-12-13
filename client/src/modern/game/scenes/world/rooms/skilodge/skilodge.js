@@ -7,7 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_LODGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
-import { preloadFourTables } from "../../../../../../shared/game/tables/fourTables.js";
+import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
 import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
 
 const ROOM_SOUNDS = [
@@ -69,7 +69,7 @@ export class SkiLodgeScene extends RoomScene {
 			"paths": [`assets/world/rooms/skilodge/${SKI_LODGE_ROOM_MUSIC}.mp3`]
 		});
 
-		preloadFourTables(this);
+		preloadTables(this);
 	}
 
 	createContent() {
@@ -692,7 +692,7 @@ export class SkiLodgeScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		setupTables(this, "modern_lodge", { 205: skilodgeTable20522, 206: skilodgeTable20622, 207: skilodgeTable20722 });
+		setupTables(this, "modern_lodge", { 205: skilodgeTable20522, 206: skilodgeTable20622, 207: skilodgeTable20722 }, "four");
 
 		this.audioManager.play(SKI_LODGE_ROOM_MUSIC);
 

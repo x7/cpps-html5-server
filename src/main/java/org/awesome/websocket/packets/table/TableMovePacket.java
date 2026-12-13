@@ -15,7 +15,7 @@ import java.util.Map;
 public class TableMovePacket extends WaddlePacket {
     @Override
     protected void handle(GameWorld world, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        int column = ((Number) data.get("column")).intValue();
-        TableManager.sendMove(world, username, column, messagingTemplate);
+        int move = ((Number) data.get("move")).intValue();
+        TableManager.sendMove(world, username, move, messagingTemplate);
     }
 }

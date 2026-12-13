@@ -3,7 +3,8 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_CLOSEUP_MANCALA_HELP } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
-import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { preloadTables } from '../../../../../../shared/game/tables/roomTables.js';
+import { onTableClick, setupTables } from '../../tables/tableHelper.js';
 import { addHint } from '../../../hintHelper.js';
 
 export class BookRoomScene extends RoomScene {
@@ -38,6 +39,8 @@ export class BookRoomScene extends RoomScene {
 			name: "book_music",
 			paths: ["assets/world/rooms/book/book_music.mp3"]
 		});
+
+		preloadTables(this);
 	}
 
 	createContent() {
@@ -535,23 +538,23 @@ export class BookRoomScene extends RoomScene {
 			showFeatureNotAdded();
 		});
 		bookGameBtn.on("pointerup", () => {
-			onGameTrigger(this, "mancala");
+			onTableClick(this, 101);
 		});
 
 		bookGameBtn2.on("pointerup", () => {
-			onGameTrigger(this, "mancala");
+			onTableClick(this, 100);
 		});
 
 		bookGameBtn3.on("pointerup", () => {
-			onGameTrigger(this, "mancala");
+			onTableClick(this, 102);
 		});
 
 		bookGameBtn4.on("pointerup", () => {
-			onGameTrigger(this, "mancala");
+			onTableClick(this, 104);
 		});
 
 		bookGameBtn5.on("pointerup", () => {
-			onGameTrigger(this, "mancala");
+			onTableClick(this, 103);
 		});
 
 		bookGameBtn2.on("pointerover", () => {
@@ -594,6 +597,8 @@ export class BookRoomScene extends RoomScene {
 			bookTable104States.setFrame("bookTable104States0001");
 		});
 		// All interactive events end here
+
+		setupTables(this, "old_book", { 100: bookTable100States, 101: bookTable101States, 102: bookTable102States, 103: bookTable103States, 104: bookTable104States }, "mancala");
 
 		this.playMusic("book_music");
 

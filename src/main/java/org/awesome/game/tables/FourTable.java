@@ -2,115 +2,22 @@ package org.awesome.game.tables;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
 
-public class FourTable {
-    public static final int WIDTH = 7;
-    public static final int HEIGHT = 6;
-
+public class FourTable extends Table {
+    private static final int WIDTH = 7;
+    private static final int HEIGHT = 6;
     private static final int[][] LINES = { { 0, 1 }, { 1, 0 }, { 1, 1 }, { -1, 1 } };
 
-    private final int id;
-    private final String room;
-    private final String[] seats = new String[2];
-    private final String[] names = new String[2];
-    private final Set<String> spectators = new LinkedHashSet<>();
     private final int[][] board = new int[WIDTH][HEIGHT];
-    private int turn;
-    private boolean started;
+    private Map<String, Object> result;
 
     public FourTable(int id, String room) {
-        this.id = id;
-        this.room = room;
+        super(id, room);
     }
 
-    public int id() {
-        return id;
-    }
-
-    public String room() {
-        return room;
-    }
-
-    public boolean isStarted() {
-        return started;
-    }
-
-    public int sit(String username, String displayName) {
-        if(started) {
-            return -1;
-        }
-
-        for(int seat = 0; seat < seats.length; seat++) {
-            if(seats[seat] == null) {
-                seats[seat] = username;
-                names[seat] = displayName;
-                started = seats[0] != null && seats[1] != null;
-                return seat;
-            }
-        }
-
-        return -1;
-    }
-
-    public void watch(String username) {
-        spectators.add(username);
-    }
-
-    public int seatOf(String username) {
-        return Arrays.asList(seats).indexOf(username);
-    }
-
-    public String nameOf(int seat) {
-        return names[seat];
-    }
-
-    public void stand(String username) {
-        spectators.remove(username);
-        int seat = seatOf(username);
-        if(seat < 0) {
-            return;
-        }
-
-        seats[seat] = null;
-        names[seat] = null;
-    }
-
-    public int count() {
-        int ret = 0;
-        for(String seat : seats) {
-            if(seat != null) {
-                ret++;
-            }
-        }
-
-        return ret;
-    }
-
-    public List<String> members() {
-        List<String> ret = new ArrayList<>();
-        for(String seat : seats) {
-            if(seat != null) {
-                ret.add(seat);
-            }
-        }
-
-        ret.addAll(spectators);
-
-        return ret;
-    }
-
-    public List<String> getNames() {
-        List<String> ret = new ArrayList<>();
-        for(String name : names) {
-            ret.add(name == null ? "" : name);
-        }
-
-        return ret;
-    }
-
+    @Override
     public List<Integer> getBoard() {
         List<Integer> ret = new ArrayList<>();
         for(int[] column : board) {
@@ -122,28 +29,37 @@ public class FourTable {
         return ret;
     }
 
-    public int getTurn() {
-        return turn;
-    }
-
-    // returns the row the coin landed in, -1 if the move isn't allowed
-    public int drop(int seat, int column) {
-        if(!started || seat != turn || column < 0 || column >= WIDTH) {
-            return -1;
+    @Override
+    protected Map<String, Object> play(int seat, int column) {
+        if(column < 0 || column >= WIDTH) {
+            return null;
         }
 
-        for(int row = HEIGHT - 1; row >= 0; row--) {
-            if(board[column][row] == 0) {
-                board[column][row] = seat + 1;
-                turn = 1 - turn;
-                return row;
-            }
+        int row = HEIGHT - 1;
+        while(row >= 0 && board[column][row] != 0) {
+            row--;
         }
 
-        return -1;
+        if(row < 0) {
+            return null;
+        }
+
+        board[column][row] = seat + 1;
+        turn = 1 - turn;
+        boolean win = isWin(column, row);
+        if(win || isFull()) {
+            result = Map.of("draw", !win);
+        }
+
+        return Map.of("seat", seat, "x", column, "y", row);
     }
 
-    public boolean isWin(int x, int y) {
+    @Override
+    public Map<String, Object> getResult() {
+        return result;
+    }
+
+    private boolean isWin(int x, int y) {
         int coin = board[x][y];
         for(int[] line : LINES) {
             int dx = line[0];
@@ -168,7 +84,7 @@ public class FourTable {
         return false;
     }
 
-    public boolean isFull() {
+    private boolean isFull() {
         for(int[] column : board) {
             if(column[0] == 0) {
                 return false;
@@ -186,15 +102,12 @@ public class FourTable {
         return board[x][y] == coin;
     }
 
-    public void reset() {
-        Arrays.fill(seats, null);
-        Arrays.fill(names, null);
-        spectators.clear();
+    @Override
+    protected void clearBoard() {
         for(int[] column : board) {
             Arrays.fill(column, 0);
         }
 
-        turn = 0;
-        started = false;
+        result = null;
     }
 }

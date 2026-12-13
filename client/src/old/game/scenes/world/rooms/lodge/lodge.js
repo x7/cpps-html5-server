@@ -5,7 +5,7 @@ import { SCENE_CATALOG_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE, SCENE_ROOM
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { addHint } from '../../../hintHelper.js';
-import { preloadFourTables } from '../../../../../../shared/game/tables/fourTables.js';
+import { preloadTables } from '../../../../../../shared/game/tables/roomTables.js';
 import { onTableClick, setupTables } from '../../tables/tableHelper.js';
 
 export class SkiLodgeScene extends RoomScene {
@@ -41,7 +41,7 @@ export class SkiLodgeScene extends RoomScene {
 			paths: ["assets/world/rooms/lodge/lodge_music.mp3"]
 		});
 
-		preloadFourTables(this);
+		preloadTables(this);
 	}
 
 	createContent() {
@@ -542,7 +542,7 @@ export class SkiLodgeScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		setupTables(this, "old_lodge", { 205: lodgeTable205States, 206: lodgeTable206States, 207: lodgeTable207States });
+		setupTables(this, "old_lodge", { 205: lodgeTable205States, 206: lodgeTable206States, 207: lodgeTable207States }, "four");
 
 		this.playMusic("lodge_music");
 
