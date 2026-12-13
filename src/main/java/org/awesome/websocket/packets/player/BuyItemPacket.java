@@ -8,6 +8,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
+import org.awesome.game.mascots.MascotManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -23,7 +24,7 @@ public class BuyItemPacket implements PacketHandler {
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         Map<String, Object> data = (Map<String, Object>) packet.get("data");
         PlayerPrincipal player = VerifyPacket.getPlayer(data);
-        if(player == null || !(data.get("item_id") instanceof Number number)) {
+        if(player == null) {
             return;
         }
 
@@ -31,7 +32,7 @@ public class BuyItemPacket implements PacketHandler {
         String schema = world.getSchema();
         String roomUsername = world.getUser(VerifyPacket.getPacketUsername(data));
         PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, player.username());
-        ItemData item = InventoryOperations.getItem(schema, number.intValue());
+        ItemData item = getItem(world, data);
         if(penguin == null) {
             return;
         }
@@ -56,6 +57,23 @@ public class BuyItemPacket implements PacketHandler {
         Map<String, Object> response = createResponse(null, item, coins);
         response.put("bought", true);
         send(messagingTemplate, roomUsername, response);
+    }
+
+    private ItemData getItem(GameWorld world, Map<String, Object> data) {
+        if(world == GameWorld.OLD && data.get("mascot") instanceof String mascot) {
+            ItemData background = InventoryOperations.getItem(world.getSchema(), MascotManager.getBackground(mascot));
+            if(background == null) {
+                return null;
+            }
+
+            return new ItemData(background.id(), background.name(), background.type(), 0, false);
+        }
+
+        if(!(data.get("item_id") instanceof Number number)) {
+            return null;
+        }
+
+        return InventoryOperations.getItem(world.getSchema(), number.intValue());
     }
 
     private ErrorKey checkPurchase(String schema, PenguinData penguin, ItemData item) {

@@ -17,7 +17,7 @@ public class PenguinOperations {
 
     public static PenguinData getPenguinByUsername(String schema, String username) {
         String sql = """
-            SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background, membership, membership_badge_status
+            SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background, membership, membership_badge_status, COALESCE(display_name, username) AS display_name
             FROM penguins
             WHERE LOWER(username) = LOWER(?);
         """;
@@ -39,13 +39,14 @@ public class PenguinOperations {
                 int coins = resultSet.getInt(6);
                 boolean member = resultSet.getInt("membership") == 1;
                 int membershipBadge = resultSet.getInt("membership_badge_status");
+                String displayName = resultSet.getString("display_name");
 
                 Map<String, Integer> items = new LinkedHashMap<>();
                 for(String slot : PenguinData.ITEM_SLOTS) {
                     items.put(slot, resultSet.getInt(slot));
                 }
 
-                return new PenguinData(id, penguinUsername, password, email, color, coins, member, membershipBadge, items);
+                return new PenguinData(id, penguinUsername, displayName, password, email, color, coins, member, membershipBadge, items);
             }
         } catch (Exception error) {
             System.out.println(error);

@@ -10,6 +10,8 @@ import { addHint } from '../../hintHelper.js';
 import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu, visitIgloo } from './playerCardHelper.js';
 import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
 import { askAddBuddy, askRemoveBuddy } from '../buddy/buddyHelper.js';
+import { getDisplayName } from '../../../penguin/displayNames.js';
+import { getMascotBackground } from '../../prompt/buyItemHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
 import { SCENE_INTERFACE_PLAYER_CARD } from '../../sceneNames.js';
 import { countStamps } from '../../../../../shared/game/scenes/stampbook/stampbookHelper.js';
@@ -256,7 +258,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 		const playercardItems = this.add.container(0, 0);
 
 		// playercardName
-		const playercardName = this.add.text(443.6, 190, player.username, { fontFamily: "Arial", fontSize: "32px", fontStyle: "bold", color: "#000000" });
+		const playercardName = this.add.text(443.6, 190, getDisplayName(player.username), { fontFamily: "Arial", fontSize: "32px", fontStyle: "bold", color: "#000000" });
 		playercardName.setOrigin(0.5, 0);
 
 		// playercardCoins
@@ -284,6 +286,10 @@ export class InterfacePlayerCardScene extends BaseScene {
 		// playercardBuddyRemove
 		const playercardBuddyRemove = this.add.image(236, 680, "playercard", "playercard/buddyRemove");
 		playercardBuddyRemove.setOrigin(0, 0);
+
+		// playercardBuddyGift
+		const playercardBuddyGift = this.add.image(236, 680, "playercard", "playercard/buddyGift");
+		playercardBuddyGift.setOrigin(0, 0);
 
 		// playercardProfileOff
 		const playercardProfileOff = this.add.image(296, 680, "playercard", "playercard/profileOff");
@@ -356,11 +362,11 @@ export class InterfacePlayerCardScene extends BaseScene {
 			playercardTabClosed,
 			playercardTabOpen,
 			playercardPhoto,
-			playercardBadge,
-			playercardBadgeFree,
 			playercardBody,
 			playercardOutline,
 			playercardItems,
+			playercardBadge,
+			playercardBadgeFree,
 			playercardName,
 			playercardCoins,
 			playercardStamps,
@@ -369,6 +375,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 			playercardBuddyOff,
 			playercardBuddyAdd,
 			playercardBuddyRemove,
+			playercardBuddyGift,
 			playercardProfileOff,
 			playercardProfileOn,
 			playercardHomeOff,
@@ -502,7 +509,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 		this.badge = { member: playercardBadge, free: playercardBadgeFree };
 		this.badgeChevron = playercardBadgeChevron;
 		this.cardActions = {
-			buddy: { Off: playercardBuddyOff, Add: playercardBuddyAdd, Remove: playercardBuddyRemove },
+			buddy: { Off: playercardBuddyOff, Add: playercardBuddyAdd, Remove: playercardBuddyRemove, Gift: playercardBuddyGift },
 			profile: { Off: playercardProfileOff, On: playercardProfileOn },
 			home: { Off: playercardHomeOff, On: playercardHomeOn },
 			mail: { Off: playercardMailOff, On: playercardMailOn },
@@ -522,6 +529,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 		playercardBackgroundOther.setInteractive({ pixelPerfect: true });
 		playercardBuddyAdd.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		playercardBuddyRemove.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		playercardBuddyGift.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		playercardProfileOn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		playercardHomeOn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		playercardMailOn.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -560,6 +568,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 		addButtonStates(playercardSortButton, "playercard/sort");
 		addButtonStates(playercardBuddyAdd, "playercard/buddyAdd");
 		addButtonStates(playercardBuddyRemove, "playercard/buddyRemove");
+		addButtonStates(playercardBuddyGift, "playercard/buddyGift");
 		addButtonStates(playercardProfileOn, "playercard/profileOn");
 		addButtonStates(playercardHomeOn, "playercard/homeOn");
 		addButtonStates(playercardMailOn, "playercard/mailOn");
@@ -602,6 +611,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 
 		addHint(playercardBuddyAdd, "add_buddy_hint", 264.1, 652);
 		addHint(playercardBuddyRemove, "remove_buddy_hint", 264.1, 652);
+		addHint(playercardBuddyGift, "free_item_hint", 264.1, 652);
 		addHint(playercardProfileOn, "profile_hint", 324.1, 652);
 		addHint(playercardHomeOn, "visit_home_hint", 384, 652);
 		addHint(playercardMailOn, "send_mail_hint", 444, 652);
@@ -617,6 +627,10 @@ export class InterfacePlayerCardScene extends BaseScene {
 
 		playercardBuddyRemove.on("pointerup", () => {
 			askRemoveBuddy(player.username);
+		});
+
+		playercardBuddyGift.on("pointerup", () => {
+			getMascotBackground(player.username);
 		});
 
 		playercardStampbookOn.on("pointerup", () => {

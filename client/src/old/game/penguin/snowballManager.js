@@ -1,5 +1,4 @@
 const FRAME_TIME = 1000 / 24;
-const WAIT_FRAMES = 20;
 const BALL_SPEED = 30;
 const START_HEIGHT = -60;
 const TOP_HEIGHT = -260;
@@ -45,7 +44,7 @@ export default class SnowballManager {
         snowball.timer = this.scene.tweens.addCounter({
             from: 0,
             to: 1,
-            delay: WAIT_FRAMES * FRAME_TIME,
+            delay: this.penguin.getThrowReleaseFrame() * FRAME_TIME,
             duration: frames * FRAME_TIME,
             onStart: () => {
                 snowball.container.visible = true;

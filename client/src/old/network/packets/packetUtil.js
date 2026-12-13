@@ -4,6 +4,7 @@ import { getManager } from "../network.js";
 import { SERVER_VERIFY_PACKET } from "../topics.js";
 import { getIglooRoom, getRoomScene } from "../../../shared/game/igloo/iglooHelper.js";
 import { SCENE_ROOM_IGLOO } from "../../game/scenes/sceneNames.js";
+import { rememberDisplayNames } from "../../game/penguin/displayNames.js";
 
 export function createPacket(name, data) {
     const client = ClientPenguin.getClient();
@@ -16,7 +17,10 @@ export function createPacket(name, data) {
 }
 
 export function parsePacket(packet) {
-    return JSON.parse(packet);
+    const data = JSON.parse(packet);
+    rememberDisplayNames(data);
+
+    return data;
 }
 
 export function sendGatewayPacket(type, data = {}) {

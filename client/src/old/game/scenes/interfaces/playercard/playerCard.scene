@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 62,
+ "nextId": 64,
  "objects": [
   {
    "id": "o1",
@@ -913,6 +913,26 @@
    "type": "image",
    "asset": "assets/playercard.json",
    "frame": "playercard/buddyRemove",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
+  },
+  {
+   "id": "o63",
+   "name": "playercardBuddyGift",
+   "x": 236,
+   "y": 680,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/playercard.json",
+   "frame": "playercard/buddyGift",
    "originX": 0,
    "originY": 0,
    "flipX": false,

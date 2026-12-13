@@ -4,6 +4,7 @@ import java.util.Map;
 
 public class Player {
     private String username;
+    private String displayName;
     private double x;
     private double y;
     private int color;
@@ -14,8 +15,9 @@ public class Player {
     private Map<String, Object> animation;
     private Map<String, Object> puffle;
 
-    public Player(String username, double x, double y, int color, boolean member, int membershipBadge, Map<String, Integer> items) {
+    public Player(String username, String displayName, double x, double y, int color, boolean member, int membershipBadge, Map<String, Integer> items) {
         this.username = username;
+        this.displayName = displayName;
         this.x = x;
         this.y = y;
         this.color = color;
@@ -42,6 +44,10 @@ public class Player {
 
     public String getUsername() {
         return username;
+    }
+
+    public String getDisplayName() {
+        return displayName;
     }
 
     public void setUsername(String username) {

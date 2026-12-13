@@ -12,6 +12,7 @@ const HINTS = {
     ignore_hint: "Show Ignored",
     add_buddy_hint: "Add Buddy",
     remove_buddy_hint: "Remove Buddy",
+    free_item_hint: "Free Gift",
     profile_hint: "Find Player",
     visit_home_hint: "Visit Igloo",
     send_mail_hint: "Send Mail",

@@ -61,6 +61,7 @@ public class FriendManager {
         Map<String, Object> player = new HashMap<>();
         player.put("id", penguin.getId());
         player.put("username", penguin.getUsername());
+        player.put("displayName", penguin.getDisplayName());
         player.put("color", penguin.getColor());
         player.put("member", penguin.isMember());
         player.put("membershipBadge", penguin.getMembershipBadge());

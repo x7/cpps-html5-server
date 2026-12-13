@@ -13,9 +13,10 @@ export function getLoopFrame(texture, prefix, bodyFrame, tick) {
         return null;
     }
 
-    const loopFrom = texture.get(`${prefix}${base};1`).customData.loopFrom ?? 1;
+    const loopFrom = texture.get(`${prefix}${base};1`)?.customData.loopFrom ?? 1;
+    const frame = `${prefix}${base};${getLoopIndex(tick, count, loopFrom)}`;
 
-    return `${prefix}${base};${getLoopIndex(tick, count, loopFrom)}`;
+    return texture.has(frame) ? frame : null;
 }
 
 function getLoopIndex(tick, count, loopFrom) {
@@ -36,17 +37,22 @@ export function advanceTick(tick, body) {
 }
 
 function countSubFrames(texture, frame) {
-    texture.subFrameCounts ??= {};
-    if(texture.subFrameCounts[frame] != null) {
-        return texture.subFrameCounts[frame];
+    texture.subFrameCounts ??= buildSubFrameCounts(texture);
+
+    return texture.subFrameCounts[frame] ?? 0;
+}
+
+function buildSubFrameCounts(texture) {
+    const counts = {};
+    for(const name of texture.getFrameNames()) {
+        const pos = name.lastIndexOf(";");
+        if(pos === -1) {
+            continue;
+        }
+
+        const base = name.slice(0, pos);
+        counts[base] = Math.max(counts[base] ?? 0, Number(name.slice(pos + 1)));
     }
 
-    let count = 0;
-    while(texture.has(`${frame};${count + 1}`)) {
-        count++;
-    }
-
-    texture.subFrameCounts[frame] = count;
-
-    return count;
+    return counts;
 }

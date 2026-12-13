@@ -6,6 +6,10 @@ export function sendBuyItemPacket(itemId, confirm) {
     sendGatewayPacket(PACKET_BUY_ITEM, { "item_id": itemId, "confirm": confirm });
 }
 
+export function sendMascotItemPacket(mascot, confirm) {
+    sendGatewayPacket(PACKET_BUY_ITEM, { "mascot": mascot, "confirm": confirm });
+}
+
 export function receiveBuyItemPacket(response) {
     handleBuyResponse(parsePacket(response.body), showBuyItemError, showBuyItemPrompt);
 }

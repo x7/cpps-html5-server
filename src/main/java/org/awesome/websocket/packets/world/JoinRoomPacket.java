@@ -74,7 +74,7 @@ public class JoinRoomPacket implements PacketHandler {
             Object type = IglooOperations.getIgloo(world.getSchema(), RoomManager.getRoomOwner(roomId)).get(IglooOperations.TYPE);
             spawn = IglooSpawns.get(((Number) type).intValue(), spawn);
         }
-        Player player = new Player(username, spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), penguin.getMembershipBadge(), new HashMap<>(penguin.getItems()));
+        Player player = new Player(username, penguin.getDisplayName(), spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), penguin.getMembershipBadge(), new HashMap<>(penguin.getItems()));
         if(world == GameWorld.MODERN) {
             player.setPuffle(ModernPuffleManager.getWalkingPuffle(penguin));
         }
@@ -87,6 +87,7 @@ public class JoinRoomPacket implements PacketHandler {
             Map<String, Object> newUser = new HashMap<>();
             newUser.put("room", roomId);
             newUser.put("username", player.getUsername());
+            newUser.put("displayName", player.getDisplayName());
             newUser.put("x", player.getX());
             newUser.put("y", player.getY());
             newUser.put("color", player.getColor());

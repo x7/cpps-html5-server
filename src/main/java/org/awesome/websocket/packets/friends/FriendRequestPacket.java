@@ -6,6 +6,8 @@ import org.awesome.database.operations.FriendOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.game.mascots.MascotManager;
+import org.awesome.game.world.GameWorld;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -19,6 +21,10 @@ public class FriendRequestPacket implements PacketHandler {
     public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
         FriendPacket friend = FriendPacket.fromPacket(packet);
         if(friend == null || friend.isSelf()) {
+            return;
+        }
+
+        if(friend.world() == GameWorld.OLD && MascotManager.isMascot(friend.target().getUsername())) {
             return;
         }
 

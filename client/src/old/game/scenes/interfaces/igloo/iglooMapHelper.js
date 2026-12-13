@@ -4,6 +4,7 @@ import { closeMenu } from '../interfaceHelper.js';
 import { setIglooFrame, showIglooPanel } from '../../../../../shared/game/igloo/iglooEditorHelper.js';
 import { sendGetIglooListPacket } from '../../../../network/packets/world/iglooPacket.js';
 import { SCENE_INTERFACE_IGLOO_MAP } from '../../sceneNames.js';
+import { getDisplayName } from '../../../penguin/displayNames.js';
 
 const ROWS_PER_PAGE = 8;
 const ICON_BUDDY = 1;
@@ -13,7 +14,7 @@ const ICON_ME = 3;
 export function setupIglooMap(scene) {
     scene.iglooList = [];
     scene.iglooPage = 0;
-    scene.iglooMyName.setText(ClientPenguin.getClient().getUsername());
+    scene.iglooMyName.setText(getDisplayName(ClientPenguin.getClient().getUsername()));
     for(const spot of scene.iglooSpots) {
         showIglooSpot(spot, false);
     }
@@ -64,7 +65,7 @@ function joinListedIgloo(scene, username) {
 
 function showIglooRow(scene, idx, username) {
     const shown = username != null;
-    scene.iglooNames[idx].setText(shown ? username : "");
+    scene.iglooNames[idx].setText(shown ? getDisplayName(username) : "");
     scene.iglooIcons[idx].visible = shown;
     scene.iglooButtons[idx].input.enabled = shown;
     if(!shown) {

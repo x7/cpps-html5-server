@@ -108,6 +108,7 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS coins INTEGER NOT NULL DEFAULT 500;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS membership INTEGER NOT NULL DEFAULT 1;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS membership_badge_status INTEGER NOT NULL DEFAULT 1;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS display_name TEXT;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS newspaper_read BOOLEAN NOT NULL DEFAULT FALSE;
         """;

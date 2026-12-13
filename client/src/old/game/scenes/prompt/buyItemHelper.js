@@ -1,5 +1,5 @@
 import { getSceneManager } from '../../../main.js';
-import { sendBuyItemPacket } from '../../../network/packets/penguin/buyItemPacket.js';
+import { sendBuyItemPacket, sendMascotItemPacket } from '../../../network/packets/penguin/buyItemPacket.js';
 import { sendBuyIglooItemPacket } from '../../../network/packets/world/iglooPacket.js';
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { getErrorText } from '../error/errorHelper.js';
@@ -19,12 +19,25 @@ const IGLOO_ITEMS = {
     floor: { style: "question", icon: null, label: "flooring", found: "Would you like to pick it up?" }
 };
 
+let mascotItem = null;
+
 export function buyItem(itemId) {
+    mascotItem = null;
     sendBuyItemPacket(itemId, false);
+}
+
+export function getMascotBackground(mascot) {
+    mascotItem = mascot;
+    sendMascotItemPacket(mascot, false);
 }
 
 function confirmBuyItem(itemId) {
     showPrompt("wait");
+    if(mascotItem != null) {
+        sendMascotItemPacket(mascotItem, true);
+        return;
+    }
+
     sendBuyItemPacket(itemId, true);
 }
 

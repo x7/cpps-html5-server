@@ -44,6 +44,7 @@ public class LoginHelper {
 
         Map<String, Object> data = tokens.toMap();
         data.put("username", penguin.getUsername());
+        data.put("displayName", penguin.getDisplayName());
 
         return data;
     }

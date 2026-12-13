@@ -20,8 +20,11 @@ const PIN = { x: 288.5, y: 326, scale: 0.66 };
 const CARD_ACTIONS = {
     None: { buddy: "Add", profile: "Off", home: "Off", mail: "On", stampbook: "On", ignore: "Add", report: "On" },
     Online: { buddy: "Remove", profile: "On", home: "On", mail: "On", stampbook: "On", ignore: "Off", report: "On" },
-    Offline: { buddy: "Remove", profile: "Off", home: "On", mail: "On", stampbook: "On", ignore: "Off", report: "On" }
+    Offline: { buddy: "Remove", profile: "Off", home: "On", mail: "On", stampbook: "On", ignore: "Off", report: "On" },
+    Mascot: { buddy: "Gift", profile: "Off", home: "Off", mail: "Off", stampbook: "Off", ignore: "Off", report: "Off" }
 };
+
+const MASCOTS = ["rockhopper", "aunt arctic", "cadence", "gary", "franky", "g billy", "petey k", "stompin bob", "sensei", "rookie", "phandler", "herbert"];
 
 let inventoryOpen = false;
 let sortType = "all";
@@ -127,12 +130,20 @@ export function showCardMode(scene) {
 }
 
 export function drawCardActions(scene) {
-    const variants = isLocalCard(scene) ? {} : CARD_ACTIONS[getRelationship(scene.cardPlayer.username)];
+    const variants = isLocalCard(scene) ? {} : CARD_ACTIONS[getCardRelationship(scene.cardPlayer.username)];
     for(const [name, images] of Object.entries(scene.cardActions)) {
         for(const [variant, image] of Object.entries(images)) {
             setPartsShown([image], variants?.[name] === variant);
         }
     }
+}
+
+function getCardRelationship(username) {
+    if(MASCOTS.includes(username.toLowerCase())) {
+        return "Mascot";
+    }
+
+    return getRelationship(username);
 }
 
 export function showInventory(scene, open) {

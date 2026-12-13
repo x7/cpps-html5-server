@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.operations.MailOperations;
 import org.awesome.dto.MailItem;
 import org.awesome.dto.PenguinData;
+import org.awesome.game.mascots.MascotManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.JsonUtil;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -34,6 +35,10 @@ public class MailManager {
 
         if(!inCatalog(world, postcardId)) {
             return "not_found";
+        }
+
+        if(world == GameWorld.OLD && MascotManager.isMascot(recipient.getUsername())) {
+            return "full";
         }
 
         if(sender.getCoins() < POSTCARD_COST) {

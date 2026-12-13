@@ -10,6 +10,7 @@ import { getColorTint } from "../../penguin/penguin.js";
 import { loadClothingTexture } from "../../penguin/penguinClothing.js";
 import { getLoginRequest, rememberLogin } from "../../../../shared/game/login/savedPenguins.js";
 import { dropSavedToken } from "../../../../shared/game/login/savedPenguinViews.js";
+import { rememberDisplayNames } from "../../penguin/displayNames.js";
 import { PlayerSession } from "../../../../shared/network/playerSession.js";
 
 const FIELD_SPOTS = {
@@ -143,6 +144,7 @@ export async function submitLogin(scene) {
 
     rememberLogin(scene, SAVED_CLIENT.game, response.data.username, response.data, scene.rememberMeCheckbox.checked);
 
+    rememberDisplayNames(response.data);
     const client = ClientPenguin.createClient(response.data.username);
     client.setColor(response.data.color);
     client.setId(response.data.id);

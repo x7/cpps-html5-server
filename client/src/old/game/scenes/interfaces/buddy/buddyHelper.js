@@ -6,6 +6,7 @@ import { getOpenScene } from '../../sceneHelper.js';
 import { getOpenPlayerCard } from '../playercard/playerCardHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
 import { sendFriendAcceptPacket, sendFriendRemovePacket, sendFriendRequestPacket, sendGetFriendsPacket } from '../../../../network/packets/friends/friendPacket.js';
+import { getDisplayName } from '../../../penguin/displayNames.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY } from '../../sceneNames.js';
 
 const MAX_BUDDIES = 100;
@@ -165,7 +166,7 @@ export function drawBuddyList(scene) {
 }
 
 function getText(key, username) {
-    return BUDDY_TEXT[key].replace("%name%", username);
+    return BUDDY_TEXT[key].replace("%name%", getDisplayName(username));
 }
 
 function queueRequest(action, username) {
@@ -196,7 +197,7 @@ function setBuddyRow(row, username) {
         return;
     }
 
-    row.name.setText(username);
+    row.name.setText(getDisplayName(username));
     row.status.setFrame(`buddy/status${getRelationship(username)}`);
 }
 

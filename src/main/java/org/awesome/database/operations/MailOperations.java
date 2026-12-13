@@ -11,7 +11,7 @@ import java.util.List;
 
 public class MailOperations {
     public static final String SYSTEM_SENDER = "sys";
-    private static final String COLUMNS = "id, COALESCE(sender_id, 0), sender_name, postcard_id, details, (EXTRACT(EPOCH FROM sent_at) * 1000)::BIGINT, read";
+    private static final String COLUMNS = "id, COALESCE(sender_id, 0), COALESCE((SELECT COALESCE(p.display_name, p.username) FROM penguins p WHERE p.id = mail.sender_id), sender_name), postcard_id, details, (EXTRACT(EPOCH FROM sent_at) * 1000)::BIGINT, read";
 
     public static List<MailItem> getMail(String schema, int userId) {
         List<MailItem> mail = new ArrayList<>();

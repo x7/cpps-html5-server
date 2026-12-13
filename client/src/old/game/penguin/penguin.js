@@ -2,8 +2,9 @@ import { createChatBubble, createEmoteBubble } from "./chatBubble.js";
 import SnowballManager from "./snowballManager.js";
 import { openPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
 import { addChatLogMessage } from "../scenes/interfaces/chatlog/chatLogHelper.js";
-import { WORLD_SLOTS, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing.js";
+import { WORLD_SLOTS, getEmptyItems, getItemFrame, loadSpriteItem, loadClothingTexture } from "./penguinClothing.js";
 import { advanceTick } from "../../../shared/game/penguin/frameHelper.js";
+import { getDisplayName } from "./displayNames.js";
 
 const PENGUIN_COLORS = {
     1: 0x003366,
@@ -19,6 +20,7 @@ const PENGUIN_COLORS = {
     11: 0x006600,
     12: 0x0099cc,
     13: 0x8ae302,
+    14: 0x93a0a4,
     15: 0x02a797
 };
 
@@ -28,6 +30,9 @@ const THROW_FRAMES = [27, 28, 29, 30];
 const BUBBLE_DURATION = 125 * 1000 / 24;
 
 export const SIT_PREFIX = "sit_";
+
+const SPECIAL_BODIES = { "herbert": { key: "herbert", throwFrame: 60, bubbleY: -57 } };
+const THROW_RELEASE_FRAME = 20;
 
 const ACTIONS = {
     wave: { frame: 25, repeat: 0 },
@@ -50,6 +55,7 @@ export class Penguin {
         this.bubbleLayer = null;
         this.body = null;
         this.overlay = null;
+        this.bodyKey = "penguin";
         this.chatBubble = null;
         this.bubbleTimer = null;
         this.snowballManager = null;
@@ -75,6 +81,7 @@ export class Penguin {
         this.overlay = scene.add.sprite(0, 0, "penguin", "penguin/overlay/0");
         this.penguinContainer.add([this.body, this.overlay]);
         this.createClothing(scene);
+        this.loadSpecialBody(scene);
 
         this.body.setInteractive({ pixelPerfect: true, useHandCursor: true });
         this.body.on("pointerup", () => {
@@ -85,7 +92,7 @@ export class Penguin {
             this.onActionComplete();
         });
 
-        const nickname = scene.add.text(0, 27, this.username, { fontFamily: "Arial", fontSize: "24px", color: "#000000" });
+        const nickname = scene.add.text(0, 27, getDisplayName(this.username), { fontFamily: "Arial", fontSize: "24px", color: "#000000" });
         nickname.setOrigin(0.5, 0);
         this.labels = scene.add.container(x, y, [nickname]);
         this.labels.setDepth(labelDepth);
@@ -126,7 +133,7 @@ export class Penguin {
     showChat(message, part = 0) {
         const parts = message.split("|");
         if(part === 0) {
-            addChatLogMessage(this.username, parts.join(" "));
+            addChatLogMessage(getDisplayName(this.username), parts.join(" "));
         }
 
         const bubble = createChatBubble(this.labels.scene, parts[part]);
@@ -152,6 +159,7 @@ export class Penguin {
     setChatBubble(bubble, onDone = () => this.removeChatBubble()) {
         this.removeChatBubble();
         this.chatBubble = bubble;
+        bubble.y = SPECIAL_BODIES[this.username.toLowerCase()]?.bubbleY ?? 0;
         this.bubbleLayer.add(bubble);
         this.bubbleTimer = this.labels.scene.time.delayedCall(BUBBLE_DURATION, onDone);
     }
@@ -251,18 +259,51 @@ export class Penguin {
         this.setPose("down");
     }
 
+    loadSpecialBody(scene) {
+        const key = SPECIAL_BODIES[this.username.toLowerCase()]?.key;
+        if(key == null) {
+            return;
+        }
+
+        loadClothingTexture(scene, key, `assets/penguin/${key}/${key}.json`, `assets/penguin/${key}`, () => {
+            if(this.body == null || this.body.scene == null) {
+                return;
+            }
+
+            this.bodyKey = key;
+            this.body.clearTint();
+            this.overlay.visible = false;
+            this.playFrame(this.actionFrame ?? POSE_FRAMES[this.pose]);
+            this.syncClothing();
+        });
+    }
+
+    hasSpecialBody() {
+        return SPECIAL_BODIES[this.username.toLowerCase()] != null;
+    }
+
+    getThrowReleaseFrame() {
+        if(this.bodyKey === "penguin") {
+            return THROW_RELEASE_FRAME;
+        }
+
+        return SPECIAL_BODIES[this.username.toLowerCase()].throwFrame;
+    }
+
     playFrame(frame) {
-        if(!this.body.texture.has(`penguin/body/${frame - 1};1`)) {
+        const key = this.bodyKey;
+        const scene = this.body.scene;
+        if(!scene.textures.get(key).has(`${key}/body/${frame - 1};1`)) {
             this.body.stop();
             this.overlay.stop();
-            this.body.setFrame(`penguin/body/${frame - 1}`);
+            this.body.setTexture(key, `${key}/body/${frame - 1}`);
             this.overlay.setFrame(`penguin/overlay/${frame - 1}`);
             this.syncClothing();
             return;
         }
 
-        this.body.play(getFrameAnimation(this.body.scene, "body", frame));
-        this.overlay.play(getFrameAnimation(this.overlay.scene, "overlay", frame));
+        this.body.play(getFrameAnimation(scene, key, "body", frame));
+        this.overlay.play(getFrameAnimation(scene, "penguin", "overlay", frame));
     }
 
     createClothing(scene) {
@@ -302,7 +343,7 @@ export class Penguin {
         const sprite = this.clothing[slot];
         const itemId = this.items[slot];
         sprite.visible = false;
-        if(!itemId) {
+        if(!itemId || this.hasSpecialBody()) {
             return;
         }
 
@@ -333,6 +374,7 @@ export class Penguin {
         if(sprite == null || sprite.itemId == null || this.items[sprite.slot] !== sprite.itemId) {
             return;
         }
+
 
         const frame = getItemFrame(sprite.texture, sprite.itemId, this.body.frame.name, this.itemTick.count);
         sprite.visible = frame != null;
@@ -420,16 +462,16 @@ export function getColorTint(color) {
     return PENGUIN_COLORS[color] ?? PENGUIN_COLORS[1];
 }
 
-function getFrameAnimation(scene, layer, frame) {
-    const key = `penguin_${layer}_${frame}`;
+function getFrameAnimation(scene, textureKey, layer, frame) {
+    const key = `${textureKey}_${layer}_${frame}`;
     if(scene.anims.exists(key)) {
         return key;
     }
 
-    const texture = scene.textures.get("penguin");
+    const texture = scene.textures.get(textureKey);
     const frames = [];
-    for(let sub = 1; texture.has(`penguin/${layer}/${frame - 1};${sub}`); sub++) {
-        frames.push({ key: "penguin", frame: `penguin/${layer}/${frame - 1};${sub}` });
+    for(let sub = 1; texture.has(`${textureKey}/${layer}/${frame - 1};${sub}`); sub++) {
+        frames.push({ key: textureKey, frame: `${textureKey}/${layer}/${frame - 1};${sub}` });
     }
 
     scene.anims.create({ key: key, frames: frames, frameRate: 24, repeat: getFrameRepeat(frame) });
