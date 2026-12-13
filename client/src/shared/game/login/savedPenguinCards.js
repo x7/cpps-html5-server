@@ -93,11 +93,20 @@ function addPaperDoll(scene, card, player, style, crop = null) {
 function addPaper(card, image, depth, crop) {
     image.depth = depth;
     if(crop) {
-        image.setCrop(crop.x + image.displayOriginX, crop.y + image.displayOriginY, crop.width, crop.height);
+        cropPaper(image, crop);
     }
 
     card.add(image);
     card.sort("depth");
+}
+
+function cropPaper(image, crop) {
+    const left = crop.x + image.displayOriginX;
+    const top = crop.y + image.displayOriginY;
+    const x = Math.max(0, left);
+    const y = Math.max(0, top);
+
+    image.setCrop(x, y, crop.width - (x - left), crop.height - (y - top));
 }
 
 function addName(scene, card, x, y, size, username, font) {
