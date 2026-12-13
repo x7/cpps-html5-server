@@ -9,7 +9,7 @@ const LINE_OFFSET = 25;
 let errors = null;
 let errorCallback = null;
 
-export function displayError({ errorMessage = null, key = null, replacements = {}, callback = null }) {
+export function displayError({ errorMessage = null, key = null, replacements = {}, callback = null, button = "Okay" }) {
     let error = getError(key);
     if(errorMessage) {
         error = { "text": errorMessage, "code": "" };
@@ -17,7 +17,7 @@ export function displayError({ errorMessage = null, key = null, replacements = {
 
     errorCallback = callback;
     hideInputs(getGameManager().getGame());
-    getSceneManager().launch(SCENE_ERROR, { "message": replaceAll(error.text, replacements), "code": error.code });
+    getSceneManager().launch(SCENE_ERROR, { "message": replaceAll(error.text, replacements), "code": error.code, "button": button });
 }
 
 export function getErrorText(key, replacements = {}) {

@@ -1,4 +1,7 @@
 import eventEmitter from "../../util/eventEmitter";
+import { addConnectionLostListener } from "../../../shared/network/connectionLost.js";
+import { displayError } from "../../game/scenes/error/errorHelper";
+import { WEBSOCKET_DISONNECTED } from "../../game/scenes/error/errorTypes";
 
 function onConnect() {
     console.log("Client is connected");
@@ -13,8 +16,14 @@ function onStompError() {
     eventEmitter.emit("websocket_failed");
 }
 
-function onWebsocketClose() {
-    // TODO: show the disconnected error when the server drops us
+function onConnectionLost() {
+    displayError({
+        key: WEBSOCKET_DISONNECTED,
+        button: "Learn More",
+        callback: () => {
+            window.location.reload();
+        }
+    });
 }
 
 function onWebsocketError() {
@@ -25,6 +34,6 @@ export function registerAllNetworkListeners(client) {
     client.onConnect = onConnect;
     client.onDisconnect = onDisconnect;
     client.onStompError = onStompError;
-    client.onWebSocketClose = onWebsocketClose;
     client.onWebSocketError = onWebsocketError;
+    addConnectionLostListener(client, onConnectionLost);
 }

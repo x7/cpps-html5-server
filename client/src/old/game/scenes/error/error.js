@@ -14,6 +14,7 @@ export class ErrorScene extends BaseScene {
 
 		this.errorMessage = data.message;
 		this.errorCode = data.code;
+		this.buttonText = data.button ?? "Okay";
 	}
 
 	preloadContent() {
@@ -44,7 +45,7 @@ export class ErrorScene extends BaseScene {
 		errorButton.setOrigin(0, 0);
 
 		// errorButtonText
-		const errorButtonText = this.add.text(760, 549.5, "Okay", { fontFamily: "Arial", fontSize: "40px", color: "#ffffff", align: "center" });
+		const errorButtonText = this.add.text(760, 549.5, this.buttonText, { fontFamily: "Arial", fontSize: "40px", color: "#ffffff", align: "center" });
 		errorButtonText.setOrigin(0.5, 0);
 
 		// errorCode

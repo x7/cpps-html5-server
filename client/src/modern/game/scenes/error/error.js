@@ -11,6 +11,7 @@ export class ErrorScene extends BaseScene {
 	init(data = {}) {
 		super.init(data);
 		this.errorMessage = data.message;
+		this.buttonText = data.button ?? "Okay";
 	}
 
 	preload() {
@@ -50,7 +51,7 @@ export class ErrorScene extends BaseScene {
 		errorOkayButton.setOrigin(0, 0);
 
 		// errorOkayButtonText
-		const errorOkayButtonText = this.add.text(756.8, 572.7, "Okay", { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: "#ffffff" });
+		const errorOkayButtonText = this.add.text(756.8, 572.7, this.buttonText, { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: "#ffffff" });
 		errorOkayButtonText.setOrigin(0.5, 0.5);
 
 		// create button text

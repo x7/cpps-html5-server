@@ -3,8 +3,9 @@ import { SCENE_ERROR } from "../sceneNames";
 import { FEATURE_NOT_ADDED } from "./errorTypes";
 
 let errors = null;
+let errorCallback = null;
 
-export function displayError({ errorMessage = "No error message provided", key = null, replacements = {} }) {
+export function displayError({ errorMessage = "No error message provided", key = null, replacements = {}, callback = null, button = "Okay" }) {
     const sceneManager = getSceneManager();
     const gameManager = getGameManager();
 
@@ -12,7 +13,8 @@ export function displayError({ errorMessage = "No error message provided", key =
         errors = gameManager.getGame().cache.json.get("error-json");
     }
 
-    sceneManager.launch(SCENE_ERROR, { "message": getErrorText(key, errorMessage, replacements) });
+    errorCallback = callback;
+    sceneManager.launch(SCENE_ERROR, { "message": getErrorText(key, errorMessage, replacements), "button": button });
 }
 
 function getErrorText(key, errorMessage, replacements) {
@@ -32,6 +34,13 @@ export function removeError() {
     const sceneManager = getSceneManager();
 
     sceneManager.stop(SCENE_ERROR);
+    if(errorCallback == null) {
+        return;
+    }
+
+    const callback = errorCallback;
+    errorCallback = null;
+    callback();
 }
 
 export function showFeatureNotAdded() {
