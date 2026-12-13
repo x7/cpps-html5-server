@@ -6,7 +6,7 @@ import { getOpenScene } from '../../sceneHelper.js';
 import { getOpenPlayerCard } from '../playercard/playerCardHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
 import { sendFriendAcceptPacket, sendFriendRemovePacket, sendFriendRequestPacket, sendGetFriendsPacket } from '../../../../network/packets/friends/friendPacket.js';
-import { getDisplayName } from '../../../penguin/displayNames.js';
+import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY } from '../../sceneNames.js';
 
 const MAX_BUDDIES = 100;

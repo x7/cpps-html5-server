@@ -10,7 +10,7 @@ import { getColorTint } from "../../penguin/penguin.js";
 import { loadClothingTexture } from "../../penguin/penguinClothing.js";
 import { getLoginRequest, rememberLogin } from "../../../../shared/game/login/savedPenguins.js";
 import { dropSavedToken } from "../../../../shared/game/login/savedPenguinViews.js";
-import { rememberDisplayNames } from "../../penguin/displayNames.js";
+import { rememberDisplayNames } from "../../../../shared/game/penguin/displayNames.js";
 import { PlayerSession } from "../../../../shared/network/playerSession.js";
 
 const FIELD_SPOTS = {

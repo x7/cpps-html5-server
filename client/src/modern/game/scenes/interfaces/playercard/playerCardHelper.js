@@ -12,9 +12,15 @@ import { getKnownPenguin } from "../friends/friendsHelper";
 import { getPuffleColour } from "../../../puffles/puffleHelper";
 import { sendPuffleActionPacket } from "../../../../network/packets/puffle/pufflePacket";
 
+const MASCOTS = ["rockhopper", "aunt arctic", "cadence", "gary", "franky", "g billy", "petey k", "stompin bob", "sensei", "rookie", "phandler", "herbert"];
+
 const PUFFLE_PAPER = { key: "pufflepaper", url: "assets/puffles/paper/pufflepaper.json", path: "assets/puffles/paper" };
 
 let cardPosition = { x: 0, y: 0 };
+
+export function isMascot(username) {
+    return MASCOTS.includes(username.toLowerCase());
+}
 
 export function placePlayerCard(container) {
     container.setPosition(cardPosition.x, cardPosition.y);
@@ -100,13 +106,16 @@ export function drawPaperDoll(scene, penguin) {
     }
 
     const items = penguin.getItems();
+    const mascot = isMascot(scene.username);
     paperDoll.body.setTint(getColorTint(penguin.getColor()));
+    paperDoll.body.setVisible(!mascot);
+    paperDoll.outline.setVisible(!mascot);
 
     if(items.background) {
         addPhoto(scene, paperDoll.photo, items.background);
     }
 
-    for(const slot of WORLD_SLOTS) {
+    for(const slot of getPaperSlots(items, mascot)) {
         if(items[slot]) {
             addPaperItem(scene, paperDoll.items, slot, items[slot]);
         }
@@ -120,6 +129,18 @@ export function drawPaperDoll(scene, penguin) {
     if(puffle != null) {
         addPufflePaper(scene, paperDoll.items, puffle);
     }
+}
+
+function getPaperSlots(items, mascot) {
+    if(!mascot) {
+        return WORLD_SLOTS;
+    }
+
+    if(items.head) {
+        return ["head"];
+    }
+
+    return ["face"];
 }
 
 function addPhoto(scene, parent, itemId) {
@@ -263,6 +284,12 @@ function getMenuItemFrame(item) {
     }
 
     return "playercard/menuItem";
+}
+
+export function getSortText(type) {
+    const item = [...SORT_MENU, ...OTHER_MENU].find((entry) => entry.type === type);
+
+    return item?.text ?? SORT_MENU[SORT_MENU.length - 1].text;
 }
 
 function selectSortType(scene, item) {

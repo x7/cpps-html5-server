@@ -60,8 +60,8 @@ public class BuyItemPacket implements PacketHandler {
     }
 
     private ItemData getItem(GameWorld world, Map<String, Object> data) {
-        if(world == GameWorld.OLD && data.get("mascot") instanceof String mascot) {
-            ItemData background = InventoryOperations.getItem(world.getSchema(), MascotManager.getBackground(mascot));
+        if(data.get("mascot") instanceof String mascot) {
+            ItemData background = InventoryOperations.getItem(world.getSchema(), MascotManager.getBackground(world, mascot));
             if(background == null) {
                 return null;
             }

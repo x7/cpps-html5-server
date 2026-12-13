@@ -4,7 +4,7 @@ import { getManager } from "../network.js";
 import { SERVER_VERIFY_PACKET } from "../topics.js";
 import { getIglooRoom, getRoomScene } from "../../../shared/game/igloo/iglooHelper.js";
 import { SCENE_ROOM_IGLOO } from "../../game/scenes/sceneNames.js";
-import { rememberDisplayNames } from "../../game/penguin/displayNames.js";
+import { rememberDisplayNames } from "../../../shared/game/penguin/displayNames.js";
 
 export function createPacket(name, data) {
     const client = ClientPenguin.getClient();

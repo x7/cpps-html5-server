@@ -4,7 +4,7 @@ import { openPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper
 import { addChatLogMessage } from "../scenes/interfaces/chatlog/chatLogHelper.js";
 import { WORLD_SLOTS, getEmptyItems, getItemFrame, loadSpriteItem, loadClothingTexture } from "./penguinClothing.js";
 import { advanceTick } from "../../../shared/game/penguin/frameHelper.js";
-import { getDisplayName } from "./displayNames.js";
+import { getDisplayName } from "../../../shared/game/penguin/displayNames.js";
 
 const PENGUIN_COLORS = {
     1: 0x003366,

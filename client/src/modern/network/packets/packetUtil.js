@@ -4,6 +4,7 @@ import { getSceneManager } from "../../main";
 import { getManager } from "../network";
 import { SERVER_VERIFY_PACKET } from "../topics";
 import { getRoomScene } from "../../../shared/game/igloo/iglooHelper";
+import { rememberDisplayNames } from "../../../shared/game/penguin/displayNames.js";
 
 export function createPacket(name, data) {
     const clientPenguin = ClientPenguin.getClient();
@@ -29,7 +30,10 @@ export function getCurrentRoomId() {
 }
 
 export function parsePacket(packet) {
-    return JSON.parse(packet);
+    const data = JSON.parse(packet);
+    rememberDisplayNames(data);
+
+    return data;
 }
 
 export function sendGatewayPacket(type, data = {}) {

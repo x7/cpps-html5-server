@@ -12,6 +12,8 @@ import { SCENE_INTERFACE_CHAT_LOG } from "../scenes/sceneNames";
 import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper";
 import { WORLD_SLOTS, getColorTint, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing";
 import { WalkingPuffle } from "../puffles/walkingPuffle";
+import { getDisplayName } from "../../../shared/game/penguin/displayNames.js";
+import { getSpecialAnimation, getSpecialBody } from "./specialBodies";
 
 const PLAYER_DEPTH = 901;
 const LABEL_DEPTH = 1000000;
@@ -100,9 +102,10 @@ export class Penguin {
         this.penguinContainer.add(this.body);
         this.penguinContainer.add(this.overlay);
         this.createClothing(scene);
+        this.loadSpecialBody(scene);
         this.walkingPuffle.setPuffle(this.puffle);
 
-        this.playersUsername = this.scene.add.text(0, 20, this.username, { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#000000" });
+        this.playersUsername = this.scene.add.text(0, 20, getDisplayName(this.username), { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#000000" });
         this.playersUsername.setOrigin(0.5, 0);
         this.labels.add(this.playersUsername);
 
@@ -143,6 +146,40 @@ export class Penguin {
         this.body.on("animationstart", this.restartClothing, this);
         this.body.on("animationrestart", this.restartClothing, this);
         this.body.on("animationupdate", this.syncClothing, this);
+    }
+
+    loadSpecialBody(scene) {
+        const special = getSpecialBody(this.username);
+        if(special == null) {
+            return;
+        }
+
+        loadSpriteItem(scene, special.item, () => {
+            if(this.body == null || this.body.scene == null) {
+                return;
+            }
+
+            this.specialItem = special.item;
+            this.body.clearTint();
+            this.overlay.visible = false;
+            this.body.play(this.getBodyAnimation(this.body.anims.currentAnim?.key ?? "penguin_idle_look_down_body"));
+        });
+    }
+
+    getBodyAnimation(key) {
+        if(this.specialItem == null) {
+            return key;
+        }
+
+        return getSpecialAnimation(this.body.scene, this.specialItem, key);
+    }
+
+    getThrowReleaseFrame() {
+        return getSpecialBody(this.username)?.throwFrame ?? 20;
+    }
+
+    getBubbleY() {
+        return getSpecialBody(this.username)?.bubbleY ?? 0;
     }
 
     setMember(member) {
@@ -187,7 +224,7 @@ export class Penguin {
         const sprite = this.clothing[slot];
         const itemId = this.items[slot];
         sprite.visible = false;
-        if(!itemId) {
+        if(!itemId || getSpecialBody(this.username) != null) {
             return;
         }
 
@@ -257,7 +294,7 @@ export class Penguin {
     }
 
     sendChat(text) {
-        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG), this.username, text.split("|").join(" "));
+        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG), getDisplayName(this.username), text.split("|").join(" "));
 
         this.chatParts = text.split("|");
         this.showChatPart(0);
@@ -302,7 +339,7 @@ export class Penguin {
         this.chat.y = this.chatBubblePointerY - height / 2 + 9;
         this.createChatBubble(270, height, `interface_bottom_chat${bubbleType}.png`, 116, `interface_top_chat${bubbleType}.png`);
 
-        this.currentChat = this.scene.add.container(0, 0, [this.chatBubble, this.chat]);
+        this.currentChat = this.scene.add.container(0, this.getBubbleY(), [this.chatBubble, this.chat]);
         this.labels.add(this.currentChat);
     }
 
@@ -322,7 +359,7 @@ export class Penguin {
         this.createChatBubble(128, 68, "interface_bottom_chat_emote.png", 56, "interface_top_chat.png");
         this.emoji = this.scene.add.sprite(this.chatBubbleX, this.chatBubblePointerY - 23.6, textureKey, frame);
 
-        this.currentChat = this.scene.add.container(0, 0, [this.chatBubble, this.emoji]);
+        this.currentChat = this.scene.add.container(0, this.getBubbleY(), [this.chatBubble, this.emoji]);
         this.labels.add(this.currentChat);
 
         this.destroyChat(5000);
@@ -522,7 +559,7 @@ export class Penguin {
             networkManger.send(SERVER_VERIFY_PACKET, { "packet_type": PACKET_PLAY_ANIMATION, "animationKey": phaserAnimationKey, "body": bodyAnimationKey, "overlay": overlayAnimationKey });
         }
 
-        this.body.play(bodyAnimationKey);
+        this.body.play(this.getBodyAnimation(bodyAnimationKey));
         this.overlay.play(overlayAnimationKey);
         this.setCurrentAnimation(phaserAnimationKey);
 

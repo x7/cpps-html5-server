@@ -14,7 +14,6 @@ export default class snowBallManager {
         this.snowballs = [];
         this.thrown = 0;
         this.frameRate = 1000 / 24;
-        this.ballWaitFrames = 20;
         this.ballSpeed = 30;
         this.ballStartHeight = -60;
         this.ballTopHeight = -260;
@@ -83,7 +82,7 @@ export default class snowBallManager {
         snowball.timer = this.scene.tweens.addCounter({
             from: 0,
             to: 1,
-            delay: this.ballWaitFrames * this.frameRate,
+            delay: this.penguin.getThrowReleaseFrame() * this.frameRate,
             duration: flightFrames * this.frameRate,
             onStart: () => {
                 snowball.container.visible = true;

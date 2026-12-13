@@ -37,7 +37,7 @@ public class MailManager {
             return "not_found";
         }
 
-        if(world == GameWorld.OLD && MascotManager.isMascot(recipient.getUsername())) {
+        if(MascotManager.isMascot(world, recipient.getUsername())) {
             return "full";
         }
 

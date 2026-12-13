@@ -8,7 +8,7 @@ import org.awesome.game.stamps.StampHandler;
 public abstract class MascotStamp extends StampHandler {
     @Override
     public void onJoinRoom(StampEvent event) {
-        String mascot = MascotManager.getMascotByStamp(getStampId());
+        String mascot = MascotManager.getMascotByStamp(event.world(), getStampId());
         if(mascot == null || event.room() == null) {
             return;
         }
@@ -22,7 +22,7 @@ public abstract class MascotStamp extends StampHandler {
         }
 
         for(Player player : event.room().getPlayersInRoom()) {
-            if(!MascotManager.isMascot(player.getUsername())) {
+            if(!MascotManager.isMascot(event.world(), player.getUsername())) {
                 award(event, player.getUsername());
             }
         }

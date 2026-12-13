@@ -5,6 +5,7 @@ import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
 import org.awesome.database.Database;
 import org.awesome.game.mascots.MascotManager;
+import org.awesome.game.world.GameWorld;
 import org.awesome.util.PasswordHelper;
 
 import java.sql.Connection;
@@ -19,9 +20,18 @@ public class MascotModal {
     private static final int MAX_BADGE = 5;
 
     @DatabaseInit(order = 6, schema = Database.OLD)
-    public static void createMascots(Connection connection) throws SQLException {
+    public static void createOldMascots(Connection connection) throws SQLException {
+        createMascots(connection, GameWorld.OLD);
+    }
+
+    @DatabaseInit(order = 6, schema = Database.MODERN)
+    public static void createModernMascots(Connection connection) throws SQLException {
+        createMascots(connection, GameWorld.MODERN);
+    }
+
+    private static void createMascots(Connection connection, GameWorld world) throws SQLException {
         int created = 0;
-        for(Map.Entry<String, JsonNode> entry : MascotManager.getMascots().entrySet()) {
+        for(Map.Entry<String, JsonNode> entry : MascotManager.getMascots(world).entrySet()) {
             Integer id = getPenguinId(connection, entry.getKey());
             if(id == null) {
                 id = createMascot(connection, entry.getKey(), entry.getValue());
@@ -31,7 +41,7 @@ public class MascotModal {
             giveItems(connection, id, entry.getValue().get("items"));
         }
 
-        System.out.println("Mascots are ready. Created " + created + " new mascot accounts");
+        System.out.println("Mascots are ready in " + world.getSchema() + ". Created " + created + " new mascot accounts");
     }
 
     private static Integer getPenguinId(Connection connection, String username) throws SQLException {

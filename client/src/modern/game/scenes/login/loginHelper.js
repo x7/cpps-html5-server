@@ -1,5 +1,6 @@
 import { connect, getManager } from "../../../network/network.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
+import { rememberDisplayNames } from "../../../../shared/game/penguin/displayNames.js";
 import { displayError } from "../error/errorHelper";
 import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
@@ -84,6 +85,7 @@ export async function login({ username, password, scene }) {
             return;
         }
 
+        rememberDisplayNames(response.data);
         const accountName = response.data.username;
         const session = new PlayerSession("");
         session.start(response.data);

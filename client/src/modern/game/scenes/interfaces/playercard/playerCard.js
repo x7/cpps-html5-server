@@ -4,8 +4,8 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
-import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin, movePlayerCard, openPostcards, openStampBook, placePlayerCard } from "./playerCardHelper";
-import { SORT_MENU } from "./playerCardData";
+import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin, getSortText, isMascot, movePlayerCard, openPostcards, openStampBook, placePlayerCard } from "./playerCardHelper";
+import { getMascotBackground } from "../../prompt/buyItemHelper";
 import { createAnimation } from "../../../../../shared/animations/animations";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 import { closeHint, showHint } from "../../hintHelper";
@@ -16,6 +16,7 @@ import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper";
 import { countStamps } from "../../../../../shared/game/scenes/stampbook/stampbookHelper";
 import stampsData from "../../../gamedata/interfaces/stamps.json";
+import { getDisplayName } from "../../../../../shared/game/penguin/displayNames.js";
 
 export class InterfacePlayerCardScene extends BaseScene {
     constructor() {
@@ -86,11 +87,11 @@ export class InterfacePlayerCardScene extends BaseScene {
 
         this.createBadge(playercardContainer);
 
-        this.paperDoll = { photo: playercardPhoto, body: playercardBody, items: playercardItems };
+        this.paperDoll = { photo: playercardPhoto, body: playercardBody, outline: playercardOutline, items: playercardItems };
         this.refreshPaperDoll();
 
         // playercardName
-        const playercardName = this.add.text(443.5, 190, this.username, { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#000000" });
+        const playercardName = this.add.text(443.5, 190, getDisplayName(this.username), { fontFamily: "cpBurbankSmall", fontSize: "32px", color: "#000000" });
         playercardName.setOrigin(0.5, 0);
         playercardContainer.add(playercardName);
 
@@ -180,7 +181,7 @@ export class InterfacePlayerCardScene extends BaseScene {
         createInventoryGrid(this, playercardInventory);
 
         // playercardSortLabel
-        const sortText = SORT_MENU.find((item) => item.type === this.inventoryType).text;
+        const sortText = getSortText(this.inventoryType);
         const playercardSortLabel = this.add.text(902, 746, sortText, { fontFamily: "cpBurbankSmall", fontSize: "22px", color: "#000000" });
         playercardSortLabel.setOrigin(0.5, 0);
 
@@ -337,7 +338,17 @@ export class InterfacePlayerCardScene extends BaseScene {
             { name: "report", x: 622, hint: "report_hint" }
         ];
 
+        const mascot = isMascot(this.username);
+        if(mascot) {
+            buttons.splice(1, 0, { name: "gift", x: 322.1, hint: "free_item_hint" });
+        }
+
         for(const button of buttons) {
+            if(mascot && button.name !== "gift") {
+                container.add(this.add.image(button.x, 707, "playercard-extra", `buttons/${button.name}Disabled`));
+                continue;
+            }
+
             const image = this.add.image(button.x, 707, "playercard-extra", `buttons/${button.name}`);
             image.setInteractive({ pixelPerfect: true, useHandCursor: true });
             container.add(image);
@@ -388,6 +399,12 @@ export class InterfacePlayerCardScene extends BaseScene {
     }
 
     clickCardButton(button) {
+        if(button.name === "gift") {
+            closeHint(this);
+            getMascotBackground(this.username);
+            return;
+        }
+
         if(button.name === "stamps") {
             openStampBook(this);
             return;

@@ -4,7 +4,7 @@ import { closeMenu } from '../interfaceHelper.js';
 import { setIglooFrame, showIglooPanel } from '../../../../../shared/game/igloo/iglooEditorHelper.js';
 import { sendGetIglooListPacket } from '../../../../network/packets/world/iglooPacket.js';
 import { SCENE_INTERFACE_IGLOO_MAP } from '../../sceneNames.js';
-import { getDisplayName } from '../../../penguin/displayNames.js';
+import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 
 const ROWS_PER_PAGE = 8;
 const ICON_BUDDY = 1;

@@ -14395,6 +14395,206 @@
           }
         }
       ]
+    },
+    {
+      "image": "playercard-extra-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 609,
+        "h": 83
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "buttons/gift",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 83,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 83,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 83,
+            "h": 83
+          }
+        },
+        {
+          "filename": "buttons/giftOver",
+          "frame": {
+            "x": 85,
+            "y": 0,
+            "w": 83,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 83,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 83,
+            "h": 83
+          }
+        },
+        {
+          "filename": "buttons/giftDown",
+          "frame": {
+            "x": 170,
+            "y": 0,
+            "w": 83,
+            "h": 83
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 83,
+            "h": 83
+          },
+          "sourceSize": {
+            "w": 83,
+            "h": 83
+          }
+        },
+        {
+          "filename": "buttons/buddyDisabled",
+          "frame": {
+            "x": 255,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/homeDisabled",
+          "frame": {
+            "x": 314,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/mailDisabled",
+          "frame": {
+            "x": 373,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/stampsDisabled",
+          "frame": {
+            "x": 432,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/ignoreDisabled",
+          "frame": {
+            "x": 491,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        },
+        {
+          "filename": "buttons/reportDisabled",
+          "frame": {
+            "x": 550,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 57,
+            "h": 57
+          },
+          "sourceSize": {
+            "w": 57,
+            "h": 57
+          }
+        }
+      ]
     }
   ],
   "meta": {

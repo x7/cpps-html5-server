@@ -9,13 +9,6 @@
                     "name": "Characters",
                     "stamps": [
                         {
-                            "id": 448,
-                            "name": "PH",
-                            "description": "Be in the same room as PH",
-                            "member": false,
-                            "rank": 1
-                        },
-                        {
                             "id": 7,
                             "name": "Rockhopper",
                             "description": "Be in the same room as Rockhopper",
@@ -33,6 +26,13 @@
                             "id": 31,
                             "name": "Cadence",
                             "description": "Be in the same room as Cadence",
+                            "member": false,
+                            "rank": 3
+                        },
+                        {
+                            "id": 448,
+                            "name": "PH",
+                            "description": "Be in the same room as PH",
                             "member": false,
                             "rank": 3
                         },
@@ -72,16 +72,16 @@
                             "rank": 4
                         },
                         {
-                            "id": 290,
-                            "name": "Sensei",
-                            "description": "Be in the same room as Sensei",
+                            "id": 358,
+                            "name": "Rookie",
+                            "description": "Be in the same room as Rookie",
                             "member": false,
                             "rank": 4
                         },
                         {
-                            "id": 358,
-                            "name": "Rookie",
-                            "description": "Be in the same room as Rookie",
+                            "id": 290,
+                            "name": "Sensei",
+                            "description": "Be in the same room as Sensei",
                             "member": false,
                             "rank": 4
                         },

@@ -1,5 +1,5 @@
 import { getSceneManager } from "../../../main";
-import { sendBuyItemPacket } from "../../../network/packets/penguin/buyItemPacket";
+import { sendBuyItemPacket, sendMascotItemPacket } from "../../../network/packets/penguin/buyItemPacket";
 import { sendBuyIglooItemPacket } from "../../../network/packets/world/iglooPacket";
 import { sendPufflePacket } from "../../../network/packets/puffle/pufflePacket";
 import { displayError } from "../error/errorHelper";
@@ -24,11 +24,24 @@ const IGLOO_ITEMS = {
     location: { label: "locations", icons: null, found: "Would you like to pick it up?" }
 };
 
+let mascotItem = null;
+
 export function buyItem(itemId) {
+    mascotItem = null;
     sendBuyItemPacket(itemId, false);
 }
 
+export function getMascotBackground(mascot) {
+    mascotItem = mascot;
+    sendMascotItemPacket(mascot, false);
+}
+
 export function confirmBuyItem(itemId) {
+    if(mascotItem != null) {
+        sendMascotItemPacket(mascotItem, true);
+        return;
+    }
+
     sendBuyItemPacket(itemId, true);
 }
 
