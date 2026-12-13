@@ -3,7 +3,8 @@ import { createAnimation } from '../../../../../../shared/animations/animations.
 import { RoomScene } from '../roomScene.js';
 import { SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS, SCENE_CLOSEUP_TREASURE_HUNT_HELP, SCENE_CLOSEUP_CORKBOARD } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { preloadTables } from '../../../../../../shared/game/tables/roomTables.js';
+import { onTableTrigger, setupTables } from '../../tables/tableHelper.js';
 import { addHint } from '../../../hintHelper.js';
 
 export class ShipQuartersScene extends RoomScene {
@@ -38,6 +39,8 @@ export class ShipQuartersScene extends RoomScene {
 			name: "shipquarters_music",
 			paths: ["assets/world/rooms/shipquarters/shipquarters_music.mp3"]
 		});
+
+		preloadTables(this);
 	}
 
 	createContent() {
@@ -4170,7 +4173,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable300Trigger.scaleY = 1.1;
 		shipquartersTable300Trigger.alpha = 0.001;
 		this.triggers.push([shipquartersTable300Trigger, () => {
-			onGameTrigger(this, "treasurehunt");
+			onTableTrigger(this, 300);
 		}]);
 
 		// shipquartersTable301Trigger
@@ -4180,7 +4183,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable301Trigger.scaleY = 1.1;
 		shipquartersTable301Trigger.alpha = 0.001;
 		this.triggers.push([shipquartersTable301Trigger, () => {
-			onGameTrigger(this, "treasurehunt");
+			onTableTrigger(this, 301);
 		}]);
 
 		// shipquartersTable302Trigger
@@ -4190,7 +4193,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable302Trigger.scaleY = 1.1;
 		shipquartersTable302Trigger.alpha = 0.001;
 		this.triggers.push([shipquartersTable302Trigger, () => {
-			onGameTrigger(this, "treasurehunt");
+			onTableTrigger(this, 302);
 		}]);
 
 		// shipquartersTable303Trigger
@@ -4200,7 +4203,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable303Trigger.scaleY = 1.1;
 		shipquartersTable303Trigger.alpha = 0.001;
 		this.triggers.push([shipquartersTable303Trigger, () => {
-			onGameTrigger(this, "treasurehunt");
+			onTableTrigger(this, 303);
 		}]);
 
 		// shipquartersTable304Trigger
@@ -4210,7 +4213,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable304Trigger.scaleY = 1.2022;
 		shipquartersTable304Trigger.alpha = 0.001;
 		this.triggers.push([shipquartersTable304Trigger, () => {
-			onGameTrigger(this, "treasurehunt");
+			onTableTrigger(this, 304);
 		}]);
 
 		// shipquartersTable305Trigger
@@ -4220,7 +4223,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable305Trigger.scaleY = 1.1;
 		shipquartersTable305Trigger.alpha = 0.001;
 		this.triggers.push([shipquartersTable305Trigger, () => {
-			onGameTrigger(this, "treasurehunt");
+			onTableTrigger(this, 305);
 		}]);
 
 		// shipquartersTable306Trigger
@@ -4230,7 +4233,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable306Trigger.scaleY = 1.1404;
 		shipquartersTable306Trigger.alpha = 0.001;
 		this.triggers.push([shipquartersTable306Trigger, () => {
-			onGameTrigger(this, "treasurehunt");
+			onTableTrigger(this, 306);
 		}]);
 
 		// shipquartersTable307Trigger
@@ -4240,7 +4243,7 @@ export class ShipQuartersScene extends RoomScene {
 		shipquartersTable307Trigger.scaleY = 1.1;
 		shipquartersTable307Trigger.alpha = 0.001;
 		this.triggers.push([shipquartersTable307Trigger, () => {
-			onGameTrigger(this, "treasurehunt");
+			onTableTrigger(this, 307);
 		}]);
 
 		// Creating animations starts here
@@ -4960,6 +4963,8 @@ export class ShipQuartersScene extends RoomScene {
 			this.roomMouseMovement.movePlayer(1258, 692);
 		});
 		// All interactive events end here
+
+		setupTables(this, "old_shipquarters", { 300: shipquartersTable300, 301: shipquartersTable301, 302: shipquartersTable302, 303: shipquartersTable303, 304: shipquartersTable304, 305: shipquartersTable305, 306: shipquartersTable306, 307: shipquartersTable307 }, "treasurehunt");
 
 		this.playMusic("shipquarters_music");
 

@@ -149,6 +149,7 @@ import { BackyardScene } from "./world/rooms/backyard/backyard.js";
 import { SledRacingScene } from "./games/sledracing/sledracing.js";
 import { FindFourScene } from "./games/findfour/findfour.js";
 import { MancalaScene } from "./games/mancala/mancala.js";
+import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
 
 export const classScenes = {
@@ -166,6 +167,7 @@ export const classScenes = {
     "sledracingscene": SledRacingScene,
     "findfourscene": FindFourScene,
     "mancalascene": MancalaScene,
+    "treasurehuntscene": TreasureHuntScene,
     "interfacewaddlescene": InterfaceWaddleScene,
     "dancecontestscene": DanceContestScene,
     "catchinwavesscene": CatchinWavesScene,

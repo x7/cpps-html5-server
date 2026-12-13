@@ -16,6 +16,7 @@ public class TableManager {
     private static final String LODGE = "SkiLodgeScene";
     private static final String ATTIC = "AtticScene";
     private static final String BOOK = "BookRoomScene";
+    private static final String SHIP_QUARTERS = "ShipQuartersScene";
 
     private static final Map<GameWorld, TableWorld> worlds = new EnumMap<>(GameWorld.class);
 
@@ -25,6 +26,7 @@ public class TableManager {
             state.add(LODGE, FourTable::new, 205, 206, 207);
             state.add(ATTIC, FourTable::new, 200, 201, 202, 203);
             state.add(BOOK, MancalaTable::new, 100, 101, 103, 104);
+            state.add(SHIP_QUARTERS, TreasureTable::new, 300, 301, 302, 303, 304, 305, 306, 307);
             if(world == GameWorld.OLD) {
                 state.add(ATTIC, FourTable::new, 204);
                 state.add(BOOK, MancalaTable::new, 102);
@@ -68,7 +70,7 @@ public class TableManager {
         sendToTable(world, table, username, "table_update", Map.of("seat", seat, "name", player.getDisplayName()), messagingTemplate);
         broadcastTable(world, table, messagingTemplate);
         if(table.isStarted()) {
-            sendToTable(world, table, null, "table_start", Map.of("table", id), messagingTemplate);
+            sendToTable(world, table, null, "table_start", Map.of("table", id, "board", table.getBoard()), messagingTemplate);
         }
     }
 

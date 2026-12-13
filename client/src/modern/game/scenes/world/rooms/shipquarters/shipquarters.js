@@ -5,7 +5,8 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_CLOSEUP_CORKBOARD, SCENE_CLOSEUP_TREASURE_HUNT_HELP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
+import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
 
 const ROOM_SOUNDS = [
 	"shipquarters_sfx_DoorClose.mp3",
@@ -51,6 +52,8 @@ export class ShipQuartersScene extends RoomScene {
 				paths: ["assets/world/rooms/shipquarters/" + file]
 			});
 		}
+
+		preloadTables(this);
 	}
 
 	createContent() {
@@ -4585,35 +4588,35 @@ export class ShipQuartersScene extends RoomScene {
 		}]);
 
 		this.triggers.push([shipquartersTable300GameTrigger, () => {
-			onGameTrigger(this, "shipquarters_table300_game_trigger");
+			onTableTrigger(this, 300);
 		}]);
 
 		this.triggers.push([shipquartersTable301GameTrigger, () => {
-			onGameTrigger(this, "shipquarters_table301_game_trigger");
+			onTableTrigger(this, 301);
 		}]);
 
 		this.triggers.push([shipquartersTable302GameTrigger, () => {
-			onGameTrigger(this, "shipquarters_table302_game_trigger");
+			onTableTrigger(this, 302);
 		}]);
 
 		this.triggers.push([shipquartersTable303GameTrigger, () => {
-			onGameTrigger(this, "shipquarters_table303_game_trigger");
+			onTableTrigger(this, 303);
 		}]);
 
 		this.triggers.push([shipquartersTable304GameTrigger, () => {
-			onGameTrigger(this, "shipquarters_table304_game_trigger");
+			onTableTrigger(this, 304);
 		}]);
 
 		this.triggers.push([shipquartersTable305GameTrigger, () => {
-			onGameTrigger(this, "shipquarters_table305_game_trigger");
+			onTableTrigger(this, 305);
 		}]);
 
 		this.triggers.push([shipquartersTable306GameTrigger, () => {
-			onGameTrigger(this, "shipquarters_table306_game_trigger");
+			onTableTrigger(this, 306);
 		}]);
 
 		this.triggers.push([shipquartersTable307GameTrigger, () => {
-			onGameTrigger(this, "shipquarters_table307_game_trigger");
+			onTableTrigger(this, 307);
 		}]);
 
 		// Setting all interactives sprites starts here
@@ -5103,6 +5106,10 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersGameBtnDownOver2.visible = true;
 		});
 
+		shipquartersGameBtn.on("pointerup", () => {
+			onTableClick(this, 300);
+		});
+
 		shipquartersGameBtn.on("pointerout", () => {
 			shipquartersGameBtnUp.visible = true;
 			shipquartersGameBtnDownOver.visible = false;
@@ -5113,6 +5120,10 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersGameBtn2Up.visible = false;
 			shipquartersGameBtn2DownOver.visible = true;
 			shipquartersGameBtn2DownOver2.visible = true;
+		});
+
+		shipquartersGameBtn2.on("pointerup", () => {
+			onTableClick(this, 301);
 		});
 
 		shipquartersGameBtn2.on("pointerout", () => {
@@ -5127,6 +5138,10 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersGameBtn3DownOver2.visible = true;
 		});
 
+		shipquartersGameBtn3.on("pointerup", () => {
+			onTableClick(this, 302);
+		});
+
 		shipquartersGameBtn3.on("pointerout", () => {
 			shipquartersGameBtn3Up.visible = true;
 			shipquartersGameBtn3DownOver.visible = false;
@@ -5137,6 +5152,10 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersGameBtn4Up.visible = false;
 			shipquartersGameBtn4DownOver.visible = true;
 			shipquartersGameBtn4DownOver2.visible = true;
+		});
+
+		shipquartersGameBtn4.on("pointerup", () => {
+			onTableClick(this, 303);
 		});
 
 		shipquartersGameBtn4.on("pointerout", () => {
@@ -5151,6 +5170,10 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersGameBtn5DownOver2.visible = true;
 		});
 
+		shipquartersGameBtn5.on("pointerup", () => {
+			onTableClick(this, 304);
+		});
+
 		shipquartersGameBtn5.on("pointerout", () => {
 			shipquartersGameBtn5Up.visible = true;
 			shipquartersGameBtn5DownOver.visible = false;
@@ -5161,6 +5184,10 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersGameBtn6Up.visible = false;
 			shipquartersGameBtn6DownOver.visible = true;
 			shipquartersGameBtn6DownOver2.visible = true;
+		});
+
+		shipquartersGameBtn6.on("pointerup", () => {
+			onTableClick(this, 305);
 		});
 
 		shipquartersGameBtn6.on("pointerout", () => {
@@ -5176,6 +5203,10 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersGameBtn7DownOver2.visible = true;
 		});
 
+		shipquartersGameBtn7.on("pointerup", () => {
+			onTableClick(this, 306);
+		});
+
 		shipquartersGameBtn7.on("pointerout", () => {
 			shipquartersGameBtn7Up.visible = true;
 			shipquartersGameBtn7Up2.visible = true;
@@ -5188,6 +5219,10 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersGameBtn8Up2.visible = false;
 			shipquartersGameBtn8DownOver.visible = true;
 			shipquartersGameBtn8DownOver2.visible = true;
+		});
+
+		shipquartersGameBtn8.on("pointerup", () => {
+			onTableClick(this, 307);
 		});
 
 		shipquartersGameBtn8.on("pointerout", () => {
@@ -5210,6 +5245,8 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersBackground90.play("shipquarters_background_90_animation_10_play");
 		});
 		// All interactive events end here
+
+		setupTables(this, "modern_shipquarters", { 300: shipquartersTable300, 301: shipquartersTable301, 302: shipquartersTable302, 303: shipquartersTable303, 304: shipquartersTable304, 305: shipquartersTable305, 306: shipquartersTable306, 307: shipquartersTable307 }, "treasurehunt");
 
 		super.createContent(this);
 	}

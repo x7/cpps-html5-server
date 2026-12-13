@@ -3,7 +3,8 @@ import { ASSET_TYPES } from '../assets/assetTypes.js';
 const TABLES_ATLAS = "tables";
 const PROMPTS = {
     four: "Would you like to play\nFind Four?",
-    mancala: "Would you like to play\nMancala?"
+    mancala: "Would you like to play\nMancala?",
+    treasurehunt: "Would you like to \ndig for treasure?"
 };
 
 export function preloadTables(scene) {
@@ -110,7 +111,7 @@ export function leaveRoomTable(scene, sendLeave) {
 export function createTableGameQueues(getScene, parse) {
     return {
         "table_update": (response) => getScene()?.receiveUpdate(parse(response.body)),
-        "table_start": () => getScene()?.receiveStart(),
+        "table_start": (response) => getScene()?.receiveStart(parse(response.body)),
         "table_move": (response) => getScene()?.receiveMove(parse(response.body)),
         "table_over": (response) => getScene()?.receiveOver(parse(response.body)),
         "table_close": (response) => getScene()?.receiveClose(parse(response.body))

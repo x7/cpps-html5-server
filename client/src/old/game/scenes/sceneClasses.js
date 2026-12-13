@@ -20,6 +20,7 @@ import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
 import { SledRacingScene } from "./games/sledracing/sledracing.js";
 import { FindFourScene } from "./games/findfour/findfour.js";
 import { MancalaScene } from "./games/mancala/mancala.js";
+import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
@@ -243,5 +244,6 @@ export const classScenes = {
     "sledracingscene": SledRacingScene,
     "findfourscene": FindFourScene,
     "mancalascene": MancalaScene,
+    "treasurehuntscene": TreasureHuntScene,
     "aquagrabberscene": AquaGrabberScene
 };

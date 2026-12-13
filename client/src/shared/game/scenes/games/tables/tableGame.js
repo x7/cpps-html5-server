@@ -6,13 +6,13 @@ export const ROW_EMPTY = 0;
 export const ROW_WAIT = 4;
 export const ROW_TURN = 14;
 
-const OVER_DELAY = 1500;
 const SPIN_FRAMES = 20;
 
 // widget flow shared by every table game: seats, turns, quitting
 export class TableGameScene extends BaseScene {
 	constructor(key) {
 		super(key);
+		this.overDelay = 1500;
 	}
 
 	init(data = {}) {
@@ -42,24 +42,41 @@ export class TableGameScene extends BaseScene {
 		return key;
 	}
 
-	bindCloseButton(button) {
+	createClip(atlas, key, prefix, start, end, repeat) {
+		if(this.anims.exists(key)) {
+			return;
+		}
+
+		this.anims.create({
+			key: key,
+			frames: this.anims.generateFrameNames(atlas, { prefix: prefix, start: start, end: end }),
+			frameRate: 24,
+			repeat: repeat
+		});
+	}
+
+	bindButton(button, prefix, onClick) {
 		button.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		button.on("pointerover", () => {
-			button.setFrame("close/over");
+			button.setFrame(`${prefix}/over`);
 		});
 
 		button.on("pointerout", () => {
-			button.setFrame("close/up");
+			button.setFrame(`${prefix}/up`);
 		});
 
 		button.on("pointerdown", () => {
-			button.setFrame("close/down");
+			button.setFrame(`${prefix}/down`);
 		});
 
 		button.on("pointerup", () => {
-			button.setFrame("close/up");
-			this.clickClose();
+			button.setFrame(`${prefix}/up`);
+			onClick();
 		});
+	}
+
+	bindCloseButton(button) {
+		this.bindButton(button, "close", () => this.clickClose());
 	}
 
 	isMyTurn() {
@@ -76,7 +93,10 @@ export class TableGameScene extends BaseScene {
 		const row = this.rows[seat];
 		const name = this.names[seat];
 		const shown = name !== "" ? frame : ROW_EMPTY;
-		row.art.setFrame(`${row.prefix}:${shown}`);
+		if(row.art != null) {
+			row.art.setFrame(`${row.prefix}:${shown}`);
+		}
+
 		row.name.visible = shown !== ROW_EMPTY;
 		row.spinner.visible = shown === ROW_EMPTY;
 		row.name.setText(name.toUpperCase());
@@ -109,13 +129,17 @@ export class TableGameScene extends BaseScene {
 	}
 
 	closeLater() {
-		this.time.delayedCall(OVER_DELAY, () => this.close(false));
+		this.time.delayedCall(this.overDelay, () => this.close(false));
 	}
 
 	receiveClose(packet) {
 		this.over = true;
-		this.showQuitMessage(`${packet.name} has left the game.`);
+		this.showQuitMessage(this.quitText(packet.name));
 		this.close(false);
+	}
+
+	quitText(name) {
+		return `${name} has left the game.`;
 	}
 
 	clickClose() {

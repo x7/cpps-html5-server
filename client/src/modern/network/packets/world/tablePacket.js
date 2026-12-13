@@ -4,9 +4,9 @@ import { roomManager } from "../../../game/rooms/roomManager";
 import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
 import { createTableGameQueues, onJoinTable, updateRoomTable } from "../../../../shared/game/tables/roomTables.js";
 import { getSceneManager } from "../../../main.js";
-import { SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA } from "../../../game/scenes/sceneNames.js";
+import { SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA, SCENE_GAME_TREASURE_HUNT } from "../../../game/scenes/sceneNames.js";
 
-const GAME_SCENES = [SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA];
+const GAME_SCENES = [SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA, SCENE_GAME_TREASURE_HUNT];
 
 function getTableRoom(packet) {
     const room = roomManager.getRoom();

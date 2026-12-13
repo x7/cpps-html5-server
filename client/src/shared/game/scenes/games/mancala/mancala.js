@@ -201,29 +201,17 @@ export class MancalaScene extends TableGameScene {
 	createAnimations() {
 		for(let art = 1; art <= STONE_ARTS; art++) {
 			for(const [state, start] of Object.entries(STONE_STATES)) {
-				this.createClip(`mancala_stone${art}_${state}`, `stone${art}:`, start, start + 4);
+				this.createClip(ATLAS, `mancala_stone${art}_${state}`, `stone${art}:`, start, start + 4, 0);
 			}
 		}
 
 		for(const [name, hint] of Object.entries(HINTS)) {
-			this.createClip(`mancala_hint_${name}`, "hint:", hint.start, hint.end);
+			this.createClip(ATLAS, `mancala_hint_${name}`, "hint:", hint.start, hint.end, 0);
 		}
 
 		for(const [name, message] of Object.entries(MESSAGES)) {
-			this.createClip(`mancala_message_${name}`, "message:", message.start, message.end);
+			this.createClip(ATLAS, `mancala_message_${name}`, "message:", message.start, message.end, 0);
 		}
-	}
-
-	createClip(key, prefix, start, end) {
-		if(this.anims.exists(key)) {
-			return;
-		}
-
-		this.anims.create({
-			key: key,
-			frames: this.anims.generateFrameNames(ATLAS, { prefix: prefix, start: start, end: end }),
-			frameRate: 24
-		});
 	}
 
 	setupStones() {
