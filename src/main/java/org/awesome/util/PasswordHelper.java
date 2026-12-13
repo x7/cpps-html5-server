@@ -4,10 +4,13 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.security.SecureRandom;
 import java.util.HexFormat;
 
 public class PasswordHelper {
     private static final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+    private static final SecureRandom random = new SecureRandom();
+    private static final String CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
 
     public static String hashPassword(String password) {
         return encoder.encode(password);
@@ -19,6 +22,15 @@ public class PasswordHelper {
         }
 
         return encoder.matches(password, hash);
+    }
+
+    public static String randomPassword(int len) {
+        StringBuilder buf = new StringBuilder(len);
+        for(int i = 0; i < len; i++) {
+            buf.append(CHARS.charAt(random.nextInt(CHARS.length())));
+        }
+
+        return buf.toString();
     }
 
     public static boolean isHashed(String password) {

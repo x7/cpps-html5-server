@@ -16,7 +16,7 @@ import java.util.Map;
 
 @DatabaseModal
 public class MascotModal {
-    private static final String PASSWORD = "Catlol123!!";
+    private static final int PASSWORD_LENGTH = 16;
     private static final int MAX_BADGE = 5;
 
     @DatabaseInit(order = 6, schema = Database.OLD)
@@ -65,9 +65,11 @@ public class MascotModal {
         """;
 
         JsonNode worn = mascot.get("worn");
+        String password = PasswordHelper.randomPassword(PASSWORD_LENGTH);
+        System.out.println("Created mascot " + username + " with password: " + password);
         try(PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, username);
-            statement.setString(2, PasswordHelper.hashPassword(PASSWORD));
+            statement.setString(2, PasswordHelper.hashPassword(password));
             statement.setInt(3, mascot.get("color").asInt());
             statement.setInt(4, MAX_BADGE);
             statement.setInt(5, worn.path("head").asInt(0));
