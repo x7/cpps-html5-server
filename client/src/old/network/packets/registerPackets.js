@@ -23,6 +23,7 @@ import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacke
 import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "./penguin/mailPacket.js";
 import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffleMovePacket, receivePuffleUpdatePacket } from "./penguin/pufflePacket.js";
 import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
+import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
 import { receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
 const TOPIC_PACKETS = [
@@ -34,7 +35,8 @@ const TOPIC_PACKETS = [
     [packets.CLIENT_THROW_SNOWBALL, receiveThrowSnowballPacket],
     [packets.CLIENT_DISCONNECT, receiveDisconnectPacket],
     [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket],
-    [packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket]
+    [packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket],
+    [packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket]
 ];
 
 const USER_PACKETS = {
@@ -70,7 +72,8 @@ const USER_PACKETS = {
     "join_waddle": receiveJoinWaddlePacket,
     "start_waddle": receiveStartWaddlePacket,
     "sled_move": receiveSledMovePacket,
-    "sled_start": receiveSledStartPacket
+    "sled_start": receiveSledStartPacket,
+    ...TABLE_QUEUES
 };
 
 // Handles registering all packet events

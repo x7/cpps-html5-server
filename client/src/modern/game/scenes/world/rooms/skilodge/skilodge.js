@@ -6,7 +6,9 @@ import { SCENE_CATALOG_SKI_LODGE, SCENE_GAME_ICE_FISHING, SCENE_ROOM_ATTIC, SCEN
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_LODGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGamePromptTrigger, onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { preloadFourTables } from "../../../../../../shared/game/tables/fourTables.js";
+import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
 
 const ROOM_SOUNDS = [
 	"skilodge_sfx_DoorLClose.mp3",
@@ -66,6 +68,8 @@ export class SkiLodgeScene extends RoomScene {
 			"name": SKI_LODGE_ROOM_MUSIC,
 			"paths": [`assets/world/rooms/skilodge/${SKI_LODGE_ROOM_MUSIC}.mp3`]
 		});
+
+		preloadFourTables(this);
 	}
 
 	createContent() {
@@ -526,15 +530,15 @@ export class SkiLodgeScene extends RoomScene {
 		}]);
 
 		this.triggers.push([skilodgeTable205GameTrigger, () => {
-			onGameTrigger(this, "skilodge_table205_game_trigger");
+			onTableTrigger(this, 205);
 		}]);
 
 		this.triggers.push([skilodgeTable206GameTrigger, () => {
-			onGameTrigger(this, "skilodge_table206_game_trigger");
+			onTableTrigger(this, 206);
 		}]);
 
 		this.triggers.push([skilodgeTable207GameTrigger, () => {
-			onGameTrigger(this, "skilodge_table207_game_trigger");
+			onTableTrigger(this, 207);
 		}]);
 		// Setting triggers ends here
 
@@ -662,7 +666,33 @@ export class SkiLodgeScene extends RoomScene {
 		skilodgeGameBtn2.on("pointerout", () => {
 			skilodgeTable20722.play({ key: "skilodge_table207_2_2_idle_play", startFrame: 0 });
 		});
+
+		skilodgeTable2052.on("pointerup", () => {
+			onTableClick(this, 205);
+		});
+
+		skilodgeGameBtn3.on("pointerup", () => {
+			onTableClick(this, 205);
+		});
+
+		skilodgeTable2062.on("pointerup", () => {
+			onTableClick(this, 206);
+		});
+
+		skilodgeGameBtn.on("pointerup", () => {
+			onTableClick(this, 206);
+		});
+
+		skilodgeTable2072.on("pointerup", () => {
+			onTableClick(this, 207);
+		});
+
+		skilodgeGameBtn2.on("pointerup", () => {
+			onTableClick(this, 207);
+		});
 		// All interactive events end here
+
+		setupTables(this, "modern_lodge", { 205: skilodgeTable20522, 206: skilodgeTable20622, 207: skilodgeTable20722 });
 
 		this.audioManager.play(SKI_LODGE_ROOM_MUSIC);
 

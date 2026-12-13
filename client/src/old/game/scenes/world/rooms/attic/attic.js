@@ -3,6 +3,8 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { addHint } from '../../../hintHelper.js';
+import { preloadFourTables } from '../../../../../../shared/game/tables/fourTables.js';
+import { onTableClick, setupTables } from '../../tables/tableHelper.js';
 
 export class AtticScene extends RoomScene {
 	constructor() {
@@ -36,6 +38,8 @@ export class AtticScene extends RoomScene {
 			name: "attic_music",
 			paths: ["assets/world/rooms/attic/attic_music.mp3"]
 		});
+
+		preloadFourTables(this);
 	}
 
 	createContent() {
@@ -237,7 +241,29 @@ export class AtticScene extends RoomScene {
 		atticGameBtn3.on("pointerout", () => {
 			atticTable204States.setFrame("atticTable204States0001");
 		});
+
+		atticGameBtn.on("pointerup", () => {
+			onTableClick(this, 200);
+		});
+
+		atticGameBtn4.on("pointerup", () => {
+			onTableClick(this, 201);
+		});
+
+		atticGameBtn2.on("pointerup", () => {
+			onTableClick(this, 202);
+		});
+
+		atticGameBtn5.on("pointerup", () => {
+			onTableClick(this, 203);
+		});
+
+		atticGameBtn3.on("pointerup", () => {
+			onTableClick(this, 204);
+		});
 		// All interactive events end here
+
+		setupTables(this, "old_attic", { 200: atticTable200States, 201: atticTable201States, 202: atticTable202States, 203: atticTable203States, 204: atticTable204States });
 
 		this.playMusic("attic_music");
 

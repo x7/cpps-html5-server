@@ -60,7 +60,11 @@ public enum PacketTypes {
     LEAVE_WADDLE("leave_waddle"),
     SLED_MOVE("sled_move"),
     LEAVE_SLED("leave_sled"),
-    SLED_READY("sled_ready");
+    SLED_READY("sled_ready"),
+    GET_TABLES("get_tables"),
+    JOIN_TABLE("join_table"),
+    LEAVE_TABLE("leave_table"),
+    TABLE_MOVE("table_move");
 
     private final String packetName;
 

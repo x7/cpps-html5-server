@@ -3,6 +3,7 @@ package org.awesome.websocket.packets.world;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.dto.Player;
+import org.awesome.game.tables.TableManager;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.GameWorld;
@@ -35,6 +36,7 @@ public class LeaveRoomPacket implements PacketHandler {
 
         world.getRoomManager().removePlayer(room, player);
         WaddleManager.leaveWaddle(world, username, messagingTemplate);
+        TableManager.leaveTable(world, username, messagingTemplate);
 
         Map<String, Object> penguin = new HashMap<>();
         penguin.put("username", username);

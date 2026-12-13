@@ -6,7 +6,8 @@ import { SCENE_ROOM_ATTIC, SCENE_ROOM_BOX_DIMENSION, SCENE_ROOM_SKI_LODGE } from
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { ATTIC_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { preloadFourTables } from "../../../../../../shared/game/tables/fourTables.js";
+import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
 
 const ROOM_SOUNDS = [
 	"attic_sfx_BoxClose.mp3",
@@ -61,6 +62,8 @@ export class AtticScene extends RoomScene {
 			"name": ATTIC_ROOM_MUSIC,
 			"paths": [`assets/world/rooms/attic/${ATTIC_ROOM_MUSIC}.mp3`]
 		});
+
+		preloadFourTables(this);
 	}
 
 	createContent() {
@@ -539,19 +542,19 @@ export class AtticScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_SKI_LODGE, 1140, 450);
 		}]);
 		this.triggers.push([atticTable200GameTrigger, () => {
-			onGameTrigger(this, "attic_table200_game_trigger");
+			onTableTrigger(this, 200);
 		}]);
 
 		this.triggers.push([atticTable201GameTrigger, () => {
-			onGameTrigger(this, "attic_table201_game_trigger");
+			onTableTrigger(this, 201);
 		}]);
 
 		this.triggers.push([atticTable202GameTrigger, () => {
-			onGameTrigger(this, "attic_table202_game_trigger");
+			onTableTrigger(this, 202);
 		}]);
 
 		this.triggers.push([atticTable203GameTrigger, () => {
-			onGameTrigger(this, "attic_table203_game_trigger");
+			onTableTrigger(this, 203);
 		}]);
 		// Setting triggers ends here
 
@@ -668,7 +671,41 @@ export class AtticScene extends RoomScene {
 		atticGameBtn4.on("pointerout", () => {
 			atticTable20322.play({ key: "attic_table203_2_2_idle_play", startFrame: 0 });
 		});
+
+		atticTable200.on("pointerup", () => {
+			onTableClick(this, 200);
+		});
+
+		atticGameBtn.on("pointerup", () => {
+			onTableClick(this, 200);
+		});
+
+		atticTable201.on("pointerup", () => {
+			onTableClick(this, 201);
+		});
+
+		atticGameBtn2.on("pointerup", () => {
+			onTableClick(this, 201);
+		});
+
+		atticTable202.on("pointerup", () => {
+			onTableClick(this, 202);
+		});
+
+		atticGameBtn3.on("pointerup", () => {
+			onTableClick(this, 202);
+		});
+
+		atticTable203.on("pointerup", () => {
+			onTableClick(this, 203);
+		});
+
+		atticGameBtn4.on("pointerup", () => {
+			onTableClick(this, 203);
+		});
 		// All interactive events end here
+
+		setupTables(this, "modern_attic", { 200: atticTable20022, 201: atticTable20122, 202: atticTable20222, 203: atticTable20322 });
 
 		this.audioManager.play(ATTIC_ROOM_MUSIC);
 

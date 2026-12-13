@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes';
 import { SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS } from '../../sceneNames';
 import { displayLoading, removeLoading } from '../../loading/loadingHelper';
 import { connect, getManager } from '../../../../network/network';
-import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_THROW_SNOWBALL, CLIENT_UPDATE_CLOTHING, CLIENT_UPDATE_WADDLE } from '../../../../network/topics';
+import { CLIENT_ADD_PLAYER, CLIENT_CHAT, CLIENT_DISCONNECT, CLIENT_LEAVE_ROOM, CLIENT_PLAY_ANIMATION, CLIENT_STOP_ANIMATION, CLIENT_THROW_SNOWBALL, CLIENT_UPDATE_CLOTHING, CLIENT_UPDATE_TABLE, CLIENT_UPDATE_WADDLE } from '../../../../network/topics';
 import { ClientPenguin } from '../../../penguin/clientPenguin';
 import { receiveJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket';
 import { loadServerList } from '../../../../../shared/network/serverUrl';
@@ -22,6 +22,7 @@ import { IGLOO_QUEUES } from '../../../../network/packets/world/iglooPacket';
 import { PUFFLE_QUEUES } from '../../../../network/packets/puffle/pufflePacket';
 import { RAINBOW_PUFFLE_QUEST_QUEUES } from '../../../../network/packets/quests/rainbowPuffleQuestPacket';
 import { WADDLE_QUEUES } from '../../../../network/packets/world/waddlePacket';
+import { TABLE_QUEUES } from '../../../../network/packets/world/tablePacket';
 import { receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from '../../../../network/packets/friends/friendPacket';
 
 const FULL_POPULATION = 6;
@@ -300,7 +301,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "mail", receiveMailPacket);
 		networkManager.subscribeUserQueue(client.username, "receive_mail", receiveNewMailPacket);
 		networkManager.subscribeUserQueue(client.username, "send_mail", receiveSendMailPacket);
-		for(const [queue, callback] of Object.entries({ ...FRIEND_QUEUES, ...IGLOO_QUEUES, ...PUFFLE_QUEUES, ...RAINBOW_PUFFLE_QUEST_QUEUES, ...WADDLE_QUEUES })) {
+		for(const [queue, callback] of Object.entries({ ...FRIEND_QUEUES, ...IGLOO_QUEUES, ...PUFFLE_QUEUES, ...RAINBOW_PUFFLE_QUEST_QUEUES, ...WADDLE_QUEUES, ...TABLE_QUEUES })) {
 			networkManager.subscribeUserQueue(client.username, queue, callback);
 		}
 
@@ -312,6 +313,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribe(CLIENT_LEAVE_ROOM);
 		networkManager.subscribe(CLIENT_UPDATE_CLOTHING);
 		networkManager.subscribe(CLIENT_UPDATE_WADDLE);
+		networkManager.subscribe(CLIENT_UPDATE_TABLE);
 		sendJoinServerPacket(serverId);
 	}
 }

@@ -48,3 +48,7 @@ export const PACKET_LEAVE_WADDLE = "leave_waddle";
 export const PACKET_SLED_MOVE = "sled_move";
 export const PACKET_LEAVE_SLED = "leave_sled";
 export const PACKET_SLED_READY = "sled_ready";
+export const PACKET_GET_TABLES = "get_tables";
+export const PACKET_JOIN_TABLE = "join_table";
+export const PACKET_LEAVE_TABLE = "leave_table";
+export const PACKET_TABLE_MOVE = "table_move";

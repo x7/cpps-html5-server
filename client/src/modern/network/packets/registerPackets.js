@@ -13,6 +13,7 @@ import { receiveThrowSnowballPacket } from "./penguin/throwSnowballPacket.js";
 import { receiveDisconnectPacket } from "./world/disconnectPacket.js";
 import { receiveUpdateClothingPacket } from "./penguin/updateClothingPacket.js";
 import { receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
+import { receiveUpdateTablePacket } from "./world/tablePacket.js";
 
 // Handles registering all packet events
 export function registerPackets() {
@@ -26,4 +27,5 @@ export function registerPackets() {
     packetRegistry.addPacket(packets.CLIENT_DISCONNECT, receiveDisconnectPacket);
     packetRegistry.addPacket(packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket);
     packetRegistry.addPacket(packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket);
+    packetRegistry.addPacket(packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket);
 }

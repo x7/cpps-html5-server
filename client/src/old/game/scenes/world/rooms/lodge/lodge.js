@@ -5,6 +5,8 @@ import { SCENE_CATALOG_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE, SCENE_ROOM
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { addHint } from '../../../hintHelper.js';
+import { preloadFourTables } from '../../../../../../shared/game/tables/fourTables.js';
+import { onTableClick, setupTables } from '../../tables/tableHelper.js';
 
 export class SkiLodgeScene extends RoomScene {
 	constructor() {
@@ -38,6 +40,8 @@ export class SkiLodgeScene extends RoomScene {
 			name: "lodge_music",
 			paths: ["assets/world/rooms/lodge/lodge_music.mp3"]
 		});
+
+		preloadFourTables(this);
 	}
 
 	createContent() {
@@ -502,15 +506,15 @@ export class SkiLodgeScene extends RoomScene {
 		});
 
 		lodgeGameBtn.on("pointerup", () => {
-			onGameTrigger(this, "findfour");
+			onTableClick(this, 205);
 		});
 
 		lodgeGameBtn2.on("pointerup", () => {
-			onGameTrigger(this, "findfour");
+			onTableClick(this, 206);
 		});
 
 		lodgeGameBtn3.on("pointerup", () => {
-			onGameTrigger(this, "findfour");
+			onTableClick(this, 207);
 		});
 
 		lodgeGameBtn.on("pointerover", () => {
@@ -537,6 +541,8 @@ export class SkiLodgeScene extends RoomScene {
 			lodgeTable207States.setFrame("lodgeTable207States0001");
 		});
 		// All interactive events end here
+
+		setupTables(this, "old_lodge", { 205: lodgeTable205States, 206: lodgeTable206States, 207: lodgeTable207States });
 
 		this.playMusic("lodge_music");
 

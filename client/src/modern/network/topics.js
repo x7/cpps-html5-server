@@ -12,6 +12,7 @@ export const CLIENT_THROW_SNOWBALL = `${clientName}/throw_snowball`;
 export const CLIENT_DISCONNECT = `${clientName}/disconnect`;
 export const CLIENT_UPDATE_CLOTHING = `${clientName}/update_clothing`;
 export const CLIENT_UPDATE_WADDLE = `${clientName}/update_waddle`;
+export const CLIENT_UPDATE_TABLE = `${clientName}/update_table`;
 // Client Side Packets end here
 
 // Server Side packets start here
