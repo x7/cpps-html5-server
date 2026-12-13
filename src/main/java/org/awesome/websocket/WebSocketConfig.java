@@ -12,6 +12,7 @@ import org.springframework.messaging.simp.stomp.StompEncoder;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.support.ChannelInterceptor;
 import org.springframework.messaging.support.MessageHeaderAccessor;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
 import org.springframework.web.socket.WebSocketSession;
@@ -29,6 +30,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public static final Map<String, WebSocketSession> WS_SESSIONS = new ConcurrentHashMap<>();
     private static final String USER_PREFIX = "/user/";
+    private static final long HEARTBEAT_MS = 10000;
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
@@ -39,7 +41,14 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-        registry.enableSimpleBroker("/client", "/user", "/queue");
+        ThreadPoolTaskScheduler scheduler = new ThreadPoolTaskScheduler();
+        scheduler.setPoolSize(1);
+        scheduler.setThreadNamePrefix("ws-heartbeat-");
+        scheduler.initialize();
+
+        registry.enableSimpleBroker("/client", "/user", "/queue")
+                .setHeartbeatValue(new long[] { HEARTBEAT_MS, HEARTBEAT_MS })
+                .setTaskScheduler(scheduler);
         registry.setApplicationDestinationPrefixes("/server");
         registry.setUserDestinationPrefix("/user");
     }
