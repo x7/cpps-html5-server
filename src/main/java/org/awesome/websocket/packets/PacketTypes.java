@@ -49,6 +49,7 @@ public enum PacketTypes {
     PUFFLE_WALK("puffle_walk"),
     PUFFLE("puffle"),
     BUY_PUFFLE_CARE_ITEM("buy_puffle_care_item"),
+    RAINBOW_PUFFLE_QUEST("rainbow_puffle_quest"),
     REDEEM_CODE("redeem_code"),
     GET_BOOK_QUESTION("get_book_question"),
     SEND_BOOK_ANSWER("send_book_answer"),

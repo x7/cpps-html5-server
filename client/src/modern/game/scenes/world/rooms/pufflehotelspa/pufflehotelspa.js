@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { LONG_STATION_TIME, PUFFLE_HOP_NORTH, PUFFLE_HOP_SOUTH, PUFFLE_SIT_SOUTHEAST, PUFFLE_SIT_SOUTHWEST, STATION_TIME, setupHotelStations } from "../../../../quests/hotelStationHelper";
 import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PUFFLE_HOTEL_SPA } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
@@ -47,6 +48,13 @@ export class PuffleHotelSpa extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "pufflehotelspa-hit-triggers",
 			paths: ["assets/world/rooms/pufflehotelspa/pufflehotelspa-hit-triggers.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "pufflehotelspa-stations",
+			paths: ["assets/world/rooms/pufflehotelspa/pufflehotelspa-stations.json"]
 		});
 
 		this.assetManager.load({
@@ -597,6 +605,63 @@ export class PuffleHotelSpa extends RoomScene {
 		pufflehotelspaScissorsEffect02.scaleY = 0.75;
 		pufflehotelspaScissorsEffect02.setDepth(228644);
 
+		// pufflehotelspaChairwash1Station
+		const pufflehotelspaChairwash1Station = this.add.sprite(1091.5, 765.7, "pufflehotelspa-stations", "chairwash/0001");
+		pufflehotelspaChairwash1Station.setDisplayOrigin(104, 191);
+		pufflehotelspaChairwash1Station.scaleX = 0.9553;
+		pufflehotelspaChairwash1Station.scaleY = 0.9553;
+		pufflehotelspaChairwash1Station.visible = false;
+		pufflehotelspaChairwash1Station.setDepth(900001);
+
+		// pufflehotelspaChairwash2Station
+		const pufflehotelspaChairwash2Station = this.add.sprite(1326.8, 778.7, "pufflehotelspa-stations", "chairwash/0001");
+		pufflehotelspaChairwash2Station.setDisplayOrigin(104, 191);
+		pufflehotelspaChairwash2Station.scaleX = 0.9553;
+		pufflehotelspaChairwash2Station.scaleY = -0.9553;
+		pufflehotelspaChairwash2Station.angle = 180;
+		pufflehotelspaChairwash2Station.visible = false;
+		pufflehotelspaChairwash2Station.setDepth(900001);
+
+		// pufflehotelspaScissorsEffect01Station
+		const pufflehotelspaScissorsEffect01Station = this.add.sprite(1093.5, 456.2, "pufflehotelspa-stations", "scissors/0001");
+		pufflehotelspaScissorsEffect01Station.setDisplayOrigin(104, 191);
+		pufflehotelspaScissorsEffect01Station.scaleX = 0.75;
+		pufflehotelspaScissorsEffect01Station.scaleY = 0.75;
+		pufflehotelspaScissorsEffect01Station.visible = false;
+		pufflehotelspaScissorsEffect01Station.setDepth(228546);
+
+		// pufflehotelspaScissorsEffect02Station
+		const pufflehotelspaScissorsEffect02Station = this.add.sprite(1289.5, 456.2, "pufflehotelspa-stations", "scissors/0001");
+		pufflehotelspaScissorsEffect02Station.setDisplayOrigin(104, 191);
+		pufflehotelspaScissorsEffect02Station.scaleX = 0.75;
+		pufflehotelspaScissorsEffect02Station.scaleY = 0.75;
+		pufflehotelspaScissorsEffect02Station.visible = false;
+		pufflehotelspaScissorsEffect02Station.setDepth(228644);
+
+		// pufflehotelspaWeightEffect01Station
+		const pufflehotelspaWeightEffect01Station = this.add.sprite(579.6, 501.2, "pufflehotelspa-stations", "weight01/0001");
+		pufflehotelspaWeightEffect01Station.setDisplayOrigin(104, 191);
+		pufflehotelspaWeightEffect01Station.visible = false;
+		pufflehotelspaWeightEffect01Station.setDepth(250289);
+
+		// pufflehotelspaWeightEffect02Station
+		const pufflehotelspaWeightEffect02Station = this.add.sprite(413.6, 581.2, "pufflehotelspa-stations", "weight02/0001");
+		pufflehotelspaWeightEffect02Station.setDisplayOrigin(104, 191);
+		pufflehotelspaWeightEffect02Station.visible = false;
+		pufflehotelspaWeightEffect02Station.setDepth(290206);
+
+		// pufflehotelspaTreadmillStation
+		const pufflehotelspaTreadmillStation = this.add.sprite(476.8, 701.7, "pufflehotelspa-stations", "treadmill/0001");
+		pufflehotelspaTreadmillStation.setDisplayOrigin(104, 191);
+		pufflehotelspaTreadmillStation.visible = false;
+		pufflehotelspaTreadmillStation.setDepth(348250);
+
+		// pufflehotelspaTreadmill2Station
+		const pufflehotelspaTreadmill2Station = this.add.sprite(222.8, 701.7, "pufflehotelspa-stations", "treadmill/0001");
+		pufflehotelspaTreadmill2Station.setDisplayOrigin(104, 191);
+		pufflehotelspaTreadmill2Station.visible = false;
+		pufflehotelspaTreadmill2Station.setDepth(348123);
+
 		// Creating animations starts here
 		createAnimation({
 			"scene": this,
@@ -688,6 +753,61 @@ export class PuffleHotelSpa extends RoomScene {
 
 		pufflehotelspaBackground87.play("pufflehotelspa_background_87_animation_play");
 		pufflehotelspaBackground872.play("pufflehotelspa_background_87_2_animation_play");
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelspa_station_chairwash",
+			"phaserAnimationKey": "pufflehotelspa_station_chairwash_play",
+			"textureKey": "pufflehotelspa-stations",
+			"framePrefix": "chairwash/",
+			"frames": Array.from({ length: 170 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelspa_station_scissors",
+			"phaserAnimationKey": "pufflehotelspa_station_scissors_play",
+			"textureKey": "pufflehotelspa-stations",
+			"framePrefix": "scissors/",
+			"frames": Array.from({ length: 155 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelspa_station_weight01",
+			"phaserAnimationKey": "pufflehotelspa_station_weight01_play",
+			"textureKey": "pufflehotelspa-stations",
+			"framePrefix": "weight01/",
+			"frames": Array.from({ length: 45 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelspa_station_weight02",
+			"phaserAnimationKey": "pufflehotelspa_station_weight02_play",
+			"textureKey": "pufflehotelspa-stations",
+			"framePrefix": "weight02/",
+			"frames": Array.from({ length: 45 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelspa_station_treadmill",
+			"phaserAnimationKey": "pufflehotelspa_station_treadmill_play",
+			"textureKey": "pufflehotelspa-stations",
+			"framePrefix": "treadmill/",
+			"frames": Array.from({ length: 40 }, (_, i) => String(i + 1).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
 		// Creating animations ends here
 
 		// puffleHotelSpaWalkingTriggerPng
@@ -712,6 +832,19 @@ export class PuffleHotelSpa extends RoomScene {
 		this.triggers.push([pufflehotelspaElevatorTrigger, () => {
 			onCatalogTrigger(this, SCENE_CLOSEUP_HOTEL_ELEVATOR);
 		}]);
+
+		setupHotelStations(this, [
+			{ trigger: pufflehotelspaTreadmillMc1, task: 1, pose: PUFFLE_HOP_NORTH, duration: LONG_STATION_TIME, startSound: "pufflehotelspa_treadmillStart", loops: [{ sprite: pufflehotelspaTreadmillStation, idle: pufflehotelspaTreadmill, key: "pufflehotelspa_station_treadmill_play" }] },
+			{ trigger: pufflehotelspaTreadmillMc2, task: 1, pose: PUFFLE_HOP_NORTH, duration: LONG_STATION_TIME, startSound: "pufflehotelspa_treadmillStart", loops: [{ sprite: pufflehotelspaTreadmill2Station, idle: pufflehotelspaTreadmill2, key: "pufflehotelspa_station_treadmill_play" }] },
+			{ trigger: pufflehotelspaAerobicStation01, task: 1, pose: PUFFLE_HOP_SOUTH, duration: STATION_TIME },
+			{ trigger: pufflehotelspaAerobicStation02, task: 1, pose: PUFFLE_HOP_SOUTH, duration: STATION_TIME },
+			{ trigger: pufflehotelspaWeightStation01, task: 1, clip: "weightlifting", effect: { sprite: pufflehotelspaWeightEffect01Station, idle: pufflehotelspaWeightEffect01, key: "pufflehotelspa_station_weight01_play" } },
+			{ trigger: pufflehotelspaWeightStation02, task: 1, clip: "weightlifting", effect: { sprite: pufflehotelspaWeightEffect02Station, idle: pufflehotelspaWeightEffect02, key: "pufflehotelspa_station_weight02_play" } },
+			{ trigger: pufflehotelspaChair1, task: 2, pose: PUFFLE_SIT_SOUTHEAST, effect: { sprite: pufflehotelspaChairwash1Station, idle: pufflehotelspaChairwash1, key: "pufflehotelspa_station_chairwash_play" } },
+			{ trigger: pufflehotelspaChair2, task: 2, pose: PUFFLE_SIT_SOUTHWEST, effect: { sprite: pufflehotelspaChairwash2Station, idle: pufflehotelspaChairwash2, key: "pufflehotelspa_station_chairwash_play" } },
+			{ trigger: pufflehotelspaSalonChair01, task: 2, pose: PUFFLE_SIT_SOUTHWEST, effect: { sprite: pufflehotelspaScissorsEffect01Station, idle: pufflehotelspaScissorsEffect01, key: "pufflehotelspa_station_scissors_play" } },
+			{ trigger: pufflehotelspaSalonChair02, task: 2, pose: PUFFLE_SIT_SOUTHEAST, effect: { sprite: pufflehotelspaScissorsEffect02Station, idle: pufflehotelspaScissorsEffect02, key: "pufflehotelspa_station_scissors_play" } }
+		]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here

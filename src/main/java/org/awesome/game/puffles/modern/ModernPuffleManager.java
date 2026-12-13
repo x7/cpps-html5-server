@@ -10,6 +10,7 @@ import org.awesome.dto.Player;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.mail.MailManager;
 import org.awesome.game.puffles.PuffleManager;
+import org.awesome.game.quests.RainbowPuffleQuest;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
@@ -47,6 +48,7 @@ public class ModernPuffleManager {
     private static final int STARTER_FOOD_COUNT = 5;
     private static final int STARTER_SNACK = 79;
     private static final Set<Integer> QUEST_TYPES = Set.of(10, 11);
+    private static final int RAINBOW_TYPE = 10;
     private static final long DECAY_SECONDS = 1800;
     private static final String UPDATE_QUEUE = "/queue/puffle_update";
     private static final String MOVE_QUEUE = "/queue/puffle_move";
@@ -108,6 +110,10 @@ public class ModernPuffleManager {
             giveItem(penguin.getId(), STARTER_FOOD, STARTER_FOOD_COUNT);
             giveItem(penguin.getId(), STARTER_SNACK, 1);
             giveItem(penguin.getId(), PuffleCatalog.getFavouriteToy(kind), 1);
+        }
+
+        if(type == RAINBOW_TYPE) {
+            RainbowPuffleQuest.finishAdoption(penguin);
         }
 
         relocateIglooPuffles(penguin.getId());
@@ -415,8 +421,12 @@ public class ModernPuffleManager {
             clamp(puffle.rest() + effect.path("rest").asInt(), 0), clamp(puffle.clean() + effect.path("clean").asInt(), 0));
     }
 
+    private static boolean canAdoptQuestPuffle(PenguinData penguin, int type) {
+        return type == RAINBOW_TYPE && RainbowPuffleQuest.canAdopt(penguin);
+    }
+
     private static ErrorKey checkAdopt(PenguinData penguin, int type, JsonNode puffle) {
-        if(puffle == null || QUEST_TYPES.contains(type)) {
+        if(puffle == null || (QUEST_TYPES.contains(type) && !canAdoptQuestPuffle(penguin, type))) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 

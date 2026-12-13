@@ -234,14 +234,14 @@ export class InterfaceScene extends BaseScene {
 		const interfaceNewspaperHovered = this.add.image(78, 70.5, "interface", "interface_newspaper_icon0002.png");
 		interfaceNewspaperHovered.visible = false;
 
+		// interfaceMailHovered
+		const interfaceMailHovered = this.add.image(176, 56.5, "interface", "interface_mail_icon0002.png");
+		interfaceMailHovered.visible = false;
+
 		// interfaceNewspaperNew
 		const interfaceNewspaperNew = this.add.image(55, 69, "interface", "interface_newspaper_new.png");
 		interfaceNewspaperNew.setOrigin(0, 0);
 		interfaceNewspaperNew.visible = false;
-
-		// interfaceMailHovered
-		const interfaceMailHovered = this.add.image(176, 56.5, "interface", "interface_mail_icon0002.png");
-		interfaceMailHovered.visible = false;
 
 		// interfaceMailBadge
 		const interfaceMailBadge = this.add.image(175, 21, "newmail", "newmail/badge_1");

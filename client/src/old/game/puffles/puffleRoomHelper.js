@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from "../../../shared/game/assets/assetTypes.js";
 import { isOwnIgloo } from "../../../shared/game/igloo/iglooHelper.js";
 import { ClientPenguin } from "../penguin/clientPenguin.js";
+import { sendPuffleMovePacket } from "../../network/packets/penguin/pufflePacket.js";
 import { loadClothingTexture } from "../penguin/penguinClothing.js";
 import { IGLOO_TYPES } from "../scenes/world/rooms/igloo/iglooTypes.js";
 import { PUFFLE_COLOURS, Puffle } from "./puffle.js";
@@ -30,10 +31,41 @@ export function createIglooPuffles(scene) {
 
     for(const data of scene.puffleList) {
         const puffle = new Puffle(scene, data, owned);
-        const point = data.x && data.y ? { x: data.x, y: data.y } : getRandomPetPoint(scene);
-        puffle.createPuffle(point.x, point.y);
+        puffle.createPuffle(data.x, data.y);
         scene.puffles.set(data.id, puffle);
     }
+
+    keepPufflesInIgloo(scene);
+}
+
+export function keepPufflesInIgloo(scene) {
+    for(const puffle of scene.puffles?.values() ?? []) {
+        if(isPetPoint(scene, puffle.sprite.x, puffle.sprite.y)) {
+            continue;
+        }
+
+        const point = getRandomPetPoint(scene);
+        cancelPuffleInteraction(puffle);
+        puffle.stopMoving();
+        puffle.sprite.setPosition(point.x, point.y);
+        puffle.updateDepth();
+        if(puffle.owned) {
+            sendPuffleMovePacket(puffle.data.id, point.x, point.y);
+        }
+    }
+}
+
+function isPetPoint(scene, x, y) {
+    const area = IGLOO_TYPES[scene.igloo.type]?.pet;
+    if(area == null || !x || !y) {
+        return false;
+    }
+
+    const [cx, cy, width, height] = area;
+    const dx = (x - cx) / (width / 2);
+    const dy = (y - cy) / (height / 2);
+
+    return dx * dx + dy * dy <= 1 && scene.collisionMap.isWalkable(x, y);
 }
 
 export function updatePuffle(scene, packet) {

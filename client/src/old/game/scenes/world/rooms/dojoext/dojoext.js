@@ -611,7 +611,14 @@ export class DojoCourtyardScene extends RoomScene {
 		dojoextDojoBtn.on("pointerup", () => {
 			this.roomMouseMovement.movePlayer(780, 600);
 		});
+
 		dojoextSlabBtn.on("pointerover", () => {
+			const closing = dojoextSlab.anims.isPlaying && dojoextSlab.anims.getName() === "dojoextSlabClosePlay";
+			if(closing && dojoextSlab.anims.currentFrame.index <= 90) {
+				dojoextSlab.play("dojoextSlabDoorPlay");
+				return;
+			}
+
 			dojoextSlab.play("dojoextSlabOpenPlay");
 			dojoextSlab.chain("dojoextSlabDoorPlay");
 		});

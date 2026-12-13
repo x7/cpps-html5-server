@@ -1,3 +1,4 @@
+import { IGLOO_TYPES } from './iglooTypes.js';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { FOREGROUND_DEPTH, RoomScene } from '../roomScene.js';
 import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE, SCENE_ROOM_IGLOO } from '../../../sceneNames.js';
@@ -40,7 +41,8 @@ export class IglooScene extends RoomScene {
 		this.iglooLayers.foreground.setDepth(FOREGROUND_DEPTH);
 		createIglooPuffles(this);
 
-		super.createContent(760, 640);
+		const start = IGLOO_TYPES[this.igloo.type]?.start ?? [760, 640];
+		super.createContent(...start);
 
 		launchIglooEditor(this, ClientPenguin.getClient(), SCENE_INTERFACE, SCENE_IGLOO_EDITOR);
 	}

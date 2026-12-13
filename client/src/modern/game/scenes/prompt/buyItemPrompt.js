@@ -3,8 +3,8 @@ import { SCENE_BUY_ITEM_PROMPT } from "../sceneNames";
 import { GamePromptScene } from "./gamePrompt";
 
 export class BuyItemPromptScene extends GamePromptScene {
-    constructor() {
-        super(SCENE_BUY_ITEM_PROMPT);
+    constructor(key = SCENE_BUY_ITEM_PROMPT) {
+        super(key);
     }
 
     init(data) {
@@ -32,7 +32,7 @@ export class BuyItemPromptScene extends GamePromptScene {
 
         this.addItemIcon();
         this.addButtons();
-        this.sceneManager.sendToTop(SCENE_BUY_ITEM_PROMPT);
+        this.sceneManager.sendToTop(this.scene.key);
     }
 
     addButtons() {
@@ -64,6 +64,6 @@ export class BuyItemPromptScene extends GamePromptScene {
     }
 
     close() {
-        this.sceneManager.stop(SCENE_BUY_ITEM_PROMPT);
+        this.sceneManager.stop(this.scene.key);
     }
 }

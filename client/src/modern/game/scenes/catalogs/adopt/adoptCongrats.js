@@ -12,6 +12,8 @@ export class AdoptCongratsScene extends BaseScene {
 		super.init(data);
 
 		this.puffle = data.puffle;
+		this.closeWith = data.closeWith ?? [];
+		this.walkIcon = data.walkIcon;
 	}
 
 	preloadContent() {

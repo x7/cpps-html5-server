@@ -3,6 +3,8 @@ import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { SCENE_MAP, SCENE_ROOM_CLOUD_FOREST } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { isNewTriggerEntry } from "../../triggers/triggerHelper";
+import { showChosenPuffle, trackChosenPuffle } from "../../../closeups/rainbowadoption/rainbowadoptionHelper";
 
 const ROOM_SOUNDS = [
 	"cloudforest_sound_119.mp3"
@@ -917,13 +919,15 @@ export class CloudForestScene extends RoomScene {
 		const cloudforestExitTriggerTrigger = this.add.image(802, 694, "cloudforest-hit-triggers", "cloudforestExitTriggerTrigger");
 		cloudforestExitTriggerTrigger.visible = false;
 		this.triggers.push([cloudforestExitTriggerTrigger, () => {
-			if(this.scene.isActive(SCENE_MAP)) {
+			if(!isNewTriggerEntry(this, "cloudforestExitTrigger")) {
 				return;
 			}
 
 			this.sceneManager.launch(SCENE_MAP);
 			this.sceneManager.sendToTop(SCENE_MAP);
 		}]);
+
+		trackChosenPuffle();
 
 		// Setting all interactives sprites starts here
 		cloudforestStumpBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -960,55 +964,31 @@ export class CloudForestScene extends RoomScene {
 			cloudforestBackgroundchunk13.play({ key: "cloudforest_backgroundchunk1_3_idle_play", startFrame: 0 });
 		});
 
-		cloudforestCaveBtn.on("pointerdown", () => {
-			cloudforestPuffleAnim.chain();
-			cloudforestPuffleAnim.play("cloudforest_puffle_anim_cave_btn_down_in_play");
-			cloudforestPuffleAnim.chain({ key: "cloudforest_puffle_anim_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim3.chain();
-			cloudforestPuffleAnim3.play("cloudforest_puffle_anim_3_cave_btn_down_in_play");
-			cloudforestPuffleAnim3.chain({ key: "cloudforest_puffle_anim_3_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim4.chain();
-			cloudforestPuffleAnim4.play("cloudforest_puffle_anim_4_cave_btn_down_in_play");
-			cloudforestPuffleAnim4.chain({ key: "cloudforest_puffle_anim_4_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim5.chain();
-			cloudforestPuffleAnim5.play("cloudforest_puffle_anim_5_cave_btn_down_in_play");
-			cloudforestPuffleAnim5.chain({ key: "cloudforest_puffle_anim_5_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim6.chain();
-			cloudforestPuffleAnim6.play("cloudforest_puffle_anim_6_cave_btn_down_in_play");
-			cloudforestPuffleAnim6.chain({ key: "cloudforest_puffle_anim_6_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim7.chain();
-			cloudforestPuffleAnim7.play("cloudforest_puffle_anim_7_cave_btn_down_in_play");
-			cloudforestPuffleAnim7.chain({ key: "cloudforest_puffle_anim_7_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim8.chain();
-			cloudforestPuffleAnim8.play("cloudforest_puffle_anim_8_cave_btn_down_in_play");
-			cloudforestPuffleAnim8.chain({ key: "cloudforest_puffle_anim_8_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim9.chain();
-			cloudforestPuffleAnim9.play("cloudforest_puffle_anim_9_cave_btn_down_in_play");
-			cloudforestPuffleAnim9.chain({ key: "cloudforest_puffle_anim_9_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim10.chain();
-			cloudforestPuffleAnim10.play("cloudforest_puffle_anim_10_cave_btn_down_in_play");
-			cloudforestPuffleAnim10.chain({ key: "cloudforest_puffle_anim_10_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim11.chain();
-			cloudforestPuffleAnim11.play("cloudforest_puffle_anim_11_cave_btn_down_in_play");
-			cloudforestPuffleAnim11.chain({ key: "cloudforest_puffle_anim_11_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim12.chain();
-			cloudforestPuffleAnim12.play("cloudforest_puffle_anim_12_cave_btn_down_in_play");
-			cloudforestPuffleAnim12.chain({ key: "cloudforest_puffle_anim_12_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim13.chain();
-			cloudforestPuffleAnim13.play("cloudforest_puffle_anim_13_cave_btn_down_in_play");
-			cloudforestPuffleAnim13.chain({ key: "cloudforest_puffle_anim_13_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim14.chain();
-			cloudforestPuffleAnim14.play("cloudforest_puffle_anim_14_cave_btn_down_in_play");
-			cloudforestPuffleAnim14.chain({ key: "cloudforest_puffle_anim_14_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim15.chain();
-			cloudforestPuffleAnim15.play("cloudforest_puffle_anim_15_cave_btn_down_in_play");
-			cloudforestPuffleAnim15.chain({ key: "cloudforest_puffle_anim_15_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim16.chain();
-			cloudforestPuffleAnim16.play("cloudforest_puffle_anim_16_cave_btn_down_in_play");
-			cloudforestPuffleAnim16.chain({ key: "cloudforest_puffle_anim_16_cave_btn_down_play", startFrame: 0 });
-			cloudforestPuffleAnim17.chain();
-			cloudforestPuffleAnim17.play("cloudforest_puffle_anim_17_cave_btn_down_in_play");
-			cloudforestPuffleAnim17.chain({ key: "cloudforest_puffle_anim_17_cave_btn_down_play", startFrame: 0 });
+		const cloudforestChosenPuffle = [
+			[cloudforestPuffleAnim, "cloudforest_puffle_anim"],
+			[cloudforestPuffleAnim3, "cloudforest_puffle_anim_3"],
+			[cloudforestPuffleAnim4, "cloudforest_puffle_anim_4"],
+			[cloudforestPuffleAnim5, "cloudforest_puffle_anim_5"],
+			[cloudforestPuffleAnim6, "cloudforest_puffle_anim_6"],
+			[cloudforestPuffleAnim7, "cloudforest_puffle_anim_7"],
+			[cloudforestPuffleAnim8, "cloudforest_puffle_anim_8"],
+			[cloudforestPuffleAnim9, "cloudforest_puffle_anim_9"],
+			[cloudforestPuffleAnim10, "cloudforest_puffle_anim_10"],
+			[cloudforestPuffleAnim11, "cloudforest_puffle_anim_11"],
+			[cloudforestPuffleAnim12, "cloudforest_puffle_anim_12"],
+			[cloudforestPuffleAnim13, "cloudforest_puffle_anim_13"],
+			[cloudforestPuffleAnim14, "cloudforest_puffle_anim_14"],
+			[cloudforestPuffleAnim15, "cloudforest_puffle_anim_15"],
+			[cloudforestPuffleAnim16, "cloudforest_puffle_anim_16"],
+			[cloudforestPuffleAnim17, "cloudforest_puffle_anim_17"]
+		];
+
+		cloudforestStumpBtn.on("pointerup", () => {
+			showChosenPuffle(this, cloudforestChosenPuffle);
+		});
+
+		cloudforestCaveBtn.on("pointerup", () => {
+			showChosenPuffle(this, cloudforestChosenPuffle);
 		});
 		// All interactive events end here
 

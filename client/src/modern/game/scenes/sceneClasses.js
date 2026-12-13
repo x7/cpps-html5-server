@@ -13,6 +13,7 @@ import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { BuyItemPromptScene } from "./prompt/buyItemPrompt.js";
+import { PuffleWalkPromptScene } from "./prompt/puffleWalkPrompt.js";
 import { PreloadAssetsScene } from "./preload/PreloadAssetsScene.js";
 import { LoadingScene } from "./loading/loading.js";
 import { LoadingPopupScene } from "./loading/loadingpopup/loadingPopup.js";
@@ -93,6 +94,7 @@ import { DojoInstructionsScene } from "./closeups/dojoinstructions/dojoinstructi
 import { HotelElevatorScene } from "./closeups/hotelelevator/hotelelevator.js";
 import { RainbowCannonPromptScene } from "./closeups/rainbowcannonprompt/rainbowcannonprompt.js";
 import { RainbowPuffleQuestScene } from "./closeups/rainbowpufflequest/rainbowpufflequest.js";
+import { RainbowAdoptionScene } from "./closeups/rainbowadoption/rainbowadoption.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
 import { EpfHandbookScene } from "./closeups/epfhandbook/epfhandbook.js";
@@ -147,6 +149,7 @@ import { BackyardScene } from "./world/rooms/backyard/backyard.js";
 export const classScenes = {
     "gamepromptscene": GamePromptScene,
     "buyitempromptscene": BuyItemPromptScene,
+    "pufflewalkpromptscene": PuffleWalkPromptScene,
     "beancountersscene": BeanCountersScene,
     "thinicescene": ThinIceScene,
     "astrobarrierscene": AstroBarrierScene,
@@ -242,6 +245,7 @@ export const classScenes = {
     "hotelelevatorscene": HotelElevatorScene,
     "rainbowcannonpromptscene": RainbowCannonPromptScene,
     "rainbowpufflequestscene": RainbowPuffleQuestScene,
+    "rainbowadoptionscene": RainbowAdoptionScene,
     "tourguidescene": TourGuideScene,
     "caveminedigposterscene": CaveMineDigPosterScene,
     "epfhandbookscene": EpfHandbookScene,

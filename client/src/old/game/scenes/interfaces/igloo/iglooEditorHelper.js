@@ -20,6 +20,7 @@ export function startIglooEdit(scene) {
 }
 
 export function stopIglooEdit(scene, save = true) {
+    showIglooPanel(scene.iglooSelector, false);
     closeIglooEditor(scene, SCENE_INTERFACE);
     const room = setRoomEditing(scene, false);
     const changed = room.furnitureChanged;

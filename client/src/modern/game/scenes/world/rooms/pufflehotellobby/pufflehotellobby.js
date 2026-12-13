@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { PUFFLE_SLEEP, PUFFLE_STAND, STATION_TIME, setupHotelStations } from "../../../../quests/hotelStationHelper";
 import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -12,6 +13,7 @@ const ROOM_SOUNDS = [
 	"pufflehotellobby_sfxPetDoorOpen.mp3",
 	"pufflehotellobby_sfxPlazaDoorClose.mp3",
 	"pufflehotellobby_sfxPlazaDoorOpen.mp3",
+	"pufflehotellobby_snoringLoopSFX.mp3",
 	"pufflehotellobby_sound_186.mp3",
 	"pufflehotellobby_sound_291.mp3",
 	"pufflehotellobby_sound_292.mp3"
@@ -39,6 +41,13 @@ export class PuffleHotelLobby extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "pufflehotellobby-hit-triggers",
 			paths: ["assets/world/rooms/pufflehotellobby/pufflehotellobby-hit-triggers.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "pufflehotellobby-stations",
+			paths: ["assets/world/rooms/pufflehotellobby/pufflehotellobby-stations.json"]
 		});
 
 		this.assetManager.load({
@@ -621,6 +630,18 @@ export class PuffleHotelLobby extends RoomScene {
 		pufflehotellobbyBedStation02.visible = false;
 		pufflehotellobbyBedStation02.setDepth(326691);
 
+		// pufflehotellobbyTable01Station
+		const pufflehotellobbyTable01Station = this.add.sprite(304.3, 640.1, "pufflehotellobby-stations", "smoothie/0001");
+		pufflehotellobbyTable01Station.setDisplayOrigin(38, 16);
+		pufflehotellobbyTable01Station.visible = false;
+		pufflehotellobbyTable01Station.setDepth(371163);
+
+		// pufflehotellobbyTable02Station
+		const pufflehotellobbyTable02Station = this.add.sprite(373, 771.1, "pufflehotellobby-stations", "smoothie/0001");
+		pufflehotellobbyTable02Station.setDisplayOrigin(38, 16);
+		pufflehotellobbyTable02Station.visible = false;
+		pufflehotellobbyTable02Station.setDepth(439198);
+
 		// Creating animations starts here
 		createAnimation({
 			"scene": this,
@@ -667,6 +688,17 @@ export class PuffleHotelLobby extends RoomScene {
 		});
 
 		pufflehotellobby149.play("pufflehotellobby_149_animation_play");
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotellobby_station_smoothie",
+			"phaserAnimationKey": "pufflehotellobby_station_smoothie_play",
+			"textureKey": "pufflehotellobby-stations",
+			"framePrefix": "smoothie/",
+			"frames": Array.from({ length: 59 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
 		// Creating animations ends here
 
 		// puffleHotelLobbyWalkingTrigger
@@ -707,6 +739,13 @@ export class PuffleHotelLobby extends RoomScene {
 		this.triggers.push([pufflehotellobbyElevatorTrigger, () => {
 			onCatalogTrigger(this, SCENE_CLOSEUP_HOTEL_ELEVATOR);
 		}]);
+
+		setupHotelStations(this, [
+			{ trigger: pufflehotellobbySmoothieChair01, task: 3, pose: PUFFLE_STAND, effect: { sprite: pufflehotellobbyTable01Station, idle: null, key: "pufflehotellobby_station_smoothie_play" } },
+			{ trigger: pufflehotellobbySmoothieChair02, task: 3, pose: PUFFLE_STAND, effect: { sprite: pufflehotellobbyTable02Station, idle: null, key: "pufflehotellobby_station_smoothie_play" } },
+			{ trigger: pufflehotellobbyBedStation01, task: 4, pose: PUFFLE_SLEEP, duration: STATION_TIME, sound: "pufflehotellobby_snoringLoopSFX" },
+			{ trigger: pufflehotellobbyBedStation02, task: 4, pose: PUFFLE_SLEEP, duration: STATION_TIME, sound: "pufflehotellobby_snoringLoopSFX" }
+		]);
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here

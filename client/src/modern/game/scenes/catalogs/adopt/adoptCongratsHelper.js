@@ -3,7 +3,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { sendPuffleActionPacket } from "../../../../network/packets/puffle/pufflePacket";
 import { getPuffleColour } from "../../../puffles/puffleHelper";
-import { SCENE_CATALOG_ADOPT_CONGRATS } from "../../sceneNames";
+import { SCENE_CATALOG_ADOPT_CONGRATS, SCENE_PUFFLE_WALK_PROMPT } from "../../sceneNames";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -46,14 +46,14 @@ const CERTIFICATES = {
     }
 };
 
-export function showAdoptCongrats(puffle) {
+export function showAdoptCongrats(puffle, options = {}) {
     const colour = getPuffleColour(puffle);
     if(!REGULAR_COLOURS.includes(colour) && CERTIFICATES[colour] == null) {
         walkAdoptedPuffle(puffle);
         return;
     }
 
-    getSceneManager().launch(SCENE_CATALOG_ADOPT_CONGRATS, { puffle: puffle });
+    getSceneManager().launch(SCENE_CATALOG_ADOPT_CONGRATS, { puffle: puffle, closeWith: options.closeWith, walkIcon: options.walkIcon });
 }
 
 export function createAdoptCongrats(scene) {
@@ -141,8 +141,17 @@ function addText(scene, data) {
 }
 
 function closeAdoptCongrats(scene) {
-    walkAdoptedPuffle(scene.puffle);
     scene.sceneManager.stop(SCENE_CATALOG_ADOPT_CONGRATS);
+    if(scene.walkIcon != null) {
+        const puffle = scene.puffle;
+        scene.sceneManager.launch(SCENE_PUFFLE_WALK_PROMPT, { puffle: puffle, icon: scene.walkIcon, closeWith: scene.closeWith, onWalk: () => walkAdoptedPuffle(puffle) });
+        return;
+    }
+
+    walkAdoptedPuffle(scene.puffle);
+    for(const name of scene.closeWith) {
+        scene.sceneManager.stop(name);
+    }
 }
 
 function walkAdoptedPuffle(puffle) {

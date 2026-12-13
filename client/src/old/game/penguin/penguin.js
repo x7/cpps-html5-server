@@ -47,6 +47,7 @@ export class Penguin {
         this.actionFrame = null;
         this.penguinContainer = null;
         this.labels = null;
+        this.bubbleLayer = null;
         this.body = null;
         this.overlay = null;
         this.chatBubble = null;
@@ -88,6 +89,8 @@ export class Penguin {
         nickname.setOrigin(0.5, 0);
         this.labels = scene.add.container(x, y, [nickname]);
         this.labels.setDepth(labelDepth);
+        this.bubbleLayer = scene.add.container(x, y);
+        this.bubbleLayer.setDepth(labelDepth + 1);
 
         this.snowballManager = new SnowballManager(scene, this);
 
@@ -102,6 +105,7 @@ export class Penguin {
 
         this.penguinContainer.visible = visible;
         this.labels.visible = visible;
+        this.bubbleLayer.visible = visible;
         this.body.input.enabled = visible;
     }
 
@@ -113,8 +117,10 @@ export class Penguin {
         this.removeChatBubble();
         this.penguinContainer.destroy();
         this.labels.destroy();
+        this.bubbleLayer.destroy();
         this.penguinContainer = null;
         this.labels = null;
+        this.bubbleLayer = null;
     }
 
     showChat(message, part = 0) {
@@ -146,7 +152,7 @@ export class Penguin {
     setChatBubble(bubble, onDone = () => this.removeChatBubble()) {
         this.removeChatBubble();
         this.chatBubble = bubble;
-        this.labels.add(bubble);
+        this.bubbleLayer.add(bubble);
         this.bubbleTimer = this.labels.scene.time.delayedCall(BUBBLE_DURATION, onDone);
     }
 
@@ -387,6 +393,7 @@ export class Penguin {
     setX(x) {
         this.penguinContainer.x = x;
         this.labels.x = x;
+        this.bubbleLayer.x = x;
     }
 
     getY() {
@@ -396,6 +403,7 @@ export class Penguin {
     setY(y) {
         this.penguinContainer.y = y;
         this.labels.y = y;
+        this.bubbleLayer.y = y;
         this.updateDepth();
     }
 }

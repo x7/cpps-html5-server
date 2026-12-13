@@ -1,0 +1,146 @@
+{
+    "textures": [
+        {
+            "image": "rainbowadoption-0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 1520,
+                "h": 1240
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "rainbowadoption/adopt",
+                    "frame": {
+                        "x": 0,
+                        "y": 1154,
+                        "w": 259,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 976,
+                        "y": 630,
+                        "w": 259,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowadoption/adoptDown",
+                    "frame": {
+                        "x": 184,
+                        "y": 962,
+                        "w": 259,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 976,
+                        "y": 630,
+                        "w": 259,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowadoption/adoptOver",
+                    "frame": {
+                        "x": 184,
+                        "y": 1050,
+                        "w": 259,
+                        "h": 86
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 976,
+                        "y": 630,
+                        "w": 259,
+                        "h": 86
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowadoption/background",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowadoption/close",
+                    "frame": {
+                        "x": 261,
+                        "y": 1138,
+                        "w": 52,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": true,
+                    "spriteSourceSize": {
+                        "x": 1444,
+                        "y": 18,
+                        "w": 52,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "rainbowadoption/puffleIcon",
+                    "frame": {
+                        "x": 0,
+                        "y": 962,
+                        "w": 182,
+                        "h": 190
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 182,
+                        "h": 190
+                    },
+                    "sourceSize": {
+                        "w": 182,
+                        "h": 190
+                    }
+                }
+            ]
+        }
+    ],
+    "meta": {
+        "app": "Atlas Packer",
+        "version": "1.0.0",
+        "url": "https://github.com/x7/atlas-packer"
+    }
+}

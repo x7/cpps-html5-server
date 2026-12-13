@@ -18,6 +18,7 @@ const COLORS = { active: "#543810", inactive: "#666666", input: "#181a2c" };
 const PUFFLE_HOLDER = { x: 470, y: 980, scale: 2.5 };
 const ANIMATION_WEIGHTS = [["amb", 5], ["amb2", 2], ["sel", 2]];
 const MAX_NAME = 12;
+const NAME_INPUT = { x: 1076, y: 536, width: 259, height: 43, fontSize: 28 };
 
 export function showAdoptDialog(catalog, puffle) {
     getSceneManager().launch(SCENE_CATALOG_ADOPT_DIALOG, { puffle, catalog });
@@ -127,13 +128,14 @@ function setAdoptEnabled(scene, enabled) {
     scene.adoptText.setColor(enabled ? COLORS.active : COLORS.inactive);
 }
 
-function createNameInput(scene) {
+export function addNameInput(scene, layout) {
     const style = `
         box-sizing: border-box;
-        width: 259px;
-        height: 43px;
-        font-size: 28px;
+        width: ${layout.width}px;
+        height: ${layout.height}px;
+        font-size: ${layout.fontSize}px;
         font-family: cpBurbankSmallBold;
+        text-align: ${layout.align ?? "left"};
         color: ${COLORS.input};
         background: transparent;
         border: none;
@@ -142,13 +144,31 @@ function createNameInput(scene) {
     `;
 
     scene.game.domContainer.style.display = "block";
-    const input = scene.add.dom(1076, 536, "input", style);
+    const input = scene.add.dom(layout.x, layout.y, "input", style);
     input.node.type = "text";
     input.node.autocomplete = "off";
     input.node.spellcheck = false;
     input.node.maxLength = MAX_NAME;
-    input.node.addEventListener("input", () => onNameInput(scene));
     scene.events.once("shutdown", () => input.destroy());
+
+    return input;
+}
+
+export function addNameMirror(scene, layout) {
+    const text = scene.add.text(layout.x, layout.y, "", {
+        fontFamily: "cpBurbankSmallBold",
+        fontSize: `${layout.fontSize}px`,
+        color: COLORS.input
+    });
+    text.setOrigin(layout.align === "center" ? 0.5 : 0, 0.5);
+    text.visible = false;
+
+    return text;
+}
+
+function createNameInput(scene) {
+    const input = addNameInput(scene, NAME_INPUT);
+    input.node.addEventListener("input", () => onNameInput(scene));
     scene.nameInput = input;
 }
 
@@ -187,16 +207,23 @@ function onPuffleName(scene, packet) {
     setInputState(scene, packet.valid ? "nameApproved" : "nameRejected");
 }
 
-function onPuffleAdopted(scene, packet) {
+export function finishAdoption(packet, scenes, options = {}) {
     if(!packet.success) {
         displayError({ key: packet.errorKey, replacements: { "%number%": packet.max } });
-        return;
+        return false;
     }
 
-    const sceneManager = scene.sceneManager;
-    sceneManager.stop(SCENE_CATALOG_ADOPT_DIALOG);
-    sceneManager.stop(SCENE_CATALOG_ADOPT);
-    showAdoptCongrats(packet.puffle);
+    for(const name of scenes) {
+        getSceneManager().stop(name);
+    }
+
+    showAdoptCongrats(packet.puffle, options);
+
+    return true;
+}
+
+function onPuffleAdopted(scene, packet) {
+    finishAdoption(packet, [SCENE_CATALOG_ADOPT_DIALOG, SCENE_CATALOG_ADOPT]);
 }
 
 function setInputState(scene, state) {

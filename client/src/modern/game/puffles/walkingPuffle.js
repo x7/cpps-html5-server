@@ -17,6 +17,9 @@ export class WalkingPuffle {
         this.tick = { pose: null, count: 1 };
         this.hidden = false;
         this.busyUntil = 0;
+        this.stationPose = null;
+        this.stationTick = 1;
+        this.stationTimer = null;
         this.registration = 520;
         this.clipX = 600;
         this.clipY = 640;
@@ -109,6 +112,31 @@ export class WalkingPuffle {
         this.tick = { pose: null, count: 1 };
     }
 
+    setStationPose(pose) {
+        this.stationTimer?.remove();
+        this.stationTimer = null;
+        this.stationPose = pose;
+        this.stationTick = 1;
+        if(pose != null && this.holder != null) {
+            this.stationTimer = this.holder.scene.time.addEvent({ delay: this.frameTime, loop: true, callback: () => this.stepStationPose() });
+        }
+
+        this.sync();
+    }
+
+    stepStationPose() {
+        this.stationTick += 1;
+        this.sync();
+    }
+
+    getPoseFrame(body) {
+        if(this.stationPose != null) {
+            return getLoopFrame(this.sprite.texture, `${this.colour}/`, `/${this.stationPose}`, this.stationTick);
+        }
+
+        return getLoopFrame(this.sprite.texture, `${this.colour}/`, body.frame.name, this.tick.count);
+    }
+
     sync() {
         if(this.sprite == null) {
             return;
@@ -116,7 +144,7 @@ export class WalkingPuffle {
 
         const body = this.penguin.body;
         this.tick = advanceTick(this.tick, body);
-        const frame = getLoopFrame(this.sprite.texture, `${this.colour}/`, body.frame.name, this.tick.count);
+        const frame = this.getPoseFrame(body);
         const free = this.clip == null && !this.isBusy();
         this.holder.visible = !this.hidden;
         this.sprite.visible = frame != null && free;
@@ -289,6 +317,9 @@ export class WalkingPuffle {
     }
 
     destroy() {
+        this.stationTimer?.remove();
+        this.stationTimer = null;
+        this.stationPose = null;
         this.clip = null;
         this.holder?.destroy();
         this.holder = null;

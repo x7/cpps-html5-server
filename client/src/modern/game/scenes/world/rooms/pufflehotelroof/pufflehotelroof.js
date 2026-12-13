@@ -1,7 +1,8 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_CANNON_PROMPT, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PUFFLE_HOTEL_ROOF } from "../../../sceneNames";
+import { LONG_STATION_TIME, PUFFLE_DANCE, PUFFLE_SLEEP, PUFFLE_STAND, STATION_TIME, onRainbowCannonTrigger, setupHotelStations, trackCannonStatus } from "../../../../quests/hotelStationHelper";
+import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PUFFLE_HOTEL_ROOF } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { PUFFLE_HOTEL_ROOF_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -48,6 +49,13 @@ export class PuffleHotelRoof extends RoomScene {
 		});
 
 		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "pufflehotelroof-stations",
+			paths: ["assets/world/rooms/pufflehotelroof/pufflehotelroof-stations.json"]
+		});
+
+		this.assetManager.load({
 			"scene": this,
 			"type": ASSET_TYPES.IMAGE,
 			"name": "puffle_hotel_roof_walking_trigger",
@@ -84,6 +92,12 @@ export class PuffleHotelRoof extends RoomScene {
 		const pufflehotelroofCannonStatus = this.add.sprite(1262.4, 452.5, "pufflehotelroof", "DefineSprite_289/DefineSprite_289_0001");
 		pufflehotelroofCannonStatus.setOrigin(0, 0);
 		pufflehotelroofCannonStatus.setDepth(255711);
+
+		// pufflehotelroofCannonStatusStation
+		const pufflehotelroofCannonStatusStation = this.add.sprite(1425.2, 533.2, "pufflehotelroof-stations", "cannonstatus/0001");
+		pufflehotelroofCannonStatusStation.setDisplayOrigin(435, 618);
+		pufflehotelroofCannonStatusStation.visible = false;
+		pufflehotelroofCannonStatusStation.setDepth(255711);
 
 		// pufflehotelroofSleepChair02Btn
 		const pufflehotelroofSleepChair02Btn = this.add.image(995.4, 186.8, "pufflehotelroof", "Shape_295");
@@ -614,6 +628,48 @@ export class PuffleHotelRoof extends RoomScene {
 		pufflehotelroofPoolArea.visible = false;
 		pufflehotelroofPoolArea.setDepth(242469);
 
+		// pufflehotelroofFoodBowl01Station
+		const pufflehotelroofFoodBowl01Station = this.add.sprite(297.7, 402.5, "pufflehotelroof-stations", "foodbowl/0001");
+		pufflehotelroofFoodBowl01Station.setDisplayOrigin(435, 618);
+		pufflehotelroofFoodBowl01Station.visible = false;
+		pufflehotelroofFoodBowl01Station.setDepth(201148);
+
+		// pufflehotelroofFoodBowl02Station
+		const pufflehotelroofFoodBowl02Station = this.add.sprite(470.7, 401.7, "pufflehotelroof-stations", "foodbowl/0001");
+		pufflehotelroofFoodBowl02Station.setDisplayOrigin(435, 618);
+		pufflehotelroofFoodBowl02Station.visible = false;
+		pufflehotelroofFoodBowl02Station.setDepth(200235);
+
+		// pufflehotelroofDivingBoardStateStation
+		const pufflehotelroofDivingBoardStateStation = this.add.sprite(754.9, 422.6, "pufflehotelroof-stations", "divingboard/0001");
+		pufflehotelroofDivingBoardStateStation.setDisplayOrigin(435, 618);
+		pufflehotelroofDivingBoardStateStation.visible = false;
+		pufflehotelroofDivingBoardStateStation.setDepth(211381);
+
+		// pufflehotelroofDjCenterStateStation
+		const pufflehotelroofDjCenterStateStation = this.add.sprite(1225.3, 657.7, "pufflehotelroof-stations", "djcenter/0001");
+		pufflehotelroofDjCenterStateStation.setDisplayOrigin(435, 618);
+		pufflehotelroofDjCenterStateStation.visible = false;
+		pufflehotelroofDjCenterStateStation.setDepth(349632);
+
+		// pufflehotelroofDjSpeakerFrontStateStation
+		const pufflehotelroofDjSpeakerFrontStateStation = this.add.sprite(1376.7, 826.9, "pufflehotelroof-stations", "djfront/0001");
+		pufflehotelroofDjSpeakerFrontStateStation.setDisplayOrigin(435, 618);
+		pufflehotelroofDjSpeakerFrontStateStation.visible = false;
+		pufflehotelroofDjSpeakerFrontStateStation.setDepth(413688);
+
+		// pufflehotelroofDjSpeakerBackStateStation
+		const pufflehotelroofDjSpeakerBackStateStation = this.add.sprite(1234.8, 612.2, "pufflehotelroof-stations", "djback/0001");
+		pufflehotelroofDjSpeakerBackStateStation.setDisplayOrigin(435, 618);
+		pufflehotelroofDjSpeakerBackStateStation.visible = false;
+		pufflehotelroofDjSpeakerBackStateStation.setDepth(306617);
+
+		// pufflehotelroofCannonAnimationStation
+		const pufflehotelroofCannonAnimationStation = this.add.sprite(1237.9, 203, "pufflehotelroof-stations", "cannon/0001");
+		pufflehotelroofCannonAnimationStation.setDisplayOrigin(435, 618);
+		pufflehotelroofCannonAnimationStation.visible = false;
+		pufflehotelroofCannonAnimationStation.setDepth(255711);
+
 		// Creating animations starts here
 		createAnimation({
 			"scene": this,
@@ -659,6 +715,72 @@ export class PuffleHotelRoof extends RoomScene {
 			"repeat": 0
 		});
 
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelroof_station_foodbowl",
+			"phaserAnimationKey": "pufflehotelroof_station_foodbowl_play",
+			"textureKey": "pufflehotelroof-stations",
+			"framePrefix": "foodbowl/",
+			"frames": Array.from({ length: 169 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelroof_station_divingboard",
+			"phaserAnimationKey": "pufflehotelroof_station_divingboard_play",
+			"textureKey": "pufflehotelroof-stations",
+			"framePrefix": "divingboard/",
+			"frames": Array.from({ length: 69 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelroof_station_djcenter",
+			"phaserAnimationKey": "pufflehotelroof_station_djcenter_play",
+			"textureKey": "pufflehotelroof-stations",
+			"framePrefix": "djcenter/",
+			"frames": Array.from({ length: 61 }, (_, i) => String(i + 11).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelroof_station_djfront",
+			"phaserAnimationKey": "pufflehotelroof_station_djfront_play",
+			"textureKey": "pufflehotelroof-stations",
+			"framePrefix": "djfront/",
+			"frames": Array.from({ length: 25 }, (_, i) => String(i + 11).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelroof_station_djback",
+			"phaserAnimationKey": "pufflehotelroof_station_djback_play",
+			"textureKey": "pufflehotelroof-stations",
+			"framePrefix": "djback/",
+			"frames": Array.from({ length: 25 }, (_, i) => String(i + 11).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": -1
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "pufflehotelroof_station_cannon",
+			"phaserAnimationKey": "pufflehotelroof_station_cannon_play",
+			"textureKey": "pufflehotelroof-stations",
+			"framePrefix": "cannon/",
+			"frames": Array.from({ length: 134 }, (_, i) => String(i + 2).padStart(4, "0")),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
 		// Creating animations ends here
 
 		// puffleHotelRoofWalkingTriggerPng
@@ -689,9 +811,24 @@ export class PuffleHotelRoof extends RoomScene {
 		}]);
 
 		this.triggers.push([pufflehotelroofCannonTrigger, () => {
-			// TODO: fire the cannon to the cloud forest once the quest tasks are done
-			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_CANNON_PROMPT);
+			onRainbowCannonTrigger(this, { sprite: pufflehotelroofCannonAnimationStation, idle: pufflehotelroofCannonAnimation, key: "pufflehotelroof_station_cannon_play" });
 		}]);
+
+		setupHotelStations(this, [
+			{ trigger: pufflehotelroofFeed01, task: 3, pose: PUFFLE_STAND, effect: { sprite: pufflehotelroofFoodBowl01Station, idle: pufflehotelroofFoodBowl01, key: "pufflehotelroof_station_foodbowl_play" } },
+			{ trigger: pufflehotelroofFeed02, task: 3, pose: PUFFLE_STAND, effect: { sprite: pufflehotelroofFoodBowl02Station, idle: pufflehotelroofFoodBowl02, key: "pufflehotelroof_station_foodbowl_play" } },
+			{ trigger: pufflehotelroofSleep01, task: 4, pose: PUFFLE_SLEEP, duration: LONG_STATION_TIME, sound: "pufflehotelroof_snoringLoopSFX" },
+			{ trigger: pufflehotelroofSleep02, task: 4, pose: PUFFLE_SLEEP, duration: LONG_STATION_TIME, sound: "pufflehotelroof_snoringLoopSFX" },
+			{ trigger: pufflehotelroofDivingBoard, task: 1, clip: "dive", effect: { sprite: pufflehotelroofDivingBoardStateStation, idle: pufflehotelroofDivingBoardState, key: "pufflehotelroof_station_divingboard_play" } },
+			{ trigger: pufflehotelroofDj, task: 1, pose: PUFFLE_DANCE, duration: STATION_TIME, loops: [
+				{ sprite: pufflehotelroofDjCenterStateStation, idle: pufflehotelroofDjCenterState, key: "pufflehotelroof_station_djcenter_play" },
+				{ sprite: pufflehotelroofDjSpeakerFrontStateStation, idle: pufflehotelroofDjSpeakerFrontState, key: "pufflehotelroof_station_djfront_play" },
+				{ sprite: pufflehotelroofDjSpeakerBackStateStation, idle: pufflehotelroofDjSpeakerBackState, key: "pufflehotelroof_station_djback_play" }
+			] },
+			{ trigger: pufflehotelroofPoolArea, task: 2, clip: "splash", completeOnClip: true, once: true }
+		]);
+
+		trackCannonStatus(this, { sprite: pufflehotelroofCannonStatusStation, idle: pufflehotelroofCannonStatus });
 		// Setting triggers ends here
 
 		// Setting all interactives sprites starts here

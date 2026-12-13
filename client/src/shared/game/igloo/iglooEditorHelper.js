@@ -18,6 +18,24 @@ export function launchIglooEditor(scene, penguin, interfaceScene, editorScene) {
 export function showIglooPanel(panel, shown) {
     panel.visible = shown;
     setContainerInput(panel, shown);
+    if(!shown) {
+        resetButtonFrames(panel);
+    }
+}
+
+function resetButtonFrames(container) {
+    for(const child of container.list) {
+        if(child.list) {
+            resetButtonFrames(child);
+            continue;
+        }
+
+        const name = child.frame?.name;
+        const base = name?.replace(/(Over|Down)$/, "");
+        if(base !== name && child.texture.has(base)) {
+            child.setFrame(base);
+        }
+    }
 }
 
 export function openIglooEditor(scene, interfaceScene) {

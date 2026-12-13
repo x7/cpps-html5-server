@@ -1,8 +1,11 @@
+import Phaser from 'phaser';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { SCENE_INTERFACE_MAP } from '../../../sceneNames.js';
 import { IGLOO_TYPES } from './iglooTypes.js';
 import { getLayout, isSameLayout, loadThen, queueFurnitureAssets, showFurniture } from '../../../../../../shared/game/igloo/iglooFurniture.js';
 import { setupFurnitureEditing } from './iglooFurnitureEdit.js';
+import { keepPufflesInIgloo } from '../../../../puffles/puffleRoomHelper.js';
+import { sendMovementPacket } from '../../../../../network/packets/penguin/movementPacket.js';
 
 const IGLOO_PATH = "assets/world/rooms/igloo";
 const IGLOO_LAYERS = ["background", "foreground", "door", "trigger"];
@@ -28,7 +31,7 @@ export function createIglooLayers(scene) {
     const { door, trigger } = scene.iglooLayers;
     trigger.alpha = 0.001;
 
-    door.setInteractive({ pixelPerfect: true, useHandCursor: true });
+    door.setInteractive({ hitArea: new Phaser.Geom.Rectangle(0, 0, 1520, 960), hitAreaCallback: isDoorHit, useHandCursor: true });
     door.on("pointerover", () => {
         door.setFrame("doorOver");
     });
@@ -63,6 +66,7 @@ function applyIgloo(scene, igloo) {
     scene.igloo = igloo;
     if(previous.type !== igloo.type) {
         showIglooType(scene);
+        respawnClient(scene);
     }
 
     if(previous.music !== igloo.music) {
@@ -90,6 +94,44 @@ function showIglooType(scene) {
 
     scene.collisionMap = scene.createCollisionMap(scene, 760, 480, getBlockKey(scene.igloo.type));
     scene.iglooAreasKey = getAreasKey(scene.igloo.type);
+    keepPufflesInIgloo(scene);
+}
+
+function respawnClient(scene) {
+    const client = scene.client;
+    if(client?.getPenguinContainer() == null) {
+        return;
+    }
+
+    const point = getPenguinSpawn(scene);
+    scene.movementManager.cancelMovement(client);
+    client.setX(point.x);
+    client.setY(point.y);
+    sendMovementPacket(point.x, point.y, client.pose);
+}
+
+// random walkable spot in the middle of the floor, same area puffles use
+function getPenguinSpawn(scene) {
+    const type = IGLOO_TYPES[scene.igloo.type];
+    const [x, y] = type?.start ?? [760, 640];
+    const area = type?.pet;
+    if(area == null) {
+        return { x, y };
+    }
+
+    for(let tries = 0; tries < 30; tries++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.sqrt(Math.random());
+        const point = {
+            x: Math.round(area[0] + Math.cos(angle) * dist * area[2] / 4),
+            y: Math.round(area[1] + Math.sin(angle) * dist * area[3] / 4)
+        };
+        if(scene.collisionMap.isWalkable(point.x, point.y)) {
+            return point;
+        }
+    }
+
+    return { x, y };
 }
 
 function showIglooMusic(scene) {
@@ -115,6 +157,17 @@ function setIglooLayer(image, key, name) {
     }
 
     image.setTexture(key, name);
+}
+
+function isDoorHit(hitArea, x, y, door) {
+    const textures = door.scene.textures;
+    for(const frame of ["door", "doorOver"]) {
+        if(textures.getPixelAlpha(x, y, door.texture.key, frame) > 0) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 function walkToDoor(scene) {
