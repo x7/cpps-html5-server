@@ -11,6 +11,7 @@ import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
 import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
+import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { BuyItemPromptScene } from "./prompt/buyItemPrompt.js";
 import { PuffleWalkPromptScene } from "./prompt/puffleWalkPrompt.js";
@@ -167,6 +168,7 @@ export const classScenes = {
     "pufflerescuescene": PuffleRescueScene,
     "jetpackadventurescene": JetPackAdventureScene,
     "pizzatronscene": PizzatronScene,
+    "aquagrabberscene": AquaGrabberScene,
     "preloadassetsscene": PreloadAssetsScene,
     "loadingscene": LoadingScene,
     "loadingpopupscene": LoadingPopupScene,

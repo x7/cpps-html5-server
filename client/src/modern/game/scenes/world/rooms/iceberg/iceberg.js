@@ -2,10 +2,11 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_ICE_BERG } from "../../../sceneNames";
+import { SCENE_GAME_AQUA_GRABBER, SCENE_ROOM_ICE_BERG } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { walkToPoint } from "../../walkHelper";
 import { ICE_BERG_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 
 export class IcebergScene extends RoomScene {
 	constructor() {
@@ -146,7 +147,7 @@ export class IcebergScene extends RoomScene {
 			onWalkingTrigger(this);
 		}]);
 		this.triggers.push([icebergAquaGameTrigger, () => {
-			onGameTrigger(this, "iceberg_aqua_game_trigger");
+			onGamePromptTrigger(this, "iceberg_aqua_game_trigger", "Would you like to play\nAqua Grabber?", SCENE_GAME_AQUA_GRABBER);
 		}]);
 		// Setting triggers ends here
 
@@ -167,6 +168,7 @@ export class IcebergScene extends RoomScene {
 			icebergAqua.chain();
 			icebergAqua.play("iceberg_aqua_aqua_up_in_play");
 			icebergAqua.chain({ key: "iceberg_aqua_aqua_up_play", startFrame: 0 });
+			walkToPoint(this, 1241, 385);
 		});
 		// All interactive events end here
 
