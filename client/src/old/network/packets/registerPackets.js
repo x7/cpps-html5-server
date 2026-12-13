@@ -22,6 +22,7 @@ import { receivePlayerPacket } from "./penguin/playerPacket.js";
 import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
 import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "./penguin/mailPacket.js";
 import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffleMovePacket, receivePuffleUpdatePacket } from "./penguin/pufflePacket.js";
+import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
 import { receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
 const TOPIC_PACKETS = [
@@ -32,7 +33,8 @@ const TOPIC_PACKETS = [
     [packets.CLIENT_PLAY_ANIMATION, receivePlayAnimationPacket],
     [packets.CLIENT_THROW_SNOWBALL, receiveThrowSnowballPacket],
     [packets.CLIENT_DISCONNECT, receiveDisconnectPacket],
-    [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket]
+    [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket],
+    [packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket]
 ];
 
 const USER_PACKETS = {
@@ -63,7 +65,12 @@ const USER_PACKETS = {
     "puffle_update": receivePuffleUpdatePacket,
     "buy_puffle_care_item": receiveBuyPuffleCareItemPacket,
     "puffle_move": receivePuffleMovePacket,
-    "newspaper": receiveNewspaperPacket
+    "newspaper": receiveNewspaperPacket,
+    "get_waddles": receiveGetWaddlesPacket,
+    "join_waddle": receiveJoinWaddlePacket,
+    "start_waddle": receiveStartWaddlePacket,
+    "sled_move": receiveSledMovePacket,
+    "sled_start": receiveSledStartPacket
 };
 
 // Handles registering all packet events

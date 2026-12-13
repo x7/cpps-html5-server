@@ -41,3 +41,10 @@ export const PACKET_GET_BOOK_QUESTION = "get_book_question";
 export const PACKET_SEND_BOOK_ANSWER = "send_book_answer";
 export const PACKET_GET_NEWSPAPER = "get_newspaper";
 export const PACKET_READ_NEWSPAPER = "read_newspaper";
+
+export const PACKET_GET_WADDLES = "get_waddles";
+export const PACKET_JOIN_WADDLE = "join_waddle";
+export const PACKET_LEAVE_WADDLE = "leave_waddle";
+export const PACKET_SLED_MOVE = "sled_move";
+export const PACKET_LEAVE_SLED = "leave_sled";
+export const PACKET_SLED_READY = "sled_ready";

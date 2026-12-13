@@ -17,6 +17,7 @@ import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
 import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
+import { SledRacingScene } from "./games/sledracing/sledracing.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { RedemptionScene } from "./redemption/redemption.js";
@@ -35,6 +36,7 @@ import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceBuddyScene } from "./interfaces/buddy/buddy.js";
+import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
 import { IglooEditorScene } from "./interfaces/igloo/iglooEditor.js";
 import { InterfaceIglooMapScene } from "./interfaces/igloo/iglooMap.js";
 import { InterfaceIglooMusicScene } from "./interfaces/igloo/iglooMusic.js";
@@ -144,6 +146,7 @@ export const classScenes = {
     "interfacenewspaperscene": InterfaceNewspaperScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
     "interfacebuddyscene": InterfaceBuddyScene,
+    "interfacewaddlescene": InterfaceWaddleScene,
     "iglooeditorscene": IglooEditorScene,
     "adoptcatalogscene": AdoptCatalogScene,
     "clothingcatalogscene": ClothingCatalogScene,
@@ -231,5 +234,6 @@ export const classScenes = {
     "pufflerescuescene": PuffleRescueScene,
     "jetpackadventurescene": JetPackAdventureScene,
     "pizzatronscene": PizzatronScene,
-    "puffleroundupscene": PuffleRoundupScene
+    "puffleroundupscene": PuffleRoundupScene,
+    "sledracingscene": SledRacingScene
 };

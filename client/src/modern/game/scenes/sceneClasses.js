@@ -145,6 +145,8 @@ import { StadiumScene } from "./world/rooms/stadium/stadium.js";
 import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 import { IglooScene } from "./world/rooms/igloo/igloo.js";
 import { BackyardScene } from "./world/rooms/backyard/backyard.js";
+import { SledRacingScene } from "./games/sledracing/sledracing.js";
+import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
 
 export const classScenes = {
     "gamepromptscene": GamePromptScene,
@@ -158,6 +160,8 @@ export const classScenes = {
     "pufflelaunchscene": PuffleLaunchScene,
     "icefishingscene": IceFishingScene,
     "hydrohopperscene": HydroHopperScene,
+    "sledracingscene": SledRacingScene,
+    "interfacewaddlescene": InterfaceWaddleScene,
     "dancecontestscene": DanceContestScene,
     "catchinwavesscene": CatchinWavesScene,
     "pufflerescuescene": PuffleRescueScene,

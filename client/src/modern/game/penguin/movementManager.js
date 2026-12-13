@@ -28,9 +28,9 @@ export default class MovementManager {
         this.maxFrameDeltas = 30;
     }
 
-    moveTo(penguin, pose, x, y) {
+    moveTo(penguin, pose, x, y, onArrive = null) {
         penguin.stopAnimation();
-        this.walks.set(penguin, { pose: pose.toLowerCase(), x: x, y: y, animationPlaying: false });
+        this.walks.set(penguin, { pose: pose.toLowerCase(), x: x, y: y, animationPlaying: false, onArrive: onArrive });
 
         if(penguin instanceof ClientPenguin) {
             this.clientWalks += 1;
@@ -144,6 +144,7 @@ export default class MovementManager {
             penguin.setY(walk.y);
             this.cancelMovement(penguin);
             onPlayerMoveDone(penguin);
+            walk.onArrive?.();
             return;
         }
 

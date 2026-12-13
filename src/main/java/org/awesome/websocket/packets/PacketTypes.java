@@ -54,7 +54,13 @@ public enum PacketTypes {
     GET_BOOK_QUESTION("get_book_question"),
     SEND_BOOK_ANSWER("send_book_answer"),
     GET_NEWSPAPER("get_newspaper"),
-    READ_NEWSPAPER("read_newspaper");
+    READ_NEWSPAPER("read_newspaper"),
+    GET_WADDLES("get_waddles"),
+    JOIN_WADDLE("join_waddle"),
+    LEAVE_WADDLE("leave_waddle"),
+    SLED_MOVE("sled_move"),
+    LEAVE_SLED("leave_sled"),
+    SLED_READY("sled_ready");
 
     private final String packetName;
 

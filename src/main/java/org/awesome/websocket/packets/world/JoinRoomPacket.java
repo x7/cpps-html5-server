@@ -12,6 +12,7 @@ import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.puffles.modern.ModernPuffleManager;
+import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.IglooSpawns;
 import org.awesome.game.world.Room;
@@ -64,6 +65,8 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         String username = penguinData.get("username").toString();
+        WaddleManager.leaveGame(world, username, messagingTemplate);
+
         Room previous = world.getRoomManager().getRoomByPlayerUsername(username);
         if(previous != null && previous != room) {
             LeaveRoomPacket.leaveRoom(world, previous, username, messagingTemplate);

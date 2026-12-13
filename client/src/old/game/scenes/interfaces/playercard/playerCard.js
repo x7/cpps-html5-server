@@ -5,7 +5,7 @@ import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.
 import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
-import { addWidgetDrag } from '../interfaceHelper.js';
+import { addWidgetDrag } from '../../../../../shared/game/scenes/widgetDrag.js';
 import { addHint } from '../../hintHelper.js';
 import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu, visitIgloo } from './playerCardHelper.js';
 import { changeInventoryPage, drawInventory } from './inventoryHelper.js';

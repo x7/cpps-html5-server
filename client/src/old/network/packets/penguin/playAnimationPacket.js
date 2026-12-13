@@ -1,11 +1,17 @@
 import { SIT_PREFIX } from "../../../game/penguin/penguin.js";
 import { PACKET_PLAY_ANIMATION } from "../../packetTypes.js";
-import { getOtherPlayer, parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { getOtherPlayer, getRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 
 export function receivePlayAnimationPacket(response) {
     const packet = parsePacket(response.body);
 
-    getOtherPlayer(packet)?.playAnimation(packet.animationKey);
+    const player = getOtherPlayer(packet);
+    if(player == null) {
+        return;
+    }
+
+    getRoom().movementManager.finishMovement(player);
+    player.playAnimation(packet.animationKey);
 }
 
 export function sendPlayAnimationPacket(key) {

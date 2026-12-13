@@ -6,7 +6,7 @@ import { SCENE_CATALOG_SKI_HILL, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } f
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_HILL_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onWaddleTrigger, setupWaddles } from "../../waddles/waddleHelper";
 
 export class SkihillScene extends RoomScene {
 	constructor() {
@@ -412,25 +412,21 @@ export class SkihillScene extends RoomScene {
 		skihillVillageExit.setDepth(900002);
 
 		this.triggers.push([skihillWaddle100GameTrigger, () => {
-			onGameTrigger(this, "skihill_waddle100_game_trigger");
+			onWaddleTrigger(this, 100);
 		}]);
 
 		this.triggers.push([skihillWaddle101GameTrigger, () => {
-			onGameTrigger(this, "skihill_waddle101_game_trigger");
+			onWaddleTrigger(this, 101);
 		}]);
 
 		this.triggers.push([skihillWaddle102GameTrigger, () => {
-			onGameTrigger(this, "skihill_waddle102_game_trigger");
+			onWaddleTrigger(this, 102);
 		}]);
 
 		this.triggers.push([skihillWaddle103GameTrigger, () => {
-			onGameTrigger(this, "skihill_waddle103_game_trigger");
+			onWaddleTrigger(this, 103);
 		}]);
 
-		// TODO: waddle100_mc doesn't go anywhere yet
-		// TODO: waddle101_mc doesn't go anywhere yet
-		// TODO: waddle102_mc doesn't go anywhere yet
-		// TODO: waddle103_mc doesn't go anywhere yet
 
 		// Setting all interactives sprites starts here
 		skihillCatalogueBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -479,6 +475,13 @@ export class SkihillScene extends RoomScene {
 			this.sceneManager.launch(SCENE_CATALOG_SKI_HILL);
 		});
 		// All interactive events end here
+
+		setupWaddles(this, {
+			100: [skihillSeat0, skihillSeat1, skihillSeat2, skihillSeat3],
+			101: [skihillWaddle101277, skihillWaddle1012912, skihillWaddle101291],
+			102: [skihillWaddle1022912, skihillWaddle102291],
+			103: [skihillSeat03, skihillSeat14]
+		});
 
 		this.audioManager.play(SKI_HILL_ROOM_MUSIC);
 

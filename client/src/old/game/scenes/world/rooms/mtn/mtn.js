@@ -3,7 +3,7 @@ import { createAnimation } from '../../../../../../shared/animations/animations.
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { SCENE_CATALOG_MTN, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { onGameTrigger } from '../../triggers/gameTrigger.js';
+import { onWaddleTrigger, setupWaddles } from '../../waddles/waddleHelper.js';
 import { addHint } from '../../../hintHelper.js';
 
 export class SkiHillScene extends RoomScene {
@@ -117,6 +117,24 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle1012Empty.setOrigin(0, 0);
 		mtnWaddle1012Empty.setDepth(328280);
 
+		// mtn101Seat0
+		const mtn101Seat0 = this.add.image(510.9, 629.6, "mtn", "DefineSprite_61");
+		mtn101Seat0.setOrigin(0, 0);
+		mtn101Seat0.visible = false;
+		mtn101Seat0.setDepth(328129);
+
+		// mtn101Seat1
+		const mtn101Seat1 = this.add.image(563.2, 668.3, "mtn", "DefineSprite_61");
+		mtn101Seat1.setOrigin(0, 0);
+		mtn101Seat1.visible = false;
+		mtn101Seat1.setDepth(348129);
+
+		// mtn101Seat2
+		const mtn101Seat2 = this.add.image(652.0, 666.3, "mtn", "DefineSprite_61");
+		mtn101Seat2.setOrigin(0, 0);
+		mtn101Seat2.visible = false;
+		mtn101Seat2.setDepth(347129);
+
 		// mtnGameBtn2
 		const mtnGameBtn2 = this.add.image(494.1, 644, "mtn", "Shape_67");
 		mtnGameBtn2.setOrigin(0, 0);
@@ -136,6 +154,18 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle1022Empty.setOrigin(0, 0);
 		mtnWaddle1022Empty.setDepth(368425);
 
+		// mtn102Seat0
+		const mtn102Seat0 = this.add.image(801.1, 709.0, "mtn", "DefineSprite_61");
+		mtn102Seat0.setOrigin(0, 0);
+		mtn102Seat0.visible = false;
+		mtn102Seat0.setDepth(368129);
+
+		// mtn102Seat1
+		const mtn102Seat1 = this.add.image(901.2, 712.6, "mtn", "DefineSprite_61");
+		mtn102Seat1.setOrigin(0, 0);
+		mtn102Seat1.visible = false;
+		mtn102Seat1.setDepth(370129);
+
 		// mtnGameBtn3
 		const mtnGameBtn3 = this.add.image(809.5, 711.1, "mtn", "Shape_70");
 		mtnGameBtn3.setOrigin(0, 0);
@@ -154,6 +184,18 @@ export class SkiHillScene extends RoomScene {
 		const mtnWaddle1032Empty = this.add.sprite(1086, 624, "mtn", "mtnWaddle1032Empty0001");
 		mtnWaddle1032Empty.setOrigin(0, 0);
 		mtnWaddle1032Empty.setDepth(311530);
+
+		// mtn103Seat0
+		const mtn103Seat0 = this.add.image(1051.1, 639.0, "mtn", "DefineSprite_61");
+		mtn103Seat0.setOrigin(0, 0);
+		mtn103Seat0.visible = false;
+		mtn103Seat0.setDepth(333129);
+
+		// mtn103Seat1
+		const mtn103Seat1 = this.add.image(1111.2, 598.6, "mtn", "DefineSprite_61");
+		mtn103Seat1.setOrigin(0, 0);
+		mtn103Seat1.visible = false;
+		mtn103Seat1.setDepth(313129);
 
 		// mtnGameBtn4
 		const mtnGameBtn4 = this.add.image(1018.9, 590.5, "mtn", "Shape_73");
@@ -252,7 +294,7 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle100Trigger.scaleY = 0.4289;
 		mtnWaddle100Trigger.alpha = 0.001;
 		this.triggers.push([mtnWaddle100Trigger, () => {
-			onGameTrigger(this, "sled");
+			onWaddleTrigger(this, 100);
 		}]);
 
 		// mtnWaddle101Trigger
@@ -260,7 +302,7 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle101Trigger.setOrigin(0, 0);
 		mtnWaddle101Trigger.alpha = 0.001;
 		this.triggers.push([mtnWaddle101Trigger, () => {
-			onGameTrigger(this, "sled");
+			onWaddleTrigger(this, 101);
 		}]);
 
 		// mtnWaddle102Trigger
@@ -268,7 +310,7 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle102Trigger.setOrigin(0, 0);
 		mtnWaddle102Trigger.alpha = 0.001;
 		this.triggers.push([mtnWaddle102Trigger, () => {
-			onGameTrigger(this, "sled");
+			onWaddleTrigger(this, 102);
 		}]);
 
 		// mtnWaddle103Trigger
@@ -276,7 +318,7 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle103Trigger.setOrigin(0, 0);
 		mtnWaddle103Trigger.alpha = 0.001;
 		this.triggers.push([mtnWaddle103Trigger, () => {
-			onGameTrigger(this, "sled");
+			onWaddleTrigger(this, 103);
 		}]);
 
 		// Creating animations starts here
@@ -366,6 +408,13 @@ export class SkiHillScene extends RoomScene {
 			this.roomMouseMovement.movePlayer(1068, 610);
 		});
 		// All interactive events end here
+
+		setupWaddles(this, {
+			100: [mtnSeat0, mtnSeat1, mtnSeat2, mtnSeat3],
+			101: [mtn101Seat0, mtn101Seat1, mtn101Seat2],
+			102: [mtn102Seat0, mtn102Seat1],
+			103: [mtn103Seat0, mtn103Seat1]
+		});
 
 		this.playMusic("mtn_music");
 

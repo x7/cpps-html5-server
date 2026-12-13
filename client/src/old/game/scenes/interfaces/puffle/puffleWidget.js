@@ -1,7 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { addWidgetDrag } from '../interfaceHelper.js';
+import { addWidgetDrag } from '../../../../../shared/game/scenes/widgetDrag.js';
 import { addHint } from '../../hintHelper.js';
 import { buyPuffleTreat, closePuffleWidget, drawPuffleWidget, loadPuffleToys, sendPuffleAction, showPuffleTray } from './puffleWidgetHelper.js';
 import { SCENE_INTERFACE_PUFFLE } from '../../sceneNames.js';
