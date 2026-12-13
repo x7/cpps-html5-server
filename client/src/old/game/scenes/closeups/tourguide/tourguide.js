@@ -1,8 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
-import { SCENE_CLOSEUP_TOUR_GUIDE } from '../../sceneNames.js';
+import { SCENE_CLOSEUP_TOUR_GUIDE, SCENE_FORM_TOUR_GUIDE } from '../../sceneNames.js';
 
 export class TourGuideScene extends BaseScene {
 	constructor() {
@@ -44,8 +43,8 @@ export class TourGuideScene extends BaseScene {
 
 		// All interactive events start here
 		tourguideFormButton.on("pointerup", () => {
-			// TODO: tour guide application form (INTERFACE.loadTourForm)
-			showFeatureNotAdded();
+			this.sceneManager.stop(SCENE_CLOSEUP_TOUR_GUIDE);
+			this.sceneManager.launch(SCENE_FORM_TOUR_GUIDE);
 		});
 
 		addButtonStates(tourguideCloseButton, "tourguide/close");

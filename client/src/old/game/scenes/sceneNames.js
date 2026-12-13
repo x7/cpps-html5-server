@@ -60,6 +60,7 @@ export const SCENE_CLOSEUP_FIRE_PATH_NOTE = "FirePathNoteScene";
 export const SCENE_CLOSEUP_WATER_PATH_NOTE = "WaterPathNoteScene";
 export const SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER = "CaveMineDigPosterScene";
 export const SCENE_CLOSEUP_TOUR_GUIDE = "TourGuideScene";
+export const SCENE_FORM_TOUR_GUIDE = "TourGuideFormScene";
 export const SCENE_CLOSEUP_MANCALA_HELP = "MancalaHelpScene";
 export const SCENE_ROOM_TOWN = "TownScene";
 export const SCENE_ROOM_SNOW_FORTS = "SnowFortsScene";

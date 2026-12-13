@@ -2,6 +2,9 @@ import Phaser from "phaser";
 import tourGuideData from "../../../gamedata/closeups/tourGuide.json";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { SCENE_CLOSEUP_TOUR_GUIDE } from "../../sceneNames";
+import { buyItem } from "../../prompt/buyItemHelper";
+
+const TOUR_GUIDE_HAT = 428;
 
 // TODO: read this from the player's inventory once the server sends it
 let hasTourGuideHat = false;
@@ -87,9 +90,9 @@ export function clickActionButton(scene) {
         return;
     }
 
+    scene.sceneManager.stop(SCENE_CLOSEUP_TOUR_GUIDE);
     if(scene.screen === "success") {
         hasTourGuideHat = true;
+        buyItem(TOUR_GUIDE_HAT);
     }
-
-    scene.sceneManager.stop(SCENE_CLOSEUP_TOUR_GUIDE);
 }
