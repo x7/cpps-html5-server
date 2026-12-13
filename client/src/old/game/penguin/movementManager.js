@@ -1,3 +1,5 @@
+import { sendMovementPacket } from "../../network/packets/penguin/movementPacket.js";
+
 export default class MovementManager {
     constructor(scene) {
         this.scene = scene;
@@ -37,6 +39,18 @@ export default class MovementManager {
 
         this.walks.delete(penguin);
         penguin.setPose(walk.pose);
+    }
+
+    stopForAction(penguin) {
+        const walk = this.walks.get(penguin);
+        if(walk == null) {
+            return;
+        }
+
+        this.cancelMovement(penguin);
+        if(penguin.isLocalPlayer()) {
+            sendMovementPacket(Math.round(penguin.getX()), Math.round(penguin.getY()), walk.pose);
+        }
     }
 
     finishMovement(penguin) {

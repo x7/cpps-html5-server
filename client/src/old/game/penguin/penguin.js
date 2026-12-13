@@ -236,7 +236,7 @@ export class Penguin {
     }
 
     startAction(frame) {
-        this.penguinContainer.scene.movementManager.cancelMovement(this);
+        this.penguinContainer.scene.movementManager.stopForAction(this);
         this.actionFrame = frame;
         this.playFrame(frame);
     }
