@@ -32,7 +32,11 @@ public class UpdateClothingPacket implements PacketHandler {
         }
 
         String slot = String.valueOf(data.get("slot"));
-        if(!PenguinData.ITEM_SLOTS.contains(slot) || !(data.get("item_id") instanceof Number number) || number.intValue() < 0) {
+        if(!PenguinData.isWearSlot(slot) || !(data.get("item_id") instanceof Number number) || number.intValue() < 0) {
+            return;
+        }
+
+        if(PenguinData.COLOR_SLOT.equals(slot) && number.intValue() == 0) {
             return;
         }
 

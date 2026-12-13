@@ -5,6 +5,7 @@ import java.util.Map;
 
 public class PenguinData {
     public static final List<String> ITEM_SLOTS = List.of("head", "face", "neck", "body", "hand", "feet", "pin", "background");
+    public static final String COLOR_SLOT = "color";
 
     private final int id;
     private final String username;
@@ -72,5 +73,9 @@ public class PenguinData {
 
     public Map<String, Integer> getItems() {
         return this.items;
+    }
+
+    public static boolean isWearSlot(String slot) {
+        return ITEM_SLOTS.contains(slot) || COLOR_SLOT.equals(slot);
     }
 }

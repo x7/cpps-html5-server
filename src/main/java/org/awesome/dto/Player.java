@@ -71,6 +71,11 @@ public class Player {
     }
 
     public void setItem(String slot, int itemId) {
+        if(PenguinData.COLOR_SLOT.equals(slot)) {
+            color = itemId;
+            return;
+        }
+
         items.put(slot, itemId);
     }
 

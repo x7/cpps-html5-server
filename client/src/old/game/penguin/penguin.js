@@ -331,6 +331,11 @@ export class Penguin {
     }
 
     setItem(slot, itemId) {
+        if(slot === "color") {
+            this.setColor(itemId);
+            return;
+        }
+
         this.items[slot] = itemId;
         if(this.penguinContainer == null || this.clothing[slot] == null) {
             return;
@@ -410,6 +415,7 @@ export class Penguin {
 
     setColor(color) {
         this.color = color;
+        this.body?.setTint(getColorTint(color));
     }
 
     isMember() {

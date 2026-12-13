@@ -111,7 +111,7 @@ public class PenguinOperations {
 
     // slot has to come from PenguinData.ITEM_SLOTS, it goes straight into the sql
     public static boolean updateItem(String schema, String username, String slot, int itemId) {
-        if(!PenguinData.ITEM_SLOTS.contains(slot)) {
+        if(!PenguinData.isWearSlot(slot)) {
             return false;
         }
 

@@ -9,7 +9,7 @@ const SLOT_SIZE = 124;
 // server item type ids to sort menu types
 const ITEM_TYPES = { 1: "head", 2: "face", 3: "neck", 4: "body", 5: "hand", 6: "feet", 7: "flag", 8: "photo", 9: "award", 10: "colour" };
 const OTHER_TYPES = ["flag", "award", "photo"];
-const WEAR_SLOTS = { flag: "pin", photo: "background" };
+const WEAR_SLOTS = { flag: "pin", photo: "background", colour: "color" };
 
 export function drawInventory(scene) {
     const perPage = GRID.columns * GRID.rows;
@@ -99,16 +99,30 @@ function addInventoryIcon(scene, slot, itemId) {
 
 function wearItem(item) {
     const type = ITEM_TYPES[item.type];
-    // TODO: colours and awards need their own packets
-    if(type === "colour" || type === "award") {
+    // TODO: awards need their own packet
+    if(type === "award") {
         return;
     }
 
     const slot = WEAR_SLOTS[type] ?? type;
-    if(ClientPenguin.getClient().getItems()[slot] === item.id) {
+    const client = ClientPenguin.getClient();
+    if(slot === "color") {
+        sendColor(client, item.id);
+        return;
+    }
+
+    if(client.getItems()[slot] === item.id) {
         sendUpdateClothingPacket(slot, 0);
         return;
     }
 
     sendUpdateClothingPacket(slot, item.id);
+}
+
+function sendColor(client, colorId) {
+    if(client.getColor() === colorId) {
+        return;
+    }
+
+    sendUpdateClothingPacket("color", colorId);
 }

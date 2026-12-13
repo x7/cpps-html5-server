@@ -207,11 +207,21 @@ export class Penguin {
         return this.color;
     }
 
+    setColor(color) {
+        this.color = color;
+        this.body?.setTint(getColorTint(color));
+    }
+
     getItems() {
         return this.items;
     }
 
     setItem(slot, itemId) {
+        if(slot === "color") {
+            this.setColor(itemId);
+            return;
+        }
+
         this.items[slot] = itemId;
         if(this.penguinContainer == null || this.clothing[slot] == null) {
             return;

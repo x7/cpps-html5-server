@@ -102,16 +102,30 @@ function addInventoryIcon(scene, slot, itemId) {
 
 function wearItem(item) {
     const slot = INVENTORY_TYPE_SLOTS[item.type] ?? item.type;
-    // TODO: colours and awards need their own packets
-    if(slot === "colour" || slot === "other") {
+    // TODO: awards need their own packet
+    if(slot === "other") {
         return;
     }
 
-    const worn = ClientPenguin.getClient().getItems()[slot] === item.id;
+    const client = ClientPenguin.getClient();
+    if(slot === "color") {
+        sendColor(client, item.id);
+        return;
+    }
+
+    const worn = client.getItems()[slot] === item.id;
     if(worn) {
         sendUpdateClothingPacket(slot, 0);
         return;
     }
 
     sendUpdateClothingPacket(slot, item.id);
+}
+
+function sendColor(client, colorId) {
+    if(client.getColor() === colorId) {
+        return;
+    }
+
+    sendUpdateClothingPacket("color", colorId);
 }

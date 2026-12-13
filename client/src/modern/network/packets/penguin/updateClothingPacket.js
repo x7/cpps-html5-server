@@ -10,6 +10,11 @@ export function sendUpdateClothingPacket(slot, itemId) {
 export function receiveUpdateClothingPacket(response) {
     const packet = parsePacket(response.body);
     const waiting = getWaitingPlayer(packet);
+    if(waiting != null && packet.slot === "color") {
+        waiting.color = packet.item_id;
+        return;
+    }
+
     if(waiting != null) {
         waiting.items = { ...waiting.items, [packet.slot]: packet.item_id };
         return;
