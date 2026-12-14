@@ -1,4 +1,4 @@
-import { sendChatPacket } from "../../../../network/packets/world/chatPacket";
+import { say } from "../interfaceHelper";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
@@ -128,8 +128,7 @@ export class InterfaceQuickChatScene extends BaseScene {
             return;
         }
 
-        ClientPenguin.getClient().sendChat(text);
-        sendChatPacket(text);
+        say(text);
         this.sceneManager.stop(SCENE_INTERFACE_QUICK_CHAT);
     }
 }

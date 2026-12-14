@@ -7,6 +7,7 @@ export const PENGUIN_IDLE_LOOK_TOP_LEFT = "penguin_idle_look_top_left";
 export const PENGUIN_IDLE_LOOK_TOP_RIGHT = "penguin_idle_look_top_right";
 export const PENGUIN_IDLE_LOOK_BOTTOM_LEFT = "penguin_idle_look_bottom_left";
 export const PENGUIN_IDLE_LOOK_BOTTOM_RIGHT = "penguin_idle_look_bottom_right";
+export const PENGUIN_READING = "penguin_reading";
 
 // Penguin Sitting Down
 export const PENGUIN_SITTING_LOOK_LEFT = "penguin_sitting_look_left";

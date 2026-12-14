@@ -2,7 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
+import { SCENE_BOOK_ROOM, SCENE_CLOSEUP_PENGUIN_ART, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
@@ -635,6 +635,9 @@ export class BookRoomScene extends RoomScene {
 			bookroomArtframesBtnDownOver6.visible = true;
 		});
 
+		bookroomArtframesBtn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_CLOSEUP_PENGUIN_ART);
+		});
 		bookroomArtframesBtn.on("pointerout", () => {
 			bookroomArtframesBtnUp.visible = true;
 			bookroomArtframesBtnUp2.visible = true;

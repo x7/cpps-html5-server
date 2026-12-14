@@ -98,6 +98,7 @@ import { RainbowCannonPromptScene } from "./closeups/rainbowcannonprompt/rainbow
 import { RainbowPuffleQuestScene } from "./closeups/rainbowpufflequest/rainbowpufflequest.js";
 import { RainbowAdoptionScene } from "./closeups/rainbowadoption/rainbowadoption.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
+import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
 import { EpfHandbookScene } from "./closeups/epfhandbook/epfhandbook.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
@@ -267,6 +268,7 @@ export const classScenes = {
     "rainbowpufflequestscene": RainbowPuffleQuestScene,
     "rainbowadoptionscene": RainbowAdoptionScene,
     "tourguidescene": TourGuideScene,
+    "penguinartscene": PenguinArtScene,
     "caveminedigposterscene": CaveMineDigPosterScene,
     "epfhandbookscene": EpfHandbookScene,
     "covecatalogscene": CoveCatalogScene,

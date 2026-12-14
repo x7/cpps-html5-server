@@ -80,6 +80,7 @@ import { FirePathNoteScene } from "./closeups/firepathnote/firepathnote.js";
 import { WaterPathNoteScene } from "./closeups/waterpathnote/waterpathnote.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
+import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { TourGuideFormScene } from "./closeups/tourguide/tourForm.js";
 import { MancalaHelpScene } from "./closeups/mancalahelp/mancalahelp.js";
 import { TownScene } from "./world/rooms/town/town.js";
@@ -190,6 +191,7 @@ export const classScenes = {
     "waterpathnotescene": WaterPathNoteScene,
     "caveminedigposterscene": CaveMineDigPosterScene,
     "tourguidescene": TourGuideScene,
+    "penguinartscene": PenguinArtScene,
     "tourguideformscene": TourGuideFormScene,
     "mancalahelpscene": MancalaHelpScene,
     "townscene": TownScene,

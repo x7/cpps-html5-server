@@ -155,5 +155,6 @@ export const SCENE_GAME_JET_PACK_ADVENTURE = "JetPackAdventureScene";
 export const SCENE_GAME_PIZZATRON = "PizzatronScene";
 export const SCENE_GAME_AQUA_GRABBER = "AquaGrabberScene";
 export const SCENE_END_GAME = "EndGameScene";
+export const SCENE_CLOSEUP_PENGUIN_ART = "PenguinArtScene";
 // Scene names end here
 

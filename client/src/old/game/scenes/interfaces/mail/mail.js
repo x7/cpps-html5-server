@@ -97,7 +97,7 @@ export class InterfaceMailScene extends BaseScene {
 		mailClose.setOrigin(0, 0);
 
 		// mailCount
-		const mailCount = this.add.text(1350, 254, "", { fontFamily: "cpCCFaceFront", fontSize: "32px", color: "#ffffff", align: "center" });
+		const mailCount = this.add.text(1350, 257, "", { fontFamily: "cpCCFaceFront", fontSize: "32px", color: "#ffffff", align: "center" });
 		mailCount.setOrigin(0.5, 0);
 
 		// prompt

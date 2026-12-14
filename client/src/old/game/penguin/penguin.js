@@ -139,17 +139,16 @@ export class Penguin {
         this.bubbleLayer = null;
     }
 
-    showChat(message, part = 0) {
+    showChat(message, part = 0, onPart = null) {
         const parts = message.split("|");
-        if(part === 0) {
-            addChatLogMessage(getDisplayName(this.username), parts.join(" "));
-        }
+        onPart?.(parts[part]);
+        addChatLogMessage(getDisplayName(this.username), parts[part]);
 
         const bubble = createChatBubble(this.labels.scene, parts[part]);
 
         this.setChatBubble(bubble, () => {
             if(part + 1 < parts.length) {
-                this.showChat(message, part + 1);
+                this.showChat(message, part + 1, onPart);
                 return;
             }
 

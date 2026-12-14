@@ -2,6 +2,7 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_NEWSPAPER } from "../../sceneNames";
+import { ClientPenguin } from "../../../penguin/clientPenguin";
 import newspaperData from "../../../gamedata/interfaces/newspaper.json";
 import { canScroll, createPaper, getScrollTarget, getScrollZone, hideScrollButtons, scrollTo, scrollToTopAndFlip, showPage, showScrollButton, stopScrolling } from "./newspaperHelper";
 
@@ -95,6 +96,9 @@ export class InterfaceNewspaperScene extends BaseScene {
             }
         });
         // input events end here
+
+        ClientPenguin.getClient()?.startReading();
+        this.events.once("shutdown", () => ClientPenguin.getClient()?.stopReading());
 
         this.sceneManager.sendToTop(SCENE_INTERFACE_NEWSPAPER);
     }

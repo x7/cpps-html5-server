@@ -59,8 +59,7 @@ export function sendEmote(emote) {
 }
 
 export function say(message) {
-    ClientPenguin.getClient().showChat(message);
-    sendChatPacket(message);
+    ClientPenguin.getClient().showChat(message, 0, (part) => sendChatPacket(part));
 }
 
 export function sendSafeMessage(id) {

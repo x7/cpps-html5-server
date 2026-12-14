@@ -23,6 +23,13 @@ export class GlobalAssetsScene extends BaseScene {
 
         this.assetManager.load({
 			scene: this,
+			type: ASSET_TYPES.IMAGE,
+			name: "penguin-newspaper",
+			paths: ["assets/penguin/newspaper.webp"]
+		});
+
+        this.assetManager.load({
+			scene: this,
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "snowball",
 			paths: ["assets/world/snowball/snowball.json"]

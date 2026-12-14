@@ -119,6 +119,11 @@ export class Penguin {
         this.penguinContainer.add(this.overlay);
         this.createClothing(scene);
         this.loadSpecialBody(scene);
+
+        this.newspaper = scene.add.image(0.2, -13.8, "penguin-newspaper");
+        this.newspaper.setScale(0.87);
+        this.newspaper.setVisible(false);
+        this.penguinContainer.add(this.newspaper);
         this.walkingPuffle.setPuffle(this.puffle);
 
         this.playersUsername = this.scene.add.text(0, 20, getDisplayName(this.username), { fontFamily: "cpBurbankSmall", fontSize: "24px", color: "#000000" });
@@ -339,12 +344,15 @@ export class Penguin {
         return this.penguinContainer;
     }
 
-    sendChat(text) {
+    sendChat(text, onPart = null) {
+        clearTimeout(this.destroyChatInterval);
         this.chatParts = text.split("|");
+        this.onChatPart = onPart;
         this.showChatPart(0);
     }
 
     showChatPart(idx) {
+        this.onChatPart?.(this.chatParts[idx]);
         addChatLogMessage(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG), getDisplayName(this.username), this.chatParts[idx]);
         this.showChatBubble(this.chatParts[idx]);
 
@@ -609,6 +617,7 @@ export class Penguin {
         this.body.play(this.getBodyAnimation(bodyAnimationKey));
         this.overlay.play(overlayAnimationKey);
         this.setCurrentAnimation(phaserAnimationKey);
+        this.setReading(phaserAnimationKey === animationKeys.PENGUIN_READING);
 
         this.watchAnimationComplete(bodyAnimationKey);
         this.playSecretFrame(phaserAnimationKey);
@@ -661,7 +670,37 @@ export class Penguin {
         this.setPose("down", false, true);
     }
 
+    startReading() {
+        const room = this.getPenguinContainer()?.scene;
+        if(room == null || room.movementManager?.isMoving(this)) {
+            return;
+        }
+
+        const animation = getAnimation(animationKeys.PENGUIN_IDLE_LOOK_DOWN);
+        this.playAnimation(animationKeys.PENGUIN_READING, animation[0], animation[1]);
+    }
+
+    stopReading() {
+        if(this.getCurrentAnimation() !== animationKeys.PENGUIN_READING) {
+            return;
+        }
+
+        this.stopAnimation();
+        getManager().send(SERVER_VERIFY_PACKET, { "packet_type": PACKET_STOP_ANIMATION });
+    }
+
+    setReading(reading) {
+        if(this.newspaper == null) {
+            return;
+        }
+
+        this.newspaper.setVisible(reading);
+        this.penguinContainer.bringToTop(this.newspaper);
+    }
+
     stopAnimation() {
+        this.setReading(false);
+
         const currentAnimation = this.getCurrentAnimation();
         if(currentAnimation == null) {
             return;

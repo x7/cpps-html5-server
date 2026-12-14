@@ -60,7 +60,7 @@ export class InterfaceSettingsScene extends BaseScene {
 		settingsManageText.setOrigin(0, 0);
 
 		// settingsBuddiesText
-		const settingsBuddiesText = this.add.text(591, 629.9, "0 Buddies", textStyle);
+		const settingsBuddiesText = this.add.text(591, 629.9, `${client.getBuddies().length} Buddies`, textStyle);
 
 		// settingsIgnoreButton
 		const settingsIgnoreButton = this.add.image(885, 622, "settings", "settings/ignore");

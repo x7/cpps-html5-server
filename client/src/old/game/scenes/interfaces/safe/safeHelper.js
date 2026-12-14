@@ -1,6 +1,11 @@
-import { closeMenu, sendJoke, sendSafeMessage } from '../interfaceHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
+import { closeMenu, say, sendJoke, sendSafeMessage } from '../interfaceHelper.js';
+import { showPrompt } from '../../prompt/promptHelper.js';
+import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import tourMessages from '../../../gamedata/chat/tourMessages.json';
 import { SCENE_INTERFACE_SAFE } from '../../sceneNames.js';
+
+const TOUR_GUIDE_HAT = 428;
+const TOUR_HAT_REQUIRED = "Sorry, you must wear the tour guide\nhat to use this feature";
 
 const ROW_HEIGHT = 64;
 const BOTTOM = 870;
@@ -96,6 +101,19 @@ function closeMenusAfter(scene, column) {
     }
 }
 
+function giveTour() {
+    const client = ClientPenguin.getClient();
+    if(client.getItems().head !== TOUR_GUIDE_HAT) {
+        showPrompt("warn", TOUR_HAT_REQUIRED);
+        return;
+    }
+
+    const text = tourMessages[client.getCurrentRoom()];
+    if(text != null) {
+        say(text);
+    }
+}
+
 function onSafeClick(item) {
     if(item.action == "joke") {
         sendJoke();
@@ -103,7 +121,7 @@ function onSafeClick(item) {
     }
 
     if(item.action == "tour") {
-        showFeatureNotAdded();
+        giveTour();
         return;
     }
 

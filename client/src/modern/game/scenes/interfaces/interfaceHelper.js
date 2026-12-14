@@ -13,9 +13,12 @@ export function sendChatMessage(chatInput) {
         return;
     }
 
-    ClientPenguin.getClient().sendChat(message);
-    sendChatPacket(message);
+    say(message);
     chatInput.node.value = "";
+}
+
+export function say(message) {
+    ClientPenguin.getClient().sendChat(message, (part) => sendChatPacket(part));
 }
 
 export function sendEmoji(emoji) {
