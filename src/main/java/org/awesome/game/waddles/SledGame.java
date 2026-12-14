@@ -5,9 +5,12 @@ import java.util.List;
 import java.util.Set;
 
 public class SledGame {
+    private static final int[] PAYOUTS = { 20, 10, 5, 5 };
+
     private final int waddle;
     private final List<String> players;
     private final Set<String> ready = new HashSet<>();
+    private final Set<String> paid = new HashSet<>();
     private boolean started;
 
     public SledGame(int waddle, List<String> players) {
@@ -39,5 +42,13 @@ public class SledGame {
         started = true;
 
         return true;
+    }
+
+    public int takePayout(String username) {
+        if(!started || !players.contains(username) || !paid.add(username)) {
+            return -1;
+        }
+
+        return PAYOUTS[Math.min(paid.size(), PAYOUTS.length) - 1];
     }
 }

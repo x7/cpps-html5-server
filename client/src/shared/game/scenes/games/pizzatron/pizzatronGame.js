@@ -772,7 +772,7 @@ function checkMessOfKitchen(scene, game) {
 
 function createButtonActions(scene) {
     const close = {
-        release: () => scene.closeGame()
+        release: () => getCoins(scene)
     };
 
     const actions = {
@@ -825,7 +825,11 @@ function quitGame(scene) {
     const game = vars(scene);
     game.quit = true;
     game.gameplay = false;
-    scene.closeGame();
+    getCoins(scene);
+}
+
+function getCoins(scene) {
+    scene.sendGameOver((vars(scene).coins ?? 0) * 10);
 }
 
 // clip ops

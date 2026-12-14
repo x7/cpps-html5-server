@@ -1,7 +1,7 @@
 import { HydroHopperScene as SharedHydroHopperScene } from '../../../../../shared/game/scenes/games/hydrohopper/hydrohopper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
-import { hideRoom, showRoom } from '../gameHelper.js';
+import { endMinigame, showRoom, startMinigame } from '../gameHelper.js';
 import { SCENE_GAME_HYDRO_HOPPER } from '../../sceneNames.js';
 
 export class HydroHopperScene extends SharedHydroHopperScene {
@@ -10,7 +10,11 @@ export class HydroHopperScene extends SharedHydroHopperScene {
 	}
 
 	hideWorld() {
-		hideRoom(this);
+		startMinigame(this);
+	}
+
+	sendGameOver(score, exitRoom = null) {
+		endMinigame(this, score, exitRoom);
 	}
 
 	showWorld() {

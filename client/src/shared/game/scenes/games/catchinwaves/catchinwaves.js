@@ -3,7 +3,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { ASSET_KEY, ASSET_PATH, ATLAS_KEY, wavesData, setData } from "./wavesData.js";
 import { createRoot, tickClips, runActions, buttonAt } from "./wavesClip.js";
 import { runButtonScript } from "./wavesScripts.js";
-import { colorChannels, releaseGame, setupMusic, soundKey } from "./wavesHelper.js";
+import { closeGame, colorChannels, releaseGame, setupMusic, soundKey } from "./wavesHelper.js";
 
 const FONTS = ["CCFaceFront", "BurbankSmall", "CCComicrazy", "FrikiTiki", "CCComicrazyBold"];
 const TRICK_KEYS = [87, 38, 83, 40, 65, 37, 68, 39];
@@ -181,6 +181,10 @@ export class CatchinWavesScene extends BaseScene {
         runActions(this);
 
         this.sceneManager.sendToTop(this.sys.settings.key);
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

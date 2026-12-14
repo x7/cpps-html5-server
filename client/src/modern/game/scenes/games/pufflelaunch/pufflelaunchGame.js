@@ -850,7 +850,7 @@ export class LaunchGame {
         }
 
         this.windowShown = true;
-        this.scene.closeGame();
+        this.scene.sendGameOver(Math.round(this.scoreN));
     }
 }
 

@@ -1,3 +1,4 @@
+import { launchMinigame } from "../../../../../shared/game/minigames/minigames.js";
 import { showFeatureNotAdded } from "../../error/errorHelper.js";
 import { closePrompt, showPrompt } from "../../prompt/promptHelper.js";
 import { SCENE_GAME_AQUA_GRABBER, SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_BEAN_COUNTERS, SCENE_GAME_CART_SURFER, SCENE_GAME_CATCHIN_WAVES, SCENE_GAME_DANCE_CONTEST, SCENE_GAME_HYDRO_HOPPER, SCENE_GAME_ICE_FISHING, SCENE_GAME_JET_PACK_ADVENTURE, SCENE_GAME_PIZZATRON, SCENE_GAME_PUFFLE_RESCUE, SCENE_GAME_PUFFLE_ROUNDUP, SCENE_GAME_SENSEI, SCENE_GAME_THIN_ICE } from "../../sceneNames.js";
@@ -28,6 +29,6 @@ export function onGameTrigger(scene, game) {
 
     showPrompt("question", info.prompt, null, () => {
         closePrompt();
-        scene.sceneManager.launch(info.scene);
+        launchMinigame(scene.sceneManager, info.scene);
     });
 }

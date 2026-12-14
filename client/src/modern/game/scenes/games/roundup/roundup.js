@@ -1,5 +1,5 @@
 import { PuffleRoundupScene as SharedPuffleRoundupScene } from "../../../../../shared/game/scenes/games/roundup/roundup";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_PUFFLE_ROUNDUP } from "../../sceneNames";
 
 export class PuffleRoundupScene extends SharedPuffleRoundupScene {
@@ -8,7 +8,11 @@ export class PuffleRoundupScene extends SharedPuffleRoundupScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

@@ -33,5 +33,5 @@ export function endGame(game) {
     stopGameSounds(game);
     game.main.visible = false;
     game.ended = true;
-    game.scene.closeGame();
+    game.scene.sendGameOver(game.ui.levelSelect?.coins ?? 0);
 }

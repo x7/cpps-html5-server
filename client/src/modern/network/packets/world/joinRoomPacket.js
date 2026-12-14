@@ -12,6 +12,8 @@ import { displayError } from "../../../game/scenes/error/errorHelper.js";
 import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js";
 import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
 
+let afterRoomJoin = null;
+
 let joiningRoom = null;
 
 export function receiveJoinRoomPacket(response) {
@@ -66,7 +68,20 @@ export function receiveJoinRoomPacket(response) {
         penguin.createPenguin(scene, roomX, roomY);
         spawnWaitingPlayers(room);
         eventEmitter.deleteEvent("scene-spawn-player-event");
+        runRoomJoinCallback();
     });
+}
+
+export function runAfterRoomJoin(callback) {
+    afterRoomJoin = callback;
+}
+
+function runRoomJoinCallback() {
+    const callback = afterRoomJoin;
+    afterRoomJoin = null;
+    if(callback != null) {
+        callback();
+    }
 }
 
 export function sendJoinRoomPacket(roomId, x = null, y = null) {

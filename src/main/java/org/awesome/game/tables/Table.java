@@ -8,6 +8,9 @@ import java.util.Map;
 import java.util.Set;
 
 public abstract class Table {
+    private static final int WIN_COINS = 10;
+    private static final int LOSE_COINS = 5;
+
     private final int id;
     private final String room;
     private final String[] seats = new String[2];
@@ -30,6 +33,8 @@ public abstract class Table {
     public abstract Map<String, Object> getResult();
 
     protected abstract void clearBoard();
+
+    public abstract int[] getPayouts();
 
     public int id() {
         return id;
@@ -78,6 +83,10 @@ public abstract class Table {
 
     public int seatOf(String username) {
         return Arrays.asList(seats).indexOf(username);
+    }
+
+    public String playerAt(int seat) {
+        return seats[seat];
     }
 
     public String nameOf(int seat) {
@@ -135,5 +144,14 @@ public abstract class Table {
         clearBoard();
         turn = 0;
         started = false;
+    }
+
+    protected static int[] versusPayouts(int winner) {
+        int[] ret = { LOSE_COINS, LOSE_COINS };
+        if(winner >= 0) {
+            ret[winner] = WIN_COINS;
+        }
+
+        return ret;
     }
 }

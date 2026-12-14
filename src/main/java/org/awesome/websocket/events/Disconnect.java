@@ -5,6 +5,7 @@ import org.awesome.game.world.Room;
 import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.tables.TableManager;
 import org.awesome.game.cardjitsu.CardJitsuManager;
+import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.cardjitsu.CardMatchmaking;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
@@ -54,6 +55,7 @@ public class Disconnect {
         WaddleManager.onDisconnect(world, username, messagingTemplate);
         TableManager.onDisconnect(world, username, messagingTemplate);
         CardJitsuManager.onDisconnect(world, username);
+        MinigameManager.forget(world, username);
         CardMatchmaking.leave(world, username, messagingTemplate);
 
         messagingTemplate.convertAndSend(world.getTopic("disconnect"), Optional.of(a));

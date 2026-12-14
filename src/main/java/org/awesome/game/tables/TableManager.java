@@ -1,6 +1,7 @@
 package org.awesome.game.tables;
 
 import org.awesome.dto.Player;
+import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -120,7 +121,20 @@ public class TableManager {
         }
 
         sendToTable(world, table, null, "table_over", result, messagingTemplate);
+        payPlayers(world, table, messagingTemplate);
         closeTable(world, table, messagingTemplate);
+    }
+
+    private static void payPlayers(GameWorld world, Table table, SimpMessagingTemplate messagingTemplate) {
+        int[] payouts = table.getPayouts();
+        for(int seat = 0; seat < payouts.length; seat++) {
+            String player = table.playerAt(seat);
+            if(player == null) {
+                continue;
+            }
+
+            MinigameManager.awardCoins(world, player, payouts[seat], 0, true, messagingTemplate);
+        }
     }
 
     public static synchronized void onDisconnect(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {

@@ -22,6 +22,7 @@ export class SledRacingScene extends BaseScene {
 		this.seat = data.seat;
 		this.playerList = data.players ?? [];
 		this.closing = false;
+		this.ended = false;
 	}
 
 	preloadContent() {
@@ -377,7 +378,8 @@ export class SledRacingScene extends BaseScene {
 
 	gameOver() {
 		this.time.delayedCall(0, () => {
-			this.closeGame();
+			this.ended = true;
+			this.sendGameOver(0, this.room);
 		});
 	}
 
@@ -391,6 +393,6 @@ export class SledRacingScene extends BaseScene {
 		this.music.destroy();
 		this.showWorld();
 		this.sceneManager.stop(this.scene.key);
-		this.leaveGame(this.room);
+		this.leaveGame(this.ended ? null : this.room);
 	}
 }

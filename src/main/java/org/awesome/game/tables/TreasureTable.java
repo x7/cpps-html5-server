@@ -12,6 +12,8 @@ public class TreasureTable extends Table {
     private static final int COIN_TRIES = 34;
     private static final int TURNS = 12;
     private static final int RARE_CHANCE = 20;
+    private static final int GEM_VALUE = 25;
+    private static final int RARE_BONUS = GEM_VALUE * 3;
 
     private static final int NONE = 0;
     private static final int COIN = 1;
@@ -65,6 +67,39 @@ public class TreasureTable extends Table {
         }
 
         return Map.of();
+    }
+
+    @Override
+    public int[] getPayouts() {
+        int total = 0;
+        for(int y = 0; y < SIZE; y++) {
+            for(int x = 0; x < SIZE; x++) {
+                total += getTreasure(y, x);
+            }
+        }
+
+        return new int[] { total, total };
+    }
+
+    private int getTreasure(int y, int x) {
+        int cell = map[y][x];
+        if(cell == COIN) {
+            return isDug(y, x) ? 1 : 0;
+        }
+
+        if(cell != GEM && cell != GEM_RARE) {
+            return 0;
+        }
+
+        if(!isDug(y, x) || !isDug(y + 1, x) || !isDug(y, x + 1) || !isDug(y + 1, x + 1)) {
+            return 0;
+        }
+
+        return cell == GEM_RARE ? GEM_VALUE + RARE_BONUS : GEM_VALUE;
+    }
+
+    private boolean isDug(int y, int x) {
+        return moves.contains(y) && moves.contains(SIZE + x);
     }
 
     @Override

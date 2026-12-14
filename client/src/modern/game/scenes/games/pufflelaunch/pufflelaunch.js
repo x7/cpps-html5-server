@@ -6,7 +6,7 @@ import { pointerDown, pointerMove, pointerUp, resetMaskedTextures } from "./puff
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes.js";
 import { getColorTint } from "../../../penguin/penguinClothing.js";
-import { hideRoom, showRoom } from "../gameHelper.js";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper.js";
 import { SCENE_GAME_PUFFLE_LAUNCH } from "../../sceneNames.js";
 
 const KEYS = [32, 37, 38, 39, 40, 65];
@@ -117,8 +117,12 @@ export class PuffleLaunchScene extends BaseScene {
         render(this);
         loadMissing(this);
 
-        hideRoom(this);
+        startMinigame(this);
         this.sceneManager.sendToTop(SCENE_GAME_PUFFLE_LAUNCH);
+    }
+
+    sendGameOver(score) {
+        endMinigame(this, score);
     }
 
     closeGame() {

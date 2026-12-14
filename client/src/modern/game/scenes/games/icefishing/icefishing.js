@@ -1,6 +1,6 @@
 import { IceFishingScene as SharedIceFishingScene } from "../../../../../shared/game/scenes/games/icefishing/icefishing";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_ICE_FISHING } from "../../sceneNames";
 
 const GRAY_ROD = 321;
@@ -11,7 +11,11 @@ export class IceFishingScene extends SharedIceFishingScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

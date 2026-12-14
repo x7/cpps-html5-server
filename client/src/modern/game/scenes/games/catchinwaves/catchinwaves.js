@@ -1,6 +1,6 @@
 import { CatchinWavesScene as SharedCatchinWavesScene } from "../../../../../shared/game/scenes/games/catchinwaves/catchinwaves";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_CATCHIN_WAVES } from "../../sceneNames";
 
 const RED_PUFFLE = 5;
@@ -11,7 +11,11 @@ export class CatchinWavesScene extends SharedCatchinWavesScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

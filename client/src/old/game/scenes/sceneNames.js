@@ -128,3 +128,4 @@ export const SCENE_GAME_FIND_FOUR = "FindFourScene";
 export const SCENE_GAME_MANCALA = "MancalaScene";
 export const SCENE_GAME_TREASURE_HUNT = "TreasureHuntScene";
 export const SCENE_GAME_AQUA_GRABBER = "AquaGrabberScene";
+export const SCENE_END_GAME = "EndGameScene";

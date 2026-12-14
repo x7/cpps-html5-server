@@ -1,4 +1,4 @@
-import { mc, playSound, closeGame } from "./hydroHelper.js";
+import { mc, playSound } from "./hydroHelper.js";
 import { duplicateMovieClip, removeMovieClip, setDepth, drawLine, localToGlobal, globalToLocal } from "./hydroClip.js";
 
 const LEVELS = [
@@ -36,8 +36,9 @@ export function createHydro() {
 }
 
 export function endGame(scene) {
-    scene.gameState.hydro.listening = false;
-    closeGame(scene);
+    const hydro = scene.gameState.hydro;
+    hydro.listening = false;
+    scene.sendGameOver(hydro.myGame?.currentScore ?? 0);
 }
 
 export function startGame(scene, mainMC) {

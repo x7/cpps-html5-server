@@ -3,7 +3,7 @@ import SnowballManager from "./snowballManager.js";
 import { openPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
 import { addChatLogMessage } from "../scenes/interfaces/chatlog/chatLogHelper.js";
 import { WORLD_SLOTS, getEmptyItems, loadSpriteItem, loadClothingTexture } from "./penguinClothing.js";
-import { advanceTick, getPenguinItemFrame, getSubFrame, isBodyHolding } from "../../../shared/game/penguin/frameHelper.js";
+import { advanceTick, createFreeItemClock, getItemFrameFor, getSubFrame } from "../../../shared/game/penguin/frameHelper.js";
 import { getDisplayName } from "../../../shared/game/penguin/displayNames.js";
 import { getSecretFrame } from "../../../shared/game/penguin/frameHacks.js";
 import { hasActionArt, loadSecretAction, playSecretAction } from "../../../shared/game/penguin/penguinActions.js";
@@ -130,6 +130,7 @@ export class Penguin {
         }
 
         this.removeChatBubble();
+        this.freeClock?.remove();
         this.penguinContainer.destroy();
         this.labels.destroy();
         this.bubbleLayer.destroy();
@@ -369,6 +370,7 @@ export class Penguin {
         this.body.on("animationstart", this.restartClothing, this);
         this.body.on("animationrestart", this.restartClothing, this);
         this.body.on("animationupdate", this.syncClothing, this);
+        this.freeClock = createFreeItemClock(scene, this);
     }
 
     getItems() {
@@ -435,7 +437,7 @@ export class Penguin {
         }
 
 
-        const frame = getPenguinItemFrame(sprite.texture, sprite.itemId, this.body.frame.name, this.itemTick.count, isBodyHolding(this.body));
+        const frame = getItemFrameFor(this, sprite);
         sprite.visible = frame != null;
         if(frame != null) {
             sprite.setFrame(frame);

@@ -1,6 +1,6 @@
 import { PizzatronScene as SharedPizzatronScene } from "../../../../../shared/game/scenes/games/pizzatron/pizzatron";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_PIZZATRON } from "../../sceneNames";
 
 export class PizzatronScene extends SharedPizzatronScene {
@@ -9,7 +9,11 @@ export class PizzatronScene extends SharedPizzatronScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

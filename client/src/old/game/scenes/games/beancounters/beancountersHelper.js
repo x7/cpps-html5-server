@@ -2,7 +2,7 @@ import levelData from '../../../gamedata/games/beancounters/levels.json';
 import layoutData from '../../../gamedata/games/beancounters/layout.json';
 import uiData from '../../../gamedata/games/beancounters/ui.json';
 import { SCENE_GAME_BEAN_COUNTERS } from '../../sceneNames.js';
-import { hideRoom, showRoom } from '../gameHelper.js';
+import { endMinigame, showRoom, startMinigame } from '../gameHelper.js';
 import { clearCandyStack, loadLevel } from './beancountersGame.js';
 import { clearItems } from './beancountersItems.js';
 
@@ -91,10 +91,14 @@ export function setupGame(scene) {
     scene.difficulty = 0;
     scene.advPage = 0;
     scene.gameState = structuredClone(levelData.startState);
-    hideRoom(scene);
+    startMinigame(scene);
 
     scene.music = scene.sound.add("music_101", { loop: true, volume: 0.7 });
     scene.music.play();
+}
+
+export function getCoins(scene, bonus) {
+    endMinigame(scene, (scene.gameState?.score ?? 0) + bonus * 10);
 }
 
 export function closeGame(scene) {

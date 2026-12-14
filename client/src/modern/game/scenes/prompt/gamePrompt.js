@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper";
+import { launchMinigame } from "../../../../shared/game/minigames/minigames";
 import { SCENE_GAME_PROMPT } from "../sceneNames";
 
 const PROMPT_FONTS = [
@@ -85,7 +86,7 @@ export class GamePromptScene extends BaseScene {
             return;
         }
 
-        this.sceneManager.launch(this.targetScene);
+        launchMinigame(this.sceneManager, this.targetScene);
     }
 
     addPromptButton(x, y, label, onClick) {

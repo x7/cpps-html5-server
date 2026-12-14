@@ -5,7 +5,7 @@ import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper"
 import { SCENE_GAME_ASTRO_BARRIER } from "../../sceneNames";
 import uiData from "../../../gamedata/games/astrobarrier/ui.json";
 import levelData from "../../../gamedata/games/astrobarrier/levels.json";
-import { addBodyText, addDecor, addZone, closeGame, createMessage, createTarget, playSound, positionTarget, pressClose, setupGame, showScreen } from "./astrobarrierHelper";
+import { addBodyText, addDecor, addZone, closeGame, createMessage, createTarget, getCoins, playSound, positionTarget, pressClose, setupGame, showScreen } from "./astrobarrierHelper";
 import { advanceLevel, startGame, updateGame, updateInstructions } from "./astroGame";
 
 export class AstroBarrierScene extends BaseScene {
@@ -259,7 +259,7 @@ export class AstroBarrierScene extends BaseScene {
         });
 
         endGetCoins.on("pointerup", () => {
-            closeGame(this);
+            getCoins(this);
         });
 
         closeButton.on("pointerup", () => {
@@ -270,6 +270,10 @@ export class AstroBarrierScene extends BaseScene {
         setupGame(this);
         showScreen(this, "title");
         this.sceneManager.sendToTop(SCENE_GAME_ASTRO_BARRIER);
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

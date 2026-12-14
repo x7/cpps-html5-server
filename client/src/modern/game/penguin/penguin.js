@@ -14,11 +14,12 @@ import { WORLD_SLOTS, getColorTint, getEmptyItems, loadSpriteItem, loadClothingT
 import { WalkingPuffle } from "../puffles/walkingPuffle";
 import { getDisplayName } from "../../../shared/game/penguin/displayNames.js";
 import { getSpecialAnimation, getSpecialBody } from "./specialBodies";
-import { advanceTick, getPenguinItemFrame, isBodyHolding } from "../../../shared/game/penguin/frameHelper";
+import { advanceTick, createFreeItemClock, getItemFrameFor } from "../../../shared/game/penguin/frameHelper";
 import { loadSecretAction, playSecretAction } from "../../../shared/game/penguin/penguinActions";
 import { getSecretFrame } from "../../../shared/game/penguin/frameHacks";
 import { setPenguinInteractive } from "../../../shared/game/penguin/penguinHitArea";
 import frameHacks from "../gamedata/penguin/frameHacks.json";
+
 
 const PLAYER_DEPTH = 901;
 const LABEL_DEPTH = 1000000;
@@ -162,6 +163,8 @@ export class Penguin {
         this.body.on("animationstart", this.restartClothing, this);
         this.body.on("animationrestart", this.restartClothing, this);
         this.body.on("animationupdate", this.syncClothing, this);
+
+        this.freeClock = createFreeItemClock(scene, this);
     }
 
     loadSpecialBody(scene) {
@@ -307,7 +310,7 @@ export class Penguin {
             return;
         }
 
-        const frame = getPenguinItemFrame(sprite.texture, sprite.itemId, this.body.frame.name, this.itemTick.count, isBodyHolding(this.body));
+        const frame = getItemFrameFor(this, sprite);
         sprite.visible = frame != null;
         if(frame != null) {
             sprite.setFrame(frame);
@@ -321,6 +324,7 @@ export class Penguin {
 
         console.log(`deleted ${this.username}`)
         this.walkingPuffle.destroy();
+        this.freeClock?.remove();
         this.penguinContainer.destroy();
         this.labels.destroy();
         this.bubbles.destroy();

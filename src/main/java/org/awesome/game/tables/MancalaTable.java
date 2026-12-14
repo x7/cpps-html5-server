@@ -96,6 +96,27 @@ public class MancalaTable extends Table {
     }
 
     @Override
+    public int[] getPayouts() {
+        int first = getTotal(0);
+        int second = getTotal(1);
+        if(first == second) {
+            return versusPayouts(-1);
+        }
+
+        return versusPayouts(first > second ? 0 : 1);
+    }
+
+    private int getTotal(int seat) {
+        int mancala = MANCALAS[seat];
+        int ret = 0;
+        for(int cup = mancala - 6; cup <= mancala; cup++) {
+            ret += board[cup];
+        }
+
+        return ret;
+    }
+
+    @Override
     protected void clearBoard() {
         for(int cup = 0; cup < CUPS; cup++) {
             board[cup] = STONES;

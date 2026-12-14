@@ -1,7 +1,7 @@
 import { BaseScene } from "../../baseScene.js";
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { uiData, setTrackData } from "./cartsurferData.js";
-import { addBodyImage, addButton, addField, addImage, createClipView, createLifeIcons, setupMusic } from "./cartsurferHelper.js";
+import { addBodyImage, addButton, addField, addImage, closeGame, createClipView, createLifeIcons, setupMusic } from "./cartsurferHelper.js";
 import { gameOver, handleKeyDown, handleKeyUp, render, resetGameState, startPlaying, tick } from "./cartsurferGame.js";
 
 const ASSET_PATH = "/shared/assets/games/cartsurfer";
@@ -196,6 +196,10 @@ export class CartSurferScene extends BaseScene {
         render(this);
 
         this.sceneManager.sendToTop(this.sys.settings.key);
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

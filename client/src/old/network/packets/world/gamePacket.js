@@ -1,0 +1,39 @@
+import { PACKET_GAME_OVER, PACKET_JOIN_GAME } from "../../packetTypes.js";
+import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { sendJoinRoomPacket } from "./joinRoomPacket.js";
+import { createMinigameFlow } from "../../../../shared/game/minigames/minigameFlow.js";
+import { setMinigameFlow } from "../../../game/scenes/games/gameHelper.js";
+import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
+import { getSceneManager } from "../../../main.js";
+import { showScene } from "../../../game/scenes/sceneHelper.js";
+import { SCENE_END_GAME } from "../../../game/scenes/sceneNames.js";
+
+export function sendJoinGamePacket(game) {
+    sendGatewayPacket(PACKET_JOIN_GAME, { "game": game });
+}
+
+export function sendGameOverPacket(score) {
+    sendGatewayPacket(PACKET_GAME_OVER, { "score": score });
+}
+
+const minigames = createMinigameFlow({
+    sendJoinGame: sendJoinGamePacket,
+    sendGameOver: sendGameOverPacket,
+    joinRoom: (room) => sendJoinRoomPacket(room),
+    getCurrentRoom: () => ClientPenguin.getClient().getCurrentRoom(),
+    setCurrentRoom: (room) => ClientPenguin.getClient().setCurrentRoom(room),
+    setCoins: (coins) => ClientPenguin.getClient().setCoins(coins),
+    isActive: (key) => getSceneManager().isActive(key),
+    getScene: (key) => getSceneManager().get(key),
+    showEndScreen: (packet, game, onClose) => showScene(SCENE_END_GAME, { packet: packet, game: game, onClose: onClose })
+});
+
+setMinigameFlow(minigames);
+
+export function receiveGameOverPacket(response) {
+    minigames.receive(parsePacket(response.body));
+}
+
+export const GAME_QUEUES = {
+    "game_over": receiveGameOverPacket
+};

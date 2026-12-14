@@ -14,6 +14,7 @@ import org.awesome.game.quests.RainbowPuffleQuest;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
+import org.awesome.websocket.packets.player.UpdateClothingPacket;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -42,6 +43,7 @@ public class ModernPuffleManager {
     public static final List<Integer> BASIC_ITEMS = List.of(1, 8, 37);
 
     private static final GameWorld WORLD = GameWorld.MODERN;
+    private static final Set<Integer> PUFFLE_HAND_ITEMS = Set.of(750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 1235, 5060, 5230);
     private static final int ADOPT_POSTCARD = 111;
     private static final int SLEEP_ITEM = 37;
     private static final int STARTER_FOOD = 3;
@@ -144,6 +146,9 @@ public class ModernPuffleManager {
 
         ModernPuffleData updated = ModernPuffleOperations.getPuffle(penguin.getId(), puffle.id());
         setPlayerPuffle(penguin.getUsername(), walking ? updated.toMap() : null);
+        if(walking && isPuffleHandItem(penguin.getItem("hand"))) {
+            UpdateClothingPacket.setItem(WORLD, penguin.getUsername(), "hand", 0, messagingTemplate);
+        }
 
         Map<String, Object> ret = createMessage(penguin.getUsername(), puffle.id());
         ret.put("action", "walk");
@@ -153,6 +158,20 @@ public class ModernPuffleManager {
         }
 
         sendToRoom(WORLD, penguin.getUsername(), UPDATE_QUEUE, ret, messagingTemplate);
+    }
+
+    public static boolean isPuffleHandItem(int itemId) {
+        return PUFFLE_HAND_ITEMS.contains(itemId);
+    }
+
+    public static void stopWalking(String username, SimpMessagingTemplate messagingTemplate) {
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(username);
+        ModernPuffleData current = penguin == null ? null : ModernPuffleOperations.getWalkingPuffle(penguin.getId());
+        if(current == null) {
+            return;
+        }
+
+        walk(penguin, current, false, messagingTemplate);
     }
 
     public static void move(PenguinData penguin, ModernPuffleData puffle, int x, int y, SimpMessagingTemplate messagingTemplate) {

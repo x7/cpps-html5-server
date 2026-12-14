@@ -6,8 +6,10 @@ import { SCENE_GAME_BEAN_COUNTERS } from '../../sceneNames.js';
 import colorData from '../../../gamedata/games/beancounters/colors.json';
 import layoutData from '../../../gamedata/games/beancounters/layout.json';
 import uiData from '../../../gamedata/games/beancounters/ui.json';
-import { addBanner, addButtonLabel, addFrameImage, addHudText, addImage, addInstructionTexts, backAdvPage, closeGame, getFramePos, nextAdvPage, playSound, setupGame, showAdvPage, showMenu, startGame } from './beancountersHelper.js';
+import { addBanner, addButtonLabel, addFrameImage, addHudText, addImage, addInstructionTexts, backAdvPage, closeGame, getCoins, getFramePos, nextAdvPage, playSound, setupGame, showAdvPage, showMenu, startGame } from './beancountersHelper.js';
 import { onGamePointerDown, updateGame } from './beancountersGame.js';
+
+const WIN_BONUS = 60;
 
 const GAME_FONTS = [
     "Klickclack",
@@ -324,11 +326,11 @@ export class BeanCountersScene extends BaseScene {
         });
 
         youwinGetpaidBtn.on("pointerup", () => {
-            closeGame(this);
+            getCoins(this, WIN_BONUS);
         });
 
         closeBtn.on("pointerup", () => {
-            closeGame(this);
+            getCoins(this, 0);
         });
 
         beansBlocker.on("pointerdown", () => {
@@ -373,6 +375,10 @@ export class BeanCountersScene extends BaseScene {
         setupGame(this);
         showMenu(this, "title");
         this.sceneManager.sendToTop(SCENE_GAME_BEAN_COUNTERS);
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

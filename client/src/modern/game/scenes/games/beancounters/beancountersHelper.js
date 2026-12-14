@@ -4,7 +4,7 @@ import uiData from "../../../gamedata/games/beancounters/ui.json";
 import { SCENE_GAME_BEAN_COUNTERS } from "../../sceneNames";
 import { clearCandyStack, loadLevel } from "./beancountersGame";
 import { clearItems } from "./beancountersItems";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 
 const gameText = uiData.text;
 const frameOffsets = layoutData.frames;
@@ -95,7 +95,11 @@ export function setupGame(scene) {
     scene.music = scene.sound.add("music_101", { loop: true, volume: 0.7 });
     scene.music.play();
 
-    hideRoom(scene);
+    startMinigame(scene);
+}
+
+export function getCoins(scene, bonus) {
+    endMinigame(scene, (scene.gameState?.score ?? 0) + bonus * 10);
 }
 
 export function closeGame(scene) {

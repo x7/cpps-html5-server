@@ -4,7 +4,7 @@ import { ASSET_KEY, ASSET_PATH, ATLAS_KEY, hydroData, setData } from "./hydroDat
 import { createRoot, tickClips, runActions, buttonAt, findButton } from "./hydroClip.js";
 import { runButtonScript, SPACE_BUTTONS } from "./hydroScripts.js";
 import { updatePlayer, jump } from "./hydroGame.js";
-import { colorChannels, soundKey } from "./hydroHelper.js";
+import { closeGame, colorChannels, soundKey } from "./hydroHelper.js";
 
 const FONTS = ["cpBurbankSmall", "cpBurbankSmallBold", "cpBurbankBgWdBold"];
 const SOUNDS = ["splash_sound", "score_sound", "backgroundLoop", "jump_sound", "crash_sound", "bonus_sound"];
@@ -197,6 +197,10 @@ export class HydroHopperScene extends BaseScene {
         runActions(this);
 
         this.sceneManager.sendToTop(this.sys.settings.key);
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

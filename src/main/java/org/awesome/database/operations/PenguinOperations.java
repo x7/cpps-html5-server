@@ -156,5 +156,23 @@ public class PenguinOperations {
         }
     }
 
+    public static int addCoins(String schema, int userId, int amount) {
+        String sql = "UPDATE penguins SET coins = coins + ? WHERE id = ? RETURNING coins";
+
+        Connection connection = Database.getDatabase(schema);
+        try(PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, amount);
+            statement.setInt(2, userId);
+
+            try(ResultSet resultSet = statement.executeQuery()) {
+                return resultSet.next() ? resultSet.getInt(1) : -1;
+            }
+        } catch (Exception error) {
+            System.out.println(error);
+            System.out.println("Error giving " + amount + " coins to user " + userId);
+            return -1;
+        }
+    }
+
     // TODO: getPenguinById, updatePenguin, deletePenguin and getAllPenguins
 }

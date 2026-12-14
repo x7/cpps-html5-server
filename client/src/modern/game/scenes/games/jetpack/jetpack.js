@@ -1,6 +1,6 @@
 import { JetPackAdventureScene as SharedJetPackAdventureScene } from "../../../../../shared/game/scenes/games/jetpack/jetpack";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_JET_PACK_ADVENTURE } from "../../sceneNames";
 
 const GREEN_PUFFLE = 3;
@@ -11,7 +11,11 @@ export class JetPackAdventureScene extends SharedJetPackAdventureScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

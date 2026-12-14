@@ -1,4 +1,5 @@
 const FIRST_SECRET_FRAME = 30;
+const FREE_ITEM_DELAY = 1000 / 24;
 
 export function getBodyPose(bodyFrame) {
     return bodyFrame.substring(bodyFrame.lastIndexOf("/") + 1).split(";")[0];
@@ -55,6 +56,51 @@ function getLoopIndex(tick, count, loopFrom) {
 
 function getItemFrame(texture, itemId, bodyFrame, tick, hold = false) {
     return resolveItemFrame(texture, itemId, bodyFrame, (pose) => getLoopFrame(texture, `clothing/${itemId}/`, `/${pose}`, tick, hold));
+}
+
+export function getFreeItemFrame(texture, itemId, body, tick) {
+    const pose = getBodyPose(body.frame.name);
+    if(Number(pose) >= FIRST_SECRET_FRAME) {
+        return null;
+    }
+
+    const count = countSubFrames(texture, `clothing/${itemId}/${pose}`);
+    const bodyName = body.frame.name.split(";")[0];
+    if(count <= Math.max(countSubFrames(body.texture, bodyName), 1)) {
+        return null;
+    }
+
+    return `clothing/${itemId}/${pose};${(tick - 1) % count + 1}`;
+}
+
+export function createFreeItemClock(scene, penguin) {
+    penguin.freeTick = { pose: null, count: 0 };
+
+    return scene.time.addEvent({
+        delay: FREE_ITEM_DELAY,
+        loop: true,
+        callback: () => {
+            if(penguin.penguinContainer == null || penguin.body == null) {
+                return;
+            }
+
+            const pose = getBodyPose(penguin.body.frame.name);
+            const last = penguin.freeTick;
+            penguin.freeTick = pose === last.pose ? { pose, count: last.count + 1 } : { pose, count: 1 };
+            for(const sprite of Object.values(penguin.clothing)) {
+                penguin.syncSlot(sprite);
+            }
+        }
+    });
+}
+
+export function getItemFrameFor(penguin, sprite) {
+    const free = getFreeItemFrame(sprite.texture, sprite.itemId, penguin.body, penguin.freeTick?.count ?? 1);
+    if(free != null) {
+        return free;
+    }
+
+    return getPenguinItemFrame(sprite.texture, sprite.itemId, penguin.body.frame.name, penguin.itemTick.count, isBodyHolding(penguin.body));
 }
 
 export function getPenguinItemFrame(texture, itemId, bodyFrame, tick, hold = false) {

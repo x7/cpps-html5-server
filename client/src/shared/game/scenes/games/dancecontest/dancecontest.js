@@ -4,7 +4,7 @@ import { ASSET_KEY, ASSET_PATH, ATLAS_KEY, danceData, setData } from "./danceDat
 import { createRoot, tickClips, runActions, targetAt, isButton } from "./danceClip.js";
 import { runButtonScript, runClipMouse } from "./danceScripts.js";
 import { handleKeyDown, handleKeyUp } from "./danceGame.js";
-import { releaseGame, soundKey } from "./danceHelper.js";
+import { closeGame, releaseGame, soundKey } from "./danceHelper.js";
 
 const FONTS = ["cpBurbankSmall", "cpBurbankSmallBold", "cpBurbankBgWdBold", "cpBurbankSmallItal", "cpCCComicrazy"];
 const ARROW_KEYS = [37, 38, 39, 40];
@@ -244,6 +244,10 @@ export class DanceContestScene extends BaseScene {
         error.events.once("shutdown", () => {
             this.input.enabled = true;
         });
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

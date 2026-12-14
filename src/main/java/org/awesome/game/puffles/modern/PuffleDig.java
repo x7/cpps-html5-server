@@ -5,6 +5,7 @@ import org.awesome.database.Database;
 import org.awesome.database.operations.IglooInventoryOperations;
 import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.ModernPuffleOperations;
+import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.IglooItemData;
 import org.awesome.dto.ItemData;
 import org.awesome.dto.ModernPuffleData;
@@ -56,7 +57,7 @@ public class PuffleDig {
         if(itemId == 0) {
             treasure = COINS;
             quantity = ThreadLocalRandom.current().nextInt(10, 250);
-            coins = ModernPuffleOperations.addCoins(penguin.getId(), quantity);
+            coins = PenguinOperations.addCoins(SCHEMA, penguin.getId(), quantity);
         }
 
         ModernPuffleOperations.setHasDug(puffle.id());

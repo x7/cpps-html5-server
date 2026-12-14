@@ -1,6 +1,6 @@
 import { HydroHopperScene as SharedHydroHopperScene } from "../../../../../shared/game/scenes/games/hydrohopper/hydrohopper";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_HYDRO_HOPPER } from "../../sceneNames";
 
 export class HydroHopperScene extends SharedHydroHopperScene {
@@ -9,7 +9,11 @@ export class HydroHopperScene extends SharedHydroHopperScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

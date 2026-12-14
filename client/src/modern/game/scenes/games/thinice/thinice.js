@@ -5,7 +5,7 @@ import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper"
 import { SCENE_GAME_THIN_ICE } from "../../sceneNames";
 import uiData from "../../../gamedata/games/thinice/ui.json";
 import levelData from "../../../gamedata/games/thinice/levels.json";
-import { addArrow, addZone, buildGrid, closeGame, playSound, recordMotion, setupGame, showInstructions, showScreen, smoothMotion } from "./thiniceHelper";
+import { addArrow, addZone, buildGrid, closeGame, getCoins, playSound, recordMotion, setupGame, showInstructions, showScreen, smoothMotion } from "./thiniceHelper";
 import { resetLevel, startGame, tick } from "./thiniceGame";
 
 export class ThinIceScene extends BaseScene {
@@ -362,18 +362,22 @@ export class ThinIceScene extends BaseScene {
 
         endGetCoins.on("pointerup", () => {
             playSound(this, "click", 1);
-            closeGame(this);
+            getCoins(this);
         });
 
         addButtonStates(closeButton, "thinice/close");
         closeButton.on("pointerup", () => {
-            closeGame(this);
+            getCoins(this);
         });
         // All interactive events end here
 
         setupGame(this);
         showScreen(this, "title");
         this.sceneManager.sendToTop(SCENE_GAME_THIN_ICE);
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

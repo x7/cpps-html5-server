@@ -52,7 +52,7 @@ function createRootVars(scene) {
         deleteGameplay: () => deleteGameplay(scene, root()),
         loadLevel1: () => loadLevel(root(), 1),
         loadLevel2: () => loadLevel(root(), 2),
-        getCoins: () => scene.closeGame()
+        getCoins: () => scene.sendGameOver(g.coins ?? 0)
     });
     addPuffleCalls(g, g.mc);
 
@@ -353,7 +353,9 @@ function exitButton(scene, clip) {
     }
 
     if(root.frame != 4) {
-        scene.closeGame();
+        g.getCoins();
+        gotoAndStop(root, "gameover");
+        gotoAndStop(clip.parent?.parent?.parent, "hide");
         return;
     }
 
@@ -375,7 +377,7 @@ function createButtons(scene) {
         b934: { release: (clip) => exitButton(scene, clip) },
         b944: { release: qualityButton(scene, "low") },
         b945: { release: qualityButton(scene, "high") },
-        b1295: { release: () => scene.closeGame() },
+        b1295: { release: () => scene.movie.root.vars.getCoins() },
         b1298: {
             release: () => {
                 scene.movie.root.vars.lives = 2;

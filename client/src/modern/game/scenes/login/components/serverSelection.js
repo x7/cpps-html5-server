@@ -23,6 +23,7 @@ import { PUFFLE_QUEUES } from '../../../../network/packets/puffle/pufflePacket';
 import { RAINBOW_PUFFLE_QUEST_QUEUES } from '../../../../network/packets/quests/rainbowPuffleQuestPacket';
 import { WADDLE_QUEUES } from '../../../../network/packets/world/waddlePacket';
 import { TABLE_QUEUES } from '../../../../network/packets/world/tablePacket';
+import { GAME_QUEUES } from '../../../../network/packets/world/gamePacket';
 import { receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from '../../../../network/packets/friends/friendPacket';
 
 const FULL_POPULATION = 6;
@@ -301,7 +302,7 @@ export class ServerSelectionScene extends BaseScene {
 		networkManager.subscribeUserQueue(client.username, "mail", receiveMailPacket);
 		networkManager.subscribeUserQueue(client.username, "receive_mail", receiveNewMailPacket);
 		networkManager.subscribeUserQueue(client.username, "send_mail", receiveSendMailPacket);
-		for(const [queue, callback] of Object.entries({ ...FRIEND_QUEUES, ...IGLOO_QUEUES, ...PUFFLE_QUEUES, ...RAINBOW_PUFFLE_QUEST_QUEUES, ...WADDLE_QUEUES, ...TABLE_QUEUES })) {
+		for(const [queue, callback] of Object.entries({ ...FRIEND_QUEUES, ...IGLOO_QUEUES, ...PUFFLE_QUEUES, ...RAINBOW_PUFFLE_QUEST_QUEUES, ...WADDLE_QUEUES, ...TABLE_QUEUES, ...GAME_QUEUES })) {
 			networkManager.subscribeUserQueue(client.username, queue, callback);
 		}
 

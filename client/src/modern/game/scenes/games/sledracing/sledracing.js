@@ -1,6 +1,6 @@
 import { SledRacingScene as SharedSledRacingScene } from "../../../../../shared/game/scenes/games/sledracing/sledracing.js";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, hideRoom, showRoom } from "../gameHelper";
 import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket";
 import { sendLeaveSledPacket, sendSledMovePacket, sendSledReadyPacket } from "../../../../network/packets/world/waddlePacket";
 import { SCENE_GAME_PROMPT, SCENE_GAME_SLED_RACING } from "../../sceneNames";
@@ -34,8 +34,14 @@ export class SledRacingScene extends SharedSledRacingScene {
         sendSledMovePacket(code, y, time);
     }
 
+    sendGameOver(score, exitRoom) {
+        endMinigame(this, score, exitRoom);
+    }
+
     leaveGame(room) {
         sendLeaveSledPacket();
-        sendJoinRoomPacket(room);
+        if(room != null) {
+            sendJoinRoomPacket(room);
+        }
     }
 }

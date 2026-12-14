@@ -1,0 +1,59 @@
+import { launchWithLoading } from "../scenes/loadingHelper.js";
+
+const MINIGAMES = {
+    AstroBarrierScene: { room: 900, name: "Astro Barrier", logo: "astro" },
+    BeanCountersScene: { room: 901, name: "Bean Counters", logo: "beans" },
+    PuffleRoundupScene: { room: 902, name: "Puffle Roundup", logo: "roundup" },
+    HydroHopperScene: { room: 903, name: "Hydro Hopper", logo: "hydro" },
+    IceFishingScene: { room: 904, name: "Ice Fishing", logo: "fish" },
+    CartSurferScene: { room: 905, name: "Cart Surfer", logo: "cart" },
+    JetPackAdventureScene: { room: 906, name: "Jet Pack Adventure", logo: "jetpack" },
+    ThinIceScene: { room: 909, name: "Thin Ice", logo: "thinice" },
+    PizzatronScene: { room: 910, name: "Pizzatron 3000", logo: "pizzatron" },
+    CatchinWavesScene: { room: 912, name: "Catchin' Waves", logo: "waves" },
+    AquaGrabberScene: { room: 916, name: "Aqua Grabber", logo: "aqua" },
+    PuffleRescueScene: { room: 949, name: "Puffle Rescue", logo: "rescue" },
+    DanceContestScene: { room: 952, name: "Dance Contest", logo: "dancing" },
+    PuffleLaunchScene: { room: 955, name: "Puffle Launch", logo: "cannon" },
+    PuffleScapeScene: { room: 957, name: "Pufflescape", logo: "pufflescape" },
+    SledRacingScene: { room: 999, name: "Sled Race", logo: "sled" },
+    FindFourScene: { name: "Find Four", logo: "four" },
+    MancalaScene: { name: "Mancala", logo: "mancala" },
+    TreasureHuntScene: { name: "Treasure Hunt", logo: "treasurehunt" }
+};
+
+export const TABLE_GAMES = ["FindFourScene", "MancalaScene", "TreasureHuntScene"];
+
+export function getMinigame(sceneKey) {
+    return MINIGAMES[sceneKey];
+}
+
+export function launchMinigame(sceneManager, sceneKey) {
+    const minigame = MINIGAMES[sceneKey];
+    if(minigame == null) {
+        sceneManager.launch(sceneKey);
+        return;
+    }
+
+    launchWithLoading(sceneManager, sceneKey, `Loading ${minigame.name}`);
+}
+
+export function getStampFrame(packet) {
+    if(packet.totalGameStamps <= 0) {
+        return "noStamps";
+    }
+
+    if(packet.gameStamps === packet.totalGameStamps) {
+        return isJustCompleted(packet) ? "congrats" : "completed";
+    }
+
+    return packet.stamps.length === 0 ? "noNewStamps" : "progress";
+}
+
+export function isJustCompleted(packet) {
+    return packet.stamps.length > 0 && packet.gameStamps - packet.stamps.length < packet.totalGameStamps;
+}
+
+export function hasDoubleCoins(packet) {
+    return packet.totalGameStamps > 0 && packet.gameStamps === packet.totalGameStamps;
+}

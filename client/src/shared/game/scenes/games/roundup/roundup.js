@@ -243,17 +243,21 @@ export class PuffleRoundupScene extends BaseScene {
         });
 
         finishButton.on("pointerup", () => {
-            closeGame(this);
+            this.sendGameOver(this.totalCoins * 10);
         });
 
         closeButton.on("pointerup", () => {
-            closeGame(this);
+            this.sendGameOver(this.totalCoins * 10);
         });
         // All interactive events end here
 
         setupGame(this);
         showScreen(this, "title");
         this.sceneManager.sendToTop(this.sceneKey);
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

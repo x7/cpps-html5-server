@@ -3,6 +3,7 @@ package org.awesome.game.quests;
 import org.awesome.database.Database;
 import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.ModernPuffleOperations;
+import org.awesome.database.operations.PenguinOperations;
 import org.awesome.database.operations.RainbowPuffleQuestOperations;
 import org.awesome.dto.ItemData;
 import org.awesome.dto.ModernPuffleData;
@@ -162,7 +163,7 @@ public class RainbowPuffleQuest {
         Map<String, Object> reward = new HashMap<>();
         reward.put("type", "coins");
         reward.put("amount", amount);
-        reward.put("coins", ModernPuffleOperations.addCoins(penguin.getId(), amount));
+        reward.put("coins", PenguinOperations.addCoins(SCHEMA, penguin.getId(), amount));
 
         return reward;
     }

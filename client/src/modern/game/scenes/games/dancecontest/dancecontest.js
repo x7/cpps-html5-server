@@ -1,7 +1,7 @@
 import { DanceContestScene as SharedDanceContestScene } from "../../../../../shared/game/scenes/games/dancecontest/dancecontest";
 import { getColorTint } from "../../../penguin/penguinClothing";
 import { showFeatureNotAdded } from "../../error/errorHelper";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_DANCE_CONTEST } from "../../sceneNames";
 
 const PURPLE_PUFFLE = 4;
@@ -12,7 +12,11 @@ export class DanceContestScene extends SharedDanceContestScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

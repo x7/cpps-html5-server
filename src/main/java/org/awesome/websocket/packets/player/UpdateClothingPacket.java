@@ -9,6 +9,7 @@ import org.awesome.dto.ItemType;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.puffles.PuffleManager;
+import org.awesome.game.puffles.modern.ModernPuffleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.websocket.packets.PacketHandler;
@@ -55,6 +56,10 @@ public class UpdateClothingPacket implements PacketHandler {
 
         if(world == GameWorld.OLD && "hand".equals(slot)) {
             PuffleManager.stopWalking(world, userId, username, messagingTemplate);
+        }
+
+        if(world == GameWorld.MODERN && "hand".equals(slot) && ModernPuffleManager.isPuffleHandItem(itemId)) {
+            ModernPuffleManager.stopWalking(username, messagingTemplate);
         }
     }
 

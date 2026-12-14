@@ -10,6 +10,7 @@ import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.puffles.modern.ModernPuffleManager;
 import org.awesome.game.waddles.WaddleManager;
@@ -77,6 +78,12 @@ public class JoinRoomPacket implements PacketHandler {
             Object type = IglooOperations.getIgloo(world.getSchema(), RoomManager.getRoomOwner(roomId)).get(IglooOperations.TYPE);
             spawn = IglooSpawns.get(((Number) type).intValue(), spawn);
         }
+
+        int[] gameSpawn = MinigameManager.takeSpawn(world, username, roomId);
+        if(gameSpawn != null) {
+            spawn = gameSpawn;
+        }
+
         Player player = new Player(username, penguin.getDisplayName(), spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), penguin.getMembershipBadge(), new HashMap<>(penguin.getItems()));
         if(world == GameWorld.MODERN) {
             player.setPuffle(ModernPuffleManager.getWalkingPuffle(penguin));

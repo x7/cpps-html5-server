@@ -71,7 +71,9 @@ public enum PacketTypes {
     GET_NINJA("get_ninja"),
     JOIN_MATCH("join_match"),
     LEAVE_MATCH("leave_match"),
-    JOIN_SENSEI("join_sensei");
+    JOIN_SENSEI("join_sensei"),
+    JOIN_GAME("join_game"),
+    GAME_OVER("game_over");
 
     private final String packetName;
 

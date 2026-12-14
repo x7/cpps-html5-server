@@ -1,6 +1,7 @@
 import { uiData, trackData } from "./cartsurferData.js";
-import { closeGame, drawClip, playSound } from "./cartsurferHelper.js";
+import { drawClip, playSound } from "./cartsurferHelper.js";
 
+const FINISH_ROOM = "MineShackScene";
 const MOVES_ENDING_STANCE = ["grind", "spin", "lean"];
 
 export function resetGameState(scene) {
@@ -447,7 +448,7 @@ function getScoreStep(difference) {
     return 0;
 }
 
-export function gameOver(scene) {
+export function gameOver(scene, exitRoom = null) {
     const state = scene.gameState;
     if(state.gameOverCalled) {
         return;
@@ -460,11 +461,11 @@ export function gameOver(scene) {
 
     state.listening = false;
     state.enterFrame = false;
-    closeGame(scene);
+    scene.sendGameOver(Math.floor(state.myScore / 10), exitRoom);
 }
 
 function finishTrack(scene) {
-    gameOver(scene);
+    gameOver(scene, FINISH_ROOM);
     scene.cartView.container.setVisible(false);
     scene.livesHolder.setVisible(false);
     scene.scoreHolder.setVisible(false);

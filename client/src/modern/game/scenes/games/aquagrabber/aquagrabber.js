@@ -1,6 +1,6 @@
 import { AquaGrabberScene as SharedAquaGrabberScene } from "../../../../../shared/game/scenes/games/aquagrabber/aquagrabber";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_AQUA_GRABBER } from "../../sceneNames";
 
 // puffleHelper is left out on purpose, importing it here breaks its import cycle
@@ -12,7 +12,11 @@ export class AquaGrabberScene extends SharedAquaGrabberScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

@@ -39,6 +39,21 @@ import {
     tickMovie
 } from "./jetpackMovie.js";
 
+const CRASH_ROOMS = [
+    [1, 5, "BeachScene"],
+    [1, 15, "DocksScene"],
+    [1, Infinity, "TownScene"],
+    [2, 5, "TownScene"],
+    [2, 17, "SnowFortsScene"],
+    [2, Infinity, "PlazaScene"],
+    [3, 3, "PlazaScene"],
+    [3, 4, "ForestScene"],
+    [3, 9, "CoveScene"],
+    [3, 18, "IceBergScene"],
+    [3, Infinity, "SkiHillScene"]
+];
+const FINISH_ROOMS = { 1: "TownScene", 2: "PlazaScene", 3: "SkiHillScene" };
+
 const KEY_LEFT = 37;
 const KEY_UP = 38;
 const KEY_RIGHT = 39;
@@ -173,7 +188,34 @@ function moveBy(clip, x, y) {
 // shell
 
 function showWindow(scene) {
-    scene.closeGame();
+    scene.sendGameOver(scene.gameState?.totalCoins ?? 0);
+}
+
+function endGame(scene, midGame, room) {
+    const state = scene.gameState;
+    const total = state.totalCoins ?? 0;
+    const coins = state.coins ?? 0;
+    let mode = midGame;
+    if(state.levelNum > 1 && mode < 1) {
+        mode = 1;
+    }
+
+    const scores = [total + coins, coins];
+    scene.sendGameOver(scores[mode] ?? total, room);
+}
+
+function getCrashRoom(state) {
+    const crash = CRASH_ROOMS.find((item) => item[0] === state.levelNum && state.hazardTileX < item[1]);
+
+    return crash == null ? "MineScene" : crash[2];
+}
+
+function crashOut(scene) {
+    endGame(scene, 0, getCrashRoom(scene.gameState));
+}
+
+function finishFlight(scene) {
+    endGame(scene, 2, FINISH_ROOMS[scene.gameState.levelNum] ?? "MineScene");
 }
 
 // main timeline
@@ -1528,7 +1570,10 @@ function showCrash(scene, clip) {
 
 function createButtonActions(scene) {
     const finish = {
-        release: () => showWindow(scene)
+        release: () => finishFlight(scene)
+    };
+    const toMine = {
+        release: () => endGame(scene, 2, "MineScene")
     };
 
     return {
@@ -1536,14 +1581,14 @@ function createButtonActions(scene) {
             release: () => showWindow(scene)
         },
         b42: {
-            release: () => showWindow(scene)
+            release: () => crashOut(scene)
         },
         b81: {
             press: (clip) => gotoAndStop(clip.parent, 1)
         },
         b192: finish,
-        b262: finish,
-        b272: finish,
+        b262: toMine,
+        b272: toMine,
         b593: finish
     };
 }

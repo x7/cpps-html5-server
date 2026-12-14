@@ -1,6 +1,6 @@
 import { PuffleRescueScene as SharedPuffleRescueScene } from "../../../../../shared/game/scenes/games/pufflerescue/pufflerescue";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_PUFFLE_RESCUE } from "../../sceneNames";
 
 export class PuffleRescueScene extends SharedPuffleRescueScene {
@@ -9,7 +9,11 @@ export class PuffleRescueScene extends SharedPuffleRescueScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

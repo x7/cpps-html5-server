@@ -1,4 +1,4 @@
-import { mc, isKeyDown, playSound, closeGame, setBodyColor } from "./wavesHelper.js";
+import { mc, isKeyDown, playSound, setBodyColor } from "./wavesHelper.js";
 import { removeMovieClip } from "./wavesClip.js";
 import { resetLevel, endtheGame, showDrop, startGameplay, showEndScreen, initTitle } from "./wavesGame.js";
 import { weaktrick, weaktrickAdvanced, didspinjump } from "./wavesTricks.js";
@@ -564,7 +564,7 @@ const BUTTON_SCRIPTS = {
     "1183": (owner, game) => resetLevel(game.scene),
     "1243": (owner, game) => {
         game.quit = true;
-        closeGame(game.scene);
+        getCoins(game);
     },
     "1359": (owner, game) => chooseMode(game, "freestyle", "beginner", true),
     "1372": (owner, game) => chooseMode(game, "freestyle", "freestyle", false),
@@ -578,8 +578,12 @@ const BUTTON_SCRIPTS = {
     "1505": (owner) => owner.nextFrame(),
     "1521": (owner) => owner.prevFrame(),
     "1522": (owner) => owner.nextFrame(),
-    "1621": (owner, game) => closeGame(game.scene)
+    "1621": (owner, game) => getCoins(game)
 };
+
+function getCoins(game) {
+    game.scene.sendGameOver(game.coinsCountTotal ?? 0);
+}
 
 export function runButtonScript(scene, button) {
     const script = BUTTON_SCRIPTS[button.key];

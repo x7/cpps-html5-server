@@ -1,0 +1,71 @@
+import { TABLE_GAMES, getMinigame } from "./minigames.js";
+
+export function createMinigameFlow(deps) {
+    let lastRoom = null;
+    let ending = null;
+
+    function start(scene) {
+        lastRoom = deps.getCurrentRoom();
+        deps.setCurrentRoom(null);
+        deps.sendJoinGame(getMinigame(scene.sys.settings.key).room);
+    }
+
+    function end(scene, score, exitRoom = null) {
+        if(ending != null) {
+            return;
+        }
+
+        const back = exitRoom ?? lastRoom;
+        lastRoom = null;
+        ending = { scene: scene, onClose: (room) => returnToRoom(scene, room ?? back) };
+        scene.scene.pause();
+        deps.sendGameOver(Math.max(0, Math.floor(score || 0)));
+    }
+
+    function returnToRoom(scene, room) {
+        scene.closeGame();
+        goToRoom(room);
+    }
+
+    function goToRoom(room) {
+        if(room != null) {
+            deps.joinRoom(room);
+        }
+    }
+
+    function showAfterTable(packet) {
+        const key = TABLE_GAMES.find((tableKey) => deps.isActive(tableKey));
+        const show = () => deps.showEndScreen(packet, getMinigame(key ?? TABLE_GAMES[0]), goToRoom);
+        if(key == null) {
+            show();
+            return;
+        }
+
+        deps.getScene(key).events.once("shutdown", show);
+    }
+
+    function receive(packet) {
+        deps.setCoins(packet.coins);
+        if(packet.table) {
+            showAfterTable(packet);
+            return;
+        }
+
+        const current = ending;
+        ending = null;
+        if(current == null) {
+            return;
+        }
+
+        const minigame = getMinigame(current.scene.sys.settings.key);
+        if(deps.afterRoomJoin == null) {
+            deps.showEndScreen(packet, minigame, current.onClose);
+            return;
+        }
+
+        deps.afterRoomJoin(() => deps.showEndScreen(packet, minigame, goToRoom));
+        current.onClose(null);
+    }
+
+    return { start: start, end: end, receive: receive };
+}

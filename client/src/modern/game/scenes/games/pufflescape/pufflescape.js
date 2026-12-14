@@ -4,7 +4,7 @@ import { setupGame } from "./pufflescapeMain.js";
 import { ASSET_KEY, ASSET_PATH, addLibrary, libraries, setConfig } from "./pufflescapeData.js";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes.js";
-import { hideRoom, showRoom } from "../gameHelper.js";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper.js";
 import { SCENE_GAME_PUFFLE_SCAPE } from "../../sceneNames.js";
 
 const FONTS = ["cpBurbankSmall", "cpBurbankSmallBold", "BurbankSmallBold", "CCFaceFront", "cpCCComicrazy"];
@@ -249,8 +249,12 @@ export class PuffleScapeScene extends BaseScene {
         });
         // All interactive events end here
 
-        hideRoom(this);
+        startMinigame(this);
         this.sceneManager.sendToTop(SCENE_GAME_PUFFLE_SCAPE);
+    }
+
+    sendGameOver(score) {
+        endMinigame(this, score);
     }
 
     closeGame() {

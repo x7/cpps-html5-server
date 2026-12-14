@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import uiData from "../../../gamedata/games/thinice/ui.json";
 import levelData from "../../../gamedata/games/thinice/levels.json";
 import { SCENE_GAME_THIN_ICE } from "../../sceneNames";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 
 const gameData = uiData.game;
 const instructionData = uiData.instructions;
@@ -151,7 +151,11 @@ export function setupGame(scene) {
     scene.music = scene.sound.add("music", { loop: true, volume: 0.6 });
     scene.music.play();
 
-    hideRoom(scene);
+    startMinigame(scene);
+}
+
+export function getCoins(scene) {
+    endMinigame(scene, scene.gameState?.score);
 }
 
 export function closeGame(scene) {

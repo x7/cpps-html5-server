@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import uiData from '../../../gamedata/games/astrobarrier/ui.json';
 import levelData from '../../../gamedata/games/astrobarrier/levels.json';
 import { SCENE_GAME_ASTRO_BARRIER } from '../../sceneNames.js';
-import { hideRoom, showRoom } from '../gameHelper.js';
+import { endMinigame, showRoom, startMinigame } from '../gameHelper.js';
 
 const board = levelData.board;
 const strings = uiData.strings;
@@ -278,7 +278,7 @@ export function smoothMotion(scene, progress) {
 }
 
 export function setupGame(scene) {
-    hideRoom(scene);
+    startMinigame(scene);
 }
 
 export function closeGame(scene) {
@@ -287,9 +287,13 @@ export function closeGame(scene) {
     scene.sceneManager.stop(SCENE_GAME_ASTRO_BARRIER);
 }
 
+export function getCoins(scene) {
+    endMinigame(scene, scene.gameState?.score ?? 0);
+}
+
 export function pressClose(scene) {
     if(!scene.gameGroup.visible || scene.gameState.screen === "end") {
-        closeGame(scene);
+        getCoins(scene);
         return;
     }
 

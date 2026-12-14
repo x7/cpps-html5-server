@@ -111,6 +111,15 @@ public class WaddleManager {
         tryStart(world, game, messagingTemplate);
     }
 
+    public static synchronized int takePayout(GameWorld world, String username) {
+        SledGame game = worlds.get(world).games().get(username);
+        if(game == null) {
+            return -1;
+        }
+
+        return game.takePayout(username);
+    }
+
     public static synchronized void leaveGame(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
         SledGame game = worlds.get(world).games().remove(username);
         if(game == null) {

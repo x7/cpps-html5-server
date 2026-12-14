@@ -12,6 +12,7 @@ public class FourTable extends Table {
 
     private final int[][] board = new int[WIDTH][HEIGHT];
     private Map<String, Object> result;
+    private int winner = -1;
 
     public FourTable(int id, String room) {
         super(id, room);
@@ -47,6 +48,10 @@ public class FourTable extends Table {
         board[column][row] = seat + 1;
         turn = 1 - turn;
         boolean win = isWin(column, row);
+        if(win) {
+            winner = seat;
+        }
+
         if(win || isFull()) {
             result = Map.of("draw", !win);
         }
@@ -57,6 +62,11 @@ public class FourTable extends Table {
     @Override
     public Map<String, Object> getResult() {
         return result;
+    }
+
+    @Override
+    public int[] getPayouts() {
+        return versusPayouts(winner);
     }
 
     private boolean isWin(int x, int y) {
@@ -109,5 +119,6 @@ public class FourTable extends Table {
         }
 
         result = null;
+        winner = -1;
     }
 }

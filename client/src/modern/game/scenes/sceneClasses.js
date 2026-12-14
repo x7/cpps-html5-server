@@ -154,8 +154,10 @@ import { FindFourScene } from "./games/findfour/findfour.js";
 import { MancalaScene } from "./games/mancala/mancala.js";
 import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
+import { EndGameScene } from "./interfaces/endgame/endGame.js";
 
 export const classScenes = {
+    "endgamescene": EndGameScene,
     "gamepromptscene": GamePromptScene,
     "buyitempromptscene": BuyItemPromptScene,
     "pufflewalkpromptscene": PuffleWalkPromptScene,

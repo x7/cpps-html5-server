@@ -1,7 +1,7 @@
 import { BaseScene } from "../../baseScene.js";
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { uiData, setMovieData } from "./icefishingData.js";
-import { SOUND_PREFIX, setupMusic } from "./icefishingHelper.js";
+import { closeGame, setupMusic, SOUND_PREFIX } from "./icefishingHelper.js";
 import { render, resetGameState, startMovie, tick } from "./icefishingGame.js";
 import { pointerDown, pointerMove, pointerUp } from "./icefishingMovie.js";
 
@@ -74,6 +74,10 @@ export class IceFishingScene extends BaseScene {
         render(this);
 
         this.sceneManager.sendToTop(this.sys.settings.key);
+    }
+
+    closeGame() {
+        closeGame(this);
     }
 
     update(time, delta) {

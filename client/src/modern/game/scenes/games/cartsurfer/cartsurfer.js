@@ -1,6 +1,6 @@
 import { CartSurferScene as SharedCartSurferScene } from "../../../../../shared/game/scenes/games/cartsurfer/cartsurfer";
 import { getColorTint } from "../../../penguin/penguinClothing";
-import { hideRoom, showRoom } from "../gameHelper";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
 import { SCENE_GAME_CART_SURFER } from "../../sceneNames";
 
 export class CartSurferScene extends SharedCartSurferScene {
@@ -9,7 +9,11 @@ export class CartSurferScene extends SharedCartSurferScene {
     }
 
     hideWorld() {
-        hideRoom(this);
+        startMinigame(this);
+    }
+
+    sendGameOver(score, exitRoom = null) {
+        endMinigame(this, score, exitRoom);
     }
 
     showWorld() {

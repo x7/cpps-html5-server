@@ -4,7 +4,7 @@ import colorData from '../../../gamedata/games/beancounters/colors.json';
 import layoutData from '../../../gamedata/games/beancounters/layout.json';
 import uiData from '../../../gamedata/games/beancounters/ui.json';
 import trajectories from '../../../gamedata/games/beancounters/trajectories.json';
-import { addFrameImage, addText, closeGame, getFramePos, playSound, setFrameAt } from './beancountersHelper.js';
+import { addFrameImage, addText, getCoins, getFramePos, playSound, setFrameAt } from './beancountersHelper.js';
 import { clearItems, smoothItems, spawnItems, updateEffects, updateItems } from './beancountersItems.js';
 
 const gameText = uiData.text;
@@ -321,7 +321,7 @@ function showGameOver(scene) {
     updateHud(scene);
 
     scene.time.delayedCall(3000, () => {
-        closeGame(scene);
+        getCoins(scene, 0);
     });
 }
 

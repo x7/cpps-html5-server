@@ -24,3 +24,18 @@ export function showRoom(scene) {
         hiddenScene.sys.setVisible(true);
     }
 }
+
+let minigames = null;
+
+export function setMinigameFlow(flow) {
+    minigames = flow;
+}
+
+export function startMinigame(scene) {
+    hideRoom(scene);
+    minigames.start(scene);
+}
+
+export function endMinigame(scene, score, exitRoom = null) {
+    minigames.end(scene, score, exitRoom);
+}

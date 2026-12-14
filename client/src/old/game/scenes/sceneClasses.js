@@ -6,6 +6,7 @@ import { LoginScene } from "./login/login.js";
 import { CreateScene } from "./create/create.js";
 import { ErrorScene } from "./error/error.js";
 import { PromptScene } from "./prompt/prompt.js";
+import { EndGameScene } from "./interfaces/endgame/endGame.js";
 import { BeanCountersScene } from "./games/beancounters/beancounters.js";
 import { ThinIceScene } from "./games/thinice/thinice.js";
 import { AstroBarrierScene } from "./games/astrobarrier/astrobarrier.js";
@@ -134,6 +135,7 @@ export const classScenes = {
     "createscene": CreateScene,
     "errorscene": ErrorScene,
     "promptscene": PromptScene,
+    "endgamescene": EndGameScene,
     "serverselectionscene": ServerSelectionScene,
     "redemptionscene": RedemptionScene,
     "interfacescene": InterfaceScene,

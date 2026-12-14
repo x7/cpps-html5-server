@@ -181,24 +181,6 @@ public class ModernPuffleOperations {
         update(SCHEMA, "DELETE FROM puffle_items WHERE owner_id = ? AND quantity <= 0", ownerId);
     }
 
-    public static int addCoins(int ownerId, int amount) {
-        String sql = "UPDATE penguins SET coins = coins + ? WHERE id = ? RETURNING coins";
-
-        Connection connection = Database.getDatabase(SCHEMA);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, amount);
-            statement.setInt(2, ownerId);
-
-            try(ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next() ? resultSet.getInt(1) : -1;
-            }
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error giving " + amount + " coins to user " + ownerId);
-            return -1;
-        }
-    }
-
     private static ModernPuffleData readPuffle(ResultSet resultSet) throws Exception {
         return new ModernPuffleData(resultSet.getInt(1), resultSet.getInt(2), resultSet.getString(3), resultSet.getInt(4),
             resultSet.getInt(5), resultSet.getInt(6), resultSet.getInt(7), resultSet.getInt(8), resultSet.getInt(9),

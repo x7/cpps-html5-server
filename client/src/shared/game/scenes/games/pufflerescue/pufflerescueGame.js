@@ -171,14 +171,14 @@ function sendStamp(scene, id) {
 
 // shell
 
-function showWindow(scene) {
+function showWindow(scene, coins) {
     const g = scene.gameState;
     if(g.windowShown) {
         return;
     }
 
     g.windowShown = true;
-    scene.closeGame();
+    scene.sendGameOver(coins);
 }
 
 function handleEndGame(scene) {
@@ -1950,20 +1950,20 @@ function createButtonActions(scene, engine) {
                 const g = scene.gameState;
                 g.coinsEarned = Math.round(g.scoreN);
                 handleEndGame(scene);
-                showWindow(scene);
+                showWindow(scene, g.coinsEarned);
             }
         },
         b641: {
-            release: () => showWindow(scene)
+            release: () => showWindow(scene, scene.gameState.scoreD)
         },
         b596: {
-            release: () => showWindow(scene)
+            release: () => showWindow(scene, scene.gameState.coinsEarned)
         },
         b776: {
             enabled: (clip) => clip.parent?.vars.instructionsUp !== true,
             release: () => {
+                showWindow(scene, 0);
                 handleEndGame(scene);
-                showWindow(scene);
             }
         }
     };

@@ -1,6 +1,6 @@
 import { uiData } from "./icefishingData.js";
 import { createMovie, createMovieView, getChild, getMouse, gotoAndPlay, gotoAndStop, hitTest, loadClip, nextFrame, play, renderMovie, setX, setY, setYScale, stop, tickMovie } from "./icefishingMovie.js";
-import { closeGame, getText, getTextReplaced, playSound } from "./icefishingHelper.js";
+import { getText, getTextReplaced, playSound } from "./icefishingHelper.js";
 
 const OBJECTS = ["fish1", "fish2", "fish3", "fish4", "fish5", "fish6", "fish7", "fish8", "oneup", "jfish1", "jfish2", "finLeft", "finRight", "crab1", "crab2", "kickerLeft", "kickerRight", "grayfish1", "grayfish2", "grayfish3", "grayfish4"];
 
@@ -759,14 +759,15 @@ function getBigFishScore(state) {
     return `${getGrayScore(state)}\n${bonus}\n${getTextReplaced("ingame_totalcoins", [String(total)])}`;
 }
 
-function finishGame(scene) {
+function finishGame(scene, bonus = 0) {
     const state = scene.gameState;
     if(state.finished) {
         return;
     }
 
     state.finished = true;
-    closeGame(scene);
+    const coins = uiData.rules.coins;
+    scene.sendGameOver((state.orangeFishTotal ?? 0) * coins.orange + (state.grayFishTotal ?? 0) * coins.gray + bonus);
 }
 
 function exitGame(scene) {
@@ -1062,6 +1063,6 @@ function createButtonActions(scene) {
         "b204": { release: () => getWorm(scene, 30) },
         "b332": { release: () => exitGame(scene) },
         "b344": Object.assign({ release: () => finishGame(scene) }, collect),
-        "b436": Object.assign({ release: () => finishGame(scene) }, collect)
+        "b436": Object.assign({ release: () => finishGame(scene, uiData.rules.coins.bigFish) }, collect)
     };
 }

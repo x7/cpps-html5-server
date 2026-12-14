@@ -24,6 +24,7 @@ import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "
 import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffleMovePacket, receivePuffleUpdatePacket } from "./penguin/pufflePacket.js";
 import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveCardJitsuPacket, receiveCardMatchPacket, receiveGetNinjaPacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
+import { GAME_QUEUES } from "./world/gamePacket.js";
 import { receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
 const TOPIC_PACKETS = [
@@ -76,7 +77,8 @@ const USER_PACKETS = {
     "card_jitsu": receiveCardJitsuPacket,
     "card_match": receiveCardMatchPacket,
     "get_ninja": receiveGetNinjaPacket,
-    ...TABLE_QUEUES
+    ...TABLE_QUEUES,
+    ...GAME_QUEUES
 };
 
 // Handles registering all packet events

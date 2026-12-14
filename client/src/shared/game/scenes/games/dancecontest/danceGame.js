@@ -1,4 +1,4 @@
-import { mc, localeText, localeReplaced, getTimer, playSound, startMusic, stopMusic, closeGame } from "./danceHelper.js";
+import { mc, localeText, localeReplaced, getTimer, playSound, startMusic, stopMusic } from "./danceHelper.js";
 import * as notes from "./danceNotes.js";
 import * as anim from "./danceAnim.js";
 import * as menus from "./danceMenu.js";
@@ -466,6 +466,7 @@ export function destroy(engine) {
     engine.closed = true;
     engine.song?.stop();
     stopMusic(engine.scene);
+    const score = engine.totalScore;
     engine.totalScore = 0;
-    closeGame(engine.scene);
+    engine.scene.sendGameOver(score);
 }
