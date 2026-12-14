@@ -94,7 +94,7 @@ export class RoomScene extends BaseScene {
     }
 
     runTrigger(callback) {
-        if(this.movementManager.isMoving(this.client)) {
+        if(this.leftForGame || this.movementManager.isMoving(this.client)) {
             return;
         }
 

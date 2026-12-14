@@ -112,6 +112,10 @@ export class RoomScene extends BaseScene {
     }
 
     checkTriggers() {
+        if(this.leftForGame) {
+            return;
+        }
+
         const x = this.client.getX();
         const y = this.client.getY();
         for(const [trigger, callback] of this.triggers) {

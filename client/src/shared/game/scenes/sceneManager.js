@@ -1,5 +1,7 @@
 import Phaser from "phaser";
 
+const RELEASE_TYPES = [Phaser.Input.MOUSE_UP, Phaser.Input.TOUCH_END];
+
 export class SceneManager {
     game = null;
     currentScene = null;
@@ -104,12 +106,74 @@ export class SceneManager {
         }
 
         this.onStop(scene);
-        this.swallowInput();
+        this.swallowClick();
+        this.stopPopupFor(sceneId);
+
+        // a launch still waiting in phaser's queue would run after an instant stop
+        if(this.isLaunchQueued(sceneId)) {
+            this.game.scene.queueOp("stop", sceneId);
+            return;
+        }
+
         this.game.scene.stop(sceneId);
+    }
+
+    // a scene closed before it finished loading never clears its loading popup
+    stopPopupFor(sceneId) {
+        const popup = this.loadingPopup;
+        if(popup == null) {
+            return;
+        }
+
+        if(popup.scene === sceneId) {
+            this.loadingPopup = null;
+            return;
+        }
+
+        if(popup.target !== sceneId) {
+            return;
+        }
+
+        this.loadingPopup = null;
+        this.stop(popup.scene);
+    }
+
+    isLaunchQueued(sceneId) {
+        return this.game.scene._queue.some((entry) => entry.op === "start" && entry.keyA === sceneId);
     }
 
     swallowInput() {
         this.game.input._tempSkip = true;
+    }
+
+    // opening/closing a scene mid press shouldn't let the release reach the scenes below
+    swallowClick() {
+        const manager = this.game.input;
+        this.swallowInput();
+
+        if(!manager.pointers.some((pointer) => pointer.isDown)) {
+            return;
+        }
+
+        this.patchRelease(manager);
+        this.skipRelease = true;
+    }
+
+    patchRelease(manager) {
+        if(this.releasePatched) {
+            return;
+        }
+
+        this.releasePatched = true;
+        const update = manager.updateInputPlugins.bind(manager);
+        manager.updateInputPlugins = (type, pointers) => {
+            if(this.skipRelease && RELEASE_TYPES.includes(type)) {
+                this.skipRelease = false;
+                return;
+            }
+
+            update(type, pointers);
+        };
     }
 
     onStop(scene) {
@@ -155,7 +219,7 @@ export class SceneManager {
         }
 
         data["launchScene"] = true;
-        this.swallowInput();
+        this.swallowClick();
         this.currentScene.scene.launch(sceneId, data);
         this.launchedScenes.add(scene);
         this.onLaunch(scene, sceneId);
@@ -167,6 +231,7 @@ export class SceneManager {
 
     showLoadingPopup(scene, sceneId, popupScene, minTime = 0) {
         this.launch(popupScene, { target: sceneId });
+        this.loadingPopup = { scene: popupScene, target: sceneId };
         const shownAt = Date.now();
         scene.events.once("create", () => {
             const left = minTime - (Date.now() - shownAt);

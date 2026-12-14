@@ -3,6 +3,7 @@ import { sendGetWaddlesPacket, sendJoinWaddlePacket, sendLeaveWaddlePacket } fro
 import { isNewTriggerEntry } from "../triggers/triggerHelper";
 import { walkToPoint } from "../walkHelper";
 import { SCENE_GAME_PROMPT, SCENE_GAME_CARD_JITSU, SCENE_GAME_SLED_RACING, SCENE_INTERFACE_WADDLE } from "../../sceneNames";
+import { launchLoadingScene } from "../../../../../shared/game/scenes/loadingHelper";
 
 const WADDLES = {
     100: { game: "sled", pose: "bottom_left", seats: [[206, 478.8], [264.2, 527.8], [330.6, 570.4], [406, 600.8]], done: [[301, 438], [361, 458], [421, 490], [481, 530]] },
@@ -17,13 +18,14 @@ const WADDLES = {
 
 const GAMES = {
     sled: { scene: SCENE_GAME_SLED_RACING, title: "Sled Racing", prompt: "Would you like to join this\nSled race?" },
-    card: { scene: SCENE_GAME_CARD_JITSU, title: "Card-Jitsu", prompt: "Would you like to play\nCard-Jitsu?" }
+    card: { scene: SCENE_GAME_CARD_JITSU, title: "Card-Jitsu", prompt: "Would you like to play\nCard-Jitsu?", loading: "Loading Card-Jitsu" }
 };
 
 export function setupWaddles(scene, seatImages) {
     scene.waddleSeats = seatImages;
     scene.waddles = {};
     scene.activeWaddle = null;
+    scene.leftForGame = false;
 
     scene.events.once("shutdown", () => {
         scene.waddleSeats = null;
@@ -93,12 +95,32 @@ export function leaveWaddle(scene) {
 
 export function onStartWaddle(scene, packet) {
     const info = GAMES[packet.game];
+    finishSeatWalk(scene);
     scene.activeWaddle = null;
     ClientPenguin.getClient().movementLocked = false;
     scene.sceneManager.stop(SCENE_INTERFACE_WADDLE);
 
+    scene.leftForGame = true;
     ClientPenguin.getClient().setCurrentRoom(null);
+    if(info.loading != null) {
+        launchLoadingScene(scene.sceneManager, info.loading);
+    }
+
     scene.sceneManager.launch(info.scene, { room: scene.scene.key, waddle: packet.waddle, seat: packet.seat, mode: packet.mode, players: packet.players });
+}
+
+// last player in starts before reaching the seat, sit them now so the mat trigger doesn't fire
+function finishSeatWalk(scene) {
+    const penguin = ClientPenguin.getClient();
+    const walk = scene.movementManager.getWalk(penguin);
+    if(walk == null) {
+        return;
+    }
+
+    penguin.setX(walk.x);
+    penguin.setY(walk.y);
+    scene.movementManager.cancelMovement(penguin);
+    walk.onArrive?.();
 }
 
 export function getWaddleTitle(id) {

@@ -300,7 +300,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiHappyFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiHappyFaceButton.on("pointerdown", () => {
+        interfaceEmojiHappyFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_HAPPY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -316,7 +316,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiSmileFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiSmileFaceButton.on("pointerdown", () => {
+        interfaceEmojiSmileFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_SMILE_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -332,7 +332,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiCoffeeCupButtonHover.visible = false;
         });
 
-        interfaceEmojiCoffeeCupButton.on("pointerdown", () => {
+        interfaceEmojiCoffeeCupButton.on("pointerup", () => {
             sendEmoji(EMOJI_COFFEE_CUP);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -348,7 +348,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiStraightFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiStraightFaceButton.on("pointerdown", () => {
+        interfaceEmojiStraightFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_STRAIGHT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -364,7 +364,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiSadFrownFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiSadFrownFaceButton.on("pointerdown", () => {
+        interfaceEmojiSadFrownFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_FROWN_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -380,7 +380,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiGamingButtonHover.visible = false;
         });
 
-        interfaceEmojiGamingButton.on("pointerdown", () => {
+        interfaceEmojiGamingButton.on("pointerup", () => {
            sendEmoji(EMOJI_GAME_STICK);
            this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -396,7 +396,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiShockedFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiShockedFaceButton.on("pointerdown", () => {
+        interfaceEmojiShockedFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_SHOCKED_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -412,7 +412,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiTongueFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiTongueFaceButton.on("pointerdown", () => {
+        interfaceEmojiTongueFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_TOUNGE_OUT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -428,7 +428,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiPopcornButtonHover.visible = false;
         });
 
-        interfaceEmojiPopcornButton.on("pointerdown", () => {
+        interfaceEmojiPopcornButton.on("pointerup", () => {
             sendEmoji(EMOJI_POPCORN);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -444,7 +444,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiWinkFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiWinkFaceButton.on("pointerdown", () => {
+        interfaceEmojiWinkFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_WINK_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -460,7 +460,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiVomitFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiVomitFaceButton.on("pointerdown", () => {
+        interfaceEmojiVomitFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_VOMIT_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -476,7 +476,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiPizzaButtonHover.visible = false;
         });
 
-        interfaceEmojiPizzaButton.on("pointerdown", () => {
+        interfaceEmojiPizzaButton.on("pointerup", () => {
             sendEmoji(EMOJI_PIZZA);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -492,7 +492,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiAngryFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiAngryFaceButton.on("pointerdown", () => {
+        interfaceEmojiAngryFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_ANGRY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -508,7 +508,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiLonelyFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiLonelyFaceButton.on("pointerdown", () => {
+        interfaceEmojiLonelyFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_LONELY_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -524,7 +524,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiPinkIceCreamButtonHover.visible = false;
         });
 
-        interfaceEmojiPinkIceCreamButton.on("pointerdown", () => {
+        interfaceEmojiPinkIceCreamButton.on("pointerup", () => {
             sendEmoji(EMOJI_PINK_ICECREAM);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -540,7 +540,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiSidewardsStraightFaceButtonHover.visible = false;
         });
 
-        interfaceEmojiSidewardsStraightFaceButton.on("pointerdown", () => {
+        interfaceEmojiSidewardsStraightFaceButton.on("pointerup", () => {
             sendEmoji(EMOJI_CONFUSED_FACE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -556,7 +556,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiBirthdayCakeButtonHover.visible = false;
         });
 
-        interfaceEmojiBirthdayCakeButton.on("pointerdown", () => {
+        interfaceEmojiBirthdayCakeButton.on("pointerup", () => {
             sendEmoji(EMOJI_BIRTHDAY_CAKE);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -572,7 +572,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiGreenLeafButtonHover.visible = false;
         });
 
-        interfaceEmojiGreenLeafButton.on("pointerdown", () => {
+        interfaceEmojiGreenLeafButton.on("pointerup", () => {
             sendEmoji(EMOJI_GREEN_CLOVER);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -588,7 +588,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiRedHeartButtonHover.visible = false;
         });
 
-        interfaceEmojiRedHeartButton.on("pointerdown", () => {
+        interfaceEmojiRedHeartButton.on("pointerup", () => {
             sendEmoji(EMOJI_RED_HEART);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -604,7 +604,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiLightbulbButtonHover.visible = false;
         });
 
-        interfaceEmojiLightbulbButton.on("pointerdown", () => {
+        interfaceEmojiLightbulbButton.on("pointerup", () => {
             sendEmoji(EMOJI_LIGHTBULB);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });
@@ -620,7 +620,7 @@ export class InterfaceEmojiScene extends BaseScene {
             interfaceEmojiYellowFlowerButtonHover.visible = false;
         });
 
-        interfaceEmojiYellowFlowerButton.on("pointerdown", () => {
+        interfaceEmojiYellowFlowerButton.on("pointerup", () => {
             sendEmoji(EMOJI_YELLOW_FLOWER);
             this.sceneManager.stop(SCENE_INTERFACE_EMOJIS);
         });

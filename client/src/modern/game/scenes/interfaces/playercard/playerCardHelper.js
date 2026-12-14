@@ -125,7 +125,7 @@ export function drawPaperDoll(scene, penguin) {
         addPin(scene, paperDoll.items, items.pin);
     }
 
-    const puffle = roomManager.getRoom()?.getPlayerByUsername(penguin.getUsername())?.puffle;
+    const puffle = roomManager.getRoom()?.getPlayerByUsername(scene.username)?.puffle;
     if(puffle != null) {
         addPufflePaper(scene, paperDoll.items, puffle);
     }

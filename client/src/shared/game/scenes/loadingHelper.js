@@ -2,12 +2,15 @@ import Phaser from "phaser";
 
 let isLoadingRunning = false;
 
-export function showLoadingScene(sceneManager, currentScene, text) {
+export function launchLoadingScene(sceneManager, text) {
     const loadingScene = sceneManager.loadingScene;
-
     sceneManager.add({ sceneKey: loadingScene, scene: null, autoStart: false });
     sceneManager.launch(loadingScene, { text: text });
     sceneManager.sendToTop(loadingScene);
+}
+
+export function showLoadingScene(sceneManager, currentScene, text) {
+    launchLoadingScene(sceneManager, text);
     sceneManager.pause(currentScene);
     isLoadingRunning = true;
 }

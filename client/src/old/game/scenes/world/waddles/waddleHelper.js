@@ -2,6 +2,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin.js";
 import { closePrompt, showPrompt } from "../../prompt/promptHelper.js";
 import { sendGetWaddlesPacket, sendJoinWaddlePacket, sendLeaveWaddlePacket } from "../../../../network/packets/world/waddlePacket.js";
 import { SCENE_GAME_CARD_JITSU, SCENE_GAME_SLED_RACING, SCENE_INTERFACE_WADDLE } from "../../sceneNames.js";
+import { launchLoadingScene } from "../../../../../shared/game/scenes/loadingHelper.js";
 
 const WADDLES = {
     100: { game: "sled", pose: "bottom_left", seats: [[260, 509], [316, 539], [372, 577], [432, 607]], done: [[351, 444], [411, 464], [471, 484], [531, 504]] },
@@ -16,13 +17,14 @@ const WADDLES = {
 
 const GAMES = {
     sled: { scene: SCENE_GAME_SLED_RACING, title: "Sled Racing", prompt: "Would you like to join this\nSled race?" },
-    card: { scene: SCENE_GAME_CARD_JITSU, title: "Card-Jitsu", prompt: "Would you like to play\nCard-Jitsu?" }
+    card: { scene: SCENE_GAME_CARD_JITSU, title: "Card-Jitsu", prompt: "Would you like to play\nCard-Jitsu?", loading: "Loading Card-Jitsu" }
 };
 
 export function setupWaddles(scene, seatImages) {
     scene.waddleSeats = seatImages;
     scene.waddles = {};
     scene.activeWaddle = null;
+    scene.leftForGame = false;
 
     scene.events.once("shutdown", () => {
         scene.sceneManager.stop(SCENE_INTERFACE_WADDLE);
@@ -93,7 +95,12 @@ export function onStartWaddle(scene, packet) {
     scene.roomMouseMovement.locked = false;
     scene.sceneManager.stop(SCENE_INTERFACE_WADDLE);
 
+    scene.leftForGame = true;
     ClientPenguin.getClient().setCurrentRoom(null);
+    if(info.loading != null) {
+        launchLoadingScene(scene.sceneManager, info.loading);
+    }
+
     scene.sceneManager.launch(info.scene, { room: scene.scene.key, waddle: packet.waddle, seat: packet.seat, mode: packet.mode, players: packet.players });
 }
 

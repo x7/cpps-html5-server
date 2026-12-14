@@ -23,6 +23,7 @@ export class CardJitsuScene extends CardJitsuMovieScene {
                 AWb6: { release: () => this.engine?.onAwardMenuClick() }
             }
         };
+        this.sceneManager.stop(this.sceneManager.loadingScene);
         this.hideWorld();
         this.startMovie("root", [], scripts, (movie) => {
             this.engine = new GameEngine(this, movie.root);
