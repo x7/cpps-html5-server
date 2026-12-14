@@ -1,9 +1,8 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { sendJoinRoomPacket } from '../../../../network/packets/world/joinRoomPacket.js';
 import { sendGetNinjaPacket } from '../../../../network/packets/world/waddlePacket.js';
-import { SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO_COURTYARD } from '../../sceneNames.js';
+import { SCENE_INTERFACE_NINJA_PROGRESS } from '../../sceneNames.js';
 import { createBook, openBook, preloadBook, setBookCards } from './ninjaProgressBook.js';
 import { toCardList } from '../../../../../shared/game/scenes/games/cardjitsu/ninjaCards.js';
 
@@ -121,11 +120,7 @@ export class NinjaProgressScene extends BaseScene {
 		const ninjaprogressEmblemButton = this.add.zone(646, 226.3, 192, 71.7);
 		ninjaprogressEmblemButton.setOrigin(0, 0);
 
-		// ninjaprogressProgressButton
-		const ninjaprogressProgressButton = this.add.zone(226, 382, 1070, 192);
-		ninjaprogressProgressButton.setOrigin(0, 0);
-
-		ninjaprogressView.add([ninjaprogressPanel, ninjaprogressBar, ninjaprogressCurrentBelt, ninjaprogressNextBelt, ninjaprogressNextBeltLabel, ninjaprogressBarTrack, ninjaprogressBarFill, ninjaprogressPercent, ninjaprogressBlackBelt, ninjaprogressViewCardsButton, ninjaprogressAddCardsButton, ninjaprogressTotalCards, ninjaprogressEmblemButton, ninjaprogressProgressButton]);
+		ninjaprogressView.add([ninjaprogressPanel, ninjaprogressBar, ninjaprogressCurrentBelt, ninjaprogressNextBelt, ninjaprogressNextBeltLabel, ninjaprogressBarTrack, ninjaprogressBarFill, ninjaprogressPercent, ninjaprogressBlackBelt, ninjaprogressViewCardsButton, ninjaprogressAddCardsButton, ninjaprogressTotalCards, ninjaprogressEmblemButton]);
 
 		const book = createBook(this, LAYOUT);
 
@@ -160,7 +155,6 @@ export class NinjaProgressScene extends BaseScene {
 		ninjaprogressViewCardsButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		ninjaprogressAddCardsButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		ninjaprogressEmblemButton.setInteractive({ useHandCursor: true });
-		ninjaprogressProgressButton.setInteractive({ useHandCursor: true });
 		ninjaprogressLogOutButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		ninjaprogressAddCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		ninjaprogressCloseButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
@@ -175,11 +169,6 @@ export class NinjaProgressScene extends BaseScene {
 
 		ninjaprogressCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_INTERFACE_NINJA_PROGRESS);
-		});
-
-		ninjaprogressProgressButton.on("pointerup", () => {
-			this.sceneManager.stop(SCENE_INTERFACE_NINJA_PROGRESS);
-			sendJoinRoomPacket(SCENE_ROOM_DOJO_COURTYARD);
 		});
 
 		for(const button of [ninjaprogressViewCardsButton, ninjaprogressEmblemButton]) {

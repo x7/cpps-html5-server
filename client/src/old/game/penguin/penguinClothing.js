@@ -1,5 +1,3 @@
-import { getLoopFrame } from "../../../shared/game/penguin/frameHelper.js";
-
 export const WORLD_SLOTS = ["feet", "body", "neck", "hand", "face", "head"];
 
 export function getEmptyItems() {
@@ -41,6 +39,3 @@ export function loadItemIcon(scene, itemId, callback, folder = "icons") {
     loadClothingTexture(scene, `${folder}_${itemId}`, `assets/clothing/${folder}/${itemId}.json`, `assets/clothing/${folder}`, callback);
 }
 
-export function getItemFrame(texture, itemId, bodyFrame, tick) {
-    return getLoopFrame(texture, `clothing/${itemId}/`, bodyFrame, tick);
-}

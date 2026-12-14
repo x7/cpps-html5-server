@@ -64,22 +64,3 @@ export function loadSpriteItem(scene, itemId, callback) {
     const path = `assets/clothing/sprites/${itemId}`;
     loadClothingTexture(scene, `clothing_${itemId}`, `${path}/${itemId}.json`, path, callback);
 }
-
-export function getItemFrame(texture, itemId, bodyFrame) {
-    const pose = bodyFrame.substring(bodyFrame.lastIndexOf("/") + 1);
-    const prefix = `clothing/${itemId}/`;
-    if(texture.has(prefix + pose)) {
-        return prefix + pose;
-    }
-
-    const base = pose.split(";")[0];
-    if(texture.has(prefix + base)) {
-        return prefix + base;
-    }
-
-    if(texture.has(`${prefix}${base};1`)) {
-        return `${prefix}${base};1`;
-    }
-
-    return null;
-}

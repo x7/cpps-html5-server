@@ -2,9 +2,13 @@ import { createChatBubble, createEmoteBubble } from "./chatBubble.js";
 import SnowballManager from "./snowballManager.js";
 import { openPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper.js";
 import { addChatLogMessage } from "../scenes/interfaces/chatlog/chatLogHelper.js";
-import { WORLD_SLOTS, getEmptyItems, getItemFrame, loadSpriteItem, loadClothingTexture } from "./penguinClothing.js";
-import { advanceTick } from "../../../shared/game/penguin/frameHelper.js";
+import { WORLD_SLOTS, getEmptyItems, loadSpriteItem, loadClothingTexture } from "./penguinClothing.js";
+import { advanceTick, getPenguinItemFrame, getSubFrame, isBodyHolding } from "../../../shared/game/penguin/frameHelper.js";
 import { getDisplayName } from "../../../shared/game/penguin/displayNames.js";
+import { getSecretFrame } from "../../../shared/game/penguin/frameHacks.js";
+import { hasActionArt, loadSecretAction, playSecretAction } from "../../../shared/game/penguin/penguinActions.js";
+import { setPenguinInteractive } from "../../../shared/game/penguin/penguinHitArea.js";
+import frameHacks from "../gamedata/penguin/frameHacks.json";
 
 const PENGUIN_COLORS = {
     1: 0x003366,
@@ -35,7 +39,7 @@ const SPECIAL_BODIES = { "herbert": { key: "herbert", throwFrame: 60, bubbleY: -
 const THROW_RELEASE_FRAME = 20;
 
 const ACTIONS = {
-    wave: { frame: 25, repeat: 0 },
+    wave: { frame: 25, repeat: 0, loopFrom: 5, extraLoops: 3 },
     dance: { frame: 26, repeat: -1 }
 };
 
@@ -83,12 +87,16 @@ export class Penguin {
         this.createClothing(scene);
         this.loadSpecialBody(scene);
 
-        this.body.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        setPenguinInteractive(this.body);
         this.body.on("pointerup", () => {
             openPlayerCard(this.getUsername());
         });
 
         this.body.on("animationcomplete", () => {
+            if(this.body.anims.nextAnim != null) {
+                return;
+            }
+
             this.onActionComplete();
         });
 
@@ -210,7 +218,47 @@ export class Penguin {
     }
 
     playAction(name) {
-        this.startAction(ACTIONS[name].frame);
+        this.startNamedAction(name);
+    }
+
+    startNamedAction(name) {
+        const frame = ACTIONS[name].frame;
+        this.startAction(frame);
+        this.actionName = name;
+
+        const secret = this.getSecretAction(frame);
+        if(secret == null) {
+            return;
+        }
+
+        loadSecretAction(this.body.scene, secret, loadClothingTexture, (key, loopFrom) => {
+            if(this.body?.scene == null || this.actionName !== name) {
+                return;
+            }
+
+            playSecretAction(this.body, this.overlay, key, secret, loopFrom, ACTIONS[name].repeat);
+        });
+    }
+
+    refreshAction() {
+        if(this.actionName == null || !this.isPlayingAction()) {
+            return;
+        }
+
+        this.startNamedAction(this.actionName);
+    }
+
+    getSecretAction(frame) {
+        if(this.bodyKey !== "penguin") {
+            return null;
+        }
+
+        const secret = getSecretFrame(frameHacks, this.items, frame);
+        if(secret === frame || !hasActionArt(secret)) {
+            return null;
+        }
+
+        return secret;
     }
 
     playAnimation(key) {
@@ -238,6 +286,7 @@ export class Penguin {
     startAction(frame) {
         this.penguinContainer.scene.movementManager.stopForAction(this);
         this.actionFrame = frame;
+        this.actionName = null;
         this.playFrame(frame);
     }
 
@@ -342,6 +391,7 @@ export class Penguin {
         }
 
         this.applyItem(slot);
+        this.refreshAction();
     }
 
     applyItem(slot) {
@@ -364,7 +414,11 @@ export class Penguin {
     }
 
     restartClothing() {
-        this.itemTick = { pose: null, count: 1 };
+        // chained loops start mid-pose, keep the items counting
+        if(getSubFrame(this.body.frame.name) === 1) {
+            this.itemTick = { pose: null, count: 1 };
+        }
+
         this.syncClothing();
     }
 
@@ -381,7 +435,7 @@ export class Penguin {
         }
 
 
-        const frame = getItemFrame(sprite.texture, sprite.itemId, this.body.frame.name, this.itemTick.count);
+        const frame = getPenguinItemFrame(sprite.texture, sprite.itemId, this.body.frame.name, this.itemTick.count, isBodyHolding(this.body));
         sprite.visible = frame != null;
         if(frame != null) {
             sprite.setFrame(frame);
@@ -480,6 +534,12 @@ function getFrameAnimation(scene, textureKey, layer, frame) {
         frames.push({ key: textureKey, frame: `${textureKey}/${layer}/${frame - 1};${sub}` });
     }
 
+    const action = getAction(frame);
+    const loop = frames.slice((action?.loopFrom ?? 1) - 1);
+    for(let i = 0; i < (action?.extraLoops ?? 0); i++) {
+        frames.push(...loop);
+    }
+
     scene.anims.create({ key: key, frames: frames, frameRate: 24, repeat: getFrameRepeat(frame) });
 
     return key;
@@ -490,7 +550,9 @@ function getFrameRepeat(frame) {
         return 0;
     }
 
-    const action = Object.values(ACTIONS).find((act) => act.frame == frame);
+    return getAction(frame)?.repeat ?? -1;
+}
 
-    return action?.repeat ?? -1;
+function getAction(frame) {
+    return Object.values(ACTIONS).find((act) => act.frame == frame);
 }

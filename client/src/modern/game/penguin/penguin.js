@@ -10,14 +10,24 @@ import snowBallManager from "./snowBallManager";
 import { addChatLogMessage } from "../scenes/interfaces/interfaceHelper";
 import { SCENE_INTERFACE_CHAT_LOG } from "../scenes/sceneNames";
 import { showPlayerCard } from "../scenes/interfaces/playercard/playerCardHelper";
-import { WORLD_SLOTS, getColorTint, getEmptyItems, getItemFrame, loadSpriteItem } from "./penguinClothing";
+import { WORLD_SLOTS, getColorTint, getEmptyItems, loadSpriteItem, loadClothingTexture } from "./penguinClothing";
 import { WalkingPuffle } from "../puffles/walkingPuffle";
 import { getDisplayName } from "../../../shared/game/penguin/displayNames.js";
 import { getSpecialAnimation, getSpecialBody } from "./specialBodies";
+import { advanceTick, getPenguinItemFrame, isBodyHolding } from "../../../shared/game/penguin/frameHelper";
+import { loadSecretAction, playSecretAction } from "../../../shared/game/penguin/penguinActions";
+import { getSecretFrame } from "../../../shared/game/penguin/frameHacks";
+import { setPenguinInteractive } from "../../../shared/game/penguin/penguinHitArea";
+import frameHacks from "../gamedata/penguin/frameHacks.json";
 
 const PLAYER_DEPTH = 901;
 const LABEL_DEPTH = 1000000;
 const BUBBLE_DEPTH = LABEL_DEPTH + 1;
+const WAVE_FRAME = 25;
+const ACTION_FRAMES = {
+    [animationKeys.PENGUIN_DANCE_WAVE]: WAVE_FRAME,
+    [animationKeys.PENGUIN_DANCE_DEFAULT]: 26
+};
 
 /*
     this is the defult penguin class
@@ -34,6 +44,7 @@ export class Penguin {
         this.penguinContainer = null;
         this.body = null;
         this.pose = null;
+        this.itemTick = { pose: null, count: 1 };
         this.overlay = null;
         this.chat = null;
         this.currentAnimation = null;
@@ -88,7 +99,7 @@ export class Penguin {
         this.overlay.setCollideWorldBounds(true);
 
         this.body.setTint(getColorTint(this.color));
-        this.body.setInteractive({ pixelPerfect: true, useHandCursor: true });
+        setPenguinInteractive(this.body);
         this.body.on("pointerup", () => {
             showPlayerCard(this.username, this.isLocalPlayer());
         });
@@ -233,6 +244,20 @@ export class Penguin {
         }
 
         this.applyItem(slot);
+        this.refreshAction();
+    }
+
+    refreshAction() {
+        const animationKey = this.getCurrentAnimation();
+        if(ACTION_FRAMES[animationKey] == null) {
+            return;
+        }
+
+        const animation = getAnimation(animationKey);
+        this.body.play(this.getBodyAnimation(animation[0]));
+        this.overlay.play(animation[1]);
+        this.watchAnimationComplete(animation[0]);
+        this.playSecretFrame(animationKey);
     }
 
     applyItem(slot) {
@@ -260,6 +285,7 @@ export class Penguin {
     }
 
     syncClothing() {
+        this.itemTick = advanceTick(this.itemTick, this.body);
         for(const slot of WORLD_SLOTS) {
             this.syncSlot(this.clothing[slot]);
         }
@@ -281,7 +307,7 @@ export class Penguin {
             return;
         }
 
-        const frame = getItemFrame(sprite.texture, sprite.itemId, this.body.frame.name);
+        const frame = getPenguinItemFrame(sprite.texture, sprite.itemId, this.body.frame.name, this.itemTick.count, isBodyHolding(this.body));
         sprite.visible = frame != null;
         if(frame != null) {
             sprite.setFrame(frame);
@@ -580,12 +606,42 @@ export class Penguin {
         this.overlay.play(overlayAnimationKey);
         this.setCurrentAnimation(phaserAnimationKey);
 
+        this.watchAnimationComplete(bodyAnimationKey);
+        this.playSecretFrame(phaserAnimationKey);
+    }
+
+    watchAnimationComplete(bodyAnimationKey) {
         this.body.off("animationcomplete", this.onAnimationComplete, this);
 
         const repeatDance = this.scene.anims.anims.entries[bodyAnimationKey]?.repeat;
         if(repeatDance == 0) {
             this.body.once("animationcomplete", this.onAnimationComplete, this);
         }
+    }
+
+    playSecretFrame(animationKey) {
+        const frame = ACTION_FRAMES[animationKey];
+        if(frame == null || this.specialItem != null) {
+            return;
+        }
+
+        const secret = getSecretFrame(frameHacks, this.items, frame);
+        if(secret === frame) {
+            return;
+        }
+
+        loadSecretAction(this.body.scene, secret, loadClothingTexture, (key, loopFrom) => {
+            if(this.body?.scene == null || this.getCurrentAnimation() !== animationKey) {
+                return;
+            }
+
+            if(loopFrom > 1) {
+                this.body.off("animationcomplete", this.onAnimationComplete, this);
+            }
+
+            const repeat = frame === WAVE_FRAME ? 0 : -1;
+            playSecretAction(this.body, this.overlay, key, secret, loopFrom, repeat);
+        });
     }
 
     playEmote(animationKey) {
