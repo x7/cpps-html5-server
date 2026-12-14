@@ -5,6 +5,7 @@ import { SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FOREST, SCENE_ROOM_MINE, SCENE_RO
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { MINE_SHACK_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"mineshack_sfx_DoorClose.mp3",
@@ -409,6 +410,25 @@ export class MineShackScene extends RoomScene {
 		mineshackMineExitBtn.on("pointerover", () => {
 			this.audioManager.play("mineshack_sfx_LightOn");
 			mineshackMineExit.setFrame("DefineSprite_315/DefineSprite_315_0002");
+		});
+		mineshackMineExitBtn.on("pointerup", () => {
+			walkToPoint(this, 990, 420);
+		});
+
+		mineshackForestBtn.on("pointerup", () => {
+			walkToPoint(this, 90, 820);
+		});
+
+		mineshackDojoExitBtn.on("pointerup", () => {
+			walkToPoint(this, 740, 320);
+		});
+
+		mineshackSchoolExitBtn.on("pointerup", () => {
+			walkToPoint(this, 480, 400);
+		});
+
+		mineshackSkateparkExitBtn.on("pointerup", () => {
+			walkToPoint(this, 1360, 480);
 		});
 		// All interactive events end here
 

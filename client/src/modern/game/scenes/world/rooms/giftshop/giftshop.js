@@ -6,6 +6,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { GIFT_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"gift_shop_sfx_BookClose.mp3",
@@ -523,6 +524,17 @@ export class GiftshopScene extends RoomScene {
 			giftshopRegister119.visible = true;
 			giftshopRegister119.play("giftshop_register_119_animation_play");
 			this.audioManager.play("gift_shop_sound_118");
+		});
+		giftshopTownBtn.on("pointerup", () => {
+			walkToPoint(this, 1100, 360);
+		});
+
+		giftshopChangeroomBtn.on("pointerup", () => {
+			walkToPoint(this, 470, 390);
+		});
+
+		giftshopChestBtn.on("pointerup", () => {
+			walkToPoint(this, 1320, 590);
 		});
 		// All interactive events end here
 

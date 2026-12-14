@@ -4,6 +4,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_MAP, SCENE_ROOM_BOX_DIMENSION } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
+import { walkToPoint } from "../../walkHelper";
 
 export class BoxDimensionScene extends RoomScene {
 	constructor() {
@@ -271,6 +272,12 @@ export class BoxDimensionScene extends RoomScene {
 		// Setting all interactives sprites starts here
 		boxdimensionPortalBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		// Setting all interactives sprites ends here
+
+		// All interactive events start here
+		boxdimensionPortalBtn.on("pointerup", () => {
+			walkToPoint(this, 1200, 250);
+		});
+		// All interactive events end here
 
 		super.createContent(this);
 	}

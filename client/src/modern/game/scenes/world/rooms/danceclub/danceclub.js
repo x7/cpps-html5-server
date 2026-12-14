@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DANCE_CLUB_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger, onGameTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"dance_club_sfx_LightOff.mp3",
@@ -621,6 +622,25 @@ export class DanceclubScene extends RoomScene {
 			danceclubPuffle.chain();
 			danceclubPuffle.play("danceclub_puffle_animation_2_play");
 			danceclubPuffle.chain("danceclub_puffle_animation_play");
+		});
+		danceclubTownBtn.on("pointerup", () => {
+			walkToPoint(this, 220, 490);
+		});
+
+		danceclubLoungeBtn.on("pointerup", () => {
+			walkToPoint(this, 1350, 510);
+		});
+
+		danceclubBoilerBtn.on("pointerup", () => {
+			walkToPoint(this, 1010, 380);
+		});
+
+		danceclubDanceBtn.on("pointerup", () => {
+			walkToPoint(this, 1090, 440);
+		});
+
+		danceclubDjBtn.on("pointerup", () => {
+			walkToPoint(this, 700, 330);
 		});
 		// All interactive events end here
 

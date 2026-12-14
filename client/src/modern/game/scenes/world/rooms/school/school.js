@@ -5,6 +5,7 @@ import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_SCHOOL } from ".
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SCHOOL_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"school_sfx_DoorClose.mp3",
@@ -627,6 +628,53 @@ export class SchoolScene extends RoomScene {
 			schoolDoorleftBtnUp.visible = true;
 			schoolDoorleftBtnDownOver.visible = false;
 			this.audioManager.play("school_sfx_DoorClose");
+		});
+		schoolDoorleftBtn.on("pointerup", () => {
+			walkToPoint(this, 88, 732);
+		});
+
+		schoolDoorrightBtn.on("pointerup", () => {
+			walkToPoint(this, 1432, 732);
+		});
+
+		schoolLocker1Btn.on("pointerup", () => {
+			walkToPoint(this, 140, 824);
+		});
+
+		schoolLocker2Btn.on("pointerup", () => {
+			walkToPoint(this, 250, 824);
+		});
+
+		schoolLocker3Btn.on("pointerup", () => {
+			walkToPoint(this, 374, 824);
+		});
+
+		schoolLocker4Btn.on("pointerup", () => {
+			walkToPoint(this, 496, 824);
+		});
+
+		schoolLocker5Btn.on("pointerup", () => {
+			walkToPoint(this, 612, 824);
+		});
+
+		schoolLocker6Btn.on("pointerup", () => {
+			walkToPoint(this, 900, 824);
+		});
+
+		schoolLocker7Btn.on("pointerup", () => {
+			walkToPoint(this, 1012, 824);
+		});
+
+		schoolLocker8Btn.on("pointerup", () => {
+			walkToPoint(this, 1132, 824);
+		});
+
+		schoolLocker9Btn.on("pointerup", () => {
+			walkToPoint(this, 1260, 824);
+		});
+
+		schoolLocker10Btn.on("pointerup", () => {
+			walkToPoint(this, 1364, 824);
 		});
 		// All interactive events end here
 

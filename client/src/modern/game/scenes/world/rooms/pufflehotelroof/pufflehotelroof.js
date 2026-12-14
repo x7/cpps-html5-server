@@ -6,6 +6,7 @@ import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { PUFFLE_HOTEL_ROOF_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"pufflehotelroof_clickPlateSFX.mp3",
@@ -950,6 +951,53 @@ export class PuffleHotelRoof extends RoomScene {
 
 		pufflehotelroofQuestButton.on("pointerup", () => {
 			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST);
+		});
+		pufflehotelroofFeedChair01Btn.on("pointerup", () => {
+			walkToPoint(this, 226, 370);
+		});
+
+		pufflehotelroofFeedChair02Btn.on("pointerup", () => {
+			walkToPoint(this, 402, 370);
+		});
+
+		pufflehotelroofElevatorBtn.on("pointerup", () => {
+			walkToPoint(this, 66, 550);
+		});
+
+		pufflehotelroofSleepChair01Btn.on("pointerup", () => {
+			walkToPoint(this, 834, 306);
+		});
+
+		pufflehotelroofSleepChair02Btn.on("pointerup", () => {
+			walkToPoint(this, 1068, 306);
+		});
+
+		pufflehotelroofWaitingSeat01Btn.on("pointerup", () => {
+			walkToPoint(this, 182, 490);
+		});
+
+		pufflehotelroofWaitingSeat02Btn.on("pointerup", () => {
+			walkToPoint(this, 260, 490);
+		});
+
+		pufflehotelroofWaitingSeat03Btn.on("pointerup", () => {
+			walkToPoint(this, 330, 490);
+		});
+
+		pufflehotelroofWaitingSeat04Btn.on("pointerup", () => {
+			walkToPoint(this, 410, 490);
+		});
+
+		pufflehotelroofCannonBtn.on("pointerup", () => {
+			walkToPoint(this, 1410, 510);
+		});
+
+		pufflehotelroofDivingBoardBtn.on("pointerup", () => {
+			walkToPoint(this, 680, 432);
+		});
+
+		pufflehotelroofDjBtn.on("pointerup", () => {
+			walkToPoint(this, 1318, 692);
 		});
 		// All interactive events end here
 

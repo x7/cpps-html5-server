@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOCKS_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 export class DocksScene extends RoomScene {
 	constructor() {
@@ -366,6 +367,21 @@ export class DocksScene extends RoomScene {
 
 		docksBoatBtn.on("pointerout", () => {
 			docksBoat.play({ key: "docks_boat_idle_play", startFrame: docksBoat.anims.currentFrame.index - 1 });
+		});
+		docksBeachBtn.on("pointerup", () => {
+			walkToPoint(this, 360, 290);
+		});
+
+		docksVillageBtn.on("pointerup", () => {
+			walkToPoint(this, 680, 290);
+		});
+
+		docksTownBtn.on("pointerup", () => {
+			walkToPoint(this, 1370, 330);
+		});
+
+		docksBoatBtn.on("pointerup", () => {
+			walkToPoint(this, 220, 640);
 		});
 		// All interactive events end here
 

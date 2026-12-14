@@ -1,6 +1,4 @@
 import levelData from '../../../gamedata/games/roundup/levels.json';
-import { SCENE_GAME_PUFFLE_ROUNDUP } from '../../sceneNames.js';
-import { hideRoom, showRoom } from '../gameHelper.js';
 
 const board = levelData.rules.board;
 
@@ -8,6 +6,8 @@ const MASKS = {
     penMask: { x: 678, y: 548 },
     wallMask: { x: 590, y: 493 }
 };
+
+export const ASSET_PATH = "/shared/assets";
 
 export const FONTS = ["cpCCComicrazy", "cpCCComicrazyBoldItal", "cpBurbankSmall"];
 
@@ -123,11 +123,11 @@ function createPetAnimation(scene, kind, frame, length) {
 }
 
 export function setupGame(scene) {
-    hideRoom(scene);
+    scene.hideWorld();
 }
 
 export function closeGame(scene) {
-    showRoom(scene);
+    scene.showWorld();
 
-    scene.sceneManager.stop(SCENE_GAME_PUFFLE_ROUNDUP);
+    scene.sceneManager.stop(scene.sceneKey);
 }

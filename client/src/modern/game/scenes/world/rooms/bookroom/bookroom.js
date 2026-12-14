@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
 import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"bookroom_sfx_BookClose.mp3",
@@ -725,6 +726,9 @@ export class BookRoomScene extends RoomScene {
 
 		bookroomArtframesBtn.on("pointerup", () => {
 			// TODO: showContent("ugc_wall")
+		});
+		bookroomDoorBtn.on("pointerup", () => {
+			walkToPoint(this, 1262, 412);
 		});
 		// All interactive events end here
 

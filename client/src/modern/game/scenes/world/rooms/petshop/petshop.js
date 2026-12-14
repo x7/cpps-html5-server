@@ -9,6 +9,7 @@ import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { startPuffleBounce, stopPuffleBounce } from "./petshopHelper";
 import { PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"petshop_sfx_DoorMiddleClose.mp3",
@@ -2215,6 +2216,33 @@ export class PetShopScene extends RoomScene {
 
 		petshopClipBoardButton.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_ADOPT);
+		});
+		petshopPlazaButton.on("pointerup", () => {
+			walkToPoint(this, 760, 320);
+		});
+
+		petshopRollerscapeButton.on("pointerup", () => {
+			walkToPoint(this, 1000, 300);
+		});
+
+		petshopPuffleCannonButton.on("pointerup", () => {
+			walkToPoint(this, 1150, 420);
+		});
+
+		petshopDoorParkButton.on("pointerup", () => {
+			walkToPoint(this, 1380, 510);
+		});
+
+		petshopAdoptButton.on("pointerup", () => {
+			walkToPoint(this, 360, 480);
+		});
+
+		petshopHotelBtn.on("pointerup", () => {
+			walkToPoint(this, 100, 700);
+		});
+
+		petshopGoldBerryBtn.on("pointerup", () => {
+			walkToPoint(this, 578, 430);
 		});
 		// All interactive events end here
 

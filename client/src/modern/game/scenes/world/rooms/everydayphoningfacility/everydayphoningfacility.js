@@ -2118,11 +2118,54 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		});
 
 		everydayphoningfacilitySecretDoorBtn.on("pointerup", () => {
-			// TODO: secretDoorRelease()
+			walkToPoint(this, 760, 340);
 		});
 
 		everydayphoningfacilityPhoneBtn.on("pointerup", (pointer) => {
 			walkToPoint(this, pointer.worldX, pointer.worldY);
+		});
+		everydayphoningfacilityChairReception01Btn.on("pointerup", () => {
+			walkToPoint(this, 604, 380);
+		});
+
+		everydayphoningfacilityChairReception02Btn.on("pointerup", () => {
+			walkToPoint(this, 766, 396);
+		});
+
+		everydayphoningfacilityChairClient01Btn.on("pointerup", () => {
+			walkToPoint(this, 1112, 504);
+		});
+
+		everydayphoningfacilityChairClient02Btn.on("pointerup", () => {
+			walkToPoint(this, 1154, 592);
+		});
+
+		everydayphoningfacilityChairBossBtn.on("pointerup", () => {
+			walkToPoint(this, 1376, 480);
+		});
+
+		everydayphoningfacilityChairWorker01Btn.on("pointerup", () => {
+			walkToPoint(this, 670, 716);
+		});
+
+		everydayphoningfacilityChairWorker02Btn.on("pointerup", () => {
+			walkToPoint(this, 754, 772);
+		});
+
+		everydayphoningfacilityChairWorker03Btn.on("pointerup", () => {
+			walkToPoint(this, 862, 720);
+		});
+
+		everydayphoningfacilityChairWorker04Btn.on("pointerup", () => {
+			walkToPoint(this, 1120, 760);
+		});
+
+		everydayphoningfacilityChairWorker05Btn.on("pointerup", () => {
+			walkToPoint(this, 1206, 722);
+		});
+
+		everydayphoningfacilityExitVillageBtn.on("pointerup", () => {
+			walkToPoint(this, 160, 460);
 		});
 		// All interactive events end here
 

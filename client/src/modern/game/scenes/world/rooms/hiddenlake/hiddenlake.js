@@ -4,6 +4,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_CLOSEUP_UNDERWATER_NOTE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_FOREST, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_UNDERWATER } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"hiddenlake_sound_31.mp3"
@@ -607,6 +608,9 @@ export class HiddenLakeScene extends RoomScene {
 
 		hiddenlakeKeyclueBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CLOSEUP_UNDERWATER_NOTE);
+		});
+		hiddenlakePizzaBtn.on("pointerup", () => {
+			walkToPoint(this, 1400, 630);
 		});
 		// All interactive events end here
 

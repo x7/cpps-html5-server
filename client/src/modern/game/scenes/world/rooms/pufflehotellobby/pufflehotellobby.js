@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { PUFFLE_HOTEL_LOBBY_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"pufflehotellobby_sfxPetDoorClose.mp3",
@@ -891,6 +892,33 @@ export class PuffleHotelLobby extends RoomScene {
 
 		pufflehotellobbyQuestBtn.on("pointerup", () => {
 			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST);
+		});
+		pufflehotellobbyPlazaBtn.on("pointerup", () => {
+			walkToPoint(this, 780, 300);
+		});
+
+		pufflehotellobbyElevatorBtn.on("pointerup", () => {
+			walkToPoint(this, 90, 510);
+		});
+
+		pufflehotellobbyPetBtn.on("pointerup", () => {
+			walkToPoint(this, 1430, 460);
+		});
+
+		pufflehotellobbyChair01Btn.on("pointerup", () => {
+			walkToPoint(this, 296, 658);
+		});
+
+		pufflehotellobbyChair02Btn.on("pointerup", () => {
+			walkToPoint(this, 366, 774);
+		});
+
+		pufflehotellobbyBed01Btn.on("pointerup", () => {
+			walkToPoint(this, 1216, 792);
+		});
+
+		pufflehotellobbyBed02Btn.on("pointerup", () => {
+			walkToPoint(this, 1360, 678);
 		});
 		// All interactive events end here
 

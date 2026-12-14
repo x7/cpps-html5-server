@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { LOUNGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 export class LoungeScene extends RoomScene {
 	constructor() {
@@ -2259,6 +2260,21 @@ export class LoungeScene extends RoomScene {
 			loungeScreenButton3Up2.visible = true;
 			loungeScreenButton3DownOver.visible = false;
 			loungeScreenButton3DownOver2.visible = false;
+		});
+		loungeChairButton.on("pointerup", () => {
+			walkToPoint(this, 160, 760);
+		});
+
+		loungeScreenButton.on("pointerup", () => {
+			walkToPoint(this, 320, 490);
+		});
+
+		loungeScreenButton2.on("pointerup", () => {
+			walkToPoint(this, 1100, 380);
+		});
+
+		loungeScreenButton3.on("pointerup", () => {
+			walkToPoint(this, 1190, 460);
 		});
 		// All interactive events end here
 

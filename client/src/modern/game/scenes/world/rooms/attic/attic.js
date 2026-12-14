@@ -8,6 +8,7 @@ import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { ATTIC_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
 import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"attic_sfx_BoxClose.mp3",
@@ -702,6 +703,13 @@ export class AtticScene extends RoomScene {
 
 		atticGameBtn4.on("pointerup", () => {
 			onTableClick(this, 203);
+		});
+		atticLodgeBtn.on("pointerup", () => {
+			walkToPoint(this, 1242, 504);
+		});
+
+		atticBoxBtn.on("pointerup", () => {
+			walkToPoint(this, 976, 816);
 		});
 		// All interactive events end here
 

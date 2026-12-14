@@ -6,6 +6,7 @@ import { SCENE_GAME_CART_SURFER, SCENE_GAME_PUFFLE_RESCUE, SCENE_ROOM_CAVE, SCEN
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"mine_sfx_LightOff.mp3",
@@ -415,6 +416,14 @@ export class MineScene extends RoomScene {
 			// TODO: cartRollOut()
 		});
 
+		mineCartSurferBtn.on("pointerup", () => {
+			this.roomMouseMovementManager.movePlayer(1260, 460);
+		});
+
+		mineCartBtn.on("pointerup", () => {
+			this.roomMouseMovementManager.movePlayer(1172, 394);
+		});
+
 		minePuffleRescueBtn.on("pointerover", () => {
 			minePuffleRescueBtnUp.visible = false;
 			minePuffleRescueBtnDownOver.visible = true;
@@ -438,6 +447,21 @@ export class MineScene extends RoomScene {
 			mineCaveMineBtnUp.visible = true;
 			mineCaveMineBtnDownOver.visible = false;
 			this.audioManager.play("mine_sfx_LightOff");
+		});
+		mineCaveBtn.on("pointerup", () => {
+			walkToPoint(this, 190, 510);
+		});
+
+		mineShackBtn.on("pointerup", () => {
+			walkToPoint(this, 790, 320);
+		});
+
+		mineCaveMineBtn.on("pointerup", () => {
+			walkToPoint(this, 1290, 742);
+		});
+
+		minePuffleRescueBtn.on("pointerup", () => {
+			walkToPoint(this, 540, 400);
 		});
 		// All interactive events end here
 

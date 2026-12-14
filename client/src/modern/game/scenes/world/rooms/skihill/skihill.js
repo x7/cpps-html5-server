@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_HILL_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onWaddleTrigger, setupWaddles } from "../../waddles/waddleHelper";
+import { walkToPoint } from "../../walkHelper";
 
 export class SkihillScene extends RoomScene {
 	constructor() {
@@ -473,6 +474,30 @@ export class SkihillScene extends RoomScene {
 
 		skihillCatalogueBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_SKI_HILL);
+		});
+
+		skihillExitBtn.on("pointerup", () => {
+			walkToPoint(this, 1260, 506);
+		});
+
+		skihillHutBtn.on("pointerup", () => {
+			walkToPoint(this, 1044, 306);
+		});
+
+		skihillGameBtn.on("pointerup", () => {
+			walkToPoint(this, 304, 540);
+		});
+
+		skihillGameBtn2.on("pointerup", () => {
+			walkToPoint(this, 644, 628);
+		});
+
+		skihillGameBtn3.on("pointerup", () => {
+			walkToPoint(this, 866, 628);
+		});
+
+		skihillGameBtn4.on("pointerup", () => {
+			walkToPoint(this, 1076, 600);
 		});
 		// All interactive events end here
 

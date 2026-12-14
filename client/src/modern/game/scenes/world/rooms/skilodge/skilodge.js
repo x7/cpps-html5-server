@@ -9,6 +9,7 @@ import { SKI_LODGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
 import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"skilodge_sfx_DoorLClose.mp3",
@@ -689,6 +690,21 @@ export class SkiLodgeScene extends RoomScene {
 
 		skilodgeGameBtn2.on("pointerup", () => {
 			onTableClick(this, 207);
+		});
+		skilodgeVillageBtn.on("pointerup", () => {
+			walkToPoint(this, 120, 470);
+		});
+
+		skilodgePuffleBtn.on("pointerup", () => {
+			walkToPoint(this, 460, 280);
+		});
+
+		skilodgeFishBtn.on("pointerup", () => {
+			walkToPoint(this, 1020, 240);
+		});
+
+		skilodgeAtticBtn.on("pointerup", () => {
+			walkToPoint(this, 1300, 290);
 		});
 		// All interactive events end here
 

@@ -5,6 +5,7 @@ import { RoomMouseMovemenet } from "../../../inputs/roomMouseMovement";
 import { RoomKeyPressed } from "../../../inputs/roomKeyPressed";
 import MovementManager from "../../../penguin/movementManager";
 import { SCENE_INTERFACE } from "../../sceneNames";
+import { onWalkingTrigger } from "../triggers/walkingTrigger";
 
 export class RoomScene extends BaseScene {
     constructor(key) {
@@ -47,12 +48,16 @@ export class RoomScene extends BaseScene {
                     continue;
                 }
 
-                this.physics.add.overlap(this.client.body, triggerImage, callback);
+                this.physics.add.overlap(this.client.body, triggerImage, () => this.runTrigger(callback));
             }
         }
 
         this.physics.world.on("worldstep", () => {
             this.physicsSteps += 1;
+            if(this.collisionMap != null) {
+                onWalkingTrigger(this);
+            }
+
             this.checkHitTriggers();
         });
 
@@ -83,9 +88,17 @@ export class RoomScene extends BaseScene {
         const y = this.client.getY();
         for(const [trigger, callback] of this.hitTriggers) {
             if(this.hitTest(trigger, x, y)) {
-                callback();
+                this.runTrigger(callback);
             }
         }
+    }
+
+    runTrigger(callback) {
+        if(this.movementManager.isMoving(this.client)) {
+            return;
+        }
+
+        callback();
     }
 
     hitTest(trigger, x, y) {

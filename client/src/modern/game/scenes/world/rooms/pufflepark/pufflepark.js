@@ -2,11 +2,12 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
+import { SCENE_GAME_PUFFLE_ROUNDUP, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PUFFLE_PARK_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"pufflepark_slideCatPuffle.mp3",
@@ -581,7 +582,7 @@ export class PuffleParkScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_PET_SHOP, 1216, 624);
 		}]);
 		this.triggers.push([puffleparkPuffleRoundupGameTrigger, () => {
-			onGameTrigger(this, "pufflepark_puffle_roundup_game_trigger");
+			onGamePromptTrigger(this, "pufflepark_puffle_roundup_game_trigger", "Would you like to play\nPuffle Roundup?", SCENE_GAME_PUFFLE_ROUNDUP);
 		}]);
 		// Setting triggers ends here
 
@@ -698,6 +699,10 @@ export class PuffleParkScene extends RoomScene {
 			puffleparkPuffleRoundupPost.setFrame("DefineSprite_509/DefineSprite_509_0001");
 		});
 
+		puffleparkPuffleRoundupNavBtn.on("pointerup", () => {
+			this.roomMouseMovementManager.movePlayer(1424, 860);
+		});
+
 		puffleparkZiplineNavBtn.on("pointerover", () => {
 			puffleparkZiplineComp.play("pufflepark_zipline_comp_zipline_nav_btn_over_play");
 			puffleparkZiplineComp2.play("pufflepark_zipline_comp_2_zipline_nav_btn_over_play");
@@ -710,6 +715,45 @@ export class PuffleParkScene extends RoomScene {
 			puffleparkZiplineComp2.play({ key: "pufflepark_zipline_comp_2_idle_play", startFrame: 0 });
 			puffleparkZiplineComp4.play({ key: "pufflepark_zipline_comp_4_idle_play", startFrame: 0 });
 			puffleparkZiplineComp5.play({ key: "pufflepark_zipline_comp_5_idle_play", startFrame: 0 });
+		});
+		puffleparkSlideNavBtn.on("pointerup", () => {
+			walkToPoint(this, 106, 500);
+		});
+
+		puffleparkDoorBtn.on("pointerup", () => {
+			walkToPoint(this, 168, 346);
+		});
+
+		puffleparkPuffleOstation01NavBtn.on("pointerup", () => {
+			walkToPoint(this, 380, 294);
+		});
+
+		puffleparkPuffleOstation02NavBtn.on("pointerup", () => {
+			walkToPoint(this, 486, 270);
+		});
+
+		puffleparkGateNavBtn.on("pointerup", () => {
+			walkToPoint(this, 648, 252);
+		});
+
+		puffleparkZiplineNavBtn.on("pointerup", () => {
+			walkToPoint(this, 474, 444);
+		});
+
+		puffleparkHydrantNavBtn.on("pointerup", () => {
+			walkToPoint(this, 706, 360);
+		});
+
+		puffleparkPuffleToyNavBtn.on("pointerup", () => {
+			walkToPoint(this, 1138, 288);
+		});
+
+		puffleparkInsideTreeNavBtn.on("pointerup", () => {
+			walkToPoint(this, 1102, 534);
+		});
+
+		puffleparkTireSwingNavBtn.on("pointerup", () => {
+			walkToPoint(this, 1186, 614);
 		});
 		// All interactive events end here
 

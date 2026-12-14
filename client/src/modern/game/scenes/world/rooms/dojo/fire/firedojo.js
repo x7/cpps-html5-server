@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_FIRE_ROOM_MUSIC } from "../../../../../audio/audioConstants";
 import { onGameTrigger } from "../../../triggers/gameTrigger";
+import { walkToPoint } from "../../../walkHelper";
 
 export class FireDojoScene extends RoomScene {
 	constructor() {
@@ -970,6 +971,22 @@ export class FireDojoScene extends RoomScene {
 		});
 		firedojoCardsBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
+		});
+
+		firedojoSenseiBtn.on("pointerup", () => {
+			walkToPoint(this, 760, 320);
+		});
+
+		firedojoGameBtn.on("pointerup", () => {
+			walkToPoint(this, 470, 520);
+		});
+
+		firedojoGameBtn2.on("pointerup", () => {
+			walkToPoint(this, 1040, 520);
+		});
+
+		firedojoGameBtn3.on("pointerup", () => {
+			walkToPoint(this, 460, 760);
 		});
 		// All interactive events end here
 

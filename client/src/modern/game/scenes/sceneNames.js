@@ -141,6 +141,7 @@ export const SCENE_GAME_PUFFLE_SCAPE = "PuffleScapeScene";
 export const SCENE_GAME_PUFFLE_LAUNCH = "PuffleLaunchScene";
 export const SCENE_GAME_ICE_FISHING = "IceFishingScene";
 export const SCENE_GAME_HYDRO_HOPPER = "HydroHopperScene";
+export const SCENE_GAME_PUFFLE_ROUNDUP = "PuffleRoundupScene";
 export const SCENE_GAME_SLED_RACING = "SledRacingScene";
 export const SCENE_GAME_FIND_FOUR = "FindFourScene";
 export const SCENE_GAME_MANCALA = "MancalaScene";

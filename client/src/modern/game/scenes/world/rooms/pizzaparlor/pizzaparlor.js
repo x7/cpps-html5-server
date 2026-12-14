@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PIZZA_PARLOR_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"pizzaparlor_sfx_DoorFrontClose.mp3",
@@ -650,6 +651,49 @@ export class PizzaParlorScene extends RoomScene {
 
 		pizzaparlorCareStationBtn.on("pointerup", () => {
 			// TODO: onCareStationClick()
+		});
+		pizzaparlorPlazaBtn.on("pointerup", () => {
+			walkToPoint(this, 760, 310);
+		});
+
+		pizzaparlorPizzatronBtn.on("pointerup", () => {
+			walkToPoint(this, 330, 310);
+		});
+
+		pizzaparlorStandBtn.on("pointerup", () => {
+			walkToPoint(this, 492, 312);
+		});
+
+		pizzaparlorStool01Btn.on("pointerup", () => {
+			walkToPoint(this, 494, 426);
+		});
+
+		pizzaparlorStool02Btn.on("pointerup", () => {
+			walkToPoint(this, 498, 510);
+		});
+
+		pizzaparlorStool03Btn.on("pointerup", () => {
+			walkToPoint(this, 438, 586);
+		});
+
+		pizzaparlorStool04Btn.on("pointerup", () => {
+			walkToPoint(this, 1280, 456);
+		});
+
+		pizzaparlorSeat01Btn.on("pointerup", () => {
+			walkToPoint(this, 670, 480);
+		});
+
+		pizzaparlorSeat02Btn.on("pointerup", () => {
+			walkToPoint(this, 810, 444);
+		});
+
+		pizzaparlorSeat03Btn.on("pointerup", () => {
+			walkToPoint(this, 912, 612);
+		});
+
+		pizzaparlorSeat04Btn.on("pointerup", () => {
+			walkToPoint(this, 1028, 506);
 		});
 		// All interactive events end here
 

@@ -5,6 +5,7 @@ import { SCENE_ROOM_BERRY_MALL, SCENE_ROOM_CAVE, SCENE_ROOM_FOREST, SCENE_ROOM_P
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PLAZA_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"plaza_sfx_HotelDoorClose.mp3",
@@ -538,6 +539,37 @@ export class PlazaScene extends RoomScene {
 		plazaManholeBtn.on("pointerout", () => {
 			plazaManhole.play("plaza_manhole_animation_2_play");
 			this.audioManager.play("plaza_sound_307");
+		});
+		plazaFortsBtn.on("pointerup", () => {
+			walkToPoint(this, 70, 580);
+		});
+
+		plazaParkBtn.on("pointerup", () => {
+			walkToPoint(this, 170, 530);
+		});
+
+		plazaNavPet.on("pointerup", () => {
+			walkToPoint(this, 426, 490);
+		});
+
+		plazaNavHotel.on("pointerup", () => {
+			walkToPoint(this, 660, 474);
+		});
+
+		plazaManholeBtn.on("pointerup", () => {
+			walkToPoint(this, 540, 550);
+		});
+
+		plazaNavMall.on("pointerup", () => {
+			walkToPoint(this, 936, 440);
+		});
+
+		plazaNavPizza.on("pointerup", () => {
+			walkToPoint(this, 1254, 490);
+		});
+
+		plazaForestBtn.on("pointerup", () => {
+			walkToPoint(this, 1440, 560);
 		});
 		// All interactive events end here
 

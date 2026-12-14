@@ -7,6 +7,7 @@ import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { CAVE_MINE_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"cavemine_sfx_LightOff.mp3",
@@ -944,6 +945,29 @@ export class CaveMineScene extends RoomScene {
 
 		cavemineDigSignBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER);
+		});
+		cavemineStool01Btn.on("pointerup", () => {
+			walkToPoint(this, 270, 738);
+		});
+
+		cavemineStool02Btn.on("pointerup", () => {
+			walkToPoint(this, 392, 788);
+		});
+
+		cavemineItemBoxBtn.on("pointerup", () => {
+			walkToPoint(this, 660, 480);
+		});
+
+		cavemineEnterMineBtn.on("pointerup", () => {
+			walkToPoint(this, 120, 610);
+		});
+
+		cavemineEnterLakeBtn.on("pointerup", () => {
+			walkToPoint(this, 970, 410);
+		});
+
+		cavemineGoldRevealBgBtn.on("pointerup", () => {
+			walkToPoint(this, 370, 364);
 		});
 		// All interactive events end here
 

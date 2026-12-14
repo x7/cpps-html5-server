@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGameTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"dojo_sfx_DoorFireClose.mp3",
@@ -1003,6 +1004,42 @@ export class DojoScene extends RoomScene {
 		});
 		dojoCardIconBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
+		});
+
+		dojoWaterDojoBtn.on("pointerup", () => {
+			walkToPoint(this, 760, 324);
+		});
+
+		dojoSenseiBtn.on("pointerup", () => {
+			walkToPoint(this, 760, 620);
+		});
+
+		dojoFireDojoBtn.on("pointerup", () => {
+			walkToPoint(this, 188, 470);
+		});
+
+		dojoSnowDojoBtn.on("pointerup", () => {
+			walkToPoint(this, 1330, 462);
+		});
+
+		dojoExitBtn.on("pointerup", () => {
+			walkToPoint(this, 760, 930);
+		});
+
+		dojoGameBtn.on("pointerup", () => {
+			walkToPoint(this, 1100, 748);
+		});
+
+		dojoGameBtn2.on("pointerup", () => {
+			walkToPoint(this, 416, 748);
+		});
+
+		dojoGameBtn3.on("pointerup", () => {
+			walkToPoint(this, 1064, 660);
+		});
+
+		dojoGameBtn4.on("pointerup", () => {
+			walkToPoint(this, 448, 660);
 		});
 		// All interactive events end here
 

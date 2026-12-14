@@ -6,6 +6,7 @@ import { PuffleScapeScene } from "./games/pufflescape/pufflescape.js";
 import { PuffleLaunchScene } from "./games/pufflelaunch/pufflelaunch.js";
 import { IceFishingScene } from "./games/icefishing/icefishing.js";
 import { HydroHopperScene } from "./games/hydrohopper/hydrohopper.js";
+import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { DanceContestScene } from "./games/dancecontest/dancecontest.js";
 import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
@@ -164,6 +165,7 @@ export const classScenes = {
     "pufflelaunchscene": PuffleLaunchScene,
     "icefishingscene": IceFishingScene,
     "hydrohopperscene": HydroHopperScene,
+    "puffleroundupscene": PuffleRoundupScene,
     "sledracingscene": SledRacingScene,
     "findfourscene": FindFourScene,
     "mancalascene": MancalaScene,

@@ -5,6 +5,7 @@ import { SCENE_CLOSEUP_TOUR_GUIDE, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROO
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_VILLAGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"skivillage_sfx_EPFDoorClose.mp3",
@@ -369,6 +370,13 @@ export class SkiVillageScene extends RoomScene {
 
 		skivillageTourBtn.on("pointerout", () => {
 			skivillageTour.setFrame("DefineSprite_331/DefineSprite_331_0001");
+		});
+		skivillageLodgeBtn.on("pointerup", () => {
+			walkToPoint(this, 1008, 402);
+		});
+
+		skivillageEpfBtn.on("pointerup", () => {
+			walkToPoint(this, 1320, 520);
 		});
 		// All interactive events end here
 

@@ -5,6 +5,7 @@ import { SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_DANCE_CLUB,
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { TOWN_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"town_sfx_DoorCoffeeClose.mp3",
@@ -514,6 +515,33 @@ export class TownScene extends RoomScene {
 			townDanceawning275.visible = true;
 			townDancedoor.play("town_dancedoor_animation_2_play");
 			this.audioManager.play("town_sound_270");
+		});
+		townDockBtn.on("pointerup", () => {
+			walkToPoint(this, 130, 580);
+		});
+
+		townCoffeeBtn.on("pointerup", () => {
+			walkToPoint(this, 430, 470);
+		});
+
+		townDanceBtn.on("pointerup", () => {
+			walkToPoint(this, 850, 440);
+		});
+
+		townShopBtn.on("pointerup", () => {
+			walkToPoint(this, 1090, 460);
+		});
+
+		townFortsBtn.on("pointerup", () => {
+			walkToPoint(this, 1400, 590);
+		});
+
+		townSeat01Btn.on("pointerup", () => {
+			walkToPoint(this, 544, 468);
+		});
+
+		townSeat02Btn.on("pointerup", () => {
+			walkToPoint(this, 694, 464);
 		});
 		// All interactive events end here
 

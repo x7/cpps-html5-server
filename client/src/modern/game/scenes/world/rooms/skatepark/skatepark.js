@@ -6,6 +6,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKATE_PARK_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"skatepark_sfx_bench.mp3",
@@ -355,6 +356,13 @@ export class SkateParkScene extends RoomScene {
 
 		skateparkCatalogBtn.on("pointerout", () => {
 			skateparkCatalog.setFrame("DefineSprite_352/DefineSprite_352_0001");
+		});
+		skateparkShackExitBtn.on("pointerup", () => {
+			walkToPoint(this, 160, 300);
+		});
+
+		skateparkCatalogBtn.on("pointerup", () => {
+			walkToPoint(this, 310, 260);
 		});
 		// All interactive events end here
 

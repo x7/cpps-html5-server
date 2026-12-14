@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { COFFEE_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"coffeeshop_sfx_DoorClose.mp3",
@@ -743,6 +744,21 @@ export class CoffeeShopScene extends RoomScene {
 			coffeeshopBeanBtnDownOver.stop();
 			this.audioManager.stop("coffeeshop_sound_204");
 			// TODO: hideBeansHint()
+		});
+		coffeeshopStairBtn.on("pointerup", () => {
+			walkToPoint(this, 1310, 510);
+		});
+
+		coffeeshopSmoothieBtn.on("pointerup", () => {
+			walkToPoint(this, 136, 650);
+		});
+
+		coffeeshopDoorBtn.on("pointerup", () => {
+			walkToPoint(this, 710, 300);
+		});
+
+		coffeeshopBeanBtn.on("pointerup", () => {
+			walkToPoint(this, 1380, 650);
 		});
 		// All interactive events end here
 

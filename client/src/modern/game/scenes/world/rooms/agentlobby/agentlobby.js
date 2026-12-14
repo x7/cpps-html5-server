@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 import { showFeatureNotAdded } from "../../../error/errorHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"agentlobby_sfx_PSA.mp3",
@@ -1940,6 +1941,49 @@ export class AgentLobbyScene extends RoomScene {
 		agentlobbyAgentLobbyBtn.on("pointerout", () => {
 			agentlobbyExit.play("agentlobby_exit_animation_2_play");
 			this.audioManager.play("agentlobby_sound_295");
+		});
+
+		agentlobbyAgentLobbyBtn.on("pointerup", () => {
+			this.roomMouseMovementManager.movePlayer(1300, 300);
+		});
+		agentlobbySeatMeeting01Btn.on("pointerup", () => {
+			walkToPoint(this, 614, 342);
+		});
+
+		agentlobbySeatMeeting02Btn.on("pointerup", () => {
+			walkToPoint(this, 908, 342);
+		});
+
+		agentlobbySeatMeeting03Btn.on("pointerup", () => {
+			walkToPoint(this, 592, 414);
+		});
+
+		agentlobbySeatMeeting04Btn.on("pointerup", () => {
+			walkToPoint(this, 930, 414);
+		});
+
+		agentlobbySeatMeeting05Btn.on("pointerup", () => {
+			walkToPoint(this, 570, 490);
+		});
+
+		agentlobbySeatMeeting06Btn.on("pointerup", () => {
+			walkToPoint(this, 952, 490);
+		});
+
+		agentlobbySeatPrison01Btn.on("pointerup", () => {
+			walkToPoint(this, 60, 632);
+		});
+
+		agentlobbySeatPrison02Btn.on("pointerup", () => {
+			walkToPoint(this, 196, 572);
+		});
+
+		agentlobbySeatSecurity01Btn.on("pointerup", () => {
+			walkToPoint(this, 196, 846);
+		});
+
+		agentlobbyMissionsBtn.on("pointerup", () => {
+			walkToPoint(this, 1350, 640);
 		});
 		// All interactive events end here
 

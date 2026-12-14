@@ -5,6 +5,7 @@ import { SCENE_ROOM_BEACH, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_R
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PIRATE_SHIP_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"pirateship_sfx_DoorClose.mp3",
@@ -420,6 +421,9 @@ export class PirateShipScene extends RoomScene {
 
 		pirateshipLadderBtn.on("pointerup", () => {
 			onJoinRoomTrigger(SCENE_ROOM_SHIP_NEST, 712, 444);
+		});
+		pirateshipShipholdBtn.on("pointerup", () => {
+			walkToPoint(this, 600, 484);
 		});
 		// All interactive events end here
 

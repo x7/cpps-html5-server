@@ -4,6 +4,8 @@
     we deny else we let them through
 */
 
+import { walkToPoint } from "../scenes/world/walkHelper";
+
 export class RoomMouseMovemenet {
     constructor(scene, penguin) {
         this.scene = scene;
@@ -76,7 +78,7 @@ export class RoomMouseMovemenet {
                 return;
             }
 
-            if(penguin.getPose().toLowerCase() == penguinPose.toLowerCase()) {
+            if(penguin.pose == penguinPose) {
                 return;
             }
 
@@ -85,9 +87,6 @@ export class RoomMouseMovemenet {
     }
 
     movePlayer(x, y) {
-        const pose = this.penguin.getPose(x, y);
-
-        this.penguin.setPose(pose, false, true);
-        this.scene.movementManager.moveTo(this.penguin, pose, x, y);
+        walkToPoint(this.scene, x, y);
     }
 }

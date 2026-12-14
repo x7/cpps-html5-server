@@ -17,6 +17,7 @@ import { getSpecialAnimation, getSpecialBody } from "./specialBodies";
 
 const PLAYER_DEPTH = 901;
 const LABEL_DEPTH = 1000000;
+const BUBBLE_DEPTH = LABEL_DEPTH + 1;
 
 /*
     this is the defult penguin class
@@ -59,11 +60,14 @@ export class Penguin {
         if(this.penguinContainer) {
             this.penguinContainer.destroy();
             this.labels.destroy();
+            this.bubbles.destroy();
         }
 
         this.penguinContainer = scene.add.container(x, y);
         this.labels = scene.add.container(x, y);
         this.labels.setDepth(LABEL_DEPTH);
+        this.bubbles = scene.add.container(x, y);
+        this.bubbles.setDepth(BUBBLE_DEPTH);
         this.updateDepth();
         this.body = scene.physics.add.sprite(0, 0, "penguin", "penguin/body/0");
         this.overlay = scene.physics.add.sprite(0, 0, "penguin", "penguin/overlay/0");
@@ -124,6 +128,7 @@ export class Penguin {
 
         this.penguinContainer.visible = visible;
         this.labels.visible = visible;
+        this.bubbles.visible = visible;
         this.body.input.enabled = visible;
     }
 
@@ -292,6 +297,7 @@ export class Penguin {
         this.walkingPuffle.destroy();
         this.penguinContainer.destroy();
         this.labels.destroy();
+        this.bubbles.destroy();
         this.penguinContainer = null;
     }
 
@@ -304,13 +310,12 @@ export class Penguin {
     }
 
     sendChat(text) {
-        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG), getDisplayName(this.username), text.split("|").join(" "));
-
         this.chatParts = text.split("|");
         this.showChatPart(0);
     }
 
     showChatPart(idx) {
+        addChatLogMessage(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG), getDisplayName(this.username), this.chatParts[idx]);
         this.showChatBubble(this.chatParts[idx]);
 
         if(idx < this.chatParts.length - 1) {
@@ -350,7 +355,7 @@ export class Penguin {
         this.createChatBubble(270, height, `interface_bottom_chat${bubbleType}.png`, 116, `interface_top_chat${bubbleType}.png`);
 
         this.currentChat = this.scene.add.container(0, this.getBubbleY(), [this.chatBubble, this.chat]);
-        this.labels.add(this.currentChat);
+        this.bubbles.add(this.currentChat);
     }
 
     sendChatEmoji(emoji) {
@@ -370,7 +375,7 @@ export class Penguin {
         this.emoji = this.scene.add.sprite(this.chatBubbleX, this.chatBubblePointerY - 23.6, textureKey, frame);
 
         this.currentChat = this.scene.add.container(0, this.getBubbleY(), [this.chatBubble, this.emoji]);
-        this.labels.add(this.currentChat);
+        this.bubbles.add(this.currentChat);
 
         this.destroyChat(5000);
     }
@@ -423,6 +428,7 @@ export class Penguin {
     setX(x) {
         this.penguinContainer.x = x;
         this.labels.x = x;
+        this.bubbles.x = x;
     }
 
     getY() {
@@ -432,6 +438,7 @@ export class Penguin {
     setY(y) {
         this.penguinContainer.y = y;
         this.labels.y = y;
+        this.bubbles.y = y;
         this.updateDepth();
     }
 

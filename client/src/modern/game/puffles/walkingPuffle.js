@@ -4,6 +4,9 @@ import { getPuffleColour, getPuffleTexture, loadPuffleData, loadPuffleSprite } f
 import { showPuffleRadialMenu } from "../scenes/interfaces/puffle/radialMenuHelper";
 
 const FX = "pufflefx";
+const STILL_EMOTES = {
+    digFail: () => Math.round(Math.random() * 2) + 2
+};
 
 export class WalkingPuffle {
     constructor(penguin) {
@@ -30,8 +33,8 @@ export class WalkingPuffle {
         this.fxY = 191;
         this.coinsFrom = 14;
         this.coinsEnd = 45;
-        this.coinsTextX = 5.6;
-        this.coinsTextY = -162.3;
+        this.coinsTextX = 5;
+        this.coinsTextY = -167;
         this.ringX = 62;
         this.ringY = 4;
         this.ringWidth = 48;
@@ -262,13 +265,17 @@ export class WalkingPuffle {
     }
 
     showEmote(key) {
-        if(this.emote != null || this.holder == null || this.isBusy()) {
+        if(this.holder == null || this.isBusy()) {
             return;
         }
 
-        this.emote = this.playFx(this.holder, this.emoteX, this.emoteY, key, () => {
-            this.emote = null;
-        });
+        this.emote?.destroy();
+        const emote = this.playFx(this.holder, this.emoteX, this.emoteY, key, () => {
+            if(this.emote === emote) {
+                this.emote = null;
+            }
+        }, null, STILL_EMOTES[key]?.());
+        this.emote = emote;
     }
 
     showCoins(stage, amount) {
@@ -281,6 +288,8 @@ export class WalkingPuffle {
             fontFamily: "cpBurbankSmallBold",
             fontSize: "24px",
             color: "#67420e",
+            stroke: "#ffffff",
+            strokeThickness: 6,
             align: "center"
         });
         text.setOrigin(0.5, 0);
@@ -292,7 +301,7 @@ export class WalkingPuffle {
         effect.add(text);
     }
 
-    playFx(parent, x, y, key, callback, onFrame) {
+    playFx(parent, x, y, key, callback, onFrame, still) {
         const scene = parent.scene;
         const sprite = scene.add.sprite(x, y, "__DEFAULT");
         sprite.visible = false;
@@ -310,7 +319,7 @@ export class WalkingPuffle {
             playFrames(sprite, name, length, this.frameTime, onFrame, () => {
                 sprite.destroy();
                 callback();
-            });
+            }, still);
         });
 
         return sprite;
@@ -382,7 +391,7 @@ function placeIcon(icon, offset) {
     icon.setScale(offset[0] * icon.iconScale, offset[3] * icon.iconScale);
 }
 
-function playFrames(sprite, name, length, delay, onFrame, callback) {
+function playFrames(sprite, name, length, delay, onFrame, callback, still) {
     let idx = 0;
     const timer = sprite.scene.time.addEvent({
         delay: delay,
@@ -395,7 +404,7 @@ function playFrames(sprite, name, length, delay, onFrame, callback) {
                 return;
             }
 
-            showClipFrame(sprite, `${name}${idx}`);
+            showClipFrame(sprite, `${name}${still ?? idx}`);
             onFrame?.(idx);
         }
     });

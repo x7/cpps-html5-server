@@ -5,6 +5,7 @@ import { SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNa
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { PUFFLE_WILD_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"pufflewild_sfx_bush_0.mp3",
@@ -493,6 +494,12 @@ export class PuffleWildScene extends RoomScene {
 		// Setting all interactives sprites starts here
 		pufflewildNavButton1.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		// Setting all interactives sprites ends here
+
+		// All interactive events start here
+		pufflewildNavButton1.on("pointerup", () => {
+			walkToPoint(this, 790, 872);
+		});
+		// All interactive events end here
 
 		this.audioManager.play(PUFFLE_WILD_ROOM_MUSIC);
 

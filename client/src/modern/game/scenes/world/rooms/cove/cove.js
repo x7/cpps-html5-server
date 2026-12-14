@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { COVE_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 export class CoveScene extends RoomScene {
 	constructor() {
@@ -628,6 +629,9 @@ export class CoveScene extends RoomScene {
 
 		coveCoveCatObjBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_COVE);
+		});
+		coveWavesBtn.on("pointerup", () => {
+			walkToPoint(this, 1230, 700);
 		});
 		// All interactive events end here
 

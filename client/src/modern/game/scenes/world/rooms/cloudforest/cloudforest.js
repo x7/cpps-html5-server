@@ -5,6 +5,7 @@ import { SCENE_MAP, SCENE_ROOM_CLOUD_FOREST } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 import { showChosenPuffle, trackChosenPuffle } from "../../../closeups/rainbowadoption/rainbowadoptionHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"cloudforest_sound_119.mp3"
@@ -989,6 +990,9 @@ export class CloudForestScene extends RoomScene {
 
 		cloudforestCaveBtn.on("pointerup", () => {
 			showChosenPuffle(this, cloudforestChosenPuffle);
+		});
+		cloudforestExitBtn.on("pointerup", () => {
+			walkToPoint(this, 816, 654);
 		});
 		// All interactive events end here
 

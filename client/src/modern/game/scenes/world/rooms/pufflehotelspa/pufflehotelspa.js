@@ -6,6 +6,7 @@ import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
 import { PUFFLE_HOTEL_SPA_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"pufflehotelspa_sound_141.mp3",
@@ -977,6 +978,49 @@ export class PuffleHotelSpa extends RoomScene {
 
 		pufflehotelspaQuestButton.on("pointerup", () => {
 			onCatalogTrigger(this, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST);
+		});
+		pufflehotelspaElevatorBtn.on("pointerup", () => {
+			walkToPoint(this, 100, 422);
+		});
+
+		pufflehotelspaExercise01Btn.on("pointerup", () => {
+			walkToPoint(this, 410, 362);
+		});
+
+		pufflehotelspaExercise02Btn.on("pointerup", () => {
+			walkToPoint(this, 260, 490);
+		});
+
+		pufflehotelspaExercise03Btn.on("pointerup", () => {
+			walkToPoint(this, 520, 492);
+		});
+
+		pufflehotelspaExercise04Btn.on("pointerup", () => {
+			walkToPoint(this, 352, 572);
+		});
+
+		pufflehotelspaHairCut01Btn.on("pointerup", () => {
+			walkToPoint(this, 1034, 384);
+		});
+
+		pufflehotelspaHairCut02Btn.on("pointerup", () => {
+			walkToPoint(this, 1232, 384);
+		});
+
+		pufflehotelspaTreadmillBtn.on("pointerup", () => {
+			walkToPoint(this, 430, 728);
+		});
+
+		pufflehotelspaTreadmillBtn2.on("pointerup", () => {
+			walkToPoint(this, 176, 728);
+		});
+
+		pufflehotelspaWashChairBtn.on("pointerup", () => {
+			walkToPoint(this, 1014, 716);
+		});
+
+		pufflehotelspaWashChairBtn2.on("pointerup", () => {
+			walkToPoint(this, 1304, 714);
 		});
 		// All interactive events end here
 

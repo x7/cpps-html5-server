@@ -6,6 +6,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SNOW_FORTS_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { hitClockTarget, updateClockTower } from "./snowfortsHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"snowforts_sound_203.mp3"
@@ -110,24 +111,26 @@ export class SnowFortsScene extends RoomScene {
 		snowfortsClocktower.setDepth(100596);
 
 		// snowfortsClocktowerTimeText
-		const snowfortsClocktowerTimeText = this.add.text(1099, 174, "", {
+		const snowfortsClocktowerTimeText = this.add.text(1146, 174, "", {
 			fontFamily: "cplcd",
 			fontSize: "56px",
 			color: "#dbedf0",
-			align: "center"
+			align: "right"
 		});
-		snowfortsClocktowerTimeText.setOrigin(0.5, 0.5);
+		snowfortsClocktowerTimeText.setOrigin(1, 0.5);
 		snowfortsClocktowerTimeText.scaleY = 1.514;
 		snowfortsClocktowerTimeText.angle = 1.05;
+		snowfortsClocktowerTimeText.setDepth(100597);
 
 		// snowfortsClocktowerMeridiemText
-		const snowfortsClocktowerMeridiemText = this.add.text(1159, 160, "", {
+		const snowfortsClocktowerMeridiemText = this.add.text(1155, 145, "", {
 			fontFamily: "cplcd",
 			fontSize: "36px",
 			color: "#dbedf0"
 		});
-		snowfortsClocktowerMeridiemText.setOrigin(0, 0.5);
+		snowfortsClocktowerMeridiemText.setOrigin(0, 0);
 		snowfortsClocktowerMeridiemText.angle = -1;
+		snowfortsClocktowerMeridiemText.setDepth(100597);
 
 		// snowfortsClocktowerDayText
 		const snowfortsClocktowerDayText = this.add.text(1116, 234, "", {
@@ -139,6 +142,7 @@ export class SnowFortsScene extends RoomScene {
 		snowfortsClocktowerDayText.setOrigin(0.5, 0.5);
 		snowfortsClocktowerDayText.scaleX = 0.91;
 		snowfortsClocktowerDayText.angle = 4.3;
+		snowfortsClocktowerDayText.setDepth(100597);
 
 		// snowforts254
 		const snowforts254 = this.add.image(1284.6, 576.4, "snowforts", "DefineSprite_254");
@@ -328,6 +332,20 @@ export class SnowFortsScene extends RoomScene {
 		snowfortsRinkBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		snowfortsPlazaBtn.setInteractive({ pixelPerfect: true, useHandCursor: false });
 		// Setting all interactives sprites ends here
+
+		// All interactive events start here
+		snowfortsTownBtn.on("pointerup", () => {
+			walkToPoint(this, 160, 500);
+		});
+
+		snowfortsRinkBtn.on("pointerup", () => {
+			walkToPoint(this, 490, 400);
+		});
+
+		snowfortsPlazaBtn.on("pointerup", () => {
+			walkToPoint(this, 1370, 450);
+		});
+		// All interactive events end here
 
 		updateClockTower(snowfortsClocktowerTimeText, snowfortsClocktowerMeridiemText, snowfortsClocktowerDayText);
 		this.time.addEvent({

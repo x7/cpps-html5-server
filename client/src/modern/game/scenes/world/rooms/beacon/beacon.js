@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { BEACON_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"beacon_sfx_PlatformClose.mp3",
@@ -299,6 +300,9 @@ export class BeaconScene extends RoomScene {
 			}
 
 			beaconLightlarge305.play("beacon_lightlarge_305_off_animation_play");
+		});
+		beaconJetpackBtn.on("pointerup", () => {
+			walkToPoint(this, 1300, 620);
 		});
 		// All interactive events end here
 

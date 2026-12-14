@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_SNOW_ROOM_MUSIC } from "../../../../../audio/audioConstants";
 import { onGameTrigger } from "../../../triggers/gameTrigger";
+import { walkToPoint } from "../../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"snowdojo_sfx_BridgeBounce.mp3",
@@ -413,6 +414,14 @@ export class SnowDojoScene extends RoomScene {
 		});
 		snowdojoCardiconBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
+		});
+
+		snowdojoDojoBtn.on("pointerup", () => {
+			walkToPoint(this, 160, 740);
+		});
+
+		snowdojoGameBtn2.on("pointerup", () => {
+			walkToPoint(this, 926, 420);
 		});
 		// All interactive events end here
 

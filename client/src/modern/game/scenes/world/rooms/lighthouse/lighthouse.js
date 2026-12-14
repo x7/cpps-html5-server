@@ -4,6 +4,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_CATALOG_LIGHTHOUSE, SCENE_ROOM_BEACH, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"lighthouse_acousticGuitarTrack.mp3",
@@ -3674,6 +3675,13 @@ export class LighthouseScene extends RoomScene {
 
 		lighthouseBackground6548.on("pointerup", () => {
 			onJoinRoomTrigger(SCENE_ROOM_BEACON, 350, 810);
+		});
+		lighthouseBeachBtn.on("pointerup", () => {
+			walkToPoint(this, 470, 494);
+		});
+
+		lighthouseDrumBtn.on("pointerup", () => {
+			walkToPoint(this, 174, 450);
 		});
 		// All interactive events end here
 

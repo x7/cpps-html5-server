@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
 import { onTableClick, onTableTrigger, setupTables } from "../../tables/tableHelper";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"shipquarters_sfx_DoorClose.mp3",
@@ -5243,6 +5244,9 @@ export class ShipQuartersScene extends RoomScene {
 			shipquartersBackground90.play("shipquarters_background_90_animation_8_play");
 			shipquartersBackground90.play("shipquarters_background_90_animation_9_play");
 			shipquartersBackground90.play("shipquarters_background_90_animation_10_play");
+		});
+		shipquartersShipholdBtn.on("pointerup", () => {
+			walkToPoint(this, 180, 420);
 		});
 		// All interactive events end here
 

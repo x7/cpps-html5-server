@@ -5,6 +5,7 @@ import { SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTY
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DOJO_COURTYARD_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 export class DojoCourtYardScene extends RoomScene {
 	constructor() {
@@ -269,6 +270,9 @@ export class DojoCourtYardScene extends RoomScene {
 		});
 		dojocourtyardCardIconBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
+		});
+		dojocourtyardDojoBtn.on("pointerup", () => {
+			walkToPoint(this, 776, 580);
 		});
 		// All interactive events end here
 

@@ -6,6 +6,7 @@ import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_LIGHT_HOUSE, SCENE_ROOM_
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { BEACH_ROOM_MUSIC } from "../../../../audio/audioConstants";
+import { walkToPoint } from "../../walkHelper";
 
 export class BeachScene extends RoomScene {
 	constructor() {
@@ -318,6 +319,9 @@ export class BeachScene extends RoomScene {
 		beachBucketBtn.on("pointerover", () => {
 			const beachBucketNext = { "beach_bucket_idle_play": "beach_bucket_bucket_btn_over_1_play", "beach_bucket_bucket_btn_over_1_play": "beach_bucket_bucket_btn_over_2_play", "beach_bucket_bucket_btn_over_2_play": "beach_bucket_bucket_btn_over_3_play", "beach_bucket_bucket_btn_over_3_play": "beach_bucket_bucket_btn_over_4_play", "beach_bucket_bucket_btn_over_4_play": "beach_bucket_bucket_btn_over_5_play", "beach_bucket_bucket_btn_over_5_play": "beach_bucket_bucket_btn_over_1_play" };
 			beachBucket.play(beachBucketNext[beachBucket.anims.currentAnim ? beachBucket.anims.currentAnim.key : "beach_bucket_idle_play"]);
+		});
+		beachLightBtn.on("pointerup", () => {
+			walkToPoint(this, 440, 400);
 		});
 		// All interactive events end here
 

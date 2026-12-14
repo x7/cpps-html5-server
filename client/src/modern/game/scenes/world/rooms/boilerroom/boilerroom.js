@@ -5,6 +5,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"boilerroom_sfx_DoorClose.mp3",
@@ -303,6 +304,13 @@ export class BoilerRoomScene extends RoomScene {
 		boilerroomCab1.on("pointerout", () => {
 			boilerroomCab1.play("boilerroom_cab1_animation_2_play");
 			this.audioManager.play("boilerroom_sound_61");
+		});
+		boilerroomDanceBtn.on("pointerup", () => {
+			walkToPoint(this, 1042, 560);
+		});
+
+		boilerroomCaveBtn.on("pointerup", () => {
+			walkToPoint(this, 600, 554);
 		});
 		// All interactive events end here
 

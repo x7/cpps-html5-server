@@ -1,4 +1,5 @@
 import { ClientPenguin } from "../../penguin/clientPenguin";
+import { getWalkEnd } from "./triggers/walkingTrigger";
 
 export function walkToPoint(scene, x, y, onArrive = null) {
     const penguin = ClientPenguin.getClient();
@@ -6,6 +7,7 @@ export function walkToPoint(scene, x, y, onArrive = null) {
         return;
     }
 
+    const end = getWalkEnd(scene, penguin, x, y);
     let pose = penguin.getPose(x, y);
     if(pose === "unknown_pose" && onArrive == null) {
         return;
@@ -16,5 +18,5 @@ export function walkToPoint(scene, x, y, onArrive = null) {
     }
 
     penguin.setPose(pose, false, true);
-    scene.movementManager.moveTo(penguin, pose, x, y, onArrive);
+    scene.movementManager.moveTo(penguin, pose, end.x, end.y, onArrive);
 }

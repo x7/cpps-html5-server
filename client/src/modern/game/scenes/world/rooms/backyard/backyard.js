@@ -54,32 +54,39 @@ export class BackyardScene extends RoomScene {
 		// backyardGate
 		const backyardGate = this.add.image(152, 650.7, "backyard", "Shape_79");
 		backyardGate.setOrigin(0, 0);
+		backyardGate.setDepth(441000);
 		backyardGate.alpha = 0.001;
 
 		// backyardGateDownOverUp
 		const backyardGateDownOverUp = this.add.image(-4, 671.4, "backyard", "DefineSprite_64");
 		backyardGateDownOverUp.setOrigin(0, 0);
+		backyardGateDownOverUp.setDepth(420000);
 
 		// backyardGateDownOverUp2
 		const backyardGateDownOverUp2 = this.add.image(89.1, 624, "backyard", "DefineSprite_66");
 		backyardGateDownOverUp2.setOrigin(0, 0);
+		backyardGateDownOverUp2.setDepth(420001);
 
 		// backyardGateUp
 		const backyardGateUp = this.add.image(151.7, 650, "backyard", "DefineSprite_70");
 		backyardGateUp.setOrigin(0, 0);
+		backyardGateUp.setDepth(441000);
 
 		// backyardGateDownOver
 		const backyardGateDownOver = this.add.image(151.7, 630.3, "backyard", "DefineSprite_78");
 		backyardGateDownOver.setOrigin(0, 0);
+		backyardGateDownOver.setDepth(441000);
 		backyardGateDownOver.visible = false;
 
 		// backyardGateDownOverUp3
 		const backyardGateDownOverUp3 = this.add.image(147.3, 729.4, "backyard", "DefineSprite_76");
 		backyardGateDownOverUp3.setOrigin(0, 0);
+		backyardGateDownOverUp3.setDepth(491000);
 
 		// backyardGateDownOverUp4
 		const backyardGateDownOverUp4 = this.add.image(368.3311, 675.3168, "backyard", "DefineSprite_66");
 		backyardGateDownOverUp4.setOrigin(0, 0);
+		backyardGateDownOverUp4.setDepth(491001);
 		backyardGateDownOverUp4.scaleX = 1.1649;
 		backyardGateDownOverUp4.scaleY = 1.1296;
 		backyardGateDownOverUp4.angle = 14.9328;

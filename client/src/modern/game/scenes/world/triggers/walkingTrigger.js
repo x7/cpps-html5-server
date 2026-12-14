@@ -21,3 +21,23 @@ export function onWalkingTrigger(scene) {
         scene.movementManager.cancelMovement(client);
     }
 }
+
+export function getWalkEnd(scene, penguin, x, y) {
+    const startX = penguin.getX();
+    const startY = penguin.getY();
+    const len = Math.hypot(x - startX, y - startY);
+    if(scene.collisionMap == null || len === 0) {
+        return { x: x, y: y };
+    }
+
+    const dirX = (x - startX) / len;
+    const dirY = (y - startY) / len;
+    for(let pos = 0; pos < len; pos++) {
+        const ahead = Math.min(pos + 5, len);
+        if(!scene.collisionMap.isWalkable(startX + dirX * ahead, startY + dirY * ahead)) {
+            return { x: Math.round(startX + dirX * pos), y: Math.round(startY + dirY * pos) };
+        }
+    }
+
+    return { x: x, y: y };
+}

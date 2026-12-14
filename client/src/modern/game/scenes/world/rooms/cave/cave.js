@@ -4,6 +4,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"cave_sfx_DoorClose.mp3",
@@ -516,6 +517,13 @@ export class CaveScene extends RoomScene {
 			caveBoilerBtnUp.visible = true;
 			caveBoilerBtnDownOver.visible = false;
 			this.audioManager.play("cave_sfx_DoorClose");
+		});
+		caveBoilerBtn.on("pointerup", () => {
+			walkToPoint(this, 190, 600);
+		});
+
+		cavePlazaBtn.on("pointerup", () => {
+			walkToPoint(this, 1266, 572);
 		});
 		// All interactive events end here
 

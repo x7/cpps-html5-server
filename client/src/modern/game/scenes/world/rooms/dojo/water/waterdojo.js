@@ -7,6 +7,7 @@ import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_WATER_ROOM_MUSIC } from "../../../../../audio/audioConstants";
 import { onGameTrigger } from "../../../triggers/gameTrigger";
+import { walkToPoint } from "../../../walkHelper";
 
 const WATER_BALL_STYLE = {
 	texture: "waterdojo",
@@ -1281,6 +1282,26 @@ export class WaterDojoScene extends RoomScene {
 		});
 		waterdojoCardsBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
+		});
+
+		waterdojoSenseiBtn.on("pointerup", () => {
+			walkToPoint(this, 760, 320);
+		});
+
+		waterdojoDojohideBtn.on("pointerup", () => {
+			walkToPoint(this, 760, 770);
+		});
+
+		waterdojoGameBtn.on("pointerup", () => {
+			walkToPoint(this, 340, 550);
+		});
+
+		waterdojoGameBtn3.on("pointerup", () => {
+			walkToPoint(this, 530, 630);
+		});
+
+		waterdojoGameBtn2.on("pointerup", () => {
+			walkToPoint(this, 1180, 550);
 		});
 		// All interactive events end here
 

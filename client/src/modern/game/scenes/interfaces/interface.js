@@ -586,9 +586,19 @@ export class InterfaceScene extends BaseScene {
 		interfaceModeratorNotHovered.on("pointerout", () => {
 			interfaceModeratorNotHovered.alpha = 1;
 			interfaceModeratorHovered.visible = false;
+			this.moderatorPressed = false;
+		});
+
+		interfaceModeratorNotHovered.on("pointerdown", () => {
+			this.moderatorPressed = true;
 		});
 
 		interfaceModeratorNotHovered.on("pointerup", () => {
+			if(!this.moderatorPressed) {
+				return;
+			}
+
+			this.moderatorPressed = false;
 			if(getHasSafetyQuizReward()) {
 				this.sceneManager.launch(SCENE_INTERFACE_MODERATOR);
 				return;

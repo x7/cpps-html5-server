@@ -593,6 +593,9 @@ export class BerryMallScene extends RoomScene {
 			berrymallCostumeBtnDownOver.visible = false;
 			berrymallCostumeBtnDownOver2.visible = false;
 		});
+		berrymallPlazaBtn.on("pointerup", () => {
+			walkToPoint(this, 230, 670);
+		});
 		// All interactive events end here
 
 		this.audioManager.play(BERRY_MALL_ROOM_MUSIC);

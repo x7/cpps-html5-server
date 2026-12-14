@@ -4,6 +4,7 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_ROOM_SCHOOL, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_STADIUM } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
 	"stadium_sfx_Banner_Down.mp3",
@@ -446,6 +447,14 @@ export class StadiumScene extends RoomScene {
 			stadiumSportsBtnUp3.visible = true;
 			stadiumSportsBtnDownOver.visible = false;
 			stadiumSportsBtnDownOver2.visible = false;
+		});
+
+		stadiumFortsDoorBtn.on("pointerup", () => {
+			walkToPoint(this, 780, 260);
+		});
+
+		stadiumIglooExitBtn.on("pointerup", () => {
+			walkToPoint(this, 1432, 320);
 		});
 		// All interactive events end here
 
