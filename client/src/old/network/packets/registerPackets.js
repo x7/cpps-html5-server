@@ -22,7 +22,7 @@ import { receivePlayerPacket } from "./penguin/playerPacket.js";
 import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
 import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "./penguin/mailPacket.js";
 import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffleMovePacket, receivePuffleUpdatePacket } from "./penguin/pufflePacket.js";
-import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
+import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveCardJitsuPacket, receiveCardMatchPacket, receiveGetNinjaPacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
 import { receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
@@ -73,6 +73,9 @@ const USER_PACKETS = {
     "start_waddle": receiveStartWaddlePacket,
     "sled_move": receiveSledMovePacket,
     "sled_start": receiveSledStartPacket,
+    "card_jitsu": receiveCardJitsuPacket,
+    "card_match": receiveCardMatchPacket,
+    "get_ninja": receiveGetNinjaPacket,
     ...TABLE_QUEUES
 };
 

@@ -2,12 +2,18 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_DOJO_INSTRUCTIONS, SCENE_CLOSEUP_NINJA_BELTS, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../sceneNames";
+import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_DOJO_INSTRUCTIONS, SCENE_CLOSEUP_NINJA_BELTS, SCENE_GAME_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger } from "../../triggers/gameTrigger";
+import { onWaddleTrigger, setupWaddles } from "../../waddles/waddleHelper";
+import { isNewTriggerEntry } from "../../triggers/triggerHelper";
+import { displayError } from "../../../error/errorHelper";
+import { sendGetNinjaPacket } from "../../../../../network/packets/world/waddlePacket";
 import { walkToPoint } from "../../walkHelper";
+
+const STARTER_DECK_PROMPT = "You need a deck of Cards to play.\nPlease see the Sensei first.";
 
 const ROOM_SOUNDS = [
 	"dojo_sfx_DoorFireClose.mp3",
@@ -771,19 +777,23 @@ export class DojoScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO_COURTYARD, 778, 700);
 		}]);
 		this.triggers.push([dojoWaddle200GameTrigger, () => {
-			onGameTrigger(this, "dojo_waddle200_game_trigger");
+			this.onCardWaddle(200);
+		}]);
+
+		this.triggers.push([dojoSenseiTrigger, () => {
+			onGamePromptTrigger(this, "dojo_sensei_trigger", "Would you like to talk\nto the Sensei?", SCENE_GAME_SENSEI);
 		}]);
 
 		this.triggers.push([dojoWaddle201GameTrigger, () => {
-			onGameTrigger(this, "dojo_waddle201_game_trigger");
+			this.onCardWaddle(201);
 		}]);
 
 		this.triggers.push([dojoWaddle202GameTrigger, () => {
-			onGameTrigger(this, "dojo_waddle202_game_trigger");
+			this.onCardWaddle(202);
 		}]);
 
 		this.triggers.push([dojoWaddle203GameTrigger, () => {
-			onGameTrigger(this, "dojo_waddle203_game_trigger");
+			this.onCardWaddle(203);
 		}]);
 		// Setting triggers ends here
 
@@ -1043,6 +1053,10 @@ export class DojoScene extends RoomScene {
 		});
 		// All interactive events end here
 
+		setupWaddles(this, {});
+		this.hasDeck = false;
+		sendGetNinjaPacket(true);
+
 		this.audioManager.play(DOJO_ROOM_MUSIC);
 
 		super.createContent(this);
@@ -1050,5 +1064,20 @@ export class DojoScene extends RoomScene {
 
 	update() {
 		super.update();
+	}
+
+	onNinjaData(packet) {
+		this.hasDeck = packet.hasDeck;
+	}
+
+	onCardWaddle(id) {
+		if(this.hasDeck) {
+			onWaddleTrigger(this, id);
+			return;
+		}
+
+		if(isNewTriggerEntry(this, `waddle${id}`)) {
+			displayError({ errorMessage: STARTER_DECK_PROMPT });
+		}
 	}
 }

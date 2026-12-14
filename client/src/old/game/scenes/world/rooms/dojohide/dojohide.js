@@ -1,9 +1,8 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_FIRE_PATH_NOTE, SCENE_CLOSEUP_WATER_PATH_NOTE, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
+import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_FIRE_PATH_NOTE, SCENE_CLOSEUP_WATER_PATH_NOTE, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { hidePath, isPathOpen, playPathSounds, setupPathNote, showPathNote } from './dojohideHelper.js';
 import { addHint } from '../../../hintHelper.js';
 
@@ -1632,6 +1631,10 @@ export class DojoHideoutScene extends RoomScene {
 			dojohideCardsBtnDownOver.visible = false;
 		});
 
+		dojohideCardsBtn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
+		});
+
 		dojohideGong01Btn.on("pointerup", () => {
 			dojohideGong01.play("dojohideGong01AnimationPlay");
 			this.playSound("dojohide_sound_364");
@@ -1658,10 +1661,6 @@ export class DojoHideoutScene extends RoomScene {
 
 		dojohideNinjaBtn.on("pointerup", () => {
 			this.sceneManager.launch(SCENE_CATALOG_NINJA);
-		});
-
-		dojohideCardsBtn.on("pointerup", () => {
-			showFeatureNotAdded();
 		});
 
 		dojohideGameBtn3.on("pointerup", () => {

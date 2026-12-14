@@ -148,6 +148,8 @@ import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 import { IglooScene } from "./world/rooms/igloo/igloo.js";
 import { BackyardScene } from "./world/rooms/backyard/backyard.js";
 import { SledRacingScene } from "./games/sledracing/sledracing.js";
+import { CardJitsuScene } from "./games/cardjitsu/cardjitsu.js";
+import { SenseiScene } from "./games/cardjitsu/sensei.js";
 import { FindFourScene } from "./games/findfour/findfour.js";
 import { MancalaScene } from "./games/mancala/mancala.js";
 import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
@@ -167,6 +169,8 @@ export const classScenes = {
     "hydrohopperscene": HydroHopperScene,
     "puffleroundupscene": PuffleRoundupScene,
     "sledracingscene": SledRacingScene,
+    "cardjitsuscene": CardJitsuScene,
+    "senseiscene": SenseiScene,
     "findfourscene": FindFourScene,
     "mancalascene": MancalaScene,
     "treasurehuntscene": TreasureHuntScene,

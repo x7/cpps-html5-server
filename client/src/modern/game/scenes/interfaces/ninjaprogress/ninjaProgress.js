@@ -3,7 +3,9 @@ import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
 import { CARD_PANEL, CARD_TEXTS, PANEL_TITLES, PANELS, PROGRESS_PANEL, SCROLL_LISTS, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
-import { addBoxText, addPanelTitle, addScrollTitle, createCardSlots, createProgressWindow, createScrollList, getStarterDeckSize, setPanel, showCardPage, turnCardPage } from "./ninjaProgressHelper";
+import { addBoxText, addPanelTitle, addScrollTitle, createCardSlots, createProgressWindow, createScrollList, setNinjaRank, setPanel, showCardPage, turnCardPage } from "./ninjaProgressHelper";
+import { getCardPower, preloadCardPower, toCardList } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
+import { sendGetNinjaPacket } from "../../../../network/packets/world/waddlePacket";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 
 export class InterfaceNinjaProgressScene extends BaseScene {
@@ -32,10 +34,23 @@ export class InterfaceNinjaProgressScene extends BaseScene {
             name: "cpBurbankSmallBold",
             paths: ["assets/fonts/cpBurbankSmallBold.ttf"]
         });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "ninjaprogressbelts",
+            paths: ["assets/interfaces/ninjaprogress/ninjaprogressbelts.json"]
+        });
+
+        preloadCardPower(this);
     }
 
     createContent() {
         this.panels = {};
+        this.windowProgress = {};
+        this.windows = {};
+        this.cards = [];
+        this.cardPower = getCardPower(this);
 
         if(!this.anims.exists("ninjaprogress_power_outline")) {
             this.anims.create({
@@ -85,7 +100,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.code.box, CARD_TEXTS.code.text, { font: "cpBurbankSmallBold", size: 24, color: "#f8d4ba" });
         addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.buy.box, CARD_TEXTS.buy.text, { font: "cpBurbankSmallBold", size: 24, color: "#ffffff" });
         addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.members.box, CARD_TEXTS.members.text, { font: "cpBurbankSmall", size: 20, color: "#42220f" }, "right");
-        addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.count.box, `${getStarterDeckSize()}`, { font: "cpBurbankSmallBold", size: 32, color: "#ffffff" });
+        this.cardCount = addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.count.box, "0", { font: "cpBurbankSmallBold", size: 32, color: "#ffffff" });
         this.pageCounter = addBoxText(this, ninjaprogressCardContent, CARD_TEXTS.page.box, "", { font: "cpBurbankSmallBold", size: 28, color: "#442612" });
         this.pagePrev = ninjaprogressPagePrev;
         this.pageNext = ninjaprogressPageNext;
@@ -150,6 +165,14 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         setPanel(this, PROGRESS_PANEL, true);
 
         this.sceneManager.sendToTop(SCENE_INTERFACE_NINJA_PROGRESS);
+        sendGetNinjaPacket(true);
+    }
+
+    onNinjaData(packet) {
+        this.cards = toCardList(packet.cards);
+        this.cardCount.text = String(this.cards.length);
+        setNinjaRank(this, packet.rank ?? 0, packet.progress ?? 0);
+        showCardPage(this, 1);
     }
 
     createPanelContent(panel, frame) {

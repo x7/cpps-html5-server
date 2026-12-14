@@ -1,0 +1,78 @@
+{
+    "textures": [
+        {
+            "image": "cardjitsu-icon_33-0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 401,
+                "h": 201
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "IAGs1/0",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 178,
+                        "h": 201
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 178,
+                        "h": 201
+                    },
+                    "sourceSize": {
+                        "w": 178,
+                        "h": 201
+                    }
+                },
+                {
+                    "filename": "IAGs2/0",
+                    "frame": {
+                        "x": 180,
+                        "y": 0,
+                        "w": 134,
+                        "h": 140
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 134,
+                        "h": 140
+                    },
+                    "sourceSize": {
+                        "w": 134,
+                        "h": 140
+                    }
+                },
+                {
+                    "filename": "IAGs3/0",
+                    "frame": {
+                        "x": 316,
+                        "y": 0,
+                        "w": 85,
+                        "h": 61
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 85,
+                        "h": 61
+                    },
+                    "sourceSize": {
+                        "w": 85,
+                        "h": 61
+                    }
+                }
+            ]
+        }
+    ]
+}

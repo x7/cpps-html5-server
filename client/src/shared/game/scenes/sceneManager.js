@@ -104,7 +104,12 @@ export class SceneManager {
         }
 
         this.onStop(scene);
+        this.swallowInput();
         this.game.scene.stop(sceneId);
+    }
+
+    swallowInput() {
+        this.game.input._tempSkip = true;
     }
 
     onStop(scene) {
@@ -150,6 +155,7 @@ export class SceneManager {
         }
 
         data["launchScene"] = true;
+        this.swallowInput();
         this.currentScene.scene.launch(sceneId, data);
         this.launchedScenes.add(scene);
         this.onLaunch(scene, sceneId);

@@ -18,6 +18,8 @@ import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
 import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
 import { SledRacingScene } from "./games/sledracing/sledracing.js";
+import { CardJitsuScene } from "./games/cardjitsu/cardjitsu.js";
+import { SenseiScene } from "./games/cardjitsu/sensei.js";
 import { FindFourScene } from "./games/findfour/findfour.js";
 import { MancalaScene } from "./games/mancala/mancala.js";
 import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
@@ -67,6 +69,7 @@ import { TreasureHuntHelpScene } from "./closeups/treasurehunthelp/treasurehunth
 import { CorkboardScene } from "./closeups/corkboard/corkboard.js";
 import { ClockTowerScene } from "./closeups/clocktower/clocktower.js";
 import { NinjaBeltsScene } from "./closeups/ninjabelts/ninjabelts.js";
+import { NinjaProgressScene } from "./closeups/ninjaprogress/ninjaProgress.js";
 import { DojoInstructionsScene } from "./closeups/dojoinstructions/dojoinstructions.js";
 import { FireInstructionsScene } from "./closeups/fireinstructions/fireinstructions.js";
 import { WaterInstructionsScene } from "./closeups/waterinstructions/waterinstructions.js";
@@ -175,6 +178,7 @@ export const classScenes = {
     "corkboardscene": CorkboardScene,
     "clocktowerscene": ClockTowerScene,
     "ninjabeltsscene": NinjaBeltsScene,
+    "interfaceninjaprogressscene": NinjaProgressScene,
     "dojoinstructionsscene": DojoInstructionsScene,
     "fireinstructionsscene": FireInstructionsScene,
     "waterinstructionsscene": WaterInstructionsScene,
@@ -242,6 +246,8 @@ export const classScenes = {
     "pizzatronscene": PizzatronScene,
     "puffleroundupscene": PuffleRoundupScene,
     "sledracingscene": SledRacingScene,
+    "cardjitsuscene": CardJitsuScene,
+    "senseiscene": SenseiScene,
     "findfourscene": FindFourScene,
     "mancalascene": MancalaScene,
     "treasurehuntscene": TreasureHuntScene,

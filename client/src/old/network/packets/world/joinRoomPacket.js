@@ -25,7 +25,7 @@ export function receiveJoinRoomPacket(response) {
     const roomData = packet.data;
     const client = ClientPenguin.getClient();
     const leaving = client.getCurrentRoom();
-    if(leaving != null) {
+    if(leaving != null && leaving !== roomData.room) {
         sendGatewayPacket(PACKET_LEAVE_ROOM, { "room_id": leaving });
     }
 

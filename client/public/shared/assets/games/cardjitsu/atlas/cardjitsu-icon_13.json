@@ -1,0 +1,57 @@
+{
+    "textures": [
+        {
+            "image": "cardjitsu-icon_13-0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 313,
+                "h": 199
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "IMs1/0",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 179,
+                        "h": 199
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 179,
+                        "h": 199
+                    },
+                    "sourceSize": {
+                        "w": 179,
+                        "h": 199
+                    }
+                },
+                {
+                    "filename": "IMs2/0",
+                    "frame": {
+                        "x": 181,
+                        "y": 0,
+                        "w": 132,
+                        "h": 155
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 132,
+                        "h": 155
+                    },
+                    "sourceSize": {
+                        "w": 132,
+                        "h": 155
+                    }
+                }
+            ]
+        }
+    ]
+}

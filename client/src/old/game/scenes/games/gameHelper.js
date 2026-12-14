@@ -22,7 +22,9 @@ export function hideRoom(scene) {
 
 export function showRoom(scene) {
     for(const sound of scene.pausedSounds) {
-        sound.resume();
+        if(!sound.pendingRemove) {
+            sound.resume();
+        }
     }
 
     for(const hiddenScene of scene.hiddenScenes) {

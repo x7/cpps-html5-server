@@ -1,6 +1,6 @@
 import Phaser from "phaser";
-import cardsData from "../../../gamedata/interfaces/cards.json";
-import { CARD_SLOTS, CARDS_PER_PAGE, PANEL_STATES, PANELS, SCROLL_LISTS } from "./ninjaProgressData";
+import { getCardKey, loadCardArt } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
+import { CARD_ART, CARD_BADGE, CARD_CROP, NINJA_BELTS, NINJA_PLAYED, WHITE_EDGE, CARD_SLOTS, CARDS_PER_PAGE, PANEL_STATES, PANELS, SCROLL_LISTS } from "./ninjaProgressData";
 
 const ORIGINS = { left: 0, center: 0.5, right: 1 };
 
@@ -55,14 +55,23 @@ export function createProgressWindow(scene, parent, data) {
     detailImage.setOrigin(0, 0);
     detail.add(detailImage);
 
-    addBoxText(scene, detail, data.progressBox, "0/" + data.total, { font: "cpBurbankSmall", size: data.progressSize, color: brown });
+    const progress = addBoxText(scene, detail, data.progressBox, "0/" + data.total, { font: "cpBurbankSmall", size: data.progressSize, color: brown });
+    scene.windowProgress[data.name] = progress;
     addBoxText(scene, detail, data.backBox, "Go back", { font: "cpBurbankSmallBold", size: 24, color: buttonBrown }, "right");
     detail.visible = false;
 
     parent.add([notPlayed, detail]);
 
+    const entry = { notPlayed: notPlayed, detail: detail, played: null, hasPlayed: false, showDetail: false };
+    scene.windows[data.name] = entry;
+
     if(data.name === "snow") {
         createScrollList(scene, detail, SCROLL_LISTS.snowItems);
+    }
+
+    if(data.name === "ninja") {
+        scene.beltIcons = createBeltIcons(scene, detail, pos);
+        entry.played = createNinjaPlayed(scene, parent, data);
     }
 
     const left = data.buttonBox.left;
@@ -73,10 +82,97 @@ export function createProgressWindow(scene, parent, data) {
     const corner = scene.add.zone((left + right) / 2, (top + bottom) / 2, right - left, bottom - top);
     corner.setInteractive({ useHandCursor: true });
     corner.on("pointerup", () => {
-        notPlayed.visible = !notPlayed.visible;
-        detail.visible = !detail.visible;
+        entry.showDetail = !entry.showDetail;
+        updateWindow(entry);
     });
     parent.add(corner);
+}
+
+function updateWindow(entry) {
+    const front = !entry.showDetail;
+    entry.detail.visible = entry.showDetail;
+    entry.notPlayed.visible = front && !entry.hasPlayed;
+
+    if(entry.played != null) {
+        entry.played.view.visible = front && entry.hasPlayed;
+    }
+}
+
+function createNinjaPlayed(scene, parent, data) {
+    const pos = data.position;
+    const layout = NINJA_PLAYED;
+    const view = scene.add.container(0, 0);
+
+    const bg = scene.add.image(pos.x, pos.y, "ninjaprogressbelts", "ninjaprogress/ninjaPlayed");
+    bg.setOrigin(0, 0);
+    view.add(bg);
+
+    addBoxText(scene, view, offsetBox(layout.titleBox, pos), "Next Reward", { font: "CandombeCyr", size: 24, color: "#240a03" });
+    const count = addBoxText(scene, view, offsetBox(layout.countBox, pos), "0/" + data.total, { font: "cpBurbankSmall", size: data.progressSize, color: "#240a03" });
+
+    const reward = scene.add.image(pos.x + layout.reward.x, pos.y + layout.reward.y, "ninjaprogressbelts", "ninjaprogress/bigBelt1");
+    reward.setOrigin(0.5, 0.5);
+
+    const track = scene.add.image(pos.x + layout.track.x, pos.y + layout.track.y, "ninjaprogressbelts", "ninjaprogress/barTrack");
+    track.setOrigin(0, 0);
+
+    const fill = scene.add.image(track.x + layout.fill.x, track.y + layout.fill.y, "ninjaprogressbelts", "ninjaprogress/barFill");
+    fill.setOrigin(0, 0);
+
+    const percent = scene.add.text(fill.x + layout.percent.x, fill.y + layout.percent.y, "0%", { fontFamily: "cpBurbankSmallBold", fontSize: "15px", color: "#000000" });
+    percent.setOrigin(0, 0.5);
+
+    view.add([reward, track, fill, percent]);
+    addBoxText(scene, view, data.buttonBox, "My progress", { font: "cpBurbankSmallBold", size: 20, color: "#806035" }, "right");
+    view.visible = false;
+    parent.add(view);
+
+    return { view: view, count: count, reward: reward, bar: [track, fill, percent], fill: fill, percent: percent };
+}
+
+function offsetBox(box, pos) {
+    return { left: pos.x + box.left, top: pos.y + box.top, right: pos.x + box.right, bottom: pos.y + box.bottom };
+}
+
+function setNinjaPlayed(played, rank, progress) {
+    played.count.text = rank + "/" + NINJA_BELTS.length;
+
+    const next = Math.min(rank + 1, NINJA_BELTS.length);
+    played.reward.setFrame(next >= NINJA_BELTS.length ? "ninjaprogress/bigMask" : "ninjaprogress/bigBelt" + next);
+
+    // black belts and ninjas don't earn exp, the mask comes from Sensei
+    for(const obj of played.bar) {
+        obj.visible = rank < NINJA_BELTS.length - 1;
+    }
+
+    const full = played.fill.frame.width;
+    played.fill.cropWidth = NINJA_PLAYED.fillMin + (full - NINJA_PLAYED.fillMin) * progress / 100;
+    clipImage(played.fill, played.fill.clipLeft ?? 0);
+    played.percent.text = progress + "%";
+}
+
+function createBeltIcons(scene, parent, pos) {
+    return NINJA_BELTS.map((belt, idx) => {
+        const frame = belt.frame ?? "belt" + (idx + 1);
+        const icon = scene.add.image(pos.x + belt.x, pos.y + belt.y, "ninjaprogressbelts", "ninjaprogress/" + frame);
+        icon.setOrigin(0, 0);
+        icon.visible = false;
+        parent.add(icon);
+
+        return icon;
+    });
+}
+
+export function setNinjaRank(scene, rank, progress) {
+    const entry = scene.windows.ninja;
+    scene.windowProgress.ninja.text = rank + "/" + NINJA_BELTS.length;
+    entry.hasPlayed = rank > 0 || progress > 0;
+    setNinjaPlayed(entry.played, rank, progress);
+    updateWindow(entry);
+
+    for(let idx = 0; idx < scene.beltIcons.length; idx++) {
+        scene.beltIcons[idx].visible = idx < rank;
+    }
 }
 
 export function createScrollList(scene, parent, data) {
@@ -172,6 +268,11 @@ function movePanel(scene, entry, open, duration) {
 
 function clipChildren(container, left) {
     for(const child of container.list) {
+        if(child.isBadge) {
+            child.alpha = child.x - CARD_BADGE.radius >= left ? 1 : 0;
+            continue;
+        }
+
         if(child.list != null) {
             clipChildren(child, left);
             continue;
@@ -196,7 +297,8 @@ function clipChildren(container, left) {
 function clipImage(image, left) {
     image.clipLeft = left;
 
-    const cropX = Phaser.Math.Clamp(left - image.x, 0, image.width);
+    const width = image.cropWidth ?? image.width;
+    const cropX = Phaser.Math.Clamp((left - image.x) / image.scaleX, 0, width);
     let cropY = 0;
     let cropH = image.height;
 
@@ -205,7 +307,7 @@ function clipImage(image, left) {
         cropH = Math.max(Math.min(image.height, image.view.y + image.view.height - image.y) - cropY, 0);
     }
 
-    image.setCrop(cropX, cropY, image.width - cropX, cropH);
+    image.setCrop(cropX, cropY, width - cropX, cropH);
 }
 
 export function createCardSlots(scene, parent) {
@@ -214,34 +316,46 @@ export function createCardSlots(scene, parent) {
 
     for(const rowY of CARD_SLOTS.rows) {
         for(const colX of CARD_SLOTS.columns) {
-            const outline = scene.add.sprite(origin.x + colX, origin.y + rowY, "ninjaprogress", "ninjaprogress/powerOutline01");
+            const x = origin.x + colX;
+            const y = origin.y + rowY;
+
+            const outline = scene.add.sprite(x, y, "ninjaprogress", "ninjaprogress/powerOutline01");
             outline.setOrigin(0, 0);
             outline.play("ninjaprogress_power_outline");
 
-            const card = scene.add.image(origin.x + colX, origin.y + rowY, "ninjaprogress", "ninjaprogress/card1");
+            const card = scene.add.image(x + CARD_ART.x, y + CARD_ART.y, "__MISSING");
             card.setOrigin(0, 0);
+            card.setScale(CARD_ART.scale);
 
-            parent.add([outline, card]);
-            scene.cardSlots.push({ outline: outline, card: card });
+            const badge = scene.add.container(x + CARD_BADGE.x, y + CARD_BADGE.y);
+            badge.isBadge = true;
+            const circle = scene.add.graphics();
+            circle.fillStyle(0xcccccc, 1);
+            circle.fillCircle(0, 0, CARD_BADGE.radius);
+            circle.fillStyle(0xffffff, 1);
+            circle.fillCircle(0, 0, CARD_BADGE.radius - 3);
+
+            const quantity = scene.add.text(0, 0, "", { fontFamily: "cpBurbankSmallBold", fontSize: "24px", color: "#000000" });
+            quantity.setOrigin(0.5, 0.5);
+            badge.add([circle, quantity]);
+
+            parent.add([outline, card, badge]);
+            scene.cardSlots.push({ outline: outline, card: card, badge: badge, quantity: quantity, key: null });
         }
     }
 }
 
-export function getStarterDeckSize() {
-    return cardsData.starterDeck.length;
-}
-
-function getPageCount() {
-    return Math.ceil(cardsData.starterDeck.length / CARDS_PER_PAGE);
+function getPageCount(scene) {
+    return Math.max(1, Math.ceil(scene.cards.length / CARDS_PER_PAGE));
 }
 
 export function showCardPage(scene, page) {
-    const pages = getPageCount();
+    const pages = getPageCount(scene);
     const start = (page - 1) * CARDS_PER_PAGE;
-    const cards = cardsData.starterDeck.slice(start, start + CARDS_PER_PAGE);
+    const cards = scene.cards.slice(start, start + CARDS_PER_PAGE);
 
     for(let idx = 0; idx < scene.cardSlots.length; idx++) {
-        setCardSlot(scene.cardSlots[idx], cards[idx]);
+        setCardSlot(scene, scene.cardSlots[idx], cards[idx]);
     }
 
     scene.cardPage = page;
@@ -252,28 +366,148 @@ export function showCardPage(scene, page) {
 }
 
 export function turnCardPage(scene, direction) {
-    showCardPage(scene, Phaser.Math.Clamp(scene.cardPage + direction, 1, getPageCount()));
+    showCardPage(scene, Phaser.Math.Clamp(scene.cardPage + direction, 1, getPageCount(scene)));
 }
 
-function setCardSlot(slot, cardId) {
-    slot.card.visible = cardId != null;
+function setCardSlot(scene, slot, card) {
+    slot.card.visible = false;
     slot.outline.visible = false;
+    slot.badge.visible = false;
+    slot.key = null;
 
-    if(cardId == null) {
+    if(card == null) {
         return;
     }
 
-    slot.card.setFrame("ninjaprogress/card" + cardId);
+    slot.key = getCardKey(card.id);
+    loadCardArt(scene, card.id, (key) => {
+        if(slot.key === key) {
+            slot.card.setTexture(getShadowedCard(scene, key));
+            clipImage(slot.card, slot.card.clipLeft ?? 0);
+            slot.card.visible = true;
+        }
+    });
 
-    const card = cardsData.cards[cardId];
-    if(!card.power) {
+    slot.badge.visible = card.quantity > 1;
+    slot.quantity.text = String(card.quantity);
+
+    const color = scene.cardPower[card.id];
+    if(color == null) {
         return;
     }
 
-    const hex = cardsData.colors[card.color];
     slot.outline.visible = true;
-    slot.outline.setTint(parseInt(hex.slice(1), 16));
+    slot.outline.setTint(color);
     slot.outline.setTintMode(Phaser.TintModes.FILL);
+}
+
+function getShadowedCard(scene, key) {
+    const shadowKey = key + "_modern";
+    if(scene.textures.exists(shadowKey)) {
+        return shadowKey;
+    }
+
+    const crop = CARD_CROP;
+    const src = scene.textures.get(key).getSourceImage();
+    const tex = scene.textures.createCanvas(shadowKey, crop.width + crop.shadow, crop.height + crop.shadow);
+    const ctx = tex.getContext();
+
+    const card = document.createElement("canvas");
+    card.width = crop.width;
+    card.height = crop.height;
+    const cardCtx = card.getContext("2d");
+    cardCtx.drawImage(src, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
+    removeWhiteEdge(cardCtx, crop.width, crop.height);
+
+    // shadow first, then the card on top
+    ctx.drawImage(card, crop.shadow, crop.shadow);
+    ctx.globalCompositeOperation = "source-in";
+    ctx.fillStyle = `rgba(0, 0, 0, ${crop.shadowAlpha})`;
+    ctx.fillRect(0, 0, tex.width, tex.height);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.drawImage(card, 0, 0);
+    tex.refresh();
+
+    return shadowKey;
+}
+
+function isWhite(data, idx) {
+    return Math.min(data[idx], data[idx + 1], data[idx + 2]) > WHITE_EDGE.min;
+}
+
+// old thumbnails have a white edge around the bottom right, flood it from outside the card
+function removeWhiteEdge(ctx, width, height) {
+    const img = ctx.getImageData(0, 0, width, height);
+    const data = img.data;
+    const removed = new Uint8Array(width * height);
+    const queue = [];
+
+    for(let y = 0; y < height; y++) {
+        queue.push(y * width + width - 1);
+    }
+
+    for(let x = 0; x < width; x++) {
+        queue.push((height - 1) * width + x);
+    }
+
+    while(queue.length > 0) {
+        const pos = queue.pop();
+        if(removed[pos] || !isWhite(data, pos * 4)) {
+            continue;
+        }
+
+        removed[pos] = 1;
+        data[pos * 4 + 3] = 0;
+        pushNeighbours(queue, pos, width, height);
+    }
+
+    fixFringe(data, removed, width, height);
+    ctx.putImageData(img, 0, 0);
+}
+
+function pushNeighbours(queue, pos, width, height) {
+    const x = pos % width;
+    const y = Math.floor(pos / width);
+    if(x > 0) {
+        queue.push(pos - 1);
+    }
+
+    if(y > 0) {
+        queue.push(pos - width);
+    }
+
+    if(x < width - 1) {
+        queue.push(pos + 1);
+    }
+
+    if(y < height - 1) {
+        queue.push(pos + width);
+    }
+}
+
+function fixFringe(data, removed, width, height) {
+    const off = WHITE_EDGE.inset;
+
+    for(let pos = 0; pos < width * height; pos++) {
+        const x = pos % width;
+        const y = Math.floor(pos / width);
+        if(removed[pos] || x < off || y < off || !touchesRemoved(removed, pos, width, height)) {
+            continue;
+        }
+
+        const idx = pos * 4;
+        const inner = ((y - off) * width + x - off) * 4;
+        data[idx] = data[inner];
+        data[idx + 1] = data[inner + 1];
+        data[idx + 2] = data[inner + 2];
+    }
+}
+
+function touchesRemoved(removed, pos, width, height) {
+    const near = [];
+    pushNeighbours(near, pos, width, height);
+
+    return near.some((n) => removed[n]);
 }
 
 function setPageButton(button, frame, enabled) {

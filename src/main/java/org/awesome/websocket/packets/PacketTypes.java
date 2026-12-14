@@ -64,7 +64,14 @@ public enum PacketTypes {
     GET_TABLES("get_tables"),
     JOIN_TABLE("join_table"),
     LEAVE_TABLE("leave_table"),
-    TABLE_MOVE("table_move");
+    TABLE_MOVE("table_move"),
+    CARD_READY("card_ready"),
+    CARD_MOVE("card_move"),
+    LEAVE_CARD("leave_card"),
+    GET_NINJA("get_ninja"),
+    JOIN_MATCH("join_match"),
+    LEAVE_MATCH("leave_match"),
+    JOIN_SENSEI("join_sensei");
 
     private final String packetName;
 

@@ -4,6 +4,8 @@ import org.awesome.game.friends.FriendManager;
 import org.awesome.game.world.Room;
 import org.awesome.game.puffles.PuffleManager;
 import org.awesome.game.tables.TableManager;
+import org.awesome.game.cardjitsu.CardJitsuManager;
+import org.awesome.game.cardjitsu.CardMatchmaking;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -51,6 +53,8 @@ public class Disconnect {
 
         WaddleManager.onDisconnect(world, username, messagingTemplate);
         TableManager.onDisconnect(world, username, messagingTemplate);
+        CardJitsuManager.onDisconnect(world, username);
+        CardMatchmaking.leave(world, username, messagingTemplate);
 
         messagingTemplate.convertAndSend(world.getTopic("disconnect"), Optional.of(a));
         FriendManager.clearRequests(world, username);

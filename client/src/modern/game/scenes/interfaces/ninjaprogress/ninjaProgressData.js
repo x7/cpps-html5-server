@@ -105,7 +105,31 @@ export const WINDOWS = [
     }
 ];
 
+// earned belts drawn over the faded ones in ninjaDetail, last one is the mask
+export const NINJA_BELTS = [
+    { x: 30, y: 183 }, { x: 101, y: 183 }, { x: 170, y: 183 },
+    { x: 30, y: 244 }, { x: 101, y: 244 }, { x: 170, y: 244 },
+    { x: 29, y: 306 }, { x: 101, y: 307 }, { x: 169, y: 306 },
+    { x: 94, y: 360, frame: "ninjaMask" }
+];
+
+// front of the ninja window once a game was played, relative to the window
+export const NINJA_PLAYED = {
+    titleBox: { left: 20, top: 122, right: 243, bottom: 152 },
+    countBox: { left: 20, top: 178, right: 243, bottom: 208 },
+    reward: { x: 128, y: 301 },
+    track: { x: 37, y: 415 },
+    fill: { x: 1.5, y: 1.5 },
+    fillMin: 26,
+    percent: { x: 4, y: 8 }
+};
+
 export const CARDS_PER_PAGE = 10;
+
+export const CARD_ART = { x: 17, y: 15, scale: 1.08 };
+export const CARD_CROP = { x: 18, y: 12, width: 131, height: 148, shadow: 3, shadowAlpha: 0.4 };
+export const WHITE_EDGE = { min: 200, inset: 2 };
+export const CARD_BADGE = { x: 157, y: 18, radius: 17 };
 
 export const CARD_SLOTS = {
     origin: { x: 305, y: 272 },

@@ -1,0 +1,1107 @@
+{
+    "textures": [
+        {
+            "image": "ninjaprogress-0.webp",
+            "format": "RGBA8888",
+            "size": {
+                "w": 4087,
+                "h": 2069
+            },
+            "scale": 1,
+            "frames": [
+                {
+                    "filename": "ninjaprogress/addPanel",
+                    "frame": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1520,
+                        "h": 960
+                    },
+                    "sourceSize": {
+                        "w": 1520,
+                        "h": 960
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/torii",
+                    "frame": {
+                        "x": 1522,
+                        "y": 0,
+                        "w": 1438,
+                        "h": 922
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1438,
+                        "h": 922
+                    },
+                    "sourceSize": {
+                        "w": 1438,
+                        "h": 922
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/backdrop",
+                    "frame": {
+                        "x": 0,
+                        "y": 962,
+                        "w": 1335,
+                        "h": 737
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1335,
+                        "h": 737
+                    },
+                    "sourceSize": {
+                        "w": 1335,
+                        "h": 737
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/panel",
+                    "frame": {
+                        "x": 1337,
+                        "y": 962,
+                        "w": 1168,
+                        "h": 586
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1168,
+                        "h": 586
+                    },
+                    "sourceSize": {
+                        "w": 1168,
+                        "h": 586
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/scrollTrack",
+                    "frame": {
+                        "x": 2962,
+                        "y": 0,
+                        "w": 41,
+                        "h": 425
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 41,
+                        "h": 425
+                    },
+                    "sourceSize": {
+                        "w": 41,
+                        "h": 425
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/blackBelt",
+                    "frame": {
+                        "x": 3005,
+                        "y": 0,
+                        "w": 788,
+                        "h": 217
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 788,
+                        "h": 217
+                    },
+                    "sourceSize": {
+                        "w": 788,
+                        "h": 217
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/progress",
+                    "frame": {
+                        "x": 2507,
+                        "y": 962,
+                        "w": 1073,
+                        "h": 195
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1073,
+                        "h": 195
+                    },
+                    "sourceSize": {
+                        "w": 1073,
+                        "h": 195
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_black",
+                    "frame": {
+                        "x": 3795,
+                        "y": 0,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 179
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_blue",
+                    "frame": {
+                        "x": 3582,
+                        "y": 962,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 179
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_green",
+                    "frame": {
+                        "x": 3806,
+                        "y": 962,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 179
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_purple",
+                    "frame": {
+                        "x": 0,
+                        "y": 1701,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 179
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_red",
+                    "frame": {
+                        "x": 224,
+                        "y": 1701,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 179
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 179
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_brown",
+                    "frame": {
+                        "x": 448,
+                        "y": 1701,
+                        "w": 222,
+                        "h": 178
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 178
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 178
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_orange",
+                    "frame": {
+                        "x": 672,
+                        "y": 1701,
+                        "w": 222,
+                        "h": 178
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 178
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 178
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_white",
+                    "frame": {
+                        "x": 896,
+                        "y": 1701,
+                        "w": 222,
+                        "h": 178
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 178
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 178
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/belt_yellow",
+                    "frame": {
+                        "x": 1120,
+                        "y": 1701,
+                        "w": 222,
+                        "h": 178
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 222,
+                        "h": 178
+                    },
+                    "sourceSize": {
+                        "w": 222,
+                        "h": 178
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_1",
+                    "frame": {
+                        "x": 1344,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_10",
+                    "frame": {
+                        "x": 1514,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_2",
+                    "frame": {
+                        "x": 1684,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_3",
+                    "frame": {
+                        "x": 1854,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_4",
+                    "frame": {
+                        "x": 2024,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_5",
+                    "frame": {
+                        "x": 2194,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_6",
+                    "frame": {
+                        "x": 2364,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_7",
+                    "frame": {
+                        "x": 2534,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_8",
+                    "frame": {
+                        "x": 2704,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/glow_9",
+                    "frame": {
+                        "x": 2874,
+                        "y": 1701,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 168,
+                        "h": 172
+                    },
+                    "sourceSize": {
+                        "w": 168,
+                        "h": 172
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/viewCards",
+                    "frame": {
+                        "x": 3044,
+                        "y": 1701,
+                        "w": 350,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 350,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 350,
+                        "h": 113
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/viewCardsDown",
+                    "frame": {
+                        "x": 3396,
+                        "y": 1701,
+                        "w": 350,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 350,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 350,
+                        "h": 113
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/viewCardsOver",
+                    "frame": {
+                        "x": 0,
+                        "y": 1882,
+                        "w": 350,
+                        "h": 113
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 350,
+                        "h": 113
+                    },
+                    "sourceSize": {
+                        "w": 350,
+                        "h": 113
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/logOut",
+                    "frame": {
+                        "x": 352,
+                        "y": 1882,
+                        "w": 397,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 397,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 397,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/logOutDown",
+                    "frame": {
+                        "x": 751,
+                        "y": 1882,
+                        "w": 397,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 397,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 397,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/logOutOver",
+                    "frame": {
+                        "x": 1150,
+                        "y": 1882,
+                        "w": 397,
+                        "h": 101
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 397,
+                        "h": 101
+                    },
+                    "sourceSize": {
+                        "w": 397,
+                        "h": 101
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/addCards",
+                    "frame": {
+                        "x": 1549,
+                        "y": 1882,
+                        "w": 350,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 350,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 350,
+                        "h": 84
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/addCardsDown",
+                    "frame": {
+                        "x": 1901,
+                        "y": 1882,
+                        "w": 350,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 350,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 350,
+                        "h": 84
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/addCardsOver",
+                    "frame": {
+                        "x": 2253,
+                        "y": 1882,
+                        "w": 350,
+                        "h": 84
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 350,
+                        "h": 84
+                    },
+                    "sourceSize": {
+                        "w": 350,
+                        "h": 84
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/bar",
+                    "frame": {
+                        "x": 2605,
+                        "y": 1882,
+                        "w": 1335,
+                        "h": 72
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1335,
+                        "h": 72
+                    },
+                    "sourceSize": {
+                        "w": 1335,
+                        "h": 72
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/barOpen",
+                    "frame": {
+                        "x": 0,
+                        "y": 1997,
+                        "w": 1335,
+                        "h": 72
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 1335,
+                        "h": 72
+                    },
+                    "sourceSize": {
+                        "w": 1335,
+                        "h": 72
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/barTrack",
+                    "frame": {
+                        "x": 1337,
+                        "y": 1997,
+                        "w": 600,
+                        "h": 57
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 600,
+                        "h": 57
+                    },
+                    "sourceSize": {
+                        "w": 600,
+                        "h": 57
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/addClose",
+                    "frame": {
+                        "x": 4019,
+                        "y": 0,
+                        "w": 57,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/addCloseDown",
+                    "frame": {
+                        "x": 4030,
+                        "y": 962,
+                        "w": 57,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/addCloseOver",
+                    "frame": {
+                        "x": 3748,
+                        "y": 1701,
+                        "w": 57,
+                        "h": 56
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 57,
+                        "h": 56
+                    },
+                    "sourceSize": {
+                        "w": 57,
+                        "h": 56
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/scrollDown",
+                    "frame": {
+                        "x": 3807,
+                        "y": 1701,
+                        "w": 51,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 52
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/scrollDownDown",
+                    "frame": {
+                        "x": 3860,
+                        "y": 1701,
+                        "w": 51,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 52
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/scrollDownOver",
+                    "frame": {
+                        "x": 3913,
+                        "y": 1701,
+                        "w": 51,
+                        "h": 52
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 52
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 52
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/close",
+                    "frame": {
+                        "x": 3966,
+                        "y": 1701,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/closeDown",
+                    "frame": {
+                        "x": 4019,
+                        "y": 1701,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/closeOver",
+                    "frame": {
+                        "x": 3942,
+                        "y": 1882,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/scrollUp",
+                    "frame": {
+                        "x": 3995,
+                        "y": 1882,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/scrollUpDown",
+                    "frame": {
+                        "x": 1939,
+                        "y": 1997,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/scrollUpOver",
+                    "frame": {
+                        "x": 1992,
+                        "y": 1997,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 51,
+                        "h": 51
+                    },
+                    "sourceSize": {
+                        "w": 51,
+                        "h": 51
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/barFill",
+                    "frame": {
+                        "x": 2045,
+                        "y": 1997,
+                        "w": 579,
+                        "h": 36
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 579,
+                        "h": 36
+                    },
+                    "sourceSize": {
+                        "w": 579,
+                        "h": 36
+                    }
+                },
+                {
+                    "filename": "ninjaprogress/nextBeltLabel",
+                    "frame": {
+                        "x": 2626,
+                        "y": 1997,
+                        "w": 116,
+                        "h": 20
+                    },
+                    "rotated": false,
+                    "trimmed": false,
+                    "spriteSourceSize": {
+                        "x": 0,
+                        "y": 0,
+                        "w": 116,
+                        "h": 20
+                    },
+                    "sourceSize": {
+                        "w": 116,
+                        "h": 20
+                    }
+                }
+            ]
+        }
+    ]
+}

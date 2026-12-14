@@ -1,6 +1,7 @@
 package org.awesome.game.waddles;
 
 import org.awesome.dto.Player;
+import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.websocket.packets.world.LeaveRoomPacket;
@@ -10,7 +11,11 @@ import java.util.*;
 
 public class WaddleManager {
     public static final String SLED_ROOM = "SkiHillScene";
+    public static final String DOJO_ROOM = "DojoScene";
     private static final String GAME_SLED = "sled";
+    private static final String GAME_CARD = "card";
+    private static final int MODE_MATCH = 2;
+    private static final int MODE_SENSEI = 3;
 
     private static final Map<GameWorld, WaddleWorld> worlds = new EnumMap<>(GameWorld.class);
 
@@ -21,6 +26,10 @@ public class WaddleManager {
             state.add(new Waddle(101, SLED_ROOM, GAME_SLED, 3));
             state.add(new Waddle(102, SLED_ROOM, GAME_SLED, 2));
             state.add(new Waddle(103, SLED_ROOM, GAME_SLED, 2));
+            for(int id = 200; id <= 203; id++) {
+                state.add(new Waddle(id, DOJO_ROOM, GAME_CARD, 2));
+            }
+
             worlds.put(world, state);
         }
     }
@@ -57,7 +66,7 @@ public class WaddleManager {
         broadcastWaddle(world, waddle, messagingTemplate);
 
         if(waddle.isFull()) {
-            startGame(world, waddle, room, messagingTemplate);
+            startGame(world, waddle, messagingTemplate);
         }
     }
 
@@ -134,35 +143,75 @@ public class WaddleManager {
         leaveGame(world, username, messagingTemplate);
     }
 
-    private static void startGame(GameWorld world, Waddle waddle, Room room, SimpMessagingTemplate messagingTemplate) {
+    private static void startGame(GameWorld world, Waddle waddle, SimpMessagingTemplate messagingTemplate) {
         WaddleWorld state = worlds.get(world);
         List<Player> players = waddle.empty();
-        SledGame game = new SledGame(waddle.id(), players.stream().map(Player::getUsername).toList());
+        boolean card = waddle.game().equals(GAME_CARD);
+        if(card) {
+            CardJitsuManager.createGame(world, players, messagingTemplate);
+        }
 
+        SledGame game = card ? null : new SledGame(waddle.id(), players.stream().map(Player::getUsername).toList());
         List<Map<String, Object>> list = new ArrayList<>();
         for(Player player : players) {
             state.seated().remove(player.getUsername());
-            state.games().put(player.getUsername(), game);
+            if(game != null) {
+                state.games().put(player.getUsername(), game);
+            }
 
-            Map<String, Object> info = new HashMap<>();
-            info.put("username", player.getUsername());
-            info.put("displayName", player.getDisplayName());
-            info.put("color", player.getColor());
-            info.put("hand", player.getItems().getOrDefault("hand", 0));
-            list.add(info);
+            list.add(playerInfo(player));
         }
 
         broadcastWaddle(world, waddle, messagingTemplate);
+        sendStart(world, waddle.id(), waddle.game(), MODE_MATCH, list, messagingTemplate);
+    }
 
+    public static void startCard(GameWorld world, List<Player> players, SimpMessagingTemplate messagingTemplate) {
+        CardJitsuManager.createGame(world, players, messagingTemplate);
+        sendStart(world, -1, GAME_CARD, MODE_MATCH, players.stream().map(WaddleManager::playerInfo).toList(), messagingTemplate);
+    }
+
+    public static void startSensei(GameWorld world, Player player, SimpMessagingTemplate messagingTemplate) {
+        CardJitsuManager.createSenseiGame(world, player, messagingTemplate);
+
+        Map<String, Object> sensei = new HashMap<>();
+        sensei.put("username", CardJitsuManager.SENSEI_NAME);
+        sensei.put("displayName", CardJitsuManager.SENSEI_NAME);
+        sensei.put("color", CardJitsuManager.SENSEI_COLOR);
+        sensei.put("hand", 0);
+        sensei.put("bot", true);
+        sendStart(world, -1, GAME_CARD, MODE_SENSEI, List.of(sensei, playerInfo(player)), messagingTemplate);
+    }
+
+    private static Map<String, Object> playerInfo(Player player) {
+        Map<String, Object> info = new HashMap<>();
+        info.put("username", player.getUsername());
+        info.put("displayName", player.getDisplayName());
+        info.put("color", player.getColor());
+        info.put("hand", player.getItems().getOrDefault("hand", 0));
+
+        return info;
+    }
+
+    private static void sendStart(GameWorld world, int waddleId, String game, int mode, List<Map<String, Object>> players, SimpMessagingTemplate messagingTemplate) {
         for(int seat = 0; seat < players.size(); seat++) {
-            String username = players.get(seat).getUsername();
-            Map<String, Object> start = new HashMap<>();
-            start.put("waddle", waddle.id());
-            start.put("game", waddle.game());
-            start.put("seat", seat);
-            start.put("players", list);
+            if(Boolean.TRUE.equals(players.get(seat).get("bot"))) {
+                continue;
+            }
 
-            LeaveRoomPacket.leaveRoom(world, room, username, messagingTemplate);
+            String username = (String) players.get(seat).get("username");
+            Map<String, Object> start = new HashMap<>();
+            start.put("waddle", waddleId);
+            start.put("game", game);
+            start.put("seat", seat);
+            start.put("mode", mode);
+            start.put("players", players);
+
+            Room room = world.getRoomManager().getRoomByPlayerUsername(username);
+            if(room != null) {
+                LeaveRoomPacket.leaveRoom(world, room, username, messagingTemplate);
+            }
+
             messagingTemplate.convertAndSendToUser(world.getUser(username), "/queue/start_waddle", start);
         }
     }
