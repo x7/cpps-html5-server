@@ -93,8 +93,16 @@ function findSafeMessage(list, id) {
 }
 
 export function showCrosshair() {
+    setCrosshairVisible(true);
+}
+
+export function hideCrosshair() {
+    setCrosshairVisible(false);
+}
+
+function setCrosshairVisible(visible) {
     const ui = getSceneManager().get(SCENE_INTERFACE);
-    ui.crosshair.visible = true;
+    ui.crosshair.visible = visible;
 }
 
 export function moveCrosshair(crosshair, x, y) {

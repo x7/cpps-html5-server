@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene.js";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes.js";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper.js";
-import { hasDoubleCoins } from "../../../../../shared/game/minigames/minigames.js";
+import { fitTitle, hasDoubleCoins } from "../../../../../shared/game/minigames/minigames.js";
 import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper.js";
 import { ClientPenguin } from "../../../penguin/clientPenguin.js";
 import { SCENE_END_GAME, SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_PET_SHOP } from "../../sceneNames.js";
@@ -15,6 +15,7 @@ const AMOUNT_X = 942.95;
 const ASCENT = 0.95;
 const DESCENT = 0.25;
 const LEADING = 4;
+const TITLE_WIDTH = 760;
 
 function getFlashMetrics(size) {
     return { ascent: Math.round(size * ASCENT), descent: Math.round(size * DESCENT), fontSize: Math.round(size * (ASCENT + DESCENT)) };
@@ -112,6 +113,7 @@ export class EndGameScene extends BaseScene {
 
         // endTitle
         const endTitle = this.addLabel(760, 153.5, this.minigame.name, 52, { shadow: SHADOW_TITLE, blur: 5 });
+        fitTitle(endTitle, TITLE_WIDTH);
 
         // endClose
         const endClose = this.add.image(1200, 82, "endgame", "close");

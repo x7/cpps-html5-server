@@ -1,5 +1,5 @@
 import { SCENE_INTERFACE } from "../scenes/sceneNames";
-import { toggleSnowballCrosshair } from "../scenes/interfaces/interfaceHelper";
+import { isEmojiKey, toggleSnowballCrosshair } from "../scenes/interfaces/interfaceHelper";
 import { PENGUIN_DANCE_DEFAULT, PENGUIN_DANCE_WAVE } from "../../animations/animationKeys";
 import { isTypingInText } from "./textFocus";
 
@@ -9,7 +9,7 @@ export class RoomKeyPressed {
         this.penguin = penguin;
 
         scene.input.keyboard.on('keydown-S', (event) => {
-            if(event.repeat || !this.canUseShortcuts()) {
+            if(!this.canUseKey(event)) {
                 return;
             }
 
@@ -29,11 +29,7 @@ export class RoomKeyPressed {
 
         // T shows the snowball crosshair like the original
         scene.input.keyboard.on('keydown-T', (event) => {
-            if(event.repeat) {
-                return;
-            }
-
-            if(!this.canUseShortcuts()) {
+            if(!this.canUseKey(event)) {
                 return;
             }
 
@@ -43,15 +39,24 @@ export class RoomKeyPressed {
             }
 
             toggleSnowballCrosshair(interfaceScene);
+            interfaceScene.crosshairKeyTime = event.timeStamp;
         });
     }
 
     playAnimationKey(event, animationKey) {
-        if(event.repeat || !this.canUseShortcuts()) {
+        if(!this.canUseKey(event)) {
             return;
         }
 
         this.penguin.playEmote(animationKey);
+    }
+
+    canUseKey(event) {
+        if(event.repeat || isEmojiKey(this.scene.sceneManager.get(SCENE_INTERFACE), event)) {
+            return false;
+        }
+
+        return this.canUseShortcuts();
     }
 
     canUseShortcuts() {

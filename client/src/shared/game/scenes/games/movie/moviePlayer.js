@@ -1,14 +1,31 @@
 import Phaser from "phaser";
-import { uiData, movieData } from "./pizzatronData.js";
-import { groupKey } from "./pizzatronHelper.js";
 
 const IDENTITY = [1, 0, 0, 1, 0, 0];
 const EMPTY_BOX = null;
-const DYNAMIC = 16384;
+export const DYNAMIC = 16384;
 const EMPTY_TIMELINE = { states: [new Map()], total: 1, labels: {}, sounds: {}, stops: new Set() };
 const timelines = new Map();
 const alphaMaps = new Map();
 let placeCounter = 1;
+let uiData = null;
+let movieData = null;
+let assetKey = "";
+
+export function useMovie(ui, movie, key) {
+    uiData = ui;
+    assetKey = key;
+    if(movieData === movie) {
+        return;
+    }
+
+    movieData = movie;
+    timelines.clear();
+    alphaMaps.clear();
+}
+
+function groupKey(group) {
+    return assetKey + group;
+}
 
 // timelines
 
@@ -41,13 +58,17 @@ function getTimeline(spriteKey) {
     const timeline = {
         states: states,
         total: states.length,
-        labels: raw.labels ?? {},
+        labels: lowerKeys(raw.labels ?? {}),
         sounds: raw.sounds ?? {},
         stops: new Set(raw.stops ?? [])
     };
     timelines.set(spriteKey, timeline);
 
     return timeline;
+}
+
+function lowerKeys(labels) {
+    return Object.fromEntries(Object.entries(labels).map(([name, frame]) => [name.toLowerCase(), frame]));
 }
 
 function applyPlacement(state, placement, frame) {
@@ -69,7 +90,7 @@ function applyPlacement(state, placement, frame) {
 
 function pickFields(placement) {
     const fields = {};
-    for(const field of ["c", "m", "cx", "r", "n", "cd", "b"]) {
+    for(const field of ["c", "m", "cx", "r", "n", "cd", "b", "gl"]) {
         if(placement[field] != null) {
             fields[field] = placement[field];
         }
@@ -146,6 +167,8 @@ function createClip(movie, parent, entry, depth) {
         ratio: entry.r ?? 0,
         clipDepth: entry.cd ?? null,
         body: entry.b === 1,
+        glow: entry.gl === 1,
+        tint: null,
         dynamic: entry.dynamic === true,
         scripted: false,
         removed: false,
@@ -194,12 +217,20 @@ function setupClip(clip) {
     if(clip.kind === "text") {
         clip.field = movieData.texts[clip.key];
         clip.text = clip.field.text;
+        initFieldVar(clip);
 
         return;
     }
 
     if(clip.kind === "button") {
         setupButton(clip);
+    }
+}
+
+function initFieldVar(clip) {
+    const name = clip.field.var;
+    if(name != null && clip.parent.vars[name] === undefined) {
+        clip.parent.vars[name] = clip.text;
     }
 }
 
@@ -336,7 +367,7 @@ function removeClip(clip) {
     }
 }
 
-function runQueue(movie) {
+export function runQueue(movie) {
     // TODO: actions that keep queueing each other would spin here, the swf never does that
     while(movie.queue.length > 0) {
         const action = movie.queue.shift();
@@ -460,7 +491,7 @@ export function nextFrame(clip) {
 
 function resolveFrame(clip, frame) {
     if(typeof frame === "string") {
-        return getTimeline(clip.sprite).labels[frame] ?? clip.frame;
+        return getTimeline(clip.sprite).labels[frame.toLowerCase()] ?? clip.frame;
     }
 
     return frame;
@@ -593,17 +624,39 @@ export function removeMovieClip(clip) {
     siblings.splice(siblings.indexOf(clip), 1);
 }
 
+function detach(clip) {
+    if(clip.dynamic) {
+        return;
+    }
+
+    clip.parent.detached.add(clip.placeId);
+    clip.dynamic = true;
+}
+
+export function swapToDepth(clip, depth) {
+    if(clip?.parent == null || !Number.isFinite(depth)) {
+        return;
+    }
+
+    const realDepth = depth + DYNAMIC;
+    const other = clip.parent.children.find((child) => child.depth === realDepth);
+    if(other != null && other !== clip) {
+        swapDepths(clip, other);
+        return;
+    }
+
+    detach(clip);
+    clip.depth = realDepth;
+    sortChildren(clip.parent.children);
+}
+
 export function swapDepths(clip, target) {
     if(clip == null || target == null || clip.parent !== target.parent) {
         return;
     }
 
-    for(const moved of [clip, target]) {
-        if(!moved.dynamic) {
-            moved.parent.detached.add(moved.placeId);
-            moved.dynamic = true;
-        }
-    }
+    detach(clip);
+    detach(target);
 
     const depth = clip.depth;
     clip.depth = target.depth;
@@ -626,7 +679,7 @@ export function getChild(clip, path) {
     return current;
 }
 
-function findNamedChild(clip, name) {
+export function findNamedChild(clip, name) {
     let found = null;
     for(const child of clip.children) {
         if(child.name === name) {
@@ -635,6 +688,27 @@ function findNamedChild(clip, name) {
     }
 
     return found;
+}
+
+export function getMouse(clip) {
+    const { x, y } = clip.movie.mouse;
+    const inverse = invert(worldMatrix(clip));
+
+    return [inverse[0] * x + inverse[2] * y + inverse[4], inverse[1] * x + inverse[3] * y + inverse[5]];
+}
+
+export function getSize(clip) {
+    const box = collectBounds(clip, clip.matrix, EMPTY_BOX);
+
+    return box == null ? [0, 0] : [box[2] - box[0], box[3] - box[1]];
+}
+
+export function hasFrame(clip, frame) {
+    if(typeof frame === "string") {
+        return getTimeline(clip.sprite).labels[frame.toLowerCase()] != null;
+    }
+
+    return frame >= 1;
 }
 
 function getProps(clip) {
@@ -773,6 +847,9 @@ export function setText(clip, value) {
     }
 
     clip.text = value;
+    if(clip.field?.var != null) {
+        clip.parent.vars[clip.field.var] = value;
+    }
 }
 
 function worldMatrix(clip) {
@@ -932,6 +1009,10 @@ function pieceAlpha(clip, inverse, x, y) {
     const info = piece.bands[band];
     const localX = inverse[0] * x + inverse[2] * y + inverse[4];
     const localY = inverse[1] * x + inverse[3] * y + inverse[5];
+    if(!clip.movie.scene.textures.exists(groupKey(piece.g))) {
+        return 0;
+    }
+
     const map = getAlphaMap(clip.movie.scene, groupKey(piece.g), `${key}/${band}`);
     const pixelX = Math.floor((localX - info.x) * info.res);
     const pixelY = Math.floor((localY - info.y) * info.res);
@@ -1080,7 +1161,7 @@ export function createMovieView(scene, parent) {
     const container = scene.add.container(0, 0);
     parent.add(container);
 
-    return { scene: scene, container: container, slots: [], maskGroups: new Map(), missing: new Set(), used: new Set() };
+    return { scene: scene, container: container, slots: [], maskGroups: new Map(), tintGroups: new Map(), missing: new Set(), used: new Set() };
 }
 
 export function renderMovie(movie, bodyColor) {
@@ -1090,22 +1171,24 @@ export function renderMovie(movie, bodyColor) {
     const scale = uiData.stageScale;
     const screen = [0, 0, uiData.width, uiData.height];
     movie.hitList = [];
-    collectItems(movie, movie.root, [scale, 0, 0, scale, 0, 0], { alpha: 1, effect: null, body: false, mask: null, shape: null, screen: screen }, items);
+    collectItems(movie, movie.root, [scale, 0, 0, scale, 0, 0], { alpha: 1, effect: null, body: false, mask: null, shape: null, tint: null, outline: false, screen: screen }, items);
 
     const view = movie.view;
     const ordered = [];
     const shown = new Set();
     const groups = new Set();
     let slotIndex = 0;
+    startTintGroups(view);
     for(const item of items) {
+        const list = item.tint == null ? ordered : getTintList(view, item.tint, ordered);
         if(item.clip != null) {
-            ordered.push(applyText(movie, item));
+            list.push(applyText(movie, item));
             shown.add(item.clip);
             continue;
         }
 
         if(item.shape != null) {
-            addMaskedLeaf(view, item, bodyColor, groups, ordered);
+            addMaskedLeaf(view, item, bodyColor, groups, list);
             continue;
         }
 
@@ -1115,7 +1198,7 @@ export function renderMovie(movie, bodyColor) {
 
         const slot = view.slots[slotIndex++];
         applyLeaf(view, slot, item, bodyColor);
-        ordered.push(slot.holder);
+        list.push(slot.holder);
     }
 
     for(let i = slotIndex; i < view.slots.length; i++) {
@@ -1131,8 +1214,64 @@ export function renderMovie(movie, bodyColor) {
     }
 
     finishMaskGroups(view, groups, ordered);
+    finishTintGroups(view, ordered);
     view.container.list.length = 0;
     view.container.list.push(...ordered);
+}
+
+// colour transforms on a whole clip
+
+function startTintGroups(view) {
+    for(const group of view.tintGroups.values()) {
+        group.used = false;
+        group.container.list.length = 0;
+    }
+}
+
+function getTintList(view, clip, ordered) {
+    const group = view.tintGroups.get(clip) ?? createTintGroup(view, clip);
+    if(!group.used) {
+        group.used = true;
+        group.filter.colorMatrix.set(tintMatrix(clip.tint));
+        group.container.setVisible(true);
+        ordered.push(group.container);
+    }
+
+    return group.container.list;
+}
+
+function createTintGroup(view, clip) {
+    const container = view.scene.add.container(0, 0);
+    view.container.add(container);
+    container.enableFilters();
+
+    const group = { container: container, filter: container.filters.external.addColorMatrix(), used: false };
+    view.tintGroups.set(clip, group);
+
+    return group;
+}
+
+function tintMatrix(tint) {
+    const [red, green, blue] = tint.mult;
+    const [redAdd, greenAdd, blueAdd] = tint.add;
+
+    return [red, 0, 0, 0, redAdd, 0, green, 0, 0, greenAdd, 0, 0, blue, 0, blueAdd, 0, 0, 0, 1, 0];
+}
+
+function finishTintGroups(view, ordered) {
+    for(const [clip, group] of view.tintGroups) {
+        if(clip.removed) {
+            group.container.list.length = 0;
+            group.container.destroy();
+            view.tintGroups.delete(clip);
+            continue;
+        }
+
+        if(!group.used) {
+            group.container.setVisible(false);
+            ordered.push(group.container);
+        }
+    }
 }
 
 // shape masks
@@ -1220,11 +1359,17 @@ function collectItems(movie, clip, matrix, context, items) {
         body: context.body || clip.body,
         mask: context.mask,
         shape: context.shape,
+        tint: clip.tint == null ? context.tint : clip,
+        outline: context.outline,
         screen: context.screen
     };
 
-    const collectors = { sprite: collectSprite, button: collectButton, text: collectText, leaf: collectLeaf };
-    collectors[clip.kind](movie, clip, world, inner, items);
+    const collect = { sprite: collectSprite, button: collectButton, text: collectText, leaf: collectLeaf }[clip.kind];
+    if(clip.glow && !context.outline) {
+        collect(movie, clip, world, Object.assign({}, inner, { outline: true }), items);
+    }
+
+    collect(movie, clip, world, inner, items);
 }
 
 function collectSprite(movie, clip, world, context, items) {
@@ -1300,7 +1445,11 @@ function collectButton(movie, clip, world, context, items) {
 }
 
 function collectText(movie, clip, world, context, items) {
-    items.push({ clip: clip, matrix: world, alpha: context.alpha });
+    if(context.outline) {
+        return;
+    }
+
+    items.push({ clip: clip, matrix: world, alpha: context.alpha, tint: context.tint });
 }
 
 function collectLeaf(movie, clip, world, context, items) {
@@ -1310,7 +1459,12 @@ function collectLeaf(movie, clip, world, context, items) {
         return;
     }
 
-    items.push({ key: key, matrix: world, alpha: context.alpha, effect: context.effect, body: context.body, mask: context.mask, shape: context.shape });
+    const leaf = { key: key, matrix: world, alpha: context.alpha, effect: context.effect, body: context.body, mask: context.mask, shape: context.shape, tint: context.tint };
+    if(context.outline) {
+        Object.assign(leaf, { key: key + "g", effect: null, body: false });
+    }
+
+    items.push(leaf);
 }
 
 function isOffscreen(box, screen) {
@@ -1425,7 +1579,7 @@ function pickBand(piece, scale) {
 
 function applyLeaf(view, slot, leaf, bodyColor) {
     const piece = movieData.pieces[leaf.key];
-    if(piece == null || leaf.alpha <= 0) {
+    if(piece == null || piece.hit || leaf.alpha <= 0) {
         slot.holder.setVisible(false);
         return;
     }
@@ -1527,7 +1681,7 @@ export function listGroups() {
 export function releaseGroup(movie, group) {
     const textureKey = groupKey(group);
     for(const slot of movie.view.slots) {
-        if(slot.image.texture.key === textureKey) {
+        if(slot.image.active && slot.image.texture.key === textureKey) {
             slot.image.setTexture("__DEFAULT");
             slot.holder.setVisible(false);
         }
@@ -1549,7 +1703,8 @@ function applyText(movie, item) {
     const field = clip.field;
     const parts = decompose(item.matrix);
     const fontScale = Math.max(0.25, Math.round(Math.abs(parts.scaleY) * 4) / 4);
-    const label = clip.textObject ?? createText(movie, clip);
+    const holder = clip.textObject ?? createText(movie, clip);
+    const label = holder.first;
     if(label.fontScale !== fontScale) {
         setTextScale(label, field, fontScale);
     }
@@ -1563,15 +1718,21 @@ function applyText(movie, item) {
     const anchors = { left: [x0 + 2, 0], right: [x1 - 2, 1], center: [(x0 + x1) / 2, 0.5], justify: [x0 + 2, 0] };
     const [localX, originX] = anchors[field.align];
     const localY = y0 + 2;
-    const matrix = item.matrix;
+    const { matrix } = item;
+    const cos = Math.cos(parts.inner);
+    const sin = Math.sin(parts.inner);
     label.setOrigin(originX, 0);
-    label.setPosition(matrix[0] * localX + matrix[2] * localY + matrix[4], matrix[1] * localX + matrix[3] * localY + matrix[5]);
-    label.setScale(parts.scaleX / fontScale, parts.scaleY / fontScale);
-    label.setRotation(parts.outer + parts.inner);
+    label.setPosition(cos * localX - sin * localY, sin * localX + cos * localY);
+    label.setRotation(parts.inner);
+    label.setScale(1 / fontScale);
     label.setAlpha(Math.min(1, item.alpha));
-    label.setVisible(true);
 
-    return label;
+    holder.setPosition(matrix[4], matrix[5]);
+    holder.setRotation(parts.outer);
+    holder.setScale(parts.scaleX, parts.scaleY);
+    holder.setVisible(true);
+
+    return holder;
 }
 
 function readFieldText(movie, clip) {
@@ -1590,11 +1751,12 @@ function createText(movie, clip) {
         align: field.align === "justify" ? "left" : field.align
     });
     label.fontScale = 0;
-    movie.view.container.add(label);
+    const holder = movie.scene.add.container(0, 0, [label]);
+    movie.view.container.add(holder);
     movie.texts.add(clip);
-    clip.textObject = label;
+    clip.textObject = holder;
 
-    return label;
+    return holder;
 }
 
 function setTextScale(label, field, fontScale) {

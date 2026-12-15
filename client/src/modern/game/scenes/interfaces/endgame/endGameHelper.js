@@ -1,7 +1,7 @@
 import { hasDoubleCoins } from "../../../../../shared/game/minigames/minigames.js";
 import stampsData from "../../../gamedata/interfaces/stamps.json";
 
-const LOGOS = ["aqua", "astro", "beans", "bitsandbolts", "cannon", "card", "cart", "dancing", "fire", "fish", "four", "hydro", "igloo_card", "jetpack", "mancala", "mixmaster", "pizzatron", "pufflescape", "rescue", "roundup", "sled", "smoothie", "spydrills", "systemdefend", "thinice", "treasurehunt", "water", "waves"];
+const LOGOS = ["aqua", "astro", "beans", "bitsandbolts", "cannon", "card", "cart", "dancing", "fire", "fish", "four", "hydro", "igloo_card", "jetpack", "mancala", "mixmaster", "pizzatron", "pufflescape", "rescue", "roundup", "sled", "smoothie", "spydrills", "systemdefend", "thinice", "treasurehunt", "water", "waves", "mypuffle", "burntoutbulbs", "limegreendojo"];
 
 const MAIN = {
     both: { logo: [760, 121.7], close: [1200, 82], title: 97.5, done: 686.1, spend: 508.5, shop: { clothes: [487.7, 607.8], pet: [761.3, 605.5], igloo: [1026.8, 607.9] }, shopText: [644.2, 643.7, 643.7] },

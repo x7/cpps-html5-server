@@ -58,6 +58,9 @@ export const SCENE_INTERFACE_STAMP_BOOK = "InterfaceStampBookScene";
 export const SCENE_INTERFACE_MAIL = "InterfaceMailScene";
 export const SCENE_INTERFACE_POSTCARDS = "InterfacePostcardsScene";
 export const SCENE_INTERFACE_NEWSPAPER = "InterfaceNewspaperScene";
+export const SCENE_INTERFACE_LIBRARY = "LibraryScene";
+export const SCENE_INTERFACE_BOOK = "BookScene";
+export const SCENE_INTERFACE_NEWS_ARCHIVE = "NewsArchiveScene";
 export const SCENE_IGLOO_EDITOR = "IglooEditorScene";
 export const SCENE_INTERFACE_IGLOO_MAP = "InterfaceIglooMapScene";
 export const SCENE_INTERFACE_BACKYARD_INFO = "InterfaceBackyardInfoScene";
@@ -154,8 +157,12 @@ export const SCENE_GAME_CATCHIN_WAVES = "CatchinWavesScene";
 export const SCENE_GAME_PUFFLE_RESCUE = "PuffleRescueScene";
 export const SCENE_GAME_JET_PACK_ADVENTURE = "JetPackAdventureScene";
 export const SCENE_GAME_PIZZATRON = "PizzatronScene";
+export const SCENE_GAME_MY_PUFFLE = "MyPuffleScene";
+export const SCENE_GAME_BURNT_OUT_BULBS = "BurntOutBulbsScene";
+export const SCENE_GAME_LIME_GREEN_DOJO_CLEAN = "LimeGreenDojoCleanScene";
 export const SCENE_GAME_AQUA_GRABBER = "AquaGrabberScene";
 export const SCENE_END_GAME = "EndGameScene";
 export const SCENE_CLOSEUP_PENGUIN_ART = "PenguinArtScene";
+export const SCENE_CLOSEUP_MANCALA_HELP = "MancalaHelpScene";
 // Scene names end here
 

@@ -1,12 +1,5 @@
 import { setContainerInput } from '../../../../shared/game/scenes/buttonHelper.js';
 
-export function turnCloseupPage(page, prefix, step, count) {
-    const current = Number(page.frame.name.slice(prefix.length));
-    const target = Math.min(Math.max(current + step, 1), count);
-
-    page.setFrame(`${prefix}${target}`);
-}
-
 export function turnBookPage(book, step) {
     const page = Math.min(Math.max(book.page + step, 1), book.count);
     const inside = page > 1 && page < book.count;

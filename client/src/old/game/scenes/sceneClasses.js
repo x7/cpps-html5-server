@@ -18,6 +18,7 @@ import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
 import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
+import { BurntOutBulbsScene, LimeGreenDojoCleanScene, MyPuffleScene } from "./games/paintbyletters/paintbyletters.js";
 import { SledRacingScene } from "./games/sledracing/sledracing.js";
 import { CardJitsuScene } from "./games/cardjitsu/cardjitsu.js";
 import { SenseiScene } from "./games/cardjitsu/sensei.js";
@@ -41,6 +42,8 @@ import { InterfaceStampBookScene } from "./interfaces/stampbook/stampbook.js";
 import { InterfaceMailScene } from "./interfaces/mail/mail.js";
 import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
+import { BookScene, LibraryScene } from "./interfaces/library/library.js";
+import { ArchivePaperScene, NewsArchiveScene } from "./interfaces/newsarchive/newsArchive.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceBuddyScene } from "./interfaces/buddy/buddy.js";
 import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
@@ -155,6 +158,10 @@ export const classScenes = {
     "interfacemailscene": InterfaceMailScene,
     "interfacepostcardsscene": InterfacePostcardsScene,
     "interfacenewspaperscene": InterfaceNewspaperScene,
+    "libraryscene": LibraryScene,
+    "bookscene": BookScene,
+    "newsarchivescene": NewsArchiveScene,
+    "archivepaperscene": ArchivePaperScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
     "interfacebuddyscene": InterfaceBuddyScene,
     "interfacewaddlescene": InterfaceWaddleScene,
@@ -248,6 +255,9 @@ export const classScenes = {
     "pufflerescuescene": PuffleRescueScene,
     "jetpackadventurescene": JetPackAdventureScene,
     "pizzatronscene": PizzatronScene,
+    "mypufflescene": MyPuffleScene,
+    "burntoutbulbsscene": BurntOutBulbsScene,
+    "limegreendojocleanscene": LimeGreenDojoCleanScene,
     "puffleroundupscene": PuffleRoundupScene,
     "sledracingscene": SledRacingScene,
     "cardjitsuscene": CardJitsuScene,

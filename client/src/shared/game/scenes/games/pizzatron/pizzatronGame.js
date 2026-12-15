@@ -26,7 +26,7 @@ import {
     setY,
     stop,
     tickMovie
-} from "./pizzatronMovie.js";
+} from "../movie/moviePlayer.js";
 
 const HAND_DEPTH = 1000;
 const PIZZA_DEPTH = 1;

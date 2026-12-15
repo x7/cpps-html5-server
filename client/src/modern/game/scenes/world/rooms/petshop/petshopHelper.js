@@ -1,3 +1,5 @@
+import Phaser from "phaser";
+
 const PUFFLE_BOUNCES = [
     ["white", 2],
     ["purple", 2],
@@ -77,5 +79,79 @@ function continueBounce(scene, name) {
         if(puffle.eyes != null) {
             puffle.eyes.visible = true;
         }
+    });
+}
+
+export function startPuffleTubes(scene, containers) {
+    const data = scene.cache.json.get("petshoptubes-data");
+    for(let idx = 0; idx < containers.length; idx++) {
+        playTube(scene, containers[idx], data, data.tubes[idx]);
+    }
+}
+
+function playTube(scene, container, data, colours) {
+    const tube = {
+        colour: Phaser.Math.Between(0, colours.length - 1),
+        frame: 0,
+        puffle: createTubeLayer(scene, container),
+        still: createTubeLayer(scene, container)
+    };
+    showTubeFrame(scene, tube, data, colours[tube.colour]);
+
+    scene.time.addEvent({
+        delay: 1000 / 24,
+        loop: true,
+        callback: () => {
+            tube.frame++;
+            if(tube.frame >= colours[tube.colour].frames.length) {
+                tube.colour = (tube.colour + Phaser.Math.Between(1, colours.length - 1)) % colours.length;
+                tube.frame = 0;
+            }
+
+            showTubeFrame(scene, tube, data, colours[tube.colour]);
+        }
+    });
+}
+
+function createTubeLayer(scene, container) {
+    const layer = { holder: scene.add.container(0, 0), images: [], shown: -1 };
+    container.add(layer.holder);
+
+    return layer;
+}
+
+function showTubeFrame(scene, tube, data, colour) {
+    placePiece(tube.puffle.holder, data.paths[colour.path][tube.frame]);
+    drawTubeLayer(scene, tube.puffle, data.states, colour.frames[tube.frame]);
+    drawTubeLayer(scene, tube.still, data.states, colour.still);
+}
+
+function placePiece(piece, [x, y, rotation, scaleX, scaleY]) {
+    piece.setPosition(x, y);
+    piece.setRotation(rotation);
+    piece.setScale(scaleX, scaleY);
+}
+
+function drawTubeLayer(scene, layer, states, state) {
+    if(layer.shown === state) {
+        return;
+    }
+
+    layer.shown = state;
+    const placements = states[state];
+    while(layer.images.length < placements.length) {
+        const image = scene.add.image(0, 0, "petshoptubes", "p0");
+        layer.holder.add(image);
+        layer.images.push(image);
+    }
+
+    layer.images.forEach((image, idx) => {
+        image.setVisible(idx < placements.length);
+    });
+
+    placements.forEach(([part, ...transform], idx) => {
+        const image = layer.images[idx];
+        image.setFrame(`p${part}`);
+        placePiece(image, transform);
     });
 }

@@ -3,7 +3,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { ASSET_KEY, ASSET_PATH, movieData, setData, uiData } from "./pizzatronData.js";
 import { groupKey, queueGroup, soundKey, startMusic, stopAllSounds } from "./pizzatronHelper.js";
 import { releaseAllGroups, render, resetGameState, startMovie, tick } from "./pizzatronGame.js";
-import { pointerDown, pointerMove, pointerUp } from "./pizzatronMovie.js";
+import { pointerDown, pointerMove, pointerUp, useMovie } from "../movie/moviePlayer.js";
 
 const UI_KEY = ASSET_KEY + "ui";
 const MOVIE_KEY = ASSET_KEY + "movie";
@@ -54,6 +54,7 @@ export class PizzatronScene extends BaseScene {
             setData(this.cache.json.get(UI_KEY), this.cache.json.get(MOVIE_KEY));
         }
 
+        useMovie(uiData, movieData, ASSET_KEY);
         this.closed = false;
         this.bodyColor = this.getBodyColor();
         this.tickAccumulator = 0;

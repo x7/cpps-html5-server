@@ -2,7 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_BOOK_ROOM, SCENE_CLOSEUP_PENGUIN_ART, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
+import { SCENE_BOOK_ROOM, SCENE_CLOSEUP_MANCALA_HELP, SCENE_CLOSEUP_PENGUIN_ART, SCENE_INTERFACE_LIBRARY, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { preloadTables } from "../../../../../../shared/game/tables/roomTables.js";
@@ -698,6 +698,12 @@ export class BookRoomScene extends RoomScene {
 			bookroomBook2BtnDownOver2.visible = false;
 			this.audioManager.play("bookroom_sfx_BookClose");
 		});
+		bookroomBook1Btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_LIBRARY);
+		});
+		bookroomBook2Btn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_LIBRARY);
+		});
 
 		bookroomGameBtn.on("pointerup", () => {
 			onTableClick(this, 101);
@@ -716,15 +722,7 @@ export class BookRoomScene extends RoomScene {
 		});
 
 		bookroomMancalaBtn.on("pointerup", () => {
-			// TODO: showContent("mancala_help")
-		});
-
-		bookroomBook1Btn.on("pointerup", () => {
-			// TODO: showContent("library")
-		});
-
-		bookroomBook2Btn.on("pointerup", () => {
-			// TODO: showContent("library")
+			this.sceneManager.launch(SCENE_CLOSEUP_MANCALA_HELP);
 		});
 
 		bookroomArtframesBtn.on("pointerup", () => {

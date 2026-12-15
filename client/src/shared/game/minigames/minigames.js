@@ -12,6 +12,9 @@ const MINIGAMES = {
     PizzatronScene: { room: 910, name: "Pizzatron 3000", logo: "pizzatron" },
     CatchinWavesScene: { room: 912, name: "Catchin' Waves", logo: "waves" },
     AquaGrabberScene: { room: 916, name: "Aqua Grabber", logo: "aqua" },
+    MyPuffleScene: { room: 917, name: "Paint By Letters: My Puffle", logo: "mypuffle" },
+    BurntOutBulbsScene: { room: 918, name: "Paint By Letters: Burnt out Bulbs", logo: "burntoutbulbs" },
+    LimeGreenDojoCleanScene: { room: 919, name: "Paint By Letters: Lime Green Dojo Clean", logo: "limegreendojo" },
     PuffleRescueScene: { room: 949, name: "Puffle Rescue", logo: "rescue" },
     DanceContestScene: { room: 952, name: "Dance Contest", logo: "dancing" },
     PuffleLaunchScene: { room: 955, name: "Puffle Launch", logo: "cannon" },
@@ -60,4 +63,8 @@ export function isJustCompleted(packet) {
 
 export function hasDoubleCoins(packet) {
     return packet.totalGameStamps > 0 && packet.gameStamps === packet.totalGameStamps;
+}
+
+export function fitTitle(title, maxWidth) {
+    title.setScale(Math.min(1, maxWidth / title.width));
 }

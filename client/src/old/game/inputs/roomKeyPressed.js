@@ -1,5 +1,6 @@
 import { getSceneManager } from "../../main.js";
-import { sendEmote, showCrosshair } from "../scenes/interfaces/interfaceHelper.js";
+import { isEmoteChord } from "../../../shared/game/inputs/emoteChord.js";
+import { hideCrosshair, sendEmote, showCrosshair } from "../scenes/interfaces/interfaceHelper.js";
 import { CONTENT_SCENES } from "../scenes/loading/loadingpopup/loadingPopupHelper.js";
 
 const ACTION_KEYS = {
@@ -61,7 +62,7 @@ export class RoomKeyPressed {
                 return;
             }
 
-            this.onKeyDown(event.code);
+            this.onKeyDown(event);
         };
 
         window.addEventListener("keydown", onKeyDown);
@@ -70,15 +71,16 @@ export class RoomKeyPressed {
         });
     }
 
-    onKeyDown(code) {
-        if(this.waitingForEmote) {
-            this.waitingForEmote = false;
-            sendEmote(EMOTE_KEYS[code]);
+    onKeyDown(event) {
+        const code = event.code;
+        if(code == "KeyE") {
+            this.startEmote(event);
             return;
         }
 
-        if(code == "KeyE") {
-            this.waitingForEmote = true;
+        if(this.waitingForEmote) {
+            this.waitingForEmote = false;
+            sendEmote(EMOTE_KEYS[code]);
             return;
         }
 
@@ -90,6 +92,7 @@ export class RoomKeyPressed {
 
         if(code == "KeyT") {
             showCrosshair();
+            this.crosshairKeyTime = event.timeStamp;
             return;
         }
 
@@ -104,6 +107,16 @@ export class RoomKeyPressed {
         }
 
         sendEmote(QUICK_EMOTE_KEYS[code]);
+    }
+
+    startEmote(event) {
+        if(isEmoteChord(this.crosshairKeyTime, event)) {
+            hideCrosshair();
+            sendEmote(EMOTE_KEYS.KeyT);
+            return;
+        }
+
+        this.waitingForEmote = true;
     }
 
     canUseShortcuts() {

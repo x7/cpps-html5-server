@@ -1,9 +1,8 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB } from '../../../sceneNames.js';
+import { SCENE_INTERFACE_NEWS_ARCHIVE, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { addHint } from '../../../hintHelper.js';
 
 export class BoilerRoomScene extends RoomScene {
@@ -225,10 +224,11 @@ export class BoilerRoomScene extends RoomScene {
 
 		boilerCab1.on("pointerup", () => {
 			this.roomMouseMovement.movePlayer(824, 604);
+			this.sceneManager.launch(SCENE_INTERFACE_NEWS_ARCHIVE);
 		});
 
 		boilerArchivesBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_NEWS_ARCHIVE);
 		});
 		boilerCaveBtn.on("pointerover", () => {
 			boilerCaveBtnStates.setFrame("boilerCaveBtnStates0002");

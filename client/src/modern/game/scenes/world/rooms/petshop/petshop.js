@@ -6,7 +6,7 @@ import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_GAME_PUFFLE_LAUNCH, 
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
-import { startPuffleBounce, stopPuffleBounce } from "./petshopHelper";
+import { startPuffleBounce, startPuffleTubes, stopPuffleBounce } from "./petshopHelper";
 import { PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { walkToPoint } from "../../walkHelper";
@@ -46,6 +46,20 @@ export class PetShopScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "petshop",
 			paths: ["assets/world/rooms/petshop/petshop.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "petshoptubes",
+			paths: ["assets/world/rooms/petshop/petshoptubes.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.JSON,
+			name: "petshoptubes-data",
+			paths: ["assets/world/rooms/petshop/petshoptubes-data.json"]
 		});
 
 		this.assetManager.load({
@@ -167,6 +181,15 @@ export class PetShopScene extends RoomScene {
 		// petshopBackground420
 		const petshopBackground420 = this.add.image(-21.5, -21.5, "petshop", "DefineSprite_420");
 		petshopBackground420.setOrigin(0, 0);
+
+		// petshopTube1
+		const petshopTube1 = this.add.container(0, 0);
+
+		// petshopTube2
+		const petshopTube2 = this.add.container(0, 0);
+
+		// petshopTube3
+		const petshopTube3 = this.add.container(0, 0);
 
 		// petshopDoorParkButton
 		const petshopDoorParkButton = this.add.image(1387.8, 174, "petshop", "Shape_432");
@@ -403,6 +426,9 @@ export class PetShopScene extends RoomScene {
 		// petshopBackground490
 		const petshopBackground490 = this.add.image(140.7, -21.5, "petshop", "DefineSprite_490");
 		petshopBackground490.setOrigin(0, 0);
+
+		// petshopTube4
+		const petshopTube4 = this.add.container(0, 0);
 
 		// petshopBackground496
 		const petshopBackground496 = this.add.image(407, 270.8, "petshop", "DefineSprite_496");
@@ -857,24 +883,6 @@ export class PetShopScene extends RoomScene {
 		const petshopGoldBerry = this.add.image(562, 418, "petshop", "DefineSprite_804");
 		petshopGoldBerry.setOrigin(0, 0);
 		petshopGoldBerry.visible = false;
-
-		// petshopDefinesprite272Az01Puffles
-		const petshopDefinesprite272Az01Puffles = this.add.image(-60, -88.1, "petshop", "DefineSprite_272_AZ_01_Puffles/DefineSprite_272_AZ_01_Puffles_0001");
-		petshopDefinesprite272Az01Puffles.setOrigin(0, 0);
-
-		// petshopDefinesprite239Az02Puffles
-		const petshopDefinesprite239Az02Puffles = this.add.image(-90.7, -86.6, "petshop", "DefineSprite_239_AZ_02_Puffles/DefineSprite_239_AZ_02_Puffles_0001");
-		petshopDefinesprite239Az02Puffles.setOrigin(0, 0);
-
-		// petshopDefinesprite191Az03Puffles
-		const petshopDefinesprite191Az03Puffles = this.add.image(-60, -60, "petshop", "DefineSprite_191_AZ_03_Puffles/DefineSprite_191_AZ_03_Puffles_0001");
-		petshopDefinesprite191Az03Puffles.setOrigin(0, 0);
-		petshopDefinesprite191Az03Puffles.setDepth(900001);
-
-		// petshopDefinesprite125Az04Puffles
-		const petshopDefinesprite125Az04Puffles = this.add.image(-60, -122.3, "petshop", "DefineSprite_125_AZ_04_Puffles/DefineSprite_125_AZ_04_Puffles_0001");
-		petshopDefinesprite125Az04Puffles.setOrigin(0, 0);
-		petshopDefinesprite125Az04Puffles.setDepth(900001);
 
 		// Creating animations starts here
 		createAnimation({
@@ -2247,6 +2255,7 @@ export class PetShopScene extends RoomScene {
 		// All interactive events end here
 
 		this.audioManager.play(PET_SHOP_ROOM_MUSIC);
+		startPuffleTubes(this, [petshopTube1, petshopTube2, petshopTube3, petshopTube4]);
 
 		super.createContent(this);
 	}

@@ -2,9 +2,11 @@ import Phaser from "phaser";
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { getStampFrame } from '../../../../../shared/game/minigames/minigames.js';
+import { fitTitle, getStampFrame } from '../../../../../shared/game/minigames/minigames.js';
 import { getCoinsText, getInfoText, setGauge, showEndFrame } from './endGameHelper.js';
 import { SCENE_END_GAME } from '../../sceneNames.js';
+
+const TITLE_WIDTH = 530;
 
 export class EndGameScene extends BaseScene {
 	constructor() {
@@ -82,10 +84,12 @@ export class EndGameScene extends BaseScene {
 		// endTitleShadow
 		const endTitleShadow = this.add.text(327.7, 6, gameName, { ...titleStyle, color: "#003299" });
 		endTitleShadow.setOrigin(0.5, 0);
+		fitTitle(endTitleShadow, TITLE_WIDTH);
 
 		// endTitleText
 		const endTitleText = this.add.text(325.7, 4, gameName, titleStyle);
 		endTitleText.setOrigin(0.5, 0);
+		fitTitle(endTitleText, TITLE_WIDTH);
 
 		// endEarnedText
 		const endEarnedText = this.add.text(325.7, 59.9, "You've earned:", smallStyle);

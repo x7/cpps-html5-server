@@ -1,7 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { turnCloseupPage } from '../closeupHelper.js';
+import { turnCloseupPage } from '../../../../../shared/game/scenes/closeups/closeupHelper.js';
 import { SCENE_CLOSEUP_TREASURE_HUNT_HELP } from '../../sceneNames.js';
 
 export class TreasureHuntHelpScene extends BaseScene {

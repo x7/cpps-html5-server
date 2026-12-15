@@ -1,8 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
-import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_CLOSEUP_MANCALA_HELP, SCENE_CLOSEUP_PENGUIN_ART } from '../../../sceneNames.js';
+import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_CLOSEUP_MANCALA_HELP, SCENE_CLOSEUP_PENGUIN_ART, SCENE_INTERFACE_LIBRARY } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { preloadTables } from '../../../../../../shared/game/tables/roomTables.js';
 import { onTableClick, setupTables } from '../../tables/tableHelper.js';
 import { addHint } from '../../../hintHelper.js';
@@ -527,11 +526,11 @@ export class BookRoomScene extends RoomScene {
 		});
 
 		bookBook1Btn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_LIBRARY);
 		});
 
 		bookBook2Btn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_LIBRARY);
 		});
 
 		bookFrameBtn.on("pointerup", () => {

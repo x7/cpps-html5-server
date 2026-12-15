@@ -2,7 +2,6 @@ import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper"
 import { getDigCooldown, getMyPuffles, getMyWalkingPuffle, getPuffleBaseColour, setDigCooldown } from "../../../puffles/puffleHelper";
 import { getMyPenguin, offDigStateChange, onDigStateChange } from "../../../puffles/puffleTrickHelper";
 import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacket";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 import eventEmitter from "../../../../util/eventEmitter";
 
 const ORIGIN = { x: 188, y: 491 };
@@ -80,7 +79,6 @@ export function openTricksHud(scene) {
     const hud = scene.tricksHud;
     // TODO: puffle_tricks_no_puffle.swf and puffle_tricks_not_walking.swf prompts aren't archived
     if(getMyPuffles().length === 0 || getMyWalkingPuffle() == null) {
-        showFeatureNotAdded();
         return;
     }
 

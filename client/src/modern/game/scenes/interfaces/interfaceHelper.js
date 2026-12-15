@@ -5,6 +5,7 @@ import { ClientPenguin } from "../../penguin/clientPenguin";
 import emojiShortcuts from "../../gamedata/chat/emojiShortcuts.json";
 import { showPlayerCard } from "./playercard/playerCardHelper";
 import { isTypingInText } from "../../inputs/textFocus";
+import { isEmoteChord } from "../../../../shared/game/inputs/emoteChord.js";
 import { bounceIcons } from "../../../../shared/game/scenes/mail/mailHelper.js";
 
 export function sendChatMessage(chatInput) {
@@ -27,23 +28,38 @@ export function sendEmoji(emoji) {
 }
 
 export function handleEmojiShortcut(scene, event) {
-    if(isTypingInText()) {
+    if(event.repeat || isTypingInText() || !scene.sys.settings.visible) {
         return;
     }
 
     const key = event.key.toLowerCase();
+    if(key === "e") {
+        startEmojiKey(scene, event);
+        return;
+    }
+
     if(scene.waitingForEmojiKey) {
         scene.waitingForEmojiKey = false;
+        scene.emojiKeyEvent = event;
         sendShortcutEmoji(emojiShortcuts.emoteKeys[key]);
         return;
     }
 
-    if(key === "e") {
-        scene.waitingForEmojiKey = true;
+    sendShortcutEmoji(emojiShortcuts.quickKeys[key]);
+}
+
+function startEmojiKey(scene, event) {
+    if(scene.crosshair.visible && isEmoteChord(scene.crosshairKeyTime, event)) {
+        scene.crosshair.visible = false;
+        sendShortcutEmoji(emojiShortcuts.emoteKeys.t);
         return;
     }
 
-    sendShortcutEmoji(emojiShortcuts.quickKeys[key]);
+    scene.waitingForEmojiKey = true;
+}
+
+export function isEmojiKey(scene, event) {
+    return scene != null && (scene.waitingForEmojiKey || scene.emojiKeyEvent === event);
 }
 
 function sendShortcutEmoji(emoji) {

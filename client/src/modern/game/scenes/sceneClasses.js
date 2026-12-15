@@ -12,6 +12,7 @@ import { CatchinWavesScene } from "./games/catchinwaves/catchinwaves.js";
 import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
 import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
+import { BurntOutBulbsScene, LimeGreenDojoCleanScene, MyPuffleScene } from "./games/paintbyletters/paintbyletters.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { BuyItemPromptScene } from "./prompt/buyItemPrompt.js";
@@ -72,6 +73,8 @@ import { InterfaceMailScene } from "./interfaces/mail/mail.js";
 import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceChatLogScene } from "./interfaces/chatlog/chatLog.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
+import { BookScene, LibraryScene } from "./interfaces/library/library.js";
+import { NewsArchiveScene } from "./interfaces/newsarchive/newsArchive.js";
 import { IglooEditorScene } from "./interfaces/igloo/iglooEditor.js";
 import { InterfaceIglooMapScene } from "./interfaces/igloo/iglooMap.js";
 import { InterfaceBackyardInfoScene } from "./interfaces/backyard/backyardInfo.js";
@@ -100,6 +103,7 @@ import { RainbowPuffleQuestScene } from "./closeups/rainbowpufflequest/rainbowpu
 import { RainbowAdoptionScene } from "./closeups/rainbowadoption/rainbowadoption.js";
 import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
+import { MancalaHelpScene } from "./closeups/mancalahelp/mancalahelp.js";
 import { CaveMineDigPosterScene } from "./closeups/caveminedigposter/caveminedigposter.js";
 import { EpfHandbookScene } from "./closeups/epfhandbook/epfhandbook.js";
 import { CoveCatalogScene } from "./catalogs/cove/covecatalog.js";
@@ -184,6 +188,9 @@ export const classScenes = {
     "pufflerescuescene": PuffleRescueScene,
     "jetpackadventurescene": JetPackAdventureScene,
     "pizzatronscene": PizzatronScene,
+    "mypufflescene": MyPuffleScene,
+    "burntoutbulbsscene": BurntOutBulbsScene,
+    "limegreendojocleanscene": LimeGreenDojoCleanScene,
     "aquagrabberscene": AquaGrabberScene,
     "preloadassetsscene": PreloadAssetsScene,
     "loadingscene": LoadingScene,
@@ -243,6 +250,9 @@ export const classScenes = {
     "interfacepostcardsscene": InterfacePostcardsScene,
     "interfacechatlogscene": InterfaceChatLogScene,
     "interfacenewspaperscene": InterfaceNewspaperScene,
+    "libraryscene": LibraryScene,
+    "bookscene": BookScene,
+    "newsarchivescene": NewsArchiveScene,
     "iglooeditorscene": IglooEditorScene,
     "interfaceigloomapscene": InterfaceIglooMapScene,
     "interfacebackyardinfoscene": InterfaceBackyardInfoScene,
@@ -271,6 +281,7 @@ export const classScenes = {
     "rainbowadoptionscene": RainbowAdoptionScene,
     "tourguidescene": TourGuideScene,
     "penguinartscene": PenguinArtScene,
+    "mancalahelpscene": MancalaHelpScene,
     "caveminedigposterscene": CaveMineDigPosterScene,
     "epfhandbookscene": EpfHandbookScene,
     "covecatalogscene": CoveCatalogScene,
