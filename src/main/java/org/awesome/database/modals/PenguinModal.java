@@ -111,6 +111,7 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS display_name TEXT;
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS newspaper_read BOOLEAN NOT NULL DEFAULT FALSE;
+            ALTER TABLE penguins ADD COLUMN IF NOT EXISTS moderator SMALLINT NOT NULL DEFAULT 0;
         """;
 
         try(Statement statement = connection.createStatement()) {

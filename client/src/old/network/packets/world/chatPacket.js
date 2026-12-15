@@ -20,7 +20,8 @@ export function receiveChatPacket(response) {
 
 export function receiveBannedMessagePacket(response) {
     const packet = parsePacket(response.body);
-    ClientPenguin.getClient().showBannedChat(packet.message.split("|").join(" "));
+    const speaker = getOtherPlayer({ penguin: { username: packet.username } }) ?? ClientPenguin.getClient();
+    speaker.showBannedChat(packet.message.split("|").join(" "));
 }
 
 export function sendChatPacket(message, emoji = "") {

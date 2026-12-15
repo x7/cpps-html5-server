@@ -66,6 +66,16 @@ public class PenguinOperations {
             WHERE LOWER(username) = LOWER(?);
         """;
 
+        return queryPenguinInt(schema, sql, username);
+    }
+
+    public static boolean isModerator(String schema, String username) {
+        String sql = "SELECT moderator FROM penguins WHERE LOWER(username) = LOWER(?);";
+
+        return queryPenguinInt(schema, sql, username) == 1;
+    }
+
+    private static int queryPenguinInt(String schema, String sql, String username) {
         Connection connection = Database.getDatabase(schema);
         try(PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
             preparedStatement.setString(1, username);
@@ -78,7 +88,7 @@ public class PenguinOperations {
                 return resultSet.getInt(1);
             }
         } catch (Exception error) {
-            System.out.println("Error getting the age of " + username + ": " + error);
+            System.out.println("Error loading penguin " + username + ": " + error);
             return 0;
         }
     }

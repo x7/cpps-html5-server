@@ -18,6 +18,7 @@ export class ClientPenguin extends Penguin {
         this.coins = 0;
 
         this.age = 0;
+        this.moderator = false;
         this.stamps = [];
         this.serverName = "";
         this.inventoryType = "all";
@@ -106,6 +107,14 @@ export class ClientPenguin extends Penguin {
 
     setAge(age) {
         this.age = age;
+    }
+
+    isModerator() {
+        return this.moderator === true;
+    }
+
+    setModerator(moderator) {
+        this.moderator = moderator;
     }
 
     getStamps() {

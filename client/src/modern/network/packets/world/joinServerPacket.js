@@ -17,6 +17,7 @@ export function receiveJoinServerPacket(response) {
         const client = ClientPenguin.getClient();
         client.setServerName(packet.server_name);
         client.setAge(packet.age);
+        client.setModerator(packet.moderator);
         sendGetFriendsPacket();
         sendGetStampsPacket(client.getUsername());
         sendGetMailPacket();

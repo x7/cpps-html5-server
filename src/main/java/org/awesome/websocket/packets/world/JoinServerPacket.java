@@ -45,6 +45,7 @@ public class JoinServerPacket implements PacketHandler {
         Map<String, Object> response = createResponse(null);
         response.put("server_name", server.getDisplayName());
         response.put("age", age);
+        response.put("moderator", PenguinOperations.isModerator(world.getSchema(), username));
         send(messagingTemplate, user, response);
         FriendManager.notifyFriends(world, username, messagingTemplate);
         world.getStampManager().onJoinServer(world, username, age, messagingTemplate);

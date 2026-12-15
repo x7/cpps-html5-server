@@ -64,3 +64,4 @@ export const PACKET_LEAVE_TABLE = "leave_table";
 export const PACKET_TABLE_MOVE = "table_move";
 export const PACKET_JOIN_GAME = "join_game";
 export const PACKET_GAME_OVER = "game_over";
+export const PACKET_MODERATOR_PLAYER = "moderator_player";

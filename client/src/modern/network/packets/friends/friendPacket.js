@@ -1,12 +1,13 @@
 import { addFriend, addFriendRequest, updateIgnored, removeFriend, setFoundPlayer, setFriendList, setFriendStatus } from "../../../game/scenes/interfaces/friends/friendsHelper";
 import { displayError } from "../../../game/scenes/error/errorHelper";
-import { PACKET_FIND_BUDDY, PACKET_IGNORE_ADD, PACKET_IGNORE_REMOVE, PACKET_FIND_PLAYER, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_BEST, PACKET_FRIEND_REJECT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from "../../packetTypes";
+import { PACKET_FIND_BUDDY, PACKET_MODERATOR_PLAYER, PACKET_IGNORE_ADD, PACKET_IGNORE_REMOVE, PACKET_FIND_PLAYER, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_BEST, PACKET_FRIEND_REJECT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { getSceneManager } from "../../../main";
 import { SCENE_GAME_PROMPT } from "../../../game/scenes/sceneNames";
 import { getFindMessage } from "../../../../shared/game/friends/findHelper.js";
 import { getDisplayName } from "../../../../shared/game/penguin/displayNames.js";
+import { openModeratorTab, showModeratorTab } from "../../../../shared/game/moderator/moderatorTab.js";
 
 export function sendGetFriendsPacket() {
     sendGatewayPacket(PACKET_GET_FRIENDS);
@@ -86,4 +87,13 @@ export function receiveFindPlayerPacket(response) {
 
 export function receiveFriendErrorPacket(response) {
     displayError({ key: parsePacket(response.body).errorKey });
+}
+
+export function sendModeratorPlayerPacket(username) {
+    openModeratorTab("modern");
+    sendGatewayPacket(PACKET_MODERATOR_PLAYER, { "target": username });
+}
+
+export function receiveModeratorPlayerPacket(response) {
+    showModeratorTab(parsePacket(response.body).id);
 }

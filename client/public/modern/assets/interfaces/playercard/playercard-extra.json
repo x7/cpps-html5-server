@@ -14627,6 +14627,92 @@
           }
         }
       ]
+    },
+    {
+      "image": "playercard-extra-moderator.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 262,
+        "h": 64
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "buttons/moderator",
+          "rotated": false,
+          "trimmed": true,
+          "sourceSize": {
+            "w": 352,
+            "h": 352
+          },
+          "spriteSourceSize": {
+            "x": 120,
+            "y": 148,
+            "w": 86,
+            "h": 64
+          },
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 86,
+            "h": 64
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "filename": "buttons/moderatorOver",
+          "rotated": false,
+          "trimmed": true,
+          "sourceSize": {
+            "w": 352,
+            "h": 352
+          },
+          "spriteSourceSize": {
+            "x": 120,
+            "y": 148,
+            "w": 86,
+            "h": 64
+          },
+          "frame": {
+            "x": 88,
+            "y": 0,
+            "w": 86,
+            "h": 64
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        },
+        {
+          "filename": "buttons/moderatorDown",
+          "rotated": false,
+          "trimmed": true,
+          "sourceSize": {
+            "w": 352,
+            "h": 352
+          },
+          "spriteSourceSize": {
+            "x": 120,
+            "y": 148,
+            "w": 86,
+            "h": 64
+          },
+          "frame": {
+            "x": 176,
+            "y": 0,
+            "w": 86,
+            "h": 64
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      ]
     }
   ],
   "meta": {

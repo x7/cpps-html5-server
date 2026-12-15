@@ -21,6 +21,7 @@ public enum PacketTypes {
     FRIEND_BEST("friend_best"),
     FIND_PLAYER("find_player"),
     FIND_BUDDY("find_buddy"),
+    MODERATOR_PLAYER("moderator_player"),
     IGNORE_ADD("ignore_add"),
     IGNORE_REMOVE("ignore_remove"),
     GET_PLAYER("get_player"),

@@ -75,3 +75,14 @@ export function addHoverAnimation(hit, over, animKey) {
         over.visible = false;
     });
 }
+
+export function addModeratorButton(scene, container, texture, frame, onClick) {
+    const button = scene.add.image(620, 268, texture, frame);
+    container.add(button);
+
+    button.setInteractive({ pixelPerfect: true, useHandCursor: true });
+    addButtonStates(button, frame);
+    button.on("pointerup", onClick);
+
+    return button;
+}

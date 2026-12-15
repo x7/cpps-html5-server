@@ -38,6 +38,7 @@ public class MascotModal {
                 created++;
             }
 
+            makeModerator(connection, id);
             giveItems(connection, id, entry.getValue().get("items"));
         }
 
@@ -86,6 +87,13 @@ public class MascotModal {
 
                 return resultSet.getInt(1);
             }
+        }
+    }
+
+    private static void makeModerator(Connection connection, int userId) throws SQLException {
+        try(PreparedStatement statement = connection.prepareStatement("UPDATE penguins SET moderator = 1 WHERE id = ?")) {
+            statement.setInt(1, userId);
+            statement.executeUpdate();
         }
     }
 

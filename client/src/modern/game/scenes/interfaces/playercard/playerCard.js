@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
-import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
+import { addButtonStates, addModeratorButton } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { createSortMenu, toggleSortMenu, closeSortMenu, drawPaperDoll, getCardPenguin, getSortText, isMascot, movePlayerCard, openPostcards, openStampBook, placePlayerCard } from "./playerCardHelper";
 import { getMascotBackground } from "../../prompt/buyItemHelper";
@@ -12,7 +12,7 @@ import { closeHint, showHint } from "../../hintHelper";
 import { changeInventoryPage, createInventoryGrid, drawInventory } from "./inventoryHelper";
 import { sendGetInventoryPacket } from "../../../../network/packets/penguin/inventoryPacket";
 import { clickBuddyButton, clickIgnoreButton, getBuddyButton, getIgnoreHint, isFriend, isFriendOnline } from "../friends/friendsHelper";
-import { sendFindBuddyPacket } from "../../../../network/packets/friends/friendPacket";
+import { sendFindBuddyPacket, sendModeratorPlayerPacket } from "../../../../network/packets/friends/friendPacket";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper";
 import { countStamps } from "../../../../../shared/game/scenes/stampbook/stampbookHelper";
@@ -108,6 +108,10 @@ export class InterfacePlayerCardScene extends BaseScene {
 
         if(!this.isMine) {
             this.createOtherCardButtons(playercardContainer);
+        }
+
+        if(!this.isMine && ClientPenguin.getClient().isModerator()) {
+            addModeratorButton(this, playercardContainer, "playercard-extra", "buttons/moderator", () => sendModeratorPlayerPacket(this.username));
         }
 
         // Setting all interactives sprites starts here

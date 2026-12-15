@@ -1,7 +1,14 @@
 const BASE = "/api/admin";
 const WORLD_KEY = "admin-world";
 
+const WORLDS = ["modern", "old"];
 let currentWorld = localStorage.getItem(WORLD_KEY) ?? "modern";
+
+const linkedWorld = new URLSearchParams(window.location.search).get("world");
+if(WORLDS.includes(linkedWorld)) {
+    currentWorld = linkedWorld;
+    localStorage.setItem(WORLD_KEY, linkedWorld);
+}
 
 export function getWorld() {
     return currentWorld;

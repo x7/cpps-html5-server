@@ -8,6 +8,7 @@ export class ClientPenguin extends Penguin {
         super(username);
         this.coins = 0;
         this.age = 0;
+        this.moderator = false;
         this.serverName = "";
         this.musicMuted = false;
         this.id = null;
@@ -57,6 +58,14 @@ export class ClientPenguin extends Penguin {
 
     setAge(age) {
         this.age = age;
+    }
+
+    isModerator() {
+        return this.moderator === true;
+    }
+
+    setModerator(moderator) {
+        this.moderator = moderator;
     }
 
     getId() {

@@ -24,7 +24,7 @@ import { RAINBOW_PUFFLE_QUEST_QUEUES } from '../../../../network/packets/quests/
 import { WADDLE_QUEUES } from '../../../../network/packets/world/waddlePacket';
 import { TABLE_QUEUES } from '../../../../network/packets/world/tablePacket';
 import { GAME_QUEUES } from '../../../../network/packets/world/gamePacket';
-import { receiveFindBuddyPacket, receiveIgnoreUpdatePacket, receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from '../../../../network/packets/friends/friendPacket';
+import { receiveFindBuddyPacket, receiveModeratorPlayerPacket, receiveIgnoreUpdatePacket, receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from '../../../../network/packets/friends/friendPacket';
 
 const FULL_POPULATION = 6;
 const SUGGESTED_COUNT = 5;
@@ -39,6 +39,7 @@ const FRIEND_QUEUES = {
 	"friend_error": receiveFriendErrorPacket,
 	"find_player": receiveFindPlayerPacket,
 	"find_buddy": receiveFindBuddyPacket,
+	"moderator_player": receiveModeratorPlayerPacket,
 	"ignore_update": receiveIgnoreUpdatePacket
 };
 

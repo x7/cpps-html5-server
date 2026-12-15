@@ -1,17 +1,17 @@
 import Phaser from 'phaser';
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
-import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
+import { addButtonStates, addModeratorButton } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { addWidgetDrag } from '../../../../../shared/game/scenes/widgetDrag.js';
 import { addHint } from '../../hintHelper.js';
-import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu, visitIgloo } from './playerCardHelper.js';
+import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, isLocalCard, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu, visitIgloo } from './playerCardHelper.js';
 import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
 import { askAddBuddy, askAddIgnore, askRemoveBuddy, askRemoveIgnore } from '../buddy/buddyHelper.js';
 import { showPrompt } from '../../prompt/promptHelper.js';
-import { sendFindBuddyPacket } from '../../../../network/packets/friends/friendPacket.js';
+import { sendFindBuddyPacket, sendModeratorPlayerPacket } from '../../../../network/packets/friends/friendPacket.js';
 import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 import { getMascotBackground } from '../../prompt/buyItemHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
@@ -606,6 +606,10 @@ export class InterfacePlayerCardScene extends BaseScene {
 		playercardCloseButton.on("pointerup", () => {
 			this.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
 		});
+
+		if(!isLocalCard(this) && ClientPenguin.getClient().isModerator()) {
+			addModeratorButton(this, playercardContainer, "playercard", "playercard/moderator", () => sendModeratorPlayerPacket(player.username));
+		}
 
 		addWidgetDrag(this, playercardContainer, playercardBackground);
 		addWidgetDrag(this, playercardContainer, playercardBackgroundOpen);

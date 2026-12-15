@@ -2,11 +2,12 @@ import { ClientPenguin } from '../../../game/penguin/clientPenguin.js';
 import { addBuddyAccepted, addBuddyRequest, refreshBuddyViews, showBuddyOnline } from '../../../game/scenes/interfaces/buddy/buddyHelper.js';
 import { closePrompt, showPrompt } from '../../../game/scenes/prompt/promptHelper.js';
 import { getErrorText } from '../../../game/scenes/error/errorHelper.js';
-import { PACKET_FIND_BUDDY, PACKET_IGNORE_ADD, PACKET_IGNORE_REMOVE, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from '../../packetTypes.js';
+import { PACKET_FIND_BUDDY, PACKET_MODERATOR_PLAYER, PACKET_IGNORE_ADD, PACKET_IGNORE_REMOVE, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from '../../packetTypes.js';
 import { parsePacket, sendGatewayPacket } from '../packetUtil.js';
 import { getFindMessage } from '../../../../shared/game/friends/findHelper.js';
 import { getDisplayName } from '../../../../shared/game/penguin/displayNames.js';
 import { setIgnored, setIgnoredList } from '../../../../shared/game/friends/ignoreList.js';
+import { openModeratorTab, showModeratorTab } from '../../../../shared/game/moderator/moderatorTab.js';
 
 export function sendGetFriendsPacket() {
     sendGatewayPacket(PACKET_GET_FRIENDS);
@@ -90,4 +91,13 @@ export function receiveFriendOnlinePacket(response) {
 export function receiveFriendErrorPacket(response) {
     const packet = parsePacket(response.body);
     showPrompt("warn", getErrorText(packet.errorKey));
+}
+
+export function sendModeratorPlayerPacket(username) {
+    openModeratorTab("old");
+    sendGatewayPacket(PACKET_MODERATOR_PLAYER, { "target": username });
+}
+
+export function receiveModeratorPlayerPacket(response) {
+    showModeratorTab(parsePacket(response.body).id);
 }

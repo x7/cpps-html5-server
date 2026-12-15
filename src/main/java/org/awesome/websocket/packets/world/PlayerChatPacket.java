@@ -7,6 +7,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.GameWorld;
 import org.awesome.dto.PenguinData;
+import org.awesome.dto.Player;
 import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.moderation.ModerationManager;
 import org.awesome.websocket.packets.PacketHandler;
@@ -51,7 +52,9 @@ public class PlayerChatPacket implements PacketHandler {
         // if the word is bad we only send it back to the original client not the others
         if(filter.isBlocked(message)) {
             ModerationOperations.addChat(world.getSchema(), username, room, message, "blocked");
-            sendToSender(messagingTemplate, world.getUser(username), "banned_message", "message", message);
+            Map<String, Object> blocked = Map.of("message", message, "username", username);
+            messagingTemplate.convertAndSendToUser(world.getUser(username), "/queue/banned_message", blocked);
+            sendToModerators(world, messagingTemplate, data.get("currentRoom"), blocked);
             return;
         }
 
@@ -107,6 +110,22 @@ public class PlayerChatPacket implements PacketHandler {
 
         System.out.println(username + " was auto banned on old for saying " + banWord);
         ModerationManager.get().autoBanOldPlayer(penguin.getId(), penguin.getUsername(), banWord);
+    }
+
+    private void sendToModerators(GameWorld world, SimpMessagingTemplate messagingTemplate, Object roomKey, Map<String, Object> blocked) {
+        Room room = world.getRoomManager().getRoom(String.valueOf(roomKey));
+        if(room == null) {
+            return;
+        }
+
+        for(Player player : room.getPlayersInRoom()) {
+            String name = player.getUsername();
+            if(name.equalsIgnoreCase(blocked.get("username").toString()) || !PenguinOperations.isModerator(world.getSchema(), name)) {
+                continue;
+            }
+
+            messagingTemplate.convertAndSendToUser(world.getUser(name), "/queue/banned_message", blocked);
+        }
     }
 
     private void sendToSender(SimpMessagingTemplate messagingTemplate, String username, String queue, String key, String value) {
