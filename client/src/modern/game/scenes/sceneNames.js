@@ -157,6 +157,7 @@ export const SCENE_GAME_CATCHIN_WAVES = "CatchinWavesScene";
 export const SCENE_GAME_PUFFLE_RESCUE = "PuffleRescueScene";
 export const SCENE_GAME_JET_PACK_ADVENTURE = "JetPackAdventureScene";
 export const SCENE_GAME_PIZZATRON = "PizzatronScene";
+export const SCENE_GAME_SMOOTHIE_SMASH = "SmoothieSmashScene";
 export const SCENE_GAME_MY_PUFFLE = "MyPuffleScene";
 export const SCENE_GAME_BURNT_OUT_BULBS = "BurntOutBulbsScene";
 export const SCENE_GAME_LIME_GREEN_DOJO_CLEAN = "LimeGreenDojoCleanScene";

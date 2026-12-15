@@ -2,6 +2,7 @@ import Phaser from "phaser";
 
 const IDENTITY = [1, 0, 0, 1, 0, 0];
 const EMPTY_BOX = null;
+const SHADOW_PAD = 4;
 export const DYNAMIC = 16384;
 const EMPTY_TIMELINE = { states: [new Map()], total: 1, labels: {}, sounds: {}, stops: new Set() };
 const timelines = new Map();
@@ -168,6 +169,7 @@ function createClip(movie, parent, entry, depth) {
         clipDepth: entry.cd ?? null,
         body: entry.b === 1,
         glow: entry.gl === 1,
+        bodyColor: null,
         tint: null,
         dynamic: entry.dynamic === true,
         scripted: false,
@@ -711,6 +713,10 @@ export function hasFrame(clip, frame) {
     return frame >= 1;
 }
 
+export function getTotalFrames(clip) {
+    return getTimeline(clip.sprite).total;
+}
+
 function getProps(clip) {
     if(clip.props != null) {
         return clip.props;
@@ -850,6 +856,11 @@ export function setText(clip, value) {
     if(clip.field?.var != null) {
         clip.parent.vars[clip.field.var] = value;
     }
+}
+
+export function setTextColor(clip, color) {
+    clip.field = Object.assign({}, clip.field, { color: color });
+    clip.textObject?.first.setColor(color);
 }
 
 function worldMatrix(clip) {
@@ -1171,7 +1182,7 @@ export function renderMovie(movie, bodyColor) {
     const scale = uiData.stageScale;
     const screen = [0, 0, uiData.width, uiData.height];
     movie.hitList = [];
-    collectItems(movie, movie.root, [scale, 0, 0, scale, 0, 0], { alpha: 1, effect: null, body: false, mask: null, shape: null, tint: null, outline: false, screen: screen }, items);
+    collectItems(movie, movie.root, [scale, 0, 0, scale, 0, 0], { alpha: 1, effect: null, body: false, bodyColor: bodyColor, mask: null, shape: null, tint: null, outline: false, screen: screen }, items);
 
     const view = movie.view;
     const ordered = [];
@@ -1188,7 +1199,7 @@ export function renderMovie(movie, bodyColor) {
         }
 
         if(item.shape != null) {
-            addMaskedLeaf(view, item, bodyColor, groups, list);
+            addMaskedLeaf(view, item, groups, list);
             continue;
         }
 
@@ -1197,7 +1208,7 @@ export function renderMovie(movie, bodyColor) {
         }
 
         const slot = view.slots[slotIndex++];
-        applyLeaf(view, slot, item, bodyColor);
+        applyLeaf(view, slot, item);
         list.push(slot.holder);
     }
 
@@ -1276,14 +1287,14 @@ function finishTintGroups(view, ordered) {
 
 // shape masks
 
-function addMaskedLeaf(view, item, bodyColor, groups, ordered) {
+function addMaskedLeaf(view, item, groups, ordered) {
     const group = getMaskGroup(view, item.shape.clip);
     if(!groups.has(group)) {
         groups.add(group);
         group.used = 0;
         group.container.setVisible(true);
         ordered.push(group.container);
-        applyLeaf(view, group.maskSlot, { key: leafKey(item.shape.clip), matrix: item.shape.world, alpha: 1, effect: null, body: false, mask: null }, bodyColor);
+        applyLeaf(view, group.maskSlot, { key: leafKey(item.shape.clip), matrix: item.shape.world, alpha: 1, effect: null, body: false, mask: null });
     }
 
     if(group.used >= group.slots.length) {
@@ -1291,7 +1302,7 @@ function addMaskedLeaf(view, item, bodyColor, groups, ordered) {
     }
 
     const slot = group.slots[group.used++];
-    applyLeaf(view, slot, item, bodyColor);
+    applyLeaf(view, slot, item);
 }
 
 function getMaskGroup(view, maskClip) {
@@ -1357,6 +1368,7 @@ function collectItems(movie, clip, matrix, context, items) {
         alpha: context.alpha * clip.alpha * (clip.color?.[3] ?? 1),
         effect: effect,
         body: context.body || clip.body,
+        bodyColor: clip.bodyColor ?? context.bodyColor,
         mask: context.mask,
         shape: context.shape,
         tint: clip.tint == null ? context.tint : clip,
@@ -1459,7 +1471,7 @@ function collectLeaf(movie, clip, world, context, items) {
         return;
     }
 
-    const leaf = { key: key, matrix: world, alpha: context.alpha, effect: context.effect, body: context.body, mask: context.mask, shape: context.shape, tint: context.tint };
+    const leaf = { key: key, matrix: world, alpha: context.alpha, effect: context.effect, body: context.body, bodyColor: context.bodyColor, mask: context.mask, shape: context.shape, tint: context.tint };
     if(context.outline) {
         Object.assign(leaf, { key: key + "g", effect: null, body: false });
     }
@@ -1577,7 +1589,7 @@ function pickBand(piece, scale) {
     return 0;
 }
 
-function applyLeaf(view, slot, leaf, bodyColor) {
+function applyLeaf(view, slot, leaf) {
     const piece = movieData.pieces[leaf.key];
     if(piece == null || piece.hit || leaf.alpha <= 0) {
         slot.holder.setVisible(false);
@@ -1610,13 +1622,13 @@ function applyLeaf(view, slot, leaf, bodyColor) {
     image.setScale(1 / info.res);
     image.setPosition(cos * info.x - sin * info.y, sin * info.x + cos * info.y);
     image.setAlpha(Math.min(1, leaf.alpha));
-    applyTint(image, leaf, bodyColor);
+    applyTint(image, leaf);
     slot.holder.setVisible(applyMask(image, leaf, info));
 }
 
-function applyTint(image, leaf, bodyColor) {
+function applyTint(image, leaf) {
     if(leaf.body) {
-        image.setTint(bodyColor);
+        image.setTint(leaf.bodyColor);
         image.setTintMode(Phaser.TintModes.FILL);
 
         return;
@@ -1715,9 +1727,10 @@ function applyText(movie, item) {
     }
 
     const [x0, y0, x1] = field.bounds;
-    const anchors = { left: [x0 + 2, 0], right: [x1 - 2, 1], center: [(x0 + x1) / 2, 0.5], justify: [x0 + 2, 0] };
+    const edge = getTextEdge(field);
+    const anchors = { left: [x0 + 2 - edge, 0], right: [x1 - 2 + edge, 1], center: [(x0 + x1) / 2, 0.5], justify: [x0 + 2 - edge, 0] };
     const [localX, originX] = anchors[field.align];
-    const localY = y0 + 2;
+    const localY = y0 + 2 - edge;
     const { matrix } = item;
     const cos = Math.cos(parts.inner);
     const sin = Math.sin(parts.inner);
@@ -1762,8 +1775,33 @@ function createText(movie, clip) {
 function setTextScale(label, field, fontScale) {
     label.fontScale = fontScale;
     label.setFontSize(`${field.size * fontScale}px`);
+    setTextEffects(label, field, fontScale);
     label.setLineSpacing(field.leading * fontScale);
     if(field.wrap) {
         label.setWordWrapWidth((field.bounds[2] - field.bounds[0] - 4) * fontScale, true);
+    }
+}
+
+function getTextEdge(field) {
+    const outline = (field.stroke?.[0] ?? 0) / 2;
+
+    return field.shadow == null ? outline : outline + SHADOW_PAD;
+}
+
+function setTextEffects(label, field, fontScale) {
+    if(field.stroke != null) {
+        const [width, color] = field.stroke;
+        label.setStroke(color, width * fontScale);
+    }
+
+    if(field.shadow != null) {
+        const [x, y, color] = field.shadow;
+        label.setShadow(x * fontScale, y * fontScale, color, 0, field.stroke != null, field.stroke == null);
+        label.setPadding(SHADOW_PAD * fontScale);
+    }
+
+    if(field.metrics != null) {
+        const [ascent, descent] = field.metrics.map((value) => value * field.size * fontScale);
+        label.style.metrics = { ascent: ascent, descent: descent, fontSize: ascent + descent };
     }
 }

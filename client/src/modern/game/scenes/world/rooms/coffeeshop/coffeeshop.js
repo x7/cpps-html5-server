@@ -2,10 +2,10 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_BOOK_ROOM, SCENE_GAME_BEAN_COUNTERS, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
+import { SCENE_BOOK_ROOM, SCENE_GAME_BEAN_COUNTERS, SCENE_GAME_SMOOTHIE_SMASH, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
-import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { COFFEE_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { walkToPoint } from "../../walkHelper";
 
@@ -666,7 +666,7 @@ export class CoffeeShopScene extends RoomScene {
 		}]);
 
 		this.triggers.push([coffeeshopSmoothieGameTrigger, () => {
-			onGameTrigger(this, "coffeeshop_smoothie_game_trigger");
+			onGamePromptTrigger(this, "coffeeshop_smoothie_game_trigger", "Would you like to play Smoothie Smash?", SCENE_GAME_SMOOTHIE_SMASH);
 		}]);
 		// Setting triggers ends here
 

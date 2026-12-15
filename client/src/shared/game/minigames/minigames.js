@@ -19,6 +19,7 @@ const MINIGAMES = {
     DanceContestScene: { room: 952, name: "Dance Contest", logo: "dancing" },
     PuffleLaunchScene: { room: 955, name: "Puffle Launch", logo: "cannon" },
     PuffleScapeScene: { room: 957, name: "Pufflescape", logo: "pufflescape" },
+    SmoothieSmashScene: { room: 959, name: "Smoothie Smash", logo: "smoothie" },
     SledRacingScene: { room: 999, name: "Sled Race", logo: "sled" },
     FindFourScene: { name: "Find Four", logo: "four" },
     MancalaScene: { name: "Mancala", logo: "mancala" },
