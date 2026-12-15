@@ -1,11 +1,13 @@
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { getSceneManager } from '../../../../main.js';
 import { closePrompt, showPrompt } from '../../prompt/promptHelper.js';
 import { getErrorText } from '../../error/errorHelper.js';
 import { BUDDY_LIMIT } from '../../error/errorTypes.js';
 import { getOpenScene } from '../../sceneHelper.js';
-import { getOpenPlayerCard } from '../playercard/playerCardHelper.js';
+import { getOpenPlayerCard, openPlayerCard } from '../playercard/playerCardHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
-import { sendFriendAcceptPacket, sendFriendRemovePacket, sendFriendRequestPacket, sendGetFriendsPacket } from '../../../../network/packets/friends/friendPacket.js';
+import { sendFriendAcceptPacket, sendFriendRemovePacket, sendFriendRequestPacket, sendGetFriendsPacket, sendIgnorePacket } from '../../../../network/packets/friends/friendPacket.js';
+import { IGNORE_TEXT, getIgnoredNames, isIgnored } from '../../../../../shared/game/friends/ignoreList.js';
 import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY } from '../../sceneNames.js';
 
@@ -37,7 +39,7 @@ export function getRelationship(username) {
 
     const buddy = client.getBuddy(username);
     if(!buddy) {
-        return "None";
+        return isIgnored(username) ? "Ignore" : "None";
     }
 
     if(buddy.online) {
@@ -64,6 +66,31 @@ export function askRemoveBuddy(username) {
         showPrompt("ok", getText("removed", username));
         sendFriendRemovePacket(username);
     });
+}
+
+export function askAddIgnore(username) {
+    askIgnore(username, true);
+}
+
+export function askRemoveIgnore(username) {
+    askIgnore(username, false);
+}
+
+function askIgnore(username, add) {
+    const text = (add ? IGNORE_TEXT.add : IGNORE_TEXT.remove).replace("%name%", getDisplayName(username));
+    showPrompt("question", text, null, () => {
+        showPrompt("ok", IGNORE_TEXT.done);
+        sendIgnorePacket(username, add);
+    });
+}
+
+export function clickBuddyRow(scene, username) {
+    if(scene.listType === "ignore") {
+        askRemoveIgnore(username);
+        return;
+    }
+
+    openPlayerCard(username);
 }
 
 export function addBuddyRequest(username) {
@@ -127,6 +154,16 @@ export function showBuddyOnline(username) {
     scene.buddyOnlineTimer = scene.time.delayedCall(ONLINE_TIME, () => {
         popup.container.visible = false;
     });
+}
+
+export function openBuddyList(list) {
+    const scene = getOpenScene(SCENE_INTERFACE_BUDDY);
+    if(scene != null) {
+        showBuddyList(scene, list);
+        return;
+    }
+
+    getSceneManager().launch(SCENE_INTERFACE_BUDDY, { list });
 }
 
 export function showBuddyList(scene, list) {
@@ -206,6 +243,9 @@ function getListNames(list) {
         return getRoom()?.getUsernames() ?? [];
     }
 
+    if(list === "ignore") {
+        return getIgnoredNames();
+    }
 
     if(list !== "buddy") {
         return [];

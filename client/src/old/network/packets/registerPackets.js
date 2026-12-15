@@ -25,7 +25,7 @@ import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffle
 import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveCardJitsuPacket, receiveCardMatchPacket, receiveGetNinjaPacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
-import { receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
+import { receiveFindBuddyPacket, receiveIgnoreUpdatePacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
 const TOPIC_PACKETS = [
     [packets.CLIENT_LEAVE_ROOM, receiveLeaveRoomPacket],
@@ -58,6 +58,8 @@ const USER_PACKETS = {
     "friend_remove": receiveFriendRemovePacket,
     "friend_online": receiveFriendOnlinePacket,
     "friend_error": receiveFriendErrorPacket,
+    "find_buddy": receiveFindBuddyPacket,
+    "ignore_update": receiveIgnoreUpdatePacket,
     "banned_message": receiveBannedMessagePacket,
     "moderation": receiveModerationPacket,
     "igloo_list": receiveIglooListPacket,

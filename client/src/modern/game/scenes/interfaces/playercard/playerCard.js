@@ -11,7 +11,8 @@ import { showFeatureNotAdded } from "../../error/errorHelper";
 import { closeHint, showHint } from "../../hintHelper";
 import { changeInventoryPage, createInventoryGrid, drawInventory } from "./inventoryHelper";
 import { sendGetInventoryPacket } from "../../../../network/packets/penguin/inventoryPacket";
-import { clickBuddyButton, getBuddyButton, isFriend } from "../friends/friendsHelper";
+import { clickBuddyButton, clickIgnoreButton, getBuddyButton, getIgnoreHint, isFriend, isFriendOnline } from "../friends/friendsHelper";
+import { sendFindBuddyPacket } from "../../../../network/packets/friends/friendPacket";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper";
 import { countStamps } from "../../../../../shared/game/scenes/stampbook/stampbookHelper";
@@ -331,6 +332,7 @@ export class InterfacePlayerCardScene extends BaseScene {
     createOtherCardButtons(container) {
         const buttons = [
             { name: "buddy", x: 262.1 },
+            { name: "profile", x: 322.1, hint: "find_hint" },
             { name: "home", x: 382, hint: "visit_igloo_hint" },
             { name: "mail", x: 442, hint: "postcard_hint" },
             { name: "stamps", x: 502, hint: "stampbook_hint" },
@@ -340,7 +342,7 @@ export class InterfacePlayerCardScene extends BaseScene {
 
         const mascot = isMascot(this.username);
         if(mascot) {
-            buttons.splice(1, 0, { name: "gift", x: 322.1, hint: "free_item_hint" });
+            buttons.splice(1, 1, { name: "gift", x: 322.1, hint: "free_item_hint" });
         }
 
         for(const button of buttons) {
@@ -379,6 +381,14 @@ export class InterfacePlayerCardScene extends BaseScene {
             if(button.name === "home") {
                 this.homeButton = image;
             }
+
+            if(button.name === "profile") {
+                this.findButton = image;
+            }
+
+            if(button.name === "ignore") {
+                this.ignoreButton = image;
+            }
         }
 
         this.refreshBuddyButton();
@@ -391,6 +401,10 @@ export class InterfacePlayerCardScene extends BaseScene {
     }
 
     getButtonHint(button) {
+        if(button.name === "ignore") {
+            return getIgnoreHint(this.username);
+        }
+
         if(button.name !== "buddy") {
             return button.hint;
         }
@@ -415,6 +429,18 @@ export class InterfacePlayerCardScene extends BaseScene {
             return;
         }
 
+        if(button.name === "profile") {
+            closeHint(this);
+            sendFindBuddyPacket(this.username);
+            return;
+        }
+
+        if(button.name === "ignore") {
+            closeHint(this);
+            clickIgnoreButton(this.username);
+            return;
+        }
+
         if(button.name === "home") {
             this.sceneManager.stop(SCENE_INTERFACE_PLAYER_CARD);
             onJoinRoomTrigger(getIglooRoom(this.username));
@@ -433,6 +459,17 @@ export class InterfacePlayerCardScene extends BaseScene {
     refreshBuddyButton() {
         this.buddyButton?.setFrame(this.getButtonFrame({ name: "buddy" }));
         this.homeButton?.setVisible(isFriend(this.username));
+        this.setButtonEnabled(this.findButton, "profile", isFriendOnline(this.username));
+        this.setButtonEnabled(this.ignoreButton, "ignore", !isMascot(this.username));
+    }
+
+    setButtonEnabled(image, name, enabled) {
+        if(image == null) {
+            return;
+        }
+
+        image.setFrame(enabled ? `buttons/${name}` : `buttons/${name}Disabled`);
+        image.input.enabled = enabled;
     }
 
     refreshPaperDoll() {

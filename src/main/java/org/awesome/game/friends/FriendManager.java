@@ -4,6 +4,9 @@ import org.awesome.database.operations.FriendOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.FriendEntry;
 import org.awesome.dto.PenguinData;
+import org.awesome.game.cardjitsu.CardJitsuManager;
+import org.awesome.game.minigames.MinigameManager;
+import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.Server;
@@ -49,8 +52,16 @@ public class FriendManager {
     }
 
     public static List<Map<String, Object>> getRequestList(GameWorld world, int userId) {
+        return createPlayers(world, FriendOperations.getRequests(world.getSchema(), userId));
+    }
+
+    public static List<Map<String, Object>> getIgnoreList(GameWorld world, int userId) {
+        return createPlayers(world, FriendOperations.getIgnores(world.getSchema(), userId));
+    }
+
+    private static List<Map<String, Object>> createPlayers(GameWorld world, List<FriendEntry> entries) {
         List<Map<String, Object>> ret = new ArrayList<>();
-        for(FriendEntry entry : FriendOperations.getRequests(world.getSchema(), userId)) {
+        for(FriendEntry entry : entries) {
             ret.add(createPlayer(PenguinOperations.getPenguinByUsername(world.getSchema(), entry.username())));
         }
 
@@ -87,6 +98,25 @@ public class FriendManager {
         }
 
         return friend;
+    }
+
+    public static String getLocation(GameWorld world, String username) {
+        Room room = world.getRoomManager().getRoomByPlayerUsername(username);
+        if(room != null) {
+            return room.getRoomName();
+        }
+
+        if(CardJitsuManager.isPlaying(world, username)) {
+            return "card";
+        }
+
+        if(WaddleManager.isSledding(world, username)) {
+            return "sled";
+        }
+
+        int game = MinigameManager.getGameId(world, username);
+
+        return game == 0 ? "" : String.valueOf(game);
     }
 
     public static void notifyFriends(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {

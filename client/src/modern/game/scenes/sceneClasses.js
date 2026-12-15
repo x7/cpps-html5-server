@@ -63,6 +63,7 @@ import { InterfaceEmojiScene } from "./interfaces/emojis/emojis.js";
 import { InterfaceQuickChatScene } from "./interfaces/quickChat/quickChat.js";
 import { InterfaceModeratorScene } from "./interfaces/moderator/moderator.js";
 import { InterfaceSettingsScene } from "./interfaces/settings/settings.js";
+import { InterfaceIgnoreListScene } from "./interfaces/ignorelist/ignoreList.js";
 import { InterfaceNinjaProgressScene } from "./interfaces/ninjaprogress/ninjaProgress.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfaceFriendsScene } from "./interfaces/friends/friends.js";
@@ -233,6 +234,7 @@ export const classScenes = {
     "interfacequickchatscene": InterfaceQuickChatScene,
     "interfacemoderatorscene": InterfaceModeratorScene,
     "interfacesettingsscene": InterfaceSettingsScene,
+    "interfaceignorelistscene": InterfaceIgnoreListScene,
     "interfaceninjaprogressscene": InterfaceNinjaProgressScene,
     "interfaceplayercardscene": InterfacePlayerCardScene,
     "interfacefriendsscene": InterfaceFriendsScene,

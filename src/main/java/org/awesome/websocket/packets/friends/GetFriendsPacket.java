@@ -30,6 +30,7 @@ public class GetFriendsPacket implements PacketHandler {
         Map<String, Object> response = new HashMap<>();
         response.put("friends", FriendManager.getFriendList(world, userId));
         response.put("pending", FriendManager.getRequestList(world, userId));
+        response.put("ignored", FriendManager.getIgnoreList(world, userId));
         messagingTemplate.convertAndSendToUser(world.getUser(VerifyPacket.getPacketUsername(data)), "/queue/friends", response);
     }
 }

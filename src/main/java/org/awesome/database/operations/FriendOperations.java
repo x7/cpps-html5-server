@@ -72,6 +72,29 @@ public class FriendOperations {
         execute(schema, "DELETE FROM friend_requests WHERE user_id = ? OR requester_id = ?", userId, userId);
     }
 
+    public static List<FriendEntry> getIgnores(String schema, int userId) {
+        String sql = """
+            SELECT penguins.id, penguins.username, FALSE FROM ignores
+            JOIN penguins ON penguins.id = ignores.ignored_id
+            WHERE ignores.user_id = ?
+            ORDER BY LOWER(penguins.username)
+        """;
+
+        return queryEntries(schema, sql, userId);
+    }
+
+    public static boolean isIgnored(String schema, int userId, int ignoredId) {
+        return queryInt(schema, "SELECT COUNT(*) FROM ignores WHERE user_id = ? AND ignored_id = ?", userId, ignoredId) > 0;
+    }
+
+    public static boolean addIgnore(String schema, int userId, int ignoredId) {
+        return execute(schema, "INSERT INTO ignores (user_id, ignored_id) VALUES (?, ?) ON CONFLICT DO NOTHING", userId, ignoredId) > 0;
+    }
+
+    public static boolean removeIgnore(String schema, int userId, int ignoredId) {
+        return execute(schema, "DELETE FROM ignores WHERE user_id = ? AND ignored_id = ?", userId, ignoredId) > 0;
+    }
+
     private static List<FriendEntry> queryEntries(String schema, String sql, int userId) {
         List<FriendEntry> entries = new ArrayList<>();
 

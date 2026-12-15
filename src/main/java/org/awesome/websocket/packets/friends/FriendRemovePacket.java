@@ -19,6 +19,10 @@ public class FriendRemovePacket implements PacketHandler {
             return;
         }
 
+        removeFriend(friend, messagingTemplate);
+    }
+
+    static void removeFriend(FriendPacket friend, SimpMessagingTemplate messagingTemplate) {
         if(!FriendOperations.removeFriend(friend.schema(), friend.userId(), friend.target().getId())) {
             return;
         }

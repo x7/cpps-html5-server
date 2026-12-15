@@ -1,9 +1,10 @@
 import { getSceneManager } from "../../../../main";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { SCENE_GAME_PROMPT, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
+import { SCENE_GAME_PROMPT, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_IGNORE_LIST, SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { dropRequest, queueNotification } from "./friendsBubble";
 import { layoutPanel, showFindResult, togglePanel } from "./friendsPanel";
-import { sendFindPlayerPacket, sendFriendAcceptPacket, sendFriendBestPacket, sendFriendRejectPacket, sendFriendRemovePacket, sendFriendRequestPacket } from "../../../../network/packets/friends/friendPacket";
+import { IGNORE_TEXT, isIgnored, setIgnored, setIgnoredList } from "../../../../../shared/game/friends/ignoreList.js";
+import { sendFindPlayerPacket, sendIgnorePacket, sendFriendAcceptPacket, sendFriendBestPacket, sendFriendRejectPacket, sendFriendRemovePacket, sendFriendRequestPacket } from "../../../../network/packets/friends/friendPacket";
 
 const PROMPTS = {
     request: "Would you like to add %name%\nto your Friends list?",
@@ -15,7 +16,8 @@ const PROMPTS = {
 const FIND_ERRORS = {
     missing: "Sorry, we can't find that player. Try entering another name.",
     self: "Oops! You can't add yourself to your own friend list.",
-    friend: "%name% is already a friend. Try entering another name."
+    friend: "%name% is already a friend. Try entering another name.",
+    ignored: "%name% is on your ignore list. Try entering another name."
 };
 
 const friends = new Map();
@@ -48,6 +50,10 @@ function refreshFriends() {
     if(sceneManager.isActive(SCENE_INTERFACE_PLAYER_CARD)) {
         sceneManager.get(SCENE_INTERFACE_PLAYER_CARD).refreshBuddyButton();
     }
+
+    if(sceneManager.isActive(SCENE_INTERFACE_IGNORE_LIST)) {
+        sceneManager.get(SCENE_INTERFACE_IGNORE_LIST).refreshList();
+    }
 }
 
 function notify(type, player) {
@@ -57,7 +63,8 @@ function notify(type, player) {
     }
 }
 
-export function setFriendList(list, pending) {
+export function setFriendList(list, pending, ignored) {
+    setIgnoredList(ignored);
     friends.clear();
     requests.clear();
     for(const friend of list) {
@@ -146,6 +153,11 @@ export function setFoundPlayer(packet) {
         return;
     }
 
+    if(isIgnored(packet.username)) {
+        showFindResult(scene, null, FIND_ERRORS.ignored.replace("%name%", packet.username));
+        return;
+    }
+
     showFindResult(scene, remember(packet), null);
 }
 
@@ -229,12 +241,37 @@ export function isFriend(username) {
     return player != null && friends.has(player.id);
 }
 
+export function isFriendOnline(username) {
+    const player = players.get(username.toLowerCase());
+
+    return player != null && friends.get(player.id)?.online === true;
+}
+
 export function getBuddyButton(username) {
     if(isFriend(username)) {
         return { frame: "buddyRemove", hint: "remove_friend_hint" };
     }
 
     return { frame: "buddy", hint: "add_friend_hint" };
+}
+
+export function updateIgnored(player) {
+    remember(player);
+    setIgnored(player.username, player.ignored);
+    refreshFriends();
+}
+
+export function clickIgnoreButton(username) {
+    if(isIgnored(username)) {
+        confirmFriendAction(IGNORE_TEXT.remove, username, (name) => sendIgnorePacket(name, false), IGNORE_TEXT.done);
+        return;
+    }
+
+    confirmFriendAction(IGNORE_TEXT.add, username, (name) => sendIgnorePacket(name, true), IGNORE_TEXT.done);
+}
+
+export function getIgnoreHint(username) {
+    return isIgnored(username) ? "remove_ignore_hint" : "ignore_hint";
 }
 
 export function clickBuddyButton(username) {

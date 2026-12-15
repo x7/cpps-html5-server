@@ -147,6 +147,10 @@ public class WaddleManager {
         }
     }
 
+    public static synchronized boolean isSledding(GameWorld world, String username) {
+        return worlds.get(world).games().containsKey(username);
+    }
+
     public static synchronized void onDisconnect(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
         leaveWaddle(world, username, messagingTemplate);
         leaveGame(world, username, messagingTemplate);

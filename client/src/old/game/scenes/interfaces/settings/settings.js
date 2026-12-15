@@ -5,6 +5,7 @@ import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getAgeText, getCheckboxFrame, toggleMuteMusic } from './settingsHelper.js';
 import { SCENE_INTERFACE_SETTINGS } from '../../sceneNames.js';
+import { openBuddyList } from '../buddy/buddyHelper.js';
 
 export class InterfaceSettingsScene extends BaseScene {
 	constructor() {
@@ -96,7 +97,8 @@ export class InterfaceSettingsScene extends BaseScene {
 		});
 
 		settingsIgnoreButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.stop(SCENE_INTERFACE_SETTINGS);
+			openBuddyList("ignore");
 		});
 
 		settingsCloseButton.on("pointerup", () => {

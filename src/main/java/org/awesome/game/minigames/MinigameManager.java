@@ -98,6 +98,12 @@ public class MinigameManager {
         return new int[] { session.x(), session.y() };
     }
 
+    public static int getGameId(GameWorld world, String username) {
+        GameSession session = sessions.get(world).get(username);
+
+        return session == null ? 0 : session.game();
+    }
+
     public static void forget(GameWorld world, String username) {
         sessions.get(world).remove(username);
     }

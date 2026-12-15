@@ -1,9 +1,12 @@
 import { ClientPenguin } from '../../../game/penguin/clientPenguin.js';
 import { addBuddyAccepted, addBuddyRequest, refreshBuddyViews, showBuddyOnline } from '../../../game/scenes/interfaces/buddy/buddyHelper.js';
-import { showPrompt } from '../../../game/scenes/prompt/promptHelper.js';
+import { closePrompt, showPrompt } from '../../../game/scenes/prompt/promptHelper.js';
 import { getErrorText } from '../../../game/scenes/error/errorHelper.js';
-import { PACKET_FRIEND_ACCEPT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from '../../packetTypes.js';
+import { PACKET_FIND_BUDDY, PACKET_IGNORE_ADD, PACKET_IGNORE_REMOVE, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from '../../packetTypes.js';
 import { parsePacket, sendGatewayPacket } from '../packetUtil.js';
+import { getFindMessage } from '../../../../shared/game/friends/findHelper.js';
+import { getDisplayName } from '../../../../shared/game/penguin/displayNames.js';
+import { setIgnored, setIgnoredList } from '../../../../shared/game/friends/ignoreList.js';
 
 export function sendGetFriendsPacket() {
     sendGatewayPacket(PACKET_GET_FRIENDS);
@@ -21,9 +24,35 @@ export function sendFriendRemovePacket(username) {
     sendGatewayPacket(PACKET_FRIEND_REMOVE, { "target": username });
 }
 
+export function sendFindBuddyPacket(username) {
+    sendGatewayPacket(PACKET_FIND_BUDDY, { "target": username });
+}
+
+export function receiveFindBuddyPacket(response) {
+    const packet = parsePacket(response.body);
+    if(packet.found === false) {
+        closePrompt();
+        return;
+    }
+
+    const myUsername = ClientPenguin.getClient().getUsername();
+    showPrompt("ok", getFindMessage(packet, getDisplayName(packet.username), myUsername));
+}
+
 export function receiveFriendsPacket(response) {
     const packet = parsePacket(response.body);
     ClientPenguin.getClient().setBuddies(packet.friends);
+    setIgnoredList(packet.ignored);
+    refreshBuddyViews();
+}
+
+export function sendIgnorePacket(username, add) {
+    sendGatewayPacket(add ? PACKET_IGNORE_ADD : PACKET_IGNORE_REMOVE, { "target": username });
+}
+
+export function receiveIgnoreUpdatePacket(response) {
+    const packet = parsePacket(response.body);
+    setIgnored(packet.username, packet.ignored);
     refreshBuddyViews();
 }
 

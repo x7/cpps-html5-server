@@ -1,7 +1,12 @@
-import { addFriend, addFriendRequest, removeFriend, setFoundPlayer, setFriendList, setFriendStatus } from "../../../game/scenes/interfaces/friends/friendsHelper";
+import { addFriend, addFriendRequest, updateIgnored, removeFriend, setFoundPlayer, setFriendList, setFriendStatus } from "../../../game/scenes/interfaces/friends/friendsHelper";
 import { displayError } from "../../../game/scenes/error/errorHelper";
-import { PACKET_FIND_PLAYER, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_BEST, PACKET_FRIEND_REJECT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from "../../packetTypes";
+import { PACKET_FIND_BUDDY, PACKET_IGNORE_ADD, PACKET_IGNORE_REMOVE, PACKET_FIND_PLAYER, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_BEST, PACKET_FRIEND_REJECT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
+import { ClientPenguin } from "../../../game/penguin/clientPenguin";
+import { getSceneManager } from "../../../main";
+import { SCENE_GAME_PROMPT } from "../../../game/scenes/sceneNames";
+import { getFindMessage } from "../../../../shared/game/friends/findHelper.js";
+import { getDisplayName } from "../../../../shared/game/penguin/displayNames.js";
 
 export function sendGetFriendsPacket() {
     sendGatewayPacket(PACKET_GET_FRIENDS);
@@ -33,7 +38,15 @@ export function sendFindPlayerPacket(name) {
 
 export function receiveFriendsPacket(response) {
     const packet = parsePacket(response.body);
-    setFriendList(packet.friends, packet.pending);
+    setFriendList(packet.friends, packet.pending, packet.ignored);
+}
+
+export function sendIgnorePacket(username, add) {
+    sendGatewayPacket(add ? PACKET_IGNORE_ADD : PACKET_IGNORE_REMOVE, { "target": username });
+}
+
+export function receiveIgnoreUpdatePacket(response) {
+    updateIgnored(parsePacket(response.body));
 }
 
 export function receiveFriendRequestPacket(response) {
@@ -50,6 +63,21 @@ export function receiveFriendRemovePacket(response) {
 
 export function receiveFriendOnlinePacket(response) {
     setFriendStatus(parsePacket(response.body));
+}
+
+export function sendFindBuddyPacket(username) {
+    sendGatewayPacket(PACKET_FIND_BUDDY, { "target": username });
+}
+
+export function receiveFindBuddyPacket(response) {
+    const packet = parsePacket(response.body);
+    if(packet.found === false) {
+        return;
+    }
+
+    const myUsername = ClientPenguin.getClient().getUsername();
+    const message = getFindMessage(packet, getDisplayName(packet.username), myUsername);
+    getSceneManager().launch(SCENE_GAME_PROMPT, { message: message, type: "ok" });
 }
 
 export function receiveFindPlayerPacket(response) {

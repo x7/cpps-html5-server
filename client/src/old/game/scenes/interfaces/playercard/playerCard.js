@@ -9,7 +9,9 @@ import { addWidgetDrag } from '../../../../../shared/game/scenes/widgetDrag.js';
 import { addHint } from '../../hintHelper.js';
 import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu, visitIgloo } from './playerCardHelper.js';
 import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
-import { askAddBuddy, askRemoveBuddy } from '../buddy/buddyHelper.js';
+import { askAddBuddy, askAddIgnore, askRemoveBuddy, askRemoveIgnore } from '../buddy/buddyHelper.js';
+import { showPrompt } from '../../prompt/promptHelper.js';
+import { sendFindBuddyPacket } from '../../../../network/packets/friends/friendPacket.js';
 import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 import { getMascotBackground } from '../../prompt/buyItemHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
@@ -645,8 +647,21 @@ export class InterfacePlayerCardScene extends BaseScene {
 			visitIgloo(this);
 		});
 
-		// TODO: profile, ignore and report
-		for(const button of [playercardProfileOn, playercardIgnoreAdd, playercardIgnoreRemove, playercardReportOn]) {
+		playercardProfileOn.on("pointerup", () => {
+			showPrompt("wait");
+			sendFindBuddyPacket(player.username);
+		});
+
+		playercardIgnoreAdd.on("pointerup", () => {
+			askAddIgnore(player.username);
+		});
+
+		playercardIgnoreRemove.on("pointerup", () => {
+			askRemoveIgnore(player.username);
+		});
+
+		// TODO: report
+		for(const button of [playercardReportOn]) {
 			button.on("pointerup", () => {
 				showFeatureNotAdded();
 			});

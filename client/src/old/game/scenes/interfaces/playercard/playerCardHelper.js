@@ -19,8 +19,9 @@ const PIN = { x: 288.5, y: 326, scale: 0.66 };
 // which variant of each button the other player's card shows, from updatePlayerWidgetMenu
 const CARD_ACTIONS = {
     None: { buddy: "Add", profile: "Off", home: "Off", mail: "On", stampbook: "On", ignore: "Add", report: "On" },
-    Online: { buddy: "Remove", profile: "On", home: "On", mail: "On", stampbook: "On", ignore: "Off", report: "On" },
-    Offline: { buddy: "Remove", profile: "Off", home: "On", mail: "On", stampbook: "On", ignore: "Off", report: "On" },
+    Online: { buddy: "Remove", profile: "On", home: "On", mail: "On", stampbook: "On", ignore: "Add", report: "On" },
+    Offline: { buddy: "Remove", profile: "Off", home: "On", mail: "On", stampbook: "On", ignore: "Add", report: "On" },
+    Ignore: { buddy: "Off", profile: "Off", home: "Off", mail: "Off", stampbook: "Off", ignore: "Remove", report: "Off" },
     Mascot: { buddy: "Gift", profile: "Off", home: "Off", mail: "Off", stampbook: "Off", ignore: "Off", report: "Off" }
 };
 

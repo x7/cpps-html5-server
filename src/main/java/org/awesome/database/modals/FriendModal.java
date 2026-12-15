@@ -47,4 +47,22 @@ public class FriendModal {
 
         System.out.println("Table 'friend_requests' is ready.");
     }
+
+    @DatabaseInit(order = 5)
+    public static void createIgnoreTable(Connection connection) throws SQLException {
+        String sql = """
+            CREATE TABLE IF NOT EXISTS ignores (
+                user_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                ignored_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                PRIMARY KEY (user_id, ignored_id)
+            );
+        """;
+
+        try(Statement statement = connection.createStatement()) {
+            statement.execute(sql);
+        }
+
+        System.out.println("Table 'ignores' is ready.");
+    }
 }

@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { getSceneManager } from '../../main.js';
 
 export function getOpenScene(sceneKey) {
@@ -17,5 +18,17 @@ export function showScene(sceneKey, data = {}) {
         return;
     }
 
+    const scene = sceneManager.get(sceneKey);
+    if(isStarting(scene)) {
+        scene.events.once("sceneReady", () => sceneManager.restart(sceneKey, sceneData));
+        return;
+    }
+
     sceneManager.launch(sceneKey, sceneData);
+}
+
+function isStarting(scene) {
+    const status = scene?.sys.settings.status;
+
+    return status >= Phaser.Scenes.START && status < Phaser.Scenes.RUNNING;
 }

@@ -37,6 +37,10 @@ public class FriendRequestPacket implements PacketHandler {
             return;
         }
 
+        if(FriendOperations.isIgnored(friend.schema(), friend.target().getId(), friend.userId()) || FriendOperations.isIgnored(friend.schema(), friend.userId(), friend.target().getId())) {
+            return;
+        }
+
         if(FriendOperations.countFriends(friend.schema(), friend.userId()) >= FriendManager.MAX_FRIENDS) {
             return;
         }

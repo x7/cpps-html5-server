@@ -1,16 +1,19 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { addWidgetDrag } from '../../../../../shared/game/scenes/widgetDrag.js';
 import { addHint } from '../../hintHelper.js';
-import { openPlayerCard } from '../playercard/playerCardHelper.js';
-import { changeBuddyPage, drawBuddyList, showBuddyList } from './buddyHelper.js';
+import { changeBuddyPage, clickBuddyRow, drawBuddyList, showBuddyList } from './buddyHelper.js';
 import { SCENE_INTERFACE_BUDDY } from '../../sceneNames.js';
 
 export class InterfaceBuddyScene extends BaseScene {
 	constructor() {
 		super(SCENE_INTERFACE_BUDDY);
+	}
+
+	init(data) {
+		super.init(data);
+		this.startList = data.list ?? "buddy";
 	}
 
 	preloadContent() {
@@ -208,7 +211,7 @@ export class InterfaceBuddyScene extends BaseScene {
 		for(const row of this.rows) {
 			addButtonStates(row.button, "buddy/row");
 			row.button.on("pointerup", () => {
-				openPlayerCard(row.username);
+				clickBuddyRow(this, row.username);
 			});
 		}
 
@@ -232,9 +235,8 @@ export class InterfaceBuddyScene extends BaseScene {
 			showBuddyList(this, "online");
 		});
 
-		// TODO: ignore list
 		buddyIgnoreButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			showBuddyList(this, "ignore");
 		});
 
 		buddyCloseButton.on("pointerup", () => {
@@ -244,7 +246,7 @@ export class InterfaceBuddyScene extends BaseScene {
 		addWidgetDrag(this, buddyContainer, buddyBackground);
 		// All interactive events end here
 
-		showBuddyList(this, "buddy");
+		showBuddyList(this, this.startList);
 		this.sceneManager.sendToTop(SCENE_INTERFACE_BUDDY);
 	}
 
