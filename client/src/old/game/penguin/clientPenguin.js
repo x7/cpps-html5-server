@@ -10,6 +10,7 @@ export class ClientPenguin extends Penguin {
         this.age = 0;
         this.moderator = false;
         this.serverName = "";
+        this.safeChat = false;
         this.musicMuted = false;
         this.id = null;
         this.session = null;
@@ -175,6 +176,14 @@ export class ClientPenguin extends Penguin {
 
     setServerName(name) {
         this.serverName = name;
+    }
+
+    isSafeChat() {
+        return this.safeChat;
+    }
+
+    setSafeChat(safeChat) {
+        this.safeChat = safeChat;
     }
 
     static getClient() {

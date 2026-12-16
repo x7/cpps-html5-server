@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How to set up, host and add to your own copy of the island.">
+    <title>Docs | Fruity Penguin</title>
+    <link rel="icon" type="image/png" href="/modern/assets/site/favicon.ico">
+    <link rel="stylesheet" href="/src/home/style.css">
+    <link rel="stylesheet" href="/src/docs/docs.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-logo" href="/" aria-label="Fruity Penguin home">
+            <img src="/modern/assets/site/logo.webp" alt="" width="270" height="126">
+        </a>
+
+        <nav class="site-nav">
+            <a href="/#games">Games</a>
+            <a href="/#host">Host your own</a>
+            <a href="/docs/" aria-current="page">Docs</a>
+            <a href="https://github.com/x7/cpps-html5-server">GitHub</a>
+        </nav>
+    </header>
+
+    <div class="docs">
+        <nav class="docs-menu" id="docs-menu" aria-label="Docs">
+            <h2>Setting up</h2>
+            <a href="#install">Install and run</a>
+            <a href="#config">config.json</a>
+            <a href="#layout">Where things are</a>
+
+            <h2>Hosting</h2>
+            <a href="#servers">Servers and ports</a>
+            <a href="#live">Going live</a>
+            <a href="#backups">Backups and updates</a>
+            <a href="#panel">Moderation panel</a>
+
+            <h2>Adding things</h2>
+            <a href="#packets">Packets</a>
+            <a href="#items">Items</a>
+            <a href="#mascots">Mascots</a>
+            <a href="#stamps">Stamps</a>
+            <a href="#rooms">Rooms</a>
+            <a href="#minigames">Minigames</a>
+            <a href="#igloos">Igloos and furniture</a>
+            <a href="#postcards">Postcards</a>
+            <a href="#codes">Unlock codes</a>
+
+            <h2>Help</h2>
+            <a href="#problems">When it won't start</a>
+        </nav>
+
+        <main class="docs-text">
+            <h1>Docs</h1>
+            <p>How to run your own island and add to it. Paths start from the project folder. Server files are in <code>src/main/java/org/awesome</code>, so <code>game/data/items.json</code> is short for <code>src/main/java/org/awesome/game/data/items.json</code>.</p>
+
+            <section id="install">
+                <h2>Install and run</h2>
+                <p>You need:</p>
+                <ul>
+                    <li>JDK 24</li>
+                    <li>Node.js 20.19 or newer (22.12 or newer if you're on 22)</li>
+                    <li>PostgreSQL</li>
+                </ul>
+                <p>Commands that are different on each system have buttons to switch between them. On Windows, run them in PowerShell.</p>
+                <div class="os">
+                    <div data-os="windows">
+                        <pre><code>winget install Git.Git
+winget install EclipseAdoptium.Temurin.24.JDK
+winget install OpenJS.NodeJS.LTS
+winget install -i PostgreSQL.PostgreSQL.17</code></pre>
+                        <p>The PostgreSQL installer asks you to pick a password, which goes in <code>config.json</code> later. Open a new PowerShell when it's done, and let it find the database commands:</p>
+                        <pre><code>[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";C:\Program Files\PostgreSQL\17\bin", "User")</code></pre>
+                        <p>Open PowerShell once more after that.</p>
+                    </div>
+                    <div data-os="linux">
+                        <p>For Debian and Ubuntu. Get Node.js from <a href="https://nodejs.org/en/download">nodejs.org</a>, since the one in apt is often too old.</p>
+                        <pre><code>sudo apt install git wget gpg postgresql
+wget -qO - https://packages.adoptium.net/artifactory/api/gpg/key/public | sudo gpg --dearmor -o /usr/share/keyrings/adoptium.gpg
+echo "deb [signed-by=/usr/share/keyrings/adoptium.gpg] https://packages.adoptium.net/artifactory/deb $(. /etc/os-release &amp;&amp; echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/adoptium.list
+sudo apt update
+sudo apt install temurin-24-jdk</code></pre>
+                        <p>Then give the database user a password, which goes in <code>config.json</code> later:</p>
+                        <pre><code>sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'your password'"</code></pre>
+                    </div>
+                    <div data-os="mac">
+                        <p>Get JDK 24 from <a href="https://adoptium.net/temurin/releases/?version=24">Adoptium</a>, then use <a href="https://brew.sh">Homebrew</a> for the rest:</p>
+                        <pre><code>brew install git node postgresql@17
+brew services start postgresql@17
+echo 'export PATH="'$(brew --prefix postgresql@17)'/bin:$PATH"' &gt;&gt; ~/.zprofile
+source ~/.zprofile
+createuser -s postgres
+psql -U postgres -d postgres -c "ALTER USER postgres PASSWORD 'your password'"</code></pre>
+                    </div>
+                </div>
+
+                <h3>1. Get the project and make a database</h3>
+                <p>The database has to exist, but leave it empty. The server makes the tables.</p>
+                <pre><code>git clone https://github.com/x7/cpps-html5-server
+cd cpps-html5-server
+createdb -h localhost -U postgres club_penguin_html</code></pre>
+
+                <h3>2. Fill in config.json</h3>
+                <p>Put your database login in the <code>development</code> part and replace <code>jwt_secret</code> with your own. This makes one:</p>
+                <div class="os">
+                    <div data-os="windows">
+                        <pre><code>$bytes = New-Object byte[] 32
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+[Convert]::ToBase64String($bytes)</code></pre>
+                    </div>
+                    <div data-os="linux mac">
+                        <pre><code>openssl rand -base64 32</code></pre>
+                    </div>
+                </div>
+
+                <h3>3. Start the server</h3>
+                <div class="os">
+                    <div data-os="windows">
+                        <pre><code>.\gradlew.bat bootRun</code></pre>
+                    </div>
+                    <div data-os="linux mac">
+                        <pre><code>bash gradlew bootRun</code></pre>
+                    </div>
+                </div>
+                <p>The server runs on port 8080. The first start takes longer because it fills the database.</p>
+
+                <h3>4. Start the client</h3>
+                <p>In a second terminal:</p>
+                <pre><code>cd client
+npm install
+npm run dev</code></pre>
+
+                <table>
+                    <tr><th>Page</th><th>What it is</th></tr>
+                    <tr><td><code>localhost:5173</code></td><td>Home page</td></tr>
+                    <tr><td><code>localhost:5173/modern</code></td><td>The 2015 island</td></tr>
+                    <tr><td><code>localhost:5173/old</code></td><td>The 2011 island</td></tr>
+                    <tr><td><code>localhost:5173/admin</code></td><td>Moderation panel</td></tr>
+                </table>
+
+                <h3>First logins</h3>
+                <p>A new database gets a penguin on each island and a panel account, all with the username <code>admin</code> and password <code>admin</code>. Change these before anyone else can reach your server:</p>
+                <ul>
+                    <li>The panel password is on the panel's Account page.</li>
+                    <li>A penguin's password is changed in the database. Write the new one as plain text and restart, and the server hashes it when it starts. Do the same in <code>old.penguins</code>.</li>
+                </ul>
+                <pre><code>UPDATE modern.penguins SET password = 'your new password' WHERE username = 'admin';</code></pre>
+            </section>
+
+            <section id="config">
+                <h2>config.json</h2>
+                <p>There are two sets of settings, <code>development</code> and <code>production</code>. The server uses the one named at the top of <code>Main.java</code>:</p>
+                <pre><code>public static String environment = "development";</code></pre>
+
+                <table>
+                    <tr><th>Setting</th><th>What it does</th></tr>
+                    <tr><td><code>database</code></td><td>Host, port, username, password and name of your PostgreSQL database.</td></tr>
+                    <tr><td><code>jwt_secret</code></td><td>Signs the login tokens. Base64, at least 32 bytes. Changing it logs everyone out.</td></tr>
+                    <tr><td><code>logging</code></td><td>Turns each kind of log on or off.</td></tr>
+                </table>
+
+                <h3>Logging</h3>
+                <table>
+                    <tr><th>Key</th><th>What gets logged</th></tr>
+                    <tr><td><code>success</code>, <code>info</code>, <code>warn</code>, <code>error</code></td><td>General messages</td></tr>
+                    <tr><td><code>database</code></td><td>Tables being set up</td></tr>
+                    <tr><td><code>queries</code></td><td>Database queries. Gets busy, leave it off when you're live.</td></tr>
+                    <tr><td><code>api</code></td><td>Web requests like login and register</td></tr>
+                    <tr><td><code>websocket</code></td><td>Players connecting and leaving</td></tr>
+                    <tr><td><code>packets_in</code>, <code>packets_out</code></td><td>Packets. Also busy, leave them off when you're live.</td></tr>
+                </table>
+                <p>Every key has to be there or the server won't start. Logs go in <code>logs/</code>, in a folder for each day, and are deleted after a week.</p>
+                <p class="note">Never commit real passwords. <code>config.json</code> is tracked by git, so check what you're pushing if your repo is public.</p>
+            </section>
+
+            <section id="layout">
+                <h2>Where things are</h2>
+                <p>Both islands are in one project but kept apart. An account, its coins and its items only exist on one island.</p>
+                <table>
+                    <tr><th></th><th>Modern (2015)</th><th>Old (2011)</th></tr>
+                    <tr><td>Client code</td><td><code>client/src/modern</code></td><td><code>client/src/old</code></td></tr>
+                    <tr><td>Art and sound</td><td><code>client/public/modern</code></td><td><code>client/public/old</code></td></tr>
+                    <tr><td>Game data</td><td><code>game/data</code></td><td><code>game/data/old</code></td></tr>
+                    <tr><td>Database schema</td><td><code>modern</code></td><td><code>old</code></td></tr>
+                </table>
+                <p>What both use is in <code>client/src/shared</code> and <code>client/public/shared</code>. Code in <code>modern</code> and <code>old</code> can import from <code>shared</code>, never from each other.</p>
+                <p>On the server, <code>items.json</code>, <code>puffles.json</code>, <code>cards.json</code>, <code>emojis.json</code>, <code>minigames.json</code> and <code>redemption_books.json</code> are used by both islands. The other files in <code>game/data</code> have a second copy in <code>game/data/old</code>.</p>
+                <p class="note">The server reads the game data when it starts, so restart it after you change a file. New items are added to the database and changed ones are updated. Taking one out of the file doesn't remove it from the database.</p>
+
+                <h3>Making art</h3>
+                <p>Rooms, clothing and interfaces are atlases: a <code>.json</code> with the frames and one or more <code>.webp</code> images. You can make them with two free tools built for this project:</p>
+                <ul>
+                    <li><a href="https://github.com/x7/Atlas-Packer">Atlas Packer</a> packs images into an atlas.</li>
+                    <li><a href="https://github.com/x7/Phaser-Editor">Phaser Editor</a> lays out scenes in your browser.</li>
+                </ul>
+            </section>
+
+            <section id="servers">
+                <h2>Servers and ports</h2>
+                <p>The servers players choose from (like Blizzard) are in <code>game/data/servers.json</code> for modern and <code>game/data/old/servers.json</code> for old. Each one has its own rooms, chat, tables and player limit.</p>
+                <pre><code>{
+    "blizzard": {
+        "display_name": "Blizzard",
+        "safe_chat_only": false,
+        "max_players": 360
+    },
+    "frost": {
+        "display_name": "Frost",
+        "safe_chat_only": false,
+        "max_players": 360,
+        "port": 8081
+    }
+}</code></pre>
+                <table>
+                    <tr><th>Setting</th><th>What it does</th></tr>
+                    <tr><td><code>display_name</code></td><td>The name players see.</td></tr>
+                    <tr><td><code>safe_chat_only</code></td><td>Shows the safe chat badge in the list and turns typing off. Players can only say the ready-made phrases and use emotes.</td></tr>
+                    <tr><td><code>max_players</code></td><td>How many players fit before it's full.</td></tr>
+                    <tr><td><code>port</code></td><td>Optional. Leave it out to run on the main port, 8080.</td></tr>
+                    <tr><td><code>address</code></td><td>Optional. The public address players connect to, like <code>frost.example.com</code>. You need it with HTTPS.</td></tr>
+                </table>
+
+                <h3>On the same port</h3>
+                <p>Add an entry with no <code>port</code> and restart. One running copy can host as many servers as you like.</p>
+
+                <h3>On a different port</h3>
+                <p>Add an entry with a <code>port</code>, then start another copy of the project on that port. Start the main one first.</p>
+                <div class="os">
+                    <div data-os="windows">
+                        <pre><code>.\gradlew.bat bootRun
+
+<span># in another PowerShell</span>
+$env:SERVER_PORT = "8081"
+.\gradlew.bat bootRun</code></pre>
+                    </div>
+                    <div data-os="linux mac">
+                        <pre><code>bash gradlew bootRun
+
+<span># in another terminal</span>
+SERVER_PORT=8081 bash gradlew bootRun</code></pre>
+                    </div>
+                </div>
+                <ul>
+                    <li>Each copy hosts every server that has its port, on both islands.</li>
+                    <li>All copies need the same database, <code>jwt_secret</code> and <code>servers.json</code>.</li>
+                    <li>A server only shows in the list while its copy is running. If a copy crashes, its servers disappear after about 20 seconds.</li>
+                    <li>Accounts, items, mail and friends work across all of them. Friends only show as online when they're on the same server as you.</li>
+                    <li>The copy on 8080 has to stay up, because logins and the server list go through it.</li>
+                </ul>
+                <p>To use a different main port, change <code>server.port</code> in <code>src/main/resources/application.properties</code>. The client looks for 8080 while you're developing, so change it in <code>client/src/shared/network/serverUrl.js</code> and <code>client/vite.config.js</code> too.</p>
+            </section>
+
+            <section id="live">
+                <h2>Going live</h2>
+                <p>A Linux server is the easiest to keep running, but Windows and Mac work too. These steps use nginx. Use your own domain in place of <code>example.com</code>.</p>
+
+                <h3>1. Switch to production</h3>
+                <p>Set <code>environment</code> in <code>Main.java</code> to <code>"production"</code>, and replace every <code>CHANGE_THIS_IF_PRODUCTION</code> in the <code>production</code> part of <code>config.json</code>. Use a new <code>jwt_secret</code>.</p>
+
+                <h3>2. Build</h3>
+                <div class="os">
+                    <div data-os="windows">
+                        <pre><code>.\gradlew.bat bootJar
+cd client
+npm install
+npm run build</code></pre>
+                    </div>
+                    <div data-os="linux mac">
+                        <pre><code>bash gradlew bootJar
+cd client
+npm install
+npm run build</code></pre>
+                    </div>
+                </div>
+                <p>The website ends up in <code>client/dist</code> and the server in <code>build/libs</code>.</p>
+
+                <h3>3. Keep the server running</h3>
+                <p>This starts the server when the machine starts, and again if it crashes. It has to run from the project folder, since it reads <code>config.json</code> and the game data from there. Keep the source on the machine, the jar doesn't work alone. Check that <code>java -version</code> says 24.</p>
+                <div class="os">
+                    <div data-os="windows">
+                        <p>Windows needs a small tool called NSSM to run it as a service. Install it, then open a new PowerShell as administrator:</p>
+                        <pre><code>winget install NSSM.NSSM</code></pre>
+                        <pre><code>nssm install cpps (Get-Command java).Source -jar build\libs\clubpenguin-1.0-SNAPSHOT.jar
+nssm set cpps AppDirectory C:\cpps-html5-server
+nssm start cpps</code></pre>
+                        <p>For a second port, do it again as <code>cpps-frost</code>, and run this before you start it:</p>
+                        <pre><code>nssm set cpps-frost AppEnvironmentExtra SERVER_PORT=8081</code></pre>
+                    </div>
+                    <div data-os="linux">
+                        <p>Save this as <code>/etc/systemd/system/cpps.service</code>. <code>User</code> is the account it runs as, and it needs to be able to write to the project folder, because the logs go there.</p>
+                        <pre><code>[Unit]
+Description=CPPS
+After=network.target postgresql.service
+
+[Service]
+User=cpps
+WorkingDirectory=/opt/cpps-html5-server
+ExecStart=/usr/bin/java -jar build/libs/clubpenguin-1.0-SNAPSHOT.jar
+SuccessExitStatus=143
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+                        <p>Then turn it on:</p>
+                        <pre><code>sudo systemctl enable --now cpps</code></pre>
+                        <p>For a second port, copy the file to <code>cpps-frost.service</code>, add <code>Environment=SERVER_PORT=8081</code> under <code>[Service]</code> and change <code>After</code> to <code>cpps.service</code>.</p>
+                    </div>
+                    <div data-os="mac">
+                        <p>Save this as <code>/Library/LaunchDaemons/cpps.plist</code>. Don't keep the project in Desktop, Documents or Downloads, because macOS blocks services from reading those.</p>
+                        <pre><code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd"&gt;
+&lt;plist version="1.0"&gt;
+&lt;dict&gt;
+    &lt;key&gt;Label&lt;/key&gt;
+    &lt;string&gt;cpps&lt;/string&gt;
+    &lt;key&gt;UserName&lt;/key&gt;
+    &lt;string&gt;your mac username&lt;/string&gt;
+    &lt;key&gt;WorkingDirectory&lt;/key&gt;
+    &lt;string&gt;/opt/cpps-html5-server&lt;/string&gt;
+    &lt;key&gt;ProgramArguments&lt;/key&gt;
+    &lt;array&gt;
+        &lt;string&gt;/usr/bin/java&lt;/string&gt;
+        &lt;string&gt;-jar&lt;/string&gt;
+        &lt;string&gt;build/libs/clubpenguin-1.0-SNAPSHOT.jar&lt;/string&gt;
+    &lt;/array&gt;
+    &lt;key&gt;RunAtLoad&lt;/key&gt;
+    &lt;true/&gt;
+    &lt;key&gt;KeepAlive&lt;/key&gt;
+    &lt;true/&gt;
+&lt;/dict&gt;
+&lt;/plist&gt;</code></pre>
+                        <p>Then turn it on:</p>
+                        <pre><code>sudo chown root:wheel /Library/LaunchDaemons/cpps.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/cpps.plist</code></pre>
+                        <p>For a second port, copy the file to <code>cpps-frost.plist</code>, change <code>Label</code> to <code>cpps-frost</code> and add this before <code>&lt;/dict&gt;</code>:</p>
+                        <pre><code>&lt;key&gt;EnvironmentVariables&lt;/key&gt;
+&lt;dict&gt;
+    &lt;key&gt;SERVER_PORT&lt;/key&gt;
+    &lt;string&gt;8081&lt;/string&gt;
+&lt;/dict&gt;</code></pre>
+                    </div>
+                </div>
+
+                <h3>4. Set up nginx</h3>
+                <p>nginx serves the website and passes <code>/api</code> and <code>/ws</code> to the server. This is the config, with <code>root</code> set to where your project is:</p>
+                <pre><code>server {
+    listen 80;
+    server_name example.com;
+    root /opt/cpps-html5-server/client/dist;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location /admin {
+        try_files $uri /admin/index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Client-IP $remote_addr;
+    }
+
+    location /ws {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_read_timeout 1h;
+    }
+}</code></pre>
+                <p>Without <code>X-Client-IP</code> every player looks like they have the same IP. Where it goes:</p>
+                <div class="os">
+                    <div data-os="windows">
+                        <p>Download nginx from <a href="https://nginx.org/en/download.html">nginx.org</a> and unzip it to <code>C:\nginx</code>. Paste the config into <code>C:\nginx\conf\nginx.conf</code>, before the last <code>}</code>. Write <code>root</code> with forward slashes, like <code>C:/cpps-html5-server/client/dist</code>. Then run it as a service too:</p>
+                        <pre><code>nssm install nginx C:\nginx\nginx.exe
+nssm set nginx AppDirectory C:\nginx
+nssm start nginx</code></pre>
+                    </div>
+                    <div data-os="linux">
+                        <p>Save it as <code>/etc/nginx/sites-available/cpps</code>, then:</p>
+                        <pre><code>sudo apt install nginx
+sudo ln -s /etc/nginx/sites-available/cpps /etc/nginx/sites-enabled/
+sudo nginx -t
+sudo systemctl reload nginx</code></pre>
+                    </div>
+                    <div data-os="mac">
+                        <p>Install it and open its folder:</p>
+                        <pre><code>brew install nginx
+open $(brew --prefix)/etc/nginx</code></pre>
+                        <p>Save the config as <code>servers/cpps.conf</code> in there. Homebrew's <code>nginx.conf</code> comes with an example on port 8080, which the game server needs, so change its <code>listen 8080</code> to another port. Then:</p>
+                        <pre><code>sudo nginx -t
+sudo brew services start nginx</code></pre>
+                    </div>
+                </div>
+
+                <h3>5. Add HTTPS</h3>
+                <p>The moderation panel won't keep you logged in without it. You need a certificate for your domain, and these make a free one:</p>
+                <div class="os">
+                    <div data-os="windows">
+                        <p>Use <a href="https://www.win-acme.com/">win-acme</a> and have it save <code>.pem</code> files. Then add this to the nginx config, with the paths to your files, and run <code>nssm restart nginx</code>:</p>
+                        <pre><code>listen 443 ssl;
+ssl_certificate /path/to/fullchain.pem;
+ssl_certificate_key /path/to/privkey.pem;</code></pre>
+                    </div>
+                    <div data-os="linux">
+                        <pre><code>sudo apt install certbot python3-certbot-nginx
+sudo certbot --nginx -d example.com</code></pre>
+                        <p>It changes the nginx config for you.</p>
+                    </div>
+                    <div data-os="mac">
+                        <pre><code>brew install certbot
+sudo certbot certonly --webroot -w /opt/cpps-html5-server/client/dist -d example.com</code></pre>
+                        <p>Then add this to the nginx config, with the paths certbot shows you, and run <code>sudo brew services restart nginx</code>:</p>
+                        <pre><code>listen 443 ssl;
+ssl_certificate /path/to/fullchain.pem;
+ssl_certificate_key /path/to/privkey.pem;</code></pre>
+                    </div>
+                </div>
+
+                <h3>Servers on other ports with HTTPS</h3>
+                <p>Give the server its own subdomain and put it in <code>address</code>, without <code>https://</code>:</p>
+                <pre><code>"frost": {
+    "display_name": "Frost",
+    "safe_chat_only": false,
+    "max_players": 360,
+    "port": 8081,
+    "address": "frost.example.com"
+}</code></pre>
+                <p>Then add another nginx <code>server</code> block for <code>frost.example.com</code> with the same <code>/ws</code> location pointing at port 8081. It needs its own certificate too.</p>
+                <p>Without HTTPS you can skip <code>address</code> and open port 8081 in your firewall instead.</p>
+
+                <h3>Before you tell anyone</h3>
+                <ul>
+                    <li>Change the <code>admin</code> password on the panel and on both islands. The server warns you when it starts if you forgot.</li>
+                    <li>Make sure port 5432 (PostgreSQL) isn't open to the internet.</li>
+                    <li>If you use HTTPS, block 8080 and your other server ports from outside, since nginx handles them.</li>
+                </ul>
+            </section>
+
+            <section id="backups">
+                <h2>Backups and updates</h2>
+
+                <h3>Back up</h3>
+                <p>Everything your players have is in the database, for both islands. This saves it all to one file, and you can run it while the server is on:</p>
+                <pre><code>pg_dump -h localhost -U postgres -Fc -f cpps.dump club_penguin_html</code></pre>
+                <p>Keep a copy of <code>config.json</code> with it, and store both on another machine.</p>
+
+                <h3>Restore</h3>
+                <p>Stop every copy of the server first. Keep the broken database under another name until you know the backup works:</p>
+                <pre><code>psql -h localhost -U postgres -c "ALTER DATABASE club_penguin_html RENAME TO club_penguin_broken"
+createdb -h localhost -U postgres club_penguin_html
+pg_restore -h localhost -U postgres -d club_penguin_html cpps.dump</code></pre>
+
+                <h3>Update</h3>
+                <p>Back up first. <code>config.json</code>, <code>servers.json</code> and <code>Main.java</code> are part of the project, so put your changes aside while you pull:</p>
+                <pre><code>git stash
+git pull
+git stash pop</code></pre>
+                <p>If git says there's a conflict, open the file it names. Keep your own values, and keep any new settings the update added. Then run the build from <a href="#live">Going live</a> again and restart:</p>
+                <div class="os">
+                    <div data-os="windows">
+                        <pre><code>nssm restart cpps</code></pre>
+                    </div>
+                    <div data-os="linux">
+                        <pre><code>sudo systemctl restart cpps</code></pre>
+                    </div>
+                    <div data-os="mac">
+                        <pre><code>sudo launchctl kickstart -k system/cpps</code></pre>
+                    </div>
+                </div>
+                <p>New tables and items are added to the database when the server starts.</p>
+                <p class="note">If you fork the project, don't push your <code>config.json</code>. It has your database password and <code>jwt_secret</code> in it.</p>
+            </section>
+
+            <section id="panel">
+                <h2>Moderation panel</h2>
+                <p>The panel is at <code>/admin</code>. The switch at the top changes between modern and old.</p>
+                <table>
+                    <tr><th>Page</th><th>What it's for</th></tr>
+                    <tr><td>Players</td><td>Find an account, see its chat, items and logins, and ban, kick, or change its coins and items.</td></tr>
+                    <tr><td>Online</td><td>Who's playing and which server they're on.</td></tr>
+                    <tr><td>Servers</td><td>Every server, its rooms and who's in them.</td></tr>
+                    <tr><td>Chat</td><td>The chat log.</td></tr>
+                    <tr><td>Log</td><td>What your moderators did.</td></tr>
+                    <tr><td>Staff</td><td>Add panel accounts. Only admins see it.</td></tr>
+                    <tr><td>Account</td><td>Change your own password.</td></tr>
+                </table>
+                <p>Panel accounts aren't penguin accounts. To give a penguin the moderator tools in the game, set it in the database and have them log in again:</p>
+                <pre><code>UPDATE modern.penguins SET moderator = 1 WHERE username = 'their name';</code></pre>
+                <p>Blocked words are in <code>banned_words.json</code>. A word under <code>blocked</code> stops the message, and one under <code>ban</code> bans the player.</p>
+                <p>The phrases allowed on a safe chat server are in <code>safe_chat.json</code>. If you add one to the safe chat menu in the client (<code>gamedata/chat</code>), add the same text there too.</p>
+            </section>
+
+            <section id="packets">
+                <h2>Packets</h2>
+                <p>The client and server talk with packets. This example adds one that rolls a dice and shows the number to everyone in the room. It works on both islands.</p>
+
+                <h3>1. Name it on the server</h3>
+                <p>Add it to the list in <code>websocket/packets/PacketTypes.java</code>:</p>
+                <pre><code data-example="PacketTypes">ROLL_DICE("roll_dice"),</code></pre>
+
+                <h3>2. Handle it</h3>
+                <p>Make <code>websocket/packets/player/RollDicePacket.java</code>. The server finds it by itself, there's nothing else to register.</p>
+                <pre><code data-example="RollDicePacket.java">package org.awesome.websocket.packets.player;
+
+import org.awesome.annotations.PacketInfo;
+import org.awesome.annotations.RegisterPacket;
+import org.awesome.websocket.Messenger;
+import org.awesome.websocket.packets.Packet;
+import org.awesome.websocket.packets.PacketHandler;
+import org.awesome.websocket.packets.PacketTypes;
+
+import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
+
+@RegisterPacket
+@PacketInfo(packetType = PacketTypes.ROLL_DICE, old = true, inServer = true)
+public class RollDicePacket implements PacketHandler {
+    @Override
+    public void handle(Packet packet) {
+        int number = ThreadLocalRandom.current().nextInt(1, 7);
+
+        packet.reply("roll_dice", Map.of("number", number));
+        Messenger.sendToServer(packet.server(), "dice_rolled", Map.of("penguin", packet.playerInfo(), "number", number));
+    }
+}</code></pre>
+                <table>
+                    <tr><th>In <code>@PacketInfo</code></th><th>What it does</th></tr>
+                    <tr><td><code>modern</code></td><td>Works on modern. On unless you set it to <code>false</code>.</td></tr>
+                    <tr><td><code>old</code></td><td>Works on old. Off unless you set it to <code>true</code>.</td></tr>
+                    <tr><td><code>inServer</code></td><td>Ignores the packet until the player has joined a server. Set it to <code>true</code> whenever you use <code>packet.server()</code>.</td></tr>
+                </table>
+                <table>
+                    <tr><th>To</th><th>Use</th></tr>
+                    <tr><td>Read what the client sent</td><td><code>packet.getText("key")</code>, <code>packet.getNumber("key")</code>, <code>packet.isTrue("key")</code></td></tr>
+                    <tr><td>Get the player's account</td><td><code>packet.findPenguin()</code></td></tr>
+                    <tr><td>Answer the player</td><td><code>packet.reply(queue, message)</code></td></tr>
+                    <tr><td>Send to one other player</td><td><code>Messenger.sendToPlayer(packet.world(), username, queue, message)</code></td></tr>
+                    <tr><td>Send to everyone on the server</td><td><code>Messenger.sendToServer(packet.server(), topic, message)</code></td></tr>
+                </table>
+                <p class="note">Players can send anything they want. Check prices, items and scores on the server and don't trust the numbers you get.</p>
+
+                <h3>3. Name it on the client</h3>
+                <p>In <code>client/src/modern/network/packetTypes.js</code>:</p>
+                <pre><code data-example="modern packetTypes">export const PACKET_ROLL_DICE = "roll_dice";</code></pre>
+                <p>In <code>client/src/old/network/packetTypes.js</code>, where every name starts with <code>old_</code>:</p>
+                <pre><code data-example="old packetTypes">export const PACKET_ROLL_DICE = "old_roll_dice";</code></pre>
+                <p>Anything sent to the whole server also needs a line in <code>network/topics.js</code>. It's the same for both islands:</p>
+                <pre><code data-example="topics">export const CLIENT_DICE_ROLLED = 'dice_rolled';</code></pre>
+
+                <h3>4. Send and receive it</h3>
+                <p>Make <code>network/packets/penguin/rollDicePacket.js</code>:</p>
+                <pre><code data-example="rollDicePacket.js">import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
+import { PACKET_ROLL_DICE } from "../../packetTypes.js";
+import { getOtherPlayer, parsePacket, sendGatewayPacket } from "../packetUtil.js";
+
+export function sendRollDicePacket() {
+    sendGatewayPacket(PACKET_ROLL_DICE);
+}
+
+export function receiveRollDicePacket(response) {
+    const packet = parsePacket(response.body);
+    ClientPenguin.getClient().sendChat(`I rolled a ${packet.number}`);
+}
+
+export function receiveDiceRolledPacket(response) {
+    const packet = parsePacket(response.body);
+    getOtherPlayer(packet)?.sendChat(`I rolled a ${packet.number}`);
+}</code></pre>
+                <p><code>getOtherPlayer</code> gives nothing back for yourself or for players in another room, so only the right people see it. On old, use <code>showChat</code> in place of <code>sendChat</code>.</p>
+
+                <h3>5. Listen for it</h3>
+                <p>In <code>network/packets/registerPackets.js</code>, import both receive functions. Replies go in <code>USER_PACKETS</code>:</p>
+                <pre><code>"roll_dice": receiveRollDicePacket,</code></pre>
+                <p>Packets for the whole server go in <code>TOPIC_PACKETS</code>:</p>
+                <pre><code>[packets.CLIENT_DICE_ROLLED, receiveDiceRolledPacket],</code></pre>
+                <p>Now call <code>sendRollDicePacket()</code> from a button. Turn on <code>packets_in</code> and <code>packets_out</code> in <code>config.json</code> to see it in the server log.</p>
+            </section>
+
+            <section id="items">
+                <h2>Items</h2>
+                <p>Clothes, colours, pins and backgrounds are in <code>game/data/items.json</code>, used by both islands. The key is the item's ID. Pick one nobody uses yet.</p>
+                <pre><code data-example="item">"99001": {
+    "name": "Straw Hat",
+    "type": 1,
+    "cost": 300,
+    "member": false
+}</code></pre>
+                <table>
+                    <tr><th>Type</th><th>Slot</th><th>Type</th><th>Slot</th></tr>
+                    <tr><td>1</td><td>Head</td><td>6</td><td>Feet</td></tr>
+                    <tr><td>2</td><td>Face</td><td>7</td><td>Pin</td></tr>
+                    <tr><td>3</td><td>Neck</td><td>8</td><td>Background</td></tr>
+                    <tr><td>4</td><td>Body</td><td>9</td><td>Award</td></tr>
+                    <tr><td>5</td><td>Hand</td><td>10</td><td>Colour</td></tr>
+                </table>
+
+                <h3>Art</h3>
+                <p>Art goes in <code>client/public/modern/assets/clothing</code>, and in <code>client/public/old/assets/clothing</code> if old should have it too.</p>
+                <table>
+                    <tr><th>File</th><th>Where you see it</th><th>Frame name</th><th>Canvas</th></tr>
+                    <tr><td><code>icons/99001.json</code></td><td>Inventory</td><td><code>icons/99001</code></td><td>320 x 320</td></tr>
+                    <tr><td><code>icons_large/99001.json</code></td><td>Buying it</td><td><code>icons/99001</code></td><td>640 x 640</td></tr>
+                    <tr><td><code>paper/99001.json</code></td><td>Player card</td><td><code>paper/99001</code></td><td>1000 x 1000</td></tr>
+                    <tr><td><code>sprites/99001/99001.json</code></td><td>On the penguin</td><td><code>clothing/99001/0</code></td><td>552 x 552</td></tr>
+                    <tr><td><code>photos/99001.webp</code></td><td>Backgrounds only</td><td>A plain image</td><td></td></tr>
+                </table>
+                <ul>
+                    <li>Pins and backgrounds don't need <code>paper</code> or <code>sprites</code>.</li>
+                    <li>Colours have no art. Add the colour's hex to <code>game/gamedata/interfaces/playerColors.json</code> in <code>client/src/modern</code>. On old it's in <code>game/penguin/penguin.js</code>.</li>
+                    <li>Sprites need a frame for every pose the penguin has. The number after the ID is the pose, and <code>;1</code>, <code>;2</code> and so on are the steps of an animation, like <code>clothing/99001/28;17</code>. The easiest way is to copy the frame names of an item like <code>1004</code> and draw yours on the same canvas.</li>
+                </ul>
+
+                <h3>Selling it or giving it away</h3>
+                <p>In a catalogue, import <code>buyCatalogItem</code> from <code>catalogHelper</code> and call it from a button. It asks the player first, and the server checks the price:</p>
+                <pre><code>strawHatBuyButton.on("pointerup", () => {
+    buyCatalogItem(99001);
+});</code></pre>
+                <p>A free pin hidden in a room works the same way, with a cost of 0. To give an item to one player, use Inventory on their page in the moderation panel.</p>
+                <p class="note">Players can ask the server for any item in the file, even one that isn't in a catalogue. Don't put something rare in there for 0 coins.</p>
+            </section>
+
+            <section id="mascots">
+                <h2>Mascots</h2>
+                <p>Mascots are normal accounts with their own outfit, stamp and free background. They're in <code>mascots.json</code>, one file for each island.</p>
+
+                <h3>1. Add it to mascots.json</h3>
+                <pre><code data-example="mascot">"Captain Waddle": {
+    "stamp": 9001,
+    "color": 5,
+    "background": 9215,
+    "worn": { "head": 1004, "face": 152 },
+    "items": [5, 1004, 152, 9215],
+    "display": "Captain W"
+}</code></pre>
+                <table>
+                    <tr><th>Setting</th><th>What it does</th></tr>
+                    <tr><td>The key</td><td>The username you log in with.</td></tr>
+                    <tr><td><code>stamp</code></td><td>The stamp players get for meeting them. It has to be in <code>stamps.json</code> for the same island.</td></tr>
+                    <tr><td><code>color</code></td><td>The ID of the penguin's colour.</td></tr>
+                    <tr><td><code>background</code></td><td>The background players get for free from the mascot's player card.</td></tr>
+                    <tr><td><code>worn</code></td><td>What they're wearing: <code>head</code>, <code>face</code>, <code>neck</code>, <code>body</code>, <code>hand</code>, <code>feet</code>.</td></tr>
+                    <tr><td><code>items</code></td><td>Everything they own. Include what they're wearing.</td></tr>
+                    <tr><td><code>display</code></td><td>Optional. The name players see, if it isn't the username.</td></tr>
+                </table>
+
+                <h3>2. Add it to the client</h3>
+                <p>Add the username in lowercase to <code>client/src/shared/game/penguin/mascots.js</code>. This gives them the mascot player card with the gift button.</p>
+                <pre><code>"captain waddle"</code></pre>
+                <p>On modern, a mascot's player card only shows their head item, or their face item if they have none. Its paper art should be a picture of the whole mascot.</p>
+
+                <h3>3. Add the stamp</h3>
+                <p>Follow <a href="#stamps">Stamps</a> below. The class for a mascot stamp is empty:</p>
+                <pre><code data-example="CaptainWaddleStamp.java">package org.awesome.game.stamps.list;
+
+import org.awesome.annotations.RegisterStamp;
+import org.awesome.game.stamps.base.MascotStamp;
+
+@RegisterStamp(id = 9001)
+public class CaptainWaddleStamp extends MascotStamp {
+}</code></pre>
+
+                <h3>4. Restart and save the password</h3>
+                <p>The server makes the account and prints its password once, so copy it from the console:</p>
+                <pre><code>Created mascot Captain Waddle with password: ...</code></pre>
+                <p>If you lose it, set a new one the same way as in <a href="#install">First logins</a>. Mascots get the moderator tools. The outfit and colour are only used when the account is made, so change them in the game after that.</p>
+            </section>
+
+            <section id="stamps">
+                <h2>Stamps</h2>
+                <p>A stamp needs all four of these. For a stamp on both islands, do the JSON files for each.</p>
+                <ol>
+                    <li>
+                        <p>Its name in <code>stamps.json</code>:</p>
+                        <pre><code data-example="stamp">"9001": { "name": "Captain Waddle", "member": false }</code></pre>
+                    </li>
+                    <li>
+                        <p>Its ID in <code>stamp_whitelist.json</code>. Stamps that aren't here can't be earned.</p>
+                        <pre><code data-example="whitelist">"9001": "Captain Waddle"</code></pre>
+                    </li>
+                    <li>
+                        <p>A class in <code>game/stamps/list</code> with <code>@RegisterStamp</code>. It decides when the stamp is earned. Add <code>old = false</code> or <code>modern = false</code> if it's only for one island.</p>
+                    </li>
+                    <li>
+                        <p>Its place in the stampbook, in <code>game/gamedata/interfaces/stamps.json</code> in the client. Its art goes in the <code>stampbook</code> and <code>stampearned</code> atlases in <code>assets/interfaces</code>.</p>
+                        <pre><code>{
+    "id": 9001,
+    "name": "Captain Waddle",
+    "description": "Be in the same room as Captain Waddle",
+    "member": false,
+    "rank": 2
+}</code></pre>
+                    </li>
+                </ol>
+
+                <p>This one is earned by dancing:</p>
+                <pre><code data-example="FirstDanceStamp.java">package org.awesome.game.stamps.list;
+
+import org.awesome.annotations.RegisterStamp;
+import org.awesome.game.stamps.StampEvent;
+import org.awesome.game.stamps.StampHandler;
+
+@RegisterStamp(id = 9002)
+public class FirstDanceStamp extends StampHandler {
+    @Override
+    public void onDance(StampEvent event) {
+        award(event);
+    }
+}</code></pre>
+                <p>You can also use <code>onJoinServer</code>, <code>onJoinRoom</code>, <code>onSnowball</code>, <code>onEmote</code> and <code>onLeave</code>. There are ready made bases in <code>game/stamps/base</code> for common ones, like a number of players dancing in a room.</p>
+            </section>
+
+            <section id="rooms">
+                <h2>Rooms</h2>
+                <p>This adds a room called Snow Maze to modern. Old works the same way in its own folders.</p>
+
+                <h3>1. Add it to the server</h3>
+                <p>In <code>game/data/rooms.json</code>. The key has to match the scene's name in the client.</p>
+                <pre><code data-example="room">"SnowMazeScene": {
+    "display_name": "Snow Maze",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 620,
+    "door_spawns": [[368, 640], [1240, 660]]
+}</code></pre>
+                <p>Players start at <code>spawn_x</code>, <code>spawn_y</code>. <code>door_spawns</code> are the spots they can arrive at through a door. Set <code>available</code> to <code>false</code> to close a room. Rooms are 1520 x 960.</p>
+
+                <h3>2. Make the scene</h3>
+                <p>Copy a small room like <code>client/src/modern/game/scenes/world/rooms/shipnest</code> to <code>rooms/snowmaze/snowmaze.js</code>, and put the art in <code>client/public/modern/assets/world/rooms/snowmaze</code>. A room has:</p>
+                <ul>
+                    <li>Its art, loaded in <code>preloadContent</code> and placed in <code>createContent</code>.</li>
+                    <li>A walking trigger, an image the size of the room. Penguins can't walk where it's drawn and can walk where it's see-through.</li>
+                    <li>A trigger image for each door, which you don't see in the game.</li>
+                </ul>
+
+                <h3>3. Register it</h3>
+                <p>In <code>game/scenes/sceneNames.js</code>:</p>
+                <pre><code>export const SCENE_ROOM_SNOW_MAZE = "SnowMazeScene";</code></pre>
+                <p>Use that name in the scene's constructor. Then import the scene in <code>game/scenes/sceneClasses.js</code> and add it to the list, with the key in lowercase:</p>
+                <pre><code>"snowmazescene": SnowMazeScene,</code></pre>
+
+                <h3>4. Add a way in</h3>
+                <p>In the room next to it, place the door's trigger image and say where it goes. The numbers are where the penguin comes out. They have to be exactly the same as one of the new room's <code>door_spawns</code>, or the penguin starts at the normal spot.</p>
+                <pre><code>this.triggers.push([forestSnowMazeTrigger, () => {
+    onJoinRoomTrigger(SCENE_ROOM_SNOW_MAZE, 368, 640);
+}]);</code></pre>
+                <p>On old, <code>onJoinRoomTrigger</code> takes the scene first: <code>onJoinRoomTrigger(this, SCENE_ROOM_SNOW_MAZE, 368, 640)</code>.</p>
+                <p>Remember a door in the new room that leads back out. For the map, copy how a room is done in <code>game/scenes/interfaces/map</code>.</p>
+            </section>
+
+            <section id="minigames">
+                <h2>Minigames</h2>
+                <p>This adds a game called Snow Toss to modern, where every click is a point. The room stays hidden behind it while you play, and the player gets their coins when it ends.</p>
+
+                <h3>1. Add it to the server</h3>
+                <p>In <code>game/data/minigames.json</code>, under <code>games</code>. The key is the game's ID. Pick one nobody uses yet.</p>
+                <pre><code data-example="minigame">"990": {
+    "scoreIsCoins": false
+}</code></pre>
+                <table>
+                    <tr><th>Setting</th><th>What it does</th></tr>
+                    <tr><td><code>scoreIsCoins</code></td><td><code>true</code> pays the score as coins. <code>false</code> pays a tenth of it, so 500 points is 50 coins.</td></tr>
+                    <tr><td><code>stampGroup</code></td><td>Optional. The game's list of stamps, from <code>groups</code> at the bottom of the same file. Players with all of them get double coins.</td></tr>
+                </table>
+
+                <h3>2. Make the game</h3>
+                <p>Save this as <code>client/src/modern/game/scenes/games/snowtoss/snowtoss.js</code>:</p>
+                <pre><code data-example="snowtoss.js">import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
+import { endMinigame, showRoom, startMinigame } from "../gameHelper";
+import { SCENE_GAME_SNOW_TOSS } from "../../sceneNames";
+
+export class SnowTossScene extends BaseScene {
+    constructor() {
+        super(SCENE_GAME_SNOW_TOSS);
+    }
+
+    createContent() {
+        this.score = 0;
+
+        const background = this.add.rectangle(0, 0, 1520, 960, 0x0a3a6b);
+        background.setOrigin(0, 0);
+        background.setInteractive();
+
+        const scoreText = this.add.text(40, 40, "0", { fontSize: "48px", color: "#ffffff" });
+        const quitButton = this.add.text(1380, 40, "Quit", { fontSize: "48px", color: "#ffffff" });
+        quitButton.setInteractive({ useHandCursor: true });
+
+        background.on("pointerdown", () =&gt; {
+            this.score++;
+            scoreText.setText(this.score);
+        });
+
+        quitButton.on("pointerup", () =&gt; {
+            endMinigame(this, this.score);
+        });
+
+        startMinigame(this);
+    }
+
+    closeGame() {
+        showRoom(this);
+        this.sceneManager.stop(SCENE_GAME_SNOW_TOSS);
+    }
+}</code></pre>
+                <p>These three are what every game needs:</p>
+                <ul>
+                    <li><code>startMinigame</code> hides the room and tells the server you're playing.</li>
+                    <li><code>endMinigame</code> sends the score. The server adds the coins and the player goes back to the room.</li>
+                    <li><code>closeGame</code> is called for you after that. Stop your music in here too.</li>
+                </ul>
+
+                <h3>3. Register it</h3>
+                <p>In <code>game/scenes/sceneNames.js</code>:</p>
+                <pre><code data-example="minigame name">export const SCENE_GAME_SNOW_TOSS = "SnowTossScene";</code></pre>
+                <p>Import it in <code>game/scenes/sceneClasses.js</code> and add it to the list, with the key in lowercase:</p>
+                <pre><code data-example="minigame class">"snowtossscene": SnowTossScene,</code></pre>
+                <p>Then add it to <code>client/src/shared/game/minigames/minigames.js</code>. <code>room</code> is the ID from step 1, and <code>name</code> is what players see:</p>
+                <pre><code data-example="minigame info">SnowTossScene: { room: 990, name: "Snow Toss", logo: "snowtoss" },</code></pre>
+                <p><code>logo</code> is the picture on modern's end screen. Add an 880 x 440 frame called <code>logo/snowtoss</code> to the atlas in <code>client/public/modern/assets/interfaces/endgame</code>. Old only shows the name.</p>
+
+                <h3>4. Open it from a room</h3>
+                <p>Place a trigger image in the room, like you would for a door:</p>
+                <pre><code>this.triggers.push([snowTossTrigger, () =&gt; {
+    onGamePromptTrigger(this, "snow_toss_trigger", "Would you like to play Snow Toss?", SCENE_GAME_SNOW_TOSS);
+}]);</code></pre>
+                <p>On old, add the game to the list in <code>game/scenes/world/triggers/gameTrigger.js</code> and call <code>onGameTrigger(this, "snowtoss")</code>.</p>
+                <p>For a game on both islands, put the game itself in <code>client/src/shared/game/scenes/games</code> and a small scene in each version. Thin Ice is a good one to copy.</p>
+            </section>
+
+            <section id="igloos">
+                <h2>Igloos and furniture</h2>
+                <p>Everything you can buy for an igloo is in <code>igloo_items.json</code>, one file for each island, under <code>furniture</code>, <code>igloo</code>, <code>floor</code> and <code>location</code> (modern only).</p>
+
+                <h3>Furniture</h3>
+                <pre><code data-example="furniture">"99001": {
+    "name": "Snow Chair",
+    "cost": 200,
+    "member": false,
+    "max_quantity": 99,
+    "sort": 1,
+    "placement": 1
+}</code></pre>
+                <table>
+                    <tr><th>Placement</th><th>Where it goes</th></tr>
+                    <tr><td>1</td><td>Standing in the room</td></tr>
+                    <tr><td>2</td><td>On the wall</td></tr>
+                    <tr><td>3</td><td>Flat on the floor, like a rug</td></tr>
+                    <tr><td>4</td><td>Puffle furniture</td></tr>
+                </table>
+                <p><code>sort</code> is the tab it's under in the igloo editor, and it's usually the same number. The art is in <code>client/public/shared/assets/world/rooms/igloo/furniture</code>, with an icon in <code>assets/furniture/icons_large</code> for each island and in <code>assets/furniture/icons</code> for modern. Copy a piece that's close to yours to see the frames it needs.</p>
+
+                <h3>Igloos, floors and locations</h3>
+                <p>These have the same settings without <code>sort</code> and <code>placement</code>, and a <code>max_quantity</code> of 1. An igloo also needs its details and art in the client.</p>
+                <table>
+                    <tr><th></th><th>Modern</th><th>Old</th></tr>
+                    <tr><td>Details</td><td><code>game/gamedata/world/iglooBuildings.json</code></td><td><code>game/gamedata/world/iglooTypes.json</code></td></tr>
+                    <tr><td>Art, in <code>assets/world/rooms/igloo</code></td><td><code>buildings/&lt;id&gt;.json</code></td><td><code>types/&lt;id&gt;.json</code></td></tr>
+                    <tr><td>Where you can't walk</td><td><code>buildings/&lt;id&gt;_block.png</code></td><td><code>types/&lt;id&gt;_block.png</code></td></tr>
+                    <tr><td>Where furniture can go</td><td><code>buildings/&lt;id&gt;_areas.png</code>, red for floor and green for wall</td><td><code>types/&lt;id&gt;_areas.png</code>, the same</td></tr>
+                    <tr><td>Where flooring is drawn</td><td><code>buildings/&lt;id&gt;_floor.png</code></td><td></td></tr>
+                </table>
+                <p>On modern, floors go in <code>floors/&lt;id&gt;.json</code> and locations in <code>locations/&lt;id&gt;.json</code>. In <code>game/data/old/igloo_items.json</code> an igloo also has <code>spawns</code>, the spots players can appear at.</p>
+
+                <h3>Selling it</h3>
+                <p>From a catalogue, import <code>buyIglooItem</code> and use <code>"Furniture"</code>, <code>"IglooUpgrade"</code>, <code>"IglooFloor"</code> or <code>"IglooLocation"</code>:</p>
+                <pre><code>buyIglooItem("Furniture", 99001);</code></pre>
+            </section>
+
+            <section id="postcards">
+                <h2>Postcards</h2>
+                <ol>
+                    <li>Add the ID and subject to a category in <code>game/data/postcards.json</code>, and in <code>game/data/old/postcards.json</code> for old.</li>
+                    <li>Make the same change in <code>game/gamedata/interfaces/postcards.json</code> in the client.</li>
+                    <li>Put the picture at <code>client/public/shared/assets/postcards/&lt;id&gt;.webp</code>.</li>
+                    <li>Add where the player's name goes to <code>postcards.json</code> in the same folder. Copy another card and move the numbers.</li>
+                </ol>
+                <pre><code>{ "id": 9001, "subject": "Snow Maze" }</code></pre>
+            </section>
+
+            <section id="codes">
+                <h2>Unlock codes</h2>
+                <p>Players type these in Unlock Items Online to get items and coins. Each code is one row in the <code>redemption_codes</code> table, and you add it by running SQL on your database, with <code>psql</code> or any database app. You don't need to restart.</p>
+                <pre><code data-example="code">INSERT INTO modern.redemption_codes (code, items, coins, max_uses, expires_at)
+VALUES ('WADDLEON', '{1004, 152}', 500, 100, '2027-01-01');</code></pre>
+                <p>The values are in the same order as the names above them. This one gives items 1004 and 152 and 500 coins to the first 100 players who use it before 1 January 2027:</p>
+                <table>
+                    <tr><th>Name</th><th>Example</th><th>What it means</th></tr>
+                    <tr><td><code>code</code></td><td><code>'WADDLEON'</code></td><td>What the player types. 8 to 16 letters and numbers, with no spaces or dashes. Capitals don't matter.</td></tr>
+                    <tr><td><code>items</code></td><td class="example"><code>'{1004, 152}'</code></td><td>The IDs of the items they get, from <code>items.json</code>. 1004 is the Denim Hip Hop Hat and 152 is Rockhopper's Eyebrows. Add as many as you like with commas between them, inside the <code>{ }</code>.</td></tr>
+                    <tr><td><code>coins</code></td><td><code>500</code></td><td>How many coins they get.</td></tr>
+                    <tr><td><code>max_uses</code></td><td><code>100</code></td><td>How many players can use the code in total. Each player can only use it once.</td></tr>
+                    <tr><td><code>expires_at</code></td><td class="example"><code>'2027-01-01'</code></td><td>When it stops working, as year-month-day. It ends as that day starts.</td></tr>
+                </table>
+                <p>Use <code>modern</code> or <code>old</code> before <code>.redemption_codes</code> to pick the island. For both, run it once for each.</p>
+
+                <h3>Leaving things out</h3>
+                <p>Only <code>code</code> has to be there, plus <code>items</code> or <code>coins</code> so it gives something. Without <code>max_uses</code> anyone can use it, and without <code>expires_at</code> it never ends. Take the name and its value out together:</p>
+                <pre><code data-example="code-coins">-- 1000 coins for everyone, forever
+INSERT INTO modern.redemption_codes (code, coins)
+VALUES ('FREECOINS', 1000);</code></pre>
+                <pre><code data-example="code-item">-- one item, for one player
+INSERT INTO modern.redemption_codes (code, items, max_uses)
+VALUES ('ONEHATONLY', '{1004}', 1);</code></pre>
+                <p class="note">Check your item IDs. One that isn't in <code>items.json</code> is skipped without an error. Codes only give clothing items, not furniture, igloos or puffles.</p>
+
+                <h3>Seeing, changing and removing codes</h3>
+                <pre><code data-example="code-manage">-- every code
+SELECT * FROM modern.redemption_codes;
+
+-- let more players use one
+UPDATE modern.redemption_codes SET max_uses = 200 WHERE code = 'WADDLEON';
+
+-- remove one, players keep what they got
+DELETE FROM modern.redemption_codes WHERE code = 'WADDLEON';</code></pre>
+                <p>Five wrong codes lock a player out for 45 minutes. Restarting the server clears that.</p>
+
+                <h3>Book questions</h3>
+                <p>Players can also unlock rewards by finding a word in a real Club Penguin book. The questions are in <code>redemption_books.json</code>, under each book's ID, and both islands use them:</p>
+                <pre><code>[9, 15, 4, "account"]</code></pre>
+                <p>That's page 9, line 15, word 4, and the answer is "account". To add a question, add a row to the book's <code>questions</code> and restart the server. A right answer gives 1500 coins and the Blue Book (item 15007), once per book.</p>
+            </section>
+
+            <section id="problems">
+                <h2>When it won't start</h2>
+                <p>The server checks everything before it starts and prints what's wrong in red.</p>
+                <table>
+                    <tr><th>Message</th><th>What to do</th></tr>
+                    <tr><td>Config is missing or has the wrong type for</td><td>Add the keys it lists to <code>config.json</code>. Ports are numbers and logging is <code>true</code> or <code>false</code>, both without quotes.</td></tr>
+                    <tr><td>jwt_secret must be a base64 string of at least 32 bytes</td><td>Make one with the command in <a href="#install">Install and run</a>.</td></tr>
+                    <tr><td>npm ... running scripts is disabled on this system</td><td>Windows only. Run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once.</td></tr>
+                    <tr><td>Port 8080 can't be used</td><td>The server is already running, or something else uses the port.</td></tr>
+                    <tr><td>Game data problem</td><td>It names the file and what's wrong, like an item that doesn't exist.</td></tr>
+                    <tr><td>Packet problem: ... has no packet class</td><td>A name in <code>PacketTypes</code> has no class, or the class is missing <code>@RegisterPacket</code>.</td></tr>
+                    <tr><td>Packet problem: ... is used by both</td><td>Two classes have the same <code>packetType</code>.</td></tr>
+                    <tr><td>Failed to connect to database</td><td>Check that PostgreSQL is running, the login is right and the database exists.</td></tr>
+                </table>
+
+                <h3>It runs, but</h3>
+                <table>
+                    <tr><th>Problem</th><th>What to do</th></tr>
+                    <tr><td>A server isn't in the list</td><td>Nothing is running on its <code>port</code>. Start a copy with <code>SERVER_PORT</code>.</td></tr>
+                    <tr><td>You can see a server but not join it</td><td>Its port isn't open, or you use HTTPS and it has no <code>address</code>.</td></tr>
+                    <tr><td>"PACKET FAILED ... is not a ... packet" in the log</td><td>That packet is off for that island. Check <code>old</code> and <code>modern</code> in <code>@PacketInfo</code>, and the <code>old_</code> in old's <code>packetTypes.js</code>.</td></tr>
+                    <tr><td>A door says the room isn't added</td><td>The scene is missing from <code>sceneClasses.js</code>.</td></tr>
+                    <tr><td>The panel logs you out straight away</td><td>It needs HTTPS, or <code>localhost</code>.</td></tr>
+                    <tr><td>Your change to a JSON file does nothing</td><td>Restart the server.</td></tr>
+                </table>
+                <p>Still stuck? Open an issue on <a href="https://github.com/x7/cpps-html5-server/issues">GitHub</a> with the red lines from the log. Take out any passwords first.</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>A fan project. Not affiliated with or endorsed by Disney.</p>
+    </footer>
+
+    <script type="module" src="/src/docs/docs.js"></script>
+</body>
+</html>

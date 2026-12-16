@@ -15,6 +15,7 @@ export function receiveJoinServerPacket(response) {
     if(packet.success) {
         const client = ClientPenguin.getClient();
         client.setServerName(packet.server_name);
+        client.setSafeChat(packet.safe_chat);
         client.setAge(packet.age);
         client.setModerator(packet.moderator);
 

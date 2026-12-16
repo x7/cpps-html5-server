@@ -7,6 +7,7 @@ import { showPlayerCard } from "./playercard/playerCardHelper";
 import { isTypingInText } from "../../inputs/textFocus";
 import { isEmoteChord } from "../../../../shared/game/inputs/emoteChord.js";
 import { bounceIcons } from "../../../../shared/game/scenes/mail/mailHelper.js";
+import { lockChatInput } from "../../../../shared/game/inputs/safeChatInput.js";
 
 export function sendChatMessage(chatInput) {
     const message = chatInput.node.value;
@@ -16,6 +17,12 @@ export function sendChatMessage(chatInput) {
 
     say(message);
     chatInput.node.value = "";
+}
+
+export function checkSafeChat(chatInput) {
+    if(ClientPenguin.getClient().isSafeChat()) {
+        lockChatInput(chatInput);
+    }
 }
 
 export function say(message) {

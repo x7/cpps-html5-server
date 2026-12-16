@@ -16,6 +16,7 @@ export class ClientPenguin extends Penguin {
         this.moderator = false;
         this.stamps = [];
         this.serverName = "";
+        this.safeChat = false;
         this.inventoryType = "all";
         // TODO: load these from the server
         this.buddyCount = 0;
@@ -143,6 +144,14 @@ export class ClientPenguin extends Penguin {
 
     getToken() {
         return this.session?.getAccessToken() ?? null;
+    }
+
+    isSafeChat() {
+        return this.safeChat;
+    }
+
+    setSafeChat(safeChat) {
+        this.safeChat = safeChat;
     }
 
     static getClient() {

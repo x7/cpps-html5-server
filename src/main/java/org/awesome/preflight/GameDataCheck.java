@@ -11,7 +11,7 @@ import java.util.List;
 
 public class GameDataCheck {
     private static final List<String> SHARED_FILES = List.of("cards.json", "emojis.json", "items.json", "minigames.json", "puffles.json", "redemption_books.json");
-    private static final List<String> VERSION_FILES = List.of("banned_words.json", "igloo_items.json", "mascots.json", "postcards.json", "rooms.json", "servers.json", "stamps.json", "stamp_whitelist.json");
+    private static final List<String> VERSION_FILES = List.of("banned_words.json", "igloo_items.json", "mascots.json", "postcards.json", "rooms.json", "safe_chat.json", "servers.json", "stamps.json", "stamp_whitelist.json");
     private static final List<String> ROOM_SETTINGS = List.of("display_name", "available", "spawn_x", "spawn_y");
     private static final List<String> SERVER_SETTINGS = List.of("display_name", "safe_chat_only", "max_players");
     private static final int MAX_PORT = 65535;

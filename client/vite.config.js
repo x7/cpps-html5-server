@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const GAMES = ["modern", "old"];
+const SITE_PAGES = { "/": "home", "/docs": "docs", "/docs/": "docs" };
 
 function findGame(path, host) {
     const name = path.split("/")[1];
@@ -25,12 +26,9 @@ const sitePages = {
             const [path, query] = request.url.split("?");
             const game = findGame(path, request.headers.host ?? "");
             const search = query ? `?${query}` : "";
-            if(game == null && path === "/") {
-                request.url = "/src/home/index.html" + search;
-            }
-
-            if(game != null) {
-                request.url = `/src/${game}/index.html` + search;
+            const page = game ?? SITE_PAGES[path];
+            if(page != null) {
+                request.url = `/src/${page}/index.html` + search;
             }
 
             if(path.startsWith("/admin") && !path.includes(".") && path !== "/admin/") {
@@ -59,6 +57,7 @@ export default defineConfig({
             input: {
                 ...Object.fromEntries(GAMES.map((game) => [game, `src/${game}/index.html`])),
                 home: "src/home/index.html",
+                docs: "src/docs/index.html",
                 admin: "admin/index.html"
             }
         }

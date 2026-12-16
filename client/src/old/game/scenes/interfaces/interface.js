@@ -4,7 +4,7 @@ import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { showScene } from '../sceneHelper.js';
-import { addChatInputEvents, moveCrosshair, sendChatMessage, showCrosshair, showNewMail, throwAtCrosshair } from './interfaceHelper.js';
+import { addChatInputEvents, checkSafeChat, moveCrosshair, sendChatMessage, showCrosshair, showNewMail, throwAtCrosshair } from './interfaceHelper.js';
 import { getUnreadMail } from '../../../network/packets/penguin/mailPacket.js';
 import { showMemberIcon, showPlayerCard } from './playercard/playerCardHelper.js';
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
@@ -462,6 +462,7 @@ export class InterfaceScene extends BaseScene {
 		// All interactive events end here
 
 		// input events start here
+		checkSafeChat(this.chatText);
 		addChatInputEvents(this);
 
 		this.input.on("pointermove", (pointer) => {

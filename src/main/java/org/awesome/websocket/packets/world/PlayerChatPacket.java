@@ -43,6 +43,11 @@ public class PlayerChatPacket implements PacketHandler {
             return;
         }
 
+        if(packet.server().isSafeChatOnly() && !world.getSafeChat().isSafe(message)) {
+            saveMessage(packet, message, "blocked");
+            return;
+        }
+
         if(!message.isEmpty()) {
             saveMessage(packet, message, "sent");
         }

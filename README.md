@@ -2,6 +2,16 @@
 
 Unlike every other private server, we don't use Ruffle. Nothing here is the old Flash files running through an emulator. Every room, minigame, penguin and piece of clothing has been rebuilt from scratch in HTML5.
 
+## Try it
+
+If you wanna give it a try, head here:
+
+* [Play Modern](https://fruitypenguin.com/modern), the 2015 island
+* [Play Old](https://fruitypenguin.com/old), the 2011 island
+* [Read the docs](https://fruitypenguin.com/docs) to host your own or add to it
+
+## About
+
 Most people won't be able to use tools like [Phaser Editor](https://phaser.io/editor) and [TexturePacker](https://www.codeandweb.com/texturepacker) because they're paid, so this project is built with free tools I made instead:
 
 * [Phaser Editor](https://github.com/x7/Phaser-Editor), a scene editor for Phaser that runs in your browser
@@ -12,9 +22,7 @@ We support both the old and the modern version of the game inside 1 project. The
 * **Modern** lives in `client/src/modern` and is played at `/modern` (or a `modern.` subdomain)
 * **Old** lives in `client/src/old` and is played at `/old` (or an `old.` subdomain)
 
-Old is only just getting started, so for now everything playable is in modern.
-
-This is still a work in progress so expect things to be missing or a bit buggy.
+Both are playable, and most minigames are on both. This is still a work in progress so expect things to be missing or a bit buggy.
 
 ## Setup
 
@@ -42,4 +50,6 @@ npm install
 npm run dev
 ```
 
-Open the link Vite gives you (usually http://localhost:5173) and you're good to go. That takes you to the modern version, go to http://localhost:5173/old for the old one. The client expects the server on localhost:8080 so start that first.
+Open the link Vite gives you (usually http://localhost:5173) and you're good to go. Pick a version from the home page, or go straight to http://localhost:5173/modern or http://localhost:5173/old. The client expects the server on localhost:8080 so start that first.
+
+The [docs](https://fruitypenguin.com/docs) cover the rest, like hosting it on your own domain, running more than one server and adding packets, items, rooms and minigames. They're also at http://localhost:5173/docs while the client is running.

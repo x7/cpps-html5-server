@@ -41,6 +41,7 @@ public class JoinServerPacket implements PacketHandler {
         packet.reply("join_server", Map.of(
             "success", true,
             "server_name", server.getDisplayName(),
+            "safe_chat", server.isSafeChatOnly(),
             "age", age,
             "moderator", PenguinOperations.isModerator(packet.schema(), username)
         ));

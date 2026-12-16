@@ -2,22 +2,25 @@ package org.awesome.game.world;
 
 import org.awesome.database.Database;
 import org.awesome.game.chat.ChatFilter;
+import org.awesome.game.chat.SafeChat;
 import org.awesome.game.stamps.StampManager;
 
 public enum GameWorld {
-    MODERN(Database.MODERN, "", StampManager.MODERN, ChatFilter.MODERN),
-    OLD(Database.OLD, "old/", StampManager.OLD, ChatFilter.OLD);
+    MODERN(Database.MODERN, "", StampManager.MODERN, ChatFilter.MODERN, SafeChat.MODERN),
+    OLD(Database.OLD, "old/", StampManager.OLD, ChatFilter.OLD, SafeChat.OLD);
 
     private final String schema;
     private final ServerManager serverManager;
     private final StampManager stampManager;
     private final ChatFilter chatFilter;
+    private final SafeChat safeChat;
 
-    GameWorld(String schema, String folder, StampManager stampManager, ChatFilter chatFilter) {
+    GameWorld(String schema, String folder, StampManager stampManager, ChatFilter chatFilter, SafeChat safeChat) {
         this.schema = schema;
         this.serverManager = new ServerManager(this, folder);
         this.stampManager = stampManager;
         this.chatFilter = chatFilter;
+        this.safeChat = safeChat;
     }
 
     public String getSchema() {
@@ -34,6 +37,10 @@ public enum GameWorld {
 
     public ChatFilter getChatFilter() {
         return chatFilter;
+    }
+
+    public SafeChat getSafeChat() {
+        return safeChat;
     }
 
     public String getTopic(String name) {

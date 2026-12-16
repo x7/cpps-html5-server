@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { addHint } from "../hintHelper";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene";
-import { handleEmojiShortcut, moveSnowballCrosshair, sendChatMessage, showNewMail, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { checkSafeChat, handleEmojiShortcut, moveSnowballCrosshair, sendChatMessage, showNewMail, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
 import { getUnreadMail } from "../../../network/packets/penguin/mailPacket";
 import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
@@ -339,6 +339,7 @@ export class InterfaceScene extends BaseScene {
 		};
 		document.addEventListener("pointerdown", this.blurChatInput);
 
+		checkSafeChat(this.chatInput);
 		this.sys.game.domContainer.style.display = 'block';
 		// Dom elements end here
 
