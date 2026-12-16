@@ -1,4 +1,5 @@
-import { showFeatureNotAdded } from "../../../error/errorHelper";
+import { showCertificate } from "../../../catalogs/adopt/adoptCongratsHelper";
+import { SCENE_INTERFACE_TREASURE_TIPS } from "../../../sceneNames";
 import { addCareImage, addCentredCareImage, setCareButton } from "./careImageHelper";
 import { showReturnDialog } from "./careReturnDialog";
 
@@ -12,11 +13,10 @@ const BUTTON_SPACING = 134;
 const FIRST_BUTTON_X = 40;
 const ICON_OFFSET = { x: 57, y: 41 };
 
-// TODO: port puffle_certificate.swf and puffle_treasure_infographic.swf
 const PAPERS = [
-    { icon: "certificate", onClick: () => showFeatureNotAdded() },
-    { icon: "puffledig", onClick: () => showFeatureNotAdded() },
-    { icon: "giveback", onClick: returnPuffle }
+    { icon: "certificate", onClick: (scene) => showCertificate(scene.puffle) },
+    { icon: "puffledig", onClick: (scene) => scene.sceneManager.launch(SCENE_INTERFACE_TREASURE_TIPS) },
+    { icon: "giveback", onClick: showReturnDialog }
 ];
 
 export function createPapersFlyout(scene) {
@@ -40,14 +40,12 @@ function createButton(scene, x, onClick) {
     setCareButton(button);
     button.on("pointerover", () => button.setFrame("pufflecare/paperButton/over"));
     button.on("pointerout", () => button.setFrame("pufflecare/paperButton/out"));
-    button.on("pointerup", () => onClick(scene));
+    button.on("pointerup", () => {
+        hideFlyout(scene);
+        onClick(scene);
+    });
 
     return button;
-}
-
-function returnPuffle(scene) {
-    hideFlyout(scene);
-    showReturnDialog(scene);
 }
 
 export function toggleFlyout(scene) {

@@ -1,10 +1,11 @@
 import Phaser from "phaser";
+import { createSimplePuffle, playSimpleReaction } from "./careSimplePuffle";
 import { createGestureAreas, endGesture, trackGesture } from "./puffleGestures";
 import { getPuffleLook, isHungry, isTired } from "./puffleMood";
 import { createPart, getMiddleStop, playNextFrame, playPart, showFrame } from "./pufflePart";
 import { createPupils, followPointer, lookAhead } from "./pufflePupils";
 
-const ART_COLOURS = ["blue", "pink", "black", "red", "white", "orange", "rainbow", "gold"];
+const RIGGED_COLOURS = ["blue", "pink", "black", "red", "white", "orange", "rainbow", "gold"];
 const ART_ORIGIN = { x: 336, y: 408 };
 const ART_SCALE = 2.4;
 const PUFFLE = { x: 590, y: 529, scale: 1 };
@@ -19,24 +20,22 @@ const RUMBLE_WAIT = { shortest: 800, longest: 2900 };
 
 const GESTURE_REACTIONS = { poke: "PokeReaction", pet: "PettingReaction", tickle: "TickleReaction" };
 
-export function getArtColour(colour) {
-    return ART_COLOURS.includes(colour) ? colour : null;
-}
-
 export function getPuffleTexture(artColour) {
     return `carerig_${artColour}`;
 }
 
 export function createCarePuffle(scene) {
-    // TODO: green, purple, yellow, brown and the creature puffles have no archived care asset library yet
-    if(scene.artColour == null) {
+    scene.carePuffle = { simplePuffle: null, idle: null, reaction: null, waitingReactions: [], gettingReady: false, timeSinceFrame: 0 };
+    // TODO: green, purple, yellow, brown, cat and dog use their adoption art, their care art isn't archived
+    if(!RIGGED_COLOURS.includes(scene.artColour)) {
+        scene.carePuffle.simplePuffle = createSimplePuffle(scene, getPuffleTexture(scene.artColour));
         return;
     }
 
     const { x, y, scale } = scene.artColour === "white" ? WHITE_PUFFLE : PUFFLE;
     const holder = scene.add.container(x, y);
     holder.setScale(scale);
-    scene.carePuffle = { holder, idle: null, reaction: null, waitingReactions: [], gettingReady: false, timeSinceFrame: 0 };
+    scene.carePuffle.holder = holder;
     scene.input.on("pointermove", (pointer) => trackGesture(scene, pointer));
     scene.input.on("pointerup", (pointer) => endGesture(scene, pointer));
     showIdle(scene);
@@ -151,6 +150,11 @@ function reactToGesture(scene, gesture) {
 
 export function playReaction(scene, name) {
     const { carePuffle, artColour } = scene;
+    if(carePuffle?.simplePuffle != null) {
+        playSimpleReaction(carePuffle.simplePuffle, name);
+        return;
+    }
+
     if(carePuffle == null || !scene.textures.get(getPuffleTexture(artColour)).has(`${artColour}/reaction/${name}/1`)) {
         return;
     }

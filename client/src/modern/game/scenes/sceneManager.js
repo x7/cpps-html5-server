@@ -1,9 +1,11 @@
 import { SceneManager as BaseSceneManager } from "../../../shared/game/scenes/sceneManager.js";
 import { classScenes } from "./sceneClasses.js";
-import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_TREASURE_NOTICE, SCENE_LOADING, SCENE_LOADING_POPUP } from "./sceneNames.js";
+import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_PUFFLE_CARE, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_TREASURE_NOTICE, SCENE_LOADING, SCENE_LOADING_POPUP } from "./sceneNames.js";
 import { needsLoadingPopup } from "./loading/loadingpopup/loadingPopupHelper.js";
 
 const PASS_THROUGH_SCENES = [SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_FRIENDS, SCENE_IGLOO_EDITOR, SCENE_INTERFACE_TREASURE_NOTICE];
+
+const SCENES_OVER_CHAT_LOG = [SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_PUFFLE_CARE];
 
 export class SceneManager extends BaseSceneManager {
     constructor(game) {
@@ -20,7 +22,7 @@ export class SceneManager extends BaseSceneManager {
         this.blockInputBelow(scene);
 
         // chat log stays above the interface popups
-        if(sceneId.startsWith("Interface") && sceneId !== SCENE_INTERFACE_CHAT_LOG && this.isActive(SCENE_INTERFACE_CHAT_LOG)) {
+        if(sceneId.startsWith("Interface") && !SCENES_OVER_CHAT_LOG.includes(sceneId) && this.isActive(SCENE_INTERFACE_CHAT_LOG)) {
             this.game.scene.bringToTop(SCENE_INTERFACE_CHAT_LOG);
         }
     }

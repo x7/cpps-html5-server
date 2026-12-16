@@ -1,7 +1,7 @@
 import { getPuffleBaseColour } from "../../../../puffles/puffleHelper";
 import { sendPuffleActionPacket } from "../../../../../network/packets/puffle/pufflePacket";
 import { SCENE_INTERFACE_PUFFLE_CARE } from "../../../sceneNames";
-import { addCareImage, addCareText, setCareButton } from "./careImageHelper";
+import { CARE_TEXTURE, addCareImage, addCareText, setCareButton } from "./careImageHelper";
 
 const FADE_TIME = 250;
 const CLOSING_SCALE = 0.5;
@@ -63,7 +63,7 @@ function createDialog(scene, parts) {
 }
 
 function createButton(scene, x, text, onClick) {
-    const button = addCareImage(scene, x, BUTTON_Y, "dialogButton/up");
+    const button = scene.add.sprite(x, BUTTON_Y, CARE_TEXTURE, "pufflecare/dialogButton/up");
     button.setScale(0.85, 1);
     setCareButton(button);
     button.on("pointerover", () => button.setFrame("pufflecare/dialogButton/over"));

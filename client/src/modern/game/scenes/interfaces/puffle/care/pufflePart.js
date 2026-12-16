@@ -5,7 +5,7 @@ export function createPart(sprites, animations) {
     return part;
 }
 
-function getLastFrame(texture, animation) {
+export function getLastFrame(texture, animation) {
     let lastFrame = 1;
     while(texture.has(`${animation}/${lastFrame + 1}`)) {
         lastFrame++;

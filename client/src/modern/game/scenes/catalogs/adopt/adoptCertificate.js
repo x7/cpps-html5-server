@@ -44,17 +44,30 @@ const CERTIFICATES = {
     }
 };
 
+const REGULAR_CERTIFICATE = { ...CERTIFICATES.blue1006, picture: "adoptcongrats/certificate" };
+const REGULAR_PUFFLE = { x: 69, y: 20, scale: 0.85 };
+
 export function hasCertificate(colour) {
     return CERTIFICATES[colour] != null;
 }
 
 export function addCertificate(scene, colour) {
-    const certificate = CERTIFICATES[colour];
-    const picture = scene.add.image(0, 0, "adoptcongrats", certificate.picture);
-    picture.setOrigin(0, 0);
+    const certificate = CERTIFICATES[colour] ?? REGULAR_CERTIFICATE;
+    addPicture(scene, 0, 0, certificate.picture);
+    if(!hasCertificate(colour)) {
+        const puffle = addPicture(scene, REGULAR_PUFFLE.x, REGULAR_PUFFLE.y, `adoptcongrats/regular/${colour}`);
+        puffle.setScale(REGULAR_PUFFLE.scale);
+    }
 
     addAdoptionDetails(scene, certificate);
     addTips(scene, certificate);
+}
+
+function addPicture(scene, x, y, frame) {
+    const picture = scene.add.image(x, y, "adoptcongrats", frame);
+    picture.setOrigin(0, 0);
+
+    return picture;
 }
 
 function addAdoptionDetails(scene, certificate) {

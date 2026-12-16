@@ -19,6 +19,10 @@ export function showAdoptCongrats(puffle, options = {}) {
     getSceneManager().launch(SCENE_CATALOG_ADOPT_CONGRATS, { puffle: puffle, closeWith: options.closeWith, walkIcon: options.walkIcon });
 }
 
+export function showCertificate(puffle) {
+    getSceneManager().launch(SCENE_CATALOG_ADOPT_CONGRATS, { puffle: puffle, certificateOnly: true });
+}
+
 export function createAdoptCongrats(scene) {
     const colour = getPuffleColour(scene.puffle);
 
@@ -26,7 +30,7 @@ export function createAdoptCongrats(scene) {
     blocker.setOrigin(0, 0);
     blocker.setInteractive();
 
-    if(hasCertificate(colour)) {
+    if(scene.certificateOnly || hasCertificate(colour)) {
         addCertificate(scene, colour);
         addCloseButtons(scene, "adoptcongrats/closeWild");
         return;
@@ -55,6 +59,10 @@ function addCloseButton(scene, frame) {
 
 function closeAdoptCongrats(scene) {
     scene.sceneManager.stop(SCENE_CATALOG_ADOPT_CONGRATS);
+    if(scene.certificateOnly) {
+        return;
+    }
+
     if(scene.walkIcon != null) {
         const puffle = scene.puffle;
         scene.sceneManager.launch(SCENE_PUFFLE_WALK_PROMPT, { puffle: puffle, icon: scene.walkIcon, closeWith: scene.closeWith, onWalk: () => walkAdoptedPuffle(puffle) });

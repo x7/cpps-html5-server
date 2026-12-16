@@ -3,7 +3,7 @@ import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { SCENE_INTERFACE_PUFFLE_CARE } from "../../../sceneNames";
 import { getPuffleColour } from "../../../../puffles/puffleHelper";
 import { createPuffleCare } from "./puffleCareHelper";
-import { getArtColour, getPuffleTexture, updateCarePuffle } from "./carePuffle";
+import { getPuffleTexture, updateCarePuffle } from "./carePuffle";
 
 export class InterfacePuffleCareScene extends BaseScene {
 	constructor() {
@@ -14,7 +14,7 @@ export class InterfacePuffleCareScene extends BaseScene {
 		super.init(data);
 
 		this.puffle = data.puffle;
-		this.artColour = getArtColour(getPuffleColour(this.puffle));
+		this.artColour = getPuffleColour(this.puffle);
 		this.carePuffle = null;
 		this.careDrag = null;
 		this.careDialog = null;
@@ -46,14 +46,12 @@ export class InterfacePuffleCareScene extends BaseScene {
 			paths: ["assets/puffles/care/items.json"]
 		});
 
-		if(this.artColour != null) {
-			this.assetManager.load({
-				scene: this,
-				type: ASSET_TYPES.MULTIATLAS,
-				name: getPuffleTexture(this.artColour),
-				paths: [`assets/puffles/care/rig/${this.artColour}.json`]
-			});
-		}
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: getPuffleTexture(this.artColour),
+			paths: [`assets/puffles/care/rig/${this.artColour}.json`]
+		});
 
 		this.assetManager.load({
 			scene: this,
