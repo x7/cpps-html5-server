@@ -201,14 +201,14 @@ export function getWind(tile) {
 
 export function getCollectedTile(tile) {
     if(tile === TILES.coinInLeftWind) {
-        return { tile: TILES.windLeft, frame: TILES.windLeft };
+        return TILES.windLeft;
     }
 
     if(tile === TILES.coinInRightWind) {
-        return { tile: TILES.windRight, frame: TILES.windLeft };
+        return TILES.windRight;
     }
 
-    return { tile: TILES.empty, frame: TILES.empty };
+    return TILES.empty;
 }
 
 export function canCollect(tile) {

@@ -43,6 +43,10 @@
         "text": "Incorrect Password. \nNOTE: Passwords are CaSe SeNsiTIVE",
         "code": "s101"
     },
+    "login_flooding": {
+        "text": "Maximum login attempts exceeded. Please try again in an hour",
+        "code": "s150"
+    },
     "ban_duration": {
         "text": "Banned:\nYou are banned for the next %0 %1",
         "code": "s601"

@@ -5,6 +5,7 @@ import org.awesome.auth.PlayerTokens;
 import org.awesome.auth.TokenPair;
 import org.awesome.database.operations.BanOperations;
 import org.awesome.database.operations.LogOperations;
+import org.awesome.database.operations.LoginAttemptOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.database.operations.SavedLoginOperations;
 import org.awesome.dto.ApiResponse;
@@ -59,9 +60,16 @@ public class LoginHelper {
             return new ApiResponse(ErrorKey.LOGIN_USERNAME_NOT_FOUND, HttpStatus.BAD_REQUEST);
         }
 
-        if(!credentialCheck.test(penguin)) {
-            return new ApiResponse(ErrorKey.LOGIN_INFORMATION_DOESNT_MATCH, HttpStatus.BAD_REQUEST);
+        String ip = RequestHelper.getClientIp(request);
+        if(LoginAttemptOperations.isLocked(world.getSchema(), penguin.getId(), ip)) {
+            return new ApiResponse(ErrorKey.LOGIN_FLOODING, HttpStatus.TOO_MANY_REQUESTS);
         }
+
+        if(!credentialCheck.test(penguin)) {
+            return addFailedLogin(world, penguin, ip);
+        }
+
+        LoginAttemptOperations.clear(world.getSchema(), penguin.getId(), ip);
 
         Map<String, Object> ban = BanOperations.getActiveBan(world.getSchema(), penguin.getId());
         if(ban != null) {
@@ -73,7 +81,7 @@ public class LoginHelper {
             return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        LogOperations.addLogin(world.getSchema(), penguin.getId(), penguin.getUsername(), RequestHelper.getClientIp(request));
+        LogOperations.addLogin(world.getSchema(), penguin.getId(), penguin.getUsername(), ip);
 
         Map<String, Object> loginData = createLoginData(world, penguin, tokens);
         if(RequestHelper.getBoolean(body, "remember_password")) {
@@ -81,6 +89,15 @@ public class LoginHelper {
         }
 
         return new ApiResponse(loginData);
+    }
+
+    private static ApiResponse addFailedLogin(GameWorld world, PenguinData penguin, String ip) {
+        LoginAttemptOperations.addFailure(world.getSchema(), penguin.getId(), ip);
+        if(LoginAttemptOperations.isLocked(world.getSchema(), penguin.getId(), ip)) {
+            return new ApiResponse(ErrorKey.LOGIN_FLOODING, HttpStatus.TOO_MANY_REQUESTS);
+        }
+
+        return new ApiResponse(ErrorKey.LOGIN_INFORMATION_DOESNT_MATCH, HttpStatus.BAD_REQUEST);
     }
 
     private static Map<String, Object> createLoginData(GameWorld world, PenguinData penguin, TokenPair tokens) {

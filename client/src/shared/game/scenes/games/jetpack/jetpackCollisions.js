@@ -40,9 +40,9 @@ export function checkTile(scene, player) {
     }
 }
 
-export function clearTile(scene, row, column, hitTile, collected) {
-    hitTile?.gotoAndStop(collected.frame);
-    cellAt(scene, row, column).link = collected.tile;
+export function clearTile(scene, row, column, hitTile, newTile) {
+    hitTile?.gotoAndStop(newTile);
+    cellAt(scene, row, column).link = newTile;
 }
 
 function collectTile(scene, player, type, row, column, hitTile) {
