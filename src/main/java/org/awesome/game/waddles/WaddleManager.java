@@ -2,6 +2,7 @@ package org.awesome.game.waddles;
 
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.CardJitsuManager;
+import org.awesome.game.cardjitsu.fire.FireManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.Server;
@@ -16,9 +17,11 @@ import java.util.Map;
 
 public class WaddleManager {
     public static final String DOJO_ROOM = "DojoScene";
+    public static final String FIRE_DOJO_ROOM = "FireDojoScene";
+    public static final String CARD = "card";
+    public static final String FIRE = "fire";
     private static final String SLED_ROOM = "SkiHillScene";
     private static final String SLED = "sled";
-    private static final String CARD = "card";
     private static final int MODE_MATCH = 2;
     private static final int MODE_SENSEI = 3;
     private static final int NO_WADDLE = -1;
@@ -36,7 +39,11 @@ public class WaddleManager {
             new Waddle(server, 100, SLED_ROOM, SLED, 4),
             new Waddle(server, 101, SLED_ROOM, SLED, 3),
             new Waddle(server, 102, SLED_ROOM, SLED, 2),
-            new Waddle(server, 103, SLED_ROOM, SLED, 2)
+            new Waddle(server, 103, SLED_ROOM, SLED, 2),
+            new Waddle(server, 300, FIRE_DOJO_ROOM, FIRE, 2),
+            new Waddle(server, 301, FIRE_DOJO_ROOM, FIRE, 2),
+            new Waddle(server, 302, FIRE_DOJO_ROOM, FIRE, 3),
+            new Waddle(server, 303, FIRE_DOJO_ROOM, FIRE, 4)
         ));
         for(int id = 200; id <= 203; id++) {
             serverWaddles.add(new Waddle(server, id, DOJO_ROOM, CARD, 2));
@@ -152,10 +159,7 @@ public class WaddleManager {
         List<String> usernames = players.stream().map(Player::getUsername).toList();
         usernames.forEach(username -> seatedPlayers.remove(world.getUser(username)));
 
-        if(waddle.game().equals(CARD)) {
-            CardJitsuManager.createGame(world, players);
-        }
-
+        createCardGame(world, waddle.game(), players);
         if(waddle.game().equals(SLED)) {
             SledGame sledGame = new SledGame(waddle.id(), usernames);
             usernames.forEach(username -> sledGames.put(world.getUser(username), sledGame));
@@ -165,12 +169,25 @@ public class WaddleManager {
         sendStart(server, waddle.id(), waddle.game(), MODE_MATCH, players.stream().map(WaddleManager::getPlayerInfo).toList());
     }
 
-    public static void startCardMatch(Server server, List<Player> players) {
-        CardJitsuManager.createGame(server.getWorld(), players);
-        sendStart(server, NO_WADDLE, CARD, MODE_MATCH, players.stream().map(WaddleManager::getPlayerInfo).toList());
+    private static void createCardGame(GameWorld world, String game, List<Player> players) {
+        switch(game) {
+            case CARD -> CardJitsuManager.createGame(world, players);
+            case FIRE -> FireManager.createGame(world, players);
+        }
     }
 
-    public static void startSenseiMatch(Server server, Player player) {
+    public static void startCardMatch(Server server, String game, List<Player> players) {
+        createCardGame(server.getWorld(), game, players);
+        sendStart(server, NO_WADDLE, game, MODE_MATCH, players.stream().map(WaddleManager::getPlayerInfo).toList());
+    }
+
+    public static void startSenseiMatch(Server server, String game, Player player) {
+        if(game.equals(FIRE)) {
+            FireManager.createSenseiGame(server.getWorld(), player);
+            sendStart(server, NO_WADDLE, FIRE, MODE_SENSEI, List.of(getPlayerInfo(player)));
+            return;
+        }
+
         CardJitsuManager.createSenseiGame(server.getWorld(), player);
         Map<String, Object> sensei = Map.of(
             "username", CardJitsuManager.SENSEI_NAME,

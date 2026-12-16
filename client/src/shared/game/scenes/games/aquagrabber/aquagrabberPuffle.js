@@ -1,6 +1,6 @@
-import { hazardHit, tileMap } from "./aquagrabberMap.js";
 import { hitTestPoint, random } from "../movie/moviePlayer.js";
-import { clawPoint, getDistance, spawnTinyBubble, tileLink } from "./aquagrabberWorld.js";
+import { clawPoint, getDistance, spawnTinyBubble, tileLink } from "./aquagrabberHelper.js";
+import { hazardHit, tileMap } from "./aquagrabberMap.js";
 
 const CRUMBS = 10;
 
@@ -198,9 +198,6 @@ function moveToChoice(game, sub, puffle, target, destDistance) {
         return;
     }
 
-    game.playerdistanceX = Math.round(target.x - sub.x);
-    game.playerdistanceY = Math.round(target.y - sub.y);
-    game.destinationplayerdistance = Math.round(Math.sqrt(game.playerdistanceX * game.playerdistanceX + game.playerdistanceY * game.playerdistanceY));
     if(destDistance > 40) {
         swimTowards(game, puffle, target);
         return;

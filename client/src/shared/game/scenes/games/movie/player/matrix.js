@@ -1,5 +1,9 @@
 export const IDENTITY = [1, 0, 0, 1, 0, 0];
 
+export function scaleMatrix(scale, x = 0, y = 0) {
+    return [scale, 0, 0, scale, x, y];
+}
+
 export function multiply(outer, inner) {
     const [a1, b1, c1, d1, x1, y1] = outer;
     const [a2, b2, c2, d2, x2, y2] = inner;
@@ -59,7 +63,7 @@ export function placeObject(holder, child, matrix, x, y) {
     child.setRotation(innerAngle);
 }
 
-export function getCorners([left, top, right, bottom]) {
+function getCorners([left, top, right, bottom]) {
     return [[left, top], [right, top], [left, bottom], [right, bottom]];
 }
 

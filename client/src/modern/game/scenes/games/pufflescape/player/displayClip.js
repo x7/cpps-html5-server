@@ -1,7 +1,7 @@
 import { mergeBounds } from "../../../../../../shared/game/scenes/games/timeline/player/timelineMath.js";
 import { getBoundsInParent } from "../../../../../../shared/game/scenes/games/timeline/player/clipContainer.js";
 import { TimelineClip } from "../../../../../../shared/game/scenes/games/timeline/player/timelineClip.js";
-import { playSound } from "../pufflescapeSounds.js";
+import { playSound } from "../pufflescapeEffects.js";
 import { ClipDrawing } from "./clipDrawing.js";
 import { runActions } from "./displayPlayer.js";
 

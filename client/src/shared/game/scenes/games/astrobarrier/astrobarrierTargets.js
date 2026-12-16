@@ -1,11 +1,12 @@
 import Phaser from "phaser";
 import levelData from "../../../gamedata/games/astrobarrier/levels.json";
 import { moveSprite, playSound } from "./astrobarrierHelper.js";
-import { getPathPoint, getPathTicks, isMoving } from "./astrobarrierPaths.js";
 
 const NEVER_HIT = ["secret", "train"];
 
 const { board, hitRules, orangeBlockFrames, secretFrames, turretFrames } = levelData;
+
+const SNAP_DISTANCE = 60;
 
 function placeSprite(sprite, { x, y }, { angle = 0, flip = false }) {
     sprite.setAngle(angle);
@@ -174,3 +175,66 @@ const HIT_HANDLERS = {
         playSound(scene, "turretSplode", 0.5);
     }
 };
+
+function getMovingSprites({ ship, bullet, turretBullet, targets }) {
+    return [ship, bullet, turretBullet, ...targets.map((target) => target.sprite)];
+}
+
+export function restoreMotion(scene) {
+    for(const [sprite, { toX, toY }] of scene.motion) {
+        sprite.setPosition(toX, toY);
+    }
+}
+
+export function recordMotion(scene) {
+    for(const sprite of getMovingSprites(scene)) {
+        scene.motion.set(sprite, { fromX: sprite.x, fromY: sprite.y, toX: sprite.x, toY: sprite.y });
+    }
+}
+
+export function smoothMotion(scene, progress) {
+    for(const [sprite, motion] of scene.motion) {
+        motion.toX = sprite.x;
+        motion.toY = sprite.y;
+        if(Phaser.Math.Distance.Between(motion.fromX, motion.fromY, motion.toX, motion.toY) <= SNAP_DISTANCE) {
+            sprite.setPosition(Phaser.Math.Linear(motion.fromX, motion.toX, progress), Phaser.Math.Linear(motion.fromY, motion.toY, progress));
+        }
+    }
+}
+
+function isMoving({ path, circle }) {
+    return path != null || circle != null;
+}
+
+export function getPathTicks({ path, circle }) {
+    return circle?.ticks ?? path.at(-1).tick;
+}
+
+function getPathPoint(data, tick) {
+    const currentTick = Math.min(tick, getPathTicks(data));
+
+    return data.circle != null ? getCirclePoint(data.circle, currentTick) : getLinePoint(data.path, currentTick);
+}
+
+function getLinePoint(path, tick) {
+    const nextIndex = Math.max(1, path.findIndex((point) => tick <= point.tick));
+    const from = path[nextIndex - 1];
+    const to = path[nextIndex];
+    const progress = (tick - from.tick) / (to.tick - from.tick);
+
+    return {
+        x: Phaser.Math.Linear(from.x, to.x, progress),
+        y: Phaser.Math.Linear(from.y, to.y, progress)
+    };
+}
+
+function getCirclePoint({ x, y, radius, from, to, ticks, andBack }, tick) {
+    const progress = (tick - 1) / (ticks - 1);
+    const turned = andBack ? 1 - Math.abs(progress * 2 - 1) : progress;
+    const angle = Phaser.Math.DegToRad(Phaser.Math.Linear(from, to, turned));
+
+    return {
+        x: x + Math.cos(angle) * radius,
+        y: y + Math.sin(angle) * radius
+    };
+}

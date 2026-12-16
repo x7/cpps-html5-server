@@ -5,11 +5,9 @@ import { addButtonStates } from "../../buttonHelper.js";
 import colorData from "../../../gamedata/games/beancounters/colors.json";
 import levelData from "../../../gamedata/games/beancounters/levels.json";
 import uiData from "../../../gamedata/games/beancounters/ui.json";
-import { addArt, addBanner, addButtonLabel, addHudText, addImage, addInstructionTexts, playSound } from "./beancountersHelper.js";
-import { backAdvPage, nextAdvPage, showAdvPage, showMenu } from "./beancountersMenus.js";
-import { startGame } from "./beancountersLevels.js";
-import { throwBag } from "./beancountersBags.js";
-import { TRUCK_X, updateGame } from "./beancountersGame.js";
+import { addArt, addBanner, addButtonLabel, addHudText, addImage, addInstructionTexts, playSound, throwBag } from "./beancountersHelper.js";
+import { backAdvPage, nextAdvPage, showAdvPage, showMenu } from "./beancountersHud.js";
+import { startGame, TRUCK_X, updateGame } from "./beancountersGame.js";
 import { EFFECTS } from "./beancountersItems.js";
 import { PENGUIN_START_X, PENGUIN_Y } from "./beancountersPenguin.js";
 

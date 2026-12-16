@@ -1,12 +1,9 @@
 import { GROUND_Y } from "./smoothiesmashData.js";
 import { addItem, getArt, isFinished, playEffect, setMain, setSub, syncItem } from "./smoothiesmashHelper.js";
-import { hurtPlayer } from "./smoothiesmashRules.js";
+import { hurtPlayer } from "./smoothiesmashGame.js";
 
 const MIN_X = -76;
 const MAX_X = 836;
-const CRASH_Y = 1000;
-const RESPAWN_Y = 4000;
-const PUSH = 3.2;
 const SCALE_STEP = 0.05;
 
 const UP_POSES = {
@@ -155,7 +152,7 @@ function dive(player) {
 
 function turn(player, side) {
     getArt(player.clip, 1).scaleX = side;
-    player.motionX += side * PUSH;
+    player.motionX += side * 3.2;
 }
 
 function movePlayer(player) {
@@ -172,12 +169,12 @@ function movePlayer(player) {
 }
 
 function checkFall(game, player) {
-    if(player.y > RESPAWN_Y) {
+    if(player.y > 4000) {
         respawn(player);
         return;
     }
 
-    if(player.y > CRASH_Y && !player.crashed) {
+    if(player.y > 1000 && !player.crashed) {
         player.crashed = true;
         playEffect(game, "channel4", "fall2");
         hurtPlayer(game);

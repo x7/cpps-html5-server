@@ -1,6 +1,5 @@
-import { restart } from "./pufflelaunchClips.js";
-import { GameplayObstacle } from "./pufflelaunchObstacles.js";
-import { findAngle, findDistance, motionX, motionY, rotatePoint, spring } from "./pufflelaunchPhysics.js";
+import { restart, findAngle, findDistance, motionX, motionY, rotatePoint, spring } from "./pufflelaunchHelper.js";
+import { GameplayObstacle } from "./pufflelaunchItems.js";
 import { DOWN, LEFT, RIGHT } from "../../../../../shared/game/scenes/games/keys.js";
 
 export class SlingShot extends GameplayObstacle {

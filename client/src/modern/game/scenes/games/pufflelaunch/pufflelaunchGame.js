@@ -5,8 +5,7 @@ import { createButtonActions, createFrameScripts, OPS } from "./pufflelaunchFram
 import { LaunchLevel, LOAD_BATCH } from "./pufflelaunchLevel.js";
 import { Menus } from "./pufflelaunchMenus.js";
 import { BoxDragon, FireBox } from "./pufflelaunchCreatures.js";
-import { LEVELS_PER_AREA, SLOW_MOTION_REWARD } from "./pufflelaunchProgress.js";
-import { readPuffles, readSave, SAVE_KEY } from "./pufflelaunchSave.js";
+import { LEVELS_PER_AREA, SLOW_MOTION_REWARD, readPuffles, readSave, SAVE_KEY } from "./pufflelaunchProgress.js";
 import { A } from "../../../../../shared/game/scenes/games/keys.js";
 
 const MUSIC = { gameplay: "music124", boss: "music123", win: "music122" };

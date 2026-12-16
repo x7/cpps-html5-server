@@ -2,7 +2,7 @@ export const PLAY = "play";
 export const CLOSE = "close";
 export const FIGHT_SENSEI = "fightSensei";
 
-export const MODES = [
+const MODES = [
     { text: "menu_title_competition", icon: "beltIcon", hover: "competition", goTo: PLAY },
     { text: "menu_title_sensei", icon: "senseiIcon", hover: "sensei", goTo: FIGHT_SENSEI },
     { text: "menu_title_instructions", icon: "instructionsIcon", hover: "instructions", goTo: "pickCard" }

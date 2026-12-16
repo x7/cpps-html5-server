@@ -1,9 +1,6 @@
 export const ATLAS = "sledracing";
 
 const FINISH_TILE = "finish";
-const TILE_WIDTH = 400;
-const TILE_HEIGHT = 240;
-const VISIBLE_TILES = 6;
 
 export function createAnimations(scene) {
     for(const [piece, frameCount] of Object.entries(scene.sledData.frames)) {
@@ -81,15 +78,15 @@ export function createPlayer(scene, player, progress) {
     return { container: container, shadow: shadow, art: art, layers: layers, icon: icon, frame: 0 };
 }
 
-export function setArtFrame(scene, player, frame) {
+export function setPose(scene, player, pose) {
     const sprites = scene.playerSprites[player.seat];
-    if(sprites.frame === frame) {
+    if(sprites.pose === pose) {
         return;
     }
 
-    sprites.frame = frame;
+    sprites.pose = pose;
     sprites.layers.removeAll(true);
-    for(const { piece, body, frames } of scene.sledData.art[player.sled][frame - 1]) {
+    for(const { piece, body, frames } of scene.sledData.art[player.sled][pose]) {
         const layer = createPiece(scene, sprites.layers, piece, 0, 0);
         if(body) {
             layer.setTint(scene.getBodyColor(player.color));
@@ -126,8 +123,8 @@ export function addNextTile(scene) {
         return;
     }
 
-    const x = number * TILE_WIDTH;
-    const y = number * TILE_HEIGHT;
+    const x = number * 400;
+    const y = number * 240;
     const pieces = sledData.tileLayers[tile] ?? [`tiles/${tile}`];
     tileSprites[number] = pieces.map((piece) => createLoopedPiece(scene, tiles, piece, x, y));
     if(tile === FINISH_TILE) {
@@ -144,7 +141,7 @@ export function updateTiles(scene) {
 
     race.lastTileRow = tileRow;
     addNextTile(scene);
-    for(const sprite of tileSprites[race.nextTile - VISIBLE_TILES - 1] ?? []) {
+    for(const sprite of tileSprites[race.nextTile - 7] ?? []) {
         sprite.destroy();
     }
 }

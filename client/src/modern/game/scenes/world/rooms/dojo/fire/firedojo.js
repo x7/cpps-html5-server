@@ -3,12 +3,15 @@ import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
 import { createCollisionMap } from "../../roomSceneHelper.js";
-import { SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO } from "../../../../sceneNames";
+import { SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND, SCENE_GAME_FIRE_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_FIRE_ROOM_MUSIC } from "../../../../../audio/audioConstants";
-import { onGameTrigger } from "../../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../../triggers/gameTrigger";
+import { sendGetNinjaPacket } from "../../../../../../network/packets/world/waddlePacket";
 import { walkToPoint } from "../../../walkHelper";
+import { onFireWaddle, setupFireMats } from "./firedojoHelper.js";
+import { FIRE_BOTTOM_LEFT_MAT, FIRE_BOTTOM_RIGHT_MAT, FIRE_TOP_LEFT_MAT, FIRE_TOP_RIGHT_MAT } from "../../../../../../../shared/game/scenes/waddle/waddleIds.js";
 
 export class FireDojoScene extends RoomScene {
 	constructor() {
@@ -737,30 +740,6 @@ export class FireDojoScene extends RoomScene {
 
 		this.collisionMap = createCollisionMap(this, 756, 471, "fire_dojo_walking_trigger");
 
-		// firedojoWaddle300GameTrigger
-		const firedojoWaddle300GameTrigger = this.add.rectangle(483.5, 531, 357, 132);
-		firedojoWaddle300GameTrigger.alpha = 0.001;
-		firedojoWaddle300GameTrigger.isFilled = true;
-		this.physics.add.existing(firedojoWaddle300GameTrigger);
-
-		// firedojoWaddle301GameTrigger
-		const firedojoWaddle301GameTrigger = this.add.rectangle(1030.9, 531.4, 357, 132);
-		firedojoWaddle301GameTrigger.alpha = 0.001;
-		firedojoWaddle301GameTrigger.isFilled = true;
-		this.physics.add.existing(firedojoWaddle301GameTrigger);
-
-		// firedojoWaddle302GameTrigger
-		const firedojoWaddle302GameTrigger = this.add.rectangle(464.8, 762.4, 386.9, 198.7);
-		firedojoWaddle302GameTrigger.alpha = 0.001;
-		firedojoWaddle302GameTrigger.isFilled = true;
-		this.physics.add.existing(firedojoWaddle302GameTrigger);
-
-		// firedojoWaddle303GameTrigger
-		const firedojoWaddle303GameTrigger = this.add.rectangle(1046.5, 764.5, 386.9, 186.9);
-		firedojoWaddle303GameTrigger.alpha = 0.001;
-		firedojoWaddle303GameTrigger.isFilled = true;
-		this.physics.add.existing(firedojoWaddle303GameTrigger);
-
 		// Setting triggers starts here
 		this.triggers.push([fireDojoWalkingTrigger, () => {
 			onWalkingTrigger(this);
@@ -769,20 +748,25 @@ export class FireDojoScene extends RoomScene {
 		this.triggers.push([fireDojoDojoTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO, 360, 540);
 		}]);
-		this.triggers.push([firedojoWaddle300GameTrigger, () => {
-			onGameTrigger(this, "firedojo_waddle300_game_trigger");
+
+		this.triggers.push([firedojoSensei2, () => {
+			onGamePromptTrigger(this, "firedojo_sensei_trigger", "Would you like to talk\nto the Sensei?", SCENE_GAME_FIRE_SENSEI);
 		}]);
 
-		this.triggers.push([firedojoWaddle301GameTrigger, () => {
-			onGameTrigger(this, "firedojo_waddle301_game_trigger");
+		this.triggers.push([firedojoWaddle300, () => {
+			onFireWaddle(this, FIRE_TOP_LEFT_MAT);
 		}]);
 
-		this.triggers.push([firedojoWaddle302GameTrigger, () => {
-			onGameTrigger(this, "firedojo_waddle302_game_trigger");
+		this.triggers.push([firedojoWaddle301, () => {
+			onFireWaddle(this, FIRE_TOP_RIGHT_MAT);
 		}]);
 
-		this.triggers.push([firedojoWaddle303GameTrigger, () => {
-			onGameTrigger(this, "firedojo_waddle303_game_trigger");
+		this.triggers.push([firedojoWaddle302, () => {
+			onFireWaddle(this, FIRE_BOTTOM_LEFT_MAT);
+		}]);
+
+		this.triggers.push([firedojoWaddle303, () => {
+			onFireWaddle(this, FIRE_BOTTOM_RIGHT_MAT);
 		}]);
 		// Setting triggers ends here
 
@@ -989,11 +973,23 @@ export class FireDojoScene extends RoomScene {
 		firedojoGameBtn3.on("pointerup", () => {
 			walkToPoint(this, 460, 760);
 		});
+
+		firedojoGameBtn4.on("pointerup", () => {
+			walkToPoint(this, 1050, 760);
+		});
 		// All interactive events end here
 
 		this.audioManager.play(DOJO_FIRE_ROOM_MUSIC);
 
+		setupFireMats(this);
+		this.hasDeck = false;
+		sendGetNinjaPacket(true);
+
 		super.createContent(this);
+	}
+
+	onNinjaData(packet) {
+		this.hasDeck = packet.hasFireDeck;
 	}
 
 	update() {

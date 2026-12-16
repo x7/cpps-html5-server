@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { getCardKey, loadCardArt } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
-import { CARD_ART, CARD_BADGE, CARD_CROP, CARD_SLOTS, CARDS_PER_PAGE, NINJA_BELTS, NINJA_PLAYED, PANEL_STATES, PANEL_TITLES, PANELS, SCROLL_LISTS, WHITE_EDGE, WINDOW_TEXTS } from "./ninjaProgressData";
+import { CARD_ART, CARD_BADGE, CARD_CROP, CARD_SLOTS, CARDS_PER_PAGE, PANEL_STATES, PANEL_TITLES, PANELS, PLAYED_VIEW, SCROLL_LISTS, WHITE_EDGE, WINDOW_TEXTS, WINDOWS } from "./ninjaProgressData";
 
 const ORIGINS = { left: 0, center: 0.5, right: 1 };
 
@@ -63,16 +63,16 @@ export function createProgressWindow(scene, parent, data) {
 
     parent.add([notPlayed, detail]);
 
-    const entry = { notPlayed: notPlayed, detail: detail, played: null, hasPlayed: false, showDetail: false };
+    const entry = { notPlayed: notPlayed, detail: detail, played: null, items: [], hasPlayed: false, showDetail: false };
     scene.windows[data.name] = entry;
 
     if(data.name === "snow") {
         createScrollList(scene, detail, SCROLL_LISTS.snowItems);
     }
 
-    if(data.name === "ninja") {
-        scene.beltIcons = createBeltIcons(scene, detail, position);
-        entry.played = createNinjaPlayed(scene, parent, data);
+    if(data.rewards != null) {
+        entry.items = createEarnedItems(scene, detail, data);
+        entry.played = createPlayedView(scene, parent, data);
     }
 
     const left = buttonBox.left;
@@ -99,19 +99,19 @@ function updateWindow(entry) {
     }
 }
 
-function createNinjaPlayed(scene, parent, data) {
+function createPlayedView(scene, parent, data) {
     const position = data.position;
-    const layout = NINJA_PLAYED;
+    const layout = PLAYED_VIEW;
     const view = scene.add.container(0, 0);
 
-    const background = scene.add.image(position.x, position.y, "ninjaprogressbelts", "ninjaprogress/ninjaPlayed");
+    const background = scene.add.image(position.x, position.y, data.atlas, `ninjaprogress/${data.name}Played`);
     background.setOrigin(0, 0);
     view.add(background);
 
     addBoxText(scene, view, offsetBox(layout.titleBox, position), "Next Reward", { font: "CandombeCyr", size: 24, color: "#240a03" });
     const count = addBoxText(scene, view, offsetBox(layout.countBox, position), "0/" + data.total, { font: "cpBurbankSmall", size: data.progressSize, color: "#240a03" });
 
-    const reward = scene.add.image(position.x + layout.reward.x, position.y + layout.reward.y, "ninjaprogressbelts", "ninjaprogress/bigBelt1");
+    const reward = scene.add.image(position.x + layout.reward.x, position.y + layout.reward.y, data.atlas, `ninjaprogress/${data.rewards[0]}`);
     reward.setOrigin(0.5, 0.5);
 
     const track = scene.add.image(position.x + layout.track.x, position.y + layout.track.y, "ninjaprogressbelts", "ninjaprogress/barTrack");
@@ -135,25 +135,27 @@ function offsetBox(box, position) {
     return { left: position.x + box.left, top: position.y + box.top, right: position.x + box.right };
 }
 
-function setNinjaPlayed(played, rank, progress) {
-    played.count.text = rank + "/" + NINJA_BELTS.length;
-
-    const next = Math.min(rank + 1, NINJA_BELTS.length);
-    played.reward.setFrame(next >= NINJA_BELTS.length ? "ninjaprogress/bigMask" : "ninjaprogress/bigBelt" + next);
-
+function setPlayedView(played, data, rank, progress) {
+    const lastReward = data.rewards.length - 1;
+    played.count.text = getRankText(data, rank);
+    played.reward.setFrame(`ninjaprogress/${data.rewards[Math.min(rank, lastReward)]}`);
     for(const object of played.bar) {
-        object.visible = rank < NINJA_BELTS.length - 1;
+        object.visible = rank < lastReward;
     }
 
     const full = played.fill.frame.width;
-    played.fill.cropWidth = NINJA_PLAYED.fillMin + (full - NINJA_PLAYED.fillMin) * progress / 100;
+    played.fill.cropWidth = PLAYED_VIEW.fillMin + (full - PLAYED_VIEW.fillMin) * progress / 100;
     clipImage(played.fill, played.fill.clipLeft ?? 0);
     played.percent.text = progress + "%";
 }
 
-function createBeltIcons(scene, parent, position) {
-    return NINJA_BELTS.map((belt) => {
-        const icon = scene.add.image(position.x + belt.x, position.y + belt.y, "ninjaprogressbelts", "ninjaprogress/" + belt.frame);
+function getRankText(data, rank) {
+    return `${Math.min(rank, data.total)}/${data.total}`;
+}
+
+function createEarnedItems(scene, parent, { atlas, items, position }) {
+    return items.map((item) => {
+        const icon = scene.add.image(position.x + item.x, position.y + item.y, atlas, "ninjaprogress/" + item.frame);
         icon.setOrigin(0, 0);
         icon.visible = false;
         parent.add(icon);
@@ -162,16 +164,16 @@ function createBeltIcons(scene, parent, position) {
     });
 }
 
-export function setNinjaRank(scene, rank, progress) {
-    const entry = scene.windows.ninja;
-    scene.windowProgress.ninja.text = rank + "/" + NINJA_BELTS.length;
-    entry.hasPlayed = rank > 0 || progress > 0;
-    setNinjaPlayed(entry.played, rank, progress);
+export function setWindowRank(scene, name, { hasStarted, rank, progress }) {
+    const data = WINDOWS.find((window) => window.name === name);
+    const entry = scene.windows[name];
+    scene.windowProgress[name].text = getRankText(data, rank);
+    entry.hasPlayed = hasStarted;
+    setPlayedView(entry.played, data, rank, progress);
     updateWindow(entry);
-
-    for(let index = 0; index < scene.beltIcons.length; index++) {
-        scene.beltIcons[index].visible = index < rank;
-    }
+    entry.items.forEach((icon, index) => {
+        icon.visible = index < rank;
+    });
 }
 
 export function createScrollList(scene, parent, data) {

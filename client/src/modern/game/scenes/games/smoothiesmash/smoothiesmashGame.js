@@ -1,17 +1,15 @@
-import { findNamedChild, random, releaseGroup } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
-import { render } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
-import { CLOCK_TIME, DEFAULT_SPEED, DIFFICULTY_TIME, FPS, FRUITS, HAZARD_WAVES, MAX_COMBO, MAX_HEALTH, NORMAL, SURVIVAL, TIME_LIMIT } from "./smoothiesmashData.js";
-import { getArt, haltClip, setMain, setSub, startMusic } from "./smoothiesmashHelper.js";
-import { createBackground, createHud, haltBackground, showHud, showKitchen } from "./smoothiesmashHud.js";
-import { addScore, setSpeed, speedUp, startFirstOrder } from "./smoothiesmashRules.js";
-import { addClock } from "./smoothiesmashEffects.js";
-import { addFruit, slamGround } from "./smoothiesmashFruit.js";
-import { addPlayer } from "./smoothiesmashPlayer.js";
 import { DOWN, LEFT, RIGHT, UP } from "../../../../../shared/game/scenes/games/keys.js";
+import { render } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
+import { findNamedChild, random, releaseGroup } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
+import { CLOCK_TIME, DEFAULT_SPEED, DIFFICULTY_TIME, FPS, FRUITS, HAZARD_WAVES, MAX_COMBO, NORMAL, SURVIVAL, TIME_LIMIT, PENGUIN_ORDERS, SPECIAL_ORDERS } from "./smoothiesmashData.js";
+import { addClock, addPopup } from "./smoothiesmashEffects.js";
+import { addFruit, slamGround } from "./smoothiesmashFruit.js";
+import { getArt, haltClip, setMain, setSub, startMusic, playEffect } from "./smoothiesmashHelper.js";
+import { createBackground, createHud, haltBackground, showHud, showKitchen, addCustomer, serveCustomer, setComboMeter, setDamageMeter, setScore, showCurrentCard, showFullCard, showRecipe } from "./smoothiesmashHud.js";
+import { addPlayer } from "./smoothiesmashPlayer.js";
 
 const KEYS = { [LEFT]: "left", [UP]: "up", [RIGHT]: "right", [DOWN]: "down" };
 const TITLES = { [NORMAL]: "Time's up. Great job!", [SURVIVAL]: "Awesome Skills!" };
-const WARNING_DEPTH = 10;
 
 export function createGame(scene) {
     const { root } = scene.movie;
@@ -97,7 +95,7 @@ function startGame(game, mode) {
         bounceType: "fruit",
         ingredient: 0,
         combo: 0,
-        health: MAX_HEALTH,
+        health: 100,
         timePlayed: 0,
         timeLimit: TIME_LIMIT,
         clockTime: CLOCK_TIME,
@@ -149,7 +147,7 @@ export function clickStage(game) {
         return;
     }
 
-    game.warning = game.root.attach("WarningMC", "warning", WARNING_DEPTH);
+    game.warning = game.root.attach("WarningMC", "warning", 10);
 }
 
 function closeWarning(game) {
@@ -311,7 +309,7 @@ function updateSurvival(game) {
 
 function showEnd(game) {
     game.paused = true;
-    game.endScreen = game.root?.attach("EndScreenMC", "endScreen", WARNING_DEPTH + 1);
+    game.endScreen = game.root?.attach("EndScreenMC", "endScreen", 11);
     findNamedChild(game.endScreen, "title_txt")?.setText(TITLES[game.mode]);
     findNamedChild(game.endScreen, "score_value_txt")?.setText(game.score);
     haltBackground(game);
@@ -330,4 +328,98 @@ function finishGame(game) {
     game.over = true;
     game.paused = true;
     game.scene.endGame(game.score);
+}
+
+function setSpeed(game, speed) {
+    const maxSpeed = game.mode === NORMAL ? 4.5 : 8;
+    const value = Math.max(1, Math.min(maxSpeed, speed));
+    game.dropDelay = 60 / value;
+    game.treadmillSpeed = -3 * value;
+}
+
+function speedUp(game, amount) {
+    game.speedOffset += amount;
+    setSpeed(game, DEFAULT_SPEED + game.speedOffset);
+}
+
+function addScore(game, points) {
+    game.score += points;
+    setScore(game);
+}
+
+export function changeHealth(game, amount) {
+    game.health += amount;
+    setDamageMeter(game);
+}
+
+export function hurtPlayer(game) {
+    changeHealth(game, -20);
+}
+
+export function addCombo(game, fruit) {
+    game.combo++;
+    setComboMeter(game);
+
+    const level = Math.min(game.combo, MAX_COMBO);
+    addScore(game, level * 10);
+    addPopup(game, fruit, `${level}x`);
+    playEffect(game, "channel4", `com${level}`);
+    speedUp(game, 0.05);
+}
+
+export function loseCombo(game) {
+    if(game.mode !== NORMAL) {
+        return;
+    }
+
+    game.combo = 0;
+    game.speedOffset = 0;
+    game.clockTime = CLOCK_TIME;
+    setComboMeter(game);
+    setSpeed(game, DEFAULT_SPEED);
+}
+
+function pickOrder(current) {
+    const special = SPECIAL_ORDERS[random(50)];
+    if(special != null && special !== current) {
+        return special;
+    }
+
+    let next = PENGUIN_ORDERS[random(PENGUIN_ORDERS.length)];
+    while(next === current && !next.canRepeat) {
+        next = PENGUIN_ORDERS[random(PENGUIN_ORDERS.length)];
+    }
+
+    return next;
+}
+
+function startOrder(game, order) {
+    game.nextOrder = pickOrder(order);
+    game.recipe = order.fruits;
+    game.nextRecipe = game.nextOrder.fruits;
+    game.ingredient = 0;
+    showRecipe(game);
+    addCustomer(game, order.customer);
+    game.cursor = game.nextRecipe.length;
+}
+
+function startFirstOrder(game) {
+    startOrder(game, pickOrder(PENGUIN_ORDERS[0]));
+}
+
+export function fillRecipe(game) {
+    showFullCard(game);
+    game.ingredient++;
+    if(game.ingredient < game.recipe.length) {
+        showCurrentCard(game);
+        return;
+    }
+
+    // TODO: recipe, combo and survival stamps, once games save their stamps
+    serveCustomer(game);
+    if(game.nextDrop > game.recipe.length) {
+        game.nextDrop -= game.recipe.length;
+    }
+
+    startOrder(game, game.nextOrder);
 }

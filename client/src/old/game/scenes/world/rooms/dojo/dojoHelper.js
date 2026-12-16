@@ -27,9 +27,13 @@ export function setupMats(scene, matTriggers) {
 }
 
 export function onCardWaddle(scene, id) {
-	const hasDeck = ClientPenguin.getClient().getInventory().some((item) => Number(item.id) === STARTER_DECK);
+	joinWithDeck(scene, id, STARTER_DECK, STARTER_DECK_PROMPT);
+}
+
+export function joinWithDeck(scene, id, deck, deckPrompt) {
+	const hasDeck = ClientPenguin.getClient().getInventory().some((item) => Number(item.id) === deck);
 	if(!hasDeck) {
-		showPrompt("ok", STARTER_DECK_PROMPT);
+		showPrompt("ok", deckPrompt);
 		return;
 	}
 

@@ -1,7 +1,6 @@
 import { squashPush } from "./pufflelaunchBoxes.js";
-import { inBox, restart } from "./pufflelaunchClips.js";
-import { GameplayObstacle } from "./pufflelaunchObstacles.js";
-import { findAngle, findDistance, isNumber, motionX, motionY, spring } from "./pufflelaunchPhysics.js";
+import { inBox, restart, findAngle, findDistance, isNumber, motionX, motionY, spring } from "./pufflelaunchHelper.js";
+import { GameplayObstacle } from "./pufflelaunchItems.js";
 
 const STACKED_BOXES = [
     { number: 1, halfWidth: 59, halfHeight: 48 },

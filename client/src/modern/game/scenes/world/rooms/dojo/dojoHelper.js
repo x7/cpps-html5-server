@@ -36,13 +36,13 @@ function getStepOff(id) {
 	return { x: 0, y: -STEP_OFF_DISTANCE };
 }
 
-export function onCardWaddle(scene, id) {
+export function onCardWaddle(scene, id, deckPrompt = STARTER_DECK_PROMPT) {
 	if(scene.hasDeck) {
 		onWaddleTrigger(scene, id);
 		return;
 	}
 
 	if(isNewTriggerEntry(scene, `waddle${id}`)) {
-		displayError({ errorMessage: STARTER_DECK_PROMPT });
+		displayError({ errorMessage: deckPrompt });
 	}
 }

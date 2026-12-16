@@ -1,19 +1,11 @@
 import { playSound } from "../movie/movieGameHelper.js";
 import { hitTestPoint, random } from "../movie/moviePlayer.js";
 import { named, pick, sendStamp, vars } from "./pizzatronGame.js";
-import { SAUCE_READY } from "./pizzatronOrders.js";
 
 export const DROP_FIRST = 1001;
-const DROP_LAST = 1010;
-export const DROP_SLOTS = 20;
-export const DROP_CLEANUP = 1101;
+export const DROP_LAST = 1010;
 export const SPLAT_FIRST = -300;
-const SPLAT_WRAP = -2;
-export const OVERFLOW_SPLAT = -111;
 const SAUCE_OFFSET = 100;
-const ZIP_STRENGTH = 30;
-const ALL_INGREDIENTS = 7;
-const DROP_SOUND = "3";
 
 const SAUCES = {
     normalsauce: {
@@ -157,7 +149,7 @@ function useSauce(scene, sauce) {
     const game = vars(scene);
     const hand = named(scene, "hand");
     const mouse = scene.movie.mouse;
-    const pouring = game.mouseisdown && game.splatN < SAUCE_READY;
+    const pouring = game.mouseisdown && game.splatN < -10;
     named(scene, "ingredients_sauces").gotoAndStop(pick(game, sauce.bin));
     if(!game.mouseisdown) {
         hand.gotoAndStop(pick(game, sauce.hand));
@@ -189,7 +181,7 @@ function pourSauce(game, sauce, pizza, mouse) {
     }
 
     game.splatN += 1;
-    if(game.splatN > SPLAT_WRAP) {
+    if(game.splatN > -2) {
         game.splatN = SPLAT_FIRST;
     }
 }
@@ -215,7 +207,7 @@ function useCheese(scene) {
         pizza.child("cheese").gotoAndStop(pick(game, CHEESE.placed));
         game.cheesePLACED = true;
         game.ingredient = "none";
-        playSound(scene, DROP_SOUND);
+        playSound(scene, "3");
 
         return;
     }
@@ -252,10 +244,10 @@ function placeTopping(scene, game, pizza, label, number) {
     piece.y = mouse.y - pizza.y;
     piece.gotoAndStop(label);
     piece.child("topping").gotoAndStop(game.toppingframe);
-    playSound(scene, DROP_SOUND);
+    playSound(scene, "3");
 
     game.toppingsN += 1;
-    if(game.toppingsN > SPLAT_WRAP) {
+    if(game.toppingsN > -2) {
         game.toppingsN = SPLAT_FIRST;
     }
 
@@ -288,13 +280,13 @@ function throwItem(scene, exportName, frame, rotate) {
         game.dropN = DROP_FIRST;
     }
 
-    if(Math.abs(game.strengthX) >= ZIP_STRENGTH) {
+    if(Math.abs(game.strengthX) >= 30) {
         playSound(scene, "zip");
     }
 }
 
 function checkMessOfKitchen(scene, game) {
-    if(game.earnedFoodFiasco || game.thrown.size < ALL_INGREDIENTS) {
+    if(game.earnedFoodFiasco || game.thrown.size < 7) {
         return;
     }
 

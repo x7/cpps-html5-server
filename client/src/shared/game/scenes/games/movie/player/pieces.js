@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { decompose, placeObject } from "./matrix.js";
-import { alphaMaps, current, getGroupKey } from "./movieState.js";
+import { alphaMaps, current, getGroupKey } from "./movieData.js";
 
 export function getPieceKey(clip) {
     if(current.movie.pieces[clip.key] != null) {

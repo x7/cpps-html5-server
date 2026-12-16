@@ -52,5 +52,58 @@
         { "x": 4750, "y": -1000 },
         { "x": 4750, "y": 0 },
         { "x": 4750, "y": 1000 }
+    ],
+    "dragonWeakSpots": [
+        { "area": "c1", "halfWidth": 136, "halfHeight": 103 },
+        { "area": "c2", "halfWidth": 123, "halfHeight": 69 },
+        { "area": "c3", "halfWidth": 188, "halfHeight": 139 },
+        { "area": "c4", "halfWidth": 119, "halfHeight": 113 }
+    ],
+    "fireRounds": [
+        {
+            "healthAbove": 6,
+            "startsAttack": true,
+            "flyAt": 24,
+            "flySpeed": 10,
+            "fireSpeed": -5,
+            "driftLeft": 0,
+            "shots": [{ "time": 25, "life": 48 }, { "time": 45, "life": 48 }, { "time": 55, "life": 48 }]
+        },
+        {
+            "healthAbove": 4,
+            "flyAt": 25,
+            "flySpeed": 10,
+            "fireSpeed": -5,
+            "driftLeft": 0.1,
+            "shots": [{ "time": 25, "life": 48 }, { "time": 45, "life": 18 }, { "time": 55, "life": 48 }]
+        },
+        {
+            "healthAbove": 2,
+            "flyAt": 25,
+            "flySpeed": 11,
+            "fireSpeed": -5,
+            "driftLeft": 0.2,
+            "shots": [{ "time": 25, "life": 48 }, { "time": 45, "life": 18 }, { "time": 55, "life": 18 }]
+        },
+        {
+            "healthAbove": -1000,
+            "flyAt": 25,
+            "flySpeed": 12,
+            "fireSpeed": -7,
+            "driftLeft": 0.3,
+            "shots": [{ "time": 25 }, { "time": 35 }, { "time": 45 }, { "time": 50 }, { "time": 55 }]
+        }
+    ],
+    "asteroidRings": [
+        { "radius": 800, "spin": 1, "firstAngle": 0 },
+        { "radius": 500, "spin": -1, "firstAngle": 23 },
+        { "radius": 1000, "spin": -1, "firstAngle": 0 }
+    ],
+    "stairs": [
+        { "box": 25, "x": 480, "y": -1650 },
+        { "box": 26, "x": 610, "y": -2260 },
+        { "box": 27, "x": 760, "y": -2840 },
+        { "box": 28, "x": 930, "y": -3430 },
+        { "box": 29, "x": 1110, "y": -4000 }
     ]
 }

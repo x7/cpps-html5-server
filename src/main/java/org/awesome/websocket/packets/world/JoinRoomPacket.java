@@ -8,6 +8,7 @@ import org.awesome.database.operations.IglooOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
+import org.awesome.game.cardjitsu.SenseiVisits;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.game.minigames.MinigameManager;
@@ -116,6 +117,7 @@ public class JoinRoomPacket implements PacketHandler {
 
     private void leaveCurrentRoom(Server server, String username, Room newRoom) {
         WaddleManager.leaveGame(server.getWorld(), username);
+        SenseiVisits.end(server.getWorld(), username);
         Room currentRoom = server.getRoomManager().getPlayerRoom(username);
         if(currentRoom != newRoom) {
             LeaveRoomPacket.leaveRoom(server, currentRoom, username);

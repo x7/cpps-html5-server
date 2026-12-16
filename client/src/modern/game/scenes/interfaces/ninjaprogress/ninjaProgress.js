@@ -3,7 +3,7 @@ import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
 import { CARD_PANEL, CARD_TEXTS, PROGRESS_PANEL, SCROLL_LISTS, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
-import { addBoxText, createCardSlots, createPanelContent, createPanelScroll, createProgressWindow, createScrollList, setNinjaRank, setPanel, showCardPage, turnCardPage } from "./ninjaProgressHelper";
+import { addBoxText, createCardSlots, createPanelContent, createPanelScroll, createProgressWindow, createScrollList, setPanel, setWindowRank, showCardPage, turnCardPage } from "./ninjaProgressHelper";
 import { getCardPower, preloadCardPower, toCardList } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
 import { sendGetNinjaPacket } from "../../../../network/packets/world/waddlePacket";
 import { showFeatureNotAdded } from "../../error/errorHelper";
@@ -40,6 +40,13 @@ export class InterfaceNinjaProgressScene extends BaseScene {
             type: ASSET_TYPES.MULTIATLAS,
             name: "ninjaprogressbelts",
             paths: ["assets/interfaces/ninjaprogress/ninjaprogressbelts.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "ninjaprogressfire",
+            paths: ["assets/interfaces/ninjaprogress/ninjaprogressfire.json"]
         });
 
         preloadCardPower(this);
@@ -171,7 +178,8 @@ export class InterfaceNinjaProgressScene extends BaseScene {
     onNinjaData(packet) {
         this.cards = toCardList(packet.cards);
         this.cardCount.text = String(this.cards.length);
-        setNinjaRank(this, packet.rank ?? 0, packet.progress ?? 0);
+        setWindowRank(this, "ninja", { hasStarted: packet.rank > 0 || packet.progress > 0, rank: packet.rank, progress: packet.progress });
+        setWindowRank(this, "fire", { hasStarted: packet.hasFireDeck, rank: packet.fireRank, progress: packet.fireProgress });
         showCardPage(this, 1);
     }
 }

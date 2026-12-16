@@ -1,8 +1,7 @@
 import { playSound } from "../movie/movieGameHelper.js";
 import movieNames from "../../../gamedata/games/cardjitsu/movieNames.json";
 import powerCards from "../../../gamedata/games/cardjitsu/powerCards.json";
-import { BELT_COLOURS } from "./cardjitsuBelts.js";
-import { RING_CENTER } from "./cardjitsuLayout.js";
+import { getBelt } from "./cardjitsuHelper.js";
 
 const BOTH_PENGUINS = { dual: false };
 const ATTACK_AND_REACT = { dual: true, inFront: "winner" };
@@ -16,10 +15,10 @@ const BASIC_ANIMATIONS = {
     w: ATTACK_AND_REACT
 };
 
+const MODE_SENSEI = 3;
 const BODY_PARTS = ["body_mc", "frontArm_mc", "backArm_mc"];
 const BELT_PARTS = ["belt_mc", "beltline_mc"];
 const SENSEI_PARTS = ["sensay_mc", "sensay2_mc", "sensay_mc2"];
-const MODE_SENSEI = 3;
 
 function findPowerCard(cardId) {
     return powerCards.find((card) => card.id === cardId);
@@ -102,8 +101,7 @@ export class BattleController {
 
     attach(file, exportName, name, depth) {
         const clip = this.holders[file].attach(exportName, name, depth);
-        clip.x = RING_CENTER.x;
-        clip.y = RING_CENTER.y;
+        clip.setPosition(380, 240);
 
         return clip;
     }
@@ -136,7 +134,7 @@ export class BattleController {
             return;
         }
 
-        this.battles[player.seat].child("belt_mc").setTint(BELT_COLOURS[player.rank]);
+        this.battles[player.seat].child("belt_mc").setTint(getBelt(player.rank).colour);
     }
 
     onBattleEnterFrame(name, length) {

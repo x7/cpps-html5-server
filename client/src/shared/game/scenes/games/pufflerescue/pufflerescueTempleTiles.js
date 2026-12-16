@@ -1,10 +1,9 @@
 import { random } from "../movie/moviePlayer.js";
 import tiles from "../../../gamedata/games/pufflerescue/tiles.json";
-import { resetTint, state, STEPS, tileCol } from "./pufflerescueClips.js";
-import { homeTile, pickupPuffle } from "./pufflerescueHome.js";
-import { lightFromTile, lightingEffect, lightOnPlayer, simpleLight, startPartTint, startTint, templeLit, tileLit } from "./pufflerescueLighting.js";
+import { resetTint, state, STEPS, tileCol, cellCheckpoint, distanceToPlayer, getTilesAround, hasNeighbour, neighbour, onPlayer, ownCell, setVars, speedOf, tilesOf } from "./pufflerescueTileHelper.js";
+import { homeTile, pickupPuffle } from "./pufflerescueMenus.js";
+import { lightFromTile, lightingEffect, lightOnPlayer, simpleLight, startPartTint, startTint, templeLit, tileLit } from "./pufflerescueCamera.js";
 import { driftFloe, flattenRow, launchBat } from "./pufflerescueSnowTiles.js";
-import { cellCheckpoint, distanceToPlayer, getTilesAround, hasNeighbour, neighbour, onPlayer, ownCell, setVars, speedOf, tilesOf } from "./pufflerescueTileHelper.js";
 
 const BRIDGE_TILTS = {
     left: {

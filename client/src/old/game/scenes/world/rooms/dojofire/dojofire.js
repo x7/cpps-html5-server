@@ -2,11 +2,12 @@ import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js'
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
-import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND } from '../../../sceneNames.js';
+import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND, SCENE_INTERFACE_NINJA_PROGRESS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { addHint } from '../../../hintHelper.js';
+import { onFireWaddle, setupFireMats } from "./dojofireHelper.js";
+import { FIRE_BOTTOM_LEFT_MAT, FIRE_BOTTOM_RIGHT_MAT, FIRE_TOP_LEFT_MAT, FIRE_TOP_RIGHT_MAT } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
 
 export class FireDojoScene extends RoomScene {
 	constructor() {
@@ -588,7 +589,7 @@ export class FireDojoScene extends RoomScene {
 		dojofireWaddle300Trigger.setOrigin(0, 0);
 		dojofireWaddle300Trigger.alpha = 0.001;
 		this.triggers.push([dojofireWaddle300Trigger, () => {
-			onGameTrigger(this, "cardjitsufire");
+			onFireWaddle(this, FIRE_TOP_LEFT_MAT);
 		}]);
 
 		// dojofireWaddle301Trigger
@@ -596,7 +597,7 @@ export class FireDojoScene extends RoomScene {
 		dojofireWaddle301Trigger.setOrigin(0, 0);
 		dojofireWaddle301Trigger.alpha = 0.001;
 		this.triggers.push([dojofireWaddle301Trigger, () => {
-			onGameTrigger(this, "cardjitsufire");
+			onFireWaddle(this, FIRE_TOP_RIGHT_MAT);
 		}]);
 
 		// dojofireWaddle303Trigger
@@ -604,7 +605,7 @@ export class FireDojoScene extends RoomScene {
 		dojofireWaddle303Trigger.setOrigin(0, 0);
 		dojofireWaddle303Trigger.alpha = 0.001;
 		this.triggers.push([dojofireWaddle303Trigger, () => {
-			onGameTrigger(this, "cardjitsufire");
+			onFireWaddle(this, FIRE_BOTTOM_RIGHT_MAT);
 		}]);
 
 		// dojofireWaddle302Trigger
@@ -612,7 +613,7 @@ export class FireDojoScene extends RoomScene {
 		dojofireWaddle302Trigger.setOrigin(0, 0);
 		dojofireWaddle302Trigger.alpha = 0.001;
 		this.triggers.push([dojofireWaddle302Trigger, () => {
-			onGameTrigger(this, "cardjitsufire");
+			onFireWaddle(this, FIRE_BOTTOM_LEFT_MAT);
 		}]);
 
 		// Creating animations starts here
@@ -1136,7 +1137,7 @@ export class FireDojoScene extends RoomScene {
 		});
 
 		dojofireCardsBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 
 		dojofireGameBtn.on("pointerup", () => {
@@ -1206,6 +1207,8 @@ export class FireDojoScene extends RoomScene {
 		// All interactive events end here
 
 		playMusic(this, "dojofire_music");
+
+		setupFireMats(this);
 
 		super.createContent(1280, 620);
 	}

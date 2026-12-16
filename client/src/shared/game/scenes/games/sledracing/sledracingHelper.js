@@ -1,20 +1,23 @@
-import { addNextTile, drawPlayer, setArtFrame, showMessageFrame, updateCamera, updateTiles } from './sledracingArt.js';
-import { FRAME_DURATION, moveRace, startRace } from './sledracingGame.js';
+import hillData from "../../../gamedata/games/sledracing/hills.json";
+import { addNextTile, drawPlayer, setPose, showMessageFrame, updateCamera, updateTiles } from "./sledracingArt.js";
+import { FRAME_DURATION, moveRace, startRace } from "./sledracingGame.js";
 
 export const WAIT_FRAME = 10;
 
-const READY_FRAME = 20;
-const GO_FRAME = 68;
-const START_TILES = 4;
-const MAX_FRAMES_PER_UPDATE = 5;
+export const FINISH_GROUND = "F";
+
+const LEVEL_GROUND = ".";
+const LOWER_GROUND = "abcdefgh";
+const ROWS_PER_TILE = 10;
+const LEVEL_ROWS = Array(ROWS_PER_TILE).fill(LEVEL_GROUND.repeat(ROWS_PER_TILE));
 
 export function drawStart(scene) {
-    for(let i = 0; i < START_TILES; i++) {
+    for(let i = 0; i < 4; i++) {
         addNextTile(scene);
     }
 
     for(const player of scene.race.players) {
-        setArtFrame(scene, player, 1);
+        setPose(scene, player, "straight");
         drawPlayer(scene, player, 0, 0);
     }
 
@@ -27,7 +30,7 @@ export function showCountdown(scene) {
         return;
     }
 
-    scene.messageFrame = READY_FRAME;
+    scene.messageFrame = 20;
     scene.messagePlaying = true;
     showMessageFrame(scene);
 }
@@ -44,7 +47,7 @@ function playMessages(scene) {
     }
 
     showMessageFrame(scene);
-    if(scene.messageFrame === GO_FRAME) {
+    if(scene.messageFrame === 68) {
         startRace(scene.race);
     }
 }
@@ -67,9 +70,35 @@ function playFrame(scene) {
 }
 
 export function updateGame(scene, delta) {
-    scene.unplayedTime = Math.min(scene.unplayedTime + delta, FRAME_DURATION * MAX_FRAMES_PER_UPDATE);
+    scene.unplayedTime = Math.min(scene.unplayedTime + delta, FRAME_DURATION * 5);
     while(scene.unplayedTime >= FRAME_DURATION) {
         scene.unplayedTime -= FRAME_DURATION;
         playFrame(scene);
     }
+}
+
+export function getHill(waddle) {
+    return hillData.hills[waddle] ?? hillData.hills[103];
+}
+
+export function getTileRows(tile) {
+    return hillData.tiles[tile] ?? LEVEL_ROWS;
+}
+
+export function getGroundAt(ground, { x, y }, row) {
+    if(y > 18000) {
+        return FINISH_GROUND;
+    }
+
+    return ground[row]?.[Math.round(x / 20)] ?? LEVEL_GROUND;
+}
+
+export function getGroundHeight(ground) {
+    if(ground === LEVEL_GROUND) {
+        return 0;
+    }
+
+    const steps = LOWER_GROUND.includes(ground) ? -(LOWER_GROUND.indexOf(ground) + 1) : Number(ground);
+
+    return steps * 10;
 }

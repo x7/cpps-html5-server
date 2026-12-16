@@ -1,17 +1,8 @@
 import { random } from "../movie/moviePlayer.js";
-import { moveBy, state, STEPS, tileCol, up } from "./pufflerescueClips.js";
-import { depositPuffles, groundPuffle, homeTile, pickupPuffle, SECRET_EXIT } from "./pufflerescueHome.js";
-import { cellCheckpoint, distanceToPlayer, numberOr, setVars, speedOf, swapRes } from "./pufflerescueTileHelper.js";
-
-const FAN_SOUNDS = [
-    { closerThan: 1, sound: "snd100" },
-    { closerThan: 75, sound: "snd75" },
-    { closerThan: 150, sound: "snd50" },
-    { closerThan: 300, sound: "snd25" }
-];
+import { moveBy, state, STEPS, tileCol, up, cellCheckpoint, distanceToPlayer, numberOr, setVars, speedOf, swapRes } from "./pufflerescueTileHelper.js";
+import { depositPuffles, groundPuffle, homeTile, pickupPuffle, SECRET_EXIT } from "./pufflerescueMenus.js";
 
 const OCTOPUS_LOOKS = ["right", "downright", "down", "downleft", "left"];
-const DEGREES_PER_LOOK = 45;
 
 const BALLOON_DIRECTIONS = [
     STEPS.up,
@@ -58,18 +49,34 @@ export function addVolcanoTiles(add) {
     });
 }
 
+function getFanSound(distance) {
+    if(distance < 1) {
+        return "snd100";
+    }
+
+    if(distance < 75) {
+        return "snd75";
+    }
+
+    if(distance < 150) {
+        return "snd50";
+    }
+
+    return distance < 300 ? "snd25" : null;
+}
+
 function fanFrame(context, clip) {
     const game = state(context);
     const vars = clip.vars;
     const distance = distanceToPlayer(context, clip) + Math.round(Math.abs(game.playerPosZ - 100)) * 5;
-    const entry = FAN_SOUNDS.find(({ closerThan }) => distance < closerThan);
-    if(entry == null) {
+    const soundName = getFanSound(distance);
+    if(soundName == null) {
         vars.cliprunning?.gotoAndStop("off");
         vars.cliprunning = null;
     }
 
-    const sound = entry == null ? null : clip.child(entry.sound);
-    if(entry != null && vars.cliprunning !== sound) {
+    const sound = soundName == null ? null : clip.child(soundName);
+    if(soundName != null && vars.cliprunning !== sound) {
         vars.cliprunning?.gotoAndStop("off");
         vars.cliprunning = sound;
         sound?.gotoAndStop("playsound");
@@ -269,7 +276,7 @@ function octoFace(context, clip) {
     const game = state(context);
     const player = context.engine.player();
     context.engine.findAngle(clip.x + 25, clip.y + 25, player?.x + 25, player?.y + 25);
-    const turn = Math.round(Math.abs(game.Angle) / DEGREES_PER_LOOK);
+    const turn = Math.round(Math.abs(game.Angle) / 45);
     const facingRight = clip.child("art").scaleX === 1;
     const look = OCTOPUS_LOOKS[facingRight ? turn : OCTOPUS_LOOKS.length - 1 - turn];
     if(look == null) {

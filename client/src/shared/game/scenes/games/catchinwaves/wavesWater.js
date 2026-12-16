@@ -1,4 +1,6 @@
 import { getClip } from "../timeline/player/missingClip.js";
+import { hitTestClip, hitTestPoint } from "../timeline/player/timelineHits.js";
+import { random, earnStamp, STAMPS } from "./wavesHelper.js";
 
 export const SURFACES = [
     { name: "watersurface", driftSpeed: 1, riseSpeed: 0.5 },
@@ -17,6 +19,15 @@ export const CLIPS_ON_WATER = [
     "playerswake.popup",
     "playerswake.popuppuffle"
 ];
+
+const WEATHER = {
+    storm: showStorm,
+    stormPassing: endStorm,
+    roughWater: (game) => showWater(game, "angry"),
+    calmWater: (game) => showWater(game, "show"),
+    iceStorm: showIceStorm,
+    iceStormPassing: endIceStorm
+};
 
 export function raiseWave(game) {
     if(game.waveOffsetDirection == "up" && game.waveOffset > -10) {
@@ -127,4 +138,177 @@ export function placeRipples(game) {
     game.angle = Math.round(Math.atan2(game.verticalSide, game.horizontalSide) / Math.PI * 180);
     ripple.angle = -1 * game.angle;
     game.rippleIndex = game.rippleIndex < -40 ? -1 : game.rippleIndex - 1;
+}
+
+function debrisX(game, ripples) {
+    if(game.debrisWarning == false) {
+        return 1280 - ripples.x;
+    }
+
+    if(game.debrisWarning == true) {
+        return 1600 - ripples.x;
+    }
+
+    return undefined;
+}
+
+function placePiece(game, ripples, debri, hazardName, hazardDepth) {
+    debri.x = debrisX(game, ripples);
+    debri.y = random(300) + 301;
+    debri.gotoAndStop(random(3) + 1);
+    const hazard = game.root.attach("hazard", hazardName, hazardDepth);
+    hazard.x = 700;
+    hazard.y = debri.y + ripples.y;
+}
+
+function spawnDebris(game, ripples, flag, name, depth) {
+    if(game[flag] != true) {
+        return;
+    }
+
+    const debri = ripples.attach("debrisice", name, depth);
+    placePiece(game, ripples, debri, name === "debri" ? "hazard" : "hazard2", depth);
+    game[flag] = "placed";
+}
+
+function recycleDebris(game, ripples, flag, name) {
+    const debri = getClip(ripples, name);
+    if(!(debri.x < -800 - ripples.x) || game[flag] == false) {
+        return;
+    }
+
+    placePiece(game, ripples, debri, name === "debri" ? "hazard" : "hazard2", 6000);
+}
+
+function debrisHit(game, name) {
+    const debri = getClip(game.root, "playerswake.ripples." + name);
+    const player = getClip(game.root, "player");
+    if(debri.removed || !hitTestClip(debri, getClip(player, "board"))) {
+        return;
+    }
+
+    if(game.doingTrick == true) {
+        game.balance -= 100;
+        return;
+    }
+
+    game.balance -= player.x < 200 ? 20 : 10;
+}
+
+export function placeDebris(game) {
+    if(!(game.gameplay == true && game.wipeout == false)) {
+        return;
+    }
+
+    const ripples = getClip(game.root, "playerswake.ripples");
+    if(ripples.removed) {
+        return;
+    }
+
+    spawnDebris(game, ripples, "debris", "debri", 6000);
+    spawnDebris(game, ripples, "debris2", "debri2", 6001);
+    recycleDebris(game, ripples, "debris", "debri");
+    recycleDebris(game, ripples, "debris2", "debri2");
+    debrisHit(game, "debri");
+    debrisHit(game, "debri2");
+}
+
+function removeShark(game) {
+    game.sharkAttack = false;
+    getClip(game.root, "shark").gotoAndStop("gone");
+    getClip(game.root, "shark").remove();
+    delete game.sharkcount;
+}
+
+function sharkChase(game, shark, player) {
+    if(shark.x < -100) {
+        shark.x = -100;
+    }
+
+    shark.x += game.wavespeed;
+    shark.gotoAndStop("normal");
+    if(shark.x < player.x) {
+        shark.x += game.sharkSpeed;
+        game.sharkSpeed += 0.01;
+
+        return;
+    }
+
+    if(shark.x >= player.x) {
+        game.sharkcount += 1;
+    }
+}
+
+function sharkBite(game, shark, player) {
+    shark.gotoAndStop("bite");
+    shark.x += game.wavespeed / 2;
+    if(shark.x < player.x - 1600) {
+        removeShark(game);
+    }
+
+    if(game.sharkEnergy < 1) {
+        removeShark(game);
+    }
+}
+
+function sharkMove(game, shark, player) {
+    if(game.sharkcount < 1) {
+        sharkChase(game, shark, player);
+        return;
+    }
+
+    if(game.sharkcount < 2) {
+        sharkBite(game, shark, player);
+    }
+}
+
+export function runSharkChase(game) {
+    earnStamp(game, STAMPS.shark);
+    const shark = getClip(game.root, "shark");
+    const player = getClip(game.root, "player");
+    getClip(game.root, "wave").x -= 6;
+    shark.y = getClip(game.root, "map.water").y + 400;
+    if(game.wipeout == true) {
+        shark.x += 100 - game.playerX;
+    }
+
+    sharkMove(game, shark, player);
+    if(hitTestPoint(getClip(game.root, "shark.shark.shark"), player.x, player.y)) {
+        game.falling = true;
+        player.angle = 0;
+        game.balance = 80;
+        if(game.onWater == true) {
+            game.sharkBite = true;
+        }
+    }
+}
+
+export function changeWeather(game, weather) {
+    WEATHER[weather](game);
+}
+
+function showWater(game, frame) {
+    getClip(game.root, "watersurface.watertop").gotoAndStop(frame);
+}
+
+function showStorm(game) {
+    getClip(game.root, "bg").gotoAndStop("storm");
+}
+
+function endStorm(game) {
+    getClip(game.root, "bg.storm").gotoAndPlay("end");
+}
+
+function showIceStorm(game) {
+    getClip(game.root, "bg").gotoAndStop("icestorm");
+    getClip(game.root, "map.water").gotoAndStop("waveicestorm");
+    getClip(game.root, "wave.wave.bulk").gotoAndStop("icestorm");
+    showWater(game, "icestorm");
+}
+
+function endIceStorm(game) {
+    endStorm(game);
+    getClip(game.root, "map.water").gotoAndStop("waveendicestorm");
+    getClip(game.root, "wave.wave.bulk").gotoAndStop("icestormend");
+    showWater(game, "icestormend");
 }

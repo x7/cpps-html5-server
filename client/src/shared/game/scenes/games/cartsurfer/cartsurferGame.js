@@ -5,9 +5,6 @@ import { SPACE } from "../keys.js";
 
 const FINISH_ROOM = "MineShackScene";
 const FRAME_DURATION = 1000 / uiData.frameRate;
-const MAX_FRAMES_PER_UPDATE = 5;
-const CORNER_LOOP_FRAME = 4;
-const COINS_DIVIDER = 10;
 
 const { rules, messages } = uiData;
 
@@ -170,7 +167,7 @@ export function finishGame(scene, exitRoom = null) {
     state.isGameOver = true;
     state.isListening = false;
     state.isRiding = false;
-    scene.sendGameOver(Math.floor(state.score / COINS_DIVIDER), exitRoom);
+    scene.sendGameOver(Math.floor(state.score / 10), exitRoom);
 }
 
 function enterNextSegment({ gameState }) {
@@ -211,7 +208,7 @@ function stopCorner(scene) {
 
 function loopCorner({ gameState }) {
     if(gameState.ride?.isCorner) {
-        gameState.cartFrame = CORNER_LOOP_FRAME;
+        gameState.cartFrame = 4;
     }
 }
 
@@ -319,7 +316,7 @@ function playFrame(scene) {
 }
 
 export function updateGame(scene, delta) {
-    scene.unplayedTime = Math.min(scene.unplayedTime + delta, FRAME_DURATION * MAX_FRAMES_PER_UPDATE);
+    scene.unplayedTime = Math.min(scene.unplayedTime + delta, FRAME_DURATION * 5);
     while(scene.unplayedTime >= FRAME_DURATION) {
         scene.unplayedTime -= FRAME_DURATION;
         playFrame(scene);

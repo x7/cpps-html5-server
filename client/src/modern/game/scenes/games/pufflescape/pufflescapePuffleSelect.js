@@ -1,14 +1,11 @@
 import { raiseGameFrame } from "./pufflescapeButtons.js";
-import { setFrameRate } from "./pufflescapeClock.js";
-import { localize } from "./pufflescapeData.js";
-import { newPart } from "./pufflescapeParts.js";
+import { setFrameRate } from "./pufflescapeHud.js";
+import { localize, newPart } from "./pufflescapeHelper.js";
 import { setPuffleColor } from "./pufflescapePuffle.js";
-import { playIntroMusic, setMusicVolume } from "./pufflescapeSounds.js";
+import { playIntroMusic, setMusicVolume } from "./pufflescapeEffects.js";
 
 const MAX_PUFFLES = 22;
 const COLOR_FRAMES = { blue: 1, pink: 2, black: 3, green: 4, purple: 5, red: 6, yellow: 7, white: 8, orange: 9, brown: 10, rainbow: 11 };
-const HAPPY_FRAME = 2;
-const DEFAULT_FRAME = 3;
 
 function capitalize(text) {
     return text.charAt(0).toUpperCase() + text.slice(1);
@@ -31,11 +28,11 @@ export function createPuffleSelect(game, puffleColors) {
     }
 
     if(colors.length === 0) {
-        addPuffle(game, clip, 0, "white", "DEFAULT", DEFAULT_FRAME);
+        addPuffle(game, clip, 0, "white", "DEFAULT", 3);
     }
 
     for(let i = 0; i < colors.length; i++) {
-        addPuffle(game, clip, i, colors[i], capitalize(colors[i]), HAPPY_FRAME);
+        addPuffle(game, clip, i, colors[i], capitalize(colors[i]), 2);
     }
 
     return { clip: clip, hasPuffles: colors.length > 0 };

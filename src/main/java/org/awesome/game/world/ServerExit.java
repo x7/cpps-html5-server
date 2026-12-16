@@ -2,6 +2,8 @@ package org.awesome.game.world;
 
 import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.cardjitsu.CardMatchmaking;
+import org.awesome.game.cardjitsu.SenseiVisits;
+import org.awesome.game.cardjitsu.fire.FireManager;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.tables.TableManager;
 import org.awesome.game.waddles.WaddleManager;
@@ -27,8 +29,10 @@ public class ServerExit {
         WaddleManager.leaveGame(world, username);
         TableManager.leaveTable(world, username);
         CardJitsuManager.leave(world, username);
+        FireManager.leave(world, username);
         MinigameManager.forget(world, username);
         CardMatchmaking.leave(server, username);
+        SenseiVisits.end(world, username);
 
         world.getServerManager().removePlayer(username);
         Messenger.sendToServer(server, "disconnect", Map.of("username", username));

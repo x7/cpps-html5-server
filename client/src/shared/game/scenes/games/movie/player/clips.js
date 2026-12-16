@@ -1,8 +1,7 @@
 import { Clip } from "./clip.js";
 import { IDENTITY } from "./matrix.js";
-import { current, DYNAMIC_DEPTH } from "./movieState.js";
-import { runOps } from "./scriptOps.js";
-import { findLabel, getKind, getLibrary, getTimeline } from "./timelines.js";
+import { current, DYNAMIC_DEPTH, findLabel, getKind, getLibrary, getTimeline } from "./movieData.js";
+import { runOps } from "./scripts.js";
 
 const MOUSE_HANDLERS = { press: "onPress", release: "onRelease", rollOver: "onRollOver", rollOut: "onRollOut" };
 
@@ -50,6 +49,9 @@ function createClip(movie, parent, entry, depth) {
         moved: false,
         recolored: false,
         removed: false,
+        maskedBy: null,
+        isMask: false,
+        hitArea: null,
         visible: true,
         alpha: 1,
         frame: 1,

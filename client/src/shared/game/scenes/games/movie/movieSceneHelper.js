@@ -1,8 +1,7 @@
-import { createGlobals, createScripts } from "./actionScript.js";
+import { createScripts } from "./actionScript.js";
 import { loadGroups, playSound, releaseGroups, startMovie, stopAllSounds } from "./movieGameHelper.js";
 import { runQueue } from "./moviePlayer.js";
-
-const PAGES_AHEAD = 2;
+import { createGlobals } from "./scriptGlobals.js";
 
 export function startScriptedMovie(scene, parent) {
     const shell = scene.createShell();
@@ -48,7 +47,7 @@ export function updatePages(scene) {
     const { commonGroups, pages } = scene.ui;
     if(scene.pageFrame !== frame) {
         scene.pageFrame = frame;
-        const groups = pages.slice(frame - 1, frame + PAGES_AHEAD).flat();
+        const groups = pages.slice(frame - 1, frame + 2).flat();
         releaseGroups(scene, commonGroups.concat(groups));
         loadGroups(scene, groups);
     }

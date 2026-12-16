@@ -1,8 +1,7 @@
 import movieNames from "../../../gamedata/games/catchinwaves/movieNames.json";
 import { playMusic } from "../timeline/timelineGameHelper.js";
 import { TimelineGameScene } from "../timeline/timelineGameScene.js";
-import { BUTTON_SCRIPTS } from "./wavesButtonScripts.js";
-import { FRAME_SCRIPTS } from "./wavesScripts.js";
+import { BUTTON_SCRIPTS, FRAME_SCRIPTS } from "./wavesScripts.js";
 import { A, ARROW_KEYS, D, S, W } from "../keys.js";
 
 const TRICK_KEYS = [W, A, S, D, ...ARROW_KEYS];

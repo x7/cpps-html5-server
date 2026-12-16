@@ -1,7 +1,6 @@
 import movieNames from "../../../gamedata/games/hydrohopper/movieNames.json";
 import { TimelineGameScene } from "../timeline/timelineGameScene.js";
-import { isPlaying, jump, pressSpace, updatePlayer } from "./hydroGame.js";
-import { wrapText } from "./hydroHelper.js";
+import { isPlaying, jump, pressSpace, updatePlayer, wrapText } from "./hydroGame.js";
 import { BUTTON_SCRIPTS, FRAME_SCRIPTS } from "./hydroScripts.js";
 import { SPACE } from "../keys.js";
 

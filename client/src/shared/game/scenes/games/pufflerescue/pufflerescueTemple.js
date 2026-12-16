@@ -1,18 +1,6 @@
-import { bat, LEAPS } from "./pufflerescueBats.js";
-import { moveBy, resetTint, state, tileCol, up } from "./pufflerescueClips.js";
+import { bat, LEAPS } from "./pufflerescueFlyers.js";
+import { moveBy, resetTint, state, tileCol, up } from "./pufflerescueTileHelper.js";
 import { distanceTo, findSoundClip } from "./pufflerescueParts.js";
-
-const BLAST_SOUNDS = [
-    { within: 150, sound: "soundfull" },
-    { within: 200, sound: "soundhalf" },
-    { within: 299, sound: "sounddistant" }
-];
-
-const TURRET_GOALS = {
-    8: { flag: "cannoneightDone", achievement: "turretseight" },
-    12: { flag: "cannontwelveDone", achievement: "turretstwelve" },
-    15: { flag: "cannonfifteenDone", achievement: "turretsfifteen" }
-};
 
 export function addTempleArtScripts(add) {
     add(["waterPipe:17", "pipeSourceWater:46", "downBlast:105", "upBlast:105"], (context, clip) => {
@@ -42,7 +30,7 @@ export function addTempleArtScripts(add) {
         const player = context.engine.player();
         const offset = key === "downBlast:29" ? 100 : -100;
         const distance = distanceTo(context, pipe?.x, pipe?.y + offset, player?.x, player?.y);
-        findSoundClip(pipe, BLAST_SOUNDS, distance)?.gotoAndPlay("playsound");
+        findSoundClip(pipe, { soundfull: 150, soundhalf: 200, sounddistant: 299 }, distance)?.gotoAndPlay("playsound");
     });
     add(["turretCharge:36"], (context, clip) => {
         up(clip, 2).vars.halfcharge = true;
@@ -107,9 +95,9 @@ function turretDestroyed(context, clip) {
     const game = state(context);
     const turretClip = up(clip, 2);
     game.turretsDestroyedN++;
-    const goal = TURRET_GOALS[game.turretsDestroyedN];
-    if(goal != null && game[goal.flag] === false) {
-        context.engine.achievementUnlocked(goal.achievement, turretClip?.x, turretClip?.y);
+    const goal = { 8: "eight", 12: "twelve", 15: "fifteen" }[game.turretsDestroyedN];
+    if(goal != null && game[`cannon${goal}Done`] === false) {
+        context.engine.achievementUnlocked(`turrets${goal}`, turretClip?.x, turretClip?.y);
     }
 
     turretClip?.remove();

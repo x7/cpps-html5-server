@@ -2,7 +2,7 @@ import movieNames from "../../../gamedata/games/dancecontest/movieNames.json";
 import { runActions } from "../timeline/player/timelinePlayer.js";
 import { findHover } from "../timeline/timelineGameHelper.js";
 import { TimelineGameScene } from "../timeline/timelineGameScene.js";
-import { handleKeyDown, handleKeyUp } from "./danceKeys.js";
+import { handleKeyDown, handleKeyUp } from "./danceMoves.js";
 import { wrapText } from "../timeline/flashText.js";
 import { BUTTON_SCRIPTS, FRAME_SCRIPTS, MOUSE_CLIPS } from "./danceScripts.js";
 import { ARROW_KEYS } from "../keys.js";

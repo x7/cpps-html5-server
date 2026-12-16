@@ -1,58 +1,17 @@
-import { bindButton, closeLater, createClip, FRAME_DURATION, isMyTurn, randomInt, ROW_EMPTY, ROW_TURN, ROW_WAIT, setTurn } from '../tables/tableGameHelper.js';
+import { bindButton, closeLater, createClip, FRAME_DURATION, isMyTurn, randomInt, ROW_EMPTY, ROW_WAIT, setTurn } from '../tables/tableGameHelper.js';
 
 export const ATLAS = "treasurehunt";
 export const NAME_FONT = "cpCCComicrazy";
 export const TEXT_FONT = "cpBurbankSmall";
 const CELL_SIZE = 42;
-const BUTTON_OFFSET = -86;
 
 const GRID_SIZE = 10;
 const MAX_TURNS = 12;
-const GEM_VALUE = 25;
-const RARE_BONUS = GEM_VALUE * 3;
-const LOOP_RESTART_FRAMES = 50;
 const ROW_SPACE = 58;
-const SPADES_PER_PLAYER = 6;
-const SPADE_SPACE = 34;
-const NO_TREASURE = 0;
 const COIN = 1;
 const GEM = 2;
 const RARE_GEM = 4;
 const DIRECTIONS = ["right", "down"];
-
-const SAND = {
-    middle: 1,
-    top: 2,
-    right: 3,
-    bottom: 4,
-    left: 5,
-    topLeft: 6,
-    topRight: 7,
-    bottomRight: 8,
-    bottomLeft: 9
-};
-
-const HOLE_EDGES = [
-    { row: 1, column: 1, frame: 2 },
-    { row: 1, column: 0, frame: 3 },
-    { row: 1, column: -1, frame: 4 },
-    { row: 0, column: 1, frame: 5 },
-    { row: 0, column: -1, frame: 6 },
-    { row: -1, column: 1, frame: 7 },
-    { row: -1, column: 0, frame: 8 },
-    { row: -1, column: -1, frame: 9 }
-];
-
-const CLIPS = {
-    coin: { frames: 100, repeat: 0 },
-    gem: { frames: 100, repeat: 0 },
-    gemrare: { frames: 90, repeat: -1 },
-    shine: { frames: 80, repeat: 0 },
-    burst: { frames: 11, repeat: 0 },
-    emerald: { frames: 64, repeat: 0 }
-};
-const NAME_STROKE = 6;
-const NAME_GLOWS = { [ROW_WAIT]: "#003366", [ROW_TURN]: "#000000" };
 
 export const TREASURE_HUNT_EVENTS = {
     onStart: startGame,
@@ -72,7 +31,7 @@ function createGrid(createCell) {
 }
 
 export function resetBoard(scene) {
-    scene.treasures = createGrid(() => NO_TREASURE);
+    scene.treasures = createGrid(() => 0);
     scene.digCounts = createGrid(() => 0);
     scene.gemSpots = [];
     scene.digs = [];
@@ -84,8 +43,9 @@ export function resetBoard(scene) {
 }
 
 export function createAnimations(scene) {
-    for(const [name, { frames, repeat }] of Object.entries(CLIPS)) {
-        createClip(scene, ATLAS, `treasurehunt_${name}`, `${name}:`, 0, frames - 1, repeat);
+    const clipLengths = { coin: 100, gem: 100, gemrare: 90, shine: 80, burst: 11, emerald: 64 };
+    for(const [name, frames] of Object.entries(clipLengths)) {
+        createClip(scene, ATLAS, `treasurehunt_${name}`, `${name}:`, 0, frames - 1, name === "gemrare" ? -1 : 0);
     }
 }
 
@@ -110,22 +70,22 @@ export function createCells(scene, parent, frame) {
     });
 }
 
-function getSand(row, column) {
+function getSandShape(row, column) {
     const vertical = { 0: "top", [GRID_SIZE - 1]: "bottom" }[row];
     const horizontal = { 0: "Left", [GRID_SIZE - 1]: "Right" }[column];
     if(vertical != null && horizontal != null) {
-        return SAND[vertical + horizontal];
+        return vertical + horizontal;
     }
 
-    return SAND[vertical ?? horizontal?.toLowerCase() ?? "middle"];
+    return vertical ?? horizontal?.toLowerCase() ?? "middle";
 }
 
 export function createTiles(scene, parent, { spacing, scale, tint = 0xffffff }) {
     return createGrid((row, column) => {
-        const tile = scene.add.sprite(column * spacing, row * spacing, ATLAS, "sand1:0");
+        const tile = scene.add.sprite(column * spacing, row * spacing, ATLAS, "sand/middle:0");
         tile.setScale(scale);
         tile.setTint(tint);
-        tile.sand = getSand(row, column);
+        tile.sandShape = getSandShape(row, column);
         setTileArt(tile, 1);
         parent.add(tile);
 
@@ -137,8 +97,8 @@ export function createButtons(scene, parent, direction) {
     const buttons = [];
     for(let line = 0; line < GRID_SIZE; line++) {
         const lineStart = line * CELL_SIZE + 3;
-        const x = direction === "right" ? BUTTON_OFFSET : lineStart;
-        const y = direction === "right" ? lineStart : BUTTON_OFFSET;
+        const x = direction === "right" ? -86 : lineStart;
+        const y = direction === "right" ? lineStart : -86;
         const button = scene.add.image(x, y, ATLAS, `${direction}/up`);
         button.visible = false;
         bindButton(button, direction, () => clickDig(scene, direction, line));
@@ -154,7 +114,7 @@ export function createSpades(scene, parent) {
     for(let turn = 0; turn < MAX_TURNS; turn++) {
         const seat = turn % 2;
         const spadesUsed = Math.floor(turn / 2);
-        const spade = scene.add.image((SPADES_PER_PLAYER - 1 - spadesUsed) * SPADE_SPACE, seat * ROW_SPACE, ATLAS, "spade");
+        const spade = scene.add.image((5 - spadesUsed) * 34, seat * ROW_SPACE, ATLAS, "spade");
         spade.setScale(0.91);
         parent.add(spade);
         spades.push(spade);
@@ -164,7 +124,7 @@ export function createSpades(scene, parent) {
 }
 
 function setTileArt(tile, frame) {
-    tile.setFrame(`sand${tile.sand}:${frame - 1}`);
+    tile.setFrame(`sand/${tile.sandShape}:${frame - 1}`);
 }
 
 function playLoop(sprite, name) {
@@ -173,7 +133,7 @@ function playLoop(sprite, name) {
     sprite.off("animationcomplete");
     sprite.play(key);
     sprite.on("animationcomplete", () => {
-        sprite.play({ key: key, startFrame: randomInt(LOOP_RESTART_FRAMES) + 1 });
+        sprite.play({ key: key, startFrame: randomInt(50) + 1 });
     });
 }
 
@@ -250,7 +210,7 @@ function digCell(scene, row, column) {
     scene.digCounts[row][column]++;
 
     const digCount = scene.digCounts[row][column];
-    if(digCount === 1 && treasure !== NO_TREASURE) {
+    if(digCount === 1 && treasure !== 0) {
         playLoop(shine, "shine");
     }
 
@@ -310,7 +270,7 @@ function checkRareGem(scene, row, column) {
 }
 
 export function updateTotals({ foundTexts, gemsFound, coinsFound, rareFound }) {
-    const total = gemsFound * GEM_VALUE + coinsFound + (rareFound ? RARE_BONUS : 0);
+    const total = gemsFound * 25 + coinsFound + (rareFound ? 75 : 0);
     foundTexts.gems.setText(`Gems: ${gemsFound}`);
     foundTexts.coins.setText(`Coins: ${coinsFound}`);
     foundTexts.total.setText(`Total: ${total}`);
@@ -330,7 +290,7 @@ function updateButtons(scene) {
 function updateRowTexts(scene, seat, shownFrame) {
     const { waiting, name } = scene.rows[seat];
     waiting.visible = shownFrame === ROW_EMPTY;
-    name.setStroke(NAME_GLOWS[shownFrame] ?? "#000000", NAME_STROKE);
+    name.setStroke(shownFrame === ROW_WAIT ? "#003366" : "#000000", 6);
 }
 
 function clickDig(scene, direction, line) {
@@ -392,12 +352,19 @@ function playSweep(scene, cells, onComplete) {
 function sweepCell({ top, bottom }, { row, column }) {
     const layer = top[row][column].visible ? top : bottom;
     layer[row][column].visible = false;
-    for(const edge of HOLE_EDGES) {
-        const tile = layer[row + edge.row]?.[column + edge.column];
+    getNeighbours(layer, row, column).forEach((tile, position) => {
         if(tile != null) {
-            setTileArt(tile, edge.frame);
+            setTileArt(tile, position + 2);
         }
-    }
+    });
+}
+
+function getNeighbours(layer, row, column) {
+    const rows = [row + 1, row, row - 1];
+    const columns = [column + 1, column, column - 1];
+    const tiles = rows.flatMap((nearRow) => columns.map((nearColumn) => layer[nearRow]?.[nearColumn]));
+
+    return tiles.filter((tile) => tile !== layer[row][column]);
 }
 
 function finishGame(scene) {

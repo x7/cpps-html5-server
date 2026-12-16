@@ -4,11 +4,6 @@ import { hitMask, showScreen, toBoard, toScreen } from './roundupHelper.js';
 
 const { rules } = levelData;
 const FRAME_DURATION = 1000 / rules.frameRate;
-const MAX_FRAMES_PER_UPDATE = 5;
-const LAST_CLOCK_FRAME = 13;
-const FEET_ORIGIN = 0.83;
-const PET_DEPTH = 2;
-const MOVED_DEPTH = 3;
 
 export function startRound(scene) {
     clearPets(scene);
@@ -26,8 +21,8 @@ export function startRound(scene) {
 function createPet(scene, color, start, index) {
     const { scaredDistance, speed } = levelData.puffles[color];
     const sprite = scene.add.sprite(0, 0, "roundup", `${color}/still1/1`);
-    sprite.setOrigin(0.5, FEET_ORIGIN);
-    sprite.setDepth(PET_DEPTH + index / 100);
+    sprite.setOrigin(0.5, 0.83);
+    sprite.setDepth(2 + index / 100);
 
     const pet = {
         color: color,
@@ -69,7 +64,7 @@ export function updateRound(scene, delta) {
     }
 
     scene.unplayedTime += delta;
-    for(let i = 0; i < MAX_FRAMES_PER_UPDATE && scene.playing && scene.unplayedTime >= FRAME_DURATION; i++) {
+    for(let i = 0; i < 5 && scene.playing && scene.unplayedTime >= FRAME_DURATION; i++) {
         scene.unplayedTime -= FRAME_DURATION;
         movePets(scene);
     }
@@ -111,7 +106,7 @@ function movePet(scene, pet, mouse) {
     pet.x = nextX;
     pet.y = nextY;
     placePet(pet);
-    pet.sprite.setDepth(MOVED_DEPTH + nextY / 1000);
+    pet.sprite.setDepth(3 + nextY / 1000);
 
     if(nextX < 0 || nextX > rules.maxWidth || nextY < 0 || nextY > rules.maxHeight) {
         pet.sprite.visible = false;
@@ -148,7 +143,7 @@ function updateScore(scene) {
     const escaped = scene.pets.filter((pet) => pet.isEscaped).length;
     const captured = scene.pets.filter((pet) => pet.isCaptured).length;
     const seconds = rules.totalSeconds - Math.floor((scene.time.now - scene.startTime) / 500);
-    const clockFrame = Math.min(Math.floor((rules.totalSeconds - seconds) / 10 + 1), LAST_CLOCK_FRAME);
+    const clockFrame = Math.min(Math.floor((rules.totalSeconds - seconds) / 10 + 1), 13);
 
     scene.escapedText.setText(String(escaped));
     scene.capturedText.setText(String(captured));

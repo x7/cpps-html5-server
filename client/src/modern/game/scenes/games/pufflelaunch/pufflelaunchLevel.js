@@ -1,17 +1,14 @@
 import { bosses, obstacles } from "../../../gamedata/games/pufflelaunch/levelItems.json";
 import { loadGroups, releaseGroups } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
-import { ArmBoss } from "./pufflelaunchArmBoss.js";
+import { ArmBoss, DragonBoss, OrbitBoss } from "./pufflelaunchBigBosses.js";
 import { CannonItem } from "./pufflelaunchCannon.js";
-import { DragonBoss } from "./pufflelaunchDragonBoss.js";
-import { GravityBoss } from "./pufflelaunchGravityBoss.js";
+import { GravityBoss, IntroBoss, MagnetBoss, PacerBoss, RunnerBoss } from "./pufflelaunchBosses.js";
 import { BgArtItem, FallZone, GiantPuffleO, PuffleOItem, StartIcon } from "./pufflelaunchItems.js";
 import { AirFans, GravityBox, PopperBox, ShapeBox, ShatterBox } from "./pufflelaunchBoxes.js";
 import { BabushkaBox, BoxDragon, FireBox } from "./pufflelaunchCreatures.js";
 import { Anvil, Asteroid, Cactus, FattyBird, FattyBirdRed, Piano, PoofyCloud } from "./pufflelaunchHazards.js";
 import { PortalBox, SlingShot } from "./pufflelaunchLaunchers.js";
-import { OrbitBoss } from "./pufflelaunchOrbitBoss.js";
 import { Player } from "./pufflelaunchPlayer.js";
-import { IntroBoss, MagnetBoss, PacerBoss, RunnerBoss } from "./pufflelaunchSkyBosses.js";
 import { LaunchProgress, LEVELS_PER_AREA } from "./pufflelaunchProgress.js";
 
 export const LOAD_BATCH = 21;

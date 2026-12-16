@@ -1,8 +1,7 @@
 import { isKeyDown } from "../movie/movieGameHelper.js";
-import { moveBy, STEPS } from "./pufflerescueClips.js";
+import { moveBy, STEPS } from "./pufflerescueTileHelper.js";
 import { getInfo, tileIndex } from "./pufflerescueLevel.js";
-import { showGlow } from "./pufflerescueScore.js";
-import { currentTile, findDistance, holder, playerClip, snapToTile } from "./pufflerescueState.js";
+import { showGlow, currentTile, findDistance, holder, playerClip, snapToTile } from "./pufflerescueGame.js";
 import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
 
 const MOVES = [

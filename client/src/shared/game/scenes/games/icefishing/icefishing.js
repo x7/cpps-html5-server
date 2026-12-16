@@ -2,8 +2,7 @@ import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import uiData from "../../../gamedata/games/icefishing/ui.json";
 import { playMusic } from "../movie/movieGameHelper.js";
 import { MovieGameScene } from "../movie/movieGameScene.js";
-import { resetGameState } from "./icefishingState.js";
-import { startGame } from "./icefishingGame.js";
+import { resetGameState, startGame } from "./icefishingGame.js";
 
 const ASSET_KEY = "icefishing_";
 const ASSET_PATH = "/shared/assets/games/icefishing";

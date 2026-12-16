@@ -4,8 +4,6 @@ export const ROW_EMPTY = 0;
 export const ROW_WAIT = 4;
 export const ROW_TURN = 14;
 
-const SPIN_FRAMES = 20;
-
 export function createClip(scene, atlas, key, prefix, start, end, repeat) {
     if(scene.anims.exists(key)) {
         return;
@@ -21,7 +19,7 @@ export function createClip(scene, atlas, key, prefix, start, end, repeat) {
 
 export function createSpinAnimation(scene, atlas) {
     const key = `${atlas}_spin`;
-    createClip(scene, atlas, key, "spinner:", 0, SPIN_FRAMES - 1, -1);
+    createClip(scene, atlas, key, "spinner:", 0, 19, -1);
 
     return key;
 }

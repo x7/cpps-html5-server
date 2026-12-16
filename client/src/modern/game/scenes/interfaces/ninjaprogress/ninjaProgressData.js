@@ -62,6 +62,28 @@ export const WINDOW_TEXTS = {
     goBack: { left: 20, top: 458, right: 175 }
 };
 
+const BELT_COUNT = 9;
+const BELTS_PER_ROW = 3;
+
+function getBelt(index) {
+    const column = index % BELTS_PER_ROW;
+    const row = Math.floor(index / BELTS_PER_ROW);
+
+    return { x: 30 + column * 70, y: 183 + row * 61, frame: `belt${index + 1}` };
+}
+
+const NINJA_BELTS = [
+    ...Array.from({ length: BELT_COUNT }, (_, index) => getBelt(index)),
+    { x: 94, y: 360, frame: "ninjaMask" }
+];
+
+const FIRE_ITEMS = [
+    { x: 30, y: 210, frame: "sandals" },
+    { x: 143, y: 190, frame: "coat" },
+    { x: 34, y: 304, frame: "mask" },
+    { x: 142, y: 309, frame: "helmet" }
+];
+
 export const WINDOWS = [
     {
         name: "ninja",
@@ -69,7 +91,10 @@ export const WINDOWS = [
         total: 10,
         position: { x: 354, y: 223 },
         progressSize: 24,
-        progressBox: { left: 19, top: 127, right: 243 }
+        progressBox: { left: 19, top: 127, right: 243 },
+        atlas: "ninjaprogressbelts",
+        items: NINJA_BELTS,
+        rewards: [...Array.from({ length: BELT_COUNT }, (_, index) => `bigBelt${index + 1}`), "bigMask"]
     },
     {
         name: "fire",
@@ -77,7 +102,10 @@ export const WINDOWS = [
         total: 4,
         position: { x: 622, y: 258 },
         progressSize: 24,
-        progressBox: { left: 19, top: 123, right: 243 }
+        progressBox: { left: 19, top: 123, right: 243 },
+        atlas: "ninjaprogressfire",
+        items: FIRE_ITEMS,
+        rewards: ["bigSandals", "bigCoat", "bigMask", "bigHelmet", "bigAmulet"]
     },
     {
         name: "water",
@@ -97,22 +125,7 @@ export const WINDOWS = [
     }
 ];
 
-const BELT_COUNT = 9;
-const BELTS_PER_ROW = 3;
-
-function getBelt(index) {
-    const column = index % BELTS_PER_ROW;
-    const row = Math.floor(index / BELTS_PER_ROW);
-
-    return { x: 30 + column * 70, y: 183 + row * 61, frame: `belt${index + 1}` };
-}
-
-export const NINJA_BELTS = [
-    ...Array.from({ length: BELT_COUNT }, (_, index) => getBelt(index)),
-    { x: 94, y: 360, frame: "ninjaMask" }
-];
-
-export const NINJA_PLAYED = {
+export const PLAYED_VIEW = {
     titleBox: { left: 20, top: 122, right: 243 },
     countBox: { left: 20, top: 178, right: 243 },
     reward: { x: 128, y: 301 },

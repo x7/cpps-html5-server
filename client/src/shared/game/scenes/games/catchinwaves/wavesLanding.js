@@ -1,31 +1,27 @@
 import { getClip } from "../timeline/player/missingClip.js";
-import { addFlipPoints, flipLabel, slowFlip, stabilizeBackflip, stabilizeFrontflip } from "./wavesFlips.js";
-import { playGameSound } from "./wavesGame.js";
-import { detectBackflip, detectFrontflip } from "./wavesGestures.js";
-import { showPopup } from "./wavesGrind.js";
-import { behindWave, waveGap } from "./wavesLoop.js";
-import { steerTowardMouse } from "./wavesPhysics.js";
-import { earnStampsFor, STAMPS } from "./wavesStamps.js";
-import { checkDoneTrick } from "./wavesTricks.js";
+import { playGameSound, behindWave, waveGap } from "./wavesGame.js";
+import { earnStampsFor, STAMPS } from "./wavesHelper.js";
+import { steerTowardMouse, easeDefault, leanTowardAngle, lowestCount, mouseAngle } from "./wavesPlayer.js";
+import { addFlipPoints, flipLabel, slowFlip, stabilizeBackflip, stabilizeFrontflip, detectBackflip, detectFrontflip, checkDoneTrick } from "./wavesTricks.js";
 import { placeRipples } from "./wavesWater.js";
 
-const FLIP_STAMPS = [
-    { atLeast: 1, stamp: STAMPS.easyFlip },
-    { atLeast: 3, stamp: STAMPS.flipStar },
-    { atLeast: 10, stamp: STAMPS.maxFlips }
-];
+const FLIP_STAMPS = {
+    1: STAMPS.easyFlip,
+    3: STAMPS.flipStar,
+    10: STAMPS.maxFlips
+};
 
-const SPIN_STAMPS = [
-    { atLeast: 3, stamp: STAMPS.easySpin },
-    { atLeast: 7, stamp: STAMPS.superSpin },
-    { atLeast: 10, stamp: STAMPS.maxSpin }
-];
+const SPIN_STAMPS = {
+    3: STAMPS.easySpin,
+    7: STAMPS.superSpin,
+    10: STAMPS.maxSpin
+};
 
-const GRIND_STAMPS = [
-    { atLeast: 100, stamp: STAMPS.easyGrind },
-    { atLeast: 700, stamp: STAMPS.superGrind },
-    { atLeast: 1200, stamp: STAMPS.maxGrind }
-];
+const GRIND_STAMPS = {
+    100: STAMPS.easyGrind,
+    700: STAMPS.superGrind,
+    1200: STAMPS.maxGrind
+};
 
 const LANDING_RESETS = {
     jumped: false,
@@ -43,7 +39,21 @@ const LANDING_RESETS = {
     spinsInCurrentJump: 0
 };
 
-export function showScore(game) {
+const TUBE_STAMPS = {
+    100: STAMPS.easyTube,
+    1000: STAMPS.superTube,
+    5000: STAMPS.maxTube
+};
+
+const TUBE_RESETS = {
+    pointsPopupCount: 0,
+    shootingthetube: false,
+    tubePoints: 0,
+    tubePointCount: 10,
+    defaultTubePointCount: 10
+};
+
+function showScore(game) {
     getClip(game.root, "screeninterface.displayscore.stylePoints_tf").text = String(game.stylePointsCount);
 }
 
@@ -217,4 +227,186 @@ export function airborne(game, view) {
     stabilizeFlip(game);
     player.angle += game.flipSpeed;
     game.flipAngle += game.flipSpeed;
+}
+
+function grindTick(game) {
+    if(game.grindPointCount > 0) {
+        game.grindPointCount -= 1;
+        return;
+    }
+
+    game.grindPoints += 1;
+    if(game.doingTrick == true) {
+        game.totalTrickGrindPoints += 1;
+    }
+
+    if(game.doingAdvancedTrick == true) {
+        game.grindPoints += 1;
+    }
+
+    game.lowestGrindPointCount = lowestCount(game);
+    game.defaultGrindPointCount = easeDefault(game.defaultGrindPointCount, game.lowestGrindPointCount);
+    game.grindPointCount = game.defaultGrindPointCount;
+}
+
+export function showPopup(game, xOffset, yOffset) {
+    const wake = getClip(game.root, "playerswake");
+    const player = getClip(game.root, "player");
+    if(wake.removed) {
+        return null;
+    }
+
+    const popup = wake.attach("popuppoints", "popup", 200);
+    getClip(popup, "points_mc.points_tf").text = String(game.pointsPopupCount);
+    popup.x = player.x - wake.x + xOffset;
+    popup.y = player.y - wake.y + yOffset;
+
+    return popup;
+}
+
+export function grindingfunction(game) {
+    const player = getClip(game.root, "player");
+    game.playerY = 0;
+    game.playerYmomentum = 0;
+    game.grinding = true;
+    game.flipSpeed = 0;
+    game.backflipTest = 1;
+    game.frontflipTest = 1;
+    mouseAngle(game);
+    leanTowardAngle(player, game.angle);
+    if(player.angle >= 80 || player.angle <= -80) {
+        game.balance -= 100;
+        game.wipeout = true;
+        player.angle = 0;
+        game.grinding = false;
+    }
+
+    if(game.flipAngle < 0) {
+        game.flipAngle *= -1;
+    }
+
+    game.flipsMade = Math.round(game.flipAngle / 360);
+    grindTick(game);
+    addFlipPoints(game);
+    if(game.grindPoints <= 0) {
+        return;
+    }
+
+    game.pointsPopupCount = game.flipPoints + game.grindPoints + game.holdPoints;
+    const popup = showPopup(game, 0, -100);
+    game.flipPoints = 0;
+    getClip(popup, "flips_mc.flips_tf").text = flipLabel(game.flipsMade);
+}
+
+export function stopGrinding(game) {
+    getClip(game.root, "playerswake.popup").gotoAndStop(1);
+    game.playerY = -10;
+    game.grinding = false;
+    game.didGrind = true;
+    if(game.mostGrindPoints < game.grindPoints) {
+        game.mostGrindPoints = game.grindPoints;
+    }
+
+    if(game.gameplay == false) {
+        game.pointsPopupCount = 0;
+    }
+
+    game.grindPointCount = 1;
+    game.defaultGrindPointCount = 1;
+}
+
+function holdCountFor(game) {
+    const flipped = game.flipsMade > 0;
+    if(game.doingAdvancedTrick == true) {
+        return flipped ? 0 : 1;
+    }
+
+    return flipped ? 1 : 2;
+}
+
+export function holdTick(game) {
+    if(game.holdPointCount > 0) {
+        game.holdPointCount -= 1;
+        return;
+    }
+
+    game.holdPoints += 1;
+    game.holdPointCount = holdCountFor(game);
+}
+
+function tubeTick(game) {
+    if(game.tubePointCount > 0) {
+        game.tubePointCount -= 1;
+        return;
+    }
+
+    game.riskLevel += 1;
+    game.tubePoints += 1;
+    for(const bonusFrom of [1000, 2000, 3000]) {
+        if(game.tubePoints > bonusFrom) {
+            game.tubePoints += 1;
+        }
+    }
+
+    game.lowestTubePointCount = lowestCount(game);
+    game.defaultTubePointCount = easeDefault(game.defaultTubePointCount, game.lowestTubePointCount);
+    game.tubePointCount = game.defaultTubePointCount;
+}
+
+function shootTube(game) {
+    game.shootingthetube = true;
+    tubeTick(game);
+    if(!(game.tubePoints > 0)) {
+        return;
+    }
+
+    game.pointsPopupCount = game.tubePoints;
+    if(game.wipeout == true) {
+        game.pointsPopupCount = 0;
+    }
+
+    const popup = showPopup(game, 100, -20);
+    getClip(popup, "flips_mc.flips_tf").text = "";
+}
+
+export function rippleScale(game, player) {
+    const index = game.rippleIndex == -1 ? game.rippleIndex - 40 : game.rippleIndex + 1;
+    getClip(game.root, "playerswake.ripples.ripple" + index).scaleY = player.scaleY * 2 - 1.5;
+}
+
+function tubeSound(game) {
+    if(game.tubePoints > 1000) {
+        playGameSound(game, "dchord2");
+        return;
+    }
+
+    if(game.tubePoints > 10) {
+        playGameSound(game, "dchord1");
+    }
+}
+
+function cashTube(game) {
+    tubeSound(game);
+    game.stylePointsCount += game.tubePoints;
+    showScore(game);
+    game.totalTubePoints += game.tubePoints;
+    if(game.mostTubePoints < game.tubePoints) {
+        game.mostTubePoints = game.tubePoints;
+    }
+
+    checkDoneTrick(game, "shootingthetube");
+    earnStampsFor(game, game.tubePoints, TUBE_STAMPS);
+}
+
+export function tube(game, view) {
+    if(waveGap(view, -1000) > 0 && game.onWater == true && game.gameplay == true) {
+        shootTube(game);
+        return;
+    }
+
+    if(game.gameplay == true && game.shootingthetube == true) {
+        cashTube(game);
+    }
+
+    Object.assign(game, TUBE_RESETS);
 }

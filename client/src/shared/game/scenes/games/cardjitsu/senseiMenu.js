@@ -1,21 +1,11 @@
+import Phaser from "phaser";
 import { getLocaleText } from "../movie/moviePlayer.js";
-import { hoverMenu, joinMatch, joinSensei } from "./senseiHelper.js";
-import { CLOSE, FIGHT_SENSEI, MENUS, MODES, PLAY } from "./senseiMenus.js";
+import { joinMatch, joinSensei } from "./senseiHelper.js";
+import { CLOSE, FIGHT_SENSEI, PLAY } from "./senseiMenus.js";
+
+const OPTION_COUNT = 4;
 
 export const MENU_CHOOSE_MODE = "chooseMode";
-const MENU_WELCOME = "welcome";
-
-const OPTION_HEIGHT = 27;
-const OPTION_PADDING = 42.6;
-const OPTION_SPACER = 3.5;
-const OPTION_COUNT = 4;
-const BUBBLE_BASE = 80;
-const BUBBLE_LINE = 24;
-const BUBBLE_LINES = 5;
-
-function isModeMenu(name) {
-    return MENUS[name].options === MODES;
-}
 
 function optionText(option) {
     if(Array.isArray(option.text)) {
@@ -26,9 +16,12 @@ function optionText(option) {
 }
 
 export class SenseiMenu {
-    constructor(scene, movie, hasDeck) {
+    constructor(scene, movie, { menus, firstMenu, optionPadding }) {
         this.scene = scene;
         this.movie = movie;
+        this.menus = menus;
+        this.optionPadding = optionPadding;
+        this.paused = false;
         this.current = null;
         this.sensei = movie.child("sensei");
         this.speech = movie.child("speech");
@@ -40,14 +33,18 @@ export class SenseiMenu {
         this.hideMenuOptions();
         this.hideAnimation();
         this.sensei.gotoAndStop("wait");
-        this.loadMenu(hasDeck ? MENU_CHOOSE_MODE : MENU_WELCOME);
+        this.loadMenu(firstMenu);
+    }
+
+    isModeMenu() {
+        return this.menus[this.current].options?.some((option) => option.hover != null);
     }
 
     setupOptions() {
         for(let index = 1; index <= OPTION_COUNT; index++) {
             const item = this.options.child("item" + index);
             item.onRollOver = () => {
-                hoverMenu(this.scene, index);
+                this.handleMouseOver(index);
                 item.gotoAndStop(2);
             };
             item.onRollOut = () => item.gotoAndStop(1);
@@ -57,8 +54,9 @@ export class SenseiMenu {
     }
 
     loadMenu(name) {
-        const menu = MENUS[name];
+        const menu = this.menus[name];
         this.current = name;
+        this.idleTimer?.remove();
         if(menu.giveDeck) {
             this.scene.giveStarterDeck();
         }
@@ -67,6 +65,24 @@ export class SenseiMenu {
         this.applySpeech(menu.speech);
         this.applyAnimation(menu.anim);
         this.applyOptions(menu.options);
+        if(menu.idleNext != null) {
+            this.idleTimer = this.scene.time.delayedCall(Phaser.Math.Between(4000, 7000), () => this.loadMenu(menu.idleNext));
+        }
+    }
+
+    pause(menuId) {
+        this.idleTimer?.remove();
+        this.paused = true;
+        this.pausedMenu = menuId;
+        this.hideSpeechBubble();
+        this.hideMenuOptions();
+        this.hideAnimation();
+        this.sensei.gotoAndStop("wait");
+    }
+
+    resume() {
+        this.loadMenu(this.pausedMenu);
+        this.paused = false;
     }
 
     applySpeech(speech) {
@@ -109,21 +125,21 @@ export class SenseiMenu {
     }
 
     handleMouseOver(button) {
-        if(!isModeMenu(this.current)) {
+        if(this.paused || !this.isModeMenu()) {
             return;
         }
 
-        this.loadMenu(MODES[button - 1]?.hover ?? MENU_CHOOSE_MODE);
+        const { options } = this.menus[this.current];
+        this.loadMenu(options[button - 1]?.hover ?? MENU_CHOOSE_MODE);
     }
 
     handleClick(button) {
-        const menu = MENUS[this.current];
-        if(menu.next != null) {
-            this.loadMenu(menu.next);
+        if(this.paused) {
             return;
         }
 
-        this.runChoice(menu.options[button - 1]?.goTo);
+        const { options, next } = this.menus[this.current];
+        this.runChoice(options?.[button - 1]?.goTo ?? next);
     }
 
     runChoice(choice) {
@@ -132,7 +148,7 @@ export class SenseiMenu {
         }
 
         if(choice === PLAY) {
-            joinMatch(this.scene, isModeMenu(this.current) ? MENU_CHOOSE_MODE : this.current);
+            joinMatch(this.scene, this.isModeMenu() ? MENU_CHOOSE_MODE : this.menus[this.current].next ?? this.current);
             return;
         }
 
@@ -155,11 +171,9 @@ export class SenseiMenu {
 
         const lines = text.split("\n").length;
         const textHeight = lines * (message.field.size * 1.15 + message.field.leading);
-        for(let line = 1; line <= BUBBLE_LINES; line++) {
-            if(textHeight < line * BUBBLE_LINE + BUBBLE_LINE / 2) {
-                this.speech.child("bubble").height = BUBBLE_BASE + line * BUBBLE_LINE;
-                break;
-            }
+        const shownLines = Math.max(1, Math.floor(textHeight / 24 + 0.5));
+        if(shownLines <= 5) {
+            this.speech.child("bubble").height = 80 + shownLines * 24;
         }
 
         this.speech.visible = true;
@@ -171,7 +185,7 @@ export class SenseiMenu {
 
     showMenuOptions(options) {
         const count = options.length;
-        this.options.child("background").height = count * OPTION_HEIGHT + (count - 1) * OPTION_SPACER + OPTION_PADDING;
+        this.options.child("background").height = count * 27 + (count - 1) * 3.5 + this.optionPadding;
         for(let index = 1; index <= OPTION_COUNT; index++) {
             this.options.child("item" + index).visible = false;
         }

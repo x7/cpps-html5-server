@@ -8,6 +8,7 @@ import org.awesome.dto.ItemType;
 import org.awesome.game.cardjitsu.CardData;
 import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.cardjitsu.CardJitsuProgress;
+import org.awesome.game.cardjitsu.fire.FireProgress;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
@@ -22,12 +23,16 @@ public class GetNinjaPacket implements PacketHandler {
         String schema = packet.schema();
         int userId = packet.userId();
         int[] ninja = CardOperations.getNinja(schema, userId);
+        int[] fireNinja = CardOperations.getFireNinja(schema, userId);
 
         packet.reply("get_ninja", Map.of(
             "cards", packet.isTrue("check") ? CardOperations.getCards(schema, userId) : CardJitsuManager.getOrGiveCards(schema, userId),
             "hasDeck", InventoryOperations.hasItem(schema, userId, CardData.STARTER_DECK, ItemType.AWARD.getId()),
+            "hasFireDeck", InventoryOperations.hasItem(schema, userId, CardData.FIRE_DECK, ItemType.AWARD.getId()),
             "rank", ninja[0],
-            "progress", CardJitsuProgress.getPercent(ninja[0], ninja[1])
+            "progress", CardJitsuProgress.getPercent(ninja[0], ninja[1]),
+            "fireRank", fireNinja[0],
+            "fireProgress", FireProgress.getPercent(fireNinja[0], fireNinja[1])
         ));
     }
 }

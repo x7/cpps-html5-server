@@ -1,6 +1,5 @@
 import { MovieGameScene } from "../movie/movieGameScene.js";
-import { keyDown, startGame } from "./pufflerescueGame.js";
-import { resetGameState } from "./pufflerescueState.js";
+import { keyDown, startGame, resetGameState } from "./pufflerescueGame.js";
 import { ARROW_KEYS } from "../keys.js";
 
 export class PuffleRescueScene extends MovieGameScene {

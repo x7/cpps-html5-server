@@ -1,16 +1,15 @@
-import { setFrameRate, Timer } from "./pufflescapeClock.js";
-import { localize } from "./pufflescapeData.js";
-import { getNextLevel, reloadLevel, startNextLevel } from "./pufflescapeLevelLoader.js";
-import { showLevelSelect } from "./pufflescapeLevelSelect.js";
-import { makeButton, newPart, placePart, showScreen } from "./pufflescapeParts.js";
-import { pauseGame, resumeGame } from "./pufflescapePause.js";
-import { playEffect } from "./pufflescapeSounds.js";
+import { playEffect } from "./pufflescapeEffects.js";
+import { localize, makeButton, newPart, placePart, showScreen } from "./pufflescapeHelper.js";
+import { setFrameRate, Timer } from "./pufflescapeHud.js";
+import { getNextLevel, reloadLevel, startNextLevel } from "./pufflescapeLevel.js";
+import { TOTAL_LEVELS, showLevelSelect } from "./pufflescapeLevelSelect.js";
+import { pauseGame, resumeGame } from "./pufflescapePauseScreen.js";
 
-const POP_IN_SCALE = 2.2;
 const POP_IN_DELAY = 500;
-const PROGRESS_FRAMES_PER_LEVEL = 16;
 const LEVEL_STAMPS = { 4: 432, 8: 433, 12: 434, 17: 435, 22: 436 };
 const LAST_LEVEL_STAMP = 437;
+
+const ICONS_PER_ROW = 7;
 
 export function createWinScreen(game, name) {
     const clip = newPart(game, name);
@@ -19,14 +18,14 @@ export function createWinScreen(game, name) {
     return { clip: clip, shown: false };
 }
 
-export function createPanel(clip) {
+function createPanel(clip) {
     return { clip: clip, icons: [], popTimer: null };
 }
 
 function createPopIn(game, name, x, y) {
     const popIn = newPart(game, name);
     popIn.addFrameScript(7, () => popIn.stop());
-    placePart(popIn, x, y, POP_IN_SCALE);
+    placePart(popIn, x, y, 2.2);
     popIn.gotoAndStop("off");
 
     return popIn;
@@ -78,21 +77,21 @@ function showUnlock(panel, shown) {
     panel.clip.getPart("challengeUnlockIcon").visible = shown;
 }
 
-export function getProgressBar(panel) {
+function getProgressBar(panel) {
     return panel.clip.getPart("progressBar").getPart("progressBar");
 }
 
-export function getProgressFrame(levelNumber) {
-    return (levelNumber - 1) * PROGRESS_FRAMES_PER_LEVEL;
+function getProgressFrame(levelNumber) {
+    return (levelNumber - 1) * 16;
 }
 
-export function addPopIn(game, panel, x, y) {
+function addPopIn(game, panel, x, y) {
     const popIn = createPopIn(game, "art.PopInPuffleO", x, y);
     panel.clip.attachClip(popIn);
     panel.icons.push(popIn);
 }
 
-export function startPopIns(game, panel, count, delay, onComplete) {
+function startPopIns(game, panel, count, delay, onComplete) {
     const icons = panel.icons.slice(0, count);
     panel.popTimer = new Timer(game, delay, count, () => {
         icons.shift().gotoAndPlay(1);
@@ -101,7 +100,7 @@ export function startPopIns(game, panel, count, delay, onComplete) {
     panel.popTimer.start();
 }
 
-export function clearPanel(panel) {
+function clearPanel(panel) {
     for(const icon of panel.icons) {
         icon.detach();
     }
@@ -110,7 +109,7 @@ export function clearPanel(panel) {
     panel.popTimer?.stop();
 }
 
-export function hideScreen(game, screen) {
+function hideScreen(game, screen) {
     setFrameRate(game, 45);
     screen.clip.detach();
     screen.clip.visible = false;
@@ -185,4 +184,48 @@ export function hideWinScreen(game) {
     clearPanel(winPanel);
     showUnlock(winPanel, false);
     resumeGame(game);
+}
+
+export function setupFinalPanel(clip) {
+    const game = clip.scene.gameState;
+    game.ui.finalPanel = createPanel(clip);
+    makeButton(clip.getPart("levelSelectButton"), () => {
+        showLevelSelect(game);
+        game.sim.levelEnding = true;
+        hideFinalScreen(game);
+    });
+
+    for(const name of ["winscreen_goal_text", "winscreen_congratulations_text"]) {
+        clip.getPart(name).text = localize(name);
+    }
+}
+
+export function showFinalScreen(game) {
+    const { finalPanel, winScreenFinal } = game.ui;
+    setFrameRate(game, 24);
+    showScreen(game, winScreenFinal);
+    finalPanel.clip.getPart("winningPuffle").gotoAndStop(game.puffle.colors.currentLabel);
+    pauseGame(game);
+    game.stamps.add(LAST_LEVEL_STAMP);
+}
+
+function hideFinalScreen(game) {
+    hideScreen(game, game.ui.winScreenFinal);
+    clearPanel(game.ui.finalPanel);
+    resumeGame(game);
+}
+
+export function showFinalScore(game, { normalCollectables, totalNormalCollectables }) {
+    const { finalPanel } = game.ui;
+    const progressBar = getProgressBar(finalPanel);
+    progressBar.gotoAndStop(getProgressFrame(TOTAL_LEVELS));
+    finalPanel.icons = [];
+    for(let i = 0; i < totalNormalCollectables; i++) {
+        const row = Math.floor(i / ICONS_PER_ROW);
+        addPopIn(game, finalPanel, 260 + 44 * (i % ICONS_PER_ROW), 195 + 52 * row);
+    }
+
+    if(normalCollectables > 0) {
+        startPopIns(game, finalPanel, normalCollectables, 100, () => progressBar.gotoAndPlay(getProgressFrame(TOTAL_LEVELS)));
+    }
 }

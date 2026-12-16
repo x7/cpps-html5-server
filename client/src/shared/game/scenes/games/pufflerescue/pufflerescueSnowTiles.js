@@ -1,9 +1,8 @@
 import { random } from "../movie/moviePlayer.js";
 import tiles from "../../../gamedata/games/pufflerescue/tiles.json";
-import { moveBy, state, STEPS, tileCol, up } from "./pufflerescueClips.js";
-import { groundPuffle, homeTile } from "./pufflerescueHome.js";
+import { moveBy, state, STEPS, tileCol, up, cullArt, distanceToPlayer, getTilesAround, hasNeighbour, isOffScreen, neighbour, ownCell, setVars, speedOf } from "./pufflerescueTileHelper.js";
+import { groundPuffle, homeTile } from "./pufflerescueMenus.js";
 import { setBridge } from "./pufflerescueTempleTiles.js";
-import { cullArt, distanceToPlayer, getTilesAround, hasNeighbour, isOffScreen, neighbour, ownCell, setVars, speedOf } from "./pufflerescueTileHelper.js";
 
 export function flattenRow(context, clip) {
     const [column, row] = ownCell(state(context), clip);

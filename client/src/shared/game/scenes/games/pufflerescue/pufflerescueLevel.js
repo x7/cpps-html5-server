@@ -1,13 +1,10 @@
 import tiles from "../../../gamedata/games/pufflerescue/tiles.json";
 import { random } from "../movie/moviePlayer.js";
 import { layerPlayer, zoomCamera } from "./pufflerescueCamera.js";
-import { resetTint } from "./pufflerescueClips.js";
+import { resetTint } from "./pufflerescueTileHelper.js";
 import { STYLES, variantMatches } from "./pufflerescueMenus.js";
 import { applyGravity, fallInWater } from "./pufflerescueMovement.js";
-import { achievementUnlocked, addSkyAchievements } from "./pufflerescueScore.js";
-import { holder, playerClip, rootClip, tileAt } from "./pufflerescueState.js";
-
-const SNOWFLAKES = 146;
+import { achievementUnlocked, addSkyAchievements, holder, playerClip, rootClip, tileAt } from "./pufflerescueGame.js";
 
 export const SKY_CONDITIONS = {
     1: (game) => game.coinballoononeDone === false,
@@ -29,8 +26,6 @@ const TEMPLE_BAGS = {
         { name: "one", row: 3, column: 9 }
     ]
 };
-
-const KEYHOLE = { row: 4, column: 5 };
 
 const LIGHTUP_BALLOONS = [
     { x: 225, y: 225 },
@@ -79,7 +74,7 @@ function levelExtras(scene, level, when) {
     }
 
     if(level === "snow2" && when === "goal3" && game.secretpuzzle1Done === true && game.secretpuzzle2Done === false) {
-        game.levelMap[KEYHOLE.row][KEYHOLE.column] = tiles.snowTile.keyhole;
+        game.levelMap[4][5] = tiles.snowTile.keyhole;
         balloons?.attach("secretkeyballoon", "secretkeyballoon", 1).setPosition(275, 700);
 
         return;
@@ -120,7 +115,7 @@ function generateSnow(scene) {
     const sky = rootClip(scene).child("sky");
     const width = 760;
     const height = 480;
-    for(let number = 1; number < SNOWFLAKES * 2; number += 2) {
+    for(let number = 1; number < 292; number += 2) {
         const flake = sky.attach("snowflake", `snowflake${number}`, number);
         flake.setPosition(random(width) + 1, random(height) + 1);
         Object.assign(flake.vars, {

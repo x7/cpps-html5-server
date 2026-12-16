@@ -1,7 +1,7 @@
-import { loadCardGroups } from "./cardjitsuHelper.js";
 import { getBounds, getLocaleText } from "../movie/moviePlayer.js";
-import { BACK_CARD_SPACING, CARD_BACK_SCALE, CARD_OFFSCREEN, CARD_SCALE, FRONT_CARD_SPACING, PICKED_CARD_SCALE } from "./cardjitsuLayout.js";
-import { tweenClip } from "./cardjitsuTween.js";
+import { loadCardGroups, tweenClip } from "./cardjitsuHelper.js";
+
+const PICKED_SCALE = 0.4;
 
 const COLOURS = {
     r: { tint: 0xe23c26, glowStrength: 0.45, glowTint: { red: 153, green: 30, blue: 5 } },
@@ -11,9 +11,6 @@ const COLOURS = {
     o: { tint: 0xf7952b, glowStrength: 0.45, glowTint: { red: 153, green: 86, blue: 15 } },
     y: { tint: 0xfbeb2d, glowStrength: 0.35, glowTint: { red: 150, green: 153, blue: 15 } }
 };
-
-const GLOW_ALPHA = 0.8;
-const EXPLODE_FRAME = 10;
 
 export class Card {
     constructor(game, data) {
@@ -28,13 +25,7 @@ export class Card {
     }
 
     update(data) {
-        const [id, type, element, points, colour, power] = data.split("|");
-        this.id = Number(id);
-        this.type = Number(type);
-        this.atr = element;
-        this.pt = points;
-        this.color = COLOURS[colour] ?? COLOURS.b;
-        this.pow = Number(power);
+        Object.assign(this, readCard(data));
     }
 
     on(event, callback) {
@@ -58,13 +49,13 @@ export class Card {
 
     createGraphic(parent, seat, show) {
         this.mc = parent.attach("card", `card_${seat}_${this.id}`, parent.nextLayer);
-        this.mc.setPosition(CARD_OFFSCREEN.x, CARD_OFFSCREEN.y);
+        this.mc.setPosition(375, 500);
         if(!show) {
-            this.setState("back", CARD_BACK_SCALE);
+            this.setState("back", 0.15);
             return;
         }
 
-        this.setState("front", CARD_SCALE);
+        this.setState("front", 0.28);
         this.mc.onPress = () => this.onPick();
         this.mc.onRollOver = () => this.onRollOver();
         this.mc.onRollOut = () => this.onRollOut();
@@ -88,10 +79,7 @@ export class Card {
     }
 
     showFace() {
-        this.mc.child("mc_atr").gotoAndStop(this.atr);
-        this.mc.child("mc_pt.tf_pt")?.setText(this.pt);
-        this.mc.child("mc_col").setTint(this.color.tint);
-        this.glow(this.pow !== 0);
+        showCardFace(this.mc, this);
 
         const art = this.mc.child("mc_art");
         if(art == null) {
@@ -109,42 +97,29 @@ export class Card {
         this.setState("disabled");
     }
 
-    glow(enable) {
-        const clip = this.mc.child("mc_glow");
-        if(clip == null) {
-            return;
-        }
-
-        clip.visible = enable;
-        if(!enable) {
-            return;
-        }
-
-        const { glowStrength, glowTint } = this.color;
-        clip.setColorTransform([
-            glowStrength, glowStrength, glowStrength, GLOW_ALPHA,
-            glowTint.red, glowTint.green, glowTint.blue, 0
-        ]);
-    }
-
     tweenTo(x, y, time) {
         tweenClip(this.scene, this.mc, time, { x: x, y: y }, () => this.emit("tweened"));
     }
 
-    tweenToDealtSlots(direction, slots, position) {
+    moveToHand(seat, slots) {
         const index = slots.findIndex((slot) => slot == null);
         if(index < 0) {
             return;
         }
 
-        const spacer = this.state !== "front" ? BACK_CARD_SPACING : FRONT_CARD_SPACING;
+        const spacing = this.state === "front" ? 75 : 35;
         slots[index] = this;
-        if(direction !== 0) {
-            this.tweenTo(position.x - spacer - spacer * index, position.y, 0.5);
+        if(seat === 0) {
+            this.tweenTo(50 + spacing * index, 385, 0.5);
             return;
         }
 
-        this.tweenTo(position.x + spacer * index, position.y, 0.5);
+        this.tweenTo(710 - spacing * (index + 1), 385, 0.5);
+    }
+
+    moveToTable(seat, state) {
+        this.setState(state, PICKED_SCALE);
+        this.tweenTo(225 + seat * 200, 150, 0.5);
     }
 
     onRollOver() {
@@ -192,9 +167,9 @@ export class Card {
         const [left, , right] = box ?? [0, 0, 0];
         const half = (right - left) / 2;
         tweenClip(this.scene, this.mc, time, { scaleX: 0, x: x + half }, () => {
-            this.setState("front", PICKED_CARD_SCALE);
+            this.setState("front", PICKED_SCALE);
             this.mc.scaleX = 0;
-            tweenClip(this.scene, this.mc, time, { scaleX: PICKED_CARD_SCALE, x: x }, () => this.emit("flipped"));
+            tweenClip(this.scene, this.mc, time, { scaleX: PICKED_SCALE, x: x }, () => this.emit("flipped"));
         });
     }
 
@@ -226,7 +201,7 @@ export class Card {
         }
 
         boom.onEnterFrame = (clip) => {
-            if(clip.frame >= EXPLODE_FRAME) {
+            if(clip.frame >= 10) {
                 clip.onEnterFrame = null;
                 this.terminate();
             }
@@ -237,4 +212,42 @@ export class Card {
         this.mc.tween?.stop();
         this.mc.remove();
     }
+}
+
+export function readCard(data) {
+    const [id, type, element, points, colour, power] = data.split("|");
+
+    return {
+        id: Number(id),
+        type: Number(type),
+        atr: element,
+        pt: points,
+        color: COLOURS[colour] ?? COLOURS.b,
+        pow: Number(power)
+    };
+}
+
+export function showCardFace(clip, card) {
+    clip.child("mc_atr").gotoAndStop(card.atr);
+    clip.child("mc_pt.tf_pt")?.setText(card.pt);
+    clip.child("mc_col").setTint(card.color.tint);
+    glowCard(clip, card.color, card.pow !== 0);
+}
+
+function glowCard(clip, color, enable) {
+    const glow = clip.child("mc_glow");
+    if(glow == null) {
+        return;
+    }
+
+    glow.visible = enable;
+    if(!enable) {
+        return;
+    }
+
+    const { glowStrength, glowTint } = color;
+    glow.setColorTransform([
+        glowStrength, glowStrength, glowStrength, 0.8,
+        glowTint.red, glowTint.green, glowTint.blue, 0
+    ]);
 }

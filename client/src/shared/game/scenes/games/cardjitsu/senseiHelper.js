@@ -1,11 +1,7 @@
-import { BELT_COLOURS, BLACK } from "./cardjitsuBelts.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
+import { getBelt } from "./cardjitsuHelper.js";
 
-const SENSEI_COLOR = 0x93a0a4;
 const BODY_PARTS = ["backArm_mc", "frontArm_mc", "body_mc"];
-const WIDGET_SLOTS = ["item0_mc", "item1_mc"];
-const WIDGET_X = 400;
-const WIDGET_Y = 125;
 
 export function createSenseiScripts(scene) {
     return {
@@ -13,7 +9,7 @@ export function createSenseiScripts(scene) {
             "senseiTalks:119": (clip) => loopFrom(clip, "talking_loop_begins"),
             "senseiLoops:159": (clip) => loopFrom(clip, "loop_frame_begins"),
             "firstTimeTied:1": (clip) => clip.child("locale").setText(getLocaleText("menu_firsttime_tied")),
-            "playerBelt:29": (clip) => colorPlayer(scene, clip, BELT_COLOURS[scene.rank]),
+            "playerBelt:29": (clip) => colorPlayer(scene, clip, getBelt(scene.rank)?.colour),
             "duel:29": (clip) => colorDuel(scene, clip),
             "menuBackground:1": (clip) => {
                 clip.child("hitarea").useHandCursor = false;
@@ -22,7 +18,7 @@ export function createSenseiScripts(scene) {
         buttons: {
             menuBackground: {
                 release: () => scene.menu?.handleClick(),
-                rollOver: () => hoverMenu(scene)
+                rollOver: () => scene.menu?.handleMouseOver()
             }
         }
     };
@@ -47,41 +43,21 @@ function colorPlayer(scene, clip, beltColor) {
 }
 
 function colorDuel(scene, clip) {
-    colorPlayer(scene, clip, BLACK);
+    colorPlayer(scene, clip, getBelt(9).colour);
     const sensei = clip.child("sensei");
     for(const part of BODY_PARTS) {
-        sensei?.child(part)?.setTint(SENSEI_COLOR);
+        sensei?.child(part)?.setTint(0x93a0a4);
     }
-}
-
-export function hoverMenu(scene, button) {
-    if(!scene.mouseDisabled) {
-        scene.menu?.handleMouseOver(button);
-    }
-}
-
-function pauseMenu(scene, menuId) {
-    scene.pausedMenu = menuId;
-    scene.mouseDisabled = true;
-    scene.menu.hideSpeechBubble();
-    scene.menu.hideMenuOptions();
-    scene.menu.hideAnimation();
-    scene.menu.sensei.gotoAndStop("wait");
-}
-
-function resumeMenu(scene) {
-    scene.menu.loadMenu(scene.pausedMenu);
-    scene.mouseDisabled = false;
 }
 
 export function joinMatch(scene, menuId) {
-    pauseMenu(scene, menuId);
+    scene.menu.pause(menuId);
     scene.matching = true;
     scene.sendJoinMatch();
 }
 
 export function joinSensei(scene, menuId) {
-    pauseMenu(scene, menuId);
+    scene.menu.pause(menuId);
     scene.sendJoinSensei();
 }
 
@@ -95,16 +71,17 @@ export function leaveMatch(scene) {
     scene.sendLeaveMatch();
 }
 
-export function updateMatch(scene, packet) {
-    if(packet.type === "join") {
-        showWidget(scene);
-        updateWidget(scene, -1, packet.name, null, getLocaleText("widget_wait"));
+export function updateMatch(scene, { type, timer, players }) {
+    if(type === "join") {
+        scene.widget ??= scene.createWidget();
+    }
+
+    if(players != null) {
+        scene.widget?.showPlayers(players);
         return;
     }
 
-    if(packet.type === "tick" && scene.widget != null) {
-        tickWidget(scene, packet);
-    }
+    scene.widget?.showTime(timer);
 }
 
 export function hideWidget(scene) {
@@ -112,67 +89,40 @@ export function hideWidget(scene) {
     scene.widget = null;
 }
 
-function showWidget(scene) {
-    if(scene.widget == null) {
-        scene.widget = scene.gameClip.attach("widget", "widget_mc", scene.gameClip.nextLayer);
-        scene.widget.x = WIDGET_X;
-        scene.widget.y = WIDGET_Y;
+export class SenseiWidget {
+    constructor(scene) {
+        this.clip = scene.gameClip.attach("widget", "widget_mc", scene.gameClip.nextLayer);
+        this.clip.setPosition(400, 125);
+        this.clip.child("close_btn").onRelease = () => {
+            scene.menu.resume();
+            leaveMatch(scene);
+        };
+
+        const background = this.clip.child("background_mc");
+        background.onPress = () => {};
+        background.useHandCursor = false;
     }
 
-    const widget = scene.widget;
-    widget.child("close_btn").onRelease = () => {
-        resumeMenu(scene);
-        leaveMatch(scene);
-    };
-
-    const background = widget.child("background_mc");
-    background.onPress = () => {};
-    background.useHandCursor = false;
-
-    widget.child("time_txt").setText("");
-    widget.child("loading_mc").visible = false;
-    widget.child("message_txt").setText("");
-    for(const slot of WIDGET_SLOTS) {
-        widget.child(slot + ".icon_mc").gotoAndStop("Wait");
-    }
-}
-
-function tickWidget(scene, packet) {
-    const waiting = packet.timer === -1;
-    const first = waiting ? packet.first : null;
-    const second = waiting ? packet.second : null;
-    const alone = waiting && !second;
-    if(alone) {
-        clearSlots(scene.widget);
+    showPlayers(players) {
+        this.showMessage("", players.length === 1 ? getLocaleText("widget_wait") : "");
+        for(const [index, slot] of ["item0_mc", "item1_mc"].entries()) {
+            const player = players[index];
+            this.clip.child(`${slot}.name_txt`).setText(player?.name ?? "");
+            this.clip.child(`${slot}.icon_mc`).gotoAndStop(player == null ? "Wait" : "Player");
+        }
     }
 
-    updateWidget(scene, packet.timer, first, second, alone ? getLocaleText("widget_wait") : "");
-}
-
-function clearSlots(widget) {
-    for(const slot of WIDGET_SLOTS) {
-        widget.child(slot + ".name_txt").setText("");
-        widget.child(slot + ".icon_mc").gotoAndStop("Wait");
-    }
-}
-
-function updateWidget(scene, timer, first, second, message) {
-    const widget = scene.widget;
-    const counting = timer >= 0;
-    widget.child("time_txt").setText(counting ? String(timer) : "");
-    widget.child("loading_mc").visible = counting;
-    placeName(widget, first, "item0_mc", "item1_mc");
-    placeName(widget, second, "item1_mc", "item0_mc");
-    widget.child("message_txt").setText(message);
-}
-
-function placeName(widget, name, slot, otherSlot) {
-    if(!name) {
-        return;
+    showTime(seconds) {
+        this.showMessage(String(seconds), "");
     }
 
-    const currentName = widget.child(slot + ".name_txt").text;
-    const target = currentName === "" || currentName === name ? slot : otherSlot;
-    widget.child(target + ".name_txt").setText(name);
-    widget.child(target + ".icon_mc").gotoAndStop("Player");
+    showMessage(time, message) {
+        this.clip.child("time_txt").setText(time);
+        this.clip.child("loading_mc").visible = time !== "";
+        this.clip.child("message_txt").setText(message);
+    }
+
+    remove() {
+        this.clip.remove();
+    }
 }

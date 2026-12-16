@@ -1,37 +1,5 @@
-import { moveBy, resetTint, state, up } from "./pufflerescueClips.js";
+import { moveBy, resetTint, state, up } from "./pufflerescueTileHelper.js";
 import { PUFFLES } from "./pufflerescueParts.js";
-
-const DONE_ANIMS = [
-    "walk:7",
-    "lateJumpUp:47",
-    "lateJumpDown:52",
-    "earlyJumpUp:46",
-    "earlyJumpDown:49",
-    "lateLeapUp:20",
-    "lateLeapDown:24",
-    "earlyLeapUp:12",
-    "earlyLeapDown:22"
-];
-const READY_ANIMS = [
-    "lateJumpUp:7",
-    "lateJumpDown:7",
-    "earlyJumpUp:7",
-    "earlyJumpDown:7",
-    "lateLeapUp:7",
-    "lateLeapDown:7",
-    "earlyLeapUp:7",
-    "earlyLeapDown:7"
-];
-const RESPAWN_ANIMS = ["skierSinksUp:28", "skierSinksDown:24", "explorerFallsUp:33", "explorerFallsSideways:31", "explorerFallsDown:33"];
-const DIE_ANIMS = [
-    "skierSinksUp:32",
-    "skierSinksDown:27",
-    "skierHitByBuoy:34",
-    "explorerFallsUp:81",
-    "explorerFallsSideways:79",
-    "explorerFallsDown:81"
-];
-const TOP_ANIMS = ["lateLeapUp:8", "lateLeapDown:3", "earlyLeapDown:4", "explorerFallsUp:13", "explorerFallsSideways:13", "explorerFallsDown:15"];
 
 export function showCarried(game, base, frame, hide) {
     for(let i = 0; i < PUFFLES.length; i++) {
@@ -158,11 +126,30 @@ export function addPlayerScripts(add) {
         };
     });
 
-    add(DONE_ANIMS, (context, clip) => {
+    add([
+        "walk:7",
+        "lateJumpUp:47",
+        "lateJumpDown:52",
+        "earlyJumpUp:46",
+        "earlyJumpDown:49",
+        "lateLeapUp:20",
+        "lateLeapDown:24",
+        "earlyLeapUp:12",
+        "earlyLeapDown:22"
+    ], (context, clip) => {
         readyAgain(context);
         up(clip, 3).gotoAndStop("still");
     });
-    add(READY_ANIMS, (context) => readyAgain(context));
+    add([
+        "lateJumpUp:7",
+        "lateJumpDown:7",
+        "earlyJumpUp:7",
+        "earlyJumpDown:7",
+        "lateLeapUp:7",
+        "lateLeapDown:7",
+        "earlyLeapUp:7",
+        "earlyLeapDown:7"
+    ], (context) => readyAgain(context));
     add(["lateJumpUp:3", "lateJumpDown:3", "earlyJumpUp:3", "earlyJumpDown:3"], (context, clip) => tossSound(context, clip, 0, "puffle1soundUp"));
     add(["lateJumpUp:6", "lateJumpDown:6", "earlyJumpUp:6", "earlyJumpDown:6"], (context, clip) => tossSound(context, clip, 1, "puffle2soundUp"));
     add([
@@ -180,11 +167,18 @@ export function addPlayerScripts(add) {
     add(["lateJumpUp:13", "lateJumpDown:13"], (context, clip) => topPuffle(context, clip, "showtop"));
     add(["lateJumpUp:18"], (context, clip) => topPuffle(context, clip, "showup"));
     add(["lateJumpDown:24"], (context, clip) => topPuffle(context, clip, "showdown"));
-    add(TOP_ANIMS, (context, clip) => showCarried(state(context), clip, "showtop", false));
+    add(["lateLeapUp:8", "lateLeapDown:3", "earlyLeapDown:4", "explorerFallsUp:13", "explorerFallsSideways:13", "explorerFallsDown:15"], (context, clip) => showCarried(state(context), clip, "showtop", false));
     add(["lateLeapUp:13"], (context, clip) => showCarried(state(context), clip, "showup", false));
     add(["lateLeapDown:19", "earlyLeapDown:20"], (context, clip) => showCarried(state(context), clip, "showdown", false));
-    add(RESPAWN_ANIMS, (context, clip) => backToCheckpoint(context, up(clip, 4)));
-    add(DIE_ANIMS, (context, clip) => {
+    add(["skierSinksUp:28", "skierSinksDown:24", "explorerFallsUp:33", "explorerFallsSideways:31", "explorerFallsDown:33"], (context, clip) => backToCheckpoint(context, up(clip, 4)));
+    add([
+        "skierSinksUp:32",
+        "skierSinksDown:27",
+        "skierHitByBuoy:34",
+        "explorerFallsUp:81",
+        "explorerFallsSideways:79",
+        "explorerFallsDown:81"
+    ], (context, clip) => {
         clip.stop();
         context.engine.dieReset();
     });

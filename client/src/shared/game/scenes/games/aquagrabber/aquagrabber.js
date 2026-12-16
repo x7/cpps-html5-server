@@ -1,7 +1,7 @@
 import Phaser from "phaser";
+import { ARROW_KEYS, SPACE } from "../keys.js";
 import { MovieGameScene } from "../movie/movieGameScene.js";
 import { startGame } from "./aquagrabberGame.js";
-import { ARROW_KEYS, SPACE } from "../keys.js";
 
 const ASSET_KEY = "aquagrabber_";
 const KEYS = [SPACE, ...ARROW_KEYS];

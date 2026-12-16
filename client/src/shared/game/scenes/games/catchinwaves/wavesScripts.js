@@ -1,10 +1,9 @@
 import { getClip } from "../timeline/player/missingClip.js";
 import { playSound } from "../timeline/timelineGameHelper.js";
-import { finishGame, showEndScreen, showPrizeScreen } from "./wavesEnding.js";
-import { showTitle, showDrop, startGameplay } from "./wavesGame.js";
-import { endWaveJudges, JUDGE_SCRIPTS, judgeStops } from "./wavesJudgeScripts.js";
-import { resetLevel } from "./wavesReset.js";
-import { TRICK_SCRIPTS } from "./wavesTrickScripts.js";
+import { finishGame, showEndScreen, showPrizeScreen, showTitle, showDrop, startGameplay, resetLevel } from "./wavesGame.js";
+import { endWaveJudges, JUDGE_SCRIPTS, judgeStops } from "./wavesJudges.js";
+import { puffleState } from "./wavesPuffle.js";
+import { TRICK_SCRIPTS } from "./wavesTricks.js";
 
 const FAR_FROM_WAVE = -2400;
 
@@ -17,6 +16,39 @@ const WAKE_WAVES = [
     { closerThan: 350, rise: 4, angle: 12 },
     { closerThan: 400, rise: 3, angle: 9 }
 ];
+
+export const BUTTON_SCRIPTS = {
+    continueAfterJudges: (owner, game) => {
+        if(owner.parent?.vars.wave3Complete == true) {
+            finishGame(game.scene);
+            return;
+        }
+
+        owner.gotoAndStop("newjudges");
+    },
+    startCompetition: (owner, game) => {
+        owner.gotoAndStop(game.hasPuffle == true ? "liftedpuffletrue" : "liftedpufflefalse");
+        owner.play();
+    },
+    skipIntro: (owner) => owner.parent.gotoAndStop("gameplay"),
+    skipCutscene: (owner, game) => resetLevel(game.scene),
+    exit: (owner, game) => {
+        game.quit = true;
+        getCoins(game);
+    },
+    playLesson: (owner, game) => chooseMode(game, "freestyle", "beginner", true),
+    playFreestyle: (owner, game) => chooseMode(game, "freestyle", "freestyle", false),
+    playSurvival: (owner, game) => chooseMode(game, "survival", "survival", false),
+    playCompetition: (owner, game) => chooseMode(game, "competition", "competition", false),
+    howToPlay: (owner) => owner.gotoAndStop("howtoplay1"),
+    closeHowToPlay: (owner) => {
+        owner.gotoAndStop("main");
+        owner.play();
+    },
+    nextPages: (owner) => owner.nextFrame(),
+    previousPage: (owner) => owner.prevFrame(),
+    collectCoins: (owner, game) => getCoins(game)
+};
 
 function boardFrame(game) {
     return game.boardArt + 1;
@@ -329,3 +361,146 @@ export const FRAME_SCRIPTS = {
     ...TITLE_SCRIPTS,
     ...SCREEN_SCRIPTS
 };
+
+export function scoring(game) {
+    if(game.hasPuffle == true && game.gameplay == true) {
+        puffleState(game);
+    }
+
+    if(game.gameplay != true) {
+        return;
+    }
+
+    if(game.playstyle != "survival") {
+        game.coinsCountTotal = Math.round(game.stylePointsCount / 10);
+        return;
+    }
+
+    game.survivalScoreCount = Math.round(game.distanceTravelled / 100) * 200;
+    getClip(game.root, "screeninterface.displayscore.survivalScore_tf").text = String(Math.round(game.stylePointsCount) + Math.round(game.survivalScoreCount));
+    game.coinsCountTotal = Math.round(game.stylePointsCount / 10) + Math.round(game.survivalScoreCount / 10);
+}
+
+function trickFrame(game, suffix, fallback) {
+    return game.doingTrick == true ? game.trickType + suffix : fallback;
+}
+
+export function playerFrame(game, player) {
+    const boardFrame = game.boardArt + 1;
+    if(game.wipeout == true) {
+        player.gotoAndStop(game.sharkBite == true ? "sharkattacked" : "wipeout");
+        return;
+    }
+
+    if(game.stabilizing == true) {
+        player.gotoAndStop(trickFrame(game, "stabilizing", "stabilizing"));
+        return;
+    }
+
+    if(game.grinding == true) {
+        player.gotoAndStop(trickFrame(game, "grinding", "grinding"));
+        getClip(player, "penguin.board").gotoAndStop(boardFrame);
+
+        return;
+    }
+
+    if(game.balance < 100) {
+        offBalanceFrame(game, player);
+        return;
+    }
+
+    if(game.doingTrick == true) {
+        player.gotoAndStop(game.trickType);
+        return;
+    }
+
+    if(game.doingTrick == false) {
+        player.gotoAndStop("normal" + game.lean);
+        game.trickType = "none";
+    }
+}
+
+function offBalanceFrame(game, player) {
+    if(game.onWater == true) {
+        player.gotoAndStop("offbalance");
+        getClip(player, "penguin").gotoAndStop(Math.round(game.balance + 1));
+
+        return;
+    }
+
+    if(game.onWater == false) {
+        player.gotoAndStop("falling");
+    }
+}
+
+function puffleMood(game, view) {
+    const { puffle, wave } = view;
+    if(wave.x > -150 && game.balance < 1) {
+        puffle.gotoAndStop("gone");
+        return;
+    }
+
+    if(game.puffleOnwater != true) {
+        return;
+    }
+
+    const scared = game.wavespeed > game.defaultwavespeed || wave.x - puffle.x > -1500;
+    puffle.gotoAndStop(scared ? "scared" : "normal");
+}
+
+export function puffleFrame(game, view) {
+    puffleMood(game, view);
+    if(game.puffleOnwater == true) {
+        view.puffle.angle = game.puffleY * 1.5;
+    }
+}
+
+function chooseMode(game, playstyle, teaser, showsTips) {
+    game.playstyle = playstyle;
+    game.teaser = teaser;
+    game.showsTips = showsTips;
+    game.root.gotoAndPlay("drop");
+}
+
+function getCoins(game) {
+    game.scene.sendGameOver(game.coinsCountTotal ?? 0);
+}
+
+function judgeTexts(game, cutscene, slots) {
+    const seats = ["judgeone", "judgetwo", "judgethree"];
+    seats.forEach((seat, position) => {
+        const judge = game[slots[position]];
+        getClip(cutscene, seat).gotoAndStop(judge);
+        getClip(cutscene, `${seat}.judge.nameAndScore.scoreBoard`).text = String(game[`judgerating${judge}score`]);
+    });
+}
+
+export function showWaveCutscene(game) {
+    game.gameplay = false;
+    getClip(game.root, "player").remove();
+    const cutscene = game.root.attach("cutsceneendwave", "cutscene", 105);
+    cutscene.x = 380;
+    cutscene.y = 240;
+    game.waveOver = false;
+    game.lives += 1;
+    game.cutscenePlaced = true;
+    getClip(cutscene, "stylePoints_tf").text = String(game.stylePointsCount);
+    getClip(cutscene, "board").gotoAndStop(game.boardupgrade + 1);
+    if(game.hasPuffle == false) {
+        getClip(cutscene, "pufflejumpin").gotoAndStop("gone");
+    }
+
+    if(game.wave1Complete == true) {
+        judgeTexts(game, cutscene, ["judge1", "judge2", "judge3"]);
+    }
+}
+
+export function showResetCutscene(game) {
+    game.cutscenePlaced = true;
+    game.gameplay = false;
+    getClip(game.root, "player").remove();
+    const symbol = game.hasPuffle == true ? "cutsceneresetpuffletrue" : "cutsceneresetpufflefalse";
+    const cutscene = game.root.attach(symbol, "cutscene", 105);
+    cutscene.x = 380;
+    cutscene.y = 240;
+}

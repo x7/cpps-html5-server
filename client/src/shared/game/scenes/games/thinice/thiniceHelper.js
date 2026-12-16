@@ -1,11 +1,10 @@
 import Phaser from "phaser";
 import uiData from "../../../gamedata/games/thinice/ui.json";
 import levelData from "../../../gamedata/games/thinice/levels.json";
-import { TILE_ANIMATIONS } from "./thiniceTiles.js";
+import { TILE_ANIMATIONS } from "./thiniceLevel.js";
 
 const IDLE_ARROW_FRAME = 1;
 const PRESSED_ARROW_FRAME = 2;
-const RELEASED_ARROW_FRAME = 3;
 
 const gameData = uiData.game;
 
@@ -127,7 +126,7 @@ export function showScreen(scene, screen) {
 }
 
 function getReleasedFrame({ pressFrame }) {
-    return pressFrame === PRESSED_ARROW_FRAME ? RELEASED_ARROW_FRAME : IDLE_ARROW_FRAME;
+    return pressFrame === PRESSED_ARROW_FRAME ? 3 : IDLE_ARROW_FRAME;
 }
 
 export function updateArrows(scene, pressedDirection) {

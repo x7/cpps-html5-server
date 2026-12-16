@@ -1,12 +1,10 @@
 import movieNames from "../../../gamedata/games/pizzatron/movieNames.json";
-import { playSound, startMovie, stopSound } from "../movie/movieGameHelper.js";
+import { playSound, startMovie, stopSound, playMusicClips } from "../movie/movieGameHelper.js";
 import { getLocaleText, resolvePath } from "../movie/moviePlayer.js";
 import { CANDY_ORDERS, checkEnd, loadPizzas, makeOrder, placePizza, removePizza, updateOrderMarks } from "./pizzatronOrders.js";
-import { CANDY_BINS, DROP_CLEANUP, DROP_FIRST, DROP_SLOTS, moveDrops, OVERFLOW_SPLAT, overflowSauce, pickIngredient, updateBase, updateStrength, useIngredient } from "./pizzatronToppings.js";
+import { CANDY_BINS, DROP_FIRST, DROP_LAST, moveDrops, overflowSauce, pickIngredient, updateBase, updateStrength, useIngredient } from "./pizzatronToppings.js";
 
-const HAND_DEPTH = 1000;
 export const PIZZA_DEPTH = 1;
-const BELTS = 10;
 
 const INGREDIENTS = ["normalsauce", "hotsauce", "cheese", "topping1", "topping2", "topping3", "topping4"];
 
@@ -105,14 +103,14 @@ function gameFrame(scene, clip) {
     Object.assign(game, structuredClone(scene.ui.startState));
     game.thrown = new Set();
     game.drops = {};
-    for(let number = DROP_FIRST; number < DROP_FIRST + DROP_SLOTS; number++) {
+    for(let number = DROP_FIRST; number <= DROP_LAST; number++) {
         game.drops[number] = { x: 0, y: 20, rotate: false };
     }
 
     game.handX = [];
     game.handY = [];
 
-    const hand = clip.attach("hand", "hand", HAND_DEPTH);
+    const hand = clip.attach("hand", "hand", 1000);
     hand.x = scene.movie.mouse.x;
     hand.y = scene.movie.mouse.y;
     placePizza(scene);
@@ -143,7 +141,7 @@ function resultsFrame(clip) {
     game.gameMODE = "gameover";
     clip.child("pizza")?.remove();
     clip.child("hand")?.gotoAndStop("none");
-    for(let number = DROP_FIRST; number < DROP_CLEANUP; number++) {
+    for(let number = DROP_FIRST; number <= DROP_LAST; number++) {
         clip.child(`droppedtopping${number}`)?.remove();
     }
 }
@@ -180,7 +178,7 @@ function gameLoop(scene) {
 }
 
 function updateSpeed(scene, game, pizza) {
-    if(game.splatN > OVERFLOW_SPLAT) {
+    if(game.splatN > -111) {
         game.pizzaspeed += 1;
         overflowSauce(game, pizza?.child("overflow"));
         return;
@@ -266,7 +264,7 @@ function moveConveyor(clip, guarded) {
     }
 
     const step = owner.pizzaspeed + owner.speedboost;
-    for(let i = 0; i < BELTS; i++) {
+    for(let i = 0; i < 10; i++) {
         const belt = clip.child(`conv${i}`);
         if(belt.x > 500) {
             belt.x -= 1000;
@@ -274,4 +272,9 @@ function moveConveyor(clip, guarded) {
 
         belt.x += step;
     }
+}
+
+export function startMusic(scene) {
+    const { clips, volume } = scene.ui.music;
+    playMusicClips(scene, clips, volume, () => Math.floor(Math.random() * clips.length));
 }

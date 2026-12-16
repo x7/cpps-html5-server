@@ -1,10 +1,8 @@
-import { getText } from "../timeline/timelineGameHelper.js";
 import { DOWN, LEFT, RIGHT } from "../keys.js";
-import { destroy, getRandomTipText, hideDancer, playApplause, setDifficulty } from "./danceGame.js";
-import { loadMenu, loadNextMenu, playHelpAnimation } from "./danceMenu.js";
-import { showMultiplayerUnavailable } from "./danceHelper.js";
-import { getJudgesOpinion, getPostGameStatsSpeechBubble } from "./danceResults.js";
-import { DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM } from "./danceSongs.js";
+import { getClip } from "../timeline/player/missingClip.js";
+import { getText } from "../timeline/timelineGameHelper.js";
+import { destroy, getRandomTipText, hideDancer, playApplause, setDifficulty, getJudgesOpinion, getPostGameStatsSpeechBubble } from "./danceGame.js";
+import { showMultiplayerUnavailable, DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM } from "./danceHelper.js";
 
 const goTo = (menuName) => (menu) => loadMenu(menu, menuName);
 
@@ -239,4 +237,119 @@ const LESSON_MENUS = {
     }
 };
 
-export const MENUS = { ...START_MENUS, ...GAME_MENUS, ...RESULT_MENUS, ...LESSON_MENUS };
+const MENUS = { ...START_MENUS, ...GAME_MENUS, ...RESULT_MENUS, ...LESSON_MENUS };
+
+export function createMenu(engine, movie) {
+    getClip(movie, "options.loading").visible = false;
+
+    return { engine: engine, movie: movie, currentMenu: null, keysPressed: new Set() };
+}
+
+function playHelpAnimation(engine) {
+    getClip(engine.menu.movie, "howtoplay.animation").play();
+}
+
+export function loadNextMenu(menu) {
+    loadMenu(menu, MENUS[menu.currentMenu].next);
+}
+
+export function loadMenu(menu, menuName) {
+    const definition = MENUS[menuName];
+    menu.currentMenu = menuName;
+    menu.keysPressed.clear();
+    if(definition.host != null) {
+        showMenu(menu, definition);
+    }
+
+    definition.onOpen?.(menu.engine);
+}
+
+function showMenu(menu, definition) {
+    const host = getClip(menu.movie, "host");
+    host.gotoAndStop(definition.host);
+    if(definition.talk != null) {
+        getClip(host, "animation.movie").gotoAndPlay(definition.talk);
+    }
+
+    if(definition.help != null) {
+        showHelp(menu, definition.help);
+    }
+
+    showSpeechBubble(menu, definition);
+    showMenuOptions(menu, definition.options);
+}
+
+function showHelp(menu, frame) {
+    const help = getClip(menu.movie, "howtoplay");
+    help.visible = frame !== "hidden";
+    help.gotoAndStop(help.visible ? frame : 1);
+}
+
+function readText(engine, text) {
+    return typeof text === "function" ? text(engine) : getText(engine, text);
+}
+
+function showSpeechBubble(menu, { speech, host }) {
+    const bubble = getClip(menu.movie, "speech");
+    bubble.visible = speech != null;
+    if(speech == null) {
+        return;
+    }
+
+    getClip(bubble, "message").text = readText(menu.engine, speech);
+    resizeSpeechBubble(bubble);
+    bubble.x = host.startsWith("help") ? 180 : 72.5;
+}
+
+function resizeSpeechBubble(bubble) {
+    const lines = Math.max(1, Math.floor(getClip(bubble, "message").textHeight / 24 + 0.5));
+    if(lines <= 5) {
+        getClip(bubble, "bubble").height = 80 + lines * 24;
+    }
+}
+
+function showMenuOptions(menu, options) {
+    const list = getClip(menu.movie, "options");
+    list.visible = options != null;
+    if(options == null) {
+        return;
+    }
+
+    getClip(list, "background").height = options.length * 30.5 + 10.5;
+    for(let number = 1; number <= 5; number++) {
+        const item = getClip(list, `item${number}`);
+        const option = options[number - 1];
+        item.visible = option != null;
+        if(option != null) {
+            getClip(item, "label").text = readText(menu.engine, option.text);
+        }
+    }
+}
+
+export function clickMenu(menu, button) {
+    const definition = MENUS[menu.currentMenu];
+    const buttons = {
+        continue: definition.onContinue,
+        secret: definition.onSecret
+    };
+    const onClick = definition.onClick ?? buttons[button];
+    onClick?.(menu);
+}
+
+export function clickOption(menu, number) {
+    const definition = MENUS[menu.currentMenu];
+    const onClick = definition.onClick ?? definition.options?.[number - 1]?.onClick;
+    onClick?.(menu);
+}
+
+export function pressMenuKey(menu, key) {
+    const { keys } = MENUS[menu.currentMenu];
+    if(keys == null || !keys.includes(key)) {
+        return;
+    }
+
+    menu.keysPressed.add(key);
+    if(menu.keysPressed.size === keys.length) {
+        loadNextMenu(menu);
+    }
+}

@@ -1,26 +1,16 @@
 import { getBounds, getLocaleText } from "../movie/moviePlayer.js";
-import { BELT_COLOURS, BELT_NAMES, NINJA_RANK } from "./cardjitsuBelts.js";
-
-const MENU_BELT_AWARD = 300;
-const MENU_BELT_EARNED = 301;
-const MENU_FINAL_WELLDONE = 401;
-const MENU_FINAL_OUTFIT = 402;
-const MENU_FINAL_ROOM = 403;
-const BUBBLE_BASE = 80;
-const LINE_HEIGHT = 24;
-const MAX_LINES = 5;
-const CHARS_PER_LINE = 38;
+import { NINJA_RANK, getBelt } from "./cardjitsuHelper.js";
 
 const MENUS = {
-    [MENU_BELT_AWARD]: { pose: "talk", speech: "help_award_congratulations", anim: null, next: MENU_BELT_EARNED },
-    [MENU_BELT_EARNED]: { pose: "point", speech: "help_award_belt_earned", anim: "belt", next: null },
-    [MENU_FINAL_WELLDONE]: { pose: "talk", speech: "help_defeat_sensei_kowtows", anim: null, next: MENU_FINAL_OUTFIT },
-    [MENU_FINAL_OUTFIT]: { pose: "point", speech: "help_defeat_sensei_gift", anim: "mask", next: MENU_FINAL_ROOM },
-    [MENU_FINAL_ROOM]: { pose: "point", speech: "help_defeat_sensei_final", anim: "hideout", next: null }
+    congratulations: { pose: "talk", speech: "help_award_congratulations", next: "beltEarned" },
+    beltEarned: { pose: "point", speech: "help_award_belt_earned", anim: "belt" },
+    senseiBeaten: { pose: "talk", speech: "help_defeat_sensei_kowtows", next: "ninjaMask" },
+    ninjaMask: { pose: "point", speech: "help_defeat_sensei_gift", anim: "mask", next: "hideout" },
+    hideout: { pose: "point", speech: "help_defeat_sensei_final", anim: "hideout" }
 };
 
 export function getFirstAwardMenu(rank) {
-    return rank === NINJA_RANK ? MENU_FINAL_WELLDONE : MENU_BELT_AWARD;
+    return rank === NINJA_RANK ? "senseiBeaten" : "congratulations";
 }
 
 export class AwardMenu {
@@ -47,17 +37,18 @@ export class AwardMenu {
             this.showAnimation(info.anim);
         }
 
-        if(menu !== MENU_BELT_EARNED) {
+        if(menu !== "beltEarned") {
             this.showSpeechBubble(getLocaleText(info.speech));
             return;
         }
 
-        const colour = getLocaleText("belt_colour_" + BELT_NAMES[this.rank]);
+        const belt = getBelt(this.rank);
+        const colour = getLocaleText("belt_colour_" + belt.name);
         this.showSpeechBubble(getLocaleText(info.speech).replace("%0", colour));
 
         const animation = this.child("howtoplay");
         animation.onEnterFrame = () => {
-            animation.child("fadeInAnim.belt.colour").setTint(BELT_COLOURS[this.rank]);
+            animation.child("fadeInAnim.belt.colour").setTint(belt.colour);
         };
         animation.onEnterFrame();
     }
@@ -88,10 +79,10 @@ export class AwardMenu {
 
         let lines = 0;
         for(const line of text.split("\n")) {
-            lines += Math.max(1, Math.ceil(line.length / CHARS_PER_LINE));
+            lines += Math.max(1, Math.ceil(line.length / 38));
         }
 
-        const height = BUBBLE_BASE + Math.min(lines, MAX_LINES) * LINE_HEIGHT;
+        const height = 80 + Math.min(lines, 5) * 24;
         const [, top, , bottom] = box;
         bubble.scaleY *= height / (bottom - top);
     }
@@ -102,4 +93,3 @@ export class AwardMenu {
         animation.gotoAndStop(name);
     }
 }
-

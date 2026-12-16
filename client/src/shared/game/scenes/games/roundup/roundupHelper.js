@@ -2,7 +2,6 @@ import levelData from '../../../gamedata/games/roundup/levels.json';
 
 const board = levelData.rules.board;
 
-const DIRECTIONS = 8;
 const MASKS = {
     penMask: { x: 678, y: 548 },
     wallMask: { x: 590, y: 493 }
@@ -99,7 +98,7 @@ export function hitMask(scene, name, x, y) {
 
 export function createPetAnimations(scene) {
     for(const color of Object.keys(levelData.puffles)) {
-        for(let direction = 1; direction <= DIRECTIONS; direction++) {
+        for(let direction = 1; direction <= 8; direction++) {
             createPetAnimation(scene, color, `still${direction}`);
             createPetAnimation(scene, color, `run${direction}`);
         }

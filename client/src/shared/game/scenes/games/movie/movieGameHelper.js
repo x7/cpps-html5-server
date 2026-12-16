@@ -1,5 +1,4 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
-import { useReadableNames } from "./movieNames.js";
 import { createMovie, createMovieView, destroyMasks, listGroups, releaseGroup, renderMovie, resetMaskTextures, useMovie } from "./moviePlayer.js";
 
 export function createGameMovie(scene) {
@@ -97,7 +96,8 @@ export function queueGroup(scene, group) {
         return;
     }
 
-    scene.load.multiatlas(scene.assetKey + group, `${scene.assetPath}/atlas/${scene.atlasPrefix}${group}.json`, `${scene.assetPath}/atlas/`);
+    const { path, prefix } = scene.getGroupFolder(group);
+    scene.load.multiatlas(scene.assetKey + group, `${path}/atlas/${prefix}${group}.json`, `${path}/atlas/`);
 }
 
 export function hasGroup(scene, group) {
@@ -235,4 +235,33 @@ export function stopMusic(scene) {
     scene.music?.stop();
     scene.music?.destroy();
     scene.music = null;
+}
+
+export function useReadableNames(scripts, names = {}) {
+    const { sprites = {}, clips = {}, buttons = {} } = names;
+
+    return {
+        ...scripts,
+        frames: renameKeys(scripts.frames, (key) => getFrameKeys(key, sprites)),
+        clipEvents: renameKeys(scripts.clipEvents, (name) => [clips[name] ?? name].flat()),
+        buttons: renameKeys(scripts.buttons, (name) => [buttons[name] ?? name].flat())
+    };
+}
+
+function getFrameKeys(key, sprites) {
+    const [name, frame] = key.split(":");
+    const spriteIds = [sprites[name] ?? name].flat();
+
+    return spriteIds.map((id) => `${id}:${frame}`);
+}
+
+function renameKeys(scripts, getKeys) {
+    const renamed = {};
+    for(const [name, script] of Object.entries(scripts ?? {})) {
+        for(const key of getKeys(name)) {
+            renamed[key] = script;
+        }
+    }
+
+    return renamed;
 }

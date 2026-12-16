@@ -24,6 +24,8 @@ public class CardModal {
                 rank INTEGER NOT NULL DEFAULT 0,
                 progress INTEGER NOT NULL DEFAULT 0
             );
+            ALTER TABLE ninja ADD COLUMN IF NOT EXISTS fire_rank INTEGER NOT NULL DEFAULT 0;
+            ALTER TABLE ninja ADD COLUMN IF NOT EXISTS fire_progress INTEGER NOT NULL DEFAULT 0;
         """;
 
         TableSetup.run(connection, sql);

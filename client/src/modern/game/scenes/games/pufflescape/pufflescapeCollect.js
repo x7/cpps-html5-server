@@ -1,14 +1,18 @@
 import { enableHudButton } from "./pufflescapeButtons.js";
-import { createBling, createPoof } from "./pufflescapeEffects.js";
-import { newEmptyClip, newPart, placePart } from "./pufflescapeParts.js";
+import { createBling, createPoof, playEffect } from "./pufflescapeEffects.js";
+import { newEmptyClip, newPart, placePart, updateLevelScore, updateScore } from "./pufflescapeHelper.js";
+import { Timer } from "./pufflescapeHud.js";
+import { reloadLevel, startNextLevel } from "./pufflescapeLevel.js";
 import { showKeyExpired } from "./pufflescapePauseScreen.js";
-import { addSensor, b2Body, createBody } from "./pufflescapePhysics.js";
-import { playEffect } from "./pufflescapeSounds.js";
+import { addSensor, b2Body, createBody, b2BuoyancyController, b2Vec2, PIXELS_PER_METER } from "./pufflescapePhysics.js";
+import { showFinalScreen, showWinScreen } from "./pufflescapeWinScreen.js";
 
 const PARTS = { normal: "Collectable", hard: "HardCollectable", key: "KeyCollectable" };
 const TAKE_EVENTS = { normal: takeNormal, hard: takeHard, key: takeKey };
 const CLOCK_RADIUS = 30;
 const CLOCK_COLOR = 0xffff00;
+
+const ENTER_EVENTS = { kill: startFall, goal: finishLevel, sectionGoal: finishSection, finalGoal: finishGame };
 
 export function createCollectable(game, kind, { x, y, width }, timeLimit) {
     const clip = newPart(game, PARTS[kind]);
@@ -131,5 +135,94 @@ function drawArc(graphics, size) {
         const middle = angle + halfStep;
         angle = middle + halfStep;
         graphics.curveTo(Math.cos(middle) * controlRadius, Math.sin(middle) * controlRadius, Math.cos(angle) * CLOCK_RADIUS, Math.sin(angle) * CLOCK_RADIUS);
+    }
+}
+
+export function createZone(game, kind, { x, y, width, height, angle }) {
+    const body = createBody(game, b2Body.b2_staticBody, x, y, angle);
+    addSensor(body, width, height);
+    body.SetUserData({ isZone: true, kind: kind, fallTimer: null });
+
+    return body;
+}
+
+export function createWater(game, marker) {
+    createZone(game, "buoyancy", marker);
+    const controller = new b2BuoyancyController();
+    controller.density = 7;
+    controller.normal = new b2Vec2(0, -1);
+    controller.offset = -(marker.y / PIXELS_PER_METER - marker.height / PIXELS_PER_METER / 2);
+    controller.useWorldGravity = false;
+    controller.gravity = new b2Vec2(0, 9.8);
+    controller.linearDrag = 5;
+    controller.angularDrag = 3;
+    game.sim.buoyancy = controller;
+}
+
+export function enterZone(game, zone, fixture) {
+    if(zone.kind === "buoyancy") {
+        game.sim.buoyancy.AddBody(fixture.GetBody());
+        return;
+    }
+
+    if(fixture === game.puffle.body.GetFixtureList()) {
+        ENTER_EVENTS[zone.kind]?.(game, zone);
+    }
+}
+
+function isInController(body, controller) {
+    for(let edge = body.m_controllerList; edge != null; edge = edge.nextController) {
+        if(edge.controller === controller) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+export function leaveZone(game, zoneBody, body) {
+    const { buoyancy } = game.sim;
+    if(zoneBody.GetUserData()?.kind === "buoyancy" && isInController(body, buoyancy)) {
+        buoyancy.RemoveBody(body);
+    }
+}
+
+function startFall(game, zone) {
+    playEffect(game, "PuffleFall");
+    zone.fallTimer ??= new Timer(game, 1000, 1, () => restartLevel(game));
+    zone.fallTimer.start();
+    game.ui.pauseButton.mouseEnabled = false;
+}
+
+function restartLevel(game) {
+    if(game.currentLevel != null) {
+        reloadLevel(game);
+        game.ui.pauseButton.mouseEnabled = true;
+    }
+}
+
+function isExitOpen({ hasKey, isKeyCollected }) {
+    return !hasKey || isKeyCollected;
+}
+
+function finishLevel(game) {
+    if(isExitOpen(game.currentLevel)) {
+        updateLevelScore(game);
+        showWinScreen(game);
+    }
+}
+
+function finishSection(game) {
+    if(isExitOpen(game.currentLevel)) {
+        game.ui.finalScore.normalCollectables += game.currentLevel.collectedCount;
+        startNextLevel(game);
+    }
+}
+
+function finishGame(game) {
+    if(isExitOpen(game.currentLevel)) {
+        game.ui.finalScore.normalCollectables += game.currentLevel.collectedCount;
+        showFinalScreen(game);
+        updateScore(game, "LevelFinal1", game.ui.finalScore);
     }
 }

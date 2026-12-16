@@ -1,10 +1,11 @@
-import { localize } from "./pufflescapeData.js";
-import { reloadLevel } from "./pufflescapeLevelLoader.js";
-import { showLevelSelect } from "./pufflescapeLevelSelect.js";
-import { makeButton, newPart, showScreen } from "./pufflescapeParts.js";
-import { pauseGame, resumeGame } from "./pufflescapePause.js";
+import { resumeHudButton, raiseGameFrame } from "./pufflescapeButtons.js";
+import { setMusicVolume } from "./pufflescapeEffects.js";
+import { localize, makeButton, newPart, showScreen } from "./pufflescapeHelper.js";
+import { getTime } from "./pufflescapeHud.js";
+import { reloadLevel } from "./pufflescapeLevel.js";
+import { TOTAL_LEVELS, showLevelSelect } from "./pufflescapeLevelSelect.js";
 
-const LAST_LEVEL_NUMBER = 23;
+const TEXTS = ["tomove", "move", "tointeract", "interact", "togoodstuff", "goodstuff", "tohints", "hints"];
 
 export function createPauseScreen(game) {
     const clip = newPart(game, "ui.PauseScreen");
@@ -26,7 +27,7 @@ export function showPauseScreen(game) {
 
     const menu = pauseScreen.clip.getPart("pauseMenu");
     menu.getPart("sleepingPuffle").gotoAndStop(game.puffle.colors.currentLabel);
-    menu.getPart("levelText").text = localize("pausescreen_levelnum_text") + Math.min(levelNumber, LAST_LEVEL_NUMBER);
+    menu.getPart("levelText").text = localize("pausescreen_levelnum_text") + Math.min(levelNumber, TOTAL_LEVELS);
     pauseGame(game);
 }
 
@@ -73,4 +74,99 @@ export function showKeyExpired(game) {
     clip.getPart("keyexpired_timesup_text").text = localize("keyexpired_timesup_text");
     clip.getPart("levelSelectButton").on("click", () => clip.detach());
     clip.getPart("reloadButton").on("click", () => clip.detach());
+}
+
+export function pausePhysics(game) {
+    setMusicVolume(game, 0.5);
+    game.sim.paused = true;
+}
+
+export function pauseGame(game) {
+    pausePhysics(game);
+    if(game.currentLevel != null) {
+        stopClips(game.currentLevel.clip);
+    }
+
+    stopClips(game.puffle.animations.clip);
+    game.ui.hudButton.art.stop();
+}
+
+export function resumeGame(game) {
+    const { currentLevel, puffle } = game;
+    setMusicVolume(game, 1);
+    game.sim.paused = false;
+    if(currentLevel != null) {
+        startClips(game, currentLevel.clip);
+        currentLevel.lastUpdateTime = getTime(game);
+    }
+
+    startClips(game, puffle.animations.clip);
+    resumeHudButton(game);
+}
+
+function stopClips(clip) {
+    clip.stop();
+    for(const child of clip.childClips) {
+        stopClips(child);
+    }
+}
+
+function startClips(game, clip) {
+    const { collectable } = clip.vars;
+    if(clip === game.puffle.clip || isGateParked(game, clip)) {
+        return;
+    }
+
+    if(collectable != null) {
+        startCollectable(game, collectable);
+        return;
+    }
+
+    clip.play();
+    for(const child of clip.childClips) {
+        startClips(game, child);
+    }
+}
+
+function startCollectable(game, { kind, clip }) {
+    if(kind === "key") {
+        clip.play();
+        return;
+    }
+
+    if(clip.currentFrame !== 1) {
+        return;
+    }
+
+    if(kind === "hard") {
+        startClips(game, clip.getPart("hardPuffleOIdle"));
+        return;
+    }
+
+    clip.getPart("puffleOIdle")?.play();
+}
+
+function isGateParked({ currentLevel }, clip) {
+    return currentLevel != null && clip === currentLevel.gate && (clip.currentFrame === 1 || clip.currentFrame === clip.totalFrames);
+}
+
+export function createInstructions(game) {
+    const clip = newPart(game, "ui.InstructionsScreen");
+    clip.stop();
+    makeButton(clip.getPart("playButton"), () => {
+        game.ui.gameFrame.getPart("closeButton").visible = true;
+        clip.detach();
+    });
+
+    for(const name of TEXTS.map((text) => `instructions_${text}_text`)) {
+        clip.getPart(name).text = localize(name);
+    }
+
+    return clip;
+}
+
+export function showInstructions(game) {
+    game.ui.gameFrame.getPart("closeButton").visible = false;
+    game.main.attachClip(game.ui.instructions);
+    raiseGameFrame(game);
 }

@@ -1,5 +1,5 @@
 import { frameOffset, TAP_FRAMES } from "./pufflelaunchCannon.js";
-import { findAngle, findDistance, motionX, motionY } from "./pufflelaunchPhysics.js";
+import { findAngle, findDistance, motionX, motionY } from "./pufflelaunchHelper.js";
 import { LEFT, RIGHT, SPACE } from "../../../../../shared/game/scenes/games/keys.js";
 
 const BLUR_MAX = 20;

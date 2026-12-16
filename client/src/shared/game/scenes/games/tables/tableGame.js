@@ -1,6 +1,5 @@
 import { BaseScene } from '../../baseScene.js';
 
-// widget flow shared by every table game: seats, turns, quitting
 export class TableGameScene extends BaseScene {
 	constructor(key) {
 		super(key);

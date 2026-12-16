@@ -1,6 +1,6 @@
 import { fishFlees, grayfishFlees, hazardHit } from "./icefishingFish.js";
 import { gameOver } from "./icefishingMenus.js";
-import { find, mouseY, setText } from "./icefishingState.js";
+import { find, mouseY, setText } from "./icefishingGame.js";
 
 export function catchFish(scene) {
     scene.gameState.fishCaught++;

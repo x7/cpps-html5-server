@@ -1,7 +1,7 @@
 import { SenseiScene as SharedSenseiScene } from "../../../../../shared/game/scenes/games/cardjitsu/sensei.js";
 import { getColorTint } from "../../../penguin/penguinClothing";
 import { hideRoom, showRoom } from "../gameHelper";
-import { sendGetNinjaPacket, sendJoinMatchPacket, sendJoinSenseiPacket, sendLeaveMatchPacket } from "../../../../network/packets/world/waddlePacket";
+import { sendGetNinjaPacket, sendJoinMatchPacket, sendJoinSenseiPacket, sendLeaveMatchPacket, sendVisitSenseiPacket } from "../../../../network/packets/world/waddlePacket";
 import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket";
 import { SCENE_GAME_SENSEI, SCENE_ROOM_DOJO } from "../../sceneNames";
 
@@ -20,6 +20,10 @@ export class SenseiScene extends SharedSenseiScene {
 
     getPlayerColor() {
         return getColorTint(this.getClient().getColor());
+    }
+
+    leaveRoom() {
+        sendVisitSenseiPacket();
     }
 
     requestNinja() {
@@ -43,6 +47,7 @@ export class SenseiScene extends SharedSenseiScene {
     }
 
     rejoinRoom() {
+        this.getClient().setCurrentRoom(null);
         sendJoinRoomPacket(SCENE_ROOM_DOJO);
     }
 

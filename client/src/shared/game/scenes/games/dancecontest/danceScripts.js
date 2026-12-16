@@ -1,16 +1,22 @@
-import { getText } from "../timeline/timelineGameHelper.js";
-import { getClip } from "../timeline/player/missingClip.js";
-import { startMusic } from "./danceHelper.js";
-import { PENGUIN_PARTS } from "./danceMoves.js";
-import { clickMenu, clickOption, loadNextMenu } from "./danceMenu.js";
-import { QUALITY_LOW, QUALITY_MEDIUM, QUALITY_HIGH, DIRECTION_LEFT, DIRECTION_RIGHT } from "./danceAnim.js";
-import { createEngine, destroy, enterFrame, getQualityMode, handleSongSelect, setQualityMode, setSong, startSong } from "./danceGame.js";
-import { showStats } from "./danceResults.js";
-import { SONGS } from "./danceSongs.js";
+import Phaser from "phaser";
 import movieNames from "../../../gamedata/games/dancecontest/movieNames.json";
+import { getClip } from "../timeline/player/missingClip.js";
+import { getText } from "../timeline/timelineGameHelper.js";
+import { createEngine, destroy, enterFrame, getQualityMode, handleSongSelect, setQualityMode, setSong, startSong, showStats } from "./danceGame.js";
+import { COLOURS, SONGS, startMusic } from "./danceHelper.js";
+import { clickMenu, clickOption, loadNextMenu } from "./danceMenus.js";
+import { PENGUIN_PARTS } from "./danceMoves.js";
 
-const RECORDS_SHOWN = 4;
-const FIRST_MEMBER_SONG = 3;
+const LIGHT_COLOURS = {
+    1: [COLOURS.offWhite, COLOURS.white, COLOURS.offWhite],
+    2: [COLOURS.white, COLOURS.green, COLOURS.yellow],
+    3: [COLOURS.green, COLOURS.yellow, COLOURS.lightOrange],
+    4: [COLOURS.yellow, COLOURS.lightOrange, COLOURS.darkOrange],
+    5: [COLOURS.lightOrange, COLOURS.darkOrange, COLOURS.red],
+    6: [COLOURS.darkOrange, COLOURS.red, COLOURS.darkOrange],
+    8: [COLOURS.darkOrange, COLOURS.red, COLOURS.magenta],
+    10: [COLOURS.magenta, COLOURS.purple, COLOURS.darkBlue]
+};
 
 function colourPenguin(clip, game, parts) {
     for(const part of parts) {
@@ -99,10 +105,10 @@ const MENU_SCRIPTS = {
 function showRecords(firstRecord) {
     return (clip, game) => {
         const { currentSong } = game.engine;
-        getClip(clip, "badge").visible = currentSong >= FIRST_MEMBER_SONG;
-        for(let position = 0; position < RECORDS_SHOWN; position++) {
+        getClip(clip, "badge").visible = currentSong >= 3;
+        for(let position = 0; position < 4; position++) {
             const song = SONGS[(currentSong + firstRecord + position) % SONGS.length];
-            getClip(clip, `disk${RECORDS_SHOWN - position}_mc.label_mc`).setTint(song.recordColour);
+            getClip(clip, `disk${4 - position}_mc.label_mc`).setTint(song.recordColour);
         }
     };
 }
@@ -140,11 +146,11 @@ const SONG_SCRIPTS = {
 
 function showQuality(clip, game) {
     const quality = getQualityMode(game.engine);
-    if(quality === QUALITY_LOW) {
+    if(quality === "low") {
         return;
     }
 
-    getClip(clip, "movie").gotoAndStop(quality === QUALITY_HIGH ? "high" : "low");
+    getClip(clip, "movie").gotoAndStop(quality === "high" ? "high" : "low");
 }
 
 export const FRAME_SCRIPTS = {
@@ -186,13 +192,123 @@ export const BUTTON_SCRIPTS = {
     menuBackground: clickButton("screen"),
     secretDifficulty: clickButton("secret"),
     continueButtons: clickButton("continue"),
-    nextSong: (clip, game) => handleSongSelect(game.engine, DIRECTION_RIGHT),
-    previousSong: (clip, game) => handleSongSelect(game.engine, DIRECTION_LEFT),
-    mediumQuality: qualityButton(QUALITY_MEDIUM, "low"),
-    lowQuality: qualityButton(QUALITY_LOW, "low"),
-    highQuality: qualityButton(QUALITY_HIGH, "high"),
+    nextSong: (clip, game) => handleSongSelect(game.engine, "right"),
+    previousSong: (clip, game) => handleSongSelect(game.engine, "left"),
+    mediumQuality: qualityButton("medium", "low"),
+    lowQuality: qualityButton("low", "low"),
+    highQuality: qualityButton("high", "high"),
     exit: (clip, game) => destroy(game.engine),
     option: pickOption
 };
 
 export const MOUSE_CLIPS = movieNames.buttons.option.map(String);
+
+export function setLightColours(animation, colours) {
+    const lights = getClip(animation.movie, "background.lights");
+    getClip(lights, "ambience").setTint(colours[1]);
+    getClip(lights, "animation.light1").setTint(colours[1]);
+    getClip(lights, "animation.light2").setTint(colours[2]);
+    getClip(lights, "animation.light3").setTint(colours[0]);
+}
+
+function frameAt(total, fraction) {
+    return Math.round(total * fraction);
+}
+
+export function updateBackground(animation) {
+    const engine = animation.engine;
+    const lights = getClip(animation.movie, "background.lights");
+    if(animation.qualityMode !== "high") {
+        lights.visible = false;
+        return;
+    }
+
+    lights.visible = true;
+    const bar = SONGS[engine.currentSong].millisPerBar;
+    const elapsed = engine.elapsedTimeMillis;
+    const speakerFrame = frameAt(getClip(animation.movie, "background.speakerLeft.animation").totalFrames, elapsed % (bar / 2) / bar * 2);
+    getClip(animation.movie, "background.speakerLeft.animation").gotoAndStop(speakerFrame);
+    getClip(animation.movie, "background.speakerRight.animation").gotoAndStop(speakerFrame);
+
+    const beams = getClip(lights, "animation");
+    beams.gotoAndStop(frameAt(beams.totalFrames, elapsed % (bar * 2) / bar / 2));
+    setLightColours(animation, LIGHT_COLOURS[engine.currentMultiplier]);
+    drawLightTrail(animation, lights, beams);
+}
+
+function drawLightTrail(animation, lights, beams) {
+    const buffer = lightBuffer(animation);
+    if(!beams.removed) {
+        const inner = beams.inner;
+        inner.setScale(2);
+        inner.setAlpha(0.45);
+        buffer.draw(inner, 0, 0);
+        inner.setScale(1);
+        inner.setAlpha(1);
+    }
+
+    buffer.erase(animation.fadeRect, 0, 0);
+    buffer.render();
+    if(getClip(lights, "buffer").removed) {
+        lights.createEmpty("buffer", 100).inner.add(buffer);
+    }
+}
+
+function lightBuffer(animation) {
+    const scene = animation.engine.scene;
+    if(animation.lightBuffer == null || animation.lightBuffer.scene == null) {
+        animation.lightBuffer = scene.make.renderTexture({ x: 0, y: 0, width: scene.scale.width, height: scene.scale.height, add: false });
+        animation.lightBuffer.setOrigin(0, 0);
+        animation.lightBuffer.setScale(0.5);
+    }
+
+    if(animation.fadeRect == null) {
+        animation.fadeRect = new Phaser.GameObjects.Rectangle(scene, 0, 0, scene.scale.width, scene.scale.height, 0xffffff, 0.05);
+        animation.fadeRect.setOrigin(0, 0);
+    }
+
+    return animation.lightBuffer;
+}
+
+export function updateDancefloor(animation) {
+    const engine = animation.engine;
+    const slow = animation.qualityMode !== "high";
+    let colour = Math.round(engine.currentTimeMillis / (slow ? 2000 : 500)) % 3;
+    if(colour === animation.lastColour) {
+        return;
+    }
+
+    animation.lastColour = colour;
+    const frames = dancefloorFrames(engine);
+    const floor = getClip(animation.movie, "background.dancefloor");
+    for(let column = 0; column < 6; column++) {
+        for(let row = 0; row < 5; row++) {
+            colour = nextFloorColour(colour, frames.length);
+            getClip(floor, `light${row}${column}`).gotoAndStop(frames[colour]);
+        }
+    }
+}
+
+function nextFloorColour(colour, count) {
+    let result = colour <= count ? colour + 1 : 0;
+    if(Math.floor(Math.random() * 10) % 4 === 0) {
+        result = result <= count ? result + 1 : 0;
+    }
+
+    return result;
+}
+
+function dancefloorFrames(engine) {
+    const multiplier = engine.currentMultiplier;
+    const limit = engine.isDancing ? Math.min(multiplier, 6) : 6;
+    if(limit < 6) {
+        return [multiplier, multiplier + 1, multiplier + 2];
+    }
+
+    const result = [];
+    for(let i = 0; i < limit; i++) {
+        result.push(Math.round(Math.random() * 1000) % limit + 2);
+    }
+
+    return result;
+}

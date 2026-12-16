@@ -1,7 +1,7 @@
 import { random } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
-import { FRUIT_HEAL, FRUIT_SOUNDS, GROUND_Y, NORMAL } from "./smoothiesmashData.js";
+import { FRUIT_SOUNDS, GROUND_Y, NORMAL } from "./smoothiesmashData.js";
 import { addItem, destroyItem, getArt, getDistance, isFinished, playEffect, setMain, setSub, syncItem } from "./smoothiesmashHelper.js";
-import { addCombo, changeHealth, fillRecipe, hurtPlayer, loseCombo } from "./smoothiesmashRules.js";
+import { addCombo, changeHealth, fillRecipe, hurtPlayer, loseCombo } from "./smoothiesmashGame.js";
 import { bumpTreadmill } from "./smoothiesmashHud.js";
 import { splash } from "./smoothiesmashEffects.js";
 import { bouncePlayer, knockPlayer } from "./smoothiesmashPlayer.js";
@@ -52,7 +52,7 @@ function squish(game, fruit) {
 
     game.bounced = true;
     game.bounceType = "fruit";
-    changeHealth(game, FRUIT_HEAL);
+    changeHealth(game, 2);
 }
 
 function forEachFruit(game, action) {

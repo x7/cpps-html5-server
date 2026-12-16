@@ -7,8 +7,6 @@ export const PENGUIN_START_X = 783;
 export const PENGUIN_Y = 691;
 export const HOLD_FRAME_LIMIT = 6;
 export const GROUNDED = 1000;
-const SHIELD_SECONDS = 15;
-const SHIELD_WARNING_SECONDS = 5;
 const CRY_FRAMES = { 5: 6, 6: 4 };
 
 function setShieldTint({ player }, isTinted) {
@@ -48,14 +46,14 @@ export function updateShield(scene, delta) {
     }
 
     game.shieldTime += delta / 1000;
-    const timeLeft = SHIELD_SECONDS - Math.ceil(game.shieldTime);
+    const timeLeft = 15 - Math.ceil(game.shieldTime);
     if(timeLeft <= 0 || game.tryAgainFrame > 0 || game.levelUpFrame > 0) {
         game.shieldActive = false;
         updatePenguin(scene);
         return;
     }
 
-    if(timeLeft <= SHIELD_WARNING_SECONDS) {
+    if(timeLeft <= 5) {
         setShieldTint(scene, game.shieldTime % 1 < 0.5);
     }
 }

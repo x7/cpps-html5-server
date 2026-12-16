@@ -1,6 +1,5 @@
 import { getLocaleText } from "../movie/moviePlayer.js";
-import { levelUp } from "./icefishingLoop.js";
-import { fillText, find, hide, setText, yOffset } from "./icefishingState.js";
+import { levelUp, fillText, find, hide, setText, yOffset } from "./icefishingGame.js";
 
 export function gameOver(scene) {
     const state = scene.gameState;

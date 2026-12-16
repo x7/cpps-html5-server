@@ -1,45 +1,6 @@
+import blueprintTexts from "../../../gamedata/games/pufflelaunch/blueprintTexts.json";
 import { getLocaleText } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
-import { findAngle, findDistance, motionX, motionY } from "./pufflelaunchPhysics.js";
-
-const BLUEPRINT_TEXTS = [
-    {
-        fromReward: 11,
-        texts: {
-            "blueprint.slomotxt": "txt_slomo",
-            "art.gamecompletetxt": "txt_gamecomplete",
-            "blueprint.besttimetxt": "txt_besttime"
-        }
-    },
-    {
-        fromReward: 10,
-        texts: {
-            "blueprint.dareturbotxt": "txt_dareturbo",
-            "blueprint.besttimetxt": "txt_besttime"
-        }
-    },
-    {
-        fromReward: 7,
-        texts: {
-            "blueprint.timetrialtxt": "txt_timetrial",
-            "blueprint.theclocktxt": "txt_theclock",
-            "blueprint.besttimetxt": "txt_besttime"
-        }
-    },
-    {
-        fromReward: 4,
-        texts: {
-            "blueprint.buildcannonepictxt": "txt_buildcannonepic",
-            "blueprint.nextparttxt": "txt_nextpart"
-        }
-    },
-    {
-        fromReward: 1,
-        texts: {
-            "blueprint.buildcannontxt": "txt_buildcannon",
-            "blueprint.nextparttxt": "txt_nextpart"
-        }
-    }
-];
+import { findAngle, findDistance, motionX, motionY } from "./pufflelaunchHelper.js";
 
 const TIME_GOALS = { 7: "time1", 8: "time2", 9: "time3" };
 
@@ -53,11 +14,11 @@ const REWARD_ACHIEVEMENTS = {
     11: "turbo3"
 };
 
-export function localize(clip, path, id) {
+function localize(clip, path, id) {
     clip?.child(path)?.setText(getLocaleText(id));
 }
 
-export function formatTime(seconds, spaced) {
+function formatTime(seconds, spaced) {
     const minuteN = Math.floor(seconds / 60);
     const secondN = seconds - minuteN * 60;
     if(!spaced) {
@@ -269,7 +230,7 @@ export class Menus {
 
         this.icons?.child("blueprint")?.gotoAndStop(game.targetRewardN);
         this.rewardPopupOpen = true;
-        const stage = BLUEPRINT_TEXTS.find((entry) => game.targetRewardN >= entry.fromReward);
+        const stage = blueprintTexts.find((entry) => game.targetRewardN >= entry.fromReward);
         for(const [path, id] of Object.entries(stage.texts)) {
             localize(this.icons, path, id);
         }

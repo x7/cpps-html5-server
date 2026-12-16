@@ -1,7 +1,7 @@
 import { stopMusic } from "../movie/movieGameHelper.js";
-import { TASK_STAMPS } from "./aquagrabberStamps.js";
 import { getLocaleText, localizeText, random } from "../movie/moviePlayer.js";
-import { blowDots, dotTick } from "./aquagrabberPuffy.js";
+import { blowDots, dotTick } from "./aquagrabberCreatures.js";
+import { TASK_STAMPS } from "./aquagrabberHelper.js";
 
 const CONSOLE = "art.consoleGeneral.console";
 const KRAKEN_WAIT = 300;

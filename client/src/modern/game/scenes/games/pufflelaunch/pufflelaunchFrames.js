@@ -1,7 +1,7 @@
 import { getLocaleText, resolvePath } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
 import { ROOM_IDS } from "./pufflelaunchGame.js";
-import { random } from "./pufflelaunchPhysics.js";
-import { PUFFLE_COLORS } from "./pufflelaunchSave.js";
+import { random } from "./pufflelaunchHelper.js";
+import { PUFFLE_COLORS } from "./pufflelaunchProgress.js";
 
 export const OPS = {
     call: (clip, path, chain, method, values) => findObject(clip, path, chain)?.[method]?.(...values),

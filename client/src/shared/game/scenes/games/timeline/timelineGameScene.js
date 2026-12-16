@@ -1,5 +1,5 @@
 import { BaseScene } from "../../baseScene.js";
-import { useReadableNames } from "../movie/movieNames.js";
+import { useReadableNames } from "../movie/movieGameHelper.js";
 import { clickTarget, createTimelineGame, preloadTimeline, releaseTimeline, setTargetState, trackPointer } from "./timelineGameHelper.js";
 import { createRoot, runActions, tickTimeline } from "./player/timelinePlayer.js";
 

@@ -1,10 +1,4 @@
-import { getPowerSpot } from "./cardjitsuLayout.js";
-import { isBlock, isDiscard, isLowestWins, isSwap, isValueChange } from "./cardjitsuPowerTypes.js";
-import { tweenClip } from "./cardjitsuTween.js";
-
-const MOVE_DURATION = 1;
-const ARRANGE_DURATION = 0.25;
-const MOVE_MS = MOVE_DURATION * 1000;
+import { tweenClip } from "./cardjitsuHelper.js";
 
 export class PowerController {
     constructor(engine, sequence, world) {
@@ -61,7 +55,7 @@ export class PowerController {
     moveFromPick(power, target) {
         this.sequence.addFunction(() => this.createPower(power, { name: "pick", seat: power.owner }));
         this.sequence.addFunction(() => this.movePowerTo(power, target));
-        this.sequence.addDelay(MOVE_MS);
+        this.sequence.addDelay(1000);
     }
 
     arrangeBoth(first, second) {
@@ -82,7 +76,7 @@ export class PowerController {
 
             this.sequence.addFunction(() => this.createPower(power, { name: "pick", seat: power.owner }));
             this.sequence.addFunction(() => this.movePowerTo(power, top, true));
-            this.sequence.addDelay(MOVE_MS);
+            this.sequence.addDelay(1000);
             this.sequence.addFunction(() => this.removePower(power));
         });
     }
@@ -98,7 +92,7 @@ export class PowerController {
     changeValues() {
         this.each((power) => isValueChange(power.pow) && this.round === power.round, (power) => {
             this.sequence.addFunction(() => this.movePowerTo(power, { name: "pick", seat: power.receiver }));
-            this.sequence.addDelay(MOVE_MS);
+            this.sequence.addDelay(1000);
             power.used = true;
             this.sequence.addFunction(() => this.arrangePowers({ name: "pick", seat: power.receiver }));
         });
@@ -114,7 +108,7 @@ export class PowerController {
                 this.sequence.addFunction(() => this.movePowerTo(power, { name: "pick", seat: power.receiver }));
             }
 
-            this.sequence.addDelay(MOVE_MS);
+            this.sequence.addDelay(1000);
             power.used = true;
             this.arrangeBoth({ name: "top", seat: 2 }, { name: "pick", seat: power.receiver });
         });
@@ -151,8 +145,7 @@ export class PowerController {
         const depth = this.mc.nextLayer;
         const position = this.getNextSpot(target, false);
         power.mc = this.mc.attach("power", "pow_" + depth, depth);
-        power.mc.x = position.x;
-        power.mc.y = position.y;
+        power.mc.setPosition(position.x, position.y);
         power.mc.gotoAndStop(power.pow);
         power.loc = target;
         this.slotsOf(target).push(power);
@@ -161,7 +154,7 @@ export class PowerController {
     movePowerTo(power, target, last) {
         const position = this.getNextSpot(target, last);
         if(position != null) {
-            tweenClip(this.engine.scene, power.mc, MOVE_DURATION, { x: position.x, y: position.y });
+            tweenClip(this.engine.scene, power.mc, 1, { x: position.x, y: position.y });
         }
 
         this.removeFromSlot(power, power.loc);
@@ -201,14 +194,14 @@ export class PowerController {
     getNextSpot(target, last) {
         const length = this.slotsOf(target).length;
         if(!last) {
-            return getPowerSpot(target, length);
+            return getSpot(target, length);
         }
 
         if(length === 0) {
             return null;
         }
 
-        return getPowerSpot(target, length - 1);
+        return getSpot(target, length - 1);
     }
 
     removeFromSlot(power, target) {
@@ -226,8 +219,53 @@ export class PowerController {
         }
 
         this.slotsOf(target).forEach((power, index) => {
-            const position = getPowerSpot(target, index);
-            tweenClip(this.engine.scene, power.mc, ARRANGE_DURATION, { x: position.x, y: position.y });
+            const position = getSpot(target, index);
+            tweenClip(this.engine.scene, power.mc, 0.25, { x: position.x, y: position.y });
         });
     }
+}
+
+function getSpot({ name, seat }, index) {
+    if(name === "pick") {
+        return { x: seat === 0 ? 250 : 450, y: 110 - index * 40 };
+    }
+
+    if(seat === 2) {
+        return { x: 358, y: 60 + index * 40 };
+    }
+
+    return { x: seat === 0 ? 205 : 475, y: 35 + index * 40 };
+}
+
+function isLowestWins(type) {
+    return type === 1;
+}
+
+function isValueChange(type) {
+    return type === 2 || type === 3;
+}
+
+function isDiscard(type) {
+    const discardsOne = type >= 4 && type <= 12;
+    const discardsColour = type >= 19 && type <= 24;
+
+    return discardsOne || discardsColour;
+}
+
+function isBlock(type) {
+    return getBlockedElement(type) != null;
+}
+
+export function getBlockedElement(type) {
+    const blockedElements = { 13: "s", 14: "f", 15: "w" };
+
+    return blockedElements[type];
+}
+
+function isSwap(type) {
+    return type >= 16 && type <= 18;
+}
+
+export function startsNextRound(type) {
+    return isLowestWins(type) || isValueChange(type) || isBlock(type);
 }

@@ -1,14 +1,6 @@
 import levelData from "../../../gamedata/games/thinice/levels.json";
 import { drawBlock, drawPlayer, drawTile, playSound, recordMotion, showScreen, smoothMotion, updateArrows, updateHud } from "./thiniceHelper.js";
-import { buildLevel, openSecretArea, resetLevel, setBlock, setPlayer, setTile } from "./thiniceLevel.js";
-import { TILES, UNDER_KEY } from "./thiniceTiles.js";
-
-const MOVE_COOLDOWN = 4;
-const SLIDE_COOLDOWN = 3;
-const BAG_POINTS = 100;
-const TIME_POINTS = 6;
-const TICKS_PER_COUNTDOWN = 24;
-const MAX_FRAMES_PER_UPDATE = 5;
+import { buildLevel, openSecretArea, resetLevel, setBlock, setPlayer, setTile, TILES, UNDER_KEY } from "./thiniceLevel.js";
 
 const { rules, board, directions, hiddenPosition } = levelData;
 const directionNames = Object.keys(directions);
@@ -175,7 +167,7 @@ function enterExit(scene) {
     scoreLevel(scene);
     addTotals(game);
     if(game.level === rules.lastLevel) {
-        game.timeBonus = game.solved === rules.lastLevel ? game.countdown * TIME_POINTS : 0;
+        game.timeBonus = game.solved === rules.lastLevel ? game.countdown * 6 : 0;
         endGame(scene);
 
         return true;
@@ -235,7 +227,7 @@ function startMove(scene, direction) {
     }
 
     meltCurrentTile(scene);
-    game.moveCooldown = MOVE_COOLDOWN;
+    game.moveCooldown = 4;
     game.targetX += directions[direction].x * rules.moveSpeed;
     game.targetY += directions[direction].y * rules.moveSpeed;
 }
@@ -267,7 +259,7 @@ function slideBlock(game) {
 
     game.blockTargetX += directions[slideDirection].x * rules.moveSpeed;
     game.blockTargetY += directions[slideDirection].y * rules.moveSpeed;
-    game.slideCooldown = SLIDE_COOLDOWN;
+    game.slideCooldown = 3;
 }
 
 function moveBlock(scene) {
@@ -292,7 +284,7 @@ function moveBlock(scene) {
 }
 
 function updateScore(game) {
-    const bagPoints = (game.bags + game.totalBags) * BAG_POINTS;
+    const bagPoints = (game.bags + game.totalBags) * 100;
     game.score = game.melted + game.totalMelted + game.solvedPoints + bagPoints + game.firstTryPoints + game.timeBonus;
 
     const missing = game.score - game.shownScore;
@@ -307,7 +299,7 @@ function updateCountdown(game) {
     }
 
     game.countdownFrame++;
-    if(game.countdownFrame > TICKS_PER_COUNTDOWN) {
+    if(game.countdownFrame > 24) {
         game.countdownFrame = 0;
         game.countdown--;
     }
@@ -348,7 +340,7 @@ export function updateGame(scene, delta) {
     }
 
     scene.unplayedTime += delta;
-    for(let i = 0; i < MAX_FRAMES_PER_UPDATE && scene.unplayedTime >= FRAME_DURATION; i++) {
+    for(let i = 0; i < 5 && scene.unplayedTime >= FRAME_DURATION; i++) {
         scene.unplayedTime -= FRAME_DURATION;
         recordMotion(scene);
         if(scene.playing) {

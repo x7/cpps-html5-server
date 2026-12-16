@@ -1,8 +1,13 @@
-import { state, tileCol, up } from "./pufflerescueClips.js";
-
-const SCREEN_WIDTH = 760;
-const SCREEN_HEIGHT = 480;
 const TILE_SIZE = 50;
+
+export const STEPS = {
+    up: { x: 0, y: -1 },
+    down: { x: 0, y: 1 },
+    left: { x: -1, y: 0 },
+    right: { x: 1, y: 0 }
+};
+
+const TINT_KEYS = ["tintRed", "tintGreen", "tintBlue"];
 
 export function getTilesAround(columns, rows) {
     const tiles = [];
@@ -90,7 +95,7 @@ export function isOffScreen(clip, visiblePart) {
     const x = clip.x + gameplay?.x;
     const y = clip.y + gameplay?.y;
 
-    return x < visiblePart - TILE_SIZE || x > SCREEN_WIDTH - visiblePart || y < visiblePart - TILE_SIZE || y > SCREEN_HEIGHT - visiblePart;
+    return x < visiblePart - TILE_SIZE || x > 760 - visiblePart || y < visiblePart - TILE_SIZE || y > 480 - visiblePart;
 }
 
 export function cullArt(context, clip, visiblePart, visibleFrame = "show") {
@@ -110,4 +115,41 @@ export function cullArt(context, clip, visiblePart, visibleFrame = "show") {
 
 export function numberOr(value) {
     return Number.isFinite(value) ? value : 0;
+}
+
+export function up(clip, count) {
+    let current = clip;
+    for(let i = 0; i < count; i++) {
+        current = current?.parent;
+    }
+
+    return current;
+}
+
+export function moveBy(clip, x, y) {
+    clip.x += x;
+    clip.y += y;
+}
+
+export function resetTint(target, light) {
+    if(target == null) {
+        return;
+    }
+
+    target.vars.tintLight = light;
+    target.vars.tintLightG = light;
+    for(const key of TINT_KEYS) {
+        target.vars[key] = 100;
+        target.vars[`${key}G`] = 100;
+    }
+
+    target.vars.tinting = false;
+}
+
+export function state(context) {
+    return context.scene.gameState;
+}
+
+export function tileCol(game, x, offset = 0) {
+    return Math.floor((x + offset) / game.tileSize);
 }

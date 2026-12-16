@@ -1,14 +1,9 @@
-import { Timer } from "./pufflescapeClock.js";
-import { newPart, placePart } from "./pufflescapeParts.js";
+import { playEffect } from "./pufflescapeEffects.js";
+import { newPart, placePart } from "./pufflescapeHelper.js";
 import { b2Body, placeOnBody } from "./pufflescapePhysics.js";
-import { setSkinGlow } from "./pufflescapeSkin.js";
-import { playEffect } from "./pufflescapeSounds.js";
+import { setSkinGlow } from "./pufflescapePuffle.js";
 
-const GLOW_DELAY = 16;
-const PULSE_DELAY = 10000;
 const PULSE_GLOW = 1.2;
-const ARROW_HISTORY = 30;
-const ARROW_FRAMES = 12;
 
 export function createHud(game) {
     return {
@@ -17,9 +12,9 @@ export function createHud(game) {
         elements: [],
         overlay: null,
         forceArrows: [],
-        glowTimer: new Timer(game, GLOW_DELAY, 30, () => brightenBodies(game)),
-        fadeTimer: new Timer(game, GLOW_DELAY, 60, () => fadeBodies(game)),
-        pulseTimer: new Timer(game, PULSE_DELAY, 0, () => pulseBodies(game))
+        glowTimer: new Timer(game, 16, 30, () => brightenBodies(game)),
+        fadeTimer: new Timer(game, 16, 60, () => fadeBodies(game)),
+        pulseTimer: new Timer(game, 10000, 0, () => pulseBodies(game))
     };
 }
 
@@ -138,11 +133,111 @@ function updateForceArrow(arrow) {
 
     const forceX = forces.reduce((total, force) => total + force.x, 0) / forces.length;
     const forceY = forces.reduce((total, force) => total + force.y, 0) / forces.length;
-    if(forces.length > ARROW_HISTORY) {
+    if(forces.length > 30) {
         forces.shift();
     }
 
     placeOnBody(clip, body);
     clip.angle = Math.atan2(forceY, forceX) / (Math.PI * 2) * 360;
-    art.gotoAndStop(Math.min(Math.floor(Math.hypot(forceX, forceY) * 4), ARROW_FRAMES));
+    art.gotoAndStop(Math.min(Math.floor(Math.hypot(forceX, forceY) * 4), 12));
+}
+
+export class Timer {
+    constructor(game, delay, repeatCount, onTick, onComplete) {
+        this.game = game;
+        this.delay = delay;
+        this.repeatCount = repeatCount;
+        this.onTick = onTick;
+        this.onComplete = onComplete;
+        this.currentCount = 0;
+        this.running = false;
+        this.nextAt = 0;
+    }
+
+    start() {
+        if(this.running) {
+            return;
+        }
+
+        this.running = true;
+        this.nextAt = this.game.now + this.delay;
+        this.game.timers.add(this);
+    }
+
+    stop() {
+        this.running = false;
+        this.game.timers.delete(this);
+    }
+
+    reset() {
+        this.stop();
+        this.currentCount = 0;
+    }
+
+    restart() {
+        this.reset();
+        this.start();
+    }
+
+    get progress() {
+        return this.currentCount / this.repeatCount;
+    }
+
+    fire() {
+        this.currentCount++;
+        this.nextAt += this.delay;
+        this.onTick?.();
+        if(this.repeatCount > 0 && this.currentCount >= this.repeatCount && this.running) {
+            this.stop();
+            this.onComplete?.();
+        }
+    }
+}
+
+export function getTime(game) {
+    return Math.floor(game.now);
+}
+
+export function setFrameRate(game, frameRate) {
+    if(game.frameRate === frameRate) {
+        return;
+    }
+
+    game.frameRate = frameRate;
+    game.nextFrameAt = game.now + 1000 / frameRate;
+}
+
+function getNextTimer(game) {
+    let nextTimer = null;
+    for(const timer of game.timers) {
+        if(nextTimer == null || timer.nextAt < nextTimer.nextAt) {
+            nextTimer = timer;
+        }
+    }
+
+    return nextTimer;
+}
+
+export function runClock(game, delta, onFrame) {
+    game.clock += Math.min(delta, 250);
+    for(let i = 0; i < 400; i++) {
+        const timer = getNextTimer(game);
+        const isFrame = timer == null || game.nextFrameAt <= timer.nextAt;
+        const eventTime = isFrame ? game.nextFrameAt : timer.nextAt;
+        if(eventTime > game.clock) {
+            return;
+        }
+
+        game.now = eventTime;
+        if(!isFrame) {
+            timer.fire();
+            continue;
+        }
+
+        game.nextFrameAt += 1000 / game.frameRate;
+        onFrame();
+    }
+
+    game.now = game.clock;
+    game.nextFrameAt = game.clock + 1000 / game.frameRate;
 }

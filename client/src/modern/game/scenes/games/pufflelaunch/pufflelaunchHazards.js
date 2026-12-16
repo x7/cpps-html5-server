@@ -1,8 +1,7 @@
 import { obstacles } from "../../../gamedata/games/pufflelaunch/levelItems.json";
 import { hitTest } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
-import { restart } from "./pufflelaunchClips.js";
-import { GameplayObstacle } from "./pufflelaunchObstacles.js";
-import { findAngle, motionX, motionY, random } from "./pufflelaunchPhysics.js";
+import { restart, findAngle, motionX, motionY, random } from "./pufflelaunchHelper.js";
+import { GameplayObstacle } from "./pufflelaunchItems.js";
 
 const SLIDE_DOWN = { axis: "y", distance: 240, startsAt: 2 };
 const SLIDE_RIGHT = { axis: "x", distance: 240, startsAt: 2 };

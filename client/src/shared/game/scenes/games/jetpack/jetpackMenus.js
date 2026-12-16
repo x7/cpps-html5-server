@@ -1,7 +1,7 @@
 import { createSound, loadGroups, playMusicClips, releaseGroups, stopAllSounds, stopMusic } from "../movie/movieGameHelper.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
-import { named, sendStamp } from "./jetpackState.js";
-import { STAMPS } from "./jetpackStamps.js";
+import { named, sendStamp } from "./jetpackGame.js";
+import { STAMPS } from "./jetpackEffects.js";
 
 function prefetchLevel(scene) {
     const state = scene.gameState;

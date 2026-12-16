@@ -1,10 +1,8 @@
-import { createCollectable } from "./pufflescapeCollect.js";
+import { createCollectable, createWater, createZone } from "./pufflescapeCollect.js";
 import { setHudOverlay } from "./pufflescapeHud.js";
-import { addJoint } from "./pufflescapeJoints.js";
-import { newPart, placePart } from "./pufflescapeParts.js";
-import { b2Body, createMovingBody, createPolygonBody, createStaticBody, toMeters } from "./pufflescapePhysics.js";
-import { createSkin } from "./pufflescapeSkin.js";
-import { createWater, createZone } from "./pufflescapeZones.js";
+import { addJoint, b2Body, createMovingBody, createPolygonBody, createStaticBody, toMeters } from "./pufflescapePhysics.js";
+import { newPart, placePart } from "./pufflescapeHelper.js";
+import { createSkin } from "./pufflescapePuffle.js";
 
 const GOAL_KINDS = ["goal", "sectionGoal", "finalGoal"];
 const BODY_TYPES = { static: b2Body.b2_staticBody, dynamic: b2Body.b2_dynamicBody, kinematic: b2Body.b2_kinematicBody };

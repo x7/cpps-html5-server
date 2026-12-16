@@ -1,4 +1,18 @@
-import { named } from "./jetpackState.js";
+import { named } from "./jetpackGame.js";
+
+export const TILES = {
+    empty: 1,
+    fuel: 2,
+    coin: 3,
+    bigCoin: 4,
+    life: 5,
+    windLeft: 6,
+    windRight: 7,
+    coinInLeftWind: 10,
+    coinInRightWind: 11,
+    ledge: 14,
+    firstDanger: 15
+};
 
 export function buildMap(scene) {
     const game = scene.gameState.myGame;
@@ -171,4 +185,32 @@ function showHazard(scene, row, column) {
     hazard.x = column * game.tileSize2;
     hazard.y = row * game.tileSize2;
     game.tilelist2.push(cell);
+}
+
+export function getWind(tile) {
+    if(tile === TILES.windLeft || tile === TILES.coinInLeftWind) {
+        return -8;
+    }
+
+    if(tile === TILES.windRight || tile === TILES.coinInRightWind) {
+        return 8;
+    }
+
+    return 0;
+}
+
+export function getCollectedTile(tile) {
+    if(tile === TILES.coinInLeftWind) {
+        return { tile: TILES.windLeft, frame: TILES.windLeft };
+    }
+
+    if(tile === TILES.coinInRightWind) {
+        return { tile: TILES.windRight, frame: TILES.windLeft };
+    }
+
+    return { tile: TILES.empty, frame: TILES.empty };
+}
+
+export function canCollect(tile) {
+    return [TILES.fuel, TILES.coin, TILES.bigCoin, TILES.life, TILES.coinInLeftWind, TILES.coinInRightWind].includes(tile);
 }

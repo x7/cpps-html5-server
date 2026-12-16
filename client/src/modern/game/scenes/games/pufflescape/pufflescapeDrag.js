@@ -1,12 +1,9 @@
-import { Timer } from "./pufflescapeClock.js";
+import { Timer, addForceArrow } from "./pufflescapeHud.js";
 import { createPoof } from "./pufflescapeEffects.js";
-import { addForceArrow } from "./pufflescapeHud.js";
 import { b2Body, b2FilterData, b2Math, b2MouseJointDef, CATEGORY_DYNAMIC, PIXELS_PER_METER, STEP_DURATION, toMeters } from "./pufflescapePhysics.js";
-import { resetGlow, setSkinGlow } from "./pufflescapeSkin.js";
+import { resetGlow, setSkinGlow } from "./pufflescapePuffle.js";
 
 const MOUSE_FORCE = 10300;
-const FORCE_PER_METER = 0.022;
-const SETTLE_SPEED = 8;
 const SETTLE_DAMPING = 20;
 
 export function createDrag(game) {
@@ -139,7 +136,7 @@ function showBreakForce(game, body) {
 export function dragBody(game) {
     const { fixture, mouseJoint } = game.drag;
     mouseJoint.SetTarget(toMeters(game.mouseX, game.mouseY));
-    mouseJoint.SetMaxForce(b2Math.Distance(mouseJoint.GetAnchorA(), mouseJoint.GetAnchorB()) * MOUSE_FORCE * FORCE_PER_METER + MOUSE_FORCE);
+    mouseJoint.SetMaxForce(b2Math.Distance(mouseJoint.GetAnchorA(), mouseJoint.GetAnchorB()) * MOUSE_FORCE * 0.022 + MOUSE_FORCE);
     for(const joint of getJoints(fixture.GetBody())) {
         breakJoint(game, joint);
     }
@@ -158,7 +155,7 @@ function breakJoint(game, joint) {
 
 function settle(game, fixture) {
     const { drag } = game;
-    if(fixture.GetBody().GetLinearVelocity().Length() >= SETTLE_SPEED) {
+    if(fixture.GetBody().GetLinearVelocity().Length() >= 8) {
         return false;
     }
 

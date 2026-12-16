@@ -1,44 +1,17 @@
-import { drawPlayer, setArtFrame } from './sledracingArt.js';
-import { FINISH_GROUND, getGroundAt, getGroundHeight, getHill, getTileRows } from './sledracingHill.js';
+import { drawPlayer, setPose } from './sledracingArt.js';
+import { FINISH_GROUND, getGroundAt, getGroundHeight, getHill, getTileRows } from './sledracingHelper.js';
 import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
 
 export const FRAME_DURATION = 1000 / 24;
 
 const MAX_SPEED = 20;
 const BOOST_SPEED = 60;
-const TURN_DISTANCE = 20;
-const MAX_X = 180;
 const GRAVITY = 2;
 const SPEED_DECAY = 0.95;
-const CRASH_DECAY = 0.9;
-const FINISH_DECAY = 0.75;
-const LANE_WIDTH = 40;
-const MAX_PLAYERS = 4;
-const PLAIN_SLED = 1;
 const TOBOGGAN = 5021;
 const GREEN_RACING_SLED = 5046;
 const PINK_RACING_SLED = 5047;
 const SLEDS = { [TOBOGGAN]: 2, [GREEN_RACING_SLED]: 3, [PINK_RACING_SLED]: 4 };
-
-const CODE_FINISH = 0;
-const CODE_CRASH = 1;
-const CODE_JUMP = 2;
-const CODE_MOVE = 100;
-const CODE_SPEED = 400;
-
-const ART_STRAIGHT = 1;
-const ART_RIGHT = 2;
-const ART_LEFT = 3;
-const ART_JUMP = 4;
-const ART_CRASH = 5;
-
-const BOOST_SPEEDS = Array.from({ length: BOOST_SPEED }, (_, frame) => BOOST_SPEED * SPEED_DECAY ** (frame + 1));
-
-const HAZARDS = {
-    [FINISH_GROUND]: hitFinish,
-    X: hitObstacle,
-    I: hitIce
-};
 
 export function createRace(waddle, seat, playerList, sendMove) {
     const hill = getHill(waddle);
@@ -46,7 +19,7 @@ export function createRace(waddle, seat, playerList, sendMove) {
         seat: index,
         name: info.displayName,
         color: info.color,
-        sled: SLEDS[info.hand] ?? PLAIN_SLED,
+        sled: SLEDS[info.hand] ?? 1,
         isFinished: false,
         isStopped: false,
         isCrashed: false,
@@ -54,7 +27,7 @@ export function createRace(waddle, seat, playerList, sendMove) {
         speed: 0,
         height: 0,
         fallSpeed: 0,
-        x: (MAX_PLAYERS - index) * LANE_WIDTH,
+        x: (4 - index) * 40,
         lastX: 0,
         y: 0
     }));
@@ -89,10 +62,10 @@ export function turn(race, keys) {
         return;
     }
 
-    myPlayer.x = Math.min(MAX_X, Math.max(0, myPlayer.x + getDirection(keys) * TURN_DISTANCE));
+    myPlayer.x = Math.min(180, Math.max(0, myPlayer.x + getDirection(keys) * 20));
     if(race.sentX !== myPlayer.x) {
         race.sentX = myPlayer.x;
-        sendCode(race, myPlayer.x + CODE_MOVE);
+        sendAction(race, myPlayer.x);
     }
 }
 
@@ -129,9 +102,9 @@ function movePlayer(scene, player) {
 
     const row = Math.round(player.y / 20);
     const ground = getGroundAt(race.ground, player, row);
-    const shadowHeight = HAZARDS[ground] == null ? applyGround(race, player, getGroundHeight(ground)) : applyHazard(scene, player, ground);
+    const shadowHeight = touchGround(scene, player, ground);
     if(!player.isCrashed) {
-        setArtFrame(scene, player, getArtFrame(player));
+        setPose(scene, player, getPose(player));
     }
 
     player.lastX = player.x;
@@ -141,11 +114,11 @@ function movePlayer(scene, player) {
 function getSpeed(scene, player) {
     const { speed } = player;
     if(player.isFinished) {
-        return getFinishSpeed(scene, player, speed * FINISH_DECAY);
+        return getFinishSpeed(scene, player, speed * 0.75);
     }
 
     if(player.isCrashed) {
-        return getCrashSpeed(scene, player, speed * CRASH_DECAY);
+        return getCrashSpeed(scene, player, speed * 0.9);
     }
 
     return speed < MAX_SPEED ? Math.min(speed + GRAVITY, MAX_SPEED) : Math.max(speed * SPEED_DECAY, MAX_SPEED);
@@ -179,18 +152,31 @@ function getCrashSpeed(scene, player, speed) {
     }
 
     player.isCrashed = false;
-    setArtFrame(scene, player, ART_STRAIGHT);
+    setPose(scene, player, "straight");
 
     return 0;
 }
 
-function applyHazard(scene, player, ground) {
-    HAZARDS[ground](scene, player);
+function touchGround(scene, player, ground) {
+    if(ground === FINISH_GROUND) {
+        hitFinish(scene, player);
+        return player.height;
+    }
 
-    return player.height;
+    if(ground === "X") {
+        hitObstacle(scene, player);
+        return player.height;
+    }
+
+    if(ground === "I") {
+        hitIce(scene, player);
+        return player.height;
+    }
+
+    return followGround(scene.race, player, getGroundHeight(ground));
 }
 
-function applyGround(race, player, ground) {
+function followGround(race, player, ground) {
     if(player.height <= ground) {
         player.isJumping = false;
         player.fallSpeed = 0;
@@ -200,7 +186,7 @@ function applyGround(race, player, ground) {
     }
 
     if(player === race.myPlayer && !player.isJumping) {
-        sendCode(race, CODE_JUMP);
+        sendAction(race, "jump");
     }
 
     player.isJumping = true;
@@ -212,7 +198,7 @@ function applyGround(race, player, ground) {
 
 function hitFinish({ race }, player) {
     if(player === race.myPlayer && !player.isFinished) {
-        sendCode(race, CODE_FINISH);
+        sendAction(race, "finish");
     }
 
     player.isFinished = true;
@@ -222,58 +208,66 @@ function hitObstacle(scene, player) {
     const { race } = scene;
     if(player === race.myPlayer && !player.isCrashed) {
         crashPlayer(scene, player);
-        sendCode(race, CODE_CRASH);
+        sendAction(race, "crash");
     }
 }
 
 function crashPlayer(scene, player) {
     player.speed = MAX_SPEED;
     player.isCrashed = true;
-    setArtFrame(scene, player, ART_CRASH);
+    setPose(scene, player, "crash");
 }
 
 function hitIce({ race }, player) {
     if(player === race.myPlayer) {
         player.speed = BOOST_SPEED;
-        sendCode(race, BOOST_SPEED + CODE_SPEED);
+        sendAction(race, "boost");
     }
 }
 
-function getArtFrame({ x, lastX, isJumping }) {
+function getPose({ x, lastX, isJumping }) {
     if(x !== lastX) {
-        return x < lastX ? ART_LEFT : ART_RIGHT;
+        return x < lastX ? "left" : "right";
     }
 
-    return isJumping ? ART_JUMP : ART_STRAIGHT;
+    return isJumping ? "jump" : "straight";
 }
 
-function sendCode(race, code) {
-    race.sendMove(code, race.myPlayer.y, race.gameTime);
+function sendAction(race, action) {
+    race.sendMove(action, race.myPlayer.y, race.gameTime);
 }
 
-export function receiveMove(scene, { seat, code, y, time }) {
+export function receiveMove(scene, { seat, code: action, y, time }) {
     const { race } = scene;
     const player = race.players[seat];
-    const isAlreadyFinished = code === CODE_FINISH && player?.isFinished;
+    const isAlreadyFinished = action === "finish" && player?.isFinished;
     if(player == null || player === race.myPlayer || isAlreadyFinished) {
         return;
     }
 
     const missedFrames = (race.gameTime - time) * 0.024;
     player.y = y + missedFrames * MAX_SPEED;
-    if(code === CODE_FINISH) {
+    if(action === "finish") {
         player.isFinished = true;
     }
 
-    if(code === CODE_CRASH) {
+    if(action === "crash") {
         crashPlayer(scene, player);
     }
 
-    if(code > CODE_JUMP && code < CODE_SPEED) {
-        player.x = code - CODE_MOVE;
+    if(action === "boost") {
+        player.speed = getBoostSpeed(missedFrames);
     }
 
-    if(code >= CODE_SPEED) {
-        player.speed = BOOST_SPEEDS[missedFrames] ?? MAX_SPEED;
+    if(typeof action === "number") {
+        player.x = action;
     }
+}
+
+function getBoostSpeed(missedFrames) {
+    if(!Number.isInteger(missedFrames) || missedFrames < 0 || missedFrames >= 60) {
+        return MAX_SPEED;
+    }
+
+    return BOOST_SPEED * SPEED_DECAY ** (missedFrames + 1);
 }

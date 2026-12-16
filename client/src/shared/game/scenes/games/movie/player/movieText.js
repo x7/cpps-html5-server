@@ -1,13 +1,13 @@
-import { resolvePath } from "./paths.js";
-import { decompose, placeObject } from "./matrix.js";
-import { current } from "./movieState.js";
+import { resolvePath } from "./scripts.js";
+import { decompose, intersectBox, invert, placeObject, transformBox } from "./matrix.js";
+import { current } from "./movieData.js";
 
 const FIELD_PADDING = 2;
 const SHADOW_PADDING = 4;
 const MIN_FONT_SIZE = 2;
 let measureContext = null;
 
-export function drawText(movie, { clip, matrix, alpha }) {
+export function drawText(movie, { clip, matrix, alpha, mask }) {
     const { field } = clip;
     const holder = clip.textObject ?? createText(movie, clip);
     const label = holder.first;
@@ -35,9 +35,24 @@ export function drawText(movie, { clip, matrix, alpha }) {
     label.setScale(1 / fontScale);
     label.setAlpha(Math.min(1, alpha));
     holder.setVisible(true);
-    placeObject(holder, label, matrix, x, top + inset + (clip.offsetY ?? 0));
+    const y = top + inset + (clip.offsetY ?? 0);
+    placeObject(holder, label, matrix, x, y);
+    cropText(label, mask == null ? null : transformBox(mask, invert(matrix)), x, y);
 
     return holder;
+}
+
+function cropText(label, mask, x, y) {
+    if(mask == null) {
+        label.setCrop();
+        return;
+    }
+
+    const { fontScale, width, height } = label;
+    const textX = label.originX * width;
+    const box = mask.map((edge, index) => index % 2 === 0 ? (edge - x) * fontScale + textX : (edge - y) * fontScale);
+    const [left, top, right, bottom] = intersectBox(box, [0, 0, width, height]);
+    label.setCrop(left, top, Math.max(0, right - left), Math.max(0, bottom - top));
 }
 
 function createText(movie, clip) {

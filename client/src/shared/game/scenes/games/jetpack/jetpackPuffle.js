@@ -1,8 +1,8 @@
 import { random } from "../movie/moviePlayer.js";
 import { cellAt, clearTile, collectCoins, collectFuel, collectLife } from "./jetpackCollisions.js";
-import { getTimer, moveBy, named, sendStamp } from "./jetpackState.js";
-import { STAMPS } from "./jetpackStamps.js";
-import { canCollect, getCollectedTile, TILES } from "./jetpackTiles.js";
+import { getTimer, moveBy, named, sendStamp } from "./jetpackGame.js";
+import { STAMPS } from "./jetpackEffects.js";
+import { canCollect, getCollectedTile, TILES } from "./jetpackMap.js";
 
 export function setupPuffle(scene) {
     const state = scene.gameState;

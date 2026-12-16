@@ -1,7 +1,6 @@
 import { obstacles } from "../../../gamedata/games/pufflelaunch/levelItems.json";
-import { inBox, restart } from "./pufflelaunchClips.js";
-import { GameplayObstacle } from "./pufflelaunchObstacles.js";
-import { findAngle, motionX, motionY, random } from "./pufflelaunchPhysics.js";
+import { inBox, restart, findAngle, motionX, motionY, random } from "./pufflelaunchHelper.js";
+import { GameplayObstacle } from "./pufflelaunchItems.js";
 
 const FAN_MOVES = {
     [obstacles.fanDown]: { axis: "y", from: 0, to: 300, startsAt: 1 },

@@ -15,7 +15,6 @@ const CART_STATES = [
 
 const POINT_START = 3;
 const POINT_GROWN = 7;
-const POINT_RISEN = 16;
 const NO_CHANGE = [1, 0, 0, 1, 0, 0];
 
 const { messages } = uiData;
@@ -180,7 +179,7 @@ function getPointPose(frame) {
         return { rise: -100 * left, scale: 1 - 0.5 * left };
     }
 
-    const progress = (frame - POINT_GROWN) / (POINT_RISEN - POINT_GROWN);
+    const progress = (frame - POINT_GROWN) / (16 - POINT_GROWN);
 
     return { rise: 20 * progress, scale: 1 + 0.1 * progress };
 }

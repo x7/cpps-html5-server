@@ -1,7 +1,6 @@
 import { addChild, drop, duplicate, getChild, jumpTo, loadSprite, swapDepths, swapToDepth } from "./clips.js";
 import { getSize, toLocal } from "./hitTests.js";
-import { current, DYNAMIC_DEPTH } from "./movieState.js";
-import { findExport, getTimeline } from "./timelines.js";
+import { current, DYNAMIC_DEPTH, findExport, getTimeline } from "./movieData.js";
 
 export class Clip {
     constructor(fields) {
@@ -121,6 +120,17 @@ export class Clip {
 
     setTint(color) {
         this.setColorTransform([0, 0, 0, 1, (color >> 16) & 255, (color >> 8) & 255, color & 255, 0]);
+    }
+
+    setMask(mask) {
+        if(this.maskedBy != null) {
+            this.maskedBy.isMask = false;
+        }
+
+        this.maskedBy = mask;
+        if(mask != null) {
+            mask.isMask = true;
+        }
     }
 
     setText(value) {

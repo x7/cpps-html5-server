@@ -1,32 +1,10 @@
-import { closeLater, createClip, FRAME_DURATION, isMyTurn, randomInt, ROW_EMPTY, ROW_TURN, ROW_WAIT, setTurn } from '../tables/tableGameHelper.js';
+import { closeLater, createClip, FRAME_DURATION, isMyTurn, randomInt, ROW_EMPTY, ROW_TURN, setTurn } from '../tables/tableGameHelper.js';
 
 export const ATLAS = "mancala";
 export const CUPS = 14;
 const PITS_PER_PLAYER = 6;
 const MANCALAS = [6, 13];
 const STONE_ARTS = 5;
-const DROP_FRAMES = 4;
-const CAPTURE_FRAMES = 3;
-const PIT_SPACING = 56;
-const FIRST_PIT_X = 160;
-const BOTTOM_PITS_Y = 247;
-const TOP_PITS_Y = 189;
-const MANCALA_Y = 222;
-const PIT_AREA = { width: 15, height: 15 };
-const MANCALA_AREA = { width: 20, height: 50 };
-const STONE_STATES = { hand: 9, drop: 19, capture: 29 };
-const HINTS = {
-    player: { start: 7, end: 10, color: "#000000" },
-    other: { start: 22, end: 25, color: "#ffffff" }
-};
-const MESSAGES = {
-    free: { start: 4, end: 64 },
-    capture: { start: 69, end: 129 }
-};
-const SCORE_STYLES = {
-    [ROW_WAIT]: { color: "#ffffff", alpha: 0.5 },
-    [ROW_TURN]: { color: "#000000", alpha: 1 }
-};
 
 export const MANCALA_EVENTS = {
     onStart: setupStones,
@@ -42,14 +20,13 @@ export function isMancala(cup) {
 export function getCupSpot(cup) {
     const [rightMancala, leftMancala] = MANCALAS;
     if(isMancala(cup)) {
-        return { x: cup === rightMancala ? 498 : 103, y: MANCALA_Y };
+        return { x: cup === rightMancala ? 498 : 103, y: 222 };
     }
 
-    if(cup < rightMancala) {
-        return { x: FIRST_PIT_X + cup * PIT_SPACING, y: BOTTOM_PITS_Y };
-    }
+    const isBottomRow = cup < rightMancala;
+    const column = isBottomRow ? cup : leftMancala - 1 - cup;
 
-    return { x: FIRST_PIT_X + (leftMancala - 1 - cup) * PIT_SPACING, y: TOP_PITS_Y };
+    return { x: 160 + column * 56, y: isBottomRow ? 247 : 189 };
 }
 
 function isOwnCup(seat, cup) {
@@ -59,19 +36,17 @@ function isOwnCup(seat, cup) {
 }
 
 export function createAnimations(scene) {
+    const addClip = (name, prefix, start, end) => createClip(scene, ATLAS, `mancala_${name}`, prefix, start, end, 0);
     for(let art = 1; art <= STONE_ARTS; art++) {
-        for(const [state, start] of Object.entries(STONE_STATES)) {
-            createClip(scene, ATLAS, `mancala_stone${art}_${state}`, `stone${art}:`, start, start + 4, 0);
-        }
+        addClip(`stone${art}_hand`, `stone${art}:`, 9, 13);
+        addClip(`stone${art}_drop`, `stone${art}:`, 19, 23);
+        addClip(`stone${art}_capture`, `stone${art}:`, 29, 33);
     }
 
-    for(const [name, { start, end }] of Object.entries(HINTS)) {
-        createClip(scene, ATLAS, `mancala_hint_${name}`, "hint:", start, end, 0);
-    }
-
-    for(const [name, { start, end }] of Object.entries(MESSAGES)) {
-        createClip(scene, ATLAS, `mancala_message_${name}`, "message:", start, end, 0);
-    }
+    addClip("hint_player", "hint:", 7, 10);
+    addClip("hint_other", "hint:", 22, 25);
+    addClip("message_free", "message:", 4, 64);
+    addClip("message_capture", "message:", 69, 129);
 }
 
 export function setupStones(scene) {
@@ -92,7 +67,7 @@ export function setupStones(scene) {
 
 function placeStone(scene, stone, cup) {
     const { x, y } = getCupSpot(cup);
-    const { width, height } = isMancala(cup) ? MANCALA_AREA : PIT_AREA;
+    const { width, height } = isMancala(cup) ? { width: 20, height: 50 } : { width: 15, height: 15 };
     const angle = Math.random() * Math.PI * 2;
     stone.x = x + Math.sin(angle) * randomInt(width / 2) * 2;
     stone.y = y + Math.cos(angle) * randomInt(height / 2) * 2;
@@ -130,13 +105,11 @@ function updateScores(scene) {
 
 function updateScoreText(scene, seat, shownFrame) {
     const { score } = scene.rows[seat];
-    const style = SCORE_STYLES[shownFrame];
+    const isTurn = shownFrame === ROW_TURN;
     score.visible = shownFrame !== ROW_EMPTY;
     score.setText(`Score: ${scene.scores[seat]}`);
-    if(style != null) {
-        score.setColor(style.color);
-        score.alpha = style.alpha;
-    }
+    score.setColor(isTurn ? "#000000" : "#ffffff");
+    score.alpha = isTurn ? 1 : 0.5;
 }
 
 export function showHint(scene, cup) {
@@ -152,7 +125,7 @@ export function showHint(scene, cup) {
     hint.play(`mancala_hint_${name}`);
     hintText.setPosition(x, y - 57.7);
     hintText.setText(String(cups[cup].length));
-    hintText.setColor(HINTS[name].color);
+    hintText.setColor(name === "player" ? "#000000" : "#ffffff");
     hintText.visible = false;
     hint.once("animationcomplete", () => {
         hintText.visible = hint.visible;
@@ -220,7 +193,7 @@ function sowStones(scene, move) {
     }
 
     scene.time.addEvent({
-        delay: FRAME_DURATION * DROP_FRAMES,
+        delay: FRAME_DURATION * 4,
         repeat: hand.length - 1,
         callback: () => {
             cup = getNextCup(cup, move.seat);
@@ -252,7 +225,7 @@ function finishSowing(scene, { command, seat }, lastCup) {
 function captureStones(scene, seat, lastCup) {
     const captured = [scene.cups[lastCup].pop(), ...scene.cups[getOppositeCup(lastCup)].splice(0)];
     scene.time.addEvent({
-        delay: FRAME_DURATION * CAPTURE_FRAMES,
+        delay: FRAME_DURATION * 3,
         repeat: captured.length - 1,
         callback: () => {
             dropStone(scene, captured.pop(), MANCALAS[seat], "capture");

@@ -1,7 +1,7 @@
 import { playSound } from "../movie/movieGameHelper.js";
 import { getLocaleText, hitTest } from "../movie/moviePlayer.js";
 import { catchFish, fleeFromHook, hookMove, lineCut } from "./icefishingHook.js";
-import { distance, fillText, find, mouseY, setText } from "./icefishingState.js";
+import { distance, fillText, find, mouseY, setText } from "./icefishingGame.js";
 
 export function hazardHit(scene) {
     const level = scene.gameState.level;

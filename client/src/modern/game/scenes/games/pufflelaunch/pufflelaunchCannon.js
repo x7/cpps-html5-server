@@ -1,5 +1,5 @@
 import { cannons } from "../../../gamedata/games/pufflelaunch/levelItems.json";
-import { restart } from "./pufflelaunchClips.js";
+import { restart } from "./pufflelaunchHelper.js";
 import { WorldItem } from "./pufflelaunchItems.js";
 import { LEFT, RIGHT } from "../../../../../shared/game/scenes/games/keys.js";
 
@@ -9,7 +9,6 @@ const UP = -90;
 const FACING_RIGHT = 0;
 const DOWN = 90;
 const FACING_LEFT = 180;
-const FULL_TURN = 360;
 
 const ROTATING = {
     [cannons.swingUpRight]: { holds: [UP, FACING_RIGHT], startsAt: 2 },
@@ -19,7 +18,7 @@ const ROTATING = {
     [cannons.fullTurn]: { holds: [UP, FACING_RIGHT, DOWN, FACING_LEFT], startsAt: 3 },
     [cannons.swingLeftUpRight]: { holds: [-FACING_LEFT, UP, FACING_RIGHT], startsAt: 3 },
     [cannons.swingRightDownLeft]: { holds: [FACING_RIGHT, DOWN, FACING_LEFT], startsAt: 1 },
-    [cannons.swingDownLeftUp]: { holds: [DOWN, FACING_LEFT, UP + FULL_TURN], startsAt: 1 },
+    [cannons.swingDownLeftUp]: { holds: [DOWN, FACING_LEFT, UP + 360], startsAt: 1 },
     [cannons.swingUpRightDown]: { holds: [UP, FACING_RIGHT, DOWN], startsAt: 1 }
 };
 

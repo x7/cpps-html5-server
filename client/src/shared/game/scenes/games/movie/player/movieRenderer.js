@@ -1,15 +1,10 @@
-import { getBoundsIn } from "./hitTests.js";
-import { collectGridSprite, getGrid } from "./gridSprites.js";
-import { drawInMaskGroup, hideUnusedMaskGroups } from "./maskGroups.js";
-import { applyMaskFilter } from "./maskFilters.js";
-import { applyMaskTexture } from "./maskTextures.js";
-import { createMask, cropToMask, joinMask } from "./masks.js";
-import { multiply, transformBox } from "./matrix.js";
-import { current, getGroupKey } from "./movieState.js";
+import Phaser from "phaser";
+import { getBoundsIn, getScreenMatrix, getListBounds } from "./hitTests.js";
+import { drawInMaskGroup, hideUnusedMaskGroups, applyMaskFilter, applyMaskTexture, createClipMask, createMask, cropToMask, joinMask } from "./masks.js";
+import { IDENTITY, multiply, scaleMatrix, transformBox } from "./matrix.js";
+import { current, getGroupKey } from "./movieData.js";
 import { drawText } from "./movieText.js";
 import { createSlot, getPieceKey, getTint, mixEffects, placePiece, tintColor } from "./pieces.js";
-import { getTintLayer, hideUnusedTintLayers, resetTintLayers } from "./tintLayers.js";
-import Phaser from "phaser";
 
 const COLLECTORS = { sprite: collectSprite, button: collectButton, text: collectText, leaf: collectLeaf };
 
@@ -38,6 +33,7 @@ export function renderMovie(movie, bodyColor) {
         body: false,
         bodyColor: bodyColor,
         mask: null,
+        textMask: null,
         shape: null,
         tintClip: null,
         outline: false,
@@ -46,7 +42,7 @@ export function renderMovie(movie, bodyColor) {
     movie.hitList = [];
     view.missing.clear();
     view.used.clear();
-    collectClip(movie, movie.root, [stageScale, 0, 0, stageScale, 0, 0], context, items);
+    collectClip(movie, movie.root, scaleMatrix(stageScale), context, items);
 
     const { list } = view.container;
     const layers = drawItems(movie, items);
@@ -139,17 +135,19 @@ function applyTint(image, leaf) {
 }
 
 export function collectClip(movie, clip, parentMatrix, context, items) {
-    if(!clip.visible || clip.alpha <= 0) {
+    if(!clip.visible || clip.alpha <= 0 || clip.isMask) {
         return;
     }
 
     const matrix = multiply(parentMatrix, clip.matrix);
+    const outerContext = clip.maskedBy == null ? context : joinMask(context, createClipMask(movie, clip.maskedBy, context));
     const clipContext = {
-        ...context,
+        ...outerContext,
         alpha: context.alpha * clip.alpha * (clip.color?.[3] ?? 1),
         effect: mixEffects(context.effect, clip.color),
         body: context.body || clip.body,
         bodyColor: clip.bodyColor ?? context.bodyColor,
+        textMask: clip.maskedBy == null ? context.textMask : outerContext.mask,
         tintClip: clip.tint == null ? context.tintClip : clip
     };
 
@@ -163,7 +161,7 @@ export function collectClip(movie, clip, parentMatrix, context, items) {
 
 function collectSprite(movie, clip, matrix, context, items) {
     if(clip.onPress != null || clip.onRelease != null || clip.onRollOver != null || clip.onRollOut != null) {
-        addHitBox(movie, clip, getBoundsIn(clip, matrix));
+        addHitBox(movie, clip, getHitBox(clip, matrix));
     }
 
     const grid = getGrid(clip);
@@ -175,7 +173,13 @@ function collectSprite(movie, clip, matrix, context, items) {
     collectChildren(movie, clip, matrix, context, items);
 }
 
-export function collectChildren(movie, clip, matrix, context, items) {
+function getHitBox(clip, matrix) {
+    const hitArea = clip.hitArea == null ? null : clip.child(clip.hitArea);
+
+    return hitArea == null ? getBoundsIn(clip, matrix) : getBoundsIn(hitArea, getScreenMatrix(hitArea));
+}
+
+function collectChildren(movie, clip, matrix, context, items) {
     let mask = null;
     for(const child of clip.children) {
         if(child.clipDepth != null) {
@@ -214,7 +218,7 @@ function addHitBox(movie, clip, box) {
 
 function collectText(movie, clip, matrix, context, items) {
     if(!context.outline) {
-        items.push({ clip: clip, matrix: matrix, alpha: context.alpha, tintClip: context.tintClip });
+        items.push({ clip: clip, matrix: matrix, alpha: context.alpha, tintClip: context.tintClip, mask: context.textMask });
     }
 }
 
@@ -234,4 +238,92 @@ function collectLeaf(movie, clip, matrix, context, items) {
 
 function isOffscreen(box, screen) {
     return box[2] < screen[0] || box[0] > screen[2] || box[3] < screen[1] || box[1] > screen[3];
+}
+
+function getGrid(clip) {
+    const isScaled = Math.abs(clip.matrix[0] - 1) >= 1e-4 || Math.abs(clip.matrix[3] - 1) >= 1e-4;
+
+    return isScaled ? current.movie.grids?.[clip.sprite] : null;
+}
+
+function collectGridSprite(movie, clip, matrix, context, items, grid) {
+    const box = getListBounds(clip.children, IDENTITY);
+    if(box == null) {
+        return;
+    }
+
+    const scaleX = clip.matrix[0];
+    const scaleY = clip.matrix[3];
+    const unscaled = multiply(matrix, [1 / scaleX, 0, 0, 1 / scaleY, 0, 0]);
+    const columns = getSegments(box[0], box[2], grid[0], grid[2], scaleX);
+    const rows = getSegments(box[1], box[3], grid[1], grid[3], scaleY);
+    for(const column of columns) {
+        for(const row of rows) {
+            const slice = [column.scale, 0, 0, row.scale, column.start - column.scale * column.from, row.start - row.scale * row.from];
+            const mask = { box: transformBox([column.start, row.start, column.end, row.end], unscaled), shape: null };
+            collectChildren(movie, clip, multiply(unscaled, slice), joinMask(context, mask), items);
+        }
+    }
+}
+
+function getSegments(from, to, gridFrom, gridTo, scale) {
+    const start = from * scale;
+    const end = to * scale;
+    const middleStart = start + gridFrom - from;
+    const middleEnd = Math.max(middleStart, end - to + gridTo);
+    const segments = [
+        { from: from, to: gridFrom, start: start, end: middleStart },
+        { from: gridFrom, to: gridTo, start: middleStart, end: middleEnd },
+        { from: gridTo, to: to, start: middleEnd, end: end }
+    ];
+
+    return segments.filter((segment) => segment.to > segment.from).map((segment) => ({ ...segment, scale: (segment.end - segment.start) / (segment.to - segment.from) }));
+}
+
+function resetTintLayers(view) {
+    for(const layer of view.tintLayers.values()) {
+        layer.used = false;
+        layer.container.list.length = 0;
+    }
+}
+
+function getTintLayer(view, clip, layers) {
+    const layer = view.tintLayers.get(clip) ?? createTintLayer(view, clip);
+    if(!layer.used) {
+        const [red, green, blue] = clip.tint.mult;
+        const [redAdd, greenAdd, blueAdd] = clip.tint.add;
+        layer.used = true;
+        layer.filter.colorMatrix.set([red, 0, 0, 0, redAdd, 0, green, 0, 0, greenAdd, 0, 0, blue, 0, blueAdd, 0, 0, 0, 1, 0]);
+        layer.container.setVisible(true);
+        layers.push(layer.container);
+    }
+
+    return layer.container.list;
+}
+
+function createTintLayer(view, clip) {
+    const container = view.scene.add.container(0, 0);
+    view.container.add(container);
+    container.enableFilters();
+
+    const layer = { container: container, filter: container.filters.external.addColorMatrix(), used: false };
+    view.tintLayers.set(clip, layer);
+
+    return layer;
+}
+
+function hideUnusedTintLayers(view, layers) {
+    for(const [clip, layer] of view.tintLayers) {
+        if(clip.removed) {
+            layer.container.list.length = 0;
+            layer.container.destroy();
+            view.tintLayers.delete(clip);
+            continue;
+        }
+
+        if(!layer.used) {
+            layer.container.setVisible(false);
+            layers.push(layer.container);
+        }
+    }
 }

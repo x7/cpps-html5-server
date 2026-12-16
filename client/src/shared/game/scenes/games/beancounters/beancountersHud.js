@@ -1,5 +1,5 @@
 import uiData from "../../../gamedata/games/beancounters/ui.json";
-import { continueLevel } from "./beancountersLevels.js";
+import { continueLevel, startGame } from "./beancountersGame.js";
 
 const { text: gameText } = uiData;
 
@@ -82,4 +82,51 @@ export function updateTryAgain(scene) {
     const progress = step / 24;
     scene.tryAgainText.setScale(1 + progress * 0.4);
     scene.tryAgainText.setAlpha(Math.min(1, 1 - (progress - 0.8) * 5));
+}
+
+export function showGroups(scene, groups) {
+    const allGroups = [scene.titleGroup, scene.normGroup, scene.normInstGroup, scene.advGroup, scene.advInstGroup, scene.gameGroup];
+    for(const group of allGroups) {
+        group.visible = groups.includes(group);
+    }
+}
+
+export function showMenu(scene, menu) {
+    const menus = {
+        title: scene.normGroup,
+        instructions: scene.normInstGroup,
+        advanced: scene.advGroup,
+        advancedInstructions: scene.advInstGroup
+    };
+
+    showGroups(scene, [scene.titleGroup, menus[menu]]);
+}
+
+export function showAdvPage(scene, difficulty, page) {
+    scene.difficulty = difficulty;
+    scene.advPage = page;
+    showMenu(scene, "advancedInstructions");
+    scene.advPages.forEach((advPage, index) => {
+        advPage.visible = index === page;
+    });
+
+    scene.advNextLabel.setText(page === 0 ? gameText.next : gameText.start);
+}
+
+export function nextAdvPage(scene) {
+    if(scene.advPage === 0) {
+        showAdvPage(scene, scene.difficulty, scene.difficulty);
+        return;
+    }
+
+    startGame(scene, 2, scene.difficulty);
+}
+
+export function backAdvPage(scene) {
+    if(scene.advPage === 0) {
+        showMenu(scene, "advanced");
+        return;
+    }
+
+    showAdvPage(scene, scene.difficulty, 0);
 }

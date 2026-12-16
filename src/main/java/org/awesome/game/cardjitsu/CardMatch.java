@@ -2,17 +2,14 @@ package org.awesome.game.cardjitsu;
 
 import org.awesome.dto.Player;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ScheduledFuture;
 
 public class CardMatch {
-    private final List<Player> players;
+    private final List<Player> players = new ArrayList<>();
     private int seconds = 10;
     private ScheduledFuture<?> countdown;
-
-    public CardMatch(List<Player> players) {
-        this.players = players;
-    }
 
     public List<Player> players() {
         return players;

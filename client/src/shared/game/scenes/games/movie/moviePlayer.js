@@ -1,13 +1,9 @@
 export { createMovie, findNamedChild, getChild, runQueue, tickMovie } from "./player/clips.js";
-export { getBounds, getSize, hitTest, hitTestPoint } from "./player/hitTests.js";
-export { destroyMasks } from "./player/maskGroups.js";
-export { resetMaskTextures } from "./player/maskTextures.js";
+export { getBounds, getSize, hitTest, hitTestPoint, pointerDown, pointerMove, pointerUp } from "./player/hitTests.js";
+export { destroyMasks, resetMaskTextures } from "./player/masks.js";
 export { multiply } from "./player/matrix.js";
+export { DYNAMIC_DEPTH, getGroupKey, getLocaleText, hasFrame, useMovie } from "./player/movieData.js";
 export { createMovieView, renderMovie } from "./player/movieRenderer.js";
-export { DYNAMIC_DEPTH, getGroupKey, getLocaleText, useMovie } from "./player/movieState.js";
 export { getTextWidth, localizeText } from "./player/movieText.js";
-export { findMember, getMember, resolvePath, setMember } from "./player/paths.js";
 export { listGroups, releaseGroup } from "./player/pieces.js";
-export { pointerDown, pointerMove, pointerUp } from "./player/pointer.js";
-export { random } from "./player/scriptOps.js";
-export { hasFrame } from "./player/timelines.js";
+export { findMember, getMember, isProperty, random, resolvePath, setMember } from "./player/scripts.js";

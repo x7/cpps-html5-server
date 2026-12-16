@@ -1,15 +1,166 @@
 import { getLocaleText, getTextWidth, hitTestPoint } from "../movie/moviePlayer.js";
-import { updateFloodGraphics } from "./aquagrabberSub.js";
+import { STAMPS, clawPoint, emitterFrame, getDistance, getGame, subGap, tileLink } from "./aquagrabberHelper.js";
 import { tileMap } from "./aquagrabberMap.js";
-import { emitterFrame, getGame, tileLink } from "./aquagrabberWorld.js";
-import { STAMPS } from "./aquagrabberStamps.js";
+import { updateFloodGraphics } from "./aquagrabberSub.js";
 
-function subDistance(sub, x, y) {
-    const distanceX = Math.round(sub.x - x);
-    const distanceY = Math.round(sub.y + 40 - y);
+function clamWatersBubble(clip, bubble, resetSpeed) {
+    const bubbleVars = bubble.vars;
+    if(clip.vars.popTime !== undefined) {
+        Object.assign(bubbleVars, { currentTime: 0, timing: true, popTime: clip.vars.popTime });
+    }
 
-    return Math.round(Math.sqrt(distanceX * distanceX + distanceY * distanceY));
+    if(resetSpeed) {
+        bubbleVars.speedX = 0;
+    }
+
+    bubble.x = clip.x;
+    bubble.y = clip.y - 100;
+    bubbleVars.L = clip.x - bubble.width;
+    bubbleVars.R = clip.x + bubble.width;
 }
+
+function sodaSeasBubble(clip, bubble, timeout2) {
+    bubble.x = clip.x + 100;
+    bubble.y = clip.y;
+    Object.assign(bubble.vars, {
+        speedX: 24,
+        friction: 0.96,
+        timing: true,
+        currentTime: 0,
+        timeout1: 155,
+        direction1: 0,
+        timeout2: timeout2,
+        direction2: 10
+    });
+}
+
+function generateBubble(clip, place) {
+    const game = getGame(clip);
+    game.bubbleN = game.bubbleN < 20 ? game.bubbleN + 1 : 1;
+    const bubble = clip.parent.attach("bubble", "bubble" + game.bubbleN, 200 + game.bubbleN);
+    place(bubble);
+    clip.vars.bubbleCount = 0;
+    bubble.vars.thread = game.thread;
+}
+
+function nearSub(clip) {
+    const game = getGame(clip);
+    if(game.thread != 5 || game.mc().child("sub") == null) {
+        return NaN;
+    }
+
+    return subGap(game, clip.x, clip.y).dist;
+}
+
+function countBubbles(clip, ready) {
+    const vars = clip.vars;
+    if(vars.bubbleCount < 240) {
+        vars.bubbleCount++;
+        return;
+    }
+
+    const mcVars = clip.parent.vars;
+    mcVars.bubbleN = mcVars.bubbleN < 20 ? mcVars.bubbleN + 1 : 1;
+    ready();
+}
+
+function waiting(place) {
+    return (clip) => {
+        clip.stop();
+        clip.vars.generateBubble = () => generateBubble(clip, (bubble) => place(clip, bubble, 1));
+        clip.onEnterFrame = () => {
+            if(nearSub(clip) > 600) {
+                clip.gotoAndStop("hide");
+            }
+
+            countBubbles(clip, () => clip.gotoAndStop("bubble"));
+        };
+    };
+}
+
+function hidden(place) {
+    return (clip) => {
+        clip.stop();
+        const blow = () => generateBubble(clip, (bubble) => place(clip, bubble, 2));
+        clip.vars.generateBubble = blow;
+        clip.onEnterFrame = () => {
+            if(nearSub(clip) < 600) {
+                clip.gotoAndStop("still");
+            }
+
+            countBubbles(clip, blow);
+        };
+        clip.vars.bubbleCount = 0;
+    };
+}
+
+function startCount(clip) {
+    clip.vars.bubbleCount = 0;
+}
+
+const clamPlace = (clip, bubble, frame) => clamWatersBubble(clip, bubble, frame == 2);
+const sodaPlace = (clip, bubble, frame) => sodaSeasBubble(clip, bubble, frame == 2 ? 230 : 240);
+
+function geyserBubble(clip) {
+    const bubble = clip.parent?.attach("bubble", "bubble121", 121);
+    bubble.x = clip.x;
+    bubble.y = clip.y + 100;
+    clip.vars.bubbleCount = 0;
+    bubble.vars.speedY = -18;
+    bubble.vars.thread = getGame(clip).thread;
+}
+
+function geyserWaiting(clip) {
+    clip.stop();
+    clip.vars.generateBubble = () => geyserBubble(clip);
+    clip.onEnterFrame = () => {
+        if(nearSub(clip) > 900) {
+            clip.gotoAndStop("hide");
+        }
+
+        if(clip.vars.bubbleCount < 240) {
+            clip.vars.bubbleCount++;
+            return;
+        }
+
+        clip.gotoAndStop("bubble");
+        clip.child("art")?.gotoAndPlay("newBubble");
+    };
+}
+
+function geyserHidden(clip) {
+    clip.stop();
+    clip.onEnterFrame = () => {
+        if(nearSub(clip) < 900) {
+            clip.gotoAndStop("still");
+        }
+    };
+    clip.vars.bubbleCount = 0;
+}
+
+function geyserDone(clip) {
+    if(clip.parent.parent?.child("bubble121")?.y === undefined) {
+        clip.parent?.gotoAndStop("still");
+    }
+}
+
+export const CRATER_FRAMES = {
+    "crater:1": startCount,
+    "crater:2": waiting(clamPlace),
+    "crater:4": hidden(clamPlace),
+    "crater2:1": startCount,
+    "crater2:2": waiting(sodaPlace),
+    "crater2:4": hidden(sodaPlace),
+    "crater2b:1": startCount,
+    "crater2b:2": geyserWaiting,
+    "crater2b:3": (clip) => {
+        clip.stop();
+        clip.onEnterFrame = null;
+    },
+    "crater2b:4": geyserHidden,
+    "craterBubbles:7": geyserDone,
+    "craterBubbles:19": geyserDone
+};
 
 function linkUnder(game, world, x, y, round) {
     return tileLink(tileMap(world), round((y + 30) / game.tileSize), round(x / game.tileSize));
@@ -28,7 +179,7 @@ function tinyBubbleHit(clip, vars, game, world) {
         return;
     }
 
-    const distance = subDistance(sub, clip.x, clip.y);
+    const distance = getDistance(sub.x, sub.y + 40, clip.x, clip.y);
     if(distance > 500) {
         vars.hitAble = false;
         clip.gotoAndStop("pop");
@@ -126,8 +277,7 @@ function popBubble(clip, vars) {
 
 function catchBubble(clip, vars, game, sub) {
     if(vars.fromPuffle == true) {
-        game.sendStamp(80);
-        vars.fromPuffle = false;
+        game.sendStamp(STAMPS.bubbleCatch);
     }
 
     if(game.flood > 0) {
@@ -135,8 +285,7 @@ function catchBubble(clip, vars, game, sub) {
         updateFloodGraphics(game, sub);
     }
 
-    clip.gotoAndStop("pop");
-    vars.hitAble = false;
+    popBubble(clip, vars);
     game.addSFX("sndReplenishAir", 1, 100);
 }
 
@@ -146,7 +295,7 @@ function bubbleHit(clip, vars, game, world) {
         return;
     }
 
-    if(subDistance(sub, clip.x, clip.y) < 50) {
+    if(getDistance(sub.x, sub.y + 40, clip.x, clip.y) < 50) {
         catchBubble(clip, vars, game, sub);
     }
 
@@ -219,14 +368,13 @@ function podTick(clip) {
 function smallItemTick(clip) {
     const game = getGame(clip);
     const sub = game.mc()?.child("sub");
-    if(game.pickupSmall != true || sub == null) {
+    if(game.pickupSmall != true || sub?.child("arm") == null) {
         return;
     }
 
-    const arm = sub?.child("arm");
-    const inner = arm?.child("arm");
-    clip.x = sub.x + arm.x + inner.x - sub.angle * 1.5;
-    clip.y = sub.y + arm.y + inner.y + 50;
+    const claw = clawPoint(sub);
+    clip.x = claw.x;
+    clip.y = claw.y + 50;
 }
 
 function hudCounters(clip) {

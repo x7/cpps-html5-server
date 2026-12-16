@@ -1,11 +1,13 @@
+import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
 import { getClip } from "../timeline/player/missingClip.js";
-import { getNoteHitPercentage, SONGS } from "./danceSongs.js";
+import { getText } from "../timeline/timelineGameHelper.js";
+import { handleHoldBonus, handleScoreUpdate } from "./danceGame.js";
+import { COLOURS, SONGS, getNoteHitPercentage, getTimer } from "./danceHelper.js";
+import { pressMenuKey } from "./danceMenus.js";
+import { setMultiplayerScoreVisibility, updateCurrentRating, getClosestValidNote, getNoteHoldLength, getNotePressResult, handleNotePress, handleNoteReleaseEvent } from "./danceNotes.js";
+import { setLightColours } from "./danceScripts.js";
 
-export const SPECIAL_NONE = 0;
-export const SPECIAL_PUFFLESPIN = 4;
-export const SPECIAL_COMBO_LOST = 5;
 export const TOTAL_DANCE_FRAMES = 48;
-const PUFFLEDANCE_SPECIAL = 5;
 const RATINGS = [
     { worseMove: "danceTerrible", betterMove: "danceBad", pufflePoints: 1, firstPuffleDance: 1, puffleDances: 2 },
     { worseMove: "danceBad", betterMove: "danceOK", pufflePoints: 2, firstPuffleDance: 1, puffleDances: 3 },
@@ -27,6 +29,9 @@ export const PENGUIN_PARTS = [
     "rightFoot_mc",
     "leftFoot_mc"
 ];
+
+const HUD_SHOW_TIME = 2500;
+const NOTE_KEYS = [LEFT, RIGHT, UP, DOWN];
 
 function dancer(animation) {
     return getClip(animation.dancingPenguin, "dancer");
@@ -131,20 +136,16 @@ function endingMove(engine) {
 function chooseMove(animation, rating, pick) {
     const engine = animation.engine;
     const song = SONGS[engine.currentSong];
-    let move = pickMove(rating, pick, Math.floor(Math.random() * 10) % 2 === 0);
-    if(animation.specialMove === SPECIAL_COMBO_LOST) {
-        move = pickTerribleMove(pick);
-    }
-
-    if(animation.specialMove !== SPECIAL_NONE && animation.specialMove !== SPECIAL_COMBO_LOST) {
-        move = `danceSpecial${animation.specialMove}`;
-    }
-
+    const isWorse = Math.floor(Math.random() * 10) % 2 === 0;
     if(engine.elapsedTimeMillis >= song.lengthMillis - song.millisPerBar * 2) {
-        move = endingMove(engine);
+        return endingMove(engine);
     }
 
-    return move;
+    if(animation.specialMove === "comboLost") {
+        return pickTerribleMove(pick);
+    }
+
+    return animation.specialMove ?? pickMove(rating, pick, isWorse);
 }
 
 function startNextDance(animation, rating) {
@@ -158,10 +159,10 @@ function startNextDance(animation, rating) {
 
     const clip = animation.dancingPenguin.attach(move, "dancer", 1);
     clip.gotoAndStop(1);
-    const special = animation.specialMove !== SPECIAL_NONE;
+    const special = animation.specialMove != null;
     if(special) {
         specialBonus(animation, clip);
-        animation.specialMove = SPECIAL_NONE;
+        animation.specialMove = null;
     }
 
     if(!special && animation.hasPurplePuffle) {
@@ -180,7 +181,7 @@ function showPuffleBonus(bonus, points, engine) {
 }
 
 function specialBonus(animation, clip) {
-    if(animation.specialMove === SPECIAL_PUFFLESPIN) {
+    if(animation.specialMove === "danceSpecial4") {
         puffle(animation).visible = false;
         showPuffleBonus(getClip(clip, "puffleBonus"), 100, animation.engine);
 
@@ -188,7 +189,7 @@ function specialBonus(animation, clip) {
     }
 
     if(animation.hasPurplePuffle) {
-        puffle(animation).gotoAndStop(PUFFLEDANCE_SPECIAL);
+        puffle(animation).gotoAndStop(5);
         showPuffleBonus(getClip(puffle(animation), "puffleBonus"), 50, animation.engine);
     }
 }
@@ -217,4 +218,154 @@ export function removeDancer(animation) {
     dancer(animation).remove();
     puffle(animation).visible = false;
     animation.engine.isDancing = false;
+}
+
+export function createAnimation(engine) {
+    const movie = engine.movie;
+    const animation = {
+        engine: engine,
+        movie: movie,
+        specialMove: null,
+        lastColour: 1,
+        loopAgain: false,
+        showHUD: true,
+        hasPurplePuffle: engine.scene.hasPurplePuffle(),
+        qualityMode: "high",
+        dancingPenguin: getClip(movie, "background.dancer"),
+        lightBuffer: null,
+        animationTimeMillis: 0,
+        timePerFrameMillis: 0,
+        hideHUDTimeMillis: getTimer() + HUD_SHOW_TIME * 2
+    };
+
+    const score = getClip(movie, "score");
+    getClip(score, "multiplier").gotoAndStop("inactive");
+    clearScoreTexts(score);
+    setMultiplayerScoreVisibility(animation, false);
+
+    return animation;
+}
+
+function clearScoreTexts(score) {
+    for(const name of ["streakLabel", "streakValue", "score", "scoreValue"]) {
+        getClip(score, name).text = "";
+    }
+}
+
+export function applyQuality(animation, quality) {
+    animation.qualityMode = quality;
+    getClip(animation.movie, "background.lights").visible = quality === "high";
+}
+
+export function showSong(animation, direction) {
+    const song = animation.engine.currentSong;
+    const chooser = getClip(animation.movie, "menus.howtoplay.song.chooser");
+    chooser.gotoAndPlay(direction === "left" ? "animateLeft" : "animateRight");
+    getClip(animation.movie, "menus.howtoplay.song.songLabel").text = getText(animation.movie, `menu_song_item_${song}`);
+}
+
+export function startAnimation(animation, timePerFrame) {
+    animation.timePerFrameMillis = timePerFrame;
+    animation.animationTimeMillis = 0;
+    animation.specialMove = null;
+    updateCurrentRating(animation, 1, 0);
+}
+
+export function endAnimation(animation) {
+    const background = getClip(animation.movie, "background");
+    const score = getClip(animation.movie, "score");
+    getClip(background, "crowd").gotoAndStop(1);
+    if(getClip(background, "discoBall").currentFrame !== 1) {
+        getClip(background, "discoBall").gotoAndPlay("NoteStreakLost");
+    }
+
+    getClip(score, "multiplier").gotoAndStop("inactive");
+    clearScoreTexts(score);
+    getClip(score, "streakPopup").gotoAndStop("inactive");
+    setMultiplayerScoreVisibility(animation, false);
+    for(let i = 1; i <= 10; i++) {
+        getClip(score, `combo.light${i}`).gotoAndStop(1);
+    }
+
+    setLightColours(animation, [COLOURS.white, COLOURS.white, COLOURS.white]);
+    getClip(background, "speakerLeft").gotoAndStop("inactive");
+    getClip(background, "speakerRight").gotoAndStop("inactive");
+    getClip(background, "lights").gotoAndStop("inactive");
+}
+
+export function updateHUD(animation, mouseY) {
+    const now = getTimer();
+    const qualityButton = getClip(animation.movie, "qualityBtn");
+    if(mouseY < 50 && !animation.showHUD) {
+        animation.showHUD = true;
+        qualityButton.gotoAndStop("fadeIn");
+    }
+
+    if(mouseY < 50) {
+        animation.hideHUDTimeMillis = now + HUD_SHOW_TIME;
+    }
+
+    if(animation.showHUD && now > animation.hideHUDTimeMillis) {
+        animation.showHUD = false;
+        qualityButton.gotoAndStop("fadeOut");
+    }
+}
+
+export function handleKeyDown(engine, code) {
+    if(engine.closed) {
+        return;
+    }
+
+    if(!engine.isPlayingGame) {
+        pressMenuKey(engine.menu, code);
+        return;
+    }
+
+    const type = NOTE_KEYS.indexOf(code);
+    if(type < 0 || engine.keysDown[code]) {
+        return;
+    }
+
+    engine.keysDown[code] = true;
+    const closest = getClosestValidNote(engine.notes, type, engine.elapsedTimeMillis);
+    const result = handleNotePress(engine.notes, type, engine.elapsedTimeMillis, closest);
+    if(result == null) {
+        return;
+    }
+
+    engine.keyPresses.push(closest);
+    handleScoreUpdate(engine, result);
+}
+
+export function handleKeyUp(engine, code) {
+    const type = NOTE_KEYS.indexOf(code);
+    if(!engine.isPlayingGame || type < 0 || !engine.keysDown[code]) {
+        return;
+    }
+
+    engine.keysDown[code] = false;
+
+    for(let index = engine.keyPresses.length - 1; index > 0; index--) {
+        const note = engine.keyPresses[index];
+        if(note.noteType === type && releaseNote(engine, note)) {
+            break;
+        }
+    }
+}
+
+function releaseNote(engine, note) {
+    let release = note.autoReleased;
+    note.autoReleased = false;
+    if(note.releaseTime == null && note.noteDuration > 0) {
+        release = true;
+    }
+
+    if(!release) {
+        return false;
+    }
+
+    handleNoteReleaseEvent(note, engine.elapsedTimeMillis);
+    handleHoldBonus(engine, note.noteType, getNotePressResult(note), getNoteHoldLength(note));
+
+    return true;
 }

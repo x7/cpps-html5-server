@@ -2,9 +2,7 @@ import Phaser from "phaser";
 import uiData from "../../../gamedata/games/astrobarrier/ui.json";
 import levelData from "../../../gamedata/games/astrobarrier/levels.json";
 import { hideMessage, playSound, showEndScreen, showMessage, showScreen, updateHud } from "./astrobarrierHelper.js";
-import { recordMotion, restoreMotion, smoothMotion } from "./astrobarrierMotion.js";
-import { getPathTicks } from "./astrobarrierPaths.js";
-import { buildLevel, findTarget, hitTargets, overlaps, positionTarget, updateTargets } from "./astrobarrierTargets.js";
+import { recordMotion, restoreMotion, smoothMotion, getPathTicks, buildLevel, findTarget, hitTargets, overlaps, positionTarget, updateTargets } from "./astrobarrierTargets.js";
 import { fireShot, moveShip, moveShot, moveTurretShot, setupWeapons, stopShot, updateTurret } from "./astrobarrierWeapons.js";
 
 const MEMBER_LEVEL = 5;

@@ -1,22 +1,21 @@
 import levels from "../../../gamedata/games/hydrohopper/levels.json";
 import movieNames from "../../../gamedata/games/hydrohopper/movieNames.json";
-import { playSound, runButton } from "../timeline/timelineGameHelper.js";
 import { getClip } from "../timeline/player/missingClip.js";
 import { findButton } from "../timeline/player/timelinePlayer.js";
+import { playSound, runButton } from "../timeline/timelineGameHelper.js";
 
 const { openInstructions, play, ready } = movieNames.buttons;
 const SPACE_BUTTONS = [openInstructions, play, ready].map(String);
 
 const FULL_LIVES = 4;
-const LIFE_RING_FRAME = 27;
-const FIRST_BUOY = 10;
-const LAST_BUOY = 11;
 
 const TUBE = { frame: 1, jumpPoint: 10, isTube: true };
 const WAKEBOARDS = {
     711: { name: "Yellow Arrow Wakeboard", frame: 2, jumpPoint: 20, isTube: false },
     712: { name: "Pink Striped Wakeboard", frame: 3, jumpPoint: 20, isTube: false }
 };
+
+const measureContext = document.createElement("canvas").getContext("2d");
 
 export function createHydro() {
     return { myGame: null, myPlayer: null, myLevel: null, myHazards: [], mainMC: null, game: null, listening: false };
@@ -320,8 +319,8 @@ function newHazard(scene) {
 
     const type = Math.floor(Math.random() * hydro.myLevel.randomHazards);
     hazard.vars.isExtraLife = number === 10 && hydro.myLevel.extraLife && myGame.currentLives < FULL_LIVES;
-    hazard.vars.isBuoy = !hazard.vars.isExtraLife && (type === FIRST_BUOY || type === LAST_BUOY);
-    hazard.gotoAndStop(hazard.vars.isExtraLife ? LIFE_RING_FRAME : type + 2);
+    hazard.vars.isBuoy = !hazard.vars.isExtraLife && (type === 10 || type === 11);
+    hazard.gotoAndStop(hazard.vars.isExtraLife ? 27 : type + 2);
     hydro.myHazards.push(hazard);
     myGame.hazardCounter++;
 }
@@ -376,4 +375,27 @@ export function pressSpace(scene) {
     if(wasPlaying && !scene.gameState.closed) {
         jump(scene);
     }
+}
+
+function wrapParagraph(paragraph, width) {
+    const lines = [];
+    let line = "";
+    for(const word of paragraph.split(" ")) {
+        const longerLine = line === "" ? word : `${line} ${word}`;
+        if(line === "" || measureContext.measureText(longerLine).width <= width) {
+            line = longerLine;
+            continue;
+        }
+
+        lines.push(line);
+        line = word;
+    }
+
+    return [...lines, line];
+}
+
+export function wrapText(text, { font, size }, width) {
+    measureContext.font = `${size}px ${font}`;
+
+    return text.split("\n").flatMap((paragraph) => wrapParagraph(paragraph, width));
 }

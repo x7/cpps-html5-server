@@ -1,7 +1,7 @@
 import { hitTest, hitTestPoint } from "../movie/moviePlayer.js";
-import { moveBy, named, root, sendStamp, setInterval } from "./jetpackState.js";
-import { FUEL_RANK_STAMPS, STAMPS } from "./jetpackStamps.js";
-import { getCollectedTile, getWind, TILES } from "./jetpackTiles.js";
+import { moveBy, named, root, sendStamp, setInterval } from "./jetpackGame.js";
+import { FUEL_RANK_STAMPS, STAMPS } from "./jetpackEffects.js";
+import { getCollectedTile, getWind, TILES } from "./jetpackMap.js";
 
 export function cellAt(scene, row, column) {
     return scene.gameState.myGame.map[row]?.[column];

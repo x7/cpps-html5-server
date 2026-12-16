@@ -9,7 +9,6 @@ const { tileSize } = uiData.board;
 const WAIT_FRAMES = 15;
 const FRAMES_PER_STEP = 5;
 const MOVING_FRAMES = 4;
-const KEY_FRAMES = 2;
 
 export function showInstructions(scene, page) {
     scene.instructionPage = page;
@@ -58,7 +57,7 @@ function playDemoFrame(scene, steps, showKeys) {
     const frameInStep = movedFrames % FRAMES_PER_STEP;
     const direction = steps[Math.floor(movedFrames / FRAMES_PER_STEP)];
     scene.demoFrame++;
-    demoKeysPressed.visible = showKeys && direction != null && frameInStep < KEY_FRAMES;
+    demoKeysPressed.visible = showKeys && direction != null && frameInStep < 2;
     if(direction == null) {
         restartWhenFinished(scene, steps);
         return;

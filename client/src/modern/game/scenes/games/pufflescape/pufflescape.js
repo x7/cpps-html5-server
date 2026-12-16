@@ -2,7 +2,7 @@ import { BaseScene } from "../../../../../shared/game/scenes/baseScene.js";
 import { SCENE_GAME_PUFFLE_SCAPE } from "../../sceneNames.js";
 import { endMinigame, showRoom, startMinigame } from "../gameHelper.js";
 import { runActions } from "./player/displayPlayer.js";
-import { runClock } from "./pufflescapeClock.js";
+import { runClock } from "./pufflescapeHud.js";
 import { createGame } from "./pufflescapeGame.js";
 import { preloadGame, pressTarget, prepareTimeline, releaseOutside, releaseTarget, trackPointer, updateFrame } from "./pufflescapeHelper.js";
 import { ARROW_KEYS, SPACE } from "../../../../../shared/game/scenes/games/keys.js";

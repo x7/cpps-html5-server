@@ -1,5 +1,4 @@
 import { Card } from "./cardjitsuCard.js";
-import { getWinningCardSpot, getWinPileDepth, getWinPileSpot } from "./cardjitsuLayout.js";
 
 export class CardPlayer {
     constructor(seat, nickname, color, rank) {
@@ -65,8 +64,8 @@ export class CardPlayer {
 
     showWinCards(winseat, ids) {
         ids.forEach((id, index) => {
-            const spot = getWinningCardSpot(winseat, index);
-            this.findCard(id, this.wins)?.tweenTo(spot.x, spot.y, 0.5);
+            const left = winseat === 0 ? 45 : 570;
+            this.findCard(id, this.wins)?.tweenTo(left + index * 50, 170, 0.5);
         });
     }
 
@@ -98,13 +97,13 @@ export class CardPlayer {
 
     arrangeWinCards() {
         const counts = { f: 0, w: 0, s: 0 };
+        const columns = { f: 50, w: 100, s: 150 };
         this.wins.forEach((card, index) => {
             counts[card.atr]++;
             card.setState("thumbnail");
 
-            const spot = getWinPileSpot(this.seat, card.atr, counts[card.atr]);
-            card.tweenTo(spot.x, spot.y, 0.5);
-            card.mc.setLayer(getWinPileDepth(this.seat, index));
+            card.tweenTo(columns[card.atr] + this.seat * 500, 25 + counts[card.atr] * 15, 0.5);
+            card.mc.setLayer(1000 + this.seat * 100 - index);
         });
     }
 }

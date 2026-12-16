@@ -7,3 +7,8 @@ export const TOP_LEFT_MAT = 200;
 export const TOP_RIGHT_MAT = 201;
 export const BOTTOM_LEFT_MAT = 202;
 export const BOTTOM_RIGHT_MAT = 203;
+
+export const FIRE_TOP_LEFT_MAT = 300;
+export const FIRE_TOP_RIGHT_MAT = 301;
+export const FIRE_BOTTOM_LEFT_MAT = 302;
+export const FIRE_BOTTOM_RIGHT_MAT = 303;

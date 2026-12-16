@@ -1,14 +1,9 @@
 import { isKeyDown } from "../movie/movieGameHelper.js";
 import { checkHazards, checkLanding, checkTile, hurtPlayer } from "./jetpackCollisions.js";
 import { updateMap, updateMap2 } from "./jetpackMap.js";
-import { moveBy, named, root, sendStamp } from "./jetpackState.js";
+import { moveBy, named, root, sendStamp } from "./jetpackGame.js";
 import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
-import { STAMPS } from "./jetpackStamps.js";
-
-const FIRST_LEVEL_HALFWAY_TILE = 15;
-const FOREST_TILE = 3;
-const MIDDLE_START_TILE = 9;
-const MIDDLE_END_TILE = 18;
+import { STAMPS } from "./jetpackEffects.js";
 
 function movePlayer(scene) {
     const game = scene.gameState.myGame;
@@ -231,11 +226,11 @@ function pickCrash(scene) {
         return hasPuffle ? 9 : 3;
     }
 
-    if(hazardTileX === FOREST_TILE) {
+    if(hazardTileX === 3) {
         sendStamp(scene, STAMPS.crash);
     }
 
-    if(hazardTileX >= MIDDLE_START_TILE && hazardTileX < MIDDLE_END_TILE) {
+    if(hazardTileX >= 9 && hazardTileX < 18) {
         return hasPuffle ? 7 : 2;
     }
 
@@ -243,7 +238,7 @@ function pickCrash(scene) {
 }
 
 function getFirstLevelCrash(hazardTileX) {
-    return hazardTileX < FIRST_LEVEL_HALFWAY_TILE ? 4 : 5;
+    return hazardTileX < 15 ? 4 : 5;
 }
 
 function burnFuel(scene, player) {

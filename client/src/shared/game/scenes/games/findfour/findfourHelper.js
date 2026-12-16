@@ -6,7 +6,6 @@ export const COLUMN_SPACE = 48.6;
 
 const ROWS = 6;
 const ROW_SPACE = 48.5;
-const ABOVE_BOARD_Y = -40;
 
 export const FIND_FOUR_EVENTS = {
     onTurn: updateHover,
@@ -37,7 +36,7 @@ function addCoin(scene, player, x, y) {
 function dropCoin(scene, { seat, x, y }) {
     const coin = addCoin(scene, seat + 1, x, y);
     let row = 0;
-    coin.y = ABOVE_BOARD_Y;
+    coin.y = -40;
     scene.time.addEvent({
         delay: FRAME_DURATION,
         repeat: y,

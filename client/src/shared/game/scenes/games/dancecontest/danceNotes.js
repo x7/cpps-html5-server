@@ -1,32 +1,24 @@
 import { getClip } from "../timeline/player/missingClip.js";
-
-export const TYPE_LEFT = 0;
-export const TYPE_RIGHT = 1;
-export const TYPE_UP = 2;
-export const TYPE_DOWN = 3;
-
-export const RESULT_PERFECT = 0;
-export const RESULT_GREAT = 1;
-export const RESULT_GOOD = 2;
-export const RESULT_ALMOST = 3;
-export const RESULT_BOO = 4;
-export const RESULT_MISS = 5;
-export const RESULT_NOT_PRESSED = -1;
-const RESULT_ALREADY_PRESSED = -2;
-export const RESULT_UNKNOWN = -3;
+import { getText } from "../timeline/timelineGameHelper.js";
+import { COLOURS } from "./danceHelper.js";
 
 const SIDES = ["Left", "Right", "Up", "Down"];
 const DOWN_ARROW_YSHIFT = 6;
 const SUBDIVISION_MILLIS = 10000;
-const MAX_DISTANCE_FROM_TARGET = 100;
-const BUCKETS = 3;
 
-const RESULT_DISTANCES = [
-    { closerThan: 5, result: RESULT_PERFECT },
-    { closerThan: 10, result: RESULT_GREAT },
-    { closerThan: 25, result: RESULT_GOOD },
-    { closerThan: 50, result: RESULT_ALMOST }
+const NOTES_PER_LEVEL = 10;
+const COMBO_LEVELS = [
+    { multiplier: 1, colour: COLOURS.white },
+    { multiplier: 2, colour: COLOURS.green },
+    { multiplier: 3, colour: COLOURS.yellow },
+    { multiplier: 4, colour: COLOURS.lightOrange },
+    { multiplier: 5, colour: COLOURS.darkOrange },
+    { multiplier: 6, colour: COLOURS.red },
+    { multiplier: 8, colour: COLOURS.magenta },
+    { multiplier: 10, colour: COLOURS.purple }
 ];
+
+const RATING_LABELS = ["danceBad", "danceOK", "danceGreat"];
 
 export function createNoteManager(movie) {
     movie.visible = false;
@@ -47,8 +39,8 @@ function newNote(manager, { type, time, length }) {
         noteDuration: length,
         autoReleased: false,
         movie: null,
-        pressTime: RESULT_NOT_PRESSED,
-        releaseTime: RESULT_NOT_PRESSED
+        pressTime: null,
+        releaseTime: null
     };
 
     note.noteHeight = travel(manager) * note.noteDuration / manager.timeOnScreen;
@@ -73,7 +65,7 @@ export function initNotes(manager, notes, timeOnScreen) {
 function nearNotes(manager, elapsed) {
     const first = Math.floor(elapsed / SUBDIVISION_MILLIS) - 1;
     const result = [];
-    for(let index = first; index < first + BUCKETS; index++) {
+    for(let index = first; index < first + 3; index++) {
         result.push(...(manager.noteData[index] ?? []));
     }
 
@@ -107,7 +99,7 @@ export function getClosestValidNote(manager, type, elapsed) {
     let result = null;
     let best = 0;
     for(const note of nearNotes(manager, elapsed)) {
-        if(note.noteType !== type || getNotePressResult(note) !== RESULT_NOT_PRESSED) {
+        if(note.noteType !== type || note.pressTime != null) {
             continue;
         }
 
@@ -124,14 +116,14 @@ export function getClosestValidNote(manager, type, elapsed) {
 export function handleNotePress(manager, type, elapsed, closest) {
     const note = closest ?? getClosestValidNote(manager, type, elapsed);
     if(note == null) {
-        return RESULT_UNKNOWN;
+        return null;
     }
 
-    if(Math.abs(getDistanceFromTarget(note, elapsed)) < MAX_DISTANCE_FROM_TARGET) {
+    if(Math.abs(getDistanceFromTarget(note, elapsed)) < 100) {
         return handleNotePressEvent(note, elapsed);
     }
 
-    return RESULT_MISS;
+    return "miss";
 }
 
 function inView(note) {
@@ -143,7 +135,7 @@ function inView(note) {
 function updateNote(note, elapsed) {
     note.noteYPos = getClip(note.manager.movie, "noteTarget").y + getDistanceFromTarget(note, elapsed);
     if(!inView(note)) {
-        const missed = getNotePressResult(note) === RESULT_NOT_PRESSED && note.movie != null;
+        const missed = note.pressTime == null && note.movie != null;
         destroyNote(note);
 
         return !missed;
@@ -153,7 +145,7 @@ function updateNote(note, elapsed) {
         addNote(note);
     }
 
-    if(getNotePressResult(note) === RESULT_NOT_PRESSED) {
+    if(note.pressTime == null) {
         note.movie.x = note.noteXPos;
         note.movie.y = note.noteYPos;
 
@@ -184,7 +176,7 @@ function addNote(note) {
     const stem = getClip(note.movie, "noteStem");
     stem.height = note.noteHeight;
     getClip(note.movie, "noteBase").y = note.noteHeight;
-    if(note.noteType === TYPE_DOWN) {
+    if(SIDES[note.noteType] === "Down") {
         stem.height -= DOWN_ARROW_YSHIFT;
         stem.y += DOWN_ARROW_YSHIFT;
     }
@@ -196,7 +188,7 @@ function hideHoldParts(note) {
 }
 
 function resizeNote(note, elapsed) {
-    if(getNoteReleaseResult(note) !== RESULT_NOT_PRESSED) {
+    if(note.releaseTime != null) {
         return;
     }
 
@@ -212,11 +204,11 @@ function resizeNote(note, elapsed) {
 
     const stem = getClip(note.movie, "noteStem");
     stem.height = height;
-    if(note.noteType === TYPE_DOWN) {
+    if(SIDES[note.noteType] === "Down") {
         stem.height -= DOWN_ARROW_YSHIFT;
     }
 
-    if(note.noteType === TYPE_DOWN && stem.height <= DOWN_ARROW_YSHIFT) {
+    if(SIDES[note.noteType] === "Down" && stem.height <= DOWN_ARROW_YSHIFT) {
         hideHoldParts(note);
     }
 
@@ -239,10 +231,6 @@ function playParts(note, label) {
 }
 
 function handleNotePressEvent(note, time) {
-    if(note.pressTime !== RESULT_NOT_PRESSED) {
-        return RESULT_ALREADY_PRESSED;
-    }
-
     note.pressTime = time;
     if(note.movie != null && note.noteDuration === 0) {
         note.movie.gotoAndPlay("hit");
@@ -256,42 +244,38 @@ function handleNotePressEvent(note, time) {
 }
 
 function resultFor(distance) {
-    const match = RESULT_DISTANCES.find(({ closerThan }) => distance < closerThan);
+    if(distance < 5) {
+        return "perfect";
+    }
 
-    return match?.result ?? RESULT_BOO;
+    if(distance < 10) {
+        return "great";
+    }
+
+    if(distance < 25) {
+        return "good";
+    }
+
+    return distance < 50 ? "almost" : "boo";
 }
 
 export function getNotePressResult(note) {
-    if(note.pressTime === RESULT_NOT_PRESSED) {
-        return RESULT_NOT_PRESSED;
+    if(note.pressTime == null) {
+        return null;
     }
 
     return resultFor(Math.abs(getDistanceFromTarget(note, note.pressTime)));
 }
 
 export function handleNoteReleaseEvent(note, time) {
-    if(note.releaseTime !== RESULT_NOT_PRESSED) {
-        return RESULT_ALREADY_PRESSED;
-    }
-
-    if(note.pressTime === RESULT_NOT_PRESSED) {
-        return RESULT_NOT_PRESSED;
+    if(note.releaseTime != null || note.pressTime == null) {
+        return;
     }
 
     note.releaseTime = time;
     if(note.movie != null && note.noteDuration > 0) {
         playParts(note, "fade");
     }
-
-    return getNoteHoldLength(note);
-}
-
-export function getNoteReleaseResult(note) {
-    if(note.releaseTime === RESULT_NOT_PRESSED) {
-        return RESULT_NOT_PRESSED;
-    }
-
-    return resultFor(Math.abs(getDistanceFromTarget(note, note.releaseTime - note.noteDuration)));
 }
 
 export function getNoteHoldLength(note) {
@@ -300,4 +284,128 @@ export function getNoteHoldLength(note) {
 
 function getDistanceFromTarget(note, time) {
     return travel(note.manager) * (note.noteTime - time) / note.manager.timeOnScreen;
+}
+
+function getComboLevel(count) {
+    return Math.min(Math.floor(count / NOTES_PER_LEVEL), COMBO_LEVELS.length - 1);
+}
+
+export function getMultiplier(count) {
+    return COMBO_LEVELS[getComboLevel(count)].multiplier;
+}
+
+export function updateNoteBonus(animation, type, value, score) {
+    const popup = getClip(animation.movie, `score.noteHoldPopup${type}`);
+    popup.gotoAndPlay(2);
+    getClip(popup, "bonus").text = `+${value}`;
+    getClip(animation.movie, "score.score").text = `${getText(animation.movie, "ui_score")}:`;
+    getClip(animation.movie, "score.scoreValue").text = score;
+}
+
+function playStreak(score, cadenceFrame) {
+    const popup = getClip(score, "streakPopup");
+    popup.gotoAndPlay("animation");
+    getClip(popup, "cadence").gotoAndStop(cadenceFrame);
+}
+
+function isStreak(count) {
+    return (count >= 100 && count % 100 === 0) || count === 25 || count === 50 || count === 75;
+}
+
+function handleStreak(animation, score, count) {
+    if(count === 75) {
+        if(animation.hasPurplePuffle) {
+            animation.specialMove = "danceSpecial4";
+        }
+
+        startDiscoBall(animation, score);
+
+        return;
+    }
+
+    const streakType = Math.round(Math.random() * 100) % 2 + 1;
+    const streaks = {
+        25: { specialMove: "danceSpecial1", frame: `25NoteStreak${streakType}` },
+        50: { specialMove: "danceSpecial2", frame: "50NoteStreak" }
+    };
+
+    const streak = streaks[count] ?? { specialMove: "danceSpecial3", frame: "100NoteStreak" };
+    animation.specialMove = streak.specialMove;
+    playStreak(score, streak.frame);
+    getClip(score, "streakPopup.tween.message").text = getText(animation.movie, "ui_noteCombo", count).toUpperCase();
+}
+
+function startDiscoBall(animation, score) {
+    if(animation.qualityMode !== "high") {
+        return;
+    }
+
+    const ball = getClip(animation.movie, "background.discoBall");
+    if(ball.currentFrame === 1) {
+        ball.gotoAndPlay("75NoteStreak");
+    }
+
+    getClip(score, "streakPopup").gotoAndStop(1);
+}
+
+export function updateNoteCombo(animation, result, count, comboLost, currentScore, rating) {
+    const score = getClip(animation.movie, "score");
+    getClip(score, "notePopup").gotoAndPlay(result === "good" ? "okPopup" : `${result}Popup`);
+
+    if(isStreak(count)) {
+        handleStreak(animation, score, count);
+    }
+
+    if(comboLost) {
+        animation.specialMove = "comboLost";
+        playStreak(score, "NoteStreakLost");
+        getClip(score, "streakPopup.tween.message").text = getText(animation.movie, "ui_noteComboLost").toUpperCase();
+    }
+
+    const level = getComboLevel(count);
+    const multiplierFrame = level + 1;
+    const { colour } = COMBO_LEVELS[level];
+    const shown = count >= NOTES_PER_LEVEL;
+    getClip(score, "streakLabel").text = shown ? getText(animation.movie, "ui_combo").toUpperCase() : "";
+    getClip(score, "streakValue").text = shown ? count : "";
+    getClip(score, "multiplier").gotoAndStop(multiplierFrame);
+    getClip(score, "streakLabel").setTextColor(colour);
+    getClip(score, "streakValue").setTextColor(colour);
+    getClip(score, "score").text = `${getText(animation.movie, "ui_score")}:`;
+    getClip(score, "scoreValue").text = currentScore;
+
+    const lit = count % NOTES_PER_LEVEL;
+    for(let i = 1; i <= NOTES_PER_LEVEL; i++) {
+        getClip(score, `combo.light${i}`).gotoAndStop(i <= lit ? multiplierFrame + 1 : multiplierFrame);
+    }
+
+    getClip(score, "streakPopup.cadence.speedLines").visible = animation.qualityMode === "high";
+    updateCurrentRating(animation, rating, count);
+}
+
+export function updateCurrentRating(animation, rating, count) {
+    const background = getClip(animation.movie, "background");
+    const label = RATING_LABELS[rating];
+    if(label != null) {
+        getClip(background, "speakerLeft").gotoAndStop(label);
+        getClip(background, "speakerRight").gotoAndStop(label);
+        getClip(background, "lights").gotoAndStop(label);
+    }
+
+    let crowd = 1;
+    if(count > 15) {
+        crowd = 2;
+    }
+
+    if(count > 35) {
+        crowd = 3;
+    }
+
+    getClip(background, "crowd").gotoAndStop(crowd);
+}
+
+export function setMultiplayerScoreVisibility(animation, visible) {
+    const score = getClip(animation.movie, "score");
+    getClip(score, "multiplayerLabel").text = visible ? getText(animation.movie, "ui_allScores") : "";
+    getClip(score, "multiplayerNames").visible = visible;
 }

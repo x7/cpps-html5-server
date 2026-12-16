@@ -1,7 +1,6 @@
 import Phaser from "phaser";
 import uiData from "../../../gamedata/games/cartsurfer/ui.json";
 
-const LIFE_SPACING = 55.5;
 const ORIGINS = { left: 0, top: 0, right: 1, center: 0.5 };
 
 export function addImage(scene, parent, name) {
@@ -92,7 +91,7 @@ function getFieldY(field) {
 export function createLifeIcons(scene, parent) {
     return Array.from({ length: uiData.rules.lives - 1 }, (_, position) => {
         const lifeIcon = addImage(scene, parent, "lifeIcon");
-        lifeIcon.x += position * LIFE_SPACING;
+        lifeIcon.x += position * 55.5;
 
         return lifeIcon;
     });

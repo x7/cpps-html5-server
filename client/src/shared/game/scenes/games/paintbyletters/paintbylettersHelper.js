@@ -1,8 +1,6 @@
-const DEFAULT_HAND = 0;
-
 export function createBookShell(scene) {
     return {
-        myPlayer: { Colour: scene.getColor(), Hand: scene.getHandItem() ?? DEFAULT_HAND },
+        myPlayer: { Colour: scene.getColor(), Hand: scene.getHandItem() ?? 0 },
         showWindow: (name, result) => scene.sendGameOver(result.score),
         hideLoading: () => {},
         startGameMusic: () => {}

@@ -1,27 +1,20 @@
+import Phaser from "phaser";
+import { DOWN, LEFT, RIGHT, SPACE, UP } from "../keys.js";
 import { isKeyDown } from "../movie/movieGameHelper.js";
-import { random } from "../movie/moviePlayer.js";
-import { setEmitters } from "./aquagrabberEngine.js";
-import { SUB_TILT, letGo, spawnTinyBubble } from "./aquagrabberWorld.js";
-import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
+import { hitTestPoint, random } from "../movie/moviePlayer.js";
+import { STAMPS, SUB_TILT, addSFX, clawPoint, getDistance, letGo, spawnTinyBubble, stopSFX } from "./aquagrabberHelper.js";
 
-const PILOT_STATES = [
-    [90, "evacuate"],
-    [60, "freakin"],
-    [40, "concerned"],
-    [0, "calm"]
-];
-
-const AIR_PUSH = {
-    left: (push, odd) => [push + random(10), push + random(10), ["emitR_up"]],
-    right: (push, odd) => [-push - random(10), push + random(10), ["emitL_up"]],
-    up: (push, odd) => [odd ? -push - random(10) : push + random(10), push + random(10), ["emitR_up", "emitL_up"]],
-    down: (push, odd) => [odd ? -random(10) : random(10), -push - random(10), ["emitR_down", "emitL_down"]]
+const EMITTERS = {
+    left: ["emitR_up"],
+    right: ["emitL_up"],
+    up: ["emitR_up", "emitL_up"],
+    down: ["emitR_down", "emitL_down"]
 };
 
 export function updateFloodGraphics(game, sub) {
     const frame = Math.round(game.flood);
-    sub.child("cabin.water").gotoAndStop(frame);
-    sub.child("cabin.water2").gotoAndStop(frame);
+    sub.child("cabin.water")?.gotoAndStop(frame);
+    sub.child("cabin.water2")?.gotoAndStop(frame);
 }
 
 function updateFloodRotation(sub) {
@@ -62,11 +55,23 @@ export function updatePilot(game, world, sub) {
         return;
     }
 
-    const [, state] = PILOT_STATES.find(([limit]) => game.flood >= limit) ?? PILOT_STATES[PILOT_STATES.length - 1];
+    const state = getPilotState(game.flood);
     if(game.playerState != state) {
-        sub.child("cabin.pilot").gotoAndStop(state);
+        sub.child("cabin.pilot")?.gotoAndStop(state);
         game.playerState = state;
     }
+}
+
+function getPilotState(flood) {
+    if(flood >= 90) {
+        return "evacuate";
+    }
+
+    if(flood >= 60) {
+        return "freakin";
+    }
+
+    return flood >= 40 ? "concerned" : "calm";
 }
 
 function startEvacuate(game, world, sub) {
@@ -76,7 +81,7 @@ function startEvacuate(game, world, sub) {
 
     game.evacuate = true;
     game.subAlive = false;
-    setEmitters(sub, []);
+    setEmitters(sub, "none");
     letGo(game, world);
     game.armY = 0;
     sub?.child("arm.arm")?.setY(-60.1);
@@ -113,7 +118,7 @@ export function steer(scene, game, sub) {
     idleFlipper(game, sub, "flipperR");
     if(!right && game.steerDirection != "none") {
         game.steerDirection = "none";
-        setEmitters(sub, []);
+        setEmitters(sub, "none");
     }
 }
 
@@ -209,25 +214,28 @@ function loseAir(game, world, sub) {
 
     const bubble = spawnTinyBubble(game, world, "tinyBubble");
     bubble.vars.air = 1;
-    const push = game.compressed ? 20 : 5;
     const odd = game.tinyBubbleN % 2 != 0;
     if(game.steerDirection === "up") {
         setBubbleOffset(game, sub, odd ? -100 : 100, odd ? -40 : 40);
     }
 
-    const pick = AIR_PUSH[game.steerDirection];
-    if(pick != null) {
-        const [speedX, speedY, emitters] = pick(push, odd);
-        bubble.vars.speedX = speedX;
-        bubble.vars.speedY = speedY;
-        setEmitters(sub, emitters);
-    }
-
+    pushBubble(game, bubble.vars, odd);
+    setEmitters(sub, game.steerDirection);
     game.tinyBubbleCount = 4;
     bubble.x = sub.x + game.tinyBubbleOffsetX;
     bubble.y = sub.y + game.tinyBubbleOffsetY;
     game.flood += game.easyMode ? 0.5 : 1;
     updateFloodGraphics(game, sub);
+}
+
+function pushBubble(game, bubble, odd) {
+    const { steerDirection } = game;
+    const sides = { left: 1, right: -1 };
+    const side = sides[steerDirection] ?? (odd ? -1 : 1);
+    const isDown = steerDirection === "down";
+    const push = game.compressed ? 20 : 5;
+    bubble.speedX = side * (random(10) + (isDown ? 0 : push));
+    bubble.speedY = (isDown ? -1 : 1) * (push + random(10));
 }
 
 export function moveSub(game, sub) {
@@ -272,6 +280,10 @@ function armBottom(sub) {
 
 function pushOffGround(game, sub) {
     const armArm = sub.child("arm.arm");
+    if(armArm == null) {
+        return;
+    }
+
     if(game.subMotionY > 0) {
         while(armBottom(sub) > game.seaGround + 0.1) {
             armArm.y -= 0.1;
@@ -295,6 +307,10 @@ function pushOffGround(game, sub) {
 }
 
 function turnJawGears(sub) {
+    if(sub.child("jaw.gear1") == null) {
+        return;
+    }
+
     sub.child("jaw.gear1").angle -= 2;
     sub.child("jaw.gear2").angle += 2;
 }
@@ -310,4 +326,221 @@ function boostSpeed(game) {
 
     game.subMotionX *= game.speedBoost;
     game.subMotionY *= game.speedBoost;
+}
+
+function setEmitters(sub, direction) {
+    const emitters = sub.children.filter(({ name }) => name?.startsWith("emit"));
+    for(const emitter of emitters) {
+        if(EMITTERS[direction]?.includes(emitter.name)) {
+            emitter.gotoAndStop("show");
+            continue;
+        }
+
+        emitter.vars.bubbleEffect = false;
+    }
+}
+
+export function useClaw(scene, root, game, world, sub) {
+    const space = isKeyDown(scene, SPACE);
+    const armArm = sub.child("arm.arm");
+    if(space && game.mouthOpen == false && game.pickupSmall == false) {
+        sub.child("jaw").gotoAndStop("open");
+        game.mouthOpen = true;
+    }
+
+    if(game.mouthOpen) {
+        moveArm(scene, root, game, world, sub, armArm, space);
+    }
+
+    const tooFar = armArm.y > game.armYLimit;
+    if(tooFar) {
+        stopSFX(scene, "sndArmExtend");
+        armArm.y = game.armYLimit;
+    }
+
+    if(!tooFar && game.mouthOpen) {
+        sub.child("jaw.gear1").angle += game.armY * 2;
+        sub.child("jaw.gear2").angle -= game.armY * 2;
+    }
+
+    sub.child("gears.gearsLeft").gotoAndStop(game.steerDirection);
+    sub.child("gears.gearsRight").gotoAndStop(game.steerDirection);
+}
+
+function moveArm(scene, root, game, world, sub, armArm, space) {
+    if(space) {
+        extendArm(scene, game, world, sub, armArm);
+    }
+
+    if(!space) {
+        retractArm(scene, root, game, world, sub, armArm);
+    }
+
+    game.armY *= 0.9;
+    armArm.y += game.armY;
+    const state = getArmState(armArm.y);
+    if(game.armState != state) {
+        armArm.gotoAndStop(state);
+        game.armState = state;
+    }
+
+    if(armArm.y < game.armGround) {
+        closeArm(scene, game, world, sub, armArm, space);
+    }
+}
+
+function getArmState(y) {
+    if(y > 10) {
+        return "long";
+    }
+
+    if(y > -25) {
+        return "medium";
+    }
+
+    return y > -60 ? "short" : "hide";
+}
+
+function extendArm(scene, game, world, sub, armArm) {
+    if(armArm.y < game.armYLimit && game.pickupSmall == false) {
+        game.armY++;
+        stopSFX(scene, "sndArmRetract");
+        if(game.soundAllowed) {
+            addSFX(scene, "sndArmExtend", 99, 20);
+        }
+    }
+
+    if(game.pickupSmall == false) {
+        armArm.child("claw")?.gotoAndStop("open");
+        game.clawOpen = true;
+    }
+
+    if(game.pickup) {
+        letGo(game, world);
+        armArm.y -= 20;
+        game.armY -= 10;
+        return;
+    }
+
+    if(game.pickupSmall) {
+        game.armY -= 2;
+        letGo(game, world);
+    }
+}
+
+function retractArm(scene, root, game, world, sub, armArm) {
+    if(game.pickup == false && game.clawOpen) {
+        armArm.child("claw")?.gotoAndStop("closed");
+        game.clawOpen = false;
+        for(let i = 1; i <= game.shipparts; i++) {
+            grabPart(root, game, world, sub, i);
+        }
+    }
+
+    if(game.pickup == false) {
+        game.armY -= 2;
+        if(game.soundAllowed) {
+            addSFX(scene, "sndArmRetract", 99, 20);
+        }
+    }
+
+    stopSFX(scene, "sndArmExtend");
+}
+
+function grabPart(root, game, world, sub, index) {
+    const part = world.child("shippart" + index);
+    game.shippart_n = part;
+    if(part == null || part.vars.collected !== false) {
+        return;
+    }
+
+    if(getDistance(sub.x, sub.y, part.x, part.y) >= 300 || game.pickupSmall != false || game.pickup != false) {
+        return;
+    }
+
+    const claw = clawPoint(sub);
+    if(!hitTestPoint(part.child("hitBox"), world.x + claw.x, world.y + claw.y + 50)) {
+        return;
+    }
+
+    if(part.vars.lockedCam == true) {
+        part.vars.lockedCam = false;
+        game.cameraLocked = false;
+    }
+
+    game.pickup = true;
+    part.vars.pickup = true;
+    part.vars.pauseMode = false;
+    part?.child("art")?.gotoAndStop("wobble");
+
+    const popup = root.attach("ItemFoundpopup", "popuptxt", 3003);
+    popup.x = 7;
+    popup.y = 434;
+    popup.vars.displaytxt = part.vars.displaytxt;
+    const field = popup?.child("popup.displaytxt");
+    if(field != null) {
+        field.text = part.vars.displaytxt;
+    }
+
+    game.armY = 0;
+    game.partN = index;
+    part.vars.offsetX = part.x - claw.x;
+    part.vars.offsetY = part.y - claw.y;
+}
+
+function closeArm(scene, game, world, sub, armArm, space) {
+    stopSFX(scene, "sndArmRetract");
+    stopSFX(scene, "sndArmExtend");
+    if(!game.pickupSmall) {
+        addSFX(scene, "sndTrapDoor", 1, 50);
+    }
+
+    if(game.pickupSmall) {
+        bankSmallItem(scene, game, world);
+    }
+
+    armArm.y = game.armGround;
+    game.armY = 0;
+    sub.child("jaw").gotoAndStop("close");
+    game.mouthOpen = false;
+    game.pickup = false;
+    if(space) {
+        sub.child("jaw").gotoAndStop("still");
+    }
+}
+
+function bankSmallItem(scene, game, world) {
+    const art = world.child("smallItem.art");
+    addSFX(scene, "sndCowbell", 1, 80);
+    game.coins += art?.vars.appraise ?? 0;
+    game.pickupSmall = false;
+    art?.gotoAndStop("collected");
+    if(art?.vars.secret == true) {
+        game.completeC2 = true;
+        game.detectAchievement(game.levelNum == 1 ? STAMPS.clamTreasure : STAMPS.sodaTreasure);
+        return;
+    }
+
+    if(art?.vars.whitepearl == true) {
+        game.whitepearlsfound++;
+        if(game.whitepearlsfound == 4) {
+            game.detectAchievement(STAMPS.pearlCapture);
+        }
+    }
+}
+
+export function carryPart(game, world, sub) {
+    if(!game.pickup) {
+        game.gravity = 0;
+        return;
+    }
+
+    const part = world.child("shippart" + game.partN);
+    const armArm = sub?.child("arm.arm");
+    game.gravity = part.vars.gravity;
+    const reach = armArm.scaleY * 100 + (armArm.y - game.armGround) - sub?.child("arm").y + part.vars.offsetY;
+    const angle = Phaser.Math.DegToRad(sub.angle + 90);
+    part.x = reach * Math.cos(angle) + sub.x;
+    part.y = reach * Math.sin(angle) + sub.y;
+    part.angle = sub.angle;
 }

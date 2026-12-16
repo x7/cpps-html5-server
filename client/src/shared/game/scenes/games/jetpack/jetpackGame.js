@@ -2,12 +2,32 @@ import { playSound, stopMusic } from "../movie/movieGameHelper.js";
 import { getLocaleText, resolvePath } from "../movie/moviePlayer.js";
 import { spawning } from "./jetpackCollisions.js";
 import { cloudDrift, smokeEmitter, smokeLoad, smokeMove, snowBall } from "./jetpackEffects.js";
-import { crashOut, endGame, finishFlight, showWindow } from "./jetpackEnding.js";
 import { buildMap, buildMap2 } from "./jetpackMap.js";
 import { bonusText, checkLoadFrame, coinStamp, crashSceneFrame, createSounds, gameCompleteFrame, gameOverFrame, instructionsFrame, levelCompleteFrame, loadedFrame, menuFrame, messageDone, preloadFrame, startMusic, superBonusFrame, tallyCoins, tallyContinue, tallyFuel, tallyTotal, titleFrame } from "./jetpackMenus.js";
 import { fuelGaugeEnterFrame, playerEnterFrame } from "./jetpackPlayer.js";
 import { setupPuffle } from "./jetpackPuffle.js";
-import { named, root, rootOf } from "./jetpackState.js";
+
+const CRASH_ROOMS = {
+    1: [
+        { before: 5, room: "BeachScene" },
+        { before: 15, room: "DocksScene" },
+        { before: Infinity, room: "TownScene" }
+    ],
+    2: [
+        { before: 5, room: "TownScene" },
+        { before: 17, room: "SnowFortsScene" },
+        { before: Infinity, room: "PlazaScene" }
+    ],
+    3: [
+        { before: 3, room: "PlazaScene" },
+        { before: 4, room: "ForestScene" },
+        { before: 9, room: "CoveScene" },
+        { before: 18, room: "IceBergScene" },
+        { before: Infinity, room: "SkiHillScene" }
+    ]
+};
+
+const FINISH_ROOMS = { 1: "TownScene", 2: "PlazaScene", 3: "SkiHillScene" };
 
 export function createScripts(scene) {
     return {
@@ -212,4 +232,92 @@ function createOps(scene) {
             clip.vars.myMap2 = structuredClone(myMap2);
         }
     };
+}
+
+export function rootOf(scene, clip, path) {
+    const target = resolvePath(clip, path);
+    if(target !== root(scene)) {
+        return null;
+    }
+
+    return scene.gameState;
+}
+
+export function resetGameState(scene) {
+    scene.gameState = {
+        startTime: performance.now(),
+        intervals: [],
+        stamps: []
+    };
+}
+
+export function runIntervals(scene) {
+    const now = getTimer(scene);
+    for(const interval of scene.gameState.intervals) {
+        if(now >= interval.next) {
+            interval.next = now + interval.delay;
+            interval.callback();
+        }
+    }
+}
+
+export function getTimer(scene) {
+    return performance.now() - scene.gameState.startTime;
+}
+
+export function root(scene) {
+    return scene.movie.root;
+}
+
+export function named(clip, path) {
+    if(clip == null) {
+        return null;
+    }
+
+    return clip.child(path);
+}
+
+export function sendStamp(scene, id) {
+    // TODO: stamps are not saved anywhere yet
+    scene.gameState.stamps.push(id);
+}
+
+export function setInterval(scene, callback, delay) {
+    scene.gameState.intervals.push({ callback: callback, delay: delay, next: getTimer(scene) + delay });
+}
+
+export function moveBy(clip, x, y) {
+    clip.x += x;
+    clip.y += y;
+}
+
+function showWindow(scene) {
+    scene.sendGameOver(scene.gameState?.totalCoins ?? 0);
+}
+
+function endGame(scene, midGame, room) {
+    const state = scene.gameState;
+    const total = state.totalCoins ?? 0;
+    const coins = state.coins ?? 0;
+    let mode = midGame;
+    if(state.levelNum > 1 && mode < 1) {
+        mode = 1;
+    }
+
+    const scores = [total + coins, coins];
+    scene.sendGameOver(scores[mode] ?? total, room);
+}
+
+function getCrashRoom(state) {
+    const crash = CRASH_ROOMS[state.levelNum]?.find(({ before }) => state.hazardTileX < before);
+
+    return crash?.room ?? "MineScene";
+}
+
+function crashOut(scene) {
+    endGame(scene, 0, getCrashRoom(scene.gameState));
+}
+
+function finishFlight(scene) {
+    endGame(scene, 2, FINISH_ROOMS[scene.gameState.levelNum] ?? "MineScene");
 }

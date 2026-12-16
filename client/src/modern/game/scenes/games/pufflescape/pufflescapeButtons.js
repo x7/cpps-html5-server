@@ -1,6 +1,6 @@
 import { endGame } from "./pufflescapeGame.js";
 import { hideHud, showHud } from "./pufflescapeHud.js";
-import { makeButton, newPart } from "./pufflescapeParts.js";
+import { makeButton, newPart } from "./pufflescapeHelper.js";
 import { hidePauseScreen, showPauseScreen } from "./pufflescapePauseScreen.js";
 
 const DISABLED_ALPHA = 0.25;

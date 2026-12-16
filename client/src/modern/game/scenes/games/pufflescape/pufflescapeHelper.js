@@ -1,10 +1,11 @@
-import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes.js";
-import { wrapText } from "../../../../../shared/game/scenes/games/timeline/flashText.js";
 import { DisplayClip } from "./player/displayClip.js";
 import { findTarget, showsHand } from "./player/displayMouse.js";
 import { runActions, tickDisplay } from "./player/displayPlayer.js";
-import { addLibrary, ASSET_KEY, ASSET_PATH, libraries, setConfig } from "./pufflescapeData.js";
-import { CLIP_SETUPS } from "./pufflescapeSetups.js";
+import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes.js";
+import { wrapText } from "../../../../../shared/game/scenes/games/timeline/flashText.js";
+import { getTime } from "./pufflescapeHud.js";
+import { CLIP_SETUPS } from "./pufflescapeLevel.js";
+import { showFinalScore, showWinScore } from "./pufflescapeWinScreen.js";
 
 const ATLASES = ["Main", "locale_en"];
 const FONTS = ["cpBurbankSmall", "cpBurbankSmallBold", "BurbankSmallBold", "CCFaceFront", "cpCCComicrazy"];
@@ -13,6 +14,14 @@ const SOUNDS = [
     "DoorOpen", "DoorUnlock", "PuffleFall", "PuffleOBunch", "PuffleOFinal", "PuffleOSingle", "ShowHint",
     "s1628", "s1659", "s1689", "s1724", "s1789"
 ];
+
+export const ASSET_KEY = "pufflescape_";
+export const ASSET_PATH = "/modern/assets/games/pufflescape";
+export const libraries = {};
+export const config = { locale: {}, levels: [], acts: [] };
+
+const CLASS_PREFIX = "com.clubpenguin.games.collisioncourse.";
+const BACKUP_FONTS = { BurbankSmallBold: "cpBurbankSmallBold" };
 
 export function preloadGame(scene) {
     if(libraries.Main != null) {
@@ -161,4 +170,121 @@ export function updateFrame(scene) {
     if(game.pointerSeen && !game.ended) {
         refreshHover(scene);
     }
+}
+
+function getFontFamily(font) {
+    const fonts = [font, BACKUP_FONTS[font]].filter((name) => name != null);
+
+    return fonts.map((name) => ASSET_KEY + name).join(", ");
+}
+
+export function addLibrary(name, data) {
+    for(const clip of Object.values(data.clips)) {
+        clip.frameStates = clip.states.flatMap(([count, entries]) => Array(count).fill(entries));
+    }
+
+    for(const text of Object.values(data.texts)) {
+        text.font = getFontFamily(text.font);
+    }
+
+    const symbols = {};
+    const classNames = {};
+    for(const [className, key] of Object.entries(data.symbols)) {
+        const shortName = className.replace(CLASS_PREFIX, "");
+        symbols[shortName] = String(key);
+        classNames[key] = shortName;
+    }
+
+    libraries[name] = { ...data, texts: { dynamic: data.texts }, symbols: symbols, classNames: classNames, atlasKey: ASSET_KEY + data.atlas };
+}
+
+function setConfig({ locale, acts }) {
+    config.locale = locale;
+    config.acts = acts;
+    config.levels = acts.flatMap((act) => act.levels);
+}
+
+export function localize(key) {
+    return config.locale[key] ?? key;
+}
+
+export function newPart(game, name, library = libraries.Main) {
+    return new DisplayClip(game.scene, null, library.symbols[name], library);
+}
+
+export function newEmptyClip(game) {
+    return new DisplayClip(game.scene, null, "empty", libraries.Main);
+}
+
+export function newLevelRoot(game, levelName) {
+    return new DisplayClip(game.scene, null, "root", libraries[levelName]);
+}
+
+export function placePart(clip, x, y, scale = 1) {
+    clip.x = x;
+    clip.y = y;
+    clip.scaleX = scale;
+    clip.scaleY = scale;
+}
+
+export function makeButton(clip, onClick) {
+    clip.buttonMode = true;
+    clip.mouseChildren = false;
+    clip.stop();
+    clip.on("click", onClick);
+}
+
+export function showScreen(game, screen) {
+    const { clip } = screen;
+    game.main.attachClip(clip);
+    clip.mouseEnabled = true;
+    clip.mouseChildren = true;
+    clip.visible = true;
+    screen.shown = true;
+    clip.gotoAndPlay("start");
+}
+
+export function updateLevelScore(game) {
+    const { name, startTime, isChallenge, collectedCount, collectedHardCount, totalCollectables } = game.currentLevel;
+    const countdown = isChallenge ? 3000 : 0;
+    updateScore(game, name, {
+        normalCollectables: collectedCount,
+        totalNormalCollectables: totalCollectables,
+        hardCollectable: collectedHardCount === 1,
+        timeToComplete: getTime(game) - startTime - countdown
+    });
+}
+
+export function updateScore(game, name, score) {
+    const { levelIcons, levelSelect } = game.ui;
+    const showScore = name === "LevelFinal1" ? showFinalScore : showWinScore;
+    levelIcons[name].updateScore(score);
+    showScore(game, score);
+    addStamps(game, score);
+    levelSelect.coins = countCoins(Object.values(levelIcons));
+}
+
+function addStamps({ currentLevel, stamps }, { normalCollectables, totalNormalCollectables, hardCollectable }) {
+    if(!currentLevel.isChallenge && hardCollectable) {
+        stamps.add(427);
+    }
+
+    if(currentLevel.isChallenge && normalCollectables === totalNormalCollectables) {
+        stamps.add(430);
+    }
+
+    if(currentLevel.isChallenge && normalCollectables > 0) {
+        stamps.add(429);
+    }
+}
+
+function countCoins(icons) {
+    let coins = 0;
+    for(const { isChallenge, score } of icons) {
+        const bonus = isChallenge ? 3 : 1;
+        const hardCoins = score.hardCollectable ? 75 : 0;
+        coins += (score.normalCollectables * 15 + hardCoins) * bonus;
+    }
+
+    return coins;
 }

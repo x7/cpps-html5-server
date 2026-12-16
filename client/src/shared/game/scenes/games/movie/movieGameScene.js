@@ -29,6 +29,10 @@ export class MovieGameScene extends BaseScene {
         return null;
     }
 
+    getGroupFolder() {
+        return { path: this.assetPath, prefix: this.atlasPrefix };
+    }
+
     hideWorld() {}
 
     showWorld() {}

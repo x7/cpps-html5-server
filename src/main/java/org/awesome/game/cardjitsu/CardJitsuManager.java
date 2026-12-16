@@ -48,8 +48,12 @@ public class CardJitsuManager {
     }
 
     public static void send(GameWorld world, CardPlayer player, Map<String, Object> message) {
+        send(world, player, "card_jitsu", message);
+    }
+
+    public static void send(GameWorld world, CardPlayer player, String packetType, Map<String, Object> message) {
         if(!player.isBot() && !player.hasLeft()) {
-            Messenger.sendToPlayer(world, player.username(), "card_jitsu", message);
+            Messenger.sendToPlayer(world, player.username(), packetType, message);
         }
     }
 
@@ -57,7 +61,7 @@ public class CardJitsuManager {
         return games.containsKey(world.getUser(username));
     }
 
-    private static List<Card> getDeck(String schema, int userId) {
+    public static List<Card> getDeck(String schema, int userId) {
         List<Card> deck = new ArrayList<>();
         for(Map.Entry<Integer, Integer> ownedCard : getOrGiveCards(schema, userId).entrySet()) {
             Card card = CardData.getCard(ownedCard.getKey());
@@ -75,13 +79,17 @@ public class CardJitsuManager {
             return ownedCards;
         }
 
-        CardOperations.addCards(schema, userId, CardData.getStarterCards());
-        giveItem(schema, userId, CardData.STARTER_DECK);
+        giveDeck(schema, userId, CardData.STARTER_DECK);
 
         return CardOperations.getCards(schema, userId);
     }
 
-    static void giveItem(String schema, int userId, int itemId) {
+    public static void giveDeck(String schema, int userId, int deckId) {
+        CardOperations.addCards(schema, userId, CardData.getDeckCards(deckId));
+        giveItem(schema, userId, deckId);
+    }
+
+    public static void giveItem(String schema, int userId, int itemId) {
         ItemData item = InventoryOperations.getItem(schema, itemId);
         if(item != null) {
             InventoryOperations.addItem(schema, userId, item.id(), item.type());

@@ -1,7 +1,7 @@
 import { getText } from "../timeline/timelineGameHelper.js";
 import { getClip } from "../timeline/player/missingClip.js";
 import { hitTestPoint } from "../timeline/player/timelineHits.js";
-import { earnStamp, STAMPS } from "./wavesStamps.js";
+import { earnStamp, STAMPS } from "./wavesHelper.js";
 
 const TIPS = [
     { flag: "completedNothing", text: "tips_steer", helper: "still", check: checkSteering },

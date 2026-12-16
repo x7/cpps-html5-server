@@ -10,12 +10,7 @@ export const EFFECTS = {
     oneUp: { art: "oneup_notify_", frames: 11, y: 671 }
 };
 
-const SPIN_FRAMES = 50;
 const CRASH_Y = 855;
-const CRASH_WIDTH = 102;
-const CANDY_BAG_SHIFT = 15;
-const FIRST_HAZARD_ROLL = 5;
-const SPAWNS_PER_SHIELD = 50;
 
 function lowerAirborne(game) {
     game.airborne = Math.max(0, game.airborne - 1);
@@ -52,7 +47,7 @@ function spawnBag(scene, roll) {
     const game = scene.gameState;
     const bag = spawnItem(scene, "bag", `bag${roll}`, `${game.prefix}bag_spin_1`);
     if(game.mode === 2) {
-        bag.shiftX = CANDY_BAG_SHIFT;
+        bag.shiftX = 15;
         bag.color = getBagColor(game);
         bag.sprite.setTint(bag.color);
     }
@@ -60,7 +55,7 @@ function spawnBag(scene, roll) {
 
 function spawnHazard(scene, roll) {
     const game = scene.gameState;
-    const hazard = levelData.hazards[roll - FIRST_HAZARD_ROLL];
+    const hazard = levelData.hazards[roll - 5];
     if(hazard == null || game.level < hazard.fromLevel || game.hazardsOut[hazard.type]) {
         return;
     }
@@ -80,7 +75,7 @@ function spawnHazard(scene, roll) {
 
 function spawnShield(scene) {
     const game = scene.gameState;
-    if(!game.shieldReady || game.level <= 1 || game.spawnCount <= game.shieldCount * SPAWNS_PER_SHIELD) {
+    if(!game.shieldReady || game.level <= 1 || game.spawnCount <= game.shieldCount * 50) {
         return;
     }
 
@@ -195,7 +190,7 @@ function updateItem(scene, item) {
     const { y } = path[item.frame - 1];
     item.sprite.setPosition(x, y);
     if(item.type === "bag") {
-        item.sprite.setFrame(`beancounters/${game.prefix}bag_spin_${(item.frame - 1) % SPIN_FRAMES + 1}`);
+        item.sprite.setFrame(`beancounters/${game.prefix}bag_spin_${(item.frame - 1) % 50 + 1}`);
     }
 
     if(canCatch(scene, item, x, y) && catchItem(scene, item)) {
@@ -294,7 +289,7 @@ function landItem(scene, item) {
 
 function dropBag(scene, bag, x, y) {
     const game = scene.gameState;
-    startCrash(bag, "bag_crash_", 37, x - CRASH_WIDTH / 2, Math.max(CRASH_Y, y + 10));
+    startCrash(bag, "bag_crash_", 37, x - 51, Math.max(CRASH_Y, y + 10));
     playSound(scene, "sound_splop", 1);
     if(game.levelUpFrame > 0 || game.airborne >= 500) {
         return;

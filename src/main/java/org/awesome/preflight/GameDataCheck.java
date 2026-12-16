@@ -43,11 +43,11 @@ public class GameDataCheck {
     }
 
     private static void checkCards(List<String> problems) {
-        if(CardData.getStarterCards().isEmpty()) {
+        if(CardData.getDeckCards(CardData.STARTER_DECK).isEmpty()) {
             problems.add("cards.json has no starter deck");
         }
 
-        for(int[] starterCard : CardData.getStarterCards()) {
+        for(int[] starterCard : CardData.getDeckCards(CardData.STARTER_DECK)) {
             if(CardData.getCard(starterCard[0]) == null) {
                 problems.add("cards.json is missing starter card " + starterCard[0]);
             }

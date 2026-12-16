@@ -1,6 +1,5 @@
 import { MovieGameScene } from "../movie/movieGameScene.js";
-import { createGame } from "./pizzatronGame.js";
-import { startMusic } from "./pizzatronHelper.js";
+import { createGame, startMusic } from "./pizzatronGame.js";
 
 export class PizzatronScene extends MovieGameScene {
     constructor(key) {

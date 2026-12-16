@@ -1,17 +1,10 @@
 import { AwardMenu, getFirstAwardMenu } from "./cardjitsuAward.js";
 import { BattleController, hasPowerAnimation } from "./cardjitsuBattle.js";
-import { Clock } from "./cardjitsuClock.js";
+import { Clock, loadCardGroups, Sequence } from "./cardjitsuHelper.js";
 import { playSound, stopMusic } from "../movie/movieGameHelper.js";
-import { loadCardGroups } from "./cardjitsuHelper.js";
-import { HANDS, PICKED_CARDS, PICKED_CARD_SCALE } from "./cardjitsuLayout.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
 import { CardPlayer } from "./cardjitsuPlayer.js";
-import { PowerController } from "./cardjitsuPower.js";
-import { getBlockedElement, startsNextRound } from "./cardjitsuPowerTypes.js";
-import { Sequence } from "./cardjitsuSequence.js";
-
-const HAND_SIZE = 5;
-const HELP_DELAY = 500;
+import { PowerController, getBlockedElement, startsNextRound } from "./cardjitsuPower.js";
 
 export class GameEngine {
     constructor(scene, root) {
@@ -154,7 +147,7 @@ export class GameEngine {
 
         if(event === "onBattleDone") {
             this.ninjaAnimate("ambient");
-            this.scene.sendMove("deal", HAND_SIZE);
+            this.scene.sendMove("deal", 5);
             return;
         }
 
@@ -189,7 +182,7 @@ export class GameEngine {
                     card.on("tweened", null);
                     this.handleEvent("onCardTween", card);
                 });
-                card.tweenToDealtSlots(this.myPlayer.seat, this.myPlayer.dealtSlots, HANDS[this.myPlayer.seat]);
+                card.moveToHand(this.myPlayer.seat, this.myPlayer.dealtSlots);
             });
         }
     }
@@ -219,8 +212,7 @@ export class GameEngine {
         }
 
         if(event === "onGameMove" && data.instr === "pick") {
-            this.myPlayer.pick.setState("front", PICKED_CARD_SCALE);
-            this.myPlayer.pick.tweenTo(PICKED_CARDS[data.seat].x, PICKED_CARDS[data.seat].y, 0.5);
+            this.myPlayer.pick.moveToTable(data.seat, "front");
             this.changeState("stateJudge");
             return;
         }
@@ -264,7 +256,7 @@ export class GameEngine {
         }
 
         this.helpOn = null;
-        this.scene.time.delayedCall(HELP_DELAY, () => {
+        this.scene.time.delayedCall(500, () => {
             this.helpOn = show;
         });
     }
@@ -393,18 +385,12 @@ export class GameEngine {
         for(const data of list) {
             const card = this.opponent.receiveCard(this, data);
             card.createGraphic(this.child("cards_mc"), this.opponent.seat, false);
-            this.sequence.addFunction(() => card.tweenToDealtSlots(this.opponent.seat, this.opponent.dealtSlots, HANDS[this.opponent.seat]));
+            this.sequence.addFunction(() => card.moveToHand(this.opponent.seat, this.opponent.dealtSlots));
         }
     }
 
     handleOpponentPick(seat, id) {
-        const card = this.opponent.pickCard(id);
-        if(card == null) {
-            return;
-        }
-
-        card.setState("back", PICKED_CARD_SCALE);
-        card.tweenTo(PICKED_CARDS[seat].x, PICKED_CARDS[seat].y, 0.5);
+        this.opponent.pickCard(id)?.moveToTable(seat, "back");
     }
 
     preloadBattle(card) {

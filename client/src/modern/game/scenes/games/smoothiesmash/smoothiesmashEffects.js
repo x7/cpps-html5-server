@@ -1,11 +1,8 @@
 import { random } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
-import { CLOCK_BONUS, SPLASH_PARTICLES } from "./smoothiesmashData.js";
 import { addItem, destroyItem, getArt, getDistance, isFinished, playEffect, setMain, setSub, syncItem } from "./smoothiesmashHelper.js";
+import { FPS } from "./smoothiesmashData.js";
 
-const POPUP_TIME = 14;
 const MAX_JUICE_SCALE = 4;
-const CLOCK_RANGE = 80;
-const PLAYER_HEIGHT = 150;
 
 function addTyped(game, holder, name, type, data) {
     const item = addItem(game, holder, name, data);
@@ -16,7 +13,7 @@ function addTyped(game, holder, name, type, data) {
 }
 
 export function splash(game, fruit, getMotionX) {
-    for(let i = 0; i < SPLASH_PARTICLES; i++) {
+    for(let i = 0; i < 8; i++) {
         addTyped(game, game.gameplayHolder, "ParticleMC", fruit.main, {
             type: fruit.main,
             x: fruit.x,
@@ -96,7 +93,7 @@ function updatePopup(game, popup) {
     popup.x += popup.motionX;
     popup.y += popup.motionY;
     popup.time++;
-    if(popup.time >= POPUP_TIME) {
+    if(popup.time >= 14) {
         destroyItem(popup);
         return;
     }
@@ -111,16 +108,16 @@ export function addClock(game) {
 }
 
 function isTouchingClock(clock, player) {
-    const bodyY = Math.max(player.y - PLAYER_HEIGHT, Math.min(player.y, clock.y));
+    const bodyY = Math.max(player.y - 150, Math.min(player.y, clock.y));
 
-    return player.main !== "fall" && getDistance(clock, player.x, bodyY) < CLOCK_RANGE;
+    return player.main !== "fall" && getDistance(clock, player.x, bodyY) < 80;
 }
 
 function updateClock(game, clock) {
     if(!clock.collected && isTouchingClock(clock, game.player)) {
         clock.collected = true;
         clock.motionX = 0;
-        game.timeLimit += CLOCK_BONUS;
+        game.timeLimit += 10 * FPS;
         playEffect(game, "channel3", "clock");
         setSub(clock, "collect");
     }

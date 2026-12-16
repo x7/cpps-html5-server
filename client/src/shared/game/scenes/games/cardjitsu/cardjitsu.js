@@ -1,6 +1,5 @@
-import { CardJitsuMovieScene } from "./cardjitsuMovieScene.js";
+import { CardJitsuMovieScene, showQuitMessage, startCards } from "./cardjitsuHelper.js";
 import { GameEngine } from "./cardjitsuEngine.js";
-import { showQuitMessage, startCards } from "./cardjitsuHelper.js";
 import { playSound } from "../movie/movieGameHelper.js";
 
 export class CardJitsuScene extends CardJitsuMovieScene {

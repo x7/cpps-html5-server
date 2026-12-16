@@ -1,6 +1,6 @@
 import { findNamedChild, random } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
 import { playSound } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
-import { CUSTOMER_COLORS, FPS, MAX_HEALTH, MAX_COMBO, NORMAL, SURVIVAL } from "./smoothiesmashData.js";
+import { CUSTOMER_COLORS, FPS, MAX_COMBO, NORMAL, SURVIVAL } from "./smoothiesmashData.js";
 import { addItem, destroyItem, getArt, haltClip, isFinished, setMain } from "./smoothiesmashHelper.js";
 
 const CARDS = 7;
@@ -86,7 +86,7 @@ export function setDamageMeter(game) {
         return;
     }
 
-    game.health = Math.max(0, Math.min(MAX_HEALTH, game.health));
+    game.health = Math.max(0, Math.min(100, game.health));
     getField(game, "damagemeter")?.gotoAndStop(Math.floor(game.health));
 }
 

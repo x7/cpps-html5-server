@@ -1,18 +1,14 @@
 import tiles from "../../../gamedata/games/pufflerescue/tiles.json";
 import { random } from "../movie/moviePlayer.js";
-import { addBalloonScripts } from "./pufflerescueBalloons.js";
-import { moveBy, state, up } from "./pufflerescueClips.js";
+import { addBalloonScripts } from "./pufflerescueFlyers.js";
 import { addPlayerScripts } from "./pufflerescuePlayer.js";
+import { addSnowParts, addSnowTiles } from "./pufflerescueSnowTiles.js";
 import { addTempleArtScripts } from "./pufflerescueTemple.js";
-import { swapRes } from "./pufflerescueTileHelper.js";
-import { createTileScripts } from "./pufflerescueTiles.js";
+import { addTempleParts, addTempleTiles } from "./pufflerescueTempleTiles.js";
+import { moveBy, state, up, swapRes } from "./pufflerescueTileHelper.js";
+import { addVolcanoParts, addVolcanoTiles } from "./pufflerescueVolcanoTiles.js";
 
 export const PUFFLES = ["puffle", "puffle2", "puffle3"];
-export const POP_SOUNDS = [
-    { within: 150, sound: "soundfull" },
-    { within: 300, sound: "soundhalf" },
-    { within: 450, sound: "soundlow" }
-];
 
 const SHARK_BITES = {
     "sharkEatsRight:30": "right",
@@ -47,9 +43,9 @@ export function distanceTo(context, fromX, fromY, toX, toY) {
 }
 
 export function findSoundClip(clip, sounds, distance) {
-    const match = sounds.find(({ within }) => distance <= within);
+    const sound = Object.keys(sounds).find((name) => distance <= sounds[name]);
 
-    return match == null ? null : clip.child(match.sound);
+    return sound == null ? null : clip.child(sound);
 }
 
 function addTileArtScripts(add) {
@@ -219,4 +215,23 @@ function snowflake(context, clip) {
     if(clip.y > vars.spreadY) {
         clip.y = 0;
     }
+}
+
+function createTileScripts(scene, engine) {
+    const context = { scene, engine };
+    const frames = {};
+    const add = (sprite, kinds, handler) => {
+        for(const frame of kinds.flatMap((kind) => tiles[sprite][kind])) {
+            frames[`${sprite}:${frame}`] = (clip) => handler(context, clip);
+        }
+    };
+
+    addVolcanoTiles(add);
+    addTempleTiles(add);
+    addSnowTiles(add);
+    addVolcanoParts(add);
+    addTempleParts(add);
+    addSnowParts(add);
+
+    return frames;
 }

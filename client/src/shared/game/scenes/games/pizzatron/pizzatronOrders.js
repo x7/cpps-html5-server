@@ -2,13 +2,8 @@ import { hitTestPoint, random } from "../movie/moviePlayer.js";
 import { named, PIZZA_DEPTH, sendStamp, vars } from "./pizzatronGame.js";
 import { SPLAT_FIRST } from "./pizzatronToppings.js";
 
-const PIZZA_START = { x: -240, y: 375 };
-const PIZZA_END = 900;
-export const SAUCE_READY = -10;
 const MAX_ORDERS = 40;
-const MAX_FAILURES = 5;
 export const CANDY_ORDERS = 24;
-const STREAK_LENGTH = 30;
 
 export function updateOrderMarks(scene, game) {
     const screen = named(scene, "orderscreen");
@@ -26,7 +21,7 @@ function markOrder(clip, done) {
 
 export function checkEnd(scene, game) {
     const root = scene.movie.root;
-    if(game.failures >= MAX_FAILURES) {
+    if(game.failures >= 5) {
         game.gameplay = false;
         root.gotoAndStop(game.pizzasmade <= 1 ? "endlame" : "endlose");
     }
@@ -39,8 +34,8 @@ export function checkEnd(scene, game) {
 
 export function placePizza(scene) {
     const pizza = scene.movie.root.attach("pizza", "pizza", PIZZA_DEPTH);
-    pizza.x = PIZZA_START.x;
-    pizza.y = PIZZA_START.y;
+    pizza.x = -240;
+    pizza.y = 375;
     vars(scene).gameMODE = "makeorder";
 }
 
@@ -75,7 +70,7 @@ export function loadPizzas(scene) {
     const pizza = named(scene, "pizza");
     game.normalsaucePLACED = sauceCovers(scene, pizza, "sauce");
     game.hotsaucePLACED = sauceCovers(scene, pizza, "hotsauce");
-    if(pizza.x < PIZZA_END) {
+    if(pizza.x < 900) {
         pizza.x += game.pizzaspeed + game.speedboost;
         return;
     }
@@ -124,7 +119,7 @@ export function removePizza(scene) {
     game.ordersmade += 1;
     game.pizzasleft -= 1;
     game.streak.unshift(game.perfectpizza);
-    game.streak.length = Math.min(game.streak.length, STREAK_LENGTH);
+    game.streak.length = Math.min(game.streak.length, 30);
 
     const streak = countStreak(game.streak);
     const combo = scene.ui.combos.find((row) => streak >= row.need);
