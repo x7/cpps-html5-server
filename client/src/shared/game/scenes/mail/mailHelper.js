@@ -75,7 +75,7 @@ function drawMail(scene) {
             scene.cardError.visible = true;
         }
     });
-    setReplyShown(scene, scene.isBuddy(mail.sender));
+    setReplyShown(scene, scene.isBuddy(mail.sender_username));
 
     if(!mail.read) {
         mail.read = true;

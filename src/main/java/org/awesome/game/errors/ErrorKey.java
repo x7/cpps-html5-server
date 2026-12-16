@@ -17,6 +17,7 @@ public enum ErrorKey {
     LOGIN_USERNAME_NOT_FOUND("login_username_not_found"),
     LOGIN_INFORMATION_DOESNT_MATCH("login_information_doesnt_match"),
     NAME_NOT_ALLOWED("name_not_allowed"),
+    USERNAME_DENIED("username_denied"),
     ACCOUNT_NOT_ACTIVATE("account_not_activate"),
     ACCOUNT_ALREADY_ACTIVATED("account_already_activated"),
     ACTIVATION_EMAIL_WAIT("activation_email_wait"),

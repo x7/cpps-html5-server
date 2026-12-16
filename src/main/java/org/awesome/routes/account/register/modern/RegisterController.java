@@ -36,7 +36,7 @@ public class RegisterController {
         return RegisterHelper.createPenguin(GameWorld.MODERN, body);
     }
 
-    private ErrorKey checkName(String username) {
+    public static ErrorKey checkName(String username) {
         if(username.isEmpty()) {
             return ErrorKey.CREATE_NAME_MISSING;
         }

@@ -1,5 +1,5 @@
 import { getSceneManager } from "../../../main.js";
-import { getApiUrl } from "../../../../shared/network/serverUrl.js";
+import { postJson } from "../../../../shared/network/postJson.js";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js";
 import { getErrorText } from "../error/errorHelper.js";
 import { SCENE_ACTIVATION } from "../sceneNames.js";
@@ -44,7 +44,11 @@ export async function sendEmail(scene) {
 
     scene.sending = true;
     scene.errorBubble.visible = false;
-    const response = await postResend(scene);
+    const response = await postJson("activate/resend", {
+        "username": scene.username,
+        "password": scene.password,
+        "email": scene.emailInput.node.value
+    });
     scene.sending = false;
 
     if(!scene.sys.isActive()) {
@@ -59,18 +63,4 @@ export async function sendEmail(scene) {
 
     scene.confirmEmail.setText(response.data.email);
     showActivationView(scene, "confirm");
-}
-
-async function postResend(scene) {
-    const request = await fetch(getApiUrl("activate/resend"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ "username": scene.username, "password": scene.password, "email": scene.emailInput.node.value })
-    }).catch(() => null);
-
-    if(request == null) {
-        return { "errorKey": "server_connection_failed" };
-    }
-
-    return await request.json();
 }

@@ -19,6 +19,7 @@ export const LOGIN_PASSWORD_TOO_LONG = "login_password_too_long";
 export const LOGIN_USERNAME_NOT_FOUND = "login_username_not_found";
 export const LOGIN_INFORMATION_DOESNT_MATCH = "login_information_doesnt_match";
 export const NAME_NOT_ALLOWED = "name_not_allowed";
+export const USERNAME_DENIED = "username_denied";
 export const ACCOUNT_NOT_ACTIVATE = "account_not_activate";
 export const LOGIN_FAILED = "login_failed";
 export const LOGIN_FLOODING = "login_flooding";

@@ -1,3 +1,4 @@
+import { getDisplayName } from "../../penguin/displayNames.js";
 import { showPolaroids } from "./polaroidHelper.js";
 import { getStampTotal } from "./stampCounts.js";
 import { hideDescription } from "./stampDescription.js";
@@ -35,7 +36,7 @@ function addEmbossedText(scene, container, x, y, text, style, depth) {
 }
 
 export function createCoverText(scene, container, username) {
-    const name = addEmbossedText(scene, container, 262, 678, username, scene.styles.name, 4);
+    const name = addEmbossedText(scene, container, 262, 678, getDisplayName(username), scene.styles.name, 4);
     const nameBottom = Math.max(...name.map((field) => field.y + field.height));
 
     scene.coverStamps = addEmbossedText(scene, container, nameBottom - 23, 807, "", scene.styles.stamps, 1.3);

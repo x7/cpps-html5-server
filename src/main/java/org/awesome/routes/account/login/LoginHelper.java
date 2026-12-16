@@ -127,6 +127,10 @@ public class LoginHelper {
             return createBanResponse(ban);
         }
 
+        if(world == GameWorld.MODERN && PenguinOperations.isUsernameDenied(world.getSchema(), penguin.getId())) {
+            return createRenameResponse(world, penguin);
+        }
+
         TokenPair tokens = PlayerTokens.create(world, penguin);
         if(tokens == null) {
             return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.INTERNAL_SERVER_ERROR);
@@ -149,6 +153,15 @@ public class LoginHelper {
         }
 
         return new ApiResponse(ErrorKey.LOGIN_INFORMATION_DOESNT_MATCH, HttpStatus.BAD_REQUEST);
+    }
+
+    private static ApiResponse createRenameResponse(GameWorld world, PenguinData penguin) {
+        String token = SavedLoginOperations.createSavedLogin(world.getSchema(), penguin.getId());
+        if(token == null) {
+            return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        return new ApiResponse(ErrorKey.USERNAME_DENIED, Map.of("username", penguin.getUsername(), "token", token), HttpStatus.FORBIDDEN);
     }
 
     private static Map<String, Object> createLoginData(GameWorld world, PenguinData penguin, TokenPair tokens) {

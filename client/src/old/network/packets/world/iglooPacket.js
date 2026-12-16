@@ -46,7 +46,7 @@ export function receiveIglooListPacket(response) {
         return;
     }
 
-    showIglooList(sceneManager.get(SCENE_INTERFACE_IGLOO_MAP), packet.igloos);
+    showIglooList(sceneManager.get(SCENE_INTERFACE_IGLOO_MAP), packet.igloos.map((owner) => owner.username));
 }
 
 export function receiveIglooUpdatePacket(response) {

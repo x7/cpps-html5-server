@@ -5,6 +5,7 @@ import { showPlayerCard } from "../playercard/playerCardHelper";
 import { sendFriendRequestPacket } from "../../../../network/packets/friends/friendPacket";
 import { getScroll, resizeSlider } from "./friendsSlider";
 import { showBestHint } from "./friendsBubble";
+import { getDisplayName } from "../../../../../shared/game/penguin/displayNames.js";
 
 export const PANEL_SCALE = 1.25;
 
@@ -203,7 +204,7 @@ function showFriendTile(scene, tile, friend) {
     tile.star.visible = true;
     tile.addButton.visible = false;
     tile.offline.visible = !friend.online;
-    tile.name.setText(friend.username);
+    tile.name.setText(getDisplayName(friend.username));
 
     let status = "Offline";
     if(friend.online) {
@@ -403,7 +404,7 @@ function createRequestRow(scene) {
 
 function showRequestRow(scene, row, player, width) {
     row.player = player;
-    row.name.setText(player.username);
+    row.name.setText(getDisplayName(player.username));
     row.right.x = width - 155;
     setAvatar(scene, row.avatar, player, 60, false);
 
@@ -530,7 +531,7 @@ export function showFindResult(scene, player, message) {
     }
 
     scene.findResult.player = player;
-    scene.findResult.name.setText(player.username);
+    scene.findResult.name.setText(getDisplayName(player.username));
     setAvatar(scene, scene.findResult.avatar, player, 60, false);
 }
 
@@ -538,7 +539,7 @@ export function showFilter(scene, text) {
     const search = text.trim().toLowerCase();
     let matches = [];
     if(search !== "") {
-        matches = getFriendList().filter((friend) => friend.username.toLowerCase().includes(search));
+        matches = getFriendList().filter((friend) => getDisplayName(friend.username).toLowerCase().includes(search));
     }
 
     scene.findBox.visible = matches.length > 0;

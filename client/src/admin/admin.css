@@ -1407,11 +1407,11 @@ a.stat[href]:hover {
     background: var(--coin);
 }
 
-.timeline .dot-give-item::before {
+.timeline .dot-give-item::before, .timeline .dot-accept-username::before {
     background: var(--pine);
 }
 
-.timeline .dot-remove-item::before {
+.timeline .dot-remove-item::before, .timeline .dot-deny-username::before {
     background: var(--berry);
 }
 
@@ -1620,15 +1620,15 @@ a.stat[href]:hover {
     border-left-color: var(--coin);
 }
 
-.log .edge-give-item {
+.log .edge-give-item, .log .edge-accept-username {
     border-left-color: var(--pine);
 }
 
-.log .edge-remove-item {
+.log .edge-remove-item, .log .edge-deny-username {
     border-left-color: var(--berry);
 }
 
-.log .edge-add-moderator, .log .edge-change-password {
+.log .edge-add-moderator, .log .edge-change-password, .log .edge-change-username {
     border-left-color: var(--sky);
 }
 
@@ -1637,19 +1637,45 @@ a.stat[href]:hover {
     color: #8a5d00;
 }
 
-.tag-give-item {
+.tag-give-item, .tag-accept-username {
     background: #dff5e7;
     color: var(--pine);
 }
 
-.tag-remove-item {
+.tag-remove-item, .tag-deny-username {
     background: #ffe3e3;
     color: var(--berry-edge);
 }
 
-.tag-add-moderator, .tag-change-password {
+.tag-add-moderator, .tag-change-password, .tag-change-username {
     background: #dcefff;
     color: var(--sky-deep);
+}
+
+.username-list {
+    margin-top: 16px;
+}
+
+.username-list td {
+    vertical-align: middle;
+}
+
+.username-penguin {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+}
+
+.username-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.username-actions button {
+    font-size: 15px;
+    padding: 8px 16px 9px;
 }
 
 @keyframes fade {

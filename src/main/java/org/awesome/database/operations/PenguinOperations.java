@@ -10,14 +10,15 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class PenguinOperations {
+    public static final String DISPLAY_NAME = "CASE WHEN username_verified = 1 THEN COALESCE(display_name, username) ELSE 'P' || id END";
     private static final int RESEND_SECONDS = 60;
 
     public static PenguinData getPenguinByUsername(String schema, String username) {
         String sql = """
-            SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background, membership, membership_badge_status, email_verified, COALESCE(display_name, username) AS display_name
+            SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background, membership, membership_badge_status, email_verified, username_verified, %s AS display_name
             FROM penguins
             WHERE LOWER(username) = LOWER(?)
-        """;
+        """.formatted(DISPLAY_NAME);
 
         return Query.getFirst(schema, sql, PenguinOperations::readPenguin, username);
     }
@@ -39,6 +40,7 @@ public class PenguinOperations {
             row.getInt("membership") == 1,
             row.getInt("membership_badge_status"),
             row.getInt("email_verified") == 1,
+            row.getInt("username_verified") == 1,
             items
         );
     }
@@ -52,7 +54,7 @@ public class PenguinOperations {
     }
 
     public static boolean createPenguin(String schema, String username, String password, String email, int color, boolean emailVerified) {
-        String sql = "INSERT INTO penguins (username, password, email_address, color, email_verified) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO penguins (username, password, email_address, color, email_verified, username_verified) VALUES (?, ?, ?, ?, ?, 0)";
 
         return Query.update(schema, sql, username, PasswordHelper.hashPassword(password), email, color, emailVerified ? 1 : 0) > 0;
     }
@@ -68,6 +70,22 @@ public class PenguinOperations {
 
     public static String activatePenguin(String schema, String code) {
         return Query.getFirst(schema, "UPDATE penguins SET email_verified = 1 WHERE activation_code = ? RETURNING username", row -> row.getString(1), code);
+    }
+
+    public static boolean isUsernameDenied(String schema, int userId) {
+        return Query.getInt(schema, "SELECT username_denied FROM penguins WHERE id = ?", 0, userId) == 1;
+    }
+
+    public static boolean changeDeniedUsername(String schema, int userId, String oldUsername, String newUsername) {
+        String sql = """
+            WITH names AS (SELECT ? AS old_name, ? AS new_name),
+            chat AS (UPDATE chat_log SET username = new_name FROM names WHERE LOWER(username) = LOWER(old_name)),
+            warnings AS (UPDATE chat_warnings SET username = LOWER(new_name) FROM names WHERE username = LOWER(old_name)),
+            log AS (UPDATE moderation_log SET target = new_name FROM names WHERE LOWER(target) = LOWER(old_name))
+            UPDATE penguins SET username = new_name, username_denied = 0 FROM names WHERE id = ? AND username_denied = 1
+        """;
+
+        return Query.update(schema, sql, oldUsername, newUsername, userId) > 0;
     }
 
     public static boolean updateItem(String schema, String username, String slot, int itemId) {

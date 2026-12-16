@@ -109,7 +109,18 @@ export class Penguin extends BasePenguin {
         if(this.isLocalPlayer()) {
             nickname.setColor("#eeeeee");
             nickname.setStroke("#333333", 6);
+            this.createPendingName(nickname);
         }
+    }
+
+    createPendingName(nickname) {
+        if(this.isUsernameVerified()) {
+            return;
+        }
+
+        const pendingName = this.scene.add.text(0, nickname.y + nickname.height - 6, `(${this.username})`, nickname.style.toJSON());
+        pendingName.setOrigin(0.5, 0);
+        this.labels.add(pendingName);
     }
 
     deletePenguin() {

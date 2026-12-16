@@ -549,11 +549,13 @@ git stash pop</code></pre>
                     <tr><td>Players</td><td>Find an account, see its chat, items and logins, and ban, kick, or change its coins and items.</td></tr>
                     <tr><td>Online</td><td>Who's playing and which server they're on.</td></tr>
                     <tr><td>Servers</td><td>Every server, its rooms and who's in them.</td></tr>
+                    <tr><td>Usernames</td><td>New usernames waiting to be accepted or denied.</td></tr>
                     <tr><td>Chat</td><td>The chat log.</td></tr>
                     <tr><td>Log</td><td>What your moderators did.</td></tr>
                     <tr><td>Staff</td><td>Add panel accounts. Only admins see it.</td></tr>
                     <tr><td>Account</td><td>Change your own password.</td></tr>
                 </table>
+                <p>A new penguin shows up as <code>P</code> and its ID, like <code>P123</code>, until someone accepts its username. On modern the player also sees their real username under it. On old a denied username just stays as <code>P123</code>. On modern the player has to pick a new one the next time they log in, and it goes back to the waiting list. The setting is <code>username_verified</code> in the <code>penguins</code> table: 0 is no, 1 is yes.</p>
                 <p>Panel accounts aren't penguin accounts. To give a penguin the moderator tools in the game, set it in the database and have them log in again:</p>
                 <pre><code>UPDATE modern.penguins SET moderator = 1 WHERE username = 'their name';</code></pre>
                 <p>Blocked words are in <code>banned_words.json</code>. A word under <code>blocked</code> stops the message, and one under <code>ban</code> bans the player.</p>

@@ -1,4 +1,3 @@
-import { getDisplayName } from "../../../shared/game/penguin/displayNames.js";
 import { getSceneManager } from "../../main";
 import { addChatLogMessage } from "../scenes/interfaces/interfaceHelper";
 import { SCENE_INTERFACE_CHAT_LOG } from "../scenes/sceneNames";
@@ -16,7 +15,7 @@ export function showChat(penguin, message, onPart) {
 function showChatPart(penguin, parts, partIndex, onPart) {
     const text = parts[partIndex];
     onPart?.(text);
-    addChatLogMessage(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG), getDisplayName(penguin.getUsername()), text);
+    addChatLogMessage(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG), penguin.getUsername(), text);
     showChatBubble(penguin, text);
 
     clearTimeout(penguin.chatTimer);

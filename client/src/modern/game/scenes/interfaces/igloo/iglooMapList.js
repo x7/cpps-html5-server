@@ -109,8 +109,8 @@ function showRow(scene, row, igloo, y) {
 
     row.container.x = LIST_AREA.x + LIST_PADDING - scene.iglooMyBackground.x;
     row.container.y = y - scene.iglooMyBackground.y;
-    row.owner = igloo.name;
-    row.name.setText(igloo.name);
+    row.owner = igloo.username;
+    row.name.setText(igloo.displayName);
     row.likes.setText(String(igloo.likes));
     placeLikes(row.likesLabel, row.likes);
     showRowIcons(row.icons, getIglooIcons(igloo));

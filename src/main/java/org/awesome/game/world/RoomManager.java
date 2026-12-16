@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -123,7 +124,7 @@ public class RoomManager {
         openIgloos.remove(username);
     }
 
-    public List<String> getOpenIgloos() {
-        return openIgloos.stream().filter(username -> getPlayer(username) != null).toList();
+    public List<Player> getOpenIglooOwners() {
+        return openIgloos.stream().map(this::getPlayer).filter(Objects::nonNull).toList();
     }
 }

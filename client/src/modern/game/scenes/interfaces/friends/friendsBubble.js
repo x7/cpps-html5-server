@@ -2,15 +2,16 @@ import Phaser from "phaser";
 import { getFriendList, hasRequest } from "./friendsHelper";
 import { placeButtons } from "./friendsPanel";
 import { setAvatar } from "./friendAvatar";
+import { getDisplayName } from "../../../../../shared/game/penguin/displayNames.js";
 
 const SHOW_TIME = 10000;
 const MAX_WIDTH = 151;
 const PLAIN_PENGUIN = { id: 0, color: 1, items: {} };
 
 const MESSAGES = {
-    online: (player, count) => count > 1 ? [`${count} Friends`, "are online!"] : [player.username, "is logged in!"],
-    request: (player, count) => count > 1 ? ["", `You have ${count} friend requests!`] : [player.username, "wants to be your friend!"],
-    accepted: (player, count) => count > 1 ? ["", `You have ${count} new friends!`] : ["", `You are now friends with ${player.username}`]
+    online: (player, count) => count > 1 ? [`${count} Friends`, "are online!"] : [getDisplayName(player.username), "is logged in!"],
+    request: (player, count) => count > 1 ? ["", `You have ${count} friend requests!`] : [getDisplayName(player.username), "wants to be your friend!"],
+    accepted: (player, count) => count > 1 ? ["", `You have ${count} new friends!`] : ["", `You are now friends with ${getDisplayName(player.username)}`]
 };
 
 export function queueNotification(scene, notification) {

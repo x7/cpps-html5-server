@@ -1,3 +1,4 @@
+import { getDisplayName } from "../../penguin/displayNames.js";
 import { POSTCARD_COST, drawPostcard, drawPostcardThumb, flattenCategories } from "./postcardHelper.js";
 
 const BUDDIES_PER_PAGE = 12;
@@ -43,7 +44,7 @@ function setBuddyRow(row, buddy) {
         return;
     }
 
-    row.name.setText(buddy.username);
+    row.name.setText(getDisplayName(buddy.username));
     row.online.setFrame(buddy.online ? "postcards/buddyOnline" : "postcards/buddyOffline");
 }
 
@@ -116,7 +117,7 @@ function setSending(scene, sending) {
 export function previewPostcard(scene, tile) {
     scene.postcard = tile.postcard;
     scene.previewError.visible = false;
-    scene.previewText.setText(`Send this postcard to ${scene.recipient} for ${POSTCARD_COST} coins?`);
+    scene.previewText.setText(`Send this postcard to ${getDisplayName(scene.recipient)} for ${POSTCARD_COST} coins?`);
     setSending(scene, false);
     showView(scene, "preview");
 

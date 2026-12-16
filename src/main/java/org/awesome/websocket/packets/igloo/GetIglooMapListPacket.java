@@ -5,6 +5,7 @@ import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.FriendOperations;
 import org.awesome.database.operations.IglooLayoutOperations;
 import org.awesome.database.operations.OnlineOperations;
+import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.FriendEntry;
 import org.awesome.dto.OnlinePlayer;
 import org.awesome.game.friends.FriendManager;
@@ -16,7 +17,6 @@ import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -38,31 +38,38 @@ public class GetIglooMapListPacket implements PacketHandler {
 
     private List<Map<String, Object>> getOpenIgloos(Server server, List<FriendEntry> friends) {
         Set<String> friendNames = friends.stream().map(FriendEntry::username).collect(Collectors.toSet());
-        List<Map<String, Object>> igloos = new ArrayList<>();
-        IglooLayoutOperations.getOpenIgloos(server.getWorld().getSchema()).forEach((owner, likes) -> {
-            igloos.add(createIgloo(server, owner, likes, friendNames.contains(owner)));
-        });
+        List<Map<String, Object>> igloos = IglooLayoutOperations.getOpenIgloos(server.getWorld().getSchema());
+        for(Map<String, Object> igloo : igloos) {
+            String owner = igloo.get("username").toString();
+            igloo.put("population", getPopulation(server, owner));
+            igloo.put("friend", friendNames.contains(owner));
+        }
 
         return igloos;
     }
 
     private List<Map<String, Object>> getFriendIgloos(Server server, String username, List<FriendEntry> friends) {
-        Map<String, OnlinePlayer> onlinePlayers = OnlineOperations.getPlayers(server.getWorld().getSchema());
+        String schema = server.getWorld().getSchema();
+        Map<String, OnlinePlayer> onlinePlayers = OnlineOperations.getPlayers(schema);
         List<Map<String, Object>> igloos = new ArrayList<>();
         for(FriendEntry friend : friends) {
             if(FriendManager.findOnSameServer(onlinePlayers, username, friend.username()) != null) {
-                int likes = IglooLayoutOperations.getTotalLikes(server.getWorld().getSchema(), friend.id());
-                Map<String, Object> igloo = createIgloo(server, friend.username(), likes, true);
-                igloo.put("best", friend.best());
-                igloos.add(igloo);
+                igloos.add(createFriendIgloo(server, schema, friend));
             }
         }
 
         return igloos;
     }
 
-    private Map<String, Object> createIgloo(Server server, String owner, int likes, boolean friend) {
-        return new HashMap<>(Map.of("name", owner, "likes", likes, "population", getPopulation(server, owner), "friend", friend));
+    private Map<String, Object> createFriendIgloo(Server server, String schema, FriendEntry friend) {
+        return Map.of(
+            "username", friend.username(),
+            "displayName", PenguinOperations.getPenguinByUsername(schema, friend.username()).getDisplayName(),
+            "likes", IglooLayoutOperations.getTotalLikes(schema, friend.id()),
+            "population", getPopulation(server, friend.username()),
+            "friend", true,
+            "best", friend.best()
+        );
     }
 
     private int getPopulation(Server server, String owner) {

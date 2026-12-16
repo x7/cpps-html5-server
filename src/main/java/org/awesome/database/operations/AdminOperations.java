@@ -9,6 +9,7 @@ import java.util.Map;
 public class AdminOperations {
     public static final int PLAYERS_PER_PAGE = 24;
     public static final int ITEMS_PER_PAGE = 30;
+    private static final int USERNAME_LIMIT = 60;
     private static final String WORN_ITEMS = String.join(", ", PenguinData.ITEM_SLOTS);
     private static final int COLOR_TYPE = 10;
 
@@ -38,6 +39,20 @@ public class AdminOperations {
 
     public static int countPenguins(String schema, String search) {
         return Query.getInt(schema, "SELECT COUNT(*) FROM penguins WHERE username ILIKE ?", 0, "%" + search + "%");
+    }
+
+    public static List<Map<String, Object>> getUnverifiedUsernames(String schema, boolean denied) {
+        String sql = "SELECT id, username, color, created_at, " + WORN_ITEMS + " FROM penguins WHERE username_verified = 0 AND username_denied = ? ORDER BY id LIMIT ?";
+
+        return Query.getAll(schema, sql, Query::readColumns, denied ? 1 : 0, USERNAME_LIMIT);
+    }
+
+    public static int countUnverifiedUsernames(String schema, boolean denied) {
+        return Query.getInt(schema, "SELECT COUNT(*) FROM penguins WHERE username_verified = 0 AND username_denied = ?", 0, denied ? 1 : 0);
+    }
+
+    public static void setUsernameVerified(String schema, int penguinId, boolean verified) {
+        Query.update(schema, "UPDATE penguins SET username_verified = ?, username_denied = ? WHERE id = ?", verified ? 1 : 0, verified ? 0 : 1, penguinId);
     }
 
     public static void setCoins(String schema, int penguinId, int coins) {

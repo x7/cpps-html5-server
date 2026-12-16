@@ -38,7 +38,12 @@ public class Connect {
         IdleTimer.addPlayer(user);
     }
 
-    private void disconnectFromOtherServer(String user) {
+    public static void disconnectEverywhere(String user) {
+        disconnect(user);
+        disconnectFromOtherServer(user);
+    }
+
+    private static void disconnectFromOtherServer(String user) {
         GameWorld world = GameWorld.fromUser(user);
         OnlinePlayer player = OnlineOperations.getPlayer(world.getSchema(), GameWorld.getUsername(user));
         if(player != null && !player.isConnectedHere()) {

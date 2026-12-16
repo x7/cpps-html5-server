@@ -2,10 +2,12 @@ package org.awesome.websocket.packets.igloo;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.dto.Player;
 import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
+import java.util.List;
 import java.util.Map;
 
 @RegisterPacket
@@ -13,6 +15,11 @@ import java.util.Map;
 public class GetIglooListPacket implements PacketHandler {
     @Override
     public void handle(Packet packet) {
-        packet.reply("igloo_list", Map.of("igloos", packet.server().getRoomManager().getOpenIgloos()));
+        List<Map<String, String>> igloos = packet.server().getRoomManager().getOpenIglooOwners().stream().map(this::createIgloo).toList();
+        packet.reply("igloo_list", Map.of("igloos", igloos));
+    }
+
+    private Map<String, String> createIgloo(Player owner) {
+        return Map.of("username", owner.getUsername(), "displayName", owner.getDisplayName());
     }
 }

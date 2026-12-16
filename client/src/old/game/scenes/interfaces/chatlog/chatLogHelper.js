@@ -3,6 +3,7 @@ import { getOpenScene } from '../../sceneHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
 import { getRelationship } from '../buddy/buddyHelper.js';
 import { openPlayerCard } from '../playercard/playerCardHelper.js';
+import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 
 let messages = [];
 
@@ -117,7 +118,7 @@ function drawChatLog(scene) {
 
 function drawLine(line, message) {
     line.username = message?.username ?? null;
-    line.text.setText(message ? `${message.username}: ${message.message}` : "");
+    line.text.setText(message ? `${getDisplayName(message.username)}: ${message.message}` : "");
     line.highlight.alpha = 0.001;
 
     if(!message || !canOpenCard(message.username)) {

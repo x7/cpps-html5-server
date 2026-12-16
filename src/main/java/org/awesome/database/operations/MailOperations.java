@@ -9,7 +9,7 @@ import java.util.List;
 
 public class MailOperations {
     public static final String SYSTEM_SENDER = "sys";
-    private static final String COLUMNS = "id, COALESCE(sender_id, 0), COALESCE((SELECT COALESCE(p.display_name, p.username) FROM penguins p WHERE p.id = mail.sender_id), sender_name), postcard_id, details, (EXTRACT(EPOCH FROM sent_at) * 1000)::BIGINT, read";
+    private static final String COLUMNS = "id, COALESCE(sender_id, 0), COALESCE((SELECT p.username FROM penguins p WHERE p.id = mail.sender_id), sender_name), COALESCE((SELECT " + PenguinOperations.DISPLAY_NAME + " FROM penguins p WHERE p.id = mail.sender_id), sender_name), postcard_id, details, (EXTRACT(EPOCH FROM sent_at) * 1000)::BIGINT, read";
 
     public static List<MailItem> getMail(String schema, int userId) {
         String sql = "SELECT " + COLUMNS + " FROM mail WHERE recipient_id = ? ORDER BY sent_at DESC, id DESC";
@@ -57,6 +57,6 @@ public class MailOperations {
     }
 
     private static MailItem readMailItem(ResultSet row) throws SQLException {
-        return new MailItem(row.getInt(1), row.getInt(2), row.getString(3), row.getInt(4), row.getString(5), row.getLong(6), row.getBoolean(7));
+        return new MailItem(row.getInt(1), row.getInt(2), row.getString(3), row.getString(4), row.getInt(5), row.getString(6), row.getLong(7), row.getBoolean(8));
     }
 }

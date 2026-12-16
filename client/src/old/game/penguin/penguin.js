@@ -126,7 +126,7 @@ export class Penguin extends BasePenguin {
     showChat(message, part = 0, onPart = null) {
         const parts = message.split("|");
         onPart?.(parts[part]);
-        addChatLogMessage(getDisplayName(this.username), parts[part]);
+        addChatLogMessage(this.username, parts[part]);
 
         const bubble = createChatBubble(this.labels.scene, parts[part]);
 

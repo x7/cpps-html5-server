@@ -6,7 +6,7 @@ import { refreshList } from "../ignorelist/ignoreListHelper.js";
 import { refreshBuddyButton } from "../playercard/playerCardButtons.js";
 import { layoutPanel, showFindResult, togglePanel } from "./friendsPanel";
 import { IGNORE_TEXT, isIgnored, setIgnored, setIgnoredList } from "../../../../../shared/game/friends/ignoreList.js";
-import { isSameUsername } from "../../../../../shared/game/penguin/displayNames.js";
+import { getDisplayName, isSameUsername } from "../../../../../shared/game/penguin/displayNames.js";
 import { sendFindPlayerPacket, sendIgnorePacket, sendFriendAcceptPacket, sendFriendBestPacket, sendFriendRejectPacket, sendFriendRemovePacket, sendFriendRequestPacket } from "../../../../network/packets/friends/friendPacket";
 
 const PROMPTS = {
@@ -152,12 +152,12 @@ export function setFoundPlayer(packet) {
     }
 
     if(friends.has(packet.playerId)) {
-        showFindResult(scene, null, FIND_ERRORS.friend.replace("%name%", packet.username));
+        showFindResult(scene, null, FIND_ERRORS.friend.replace("%name%", getDisplayName(packet.username)));
         return;
     }
 
     if(isIgnored(packet.username)) {
-        showFindResult(scene, null, FIND_ERRORS.ignored.replace("%name%", packet.username));
+        showFindResult(scene, null, FIND_ERRORS.ignored.replace("%name%", getDisplayName(packet.username)));
         return;
     }
 
@@ -289,7 +289,7 @@ export function clickBuddyButton(username) {
 function confirmFriendAction(prompt, username, action, done) {
     const sceneManager = getSceneManager();
     sceneManager.launch(SCENE_GAME_PROMPT, {
-        message: prompt.replace("%name%", username),
+        message: prompt.replace("%name%", getDisplayName(username)),
         onConfirm: () => {
             action(username);
             sceneManager.launch(SCENE_GAME_PROMPT, { message: done, type: "ok" });

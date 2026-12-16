@@ -10,6 +10,7 @@ export const SCENE_LOGIN_SHARED_DEVICE = "LoginSharedDevicePromptScene";
 export const SCENE_LOGIN_SHARED_PASSWORD = "LoginSavePasswordPromptScene";
 export const SCENE_ERROR = "ErrorScene";
 export const SCENE_ACTIVATION = "ActivationScene";
+export const SCENE_RENAME = "RenameScene";
 export const SCENE_BAN_PROMPT = "BanPromptScene";
 export const SCENE_BAN_RULES = "BanRulesScene";
 export const SCENE_SERVER_SELECTION = "ServerSelectionScene";

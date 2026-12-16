@@ -166,7 +166,7 @@ public class JoinRoomPacket implements PacketHandler {
     private Map<String, Object> createRoomData(Packet packet, Room room, Player player, PenguinData penguin) {
         Map<String, Object> roomData = createPlayerData(room, player);
         roomData.put("roomDisplayName", room.getDisplayName());
-        roomData.put("penguin", packet.playerInfo());
+        roomData.put("penguin", createPenguinInfo(penguin));
         roomData.put("coins", penguin.getCoins());
         roomData.put("users", room.getPlayers().stream().filter(otherPlayer -> otherPlayer != player).toList());
         if(RoomManager.isPlayerRoom(room.getRoomName())) {
@@ -174,6 +174,15 @@ public class JoinRoomPacket implements PacketHandler {
         }
 
         return roomData;
+    }
+
+    private Map<String, Object> createPenguinInfo(PenguinData penguin) {
+        return Map.of(
+            "id", penguin.getId(),
+            "username", penguin.getUsername(),
+            "displayName", penguin.getDisplayName(),
+            "usernameVerified", penguin.isUsernameVerified()
+        );
     }
 
     private void addPlayerRoomData(GameWorld world, String roomName, Map<String, Object> roomData) {

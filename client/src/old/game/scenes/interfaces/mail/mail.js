@@ -275,7 +275,7 @@ export class InterfaceMailScene extends BaseScene {
 		});
 
 		mailReply.on("pointerup", () => {
-			showScene(SCENE_INTERFACE_POSTCARDS, { recipient: getOpenMail(this).sender });
+			showScene(SCENE_INTERFACE_POSTCARDS, { recipient: getOpenMail(this).sender_username });
 		});
 
 		mailIgnore.on("pointerup", () => {

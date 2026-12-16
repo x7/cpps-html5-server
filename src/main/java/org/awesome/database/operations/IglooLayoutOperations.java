@@ -4,7 +4,6 @@ import org.awesome.database.Query;
 import org.awesome.util.JsonUtil;
 
 import java.sql.ResultSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -33,16 +32,14 @@ public class IglooLayoutOperations {
         return layout;
     }
 
-    public static Map<String, Integer> getOpenIgloos(String schema) {
+    public static List<Map<String, Object>> getOpenIgloos(String schema) {
         String sql = """
-            SELECT penguin.username, totals.likes FROM penguins penguin
+            SELECT penguin.username, %s AS "displayName", totals.likes::INTEGER AS likes FROM penguins penguin
             JOIN (SELECT user_id, SUM(likes) AS likes, BOOL_OR(active AND NOT locked) AS open FROM igloo_layouts GROUP BY user_id) totals ON totals.user_id = penguin.id
             WHERE totals.open ORDER BY penguin.id
-        """;
-        Map<String, Integer> igloos = new LinkedHashMap<>();
-        Query.getAll(schema, sql, row -> igloos.put(row.getString(1), row.getInt(2)));
+        """.formatted(PenguinOperations.DISPLAY_NAME);
 
-        return igloos;
+        return Query.getAll(schema, sql, Query::readColumns);
     }
 
     public static int getTotalLikes(String schema, int userId) {

@@ -43,6 +43,7 @@ export function receiveJoinRoomPacket(response) {
     penguin.setMember(roomData.member ?? true);
     penguin.setMembershipBadge(roomData.membershipBadge);
     penguin.setCoins(roomData.coins);
+    penguin.setUsernameVerified(roomData.penguin.usernameVerified);
     penguin.setPuffle(roomData.puffle);
     clearChatLog(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG));
     roomManager.setRoom(roomName);

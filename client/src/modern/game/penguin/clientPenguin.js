@@ -14,6 +14,7 @@ export class ClientPenguin extends Penguin {
         this.coins = 0;
         this.age = 0;
         this.moderator = false;
+        this.usernameVerified = true;
         this.stamps = [];
         this.serverName = "";
         this.safeChat = false;
@@ -82,6 +83,14 @@ export class ClientPenguin extends Penguin {
 
     setModerator(moderator) {
         this.moderator = moderator;
+    }
+
+    isUsernameVerified() {
+        return this.usernameVerified;
+    }
+
+    setUsernameVerified(usernameVerified) {
+        this.usernameVerified = usernameVerified;
     }
 
     getStamps() {

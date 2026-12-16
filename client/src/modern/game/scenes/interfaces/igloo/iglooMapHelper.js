@@ -5,6 +5,7 @@ import { closeHint, showHint } from "../../hintHelper";
 import { sendGetIglooListPacket } from "../../../../network/packets/world/iglooPacket";
 import { createIglooList, placeLikes, showIglooList, showRowIcons } from "./iglooMapList.js";
 import { SCENE_INTERFACE_IGLOO_MAP, SCENE_MAP } from "../../sceneNames";
+import { getDisplayName } from "../../../../../shared/game/penguin/displayNames.js";
 
 const TABS = [
     { label: "Popular", list: "open", compare: compareLikes },
@@ -21,7 +22,7 @@ export function setupIglooMap(scene) {
     scene.iglooListSpinner.stop();
     scene.iglooListSpinner.visible = false;
 
-    scene.iglooMyName.setText(ClientPenguin.getClient().getUsername());
+    scene.iglooMyName.setText(getDisplayName(ClientPenguin.getClient().getUsername()));
     scene.iglooMyLikes.setText("");
     scene.iglooMyPopulation.visible = false;
     for(const icon of scene.iglooMyStatusIcons) {
@@ -49,7 +50,7 @@ export function showIglooMapList(scene, packet) {
 
     scene.iglooMyLikes.setText(String(packet.likes));
     scene.iglooMapItems = {
-        open: packet.igloos.filter((igloo) => igloo.name !== username),
+        open: packet.igloos.filter((igloo) => igloo.username !== username),
         friends: packet.friends
     };
 
@@ -79,7 +80,7 @@ export function joinIglooSpot(scene, index) {
         return;
     }
 
-    joinIgloo(scene, item.name);
+    joinIgloo(scene, item.username);
 }
 
 export function joinMyIgloo(scene) {
@@ -110,7 +111,7 @@ function setupSpot(scene, spot, index) {
     spot.visible = false;
     spot.on("pointerover", () => {
         const center = spot.getCenter();
-        showHint(scene, scene.iglooMapSpots[index]?.name ?? "", center.x, center.y - SPOT_HINT_HEIGHT);
+        showHint(scene, scene.iglooMapSpots[index]?.displayName ?? "", center.x, center.y - SPOT_HINT_HEIGHT);
     });
 
     spot.on("pointerout", () => {
@@ -143,5 +144,5 @@ function compareFriends(first, second) {
 }
 
 function compareNames(first, second) {
-    return first.name.localeCompare(second.name, undefined, { sensitivity: "base" });
+    return first.displayName.localeCompare(second.displayName, undefined, { sensitivity: "base" });
 }
