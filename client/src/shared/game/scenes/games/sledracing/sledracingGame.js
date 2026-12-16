@@ -265,9 +265,7 @@ export function receiveMove(scene, { seat, code: action, y, time }) {
 }
 
 function getBoostSpeed(missedFrames) {
-    if(!Number.isInteger(missedFrames) || missedFrames < 0 || missedFrames >= 60) {
-        return MAX_SPEED;
-    }
+    const frames = Math.max(0, Math.round(missedFrames));
 
-    return BOOST_SPEED * SPEED_DECAY ** (missedFrames + 1);
+    return Math.max(MAX_SPEED, BOOST_SPEED * SPEED_DECAY ** frames);
 }

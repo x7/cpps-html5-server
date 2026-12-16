@@ -7,6 +7,7 @@ export const PACKET_PLAYER_MOVEMENT = "player_movement";
 export const PACKET_PLAY_ANIMATION = "play_animation";
 export const PACKET_STOP_ANIMATION = "stop_animation";
 export const PACKET_PLAYER_CHAT = "player_chat";
+export const PACKET_PLAYER_ACTIVE = "player_active";
 export const PACKET_THROW_SNOWBALL = "throw_snowball";
 export const PACKET_UPDATE_CLOTHING = "update_clothing";
 export const PACKET_GET_INVENTORY = "get_inventory";

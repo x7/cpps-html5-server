@@ -107,8 +107,16 @@ export function leaveRoomTable(scene, sendLeave) {
         return;
     }
 
-    const { x, y } = table.seats[active.seat].walkAway;
+    const { x, y } = getLeaveSpot(scene, table.seats[active.seat]);
     api.walkTo(scene, x, y, null);
+}
+
+function getLeaveSpot(scene, { x, y, walkAway }) {
+    if(scene.collisionMap == null || scene.collisionMap.isWalkable(walkAway.x, walkAway.y)) {
+        return walkAway;
+    }
+
+    return { x: x * 2 - walkAway.x, y: y * 2 - walkAway.y };
 }
 
 export function createTableGameQueues(getScene, parse) {

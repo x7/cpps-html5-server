@@ -18,7 +18,7 @@ import { receiveJoinRoomPacket } from "./world/joinRoomPacket.js";
 import { receiveJoinServerPacket } from "./world/joinServerPacket.js";
 import { receiveBannedMessagePacket } from "./world/bannedMessagePacket.js";
 import { receiveModerationPacket } from "./world/moderationPacket.js";
-import { receiveServerShutdownPacket } from "./world/serverShutdownPacket.js";
+import { receiveServerShutdownPacket, receiveTimeOutPacket } from "./world/serverShutdownPacket.js";
 import { receiveWarningPacket } from "./world/warningPacket.js";
 import { receiveInventoryPacket } from "./penguin/inventoryPacket.js";
 import { receiveBuyItemPacket } from "./penguin/buyItemPacket.js";
@@ -51,6 +51,7 @@ const USER_PACKETS = {
     "banned_message": receiveBannedMessagePacket,
     "moderation": receiveModerationPacket,
     "server_shutdown": receiveServerShutdownPacket,
+    "time_out": receiveTimeOutPacket,
     "warning": receiveWarningPacket,
     "inventory": receiveInventoryPacket,
     "buy_item": receiveBuyItemPacket,

@@ -18,12 +18,9 @@ import org.awesome.websocket.events.Connect;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.TimeUnit;
 
 public class ModerationManager {
     public static final List<String> BAN_REASONS = List.of("inappropriate_words", "bullying", "personal_info", "cheating");
-    private static final int DISCONNECT_DELAY_SECONDS = 3;
 
     public static void banPlayer(GameWorld world, String moderator, int penguinId, String username, Integer hours, String reason, String note) {
         saveBan(world, moderator, penguinId, username, hours, reason, note);
@@ -90,7 +87,7 @@ public class ModerationManager {
 
         String sessionId = Connect.getSessionId(world.getUser(player.username()));
         if(sessionId != null) {
-            CompletableFuture.delayedExecutor(DISCONNECT_DELAY_SECONDS, TimeUnit.SECONDS).execute(() -> DisconnectWebsocket.kickSession(sessionId));
+            DisconnectWebsocket.kickSessionLater(sessionId);
         }
     }
 }

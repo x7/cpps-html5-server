@@ -39,9 +39,7 @@ function rateEverything(game) {
         + rate(game.basicTrickPoints, 100)
         + rate(game.totalSpinJumps, 4);
 
-    // TODO: this judge fills in the score of judge 1, same as the original
-    game.judgerating1score = score;
-    game.judgerating4score = Math.min(game.judgerating4score, 10);
+    game.judgerating4score = Math.min(score, 10);
 }
 
 function rateJudge(game, judge) {

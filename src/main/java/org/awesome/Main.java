@@ -12,6 +12,7 @@ import org.awesome.util.LogCleaner;
 import org.awesome.util.LogType;
 import org.awesome.util.Logger;
 import org.awesome.websocket.ServerRelay;
+import org.awesome.websocket.events.IdleTimer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -36,11 +37,13 @@ public class Main {
         ProductionCheck.showWarnings();
         ServerStatus.start();
         ServerRelay.start();
+        IdleTimer.start();
         SpringApplication.getShutdownHandlers().add(Main::stop);
         SpringApplication.run(Main.class, args);
     }
 
     private static void stop() {
+        IdleTimer.stop();
         ServerStatus.stop();
         Database.disconnect();
     }

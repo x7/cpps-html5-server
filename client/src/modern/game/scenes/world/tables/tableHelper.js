@@ -26,7 +26,7 @@ function createApi(prefix, game) {
         findFourFacing: FIRST_PLAYER_FACING,
         findFourChairs: FIND_FOUR_CHAIRS,
         gameScene: GAME_SCENES[game],
-        walkTo: walkToPoint,
+        walkTo: moveAtTable,
         lock: (scene, locked) => {
             ClientPenguin.getClient().movementLocked = locked;
         },
@@ -40,6 +40,15 @@ function createApi(prefix, game) {
     };
 }
 
+function moveAtTable(scene, x, y, onArrive) {
+    walkToPoint(scene, x, y, onArrive);
+    scene.tableWalk = scene.movementManager.getClientWalks();
+}
+
+function isTableWalk(scene) {
+    return scene.tableWalk === scene.movementManager.getClientWalks();
+}
+
 export function setupTables(scene, prefix, art, game) {
     setupRoomTables(scene, createApi(prefix, game), art);
 }
@@ -49,7 +58,7 @@ export function onTableClick(scene, tableTrigger) {
 }
 
 export function onTableTrigger(scene, id) {
-    if(!isNewTriggerEntry(scene, `table${id}`)) {
+    if(!isNewTriggerEntry(scene, `table${id}`) || isTableWalk(scene)) {
         return;
     }
 

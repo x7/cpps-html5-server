@@ -4,6 +4,7 @@ export const PACKET_LEAVE_ROOM = "old_leave_room";
 export const PACKET_PLAYER_MOVEMENT = "old_player_movement";
 export const PACKET_PLAY_ANIMATION = "old_play_animation";
 export const PACKET_PLAYER_CHAT = "old_player_chat";
+export const PACKET_PLAYER_ACTIVE = "old_player_active";
 export const PACKET_THROW_SNOWBALL = "old_throw_snowball";
 export const PACKET_UPDATE_CLOTHING = "old_update_clothing";
 export const PACKET_GET_INVENTORY = "old_get_inventory";

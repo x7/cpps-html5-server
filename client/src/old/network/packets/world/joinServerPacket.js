@@ -3,8 +3,9 @@ import { displayError } from "../../../game/scenes/error/errorHelper.js";
 import { hideLoading } from "../../../game/scenes/loading/loadingHelper.js";
 import { SCENE_ROOM_TOWN } from "../../../game/scenes/sceneNames.js";
 import { getSceneManager } from "../../../main.js";
-import { PACKET_JOIN_SERVER } from "../../packetTypes.js";
+import { PACKET_JOIN_SERVER, PACKET_PLAYER_ACTIVE } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { watchActivity } from "../../../../shared/network/playerActivity.js";
 import { sendJoinRoomPacket } from "./joinRoomPacket.js";
 import { sendGetFriendsPacket } from "../friends/friendPacket.js";
 import { sendGetStampsPacket } from "../penguin/stampPacket.js";
@@ -18,6 +19,7 @@ export function receiveJoinServerPacket(response) {
         client.setSafeChat(packet.safe_chat);
         client.setAge(packet.age);
         client.setModerator(packet.moderator);
+        watchActivity(() => sendGatewayPacket(PACKET_PLAYER_ACTIVE));
 
         sendGetFriendsPacket();
         sendGetStampsPacket(client.getUsername());

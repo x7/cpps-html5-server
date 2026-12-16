@@ -10,7 +10,7 @@ import { receiveMovementPacket } from "./penguin/movementPacket.js";
 import { receiveAddPlayerPacket } from "./world/addPlayerPacket.js";
 import { receiveBannedMessagePacket, receiveChatPacket } from "./world/chatPacket.js";
 import { receiveModerationPacket } from "./world/moderationPacket.js";
-import { receiveServerShutdownPacket } from "./world/serverShutdownPacket.js";
+import { receiveServerShutdownPacket, receiveTimeOutPacket } from "./world/serverShutdownPacket.js";
 import { receiveNewspaperPacket } from "./penguin/newspaperPacket.js";
 import { receiveBuyIglooItemPacket, receiveFurnitureListPacket, receiveIglooListPacket, receiveIglooUpdatePacket } from "./world/iglooPacket.js";
 import { receivePlayAnimationPacket } from "./penguin/playAnimationPacket.js";
@@ -67,6 +67,7 @@ const USER_PACKETS = {
     "banned_message": receiveBannedMessagePacket,
     "moderation": receiveModerationPacket,
     "server_shutdown": receiveServerShutdownPacket,
+    "time_out": receiveTimeOutPacket,
     "igloo_list": receiveIglooListPacket,
     "buy_igloo_item": receiveBuyIglooItemPacket,
     "furniture_list": receiveFurnitureListPacket,

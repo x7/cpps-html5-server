@@ -35,6 +35,7 @@ public class Connect {
         disconnectFromOtherServer(user);
         OnlineOperations.addPlayer(GameWorld.fromUser(user).getSchema(), GameWorld.getUsername(user));
         sessionIds.put(user, StompHeaderAccessor.wrap(event.getMessage()).getSessionId());
+        IdleTimer.addPlayer(user);
     }
 
     private void disconnectFromOtherServer(String user) {
@@ -75,6 +76,7 @@ public class Connect {
             return;
         }
 
+        IdleTimer.removePlayer(user);
         GameWorld world = GameWorld.fromUser(user);
         String username = GameWorld.getUsername(user);
         OnlineOperations.removePlayer(world.getSchema(), username);

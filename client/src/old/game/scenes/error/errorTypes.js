@@ -3,6 +3,7 @@ export const DEFAULT_ERROR = "default_error";
 export const SERVER_CONNECTION_FAILED = "server_connection_failed";
 export const CONNECTION_LOST = "connection_lost";
 export const SERVER_SHUTDOWN = "server_shutdown";
+export const TIME_OUT = "time_out";
 // Connection errors end here
 
 // Login errors start here

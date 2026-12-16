@@ -3,8 +3,9 @@ import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { removeLoading } from "../../../game/scenes/loading/loadingHelper";
 import { displayError } from "../../../game/scenes/error/errorHelper";
 import { SCENE_ROOM_TOWN } from "../../../game/scenes/sceneNames";
-import { PACKET_JOIN_SERVER } from "../../packetTypes";
+import { PACKET_JOIN_SERVER, PACKET_PLAYER_ACTIVE } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
+import { watchActivity } from "../../../../shared/network/playerActivity.js";
 import { sendJoinRoomPacket } from "./joinRoomPacket";
 import { sendGetFriendsPacket } from "../friends/friendPacket";
 import { sendGetStampsPacket } from "../penguin/stampPacket";
@@ -19,6 +20,7 @@ export function receiveJoinServerPacket(response) {
         client.setSafeChat(packet.safe_chat);
         client.setAge(packet.age);
         client.setModerator(packet.moderator);
+        watchActivity(() => sendGatewayPacket(PACKET_PLAYER_ACTIVE));
         sendGetFriendsPacket();
         sendGetStampsPacket(client.getUsername());
         sendGetMailPacket();
