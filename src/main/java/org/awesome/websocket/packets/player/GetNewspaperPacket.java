@@ -2,13 +2,10 @@ package org.awesome.websocket.packets.player;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
-import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.PenguinOperations;
-import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.awesome.websocket.packets.VerifyPacket;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.Map;
 
@@ -16,18 +13,7 @@ import java.util.Map;
 @PacketInfo(packetType = PacketTypes.GET_NEWSPAPER, old = true)
 public class GetNewspaperPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        PlayerPrincipal player = VerifyPacket.getPlayer(data);
-        if(player == null) {
-            return;
-        }
-
-        GameWorld world = GameWorld.fromPacket(packet);
-        int userId = player.id();
-        String user = world.getUser(VerifyPacket.getPacketUsername(data));
-
-        boolean read = PenguinOperations.isNewspaperRead(world.getSchema(), userId);
-        messagingTemplate.convertAndSendToUser(user, "/queue/newspaper", Map.of("read", read));
+    public void handle(Packet packet) {
+        packet.reply("newspaper", Map.of("read", PenguinOperations.isNewspaperRead(packet.schema(), packet.userId())));
     }
 }

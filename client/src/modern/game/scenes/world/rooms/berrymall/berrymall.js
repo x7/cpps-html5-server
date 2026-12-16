@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_COSTUME, SCENE_ROOM_BERRY_MALL, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -519,7 +520,7 @@ export class BerryMallScene extends RoomScene {
 		const berryMallEscalatorDownTrigger = this.add.image(931, 364, "berrymall-hit-triggers", "berryMallEscalatorDownTrigger");
 		berryMallEscalatorDownTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "berry_mall_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "berry_mall_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([berryMallWalkingTriggerPng, () => {
@@ -535,11 +536,11 @@ export class BerryMallScene extends RoomScene {
 		}]);
 
 		this.triggers.push([berryMallEscalatorUpTrigger, () => {
-			rideEscalator(this, 0);
+			rideEscalator(this, "up");
 		}]);
 
 		this.triggers.push([berryMallEscalatorDownTrigger, () => {
-			rideEscalator(this, 1);
+			rideEscalator(this, "down");
 		}]);
 		// Setting triggers ends here
 

@@ -1,7 +1,8 @@
-import { hideDomElements } from '../../loginHelper.js';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { BaseScene } from '../../../../../../shared/game/scenes/baseScene.js';
 import { SCENE_LOGIN_SHARED_DEVICE } from '../../../sceneNames.js';
+import { openSavePasswordPrompt } from "./sharedDevicePromptHelper.js";
+import { addButtonStates } from "../../../../../../shared/game/scenes/buttonHelper.js";
 
 export class SharedDevicePromptScene extends BaseScene {
 	constructor() {
@@ -50,40 +51,12 @@ export class SharedDevicePromptScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		this.setupButton(login_shared_device_yes_button);
-		this.setupButton(login_shared_device_no_button);
+		for(const button of [login_shared_device_yes_button, login_shared_device_no_button]) {
+			addButtonStates(button, "share-device/button");
+			button.on("pointerup", () => openSavePasswordPrompt(this));
+		}
 		// All interactive events end here
 
 		this.sceneManager.sendToTop(SCENE_LOGIN_SHARED_DEVICE);
-	}
-
-	setupButton(button) {
-		button.on("pointerover", () => {
-			button.setFrame("share-device/buttonOver");
-		});
-
-		button.on("pointerout", () => {
-			button.setFrame("share-device/button");
-		});
-
-		button.on("pointerdown", () => {
-			button.setFrame("share-device/buttonDown");
-		});
-
-		button.on("pointerup", () => {
-			this.openSavePasswordPrompt();
-		});
-	}
-
-	openSavePasswordPrompt() {
-		this.sceneManager.add({
-			sceneKey: 'LoginSavePasswordPromptScene',
-			scene: null,
-			autoStart: false
-		});
-
-		hideDomElements(this.sceneManager.get("LoginScene"));
-		this.sceneManager.stop('LoginSharedDevicePromptScene');
-		this.sceneManager.launch('LoginSavePasswordPromptScene');
 	}
 }

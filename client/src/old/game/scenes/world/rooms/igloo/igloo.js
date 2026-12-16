@@ -1,10 +1,11 @@
-import { IGLOO_TYPES } from './iglooTypes.js';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { FOREGROUND_DEPTH, RoomScene } from '../roomScene.js';
 import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE, SCENE_ROOM_IGLOO } from '../../../sceneNames.js';
 import { ClientPenguin } from '../../../../penguin/clientPenguin.js';
 import { launchIglooEditor } from '../../../../../../shared/game/igloo/iglooEditorHelper.js';
-import { DEFAULT_IGLOO, createIglooLayers, queueIglooAssets } from './iglooRoomHelper.js';
+import { pickSpawnSpot } from '../../../../../../shared/game/igloo/iglooFloor.js';
+import { DEFAULT_IGLOO, createIglooLayers } from './iglooRoomHelper.js';
+import { queueIglooAssets } from './iglooAssets.js';
 import { createIglooPuffles, queuePuffleAssets } from '../../../../puffles/puffleRoomHelper.js';
 
 export class IglooScene extends RoomScene {
@@ -41,8 +42,8 @@ export class IglooScene extends RoomScene {
 		this.iglooLayers.foreground.setDepth(FOREGROUND_DEPTH);
 		createIglooPuffles(this);
 
-		const start = IGLOO_TYPES[this.igloo.type]?.start ?? [760, 640];
-		super.createContent(...start);
+		const spawn = pickSpawnSpot(this);
+		super.createContent(spawn.x, spawn.y);
 
 		launchIglooEditor(this, ClientPenguin.getClient(), SCENE_INTERFACE, SCENE_IGLOO_EDITOR);
 	}

@@ -1,0 +1,116 @@
+{
+    "challenge1survival": {
+        "stages": [
+            { "until": 34, "speed": 4, "countsUp": true, "weather": "iceStorm", "debris": false, "debris2": false },
+            { "until": 36, "speed": 4, "countsUp": true, "camera": 200 },
+            { "until": 200, "speed": 4, "countsUp": true },
+            { "until": 201, "speed": 4, "countsUp": true, "debris": true, "debrisWarning": true },
+            { "until": 300, "speed": 6, "goal": 2100 },
+            { "until": 1000, "speed": 7 },
+            { "until": 1001, "speed": 7, "debris": false },
+            { "until": 1100, "speed": 6, "weather": "iceStorm", "debris": false },
+            { "until": 1200, "speed": 8 },
+            { "until": 2040, "speed": 9 },
+            { "until": 2080, "speed": 7 },
+            { "until": 2100, "speed": 6 }
+        ],
+        "finish": { "speed": 5, "completes": "challenge1Complete" }
+    },
+    "challenge2survival": {
+        "stages": [
+            { "until": 2164, "speed": 5, "countsUp": true, "weather": "iceStorm" },
+            { "until": 2165, "speed": 5, "countsUp": true, "camera": 200 },
+            { "until": 2300, "speed": 5, "countsUp": true },
+            { "until": 2301, "speed": 5, "countsUp": true, "debris": true, "debrisWarning": false },
+            { "until": 3099, "speed": 5, "goal": 3100 },
+            { "until": 3100, "speed": 6 },
+            { "until": 3200, "speed": 7, "countsUp": true, "weather": "iceStorm" },
+            { "until": 3300, "speed": 8, "countsUp": true, "debrisWarning": true },
+            { "until": 4300, "speed": 9, "countsUp": true },
+            { "until": 4400, "speed": 8, "countsUp": true },
+            { "until": 4500, "speed": 7, "countsUp": true },
+            { "until": 4501, "speed": 7, "countsUp": true, "debris": false },
+            { "until": 4600, "speed": 8, "countsUp": true, "weather": "iceStorm", "debris": false },
+            { "until": 5700, "speed": 9, "countsUp": true },
+            { "until": 5800, "speed": 8, "countsUp": true },
+            { "until": 5900, "speed": 7, "countsUp": true }
+        ],
+        "finish": { "speed": 7, "completes": "challenge2Complete" }
+    },
+    "challenge3survival": {
+        "stages": [
+            { "until": 5964, "speed": 7, "countsUp": true, "weather": "iceStorm" },
+            { "until": 5965, "speed": 7, "countsUp": true, "camera": 200 },
+            { "until": 6100, "speed": 7, "countsUp": true },
+            { "until": 6101, "speed": 7, "countsUp": true, "debris": true, "debrisWarning": false },
+            { "until": 6125, "speed": 7, "countsUp": true },
+            { "until": 6126, "speed": 7, "countsUp": true, "debris2": true },
+            { "until": 6127, "speed": 8, "goal": 7000 },
+            { "until": 6400, "speed": 7 },
+            { "until": 6900, "speed": 8 },
+            { "until": 7000, "speed": 9 },
+            { "until": 7001, "speed": 9, "countsUp": true, "weather": "iceStorm", "debris": true },
+            { "until": 7099, "speed": 9, "countsUp": true, "debris": true },
+            { "until": 7100, "speed": 9, "countsUp": true, "debris2": true },
+            { "until": 7101, "speed": 8, "goal": 8200 },
+            { "until": 7500, "speed": 8 },
+            { "until": 7600, "speed": 8, "debris2": false },
+            { "until": 7800, "speed": 9 },
+            { "until": 8100, "speed": 9, "debris": false },
+            { "until": 8200, "speed": 8 },
+            { "until": 8301, "speed": 7, "countsUp": true },
+            { "until": 8400, "speed": 7, "countsUp": true, "weather": "iceStorm" },
+            { "until": 8500, "speed": 8, "countsUp": true },
+            { "until": 8600, "speed": 9, "countsUp": true },
+            { "until": 9600, "speed": 10, "countsUp": true },
+            { "until": 9700, "speed": 11, "countsUp": true },
+            { "until": 9800, "speed": 9, "countsUp": true },
+            { "until": 9999, "speed": 8, "countsUp": true },
+            { "until": 10000, "speed": 4, "sameForEveryBoard": true, "countsUp": true, "weather": "iceStormPassing" }
+        ],
+        "finish": { "speed": 4, "sameForEveryBoard": true, "startsShark": true, "completes": "challenge3Complete" }
+    },
+    "challenge1freestyle": {
+        "stages": [
+            { "until": 3000, "countsUp": true }
+        ],
+        "finish": { "speed": 5, "count": 900, "weather": "calmWater", "completes": "challenge1Complete" }
+    },
+    "challenge1competition": {
+        "stages": [
+            { "until": 1000, "countsUp": true },
+            { "until": 1100, "countsUp": true, "weather": "storm" },
+            { "until": 1200, "speed": 5, "countsUp": true, "weather": "roughWater" },
+            { "until": 2200, "speed": 6, "countsUp": true },
+            { "until": 2201, "countsUp": true, "weather": "stormPassing" },
+            { "until": 2300, "speed": 5, "countsUp": true }
+        ],
+        "finish": { "speed": 5, "count": 0, "weather": "calmWater", "completes": "challenge1Complete" }
+    },
+    "challenge2competition": {
+        "stages": [
+            { "until": 1400, "countsUp": true },
+            { "until": 1500, "countsUp": true, "weather": "storm" },
+            { "until": 1600, "speed": 5, "countsUp": true, "weather": "roughWater" },
+            { "until": 1700, "speed": 6, "countsUp": true },
+            { "until": 2700, "speed": 7, "countsUp": true },
+            { "until": 2800, "speed": 6, "countsUp": true },
+            { "until": 2801, "countsUp": true, "weather": "stormPassing" },
+            { "until": 3300, "countsUp": true }
+        ],
+        "finish": { "speed": 6, "count": 0, "weather": "calmWater", "completes": "challenge2Complete" }
+    },
+    "challenge3competition": {
+        "stages": [
+            { "until": 1400, "countsUp": true },
+            { "until": 1500, "countsUp": true, "weather": "storm" },
+            { "until": 1600, "speed": 6, "countsUp": true, "weather": "roughWater" },
+            { "until": 1700, "speed": 6, "countsUp": true },
+            { "until": 2900, "speed": 7, "countsUp": true },
+            { "until": 3000, "speed": 6, "countsUp": true },
+            { "until": 3001, "speed": 6, "countsUp": true, "weather": "stormPassing" },
+            { "until": 3500, "countsUp": true }
+        ],
+        "finish": { "count": 0, "weather": "calmWater", "completes": "challenge3Complete" }
+    }
+}

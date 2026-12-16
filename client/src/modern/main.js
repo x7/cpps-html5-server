@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import '../shared/game/assets/decodeImages.js';
 import { SceneManager } from './game/scenes/sceneManager.js';
-import { onGameReady } from './events/gameReady.js';
 import { AssetManager } from '../shared/game/assets/assetManager.js';
 import { GameManager } from '../shared/game/gameManager.js';
 import { AudioManager } from './game/audio/audioManager.js';
@@ -41,13 +40,11 @@ const sceneManager = new SceneManager(game);
 const assetManager = new AssetManager(game);
 const audioManager = new AudioManager(game, sceneManager, assetManager);
 
-// Use these for "in scenes"
 game.registry.set("gameManager", gameManager);
 game.registry.set("sceneManager", sceneManager);
 game.registry.set("assetManager", assetManager);
 game.registry.set("audioManager", audioManager);
 
-// Use these outside scenes
 export function getGameManager() {
     return gameManager;
 }
@@ -59,11 +56,3 @@ export function getSceneManager() {
 export function getAssetManager() {
     return assetManager;
 }
-
-export function getAudioManager() {
-    return audioManager;
-}
-
-// game.events.once('ready', () => {
-//     onGameReady();
-// });

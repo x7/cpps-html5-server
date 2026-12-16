@@ -2,7 +2,8 @@ import { RoomScene } from "../RoomScene";
 import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE, SCENE_ROOM_IGLOO } from "../../../sceneNames";
 import { ClientPenguin } from "../../../../penguin/clientPenguin";
 import { launchIglooEditor } from "../../../../../../shared/game/igloo/iglooEditorHelper";
-import { DEFAULT_IGLOO, createIglooRoom, getPetArea, queueIglooAssets } from "./iglooRoomHelper";
+import { DEFAULT_IGLOO, createIglooRoom } from "./iglooRoomHelper.js";
+import { queueIglooAssets } from "./iglooAssets.js";
 import { createRoomPuffles } from "../../../../puffles/puffleRoomHelper";
 import { getRoomOwner } from "../../../../../../shared/game/igloo/iglooHelper";
 
@@ -31,10 +32,6 @@ export class IglooScene extends RoomScene {
 
 		launchIglooEditor(this, ClientPenguin.getClient(), SCENE_INTERFACE, SCENE_IGLOO_EDITOR);
 		createRoomPuffles(this, getRoomOwner(ClientPenguin.getClient().getCurrentRoom()), this.roomPuffles);
-	}
-
-	getPetArea() {
-		return getPetArea(this);
 	}
 
 	update() {

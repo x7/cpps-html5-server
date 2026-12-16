@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_LIGHTHOUSE, SCENE_ROOM_BEACH, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -3570,7 +3571,7 @@ export class LighthouseScene extends RoomScene {
 		const lighthouseBeachTrigger = this.add.image(504, 486, "lighthouse-hit-triggers", "lighthouseBeachTrigger");
 		lighthouseBeachTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "lighthouse_walk_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "lighthouse_walk_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([lighthouseWalkTrigger, () => {

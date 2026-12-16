@@ -16,7 +16,6 @@ export const OTHER_MENU = [
     { type: "photo", text: "Backgrounds", row: 8 }
 ];
 
-// where the swf paper_doll_mc, photo_mc and flag_mc sit on our 2x card
 export const PAPER_DOLL = {
     origin: { x: 441.5, y: 445.8 },
     photo: { x: 236.1, y: 240 },
@@ -33,5 +32,4 @@ export const INVENTORY_GRID = { x: 750.1, y: 248, spacing: 132, columns: 3, rows
 export const INVENTORY_AWARD_TYPES = ["flag", "other", "photo"];
 export const INVENTORY_TYPE_SLOTS = { flag: "pin", photo: "background", colour: "color" };
 
-// server item type ids to sort menu types
 export const INVENTORY_TYPES = { 1: "head", 2: "face", 3: "neck", 4: "body", 5: "hand", 6: "feet", 7: "flag", 8: "photo", 9: "other", 10: "colour" };

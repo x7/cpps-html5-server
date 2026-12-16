@@ -1,10 +1,11 @@
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { addButtonStates } from "../../../../../../shared/game/scenes/buttonHelper";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_BACKYARD } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { addHint } from "../../../hintHelper";
-import { getBackyardPetArea, leaveBackyard, showBackyardInfo, showFirstBackyardInfo } from "./backyardHelper";
+import { getBackyardSpots, leaveBackyard, showBackyardInfo, showFirstBackyardInfo } from "./backyardHelper";
 import { createRoomPuffles } from "../../../../puffles/puffleRoomHelper";
 import { getRoomOwner } from "../../../../../../shared/game/igloo/iglooHelper";
 import { ClientPenguin } from "../../../../penguin/clientPenguin";
@@ -121,7 +122,8 @@ export class BackyardScene extends RoomScene {
 		backyardExitTrigger.setOrigin(0, 0);
 		backyardExitTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "backyard_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "backyard_walking_trigger");
+		this.floorSpots = getBackyardSpots(backyardPetArea);
 
 		// Setting triggers starts here
 		this.triggers.push([backyardWalkingTrigger, () => {
@@ -172,10 +174,6 @@ export class BackyardScene extends RoomScene {
 
 		showFirstBackyardInfo(this);
 		createRoomPuffles(this, getRoomOwner(ClientPenguin.getClient().getCurrentRoom()), this.roomPuffles);
-	}
-
-	getPetArea() {
-		return getBackyardPetArea();
 	}
 
 	update() {

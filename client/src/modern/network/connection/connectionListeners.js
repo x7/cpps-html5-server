@@ -27,7 +27,7 @@ function onConnectionLost() {
 }
 
 function onWebsocketError() {
-    // TODO: handle websocket errors
+    eventEmitter.emit("websocket_failed");
 }
 
 export function registerAllNetworkListeners(client) {

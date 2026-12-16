@@ -1,33 +1,70 @@
-import { getDepth, gotoAndStop, setText, swapDepths } from "./pufflelaunchMovie.js";
-import { named, show } from "./pufflelaunchClips.js";
+import { getLocaleText } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
 import { findAngle, findDistance, motionX, motionY } from "./pufflelaunchPhysics.js";
-import { uiData } from "./pufflelaunchData.js";
 
-// blueprint texts per reward stage
 const BLUEPRINT_TEXTS = [
-    { from: 11, texts: [["blueprint.slomotxt", "txt_slomo"], ["art.gamecompletetxt", "txt_gamecomplete"], ["blueprint.besttimetxt", "txt_besttime"]] },
-    { from: 10, texts: [["blueprint.dareturbotxt", "txt_dareturbo"], ["blueprint.besttimetxt", "txt_besttime"]] },
-    { from: 7, texts: [["blueprint.timetrialtxt", "txt_timetrial"], ["blueprint.theclocktxt", "txt_theclock"], ["blueprint.besttimetxt", "txt_besttime"]] },
-    { from: 4, texts: [["blueprint.buildcannonepictxt", "txt_buildcannonepic"], ["blueprint.nextparttxt", "txt_nextpart"]] },
-    { from: -Infinity, texts: [["blueprint.buildcannontxt", "txt_buildcannon"], ["blueprint.nextparttxt", "txt_nextpart"]] }
+    {
+        fromReward: 11,
+        texts: {
+            "blueprint.slomotxt": "txt_slomo",
+            "art.gamecompletetxt": "txt_gamecomplete",
+            "blueprint.besttimetxt": "txt_besttime"
+        }
+    },
+    {
+        fromReward: 10,
+        texts: {
+            "blueprint.dareturbotxt": "txt_dareturbo",
+            "blueprint.besttimetxt": "txt_besttime"
+        }
+    },
+    {
+        fromReward: 7,
+        texts: {
+            "blueprint.timetrialtxt": "txt_timetrial",
+            "blueprint.theclocktxt": "txt_theclock",
+            "blueprint.besttimetxt": "txt_besttime"
+        }
+    },
+    {
+        fromReward: 4,
+        texts: {
+            "blueprint.buildcannonepictxt": "txt_buildcannonepic",
+            "blueprint.nextparttxt": "txt_nextpart"
+        }
+    },
+    {
+        fromReward: 1,
+        texts: {
+            "blueprint.buildcannontxt": "txt_buildcannon",
+            "blueprint.nextparttxt": "txt_nextpart"
+        }
+    }
 ];
 
-const TIME_GOALS = { 7: ["blueprint.time1txt", "txt_time1"], 8: ["blueprint.time2txt", "txt_time2"], 9: ["blueprint.time3txt", "txt_time3"] };
+const TIME_GOALS = { 7: "time1", 8: "time2", 9: "time3" };
 
-// targetRewardN reached -> achievement
-const REWARD_ACHIEVEMENTS = { 2: "buildCannon1", 4: "buildCannon2", 7: "buildCannon3", 8: "timeTrial1", 9: "timeTrial2", 10: "timeTrial3", 11: "turbo3" };
+const REWARD_ACHIEVEMENTS = {
+    2: "buildCannon1",
+    4: "buildCannon2",
+    7: "buildCannon3",
+    8: "timeTrial1",
+    9: "timeTrial2",
+    10: "timeTrial3",
+    11: "turbo3"
+};
 
 export function localize(clip, path, id) {
-    setText(named(clip, path), uiData.strings[id] ?? "");
+    clip?.child(path)?.setText(getLocaleText(id));
 }
 
-// the level boxes and popup use " : ", the total uses ":"
 export function formatTime(seconds, spaced) {
     const minuteN = Math.floor(seconds / 60);
     const secondN = seconds - minuteN * 60;
-    const parts = spaced ? [" :0", " : "] : [":0", ":"];
+    if(!spaced) {
+        return `${minuteN}:${String(secondN).padStart(2, "0")}`;
+    }
 
-    return minuteN + parts[secondN < 10 ? 0 : 1] + secondN;
+    return secondN < 10 ? `${minuteN} :0${secondN}` : `${minuteN} : ${secondN}`;
 }
 
 export class Menus {
@@ -35,10 +72,10 @@ export class Menus {
         this.game = game;
         this.hud = hud;
         this.movie = movie;
-        this.movie._x = 0;
-        this.movie._y = 0;
+        this.movie.x = 0;
+        this.movie.y = 0;
         this.screenType = screenType;
-        gotoAndStop(this.movie, screenType);
+        this.movie.gotoAndStop(screenType);
         this.setArtVar("game", game);
         this.motionX = 0;
         this.motionY = 0;
@@ -50,23 +87,23 @@ export class Menus {
     }
 
     get art() {
-        return named(this.movie, "art");
+        return this.movie.child("art");
     }
 
-    level(n) {
-        return named(this.art, "level" + n);
+    level(number) {
+        return this.art?.child("level" + number);
     }
 
     get rewardBar() {
-        return named(this.art, "rewardProgressBar");
+        return this.art?.child("rewardProgressBar");
     }
 
     get icons() {
-        return named(this.rewardBar, "icons");
+        return this.rewardBar?.child("icons");
     }
 
     get popup() {
-        return named(this.art, "popup.art.art");
+        return this.art?.child("popup.art.art");
     }
 
     setArtVar(name, value) {
@@ -86,11 +123,11 @@ export class Menus {
         this.popupPaused = false;
         this.nextPhase = 0;
         this.nextPhaseWait = 48;
-        gotoAndStop(this.art, area);
+        this.art.gotoAndStop(area);
         game.areaNum = area;
         this.existingLevels = game.existingLevels;
-        for(let n = 1; n <= this.existingLevels; n++) {
-            show(this.level(n), "box", "area" + area);
+        for(let number = 1; number <= this.existingLevels; number++) {
+            this.level(number)?.child("box")?.gotoAndStop("area" + area);
         }
 
         this.gamePlayerPuffleOs = 0;
@@ -112,21 +149,20 @@ export class Menus {
         this.finishSetup();
     }
 
-    // the two flags are never reset between levels, kept like the original
     fillStats() {
         const game = this.game;
         const mastered = game.allMastered();
         let noScore = false;
         let noTime = false;
-        for(let n = 1; n <= this.availableLevels; n++) {
-            const box = this.level(n);
-            const stats = named(box, "stats");
-            show(box, "box.lock", "circle");
-            gotoAndStop(stats, "show");
-            setStat(stats, "levelNum", n);
-            show(stats, "icons", "scores");
-            this.playerPuffleOs = game.levels[n].playerPuffleOs;
-            this.totalPuffleOs = game.levels[n].totalPuffleOs;
+        for(let number = 1; number <= this.availableLevels; number++) {
+            const box = this.level(number);
+            const stats = box?.child("stats");
+            box?.child("box.lock")?.gotoAndStop("circle");
+            stats?.gotoAndStop("show");
+            setStat(stats, "levelNum", number);
+            stats?.child("icons")?.gotoAndStop("scores");
+            this.playerPuffleOs = game.levels[number].playerPuffleOs;
+            this.totalPuffleOs = game.levels[number].totalPuffleOs;
             this.gamePlayerPuffleOs += this.playerPuffleOs;
             this.gameTotalPuffleOs += this.totalPuffleOs;
             game.gamePlayerPuffleOs = this.gamePlayerPuffleOs;
@@ -135,10 +171,10 @@ export class Menus {
             }
 
             setStat(stats, "ratingScore", this.playerPuffleOs === 0 ? " " : this.playerPuffleOs + " / " + this.totalPuffleOs);
-            show(box, "puffleo", game.levels[n].ranking);
-            const hasTime = Number.isFinite(game.levels[n].bestTime) && mastered;
+            box?.child("puffleo")?.gotoAndStop(game.levels[number].ranking);
+            const hasTime = Number.isFinite(game.levels[number].bestTime) && mastered;
             if(hasTime) {
-                this.timeN = game.levels[n].bestTime;
+                this.timeN = game.levels[number].bestTime;
                 this.gameBestTimeN += this.timeN;
                 setStat(stats, "bestTime", formatTime(this.timeN, true));
             }
@@ -146,11 +182,11 @@ export class Menus {
             if(!hasTime) {
                 setStat(stats, "bestTime", " ");
                 noTime = true;
-                show(stats, "icons.clock", "hide");
+                stats?.child("icons.clock")?.gotoAndStop("hide");
             }
 
             if(noTime && noScore) {
-                show(stats, "icons", "new");
+                stats?.child("icons")?.gotoAndStop("new");
             }
         }
     }
@@ -160,8 +196,8 @@ export class Menus {
         this.popupNeeded = true;
         this.popupPhaseN = 0;
         this.selectingEnabled = false;
-        show(this.art, "popup", "show");
-        show(this.art, "fadebox", "show");
+        this.art.child("popup")?.gotoAndStop("show");
+        this.art.child("fadebox")?.gotoAndStop("show");
         game.levelJustCompleted = false;
         if(game.gameMode === "standardGameplay" && game.anyImprovement === true && game.saveDataOn === true) {
             game.savePlayerData();
@@ -209,14 +245,14 @@ export class Menus {
 
     updateCursors() {
         const locked = this.rewardPopupOpen === true || this.selectingEnabled === false;
-        for(let n = 1; n <= this.availableLevels; n++) {
-            const button = this.level(n);
+        for(let number = 1; number <= this.availableLevels; number++) {
+            const button = this.level(number);
             if(button != null) {
                 button.useHandCursor = !locked;
             }
         }
 
-        show(this.art, "areabtns", locked ? "hide" : "show");
+        this.art?.child("areabtns")?.gotoAndStop(locked ? "hide" : "show");
     }
 
     openRewardPopup() {
@@ -225,22 +261,22 @@ export class Menus {
         }
 
         const game = this.game;
-        gotoAndStop(this.icons, "big");
+        this.icons?.gotoAndStop("big");
         if(this.rewardPopupOpen !== true) {
-            this.iconsDepth = getDepth(this.icons);
-            swapDepths(this.icons, getDepth(named(this.rewardBar, "fillbars")) - 1);
+            this.iconsDepth = this.icons?.layer;
+            this.icons?.setLayer(this.rewardBar?.child("fillbars")?.layer - 1);
         }
 
-        show(this.icons, "blueprint", game.targetRewardN);
+        this.icons?.child("blueprint")?.gotoAndStop(game.targetRewardN);
         this.rewardPopupOpen = true;
-        const stage = BLUEPRINT_TEXTS.find((entry) => game.targetRewardN >= entry.from);
-        for(const [path, id] of stage.texts) {
+        const stage = BLUEPRINT_TEXTS.find((entry) => game.targetRewardN >= entry.fromReward);
+        for(const [path, id] of Object.entries(stage.texts)) {
             localize(this.icons, path, id);
         }
 
         const goal = TIME_GOALS[game.targetRewardN];
         if(goal != null) {
-            localize(this.icons, goal[0], goal[1]);
+            localize(this.icons, `blueprint.${goal}txt`, `txt_${goal}`);
         }
 
         if(game.targetRewardN >= 10) {
@@ -248,10 +284,9 @@ export class Menus {
         }
     }
 
-    // closes once the mouse leaves the popup area
     checkRewardPopup() {
-        const mouseX = this.game._xmouse;
-        const mouseY = this.game._ymouse;
+        const mouseX = this.game.mouse.x;
+        const mouseY = this.game.mouse.y;
         let inside = mouseY >= 140;
         if(mouseY < 180 && (mouseX < 320 || mouseX > 450)) {
             inside = false;
@@ -265,46 +300,46 @@ export class Menus {
             return;
         }
 
-        gotoAndStop(this.icons, "small");
-        swapDepths(this.icons, this.iconsDepth);
+        this.icons.gotoAndStop("small");
+        this.icons.setLayer(this.iconsDepth);
         this.rewardPopupOpen = false;
         this.updateRewardIcon();
     }
 
     popupPhase1() {
         const game = this.game;
-        const statbar = named(this.popup, "statbar1");
-        gotoAndStop(statbar, "show");
-        show(statbar, "art.art", "currentPuffleOs");
-        setStat(named(statbar, "art.art"), "tallyN", game.puffleOsFoundDisplay);
+        const statbar = this.popup?.child("statbar1");
+        statbar?.gotoAndStop("show");
+        statbar?.child("art.art")?.gotoAndStop("currentPuffleOs");
+        setStat(statbar?.child("art.art"), "tallyN", game.puffleOsFoundDisplay);
         if(game.puffleOsFoundDisplay >= game.puffleOsFound) {
             if(game.improved === true) {
-                show(statbar, "art.art.recordtxt", "show");
+                statbar?.child("art.art.recordtxt")?.gotoAndStop("show");
             }
 
             this.popupPaused = false;
             return;
         }
 
-        if(named(statbar, "art")?.vars.ready !== true) {
+        if(statbar?.child("art")?.vars.ready !== true) {
             return;
         }
 
         game.puffleOsFoundDisplay++;
-        setStat(named(statbar, "art.art"), "tallyN", game.puffleOsFoundDisplay);
-        show(this.popup, "progressbar", Math.floor(game.puffleOsFoundDisplay / game.puffleOsAround * 100));
+        setStat(statbar?.child("art.art"), "tallyN", game.puffleOsFoundDisplay);
+        this.popup?.child("progressbar")?.gotoAndStop(Math.floor(game.puffleOsFoundDisplay / game.puffleOsAround * 100));
         this.nextPhase = game.allMastered() ? 2 : 3;
     }
 
     popupPhase2() {
         const game = this.game;
-        const statbar = named(this.popup, "statbar2");
-        gotoAndStop(statbar, "show");
-        show(statbar, "art.art", "currentTime");
+        const statbar = this.popup?.child("statbar2");
+        statbar?.gotoAndStop("show");
+        statbar?.child("art.art")?.gotoAndStop("currentTime");
         game.timeEarnedDisplay = formatTime(game.currentTimeDisplay, true);
-        setStat(named(statbar, "art.art"), "tallyN", game.timeEarnedDisplay);
+        setStat(statbar?.child("art.art"), "tallyN", game.timeEarnedDisplay);
         if(game.improvedTime === true) {
-            show(statbar, "art.art.recordtxt", "show");
+            statbar?.child("art.art.recordtxt")?.gotoAndStop("show");
         }
 
         this.popupPaused = false;
@@ -319,38 +354,37 @@ export class Menus {
             return;
         }
 
-        show(this.popup, "statbar1", "hide");
-        show(this.popup, "statbar2", "hide");
-        show(this.popup, "reward", game.targetRewardN + 1);
+        this.popup?.child("statbar1")?.gotoAndStop("hide");
+        this.popup?.child("statbar2")?.gotoAndStop("hide");
+        this.popup?.child("reward")?.gotoAndStop(game.targetRewardN + 1);
     }
 
-    // popup flies into the level box it came from
     popupPhase4() {
-        const popup = named(this.art, "popup");
-        const target = named(named(this.hud, "menus.art"), "level" + this.game.levelNum);
-        this.targetXpos = target?._x + 40;
-        this.targetYpos = target?._y + 40;
-        this.targetDistance = findDistance(popup._x, popup._y, this.targetXpos, this.targetYpos);
-        const angle = findAngle(popup._x, popup._y, this.targetXpos, this.targetYpos);
+        const popup = this.art?.child("popup");
+        const target = this.hud?.child("menus.art")?.child("level" + this.game.levelNum);
+        this.targetXpos = target?.x + 40;
+        this.targetYpos = target?.y + 40;
+        this.targetDistance = findDistance(popup.x, popup.y, this.targetXpos, this.targetYpos);
+        const angle = findAngle(popup.x, popup.y, this.targetXpos, this.targetYpos);
         this.motionX += motionX(angle, this.targetDistance / 20);
         this.motionY += motionY(angle, this.targetDistance / 20);
         this.motionXscale -= 1;
         this.motionX *= 0.9;
         this.motionY *= 0.9;
         this.motionXscale *= 0.9;
-        popup._x += this.motionX;
-        popup._y += this.motionY;
-        popup._xscale = Math.max(10, popup._xscale + this.motionXscale);
-        popup._yscale = popup._xscale;
-        if(popup._xscale >= 20 || this.targetDistance >= 30) {
+        popup.x += this.motionX;
+        popup.y += this.motionY;
+        popup.scaleX = Math.max(0.1, popup.scaleX + this.motionXscale / 100);
+        popup.scaleY = popup.scaleX;
+        if(popup.scaleX >= 0.2 || this.targetDistance >= 30) {
             return;
         }
 
-        const splosion = named(this.art, "levelSplosion");
-        gotoAndStop(splosion, "show");
+        const splosion = this.art?.child("levelSplosion");
+        splosion?.gotoAndStop("show");
         if(splosion != null) {
-            splosion._x = this.targetXpos - 40;
-            splosion._y = this.targetYpos - 40;
+            splosion.x = this.targetXpos - 40;
+            splosion.y = this.targetYpos - 40;
         }
 
         this.popupPaused = false;
@@ -366,10 +400,10 @@ export class Menus {
     finishSetup() {
         const game = this.game;
         this.popupDone = true;
-        show(this.art, "popup", "hide");
-        show(this.art, "fadebox", "hide");
+        this.art.child("popup")?.gotoAndStop("hide");
+        this.art.child("fadebox")?.gotoAndStop("hide");
         this.selectingEnabled = true;
-        show(this.level(game.levelNum), "highlite", "show");
+        this.level(game.levelNum)?.child("highlite")?.gotoAndStop("show");
         this.advanceReward();
         this.updateRewardProgressBar();
         this.updateRewardIcon();
@@ -377,8 +411,8 @@ export class Menus {
             return;
         }
 
-        for(let n = 1; n <= this.availableLevels; n++) {
-            this.bindLevel(n);
+        for(let number = 1; number <= this.availableLevels; number++) {
+            this.bindLevel(number);
         }
     }
 
@@ -402,55 +436,55 @@ export class Menus {
         }
     }
 
-    bindLevel(n) {
-        const button = this.level(n);
+    bindLevel(number) {
+        const button = this.level(number);
         if(button == null) {
             return;
         }
 
-        button.onPress = () => this.selectLevel(n);
-        button.onRollOver = () => this.hoverLevel(n);
-        button.onRollOut = () => this.outLevel(n);
+        button.onPress = () => this.selectLevel(number);
+        button.onRollOver = () => this.hoverLevel(number);
+        button.onRollOut = () => this.outLevel(number);
     }
 
     canSelect() {
         return this.selectingEnabled === true && this.rewardPopupOpen === false;
     }
 
-    selectLevel(num) {
+    selectLevel(number) {
         const game = this.game;
-        if(!this.canSelect() || this.availableLevels < num) {
+        if(!this.canSelect() || this.availableLevels < number) {
             return;
         }
 
-        for(let n = 1; n <= 30; n++) {
-            show(this.level(n), "highlite", "hide");
+        for(let count = 1; count <= 30; count++) {
+            this.level(count)?.child("highlite")?.gotoAndStop("hide");
         }
 
-        const levels = named(this.hud, "menus.art");
-        show(named(levels, "level" + game.levelNum), "highlite", "hide");
-        game.levelNum = num;
-        show(named(levels, "level" + num), "highlite", "show");
+        const levels = this.hud.child("menus.art");
+        levels.child("level" + game.levelNum)?.child("highlite")?.gotoAndStop("hide");
+        game.levelNum = number;
+        levels.child("level" + number).child("highlite")?.gotoAndStop("show");
         game.gameMode = "standardGameplay";
         game.gotoAndStop("gameplay");
     }
 
-    hoverLevel(num) {
+    hoverLevel(number) {
         if(!this.canSelect()) {
             return;
         }
 
-        const box = named(this.hud, "menus.art.level" + num + ".box");
-        gotoAndStop(box, "area" + this.game.areaNum);
-        gotoAndStop(box, "area" + this.game.areaNum + "hover");
+        const box = this.hud.child("menus.art.level" + number + ".box");
+        box.gotoAndStop("area" + this.game.areaNum);
+        box.gotoAndStop("area" + this.game.areaNum + "hover");
     }
 
-    outLevel(num) {
+    outLevel(number) {
         if(!this.canSelect()) {
             return;
         }
 
-        show(named(this.hud, "menus.art.level" + num), "box", "area" + this.game.areaNum);
+        this.hud.child("menus.art.level" + number).child("box")?.gotoAndStop("area" + this.game.areaNum);
     }
 
     updateRewardProgressBar() {
@@ -474,18 +508,18 @@ export class Menus {
         }
 
         const fill = Math.floor((value - low) / (high - low) * 100) + 1;
-        show(this.rewardBar, "fillbars", mode);
-        show(this.rewardBar, "smallicon", mode);
+        this.rewardBar.child("fillbars")?.gotoAndStop(mode);
+        this.rewardBar.child("smallicon")?.gotoAndStop(mode);
         if(target === 11) {
-            show(this.rewardBar, "smallicon", "hide");
+            this.rewardBar?.child("smallicon")?.gotoAndStop("hide");
         }
 
-        show(this.rewardBar, "fillbars.fillbar", fill);
+        this.rewardBar.child("fillbars.fillbar")?.gotoAndStop(fill);
     }
 
     updateRewardIcon() {
-        gotoAndStop(this.icons, "small");
-        show(this.icons, "art", this.game.targetRewardN);
+        this.icons.gotoAndStop("small");
+        this.icons.child("art")?.gotoAndStop(this.game.targetRewardN);
         localize(this.icons, "art.gamecompletetxt", "txt_gamecomplete");
     }
 
@@ -495,8 +529,8 @@ export class Menus {
     }
 
     updateTurboArt(on) {
-        const art = named(this.icons, "blueprint.art");
-        gotoAndStop(art, on === true ? "on" : "off");
+        const art = this.icons.child("blueprint.art");
+        art?.gotoAndStop(on === true ? "on" : "off");
         localize(art, "turbotxt", "txt_turbo");
         localize(art, on === true ? "ontxt" : "offtxt", on === true ? "txt_on" : "txt_off");
     }

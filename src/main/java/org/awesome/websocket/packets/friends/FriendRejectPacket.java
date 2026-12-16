@@ -3,22 +3,18 @@ package org.awesome.websocket.packets.friends;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.FriendOperations;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-
-import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.FRIEND_REJECT, old = false, modern = true)
+@PacketInfo(packetType = PacketTypes.FRIEND_REJECT)
 public class FriendRejectPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
+    public void handle(Packet packet) {
         FriendPacket friend = FriendPacket.fromPacket(packet);
-        if(friend == null) {
-            return;
+        if(friend != null) {
+            FriendOperations.takeRequest(friend.schema(), friend.userId(), friend.targetId());
         }
-
-        FriendOperations.takeRequest(friend.schema(), friend.userId(), friend.target().getId());
     }
 }

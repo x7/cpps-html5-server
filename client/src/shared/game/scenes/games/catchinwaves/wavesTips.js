@@ -1,103 +1,112 @@
-import { mc, localeText } from "./wavesHelper.js";
-import { detectAchievement } from "./wavesTricks.js";
-import { hitTestPoint } from "./wavesClip.js";
+import { getText } from "../timeline/timelineGameHelper.js";
+import { getClip } from "../timeline/player/missingClip.js";
+import { hitTestPoint } from "../timeline/player/timelineHits.js";
+import { earnStamp, STAMPS } from "./wavesStamps.js";
 
-const TIP_STEPS = [
-    ["playerhasCompletednothing", "tips_steer", "still", checkSteering],
-    ["playerhasCompletedsteerupdown", "tips_steer", "show", checkUpDown],
-    ["playerhasCompletedleanforwardback", "tips_lean", "showslow", checkLean],
-    ["playerhasCompletedshootingthetube", "tips_shoot_tube", "showslow", checkTube],
-    ["playerhasCompletedpullahead", "tips_speed", "show", checkPull],
-    ["playerhasCompletedbackflip", "tips_backflip", "showbackflip", checkBackflip],
-    ["playerhasCompletedfrontflip", "tips_frontflip", "showfrontflip", checkFrontflip],
-    ["playerhasCompletedgrinding", "tips_grind", "hide", checkGrinding],
-    ["playerhasCompletedwave", "tips_wave", null, (game) => checkTrick(game, "wave", "playerhasCompletedwave")],
-    ["playerhasCompletedsit", "tips_lay_back", null, (game) => checkTrick(game, "sit", "playerhasCompletedsit")],
-    ["playerhasCompletedhandstand", "tips_handstand", null, (game) => checkTrick(game, "handstand", "playerhasCompletedhandstand")],
-    ["playerhasCompleteddance", "tips_dance", null, checkDance],
-    ["playerhasCompletedspin", "tips_spin", null, checkSpin],
-    ["playerhasCompletedtrickgrind", "tips_trick_grind", null, checkTrickGrind]
+const TIPS = [
+    { flag: "completedNothing", text: "tips_steer", helper: "still", check: checkSteering },
+    { flag: "completedSteering", text: "tips_steer", helper: "show", check: checkUpDown },
+    { flag: "completedLeaning", text: "tips_lean", helper: "showslow", check: checkLean },
+    { flag: "completedTube", text: "tips_shoot_tube", helper: "showslow", check: checkTube },
+    { flag: "completedPullAhead", text: "tips_speed", helper: "show", check: checkPull },
+    { flag: "completedBackflip", text: "tips_backflip", helper: "showbackflip", check: checkBackflip },
+    { flag: "completedFrontflip", text: "tips_frontflip", helper: "showfrontflip", check: checkFrontflip },
+    { flag: "completedGrinding", text: "tips_grind", helper: "hide", check: checkGrinding },
+    { flag: "completedWave", text: "tips_wave", check: (game) => checkTrick(game, "wave", "completedWave") },
+    { flag: "completedSit", text: "tips_lay_back", check: (game) => checkTrick(game, "sit", "completedSit") },
+    { flag: "completedHandstand", text: "tips_handstand", check: (game) => checkTrick(game, "handstand", "completedHandstand") },
+    { flag: "completedDance", text: "tips_dance", check: checkDance },
+    { flag: "completedSpin", text: "tips_spin", check: checkSpin },
+    { flag: "completedTrickGrind", text: "tips_trick_grind", check: checkTrickGrind }
 ];
 
+export function resetTips(game) {
+    game.steeringTest = 0;
+    game.completedTips = false;
+    for(const { flag } of TIPS) {
+        game[flag] = false;
+    }
+}
+
 function finishTip(game) {
-    mc(game.root, "screeninterface.tips").gotoAndPlay("donetip");
+    getClip(game.root, "screeninterface.tips").gotoAndPlay("donetip");
 }
 
 function checkSteering(game) {
-    const helper = mc(game.root, "screeninterface.speedhelper");
-    const hovering = !helper.removed && hitTestPoint(helper, game.mouseX, game.mouseY, true);
-    game.steeringtest += hovering && game.gameplay == true ? 1 : 0.1;
-    if(game.steeringtest > 20) {
+    const helper = getClip(game.root, "screeninterface.speedhelper");
+    const hovering = !helper.removed && hitTestPoint(helper, game.mouseX, game.mouseY);
+    game.steeringTest += hovering && game.gameplay == true ? 1 : 0.1;
+    if(game.steeringTest > 20) {
         finishTip(game);
-        game.playerhasCompletednothing = true;
-        game.steeringtest = 0;
+        game.completedNothing = true;
+        game.steeringTest = 0;
     }
 }
 
 function checkUpDown(game) {
     if(game.playerY > 14 && game.gameplay == true) {
-        game.steeringtest += 1;
+        game.steeringTest += 1;
     }
 
     if(game.playerY < -14 && game.gameplay == true) {
-        game.steeringtest += 1;
+        game.steeringTest += 1;
     }
 
-    if(game.steeringtest > 400) {
+    if(game.steeringTest > 400) {
         finishTip(game);
-        game.playerhasCompletedsteerupdown = true;
-        game.steeringtest = 0;
+        game.completedSteering = true;
+        game.steeringTest = 0;
     }
 }
 
 function checkLean(game) {
     if(game.playerX > 38 && game.gameplay == true) {
-        game.forwardtest = true;
+        game.forwardTest = true;
     }
 
     if(game.playerX < 21 && game.gameplay == true) {
-        game.backtest = true;
+        game.backTest = true;
     }
 
-    if(game.forwardtest == true && game.backtest == true) {
+    if(game.forwardTest == true && game.backTest == true) {
         finishTip(game);
-        delete game.backtest;
-        delete game.forwardtest;
-        game.playerhasCompletedleanforwardback = true;
+        delete game.backTest;
+        delete game.forwardTest;
+        game.completedLeaning = true;
     }
 }
 
 function checkTube(game) {
-    if(game.gameplay == true && game.shotthetube == true) {
+    if(game.gameplay == true && game.shotTheTube == true) {
         finishTip(game);
-        delete game.shotthetube;
-        game.playerhasCompletedshootingthetube = true;
+        delete game.shotTheTube;
+        game.completedTube = true;
     }
 }
 
 function checkPull(game) {
-    if(game.pulledahead == true && game.gameplay == true) {
+    if(game.pulledAhead == true && game.gameplay == true) {
         finishTip(game);
-        delete game.pulledahead;
-        game.playerhasCompletedpullahead = true;
+        delete game.pulledAhead;
+        game.completedPullAhead = true;
     }
 }
 
 function fallBackToPull(game) {
-    game.pulledahead = false;
-    game.playerhasCompletedpullahead = false;
+    game.pulledAhead = false;
+    game.completedPullAhead = false;
     finishTip(game);
-    mc(game.root, "screeninterface.speedhelper").gotoAndStop("show");
-    game.steeringtest = 0;
+    getClip(game.root, "screeninterface.speedhelper").gotoAndStop("show");
+    game.steeringTest = 0;
 }
 
 function checkFlip(game, flags, direction) {
-    const turns = Math.round(game.flipdegree / 360);
-    if(game.flipspeed * direction > 0 && turns * direction > 0) {
+    const turns = Math.round(game.flipAngle / 360);
+    if(game.flipSpeed * direction > 0 && turns * direction > 0) {
         game[flags.did] = true;
     }
 
-    const gap = mc(game.root, "player").x - mc(game.root, "wave").x;
+    const gap = getClip(game.root, "player").x - getClip(game.root, "wave").x;
     const finished = game[flags.done] == true && game.gameplay == true;
     if(finished) {
         finishTip(game);
@@ -110,24 +119,24 @@ function checkFlip(game, flags, direction) {
         fallBackToPull(game);
     }
 
-    if(game.onwater == true && game.playerY > -20 && game.showmouseuparrow == true) {
-        mc(game.root, "screeninterface.gouparrow").gotoAndPlay("show");
+    if(game.onWater == true && game.playerY > -20 && game.showsMouseUpArrow == true) {
+        getClip(game.root, "screeninterface.gouparrow").gotoAndPlay("show");
     }
 }
 
 function checkBackflip(game) {
-    checkFlip(game, { did: "didabackflip", done: "doneabackflip", complete: "playerhasCompletedbackflip" }, -1);
+    checkFlip(game, { did: "didBackflip", done: "doneBackflip", complete: "completedBackflip" }, -1);
 }
 
 function checkFrontflip(game) {
-    checkFlip(game, { did: "didafrontflip", done: "doneafrontflip", complete: "playerhasCompletedfrontflip" }, 1);
+    checkFlip(game, { did: "didFrontflip", done: "doneFrontflip", complete: "completedFrontflip" }, 1);
 }
 
 function checkGrinding(game) {
-    if(game.mostgrindpoints > 2 && game.grindpoints > 2 && game.gameplay == true) {
+    if(game.mostGrindPoints > 2 && game.grindPoints > 2 && game.gameplay == true) {
         finishTip(game);
-        game.playerhasCompletedgrinding = true;
-        delete game.showmouseuparrow;
+        game.completedGrinding = true;
+        delete game.showsMouseUpArrow;
     }
 }
 
@@ -140,44 +149,41 @@ function checkTrick(game, trickType, flag) {
 
 function checkDance(game) {
     if(game.trickType == "dance" && game.gameplay == true) {
-        game.totalspinjumps = 0;
+        game.totalSpinJumps = 0;
         finishTip(game);
-        game.playerhasCompleteddance = true;
+        game.completedDance = true;
     }
 }
 
 function checkSpin(game) {
-    if(game.totalspinjumps > 0 && game.gameplay == true) {
+    if(game.totalSpinJumps > 0 && game.gameplay == true) {
         finishTip(game);
-        game.playerhasCompletedspin = true;
+        game.completedSpin = true;
     }
 }
 
 function checkTrickGrind(game) {
-    if(game.holdpoints > 0 && game.grindpoints >= 10 && game.gameplay == true) {
+    if(game.holdPoints > 0 && game.grindPoints >= 10 && game.gameplay == true) {
         finishTip(game);
-        game.playerhasCompletedtrickgrind = true;
-        game.finaltipwait = 0;
+        game.completedTrickGrind = true;
+        game.finalTipWait = 0;
     }
 }
 
 function checkComplete(game) {
-    if(game.finaltipwait < 200) {
-        game.finaltipwait += 1;
+    if(game.finalTipWait < 200) {
+        game.finalTipWait += 1;
         return;
     }
 
     finishTip(game);
-    delete game.finaltipwait;
-    game.playerhasCompletedtips = true;
-    if(game.didLessonDone == false) {
-        game.didLessonDone = true;
-        detectAchievement(game, 98);
-    }
+    delete game.finalTipWait;
+    game.completedTips = true;
+    earnStamp(game, STAMPS.graduate);
 }
 
 function chooseTip(game, tip) {
-    game.currentTip = localeText(game.balance < 80 ? "tips_balance" : tip);
+    game.currentTip = getText(game, game.balance < 80 ? "tips_balance" : tip);
 }
 
 function showHelper(game, frame) {
@@ -185,25 +191,24 @@ function showHelper(game, frame) {
         return;
     }
 
-    const helper = mc(game.root, "screeninterface.speedhelper");
+    const helper = getClip(game.root, "screeninterface.speedhelper");
     if(frame === "hide" || game.wipeout != false) {
         helper.gotoAndStop("hide");
         return;
     }
 
     helper.gotoAndStop(frame);
-    helper.y = mc(game.root, "map.water").y;
+    helper.y = getClip(game.root, "map.water").y;
 }
 
-export function displaytips(game) {
-    for(const [flag, tip, helper, check] of TIP_STEPS) {
-        if(game[flag] == false) {
-            chooseTip(game, tip);
-            showHelper(game, helper);
-            check(game);
+export function showTips(game) {
+    const tip = TIPS.find(({ flag }) => game[flag] == false);
+    if(tip != null) {
+        chooseTip(game, tip.text);
+        showHelper(game, tip.helper);
+        tip.check(game);
 
-            return;
-        }
+        return;
     }
 
     chooseTip(game, "tips_complete");

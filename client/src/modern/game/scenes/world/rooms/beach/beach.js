@@ -1,7 +1,7 @@
-import Phaser from "phaser";
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_LIGHT_HOUSE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -276,7 +276,7 @@ export class BeachScene extends RoomScene {
 		const beachDocksTrigger = this.add.image(1181, 374, "beach-hit-triggers", "beachDocksTrigger");
 		beachDocksTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "beach_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "beach_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([beachWalkingTrigger, () => {

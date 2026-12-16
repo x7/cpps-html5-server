@@ -2,196 +2,141 @@ package org.awesome.game.cardjitsu;
 
 import org.awesome.dto.Player;
 import org.awesome.game.waddles.WaddleManager;
-import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.awesome.game.world.Server;
+import org.awesome.websocket.Messenger;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 public class CardMatchmaking {
-    private static final String QUEUE = "/queue/card_match";
-    private static final int COUNTDOWN = 10;
-
-    private static final Map<GameWorld, List<String>> queues = new EnumMap<>(GameWorld.class);
-    private static final Map<GameWorld, List<Match>> matches = new EnumMap<>(GameWorld.class);
+    private static final Map<Server, List<String>> queues = new HashMap<>();
+    private static final Map<Server, List<CardMatch>> matches = new HashMap<>();
     private static final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
 
-    private static class Match {
-        private final List<Player> players;
-        private int seconds = COUNTDOWN;
-        private ScheduledFuture<?> task;
-
-        private Match(List<Player> players) {
-            this.players = players;
-        }
-
-        private boolean has(String username) {
-            return players.stream().anyMatch(player -> player.getUsername().equals(username));
-        }
-    }
-
-    static {
-        for(GameWorld world : GameWorld.values()) {
-            queues.put(world, new ArrayList<>());
-            matches.put(world, new ArrayList<>());
-        }
-    }
-
-    public static synchronized void join(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
-        List<String> queue = queues.get(world);
-        Player player = playerInDojo(world, username);
-        if(player == null || queue.contains(username) || findMatch(world, username) != null || CardJitsuManager.isPlaying(world, username)) {
+    public static synchronized void join(Server server, String username) {
+        List<String> queue = getQueue(server);
+        Player player = getDojoPlayer(server, username);
+        if(player == null || queue.contains(username) || findMatch(server, username) != null || CardJitsuManager.isPlaying(server.getWorld(), username)) {
             return;
         }
 
         queue.add(username);
-        send(world, username, Map.of("type", "join", "name", player.getDisplayName()), messagingTemplate);
-        tryMatch(world, messagingTemplate);
+        send(server, username, Map.of("type", "join", "name", player.getDisplayName()));
+        tryMatch(server);
     }
 
-    public static synchronized void joinSensei(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
-        Player player = playerInDojo(world, username);
-        if(player == null || CardJitsuManager.isPlaying(world, username)) {
+    public static synchronized void joinSensei(Server server, String username) {
+        Player player = getDojoPlayer(server, username);
+        if(player == null || CardJitsuManager.isPlaying(server.getWorld(), username)) {
             return;
         }
 
-        leave(world, username, messagingTemplate);
-        send(world, username, Map.of("type", "start"), messagingTemplate);
-        WaddleManager.startSensei(world, player, messagingTemplate);
+        leave(server, username);
+        send(server, username, Map.of("type", "start"));
+        WaddleManager.startSenseiMatch(server, player);
     }
 
-    public static synchronized void leave(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
-        queues.get(world).remove(username);
-
-        Match match = findMatch(world, username);
+    public static synchronized void leave(Server server, String username) {
+        getQueue(server).remove(username);
+        CardMatch match = findMatch(server, username);
         if(match == null) {
             return;
         }
 
-        cancelMatch(world, match);
-        for(Player other : match.players) {
-            if(!other.getUsername().equals(username)) {
-                requeue(world, other, messagingTemplate);
+        cancelMatch(server, match);
+        for(Player player : match.players()) {
+            if(!player.getUsername().equals(username)) {
+                returnToQueue(server, player);
             }
         }
 
-        tryMatch(world, messagingTemplate);
+        tryMatch(server);
     }
 
-    private static Match findMatch(GameWorld world, String username) {
-        for(Match match : matches.get(world)) {
-            if(match.has(username)) {
-                return match;
-            }
+    private static List<String> getQueue(Server server) {
+        return queues.computeIfAbsent(server, newServer -> new ArrayList<>());
+    }
+
+    private static List<CardMatch> getMatches(Server server) {
+        return matches.computeIfAbsent(server, newServer -> new ArrayList<>());
+    }
+
+    private static CardMatch findMatch(Server server, String username) {
+        return getMatches(server).stream().filter(match -> match.hasPlayer(username)).findFirst().orElse(null);
+    }
+
+    private static void cancelMatch(Server server, CardMatch match) {
+        match.cancel();
+        getMatches(server).remove(match);
+    }
+
+    private static void returnToQueue(Server server, Player player) {
+        if(getDojoPlayer(server, player.getUsername()) != null) {
+            getQueue(server).add(0, player.getUsername());
+            send(server, player.getUsername(), Map.of("type", "tick", "timer", -1, "first", player.getDisplayName()));
         }
-
-        return null;
     }
 
-    private static void cancelMatch(GameWorld world, Match match) {
-        if(match.task != null) {
-            match.task.cancel(false);
-        }
-
-        matches.get(world).remove(match);
-    }
-
-    private static void requeue(GameWorld world, Player player, SimpMessagingTemplate messagingTemplate) {
-        if(playerInDojo(world, player.getUsername()) == null) {
+    private static void tryMatch(Server server) {
+        List<String> queue = getQueue(server);
+        queue.removeIf(username -> getDojoPlayer(server, username) == null);
+        if(queue.size() < 2) {
             return;
         }
 
-        queues.get(world).add(0, player.getUsername());
-        Map<String, Object> tick = new HashMap<>();
-        tick.put("type", "tick");
-        tick.put("timer", -1);
-        tick.put("first", player.getDisplayName());
-        send(world, player.getUsername(), tick, messagingTemplate);
+        Player firstPlayer = getDojoPlayer(server, queue.remove(0));
+        Player secondPlayer = getDojoPlayer(server, queue.remove(0));
+        CardMatch match = new CardMatch(List.of(firstPlayer, secondPlayer));
+        getMatches(server).add(match);
+        sendToMatch(server, match, Map.of("type", "tick", "timer", -1, "first", firstPlayer.getDisplayName(), "second", secondPlayer.getDisplayName()));
+        match.setCountdown(timer.scheduleAtFixedRate(() -> countDown(server, match), 0, 1, TimeUnit.SECONDS));
     }
 
-    private static void tryMatch(GameWorld world, SimpMessagingTemplate messagingTemplate) {
-        List<String> queue = queues.get(world);
-        List<Player> players = new ArrayList<>();
-        for(String name : List.copyOf(queue)) {
-            Player player = playerInDojo(world, name);
-            if(player == null) {
-                queue.remove(name);
-                continue;
-            }
-
-            players.add(player);
-            if(players.size() == 2) {
-                break;
-            }
-        }
-
-        if(players.size() < 2) {
+    private static synchronized void countDown(Server server, CardMatch match) {
+        if(!getMatches(server).contains(match)) {
             return;
         }
 
-        Map<String, Object> tick = Map.of("type", "tick", "timer", -1, "first", players.get(0).getDisplayName(), "second", players.get(1).getDisplayName());
-        Match match = new Match(players);
-        for(Player player : players) {
-            queue.remove(player.getUsername());
-            send(world, player.getUsername(), tick, messagingTemplate);
-        }
-
-        matches.get(world).add(match);
-        countdown(world, match, messagingTemplate);
-        match.task = timer.scheduleAtFixedRate(() -> countdown(world, match, messagingTemplate), 1, 1, TimeUnit.SECONDS);
-    }
-
-    private static synchronized void countdown(GameWorld world, Match match, SimpMessagingTemplate messagingTemplate) {
-        if(!matches.get(world).contains(match)) {
-            return;
-        }
-
-        for(Player player : match.players) {
-            if(playerInDojo(world, player.getUsername()) == null) {
-                leave(world, player.getUsername(), messagingTemplate);
+        for(Player player : match.players()) {
+            if(getDojoPlayer(server, player.getUsername()) == null) {
+                leave(server, player.getUsername());
                 return;
             }
         }
 
-        if(match.seconds < 0) {
-            startMatch(world, match, messagingTemplate);
+        if(match.seconds() < 0) {
+            cancelMatch(server, match);
+            sendToMatch(server, match, Map.of("type", "start"));
+            WaddleManager.startCardMatch(server, match.players());
             return;
         }
 
-        for(Player player : match.players) {
-            send(world, player.getUsername(), Map.of("type", "tick", "timer", match.seconds), messagingTemplate);
-        }
-
-        match.seconds--;
+        sendToMatch(server, match, Map.of("type", "tick", "timer", match.seconds()));
+        match.tick();
     }
 
-    private static void startMatch(GameWorld world, Match match, SimpMessagingTemplate messagingTemplate) {
-        cancelMatch(world, match);
-        for(Player player : match.players) {
-            send(world, player.getUsername(), Map.of("type", "start"), messagingTemplate);
-        }
-
-        WaddleManager.startCard(world, match.players, messagingTemplate);
-    }
-
-    private static Player playerInDojo(GameWorld world, String username) {
-        Room room = world.getRoomManager().getRoomByPlayerUsername(username);
+    private static Player getDojoPlayer(Server server, String username) {
+        Room room = server.getRoomManager().getPlayerRoom(username);
         if(room == null || !room.getRoomName().equals(WaddleManager.DOJO_ROOM)) {
             return null;
         }
 
-        return room.getPlayerByUsername(username);
+        return room.getPlayer(username);
     }
 
-    private static void send(GameWorld world, String username, Map<String, Object> message, SimpMessagingTemplate messagingTemplate) {
-        messagingTemplate.convertAndSendToUser(world.getUser(username), QUEUE, message);
+    private static void sendToMatch(Server server, CardMatch match, Map<String, Object> message) {
+        for(Player player : match.players()) {
+            send(server, player.getUsername(), message);
+        }
+    }
+
+    private static void send(Server server, String username, Map<String, Object> message) {
+        Messenger.sendToPlayer(server.getWorld(), username, "card_match", message);
     }
 }

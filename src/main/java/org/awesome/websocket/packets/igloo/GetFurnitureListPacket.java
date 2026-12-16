@@ -2,36 +2,25 @@ package org.awesome.websocket.packets.igloo;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
-import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.IglooInventoryOperations;
-import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.awesome.websocket.packets.VerifyPacket;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.GET_FURNITURE_LIST, old = true, modern = true)
+@PacketInfo(packetType = PacketTypes.GET_FURNITURE_LIST, old = true)
 public class GetFurnitureListPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        PlayerPrincipal player = VerifyPacket.getPlayer(data);
-        if(player == null) {
-            return;
-        }
-
-        GameWorld world = GameWorld.fromPacket(packet);
-        int userId = player.id();
-
-        Map<String, Object> response = new HashMap<>();
-        response.put("furniture", IglooInventoryOperations.getFurniture(world.getSchema(), userId));
-        response.put("igloos", IglooInventoryOperations.getOwnedIds(world.getSchema(), userId, "igloo"));
-        response.put("floors", IglooInventoryOperations.getOwnedIds(world.getSchema(), userId, "floor"));
-        response.put("locations", IglooInventoryOperations.getOwnedIds(world.getSchema(), userId, "location"));
-        messagingTemplate.convertAndSendToUser(world.getUser(VerifyPacket.getPacketUsername(data)), "/queue/furniture_list", response);
+    public void handle(Packet packet) {
+        String schema = packet.schema();
+        int userId = packet.userId();
+        packet.reply("furniture_list", Map.of(
+            "furniture", IglooInventoryOperations.getFurniture(schema, userId),
+            "igloos", IglooInventoryOperations.getOwnedIds(schema, userId, "igloo"),
+            "floors", IglooInventoryOperations.getOwnedIds(schema, userId, "floor"),
+            "locations", IglooInventoryOperations.getOwnedIds(schema, userId, "location")
+        ));
     }
 }

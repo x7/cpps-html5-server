@@ -25,8 +25,8 @@ export function setupIglooMap(scene) {
 
 export function showIglooList(scene, igloos) {
     scene.iglooList = [...igloos].sort();
-    scene.iglooSpots.forEach((spot, idx) => {
-        showIglooSpot(spot, idx < scene.iglooList.length);
+    scene.iglooSpots.forEach((spot, index) => {
+        showIglooSpot(spot, index < scene.iglooList.length);
     });
 
     showIglooPanel(scene.iglooMenu, true);
@@ -38,20 +38,20 @@ export function showIglooPage(scene, page) {
     const maxPage = Math.ceil(scene.iglooList.length / ROWS_PER_PAGE) - 1;
     scene.iglooPage = page;
 
-    scene.iglooNames.forEach((name, idx) => {
-        showIglooRow(scene, idx, scene.iglooList[start + idx]);
+    scene.iglooNames.forEach((name, index) => {
+        showIglooRow(scene, index, scene.iglooList[start + index]);
     });
 
     setScrollButton(scene.iglooScrollUp, page > 0);
     setScrollButton(scene.iglooScrollDown, page < maxPage);
 }
 
-export function joinIglooRow(scene, idx) {
-    joinListedIgloo(scene, scene.iglooList[scene.iglooPage * ROWS_PER_PAGE + idx]);
+export function joinIglooRow(scene, index) {
+    joinListedIgloo(scene, scene.iglooList[scene.iglooPage * ROWS_PER_PAGE + index]);
 }
 
-export function joinIglooSpot(scene, idx) {
-    joinListedIgloo(scene, scene.iglooList[idx]);
+export function joinIglooSpot(scene, index) {
+    joinListedIgloo(scene, scene.iglooList[index]);
 }
 
 export function joinMyIgloo(scene) {
@@ -63,16 +63,16 @@ function joinListedIgloo(scene, username) {
     onJoinIglooTrigger(username);
 }
 
-function showIglooRow(scene, idx, username) {
+function showIglooRow(scene, index, username) {
     const shown = username != null;
-    scene.iglooNames[idx].setText(shown ? getDisplayName(username) : "");
-    scene.iglooIcons[idx].visible = shown;
-    scene.iglooButtons[idx].input.enabled = shown;
+    scene.iglooNames[index].setText(shown ? getDisplayName(username) : "");
+    scene.iglooIcons[index].visible = shown;
+    scene.iglooButtons[index].input.enabled = shown;
     if(!shown) {
         return;
     }
 
-    setIglooFrame(scene.iglooIcons[idx], getIglooIcon(username));
+    setIglooFrame(scene.iglooIcons[index], getIglooIcon(username));
 }
 
 function getIglooIcon(username) {

@@ -5,74 +5,73 @@ import io.github.classgraph.ScanResult;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.game.world.GameWorld;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.messaging.simp.user.SimpUserRegistry;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class PacketRegistry {
-    private static final Map<String, PacketHandler> registeredPackets = new HashMap<>();
-    private static final Map<String, GameWorld> packetWorlds = new HashMap<>();
+    private static final Map<String, PacketHandler> modernHandlers = new HashMap<>();
+    private static final Map<String, PacketHandler> oldHandlers = new HashMap<>();
 
-    public static void getPacketResponse(String packetName, Map<String, Object> packet, GameWorld playerWorld, SimpMessagingTemplate simpMessagingTemplate, SimpUserRegistry userRegistry) {
-        if(!registeredPackets.containsKey(packetName)) {
-            System.out.println("PACKET FAILED " + packetName);
+    public static void handlePacket(String packetName, Packet packet) {
+        Map<String, PacketHandler> handlers = packet.world() == GameWorld.OLD ? oldHandlers : modernHandlers;
+        PacketHandler handler = handlers.get(packetName);
+        if(handler == null) {
+            Logger.log(LogType.WARN, "PACKET FAILED " + packetName + " is not a " + packet.world() + " packet");
             return;
         }
 
-        GameWorld world = packetWorlds.get(packetName);
-        if(world != playerWorld) {
-            System.out.println("PACKET FAILED " + packetName + " is not a " + playerWorld + " packet");
+        if(handler.getClass().getAnnotation(PacketInfo.class).inServer() && packet.server() == null) {
+            Logger.log(LogType.WARN, "PACKET FAILED " + packetName + " " + packet.username() + " has not joined a server");
             return;
         }
 
-        packet.put("world", world);
-        registeredPackets.get(packetName).handle(packet, simpMessagingTemplate);
+        handler.handle(packet);
     }
 
-    private static void registerPacket(GameWorld world, String packetTypeName, PacketHandler packetHandler) {
-        String name = world.getPacketName(packetTypeName);
-        registeredPackets.put(name, packetHandler);
-        packetWorlds.put(name, world);
-    }
-
-    public static void registerPackets() {
-        try(ScanResult scanResult = new ClassGraph().enableAnnotationInfo().acceptPackages("org.awesome.websocket.packets").scan()) {
-            var packetClasses = scanResult.getClassesWithAnnotation(RegisterPacket.class.getName());
-            System.out.println(packetClasses);
-
-            for(var classInfo : packetClasses) {
-                Class<?> clazz = classInfo.loadClass();
-                try {
-                    PacketHandler packetHandler = (PacketHandler) clazz.getDeclaredConstructor().newInstance();
-                    PacketInfo packetInfo = packetHandler.getClass().getAnnotation(PacketInfo.class);
-
-                    if(packetInfo == null) {
-                        System.out.println("No packet info provided cannot add packet");
-                        return;
-                    }
-
-                    PacketTypes packetTypes = packetInfo.packetType();
-                    String packetTypeName = packetTypes.getPacketName();
-
-                    if(packetInfo.modern()) {
-                        registerPacket(GameWorld.MODERN, packetTypeName, packetHandler);
-                    }
-
-                    if(packetInfo.old()) {
-                        registerPacket(GameWorld.OLD, packetTypeName, packetHandler);
-                    }
-                } catch (Exception error) {
-                    System.out.println("Failed to register " + packetClasses.getClass().getSimpleName() + " as a module");
-                }
+    public static List<String> registerPackets() {
+        List<String> problems = new ArrayList<>();
+        try(ScanResult scan = new ClassGraph().enableAnnotationInfo().acceptPackages("org.awesome.websocket.packets").scan()) {
+            for(Class<?> packetClass : scan.getClassesWithAnnotation(RegisterPacket.class.getName()).loadClasses()) {
+                registerPacket(packetClass, problems);
             }
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        } catch(ReflectiveOperationException error) {
+            throw new IllegalStateException("Failed to register the packets", error);
         }
 
-        if(registeredPackets.isEmpty()) {
-            System.out.println("Registered 0 packets");
+        Logger.log(LogType.SUCCESS, "Registered " + modernHandlers.size() + " modern and " + oldHandlers.size() + " old packets");
+
+        return problems;
+    }
+
+    public static boolean isRegistered(PacketTypes packetType) {
+        String packetName = packetType.getPacketName();
+
+        return modernHandlers.containsKey(GameWorld.MODERN.getPacketName(packetName)) || oldHandlers.containsKey(GameWorld.OLD.getPacketName(packetName));
+    }
+
+    private static void registerPacket(Class<?> packetClass, List<String> problems) throws ReflectiveOperationException {
+        PacketHandler handler = (PacketHandler) packetClass.getDeclaredConstructor().newInstance();
+        PacketInfo packetInfo = packetClass.getAnnotation(PacketInfo.class);
+        String packetName = packetInfo.packetType().getPacketName();
+
+        if(packetInfo.modern()) {
+            addHandler(modernHandlers, GameWorld.MODERN.getPacketName(packetName), handler, problems);
+        }
+
+        if(packetInfo.old()) {
+            addHandler(oldHandlers, GameWorld.OLD.getPacketName(packetName), handler, problems);
+        }
+    }
+
+    private static void addHandler(Map<String, PacketHandler> handlers, String packetName, PacketHandler handler, List<String> problems) {
+        PacketHandler existingHandler = handlers.putIfAbsent(packetName, handler);
+        if(existingHandler != null) {
+            problems.add(packetName + " is used by both " + existingHandler.getClass().getSimpleName() + " and " + handler.getClass().getSimpleName());
         }
     }
 }

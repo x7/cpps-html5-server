@@ -1,27 +1,24 @@
-import { attachMovie, gotoAndPlay, gotoAndStop, stop } from "./aquagrabberMovie.js";
-import { game, kid, subGap } from "./aquagrabberWorld.js";
+import { getGame, subGap } from "./aquagrabberWorld.js";
 
-// clam waters craters let bubbles float straight up
 function clamWatersBubble(clip, bubble, resetSpeed) {
-    const b = bubble.vars;
+    const bubbleVars = bubble.vars;
     if(clip.vars.popTime !== undefined) {
-        Object.assign(b, { currentTime: 0, timing: true, popTime: clip.vars.popTime });
+        Object.assign(bubbleVars, { currentTime: 0, timing: true, popTime: clip.vars.popTime });
     }
 
     if(resetSpeed) {
-        b.speedX = 0;
+        bubbleVars.speedX = 0;
     }
 
-    bubble._x = clip._x;
-    bubble._y = clip._y - 100;
-    b.L = clip._x - bubble._width;
-    b.R = clip._x + bubble._width;
+    bubble.x = clip.x;
+    bubble.y = clip.y - 100;
+    bubbleVars.L = clip.x - bubble.width;
+    bubbleVars.R = clip.x + bubble.width;
 }
 
-// soda seas ones shoot them sideways and nudge them twice
 function sodaSeasBubble(clip, bubble, timeout2) {
-    bubble._x = clip._x + 100;
-    bubble._y = clip._y;
+    bubble.x = clip.x + 100;
+    bubble.y = clip.y;
     Object.assign(bubble.vars, {
         speedX: 24,
         friction: 0.96,
@@ -35,27 +32,27 @@ function sodaSeasBubble(clip, bubble, timeout2) {
 }
 
 function generateBubble(clip, place) {
-    const g = game(clip);
-    g.bubbleN = g.bubbleN < 20 ? g.bubbleN + 1 : 1;
-    const bubble = attachMovie(clip.parent, "bubble", "bubble" + g.bubbleN, 200 + g.bubbleN);
+    const game = getGame(clip);
+    game.bubbleN = game.bubbleN < 20 ? game.bubbleN + 1 : 1;
+    const bubble = clip.parent.attach("bubble", "bubble" + game.bubbleN, 200 + game.bubbleN);
     place(bubble);
     clip.vars.bubbleCount = 0;
-    bubble.vars.thread = g.thread;
+    bubble.vars.thread = game.thread;
 }
 
 function nearSub(clip) {
-    const g = game(clip);
-    if(g.thread != 5 || kid(g.mc(), "sub") == null) {
+    const game = getGame(clip);
+    if(game.thread != 5 || game.mc().child("sub") == null) {
         return NaN;
     }
 
-    return subGap(g, clip._x, clip._y).dist;
+    return subGap(game, clip.x, clip.y).dist;
 }
 
 function countBubbles(clip, ready) {
-    const v = clip.vars;
-    if(v.bubbleCount < 240) {
-        v.bubbleCount++;
+    const vars = clip.vars;
+    if(vars.bubbleCount < 240) {
+        vars.bubbleCount++;
         return;
     }
 
@@ -66,26 +63,26 @@ function countBubbles(clip, ready) {
 
 function waiting(place) {
     return (clip) => {
-        stop(clip);
+        clip.stop();
         clip.vars.generateBubble = () => generateBubble(clip, (bubble) => place(clip, bubble, 1));
         clip.onEnterFrame = () => {
             if(nearSub(clip) > 600) {
-                gotoAndStop(clip, "hide");
+                clip.gotoAndStop("hide");
             }
 
-            countBubbles(clip, () => gotoAndStop(clip, "bubble"));
+            countBubbles(clip, () => clip.gotoAndStop("bubble"));
         };
     };
 }
 
 function hidden(place) {
     return (clip) => {
-        stop(clip);
+        clip.stop();
         const blow = () => generateBubble(clip, (bubble) => place(clip, bubble, 2));
         clip.vars.generateBubble = blow;
         clip.onEnterFrame = () => {
             if(nearSub(clip) < 600) {
-                gotoAndStop(clip, "still");
+                clip.gotoAndStop("still");
             }
 
             countBubbles(clip, blow);
@@ -101,22 +98,21 @@ function startCount(clip) {
 const clamPlace = (clip, bubble, frame) => clamWatersBubble(clip, bubble, frame == 2);
 const sodaPlace = (clip, bubble, frame) => sodaSeasBubble(clip, bubble, frame == 2 ? 230 : 240);
 
-// crater2b only ever has one bubble, bubble121
 function geyserBubble(clip) {
-    const bubble = attachMovie(clip.parent, "bubble", "bubble121", 121);
-    bubble._x = clip._x;
-    bubble._y = clip._y + 100;
+    const bubble = clip.parent?.attach("bubble", "bubble121", 121);
+    bubble.x = clip.x;
+    bubble.y = clip.y + 100;
     clip.vars.bubbleCount = 0;
     bubble.vars.speedY = -18;
-    bubble.vars.thread = game(clip).thread;
+    bubble.vars.thread = getGame(clip).thread;
 }
 
 function geyserWaiting(clip) {
-    stop(clip);
+    clip.stop();
     clip.vars.generateBubble = () => geyserBubble(clip);
     clip.onEnterFrame = () => {
         if(nearSub(clip) > 900) {
-            gotoAndStop(clip, "hide");
+            clip.gotoAndStop("hide");
         }
 
         if(clip.vars.bubbleCount < 240) {
@@ -124,24 +120,24 @@ function geyserWaiting(clip) {
             return;
         }
 
-        gotoAndStop(clip, "bubble");
-        gotoAndPlay(kid(clip, "art"), "newBubble");
+        clip.gotoAndStop("bubble");
+        clip.child("art")?.gotoAndPlay("newBubble");
     };
 }
 
 function geyserHidden(clip) {
-    stop(clip);
+    clip.stop();
     clip.onEnterFrame = () => {
         if(nearSub(clip) < 900) {
-            gotoAndStop(clip, "still");
+            clip.gotoAndStop("still");
         }
     };
     clip.vars.bubbleCount = 0;
 }
 
 function geyserDone(clip) {
-    if(kid(clip.parent.parent, "bubble121")?._y === undefined) {
-        gotoAndStop(clip.parent, "still");
+    if(clip.parent.parent?.child("bubble121")?.y === undefined) {
+        clip.parent?.gotoAndStop("still");
     }
 }
 
@@ -155,10 +151,10 @@ export const CRATER_FRAMES = {
     "crater2b:1": startCount,
     "crater2b:2": geyserWaiting,
     "crater2b:3": (clip) => {
-        stop(clip);
+        clip.stop();
         clip.onEnterFrame = null;
     },
     "crater2b:4": geyserHidden,
-    "CE21:7": geyserDone,
-    "CE21:19": geyserDone
+    "crater:7": geyserDone,
+    "crater:19": geyserDone
 };

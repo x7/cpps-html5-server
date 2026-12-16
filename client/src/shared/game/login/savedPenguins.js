@@ -1,3 +1,4 @@
+import { isSameUsername } from "../penguin/displayNames.js";
 import { getApiUrl } from "../../network/serverUrl.js";
 
 const MAX_SAVED_PENGUINS = 6;
@@ -93,16 +94,12 @@ function getMask(token, data, penguin) {
     return data.saved_mask ?? penguin?.mask ?? null;
 }
 
-function isSameName(player, username) {
-    return player.username.toLowerCase() == username.toLowerCase();
-}
-
 function findPenguin(players, username) {
-    return players.find((player) => isSameName(player, username));
+    return players.find((player) => isSameUsername(player.username, username));
 }
 
 function removePenguin(players, username) {
-    return players.filter((player) => !isSameName(player, username));
+    return players.filter((player) => !isSameUsername(player.username, username));
 }
 
 function storePenguins(game, players) {

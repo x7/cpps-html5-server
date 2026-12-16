@@ -3,10 +3,11 @@ package org.awesome.database.modals;
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
 import org.awesome.database.Database;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class IglooModal {
@@ -21,11 +22,8 @@ public class IglooModal {
             ALTER TABLE igloos ADD COLUMN IF NOT EXISTS furniture JSONB NOT NULL DEFAULT '[]';
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Table 'igloos' is ready.");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'igloos' is ready.");
     }
 
     @DatabaseInit(order = 5, schema = Database.MODERN)
@@ -47,10 +45,7 @@ public class IglooModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Table 'igloo_layouts' is ready.");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'igloo_layouts' is ready.");
     }
 }

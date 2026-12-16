@@ -1,22 +1,30 @@
-import { mc } from "./wavesHelper.js";
+import { getClip } from "../timeline/player/missingClip.js";
+
+const MAX_SCORE = 10;
 
 const JUDGE_RATINGS = {
-    1: ["totalgrindpoints", 20, true],
-    2: ["totaltubepoints", 150, true],
-    3: ["totalflips", 2, true],
-    5: ["basictrickpoints", 300, true],
-    6: ["totalspinjumps", 4, true],
-    7: ["totalbalance", 10, true],
-    8: ["totaltrickgrindpoints", 30, true],
-    9: ["totalwavestand", 110, true],
-    10: ["totalsitstand", 110, true],
-    11: ["totalhanddance", 110, false],
-    12: ["totalwavedance", 110, true],
-    13: ["totalbreakdance", 110, true],
-    14: ["totalsitwave", 110, true]
+    1: { total: "totalGrindPoints", amountPerPoint: 20 },
+    2: { total: "totalTubePoints", amountPerPoint: 150 },
+    3: { total: "totalFlips", amountPerPoint: 2 },
+    5: { total: "basicTrickPoints", amountPerPoint: 300 },
+    6: { total: "totalSpinJumps", amountPerPoint: 4 },
+    7: { total: "totalBalance", amountPerPoint: 10 },
+    8: { total: "totalTrickGrindPoints", amountPerPoint: 30 },
+    9: { total: "totalWaveStand", amountPerPoint: 110 },
+    10: { total: "totalSitStand", amountPerPoint: 110 },
+    11: { total: "totalHandDance", amountPerPoint: 110, hasNoLimit: true },
+    12: { total: "totalWaveDance", amountPerPoint: 110 },
+    13: { total: "totalBreakdance", amountPerPoint: 110 },
+    14: { total: "totalSitWave", amountPerPoint: 110 }
 };
 
-const EVERYTHING_PARTS = [["totalgrindpoints", 20], ["totaltubepoints", 70], ["totalflips", 2], ["basictrickpoints", 100], ["totalspinjumps", 4]];
+const ALL_ROUND_RATINGS = [
+    { total: "totalGrindPoints", amountPerPoint: 20 },
+    { total: "totalTubePoints", amountPerPoint: 70 },
+    { total: "totalFlips", amountPerPoint: 2 },
+    { total: "basicTrickPoints", amountPerPoint: 100 },
+    { total: "totalSpinJumps", amountPerPoint: 4 }
+];
 
 function judgeSlots(game) {
     if(game.wave2Complete == true) {
@@ -31,15 +39,14 @@ function judgeSlots(game) {
 }
 
 function rateEverything(game) {
-    let total = 0;
-    for(const [name, divisor] of EVERYTHING_PARTS) {
-        total += Math.min(2, Math.round(game[name] / divisor));
+    let score = 0;
+    for(const { total, amountPerPoint } of ALL_ROUND_RATINGS) {
+        score += Math.min(2, Math.round(game[total] / amountPerPoint));
     }
 
-    game.judgerating1score = total;
-    if(game.judgerating4score > 10) {
-        game.judgerating4score = 10;
-    }
+    // TODO: this judge fills in the score of judge 1, same as the original
+    game.judgerating1score = score;
+    game.judgerating4score = Math.min(game.judgerating4score, MAX_SCORE);
 }
 
 function rateJudge(game, judge) {
@@ -53,27 +60,19 @@ function rateJudge(game, judge) {
         return;
     }
 
-    const [name, divisor, capped] = rating;
-    if(judge == 14 && game.totalsitwave == undefined) {
-        game.totalsitwave = 0;
+    if(judge == 14 && game.totalSitWave == undefined) {
+        game.totalSitWave = 0;
     }
 
-    const key = "judgerating" + judge + "score";
-    game[key] = Math.round(game[name] / divisor);
-    if(game[key] > 10 && capped) {
-        game[key] = 10;
-    }
-
-    if(game[key] > 10) {
-        game.judgerating11scoree = 10;
-    }
+    const score = Math.round(game[rating.total] / rating.amountPerPoint);
+    game[`judgerating${judge}score`] = rating.hasNoLimit ? score : Math.min(score, MAX_SCORE);
 }
 
 function scoreOf(game, judge) {
     return game["judgerating" + judge + "score"];
 }
 
-export function determinejudgescores(game) {
+export function updateJudgeScores(game) {
     for(const slot of judgeSlots(game)) {
         rateJudge(game, game[slot]);
     }
@@ -83,14 +82,14 @@ export function determinejudgescores(game) {
         total += scoreOf(game, game["judge" + i]);
     }
 
-    game.judgeaverage = Math.round(total / 9);
+    game.judgeAverage = Math.round(total / 9);
 }
 
 function showBar(game, index, judge) {
-    const scores = mc(game.root, "screeninterface.judgescores");
+    const scores = getClip(game.root, "screeninterface.judgescores");
     const score = scoreOf(game, judge);
-    const bar = mc(scores, "bar" + index);
-    const face = mc(scores, "judgebarface" + index);
+    const bar = getClip(scores, "bar" + index);
+    const face = getClip(scores, "judgebarface" + index);
     if(!(score > 0)) {
         bar.gotoAndStop(1);
         face.gotoAndStop("judge" + judge + "normal");
@@ -102,7 +101,7 @@ function showBar(game, index, judge) {
     face.gotoAndStop("judge" + judge + (score > 9 ? "impressed" : "normal"));
 }
 
-export function displayjudgescores(game) {
+export function showJudgeScores(game) {
     const slots = judgeSlots(game);
     for(let i = 0; i < slots.length; i++) {
         showBar(game, i + 1, game[slots[i]]);

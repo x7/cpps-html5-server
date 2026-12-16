@@ -50,8 +50,8 @@ export function showScriptPage(scene, page) {
     scene.nextButton.visible = page < last;
     scene.pageText.text = `Page ${page + 1} / ${last + 1}`;
 
-    for(let idx = 0; idx < LINES_PER_PAGE; idx++) {
-        showScriptLine(scene.scriptLines[idx], FAIRY_FABLES_SCRIPT[page * LINES_PER_PAGE + idx]);
+    for(let index = 0; index < LINES_PER_PAGE; index++) {
+        showScriptLine(scene.scriptLines[index], FAIRY_FABLES_SCRIPT[page * LINES_PER_PAGE + index]);
     }
 }
 
@@ -68,8 +68,8 @@ function showScriptLine(row, line) {
     row.message.text = isMessage ? line.message : "";
 }
 
-export function sayScriptLine(scene, idx) {
-    const line = FAIRY_FABLES_SCRIPT[scene.scriptPage * LINES_PER_PAGE + idx];
+export function sayScriptLine(scene, index) {
+    const line = FAIRY_FABLES_SCRIPT[scene.scriptPage * LINES_PER_PAGE + index];
     if(line?.message == null) {
         return;
     }

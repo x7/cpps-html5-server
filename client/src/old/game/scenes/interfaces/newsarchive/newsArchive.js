@@ -18,7 +18,11 @@ export class ArchivePaperScene extends MovieScene {
 
     init(data) {
         super.init(data);
-        this.setMovie("newsarchive", ASSET_PATH, data.issue);
+        this.setMovie({
+            assetKey: `newsarchive_${data.issue}_`,
+            assetPath: `${ASSET_PATH}/${data.issue}`,
+            fontPath: `${ASSET_PATH}/fonts`
+        });
     }
 
     createContent() {

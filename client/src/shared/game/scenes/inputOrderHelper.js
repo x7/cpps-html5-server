@@ -24,10 +24,10 @@ function getDisplayPath(gameObject) {
 }
 
 function comparePaths(first, second) {
-    const len = Math.min(first.length, second.length);
-    for(let idx = 0; idx < len; idx++) {
-        if(first[idx] !== second[idx]) {
-            return first[idx] - second[idx];
+    const length = Math.min(first.length, second.length);
+    for(let index = 0; index < length; index++) {
+        if(first[index] !== second[index]) {
+            return first[index] - second[index];
         }
     }
 

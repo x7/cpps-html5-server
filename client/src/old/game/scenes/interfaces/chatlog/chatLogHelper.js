@@ -109,18 +109,18 @@ function drawChatLog(scene) {
     const { log, lines, open } = scene.chatLog;
     const shown = open ? Math.floor(((log.y + 12) / 2 - 30) / 20) : 0;
 
-    for(let idx = 0; idx < lines.length; idx++) {
-        const msg = idx < shown ? messages[messages.length - 1 - idx] : null;
-        drawLine(lines[idx], msg);
+    for(let index = 0; index < lines.length; index++) {
+        const message = index < shown ? messages[messages.length - 1 - index] : null;
+        drawLine(lines[index], message);
     }
 }
 
-function drawLine(line, msg) {
-    line.username = msg?.username ?? null;
-    line.text.setText(msg ? `${msg.username}: ${msg.message}` : "");
+function drawLine(line, message) {
+    line.username = message?.username ?? null;
+    line.text.setText(message ? `${message.username}: ${message.message}` : "");
     line.highlight.alpha = 0.001;
 
-    if(!msg || !canOpenCard(msg.username)) {
+    if(!message || !canOpenCard(message.username)) {
         line.highlight.disableInteractive();
         return;
     }
@@ -129,5 +129,5 @@ function drawLine(line, msg) {
 }
 
 function canOpenCard(username) {
-    return getRelationship(username) !== "None" || getRoom()?.getPlayer(username) != null;
+    return getRelationship(username) !== "None" || getRoom()?.players.get(username) != null;
 }

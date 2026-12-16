@@ -1,6 +1,6 @@
-import { CLOTHING_ICONS, loadIcon } from "../../penguin/penguinClothing";
 import { SCENE_BUY_ITEM_PROMPT } from "../sceneNames";
 import { GamePromptScene } from "./gamePrompt";
+import { addBuyButtons, addBuyIcon } from "./promptHelper.js";
 
 export class BuyItemPromptScene extends GamePromptScene {
     constructor(key = SCENE_BUY_ITEM_PROMPT) {
@@ -35,35 +35,11 @@ export class BuyItemPromptScene extends GamePromptScene {
         this.sceneManager.sendToTop(this.scene.key);
     }
 
-    addButtons() {
-        if(this.onConfirm == null) {
-            this.addPromptButton(658.5, 557, "Ok", () => this.close());
-            return;
-        }
-
-        this.addPromptButton(550, 557, "Yes", () => {
-            this.close();
-            this.onConfirm(this.item.id);
-        });
-
-        this.addPromptButton(770, 557, "No", () => this.close());
-    }
-
     addItemIcon() {
-        const id = this.item.id;
-        const sources = this.item.iconPath == null ? CLOTHING_ICONS : [{ path: this.item.iconPath, prefix: this.item.iconPrefix, scale: 1 }];
-
-        loadIcon(this, id, sources, (key, scale) => {
-            if(!this.sys.isActive()) {
-                return;
-            }
-
-            const icon = this.add.image(763, 299, key, `icons/${id}`);
-            icon.setScale(scale);
-        });
+        addBuyIcon(this);
     }
 
-    close() {
-        this.sceneManager.stop(this.scene.key);
+    addButtons() {
+        addBuyButtons(this);
     }
 }

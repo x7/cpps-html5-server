@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_BERRY_MALL, SCENE_ROOM_CAVE, SCENE_ROOM_FOREST, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK, SCENE_ROOM_SNOW_FORTS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -420,7 +421,7 @@ export class PlazaScene extends RoomScene {
 		const plazaPuffleHotelTrigger = this.add.image(660, 465, "plaza-hit-triggers", "plazaPuffleHotelTrigger");
 		plazaPuffleHotelTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "plaza_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "plaza_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([plazaWalkingTrigger, () => {

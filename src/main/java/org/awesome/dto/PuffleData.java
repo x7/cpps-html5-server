@@ -13,15 +13,15 @@ public record PuffleData(int id, int ownerId, String name, int type, int health,
     }
 
     public Map<String, Object> toMap() {
-        Map<String, Object> ret = new HashMap<>();
-        ret.put("id", id);
-        ret.put("name", name);
-        ret.put("type", type);
-        ret.put("health", health);
-        ret.put("hunger", hunger);
-        ret.put("rest", rest);
-        ret.put("walking", walking);
+        Map<String, Object> puffle = new HashMap<>();
+        puffle.put("id", id);
+        puffle.put("name", name);
+        puffle.put("type", type);
+        puffle.put("health", health);
+        puffle.put("hunger", hunger);
+        puffle.put("rest", rest);
+        puffle.put("walking", walking);
 
-        return ret;
+        return puffle;
     }
 }

@@ -1,183 +1,155 @@
 package org.awesome.game.tables;
 
-import org.awesome.dto.Player;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.awesome.game.world.Server;
+import org.awesome.websocket.Messenger;
 
-import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 public class TableManager {
     private static final String LODGE = "SkiLodgeScene";
     private static final String ATTIC = "AtticScene";
-    private static final String BOOK = "BookRoomScene";
+    private static final String BOOK_ROOM = "BookRoomScene";
     private static final String SHIP_QUARTERS = "ShipQuartersScene";
 
-    private static final Map<GameWorld, TableWorld> worlds = new EnumMap<>(GameWorld.class);
+    private static final Map<Server, Map<Integer, Table>> tables = new HashMap<>();
+    private static final Map<String, Table> playerTables = new HashMap<>();
 
-    static {
-        for(GameWorld world : GameWorld.values()) {
-            TableWorld state = new TableWorld();
-            state.add(LODGE, FourTable::new, 205, 206, 207);
-            state.add(ATTIC, FourTable::new, 200, 201, 202, 203);
-            state.add(BOOK, MancalaTable::new, 100, 101, 103, 104);
-            state.add(SHIP_QUARTERS, TreasureTable::new, 300, 301, 302, 303, 304, 305, 306, 307);
-            if(world == GameWorld.OLD) {
-                state.add(ATTIC, FourTable::new, 204);
-                state.add(BOOK, MancalaTable::new, 102);
-            }
+    private interface TableCreator {
+        Table create(Server server, int id, String room);
+    }
 
-            worlds.put(world, state);
+    private static Map<Integer, Table> getServerTables(Server server) {
+        return tables.computeIfAbsent(server, TableManager::createTables);
+    }
+
+    private static Map<Integer, Table> createTables(Server server) {
+        Map<Integer, Table> serverTables = new LinkedHashMap<>();
+        addTables(serverTables, server, LODGE, FourTable::new, 205, 206, 207);
+        addTables(serverTables, server, ATTIC, FourTable::new, 200, 201, 202, 203);
+        addTables(serverTables, server, BOOK_ROOM, MancalaTable::new, 100, 101, 103, 104);
+        addTables(serverTables, server, SHIP_QUARTERS, TreasureTable::new, 300, 301, 302, 303, 304, 305, 306, 307);
+        if(server.getWorld() == GameWorld.OLD) {
+            addTables(serverTables, server, ATTIC, FourTable::new, 204);
+            addTables(serverTables, server, BOOK_ROOM, MancalaTable::new, 102);
+        }
+
+        return serverTables;
+    }
+
+    private static void addTables(Map<Integer, Table> serverTables, Server server, String room, TableCreator creator, int... ids) {
+        for(int id : ids) {
+            serverTables.put(id, creator.create(server, id, room));
         }
     }
 
-    public static synchronized Map<String, Object> getTables(GameWorld world, String roomName) {
-        Map<String, Object> ret = new LinkedHashMap<>();
-        for(Table table : worlds.get(world).tables().values()) {
+    public static synchronized Map<String, Object> getTables(Server server, String roomName) {
+        Map<String, Object> roomTables = new LinkedHashMap<>();
+        for(Table table : getServerTables(server).values()) {
             if(table.room().equals(roomName)) {
-                ret.put(String.valueOf(table.id()), table.count());
+                roomTables.put(String.valueOf(table.id()), table.getPlayerCount());
             }
         }
 
-        return ret;
+        return roomTables;
     }
 
-    public static synchronized void joinTable(GameWorld world, String username, int id, SimpMessagingTemplate messagingTemplate) {
-        TableWorld state = worlds.get(world);
-        Table table = state.tables().get(id);
-        Room room = world.getRoomManager().getRoomByPlayerUsername(username);
-        if(table == null || room == null || !room.getRoomName().equals(table.room()) || state.members().containsKey(username)) {
+    public static synchronized void joinTable(Server server, String username, int tableId) {
+        GameWorld world = server.getWorld();
+        Table table = getServerTables(server).get(tableId);
+        Room room = server.getRoomManager().getPlayerRoom(username);
+        if(table == null || room == null || !room.getRoomName().equals(table.room()) || playerTables.containsKey(world.getUser(username))) {
             return;
         }
 
-        Player player = room.getPlayerByUsername(username);
-        int seat = table.sit(username, player.getDisplayName());
-        if(seat < 0) {
-            table.watch(username);
-        }
-
-        state.members().put(username, table);
-        sendJoin(world, username, table, seat, messagingTemplate);
+        String displayName = room.getPlayer(username).getDisplayName();
+        int seat = table.sit(username, displayName);
+        playerTables.put(world.getUser(username), table);
+        Messenger.sendToPlayer(world, username, "join_table", Map.of(
+            "table", table.id(),
+            "seat", seat,
+            "names", table.getNames(),
+            "board", table.getBoard(),
+            "turn", table.getTurn(),
+            "started", table.isStarted()
+        ));
         if(seat < 0) {
             return;
         }
 
-        sendToTable(world, table, username, "table_update", Map.of("seat", seat, "name", player.getDisplayName()), messagingTemplate);
-        broadcastTable(world, table, messagingTemplate);
+        sendToOthers(table, username, "table_update", Map.of("seat", seat, "name", displayName));
+        sendPlayerCount(table);
         if(table.isStarted()) {
-            sendToTable(world, table, null, "table_start", Map.of("table", id, "board", table.getBoard()), messagingTemplate);
+            sendToTable(table, "table_start", Map.of("table", tableId, "board", table.getBoard()));
         }
     }
 
-    public static synchronized void leaveTable(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
-        TableWorld state = worlds.get(world);
-        Table table = state.members().remove(username);
+    public static synchronized void leaveTable(GameWorld world, String username) {
+        Table table = playerTables.remove(world.getUser(username));
         if(table == null) {
             return;
         }
 
         int seat = table.seatOf(username);
-        if(seat < 0) {
-            table.stand(username);
-            return;
-        }
-
-        if(table.isStarted()) {
-            sendToTable(world, table, username, "table_close", Map.of("name", table.nameOf(seat)), messagingTemplate);
-            closeTable(world, table, messagingTemplate);
+        if(seat >= 0 && table.isStarted()) {
+            sendToOthers(table, username, "table_close", Map.of("name", table.nameOf(seat)));
+            closeTable(table);
             return;
         }
 
         table.stand(username);
-        Map<String, Object> update = new HashMap<>();
-        update.put("seat", seat);
-        update.put("name", "");
-        sendToTable(world, table, null, "table_update", update, messagingTemplate);
-        broadcastTable(world, table, messagingTemplate);
+        if(seat >= 0) {
+            sendToTable(table, "table_update", Map.of("seat", seat, "name", ""));
+            sendPlayerCount(table);
+        }
     }
 
-    public static synchronized void sendMove(GameWorld world, String username, int value, SimpMessagingTemplate messagingTemplate) {
-        Table table = worlds.get(world).members().get(username);
-        if(table == null) {
-            return;
-        }
-
-        Map<String, Object> move = table.move(table.seatOf(username), value);
+    public static synchronized void playMove(GameWorld world, String username, int moveId) {
+        Table table = playerTables.get(world.getUser(username));
+        Map<String, Object> move = table == null ? null : table.move(table.seatOf(username), moveId);
         if(move == null) {
             return;
         }
 
-        sendToTable(world, table, null, "table_move", move, messagingTemplate);
-
+        sendToTable(table, "table_move", move);
         Map<String, Object> result = table.getResult();
         if(result == null) {
             return;
         }
 
-        sendToTable(world, table, null, "table_over", result, messagingTemplate);
-        payPlayers(world, table, messagingTemplate);
-        closeTable(world, table, messagingTemplate);
-    }
-
-    private static void payPlayers(GameWorld world, Table table, SimpMessagingTemplate messagingTemplate) {
+        sendToTable(table, "table_over", result);
         int[] payouts = table.getPayouts();
         for(int seat = 0; seat < payouts.length; seat++) {
-            String player = table.playerAt(seat);
-            if(player == null) {
-                continue;
-            }
-
-            MinigameManager.awardCoins(world, player, payouts[seat], 0, true, messagingTemplate);
-        }
-    }
-
-    public static synchronized void onDisconnect(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
-        leaveTable(world, username, messagingTemplate);
-    }
-
-    private static void closeTable(GameWorld world, Table table, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Table> members = worlds.get(world).members();
-        for(String member : table.members()) {
-            members.remove(member);
+            MinigameManager.awardCoins(world, table.playerAt(seat), payouts[seat], 0, true);
         }
 
+        closeTable(table);
+    }
+
+    private static void closeTable(Table table) {
+        GameWorld world = table.server().getWorld();
+        table.getMembers().forEach(member -> playerTables.remove(world.getUser(member)));
         table.reset();
-        broadcastTable(world, table, messagingTemplate);
+        sendPlayerCount(table);
     }
 
-    private static void sendJoin(GameWorld world, String username, Table table, int seat, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> ret = new HashMap<>();
-        ret.put("table", table.id());
-        ret.put("seat", seat);
-        ret.put("names", table.getNames());
-        ret.put("board", table.getBoard());
-        ret.put("turn", table.getTurn());
-        ret.put("started", table.isStarted());
-        messagingTemplate.convertAndSendToUser(world.getUser(username), "/queue/join_table", ret);
+    private static void sendToTable(Table table, String queue, Map<String, Object> message) {
+        sendToOthers(table, null, queue, message);
     }
 
-    private static void sendToTable(GameWorld world, Table table, String skip, String queue, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        List<String> members = table.members();
-        for(String member : members) {
-            if(member.equals(skip)) {
-                continue;
+    private static void sendToOthers(Table table, String username, String queue, Map<String, Object> message) {
+        for(String member : table.getMembers()) {
+            if(!member.equals(username)) {
+                Messenger.sendToPlayer(table.server().getWorld(), member, queue, message);
             }
-
-            messagingTemplate.convertAndSendToUser(world.getUser(member), "/queue/" + queue, data);
         }
     }
 
-    private static void broadcastTable(GameWorld world, Table table, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> update = new HashMap<>();
-        update.put("room", table.room());
-        update.put("table", table.id());
-        update.put("count", table.count());
-        messagingTemplate.convertAndSend(world.getTopic("update_table"), Optional.of(update));
+    private static void sendPlayerCount(Table table) {
+        Messenger.sendToServer(table.server(), "update_table", Map.of("room", table.room(), "table", table.id(), "count", table.getPlayerCount()));
     }
 }

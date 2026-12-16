@@ -7,19 +7,19 @@ import java.util.Set;
 public class SledGame {
     private static final int[] PAYOUTS = { 20, 10, 5, 5 };
 
-    private final int waddle;
+    private final int waddleId;
     private final List<String> players;
-    private final Set<String> ready = new HashSet<>();
-    private final Set<String> paid = new HashSet<>();
+    private final Set<String> readyPlayers = new HashSet<>();
+    private final Set<String> paidPlayers = new HashSet<>();
     private boolean started;
 
-    public SledGame(int waddle, List<String> players) {
-        this.waddle = waddle;
+    public SledGame(int waddleId, List<String> players) {
+        this.waddleId = waddleId;
         this.players = players;
     }
 
-    public int waddle() {
-        return waddle;
+    public int waddleId() {
+        return waddleId;
     }
 
     public List<String> players() {
@@ -31,11 +31,11 @@ public class SledGame {
     }
 
     public void setReady(String username) {
-        ready.add(username);
+        readyPlayers.add(username);
     }
 
-    public boolean tryStart(Set<String> inGame) {
-        if(started || !ready.containsAll(inGame)) {
+    public boolean tryStart(List<String> playersInGame) {
+        if(started || !readyPlayers.containsAll(playersInGame)) {
             return false;
         }
 
@@ -45,10 +45,10 @@ public class SledGame {
     }
 
     public int takePayout(String username) {
-        if(!started || !players.contains(username) || !paid.add(username)) {
+        if(!started || !players.contains(username) || !paidPlayers.add(username)) {
             return -1;
         }
 
-        return PAYOUTS[Math.min(paid.size(), PAYOUTS.length) - 1];
+        return PAYOUTS[Math.min(paidPlayers.size(), PAYOUTS.length) - 1];
     }
 }

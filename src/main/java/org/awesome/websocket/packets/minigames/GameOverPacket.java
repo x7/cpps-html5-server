@@ -3,22 +3,18 @@ package org.awesome.websocket.packets.minigames;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.game.minigames.MinigameManager;
-import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
+import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.awesome.websocket.packets.waddle.WaddlePacket;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-
-import java.util.Map;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.GAME_OVER, old = true)
-public class GameOverPacket extends WaddlePacket {
+public class GameOverPacket implements PacketHandler {
     @Override
-    protected void handle(GameWorld world, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        if(!(data.get("score") instanceof Number score)) {
-            return;
+    public void handle(Packet packet) {
+        Integer score = packet.getNumber("score");
+        if(score != null) {
+            MinigameManager.gameOver(packet.world(), packet.username(), score);
         }
-
-        MinigameManager.gameOver(world, username, score.intValue(), messagingTemplate);
     }
 }

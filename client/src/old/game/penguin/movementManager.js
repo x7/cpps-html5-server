@@ -1,4 +1,5 @@
 import { sendMovementPacket } from "../../network/packets/penguin/movementPacket.js";
+import { checkTriggers } from "../scenes/world/rooms/roomSceneHelper.js";
 
 export default class MovementManager {
     constructor(scene) {
@@ -98,7 +99,7 @@ export default class MovementManager {
         }
 
         if(penguin.isLocalPlayer()) {
-            this.scene.checkTriggers();
+            checkTriggers(this.scene);
         }
     }
 }

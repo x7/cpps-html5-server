@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_NEST } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -114,7 +115,7 @@ export class ShipNestScene extends RoomScene {
 		// shipnestWalkingTrigger
 		const shipnestWalkingTrigger = this.add.image(760, 480, "shipnest_walking_trigger");
 		shipnestWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "shipnest_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "shipnest_walking_trigger");
 
 		// shipnestShipExit
 		const shipnestShipExit = this.add.image(890.7, 651.3822, "shipnest", "DefineSprite_90");
@@ -260,7 +261,7 @@ export class ShipNestScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("shipnest_music");
+		playMusic(this, "shipnest_music");
 
 		super.createContent(786, 540);
 	}

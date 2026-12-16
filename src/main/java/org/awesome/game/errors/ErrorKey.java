@@ -1,7 +1,6 @@
 package org.awesome.game.errors;
 
 public enum ErrorKey {
-    // Connection errors
     SERVER_CONNECTION_FAILED("server_connection_failed"),
     WEBSOCKET_CONNECTION_FAILED("websocket_connection_failed"),
     WEBSOCKET_DISCONNECTED("websocket_disconnected"),
@@ -9,8 +8,6 @@ public enum ErrorKey {
     TIME_OUT("time_out"),
     LOAD_ERROR("load_error"),
     DEFAULT_ERROR("default_error"),
-
-    // Login errors
     LOGIN_NO_USERNAME_PROVIDED("login_no_username_provided"),
     LOGIN_NO_PASSWORD_PROVIDED("login_no_password_provided"),
     LOGIN_USERNAME_TOO_SHORT("login_username_too_short"),
@@ -25,8 +22,6 @@ public enum ErrorKey {
     LOGIN_FLOODING("login_flooding"),
     LOGIN_FLOODING_DAILY("login_flooding_daily"),
     PASSWORD_SAVE_PROMPT("password_save_prompt"),
-
-    // Create penguin errors
     CREATE_TERMS("create_terms"),
     CREATE_NAME_MISSING("create_name_missing"),
     CREATE_NAME_SHORT("create_name_short"),
@@ -38,15 +33,11 @@ public enum ErrorKey {
     CREATE_PASSWORD_SHORT("create_password_short"),
     CREATE_PASSWORD_WEAK("create_password_weak"),
     CREATE_EMAIL_INVALID("create_email_invalid"),
-
-    // Server and room errors
     SERVER_FULL("server_full"),
     ROOM_FULL("room_full"),
     GAME_FULL("game_full"),
     PLAYER_IN_ROOM("player_in_room"),
     IGLOO_CLOSED("igloo_closed"),
-
-    // Moderation errors
     KICK("kick"),
     MODERATOR_BAN("moderator_ban"),
     GAME_CHEAT("game_cheat"),
@@ -55,15 +46,11 @@ public enum ErrorKey {
     BAN_DURATION("ban_duration"),
     BAN_FOREVER("ban_forever"),
     BAN_AN_HOUR("ban_an_hour"),
-
-    // Play time errors
     TIME_WARNING("time_warning"),
     NO_PLAY_TIME("no_play_time"),
     PLAY_TIME_OVER("play_time_over"),
     OUT_PLAY_TIME("out_play_time"),
     GROUNDED("grounded"),
-
-    // Shopping and items errors
     NOT_MEMBER("not_member"),
     NOT_ENOUGH_COINS("not_enough_coins"),
     NOT_ENOUGH_MEDALS("not_enough_medals"),
@@ -71,8 +58,6 @@ public enum ErrorKey {
     ITEM_NOT_EXIST("item_not_exist"),
     DUPLICATE_IGLOO("duplicate_igloo"),
     DUPLICATE_FLOOR("duplicate_floor"),
-
-    // Buddies, puffles, igloo and stamps errors
     BUDDY_LIMIT("buddy_limit"),
     PUFFLE_LIMIT_M("puffle_limit_m"),
     PUFFLE_LIMIT_NM("puffle_limit_nm"),
@@ -80,8 +65,6 @@ public enum ErrorKey {
     MAX_PUFFLE_HAT_ITEM("max_puffle_hat_item"),
     MAX_IGLOO_FURNITURE_ERROR("max_igloo_furniture_error"),
     MAX_STAMPBOOK_COVER_ITEMS("max_stampbook_cover_items"),
-
-    // Redemption errors
     REDEMPTION_CONNECTION_LOST("redemption_connection_lost"),
     REDEMPTION_ALREADY_HAVE_ITEM("redemption_already_have_item"),
     REDEMPTION_SERVER_FULL("redemption_server_full"),
@@ -100,11 +83,7 @@ public enum ErrorKey {
     REDEMPTION_CODE_TOO_LONG("redemption_code_too_long"),
     REDEMPTION_NO_EXCLUSIVE_REDEEMS("redemption_no_exclusive_redeems"),
     REDEMPTION_CODE_EXPIRED("redemption_code_expired"),
-
-    // Room errors
     ROOM_NOT_AVAILABLE("room_not_available"),
-
-    // Feature errors
     FEATURE_NOT_ADDED("feature_not_added");
 
     private final String key;
@@ -114,6 +93,6 @@ public enum ErrorKey {
     }
 
     public String getKey() {
-        return this.key;
+        return key;
     }
 }

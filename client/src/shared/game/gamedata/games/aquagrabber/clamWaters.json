@@ -1,0 +1,30 @@
+{
+    "tiles": "level1",
+    "music": "music114",
+    "timeLimit": 1440,
+    "depthFactor": 20,
+    "shipparts": 2,
+    "shippartsNeeded": 1,
+    "player": { "x": 700, "y": 120 },
+    "net": { "x": 720, "y": 250 },
+    "creatures": [
+        { "name": "mullet", "art": "mullet", "x": 880, "y": 1470 },
+        { "name": "fluffy", "art": "fluffy", "x": 960, "y": 2405 },
+        { "name": "clam_small1", "art": "clamSmall", "x": 424, "y": 735 },
+        { "name": "fluffy2", "art": "fluffy", "x": 600, "y": 1300 },
+        { "name": "fluffy3", "art": "fluffy", "x": 600, "y": 500 },
+        { "name": "clam_small2", "art": "clamSmall", "x": 637, "y": 1227 },
+        { "name": "clam_small3", "art": "clamSmall", "x": 610, "y": 1820 },
+        { "name": "clam_small4", "art": "clamSmall", "x": 1457, "y": 814 },
+        { "name": "clam_small5", "art": "clamSmall", "x": 1437, "y": 1176 },
+        { "name": "clam_big_back", "art": "clamBig", "x": 250, "y": 2700 }
+    ],
+    "objects": [
+        { "name": "kraken", "art": "kraken", "x": 1140, "y": 1340, "layer": "back", "rare": true },
+        { "name": "clam_big_front", "art": "clamBig", "x": 250, "y": 2700, "layer": "front" },
+        { "name": "shippart1", "art": "shippartL1", "x": 1606, "y": 2790 },
+        { "name": "shippart2", "art": "shippartL1", "x": 400, "y": 2645 },
+        { "name": "crater1", "art": "crater", "x": 200, "y": 1510 },
+        { "name": "crater2", "art": "crater", "x": 910, "y": 1790 }
+    ]
+}

@@ -1,7 +1,7 @@
 import { RoomPuffle } from "../../../shared/game/puffles/roomPuffle";
 import { sendPuffleActionPacket } from "../../network/packets/puffle/pufflePacket";
 import { getPuffleColour, getPuffleTexture } from "./puffleHelper";
-import { getRandomPetPoint } from "./puffleRoomHelper";
+import { pickSpotInReach } from "../../../shared/game/igloo/iglooFloor.js";
 import { showPuffleRadialMenu } from "../scenes/interfaces/puffle/radialMenuHelper";
 
 export class IglooPuffle extends RoomPuffle {
@@ -50,7 +50,7 @@ export class IglooPuffle extends RoomPuffle {
     }
 
     requestMove() {
-        const point = getRandomPetPoint(this.scene);
+        const point = pickSpotInReach(this.scene, this.sprite);
         sendPuffleActionPacket(this.data.id, "move", { x: point.x, y: point.y });
     }
 }

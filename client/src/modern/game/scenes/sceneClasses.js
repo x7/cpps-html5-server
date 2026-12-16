@@ -84,7 +84,7 @@ import { AdoptDialogScene } from "./catalogs/adopt/adoptDialog.js";
 import { AdoptCongratsScene } from "./catalogs/adopt/adoptCongrats.js";
 import { InterfaceFirstDigScene } from "./interfaces/puffle/firstDig.js";
 import { InterfaceTreasureNoticeScene } from "./interfaces/puffle/treasureNotice.js";
-import { InterfacePuffleCareScene } from "./interfaces/puffle/puffleCare.js";
+import { InterfacePuffleCareScene } from "./interfaces/puffle/care/puffleCare.js";
 import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";

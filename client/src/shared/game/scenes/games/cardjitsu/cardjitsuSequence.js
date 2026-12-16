@@ -1,4 +1,3 @@
-import { gotoAndPlay, gotoAndStop } from "./cardjitsuMovie.js";
 
 export class Sequence {
     constructor(scene) {
@@ -8,13 +7,13 @@ export class Sequence {
         this.timer = null;
     }
 
-    addFunction(fn) {
-        this.queue.push({ type: "function", fn: fn });
+    addFunction(callback) {
+        this.queue.push({ type: "function", fn: callback });
         this.start();
     }
 
-    addDelay(ms) {
-        this.queue.push({ type: "delay", ms: ms });
+    addDelay(milliseconds) {
+        this.queue.push({ type: "delay", ms: milliseconds });
         this.start();
     }
 
@@ -61,10 +60,10 @@ export class Sequence {
         }
 
         if(entry.playing) {
-            gotoAndPlay(entry.clip, entry.frame);
+            entry.clip?.gotoAndPlay(entry.frame);
             return;
         }
 
-        gotoAndStop(entry.clip, entry.frame);
+        entry.clip?.gotoAndStop(entry.frame);
     }
 }

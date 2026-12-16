@@ -4,7 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.IglooInventoryOperations;
 import org.awesome.database.operations.IglooLayoutOperations;
-import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketTypes;
 
 import java.util.HashMap;
@@ -13,53 +13,39 @@ import java.util.Map;
 import java.util.Set;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.UPDATE_IGLOO_LAYOUT, old = false, modern = true)
+@PacketInfo(packetType = PacketTypes.UPDATE_IGLOO_LAYOUT)
 public class UpdateIglooLayoutPacket extends IglooLayoutPacket {
     private static final Set<Integer> MUSIC = Set.of(0, 3, 8, 28, 55, 56, 57, 58, 101, 222, 242, 342, 351, 506, 596);
     private static final Map<String, String> ITEM_TYPES = Map.of("building", "igloo", "location", "location", "flooring", "floor");
-    private static final Map<String, Integer> DEFAULTS = Map.of(
+    private static final Map<String, Integer> DEFAULT_ITEMS = Map.of(
         "building", IglooLayoutOperations.DEFAULT_BUILDING,
         "location", IglooLayoutOperations.DEFAULT_LOCATION,
         "flooring", IglooLayoutOperations.DEFAULT_FLOORING
     );
 
     @Override
-    protected boolean apply(GameWorld world, int userId, Map<String, Object> data) {
-        Integer layoutId = getLayoutId(data);
-        Integer music = getInt(data, "music");
-        if(layoutId == null || music == null || !MUSIC.contains(music)) {
+    protected boolean update(Packet packet) {
+        Integer layoutId = packet.getNumber("layout_id");
+        Integer music = packet.getNumber("music");
+        List<Map<String, Integer>> furniture = IglooFurnitureValidator.readFurniture(packet);
+        if(layoutId == null || music == null || !MUSIC.contains(music) || furniture == null) {
             return false;
         }
 
-        Map<String, Integer> values = new HashMap<>();
-        values.put("music", music);
-        for(String key : ITEM_TYPES.keySet()) {
-            Integer itemId = getInt(data, key);
-            if(itemId == null || !isOwned(world.getSchema(), userId, key, itemId)) {
+        Map<String, Integer> layout = new HashMap<>(Map.of("music", music));
+        for(String part : ITEM_TYPES.keySet()) {
+            Integer itemId = packet.getNumber(part);
+            if(itemId == null || !isOwned(packet, part, itemId)) {
                 return false;
             }
 
-            values.put(key, itemId);
+            layout.put(part, itemId);
         }
 
-        List<Map<String, Integer>> furniture = IglooFurnitureValidator.parse(world.getSchema(), userId, data.get("furniture"));
-        if(furniture == null) {
-            return false;
-        }
-
-        try {
-            return IglooLayoutOperations.updateLayout(world.getSchema(), userId, layoutId, values, furniture);
-        } catch (Exception error) {
-            System.out.println("Error saving igloo layout " + layoutId + " for user " + userId + ": " + error);
-            return false;
-        }
+        return IglooLayoutOperations.updateLayout(packet.schema(), packet.userId(), layoutId, layout, furniture);
     }
 
-    private boolean isOwned(String schema, int userId, String key, int itemId) {
-        if(DEFAULTS.get(key) == itemId) {
-            return true;
-        }
-
-        return IglooInventoryOperations.getOwnedIds(schema, userId, ITEM_TYPES.get(key)).contains(itemId);
+    private boolean isOwned(Packet packet, String part, int itemId) {
+        return DEFAULT_ITEMS.get(part) == itemId || IglooInventoryOperations.getOwnedIds(packet.schema(), packet.userId(), ITEM_TYPES.get(part)).contains(itemId);
     }
 }

@@ -1,28 +1,16 @@
-import { attachMovie, getNextHighestDepth, gotoAndStop, removeMovieClip, setX, setY } from "./cardjitsuMovie.js";
-import { POS_POWER, POWER_SPACER } from "./cardjitsuLayout.js";
+import { getPowerSpot } from "./cardjitsuLayout.js";
+import { isBlock, isDiscard, isLowestWins, isSwap, isValueChange } from "./cardjitsuPowerTypes.js";
 import { tweenClip } from "./cardjitsuTween.js";
 
 const MOVE_DURATION = 1;
 const ARRANGE_DURATION = 0.25;
 const MOVE_MS = MOVE_DURATION * 1000;
 
-function isDiscard(pow) {
-    return (pow >= 4 && pow <= 12) || (pow >= 19 && pow <= 24);
-}
-
-function isBlock(pow) {
-    return pow >= 13 && pow <= 15;
-}
-
-function isSwap(pow) {
-    return pow >= 16 && pow <= 18;
-}
-
 export class PowerController {
-    constructor(engine, sequence, mc) {
+    constructor(engine, sequence, world) {
         this.engine = engine;
-        this.seq = sequence;
-        this.mc = mc;
+        this.sequence = sequence;
+        this.mc = world;
         this.pows = [];
         this.slots = { top: [[], [], []], pick: [[], []] };
     }
@@ -31,11 +19,10 @@ export class PowerController {
         return this.engine.round;
     }
 
-    addPow(pow) {
-        this.pows.push(pow);
+    addPower(power) {
+        this.pows.push(power);
     }
 
-    // walks newest first like the original loops
     each(filter, callback) {
         for(let i = this.pows.length - 1; i >= 0; i--) {
             if(filter(this.pows[i])) {
@@ -44,210 +31,203 @@ export class PowerController {
         }
     }
 
-    doPowPreJudge() {
-        this.seq.addFunction(() => this.removeUsedBlocks());
-        this.doPreA();
-        this.doE();
-        this.doPostB();
-        this.doPostA();
-        this.seq.addDelay(1000);
-        this.seq.addFunction(() => this.gcPowers());
+    playBeforeJudge() {
+        this.sequence.addFunction(() => this.removeUsedBlocks());
+        this.showLowestWins();
+        this.swapCards();
+        this.changeValues();
+        this.useLowestWins();
+        this.sequence.addDelay(1000);
+        this.sequence.addFunction(() => this.removeUsedPowers());
     }
 
-    doPowPostJudge() {
-        this.doC();
-        this.doPreB();
-        this.doD();
+    playAfterJudge() {
+        this.discardCards();
+        this.showValueChanges();
+        this.showBlocks();
     }
 
-    updatePostA(update) {
-        const pow = this.pows.find((entry) => entry.owner === update.owner && entry.pow === update.pow && entry.round === update.round);
-        if(pow != null) {
-            pow.receiver = update.receiver;
+    updateLowestWins(update) {
+        const power = this.pows.find((entry) => entry.owner === update.owner && entry.pow === update.pow && entry.round === update.round);
+        if(power != null) {
+            power.receiver = update.receiver;
         }
     }
 
-    queryD() {
-        return this.pows.find((pow) => isBlock(pow.pow) && pow.round === this.round);
+    getActiveBlock() {
+        return this.pows.find((power) => isBlock(power.pow) && power.round === this.round);
     }
 
-    moveFromPick(pow, dest) {
-        this.seq.addFunction(() => this.createPower(pow, { name: "pick", seat: pow.owner }));
-        this.seq.addFunction(() => this.movePowerTo(pow, dest));
-        this.seq.addDelay(MOVE_MS);
+    moveFromPick(power, target) {
+        this.sequence.addFunction(() => this.createPower(power, { name: "pick", seat: power.owner }));
+        this.sequence.addFunction(() => this.movePowerTo(power, target));
+        this.sequence.addDelay(MOVE_MS);
     }
 
     arrangeBoth(first, second) {
-        this.seq.addFunction(() => this.arrangePowSlot(first));
-        this.seq.addFunction(() => this.arrangePowSlot(second));
+        this.sequence.addFunction(() => this.arrangePowers(first));
+        this.sequence.addFunction(() => this.arrangePowers(second));
     }
 
-    doPreA() {
+    showLowestWins() {
         let count = 0;
-        this.each((pow) => pow.pow === 1 && this.round < pow.round, (pow) => {
+        this.each((power) => isLowestWins(power.pow) && this.round < power.round, (power) => {
             count++;
             const top = { name: "top", seat: 2 };
             if(count < 2) {
-                this.moveFromPick(pow, top);
-                this.arrangeBoth({ name: "pick", seat: pow.owner }, top);
+                this.moveFromPick(power, top);
+                this.arrangeBoth({ name: "pick", seat: power.owner }, top);
                 return;
             }
 
-            this.seq.addFunction(() => this.createPower(pow, { name: "pick", seat: pow.owner }));
-            this.seq.addFunction(() => this.movePowerTo(pow, top, true));
-            this.seq.addDelay(MOVE_MS);
-            this.seq.addFunction(() => this.removePower(pow));
+            this.sequence.addFunction(() => this.createPower(power, { name: "pick", seat: power.owner }));
+            this.sequence.addFunction(() => this.movePowerTo(power, top, true));
+            this.sequence.addDelay(MOVE_MS);
+            this.sequence.addFunction(() => this.removePower(power));
         });
     }
 
-    doE() {
-        this.each((pow) => isSwap(pow.pow), (pow) => {
-            this.moveFromPick(pow, { name: "pick", seat: pow.receiver });
-            pow.gc = true;
-            this.arrangeBoth({ name: "pick", seat: pow.owner }, { name: "pick", seat: pow.receiver });
+    swapCards() {
+        this.each((power) => isSwap(power.pow), (power) => {
+            this.moveFromPick(power, { name: "pick", seat: power.receiver });
+            power.used = true;
+            this.arrangeBoth({ name: "pick", seat: power.owner }, { name: "pick", seat: power.receiver });
         });
     }
 
-    doPostB() {
-        this.each((pow) => (pow.pow === 2 || pow.pow === 3) && this.round === pow.round, (pow) => {
-            this.seq.addFunction(() => this.movePowerTo(pow, { name: "pick", seat: pow.receiver }));
-            this.seq.addDelay(MOVE_MS);
-            pow.gc = true;
-            this.seq.addFunction(() => this.arrangePowSlot({ name: "pick", seat: pow.receiver }));
+    changeValues() {
+        this.each((power) => isValueChange(power.pow) && this.round === power.round, (power) => {
+            this.sequence.addFunction(() => this.movePowerTo(power, { name: "pick", seat: power.receiver }));
+            this.sequence.addDelay(MOVE_MS);
+            power.used = true;
+            this.sequence.addFunction(() => this.arrangePowers({ name: "pick", seat: power.receiver }));
         });
     }
 
-    doPostA() {
-        this.each((pow) => pow.pow === 1 && this.round === pow.round, (pow) => {
-            if(pow.receiver === -1) {
-                this.seq.addFunction(() => this.engine.playMovie(pow.mc, "poof"));
+    useLowestWins() {
+        this.each((power) => isLowestWins(power.pow) && this.round === power.round, (power) => {
+            if(power.receiver === -1) {
+                this.sequence.addFunction(() => this.engine.playMovie(power.mc, "poof"));
             }
 
-            if(pow.receiver !== -1) {
-                this.seq.addFunction(() => this.movePowerTo(pow, { name: "pick", seat: pow.receiver }));
+            if(power.receiver !== -1) {
+                this.sequence.addFunction(() => this.movePowerTo(power, { name: "pick", seat: power.receiver }));
             }
 
-            this.seq.addDelay(MOVE_MS);
-            pow.gc = true;
-            this.arrangeBoth({ name: "top", seat: 2 }, { name: "pick", seat: pow.receiver });
+            this.sequence.addDelay(MOVE_MS);
+            power.used = true;
+            this.arrangeBoth({ name: "top", seat: 2 }, { name: "pick", seat: power.receiver });
         });
     }
 
-    doC() {
-        this.each((pow) => isDiscard(pow.pow), (pow) => {
-            this.moveFromPick(pow, { name: "top", seat: pow.receiver });
-            for(const id of pow.rems ?? []) {
-                this.seq.addFunction(() => this.engine.seatMap[pow.receiver].discardWinCard(id));
+    discardCards() {
+        this.each((power) => isDiscard(power.pow), (power) => {
+            this.moveFromPick(power, { name: "top", seat: power.receiver });
+            for(const id of power.rems ?? []) {
+                this.sequence.addFunction(() => this.engine.seatMap[power.receiver].discardWinCard(id));
             }
 
-            this.seq.addDelay(500);
-            this.seq.addFunction(() => this.removePower(pow));
-            this.arrangeBoth({ name: "pick", seat: pow.owner }, { name: "top", seat: pow.receiver });
+            this.sequence.addDelay(500);
+            this.sequence.addFunction(() => this.removePower(power));
+            this.arrangeBoth({ name: "pick", seat: power.owner }, { name: "top", seat: power.receiver });
         });
     }
 
-    doPreB() {
-        this.each((pow) => (pow.pow === 2 || pow.pow === 3) && this.round < pow.round, (pow) => {
-            this.moveFromPick(pow, { name: "top", seat: pow.receiver });
-            this.arrangeBoth({ name: "pick", seat: pow.owner }, { name: "top", seat: pow.receiver });
+    showValueChanges() {
+        this.each((power) => isValueChange(power.pow) && this.round < power.round, (power) => {
+            this.moveFromPick(power, { name: "top", seat: power.receiver });
+            this.arrangeBoth({ name: "pick", seat: power.owner }, { name: "top", seat: power.receiver });
         });
     }
 
-    doD() {
-        this.each((pow) => isBlock(pow.pow) && this.round < pow.round, (pow) => {
-            this.moveFromPick(pow, { name: "top", seat: pow.receiver });
-            this.arrangeBoth({ name: "pick", seat: pow.owner }, { name: "top", seat: pow.receiver });
+    showBlocks() {
+        this.each((power) => isBlock(power.pow) && this.round < power.round, (power) => {
+            this.moveFromPick(power, { name: "top", seat: power.receiver });
+            this.arrangeBoth({ name: "pick", seat: power.owner }, { name: "top", seat: power.receiver });
         });
     }
 
-    createPower(pow, dest) {
-        const depth = getNextHighestDepth(this.mc);
-        const pos = this.getPowSlot(dest, false);
-        pow.mc = attachMovie(this.mc, "power", "pow_" + depth, depth);
-        setX(pow.mc, pos.x);
-        setY(pow.mc, pos.y);
-        gotoAndStop(pow.mc, pow.pow);
-        pow.loc = dest;
-        this.slotsOf(dest).push(pow);
+    createPower(power, target) {
+        const depth = this.mc.nextLayer;
+        const position = this.getNextSpot(target, false);
+        power.mc = this.mc.attach("power", "pow_" + depth, depth);
+        power.mc.x = position.x;
+        power.mc.y = position.y;
+        power.mc.gotoAndStop(power.pow);
+        power.loc = target;
+        this.slotsOf(target).push(power);
     }
 
-    movePowerTo(pow, dest, last) {
-        const pos = this.getPowSlot(dest, last);
-        if(pos != null) {
-            tweenClip(this.engine.scene, pow.mc, MOVE_DURATION, { x: pos.x, y: pos.y });
+    movePowerTo(power, target, last) {
+        const position = this.getNextSpot(target, last);
+        if(position != null) {
+            tweenClip(this.engine.scene, power.mc, MOVE_DURATION, { x: position.x, y: position.y });
         }
 
-        this.removeFromSlot(pow, pow.loc);
-        pow.loc = dest;
-        this.slotsOf(dest).push(pow);
+        this.removeFromSlot(power, power.loc);
+        power.loc = target;
+        this.slotsOf(target).push(power);
     }
 
-    removePower(pow) {
-        const idx = this.pows.indexOf(pow);
-        if(idx < 0) {
+    removePower(power) {
+        const index = this.pows.indexOf(power);
+        if(index < 0) {
             return;
         }
 
-        pow.mc?.tween?.stop();
-        removeMovieClip(pow.mc);
-        this.pows.splice(idx, 1);
-        if(pow.loc == null) {
+        power.mc?.tween?.stop();
+        power.mc.remove();
+        this.pows.splice(index, 1);
+        if(power.loc == null) {
             return;
         }
 
-        this.removeFromSlot(pow, pow.loc);
-        this.arrangePowSlot(pow.loc);
+        this.removeFromSlot(power, power.loc);
+        this.arrangePowers(power.loc);
     }
 
-    gcPowers() {
-        this.each((pow) => pow.gc === true, (pow) => this.removePower(pow));
+    removeUsedPowers() {
+        this.each((power) => power.used === true, (power) => this.removePower(power));
     }
 
     removeUsedBlocks() {
-        this.each((pow) => isBlock(pow.pow) && this.round === pow.round, (pow) => this.removePower(pow));
+        this.each((power) => isBlock(power.pow) && this.round === power.round, (power) => this.removePower(power));
     }
 
-    slotsOf(dest) {
-        return this.slots[dest.name][dest.seat];
+    slotsOf(target) {
+        return this.slots[target.name][target.seat];
     }
 
-    slotPos(dest, idx) {
-        const base = POS_POWER[dest.name][dest.seat];
-        const dir = dest.name === "top" ? 1 : -1;
-
-        return { x: base.x, y: base.y + dir * POWER_SPACER * idx };
-    }
-
-    getPowSlot(dest, last) {
-        const len = this.slotsOf(dest).length;
+    getNextSpot(target, last) {
+        const length = this.slotsOf(target).length;
         if(!last) {
-            return this.slotPos(dest, len);
+            return getPowerSpot(target, length);
         }
 
-        if(len === 0) {
+        if(length === 0) {
             return null;
         }
 
-        return this.slotPos(dest, len - 1);
+        return getPowerSpot(target, length - 1);
     }
 
-    removeFromSlot(pow, dest) {
-        const list = this.slotsOf(dest);
+    removeFromSlot(power, target) {
+        const list = this.slotsOf(target);
         for(let i = list.length - 1; i >= 0; i--) {
-            if(list[i] === pow) {
+            if(list[i] === power) {
                 list.splice(i, 1);
             }
         }
     }
 
-    arrangePowSlot(dest) {
-        if(dest.seat == null || dest.seat < 0) {
+    arrangePowers(target) {
+        if(target.seat == null || target.seat < 0) {
             return;
         }
 
-        this.slotsOf(dest).forEach((pow, idx) => {
-            const pos = this.slotPos(dest, idx);
-            tweenClip(this.engine.scene, pow.mc, ARRANGE_DURATION, { x: pos.x, y: pos.y });
+        this.slotsOf(target).forEach((power, index) => {
+            const position = getPowerSpot(target, index);
+            tweenClip(this.engine.scene, power.mc, ARRANGE_DURATION, { x: position.x, y: position.y });
         });
     }
 }

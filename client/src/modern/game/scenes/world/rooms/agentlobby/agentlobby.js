@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_EPF, SCENE_CLOSEUP_EPF_HANDBOOK, SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -1804,7 +1805,7 @@ export class AgentLobbyScene extends RoomScene {
 		// agentlobbyWalkingTrigger
 		const agentlobbyWalkingTrigger = this.physics.add.sprite(760, 480, "agentlobby_walking_trigger");
 		agentlobbyWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "agentlobby_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "agentlobby_walking_trigger");
 		this.triggers.push([agentlobbyWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);

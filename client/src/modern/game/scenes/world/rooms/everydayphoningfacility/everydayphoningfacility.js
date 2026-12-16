@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -1896,7 +1897,7 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		// everydayphoningfacilityWalkingTrigger
 		const everydayphoningfacilityWalkingTrigger = this.physics.add.sprite(760, 480, "everydayphoningfacility_walking_trigger");
 		everydayphoningfacilityWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "everydayphoningfacility_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "everydayphoningfacility_walking_trigger");
 		this.triggers.push([everydayphoningfacilityWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);

@@ -350,12 +350,12 @@ function drawRequestRows(scene, requests) {
     }
 
     const scroll = getScroll(scene.requestsSlider);
-    for(let idx = 0; idx < scene.requestRows.length; idx++) {
-        const row = scene.requestRows[idx];
-        row.visible = idx < requests.length;
+    for(let index = 0; index < scene.requestRows.length; index++) {
+        const row = scene.requestRows[index];
+        row.visible = index < requests.length;
         if(row.visible) {
-            row.setPosition(-11, 280 + idx * rowHeight - scroll);
-            showRequestRow(scene, row, requests[idx], rowWidth);
+            row.setPosition(-11, 280 + index * rowHeight - scroll);
+            showRequestRow(scene, row, requests[index], rowWidth);
         }
     }
 
@@ -544,12 +544,12 @@ export function showFilter(scene, text) {
     scene.findBox.visible = matches.length > 0;
     scene.findResult.visible = false;
     scene.findBoxMessage.setText("");
-    for(let idx = 0; idx < scene.filterTiles.length; idx++) {
-        const tile = scene.filterTiles[idx];
-        tile.visible = idx < matches.length;
-        tile.setPosition(-10 + idx * 100, -2);
+    for(let index = 0; index < scene.filterTiles.length; index++) {
+        const tile = scene.filterTiles[index];
+        tile.visible = index < matches.length;
+        tile.setPosition(-10 + index * 100, -2);
         if(tile.visible) {
-            showFriendTile(scene, tile, matches[idx]);
+            showFriendTile(scene, tile, matches[index]);
         }
     }
 }

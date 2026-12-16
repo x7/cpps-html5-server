@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -408,7 +409,7 @@ export class CoffeeShopScene extends RoomScene {
 		// coffeeWalkingTrigger
 		const coffeeWalkingTrigger = this.add.image(760, 445.5, "coffee_walking_trigger");
 		coffeeWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 445.5, "coffee_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 445.5, "coffee_walking_trigger");
 
 		// coffeeTownExit
 		const coffeeTownExit = this.add.image(698.3, 334.9, "coffee", "DefineSprite_150");
@@ -513,7 +514,7 @@ export class CoffeeShopScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("coffee_music");
+		playMusic(this, "coffee_music");
 
 		super.createContent(640, 480);
 	}

@@ -3,25 +3,39 @@ import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { loadItemIcon } from '../../../penguin/penguinClothing.js';
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
 
-const GRID = { x: 688, y: 186, spacing: 132, columns: 3, rows: 4 };
+const GRID_LEFT = 688;
+const GRID_TOP = 186;
+const COLUMNS = 3;
+const ITEMS_PER_PAGE = 12;
+const SLOT_SPACING = 132;
 const SLOT_SIZE = 124;
 
-// server item type ids to sort menu types
-const ITEM_TYPES = { 1: "head", 2: "face", 3: "neck", 4: "body", 5: "hand", 6: "feet", 7: "flag", 8: "photo", 9: "award", 10: "colour" };
+const ITEM_TYPES = {
+    1: "head",
+    2: "face",
+    3: "neck",
+    4: "body",
+    5: "hand",
+    6: "feet",
+    7: "flag",
+    8: "photo",
+    9: "award",
+    10: "colour"
+};
+
 const OTHER_TYPES = ["flag", "award", "photo"];
 const WEAR_SLOTS = { flag: "pin", photo: "background", colour: "color" };
 
 export function drawInventory(scene) {
-    const perPage = GRID.columns * GRID.rows;
-    const start = scene.inventoryPage * perPage;
-    const items = getSortedItems(scene).slice(start, start + perPage);
+    const firstItem = scene.inventoryPage * ITEMS_PER_PAGE;
+    const items = getSortedItems(scene).slice(firstItem, firstItem + ITEMS_PER_PAGE);
     const open = scene.inventoryGrid.visible;
 
     scene.inventoryGrid.removeAll(true);
-    for(let idx = 0; idx < items.length; idx++) {
-        const slot = addInventorySlot(scene, idx, items[idx]);
+    items.forEach((item, position) => {
+        const slot = addInventorySlot(scene, position, item);
         slot.input.enabled = open;
-    }
+    });
 
     scene.pageButtons.back.input.enabled = open && scene.inventoryPage > 0;
     scene.pageButtons.next.input.enabled = open && scene.inventoryPage < getPageCount(scene) - 1;
@@ -62,15 +76,16 @@ function isSortType(type, sort) {
 }
 
 function getPageCount(scene) {
-    const perPage = GRID.columns * GRID.rows;
-    const count = Math.ceil(getSortedItems(scene).length / perPage);
+    const count = Math.ceil(getSortedItems(scene).length / ITEMS_PER_PAGE);
 
     return Math.max(count, 1);
 }
 
-function addInventorySlot(scene, idx, item) {
-    const x = GRID.x + (idx % GRID.columns) * GRID.spacing;
-    const y = GRID.y + Math.floor(idx / GRID.columns) * GRID.spacing;
+function addInventorySlot(scene, position, item) {
+    const column = position % COLUMNS;
+    const row = Math.floor(position / COLUMNS);
+    const x = GRID_LEFT + column * SLOT_SPACING;
+    const y = GRID_TOP + row * SLOT_SPACING;
 
     const slot = scene.add.image(x, y, "playercard", "playercard/slot");
     slot.setOrigin(0, 0);

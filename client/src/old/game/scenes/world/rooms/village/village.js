@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE, SCENE_CLOSEUP_TOUR_GUIDE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -143,7 +144,7 @@ export class SkiVillageScene extends RoomScene {
 		// villageWalkingTrigger
 		const villageWalkingTrigger = this.add.image(760, 470.5, "village_walking_trigger");
 		villageWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 470.5, "village_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 470.5, "village_walking_trigger");
 
 		// villageDockExit
 		const villageDockExit = this.add.image(1301.9718, 612.971, "village", "DefineSprite_114");
@@ -272,7 +273,7 @@ export class SkiVillageScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("village_music");
+		playMusic(this, "village_music");
 
 		super.createContent(800, 640);
 	}

@@ -39,7 +39,7 @@ export function createIglooInventory(scene, parent) {
     parent.add(strip);
 
     const cells = [];
-    for(let idx = 0; idx < POOL_SIZE; idx++) {
+    for(let index = 0; index < POOL_SIZE; index++) {
         cells.push(createCell(scene, strip));
     }
 
@@ -188,8 +188,8 @@ function drawInventory(scene) {
 
     const offset = getScrollOffset(view, total);
     const first = Math.max(0, Math.floor(offset / CELL.width) - 1);
-    view.cells.forEach((cell, idx) => {
-        showCell(scene, cell, view.items[first + idx], CELL.x - offset + CELL.width * (first + idx));
+    view.cells.forEach((cell, index) => {
+        showCell(scene, cell, view.items[first + index], CELL.x - offset + CELL.width * (first + index));
     });
 }
 
@@ -212,13 +212,13 @@ function createCell(scene, strip) {
     const disabled = scene.add.image(0, 0, "iglooeditor16", "iglooeditor16/inventoryCellDisabled");
     disabled.setOrigin(0, 0);
 
-    const quantityBg = scene.add.image(66, -18, "iglooeditor16", "iglooeditor16/inventoryQuantity");
-    quantityBg.setOrigin(0, 0);
+    const quantityBackground = scene.add.image(66, -18, "iglooeditor16", "iglooeditor16/inventoryQuantity");
+    quantityBackground.setOrigin(0, 0);
 
     const quantity = scene.add.text(83, -1, "", QUANTITY_STYLE);
     quantity.setOrigin(0.5, 0.5);
 
-    const cell = scene.add.container(0, CELL.y, [background, icon, disabled, quantityBg, quantity]);
+    const cell = scene.add.container(0, CELL.y, [background, icon, disabled, quantityBackground, quantity]);
     strip.add(cell);
 
     background.setInteractive({ useHandCursor: true });
@@ -239,7 +239,7 @@ function createCell(scene, strip) {
         }
     });
 
-    return Object.assign(cell, { background, icon, disabled, quantityBg, quantity, item: null, enabled: false });
+    return Object.assign(cell, { background, icon, disabled, quantityBg: quantityBackground, quantity, item: null, enabled: false });
 }
 
 function showCell(scene, cell, item, x) {

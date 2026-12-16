@@ -79,7 +79,7 @@ export function toggleSnowballCrosshair(scene) {
     showSnowballCrosshair(scene);
 }
 
-export function showSnowballCrosshair(scene) {
+function showSnowballCrosshair(scene) {
     const pointer = scene.input.activePointer;
     moveSnowballCrosshair(scene, pointer.worldX, pointer.worldY);
     scene.crosshair.visible = true;
@@ -112,12 +112,20 @@ export function throwSnowballAtCrosshair(scene) {
         return;
     }
 
-    const animationKey = client.snowBallManager.getThrowAnimation(x, y);
+    const animationKey = getThrowAnimation(client, x, y);
     const animation = getAnimation(animationKey);
     client.playAnimation(animationKey, animation[0], animation[1]);
     client.throwSnowball(x, y);
     sendThrowSnowballPacket(x, y);
 }
+
+function getThrowAnimation(penguin, x, y) {
+    const vertical = y > penguin.getY() ? "bottom" : "top";
+    const horizontal = x > penguin.getX() ? "right" : "left";
+
+    return `penguin_throw_snowball_${vertical}_${horizontal}`;
+}
+
 export function createChatLogLines(scene) {
     const maxLines = 19;
     scene.chatLogLines = [];
@@ -172,7 +180,7 @@ export function clearChatLog(scene) {
     updateChatLog(scene);
 }
 
-export function updateChatLog(scene) {
+function updateChatLog(scene) {
     if(scene.chatLog == null || !scene.chatLog.active) {
         return;
     }

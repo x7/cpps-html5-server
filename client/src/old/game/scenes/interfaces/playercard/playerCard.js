@@ -7,8 +7,10 @@ import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { addWidgetDrag } from '../../../../../shared/game/scenes/widgetDrag.js';
 import { addHint } from '../../hintHelper.js';
-import { addSortRowEvents, closeSortMenu, drawCardActions, drawPaperDoll, getCardPlayer, isLocalCard, openPostcards, openStampBook, showCardMode, showInventory, toggleSortMenu, visitIgloo } from './playerCardHelper.js';
-import { changeInventoryPage, drawInventory } from './inventoryHelper.js';
+import { openPostcards, openStampBook, showCardMode, showInventory, visitIgloo } from "./playerCardHelper.js";
+import { getCardPlayer, isLocalCard } from "./cardPlayer.js";
+import { addSortRowEvents, closeSortMenu, toggleSortMenu } from "./sortMenu.js";
+import { changeInventoryPage } from "./inventoryHelper.js";
 import { askAddBuddy, askAddIgnore, askRemoveBuddy, askRemoveIgnore } from '../buddy/buddyHelper.js';
 import { showPrompt } from '../../prompt/promptHelper.js';
 import { sendFindBuddyPacket, sendModeratorPlayerPacket } from '../../../../network/packets/friends/friendPacket.js';
@@ -16,7 +18,7 @@ import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.
 import { getMascotBackground } from '../../prompt/buyItemHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
 import { SCENE_INTERFACE_PLAYER_CARD } from '../../sceneNames.js';
-import { countStamps } from '../../../../../shared/game/scenes/stampbook/stampbookHelper.js';
+import { countStamps } from '../../../../../shared/game/scenes/stampbook/stampCounts.js';
 import stampsData from '../../../gamedata/interfaces/stamps.json';
 
 export class InterfacePlayerCardScene extends BaseScene {
@@ -697,17 +699,5 @@ export class InterfacePlayerCardScene extends BaseScene {
 		showCardMode(this);
 
 		this.sceneManager.sendToTop(SCENE_INTERFACE_PLAYER_CARD);
-	}
-
-	refreshPaperDoll() {
-		drawPaperDoll(this);
-	}
-
-	refreshInventory() {
-		drawInventory(this);
-	}
-
-	refreshActions() {
-		drawCardActions(this);
 	}
 }

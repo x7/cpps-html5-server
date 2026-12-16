@@ -1,7 +1,8 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_PLAZA } from "../../../sceneNames";
+import { createCollisionMap } from "../roomSceneHelper.js";
+import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_MINE, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { walkToPoint } from "../../walkHelper";
@@ -481,7 +482,7 @@ export class CaveScene extends RoomScene {
 		const caveBoilerroomTrigger = this.add.image(200, 603, "cave-hit-triggers", "caveBoilerroomTrigger");
 		caveBoilerroomTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "cave_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "cave_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([caveWalkingTrigger, () => {

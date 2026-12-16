@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -206,7 +207,7 @@ export class LoungeScene extends RoomScene {
 		// loungeWalkingTrigger
 		const loungeWalkingTrigger = this.add.image(760, 403, "lounge_walking_trigger");
 		loungeWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 403, "lounge_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 403, "lounge_walking_trigger");
 
 		// loungeDanceExit
 		const loungeDanceExit = this.add.image(1172.9, 563, "lounge", "DefineSprite_72");
@@ -300,7 +301,7 @@ export class LoungeScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("lounge_music");
+		playMusic(this, "lounge_music");
 
 		super.createContent(1120, 640);
 	}

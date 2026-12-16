@@ -5,45 +5,42 @@ import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper"
 import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacket";
 import { displayError } from "../../error/errorHelper";
 import { showAdoptCongrats } from "./adoptCongratsHelper";
+import { createPuffle } from "./adoptDialogPuffle.js";
+import { addTopCenteredText } from "./adoptText.js";
+import { addNameInput } from "./nameInput.js";
 import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_ADOPT_DIALOG } from "../../sceneNames";
 
-const DIALOG_ORIGIN = { x: 0, y: -165 };
-const TEXT = {
-    title: "Ready to adopt\nyour new puffle?",
-    enterName: "Choose a name",
-    nameError: "Please choose another name",
-    adopt: "Adopt"
+const ENABLED_COLOR = "#543810";
+const DISABLED_COLOR = "#666666";
+
+const NAME_BOX = {
+    x: 1076,
+    y: 536,
+    width: 259,
+    height: 43,
+    fontSize: 28
 };
-const COLORS = { active: "#543810", inactive: "#666666", input: "#181a2c" };
-const PUFFLE_HOLDER = { x: 470, y: 980, scale: 2.5 };
-const ANIMATION_WEIGHTS = [["amb", 5], ["amb2", 2], ["sel", 2]];
-const MAX_NAME = 12;
-const NAME_INPUT = { x: 1076, y: 536, width: 259, height: 43, fontSize: 28 };
 
 export function showAdoptDialog(catalog, puffle) {
     getSceneManager().launch(SCENE_CATALOG_ADOPT_DIALOG, { puffle, catalog });
 }
 
 export function createAdoptDialog(scene) {
-    const blocker = scene.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
+    const blocker = scene.add.rectangle(0, 0, scene.scale.width, scene.scale.height, 0x000000, 0.001);
     blocker.setOrigin(0, 0);
     blocker.setInteractive();
 
     addFrame(scene, "background");
     createPuffle(scene);
 
-    scene.add.text(1106, 311, TEXT.title, { fontFamily: "cpBurbankSmall", fontSize: "34px", color: "#000000", align: "center" }).setOrigin(0.5, 0);
-    scene.add.text(1127, 419, String(scene.puffle.price), { fontFamily: "cpBurbankSmallBold", fontSize: "36px", color: "#000000", align: "center" }).setOrigin(0.5, 0);
+    addTopCenteredText(scene, 1106, 311, "Ready to adopt\nyour new puffle?", { fontFamily: "cpBurbankSmall", fontSize: "34px", color: "#000000" });
+    addTopCenteredText(scene, 1127, 419, String(scene.puffle.price), { fontFamily: "cpBurbankSmallBold", fontSize: "36px", color: "#000000" });
 
     scene.inputBackground = addFrame(scene, "input/userTypes");
     scene.spinner = addFrame(scene, "spinner/1");
     scene.spinner.visible = false;
-    scene.defaultText = scene.add.text(1102, 516, TEXT.enterName, { fontFamily: "cpBurbankSmall", fontSize: "30px", color: COLORS.inactive }).setOrigin(0.5, 0);
-    scene.errorText = scene.add.text(1099, 410, TEXT.nameError, { fontFamily: "cpBurbankSmall", fontSize: "28px", color: "#000000", align: "center", wordWrap: { width: 307 } }).setOrigin(0.5, 0);
-    scene.errorBubble = addFrame(scene, "errorBubble");
-    scene.errorBubble.visible = false;
-    scene.errorText.setDepth(1);
-    scene.errorText.visible = false;
+    scene.defaultText = addTopCenteredText(scene, 1102, 516, "Choose a name", { fontFamily: "cpBurbankSmall", fontSize: "30px", color: DISABLED_COLOR });
+    createErrorBubble(scene);
 
     createAdoptButton(scene);
     createNameInput(scene);
@@ -63,42 +60,13 @@ export function closeAdoptDialog(scene) {
     eventEmitter.off("puffle-adopted", scene.onPuffleAdopted);
 }
 
-function createPuffle(scene) {
-    const sprite = scene.add.sprite(PUFFLE_HOLDER.x, PUFFLE_HOLDER.y, "adoptcatalog", `puffle_${scene.puffle.key}_amb_0`);
-    sprite.setOrigin(0.5, 0.95);
-    sprite.setScale(PUFFLE_HOLDER.scale);
-    scene.puffleSprite = sprite;
-    playPuffleAnimation(scene);
-}
+function createErrorBubble(scene) {
+    scene.errorBubble = addFrame(scene, "errorBubble");
+    scene.errorBubble.visible = false;
 
-function playPuffleAnimation(scene) {
-    const key = `puffle_${scene.puffle.key}_${getWeightedAnimation()}`;
-    if(!scene.anims.exists(key)) {
-        return;
-    }
-
-    scene.puffleSprite.play({ key, repeat: 0 });
-    scene.puffleSprite.once("animationcomplete", () => {
-        scene.time.delayedCall(scene.animationDelay, () => playPuffleAnimation(scene));
-    });
-}
-
-function getWeightedAnimation() {
-    let total = 0;
-    for(const [, weight] of ANIMATION_WEIGHTS) {
-        total += weight;
-    }
-
-    let roll = Math.floor(Math.random() * total);
-    for(const [name, weight] of ANIMATION_WEIGHTS) {
-        if(roll < weight) {
-            return name;
-        }
-
-        roll -= weight;
-    }
-
-    return ANIMATION_WEIGHTS[0][0];
+    scene.errorText = addTopCenteredText(scene, 1099, 410, "Please choose another name", { fontFamily: "cpBurbankSmall", fontSize: "28px", color: "#000000", wordWrap: { width: 307 } });
+    scene.errorText.setDepth(1);
+    scene.errorText.visible = false;
 }
 
 function createAdoptButton(scene) {
@@ -116,7 +84,7 @@ function createAdoptButton(scene) {
     badge.visible = member;
 
     const textX = member ? 1157 : 1103;
-    scene.adoptText = scene.add.text(textX, 750, TEXT.adopt, { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: COLORS.inactive }).setOrigin(0.5, 0);
+    scene.adoptText = addTopCenteredText(scene, textX, 750, "Adopt", { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: DISABLED_COLOR });
     scene.adoptButton = button;
     setAdoptEnabled(scene, false);
 }
@@ -125,49 +93,11 @@ function setAdoptEnabled(scene, enabled) {
     scene.nameApproved = enabled;
     scene.adoptButton.input.enabled = enabled;
     scene.adoptButton.setFrame(enabled ? "adoptdialog/adopt" : "adoptdialog/adoptOff");
-    scene.adoptText.setColor(enabled ? COLORS.active : COLORS.inactive);
-}
-
-export function addNameInput(scene, layout) {
-    const style = `
-        box-sizing: border-box;
-        width: ${layout.width}px;
-        height: ${layout.height}px;
-        font-size: ${layout.fontSize}px;
-        font-family: cpBurbankSmallBold;
-        text-align: ${layout.align ?? "left"};
-        color: ${COLORS.input};
-        background: transparent;
-        border: none;
-        outline: none;
-        box-shadow: none;
-    `;
-
-    scene.game.domContainer.style.display = "block";
-    const input = scene.add.dom(layout.x, layout.y, "input", style);
-    input.node.type = "text";
-    input.node.autocomplete = "off";
-    input.node.spellcheck = false;
-    input.node.maxLength = MAX_NAME;
-    scene.events.once("shutdown", () => input.destroy());
-
-    return input;
-}
-
-export function addNameMirror(scene, layout) {
-    const text = scene.add.text(layout.x, layout.y, "", {
-        fontFamily: "cpBurbankSmallBold",
-        fontSize: `${layout.fontSize}px`,
-        color: COLORS.input
-    });
-    text.setOrigin(layout.align === "center" ? 0.5 : 0, 0.5);
-    text.visible = false;
-
-    return text;
+    scene.adoptText.setColor(enabled ? ENABLED_COLOR : DISABLED_COLOR);
 }
 
 function createNameInput(scene) {
-    const input = addNameInput(scene, NAME_INPUT);
+    const input = addNameInput(scene, NAME_BOX);
     input.node.addEventListener("input", () => onNameInput(scene));
     scene.nameInput = input;
 }
@@ -253,8 +183,8 @@ function toTitleCase(text) {
 }
 
 function addFrame(scene, frame) {
-    const image = scene.add.sprite(0, 0, "adoptdialog", `adoptdialog/${frame}`);
-    image.setDisplayOrigin(DIALOG_ORIGIN.x, DIALOG_ORIGIN.y);
+    const image = scene.add.sprite(0, 165, "adoptdialog", `adoptdialog/${frame}`);
+    image.setOrigin(0, 0);
 
     return image;
 }

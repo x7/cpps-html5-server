@@ -355,7 +355,7 @@ export class InterfaceFriendsScene extends BaseScene {
             const x = pointer.worldX - this.dragOffset.x;
             const y = pointer.worldY - this.dragOffset.y;
 
-            panel.x = Phaser.Math.Clamp(x, 25 * PANEL_SCALE, 1520 - width + 25 * PANEL_SCALE);
+            panel.x = Phaser.Math.Clamp(x, 25 * PANEL_SCALE, this.scale.width - width + 25 * PANEL_SCALE);
             panel.y = Phaser.Math.Clamp(y, 42 * PANEL_SCALE, 900);
             updateClips(this);
         });

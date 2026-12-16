@@ -1,10 +1,7 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK } from '../../sceneNames.js';
-import { addImage, createChestBackground, createTextInput, goToUnlockScene, loadUnlockItemsAssets, setupButton, showUnlockItemsError, showWait } from '../unlockItemsHelper.js';
-import { REDEMPTION_WRONG_BOOK_ANSWER } from '../../error/errorTypes.js';
-import { sendBookAnswerPacket } from '../../../../network/packets/penguin/redemptionPacket.js';
-
-const QUESTION_TEXT = "What word is on page %0, %1 %2 from the left on line %3?";
+import { addImage, createChestBackground, createTextInput, goToUnlockScene, loadUnlockItemsAssets, setupButton } from "../unlockItemsHelper.js";
+import { getQuestionText, submitAnswer } from "./unlockItemsBookQuestionHelper.js";
 
 export class UnlockItemsBookQuestionScene extends BaseScene {
 	constructor() {
@@ -34,15 +31,15 @@ export class UnlockItemsBookQuestionScene extends BaseScene {
 
 		const question = this.add.bitmapText(608, 534, "BurbankSmallBold", "", 22);
 		question.setMaxWidth(330);
-		question.text = this.getQuestionText();
+		question.text = getQuestionText(this);
 
 		const answerInput = createTextInput(this, 763, 621, {
 			maxLength: 32,
-			onSubmit: (answer) => this.submitAnswer(answer)
+			onSubmit: (answer) => submitAnswer(this, answer)
 		});
 
 		setupButton(submit, "questionSubmit", () => {
-			this.submitAnswer(answerInput.node.value);
+			submitAnswer(this, answerInput.node.value);
 		});
 
 		back.setInteractive({ useHandCursor: true });
@@ -60,23 +57,5 @@ export class UnlockItemsBookQuestionScene extends BaseScene {
 		});
 
 		answerInput.node.focus();
-	}
-
-	getQuestionText() {
-		const words = this.question.word == 1 ? "word" : "words";
-		const values = [this.question.page, this.question.word, words, this.question.line];
-
-		return QUESTION_TEXT.replace(/%(\d)/g, (_, idx) => values[idx]);
-	}
-
-	submitAnswer(answer) {
-		const text = answer.trim().toLowerCase();
-		if(text.length == 0) {
-			showUnlockItemsError(this, REDEMPTION_WRONG_BOOK_ANSWER);
-			return;
-		}
-
-		showWait(this);
-		sendBookAnswerPacket(this.bookId, this.question.id, text);
 	}
 }

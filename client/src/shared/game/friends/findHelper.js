@@ -3,7 +3,6 @@ import { getMinigameByRoom } from "../minigames/minigames.js";
 
 const IGLOO_PREFIXES = ["igloo:", "backyard:"];
 
-// packet is the find_buddy reply { username, location, roomName }
 export function getFindMessage(packet, name, myUsername) {
     return getFindTemplate(packet, myUsername).replace("%name%", name);
 }

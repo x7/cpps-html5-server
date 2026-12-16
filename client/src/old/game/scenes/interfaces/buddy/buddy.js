@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { addWidgetDrag } from '../../../../../shared/game/scenes/widgetDrag.js';
 import { addHint } from '../../hintHelper.js';
-import { changeBuddyPage, clickBuddyRow, drawBuddyList, showBuddyList } from './buddyHelper.js';
+import { changeBuddyPage, clickBuddyRow, showBuddyList } from './buddyHelper.js';
 import { SCENE_INTERFACE_BUDDY } from '../../sceneNames.js';
 
 export class InterfaceBuddyScene extends BaseScene {
@@ -248,9 +248,5 @@ export class InterfaceBuddyScene extends BaseScene {
 
 		showBuddyList(this, this.startList);
 		this.sceneManager.sendToTop(SCENE_INTERFACE_BUDDY);
-	}
-
-	refreshList() {
-		drawBuddyList(this);
 	}
 }

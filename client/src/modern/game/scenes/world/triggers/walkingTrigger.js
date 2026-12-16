@@ -7,16 +7,16 @@ export function onWalkingTrigger(scene) {
         return;
     }
 
-    const dx = walk.x - client.getX();
-    const dy = walk.y - client.getY();
-    const distance = Math.hypot(dx, dy);
+    const distanceX = walk.x - client.getX();
+    const distanceY = walk.y - client.getY();
+    const distance = Math.hypot(distanceX, distanceY);
     if(distance === 0) {
         return;
     }
 
     const lookAhead = Math.min(5, distance);
-    const nextX = client.getX() + dx / distance * lookAhead;
-    const nextY = client.getY() + dy / distance * lookAhead;
+    const nextX = client.getX() + distanceX / distance * lookAhead;
+    const nextY = client.getY() + distanceY / distance * lookAhead;
     if(!scene.collisionMap?.isWalkable(nextX, nextY)) {
         scene.movementManager.cancelMovement(client);
     }
@@ -25,17 +25,17 @@ export function onWalkingTrigger(scene) {
 export function getWalkEnd(scene, penguin, x, y) {
     const startX = penguin.getX();
     const startY = penguin.getY();
-    const len = Math.hypot(x - startX, y - startY);
-    if(scene.collisionMap == null || len === 0) {
+    const length = Math.hypot(x - startX, y - startY);
+    if(scene.collisionMap == null || length === 0) {
         return { x: x, y: y };
     }
 
-    const dirX = (x - startX) / len;
-    const dirY = (y - startY) / len;
-    for(let pos = 0; pos < len; pos++) {
-        const ahead = Math.min(pos + 5, len);
+    const dirX = (x - startX) / length;
+    const dirY = (y - startY) / length;
+    for(let position = 0; position < length; position++) {
+        const ahead = Math.min(position + 5, length);
         if(!scene.collisionMap.isWalkable(startX + dirX * ahead, startY + dirY * ahead)) {
-            return { x: Math.round(startX + dirX * pos), y: Math.round(startY + dirY * pos) };
+            return { x: Math.round(startX + dirX * position), y: Math.round(startY + dirY * position) };
         }
     }
 

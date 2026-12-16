@@ -7,28 +7,30 @@ import { SCENE_INTERFACE_SAFE } from '../../sceneNames.js';
 const TOUR_GUIDE_HAT = 428;
 const TOUR_HAT_REQUIRED = "Sorry, you must wear the tour guide\nhat to use this feature";
 
+const MENU_LEFT = 112;
+const MENU_BOTTOM = 870;
+const MENU_GAP = 4;
+const MENU_WIDTH = 260;
+const WIDE_MENU_WIDTH = 524;
+
 const ROW_HEIGHT = 64;
-const BOTTOM = 870;
+const TEXT_MARGIN = 13;
 const CLOSE_DELAY = 500;
 
 export function openSafeMenu(scene, items, column, row, wide) {
-    const height = items.length * ROW_HEIGHT;
-    let x = 112;
-    let y = BOTTOM - height;
+    const menu = scene.add.container(MENU_LEFT, MENU_BOTTOM - items.length * ROW_HEIGHT);
+    menu.menuWidth = wide ? WIDE_MENU_WIDTH : MENU_WIDTH;
 
-    const parent = scene.safeMenus[column - 1];
-    if(parent != null) {
-        x = parent.x + parent.menuWidth + 4;
-        y = Math.min(parent.y + row * ROW_HEIGHT, BOTTOM - height);
+    const parentMenu = scene.safeMenus[column - 1];
+    if(parentMenu != null) {
+        menu.x = parentMenu.x + parentMenu.menuWidth + MENU_GAP;
+        menu.y = Math.min(menu.y, parentMenu.y + row * ROW_HEIGHT);
     }
 
-    const menu = scene.add.container(x, y);
-    menu.menuWidth = wide ? 524 : 260;
     scene.safeMenus[column] = menu;
-
-    for(let i = 0; i < items.length; i++) {
-        addSafeButton(scene, menu, items[i], column, i, wide);
-    }
+    items.forEach((item, itemRow) => {
+        addSafeButton(scene, menu, item, column, itemRow, wide);
+    });
 }
 
 export function startCloseDelay(scene) {
@@ -51,7 +53,7 @@ function addSafeButton(scene, menu, item, column, row, wide) {
     button.setOrigin(0, 0);
     button.setInteractive({ useHandCursor: true });
 
-    const text = addSafeText(scene, item.message, row, wide);
+    const text = addSafeText(scene, item.message, row, menu.menuWidth);
     menu.add([button, text]);
 
     button.on("pointerover", () => {
@@ -82,12 +84,11 @@ function getSafeFrame(item, wide) {
     return frame;
 }
 
-function addSafeText(scene, message, row, wide) {
-    const width = wide ? 493 : 233;
-    const text = scene.add.text(11 + width / 2, row * ROW_HEIGHT + 12, message, { fontFamily: "Arial", fontSize: "28px", color: "#000000" });
+function addSafeText(scene, message, row, menuWidth) {
+    const text = scene.add.text(menuWidth / 2, row * ROW_HEIGHT + 12, message, { fontFamily: "Arial", fontSize: "28px", color: "#000000" });
     text.setOrigin(0.5, 0);
 
-    if(text.width > width) {
+    if(text.width > menuWidth - TEXT_MARGIN * 2) {
         text.setFontSize("24px");
         text.y += 2;
     }

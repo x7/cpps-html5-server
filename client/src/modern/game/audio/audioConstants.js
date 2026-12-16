@@ -209,7 +209,7 @@ export const MINE_TELEPHONE_RING = "mine_telephone_ring";
 // Mine Room audio ends here
 
 // Puffle Park Room audio starts here
-export const PUFFLE_PARK_ROOM_MUSIC = "plaza_room_music"; // Both are the same
+export const PUFFLE_PARK_ROOM_MUSIC = "plaza_room_music";
 export const PUFFLE_PARK_ZIPLINE = "puffle_park_zipline";
 export const PUFFLE_PARK_ZIPLINE_PUFFLE_CAT = "puffle_park_zipline_puffle_cat";
 export const PUFFLE_PARK_ZIPLINE_PUFFLE_DOG = "puffle_park_zipline_puffle_dog";

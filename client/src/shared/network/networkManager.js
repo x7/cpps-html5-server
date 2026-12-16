@@ -1,8 +1,12 @@
 export class NetworkManager {
     subscribedListeners = new Map();
 
-    constructor(client, { packetRegistry, registerPackets, registerListeners, createPacket }) {
+    serverTopics = [];
+
+    constructor(client, { address, clientTopic, packetRegistry, registerPackets, registerListeners, createPacket }) {
         this.client = client;
+        this.address = address;
+        this.clientTopic = clientTopic;
         this.packetRegistry = packetRegistry;
         this.registerPackets = registerPackets;
         this.registerListeners = registerListeners;
@@ -13,7 +17,6 @@ export class NetworkManager {
         return this.client;
     }
 
-    // topic has to exist on the server
     subscribe(topic) {
         if(this.subscribedListeners.has(topic)) {
             console.log(`Client is already subscribed to ${topic}`);
@@ -37,16 +40,26 @@ export class NetworkManager {
         this.subscribe(topic);
     }
 
-    unsubscribe(topic) {
-        const subscription = this.subscribedListeners.get(topic);
-        if(subscription == null) {
-            console.log(`Client is not subscribed to ${topic}`);
-            return;
+    joinServer(serverId) {
+        this.serverTopics.forEach((topic) => this.unsubscribe(topic));
+        this.serverTopics = [];
+        this.serverId = serverId;
+    }
+
+    // only the players on our server get these packets
+    subscribeToServer(packetName) {
+        const topic = `${this.clientTopic}/${this.serverId}/${packetName}`;
+        if(this.packetRegistry.getPacket(topic) == null) {
+            this.packetRegistry.addPacket(topic, this.packetRegistry.getPacket(packetName));
         }
 
-        subscription.unsubscribe();
+        this.subscribe(topic);
+        this.serverTopics.push(topic);
+    }
+
+    unsubscribe(topic) {
+        this.subscribedListeners.get(topic)?.unsubscribe();
         this.subscribedListeners.delete(topic);
-        console.log(`Unsubscribed from ${topic}`);
     }
 
     // TODO: topic constants for every packet so we stop typing them out

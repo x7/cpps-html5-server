@@ -1,4 +1,5 @@
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
+import { updateMusic } from "../../world/rooms/roomSceneHelper.js";
 
 export function getAgeText(age) {
     if(age == 1) {
@@ -21,6 +22,5 @@ export function toggleMuteMusic(checkbox) {
     client.musicMuted = !client.musicMuted;
     checkbox.setFrame(getCheckboxFrame(client.musicMuted));
 
-    const room = client.getPenguinContainer().scene;
-    room.updateMusic();
+    updateMusic(client.getPenguinContainer().scene);
 }

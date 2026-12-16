@@ -2,6 +2,10 @@ import banPromptData from "../../gamedata/interfaces/banPrompts.json";
 import { getSceneManager } from "../../../main";
 import { SCENE_BAN_PROMPT, SCENE_BAN_RULES } from "../sceneNames";
 
+const FIRST_RULE_Y = 184;
+const RULE_SPACING = 130;
+const DESCRIPTION_OFFSET = 43;
+
 const rulesData = banPromptData.rules;
 
 export function showBanPrompt({ type, hours, onClose }) {
@@ -39,14 +43,11 @@ export function fitTextToWidth(text, maxWidth) {
 }
 
 export function createRuleTexts(scene) {
-    const ruleTops = [184, 314, 444, 571];
-    const descriptionOffset = 43;
-
-    for(let i = 0; i < rulesData.rules.length; i++) {
-        const rule = rulesData.rules[i];
-        addRuleText(scene, rule.title, "cpBurbankSmallBold", ruleTops[i]);
-        addRuleText(scene, rule.description, "cpBurbankSmall", ruleTops[i] + descriptionOffset);
-    }
+    rulesData.rules.forEach((rule, position) => {
+        const y = FIRST_RULE_Y + position * RULE_SPACING;
+        addRuleText(scene, rule.title, "cpBurbankSmallBold", y);
+        addRuleText(scene, rule.description, "cpBurbankSmall", y + DESCRIPTION_OFFSET);
+    });
 }
 
 function addRuleText(scene, text, font, y) {

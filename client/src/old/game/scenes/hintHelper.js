@@ -49,15 +49,18 @@ const HINTS = {
     systemdefend_hint: "System Defender"
 };
 
-// box size per enterFrame tick, the last one is sized to the text
-const GROW_SIZES = [[132, 32], [162, 40], [192, 48]];
+const GROW_SIZES = [
+    { width: 132, height: 32 },
+    { width: 162, height: 40 },
+    { width: 192, height: 48 }
+];
 const FIRST_GROW_TICK = 4;
 const LAST_TICK = 7;
 
 export function addHint(button, key, x, y) {
     button.on("pointerover", () => {
-        const pos = getAnchor(button, x, y);
-        showHint(button.scene, key, pos.x, pos.y);
+        const position = getAnchor(button, x, y);
+        showHint(button.scene, key, position.x, position.y);
     });
 
     button.on("pointerout", () => {
@@ -74,7 +77,7 @@ export function showHint(scene, key, x, y) {
     hint.x = x;
     hint.y = y;
     hint.tick = 0;
-    hint.sizes = [...GROW_SIZES, [Math.max(hint.label.width + 32, 176), 44]];
+    hint.sizes = [...GROW_SIZES, { width: Math.max(hint.label.width + 32, 176), height: 44 }];
 
     hint.timer = scene.time.addEvent({
         delay: 1000 / 24,
@@ -101,7 +104,7 @@ function growHint(hint) {
         return;
     }
 
-    const [width, height] = size;
+    const { width, height } = size;
     hint.box.setSize(width + 2, height + 2);
     hint.box.setPosition(hint.x, hint.y + height / 22);
     hint.box.visible = true;
@@ -109,15 +112,15 @@ function growHint(hint) {
 }
 
 function getAnchor(button, x, y) {
-    const pos = { x, y };
+    const position = { x, y };
     let container = button.parentContainer;
     while(container != null) {
-        pos.x += container.x;
-        pos.y += container.y;
+        position.x += container.x;
+        position.y += container.y;
         container = container.parentContainer;
     }
 
-    return pos;
+    return position;
 }
 
 function getHint(scene) {

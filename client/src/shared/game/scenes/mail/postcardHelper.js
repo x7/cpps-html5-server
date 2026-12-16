@@ -28,8 +28,8 @@ export function preloadPostcards(scene) {
 export function flattenCategories(categories, perPage) {
     const pages = [];
     for(const category of categories) {
-        for(let idx = 0; idx < category.postcards.length; idx += perPage) {
-            pages.push({ title: category.name, postcards: category.postcards.slice(idx, idx + perPage) });
+        for(let index = 0; index < category.postcards.length; index += perPage) {
+            pages.push({ title: category.name, postcards: category.postcards.slice(index, index + perPage) });
         }
     }
 

@@ -79,7 +79,7 @@ export function openQuest(scene) {
     sendRainbowPuffleQuestPacket("get", {});
 }
 
-export function refreshQuest(scene) {
+function refreshQuest(scene) {
     for(let i = 0; i < scene.taskNotes.length; i++) {
         updateTaskNote(scene, scene.taskNotes[i], i + 1);
     }

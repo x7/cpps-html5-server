@@ -1,49 +1,9 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addCatalogButtonStates, createCatalogClip, goToCatalogPage, refreshCatalogInput, setCatalogClipFrame, setCatalogHitArea, stepCatalogClip } from '../../catalogs/catalogHelper.js';
-import { addNewspaperDots } from './newspaperHelper.js';
+import { setupDotToDot } from './newspaperHelper.js';
 import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { SCENE_INTERFACE_NEWSPAPER } from '../../sceneNames.js';
-
-// dot to dot
-const DOT_POSITIONS = [
-    { x: 1223.91, y: 705.74 },
-    { x: 1147.01, y: 701.08 },
-    { x: 1066.29, y: 660.49 },
-    { x: 1014.24, y: 600.4 },
-    { x: 1007.09, y: 534.53 },
-    { x: 1086.55, y: 503.14 },
-    { x: 1083.08, y: 419.2 },
-    { x: 1131.18, y: 367.36 },
-    { x: 1158.13, y: 306.89 },
-    { x: 1151.89, y: 236.0 },
-    { x: 1211.2, y: 201.96 },
-    { x: 1277.91, y: 241.79 },
-    { x: 1250.1, y: 310.28 },
-    { x: 1288.95, y: 415.6 },
-    { x: 1313.94, y: 472.16 },
-    { x: 1343.28, y: 548.65 },
-    { x: 1374.23, y: 603.11 },
-    { x: 1298.05, y: 650.44 }
-];
-const DOT_PICS = [
-    { frame: "newspaper/pageArtcomicsDotsPic1", x: 795, y: 169 },
-    { frame: "newspaper/pageArtcomicsDotsPic2", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic3", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic4", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic5", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic6", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic7", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic8", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic9", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic10", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic11", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic12", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic13", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic14", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic15", x: 768, y: 139 },
-    { frame: "newspaper/pageArtcomicsDotsPic16", x: 768, y: 139 }
-];
 
 export class InterfaceNewspaperScene extends BaseScene {
 	constructor() {
@@ -1547,7 +1507,7 @@ export class InterfaceNewspaperScene extends BaseScene {
 			this.sceneManager.stop(SCENE_INTERFACE_NEWSPAPER);
 		});
 
-		addNewspaperDots(this, newspaperPageArtcomicsDotsButton, newspaperPageArtcomicsDotsLine, newspaperPageArtcomicsDotsPic, DOT_POSITIONS, DOT_PICS);
+		setupDotToDot(this, newspaperPageArtcomicsDotsButton, newspaperPageArtcomicsDotsLine, newspaperPageArtcomicsDotsPic);
 
 		addCatalogButtonStates(newspaperPageArtcomicsToPageMainButton, newspaperPageArtcomicsToPageMain, "newspaper/pageArtcomicsToPageMain");
 

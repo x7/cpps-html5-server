@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_BOOK_ROOM, SCENE_CLOSEUP_MANCALA_HELP, SCENE_CLOSEUP_PENGUIN_ART, SCENE_INTERFACE_LIBRARY, SCENE_ROOM_COFFEE_SHOP } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -554,7 +555,7 @@ export class BookRoomScene extends RoomScene {
 		const bookRoomExitTriggerPng = this.add.image(1268, 408, "bookroom-hit-triggers", "bookRoomExitTriggerPng");
 		bookRoomExitTriggerPng.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "bookroom_walk_trigger", null);
+		this.collisionMap = createCollisionMap(this, 760, 480, "bookroom_walk_trigger", null);
 
 		// bookroomTable100GameTrigger
 		const bookroomTable100GameTrigger = this.add.image(1118, 645, "bookroom-hit-triggers", "bookroomTable100GameTrigger");
@@ -706,19 +707,19 @@ export class BookRoomScene extends RoomScene {
 		});
 
 		bookroomGameBtn.on("pointerup", () => {
-			onTableClick(this, 101);
+			onTableClick(this, bookroomTable101GameTrigger);
 		});
 
 		bookroomGameBtn2.on("pointerup", () => {
-			onTableClick(this, 100);
+			onTableClick(this, bookroomTable100GameTrigger);
 		});
 
 		bookroomGameBtn4.on("pointerup", () => {
-			onTableClick(this, 104);
+			onTableClick(this, bookroomTable104GameTrigger);
 		});
 
 		bookroomGameBtn5.on("pointerup", () => {
-			onTableClick(this, 103);
+			onTableClick(this, bookroomTable103GameTrigger);
 		});
 
 		bookroomMancalaBtn.on("pointerup", () => {

@@ -3,7 +3,7 @@ import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { fitTitle, getStampFrame } from '../../../../../shared/game/minigames/minigames.js';
-import { getCoinsText, getInfoText, setGauge, showEndFrame } from './endGameHelper.js';
+import { closeEndGame, getCoinsText, getInfoText, setGauge, showEndFrame } from "./endGameHelper.js";
 import { SCENE_END_GAME } from '../../sceneNames.js';
 
 const TITLE_WIDTH = 530;
@@ -141,7 +141,6 @@ export class EndGameScene extends BaseScene {
 		// Setting global instances starts here
 		this.endView = {
 			frame: endFrame,
-			gauge: [endGaugeBar, endGaugeText],
 			gaugeBar: endGaugeBar,
 			gaugeText: endGaugeText,
 			title: endTitle,
@@ -177,7 +176,7 @@ export class EndGameScene extends BaseScene {
 				return;
 			}
 
-			this.closeEndGame();
+			closeEndGame(this);
 		});
 		// All interactive events end here
 
@@ -188,10 +187,5 @@ export class EndGameScene extends BaseScene {
 
 		showEndFrame(this, this.endFrame);
 		this.sceneManager.sendToTop(this.sys.settings.key);
-	}
-
-	closeEndGame() {
-		this.sceneManager.stop(this.sys.settings.key);
-		this.onClose();
 	}
 }

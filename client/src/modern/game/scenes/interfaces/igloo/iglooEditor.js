@@ -446,9 +446,9 @@ export class IglooEditorScene extends BaseScene {
 			closeIglooViewer(this);
 		});
 
-		this.iglooTabs.forEach((tab, idx) => {
+		this.iglooTabs.forEach((tab, index) => {
 			tab.on("pointerup", () => {
-				selectInventoryTab(this, idx);
+				selectInventoryTab(this, index);
 			});
 		});
 		// All interactive events end here

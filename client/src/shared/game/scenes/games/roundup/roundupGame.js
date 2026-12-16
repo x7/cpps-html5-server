@@ -1,46 +1,47 @@
 import Phaser from 'phaser';
 import levelData from '../../../gamedata/games/roundup/levels.json';
-import { hitMask, playSound, showScreen, toBoard, toScreen } from './roundupHelper.js';
+import { hitMask, showScreen, toBoard, toScreen } from './roundupHelper.js';
 
-const rules = levelData.rules;
+const { rules } = levelData;
+const FRAME_DURATION = 1000 / rules.frameRate;
+const MAX_FRAMES_PER_UPDATE = 5;
+const LAST_CLOCK_FRAME = 13;
+const FEET_ORIGIN = 0.83;
 const PET_DEPTH = 2;
 const MOVED_DEPTH = 3;
 
 export function startRound(scene) {
     clearPets(scene);
 
-    const roll = Math.random();
-    const set = levelData.sets.find(entry => roll > entry.above);
-    const kinds = Phaser.Utils.Array.Shuffle([...set.pets]);
-
-    scene.pets = kinds.map((kind, idx) => createPet(scene, kind, levelData.starts[idx], idx));
+    const colors = Phaser.Utils.Array.Shuffle([...Phaser.Utils.Array.GetRandom(levelData.groups)]);
+    scene.pets = colors.map((color, index) => createPet(scene, color, levelData.starts[index], index));
     scene.startTime = scene.time.now;
-    scene.tickAccumulator = 0;
+    scene.unplayedTime = 0;
     scene.playing = true;
 
     showScreen(scene, "game");
     updateScore(scene);
 }
 
-function createPet(scene, kind, start, idx) {
-    const data = levelData.pets[kind];
-    const sprite = scene.add.sprite(0, 0, "roundup", `pet${kind}_1_1`);
-    sprite.setOrigin(data.origin[0], data.origin[1]);
-    sprite.setDepth(PET_DEPTH + idx / 100);
+function createPet(scene, color, start, index) {
+    const { scaredDistance, speed } = levelData.puffles[color];
+    const sprite = scene.add.sprite(0, 0, "roundup", `${color}/still1/1`);
+    sprite.setOrigin(0.5, FEET_ORIGIN);
+    sprite.setDepth(PET_DEPTH + index / 100);
 
     const pet = {
-        kind: kind,
+        color: color,
         sprite: sprite,
-        x: start[0],
-        y: start[1],
-        distance: data.distance,
-        speed: data.speed,
-        frame: 1,
+        x: start.x,
+        y: start.y,
+        scaredDistance: scaredDistance,
+        speed: speed,
+        direction: 1,
         isCaptured: false,
         isEscaped: false
     };
     placePet(pet);
-    showFrame(pet, 1);
+    playMove(pet, "still");
 
     return pet;
 }
@@ -54,41 +55,52 @@ function clearPets(scene) {
 }
 
 function placePet(pet) {
-    const [x, y] = toScreen(pet.x, pet.y);
+    const { x, y } = toScreen(pet.x, pet.y);
     pet.sprite.setPosition(x, y);
 }
 
-function showFrame(pet, frame) {
-    pet.sprite.play(`roundup_pet${pet.kind}_${frame}`, true);
+function playMove({ sprite, color, direction }, move) {
+    sprite.play(`roundup_${color}_${move}${direction}`, true);
 }
 
-export function tick(scene) {
-    const pointer = scene.input.activePointer;
-    const [mouseX, mouseY] = toBoard(pointer.x, pointer.y);
+export function updateRound(scene, delta) {
+    if(!scene.playing) {
+        return;
+    }
 
+    scene.unplayedTime += delta;
+    for(let i = 0; i < MAX_FRAMES_PER_UPDATE && scene.playing && scene.unplayedTime >= FRAME_DURATION; i++) {
+        scene.unplayedTime -= FRAME_DURATION;
+        movePets(scene);
+    }
+}
+
+function movePets(scene) {
+    const pointer = scene.input.activePointer;
+    const mouse = toBoard(pointer.x, pointer.y);
     for(const pet of scene.pets) {
         if(!pet.isEscaped) {
-            movePet(scene, pet, mouseX, mouseY);
+            movePet(scene, pet, mouse);
         }
     }
 
     updateScore(scene);
 }
 
-function movePet(scene, pet, mouseX, mouseY) {
-    const dist = Phaser.Math.Distance.Between(mouseX, mouseY, pet.x, pet.y);
-    if(dist === 0 || dist >= pet.distance) {
-        showFrame(pet, pet.frame);
+function movePet(scene, pet, mouse) {
+    const distance = Phaser.Math.Distance.BetweenPoints(mouse, pet);
+    if(distance === 0 || distance >= pet.scaredDistance) {
+        playMove(pet, "still");
         return;
     }
 
-    const stepX = (mouseX - pet.x) / (dist / pet.speed);
-    const stepY = (mouseY - pet.y) / (dist / pet.speed);
+    const stepX = (mouse.x - pet.x) / (distance / pet.speed);
+    const stepY = (mouse.y - pet.y) / (distance / pet.speed);
     let nextX = pet.x - stepX;
     let nextY = pet.y - stepY;
 
-    pet.frame = findDirection(findAngle(mouseX, mouseY, pet.x, pet.y));
-    showFrame(pet, pet.frame + 8);
+    pet.direction = findDirection(findAngle(mouse, pet));
+    playMove(pet, "run");
 
     if(hitMask(scene, "wallMask", nextX, nextY)) {
         nextX = pet.x + stepX * 1.5;
@@ -104,7 +116,7 @@ function movePet(scene, pet, mouseX, mouseY) {
     if(nextX < 0 || nextX > rules.maxWidth || nextY < 0 || nextY > rules.maxHeight) {
         pet.sprite.visible = false;
         pet.isEscaped = true;
-        playSound(scene, "roundupEscape");
+        scene.sound.play("roundupEscape");
     }
 }
 
@@ -119,32 +131,24 @@ function updateCapture(scene, pet, x, y) {
     }
 
     pet.isCaptured = true;
-    playSound(scene, `roundupCapture${Math.round(Math.random() + 1)}`);
+    scene.sound.play(`roundupCapture${Math.round(Math.random() + 1)}`);
 }
 
-function findAngle(x1, y1, x2, y2) {
-    const angle = Math.trunc(Math.atan2(y2 - y1, x2 - x1) * 57.29577951308232 - 90);
-    if(angle < 0) {
-        return angle + 360;
-    }
+function findAngle(from, to) {
+    const angle = Math.trunc(Phaser.Math.RadToDeg(Phaser.Math.Angle.BetweenPoints(from, to)) - 90);
 
-    return angle;
+    return angle < 0 ? angle + 360 : angle;
 }
 
 function findDirection(angle) {
-    const dir = Math.round(angle / 45) + 1;
-    if(dir > 8) {
-        return 1;
-    }
-
-    return dir;
+    return Math.round(angle / 45) % 8 + 1;
 }
 
 function updateScore(scene) {
-    const escaped = scene.pets.filter(pet => pet.isEscaped).length;
-    const captured = scene.pets.filter(pet => pet.isCaptured).length;
+    const escaped = scene.pets.filter((pet) => pet.isEscaped).length;
+    const captured = scene.pets.filter((pet) => pet.isCaptured).length;
     const seconds = rules.totalSeconds - Math.floor((scene.time.now - scene.startTime) / 500);
-    const clockFrame = Math.min(Math.floor((rules.totalSeconds - seconds) / 10 + 1), 13);
+    const clockFrame = Math.min(Math.floor((rules.totalSeconds - seconds) / 10 + 1), LAST_CLOCK_FRAME);
 
     scene.escapedText.setText(String(escaped));
     scene.capturedText.setText(String(captured));

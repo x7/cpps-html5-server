@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_PLAZA, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -307,7 +308,7 @@ export class SnowFortsScene extends RoomScene {
 		const snowFortsStadiumTrigger = this.add.image(524, 340, "snowforts-hit-triggers", "snowFortsStadiumTrigger");
 		snowFortsStadiumTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "snow_forts_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "snow_forts_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([snowFortsWalkingTrigger, () => {
@@ -356,8 +357,8 @@ export class SnowFortsScene extends RoomScene {
 			}
 		});
 
-		this.events.on("snowball-land", (snowBallManager, snowball, x, y) => {
-			hitClockTarget(snowfortsClocktower, snowBallManager, snowball, x, y);
+		this.events.on("snowball-land", (snowballManager, snowball, x, y) => {
+			hitClockTarget(snowfortsClocktower, snowballManager, snowball, x, y);
 		});
 
 		this.events.once("shutdown", () => {

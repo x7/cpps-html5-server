@@ -2,8 +2,8 @@ import { ASSET_TYPES } from '../../../assets/assetTypes.js';
 import { BaseScene } from '../../baseScene.js';
 import { addButtonStates } from '../../buttonHelper.js';
 import levelData from '../../../gamedata/games/roundup/levels.json';
-import { ASSET_PATH, FONTS, STYLES, addHighlight, closeGame, createPetAnimations, readMasks, setupGame, showScreen } from './roundupHelper.js';
-import { startRound, tick } from './roundupGame.js';
+import { ASSET_PATH, FONTS, STYLES, addHighlight, createPetAnimations, readMasks, showScreen } from './roundupHelper.js';
+import { startRound, updateRound } from './roundupGame.js';
 
 export class PuffleRoundupScene extends BaseScene {
     constructor(sceneKey) {
@@ -37,14 +37,14 @@ export class PuffleRoundupScene extends BaseScene {
         this.pets = [];
         this.totalCoins = 0;
         this.playing = false;
-        this.tickAccumulator = 0;
+        this.unplayedTime = 0;
 
         createPetAnimations(this);
         readMasks(this);
 
         // bg
-        const bg = this.add.image(0, 0, "roundup", "bg");
-        bg.setOrigin(0, 0);
+        const background = this.add.image(0, 0, "roundup", "bg");
+        background.setOrigin(0, 0);
 
         // gameGroup
         const gameGroup = this.add.container(0, 0);
@@ -251,28 +251,18 @@ export class PuffleRoundupScene extends BaseScene {
         });
         // All interactive events end here
 
-        setupGame(this);
+        this.hideWorld();
         showScreen(this, "title");
         this.sceneManager.sendToTop(this.sceneKey);
     }
 
     closeGame() {
-        closeGame(this);
+        this.showWorld();
+
+        this.sceneManager.stop(this.sceneKey);
     }
 
     update(time, delta) {
-        if(!this.playing) {
-            return;
-        }
-
-        const tickTime = 1000 / levelData.rules.frameRate;
-        this.tickAccumulator += delta;
-
-        let steps = 0;
-        while(this.playing && this.tickAccumulator >= tickTime && steps < 5) {
-            this.tickAccumulator -= tickTime;
-            steps += 1;
-            tick(this);
-        }
+        updateRound(this, delta);
     }
 }

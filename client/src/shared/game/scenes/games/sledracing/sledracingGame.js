@@ -1,18 +1,24 @@
-import { HILLS, HILL_TILES } from "./sledracingData.js";
+import { drawPlayer, setArtFrame } from './sledracingArt.js';
+import { FINISH_GROUND, getGroundAt, getGroundHeight, getHill, getTileRows } from './sledracingHill.js';
+import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
 
-export const FRAME_MS = 1000 / 24;
+export const FRAME_DURATION = 1000 / 24;
 
 const MAX_SPEED = 20;
 const BOOST_SPEED = 60;
-const TURN_SPEED = 20;
+const TURN_DISTANCE = 20;
+const MAX_X = 180;
 const GRAVITY = 2;
-const DECAY = 0.95;
+const SPEED_DECAY = 0.95;
 const CRASH_DECAY = 0.9;
 const FINISH_DECAY = 0.75;
-const HILL_MAX = 18000;
-const START_X = [160, 120, 80, 40];
-const SLEDS = { 5021: 2, 5046: 3, 5047: 4 };
-const FINISH_TILE = 99;
+const LANE_WIDTH = 40;
+const MAX_PLAYERS = 4;
+const PLAIN_SLED = 1;
+const TOBOGGAN = 5021;
+const GREEN_RACING_SLED = 5046;
+const PINK_RACING_SLED = 5047;
+const SLEDS = { [TOBOGGAN]: 2, [GREEN_RACING_SLED]: 3, [PINK_RACING_SLED]: 4 };
 
 const CODE_FINISH = 0;
 const CODE_CRASH = 1;
@@ -20,55 +26,48 @@ const CODE_JUMP = 2;
 const CODE_MOVE = 100;
 const CODE_SPEED = 400;
 
-const SPEED_TABLE = buildSpeedTable();
+const ART_STRAIGHT = 1;
+const ART_RIGHT = 2;
+const ART_LEFT = 3;
+const ART_JUMP = 4;
+const ART_CRASH = 5;
+
+const BOOST_SPEEDS = Array.from({ length: BOOST_SPEED }, (_, frame) => BOOST_SPEED * SPEED_DECAY ** (frame + 1));
 
 const HAZARDS = {
-    100: hitFinish,
-    110: hitCrash,
-    120: hitIce,
-    130: hitSlow
+    [FINISH_GROUND]: hitFinish,
+    X: hitObstacle,
+    I: hitIce
 };
 
-function buildSpeedTable() {
-    const ret = [];
-    let speed = BOOST_SPEED;
-    for(let i = 0; i < BOOST_SPEED; i++) {
-        speed *= DECAY;
-        ret.push(speed);
-    }
-
-    return ret;
-}
-
-export function createRace(waddle, seat, list, sendMove) {
-    const hill = HILLS[waddle] ?? HILLS[103];
-    const players = list.map((info, idx) => ({
+export function createRace(waddle, seat, playerList, sendMove) {
+    const hill = getHill(waddle);
+    const players = playerList.map((info, index) => ({
+        seat: index,
         name: info.displayName,
-        colour: info.color,
-        sled: SLEDS[info.hand] ?? 1,
+        color: info.color,
+        sled: SLEDS[info.hand] ?? PLAIN_SLED,
         isFinished: false,
         isStopped: false,
         isCrashed: false,
         isJumping: false,
-        s: 0,
-        h: 0,
-        m: 0,
-        x: START_X[idx],
-        x2: 0,
+        speed: 0,
+        height: 0,
+        fallSpeed: 0,
+        x: (MAX_PLAYERS - index) * LANE_WIDTH,
+        lastX: 0,
         y: 0
     }));
 
     return {
         hill: hill,
-        map: hill.flatMap((id) => HILL_TILES[id]),
+        ground: hill.flatMap(getTileRows),
         players: players,
-        me: players[seat],
-        seat: seat,
+        myPlayer: players[seat],
         sendMove: sendMove,
-        finishlist: [],
-        currentx: 0,
-        currentTile: 0,
-        lastTiley: 0,
+        sentX: 0,
+        nextTile: 0,
+        lastTileRow: 0,
         currentTime: 0,
         lastTime: 0,
         startTime: 0,
@@ -78,14 +77,6 @@ export function createRace(waddle, seat, list, sendMove) {
     };
 }
 
-export function getTileId(race, n) {
-    return race.hill[n];
-}
-
-export function isFinishTile(id) {
-    return id === FINISH_TILE;
-}
-
 export function startRace(race) {
     race.started = true;
     race.startTime = race.currentTime;
@@ -93,110 +84,81 @@ export function startRace(race) {
 }
 
 export function turn(race, keys) {
-    const me = race.me;
-    if(!race.started || race.over || me.isCrashed || me.isJumping) {
+    const { myPlayer } = race;
+    if(!race.started || race.over || myPlayer.isCrashed || myPlayer.isJumping) {
         return;
     }
 
-    me.x = Math.min(180, Math.max(0, me.x + getTurn(keys) * TURN_SPEED));
-    if(race.currentx === me.x) {
-        return;
+    myPlayer.x = Math.min(MAX_X, Math.max(0, myPlayer.x + getDirection(keys) * TURN_DISTANCE));
+    if(race.sentX !== myPlayer.x) {
+        race.sentX = myPlayer.x;
+        sendCode(race, myPlayer.x + CODE_MOVE);
     }
-
-    race.currentx = me.x;
-    send(race, me.x + CODE_MOVE);
 }
 
-function getTurn(keys) {
-    if(keys.has(39) || keys.has(38)) {
+function getDirection(keys) {
+    if(keys.has(RIGHT) || keys.has(UP)) {
         return 1;
     }
 
-    if(keys.has(37) || keys.has(40)) {
-        return -1;
-    }
-
-    return 0;
+    return keys.has(LEFT) || keys.has(DOWN) ? -1 : 0;
 }
 
-export function tick(scene) {
-    const race = scene.race;
-    race.currentTime += FRAME_MS;
+export function moveRace(scene) {
+    const { race } = scene;
+    race.currentTime += FRAME_DURATION;
     race.gameTime = race.currentTime - race.startTime;
-    race.players.forEach((player, n) => {
+    for(const player of race.players) {
         if(!race.over) {
-            movePlayer(scene, player, n);
+            movePlayer(scene, player);
         }
-    });
+    }
 
     race.lastTime = race.currentTime;
 }
 
-export function updateTiles(scene) {
-    const race = scene.race;
-    const tiley = Math.round(race.me.y / 200);
-    if(race.lastTiley >= tiley) {
+function movePlayer(scene, player) {
+    const { race } = scene;
+    const speed = getSpeed(scene, player);
+    if(player.isStopped || race.over) {
         return;
     }
 
-    race.lastTiley = tiley;
-    scene.addTile(race.currentTile);
-    scene.removeTile(race.currentTile - 6);
-    race.currentTile++;
-}
-
-function movePlayer(scene, player, n) {
-    const speed = getSpeed(scene, player, n);
-    if(player.isStopped || scene.race.over) {
-        return;
-    }
-
-    const race = scene.race;
-    player.s = speed;
+    player.speed = speed;
     player.y = Math.round(player.y + (race.currentTime - race.lastTime) / 40 * speed);
 
-    const col = Math.round(player.x / 20);
     const row = Math.round(player.y / 20);
-    const ground = getGround(race, player, row, col);
-    const shadow = ground > 90 ? applyHazard(scene, player, n, ground) : applyHeight(race, player, ground);
-
+    const ground = getGroundAt(race.ground, player, row);
+    const shadowHeight = HAZARDS[ground] == null ? applyGround(race, player, getGroundHeight(ground)) : applyHazard(scene, player, ground);
     if(!player.isCrashed) {
-        scene.setArtFrame(n, getArtFrame(player));
+        setArtFrame(scene, player, getArtFrame(player));
     }
 
-    player.x2 = player.x;
-    scene.drawPlayer(n, row, shadow);
+    player.lastX = player.x;
+    drawPlayer(scene, player, row, shadowHeight);
 }
 
-function getSpeed(scene, player, n) {
-    const speed = player.s;
+function getSpeed(scene, player) {
+    const { speed } = player;
     if(player.isFinished) {
-        return finishSpeed(scene, player, speed * FINISH_DECAY);
+        return getFinishSpeed(scene, player, speed * FINISH_DECAY);
     }
 
     if(player.isCrashed) {
-        return crashSpeed(scene, player, n, speed * CRASH_DECAY);
+        return getCrashSpeed(scene, player, speed * CRASH_DECAY);
     }
 
-    if(speed < MAX_SPEED) {
-        return Math.min(speed + GRAVITY, MAX_SPEED);
-    }
-
-    if(speed > MAX_SPEED) {
-        return Math.max(speed * DECAY, MAX_SPEED);
-    }
-
-    return MAX_SPEED;
+    return speed < MAX_SPEED ? Math.min(speed + GRAVITY, MAX_SPEED) : Math.max(speed * SPEED_DECAY, MAX_SPEED);
 }
 
-function finishSpeed(scene, player, speed) {
+function getFinishSpeed(scene, player, speed) {
     if(speed >= 1) {
         return speed;
     }
 
-    if(player === scene.race.me && !player.isStopped) {
+    if(player === scene.race.myPlayer && !player.isStopped) {
         scene.race.over = true;
-        scene.gameOver();
+        finishGame(scene);
     }
 
     player.isStopped = true;
@@ -204,143 +166,107 @@ function finishSpeed(scene, player, speed) {
     return 0;
 }
 
-function crashSpeed(scene, player, n, speed) {
+function finishGame(scene) {
+    scene.time.delayedCall(0, () => {
+        scene.ended = true;
+        scene.sendGameOver(0, scene.room);
+    });
+}
+
+function getCrashSpeed(scene, player, speed) {
     if(speed >= 1) {
         return speed;
     }
 
     player.isCrashed = false;
-    scene.setArtFrame(n, 1);
+    setArtFrame(scene, player, ART_STRAIGHT);
 
     return 0;
 }
 
-function getGround(race, player, row, col) {
-    if(player.y > HILL_MAX) {
-        return 100;
-    }
+function applyHazard(scene, player, ground) {
+    HAZARDS[ground](scene, player);
 
-    return (race.map[row]?.[col] ?? 0) * 10;
+    return player.height;
 }
 
-function applyHazard(scene, player, n, ground) {
-    const hazard = HAZARDS[ground];
-    if(hazard != null) {
-        player.h = hazard(scene, player, n);
-    }
-
-    return player.h;
-}
-
-function applyHeight(race, player, ground) {
-    if(player.h <= ground) {
+function applyGround(race, player, ground) {
+    if(player.height <= ground) {
         player.isJumping = false;
-        player.m = 0;
-        player.h = ground;
+        player.fallSpeed = 0;
+        player.height = ground;
 
         return ground;
     }
 
-    if(player === race.me && !player.isJumping) {
-        send(race, CODE_JUMP);
+    if(player === race.myPlayer && !player.isJumping) {
+        sendCode(race, CODE_JUMP);
     }
 
     player.isJumping = true;
-    player.m += GRAVITY;
-    player.h -= player.m;
+    player.fallSpeed += GRAVITY;
+    player.height -= player.fallSpeed;
 
     return ground;
 }
 
-function hitFinish(scene, player) {
-    const race = scene.race;
-    if(player.isFinished) {
-        return player.h;
+function hitFinish({ race }, player) {
+    if(player === race.myPlayer && !player.isFinished) {
+        sendCode(race, CODE_FINISH);
     }
 
-    if(player === race.me) {
-        send(race, CODE_FINISH);
-    }
-
-    race.finishlist.push(player.name);
     player.isFinished = true;
-
-    return player.h;
 }
 
-function hitCrash(scene, player, n) {
-    const race = scene.race;
-    if(player !== race.me || player.isCrashed) {
-        return player.h;
+function hitObstacle(scene, player) {
+    const { race } = scene;
+    if(player === race.myPlayer && !player.isCrashed) {
+        crashPlayer(scene, player);
+        sendCode(race, CODE_CRASH);
     }
+}
 
-    player.s = MAX_SPEED;
+function crashPlayer(scene, player) {
+    player.speed = MAX_SPEED;
     player.isCrashed = true;
-    scene.setArtFrame(n, 5);
-    send(race, CODE_CRASH);
-
-    return player.h;
+    setArtFrame(scene, player, ART_CRASH);
 }
 
-function hitIce(scene, player) {
-    const race = scene.race;
-    if(player !== race.me) {
-        return player.h;
+function hitIce({ race }, player) {
+    if(player === race.myPlayer) {
+        player.speed = BOOST_SPEED;
+        sendCode(race, BOOST_SPEED + CODE_SPEED);
+    }
+}
+
+function getArtFrame({ x, lastX, isJumping }) {
+    if(x !== lastX) {
+        return x < lastX ? ART_LEFT : ART_RIGHT;
     }
 
-    player.s = BOOST_SPEED;
-    send(race, player.s + CODE_SPEED);
-
-    return player.h;
+    return isJumping ? ART_JUMP : ART_STRAIGHT;
 }
 
-function hitSlow(scene, player) {
-    const race = scene.race;
-    if(player !== race.me) {
-        return player.h;
-    }
-
-    player.s = 10;
-    send(race, player.s + CODE_SPEED);
-
-    return 10;
+function sendCode(race, code) {
+    race.sendMove(code, race.myPlayer.y, race.gameTime);
 }
 
-function getArtFrame(player) {
-    if(player.x < player.x2) {
-        return 3;
-    }
-
-    if(player.x > player.x2) {
-        return 2;
-    }
-
-    return player.isJumping ? 4 : 1;
-}
-
-function send(race, code) {
-    race.sendMove(code, race.me.y, race.gameTime);
-}
-
-export function receiveMove(scene, packet) {
-    const race = scene.race;
-    const player = race.players[packet.seat];
-    if(player == null || player === race.me) {
+export function receiveMove(scene, { seat, code, y, time }) {
+    const { race } = scene;
+    const player = race.players[seat];
+    const isAlreadyFinished = code === CODE_FINISH && player?.isFinished;
+    if(player == null || player === race.myPlayer || isAlreadyFinished) {
         return;
     }
 
-    const diff = (race.gameTime - packet.time) * 0.024;
-    const y = packet.y + diff * MAX_SPEED;
-    const code = packet.code;
+    const missedFrames = (race.gameTime - time) * 0.024;
+    player.y = y + missedFrames * MAX_SPEED;
     if(code === CODE_FINISH) {
-        remoteFinish(race, player, y);
-        return;
+        player.isFinished = true;
     }
 
     if(code === CODE_CRASH) {
-        player.s = MAX_SPEED;
-        player.isCrashed = true;
-        scene.setArtFrame(packet.seat, 5);
+        crashPlayer(scene, player);
     }
 
     if(code > CODE_JUMP && code < CODE_SPEED) {
@@ -348,22 +274,6 @@ export function receiveMove(scene, packet) {
     }
 
     if(code >= CODE_SPEED) {
-        player.s = SPEED_TABLE[diff] ?? MAX_SPEED;
+        player.speed = BOOST_SPEEDS[missedFrames] ?? MAX_SPEED;
     }
-
-    player.y = y;
-}
-
-function remoteFinish(race, player, y) {
-    if(player.isFinished) {
-        return;
-    }
-
-    race.finishlist.push(player.name);
-    player.isFinished = true;
-    player.y = y;
-}
-
-export function getProgressX(race, player) {
-    return player.y / 180 * (race.map.length / 300);
 }

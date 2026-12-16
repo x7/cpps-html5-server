@@ -1,0 +1,28 @@
+<configuration>
+    <conversionRule conversionWord="logColor" class="org.awesome.util.LogColor"/>
+
+    <timestamp key="START_TIME" datePattern="HH-mm-ss" timeReference="contextBirth"/>
+
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%gray(%d{HH:mm:ss}) %logColor(%-5level [%logger{0}]) %replace(%msg){'[\r\n]+', ' '}%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>logs/%d{yyyy-MM-dd}/${START_TIME}_port${SERVER_PORT:-8080}_part%i.log</fileNamePattern>
+            <maxFileSize>20MB</maxFileSize>
+            <maxHistory>7</maxHistory>
+            <totalSizeCap>500MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%logger{0}] %replace(%msg){'[\r\n]+', ' '}%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>

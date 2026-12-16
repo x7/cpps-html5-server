@@ -8,7 +8,6 @@ export function receiveStopAnimationPacket(response) {
         return;
     }
 
-    // still walking, the move finishing will stop it
     const scene = getSceneManager().getCurrentScene();
     if(scene.movementManager != null && scene.movementManager.isMoving(player)) {
         return;

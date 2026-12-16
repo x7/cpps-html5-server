@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_ROOM_MINE_SHACK, SCENE_ROOM_RECYCLING_PLANT } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -454,7 +455,7 @@ export class RecyclingPlantScene extends RoomScene {
 		// ecoWalkingTrigger
 		const ecoWalkingTrigger = this.add.image(760, 355.5, "eco_walking_trigger");
 		ecoWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 355.5, "eco_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 355.5, "eco_walking_trigger");
 
 		// ecoShackExit
 		const ecoShackExit = this.add.image(30.9, 469.6, "eco", "DefineSprite_756");

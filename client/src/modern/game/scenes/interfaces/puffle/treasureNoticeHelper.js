@@ -1,38 +1,25 @@
 import { getSceneManager } from "../../../../main";
-import { loadClothingTexture } from "../../../penguin/penguinClothing";
-import { getCareIconFrame, TREASURE_CLOTHING, TREASURE_COINS, TREASURE_FOOD, TREASURE_FURNITURE } from "../../../puffles/puffleHelper";
+import { loadClothingTexture } from "../../../../../shared/game/penguin/clothingHelper.js";
+import { getCareIconFrame, TREASURE_COINS, TREASURE_FOOD, TREASURE_FURNITURE } from "../../../puffles/puffleHelper";
 import { SCENE_INTERFACE_TREASURE_NOTICE } from "../../sceneNames";
 
-const NOTICE = {
-    x: 721,
-    hiddenY: -160,
-    frameTime: 1000 / 24,
-    showDelay: 1000,
-    dropAt: 5,
-    dropFrames: 7,
-    sparklesAt: 12,
-    fadeAt: 113,
-    fadeFrames: 20,
-    sparklesStart: 2,
-    sparklesLoop: 21,
-    sparklesEnd: 40
-};
+const TEXTURE = "treasurenotice";
+const NOTICE_X = 721;
+const NOTICE_HEIGHT = 160;
 
-const TEXTS = {
-    title: { x: 979.8, y: 23.2, font: "cpBurbankSmallItal", size: 26, color: "#644314", width: 384 },
-    item: { x: 979.8, y: 57.2, font: "cpBurbankSmallBoldItal", size: 22, color: "#644314", width: 384 },
-    coins: { x: 1004.2, y: 34.7, font: "cpBurbankSmallBoldItal", size: 22, color: "#000000", width: 352.6 }
-};
+const DROP_DELAY = 1200;
+const DROP_TIME = 300;
+const SPARKLES_DELAY = 1500;
+const FADE_DELAY = 5700;
+const FADE_TIME = 850;
 
-const ICONS = {
-    [TREASURE_FOOD]: { path: "assets/puffles/careicons", x: 831.9, y: 23.9, scale: 0.75, origin: 0 },
-    [TREASURE_FURNITURE]: { prefix: "furniture_icons_", path: "assets/furniture/icons", x: 871.9, y: 73.9, scale: 1.1, origin: 0.5 },
-    [TREASURE_CLOTHING]: { prefix: "icons_", path: "assets/clothing/icons", x: 871.9, y: 73.9, scale: 1.1, origin: 0.5 }
-};
+const TITLE_STYLE = { fontFamily: "cpBurbankSmallItal", fontSize: "26px", color: "#644314", wordWrap: { width: 384 } };
+const ITEM_STYLE = { fontFamily: "cpBurbankSmallBoldItal", fontSize: "22px", color: "#644314", wordWrap: { width: 384 } };
+const COINS_STYLE = { fontFamily: "cpBurbankSmallBoldItal", fontSize: "22px", color: "#000000", wordWrap: { width: 353 } };
 
 export function showTreasureNotice(packet) {
     const sceneManager = getSceneManager();
-    const data = { launchScene: true, packet: packet };
+    const data = { launchScene: true, packet };
     if(sceneManager.isActive(SCENE_INTERFACE_TREASURE_NOTICE)) {
         sceneManager.restart(SCENE_INTERFACE_TREASURE_NOTICE, data);
         return;
@@ -42,103 +29,95 @@ export function showTreasureNotice(packet) {
 }
 
 export function createTreasureNotice(scene) {
-    const packet = scene.packet;
-    const notice = scene.add.container(0, NOTICE.hiddenY);
-    if(packet.treasure === TREASURE_COINS) {
-        notice.add(addFrame(scene, "coins"));
-        notice.add(addText(scene, TEXTS.coins, `${packet.puffleName} found ${packet.quantity} coins!`));
-        scene.time.delayedCall(NOTICE.showDelay, () => playNotice(scene, notice, null));
+    if(scene.packet.treasure === TREASURE_COINS) {
+        showCoinsNotice(scene);
         return;
     }
 
-    const badge = addFrame(scene, "badge");
-    badge.visible = packet.member;
-    const sparkles = addFrame(scene, "sparkles/1");
-    notice.add([
-        addFrame(scene, "item"),
-        badge,
-        sparkles,
-        addText(scene, TEXTS.title, "Puffle Treasure"),
-        addText(scene, TEXTS.item, `${packet.name} was added to your inventory!`)
-    ]);
-
-    loadNoticeIcon(scene, notice, packet, () => {
-        scene.time.delayedCall(NOTICE.showDelay, () => playNotice(scene, notice, sparkles));
-    });
+    showItemNotice(scene);
 }
 
-function loadNoticeIcon(scene, notice, packet, callback) {
-    const icon = getNoticeIcon(packet);
-    loadClothingTexture(scene, icon.key, icon.url, icon.path, () => {
+function showCoinsNotice(scene) {
+    const { puffleName, quantity } = scene.packet;
+    const notice = scene.add.container(0, -NOTICE_HEIGHT, [
+        addNoticeImage(scene, "coins"),
+        scene.add.text(1004, 35, `${puffleName} found ${quantity} coins!`, COINS_STYLE)
+    ]);
+    playNotice(scene, notice);
+}
+
+function showItemNotice(scene) {
+    const { packet } = scene;
+    const badge = addNoticeImage(scene, "badge");
+    badge.visible = packet.member;
+
+    const sparkles = addNoticeImage(scene, "sparkles/1");
+    const notice = scene.add.container(0, -NOTICE_HEIGHT, [
+        addNoticeImage(scene, "item"),
+        badge,
+        sparkles,
+        scene.add.text(980, 23, "Puffle Treasure", TITLE_STYLE),
+        scene.add.text(980, 57, `${packet.name} was added to your inventory!`, ITEM_STYLE)
+    ]);
+
+    const icon = getIcon(packet);
+    loadClothingTexture(scene, icon.key, `${icon.path}/${icon.file}.json`, icon.path, () => {
         if(!notice.active) {
             return;
         }
 
         const image = scene.add.image(icon.x, icon.y, icon.key, icon.frame);
-        image.setOrigin(icon.origin);
         image.setScale(icon.scale);
         notice.addAt(image, 1);
-        callback();
+        playNotice(scene, notice);
+        scene.time.delayedCall(SPARKLES_DELAY, () => playSparkles(sparkles));
     });
 }
 
-function getNoticeIcon(packet) {
-    const icon = ICONS[packet.treasure];
-    if(packet.treasure === TREASURE_FOOD) {
-        return { ...icon, key: "careicons", url: `${icon.path}/careicons.json`, frame: getCareIconFrame(packet.asset) };
+function getIcon({ treasure, item, asset }) {
+    if(treasure === TREASURE_FOOD) {
+        return { key: "careicons", path: "assets/puffles/careicons", file: "careicons", frame: getCareIconFrame(asset), x: 884, y: 76, scale: 0.75 };
     }
 
-    return { ...icon, key: `${icon.prefix}${packet.item}`, url: `${icon.path}/${packet.item}.json`, frame: `icons/${packet.item}` };
+    const itemIcon = { file: item, frame: `icons/${item}`, x: 872, y: 74, scale: 1.1 };
+    if(treasure === TREASURE_FURNITURE) {
+        return { ...itemIcon, key: `furniture_icons_${item}`, path: "assets/furniture/icons" };
+    }
+
+    return { ...itemIcon, key: `icons_${item}`, path: "assets/clothing/icons" };
 }
 
-function playNotice(scene, notice, sparkles) {
-    scene.tweens.add({
-        targets: notice,
-        y: 0,
-        delay: NOTICE.dropAt * NOTICE.frameTime,
-        duration: NOTICE.dropFrames * NOTICE.frameTime,
-        ease: "Quad.easeOut"
-    });
-
+function playNotice(scene, notice) {
+    scene.tweens.add({ targets: notice, y: 0, delay: DROP_DELAY, duration: DROP_TIME, ease: "Quad.easeOut" });
     scene.tweens.add({
         targets: notice,
         alpha: 0,
-        delay: NOTICE.fadeAt * NOTICE.frameTime,
-        duration: NOTICE.fadeFrames * NOTICE.frameTime,
+        delay: FADE_DELAY,
+        duration: FADE_TIME,
         ease: "Quad.easeIn",
         onComplete: () => scene.sceneManager.stop(SCENE_INTERFACE_TREASURE_NOTICE)
     });
-
-    if(sparkles != null) {
-        scene.time.delayedCall(NOTICE.sparklesAt * NOTICE.frameTime, () => playSparkles(scene, sparkles));
-    }
 }
 
-function playSparkles(scene, sparkles) {
-    let idx = NOTICE.sparklesStart;
-    sparkles.setFrame(`treasurenotice/sparkles/${idx}`);
-    scene.time.addEvent({
-        delay: NOTICE.frameTime,
-        loop: true,
-        callback: () => {
-            idx = idx >= NOTICE.sparklesEnd ? NOTICE.sparklesLoop : idx + 1;
-            sparkles.setFrame(`treasurenotice/sparkles/${idx}`);
-        }
+function playSparkles(sparkles) {
+    createSparklesAnimation(sparkles, "start", { start: 2, end: 20 }, 0);
+    createSparklesAnimation(sparkles, "loop", { start: 21, end: 40 }, -1);
+    sparkles.play("start");
+    sparkles.chain("loop");
+}
+
+function createSparklesAnimation(sparkles, key, { start, end }, repeat) {
+    sparkles.anims.create({
+        key,
+        frames: sparkles.anims.generateFrameNames(TEXTURE, { prefix: "treasurenotice/sparkles/", start, end }),
+        frameRate: 24,
+        repeat
     });
 }
 
-function addFrame(scene, frame) {
-    const image = scene.add.image(NOTICE.x, 0, "treasurenotice", `treasurenotice/${frame}`);
+function addNoticeImage(scene, frame) {
+    const image = scene.add.sprite(NOTICE_X, 0, TEXTURE, `treasurenotice/${frame}`);
     image.setOrigin(0, 0);
 
     return image;
-}
-
-function addText(scene, style, text) {
-    return scene.add.text(style.x, style.y, text, {
-        fontFamily: style.font,
-        fontSize: `${style.size}px`,
-        color: style.color,
-        wordWrap: { width: style.width }
-    });
 }

@@ -2,20 +2,12 @@ import { SceneManager as BaseSceneManager } from "../../../shared/game/scenes/sc
 import { classScenes } from "./sceneClasses.js";
 import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_TREASURE_NOTICE, SCENE_LOADING, SCENE_LOADING_POPUP } from "./sceneNames.js";
 import { needsLoadingPopup } from "./loading/loadingpopup/loadingPopupHelper.js";
-import eventEmitter from "../../util/eventEmitter.js";
-import { RoomScene } from "./world/rooms/RoomScene.js";
 
 const PASS_THROUGH_SCENES = [SCENE_INTERFACE, SCENE_INTERFACE_CHAT_LOG, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_QUICK_CHAT, SCENE_INTERFACE_PLAYER_CARD, SCENE_INTERFACE_FRIENDS, SCENE_IGLOO_EDITOR, SCENE_INTERFACE_TREASURE_NOTICE];
 
 export class SceneManager extends BaseSceneManager {
     constructor(game) {
         super(game, classScenes, SCENE_LOADING);
-    }
-
-    onStop(scene) {
-        if(scene instanceof RoomScene) {
-            eventEmitter.emitEvent("sceneShutDown");
-        }
     }
 
     onLaunch(scene, sceneId) {

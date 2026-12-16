@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_INTERFACE_NEWS_ARCHIVE, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { addHint } from '../../../hintHelper.js';
@@ -125,7 +126,7 @@ export class BoilerRoomScene extends RoomScene {
 		// boilerWalkingTrigger
 		const boilerWalkingTrigger = this.add.image(760, 459, "boiler_walking_trigger");
 		boilerWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 459, "boiler_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 459, "boiler_walking_trigger");
 
 		// boilerDanceExit
 		const boilerDanceExit = this.add.image(937.1208, 500.0895, "boiler", "DefineSprite_26");
@@ -239,7 +240,7 @@ export class BoilerRoomScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("boiler_music");
+		playMusic(this, "boiler_music");
 
 		super.createContent(780, 700);
 	}

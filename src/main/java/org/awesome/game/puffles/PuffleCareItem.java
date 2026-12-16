@@ -1,6 +1,5 @@
 package org.awesome.game.puffles;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -42,7 +41,7 @@ public record PuffleCareItem(int id, String name, int cost, int quantity, int ro
         return new PuffleCareItem(id, name, TOY_COST, 1, id, true, SUPER_PLAY, puffleType);
     }
 
-    public static PuffleCareItem byRoot(int rootId) {
+    public static PuffleCareItem findByRoot(int rootId) {
         return ITEMS.values().stream().filter(item -> item.rootId() == rootId).findFirst().orElse(null);
     }
 
@@ -54,12 +53,7 @@ public record PuffleCareItem(int id, String name, int cost, int quantity, int ro
         return action.equals(careAction) && (puffleType == ANY_PUFFLE || puffleType == type);
     }
 
-    public Map<String, Object> toResponse() {
-        Map<String, Object> ret = new HashMap<>();
-        ret.put("id", id);
-        ret.put("name", name);
-        ret.put("cost", cost);
-
-        return ret;
+    public Map<String, Object> toMap() {
+        return Map.of("id", id, "name", name, "cost", cost);
     }
 }

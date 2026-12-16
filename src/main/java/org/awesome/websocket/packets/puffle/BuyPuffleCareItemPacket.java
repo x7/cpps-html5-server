@@ -2,18 +2,16 @@ package org.awesome.websocket.packets.puffle;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
-import org.awesome.game.puffles.PuffleManager;
-import org.awesome.game.world.GameWorld;
+import org.awesome.game.puffles.PuffleShop;
+import org.awesome.websocket.packets.Packet;
+import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-
-import java.util.Map;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.BUY_PUFFLE_CARE_ITEM, old = true, modern = false)
-public class BuyPuffleCareItemPacket extends PufflePacket {
+public class BuyPuffleCareItemPacket implements PacketHandler {
     @Override
-    protected void handle(GameWorld world, int userId, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        PuffleManager.buyCareItem(world, userId, username, data, messagingTemplate);
+    public void handle(Packet packet) {
+        PuffleShop.buyCareItem(packet);
     }
 }

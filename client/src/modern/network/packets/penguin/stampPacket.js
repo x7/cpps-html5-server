@@ -2,15 +2,14 @@ import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { getColorTint } from "../../../game/penguin/penguinClothing";
 import { getOpenScene } from "../../../game/scenes/sceneHelper";
 import { SCENE_INTERFACE, SCENE_INTERFACE_STAMP_BOOK } from "../../../game/scenes/sceneNames";
-import { findStamp, setOwnedStamps, showRecentStamps } from "../../../../shared/game/scenes/stampbook/stampbookHelper.js";
+import { isSameUsername } from "../../../../shared/game/penguin/displayNames.js";
+import { showRecentStamps } from "../../../../shared/game/scenes/stampbook/recentStamps.js";
+import { setOwnedStamps } from "../../../../shared/game/scenes/stampbook/stampbookHelper.js";
+import { findStamp } from "../../../../shared/game/scenes/stampbook/stampCounts.js";
 import { queueStampEarned } from "../../../../shared/game/scenes/stampbook/stampEarnedHelper.js";
 import stampsData from "../../../game/gamedata/interfaces/stamps.json";
 import { PACKET_GET_RECENT_STAMPS, PACKET_GET_STAMPS } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
-
-function isUser(a, b) {
-    return a?.toLowerCase() === b?.toLowerCase();
-}
 
 export function sendGetStampsPacket(username) {
     sendGatewayPacket(PACKET_GET_STAMPS, { "target": username });
@@ -33,12 +32,12 @@ export function receiveStampEarnedPacket(response) {
 export function receiveStampsPacket(response) {
     const packet = parsePacket(response.body);
     const client = ClientPenguin.getClient();
-    if(isUser(packet.username, client.getUsername())) {
+    if(isSameUsername(packet.username, client.getUsername())) {
         client.setStamps(packet.stamps);
     }
 
     const book = getOpenScene(SCENE_INTERFACE_STAMP_BOOK);
-    if(book != null && isUser(book.username, packet.username)) {
+    if(book != null && isSameUsername(book.username, packet.username)) {
         setOwnedStamps(book, packet.stamps);
     }
 }
@@ -56,7 +55,7 @@ export function receiveRecentStampsPacket(response) {
 export function loadStampBook(scene) {
     const client = ClientPenguin.getClient();
     scene.polaroidTint = getColorTint(client.getColor());
-    if(!isUser(scene.username, client.getUsername())) {
+    if(!isSameUsername(scene.username, client.getUsername())) {
         setOwnedStamps(scene, []);
         sendGetStampsPacket(scene.username);
 

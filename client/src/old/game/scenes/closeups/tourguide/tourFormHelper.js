@@ -30,7 +30,10 @@ export function getStartScreen() {
 }
 
 export function refreshTourForm() {
-    getOpenScene(SCENE_FORM_TOUR_GUIDE)?.refreshStart();
+    const scene = getOpenScene(SCENE_FORM_TOUR_GUIDE);
+    if(scene?.screen === "start") {
+        showScreen(scene, getStartScreen());
+    }
 }
 
 export function showScreen(scene, screen) {
@@ -62,9 +65,9 @@ function startQuiz(scene) {
 
 function pickQuestion(scene) {
     const left = [];
-    for(let idx = 1; idx <= scene.quizData.length; idx++) {
-        if(!scene.answered.includes(idx)) {
-            left.push(idx);
+    for(let index = 1; index <= scene.quizData.length; index++) {
+        if(!scene.answered.includes(index)) {
+            left.push(index);
         }
     }
 
@@ -76,8 +79,8 @@ function showQuestion(scene, question) {
     scene.question = question;
     scene.questionImage.setFrame(`quiz/${question}`);
 
-    scene.answerButtons.forEach((button, idx) => {
-        const answer = answers[idx];
+    scene.answerButtons.forEach((button, index) => {
+        const answer = answers[index];
         button.setVisible(answer != null);
         if(answer == null) {
             return;
@@ -88,8 +91,8 @@ function showQuestion(scene, question) {
     });
 }
 
-export function answerQuestion(scene, idx) {
-    if(scene.quizData[scene.question - 1][idx].correct) {
+export function answerQuestion(scene, index) {
+    if(scene.quizData[scene.question - 1][index].correct) {
         scene.correct++;
     }
 

@@ -1,8 +1,17 @@
 package org.awesome;
 
+import org.awesome.database.Database;
+import org.awesome.game.world.ServerStatus;
 import org.awesome.preflight.ConfigCheck;
 import org.awesome.preflight.DatabaseCheck;
-import org.awesome.websocket.packets.PacketRegistry;
+import org.awesome.preflight.GameDataCheck;
+import org.awesome.preflight.PacketCheck;
+import org.awesome.preflight.PortCheck;
+import org.awesome.preflight.ProductionCheck;
+import org.awesome.util.LogCleaner;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
+import org.awesome.websocket.ServerRelay;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
@@ -11,31 +20,28 @@ public class Main {
     public static String environment = "development";
 
     public static void main(String[] args) {
-        String env = System.getenv("CPPS_ENVIRONMENT");
-        if(env != null && !env.isBlank()) {
-            environment = env;
-        }
+        LogCleaner.deleteOldLogs();
 
-        // first check config
-        if(!ConfigCheck.checkConfig()) {
+        boolean ready = ConfigCheck.checkConfig()
+            && PortCheck.checkPort()
+            && GameDataCheck.checkGameData()
+            && PacketCheck.checkPackets()
+            && DatabaseCheck.checkDatabase();
+
+        if(!ready) {
+            Logger.log(LogType.ERROR, "The preflight checks failed, the server was not started");
             System.exit(1);
         }
 
-        // second check database
-        if(!DatabaseCheck.checkDatabase()) {
-            System.exit(1);
-        }
-
-        // third load all game data
-
-        // register packets before anyone can connect
-        PacketRegistry.registerPackets();
-
-        // start application
-        startSpringApplication(args);
+        ProductionCheck.showWarnings();
+        ServerStatus.start();
+        ServerRelay.start();
+        SpringApplication.getShutdownHandlers().add(Main::stop);
+        SpringApplication.run(Main.class, args);
     }
 
-    public static void startSpringApplication(String[] args) {
-        SpringApplication.run(Main.class, args);
+    private static void stop() {
+        ServerStatus.stop();
+        Database.disconnect();
     }
 }

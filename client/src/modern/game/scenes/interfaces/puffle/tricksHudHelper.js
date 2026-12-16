@@ -1,64 +1,33 @@
+import Phaser from "phaser";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
-import { getDigCooldown, getMyPuffles, getMyWalkingPuffle, getPuffleBaseColour, setDigCooldown } from "../../../puffles/puffleHelper";
-import { getMyPenguin, offDigStateChange, onDigStateChange } from "../../../puffles/puffleTrickHelper";
+import { getMyPuffles, getMyWalkingPuffle, getPuffleBaseColour } from "../../../puffles/puffleHelper";
+import { offDigStateChange, onDigStateChange } from "../../../puffles/puffleDigHelper.js";
 import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacket";
 import eventEmitter from "../../../../util/eventEmitter";
+import { HUD_X, HUD_Y, addHudImage } from "./tricksHudImage";
+import { createDigButton, showDigButton } from "./tricksHudDig";
 
-const ORIGIN = { x: 188, y: 491 };
-const BACKGROUND = { x: 164, y: 466, right: 376, bottom: 908 };
-const TRICKS = ["nuzzle", "speak", "jumpForward", "standOnHead", "roll", "jumpSpin"];
+const HUD_AREA = new Phaser.Geom.Rectangle(164, 466, 212, 442);
 const CLOSE_DELAY = 2000;
-const DIG_COOLDOWN = 120;
-const COOLDOWN_FRAMES = 101;
-const CONGRATS_START = 102;
-const CONGRATS_END = 110;
-const FRAME_TIME = 1000 / 24;
+const TRICKS = ["nuzzle", "speak", "jumpForward", "standOnHead", "roll", "jumpSpin"];
 
 export function createTricksHud(scene, puffleIcon) {
-    const hud = {
-        scene,
-        puffleIcon,
-        visible: false,
-        enabled: true,
-        coolDown: false,
-        closeTimer: null,
-        coolDownTimer: null,
-        buttons: [],
-        container: scene.add.container(0, 0)
-    };
+    const container = scene.add.container(0, 0);
+    container.visible = false;
+
+    const hud = { scene, container, puffleIcon, enabled: true, hovered: false, closeTimer: null };
     scene.tricksHud = hud;
-
     addHudImage(hud, "base").setInteractive();
+    hud.buttons = TRICKS.map((trick, index) => createTrickButton(hud, trick, index + 1));
+    createDigButton(hud);
+    updatePuffleIcon(hud);
 
-    for(let i = 0; i < TRICKS.length; i++) {
-        hud.buttons.push(createTrickButton(hud, TRICKS[i], i + 1));
-    }
-
-    hud.dig = addHudImage(hud, "dig");
-    hud.dig.setInteractive({ pixelPerfect: true, useHandCursor: true });
-    hud.dig.on("pointerover", () => setDigFrame(hud, "Over"));
-    hud.dig.on("pointerout", () => setDigFrame(hud, ""));
-    hud.dig.on("pointerup", () => onDigClicked(hud));
-    hud.digIcon = addHudImage(hud, "digIcon/1");
-
-    hud.container.visible = false;
     hud.onDigState = (enabled) => setHudEnabled(hud, enabled);
     hud.onWalkingPuffle = () => updatePuffleIcon(hud);
-    hud.onPointerMove = (pointer) => checkPointerOut(hud, pointer);
+    hud.onPointerMove = (pointer) => checkHover(hud, pointer);
     onDigStateChange(hud.onDigState);
     eventEmitter.on("my-walking-puffle", hud.onWalkingPuffle);
     scene.input.on("pointermove", hud.onPointerMove);
-
-    updatePuffleIcon(hud);
-    updateCoolDown(hud);
-}
-
-function addHudImage(hud, frame) {
-    const image = hud.scene.add.image(ORIGIN.x, ORIGIN.y, "trickshud", `trickshud/${frame}`);
-    image.setOrigin(0, 0);
-    hud.container.add(image);
-
-    return image;
 }
 
 function createTrickButton(hud, trick, trickId) {
@@ -78,120 +47,35 @@ function createTrickButton(hud, trick, trickId) {
 export function openTricksHud(scene) {
     const hud = scene.tricksHud;
     // TODO: puffle_tricks_no_puffle.swf and puffle_tricks_not_walking.swf prompts aren't archived
-    if(getMyPuffles().length === 0 || getMyWalkingPuffle() == null) {
+    if(hud.container.visible || getMyPuffles().length === 0 || getMyWalkingPuffle() == null) {
         return;
     }
 
-    if(hud.visible) {
-        return;
-    }
-
-    hud.visible = true;
-    hud.focused = false;
     hud.container.visible = true;
-    hud.closeTimer = scene.time.delayedCall(CLOSE_DELAY, () => hideHud(hud));
+    hud.hovered = false;
+    hud.closeTimer = scene.time.delayedCall(CLOSE_DELAY, () => closeHud(hud));
 }
 
-function checkPointerOut(hud, pointer) {
-    if(!hud.visible) {
+function checkHover(hud, pointer) {
+    if(!hud.container.visible) {
         return;
     }
 
-    const inside = pointer.x > BACKGROUND.x && pointer.x < BACKGROUND.right && pointer.y > BACKGROUND.y && pointer.y < BACKGROUND.bottom;
-    if(!hud.focused && inside) {
-        hud.focused = true;
-        hud.closeTimer?.remove();
-        return;
+    const isInside = HUD_AREA.contains(pointer.x, pointer.y);
+    if(isInside && !hud.hovered) {
+        hud.hovered = true;
+        hud.closeTimer.remove();
     }
 
-    if(hud.focused && !inside) {
-        hideHud(hud);
+    if(!isInside && hud.hovered) {
+        closeHud(hud);
     }
 }
 
-function hideHud(hud) {
-    hud.closeTimer?.remove();
-    hud.visible = false;
-    hud.focused = false;
+function closeHud(hud) {
+    hud.closeTimer.remove();
+    hud.hovered = false;
     hud.container.visible = false;
-}
-
-function onDigClicked(hud) {
-    if(!hud.enabled) {
-        return;
-    }
-
-    if(hud.coolDown) {
-        getMyPenguin()?.walkingPuffle.showEmote("digFail");
-        return;
-    }
-
-    sendPufflePacket("dig", { command: true });
-    setDigCooldown(DIG_COOLDOWN);
-    updateCoolDown(hud);
-}
-
-function updateCoolDown(hud) {
-    const remaining = getDigCooldown();
-    hud.coolDownTimer?.remove();
-    hud.coolDown = remaining > 0;
-    setDigFrame(hud, "");
-    if(!hud.coolDown) {
-        return;
-    }
-
-    setDigIconFrame(hud, getCoolDownFrame(remaining));
-    hud.coolDownTimer = hud.scene.time.addEvent({
-        delay: DIG_COOLDOWN * 1000 / COOLDOWN_FRAMES,
-        loop: true,
-        callback: () => tickCoolDown(hud)
-    });
-}
-
-function tickCoolDown(hud) {
-    const remaining = getDigCooldown();
-    if(remaining > 0) {
-        setDigIconFrame(hud, getCoolDownFrame(remaining));
-        return;
-    }
-
-    hud.coolDownTimer.remove();
-    hud.coolDown = false;
-    setDigFrame(hud, "");
-    playCongrats(hud, CONGRATS_START);
-}
-
-function getCoolDownFrame(remaining) {
-    return Math.min(COOLDOWN_FRAMES, Math.floor(COOLDOWN_FRAMES + 2 - remaining / DIG_COOLDOWN * COOLDOWN_FRAMES));
-}
-
-function playCongrats(hud, frame) {
-    if(frame > CONGRATS_END) {
-        setDigIconFrame(hud, 1);
-        return;
-    }
-
-    setDigIconFrame(hud, frame);
-    hud.scene.time.delayedCall(FRAME_TIME, () => playCongrats(hud, frame + 1));
-}
-
-function setDigIconFrame(hud, frame) {
-    const name = `trickshud/digIcon/${frame}`;
-    hud.digIcon.visible = hud.digIcon.texture.has(name);
-    if(hud.digIcon.visible) {
-        hud.digIcon.setFrame(name);
-    }
-}
-
-function setDigFrame(hud, state) {
-    if(!hud.enabled) {
-        hud.dig.setFrame("trickshud/digOff");
-        return;
-    }
-
-    const over = state === "Over" && !hud.coolDown;
-    hud.dig.setFrame(over ? "trickshud/digOver" : "trickshud/dig");
-    hud.dig.input.cursor = hud.coolDown ? "default" : "pointer";
 }
 
 function setHudEnabled(hud, enabled) {
@@ -201,15 +85,15 @@ function setHudEnabled(hud, enabled) {
         button.input.enabled = enabled;
     }
 
-    setDigFrame(hud, "");
+    showDigButton(hud);
 }
 
-function updatePuffleIcon(hud) {
+function updatePuffleIcon({ puffleIcon }) {
     const puffle = getMyWalkingPuffle();
-    const frame = puffle == null ? "disabled" : getPuffleBaseColour(puffle);
-    hud.puffleIcon.setTexture("trickshud", `trickshud/puffleIcon/${frame}`);
-    hud.puffleIcon.setOrigin(0, 0);
-    hud.puffleIcon.setPosition(ORIGIN.x, ORIGIN.y);
+    const icon = puffle == null ? "disabled" : getPuffleBaseColour(puffle);
+    puffleIcon.setTexture("trickshud", `trickshud/puffleIcon/${icon}`);
+    puffleIcon.setOrigin(0, 0);
+    puffleIcon.setPosition(HUD_X, HUD_Y);
 }
 
 export function destroyTricksHud(scene) {

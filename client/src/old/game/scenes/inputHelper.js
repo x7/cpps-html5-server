@@ -11,13 +11,13 @@ export function restrictInput(node, blocked = BLOCKED_NAME_CHARACTERS) {
         return;
     }
 
-    const pos = node.selectionStart - (node.value.length - value.length);
+    const position = node.selectionStart - (node.value.length - value.length);
     node.value = value;
-    node.setSelectionRange(pos, pos);
+    node.setSelectionRange(position, position);
 }
 
 export function toTitleCase(text) {
-    return text.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+    return text.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 export function getLengthError(value, minLength, missingKey, shortKey) {

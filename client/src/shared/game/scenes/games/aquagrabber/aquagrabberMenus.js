@@ -1,23 +1,23 @@
-import { stopMusic } from "./aquagrabberHelper.js";
-import { CHALLENGE_STAMPS } from "./aquagrabberLevels.js";
-import { getLocaleText, gotoAndPlay, gotoAndStop, loadMovie, localizeText, play, random, setText, stop } from "./aquagrabberMovie.js";
-import { blowDots, dotTick } from "./aquagrabberSodaSeas.js";
-import { kid } from "./aquagrabberWorld.js";
+import { stopMusic } from "../movie/movieGameHelper.js";
+import { TASK_STAMPS } from "./aquagrabberStamps.js";
+import { getLocaleText, localizeText, random } from "../movie/moviePlayer.js";
+import { blowDots, dotTick } from "./aquagrabberPuffy.js";
 
+const CONSOLE = "art.consoleGeneral.console";
 const KRAKEN_WAIT = 300;
 const FISH_WAIT = 480;
 
 function up(clip, count) {
-    let ret = clip;
-    for(let i = 0; i < count && ret != null; i++) {
-        ret = ret.parent;
+    let result = clip;
+    for(let i = 0; i < count && result != null; i++) {
+        result = result.parent;
     }
 
-    return ret;
+    return result;
 }
 
 function consoleOf(menu) {
-    return kid(menu, "art.consoleGeneral.console");
+    return menu.child(CONSOLE);
 }
 
 function setVisible(clip, visible) {
@@ -27,44 +27,42 @@ function setVisible(clip, visible) {
 }
 
 function showTask(console, locked) {
-    setVisible(kid(console, "selectedlight"), !locked);
-    setVisible(kid(console, "selectedlight_locked"), locked);
-    setVisible(kid(console, "smallscreens.task"), !locked);
-    setVisible(kid(console, "smallscreens.task_locked"), locked);
+    setVisible(console.child("selectedlight"), !locked);
+    setVisible(console.child("selectedlight_locked"), locked);
+    setVisible(console.child("smallscreens.task"), !locked);
+    setVisible(console.child("smallscreens.task_locked"), locked);
 }
-
-// challenge picker on the title screen
 
 function setTask(scene, menu) {
-    const v = menu.vars;
+    const vars = menu.vars;
     const console = consoleOf(menu);
     showTask(console, false);
-    v.taskN = 1;
-    let idx = 1;
-    while(scene.hasStamp(v.tasks[idx])) {
-        v.taskN = idx + 1;
-        gotoAndStop(kid(console, "lights.light" + idx), "open");
-        idx++;
+    vars.taskN = 1;
+    let index = 1;
+    while(scene.hasStamp(vars.tasks[index - 1])) {
+        vars.taskN = index + 1;
+        console?.child("lights.light" + index).gotoAndStop("open");
+        index++;
     }
 
-    for(idx = v.taskN + 1; idx < 6; idx++) {
-        gotoAndStop(kid(console, "lights.light" + idx), "locked");
+    for(index = vars.taskN + 1; index < 6; index++) {
+        console.child("lights.light" + index).gotoAndStop("locked");
     }
 
-    if(scene.hasStamp(v.tasks[5])) {
-        v.taskN = 1;
+    if(scene.hasStamp(vars.tasks[4])) {
+        vars.taskN = 1;
     }
 
-    menu.parent.vars["l" + v.levelNum + "challengeMode"] = v.taskN;
-    gotoAndStop(kid(console, "smallscreens.task"), "task" + v.taskN);
-    gotoAndStop(kid(console, "smallscreens.task_locked"), "task" + v.taskN);
-    gotoAndStop(kid(console, "selectedlight"), v.taskN);
-    gotoAndStop(kid(console, "lights.light" + v.taskN), "open");
+    menu.parent.vars["l" + vars.levelNum + "challengeMode"] = vars.taskN;
+    console.child("smallscreens.task").gotoAndStop("task" + vars.taskN);
+    console.child("smallscreens.task_locked").gotoAndStop("task" + vars.taskN);
+    console.child("selectedlight").gotoAndStop(vars.taskN);
+    console.child("lights.light" + vars.taskN).gotoAndStop("open");
 }
 
-function tasksBefore(scene, v) {
-    for(let idx = 1; idx < v.taskN; idx++) {
-        if(!scene.hasStamp(v.tasks[idx])) {
+function tasksBefore(scene, vars) {
+    for(let index = 1; index < vars.taskN; index++) {
+        if(!scene.hasStamp(vars.tasks[index - 1])) {
             return false;
         }
     }
@@ -73,120 +71,125 @@ function tasksBefore(scene, v) {
 }
 
 function moveTask(scene, menu, step) {
-    const v = menu.vars;
+    const vars = menu.vars;
     const console = consoleOf(menu);
-    v.taskN += step;
-    const open = tasksBefore(scene, v);
+    vars.taskN += step;
+    const open = tasksBefore(scene, vars);
     if(open) {
-        menu.parent.vars["l" + v.levelNum + "challengeMode"] += step;
-        gotoAndStop(kid(console, "smallscreens.task"), "task" + v.taskN);
+        menu.parent.vars["l" + vars.levelNum + "challengeMode"] += step;
+        console.child("smallscreens.task").gotoAndStop("task" + vars.taskN);
         showTask(console, false);
-        gotoAndStop(kid(console, "selectedlight"), v.taskN);
+        console.child("selectedlight").gotoAndStop(vars.taskN);
     }
 
     if(!open) {
-        gotoAndStop(kid(console, "smallscreens.task_locked"), "task" + v.taskN);
+        console.child("smallscreens.task_locked").gotoAndStop("task" + vars.taskN);
         showTask(console, true);
-        gotoAndStop(kid(console, "selectedlight_locked"), v.taskN);
+        console.child("selectedlight_locked").gotoAndStop(vars.taskN);
     }
 
     updateGraphics(menu);
 }
 
 function updateGraphics(menu) {
-    const levelNum = menu.vars.levelNum;
+    const levelNumber = menu.vars.levelNum;
     const console = consoleOf(menu);
-    gotoAndStop(kid(menu, "art.particles"), levelNum);
-    gotoAndStop(kid(console, "playbtn"), levelNum);
-    gotoAndStop(kid(console, "smallscreens.map"), levelNum);
-    gotoAndStop(kid(console, "smallscreens.task.art"), levelNum);
-    gotoAndStop(kid(console, "smallscreens.task_locked.art"), levelNum);
+    menu.child("art.particles").gotoAndStop(levelNumber);
+    console.child("playbtn").gotoAndStop(levelNumber);
+    console.child("smallscreens.map").gotoAndStop(levelNumber);
+    console.child("smallscreens.task.art").gotoAndStop(levelNumber);
+    console.child("smallscreens.task_locked.art").gotoAndStop(levelNumber);
 }
 
-const SHIFTED = ["level1btn", "level2btn", "art.consoleGeneral.console.playbtn", "art.consoleGeneral.console.smallscreens.instructionsbtn", "art.consoleGeneral.console.smallscreens.taskupbtn", "art.consoleGeneral.console.smallscreens.taskdownbtn"];
+const MENU_BUTTON_PATHS = [
+    "level1btn",
+    "level2btn",
+    `${CONSOLE}.playbtn`,
+    `${CONSOLE}.smallscreens.instructionsbtn`,
+    `${CONSOLE}.smallscreens.taskupbtn`,
+    `${CONSOLE}.smallscreens.taskdownbtn`
+];
 
-// the instructions just push every button off the screen
 function instructions(menu, frame, shift) {
-    gotoAndStop(kid(menu, "instructions"), frame);
-    for(const path of SHIFTED) {
-        const clip = kid(menu, path);
+    menu.child("instructions").gotoAndStop(frame);
+    for(const path of MENU_BUTTON_PATHS) {
+        const clip = menu.child(path);
         if(clip != null) {
-            clip._y += shift;
+            clip.y += shift;
         }
     }
 }
 
-function chooseLevel(scene, menu, levelNum) {
-    const v = menu.vars;
-    const art = kid(menu, "art");
-    v.tasks = CHALLENGE_STAMPS[levelNum];
-    gotoAndStop(kid(art, "level1"), levelNum == 1 ? "highlite" : "normal");
-    gotoAndStop(kid(art, "level2"), levelNum == 2 ? "highlite" : "normal");
-    gotoAndStop(kid(consoleOf(menu), "headlights"), "level" + levelNum);
-    v.levelNum = levelNum;
-    menu.parent.vars.levelNum = levelNum;
+function chooseLevel(scene, menu, levelNumber) {
+    const vars = menu.vars;
+    const art = menu.child("art");
+    vars.tasks = TASK_STAMPS[levelNumber];
+    art.child("level1").gotoAndStop(levelNumber == 1 ? "highlite" : "normal");
+    art.child("level2").gotoAndStop(levelNumber == 2 ? "highlite" : "normal");
+    consoleOf(menu).child("headlights").gotoAndStop("level" + levelNumber);
+    vars.levelNum = levelNumber;
+    menu.parent.vars.levelNum = levelNumber;
     setTask(scene, menu);
     updateGraphics(menu);
 }
 
-// background bubbles never repeat one of the last four
 function floatBubble(menu, side, first) {
-    const v = menu.vars;
+    const vars = menu.vars;
     const timer = "timeN" + side;
-    if(v[timer] < v.maxTime) {
-        v[timer]++;
+    if(vars[timer] < vars.maxTime) {
+        vars[timer]++;
         return;
     }
 
-    v[timer] = 0;
+    vars[timer] = 0;
     const pick = random(6) + first;
-    const recent = v["recent" + side];
+    const recent = vars["recent" + side];
     if(recent.includes(pick)) {
         return;
     }
 
     recent.unshift(pick);
     recent.length = 4;
-    gotoAndPlay(kid(menu, "art.bubble" + pick), "float");
+    menu.child("art.bubble" + pick)?.gotoAndPlay("float");
 }
 
-function krakenTick(scene, menu, g) {
-    const v = menu.vars;
-    if(v.krakenWait > 0) {
-        v.krakenWait--;
+function krakenTick(scene, menu, game) {
+    const vars = menu.vars;
+    if(vars.krakenWait > 0) {
+        vars.krakenWait--;
     }
 
-    if(v.krakenWait != 1) {
+    if(vars.krakenWait != 1) {
         return;
     }
 
-    gotoAndStop(kid(menu, "art.kraken"), random(2) + 2);
-    if(!g.hasPuffle) {
+    menu.child("art.kraken").gotoAndStop(random(2) + 2);
+    if(!game.hasPuffle) {
         return;
     }
 
-    const puffle = kid(menu, "puffle");
+    const puffle = menu.child("puffle");
     puffle.vars.nervous = true;
-    scene.time.delayedCall(11000, () => gotoAndStop(puffle, "animate"));
+    scene.time.delayedCall(11000, () => puffle.gotoAndStop("animate"));
 }
 
 function fishTick(menu) {
-    const v = menu.vars;
-    if(v.fishOn != true) {
+    const vars = menu.vars;
+    if(vars.fishOn != true) {
         return;
     }
 
-    if(v.fishWait > 0) {
-        v.fishWait--;
+    if(vars.fishWait > 0) {
+        vars.fishWait--;
         return;
     }
 
-    v.fishWait = FISH_WAIT;
-    const fishes = kid(menu, "art.fishes");
-    gotoAndStop(fishes, "hide");
-    gotoAndStop(fishes, "show");
+    vars.fishWait = FISH_WAIT;
+    const fishes = menu.child("art.fishes");
+    fishes.gotoAndStop("hide");
+    fishes.gotoAndStop("show");
     for(let i = 0; i < 3; i++) {
-        setVisible(kid(fishes, "fish" + (random(6) + 1)), false);
+        setVisible(fishes.child("fish" + (random(6) + 1)), false);
     }
 }
 
@@ -198,14 +201,14 @@ function menuTick(scene, menu) {
 }
 
 function titleScreen(scene, menu) {
-    const g = menu.parent.vars;
-    const v = menu.vars;
-    stop(menu);
+    const game = menu.parent.vars;
+    const vars = menu.vars;
+    menu.stop();
     stopMusic(scene);
-    loadMovie(kid(menu, "art.title"), "title");
-    gotoAndStop(kid(menu, "puffle"), g.hasPuffle == true ? "show" : "hide");
-    Object.assign(v, {
-        levelNum: g.levelNum,
+    menu.child("art.title").load("title");
+    menu.child("puffle").gotoAndStop(game.hasPuffle == true ? "show" : "hide");
+    Object.assign(vars, {
+        levelNum: game.levelNum,
         taskN: 1,
         busyLoading: false,
         timeNL: 0,
@@ -218,59 +221,54 @@ function titleScreen(scene, menu) {
         fishOn: true,
         krakenOnRadar: "gone"
     });
-    Object.assign(v, {
+    Object.assign(vars, {
         setTask: () => setTask(scene, menu),
-        taskUp: () => v.taskN < 5 && moveTask(scene, menu, 1),
-        taskDown: () => v.taskN > 1 && moveTask(scene, menu, -1),
+        taskUp: () => vars.taskN < 5 && moveTask(scene, menu, 1),
+        taskDown: () => vars.taskN > 1 && moveTask(scene, menu, -1),
         instructionsOn: () => instructions(menu, "show", 1000),
         instructionsOff: () => instructions(menu, "hide", -1000),
         chooseClamWaters: () => chooseLevel(scene, menu, 1),
         chooseSodaSeas: () => chooseLevel(scene, menu, 2),
         updateGraphics: () => updateGraphics(menu)
     });
-    chooseLevel(scene, menu, v.levelNum == 2 ? 2 : 1);
-    kid(menu, "puffle").vars.nervous = false;
+    chooseLevel(scene, menu, vars.levelNum == 2 ? 2 : 1);
+    menu.child("puffle").vars.nervous = false;
     menu.onEnterFrame = () => menuTick(scene, menu);
 }
 
-// loading screen with the console lights
-
 function loadingScreen(scene, clip) {
     const menu = clip.parent;
-    const v = menu.vars;
-    gotoAndStop(kid(clip, "levelbuttons"), v.levelNum);
-    gotoAndStop(kid(clip, "loadingConsole"), v.levelNum);
-    loadMovie(kid(clip, "levelbuttons.title.movingTitle.titlesplash.title"), "title");
-    // a locked (red) challenge falls back to the last open (green) one
-    while(!scene.hasStamp(v.tasks[v.taskN - 1]) && v.taskN > 1) {
-        v.taskN--;
+    const vars = menu.vars;
+    clip.child("levelbuttons")?.gotoAndStop(vars.levelNum);
+    clip.child("loadingConsole")?.gotoAndStop(vars.levelNum);
+    clip.child("levelbuttons.title.movingTitle.titlesplash.title")?.load("title");
+    while(!scene.hasStamp(vars.tasks[vars.taskN - 1]) && vars.taskN > 1) {
+        vars.taskN--;
     }
 
-    menu.parent.vars["l" + v.levelNum + "challengeMode"] = v.taskN;
+    menu.parent.vars["l" + vars.levelNum + "challengeMode"] = vars.taskN;
 
-    const console = kid(clip, "loadingConsole.level.console");
-    setVisible(kid(console, "selectedlight_locked"), false);
-    setVisible(kid(console, "smallscreens.task_locked"), false);
-    gotoAndStop(kid(console, "smallscreens.task"), "task" + v.taskN);
-    gotoAndStop(kid(console, "smallscreens.task.art"), v.levelNum);
-    gotoAndStop(kid(console, "selectedlight"), v.taskN);
-    gotoAndStop(kid(console, "smallscreens.map"), v.levelNum);
-    let idx = 1;
-    while(scene.hasStamp(v.tasks[idx])) {
-        gotoAndStop(kid(console, "lights.light" + idx), "open");
-        idx++;
+    const console = clip.child("loadingConsole.level.console");
+    setVisible(console.child("selectedlight_locked"), false);
+    setVisible(console.child("smallscreens.task_locked"), false);
+    console.child("smallscreens.task").gotoAndStop("task" + vars.taskN);
+    console.child("smallscreens.task.art").gotoAndStop(vars.levelNum);
+    console.child("selectedlight").gotoAndStop(vars.taskN);
+    console.child("smallscreens.map").gotoAndStop(vars.levelNum);
+    let index = 1;
+    while(scene.hasStamp(vars.tasks[index - 1])) {
+        console?.child("lights.light" + index).gotoAndStop("open");
+        index++;
     }
 
-    if(idx < 6) {
-        gotoAndStop(kid(console, "lights.light" + idx), "open");
+    if(index < 6) {
+        console.child("lights.light" + index).gotoAndStop("open");
     }
 
     for(const name of ["title", "level1", "level2"]) {
-        setVisible(kid(clip, name), false);
+        setVisible(clip.child(name), false);
     }
 }
-
-// play button, the second frame is the members one
 
 function startPressed(scene, clip) {
     const menu = up(clip, 4);
@@ -280,25 +278,25 @@ function startPressed(scene, clip) {
     }
 
     menu.vars.busyLoading = true;
-    const puffle = kid(menu, "puffle");
+    const puffle = menu.child("puffle");
     puffle.vars.nervous = false;
     if(game.vars.hasPuffle) {
-        gotoAndStop(puffle, "animate");
+        puffle.gotoAndStop("animate");
     }
 
     game.vars["loadLevel" + menu.vars.levelNum]?.();
-    gotoAndStop(up(clip, 3), "loading");
+    up(clip, 3).gotoAndStop("loading");
 }
 
 function playButton(scene, field, button) {
     return (clip) => {
-        localizeText(kid(clip, field), getLocaleText("interface_startgame_content"), "center");
-        const target = kid(clip, button);
+        localizeText(clip.child(field), getLocaleText("interface_startgame_content"), "center");
+        const target = clip.child(button);
         if(target != null) {
             target.onRelease = () => startPressed(scene, clip);
         }
 
-        stop(clip);
+        clip.stop();
     };
 }
 
@@ -309,21 +307,21 @@ function taskButtons(clip) {
             menu.vars[name]();
         }
     };
-    const down = kid(clip, "smallscreens.taskdownbtn") ?? kid(clip, "taskdownbtn");
-    const upBtn = kid(clip, "smallscreens.taskupbtn") ?? kid(clip, "taskupbtn");
+    const down = clip.child("smallscreens.taskdownbtn") ?? clip.child("taskdownbtn");
+    const upButton = clip.child("smallscreens.taskupbtn") ?? clip.child("taskupbtn");
     if(down != null) {
         down.onRelease = press("taskDown");
     }
 
-    if(upBtn != null) {
-        upBtn.onRelease = press("taskUp");
+    if(upButton != null) {
+        upButton.onRelease = press("taskUp");
     }
 }
 
 function instructionsButton(clip) {
-    localizeText(kid(clip, "labelFinish"), getLocaleText("interface_instructions_content"));
+    localizeText(clip.child("labelFinish"), getLocaleText("interface_instructions_content"));
     const menu = up(clip, 5);
-    const button = kid(clip, "instructionsbtn");
+    const button = clip.child("instructionsbtn");
     if(button == null) {
         return;
     }
@@ -348,119 +346,116 @@ const INSTRUCTION_TEXT = {
 
 function instructionsText(clip) {
     for(const [name, id] of Object.entries(INSTRUCTION_TEXT)) {
-        localizeText(kid(clip, name), getLocaleText(id));
+        localizeText(clip.child(name), getLocaleText(id));
     }
 
     if(clip.movie.root.vars.l2s6 == true) {
-        gotoAndStop(kid(clip, "pic3.item"), "mullet");
+        clip.child("pic3.item")?.gotoAndStop("mullet");
     }
 }
 
 function levelName(id) {
-    return (clip) => setText(kid(clip, "labelFinish"), getLocaleText(id));
+    return (clip) => clip.child("labelFinish").setText(getLocaleText(id));
 }
 
-// little kraken blip on the radar screen
-function radarBlip(spot, light) {
+function showKrakenOnRadar(spot, light) {
     return (clip) => {
         if(up(clip, 5)?.vars.krakenOnRadar == spot) {
-            gotoAndStop(kid(clip, light), "show");
+            clip.child(light).gotoAndStop("show");
         }
     };
 }
 
-const RADAR = {
-    1: ["middle", "bleepM"],
-    7: ["right", "bleepR"],
-    12: ["farRight", "bleepRfar"],
-    36: ["farLeft", "bleepLfar"],
-    41: ["left", "bleepL"],
-    46: ["middle", "bleepM"],
-    52: ["right", "bleepR"],
-    56: ["farRight", "bleepRfar"],
-    80: ["farLeft", "bleepLfar"],
-    85: ["left", "bleepL"]
-};
-
 function loadingDots(clip) {
-    stop(clip);
-    const v = clip.vars;
-    Object.assign(v, { hideBubbles: false, dotN: 1, blowOutward: true });
-    const levelNum = clip.parent.parent.vars.levelNum;
-    if(levelNum == 1) {
-        v.wind = 2;
-        clip._x -= 100;
+    clip.stop();
+    const vars = clip.vars;
+    Object.assign(vars, { hideBubbles: false, dotN: 1, blowOutward: true });
+    const levelNumber = clip.parent.parent.vars.levelNum;
+    if(levelNumber == 1) {
+        vars.wind = 2;
+        clip.x -= 100;
     }
 
-    if(levelNum == 2) {
-        v.wind = -2;
-        clip._x += 100;
+    if(levelNumber == 2) {
+        vars.wind = -2;
+        clip.x += 100;
     }
 
-    clip.onEnterFrame = () => blowDots(clip, 6, -5, v.wind, "dotloading");
+    clip.onEnterFrame = () => blowDots(clip, 6, -5, vars.wind, "dotloading");
 }
 
 function randomStart(range, first) {
     return (clip) => {
         if(clip.vars.firstPlay == 1) {
-            gotoAndPlay(clip, random(range) + 2);
+            clip.gotoAndPlay(random(range) + 2);
             return;
         }
 
         if(first != null) {
-            gotoAndPlay(clip, random(first) + 2);
+            clip.gotoAndPlay(random(first) + 2);
         }
     };
 }
 
 function blink(clip) {
     clip.vars.doubleBlink = random(3) + 1;
-    gotoAndPlay(clip, random(50) + 1);
+    clip.gotoAndPlay(random(50) + 1);
 }
 
 function blinkEnd(clip) {
     if(clip.vars.doubleBlink == 1) {
-        gotoAndStop(clip, "doubleBlink");
-        play(clip);
+        clip.gotoAndStop("doubleBlink");
+        clip.play();
         clip.vars.doubleBlink = 0;
         return;
     }
 
-    gotoAndStop(clip, "gap");
-    play(clip);
+    clip.gotoAndStop("gap");
+    clip.play();
 }
 
 export function MENU_FRAMES(scene) {
-    const radar = Object.fromEntries(Object.entries(RADAR).map(([frame, [spot, light]]) => [`T357:${frame}`, radarBlip(spot, light)]));
+    const krakenInMiddle = showKrakenOnRadar("middle", "bleepM");
+    const krakenOnRight = showKrakenOnRadar("right", "bleepR");
+    const krakenFarRight = showKrakenOnRadar("farRight", "bleepRfar");
+    const krakenOnLeft = showKrakenOnRadar("left", "bleepL");
+    const krakenFarLeft = showKrakenOnRadar("farLeft", "bleepLfar");
 
     return {
-        ...radar,
+        "radar:1": krakenInMiddle,
+        "radar:7": krakenOnRight,
+        "radar:12": krakenFarRight,
+        "radar:36": krakenFarLeft,
+        "radar:41": krakenOnLeft,
+        "radar:46": krakenInMiddle,
+        "radar:52": krakenOnRight,
+        "radar:56": krakenFarRight,
+        "radar:80": krakenFarLeft,
+        "radar:85": krakenOnLeft,
         "titlescreens:1": (clip) => titleScreen(scene, clip),
-        "T596:2": (clip) => loadingScreen(scene, clip),
-        "T577:1": playButton(scene, "labelFinish", "startButton"),
-        "T577:2": playButton(scene, "labelFinish2", "memberStartButton"),
-        "T578:1": taskButtons,
-        "T383:1": instructionsButton,
-        "T722:1": instructionsText,
-        "T155:1": levelName("map_levelName_one"),
-        "T159:1": levelName("map_levelName_one"),
-        "T168:1": levelName("map_levelName_two"),
-        "T173:1": levelName("map_levelName_two"),
-        "T583:1": loadingDots,
-        "T5:1": (clip) => {
-            stop(clip);
+        "titleArt:2": (clip) => loadingScreen(scene, clip),
+        "playButton:1": playButton(scene, "labelFinish", "startButton"),
+        "playButton:2": playButton(scene, "labelFinish2", "memberStartButton"),
+        "titleConsole:1": taskButtons,
+        "instructionsButton:1": instructionsButton,
+        "instructions:1": instructionsText,
+        "levelOneLabel:1": levelName("map_levelName_one"),
+        "levelTwoLabel:1": levelName("map_levelName_two"),
+        "loadingText:1": loadingDots,
+        "titleDot:1": (clip) => {
+            clip.stop();
             clip.vars.addedMotionX = 0;
             clip.onEnterFrame = () => dotTick(clip, true);
         },
-        "T14:2": randomStart(48, 24),
-        "T204:2": randomStart(30),
-        "TI30:2": randomStart(30),
-        "T611:1": blink,
-        "T611:99": blinkEnd,
-        "T631:33": (clip) => {
+        "titleParticles:2": randomStart(48, 24),
+        "titlePuffle:2": randomStart(30),
+        "introPuffle:2": randomStart(30),
+        "puffleEyes:1": blink,
+        "puffleEyes:99": blinkEnd,
+        "swimmingPuffle:33": (clip) => {
             if(!clip.parent.vars.nervous) {
-                gotoAndStop(clip, "swim");
-                play(clip);
+                clip.gotoAndStop("swim");
+                clip.play();
             }
         }
     };
@@ -476,7 +471,7 @@ function menuButton(name) {
 }
 
 export const MENU_BUTTONS = {
-    Tb635: { release: menuButton("chooseClamWaters") },
-    Tb636: { release: menuButton("chooseSodaSeas") },
-    Tb727: { release: (clip) => clip.parent.parent.vars.instructionsOff?.() }
+    chooseClamWaters: { release: menuButton("chooseClamWaters") },
+    chooseSodaSeas: { release: menuButton("chooseSodaSeas") },
+    closeInstructions: { release: (clip) => clip.parent.parent.vars.instructionsOff?.() }
 };

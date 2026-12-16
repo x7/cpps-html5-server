@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_SNOW_FORTS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -182,7 +183,7 @@ export class IceRinkScene extends RoomScene {
 		// rinkWalkingTrigger
 		const rinkWalkingTrigger = this.add.image(760, 480, "rink_walking_trigger");
 		rinkWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "rink_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "rink_walking_trigger");
 
 		// rinkFortsExit
 		const rinkFortsExit = this.add.image(706.8949, 165.5733, "rink", "DefineSprite_63");

@@ -1,10 +1,10 @@
-import { IGLOO_TYPES } from './iglooTypes.js';
-import { AREA_CHANNELS, MAX_FURNITURE, PLACEMENT, WALL_FRAMES, addFurniture, changeFurnitureArt, isAreaSet, liftFurniture, moveFurniture, rotateFurniture, setFurnitureRotation } from '../../../../../../shared/game/igloo/iglooFurniture.js';
+import iglooTypes from '../../../../gamedata/world/iglooTypes.json';
+import { WALL_ROTATIONS, changeFurnitureArt, rotateFurniture, setFurnitureRotation } from '../../../../../../shared/game/igloo/furnitureArt.js';
+import { isFurnitureArea, isTrashArea } from '../../../../../../shared/game/igloo/iglooAreas.js';
+import { MAX_FURNITURE, PLACEMENT, addFurniture, liftFurniture, moveFurniture } from '../../../../../../shared/game/igloo/iglooFurniture.js';
 
-const EDGE = 40;
-const ROOM_WIDTH = 1520;
-const ROOM_HEIGHT = 960;
-const TRASH_POINT = { x: 1420, y: 460 };
+const ROOM_MARGIN = 40;
+const TRASH_FROM_RIGHT = 100;
 
 export function setupFurnitureEditing(scene) {
     scene.furnitureEditing = false;
@@ -40,9 +40,9 @@ export function placeFurniture(scene, id, placement) {
         return;
     }
 
-    const type = IGLOO_TYPES[scene.igloo.type] ?? IGLOO_TYPES[1];
-    const [x, y] = placement === PLACEMENT.wall ? type.wall : type.floor;
-    const rotation = placement === PLACEMENT.wall ? WALL_FRAMES.center : 1;
+    const type = iglooTypes[scene.igloo.type] ?? iglooTypes[1];
+    const { x, y } = placement === PLACEMENT.wall ? type.newWallItemSpot : type.newFloorItemSpot;
+    const rotation = placement === PLACEMENT.wall ? WALL_ROTATIONS.center : 1;
 
     // TODO: play the room/wall box animation when an item is added
     const item = addFurniture(scene, { id, x, y, rotation, frame: 1, placement });
@@ -166,15 +166,15 @@ function snapToWall(scene, item) {
         return;
     }
 
-    const type = IGLOO_TYPES[scene.igloo.type] ?? IGLOO_TYPES[1];
+    const type = iglooTypes[scene.igloo.type] ?? iglooTypes[1];
     const x = item.container.x;
-    let rotation = WALL_FRAMES.center;
-    if(x < type.wallLeft) {
-        rotation = WALL_FRAMES.left;
+    let rotation = WALL_ROTATIONS.center;
+    if(x < type.leftWallEndX) {
+        rotation = WALL_ROTATIONS.left;
     }
 
-    if(x > type.wallRight) {
-        rotation = WALL_FRAMES.right;
+    if(x > type.rightWallStartX) {
+        rotation = WALL_ROTATIONS.right;
     }
 
     setFurnitureRotation(item, rotation);
@@ -187,8 +187,8 @@ function trashFurniture(scene, item) {
     setFurnitureInput(scene, item, false);
     scene.tweens.add({
         targets: item.container,
-        x: TRASH_POINT.x,
-        y: TRASH_POINT.y,
+        x: scene.scale.width - TRASH_FROM_RIGHT,
+        y: scene.scale.height / 2,
         scale: 0.5,
         duration: 800,
         ease: "Back.easeOut",
@@ -198,23 +198,25 @@ function trashFurniture(scene, item) {
 
 function isInArea(scene, item) {
     const { x, y } = item.container;
-    if(isOutside(x, y)) {
+    if(isOutside(scene, x, y)) {
         return false;
     }
 
-    return isAreaSet(scene, scene.iglooAreasKey, x, y, AREA_CHANNELS[item.data.placement]);
+    return isFurnitureArea(scene, scene.iglooAreasKey, item.data.placement, x, y);
 }
 
 function isInTrash(scene, item) {
     const { x, y } = item.container;
-    if(isOutside(x, y)) {
+    if(isOutside(scene, x, y)) {
         return true;
     }
 
-    return isAreaSet(scene, scene.iglooAreasKey, x, y, "b");
+    return isTrashArea(scene, scene.iglooAreasKey, x, y);
 }
 
-function isOutside(x, y) {
-    return x <= EDGE || x >= ROOM_WIDTH - EDGE || y <= EDGE || y >= ROOM_HEIGHT - EDGE;
-}
+function isOutside(scene, x, y) {
+    const rightEdge = scene.scale.width - ROOM_MARGIN;
+    const bottomEdge = scene.scale.height - ROOM_MARGIN;
 
+    return x <= ROOM_MARGIN || x >= rightEdge || y <= ROOM_MARGIN || y >= bottomEdge;
+}

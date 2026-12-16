@@ -1,7 +1,9 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { LONG_STATION_TIME, PUFFLE_DANCE, PUFFLE_SLEEP, PUFFLE_STAND, STATION_TIME, onRainbowCannonTrigger, setupHotelStations, trackCannonStatus } from "../../../../quests/hotelStationHelper";
+import { createCollisionMap } from "../roomSceneHelper.js";
+import { LONG_STATION_TIME, PUFFLE_DANCE, PUFFLE_SLEEP, PUFFLE_STAND, STATION_TIME, setupHotelStations } from "../../../../quests/hotelStationHelper";
+import { onRainbowCannonTrigger, trackCannonStatus } from "../../../../quests/rainbowCannonHelper.js";
 import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PUFFLE_HOTEL_ROOF } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
@@ -800,7 +802,7 @@ export class PuffleHotelRoof extends RoomScene {
 		const pufflehotelroofCannonTrigger = this.add.image(1428, 521, "pufflehotelroof-hit-triggers", "pufflehotelroofCannonTrigger");
 		pufflehotelroofCannonTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_hotel_roof_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "puffle_hotel_roof_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([puffleHotelRoofWalkingTriggerPng, () => {

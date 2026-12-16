@@ -1,9 +1,11 @@
+import books from "../../gamedata/redemption/books.json";
 import { loadItemIcon } from "../../penguin/penguinClothing.js";
 import { getErrorText } from "../error/errorHelper.js";
 import { hideInputs, showInputs } from "../inputHelper.js";
 import { loadScene } from "../loading/loadingHelper.js";
 import { SCENE_SERVER_SELECTION } from "../sceneNames.js";
 import { sendBookAnswerPacket, sendBookQuestionPacket, sendRedeemCodePacket } from "../../../network/packets/penguin/redemptionPacket.js";
+import { getAwardSpots } from "./awardSpots.js";
 
 export const BLOCKED_CODE_CHARACTERS = /[^A-Za-z0-9]/g;
 
@@ -11,69 +13,30 @@ const MIN_CODE_LENGTH = 8;
 const MAX_CODE_LENGTH = 16;
 const MIN_ANSWER_LENGTH = 2;
 const BOOKS_PER_PAGE = 3;
-const SMALL_THUMB = 112;
-const LARGE_THUMB = 160;
-const COIN_SIZE = 126;
-const BUTTON_Y = 693;
-const BUTTON_DROP = 124;
+const MAX_AWARDS = 8;
+const COIN_BAG_SIZE = 126;
+const BUTTONS_Y = 693;
+const LOWER_BUTTONS_Y = 817;
 
-const BOOKS = [
-    { clip: 1, id: 1 },
-    { clip: 2, id: 2 },
-    { clip: 3, id: 4 },
-    { clip: 4, id: 6 },
-    { clip: 5, id: 7 },
-    { clip: 6, id: 8 },
-    { clip: 7, id: 9 },
-    { clip: 11, id: 14 },
-    { clip: 8, id: 10 },
-    { clip: 9, id: 11 },
-    { clip: 10, id: 12 },
-    { clip: 12, id: 15 },
-    { clip: 13, id: 16 },
-    { clip: 14, id: 17 }
-];
-
-const QUESTION_TEXT = "What word is on page %0, %1 %2 from the left on line %3?";
-export const HOLDER_OFFSETS = [0, 257.2, 515.2];
-
-const GRID_POSITIONS = [[610, 335], [505, 335], [379, 335], [244, 335], [452, 333], [452, 333], [349, 333], [349, 333]];
-
-const AWARD_SLOTS = [
-    [[780.3, 488.1]],
-    [[656.8, 488.1], [903.1, 488.1]],
-    [[532.8, 488.1], [779.1, 488.1], [1025.4, 488.1]],
-    [[412.8, 488.1], [659, 488.1], [905.3, 488.1], [1151.7, 488.1]],
-    [[582.7, 458], [780.6, 458], [978.6, 458], [680.7, 658], [878.6, 658]],
-    [[582.7, 458], [780.6, 458], [978.6, 458], [582.7, 658], [780.6, 658], [978.6, 658]],
-    [[482.7, 458], [680.6, 458], [878.6, 458], [1076.6, 458], [584.7, 658], [782.6, 658], [980.6, 658]],
-    [[484.7, 458], [682.6, 458], [880.6, 458], [1078.6, 458], [484.7, 658], [682.6, 658], [880.6, 658], [1078.6, 658]]
-];
-
-const VIEWS = {
-    start: { tabs: true, back: null, close: true },
-    enter: { tabs: true, back: 895, close: true },
-    choose: { tabs: true, back: 887, close: true },
-    question: { tabs: false, back: 853, close: true },
-    earned: { tabs: false, back: null, close: false }
-};
+const VIEWS_WITH_TABS = ["start", "enter", "choose"];
+const BACK_BUTTON_HEIGHTS = { enter: 895, choose: 887, question: 853 };
 
 export const STYLES = {
     error: { fontFamily: "Arial", fontSize: "36px", color: "#000000", align: "center", wordWrap: { width: 602 } },
     question: { fontFamily: "cpBurbankSmall", fontSize: "36px", color: "#000000", wordWrap: { width: 627 } },
-    coins: { fontFamily: "Arial", fontStyle: "bold", fontSize: "27.8px", color: "#420611", align: "center" }
+    coins: { fontFamily: "Arial", fontStyle: "bold", fontSize: "28px", color: "#420611", align: "center" }
 };
 
 export function showView(scene, name) {
-    const view = VIEWS[name];
-    for(const [key, container] of Object.entries(scene.views)) {
-        container.visible = key == name;
+    for(const [viewName, view] of Object.entries(scene.views)) {
+        view.visible = viewName == name;
     }
 
-    scene.tabs.visible = view.tabs;
-    scene.backButton.visible = view.back != null;
-    scene.backButton.y = view.back ?? scene.backButton.y;
-    scene.closeButton.visible = view.close;
+    const backY = BACK_BUTTON_HEIGHTS[name];
+    scene.backButton.visible = backY != null;
+    scene.backButton.y = backY ?? scene.backButton.y;
+    scene.tabs.visible = VIEWS_WITH_TABS.includes(name);
+    scene.closeButton.visible = name != "earned";
     scene.bookTab.input.enabled = name != "choose";
     scene.codeTab.input.enabled = name != "enter";
     scene.codeInput.setVisible(name == "enter");
@@ -116,11 +79,10 @@ export function submitCode(scene) {
 }
 
 export function selectBook(scene, slot) {
-    const book = BOOKS[scene.bookOffset + slot];
-    scene.bookId = book.id;
+    scene.bookId = books[scene.bookOffset + slot].id;
 
     showWait(scene);
-    sendBookQuestionPacket(book.id);
+    sendBookQuestionPacket(scene.bookId);
 }
 
 export function handleBookQuestion(scene, packet) {
@@ -131,12 +93,11 @@ export function handleBookQuestion(scene, packet) {
         return;
     }
 
-    const question = packet.question;
-    const words = question.word == 1 ? "word" : "words";
-    const values = [question.page, question.word, words, question.line];
+    const { page, word, line } = packet.question;
+    const words = word == 1 ? "word" : "words";
 
-    scene.question = question;
-    scene.questionText.setText(QUESTION_TEXT.replace(/%(\d)/g, (_, idx) => values[idx]));
+    scene.question = packet.question;
+    scene.questionText.setText(`What word is on page ${page}, ${word} ${words} from the left on line ${line}?`);
     showBookQuestion(scene);
 }
 
@@ -190,75 +151,68 @@ function setModal(scene, view, visible) {
     showInputs(scene.game);
 }
 
-function showEarned(scene, awards, coins) {
-    const list = [...awards];
-    if(coins > 0) {
-        list.push("c" + coins);
-    }
+function showEarned(scene, itemIds, coins) {
+    const awardCount = coins > 0 ? itemIds.length + 1 : itemIds.length;
+    const { spots, size } = getAwardSpots(Math.min(awardCount, MAX_AWARDS));
 
-    const idx = Math.min(Math.max(list.length - 1, 0), AWARD_SLOTS.length - 1);
-    const slots = AWARD_SLOTS[idx];
-    const size = list.length > 4 ? LARGE_THUMB : SMALL_THUMB;
-
-    scene.earnedGrid.setFrame(`redemption/list${idx}`);
-    scene.earnedGrid.setPosition(GRID_POSITIONS[idx][0], GRID_POSITIONS[idx][1]);
+    scene.earnedGrid.setFrame(`redemption/list${Math.max(spots.length, 1) - 1}`);
     scene.awardGroup.removeAll(true);
     scene.awardRound++;
 
-    const count = Math.min(list.length, slots.length);
-    for(let i = 0; i < count; i++) {
-        addAward(scene, list[i], slots[i], size, coins);
-    }
+    spots.forEach((spot, awardIndex) => {
+        if(awardIndex === itemIds.length) {
+            addCoinAward(scene, spot, size, coins);
+            return;
+        }
 
-    const buttonY = awards.length >= 4 ? BUTTON_Y + BUTTON_DROP : BUTTON_Y;
+        addItemAward(scene, itemIds[awardIndex], spot, size);
+    });
+
+    const buttonY = itemIds.length >= 4 ? LOWER_BUTTONS_Y : BUTTONS_Y;
     scene.anotherButton.y = buttonY;
     scene.playButton.y = buttonY;
 
     showView(scene, "earned");
 }
 
-function addAward(scene, award, pos, size, coins) {
-    if(typeof award == "string") {
-        addCoinAward(scene, pos, size, coins);
-        return;
-    }
-
+function addItemAward(scene, itemId, spot, size) {
     const round = scene.awardRound;
-    loadItemIcon(scene, award, () => {
+    loadItemIcon(scene, itemId, () => {
         if(round != scene.awardRound || !scene.awardGroup.active) {
             return;
         }
 
-        const icon = scene.add.image(pos[0], pos[1], `icons_large_${award}`, `icons/${award}`);
-        const frame = icon.frame;
-        icon.setScale(size / Math.max(frame.cutWidth, frame.cutHeight));
+        const icon = scene.add.image(spot.x, spot.y, `icons_large_${itemId}`, `icons/${itemId}`);
+        icon.setScale(size / Math.max(icon.frame.cutWidth, icon.frame.cutHeight));
         scene.awardGroup.add(icon);
     }, "icons_large");
 }
 
-function addCoinAward(scene, pos, size, coins) {
+function addCoinAward(scene, spot, size, coins) {
     const bag = scene.add.image(0, 0, "redemption", "redemption/coin");
-
-    const label = scene.add.text(0, 7.7, String(coins), STYLES.coins);
+    const label = scene.add.text(0, 8, String(coins), STYLES.coins);
     label.setOrigin(0.5, 0);
 
-    const award = scene.add.container(pos[0], pos[1], [bag, label]);
-    award.setScale(size / COIN_SIZE);
+    const award = scene.add.container(spot.x, spot.y, [bag, label]);
+    award.setScale(size / COIN_BAG_SIZE);
     scene.awardGroup.add(award);
 }
 
 export function showBookPage(scene) {
-    for(let i = 0; i < BOOKS_PER_PAGE; i++) {
-        const book = BOOKS[scene.bookOffset + i];
-        scene.bookHolders[i].visible = book != null;
-        scene.bookIcons[i].visible = book != null;
-        if(book != null) {
-            scene.bookIcons[i].setFrame(`redemption/bookClip_${book.clip}`);
-        }
+    for(let slot = 0; slot < BOOKS_PER_PAGE; slot++) {
+        showBook(scene.bookHolders[slot], scene.bookIcons[slot], books[scene.bookOffset + slot]);
     }
 
     setArrow(scene.leftArrow, "redemption/arrowLeft", scene.bookOffset > 0);
-    setArrow(scene.rightArrow, "redemption/arrowRight", scene.bookOffset + BOOKS_PER_PAGE < BOOKS.length);
+    setArrow(scene.rightArrow, "redemption/arrowRight", scene.bookOffset + BOOKS_PER_PAGE < books.length);
+}
+
+function showBook(holder, cover, book) {
+    holder.visible = book != null;
+    cover.visible = book != null;
+    if(book != null) {
+        cover.setFrame(`redemption/book/${book.id}`);
+    }
 }
 
 function setArrow(arrow, frame, enabled) {
@@ -268,7 +222,7 @@ function setArrow(arrow, frame, enabled) {
 
 export function scrollBooks(scene, step) {
     const offset = scene.bookOffset + step * BOOKS_PER_PAGE;
-    if(offset < 0 || offset >= BOOKS.length) {
+    if(offset < 0 || offset >= books.length) {
         return;
     }
 

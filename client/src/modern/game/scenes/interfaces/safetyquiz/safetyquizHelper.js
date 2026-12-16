@@ -1,15 +1,21 @@
 import { SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_SAFETY_QUIZ } from "../../sceneNames";
 
-const TOTAL_QUESTIONS = 6;
-const NUM_ANSWERS_PER_QUESTION = [4, 4, 2, 4, 2, 4];
-const CORRECT_ANSWER_NUMBER = [3, 3, 1, 4, 1, 2];
+const QUESTIONS = {
+    1: { answers: 4, correctAnswer: 3 },
+    2: { answers: 4, correctAnswer: 3 },
+    3: { answers: 2, correctAnswer: 1 },
+    4: { answers: 4, correctAnswer: 4 },
+    5: { answers: 2, correctAnswer: 1 },
+    6: { answers: 4, correctAnswer: 2 }
+};
+
+const TOTAL_QUESTIONS = Object.keys(QUESTIONS).length;
 const NEXT_QUESTION_DELAY = 2000;
 
-// screen offsets for the progress bar, it moves between screens
 const PROGRESS_OFFSETS = {
-    "quiz": [0, 0],
-    "tryagain": [-60, -58],
-    "congrats": [-340, -100]
+    quiz: { x: 0, y: 0 },
+    tryagain: { x: -60, y: -58 },
+    congrats: { x: -340, y: -100 }
 };
 
 // TODO: comes from the server once the sweater can be collected
@@ -34,7 +40,7 @@ export function showScreen(scene, name) {
         return;
     }
 
-    const [x, y] = PROGRESS_OFFSETS[name];
+    const { x, y } = PROGRESS_OFFSETS[name];
     for(const object of scene.progress) {
         object.visible = true;
         object.setPosition(x, y);
@@ -53,7 +59,7 @@ export function startQuiz(scene) {
     nextQuestion(scene);
 }
 
-export function nextQuestion(scene) {
+function nextQuestion(scene) {
     scene.currentQuestion = scene.currentQuestion + 1;
     if(scene.currentQuestion > TOTAL_QUESTIONS) {
         finishQuiz(scene);
@@ -67,7 +73,7 @@ export function nextQuestion(scene) {
 
     for(let i = 1; i <= 4; i++) {
         const answer = scene.answers[i - 1];
-        if(i > NUM_ANSWERS_PER_QUESTION[question - 1]) {
+        if(i > QUESTIONS[question].answers) {
             answer.visible = false;
             continue;
         }
@@ -87,14 +93,14 @@ export function answerQuestion(scene, number) {
         other.input.enabled = false;
     }
 
-    if(number == CORRECT_ANSWER_NUMBER[question - 1]) {
+    if(number == QUESTIONS[question].correctAnswer) {
         scene.audioManager.play("safetyquiz_correctAnswer");
         answer.setFrame("safetyquiz/answers/q" + question + "a" + number + "/correct");
         scene.safetyquiz_puffle.play("safetyquiz_puffle_correct_play");
         dot.setFrame("safetyquiz/progress/dot" + question + "_correct");
     }
 
-    if(number != CORRECT_ANSWER_NUMBER[question - 1]) {
+    if(number != QUESTIONS[question].correctAnswer) {
         scene.audioManager.play("safetyquiz_wrongAnswer");
         answer.setFrame("safetyquiz/answers/q" + question + "a" + number + "/wrong");
         scene.safetyquiz_puffle.play("safetyquiz_puffle_wrong_play");
@@ -123,7 +129,7 @@ function finishQuiz(scene) {
     scene.safetyquiz_big_puffle.play("safetyquiz_big_puffle_blink_play");
 }
 
-export function showRewardButton(scene, name) {
+function showRewardButton(scene, name) {
     scene.safetyquiz_collect_button.visible = name == "collect";
     scene.safetyquiz_done_button.visible = name == "done";
 }

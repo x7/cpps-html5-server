@@ -1,53 +1,33 @@
 import { getCurrentDay, getCurrentHour, getCurrentMinute } from "../../../../../util/timeHelper";
 
-const timezone = "America/Los_Angeles";
+// If you wanna change timezone just update it here
+const TIMEZONE = "America/Los_Angeles";
 
-export function getClockTowerTime() {
-    let currentMin = getCurrentMinute(timezone);
-    let currentHour = getCurrentHour(timezone) % 12;
+function getClockTowerTime() {
+    const hour = getCurrentHour(TIMEZONE) % 12 || 12;
+    const minute = String(getCurrentMinute(TIMEZONE)).padStart(2, "0");
 
-    if(currentHour == 0) {
-        currentHour = 12;
-    }
-
-    if(currentMin < 10) {
-        currentMin = `0${currentMin}`
-    }
-
-    return `${currentHour}:${currentMin}`;
-}
-
-export function getClockTowerMeridiem() {
-    if(getCurrentHour(timezone) < 12) {
-        return "AM";
-    }
-
-    return "PM";
-}
-
-export function getClockTowerDay() {
-    const currentDay = getCurrentDay(timezone);
-    return currentDay.toUpperCase();
+    return `${hour}:${minute}`;
 }
 
 export function updateClockTower(timeText, meridiemText, dayText) {
     timeText.text = getClockTowerTime();
-    meridiemText.text = getClockTowerMeridiem();
-    dayText.text = getClockTowerDay();
+    meridiemText.text = getCurrentHour(TIMEZONE) < 12 ? "AM" : "PM";
+    dayText.text = getCurrentDay(TIMEZONE).toUpperCase();
 }
 
-export function hitClockTarget(clocktower, snowBallManager, snowball, x, y) {
+export function hitClockTarget(clocktower, snowballManager, snowball, x, y) {
     const targetX = 1301;
     const targetY = 150;
     const radiusX = 18;
     const radiusY = 22;
 
-    const dx = (x - targetX) / radiusX;
-    const dy = (y - targetY) / radiusY;
-    if(dx * dx + dy * dy > 1) {
+    const distanceX = (x - targetX) / radiusX;
+    const distanceY = (y - targetY) / radiusY;
+    if(distanceX * distanceX + distanceY * distanceY > 1) {
         return;
     }
 
-    snowBallManager.removeSnowball(snowball);
+    snowballManager.removeSnowball(snowball);
     clocktower.play("snowforts_clocktower_hit_animation_play", true);
 }

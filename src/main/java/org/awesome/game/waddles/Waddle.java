@@ -1,24 +1,30 @@
 package org.awesome.game.waddles;
 
 import org.awesome.dto.Player;
+import org.awesome.game.world.Server;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class Waddle {
+    private final Server server;
     private final int id;
     private final String room;
     private final String game;
     private final Player[] seats;
 
-    public Waddle(int id, String room, String game, int size) {
+    public Waddle(Server server, int id, String room, String game, int size) {
+        this.server = server;
         this.id = id;
         this.room = room;
         this.game = game;
         this.seats = new Player[size];
+    }
+
+    public Server server() {
+        return server;
     }
 
     public int id() {
@@ -34,55 +40,39 @@ public class Waddle {
     }
 
     public int sit(Player player) {
-        for(int i = 0; i < seats.length; i++) {
-            if(seats[i] == null) {
-                seats[i] = player;
-                return i;
-            }
+        int seat = Arrays.asList(seats).indexOf(null);
+        if(seat >= 0) {
+            seats[seat] = player;
         }
 
-        return -1;
+        return seat;
     }
 
     public void stand(String username) {
-        for(int i = 0; i < seats.length; i++) {
-            if(seats[i] != null && seats[i].getUsername().equals(username)) {
-                seats[i] = null;
+        for(int seat = 0; seat < seats.length; seat++) {
+            if(seats[seat] != null && seats[seat].getUsername().equals(username)) {
+                seats[seat] = null;
             }
         }
     }
 
     public boolean isFull() {
-        for(Player seat : seats) {
-            if(seat == null) {
-                return false;
-            }
-        }
-
-        return true;
+        return !Arrays.asList(seats).contains(null);
     }
 
     public List<Player> empty() {
-        List<Player> players = new ArrayList<>(List.of(seats));
+        List<Player> players = List.of(seats);
         Arrays.fill(seats, null);
 
         return players;
     }
 
     public List<Map<String, Object>> getSeats() {
-        List<Map<String, Object>> ret = new ArrayList<>();
-        for(Player seat : seats) {
-            if(seat == null) {
-                ret.add(null);
-                continue;
-            }
-
-            Map<String, Object> info = new HashMap<>();
-            info.put("username", seat.getUsername());
-            info.put("displayName", seat.getDisplayName());
-            ret.add(info);
+        List<Map<String, Object>> takenSeats = new ArrayList<>();
+        for(Player player : seats) {
+            takenSeats.add(player == null ? null : Map.of("username", player.getUsername(), "displayName", player.getDisplayName()));
         }
 
-        return ret;
+        return takenSeats;
     }
 }

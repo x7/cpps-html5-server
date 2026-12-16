@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { PUFFLE_SLEEP, PUFFLE_STAND, STATION_TIME, setupHotelStations } from "../../../../quests/hotelStationHelper";
 import { SCENE_CLOSEUP_HOTEL_ELEVATOR, SCENE_CLOSEUP_RAINBOW_PUFFLE_QUEST, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
@@ -722,7 +723,7 @@ export class PuffleHotelLobby extends RoomScene {
 		const pufflehotellobbyElevatorTrigger = this.add.image(65, 524, "pufflehotellobby-hit-triggers", "pufflehotellobbyElevatorTrigger");
 		pufflehotellobbyElevatorTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_hotel_lobby_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "puffle_hotel_lobby_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([puffleHotelLobbyWalkingTrigger, () => {

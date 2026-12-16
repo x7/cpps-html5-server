@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -257,7 +258,7 @@ export class MineScene extends RoomScene {
 		// mineWalkingTrigger
 		const mineWalkingTrigger = this.add.image(760, 480, "mine_walking_trigger");
 		mineWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "mine_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "mine_walking_trigger");
 
 		// mineCaveExit
 		const mineCaveExit = this.add.image(-3.1884, 402.9093, "mine", "DefineSprite_303");

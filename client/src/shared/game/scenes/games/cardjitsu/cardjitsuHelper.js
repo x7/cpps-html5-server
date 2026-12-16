@@ -1,97 +1,99 @@
-import { ASSET_KEY, ASSET_PATH, ATLAS_NAME, isGroupMerged, mergeGroup, uiData } from "./cardjitsuData.js";
+import movieNames from "../../../gamedata/games/cardjitsu/movieNames.json";
+import { createGameMovie, hasGroup, playSound, queueGroup, startMovie } from "../movie/movieGameHelper.js";
 
-// sounds
+const MERGED_KINDS = ["sprites", "buttons", "texts", "bounds", "grids", "pieces"];
+const mergedGroups = new Set(["common"]);
 
-export function soundKey(name) {
-    return ASSET_KEY + name;
-}
+export function startCards(scene, rootName, groups, scripts, onReady) {
+    scene.ui = scene.cache.json.get(scene.assetKey + "ui");
+    scene.loadingGroups = new Set();
+    scene.startGame = (movieHolder) => {
+        startMovie(scene, movieHolder, { playSound: (name) => playSound(scene, name), ...scripts }, { rootName, names: movieNames });
+        onReady(scene.movie);
+    };
 
-export function playSound(scene, name, loop = false) {
-    const key = soundKey(name);
-    if(!scene.cache.audio.exists(key) || scene.closed) {
-        return null;
-    }
-
-    const instance = scene.sound.add(key, { loop: loop });
-    instance.once("complete", () => {
-        instance.destroy();
+    loadCardGroups(scene, groups, () => {
+        createGameMovie(scene);
+        listenToInput(scene);
     });
-    instance.play();
-
-    return instance;
 }
 
-export function stopAllSounds(scene) {
-    const ours = scene.sound.getAllPlaying().filter((sound) => sound.key.startsWith(ASSET_KEY));
-    for(const sound of ours) {
-        sound.stop();
-        sound.destroy();
-    }
-}
-
-// atlas groups
-
-export function groupKey(group) {
-    return ASSET_KEY + group;
-}
-
-export function isGroupLoaded(scene, group) {
-    return scene.textures.exists(groupKey(group));
-}
-
-export function queueGroup(scene, group, ui = uiData) {
-    if(isGroupLoaded(scene, group)) {
-        return;
+function listenToInput(scene) {
+    for(const event of ["pointermove", "pointerdown", "pointerup"]) {
+        scene.input.on(event, () => {
+            scene.sceneManager.swallowInput();
+        });
     }
 
-    scene.load.multiatlas(groupKey(group), `${ASSET_PATH}/atlas/${ATLAS_NAME}-${group}.json`, `${ASSET_PATH}/atlas/`);
-    for(const [name, file] of Object.entries(ui.groupSounds[group] ?? {})) {
-        if(!scene.cache.audio.exists(soundKey(name))) {
-            scene.load.audio(soundKey(name), `${ASSET_PATH}/snd/${file}`);
+    scene.events.once("shutdown", () => {
+        releaseSounds(scene);
+    });
+}
+
+function queueSounds(scene, group) {
+    for(const [name, file] of Object.entries(scene.ui.groupSounds[group] ?? {})) {
+        if(!scene.cache.audio.exists(scene.assetKey + name)) {
+            scene.load.audio(scene.assetKey + name, `${scene.assetPath}/snd/${file}`);
         }
     }
 }
 
-function dataKey(group) {
-    return ASSET_KEY + "data_" + group;
+function releaseSounds(scene) {
+    for(const sounds of Object.values(scene.ui.groupSounds)) {
+        for(const name of Object.keys(sounds)) {
+            scene.cache.audio.remove(scene.assetKey + name);
+        }
+    }
 }
 
-function isGroupReady(scene, group) {
-    return isGroupLoaded(scene, group) && isGroupMerged(group);
-}
-
-export function loadGroups(scene, groups, callback) {
-    const missing = [...new Set(groups)].filter((group) => !isGroupReady(scene, group));
+export function loadCardGroups(scene, groups, onLoaded) {
+    const missing = groups.filter((group) => !mergedGroups.has(group) || !hasGroup(scene, group));
     if(missing.length === 0) {
-        callback();
+        onLoaded();
         return;
     }
 
     for(const group of missing) {
         queueGroup(scene, group);
-        if(!isGroupMerged(group)) {
-            scene.load.json(dataKey(group), `${ASSET_PATH}/data/groups/${group}.json`);
+        queueSounds(scene, group);
+        if(!mergedGroups.has(group)) {
+            scene.load.json(getDataKey(scene, group), `${scene.assetPath}/data/groups/${group}.json`);
         }
     }
 
     scene.load.once("complete", () => {
-        for(const group of missing) {
-            const data = scene.cache.json.get(dataKey(group));
-            if(data != null) {
-                mergeGroup(group, data);
-                scene.cache.json.remove(dataKey(group));
-            }
-        }
-
+        mergeGroups(scene, missing);
         if(!scene.closed) {
-            callback();
+            onLoaded();
         }
     });
     scene.load.start();
 }
 
-export function releaseGroupSounds(scene, group) {
-    for(const name of Object.keys(uiData.groupSounds[group] ?? {})) {
-        scene.cache.audio.remove(soundKey(name));
+function getDataKey(scene, group) {
+    return `${scene.assetKey}data_${group}`;
+}
+
+function mergeGroups(scene, groups) {
+    const movieData = scene.cache.json.get(scene.assetKey + "movie");
+    for(const group of groups.filter((name) => !mergedGroups.has(name))) {
+        const data = scene.cache.json.get(getDataKey(scene, group));
+        for(const kind of MERGED_KINDS) {
+            Object.assign(movieData[kind], data[kind]);
+        }
+
+        movieData.rects.push(...data.rects);
+        mergedGroups.add(group);
+        scene.cache.json.remove(getDataKey(scene, group));
     }
+}
+
+export function showQuitMessage(scene) {
+    const room = scene.sceneManager.get(scene.room);
+    const message = scene.quitMessage;
+    if(message == null || room == null) {
+        return;
+    }
+
+    room.events.once("sceneReady", () => scene.showMessage(message, () => {}));
 }

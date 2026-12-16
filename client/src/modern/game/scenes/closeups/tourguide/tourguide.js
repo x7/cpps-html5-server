@@ -10,7 +10,7 @@ const TOUR_GUIDE_FONTS = [
 	"cpCCComicrazyBoldItal"
 ];
 
-const ANSWER_Y = [386, 488, 590, 692];
+const ANSWER_COUNT = 4;
 
 export class TourGuideScene extends BaseScene {
 	constructor() {
@@ -104,7 +104,8 @@ export class TourGuideScene extends BaseScene {
 		// tourGuideAnswers
 		const tourGuideAnswers = [];
 		const tourGuideAnswerLabels = [];
-		for(const y of ANSWER_Y) {
+		for(let position = 0; position < ANSWER_COUNT; position++) {
+			const y = 386 + position * 102;
 			const answer = this.add.image(760, y, "tourguide", "tourguide/btn");
 			const label = this.add.text(760, y - 2, "", { ...buttonStyle, fontSize: "26px" });
 			label.setOrigin(0.5, 0.5);

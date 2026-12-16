@@ -1,5 +1,6 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
 import { getOpenPlayerCard } from "../../../game/scenes/interfaces/playercard/playerCardHelper";
+import { refreshPaperDoll } from "../../../game/scenes/interfaces/playercard/playerCardDoll.js";
 import { PACKET_UPDATE_CLOTHING } from "../../packetTypes";
 import { getOtherPlayer, getWaitingPlayer, parsePacket, sendGatewayPacket } from "../packetUtil";
 
@@ -34,6 +35,6 @@ export function receiveUpdateClothingPacket(response) {
 
     const playerCard = getOpenPlayerCard(player.getUsername());
     if(playerCard != null) {
-        playerCard.refreshPaperDoll();
+        refreshPaperDoll(playerCard);
     }
 }

@@ -2,135 +2,94 @@ package org.awesome.websocket.packets.world;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
-import org.awesome.database.operations.ModerationOperations;
+import org.awesome.database.operations.LogOperations;
 import org.awesome.database.operations.PenguinOperations;
-import org.awesome.game.world.Room;
-import org.awesome.game.world.GameWorld;
-import org.awesome.dto.PenguinData;
+import org.awesome.database.operations.WarningOperations;
 import org.awesome.dto.Player;
 import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.moderation.ModerationManager;
+import org.awesome.game.world.GameWorld;
+import org.awesome.game.world.Room;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
+import org.awesome.websocket.Messenger;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Optional;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.PLAYER_CHAT, old = true)
+@PacketInfo(packetType = PacketTypes.PLAYER_CHAT, old = true, inServer = true)
 public class PlayerChatPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
-        String message = data.get("message").toString();
-        String emoji = data.get("emoji").toString();
-        GameWorld world = GameWorld.fromPacket(packet);
-
+    public void handle(Packet packet) {
+        GameWorld world = packet.world();
+        String message = packet.getText("message");
+        String emoji = packet.getText("emoji");
         if(!emoji.isEmpty() && !world.isEmoteAvailable(emoji)) {
             return;
         }
 
-        String username = penguinData.get("username").toString();
-        String room = getRoomName(world, data.get("currentRoom"));
-        ChatFilter filter = world.getChatFilter();
-        String banWord = filter.findBanWord(message);
-        if(banWord != null && world == GameWorld.MODERN) {
-            String status = handleBanWord(world, messagingTemplate, username, banWord, message);
-            ModerationOperations.addChat(username, room, message, status);
-            return;
-        }
-
+        String banWord = world.getChatFilter().findBanWord(message);
         if(banWord != null) {
-            ModerationOperations.addChat(world.getSchema(), username, room, message, "banned");
-            autoBanOld(username, banWord);
+            handleBanWord(packet, message, banWord);
             return;
         }
 
-        // if the word is bad we only send it back to the original client not the others
-        if(filter.isBlocked(message)) {
-            ModerationOperations.addChat(world.getSchema(), username, room, message, "blocked");
-            Map<String, Object> blocked = Map.of("message", message, "username", username);
-            messagingTemplate.convertAndSendToUser(world.getUser(username), "/queue/banned_message", blocked);
-            sendToModerators(world, messagingTemplate, data.get("currentRoom"), blocked);
+        if(world.getChatFilter().isBlocked(message)) {
+            saveMessage(packet, message, "blocked");
+            sendBlockedMessage(packet, message);
             return;
         }
 
         if(!message.isEmpty()) {
-            ModerationOperations.addChat(world.getSchema(), username, room, message, "sent");
+            saveMessage(packet, message, "sent");
         }
 
-        Map<String, Object> chatMessage = new HashMap<>();
-        chatMessage.put("penguin", penguinData);
-        chatMessage.put("emoji", emoji);
-        chatMessage.put("message", message);
-        messagingTemplate.convertAndSend(world.getTopic("player_chat"), Optional.of(chatMessage));
+        Messenger.sendToServer(packet.server(), "player_chat", Map.of("penguin", packet.playerInfo(), "emoji", emoji, "message", message));
         if(!emoji.isEmpty()) {
-            world.getStampManager().onEmote(world, username, emoji, messagingTemplate);
+            world.getStampManager().onEmote(world, packet.username(), emoji);
         }
     }
 
-    // each user gets 3 warnings will save this in a database later so its stored and not reset on each join
-    private String getRoomName(GameWorld world, Object roomKey) {
-        Room room = world.getRoomManager().getRoom(String.valueOf(roomKey));
-        if(room == null) {
-            return String.valueOf(roomKey);
-        }
-
-        return room.getDisplayName();
+    private void saveMessage(Packet packet, String message, String status) {
+        String roomName = packet.getText("currentRoom");
+        Room room = packet.server().getRoomManager().getRoom(roomName);
+        LogOperations.addChat(packet.schema(), packet.username(), room == null ? roomName : room.getDisplayName(), message, status);
     }
 
-    private String handleBanWord(GameWorld world, SimpMessagingTemplate messagingTemplate, String username, String banWord, String message) {
-        int warnings = ChatFilter.addWarning(username);
-        if(warnings <= ChatFilter.MAX_WARNINGS) {
-            System.out.println(username + " was warned (" + warnings + "/" + ChatFilter.MAX_WARNINGS + ") for saying " + banWord);
-            sendToSender(messagingTemplate, username, "warning", "message", message);
-            return "warned";
-        }
-
-        ChatFilter.clearWarnings(username);
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(username);
-        if(penguin == null) {
-            return "banned";
-        }
-
-        System.out.println(username + " was auto banned for saying " + banWord);
-        ModerationManager.get().banPlayer(world, "server", penguin.getId(), penguin.getUsername(), ChatFilter.AUTO_BAN_HOURS, "inappropriate_words", "said " + banWord);
-
-        return "banned";
-    }
-
-    private void autoBanOld(String username, String banWord) {
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(GameWorld.OLD.getSchema(), username);
-        if(penguin == null) {
+    private void handleBanWord(Packet packet, String message, String banWord) {
+        String username = packet.username();
+        if(packet.world() == GameWorld.MODERN && WarningOperations.addWarning(packet.schema(), username) <= ChatFilter.MAX_WARNINGS) {
+            Logger.log(LogType.WARN, username + " was warned for saying " + banWord);
+            packet.reply("warning", Map.of("message", message));
+            saveMessage(packet, message, "warned");
             return;
         }
 
-        System.out.println(username + " was auto banned on old for saying " + banWord);
-        ModerationManager.get().autoBanOldPlayer(penguin.getId(), penguin.getUsername(), banWord);
+        if(packet.world() == GameWorld.MODERN) {
+            WarningOperations.clearWarnings(packet.schema(), username);
+        }
+
+        saveMessage(packet, message, "banned");
+        ModerationManager.autoBan(packet.world(), username, banWord);
     }
 
-    private void sendToModerators(GameWorld world, SimpMessagingTemplate messagingTemplate, Object roomKey, Map<String, Object> blocked) {
-        Room room = world.getRoomManager().getRoom(String.valueOf(roomKey));
+    private void sendBlockedMessage(Packet packet, String message) {
+        Map<String, Object> blockedMessage = Map.of("message", message, "username", packet.username());
+        packet.reply("banned_message", blockedMessage);
+
+        Room room = packet.server().getRoomManager().getRoom(packet.getText("currentRoom"));
         if(room == null) {
             return;
         }
 
-        for(Player player : room.getPlayersInRoom()) {
-            String name = player.getUsername();
-            if(name.equalsIgnoreCase(blocked.get("username").toString()) || !PenguinOperations.isModerator(world.getSchema(), name)) {
-                continue;
+        for(Player player : room.getPlayers()) {
+            String username = player.getUsername();
+            if(!username.equalsIgnoreCase(packet.username()) && PenguinOperations.isModerator(packet.schema(), username)) {
+                Messenger.sendToPlayer(packet.world(), username, "banned_message", blockedMessage);
             }
-
-            messagingTemplate.convertAndSendToUser(world.getUser(name), "/queue/banned_message", blocked);
         }
-    }
-
-    private void sendToSender(SimpMessagingTemplate messagingTemplate, String username, String queue, String key, String value) {
-        Map<String, Object> response = new HashMap<>();
-        response.put(key, value);
-        messagingTemplate.convertAndSendToUser(username, "/queue/" + queue, response);
     }
 }

@@ -5,29 +5,28 @@ import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
 import org.awesome.database.Database;
 import org.awesome.util.JsonUtil;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
-import java.nio.file.Path;
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @DatabaseModal
 public class IglooInventoryModal {
-    private static final Path dataFolder = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data");
-
     @DatabaseInit(order = 4, schema = Database.OLD)
     public static void createOldIglooInventoryTables(Connection connection) throws SQLException {
-        createIglooInventoryTables(connection, dataFolder.resolve("old", "igloo_items.json"));
+        createIglooInventoryTables(connection, "old/igloo_items.json");
     }
 
     @DatabaseInit(order = 4, schema = Database.MODERN)
     public static void createModernIglooInventoryTables(Connection connection) throws SQLException {
-        createIglooInventoryTables(connection, dataFolder.resolve("igloo_items.json"));
+        createIglooInventoryTables(connection, "igloo_items.json");
     }
 
-    private static void createIglooInventoryTables(Connection connection, Path itemsFile) throws SQLException {
+    private static void createIglooInventoryTables(Connection connection, String itemsFile) throws SQLException {
         String sql = """
             CREATE TABLE IF NOT EXISTS igloo_items (
                 id INTEGER NOT NULL,
@@ -53,48 +52,41 @@ public class IglooInventoryModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
+        TableSetup.run(connection, sql);
 
         int added = seedItems(connection, itemsFile);
-        System.out.println("Tables 'igloo_items' and 'igloo_inventory' are ready. Synced " + added + " items from igloo_items.json");
+        Logger.log(LogType.DATABASE, "Tables 'igloo_items' and 'igloo_inventory' are ready. Synced " + added + " items from igloo_items.json");
     }
 
-    private static int seedItems(Connection connection, Path itemsFile) throws SQLException {
-        JsonNode types = JsonUtil.readJsonFile(itemsFile);
-        if(types == null) {
-            System.out.println("Couldn't read igloo_items.json, igloo_items table is empty");
-            return 0;
-        }
-
-        String sql = "INSERT INTO igloo_items (id, type, name, cost, member, max_quantity, sort, placement) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (type, id) DO UPDATE SET name = EXCLUDED.name, cost = EXCLUDED.cost, member = EXCLUDED.member, max_quantity = EXCLUDED.max_quantity, sort = EXCLUDED.sort, placement = EXCLUDED.placement";
-        int count = 0;
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            for(Map.Entry<String, JsonNode> type : types.properties()) {
-                count += addItems(statement, type.getKey(), type.getValue());
+    private static int seedItems(Connection connection, String itemsFile) throws SQLException {
+        JsonNode itemTypes = JsonUtil.readGameData(itemsFile);
+        List<Object[]> rows = new ArrayList<>();
+        for(Map.Entry<String, JsonNode> itemType : itemTypes.properties()) {
+            for(Map.Entry<String, JsonNode> entry : itemType.getValue().properties()) {
+                rows.add(createRow(itemType.getKey(), entry.getKey(), entry.getValue()));
             }
-
-            statement.executeBatch();
         }
 
-        return count;
+        String sql = """
+            INSERT INTO igloo_items (id, type, name, cost, member, max_quantity, sort, placement) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT (type, id) DO UPDATE SET name = EXCLUDED.name, cost = EXCLUDED.cost, member = EXCLUDED.member,
+                max_quantity = EXCLUDED.max_quantity, sort = EXCLUDED.sort, placement = EXCLUDED.placement
+        """;
+        TableSetup.runBatch(connection, sql, rows);
+
+        return rows.size();
     }
 
-    private static int addItems(PreparedStatement statement, String type, JsonNode items) throws SQLException {
-        for(Map.Entry<String, JsonNode> entry : items.properties()) {
-            JsonNode item = entry.getValue();
-            statement.setInt(1, Integer.parseInt(entry.getKey()));
-            statement.setString(2, type);
-            statement.setString(3, item.get("name").asText());
-            statement.setInt(4, item.get("cost").asInt());
-            statement.setBoolean(5, item.get("member").asBoolean());
-            statement.setInt(6, item.get("max_quantity").asInt());
-            statement.setInt(7, item.path("sort").asInt(0));
-            statement.setInt(8, item.path("placement").asInt(0));
-            statement.addBatch();
-        }
-
-        return items.size();
+    private static Object[] createRow(String type, String itemId, JsonNode item) {
+        return new Object[] {
+            Integer.parseInt(itemId),
+            type,
+            item.get("name").asText(),
+            item.get("cost").asInt(),
+            item.get("member").asBoolean(),
+            item.get("max_quantity").asInt(),
+            item.path("sort").asInt(0),
+            item.path("placement").asInt(0)
+        };
     }
 }

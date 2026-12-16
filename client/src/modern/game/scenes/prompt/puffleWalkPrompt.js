@@ -2,6 +2,7 @@ import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper";
 import { SCENE_PUFFLE_WALK_PROMPT } from "../sceneNames";
 import { BuyItemPromptScene } from "./buyItemPrompt";
+import { addPromptButton, closeWalkPrompt } from "./promptHelper.js";
 
 export class PuffleWalkPromptScene extends BuyItemPromptScene {
     constructor() {
@@ -32,28 +33,19 @@ export class PuffleWalkPromptScene extends BuyItemPromptScene {
         const closeButton = this.add.image(1041, 221, "playercard", "playercard/close");
         closeButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
         addButtonStates(closeButton, "playercard/close");
-        closeButton.on("pointerup", () => this.close());
+        closeButton.on("pointerup", () => closeWalkPrompt(this));
     }
 
     addItemIcon() {
-        const icon = this.add.image(763, 299, this.icon.key, this.icon.frame);
-        icon.setOrigin(0.5, 0.5);
+        this.add.image(763, 299, this.icon.key, this.icon.frame);
     }
 
     addButtons() {
-        this.addPromptButton(550, 557, "Walk", () => {
+        addPromptButton(this, 550, 557, "Walk", () => {
             this.onWalk();
-            this.close();
+            closeWalkPrompt(this);
         });
 
-        this.addPromptButton(770, 557, "Igloo", () => this.close());
-    }
-
-    close() {
-        for(const name of this.closeWith) {
-            this.sceneManager.stop(name);
-        }
-
-        super.close();
+        addPromptButton(this, 770, 557, "Igloo", () => closeWalkPrompt(this));
     }
 }

@@ -1,4 +1,6 @@
 import { ASSET_TYPES } from '../assets/assetTypes.js';
+import { TABLE_RECEIVERS } from '../scenes/games/tables/tableGameHelper.js';
+import { getTableMiddle, getTableSeats } from './tableSeats.js';
 
 const TABLES_ATLAS = "tables";
 const PROMPTS = {
@@ -16,7 +18,6 @@ export function preloadTables(scene) {
     });
 }
 
-// some converted rooms have the idle table at the wrong size, the atlas has a fixed one for those
 function fixIdleTable(scene, idle, frame) {
     if(!scene.textures.get(TABLES_ATLAS).has(frame)) {
         return;
@@ -27,7 +28,6 @@ function fixIdleTable(scene, idle, frame) {
     idle.setScale(1);
 }
 
-// art maps a table id to the room object that gets swapped for the full board
 export function setupRoomTables(scene, api, art) {
     scene.tableApi = api;
     scene.roomTables = {};
@@ -38,7 +38,10 @@ export function setupRoomTables(scene, api, art) {
         full.setOrigin(0, 0);
         full.setDepth(idle.depth);
         full.visible = false;
-        scene.roomTables[id] = { ...api.tables[id], idle, full };
+
+        const middle = getTableMiddle(full);
+        const seats = getTableSeats(api.game, middle, api.findFourFacing[id], api.findFourChairs);
+        scene.roomTables[id] = { idle, full, middle, seats };
     }
 
     scene.events.once("shutdown", () => {
@@ -78,8 +81,8 @@ export function onJoinTable(scene, packet) {
 
     scene.activeTable = { id: packet.table, seat: packet.seat };
     if(packet.seat >= 0) {
-        const [x, y] = table.seats[packet.seat];
-        api.walkTo(scene, x, y, () => api.sit(table.poses[packet.seat]));
+        const { x, y, facing } = table.seats[packet.seat];
+        api.walkTo(scene, x, y, () => api.sit(facing));
     }
 
     api.lock(scene, true);
@@ -104,16 +107,20 @@ export function leaveRoomTable(scene, sendLeave) {
         return;
     }
 
-    const [x, y] = table.done[active.seat];
+    const { x, y } = table.seats[active.seat].walkAway;
     api.walkTo(scene, x, y, null);
 }
 
 export function createTableGameQueues(getScene, parse) {
-    return {
-        "table_update": (response) => getScene()?.receiveUpdate(parse(response.body)),
-        "table_start": (response) => getScene()?.receiveStart(parse(response.body)),
-        "table_move": (response) => getScene()?.receiveMove(parse(response.body)),
-        "table_over": (response) => getScene()?.receiveOver(parse(response.body)),
-        "table_close": (response) => getScene()?.receiveClose(parse(response.body))
-    };
+    const queues = {};
+    for(const [queue, receive] of Object.entries(TABLE_RECEIVERS)) {
+        queues[queue] = (response) => {
+            const scene = getScene();
+            if(scene != null) {
+                receive(scene, parse(response.body));
+            }
+        };
+    }
+
+    return queues;
 }

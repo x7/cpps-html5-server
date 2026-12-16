@@ -2,6 +2,7 @@
 export const FAILED_TO_CONNECT_TO_SERVER = "server_connection_failed";
 export const WEBSOCKET_CONNECTION_FAILED = "websocket_connection_failed";
 export const WEBSOCKET_DISONNECTED = "websocket_disconnected";
+export const SERVER_SHUTDOWN = "server_shutdown";
 export const MULTI_CONNECTIONS = "multi_connections";
 export const TIME_OUT = "time_out";
 export const LOAD_ERROR = "load_error";

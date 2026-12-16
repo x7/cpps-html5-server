@@ -4,6 +4,7 @@ import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_ERROR, SCENE_SERVER_SELECTION, SCENE_UNLOCK_ITEMS_BOOK_QUESTION, SCENE_UNLOCK_ITEMS_CHOOSE_BOOK, SCENE_UNLOCK_ITEMS_EARNED, SCENE_UNLOCK_ITEMS_ENTER_CODE } from '../sceneNames.js';
 import { displayError } from '../error/errorHelper.js';
 import { sendBookQuestionPacket } from '../../../network/packets/penguin/redemptionPacket.js';
+import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper.js";
 
 const ATLAS = "unlockitems";
 const SPINNER_ANIMATION = "unlock-items-spinner";
@@ -49,26 +50,10 @@ export function addImage(scene, x, y, name) {
 	return image;
 }
 
-// swaps to the Over / Down frames like a flash button
 export function setupButton(button, name, onClick) {
 	button.setInteractive({ pixelPerfect: true, useHandCursor: true });
-
-	button.on("pointerover", () => {
-		button.setFrame(frameName(`${name}Over`));
-	});
-
-	button.on("pointerout", () => {
-		button.setFrame(frameName(name));
-	});
-
-	button.on("pointerdown", () => {
-		button.setFrame(frameName(`${name}Down`));
-	});
-
-	button.on("pointerup", () => {
-		button.setFrame(frameName(`${name}Over`));
-		onClick();
-	});
+	addButtonStates(button, frameName(name));
+	button.on("pointerup", onClick);
 }
 
 export function createChestBackground(scene, { chestFrame = "chest0026", onBookTab = null, onCodeTab = null } = {}) {
@@ -171,9 +156,9 @@ function createWaitView(scene) {
 
 export function getWaitingScene() {
 	const sceneManager = getSceneManager();
-	const key = WAITING_SCENES.find((key) => sceneManager.isActive(key) && sceneManager.get(key).wait?.view.visible);
+	const waitingKey = WAITING_SCENES.find((sceneKey) => sceneManager.isActive(sceneKey) && sceneManager.get(sceneKey).wait?.view.visible);
 
-	return key == null ? null : sceneManager.get(key);
+	return waitingKey == null ? null : sceneManager.get(waitingKey);
 }
 
 export function requestBookQuestion(scene, bookId) {
@@ -220,7 +205,6 @@ export function createTextInput(scene, x, y, { maxLength = 16, pattern = null, o
 		box-shadow: none;
 	`;
 
-	// the login screen hides the dom layer when it leaves
 	scene.game.domContainer.style.display = 'block';
 
 	const input = scene.add.dom(x, y, 'input', style);
@@ -238,7 +222,7 @@ export function createTextInput(scene, x, y, { maxLength = 16, pattern = null, o
 	});
 
 	input.node.addEventListener("keydown", (event) => {
-		if(event.key != "Enter" || onSubmit == null) {
+		if(event.key !== "Enter" || onSubmit == null) {
 			return;
 		}
 

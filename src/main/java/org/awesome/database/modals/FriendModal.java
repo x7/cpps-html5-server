@@ -2,14 +2,14 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class FriendModal {
-    // a friendship is stored both ways so each side reads its own rows
     @DatabaseInit(order = 4)
     public static void createFriendTable(Connection connection) throws SQLException {
         String sql = """
@@ -23,11 +23,8 @@ public class FriendModal {
             ALTER TABLE friends ADD COLUMN IF NOT EXISTS best_friend BOOLEAN NOT NULL DEFAULT FALSE;
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Table 'friends' is ready.");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'friends' is ready.");
     }
 
     @DatabaseInit(order = 5)
@@ -41,11 +38,8 @@ public class FriendModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Table 'friend_requests' is ready.");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'friend_requests' is ready.");
     }
 
     @DatabaseInit(order = 5)
@@ -59,10 +53,7 @@ public class FriendModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Table 'ignores' is ready.");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'ignores' is ready.");
     }
 }

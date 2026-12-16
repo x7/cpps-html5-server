@@ -2,6 +2,8 @@ package org.awesome.websocket;
 
 import org.awesome.auth.PlayerPrincipal;
 import org.awesome.auth.PlayerTokens;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
@@ -15,8 +17,12 @@ import org.springframework.messaging.support.MessageHeaderAccessor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskScheduler;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketHandler;
 import org.springframework.web.socket.WebSocketSession;
-import org.springframework.web.socket.config.annotation.*;
+import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
+import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
+import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerConfigurer;
+import org.springframework.web.socket.config.annotation.WebSocketTransportRegistration;
 import org.springframework.web.socket.handler.WebSocketHandlerDecorator;
 import org.springframework.web.socket.handler.WebSocketHandlerDecoratorFactory;
 
@@ -34,8 +40,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/ws").
-                setAllowedOriginPatterns("*");
+        registry.addEndpoint("/ws").setAllowedOriginPatterns("*");
         registry.setPreserveReceiveOrder(true);
     }
 
@@ -47,8 +52,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
         scheduler.initialize();
 
         registry.enableSimpleBroker("/client", "/user", "/queue")
-                .setHeartbeatValue(new long[] { HEARTBEAT_MS, HEARTBEAT_MS })
-                .setTaskScheduler(scheduler);
+            .setHeartbeatValue(new long[] { HEARTBEAT_MS, HEARTBEAT_MS })
+            .setTaskScheduler(scheduler);
         registry.setApplicationDestinationPrefixes("/server");
         registry.setUserDestinationPrefix("/user");
     }
@@ -57,7 +62,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void configureWebSocketTransport(WebSocketTransportRegistration registry) {
         registry.addDecoratorFactory(new WebSocketHandlerDecoratorFactory() {
             @Override
-            public WebSocketHandlerDecorator decorate(org.springframework.web.socket.WebSocketHandler handler) {
+            public WebSocketHandlerDecorator decorate(WebSocketHandler handler) {
                 return new WebSocketHandlerDecorator(handler) {
 
                     @Override
@@ -91,7 +96,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                 }
 
                 if(StompCommand.SUBSCRIBE.equals(accessor.getCommand()) && !canSubscribe(accessor)) {
-                    System.out.println("Blocked " + accessor.getUser() + " from subscribing to " + accessor.getDestination());
+                    Logger.log(LogType.WARN, "Blocked " + accessor.getUser() + " from subscribing to " + accessor.getDestination());
                     return null;
                 }
 
@@ -137,26 +142,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
             session.sendMessage(new TextMessage(frame));
             session.close(CloseStatus.POLICY_VIOLATION);
         } catch(IOException error) {
-            System.out.println("Failed to reject connection " + sessionId);
+            Logger.log(LogType.WARN, "Failed to reject connection " + sessionId);
         }
-    }
-
-    @Override
-    public void configureClientOutboundChannel(ChannelRegistration registration) {
-        registration.interceptors(new ChannelInterceptor() {
-            @Override
-            public Message<?> preSend(Message<?> message, MessageChannel channel) {
-                StompHeaderAccessor accessor = StompHeaderAccessor.wrap(message);
-
-                if (accessor.getDestination() != null && accessor.getDestination().contains("join_room")) {
-                    System.out.println("=== OUTBOUND join_room MESSAGE ===");
-                    System.out.println("Destination: " + accessor.getDestination());
-                    System.out.println("Message type: " + accessor.getMessageType());
-                    System.out.println("Session: " + accessor.getSessionId());
-                }
-
-                return message;
-            }
-        });
     }
 }

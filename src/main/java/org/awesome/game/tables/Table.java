@@ -1,40 +1,47 @@
 package org.awesome.game.tables;
 
-import java.util.ArrayList;
+import org.awesome.game.world.Server;
+
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Stream;
 
 public abstract class Table {
     private static final int WIN_COINS = 10;
     private static final int LOSE_COINS = 5;
 
+    private final Server server;
     private final int id;
     private final String room;
-    private final String[] seats = new String[2];
-    private final String[] names = new String[2];
+    private final String[] usernames = new String[2];
+    private final String[] displayNames = new String[2];
     private final Set<String> spectators = new LinkedHashSet<>();
-    protected int turn;
     private boolean started;
+    protected int turn;
 
-    protected Table(int id, String room) {
+    protected Table(Server server, int id, String room) {
+        this.server = server;
         this.id = id;
         this.room = room;
     }
 
     public abstract List<Integer> getBoard();
 
-    // what everyone at the table gets told about a move, null if the move isn't allowed
     protected abstract Map<String, Object> play(int seat, int move);
 
-    // null while the game is still going
     public abstract Map<String, Object> getResult();
+
+    public abstract int[] getPayouts();
 
     protected abstract void clearBoard();
 
-    public abstract int[] getPayouts();
+    public Server server() {
+        return server;
+    }
 
     public int id() {
         return id;
@@ -61,97 +68,71 @@ public abstract class Table {
     }
 
     public int sit(String username, String displayName) {
-        if(started) {
+        int seat = started ? -1 : seatOf(null);
+        if(seat < 0) {
+            spectators.add(username);
             return -1;
         }
 
-        for(int seat = 0; seat < seats.length; seat++) {
-            if(seats[seat] == null) {
-                seats[seat] = username;
-                names[seat] = displayName;
-                started = seats[0] != null && seats[1] != null;
-                return seat;
-            }
-        }
+        usernames[seat] = username;
+        displayNames[seat] = displayName;
+        started = getPlayerCount() == usernames.length;
 
-        return -1;
-    }
-
-    public void watch(String username) {
-        spectators.add(username);
+        return seat;
     }
 
     public int seatOf(String username) {
-        return Arrays.asList(seats).indexOf(username);
+        return Arrays.asList(usernames).indexOf(username);
     }
 
     public String playerAt(int seat) {
-        return seats[seat];
+        return usernames[seat];
     }
 
     public String nameOf(int seat) {
-        return names[seat];
+        return displayNames[seat];
     }
 
     public void stand(String username) {
         spectators.remove(username);
         int seat = seatOf(username);
-        if(seat < 0) {
-            return;
+        if(seat >= 0) {
+            usernames[seat] = null;
+            displayNames[seat] = null;
         }
-
-        seats[seat] = null;
-        names[seat] = null;
     }
 
-    public int count() {
-        int ret = 0;
-        for(String seat : seats) {
-            if(seat != null) {
-                ret++;
-            }
-        }
-
-        return ret;
+    public int getPlayerCount() {
+        return (int) Arrays.stream(usernames).filter(Objects::nonNull).count();
     }
 
-    public List<String> members() {
-        List<String> ret = new ArrayList<>();
-        for(String seat : seats) {
-            if(seat != null) {
-                ret.add(seat);
-            }
-        }
-
-        ret.addAll(spectators);
-
-        return ret;
+    public List<String> getMembers() {
+        return Stream.concat(Arrays.stream(usernames).filter(Objects::nonNull), spectators.stream()).toList();
     }
 
     public List<String> getNames() {
-        List<String> ret = new ArrayList<>();
-        for(String name : names) {
-            ret.add(name == null ? "" : name);
-        }
-
-        return ret;
+        return Arrays.stream(displayNames).map(name -> name == null ? "" : name).toList();
     }
 
     public void reset() {
-        Arrays.fill(seats, null);
-        Arrays.fill(names, null);
+        Arrays.fill(usernames, null);
+        Arrays.fill(displayNames, null);
         spectators.clear();
         clearBoard();
         turn = 0;
         started = false;
     }
 
-    protected static int[] versusPayouts(int winner) {
-        int[] ret = { LOSE_COINS, LOSE_COINS };
+    protected static int[] getWinnerPayouts(int winner) {
+        int[] payouts = { LOSE_COINS, LOSE_COINS };
         if(winner >= 0) {
-            ret[winner] = WIN_COINS;
+            payouts[winner] = WIN_COINS;
         }
 
-        return ret;
+        return payouts;
+    }
+
+    protected static List<Integer> flatten(int[][] board) {
+        return Arrays.stream(board).flatMapToInt(Arrays::stream).boxed().toList();
     }
 }

@@ -3,32 +3,27 @@ package org.awesome.websocket.packets.friends;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.FriendOperations;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.FRIEND_REMOVE, old = true, modern = true)
+@PacketInfo(packetType = PacketTypes.FRIEND_REMOVE, old = true)
 public class FriendRemovePacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
+    public void handle(Packet packet) {
         FriendPacket friend = FriendPacket.fromPacket(packet);
-        if(friend == null || friend.isSelf()) {
-            return;
+        if(friend != null && !friend.isSelf()) {
+            removeFriend(friend);
         }
-
-        removeFriend(friend, messagingTemplate);
     }
 
-    static void removeFriend(FriendPacket friend, SimpMessagingTemplate messagingTemplate) {
-        if(!FriendOperations.removeFriend(friend.schema(), friend.userId(), friend.target().getId())) {
-            return;
+    static void removeFriend(FriendPacket friend) {
+        if(FriendOperations.removeFriend(friend.schema(), friend.userId(), friend.targetId())) {
+            friend.reply("friend_remove", Map.of("username", friend.targetName()));
+            friend.sendToTarget("friend_remove", Map.of("username", friend.username()));
         }
-
-        String target = friend.target().getUsername();
-        friend.send(messagingTemplate, friend.username(), "friend_remove", Map.of("username", target));
-        friend.send(messagingTemplate, target, "friend_remove", Map.of("username", friend.username()));
     }
 }

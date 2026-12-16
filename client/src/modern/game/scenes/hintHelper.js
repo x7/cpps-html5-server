@@ -21,13 +21,12 @@ export function showHint(scene, key, x, y) {
     const frameTime = 1000 / 24;
     const minWidth = 176;
     const height = 44;
-    const right = 1520;
 
     hint.key = key;
     hint.label.text = hints[key] ?? key;
 
     const width = Math.max(hint.label.width + 32, minWidth);
-    const centerX = Math.min(x, right - width / 2);
+    const centerX = Math.min(x, scene.scale.width - width / 2);
     hint.box.setPosition(centerX, y + 2);
     hint.label.setPosition(centerX, y + 2);
     hint.box.setSize(132, 32);

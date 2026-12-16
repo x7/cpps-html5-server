@@ -31,7 +31,7 @@ export function openBook(scene) {
     showBuddies(scene);
 }
 
-export function showBuddies(scene) {
+function showBuddies(scene) {
     showView(scene, "buddies");
     drawBuddies(scene);
 }
@@ -47,12 +47,12 @@ function setBuddyRow(row, buddy) {
     row.online.setFrame(buddy.online ? "postcards/buddyOnline" : "postcards/buddyOffline");
 }
 
-export function drawBuddies(scene) {
+function drawBuddies(scene) {
     const buddies = scene.getBuddies();
     const start = scene.buddyPage * BUDDIES_PER_PAGE;
 
-    scene.buddyRows.forEach((row, idx) => {
-        setBuddyRow(row, buddies[start + idx]);
+    scene.buddyRows.forEach((row, index) => {
+        setBuddyRow(row, buddies[start + index]);
     });
 }
 
@@ -71,7 +71,7 @@ export function pickBuddy(scene, row) {
     showPostcards(scene);
 }
 
-export function showPostcards(scene) {
+function showPostcards(scene) {
     showView(scene, "postcards");
     drawCardPage(scene);
 }
@@ -87,13 +87,13 @@ function setTile(scene, tile, postcard) {
     drawPostcardThumb(scene, tile.thumb, postcard.id, 286, 194, tile.loading);
 }
 
-export function drawCardPage(scene) {
+function drawCardPage(scene) {
     const page = scene.pages[scene.cardPage];
 
     scene.cardTitle.setText(page.title);
     scene.cardPageText.setText(`Page ${scene.cardPage + 1} of ${scene.pages.length}`);
-    scene.tiles.forEach((tile, idx) => {
-        setTile(scene, tile, page.postcards[idx]);
+    scene.tiles.forEach((tile, index) => {
+        setTile(scene, tile, page.postcards[index]);
     });
 }
 

@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_MINE, SCENE_ROOM_PLAZA } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -191,7 +192,7 @@ export class CaveScene extends RoomScene {
 		// caveWalkingTrigger
 		const caveWalkingTrigger = this.add.image(760, 480, "cave_walking_trigger");
 		caveWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "cave_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "cave_walking_trigger");
 
 		// caveMineExit
 		const caveMineExit = this.add.image(1341.0834, 580.1579, "cave", "DefineSprite_108");

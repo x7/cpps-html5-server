@@ -3,36 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play the 2011 or the 2015 island in your browser, rebuilt in HTML5.">
     <title>Fruity Penguin</title>
     <link rel="icon" type="image/png" href="/modern/assets/site/favicon.ico">
     <link rel="stylesheet" href="/src/home/style.css">
 </head>
 <body>
-    <header class="top">
-        <img class="logo" src="/modern/assets/site/logo.webp" alt="Fruity Penguin" width="270" height="126">
-        <p class="tagline">Pick an island to waddle into</p>
+    <header class="site-header">
+        <a class="site-logo" href="/" aria-label="Fruity Penguin home">
+            <img src="/modern/assets/site/logo.webp" alt="" width="270" height="126">
+        </a>
+
+        <nav class="site-nav">
+            <a href="#games">Games</a>
+            <a href="#host">Host your own</a>
+            <a href="/docs/">Docs</a>
+            <a href="https://github.com/x7/cpps-html5-server">GitHub</a>
+        </nav>
     </header>
 
-    <main class="islands">
-        <a class="island" href="/old/">
-            <img class="island-art" src="/home/old.webp" alt="" width="1240" height="960">
-            <div class="island-info">
-                <span class="island-year">2011</span>
-                <h2>Classic</h2>
-                <p>The island the way it was in 2011.</p>
-                <span class="play">Play Classic</span>
-            </div>
-        </a>
+    <main>
+        <section class="islands">
+            <h1>Two islands. Pick your year.</h1>
 
-        <a class="island" href="/modern/">
-            <img class="island-art" src="/home/modern.webp" alt="" width="1240" height="960">
-            <div class="island-info">
-                <span class="island-year">2015</span>
-                <h2>Modern</h2>
-                <p>The newer island with everything that came after.</p>
-                <span class="play">Play Modern</span>
+            <div class="town" id="town">
+                <img class="town-modern" src="/home/modern.webp" alt="The town in 2015" width="1240" height="960">
+                <img class="town-old" src="/home/old.webp" alt="The town in 2011" width="1240" height="960">
+                <span class="year year-old">2011</span>
+                <span class="year year-modern">2015</span>
+                <span class="divider"></span>
+                <input class="slider" id="slider" type="range" min="0" max="100" value="50" aria-label="Compare the town in 2011 and 2015">
             </div>
-        </a>
+
+            <div class="choices">
+                <div class="choice">
+                    <h2>Classic</h2>
+                    <p>The island as it was in 2011, with the Night Club and the Gift Shop.</p>
+                    <a class="play" href="/old/">Play Classic</a>
+                </div>
+
+                <div class="choice">
+                    <h2>Modern</h2>
+                    <p>The 2015 island, with the Puffle Hotel, the Skatepark and the Mall.</p>
+                    <a class="play" href="/modern/">Play Modern</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="games" id="games">
+            <h2>Games</h2>
+            <p>Everything runs in the browser. No Flash, no Ruffle and nothing to install.</p>
+
+            <h3>On both islands</h3>
+            <ul>
+                <li>Aqua Grabber</li>
+                <li>Astro Barrier</li>
+                <li>Bean Counters</li>
+                <li>Card-Jitsu</li>
+                <li>Cart Surfer</li>
+                <li>Catchin' Waves</li>
+                <li>Dance Contest</li>
+                <li>Find Four</li>
+                <li>Hydro Hopper</li>
+                <li>Ice Fishing</li>
+                <li>Jet Pack Adventure</li>
+                <li>Mancala</li>
+                <li>Paint By Letters</li>
+                <li>Pizzatron 3000</li>
+                <li>Puffle Rescue</li>
+                <li>Puffle Roundup</li>
+                <li>Sled Racing</li>
+                <li>Thin Ice</li>
+                <li>Treasure Hunt</li>
+            </ul>
+
+            <h3>Only on Modern</h3>
+            <ul>
+                <li>Puffle Launch</li>
+                <li>Puffle Scape</li>
+                <li>Smoothie Smash</li>
+            </ul>
+        </section>
+
+        <section class="host" id="host">
+            <div class="host-text">
+                <h2>Host your own</h2>
+                <p>The whole project is on GitHub. You need JDK 24, Node.js and a PostgreSQL database. The tables are made for you the first time the server connects.</p>
+                <a class="docs-link" href="/docs/">Read the docs</a>
+            </div>
+
+            <pre><code>git clone https://github.com/x7/cpps-html5-server
+cd cpps-html5-server
+
+<span># fill in config.json, then start the server</span>
+bash gradlew bootRun
+
+<span># in a second terminal, start the client</span>
+cd client
+npm install
+npm run dev</code></pre>
+        </section>
     </main>
+
+    <footer>
+        <p>A fan project. Not affiliated with or endorsed by Disney.</p>
+    </footer>
+
+    <script type="module" src="/src/home/home.js"></script>
 </body>
 </html>

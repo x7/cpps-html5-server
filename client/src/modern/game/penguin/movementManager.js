@@ -1,11 +1,9 @@
 import { getAnimation } from "../../../shared/animations/animations";
 import * as animationKeys from "../../animations/animationKeys";
-import { getManager } from "../../network/network";
+import { sendGatewayPacket } from "../../network/packets/packetUtil";
 import { sendMovementPacket } from "../../network/packets/penguin/movementPacket";
-import { SERVER_VERIFY_PACKET } from "../../network/topics";
 import { PACKET_STOP_ANIMATION } from "../../network/packetTypes";
-import { ClientPenguin } from "./clientPenguin";
-import { onPlayerMoveDone } from "../puffles/puffleTrickHelper";
+import { onPlayerMoveDone } from "../puffles/treasureHunt.js";
 
 const WADDLE_ANIMATIONS = {
     "left": animationKeys.PENGUIN_WADDLE_LEFT,
@@ -32,7 +30,7 @@ export default class MovementManager {
         penguin.stopAnimation();
         this.walks.set(penguin, { pose: pose.toLowerCase(), x: x, y: y, animationPlaying: false, onArrive: onArrive });
 
-        if(penguin instanceof ClientPenguin) {
+        if(penguin.isLocalPlayer()) {
             this.clientWalks += 1;
             sendMovementPacket(x, y, pose);
         }
@@ -60,8 +58,8 @@ export default class MovementManager {
         penguin.stopAnimation();
         this.finishPose(penguin, walk);
 
-        if(penguin instanceof ClientPenguin) {
-            getManager().send(SERVER_VERIFY_PACKET, { "packet_type": PACKET_STOP_ANIMATION });
+        if(penguin.isLocalPlayer()) {
+            sendGatewayPacket(PACKET_STOP_ANIMATION);
         }
     }
 
@@ -77,13 +75,13 @@ export default class MovementManager {
     }
 
     finishPose(penguin, walk) {
-        const end = walk.endAnimation;
-        if(end == null) {
+        const animation = walk.endAnimation;
+        if(animation == null) {
             penguin.setPose(walk.pose);
             return;
         }
 
-        penguin.playAnimation(end.animationKey, end.body, end.overlay);
+        penguin.playAnimation(animation.animationKey, animation.body, animation.overlay);
     }
 
     stopForEmote(penguin) {
@@ -94,7 +92,7 @@ export default class MovementManager {
 
         this.walks.delete(penguin);
 
-        if(penguin instanceof ClientPenguin) {
+        if(penguin.isLocalPlayer()) {
             sendMovementPacket(Math.round(penguin.getX()), Math.round(penguin.getY()), walk.pose);
             return;
         }
@@ -116,9 +114,9 @@ export default class MovementManager {
     }
 
     getScreenDelta() {
-        const sorted = [...this.frameDeltas].sort((a, b) => a - b);
+        const sortedDeltas = [...this.frameDeltas].sort((a, b) => a - b);
 
-        return sorted[Math.floor(sorted.length / 2)];
+        return sortedDeltas[Math.floor(sortedDeltas.length / 2)];
     }
 
     walk(penguin, walk, delta) {
@@ -134,9 +132,9 @@ export default class MovementManager {
             walk.animationPlaying = true;
         }
 
-        const dx = walk.x - penguin.getX();
-        const dy = walk.y - penguin.getY();
-        const distance = Math.sqrt(dx * dx + dy * dy);
+        const distanceX = walk.x - penguin.getX();
+        const distanceY = walk.y - penguin.getY();
+        const distance = Math.hypot(distanceX, distanceY);
         const step = this.speed * delta / this.frameTime;
 
         if(distance <= step) {
@@ -148,8 +146,7 @@ export default class MovementManager {
             return;
         }
 
-        penguin.setX(penguin.getX() + dx / distance * step);
-        penguin.setY(penguin.getY() + dy / distance * step);
-        penguin.state = "animation";
+        penguin.setX(penguin.getX() + distanceX / distance * step);
+        penguin.setY(penguin.getY() + distanceY / distance * step);
     }
 }

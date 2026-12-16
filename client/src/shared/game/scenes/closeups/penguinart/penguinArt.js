@@ -1,11 +1,10 @@
 import { ASSET_TYPES } from '../../../assets/assetTypes.js';
 import { BaseScene } from '../../baseScene.js';
 import { addButtonStates } from '../../buttonHelper.js';
+import { showArt } from "./penguinArtHelper.js";
 
 const ASSET_PATH = "/shared/assets";
 export const SUBMIT_CLOSED = "Art submissions are closed.";
-const ART_AREA = { x: 261, y: 113.1, width: 990, height: 740 };
-
 export class PenguinArtScene extends BaseScene {
     constructor(sceneKey) {
         super(sceneKey);
@@ -39,7 +38,7 @@ export class PenguinArtScene extends BaseScene {
         this.add.image(0, 0, "penguinart", "background");
 
         // penguinartArtwork
-        const penguinartArtwork = this.add.image(ART_AREA.x, ART_AREA.y, "penguinart", "plate");
+        const penguinartArtwork = this.add.image(261, 113, "penguinart", "plate");
         penguinartArtwork.setOrigin(0, 0);
         penguinartArtwork.visible = false;
 
@@ -89,8 +88,8 @@ export class PenguinArtScene extends BaseScene {
         addButtonStates(penguinartClose, "close");
         addButtonStates(penguinartSubmit, "submit");
 
-        penguinartPrevious.on("pointerup", () => this.showArt(this.artIndex - 1));
-        penguinartNext.on("pointerup", () => this.showArt(this.artIndex + 1));
+        penguinartPrevious.on("pointerup", () => showArt(this, this.artIndex - 1));
+        penguinartNext.on("pointerup", () => showArt(this, this.artIndex + 1));
         penguinartClose.on("pointerup", () => this.sceneManager.stop(this.sceneKey));
         penguinartSubmit.on("pointerup", () => this.showSubmitClosed());
         // All interactive events end here
@@ -104,54 +103,11 @@ export class PenguinArtScene extends BaseScene {
             });
         }
 
-        this.showArt(0);
+        showArt(this, 0);
         this.sceneManager.sendToTop(this.sceneKey);
     }
 
     showSubmitClosed() {
 
-    }
-
-    showArt(idx) {
-        const count = this.artList.length;
-        if(count === 0) {
-            return;
-        }
-
-        this.artIndex = (idx + count) % count;
-        this.page.setText(`${this.artIndex + 1} / ${count}`);
-        this.loadArt(this.artList[this.artIndex]);
-    }
-
-    loadArt(url) {
-        const key = `penguinart_${url}`;
-        if(this.textures.exists(key)) {
-            this.setArt(key);
-            return;
-        }
-
-        this.artwork.visible = false;
-        this.loading.visible = true;
-        this.loading.play("penguinart_loading");
-        this.load.image(key, url);
-        this.load.once(`filecomplete-image-${key}`, () => {
-            if(this.artList[this.artIndex] === url) {
-                this.setArt(key);
-            }
-        });
-        this.load.once("loaderror", () => this.stopLoading());
-        this.load.start();
-    }
-
-    setArt(key) {
-        this.stopLoading();
-        this.artwork.setTexture(key);
-        this.artwork.setDisplaySize(ART_AREA.width, ART_AREA.height);
-        this.artwork.visible = true;
-    }
-
-    stopLoading() {
-        this.loading.stop();
-        this.loading.visible = false;
     }
 }

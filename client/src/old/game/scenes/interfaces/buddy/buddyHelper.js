@@ -4,12 +4,14 @@ import { closePrompt, showPrompt } from '../../prompt/promptHelper.js';
 import { getErrorText } from '../../error/errorHelper.js';
 import { BUDDY_LIMIT } from '../../error/errorTypes.js';
 import { getOpenScene } from '../../sceneHelper.js';
-import { getOpenPlayerCard, openPlayerCard } from '../playercard/playerCardHelper.js';
+import { getOpenPlayerCard } from '../playercard/cardPlayer.js';
+import { drawCardActions, openPlayerCard } from '../playercard/playerCardHelper.js';
 import { getRoom } from '../../../../network/packets/packetUtil.js';
 import { sendFriendAcceptPacket, sendFriendRemovePacket, sendFriendRequestPacket, sendGetFriendsPacket, sendIgnorePacket } from '../../../../network/packets/friends/friendPacket.js';
 import { IGNORE_TEXT, getIgnoredNames, isIgnored } from '../../../../../shared/game/friends/ignoreList.js';
-import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
+import { getDisplayName, isSameUsername } from '../../../../../shared/game/penguin/displayNames.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY } from '../../sceneNames.js';
+import { getUsernames } from "../../world/rooms/roomSceneHelper.js";
 
 const MAX_BUDDIES = 100;
 const ROWS_PER_PAGE = 8;
@@ -33,7 +35,7 @@ const buddyRequests = [];
 
 export function getRelationship(username) {
     const client = ClientPenguin.getClient();
-    if(username.toLowerCase() === client.getUsername().toLowerCase()) {
+    if(isSameUsername(username, client.getUsername())) {
         return "Player";
     }
 
@@ -120,8 +122,15 @@ export function showBuddyRequest() {
 }
 
 export function refreshBuddyViews() {
-    getOpenScene(SCENE_INTERFACE_BUDDY)?.refreshList();
-    getOpenPlayerCard()?.refreshActions();
+    const buddyList = getOpenScene(SCENE_INTERFACE_BUDDY);
+    const card = getOpenPlayerCard();
+    if(buddyList != null) {
+        drawBuddyList(buddyList);
+    }
+
+    if(card != null) {
+        drawCardActions(card);
+    }
 }
 
 export function showBuddyRequestIcon(scene) {
@@ -141,12 +150,12 @@ export function showBuddyOnline(username) {
         return;
     }
 
-    const msg = getText("online", username);
+    const message = getText("online", username);
     const popup = scene.buddyOnline;
 
-    popup.short.visible = msg.length <= LONG_ONLINE_TEXT;
+    popup.short.visible = message.length <= LONG_ONLINE_TEXT;
     popup.long.visible = !popup.short.visible;
-    popup.text.setText(msg);
+    popup.text.setText(message);
     popup.container.visible = true;
     bounce(scene, popup.container, 40, 0);
 
@@ -191,8 +200,8 @@ export function drawBuddyList(scene) {
     const start = scene.listPage * ROWS_PER_PAGE;
     const page = names.slice(start, start + ROWS_PER_PAGE);
 
-    for(let idx = 0; idx < scene.rows.length; idx++) {
-        setBuddyRow(scene.rows[idx], page[idx]);
+    for(let index = 0; index < scene.rows.length; index++) {
+        setBuddyRow(scene.rows[index], page[index]);
     }
 
     scene.title.setText(LIST_TITLES[scene.listType]);
@@ -240,7 +249,9 @@ function setBuddyRow(row, username) {
 
 function getListNames(list) {
     if(list === "online") {
-        return getRoom()?.getUsernames() ?? [];
+        const room = getRoom();
+
+        return room == null ? [] : getUsernames(room);
     }
 
     if(list === "ignore") {
@@ -257,10 +268,10 @@ function getListNames(list) {
     return buddies.map((buddy) => buddy.username);
 }
 
-function sortBuddies(a, b) {
-    if(a.online !== b.online) {
-        return a.online ? -1 : 1;
+function sortBuddies(buddy, otherBuddy) {
+    if(buddy.online !== otherBuddy.online) {
+        return buddy.online ? -1 : 1;
     }
 
-    return a.username.localeCompare(b.username);
+    return buddy.username.localeCompare(otherBuddy.username);
 }

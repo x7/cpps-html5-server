@@ -1,8 +1,7 @@
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene";
-import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper";
-import { launchMinigame } from "../../../../shared/game/minigames/minigames";
 import { SCENE_GAME_PROMPT } from "../sceneNames";
+import { addQuestionButtons } from "./promptHelper.js";
 
 const PROMPT_FONTS = [
     "cpBurbankSmall",
@@ -60,45 +59,7 @@ export class GamePromptScene extends BaseScene {
         });
         promptMessage.setOrigin(0.5, 0.5);
 
-        this.addButtons();
+        addQuestionButtons(this);
         this.sceneManager.sendToTop(SCENE_GAME_PROMPT);
-    }
-
-    addButtons() {
-        if(this.promptType === "ok") {
-            this.addPromptButton(659, 384, "Ok", () => this.sceneManager.stop(SCENE_GAME_PROMPT));
-            return;
-        }
-
-        this.addPromptButton(549, 384, "Yes", () => {
-            this.sceneManager.stop(SCENE_GAME_PROMPT);
-            this.confirm();
-        });
-
-        this.addPromptButton(769, 384, "No", () => {
-            this.sceneManager.stop(SCENE_GAME_PROMPT);
-        });
-    }
-
-    confirm() {
-        if(this.onConfirm) {
-            this.onConfirm();
-            return;
-        }
-
-        launchMinigame(this.sceneManager, this.targetScene);
-    }
-
-    addPromptButton(x, y, label, onClick) {
-        const btn = this.add.image(x, y, "interface", "prompt_btn");
-        btn.setOrigin(0, 0);
-        btn.setInteractive({ useHandCursor: true });
-        addButtonStates(btn, "prompt_btn");
-        btn.on("pointerup", () => this.time.delayedCall(0, onClick));
-
-        const text = this.add.text(x + 101.5, y + 55, label, { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: "#ffffff" });
-        text.setOrigin(0.5, 0.5);
-
-        return btn;
     }
 }

@@ -12,278 +12,14 @@
     },
     "point": {
         "x": 746.9,
-        "y": 261.4,
-        "frames": [
-            null,
-            null,
-            {
-                "x": 0.0,
-                "y": 100.0,
-                "scale": 0.5
-            },
-            {
-                "x": 0.0,
-                "y": 56.4,
-                "scale": 0.7188
-            },
-            {
-                "x": 0.0,
-                "y": 25.0,
-                "scale": 0.875
-            },
-            {
-                "x": 0.0,
-                "y": 6.4,
-                "scale": 0.9688
-            },
-            {
-                "x": 0.0,
-                "y": 0.0,
-                "scale": 1.0
-            },
-            {
-                "x": 0.0,
-                "y": -2.2,
-                "scale": 1.0111
-            },
-            {
-                "x": 0.0,
-                "y": -4.4,
-                "scale": 1.0222
-            },
-            {
-                "x": 0.0,
-                "y": -6.7,
-                "scale": 1.0333
-            },
-            {
-                "x": 0.0,
-                "y": -8.9,
-                "scale": 1.0444
-            },
-            {
-                "x": 0.0,
-                "y": -11.1,
-                "scale": 1.0555
-            },
-            {
-                "x": 0.0,
-                "y": -13.3,
-                "scale": 1.0667
-            },
-            {
-                "x": 0.0,
-                "y": -15.6,
-                "scale": 1.0778
-            },
-            {
-                "x": 0.0,
-                "y": -17.8,
-                "scale": 1.0889
-            },
-            {
-                "x": 0.0,
-                "y": -20.0,
-                "scale": 1.1
-            },
-            {
-                "x": 0.0,
-                "y": -120.0,
-                "scale": 2.2
-            }
-        ]
+        "y": 261.4
     },
     "messages": {
         "restartFrame": 20,
         "readyFrame": 50,
         "restartDoneFrame": 65,
         "waitFrame": 60,
-        "endFrame": 71,
-        "frames": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.5
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.595
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.68
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.755
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.82
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.875
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.92
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.955
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.98
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.995
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 1.0
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 1.0
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 1.0
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 1.0
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 1.0
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 1.0
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.98
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.92
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.82
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.68
-            },
-            {
-                "x": 0,
-                "y": 0,
-                "scale": 0.5
-            },
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-        ]
-    },
-    "lives": {
-        "x": 124.8,
-        "y": 110.7,
-        "scale": 0.81697,
-        "icons": [
-            {
-                "x": -31.8,
-                "y": 3.9
-            },
-            {
-                "x": 36.2,
-                "y": 3.9
-            },
-            {
-                "x": 104.2,
-                "y": 3.9
-            }
-        ]
+        "endFrame": 71
     },
     "images": {
         "startBack": {
@@ -302,23 +38,7 @@
             "x": 1071,
             "y": 717
         },
-        "startPlayOver": {
-            "x": 1071,
-            "y": 717
-        },
-        "startPlayDown": {
-            "x": 1071,
-            "y": 717
-        },
         "startInstructions": {
-            "x": 1071,
-            "y": 828
-        },
-        "startInstructionsOver": {
-            "x": 1071,
-            "y": 828
-        },
-        "startInstructionsDown": {
             "x": 1071,
             "y": 828
         },
@@ -338,37 +58,17 @@
             "x": 1179,
             "y": 791
         },
-        "instructionsPlayOver": {
-            "x": 1179,
-            "y": 791
-        },
-        "instructionsPlayDown": {
-            "x": 1179,
-            "y": 791
-        },
         "lifeIcon": {
-            "x": 351,
-            "y": 343,
-            "originX": 400.0,
-            "originY": 400.0
+            "x": 50,
+            "y": 57
         },
         "exit": {
             "x": 1441,
             "y": 25
         },
-        "exitOver": {
-            "x": 1441,
-            "y": 25
-        },
-        "exitDown": {
-            "x": 1441,
-            "y": 25
-        },
         "restartMessage": {
             "x": 398,
-            "y": 284,
-            "originX": 760.0,
-            "originY": 367.3
+            "y": 284
         },
         "title": {
             "x": 965,
@@ -630,164 +330,6 @@
         "jump_content": "Press space to jump. Combine moves to earn more points.",
         "crash_content": "Be careful! If you lean too far you'll crash."
     },
-    "mines": [
-        [
-            1,
-            1,
-            4,
-            2,
-            1,
-            5,
-            3,
-            1,
-            1,
-            4,
-            2,
-            5,
-            3,
-            1,
-            1,
-            1,
-            4,
-            2,
-            4,
-            2,
-            1,
-            1,
-            5,
-            3,
-            5,
-            3,
-            1,
-            1,
-            6
-        ],
-        [
-            1,
-            1,
-            5,
-            3,
-            1,
-            4,
-            2,
-            5,
-            3,
-            1,
-            4,
-            2,
-            1,
-            1,
-            1,
-            4,
-            2,
-            1,
-            5,
-            3,
-            4,
-            2,
-            1,
-            1,
-            5,
-            3,
-            1,
-            1,
-            6
-        ],
-        [
-            1,
-            1,
-            1,
-            5,
-            3,
-            1,
-            1,
-            1,
-            4,
-            2,
-            1,
-            4,
-            2,
-            1,
-            5,
-            3,
-            4,
-            2,
-            1,
-            5,
-            3,
-            1,
-            4,
-            2,
-            5,
-            3,
-            1,
-            1,
-            6
-        ],
-        [
-            1,
-            1,
-            5,
-            3,
-            1,
-            4,
-            2,
-            1,
-            1,
-            4,
-            2,
-            1,
-            5,
-            3,
-            1,
-            4,
-            2,
-            5,
-            3,
-            5,
-            3,
-            1,
-            1,
-            4,
-            2,
-            4,
-            2,
-            1,
-            1,
-            6
-        ],
-        [
-            1,
-            1,
-            1,
-            5,
-            3,
-            4,
-            2,
-            1,
-            4,
-            2,
-            1,
-            1,
-            5,
-            3,
-            1,
-            5,
-            3,
-            4,
-            2,
-            1,
-            5,
-            3,
-            1,
-            1,
-            4,
-            2,
-            1,
-            1,
-            6
-        ]
-    ],
     "rules": {
         "lives": 4,
         "maxStanceCounter": 24,
@@ -797,12 +339,6 @@
         "wobbleMargin": 10,
         "minMoveCounter": 10,
         "cornerBonus": 10,
-        "frames": {
-            "none": 1,
-            "surfing": 5,
-            "wheelie": 10,
-            "jumping": 14
-        },
         "trickDone": {
             "olie": "surfing",
             "handstand": "surfing",
@@ -824,11 +360,11 @@
             "slide": 40,
             "lean": 10
         },
-        "cartFrames": {
-            "leftCrash": 21,
-            "midCrash": 22,
-            "rightCrash": 23,
-            "enter": 24
+        "stanceCarts": {
+            "none": "riding",
+            "surfing": "surfing",
+            "wheelie": "wheelie",
+            "jumping": "jumping"
         }
     },
     "keyOrder": [
@@ -858,22 +394,22 @@
             "left": {
                 "type": "move",
                 "name": "slide",
-                "cart": 7
+                "cart": "slideLeft"
             },
             "right": {
                 "type": "move",
                 "name": "slide",
-                "cart": 8
+                "cart": "slideRight"
             },
             "space": {
                 "type": "trick",
                 "name": "olie",
-                "cart": 6
+                "cart": "olie"
             },
             "up": {
                 "type": "trick",
                 "name": "handstand",
-                "cart": 18
+                "cart": "handstand"
             },
             "down": {
                 "type": "noStance"
@@ -883,22 +419,22 @@
             "left": {
                 "type": "move",
                 "name": "grind",
-                "cart": 12
+                "cart": "grindLeft"
             },
             "right": {
                 "type": "move",
                 "name": "grind",
-                "cart": 13
+                "cart": "grindRight"
             },
             "down": {
                 "type": "trick",
                 "name": "running",
-                "cart": 20
+                "cart": "running"
             },
             "space": {
                 "type": "trick",
                 "name": "backflip",
-                "cart": 11
+                "cart": "backflip"
             },
             "up": {
                 "type": "noStance"
@@ -908,54 +444,96 @@
             "left": {
                 "type": "trick",
                 "name": "spin",
-                "cart": 15
+                "cart": "spinLeft"
             },
             "right": {
                 "type": "trick",
                 "name": "spin",
-                "cart": 16
+                "cart": "spinRight"
             },
             "up": {
                 "type": "trick",
                 "name": "flap",
-                "cart": 17
+                "cart": "flap"
             },
             "down": {
                 "type": "trick",
                 "name": "slam",
-                "cart": 19
+                "cart": "slam"
             }
         },
         "none": {
             "left": {
                 "type": "move",
                 "name": "lean",
-                "cart": 2
+                "cart": "leanLeft"
             },
             "right": {
                 "type": "move",
                 "name": "lean",
-                "cart": 3
+                "cart": "leanRight"
             },
             "up": {
                 "type": "stance",
                 "name": "surfing",
-                "cart": 4
+                "cart": "startSurfing"
             },
             "down": {
                 "type": "stance",
                 "name": "wheelie",
-                "cart": 9
+                "cart": "startWheelie"
             },
             "space": {
                 "type": "stance",
                 "name": "jumping",
-                "cart": 14
+                "cart": "jumping"
             }
         }
     },
     "sounds": [
         "ding",
         "lean"
+    ],
+    "mines": [
+        [
+            "straight", "straight", "rightCornerAhead", "rightCorner", "straight",
+            "leftCornerAhead", "leftCorner", "straight", "straight", "rightCornerAhead",
+            "rightCorner", "leftCornerAhead", "leftCorner", "straight", "straight",
+            "straight", "rightCornerAhead", "rightCorner", "rightCornerAhead", "rightCorner",
+            "straight", "straight", "leftCornerAhead", "leftCorner", "leftCornerAhead",
+            "leftCorner", "straight", "straight", "mineEnd"
+        ],
+        [
+            "straight", "straight", "leftCornerAhead", "leftCorner", "straight",
+            "rightCornerAhead", "rightCorner", "leftCornerAhead", "leftCorner", "straight",
+            "rightCornerAhead", "rightCorner", "straight", "straight", "straight",
+            "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead", "leftCorner",
+            "rightCornerAhead", "rightCorner", "straight", "straight", "leftCornerAhead",
+            "leftCorner", "straight", "straight", "mineEnd"
+        ],
+        [
+            "straight", "straight", "straight", "leftCornerAhead", "leftCorner",
+            "straight", "straight", "straight", "rightCornerAhead", "rightCorner",
+            "straight", "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead",
+            "leftCorner", "rightCornerAhead", "rightCorner", "straight", "leftCornerAhead",
+            "leftCorner", "straight", "rightCornerAhead", "rightCorner", "leftCornerAhead",
+            "leftCorner", "straight", "straight", "mineEnd"
+        ],
+        [
+            "straight", "straight", "leftCornerAhead", "leftCorner", "straight",
+            "rightCornerAhead", "rightCorner", "straight", "straight", "rightCornerAhead",
+            "rightCorner", "straight", "leftCornerAhead", "leftCorner", "straight",
+            "rightCornerAhead", "rightCorner", "leftCornerAhead", "leftCorner", "leftCornerAhead",
+            "leftCorner", "straight", "straight", "rightCornerAhead", "rightCorner",
+            "rightCornerAhead", "rightCorner", "straight", "straight", "mineEnd"
+        ],
+        [
+            "straight", "straight", "straight", "leftCornerAhead", "leftCorner",
+            "rightCornerAhead", "rightCorner", "straight", "rightCornerAhead", "rightCorner",
+            "straight", "straight", "leftCornerAhead", "leftCorner", "straight",
+            "leftCornerAhead", "leftCorner", "rightCornerAhead", "rightCorner", "straight",
+            "leftCornerAhead", "leftCorner", "straight", "straight", "rightCornerAhead",
+            "rightCorner", "straight", "straight", "mineEnd"
+        ]
     ]
 }

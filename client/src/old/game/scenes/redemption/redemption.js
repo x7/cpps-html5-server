@@ -4,7 +4,7 @@ import { createAnimation } from '../../../../shared/animations/animations.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { restrictInput } from '../inputHelper.js';
 import { subscribeRedemptionPackets } from '../../../network/packets/penguin/redemptionPacket.js';
-import { BLOCKED_CODE_CHARACTERS, HOLDER_OFFSETS, STYLES, closeError, closeRedemption, scrollBooks, selectBook, showBookPage, showCodeEntry, showView, submitAnswer, submitCode } from './redemptionHelper.js';
+import { BLOCKED_CODE_CHARACTERS, STYLES, closeError, closeRedemption, scrollBooks, selectBook, showBookPage, showCodeEntry, showView, submitAnswer, submitCode } from './redemptionHelper.js';
 import { SCENE_REDEMPTION } from '../sceneNames.js';
 
 export class RedemptionScene extends BaseScene {
@@ -71,27 +71,27 @@ export class RedemptionScene extends BaseScene {
 		redemptionRightArrow.setOrigin(0, 0);
 
 		// redemptionBookHolder0
-		const redemptionBookHolder0 = this.add.image(371 + HOLDER_OFFSETS[0], 607, "redemption", "redemption/bookHolder");
+		const redemptionBookHolder0 = this.add.image(371, 607, "redemption", "redemption/bookHolder");
 		redemptionBookHolder0.setOrigin(0, 0);
 
 		// redemptionBookHolder1
-		const redemptionBookHolder1 = this.add.image(371 + HOLDER_OFFSETS[1], 607, "redemption", "redemption/bookHolder");
+		const redemptionBookHolder1 = this.add.image(628.2, 607, "redemption", "redemption/bookHolder");
 		redemptionBookHolder1.setOrigin(0, 0);
 
 		// redemptionBookHolder2
-		const redemptionBookHolder2 = this.add.image(371 + HOLDER_OFFSETS[2], 607, "redemption", "redemption/bookHolder");
+		const redemptionBookHolder2 = this.add.image(886.2, 607, "redemption", "redemption/bookHolder");
 		redemptionBookHolder2.setOrigin(0, 0);
 
 		// redemptionBook0
-		const redemptionBook0 = this.add.image(389 + HOLDER_OFFSETS[0], 625, "redemption", "redemption/bookClip_1");
+		const redemptionBook0 = this.add.image(389, 625, "redemption", "redemption/book/1");
 		redemptionBook0.setOrigin(0, 0);
 
 		// redemptionBook1
-		const redemptionBook1 = this.add.image(389 + HOLDER_OFFSETS[1], 625, "redemption", "redemption/bookClip_2");
+		const redemptionBook1 = this.add.image(646.2, 625, "redemption", "redemption/book/2");
 		redemptionBook1.setOrigin(0, 0);
 
 		// redemptionBook2
-		const redemptionBook2 = this.add.image(389 + HOLDER_OFFSETS[2], 625, "redemption", "redemption/bookClip_3");
+		const redemptionBook2 = this.add.image(904.2, 625, "redemption", "redemption/book/4");
 		redemptionBook2.setOrigin(0, 0);
 
 		// redemptionChooseView
@@ -116,8 +116,8 @@ export class RedemptionScene extends BaseScene {
 		redemptionEarnedStatic.setOrigin(0, 0);
 
 		// redemptionEarnedGrid
-		const redemptionEarnedGrid = this.add.image(610, 335, "redemption", "redemption/list0");
-		redemptionEarnedGrid.setOrigin(0, 0);
+		const redemptionEarnedGrid = this.add.image(779.5, 334, "redemption", "redemption/list0");
+		redemptionEarnedGrid.setOrigin(0.5, 0);
 
 		// redemptionAwardGroup
 		const redemptionAwardGroup = this.add.container(0, 0);

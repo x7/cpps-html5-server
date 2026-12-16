@@ -1,4 +1,3 @@
-// fires when an open connection drops on its own, not when we close it ourselves
 export function addConnectionLostListener(client, onLost) {
     let opened = false;
     const onConnect = client.onConnect;

@@ -7,19 +7,15 @@ import { getRoomScene } from "../../../shared/game/igloo/iglooHelper";
 import { rememberDisplayNames } from "../../../shared/game/penguin/displayNames.js";
 
 export function createPacket(name, data) {
-    const clientPenguin = ClientPenguin.getClient();
-    const username = clientPenguin.getUsername();
-    const id = clientPenguin.getId();
-    const token = clientPenguin.getToken();
-
-    data["penguin"] = { "username": username, "id": id };
-    data["token"] = token;
+    const client = ClientPenguin.getClient();
+    data["penguin"] = { "username": client.getUsername(), "id": client.getId() };
+    data["token"] = client.getToken();
     data["currentRoom"] = getCurrentRoomId();
 
     return JSON.stringify({ name, data });
 }
 
-export function getCurrentRoomId() {
+function getCurrentRoomId() {
     const key = getSceneManager().getCurrentScene().scene.key;
     const room = ClientPenguin.getClient().getCurrentRoom();
     if(getRoomScene(room) === key) {
@@ -47,12 +43,16 @@ export function getOtherPlayer(packet) {
         return null;
     }
 
+    return roomManager.getRoom()?.getPlayerByUsername(username);
+}
+
+export function getRoom() {
     const room = roomManager.getRoom();
     if(room == null) {
         return null;
     }
 
-    return room.getPlayerByUsername(username);
+    return getSceneManager().get(getRoomScene(room.getRoomName()));
 }
 
 export function removePlayerByUsername(username) {

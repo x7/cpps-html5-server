@@ -33,12 +33,12 @@ function getError(key) {
 }
 
 function replaceAll(text, replacements) {
-    let ret = text;
+    let result = text;
     for(const [placeholder, value] of Object.entries(replacements)) {
-        ret = ret.replaceAll(placeholder, value);
+        result = result.replaceAll(placeholder, value);
     }
 
-    return ret;
+    return result;
 }
 
 export function placeErrorMessage(text) {

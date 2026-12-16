@@ -2,15 +2,16 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 import org.awesome.util.PasswordHelper;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 @DatabaseModal
 public class PenguinModal {
@@ -31,39 +32,28 @@ public class PenguinModal {
             CREATE UNIQUE INDEX IF NOT EXISTS penguins_username_unique ON penguins (LOWER(username));
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
+        TableSetup.run(connection, sql);
 
         convertPenguinColor(connection);
         addMissingColumns(connection);
         hashPlainPasswords(connection);
         createFirstPenguin(connection);
-        System.out.println("Table 'penguins' is ready.");
+        Logger.log(LogType.DATABASE, "Table 'penguins' is ready.");
     }
 
     private static void createFirstPenguin(Connection connection) throws SQLException {
-        try(Statement statement = connection.createStatement(); ResultSet resultSet = statement.executeQuery("SELECT COUNT(*) FROM penguins")) {
-            resultSet.next();
-            if(resultSet.getInt(1) > 0) {
-                return;
-            }
+        if(TableSetup.getInt(connection, "SELECT COUNT(*) FROM penguins") > 0) {
+            return;
         }
 
-        try(PreparedStatement statement = connection.prepareStatement("INSERT INTO penguins (username, password, email_address) VALUES ('admin', ?, 'admin@localhost')")) {
-            statement.setString(1, PasswordHelper.hashPassword("admin"));
-            statement.executeUpdate();
-        }
-
+        TableSetup.update(connection, "INSERT INTO penguins (username, password, email_address) VALUES ('admin', ?, 'admin@localhost')", PasswordHelper.hashPassword("admin"));
         System.out.println("Created the first penguin. Username: admin Password: admin (change it before going public)");
     }
 
     private static void convertPenguinColor(Connection connection) throws SQLException {
-        String check = "SELECT 1 FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'penguins' AND column_name = 'penguin_color'";
-        try(Statement statement = connection.createStatement(); ResultSet resultSet = statement.executeQuery(check)) {
-            if(!resultSet.next()) {
-                return;
-            }
+        String findColumn = "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = 'penguins' AND column_name = 'penguin_color'";
+        if(TableSetup.getInt(connection, findColumn) == 0) {
+            return;
         }
 
         String sql = """
@@ -88,11 +78,8 @@ public class PenguinModal {
             ALTER TABLE penguins DROP COLUMN penguin_color;
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Converted penguin_color to color");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Converted penguin_color to color");
     }
 
     private static void addMissingColumns(Connection connection) throws SQLException {
@@ -114,35 +101,26 @@ public class PenguinModal {
             ALTER TABLE penguins ADD COLUMN IF NOT EXISTS moderator SMALLINT NOT NULL DEFAULT 0;
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
+        TableSetup.run(connection, sql);
     }
 
     private static void hashPlainPasswords(Connection connection) throws SQLException {
-        Map<Integer, String> plainPasswords = new HashMap<>();
+        List<Object[]> hashedPasswords = new ArrayList<>();
 
-        try(Statement statement = connection.createStatement(); ResultSet resultSet = statement.executeQuery("SELECT id, password FROM penguins")) {
-            while(resultSet.next()) {
-                String password = resultSet.getString(2);
+        try(Statement statement = connection.createStatement(); ResultSet row = statement.executeQuery("SELECT id, password FROM penguins")) {
+            while(row.next()) {
+                String password = row.getString("password");
                 if(!PasswordHelper.isHashed(password)) {
-                    plainPasswords.put(resultSet.getInt(1), password);
+                    hashedPasswords.add(new Object[] { PasswordHelper.hashPassword(password), row.getInt("id") });
                 }
             }
         }
 
-        if(plainPasswords.isEmpty()) {
+        if(hashedPasswords.isEmpty()) {
             return;
         }
 
-        try(PreparedStatement statement = connection.prepareStatement("UPDATE penguins SET password = ? WHERE id = ?")) {
-            for(Map.Entry<Integer, String> entry : plainPasswords.entrySet()) {
-                statement.setString(1, PasswordHelper.hashPassword(entry.getValue()));
-                statement.setInt(2, entry.getKey());
-                statement.executeUpdate();
-            }
-        }
-
-        System.out.println("Hashed " + plainPasswords.size() + " plain text passwords");
+        TableSetup.runBatch(connection, "UPDATE penguins SET password = ? WHERE id = ?", hashedPasswords);
+        Logger.log(LogType.DATABASE, "Hashed " + hashedPasswords.size() + " plain text passwords");
     }
 }

@@ -1,14 +1,9 @@
 package org.awesome.database.operations;
 
-import org.awesome.database.Database;
+import org.awesome.database.Query;
 import org.awesome.dto.BookQuestion;
 import org.awesome.dto.RedemptionCode;
 
-import java.sql.Array;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.util.Arrays;
 import java.util.List;
 
 public class RedemptionOperations {
@@ -23,87 +18,25 @@ public class RedemptionOperations {
             WHERE UPPER(c.code) = UPPER(?)
         """;
 
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setString(1, code);
-
-            try(ResultSet resultSet = statement.executeQuery()) {
-                if(!resultSet.next()) {
-                    return null;
-                }
-
-                Integer[] items = (Integer[]) resultSet.getArray(2).getArray();
-
-                return new RedemptionCode(resultSet.getInt(1), Arrays.asList(items), resultSet.getInt(3), resultSet.getBoolean(4), resultSet.getBoolean(5));
-            }
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error pulling redemption code");
-            return null;
-        }
+        return Query.getFirst(schema, sql, row -> new RedemptionCode(row.getInt(1), List.of((Integer[]) row.getArray(2).getArray()), row.getInt(3), row.getBoolean(4), row.getBoolean(5)), code);
     }
 
     public static BookQuestion getRandomQuestion(String schema, int bookId) {
         String sql = "SELECT id, page, line, word FROM redemption_book_questions WHERE book_id = ? ORDER BY RANDOM() LIMIT 1";
 
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, bookId);
-
-            try(ResultSet resultSet = statement.executeQuery()) {
-                if(!resultSet.next()) {
-                    return null;
-                }
-
-                return new BookQuestion(resultSet.getInt(1), resultSet.getInt(2), resultSet.getInt(3), resultSet.getInt(4));
-            }
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error pulling a question for book " + bookId);
-            return null;
-        }
+        return Query.getFirst(schema, sql, row -> new BookQuestion(row.getInt(1), row.getInt(2), row.getInt(3), row.getInt(4)), bookId);
     }
 
     public static String getAnswer(String schema, int bookId, int questionId) {
-        String sql = "SELECT answer FROM redemption_book_questions WHERE book_id = ? AND id = ?";
-
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, bookId);
-            statement.setInt(2, questionId);
-
-            try(ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next() ? resultSet.getString(1) : null;
-            }
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error pulling the answer for book " + bookId);
-            return null;
-        }
+        return Query.getFirst(schema, "SELECT answer FROM redemption_book_questions WHERE book_id = ? AND id = ?", row -> row.getString(1), bookId, questionId);
     }
 
     public static boolean hasRedeemedCode(String schema, int codeId, int userId) {
-        return isClaimed(schema, "SELECT 1 FROM redemption_redeemed WHERE code_id = ? AND user_id = ?", codeId, userId);
+        return Query.getInt(schema, "SELECT COUNT(*) FROM redemption_redeemed WHERE code_id = ? AND user_id = ?", 1, codeId, userId) > 0;
     }
 
     public static boolean hasRedeemedBook(String schema, int bookId, int userId) {
-        return isClaimed(schema, "SELECT 1 FROM redemption_redeemed_books WHERE book_id = ? AND user_id = ?", bookId, userId);
-    }
-
-    private static boolean isClaimed(String schema, String sql, int id, int userId) {
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, id);
-            statement.setInt(2, userId);
-
-            try(ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next();
-            }
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error checking redemption " + id + " for user " + userId);
-            return true;
-        }
+        return Query.getInt(schema, "SELECT COUNT(*) FROM redemption_redeemed_books WHERE book_id = ? AND user_id = ?", 1, bookId, userId) > 0;
     }
 
     public static int countMissingItems(String schema, int userId, List<Integer> items) {
@@ -112,19 +45,7 @@ public class RedemptionOperations {
             WHERE i.id = ANY(?) AND NOT EXISTS (SELECT 1 FROM inventory v WHERE v.user_id = ? AND v.item_id = i.id)
         """;
 
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setArray(1, toArray(connection, items));
-            statement.setInt(2, userId);
-
-            try(ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next() ? resultSet.getInt(1) : 0;
-            }
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error checking redemption items for user " + userId);
-            return 0;
-        }
+        return Query.getInt(schema, sql, 0, items.toArray(new Integer[0]), userId);
     }
 
     public static boolean redeemCode(String schema, int userId, RedemptionCode code) {
@@ -135,7 +56,7 @@ public class RedemptionOperations {
         return claimRewards(schema, BOOK_CLAIM, bookId, userId, items, coins);
     }
 
-    private static boolean claimRewards(String schema, String claim, int id, int userId, List<Integer> items, int coins) {
+    private static boolean claimRewards(String schema, String claimSql, int claimId, int userId, List<Integer> items, int coins) {
         String sql = """
             WITH claim AS (
                 %s
@@ -149,26 +70,8 @@ public class RedemptionOperations {
                 UPDATE penguins SET coins = coins + ? WHERE id IN (SELECT user_id FROM claim)
             )
             SELECT COUNT(*) FROM claim
-        """.formatted(claim);
+        """.formatted(claimSql);
 
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, id);
-            statement.setInt(2, userId);
-            statement.setArray(3, toArray(connection, items));
-            statement.setInt(4, coins);
-
-            try(ResultSet resultSet = statement.executeQuery()) {
-                return resultSet.next() && resultSet.getInt(1) > 0;
-            }
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error giving redemption " + id + " to user " + userId);
-            return false;
-        }
-    }
-
-    private static Array toArray(Connection connection, List<Integer> items) throws Exception {
-        return connection.createArrayOf("integer", items.toArray());
+        return Query.getInt(schema, sql, 0, claimId, userId, items.toArray(new Integer[0]), coins) > 0;
     }
 }

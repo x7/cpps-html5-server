@@ -1,5 +1,7 @@
 import { sendPuffleCarePacket, sendPuffleFramePacket, sendPuffleInteractPacket, sendPuffleMovePacket, sendPuffleWalkPacket } from "../../network/packets/penguin/pufflePacket.js";
-import { cancelPuffleInteraction, findInteractiveFurniture, getRandomPetPoint, hasInteractiveFurniture, playFurnitureInteraction } from "./puffleRoomHelper.js";
+import { findInteractiveFurniture, hasInteractiveFurniture } from "./puffleFurniture.js";
+import { cancelPuffleInteraction, playFurnitureInteraction } from "./puffleFurnitureAnimation.js";
+import { pickSpotInReach } from "../../../shared/game/igloo/iglooFloor.js";
 import { showPuffleWidget } from "../scenes/interfaces/puffle/puffleWidgetHelper.js";
 import { RoomPuffle } from "../../../shared/game/puffles/roomPuffle.js";
 
@@ -193,7 +195,7 @@ export class Puffle extends RoomPuffle {
     }
 
     requestMove() {
-        const point = getRandomPetPoint(this.scene);
+        const point = pickSpotInReach(this.scene, this.sprite);
         sendPuffleMovePacket(this.data.id, point.x, point.y);
     }
 }

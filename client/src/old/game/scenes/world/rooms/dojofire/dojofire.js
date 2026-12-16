@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -564,7 +565,7 @@ export class FireDojoScene extends RoomScene {
 		// dojofireWalkingTrigger
 		const dojofireWalkingTrigger = this.add.image(760, 480, "dojofire_walking_trigger");
 		dojofireWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "dojofire_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "dojofire_walking_trigger");
 
 		// dojofireSenseiTrigger
 		const dojofireSenseiTrigger = this.add.image(651.9, 238, "dojofire", "DefineSprite_225");
@@ -1187,14 +1188,14 @@ export class FireDojoScene extends RoomScene {
 
 		dojofireSenseiBtn.on("pointerover", () => {
 			dojofireSenseiAnim.play("dojofireSenseiAnimIntroPlay");
-			this.playSound("dojofire_sound_152");
-			this.playSound("dojofire_sound_153");
+			playSound(this, "dojofire_sound_152");
+			playSound(this, "dojofire_sound_153");
 		});
 
 		dojofireSenseiBtn.on("pointerout", () => {
 			dojofireSenseiAnim.play("dojofireSenseiAnimOutroPlay");
-			this.playSound("dojofire_sound_152");
-			this.playSound("dojofire_sound_153");
+			playSound(this, "dojofire_sound_152");
+			playSound(this, "dojofire_sound_153");
 		});
 
 		dojofireSenseiBtn.on("pointerdown", () => {
@@ -1204,7 +1205,7 @@ export class FireDojoScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("dojofire_music");
+		playMusic(this, "dojofire_music");
 
 		super.createContent(1280, 620);
 	}

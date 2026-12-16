@@ -1,56 +1,39 @@
 package org.awesome.websocket.packets.igloo;
 
-import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.IglooOperations;
 import org.awesome.dto.Player;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
+import org.awesome.game.world.Server;
+import org.awesome.websocket.Messenger;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
-import org.awesome.websocket.packets.VerifyPacket;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.Map;
 
 public abstract class IglooUpdatePacket implements PacketHandler {
-    private static final String QUEUE = "/queue/igloo_update";
-
-    protected abstract boolean apply(GameWorld world, int userId, Map<String, Object> data);
+    protected abstract boolean update(Packet packet);
 
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        PlayerPrincipal player = VerifyPacket.getPlayer(data);
-        if(player == null) {
-            return;
+    public void handle(Packet packet) {
+        if(update(packet)) {
+            sendIgloo(packet);
         }
-
-        GameWorld world = GameWorld.fromPacket(packet);
-        int userId = player.id();
-        if(!apply(world, userId, data)) {
-            return;
-        }
-
-        broadcast(world, VerifyPacket.getPacketUsername(data), messagingTemplate);
     }
 
-    protected static Integer getInt(Map<String, Object> data, String key) {
-        if(data.get(key) instanceof Number number) {
-            return number.intValue();
-        }
-
-        return null;
-    }
-
-    private void broadcast(GameWorld world, String owner, SimpMessagingTemplate messagingTemplate) {
-        Room room = world.getRoomManager().getRoom(RoomManager.IGLOO_PREFIX + owner);
+    private void sendIgloo(Packet packet) {
+        GameWorld world = packet.world();
+        String owner = packet.username();
+        Server server = packet.server();
+        Room room = server == null ? null : server.getRoomManager().getRoom(RoomManager.IGLOO_PREFIX + owner);
         if(room == null) {
             return;
         }
 
-        Map<String, Object> response = Map.of("owner", owner, "igloo", IglooOperations.getIgloo(world.getSchema(), owner));
-        for(Player player : room.getPlayersInRoom()) {
-            messagingTemplate.convertAndSendToUser(world.getUser(player.getUsername()), QUEUE, response);
+        Map<String, Object> message = Map.of("owner", owner, "igloo", IglooOperations.getIgloo(world.getSchema(), owner));
+        for(Player player : room.getPlayers()) {
+            Messenger.sendToPlayer(world, player.getUsername(), "igloo_update", message);
         }
     }
 }

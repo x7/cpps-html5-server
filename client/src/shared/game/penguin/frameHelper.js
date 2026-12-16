@@ -1,7 +1,7 @@
 const FIRST_SECRET_FRAME = 30;
 const FREE_ITEM_DELAY = 1000 / 24;
 
-export function getBodyPose(bodyFrame) {
+function getBodyPose(bodyFrame) {
     return bodyFrame.substring(bodyFrame.lastIndexOf("/") + 1).split(";")[0];
 }
 
@@ -9,14 +9,13 @@ export function getSubFrame(bodyFrame) {
     return Number(bodyFrame.split(";")[1] ?? 1);
 }
 
-// a one frame chained loop past the first frame means the action is holding its end
-export function isBodyHolding(body) {
-    const anim = body.anims.currentAnim;
-    if(anim == null || !body.anims.isPlaying) {
+function isBodyHolding(body) {
+    const animation = body.anims.currentAnim;
+    if(animation == null || !body.anims.isPlaying) {
         return false;
     }
 
-    return anim.frames.length === 1 && getSubFrame(body.frame.name) > 1;
+    return animation.frames.length === 1 && getSubFrame(body.frame.name) > 1;
 }
 
 export function getLoopFrame(texture, prefix, bodyFrame, tick, hold = false) {
@@ -38,12 +37,12 @@ export function getLoopFrame(texture, prefix, bodyFrame, tick, hold = false) {
 }
 
 function getSeqIndex(seq, loopStart, tick) {
-    const idx = tick - 1;
-    if(idx < seq.length) {
-        return seq[idx];
+    const index = tick - 1;
+    if(index < seq.length) {
+        return seq[index];
     }
 
-    return seq[loopStart + (idx - loopStart) % (seq.length - loopStart)];
+    return seq[loopStart + (index - loopStart) % (seq.length - loopStart)];
 }
 
 function getLoopIndex(tick, count, loopFrom) {
@@ -58,7 +57,7 @@ function getItemFrame(texture, itemId, bodyFrame, tick, hold = false) {
     return resolveItemFrame(texture, itemId, bodyFrame, (pose) => getLoopFrame(texture, `clothing/${itemId}/`, `/${pose}`, tick, hold));
 }
 
-export function getFreeItemFrame(texture, itemId, body, tick) {
+function getFreeItemFrame(texture, itemId, body, tick) {
     const pose = getBodyPose(body.frame.name);
     if(Number(pose) >= FIRST_SECRET_FRAME) {
         return null;
@@ -103,7 +102,7 @@ export function getItemFrameFor(penguin, sprite) {
     return getPenguinItemFrame(sprite.texture, sprite.itemId, penguin.body.frame.name, penguin.itemTick.count, isBodyHolding(penguin.body));
 }
 
-export function getPenguinItemFrame(texture, itemId, bodyFrame, tick, hold = false) {
+function getPenguinItemFrame(texture, itemId, bodyFrame, tick, hold = false) {
     if(Number(getBodyPose(bodyFrame)) < FIRST_SECRET_FRAME) {
         return getSyncedItemFrame(texture, itemId, bodyFrame);
     }
@@ -178,13 +177,13 @@ function countSubFrames(texture, frame) {
 function buildSubFrameCounts(texture) {
     const counts = {};
     for(const name of texture.getFrameNames()) {
-        const pos = name.lastIndexOf(";");
-        if(pos === -1) {
+        const position = name.lastIndexOf(";");
+        if(position === -1) {
             continue;
         }
 
-        const base = name.slice(0, pos);
-        counts[base] = Math.max(counts[base] ?? 0, Number(name.slice(pos + 1)));
+        const base = name.slice(0, position);
+        counts[base] = Math.max(counts[base] ?? 0, Number(name.slice(position + 1)));
     }
 
     return counts;

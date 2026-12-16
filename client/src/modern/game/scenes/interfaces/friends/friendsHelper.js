@@ -2,8 +2,11 @@ import { getSceneManager } from "../../../../main";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { SCENE_GAME_PROMPT, SCENE_INTERFACE_FRIENDS, SCENE_INTERFACE_IGNORE_LIST, SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
 import { dropRequest, queueNotification } from "./friendsBubble";
+import { refreshList } from "../ignorelist/ignoreListHelper.js";
+import { refreshBuddyButton } from "../playercard/playerCardButtons.js";
 import { layoutPanel, showFindResult, togglePanel } from "./friendsPanel";
 import { IGNORE_TEXT, isIgnored, setIgnored, setIgnoredList } from "../../../../../shared/game/friends/ignoreList.js";
+import { isSameUsername } from "../../../../../shared/game/penguin/displayNames.js";
 import { sendFindPlayerPacket, sendIgnorePacket, sendFriendAcceptPacket, sendFriendBestPacket, sendFriendRejectPacket, sendFriendRemovePacket, sendFriendRequestPacket } from "../../../../network/packets/friends/friendPacket";
 
 const PROMPTS = {
@@ -48,11 +51,11 @@ function refreshFriends() {
     }
 
     if(sceneManager.isActive(SCENE_INTERFACE_PLAYER_CARD)) {
-        sceneManager.get(SCENE_INTERFACE_PLAYER_CARD).refreshBuddyButton();
+        refreshBuddyButton(sceneManager.get(SCENE_INTERFACE_PLAYER_CARD));
     }
 
     if(sceneManager.isActive(SCENE_INTERFACE_IGNORE_LIST)) {
-        sceneManager.get(SCENE_INTERFACE_IGNORE_LIST).refreshList();
+        refreshList(sceneManager.get(SCENE_INTERFACE_IGNORE_LIST));
     }
 }
 
@@ -143,7 +146,7 @@ export function setFoundPlayer(packet) {
         return;
     }
 
-    if(packet.username.toLowerCase() === ClientPenguin.getClient().username.toLowerCase()) {
+    if(isSameUsername(packet.username, ClientPenguin.getClient().username)) {
         showFindResult(scene, null, FIND_ERRORS.self);
         return;
     }
@@ -165,16 +168,16 @@ export function getFriendList() {
     return [...friends.values()].sort(compareFriends);
 }
 
-function compareFriends(a, b) {
-    if(a.online !== b.online) {
-        return a.online ? -1 : 1;
+function compareFriends(friend, otherFriend) {
+    if(friend.online !== otherFriend.online) {
+        return friend.online ? -1 : 1;
     }
 
-    if(a.best !== b.best) {
-        return a.best ? -1 : 1;
+    if(friend.best !== otherFriend.best) {
+        return friend.best ? -1 : 1;
     }
 
-    return a.username.localeCompare(b.username, undefined, { sensitivity: "base" });
+    return friend.username.localeCompare(otherFriend.username, undefined, { sensitivity: "base" });
 }
 
 export function getRequestList() {

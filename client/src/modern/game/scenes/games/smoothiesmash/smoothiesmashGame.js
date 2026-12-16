@@ -1,24 +1,25 @@
-import { attachMovie, createEmptyMovieClip, findNamedChild, random, releaseGroup, removeMovieClip, setText, setX, setXScale, setY, setYScale } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
-import { render } from "../../../../../shared/game/scenes/games/movie/movieSceneHelper.js";
+import { findNamedChild, random, releaseGroup } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
+import { render } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
 import { CLOCK_TIME, DEFAULT_SPEED, DIFFICULTY_TIME, FPS, FRUITS, HAZARD_WAVES, MAX_COMBO, MAX_HEALTH, NORMAL, SURVIVAL, TIME_LIMIT } from "./smoothiesmashData.js";
-import { getArt, haltClip, playMusic, setMain, setSub } from "./smoothiesmashHelper.js";
+import { getArt, haltClip, setMain, setSub, startMusic } from "./smoothiesmashHelper.js";
 import { createBackground, createHud, haltBackground, showHud, showKitchen } from "./smoothiesmashHud.js";
-import { addScore, setSpeed, speedUp, startFirstRecipe } from "./smoothiesmashRules.js";
+import { addScore, setSpeed, speedUp, startFirstOrder } from "./smoothiesmashRules.js";
 import { addClock } from "./smoothiesmashEffects.js";
 import { addFruit, slamGround } from "./smoothiesmashFruit.js";
 import { addPlayer } from "./smoothiesmashPlayer.js";
+import { DOWN, LEFT, RIGHT, UP } from "../../../../../shared/game/scenes/games/keys.js";
 
-const KEYS = { 37: "left", 38: "up", 39: "right", 40: "down" };
+const KEYS = { [LEFT]: "left", [UP]: "up", [RIGHT]: "right", [DOWN]: "down" };
 const TITLES = { [NORMAL]: "Time's up. Great job!", [SURVIVAL]: "Awesome Skills!" };
 const WARNING_DEPTH = 10;
 
 export function createGame(scene) {
     const { root } = scene.movie;
-    const gameplayHolder = createEmptyMovieClip(root, "gameplayHolder", 1);
-    setXScale(gameplayHolder, 80);
-    setYScale(gameplayHolder, 80);
-    setX(gameplayHolder, 76);
-    setY(gameplayHolder, 48);
+    const gameplayHolder = root.createEmpty("gameplayHolder", 1);
+    gameplayHolder.scaleX = 0.8;
+    gameplayHolder.scaleY = 0.8;
+    gameplayHolder.x = 76;
+    gameplayHolder.y = 48;
 
     const game = {
         scene: scene,
@@ -32,24 +33,23 @@ export function createGame(scene) {
         items: [],
         keys: { left: false, right: false, up: false, down: false },
         channels: {},
-        music: null,
         warning: null,
         endScreen: null,
         gameplayHolder: gameplayHolder,
-        foregroundHolder: createEmptyMovieClip(root, "foregroundHolder", 2)
+        foregroundHolder: root.createEmpty("foregroundHolder", 2)
     };
     for(const name of ["channel1", "channel2", "channel3", "channel4"]) {
         game.channels[name] = { name: null, sound: null, idle: 0 };
     }
 
     game.background = createBackground(game, gameplayHolder);
-    game.fruitHolder = createEmptyMovieClip(gameplayHolder, "fruitHolder", ++game.depth);
-    game.powerHolder = createEmptyMovieClip(gameplayHolder, "powerHolder", ++game.depth);
-    game.hud = createHud(game, createEmptyMovieClip(root, "hudHolder", 3));
+    game.fruitHolder = gameplayHolder.createEmpty("fruitHolder", ++game.depth);
+    game.powerHolder = gameplayHolder.createEmpty("powerHolder", ++game.depth);
+    game.hud = createHud(game, root.createEmpty("hudHolder", 3));
     getHudChild(game, 1, "closeBtn").onRelease = () => finishGame(game);
     setMain(game.hud, "title");
     showTitle(game, "intro");
-    playMusic(game, "splashMusic");
+    startMusic(game, "splashMusic");
     root.onEnterFrame = () => updateGame(game);
 
     return game;
@@ -58,8 +58,6 @@ export function createGame(scene) {
 function getHudChild(game, levels, name) {
     return findNamedChild(getArt(game.hud.clip, levels), name);
 }
-
-// title
 
 function showTitle(game, page) {
     const isIntro = page === "intro";
@@ -106,26 +104,24 @@ function startGame(game, mode) {
         scoreTime: FPS,
         difficultyTime: DIFFICULTY_TIME,
         dropTime: 0,
-        dropIdx: 0,
+        nextDrop: 0,
         randomDrops: random(3) + 1,
         hazardWave: 0,
         wantedOnScreen: false
     });
     game.lastRandomDrops = game.randomDrops;
     setSpeed(game, DEFAULT_SPEED);
-    playMusic(game, "mainMusic");
+    startMusic(game, "mainMusic");
     showKitchen(game);
     showHud(game);
     game.player = addPlayer(game, slamGround);
     if(mode === NORMAL) {
-        startFirstRecipe(game);
+        startFirstOrder(game);
     }
 
     render(game.scene);
     releaseGroup(game.scene.movie, "title");
 }
-
-// input
 
 export function pressKey(game, code, isDown) {
     if(isDown) {
@@ -153,15 +149,13 @@ export function clickStage(game) {
         return;
     }
 
-    game.warning = attachMovie(game.root, "WarningMC", "warning", WARNING_DEPTH);
+    game.warning = game.root.attach("WarningMC", "warning", WARNING_DEPTH);
 }
 
 function closeWarning(game) {
-    removeMovieClip(game.warning);
+    game.warning?.remove();
     game.warning = null;
 }
-
-// drops
 
 function dropRecipeFruit(game) {
     if(game.randomDrops > 0) {
@@ -173,24 +167,24 @@ function dropRecipeFruit(game) {
     game.randomDrops = game.lastRandomDrops === 1 ? random(2) + 2 : random(3) + 1;
     game.lastRandomDrops = game.randomDrops;
 
-    const fruits = game.dropIdx >= game.recipe.length ? game.nextRecipe : game.recipe;
+    const fruits = game.nextDrop >= game.recipe.length ? game.nextRecipe : game.recipe;
     addFruit(game, fruits[random(fruits.length)]);
 }
 
 function dropNextFruit(game) {
     const { recipe, nextRecipe } = game;
-    const isNext = game.dropIdx >= recipe.length;
-    const idx = isNext ? game.dropIdx - recipe.length : game.dropIdx;
-    addFruit(game, (isNext ? nextRecipe : recipe)[idx]);
+    const isNext = game.nextDrop >= recipe.length;
+    const position = isNext ? game.nextDrop - recipe.length : game.nextDrop;
+    addFruit(game, (isNext ? nextRecipe : recipe)[position]);
 
-    game.dropIdx++;
-    if(game.dropIdx >= recipe.length + nextRecipe.length) {
-        game.dropIdx = recipe.length + 1;
+    game.nextDrop++;
+    if(game.nextDrop >= recipe.length + nextRecipe.length) {
+        game.nextDrop = recipe.length + 1;
     }
 
     const wanted = recipe[game.ingredient];
-    if(!game.wantedOnScreen && wanted !== recipe[idx]) {
-        game.dropIdx = recipe.lastIndexOf(wanted);
+    if(!game.wantedOnScreen && wanted !== recipe[position]) {
+        game.nextDrop = recipe.lastIndexOf(wanted);
     }
 }
 
@@ -231,9 +225,9 @@ function startHazardWave(game) {
         return;
     }
 
-    const [, wave, drops] = HAZARD_WAVES.find(([seconds]) => game.timePlayed > seconds * FPS);
-    game.hazardWave = wave;
-    game.randomDrops = random(drops) + 1;
+    const { extraHazards, maxFruits } = HAZARD_WAVES.find(({ afterSeconds }) => game.timePlayed > afterSeconds * FPS);
+    game.hazardWave = extraHazards;
+    game.randomDrops = random(maxFruits) + 1;
 }
 
 function pickHazard(game) {
@@ -254,8 +248,6 @@ function dropItems(game) {
     const drop = game.mode === NORMAL ? dropNormal : dropSurvival;
     drop(game);
 }
-
-// frames
 
 function markFruits(game) {
     const wanted = game.mode === NORMAL ? game.recipe[game.ingredient] : null;
@@ -317,13 +309,11 @@ function updateSurvival(game) {
     return game.health <= 0;
 }
 
-// end
-
 function showEnd(game) {
     game.paused = true;
-    game.endScreen = attachMovie(game.root, "EndScreenMC", "endScreen", WARNING_DEPTH + 1);
-    setText(findNamedChild(game.endScreen, "title_txt"), TITLES[game.mode]);
-    setText(findNamedChild(game.endScreen, "score_value_txt"), game.score);
+    game.endScreen = game.root?.attach("EndScreenMC", "endScreen", WARNING_DEPTH + 1);
+    findNamedChild(game.endScreen, "title_txt")?.setText(TITLES[game.mode]);
+    findNamedChild(game.endScreen, "score_value_txt")?.setText(game.score);
     haltBackground(game);
     for(const item of game.items) {
         if(item.halts) {

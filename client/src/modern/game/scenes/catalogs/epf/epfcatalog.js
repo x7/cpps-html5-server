@@ -3,7 +3,8 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_EPF } from "../../sceneNames";
 import epfData from "../../../gamedata/catalogs/epf.json";
-import { createPage, moveScrollBar, showPage, stepScrollBar } from "./epfcatalogHelper";
+import { createPages, showPage, TAB_X } from "./epfcatalogHelper";
+import { moveScrollBar, SCROLL_BOTTOM, SCROLL_TOP, stepScrollBar } from "./epfcatalogScroll.js";
 
 const EPF_FONTS = [
 	"cpRasterGothTwentyEightCnd",
@@ -34,8 +35,6 @@ export class EpfCatalogScene extends BaseScene {
 	}
 
 	createContent() {
-		const scrollBar = epfData.scrollBar;
-		const close = epfData.close;
 		const client = ClientPenguin.getClient();
 
 		// epfBlocker
@@ -47,39 +46,36 @@ export class EpfCatalogScene extends BaseScene {
 		epfBase.setOrigin(0, 0);
 
 		// epfMedals
-		const epfMedals = this.add.text(epfData.medals.x, epfData.medals.y, String(client.getEpfMedals()), { fontFamily: "cpRasterGothTwentyEightCndBold", fontSize: epfData.medals.fontSize, color: epfData.medals.color });
+		const epfMedals = this.add.text(1015, 125, String(client.getEpfMedals()), { fontFamily: "cpRasterGothTwentyEightCndBold", fontSize: "87px", color: "#7eecde" });
 
 		// epfCareerMedals
-		const epfCareerMedals = this.add.text(epfData.careerMedals.x, epfData.careerMedals.y, String(client.getEpfCareerMedals()), { fontFamily: "cpRasterGothTwentyEightCndBold", fontSize: epfData.careerMedals.fontSize, color: epfData.careerMedals.color });
+		const epfCareerMedals = this.add.text(737, 780, String(client.getEpfCareerMedals()), { fontFamily: "cpRasterGothTwentyEightCndBold", fontSize: "47px", color: "#1c2a28" });
 
 		// epfPages
-		const epfPages = [];
-		for(let i = 0; i < epfData.pages.length; i++) {
-			epfPages.push(createPage(this, i));
-		}
+		const epfPages = createPages(this);
 
 		// epfScrollBar
-		const epfScrollBar = this.add.image(scrollBar.x, scrollBar.top, "epf", "epf_bar");
+		const epfScrollBar = this.add.image(1281, SCROLL_TOP, "epf", "epf_bar");
 		epfScrollBar.setOrigin(0, 0);
 
 		// epfScrollUp
-		const epfScrollUp = this.add.zone(scrollBar.x - 10, scrollBar.top - 35, 40, 35);
+		const epfScrollUp = this.add.zone(1271, SCROLL_TOP - 35, 40, 35);
 		epfScrollUp.setOrigin(0, 0);
 
 		// epfScrollDown
-		const epfScrollDown = this.add.zone(scrollBar.x - 10, scrollBar.bottom, 40, 35);
+		const epfScrollDown = this.add.zone(1271, SCROLL_BOTTOM, 40, 35);
 		epfScrollDown.setOrigin(0, 0);
 
 		// epfTabs
 		const epfTabs = [];
 		for(const page of epfData.pages) {
-			const tab = this.add.zone(page.tabX, page.tabY, 308, 68);
+			const tab = this.add.zone(TAB_X, page.tabY, 308, 68);
 			tab.setOrigin(0, 0);
 			epfTabs.push(tab);
 		}
 
 		// epfClose
-		const epfClose = this.add.zone(close.x, close.y, close.width, close.height);
+		const epfClose = this.add.zone(1333, 84, 46, 47);
 		epfClose.setOrigin(0, 0);
 
 		// Setting all interactives sprites starts here

@@ -1,6 +1,7 @@
 import { CardJitsuMovieScene } from "./cardjitsuMovieScene.js";
 import { GameEngine } from "./cardjitsuEngine.js";
-import { playSound } from "./cardjitsuHelper.js";
+import { showQuitMessage, startCards } from "./cardjitsuHelper.js";
+import { playSound } from "../movie/movieGameHelper.js";
 
 export class CardJitsuScene extends CardJitsuMovieScene {
     constructor(key) {
@@ -20,23 +21,17 @@ export class CardJitsuScene extends CardJitsuMovieScene {
     createContent() {
         const scripts = {
             buttons: {
-                AWb6: { release: () => this.engine?.onAwardMenuClick() }
+                awardMenu: { release: () => this.engine?.onAwardMenuClick() }
             }
         };
         this.sceneManager.stop(this.sceneManager.loadingScene);
         this.hideWorld();
-        this.startMovie("root", [], scripts, (movie) => {
+        startCards(this, "root", [], scripts, (movie) => {
             this.engine = new GameEngine(this, movie.root);
-            this.music = playSound(this, "music", true);
+            this.music = playSound(this, "music", { loop: true });
         });
 
         this.sceneManager.sendToTop(this.sys.settings.key);
-    }
-
-    stopMusic() {
-        this.music?.stop();
-        this.music?.destroy();
-        this.music = null;
     }
 
     receive(packet) {
@@ -54,19 +49,8 @@ export class CardJitsuScene extends CardJitsuMovieScene {
 
         this.engine.clock.terminate();
         this.engine.sequence.cancel();
-        this.closeMovie();
+        super.closeGame();
         this.leaveGame(this.room);
-        this.showQuitMessage();
-    }
-
-    showQuitMessage() {
-        const room = this.sceneManager.get(this.room);
-        if(this.quitMessage == null || room == null) {
-            return;
-        }
-
-        const message = this.quitMessage;
-        this.quitMessage = null;
-        room.events.once("sceneReady", () => this.showMessage(message, () => {}));
+        showQuitMessage(this);
     }
 }

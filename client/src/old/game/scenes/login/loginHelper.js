@@ -7,24 +7,11 @@ import { postApi } from "../../../network/apiHelper.js";
 import { connect } from "../../../network/network.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { getColorTint } from "../../penguin/penguin.js";
-import { loadClothingTexture } from "../../penguin/penguinClothing.js";
+import { loadClothingTexture } from "../../../../shared/game/penguin/clothingHelper.js";
 import { getLoginRequest, rememberLogin } from "../../../../shared/game/login/savedPenguins.js";
 import { dropSavedToken } from "../../../../shared/game/login/savedPenguinViews.js";
 import { rememberDisplayNames } from "../../../../shared/game/penguin/displayNames.js";
 import { PlayerSession } from "../../../../shared/network/playerSession.js";
-
-const FIELD_SPOTS = {
-    newPlayer: {
-        rememberMe: { x: 544, y: 218 },
-        rememberPassword: { x: 544, y: 274 },
-        password: { x: 640, y: 161 }
-    },
-    player: {
-        rememberMe: { x: 792.3, y: 290.2 },
-        rememberPassword: { x: 792.3, y: 346.2 },
-        password: { x: 796.5, y: 215 }
-    }
-};
 
 export const SAVED_CLIENT = {
     game: "old",
@@ -94,44 +81,59 @@ export function savePassword(scene) {
 }
 
 export async function submitLogin(scene) {
-    const username = scene.usernameInput.node;
-    const password = scene.passwordInput.node;
-
-    const usernameError = getLengthError(username.value, MIN_USERNAME_LENGTH, LOGIN_NO_USERNAME_PROVIDED, LOGIN_USERNAME_TOO_SHORT);
-    if(usernameError) {
-        displayError({ key: usernameError, callback: () => username.focus() });
+    if(!isLoginFilledIn(scene)) {
         return;
     }
 
-    const passwordError = getLengthError(password.value, MIN_PASSWORD_LENGTH, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_PASSWORD_TOO_SHORT);
-    if(passwordError) {
-        displayError({ key: passwordError, callback: () => password.focus() });
-        return;
-    }
+    const username = scene.usernameInput.node.value;
+    const password = scene.passwordInput.node.value;
+    showLoading(scene, `Logging in ${toTitleCase(username.trim())}`);
 
-    showLoading(scene, `Logging in ${toTitleCase(username.value.trim())}`);
-
-    const rememberPassword = scene.rememberPasswordCheckbox.checked;
-    const request = getLoginRequest(scene, username.value, password.value, rememberPassword);
+    const request = getLoginRequest(scene, username, password, scene.rememberPasswordCheckbox.checked);
     const response = await postApi(scene, request.path, request.body);
-
     if(response == null) {
         return;
     }
 
-    if(response.errorKey == LOGIN_INFORMATION_DOESNT_MATCH) {
-        dropSavedToken(scene, SAVED_CLIENT);
-    }
-
     if(response.errorKey) {
-        hideLoading(scene, () => {
-            displayError({ key: response.errorKey, replacements: response.data ?? {}, callback: () => focusErrorInput(scene, response.errorKey) });
-        });
+        showLoginError(scene, response);
         return;
     }
 
+    await startSession(scene, response.data);
+}
+
+function isLoginFilledIn(scene) {
+    const username = scene.usernameInput.node;
+    const usernameError = getLengthError(username.value, MIN_USERNAME_LENGTH, LOGIN_NO_USERNAME_PROVIDED, LOGIN_USERNAME_TOO_SHORT);
+    if(usernameError) {
+        displayError({ key: usernameError, callback: () => username.focus() });
+        return false;
+    }
+
+    const password = scene.passwordInput.node;
+    const passwordError = getLengthError(password.value, MIN_PASSWORD_LENGTH, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_PASSWORD_TOO_SHORT);
+    if(passwordError) {
+        displayError({ key: passwordError, callback: () => password.focus() });
+        return false;
+    }
+
+    return true;
+}
+
+function showLoginError(scene, { errorKey, data }) {
+    if(errorKey == LOGIN_INFORMATION_DOESNT_MATCH) {
+        dropSavedToken(scene, SAVED_CLIENT);
+    }
+
+    hideLoading(scene, () => {
+        displayError({ key: errorKey, replacements: data ?? {}, callback: () => focusErrorInput(scene, errorKey) });
+    });
+}
+
+async function startSession(scene, player) {
     const session = new PlayerSession("old/");
-    session.start(response.data);
+    session.start(player);
 
     const connected = await connect(session.getAccessToken()).then(() => true, () => false);
     if(!connected) {
@@ -142,12 +144,12 @@ export async function submitLogin(scene) {
         return;
     }
 
-    rememberLogin(scene, SAVED_CLIENT.game, response.data.username, response.data, scene.rememberMeCheckbox.checked);
+    rememberLogin(scene, SAVED_CLIENT.game, player.username, player, scene.rememberMeCheckbox.checked);
+    rememberDisplayNames(player);
 
-    rememberDisplayNames(response.data);
-    const client = ClientPenguin.createClient(response.data.username);
-    client.setColor(response.data.color);
-    client.setId(response.data.id);
+    const client = ClientPenguin.createClient(player.username);
+    client.setColor(player.color);
+    client.setId(player.id);
     client.setSession(session);
 
     switchScene(scene, scene.redemption ? SCENE_REDEMPTION : SCENE_SERVER_SELECTION);
@@ -165,19 +167,26 @@ function focusErrorInput(scene, errorKey) {
 }
 
 function placeSavedFields(scene, view) {
-    const spots = FIELD_SPOTS[view];
-    scene.usernameInput.setVisible(view == "newPlayer");
-    scene.passwordInput.setVisible(spots != null);
-    scene.rememberMeCheckbox.visible = spots != null;
-    scene.rememberPasswordCheckbox.visible = spots != null;
-    
-    if(spots == null) {
-        return;
+    const isNewPlayer = view == "newPlayer";
+    const isSavedPlayer = view == "player";
+    const hasFields = isNewPlayer || isSavedPlayer;
+
+    scene.usernameInput.setVisible(isNewPlayer);
+    scene.passwordInput.setVisible(hasFields);
+    scene.rememberMeCheckbox.visible = hasFields;
+    scene.rememberPasswordCheckbox.visible = hasFields;
+
+    if(isNewPlayer) {
+        scene.passwordInput.setPosition(640, 161);
+        scene.rememberMeCheckbox.setPosition(544, 218);
+        scene.rememberPasswordCheckbox.setPosition(544, 274);
     }
 
-    scene.rememberMeCheckbox.setPosition(spots.rememberMe.x, spots.rememberMe.y);
-    scene.rememberPasswordCheckbox.setPosition(spots.rememberPassword.x, spots.rememberPassword.y);
-    scene.passwordInput.setPosition(spots.password.x, spots.password.y);
+    if(isSavedPlayer) {
+        scene.passwordInput.setPosition(796, 215);
+        scene.rememberMeCheckbox.setPosition(792, 290);
+        scene.rememberPasswordCheckbox.setPosition(792, 346);
+    }
 }
 
 function setSavedFields(scene, username, password, remember, rememberPassword) {

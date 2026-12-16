@@ -2,11 +2,14 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_SKI_HILL, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { SKI_HILL_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onWaddleTrigger, setupWaddles } from "../../waddles/waddleHelper";
+import { onWaddleTrigger } from "../../waddles/waddleHelper";
+import { setupSleds } from "./skihillHelper.js";
+import { FOUR_SEAT_SLED, LEFT_TWO_SEAT_SLED, RIGHT_TWO_SEAT_SLED, THREE_SEAT_SLED } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
 import { walkToPoint } from "../../walkHelper";
 
 export class SkihillScene extends RoomScene {
@@ -375,7 +378,7 @@ export class SkihillScene extends RoomScene {
 		// skihillWalkingTrigger
 		const skihillWalkingTrigger = this.physics.add.sprite(760, 480, "skihill_walking_trigger");
 		skihillWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "skihill_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "skihill_walking_trigger");
 		// skihillWaddle100GameTrigger
 		const skihillWaddle100GameTrigger = this.add.image(313, 559, "skihill-hit-triggers", "skihillWaddle100GameTrigger");
 		skihillWaddle100GameTrigger.visible = false;
@@ -413,19 +416,19 @@ export class SkihillScene extends RoomScene {
 		skihillVillageExit.setDepth(900002);
 
 		this.triggers.push([skihillWaddle100GameTrigger, () => {
-			onWaddleTrigger(this, 100);
+			onWaddleTrigger(this, FOUR_SEAT_SLED);
 		}]);
 
 		this.triggers.push([skihillWaddle101GameTrigger, () => {
-			onWaddleTrigger(this, 101);
+			onWaddleTrigger(this, THREE_SEAT_SLED);
 		}]);
 
 		this.triggers.push([skihillWaddle102GameTrigger, () => {
-			onWaddleTrigger(this, 102);
+			onWaddleTrigger(this, LEFT_TWO_SEAT_SLED);
 		}]);
 
 		this.triggers.push([skihillWaddle103GameTrigger, () => {
-			onWaddleTrigger(this, 103);
+			onWaddleTrigger(this, RIGHT_TWO_SEAT_SLED);
 		}]);
 
 
@@ -501,11 +504,11 @@ export class SkihillScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		setupWaddles(this, {
-			100: [skihillSeat0, skihillSeat1, skihillSeat2, skihillSeat3],
-			101: [skihillWaddle101277, skihillWaddle1012912, skihillWaddle101291],
-			102: [skihillWaddle1022912, skihillWaddle102291],
-			103: [skihillSeat03, skihillSeat14]
+		setupSleds(this, {
+			[FOUR_SEAT_SLED]: [skihillSeat0, skihillSeat1, skihillSeat2, skihillSeat3],
+			[THREE_SEAT_SLED]: [skihillWaddle101277, skihillWaddle1012912, skihillWaddle101291],
+			[LEFT_TWO_SEAT_SLED]: [skihillWaddle1022912, skihillWaddle102291],
+			[RIGHT_TWO_SEAT_SLED]: [skihillSeat03, skihillSeat14]
 		});
 
 		this.audioManager.play(SKI_HILL_ROOM_MUSIC);

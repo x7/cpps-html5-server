@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -260,7 +261,7 @@ export class PizzaParlorScene extends RoomScene {
 		// pizzaWalkingTrigger
 		const pizzaWalkingTrigger = this.add.image(760, 480, "pizza_walking_trigger");
 		pizzaWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "pizza_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "pizza_walking_trigger");
 
 		// pizzaPlazaExit
 		const pizzaPlazaExit = this.add.image(688.9658, 404.8246, "pizza", "DefineSprite_111");
@@ -389,7 +390,7 @@ export class PizzaParlorScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("pizza_music");
+		playMusic(this, "pizza_music");
 
 		super.createContent(800, 556);
 	}

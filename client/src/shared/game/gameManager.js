@@ -7,11 +7,9 @@ export class GameManager {
         this.game = game;
         this.soundTimer = null;
 
-        // phaser queues the next music loop from its update, which stops in a hidden tab
         game.events.on(Phaser.Core.Events.HIDDEN, this.startSoundTimer, this);
         game.events.on(Phaser.Core.Events.VISIBLE, this.stopSoundTimer, this);
 
-        // phaser's ios fix suspends and resumes the context on every tab in, which stutters the music
         if(game.sound.onGameVisible != null) {
             game.events.off(Phaser.Core.Events.VISIBLE, game.sound.onGameVisible, game.sound);
             game.events.on(Phaser.Core.Events.VISIBLE, this.resumeAudio, this);

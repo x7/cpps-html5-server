@@ -1,0 +1,27 @@
+{
+    "sprites": {
+        "game": 1797,
+        "gravityBossInverts": 1000,
+        "gravityBossFalls": 1019,
+        "runnerBossHit": 840,
+        "magnetBossHit": 935,
+        "squareToCircle": 1133,
+        "circleToTriangle": 1141,
+        "triangleToSquare": 1148,
+        "turboSwitch": "M7",
+        "cutsceneCannon": "M1159",
+        "rewardBlueprint": "M1401"
+    },
+    "buttons": {
+        "quitLevel": ["b1604", "b1606", "b1608", "b1610"],
+        "closePopup": "Mb1272",
+        "turboOn": "Mb1364",
+        "turboOff": "Mb1384",
+        "rewardBar": "Mb1406",
+        "firstArea": "Mb1516",
+        "secondArea": ["Mb1408", "Mb1554"],
+        "thirdArea": "Mb1409",
+        "puffle": "Mb168",
+        "leaveGame": "Mb1509"
+    }
+}

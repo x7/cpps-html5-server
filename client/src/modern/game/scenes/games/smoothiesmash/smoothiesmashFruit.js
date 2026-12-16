@@ -24,8 +24,6 @@ function changeSub(fruit, sub) {
     fruit.subChanged = true;
 }
 
-// hits
-
 function hitHazard(game, fruit) {
     changeSub(fruit, "knock");
     game.bounced = true;
@@ -128,8 +126,6 @@ function shockwave(game) {
         }
     });
 }
-
-// updates
 
 function touchPlayer(game, fruit) {
     const { player } = game;

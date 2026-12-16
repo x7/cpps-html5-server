@@ -1,98 +1,94 @@
 import { hazardHit, tileMap } from "./aquagrabberMap.js";
-import { attachMovie, gotoAndStop, hitTestPoint, random } from "./aquagrabberMovie.js";
-import { clawPoint, distance, int, kid, rnd, spawnTinyBubble, tileLink } from "./aquagrabberWorld.js";
+import { hitTestPoint, random } from "../movie/moviePlayer.js";
+import { clawPoint, getDistance, spawnTinyBubble, tileLink } from "./aquagrabberWorld.js";
 
 const CRUMBS = 10;
 
-export function setupPuffle(g, mc) {
-    const sub = kid(mc, "sub");
-    const puffle = attachMovie(mc, "puffle", "puffle", 110);
-    puffle._x = sub._x;
-    puffle._y = sub._y - 10;
-    Object.assign(g, {
+export function setupPuffle(game, world) {
+    const sub = world.child("sub");
+    const puffle = world.attach("puffle", "puffle", 110);
+    puffle.x = sub.x;
+    puffle.y = sub.y - 10;
+    Object.assign(game, {
         pufflepathfinding: false,
         puffleTargetSub: false,
         puffleChoiceMade: false,
         puffleDestinationMet: true,
         puffleAir: 20,
         puffleState: "normal",
-        puffleDestinationX: puffle._x,
-        puffleDestinationY: puffle._y,
+        puffleDestinationX: puffle.x,
+        puffleDestinationY: puffle.y,
         puffleX: 0,
         puffleY: 0,
         gravitypuffle: 0
     });
 }
 
-export function startCrumbs(g) {
-    g.bcN = 1;
-    g.obcN = 1;
-    g.crumbX = [];
-    g.crumbY = [];
-    g.crumbX[1] = g.playerx;
-    g.crumbY[1] = g.playery + 30;
-    g.airN = 1;
+export function startCrumbs(game) {
+    game.bcN = 1;
+    game.obcN = 1;
+    game.crumbX = [];
+    game.crumbY = [];
+    game.crumbX[1] = game.playerx;
+    game.crumbY[1] = game.playery + 30;
+    game.airN = 1;
 }
 
-// root functions the movie clips call back into
-
-export function addPuffleCalls(g, mc) {
-    g.pufflesmallbubble = () => puffleSmallBubble(g, mc());
-    g.pufflebigbubble = () => puffleBigBubble(g, mc());
-    g.pufflehelp = () => {
-        if(g.puffleAir >= 20) {
-            g.puffleAir -= 20;
-            puffleBigBubble(g, mc());
+export function addPuffleCalls(game, world) {
+    game.pufflesmallbubble = () => puffleSmallBubble(game, world());
+    game.pufflebigbubble = () => puffleBigBubble(game, world());
+    game.pufflehelp = () => {
+        if(game.puffleAir >= 20) {
+            game.puffleAir -= 20;
+            puffleBigBubble(game, world());
             return;
         }
 
-        if(g.puffleAir > 0) {
-            g.puffleAir--;
+        if(game.puffleAir > 0) {
+            game.puffleAir--;
         }
 
-        puffleSmallBubble(g, mc());
+        puffleSmallBubble(game, world());
     };
 }
 
-function puffleSmallBubble(g, mc) {
-    if(g.puffleAir > 0) {
-        g.puffleAir--;
+function puffleSmallBubble(game, world) {
+    if(game.puffleAir > 0) {
+        game.puffleAir--;
     }
 
-    const puffle = kid(mc, "puffle");
-    const bubble = spawnTinyBubble(g, mc, "tinyBubblep");
-    const v = bubble.vars;
-    v.air = 5;
-    v.speedX = (random(3) + 1) * (puffle._xscale * 0.05);
-    if(g.puffleState == "bubbling") {
-        v.speedX = puffle._xscale * 0.1;
+    const puffle = world.child("puffle");
+    const bubble = spawnTinyBubble(game, world, "tinyBubblep");
+    const vars = bubble.vars;
+    vars.air = 5;
+    vars.speedX = (random(3) + 1) * (puffle.scaleX * 5);
+    if(game.puffleState == "bubbling") {
+        vars.speedX = puffle.scaleX * 10;
     }
 
-    v.speedY = 0;
-    bubble._x = puffle._x + puffle._xscale * 0.5;
-    bubble._y = puffle._y;
-    if(g.puffleState == "bubbling") {
-        bubble._x = puffle._x + puffle._xscale * 0.25;
-        v.speedX = 0;
+    vars.speedY = 0;
+    bubble.x = puffle.x + puffle.scaleX * 50;
+    bubble.y = puffle.y;
+    if(game.puffleState == "bubbling") {
+        bubble.x = puffle.x + puffle.scaleX * 25;
+        vars.speedX = 0;
     }
 
-    if(g.puffleState == "pinched") {
-        bubble._x = puffle._x;
-        v.speedX = 0;
-        v.speedY = 10;
+    if(game.puffleState == "pinched") {
+        bubble.x = puffle.x;
+        vars.speedX = 0;
+        vars.speedY = 10;
     }
 }
 
-function puffleBigBubble(g, mc) {
-    const puffle = kid(mc, "puffle");
-    g.bubbleN++;
-    const bubble = attachMovie(mc, "bubble", "bubble" + g.bubbleN, 200 + g.bubbleN);
-    Object.assign(bubble.vars, { fromPuffle: true, thread: g.thread, speedX: 0, speedY: 0 });
-    bubble._x = puffle._x + puffle._xscale * 0.25;
-    bubble._y = puffle._y;
+function puffleBigBubble(game, world) {
+    const puffle = world.child("puffle");
+    game.bubbleN++;
+    const bubble = world?.attach("bubble", "bubble" + game.bubbleN, 200 + game.bubbleN);
+    Object.assign(bubble.vars, { fromPuffle: true, thread: game.thread, speedX: 0, speedY: 0 });
+    bubble.x = puffle.x + puffle.scaleX * 25;
+    bubble.y = puffle.y;
 }
-
-// the puffle follows a trail of crumbs the sub leaves behind
 
 function wrap(value) {
     if(value < 1) {
@@ -106,290 +102,289 @@ function wrap(value) {
     return value;
 }
 
-function crumbDistance(g, sub, idx) {
-    return distance(sub._x, sub._y + 30, g.crumbX[idx], g.crumbY[idx]);
+function crumbDistance(game, sub, index) {
+    return getDistance(sub.x, sub.y + 30, game.crumbX[index], game.crumbY[index]);
 }
 
-function resetChoice(g) {
-    g.puffleDestinationMet = true;
-    g.pufflepathfinding = false;
-    g.puffleChoiceMade = false;
-    g.puffleTargetSub = false;
+function resetChoice(game) {
+    game.puffleDestinationMet = true;
+    game.pufflepathfinding = false;
+    game.puffleChoiceMade = false;
+    game.puffleTargetSub = false;
 }
 
-function dropCrumbs(g, sub, dest) {
-    const dist = crumbDistance(g, sub, g.bcN);
-    if(!(dist > 100)) {
+function dropCrumbs(game, sub, target) {
+    const distance = crumbDistance(game, sub, game.bcN);
+    if(!(distance > 100)) {
         return;
     }
 
-    const back = g.bcN == 1 ? 9 : -1;
-    if(crumbDistance(g, sub, g.bcN + back) < dist) {
-        g.bcN = wrap(g.bcN - 1);
-        if(g.bcT == g.obcN) {
-            resetChoice(g);
+    const back = game.bcN == 1 ? 9 : -1;
+    if(crumbDistance(game, sub, game.bcN + back) < distance) {
+        game.bcN = wrap(game.bcN - 1);
+        if(game.bcT == game.obcN) {
+            resetChoice(game);
         }
 
         return;
     }
 
-    g.bcN = wrap(g.bcN + 1);
-    if(g.obcN == g.bcN) {
-        followCrumb(g, dest);
-        g.obcN++;
+    game.bcN = wrap(game.bcN + 1);
+    if(game.obcN == game.bcN) {
+        followCrumb(game, target);
+        game.obcN++;
     }
 
-    g.obcN = wrap(g.obcN);
-    g.crumbX[g.bcN] = sub._x;
-    g.crumbY[g.bcN] = sub._y + 30;
+    game.obcN = wrap(game.obcN);
+    game.crumbX[game.bcN] = sub.x;
+    game.crumbY[game.bcN] = sub.y + 30;
 }
 
-function followCrumb(g, dest) {
-    if(g.pufflepathfinding != true || g.obcN != g.bcT) {
+function followCrumb(game, target) {
+    if(game.pufflepathfinding != true || game.obcN != game.bcT) {
         return;
     }
 
-    g.bcT = wrap(g.bcT + 1);
-    dest.x = g.crumbX[g.bcT];
-    dest.y = g.crumbY[g.bcT];
+    game.bcT = wrap(game.bcT + 1);
+    target.x = game.crumbX[game.bcT];
+    target.y = game.crumbY[game.bcT];
 }
 
-export function pinkPuffleTick(g, mc, sub) {
-    const puffle = kid(mc, "puffle");
-    const px = puffle._x;
-    const py = puffle._y;
-    const dest = { x: g.spuffleDestinationX, y: g.spuffleDestinationY };
-    if(g.thread == 4) {
-        dropCrumbs(g, sub, dest);
+export function pinkPuffleTick(game, world, sub) {
+    const puffle = world.child("puffle");
+    const pointX = puffle.x;
+    const pointY = puffle.y;
+    const target = { x: game.spuffleDestinationX, y: game.spuffleDestinationY };
+    if(game.thread == 4) {
+        dropCrumbs(game, sub, target);
     }
 
-    const subDist = distance(sub._x, sub._y, px, py);
-    const destDist = distance(dest.x, dest.y, px, py);
-    g.lastclawframe = g.currentclawframe;
-    g.currentclawframe = kid(sub, "arm.arm.claw")?.frame;
+    const subDistance = getDistance(sub.x, sub.y, pointX, pointY);
+    const destDistance = getDistance(target.x, target.y, pointX, pointY);
+    game.lastclawframe = game.currentclawframe;
+    game.currentclawframe = sub.child("arm.arm.claw")?.frame;
 
-    const pinched = g.currentclawframe == 1 && g.lastclawframe == 2;
+    const pinched = game.currentclawframe == 1 && game.lastclawframe == 2;
     if(pinched) {
-        pinchPuffle(g, mc, sub, puffle);
+        pinchPuffle(game, world, sub, puffle);
     }
 
-    if(!pinched && g.puffleChoiceMade == true) {
-        moveToChoice(g, sub, puffle, dest, destDist);
+    if(!pinched && game.puffleChoiceMade == true) {
+        moveToChoice(game, sub, puffle, target, destDistance);
     }
 
-    if(!pinched && g.puffleChoiceMade == false && g.thread == 4) {
-        makeChoice(g, mc, sub, puffle, dest, subDist);
+    if(!pinched && game.puffleChoiceMade == false && game.thread == 4) {
+        makeChoice(game, world, sub, puffle, target, subDistance);
     }
 
-    settlePuffle(g, mc, puffle, dest);
+    settlePuffle(game, world, puffle, target);
 }
 
-function pinchPuffle(g, mc, sub, puffle) {
+function pinchPuffle(game, world, sub, puffle) {
     const claw = clawPoint(sub);
-    if(!hitTestPoint(puffle, mc._x + claw.x, mc._y + claw.y + 50)) {
+    if(!hitTestPoint(puffle, world.x + claw.x, world.y + claw.y + 50)) {
         return;
     }
 
-    g.puffleY += 10;
-    g.puffleState = "pinched";
-    g.puffleChoiceMade = true;
-    puffleSmallBubble(g, mc);
+    game.puffleY += 10;
+    game.puffleState = "pinched";
+    game.puffleChoiceMade = true;
+    puffleSmallBubble(game, world);
 }
 
-function moveToChoice(g, sub, puffle, dest, destDist) {
-    if(g.puffleDestinationMet != false) {
-        faceSubAfterBubbles(g, sub, puffle);
+function moveToChoice(game, sub, puffle, target, destDistance) {
+    if(game.puffleDestinationMet != false) {
+        faceSubAfterBubbles(game, sub, puffle);
         return;
     }
 
-    g.playerdistanceX = rnd(dest.x - sub._x);
-    g.playerdistanceY = rnd(dest.y - sub._y);
-    g.destinationplayerdistance = rnd(Math.sqrt(g.playerdistanceX * g.playerdistanceX + g.playerdistanceY * g.playerdistanceY));
-    if(destDist > 40) {
-        swimTowards(g, puffle, dest);
+    game.playerdistanceX = Math.round(target.x - sub.x);
+    game.playerdistanceY = Math.round(target.y - sub.y);
+    game.destinationplayerdistance = Math.round(Math.sqrt(game.playerdistanceX * game.playerdistanceX + game.playerdistanceY * game.playerdistanceY));
+    if(destDistance > 40) {
+        swimTowards(game, puffle, target);
         return;
     }
 
-    if(g.pufflepathfinding == true) {
-        nextCrumb(g, dest);
+    if(game.pufflepathfinding == true) {
+        nextCrumb(game, target);
         return;
     }
 
-    if(g.puffleState == "normal" || g.puffleState == "concerned") {
-        g.puffleDestinationMet = true;
-        g.puffleChoiceMade = false;
-        g.puffleTargetSub = false;
+    if(game.puffleState == "normal" || game.puffleState == "concerned") {
+        game.puffleDestinationMet = true;
+        game.puffleChoiceMade = false;
+        game.puffleTargetSub = false;
     }
 }
 
-function swimTowards(g, puffle, dest) {
-    g.puffleX += puffle._x >= dest.x ? -0.5 : 0;
-    g.puffleX += puffle._x < dest.x ? 0.5 : 0;
-    g.puffleY += puffle._y >= dest.y ? -0.5 : 0;
-    g.puffleY += puffle._y < dest.y ? 0.5 : 0;
-    const steering = g.pufflepathfinding == true || g.puffleState == "concerned";
-    if(!steering || Math.abs(g.puffleX) <= Math.abs(g.puffleY)) {
+function swimTowards(game, puffle, target) {
+    game.puffleX += puffle.x >= target.x ? -0.5 : 0;
+    game.puffleX += puffle.x < target.x ? 0.5 : 0;
+    game.puffleY += puffle.y >= target.y ? -0.5 : 0;
+    game.puffleY += puffle.y < target.y ? 0.5 : 0;
+    const steering = game.pufflepathfinding == true || game.puffleState == "concerned";
+    if(!steering || Math.abs(game.puffleX) <= Math.abs(game.puffleY)) {
         return;
     }
 
-    puffle._xscale = g.puffleX >= 0 ? 100 : -100;
+    puffle.scaleX = game.puffleX >= 0 ? 1 : -1;
 }
 
-function nextCrumb(g, dest) {
-    if(g.bcT == g.bcN) {
-        resetChoice(g);
+function nextCrumb(game, target) {
+    if(game.bcT == game.bcN) {
+        resetChoice(game);
         return;
     }
 
-    g.bcT = wrap(g.bcT + 1);
-    dest.x = g.crumbX[g.bcT];
-    dest.y = g.crumbY[g.bcT];
+    game.bcT = wrap(game.bcT + 1);
+    target.x = game.crumbX[game.bcT];
+    target.y = game.crumbY[game.bcT];
 }
 
-function faceSubAfterBubbles(g, sub, puffle) {
-    if(g.generateBubbles != true) {
+function faceSubAfterBubbles(game, sub, puffle) {
+    if(game.generateBubbles != true) {
         return;
     }
 
-    puffle._xscale = puffle._x >= sub._x ? -100 : 100;
-    g.generateBubbles = false;
-    g.puffleChoiceMade = false;
+    puffle.scaleX = puffle.x >= sub.x ? -1 : 1;
+    game.generateBubbles = false;
+    game.puffleChoiceMade = false;
 }
 
-function makeChoice(g, mc, sub, puffle, dest, subDist) {
-    if(subDist > 600) {
-        g.bcT = g.obcN;
-        dest.x = g.crumbX[g.bcT];
-        dest.y = g.crumbY[g.bcT];
-        g.puffleDestinationMet = false;
-        g.puffleChoiceMade = true;
-        g.puffleTargetSub = true;
-        g.pufflepathfinding = true;
+function makeChoice(game, world, sub, puffle, target, subDistance) {
+    if(subDistance > 600) {
+        game.bcT = game.obcN;
+        target.x = game.crumbX[game.bcT];
+        target.y = game.crumbY[game.bcT];
+        game.puffleDestinationMet = false;
+        game.puffleChoiceMade = true;
+        game.puffleTargetSub = true;
+        game.pufflepathfinding = true;
         return;
     }
 
-    if(g.flood >= 50) {
-        worryAboutSub(g, sub, puffle, dest, subDist);
+    if(game.flood >= 50) {
+        worryAboutSub(game, sub, puffle, target, subDistance);
         return;
     }
 
-    wander(g, mc, sub, puffle, dest);
+    wander(game, world, sub, puffle, target);
 }
 
-function worryAboutSub(g, sub, puffle, dest, subDist) {
-    if(g.puffleState == "bubbling") {
+function worryAboutSub(game, sub, puffle, target, subDistance) {
+    if(game.puffleState == "bubbling") {
         return;
     }
 
-    g.puffleState = "concerned";
-    if(subDist > 200 || puffle._y < sub._y + 100) {
-        dest.x = sub._x;
-        dest.y = sub._y + 200;
-        g.puffleChoiceMade = true;
-        g.puffleDestinationMet = false;
-        g.puffleTargetSub = false;
+    game.puffleState = "concerned";
+    if(subDistance > 200 || puffle.y < sub.y + 100) {
+        target.x = sub.x;
+        target.y = sub.y + 200;
+        game.puffleChoiceMade = true;
+        game.puffleDestinationMet = false;
+        game.puffleTargetSub = false;
         return;
     }
 
-    g.generateBubbles = true;
-    g.puffleChoiceMade = true;
-    g.puffleState = "bubbling";
+    game.generateBubbles = true;
+    game.puffleChoiceMade = true;
+    game.puffleState = "bubbling";
 }
 
-function pickMove(g) {
-    let n = random(10) + 1;
-    if(g.flood >= 20) {
-        n = random(n) + 1;
+function pickMove(game) {
+    let number = random(10) + 1;
+    if(game.flood >= 20) {
+        number = random(number) + 1;
     }
 
-    while(n == g.lastn) {
-        n = random(10) + 1;
+    while(number == game.lastn) {
+        number = random(10) + 1;
     }
 
-    g.lastn = n;
+    game.lastn = number;
 
-    return n;
+    return number;
 }
 
-function wander(g, mc, sub, puffle, dest) {
-    g.puffleTargetSub = false;
-    const n = pickMove(g);
-    if(n >= 5) {
-        dest.x = random(760) - mc._x;
-        dest.y = random(480) - mc._y;
-        if(dest.x != puffle._x) {
-            puffle._xscale = dest.x > puffle._x ? 100 : -100;
+function wander(game, world, sub, puffle, target) {
+    game.puffleTargetSub = false;
+    const number = pickMove(game);
+    if(number >= 5) {
+        target.x = random(760) - world.x;
+        target.y = random(480) - world.y;
+        if(target.x != puffle.x) {
+            puffle.scaleX = target.x > puffle.x ? 1 : -1;
         }
 
-        clearPath(mc, sub, puffle, dest);
-        g.puffleDestinationMet = false;
+        clearPath(world, sub, puffle, target);
+        game.puffleDestinationMet = false;
     }
 
-    g.puffleState = "move" + n;
-    g.puffleChoiceMade = true;
+    game.puffleState = "move" + number;
+    game.puffleChoiceMade = true;
 }
 
-// walks the line in sixteenths and stops one step before the first rock
-function clearPath(mc, sub, puffle, dest) {
-    const fromX = puffle._x;
-    const fromY = puffle._y;
-    const toX = dest.x;
-    const toY = dest.y;
+function clearPath(world, sub, puffle, target) {
+    const fromX = puffle.x;
+    const fromY = puffle.y;
+    const toX = target.x;
+    const toY = target.y;
     for(let step = 1; step <= 16; step++) {
         const x = fromX + (toX - fromX) * step / 16;
         const y = fromY + (toY - fromY) * step / 16;
-        if(!hazardHit(mc, mc._x + x, mc._y + y)) {
+        if(!hazardHit(world, world.x + x, world.y + y)) {
             continue;
         }
 
-        dest.x = step == 1 ? sub._x : fromX + (toX - fromX) * (step - 1) / 16;
-        dest.y = step == 1 ? sub._y : fromY + (toY - fromY) * (step - 1) / 16;
+        target.x = step == 1 ? sub.x : fromX + (toX - fromX) * (step - 1) / 16;
+        target.y = step == 1 ? sub.y : fromY + (toY - fromY) * (step - 1) / 16;
         return;
     }
 }
 
-function settlePuffle(g, mc, puffle, dest) {
-    const col = int(puffle._x / g.tileSize);
-    const row = int((puffle._y + 60) / g.tileSize);
-    const link = tileLink(tileMap(mc), row, col);
-    g.gravitypuffle = 0;
+function settlePuffle(game, world, puffle, target) {
+    const column = Math.trunc(puffle.x / game.tileSize);
+    const row = Math.trunc((puffle.y + 60) / game.tileSize);
+    const link = tileLink(tileMap(world), row, column);
+    game.gravitypuffle = 0;
     if(link > 1 && link < 600) {
-        g.gravitypuffle = 0.4;
-        g.puffleChoiceMade = false;
-        g.puffleAir = 100;
+        game.gravitypuffle = 0.4;
+        game.puffleChoiceMade = false;
+        game.puffleAir = 100;
     }
 
-    g.puffleX *= 0.9;
-    g.puffleY *= 0.9;
-    g.puffleY += g.gravitypuffle;
-    puffle._x += g.puffleX;
-    puffle._y += g.puffleY;
-    gotoAndStop(puffle, g.puffleState);
-    g.spuffleDestinationX = dest.x;
-    g.spuffleDestinationY = dest.y;
-    if(g.pufflepathfinding == true || g.puffleState == "concerned") {
-        const moving = (Math.abs(g.puffleX) + Math.abs(g.puffleY)) * 0.5 > 2;
-        gotoAndStop(kid(puffle, "puffle"), moving ? "moving" : "still");
+    game.puffleX *= 0.9;
+    game.puffleY *= 0.9;
+    game.puffleY += game.gravitypuffle;
+    puffle.x += game.puffleX;
+    puffle.y += game.puffleY;
+    puffle.gotoAndStop(game.puffleState);
+    game.spuffleDestinationX = target.x;
+    game.spuffleDestinationY = target.y;
+    if(game.pufflepathfinding == true || game.puffleState == "concerned") {
+        const moving = (Math.abs(game.puffleX) + Math.abs(game.puffleY)) * 0.5 > 2;
+        puffle.child("puffle")?.gotoAndStop(moving ? "moving" : "still");
     }
 
-    if(g.thread == 4 && g.puffleState != "bubbling") {
-        refillAir(g);
+    if(game.thread == 4 && game.puffleState != "bubbling") {
+        refillAir(game);
     }
 }
 
-function refillAir(g) {
-    g.airN++;
-    if(g.airN <= 5) {
+function refillAir(game) {
+    game.airN++;
+    if(game.airN <= 5) {
         return;
     }
 
-    g.airN = 1;
-    if(g.puffleAir < 20) {
-        g.puffleAir += 5;
+    game.airN = 1;
+    if(game.puffleAir < 20) {
+        game.puffleAir += 5;
         return;
     }
 
-    if(g.puffleAir < 100) {
-        g.puffleAir++;
+    if(game.puffleAir < 100) {
+        game.puffleAir++;
     }
 }

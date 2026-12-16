@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_GAME_PUFFLE_ROUNDUP, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -563,7 +564,7 @@ export class PuffleParkScene extends RoomScene {
 		const puffleParkPetShopTriggerPng = this.add.image(152, 377, "pufflepark-hit-triggers", "puffleParkPetShopTriggerPng");
 		puffleParkPetShopTriggerPng.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "puffle_park_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "puffle_park_walking_trigger");
 
 		// puffleparkPuffleRoundupGameTrigger
 		const puffleparkPuffleRoundupGameTrigger = this.add.image(1411, 849, "pufflepark-hit-triggers", "puffleparkPuffleRoundupGameTrigger");

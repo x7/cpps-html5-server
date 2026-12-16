@@ -2,10 +2,11 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class SavedLoginModal {
@@ -23,11 +24,9 @@ public class SavedLoginModal {
             ALTER TABLE saved_logins DROP COLUMN IF EXISTS last_used_at;
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
+        TableSetup.run(connection, sql);
 
-            int removed = statement.executeUpdate("DELETE FROM saved_logins WHERE created_at < NOW() - INTERVAL '" + SAVED_LOGIN_DAYS + " days'");
-            System.out.println("Table 'saved_logins' is ready. Removed " + removed + " expired saved logins");
-        }
+        int removed = TableSetup.update(connection, "DELETE FROM saved_logins WHERE created_at < NOW() - INTERVAL '" + SAVED_LOGIN_DAYS + " days'");
+        Logger.log(LogType.DATABASE, "Table 'saved_logins' is ready. Removed " + removed + " expired saved logins");
     }
 }

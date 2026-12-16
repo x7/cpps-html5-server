@@ -1,63 +1,50 @@
 package org.awesome.preflight;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import org.awesome.Main;
-import org.awesome.util.JsonUtil;
 import org.awesome.util.JwtUtil;
-import org.awesome.util.config.Config;
-import org.awesome.util.config.ConfigHelper;
+import org.awesome.util.ConfigHelper;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
+import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 
 public class ConfigCheck {
     public static boolean checkConfig() {
-        boolean loadConfig = ConfigHelper.load();
-        if(!loadConfig) {
-            System.out.println("Failed to load the configuration file exiting program");
-            return false;
-        }
+        try {
+            if(!ConfigHelper.load()) {
+                Logger.log(LogType.ERROR, "Failed to load the configuration file exiting program");
+                return false;
+            }
 
-        JsonNode config = Config.getInstance().get();
-        if(config == null) {
-            System.out.println("Config is null exiting program");
-            return false;
-        }
-
-        JsonNode defaultConfig = JsonUtil.readJsonString(ConfigHelper.defaultConfig).get(Main.environment);
-        if(defaultConfig == null) {
-            System.out.println("no environment object found in the default config for " + Main.environment);
-            return false;
-        }
-
-        List<String> missingKeys = new ArrayList<>();
-        findMissingKeys(config, defaultConfig, "", missingKeys);
-        if(!missingKeys.isEmpty()) {
-            System.out.println("Config is missing or has the wrong type for: " + String.join(", ", missingKeys));
+            List<String> missingKeys = new ArrayList<>();
+            findMissingKeys(ConfigHelper.getConfig(), ConfigHelper.getDefaultConfig(), "", missingKeys);
+            if(!missingKeys.isEmpty()) {
+                Logger.log(LogType.ERROR, "Config is missing or has the wrong type for: " + String.join(", ", missingKeys));
+                return false;
+            }
+        } catch(IOException error) {
+            Logger.error("Failed to create or read the config", error);
             return false;
         }
 
         return JwtUtil.loadSecret();
     }
 
-    private static void findMissingKeys(JsonNode config, JsonNode defaultConfig, String path, List<String> missingKeys) {
-        Iterator<String> fieldNames = defaultConfig.fieldNames();
+    private static void findMissingKeys(JsonNode config, JsonNode defaultConfig, String parentKey, List<String> missingKeys) {
+        for(Map.Entry<String, JsonNode> entry : defaultConfig.properties()) {
+            String key = parentKey + entry.getKey();
+            JsonNode defaultValue = entry.getValue();
+            JsonNode value = config.path(entry.getKey());
 
-        while(fieldNames.hasNext()) {
-            String field = fieldNames.next();
-            String fullKey = path + field;
-            JsonNode expected = defaultConfig.get(field);
-            JsonNode actual = config.get(field);
-
-            if(actual == null || actual.getNodeType() != expected.getNodeType()) {
-                missingKeys.add(fullKey);
+            if(value.getNodeType() != defaultValue.getNodeType()) {
+                missingKeys.add(key);
                 continue;
             }
 
-            if(expected.isObject()) {
-                findMissingKeys(actual, expected, fullKey + ".", missingKeys);
-            }
+            findMissingKeys(value, defaultValue, key + ".", missingKeys);
         }
     }
 }

@@ -1,4 +1,4 @@
-import { connect, getManager } from "../../../network/network.js";
+import { connect } from "../../../network/network.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { rememberDisplayNames } from "../../../../shared/game/penguin/displayNames.js";
 import { displayError } from "../error/errorHelper";
@@ -6,7 +6,8 @@ import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INFORMATI
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_LOGIN, SCENE_SERVER_SELECTION, SCENE_START_SCREEN } from "../sceneNames.js";
 import { getApiUrl } from "../../../../shared/network/serverUrl";
-import { getColorTint, loadClothingTexture } from "../../penguin/penguinClothing.js";
+import { getColorTint } from "../../penguin/penguinClothing.js";
+import { loadClothingTexture } from "../../../../shared/game/penguin/clothingHelper.js";
 import { getLoginRequest, rememberLogin } from "../../../../shared/game/login/savedPenguins.js";
 import { dropSavedToken } from "../../../../shared/game/login/savedPenguinViews.js";
 import { PlayerSession } from "../../../../shared/network/playerSession.js";
@@ -36,18 +37,18 @@ export const SAVED_CLIENT = {
         scene.hiddenPassword = "";
         scene.passwordInput.node.value = "";
     },
-    goToStart
+    goToStart: goToStart
 };
 
 export async function login({ username, password, scene }) {
     const validUsername = validateUsername(username);
-    if(validUsername != true) {
+    if(validUsername !== true) {
         displayError({ key: validUsername });
         return;
     }
 
     const validPassword = validatePassword(password);
-    if(validPassword != true) {
+    if(validPassword !== true) {
         displayError({ key: validPassword });
         return;
     }
@@ -69,7 +70,7 @@ export async function login({ username, password, scene }) {
 
         const response = await request.json();
 
-        if(response.errorKey == LOGIN_INFORMATION_DOESNT_MATCH) {
+        if(response.errorKey === LOGIN_INFORMATION_DOESNT_MATCH) {
             dropSavedToken(scene, SAVED_CLIENT);
         }
 
@@ -96,9 +97,7 @@ export async function login({ username, password, scene }) {
         });
         rememberLogin(scene, SAVED_CLIENT.game, accountName, response.data, scene.login_remember_me_computer_checkbox_ticked.visible);
 
-        const networkManager = getManager();
-        const connection = networkManager.getClient();
-        const penguinClient = ClientPenguin.createClient(accountName, connection);
+        const penguinClient = ClientPenguin.createClient(accountName);
         penguinClient.setSession(session);
 
         removeLoading({
@@ -107,9 +106,8 @@ export async function login({ username, password, scene }) {
             "goToSceneText": "Loading Server Selection",
             "callback": null
         });
-
-    } catch (error) {
-        console.log(error)
+    } catch(error) {
+        console.log(error);
         removeLoading({
             "currentScene": SCENE_LOGIN,
             "goToScene": null,
@@ -122,7 +120,7 @@ export async function login({ username, password, scene }) {
 }
 
 function validateUsername(username) {
-    if(username == null || username == "") {
+    if(username == null || username === "") {
         return LOGIN_NO_USERNAME_PROVIDED;
     }
 
@@ -130,11 +128,29 @@ function validateUsername(username) {
 }
 
 function validatePassword(password) {
-    if(password == null || password == "") {
+    if(password == null || password === "") {
         return LOGIN_NO_PASSWORD_PROVIDED;
     }
 
     return true;
+}
+
+export function updatePassword(scene, event) {
+    const typed = event.target.value;
+    if(typed.length <= 1) {
+        scene.password = typed;
+    }
+
+    if(typed.length === 0) {
+        return;
+    }
+
+    if(typed.length > 1) {
+        scene.password = event.inputType === "insertText" ? scene.password + typed.at(-1) : scene.password.slice(0, -1);
+    }
+
+    scene.hiddenPassword = "*".repeat(typed.length);
+    scene.passwordInput.node.value = scene.hiddenPassword;
 }
 
 export function hideDomElements(scene) {
@@ -150,13 +166,8 @@ export function enableRememberMeBoxes(scene) {
         return;
     }
 
-    if(!scene.login_remember_me_computer_checkbox_ticked.visible) {
-        scene.login_remember_me_computer_checkbox_ticked.visible = true;
-    }
-
-    if(!scene.login_remember_password_checkbox_ticked.visible) {
-        scene.login_remember_password_checkbox_ticked.visible = true;
-    }
+    scene.login_remember_me_computer_checkbox_ticked.visible = true;
+    scene.login_remember_password_checkbox_ticked.visible = true;
 }
 
 export function goToStart() {
@@ -171,7 +182,7 @@ export function goToStart() {
 
 function placeSavedFields(scene, view) {
     const spots = FIELD_SPOTS[view];
-    scene.penguinInput.setVisible(view == "newPlayer");
+    scene.penguinInput.setVisible(view === "newPlayer");
     scene.passwordInput.setVisible(spots != null);
     setChecked(scene.rememberMeChecks, null);
     setChecked(scene.rememberPasswordChecks, null);

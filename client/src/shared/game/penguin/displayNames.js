@@ -21,6 +21,10 @@ function rememberEntry(entry) {
     displayNames.set(entry.username.toLowerCase(), entry.displayName);
 }
 
+export function isSameUsername(firstUsername, secondUsername) {
+    return firstUsername?.toLowerCase() === secondUsername?.toLowerCase();
+}
+
 export function getDisplayName(username) {
     if(username == null) {
         return username;

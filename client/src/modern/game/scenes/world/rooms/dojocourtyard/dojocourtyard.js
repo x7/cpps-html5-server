@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -223,7 +224,7 @@ export class DojoCourtYardScene extends RoomScene {
 		const dojoCourtyardMineShackTrigger = this.add.image(782, 889, "dojocourtyard-hit-triggers", "dojoCourtyardMineShackTrigger");
 		dojoCourtyardMineShackTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "dojo_courtyard_walking_triggerr");
+		this.collisionMap = createCollisionMap(this, 760, 480, "dojo_courtyard_walking_triggerr");
 
 		// Setting triggers starts here
 		this.triggers.push([dojoCourtyardWalkingTriggerrPng, () => {

@@ -105,22 +105,22 @@ function drawHandle(state, fill) {
     const x = (handleWidth - width) / 2 + gap;
     const y = (BAR.size - 10) / 2;
     handle.lineStyle(BAR.line, colors.line, 1);
-    for(let idx = 0; idx < lines; idx++) {
-        const lineX = x + idx * (BAR.line + gap);
+    for(let index = 0; index < lines; index++) {
+        const lineX = x + index * (BAR.line + gap);
         handle.lineBetween(lineX, y, lineX, y + 10);
     }
 }
 
 function drawArrow(state, arrow, x, flipped, fill) {
     const { colors } = state;
-    const r = BAR.radius;
+    const radius = BAR.radius;
     arrow.clear();
     arrow.fillStyle(colors.line, 1);
-    arrow.fillCircle(x + r, r, r);
+    arrow.fillCircle(x + radius, radius, radius);
     arrow.fillStyle(fill, 1);
-    arrow.fillCircle(x + r, r, r - BAR.line);
+    arrow.fillCircle(x + radius, radius, radius - BAR.line);
     arrow.fillStyle(colors.line, 1);
 
-    const dir = flipped ? 1 : -1;
-    arrow.fillTriangle(x + r - 4 * dir, r - 7, x + r - 4 * dir, r + 7, x + r + 6 * dir, r);
+    const direction = flipped ? 1 : -1;
+    arrow.fillTriangle(x + radius - 4 * direction, radius - 7, x + radius - 4 * direction, radius + 7, x + radius + 6 * direction, radius);
 }

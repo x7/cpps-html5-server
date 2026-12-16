@@ -1,5 +1,7 @@
 import Phaser from "phaser";
-import { AREA_CHANNELS, MAX_FURNITURE, PLACEMENT, WALL_FRAMES, changeFurnitureArt, countFrames, countRotations, createFurnitureItem, isAreaSet, loadThen, moveFurniture, queueFurnitureAssets, rotateFurniture, setArtLift } from "../../../../../shared/game/igloo/iglooFurniture";
+import { WALL_ROTATIONS, changeFurnitureArt, countFrames, countRotations, rotateFurniture } from "../../../../../shared/game/igloo/furnitureArt";
+import { isFurnitureArea } from "../../../../../shared/game/igloo/iglooAreas";
+import { MAX_FURNITURE, PLACEMENT, createFurnitureItem, loadThen, moveFurniture, queueFurnitureAssets, setArtLift } from "../../../../../shared/game/igloo/iglooFurniture";
 import { getIglooAreasKey, getRoomPlacement } from "../../world/rooms/igloo/iglooRoomHelper";
 import { displayError } from "../../error/errorHelper";
 import { MAX_IGLOO_FURNITURE_ERROR } from "../../error/errorTypes";
@@ -11,10 +13,8 @@ import { applyIglooItem } from "./iglooEditorHelper";
 const LIFT = 20;
 const MOVE_TOLERANCE = 2;
 const TOP_DEPTH = 2000;
-const ZONES = {
-    tab: new Phaser.Geom.Rectangle(0, 0, 1520, 170),
-    bin: new Phaser.Geom.Rectangle(1350, 800, 132, 104)
-};
+const TOP_BAR_HEIGHT = 170;
+const BIN_ZONE = new Phaser.Geom.Rectangle(1350, 800, 132, 104);
 const KEYS = { ArrowLeft: [rotateFurniture, 1], ArrowRight: [rotateFurniture, -1], ArrowUp: [changeFurnitureArt, 1], ArrowDown: [changeFurnitureArt, -1] };
 const HINT = { centerX: 764.5, y: 81.8, gap: 24, minX: 30 };
 const HINT_STYLE = { fontFamily: "cpBurbankSmallBold", fontSize: "41px", color: "#ffffff" };
@@ -27,7 +27,7 @@ export function setupIglooDrag(scene, topBar) {
     scene.iglooEditor.addAt(bin, 1);
     scene.recycleBin = bin;
 
-    const catcher = scene.add.zone(0, 0, 1520, 960);
+    const catcher = scene.add.zone(0, 0, scene.scale.width, scene.scale.height);
     catcher.setOrigin(0, 0);
     catcher.setDepth(TOP_DEPTH);
     catcher.setInteractive({ useHandCursor: true });
@@ -152,11 +152,11 @@ function createKeyboardHint(scene, topBar) {
 }
 
 function getZone(scene, pointer) {
-    if(!scene.topBarHidden && ZONES.tab.contains(pointer.x, pointer.y)) {
+    if(!scene.topBarHidden && pointer.y < TOP_BAR_HEIGHT) {
         return "tab";
     }
 
-    if(ZONES.bin.contains(pointer.x, pointer.y)) {
+    if(BIN_ZONE.contains(pointer.x, pointer.y)) {
         return "bin";
     }
 
@@ -365,7 +365,7 @@ function endDrag(scene) {
 function createRoomItem(scene, entry) {
     const room = getEditRoom(scene);
     const placement = getRoomPlacement(entry.placement);
-    const rotation = placement === PLACEMENT.wall ? WALL_FRAMES.center : 1;
+    const rotation = placement === PLACEMENT.wall ? WALL_ROTATIONS.center : 1;
     const item = createFurnitureItem(room, { id: entry.id, x: 0, y: 0, rotation, frame: 1, placement });
     if(item == null) {
         return null;
@@ -378,7 +378,7 @@ function createRoomItem(scene, entry) {
 
 function showItemHint(scene, item) {
     const rotations = countRotations(item) > 1;
-    const frames = countFrames(item, `art/${item.data.rotation}/`) > 1;
+    const frames = countFrames(item) > 1;
     const frame = getHintFrame(rotations, frames);
     if(frame == null) {
         hideKeyboardHint(scene);
@@ -475,5 +475,5 @@ function hitsFurniture(room, item, pointer) {
 function isValidSpot(room, item) {
     const { x, y } = item.container;
 
-    return isAreaSet(room, getIglooAreasKey(room), x, y, AREA_CHANNELS[item.data.placement]);
+    return isFurnitureArea(room, getIglooAreasKey(room), item.data.placement, x, y);
 }

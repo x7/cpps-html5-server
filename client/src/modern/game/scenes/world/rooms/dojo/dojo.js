@@ -2,18 +2,16 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_DOJO_INSTRUCTIONS, SCENE_CLOSEUP_NINJA_BELTS, SCENE_GAME_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_SNOW_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onWaddleTrigger, setupWaddles } from "../../waddles/waddleHelper";
-import { isNewTriggerEntry } from "../../triggers/triggerHelper";
-import { displayError } from "../../../error/errorHelper";
 import { sendGetNinjaPacket } from "../../../../../network/packets/world/waddlePacket";
 import { walkToPoint } from "../../walkHelper";
-
-const STARTER_DECK_PROMPT = "You need a deck of Cards to play.\nPlease see the Sensei first.";
+import { onCardWaddle, setupMats } from "./dojoHelper.js";
+import { BOTTOM_LEFT_MAT, BOTTOM_RIGHT_MAT, TOP_LEFT_MAT, TOP_RIGHT_MAT } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
 
 const ROOM_SOUNDS = [
 	"dojo_sfx_DoorFireClose.mp3",
@@ -738,7 +736,7 @@ export class DojoScene extends RoomScene {
 		const dojoDojoCourtyardTrigger = this.add.image(762, 895, "dojo-hit-triggers", "dojoDojoCourtyardTrigger");
 		dojoDojoCourtyardTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "dojo_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "dojo_walking_trigger");
 
 		// dojoWaddle200GameTrigger
 		const dojoWaddle200GameTrigger = this.add.image(452, 666, "dojo-hit-triggers", "dojoWaddle200GameTrigger");
@@ -777,7 +775,7 @@ export class DojoScene extends RoomScene {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO_COURTYARD, 778, 700);
 		}]);
 		this.triggers.push([dojoWaddle200GameTrigger, () => {
-			this.onCardWaddle(200);
+			onCardWaddle(this, TOP_LEFT_MAT);
 		}]);
 
 		this.triggers.push([dojoSenseiTrigger, () => {
@@ -785,15 +783,15 @@ export class DojoScene extends RoomScene {
 		}]);
 
 		this.triggers.push([dojoWaddle201GameTrigger, () => {
-			this.onCardWaddle(201);
+			onCardWaddle(this, TOP_RIGHT_MAT);
 		}]);
 
 		this.triggers.push([dojoWaddle202GameTrigger, () => {
-			this.onCardWaddle(202);
+			onCardWaddle(this, BOTTOM_LEFT_MAT);
 		}]);
 
 		this.triggers.push([dojoWaddle203GameTrigger, () => {
-			this.onCardWaddle(203);
+			onCardWaddle(this, BOTTOM_RIGHT_MAT);
 		}]);
 		// Setting triggers ends here
 
@@ -1053,7 +1051,12 @@ export class DojoScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		setupWaddles(this, {});
+		setupMats(this, {
+			[TOP_LEFT_MAT]: dojoWaddle200GameTrigger,
+			[TOP_RIGHT_MAT]: dojoWaddle201GameTrigger,
+			[BOTTOM_LEFT_MAT]: dojoWaddle202GameTrigger,
+			[BOTTOM_RIGHT_MAT]: dojoWaddle203GameTrigger
+		});
 		this.hasDeck = false;
 		sendGetNinjaPacket(true);
 
@@ -1068,16 +1071,5 @@ export class DojoScene extends RoomScene {
 
 	onNinjaData(packet) {
 		this.hasDeck = packet.hasDeck;
-	}
-
-	onCardWaddle(id) {
-		if(this.hasDeck) {
-			onWaddleTrigger(this, id);
-			return;
-		}
-
-		if(isNewTriggerEntry(this, `waddle${id}`)) {
-			displayError({ errorMessage: STARTER_DECK_PROMPT });
-		}
 	}
 }

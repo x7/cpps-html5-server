@@ -3,6 +3,7 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addCatalogButtonStates, buyIglooItem, createCatalogClip, goToCatalogPage, refreshCatalogInput, setCatalogClipFrame, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CATALOG_FURNITURE } from '../../sceneNames.js';
+import { changeBuiltItem, buyBuiltItem } from "./furnitureCatalogHelper.js";
 
 export class FurnitureCatalogScene extends BaseScene {
 	constructor() {
@@ -23,18 +24,6 @@ export class FurnitureCatalogScene extends BaseScene {
 			name: "CCComicrazyItalic",
 			paths: ["assets/fonts/CCComicrazyItalic.ttf"]
 		});
-	}
-
-	changeBuiltItem(choice, value) {
-		this.catalogVars[choice] = value;
-
-		const { item = 0, colour = 0, symbol = 0 } = this.catalogVars;
-		setCatalogClipFrame(this, this.catalogClips.page2ItembuiltClip, item * 15 + colour * 5 + symbol + 1);
-	}
-
-	buyBuiltItem() {
-		const { item = 0, colour = 0, symbol = 0 } = this.catalogVars;
-		buyIglooItem("Furniture", 1100 + (item * 3 + colour) * 5 + symbol);
 	}
 
 	createContent() {
@@ -3709,73 +3698,73 @@ export class FurnitureCatalogScene extends BaseScene {
 		addCatalogButtonStates(furniturecatalogPage2Button1Button, furniturecatalogPage2Button1, "furniturecatalog/page2Button1");
 
 		furniturecatalogPage2Button1Button.on("pointerup", () => {
-			this.changeBuiltItem("symbol", 2);
+			changeBuiltItem(this, "symbol", 2);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button2Button, furniturecatalogPage2Button2, "furniturecatalog/page2Button2");
 
 		furniturecatalogPage2Button2Button.on("pointerup", () => {
-			this.changeBuiltItem("colour", 1);
+			changeBuiltItem(this, "colour", 1);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button3Button, furniturecatalogPage2Button3, "furniturecatalog/page2Button3");
 
 		furniturecatalogPage2Button3Button.on("pointerup", () => {
-			this.changeBuiltItem("colour", 0);
+			changeBuiltItem(this, "colour", 0);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button4Button, furniturecatalogPage2Button4, "furniturecatalog/page2Button4");
 
 		furniturecatalogPage2Button4Button.on("pointerup", () => {
-			this.changeBuiltItem("symbol", 0);
+			changeBuiltItem(this, "symbol", 0);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button5Button, furniturecatalogPage2Button5, "furniturecatalog/page2Button5");
 
 		furniturecatalogPage2Button5Button.on("pointerup", () => {
-			this.changeBuiltItem("symbol", 1);
+			changeBuiltItem(this, "symbol", 1);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button6Button, furniturecatalogPage2Button6, "furniturecatalog/page2Button6");
 
 		furniturecatalogPage2Button6Button.on("pointerup", () => {
-			this.changeBuiltItem("symbol", 3);
+			changeBuiltItem(this, "symbol", 3);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button7Button, furniturecatalogPage2Button7, "furniturecatalog/page2Button7");
 
 		furniturecatalogPage2Button7Button.on("pointerup", () => {
-			this.changeBuiltItem("symbol", 4);
+			changeBuiltItem(this, "symbol", 4);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button8Button, furniturecatalogPage2Button8, "furniturecatalog/page2Button8");
 
 		furniturecatalogPage2Button8Button.on("pointerup", () => {
-			this.changeBuiltItem("colour", 2);
+			changeBuiltItem(this, "colour", 2);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button9Button, furniturecatalogPage2Button9, "furniturecatalog/page2Button9");
 
 		furniturecatalogPage2Button9Button.on("pointerup", () => {
-			this.changeBuiltItem("item", 0);
+			changeBuiltItem(this, "item", 0);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button10Button, furniturecatalogPage2Button10, "furniturecatalog/page2Button10");
 
 		furniturecatalogPage2Button10Button.on("pointerup", () => {
-			this.changeBuiltItem("item", 1);
+			changeBuiltItem(this, "item", 1);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button11Button, furniturecatalogPage2Button11, "furniturecatalog/page2Button11");
 
 		furniturecatalogPage2Button11Button.on("pointerup", () => {
-			this.changeBuiltItem("item", 2);
+			changeBuiltItem(this, "item", 2);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Button12Button, furniturecatalogPage2Button12, "furniturecatalog/page2Button12");
 
 		furniturecatalogPage2Button12Button.on("pointerup", () => {
-			this.buyBuiltItem();
+			buyBuiltItem(this);
 		});
 
 		addCatalogButtonStates(furniturecatalogPage2Prev13Button, furniturecatalogPage2Prev13, "furniturecatalog/page2Prev13");

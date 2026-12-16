@@ -1,12 +1,18 @@
 import Phaser from "phaser";
 import { ClientPenguin } from "../penguin/clientPenguin";
 import { SCENE_ROOM_BACKYARD, SCENE_ROOM_IGLOO, getBackyardRoom, getIglooRoom } from "../../../shared/game/igloo/iglooHelper";
+import { pickFloorSpot } from "../../../shared/game/igloo/iglooFloor.js";
 import { getSceneManager } from "../../main";
 import { IglooPuffle } from "./iglooPuffle";
 import { getPuffleColour, loadPuffleSprite } from "./puffleHelper";
 
-const CARE_FRAMES = { food: 31, care: 34, sleep: 25 };
-const PLAY_FRAMES = { play: 27, superplay: 28 };
+const CARE_FRAMES = {
+    sleep: 25,
+    play: 27,
+    superplay: 28,
+    food: 31,
+    care: 34
+};
 
 export function createRoomPuffles(scene, owner, puffles) {
     scene.puffles = new Map();
@@ -25,9 +31,10 @@ export function addRoomPuffle(scene, data) {
 
         removeRoomPuffle(scene, data.id);
 
-        const puffle = new IglooPuffle(scene, data, scene.puffleOwner === ClientPenguin.getClient().getUsername());
-        const point = data.x != null ? data : getRandomPetPoint(scene);
-        puffle.createPuffle(point.x, point.y);
+        const isMine = scene.puffleOwner === ClientPenguin.getClient().getUsername();
+        const puffle = new IglooPuffle(scene, data, isMine);
+        const spot = data.x != null ? data : pickFloorSpot(scene);
+        puffle.createPuffle(spot.x, spot.y);
         scene.puffles.set(data.id, puffle);
     });
 }
@@ -43,19 +50,11 @@ export function removeRoomPuffle(scene, puffleId) {
 }
 
 export function getPuffleRoomScene(owner, backyard) {
-    const room = backyard ? getBackyardRoom(owner) : getIglooRoom(owner);
-    const key = backyard ? SCENE_ROOM_BACKYARD : SCENE_ROOM_IGLOO;
-    const sceneManager = getSceneManager();
-    if(ClientPenguin.getClient().getCurrentRoom() !== room || !sceneManager.isActive(key)) {
-        return null;
+    if(backyard) {
+        return getOpenRoomScene(getBackyardRoom(owner), SCENE_ROOM_BACKYARD);
     }
 
-    const scene = sceneManager.get(key);
-    if(scene.puffles == null) {
-        return null;
-    }
-
-    return scene;
+    return getOpenRoomScene(getIglooRoom(owner), SCENE_ROOM_IGLOO);
 }
 
 export function getOwnerPuffleScene(owner) {
@@ -63,24 +62,20 @@ export function getOwnerPuffleScene(owner) {
 }
 
 export function getCareFrame(packet) {
-    if(packet.type === "play") {
-        return PLAY_FRAMES[packet.play] ?? PLAY_FRAMES.play;
+    if(packet.type === "play" && packet.play === "superplay") {
+        return CARE_FRAMES.superplay;
     }
 
     return CARE_FRAMES[packet.type] ?? CARE_FRAMES.care;
 }
 
-export function getRandomPetPoint(scene) {
-    const area = scene.getPetArea();
-    if(area == null) {
-        return { x: 760, y: 640 };
+function getOpenRoomScene(room, sceneName) {
+    const sceneManager = getSceneManager();
+    if(ClientPenguin.getClient().getCurrentRoom() !== room || !sceneManager.isActive(sceneName)) {
+        return null;
     }
 
-    const [x, y, width, height] = area;
-    const angle = Math.random() * Math.PI * 2;
+    const scene = sceneManager.get(sceneName);
 
-    return {
-        x: Math.round(x + Math.sin(angle) * (Math.random() * (width / 2))),
-        y: Math.round(y + Math.cos(angle) * (Math.random() * (height / 2)))
-    };
+    return scene.puffles == null ? null : scene;
 }

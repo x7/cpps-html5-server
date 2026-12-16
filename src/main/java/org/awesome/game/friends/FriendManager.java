@@ -1,16 +1,15 @@
 package org.awesome.game.friends;
 
 import org.awesome.database.operations.FriendOperations;
+import org.awesome.database.operations.OnlineOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.FriendEntry;
+import org.awesome.dto.OnlinePlayer;
 import org.awesome.dto.PenguinData;
-import org.awesome.game.cardjitsu.CardJitsuManager;
-import org.awesome.game.minigames.MinigameManager;
-import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
-import org.awesome.game.world.Room;
 import org.awesome.game.world.Server;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.awesome.websocket.Messenger;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -19,36 +18,35 @@ import java.util.Map;
 public class FriendManager {
     public static final int MAX_FRIENDS = 100;
 
-    public static boolean keepsRequests(GameWorld world) {
-        return world == GameWorld.MODERN;
-    }
-
     public static void clearRequests(GameWorld world, String username) {
-        if(keepsRequests(world)) {
+        if(world == GameWorld.MODERN) {
             return;
         }
 
         PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
-        if(penguin == null) {
-            return;
+        if(penguin != null) {
+            FriendOperations.clearRequests(world.getSchema(), penguin.getId());
         }
-
-        FriendOperations.clearRequests(world.getSchema(), penguin.getId());
     }
 
     public static boolean isOnline(GameWorld world, String username) {
-        return world.getServerManager().isOnline(username);
+        return isInServer(OnlineOperations.getPlayer(world.getSchema(), username));
     }
 
-    public static List<Map<String, Object>> getFriendList(GameWorld world, int userId) {
-        List<Map<String, Object>> ret = new ArrayList<>();
+    public static boolean isInServer(OnlinePlayer player) {
+        return player != null && player.serverId() != null;
+    }
+
+    public static List<Map<String, Object>> getFriendList(GameWorld world, int userId, String username) {
+        Map<String, OnlinePlayer> onlinePlayers = OnlineOperations.getPlayers(world.getSchema());
+        List<Map<String, Object>> friends = new ArrayList<>();
         for(FriendEntry entry : FriendOperations.getFriends(world.getSchema(), userId)) {
-            Map<String, Object> friend = createFriend(world, entry.username());
+            Map<String, Object> friend = createFriend(world, entry.username(), findOnSameServer(onlinePlayers, username, entry.username()));
             friend.put("best", entry.best());
-            ret.add(friend);
+            friends.add(friend);
         }
 
-        return ret;
+        return friends;
     }
 
     public static List<Map<String, Object>> getRequestList(GameWorld world, int userId) {
@@ -60,12 +58,7 @@ public class FriendManager {
     }
 
     private static List<Map<String, Object>> createPlayers(GameWorld world, List<FriendEntry> entries) {
-        List<Map<String, Object>> ret = new ArrayList<>();
-        for(FriendEntry entry : entries) {
-            ret.add(createPlayer(PenguinOperations.getPenguinByUsername(world.getSchema(), entry.username())));
-        }
-
-        return ret;
+        return entries.stream().map(entry -> createPlayer(PenguinOperations.getPenguinByUsername(world.getSchema(), entry.username()))).toList();
     }
 
     public static Map<String, Object> createPlayer(PenguinData penguin) {
@@ -81,63 +74,59 @@ public class FriendManager {
         return player;
     }
 
-    public static Map<String, Object> createFriend(GameWorld world, String username) {
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
-        Map<String, Object> friend = createPlayer(penguin);
-        Server server = world.getServerManager().getPlayerServer(username);
-        friend.put("online", server != null);
-        if(server == null) {
-            return friend;
-        }
+    public static Map<String, Object> createFriend(GameWorld world, String viewerName, String username) {
+        return createFriend(world, username, findOnSameServer(OnlineOperations.getPlayers(world.getSchema()), viewerName, username));
+    }
 
-        friend.put("server", server.getId());
-        Room room = world.getRoomManager().getRoomByPlayerUsername(username);
-        if(room != null) {
-            friend.put("room", room.getRoomName());
-            friend.put("roomName", room.getDisplayName());
+    private static Map<String, Object> createFriend(GameWorld world, String username, OnlinePlayer onlinePlayer) {
+        Map<String, Object> friend = createPlayer(PenguinOperations.getPenguinByUsername(world.getSchema(), username));
+        friend.put("online", isInServer(onlinePlayer));
+        if(isInServer(onlinePlayer) && !onlinePlayer.roomName().isEmpty()) {
+            friend.put("room", onlinePlayer.location());
+            friend.put("roomName", onlinePlayer.roomName());
         }
 
         return friend;
     }
 
-    public static String getLocation(GameWorld world, String username) {
-        Room room = world.getRoomManager().getRoomByPlayerUsername(username);
-        if(room != null) {
-            return room.getRoomName();
+    // friends on another server count as offline
+    public static OnlinePlayer findOnSameServer(Map<String, OnlinePlayer> onlinePlayers, String viewerName, String username) {
+        OnlinePlayer viewer = onlinePlayers.get(viewerName);
+        OnlinePlayer player = onlinePlayers.get(username);
+        if(!isInServer(viewer) || !isInServer(player) || !viewer.serverId().equals(player.serverId())) {
+            return null;
         }
 
-        if(CardJitsuManager.isPlaying(world, username)) {
-            return "card";
-        }
-
-        if(WaddleManager.isSledding(world, username)) {
-            return "sled";
-        }
-
-        int game = MinigameManager.getGameId(world, username);
-
-        return game == 0 ? "" : String.valueOf(game);
+        return player;
     }
 
-    public static void notifyFriends(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
+    public static String getServerName(GameWorld world, OnlinePlayer player) {
+        Server server = player.serverId() == null ? null : world.getServerManager().getServer(player.serverId());
+
+        return server == null ? "" : server.getDisplayName();
+    }
+
+    public static void notifyFriends(GameWorld world, String username) {
+        sendStatus(world, username, true);
+    }
+
+    public static void notifyOffline(GameWorld world, String username) {
+        sendStatus(world, username, false);
+    }
+
+    private static void sendStatus(GameWorld world, String username, boolean online) {
         PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
         if(penguin == null) {
             return;
         }
 
-        Map<String, Object> status = createFriend(world, penguin.getUsername());
+        Map<String, OnlinePlayer> onlinePlayers = OnlineOperations.getPlayers(world.getSchema());
+        Map<String, Object> status = createFriend(world, penguin.getUsername(), online ? onlinePlayers.get(penguin.getUsername()) : null);
         for(FriendEntry friend : FriendOperations.getFriends(world.getSchema(), penguin.getId())) {
-            if(isOnline(world, friend.username())) {
-                messagingTemplate.convertAndSendToUser(world.getUser(friend.username()), "/queue/friend_online", status);
+            boolean sameServer = findOnSameServer(onlinePlayers, friend.username(), penguin.getUsername()) != null;
+            if(sameServer == online && isInServer(onlinePlayers.get(friend.username()))) {
+                Messenger.sendToPlayer(world, friend.username(), "friend_online", status);
             }
         }
-    }
-
-    public static void notifyRoomChange(GameWorld world, String username, SimpMessagingTemplate messagingTemplate) {
-        if(world != GameWorld.MODERN) {
-            return;
-        }
-
-        notifyFriends(world, username, messagingTemplate);
     }
 }

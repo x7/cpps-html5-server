@@ -1,63 +1,68 @@
-import { danceData } from "./danceData.js";
+export const SONGS = [
+    { name: "Penguin Band Boogie", millisPerBar: 2000, beats: 241, lengthMillis: 123000, recordColour: 0xee4444 },
+    { name: "The Generic Way", millisPerBar: 2070, beats: 221, lengthMillis: 117000, recordColour: 0x33ccff },
+    { name: "Epic Win!", millisPerBar: 2666, beats: 176, lengthMillis: 124000, recordColour: 0x33cc00 },
+    { name: "Let's Bounce!", millisPerBar: 1714, beats: 288, lengthMillis: 130000, recordColour: 0xffccff },
+    { name: "Go West", millisPerBar: 2181, beats: 248, lengthMillis: 139000, recordColour: 0xad5fc6 },
+    { name: "Patrick's Jig", millisPerBar: 2790, beats: 168, lengthMillis: 118000, recordColour: 0xffff00 }
+];
 
-export const MILLIS_PER_BAR = [2000, 2070, 2666, 1714, 2181, 2790];
-export const SONG_LENGTH = [241, 221, 176, 288, 248, 168];
-export const SONG_LENGTH_MILLIS = [123000, 117000, 124000, 130000, 139000, 118000];
-export const TOTAL_SONGS = 6;
+export const DIFFICULTY_EASY = 0;
+export const DIFFICULTY_MEDIUM = 1;
+export const DIFFICULTY_HARD = 2;
 export const DIFFICULTY_EXPERT = 3;
 
 const BEATS_PER_BAR = 4;
+const NOTE_TYPES = 4;
 
-// [types, times, lengths] like SongData.getSongData
-export function getSongData(song, difficulty) {
-    const beat = MILLIS_PER_BAR[song] / BEATS_PER_BAR;
-    if(difficulty === DIFFICULTY_EXPERT) {
-        return getExpertSongData(beat, SONG_LENGTH[song]);
-    }
-
-    const data = danceData.songs[song][difficulty];
-
-    return [data.types.slice(), data.beats.map((item) => item * beat), data.lengths.map((item) => item * beat)];
+export function getBeatLength({ millisPerBar }) {
+    return millisPerBar / BEATS_PER_BAR;
 }
 
-function getExpertSongData(beat, length) {
-    const out = [[], [], []];
-    const lastTimes = [0, 0, 0, 0];
-    const add = (time, maxLength) => addNote(time, maxLength, lastTimes, beat, out);
-    for(let idx = 4; idx < length; idx++) {
-        expertBeat(idx, add);
+export function getSongNotes(scene, songId, difficulty) {
+    const song = SONGS[songId];
+    const beatLength = getBeatLength(song);
+    if(difficulty === DIFFICULTY_EXPERT) {
+        return createExpertNotes(beatLength, song.beats);
     }
 
-    add(length, 0);
+    const { types, beats, lengths } = scene.timeline.data.songs[songId][difficulty];
 
-    return out;
+    return types.map((type, position) => ({
+        type: type,
+        time: beats[position] * beatLength,
+        length: lengths[position] * beatLength
+    }));
+}
+
+function createExpertNotes(beatLength, songBeats) {
+    const notes = [];
+    const add = (beat, maxBeats) => addNote(notes, beatLength, beat, maxBeats);
+    for(let beat = BEATS_PER_BAR; beat < songBeats; beat++) {
+        addExpertBeat(beat, add);
+    }
+
+    add(songBeats, 0);
+
+    return notes;
 }
 
 function chance(sides) {
     return Math.floor(Math.random() * sides) === 0;
 }
 
-function expertBeat(idx, add) {
-    if(idx % 8 === 0) {
-        add(idx, 4);
-        if(chance(2)) {
-            add(idx, 0);
+function addExpertBeat(beat, add) {
+    if(beat % 4 === 0) {
+        add(beat, 4);
+        if(chance(beat % 8 === 0 ? 2 : 4)) {
+            add(beat, 0);
         }
 
         return;
     }
 
-    if(idx % 4 === 0) {
-        add(idx, 4);
-        if(chance(4)) {
-            add(idx, 0);
-        }
-
-        return;
-    }
-
-    if(idx % 2 === 0) {
-        add(idx, 2);
+    if(beat % 2 === 0) {
+        add(beat, 2);
         return;
     }
 
@@ -65,28 +70,24 @@ function expertBeat(idx, add) {
         return;
     }
 
-    add(idx, 0);
+    add(beat, 0);
     if(chance(4)) {
-        add(idx + 0.5, 0);
+        add(beat + 0.5, 0);
     }
 }
 
-function addNote(time, maxLength, lastTimes, beat, out) {
-    const length = Math.floor(Math.random() * maxLength) * beat;
-    const start = time * beat;
-    const type = Math.floor(Math.random() * 4);
-    if(start <= lastTimes[type]) {
-        return;
+function addNote(notes, beatLength, beat, maxBeats) {
+    const length = Math.floor(Math.random() * maxBeats) * beatLength;
+    const time = beat * beatLength;
+    const type = Math.floor(Math.random() * NOTE_TYPES);
+    const lastNote = notes.findLast((note) => note.type === type);
+    if(lastNote == null || time > lastNote.time + lastNote.length) {
+        notes.push({ type, time, length });
     }
-
-    out[0].push(type);
-    out[1].push(start);
-    out[2].push(length);
-    lastTimes[type] = start + length;
 }
 
-export function totalNotes(engine) {
-    return engine.statsNoteBreakdown.reduce((sum, item) => sum + item, 0);
+function totalNotes(engine) {
+    return engine.statsNoteBreakdown.reduce((total, item) => total + item, 0);
 }
 
 export function getNoteHitPercentage(engine) {

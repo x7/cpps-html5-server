@@ -1,0 +1,25 @@
+{
+    "sprites": {
+        "titleScreen": 68,
+        "instructions": 164,
+        "messages": 26,
+        "gameOver": 215,
+        "levelComplete": 264,
+        "superBonus": 274,
+        "gameComplete": 595,
+        "crashScene": 583
+    },
+    "buttons": {
+        "closeGame": "b165",
+        "leaveCrash": "b42",
+        "closeInstructions": "b81",
+        "leaveGameOver": "b192",
+        "leaveLevelComplete": "b262",
+        "leaveSuperBonus": "b272",
+        "leaveGameComplete": "b593"
+    },
+    "clips": {
+        "clouds": "root:56:3",
+        "crashScene": "root:119:33"
+    }
+}

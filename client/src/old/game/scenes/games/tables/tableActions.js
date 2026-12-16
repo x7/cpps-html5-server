@@ -2,7 +2,6 @@ import { leaveRoomTable } from '../../../../../shared/game/tables/roomTables.js'
 import { closePrompt, showPrompt } from '../../prompt/promptHelper.js';
 import { sendTableMovePacket } from '../../../../network/packets/world/tablePacket.js';
 
-// old prompts and packets for a shared table game widget
 export function withTableActions(Base, key) {
 	return class extends Base {
 		constructor() {

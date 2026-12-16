@@ -3,86 +3,66 @@ package org.awesome.websocket.packets.puffle;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.ModernPuffleOperations;
-import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ModernPuffleData;
 import org.awesome.dto.PenguinData;
+import org.awesome.game.puffles.PuffleRoom;
 import org.awesome.game.puffles.modern.ModernPuffleManager;
+import org.awesome.game.puffles.modern.ModernPuffleShop;
 import org.awesome.game.puffles.modern.PuffleDig;
-import org.awesome.game.world.GameWorld;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
+import org.awesome.websocket.packets.Packet;
+import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import java.util.Map;
 import java.util.Set;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.PUFFLE, old = false, modern = true)
-public class ModernPufflePacket extends PufflePacket {
+@PacketInfo(packetType = PacketTypes.PUFFLE)
+public class ModernPufflePacket implements PacketHandler {
     private static final Set<String> PUFFLE_ACTIONS = Set.of("walk", "move", "frame", "care", "play", "rest", "hat", "swap", "return");
 
     @Override
-    protected void handle(GameWorld world, int userId, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
-        String action = String.valueOf(data.get("action"));
+    public void handle(Packet packet) {
+        PenguinData penguin = packet.findPenguin();
         if(penguin == null) {
             return;
         }
 
+        String action = packet.getText("action");
         if(PUFFLE_ACTIONS.contains(action)) {
-            handlePuffle(penguin, action, data, messagingTemplate);
+            handlePuffleAction(packet, penguin, action);
             return;
         }
 
-        handlePlayer(penguin, action, data, messagingTemplate);
-    }
-
-    private void handlePlayer(PenguinData penguin, String action, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
         switch(action) {
-            case "list" -> ModernPuffleManager.sendPuffles(penguin, messagingTemplate);
-            case "check_name" -> ModernPuffleManager.sendToUser(penguin.getUsername(), "/queue/puffle_name", ModernPuffleManager.checkName(getText(data, "name")), messagingTemplate);
-            case "adopt" -> ModernPuffleManager.sendToUser(penguin.getUsername(), "/queue/adopt_puffle",
-                ModernPuffleManager.adopt(penguin, getInt(data, "type"), getInt(data, "subtype"), getText(data, "name"), messagingTemplate), messagingTemplate);
-            case "buy_info" -> ModernPuffleManager.sendToUser(penguin.getUsername(), "/queue/puffle_buy_info", ModernPuffleManager.buyInfo(penguin, getInt(data, "item_id")), messagingTemplate);
-            case "buy" -> ModernPuffleManager.buyItem(penguin, getInt(data, "item_id"), messagingTemplate);
-            case "trick" -> ModernPuffleManager.trick(penguin, getInt(data, "trick"), messagingTemplate);
-            case "dig" -> PuffleDig.dig(penguin, Boolean.TRUE.equals(data.get("command")), messagingTemplate);
-            default -> System.out.println("Unknown puffle action " + action);
+            case "list" -> ModernPuffleManager.sendPuffles(penguin);
+            case "check_name" -> ModernPuffleShop.sendNameCheck(penguin, packet.getText("name"));
+            case "adopt" -> ModernPuffleShop.adopt(penguin, packet.getNumber("type", 0), packet.getNumber("subtype", 0), packet.getText("name"));
+            case "buy_info" -> ModernPuffleShop.sendItemInfo(penguin, packet.getNumber("item_id", 0));
+            case "buy" -> ModernPuffleShop.buyItem(penguin, packet.getNumber("item_id", 0));
+            case "trick" -> ModernPuffleManager.doTrick(penguin, packet.getNumber("trick", 0));
+            case "dig" -> PuffleDig.dig(penguin, packet.isTrue("command"));
+            default -> Logger.log(LogType.WARN, "Unknown puffle action " + action);
         }
     }
 
-    private void handlePuffle(PenguinData penguin, String action, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        ModernPuffleData puffle = ModernPuffleOperations.getPuffle(penguin.getId(), getInt(data, "puffle_id"));
+    private void handlePuffleAction(Packet packet, PenguinData penguin, String action) {
+        ModernPuffleData puffle = ModernPuffleOperations.getPuffle(penguin.getId(), packet.getNumber("puffle_id", 0));
         if(puffle == null) {
             return;
         }
 
         switch(action) {
-            case "walk" -> ModernPuffleManager.walk(penguin, puffle, Boolean.TRUE.equals(data.get("walking")), messagingTemplate);
-            case "move" -> ModernPuffleManager.move(penguin, puffle, getInt(data, "x"), getInt(data, "y"), messagingTemplate);
-            case "frame" -> ModernPuffleManager.showFrame(penguin, puffle, getInt(data, "frame"), messagingTemplate);
-            case "care" -> ModernPuffleManager.care(penguin, puffle, getInt(data, "item_id"), "care", messagingTemplate);
-            case "play" -> ModernPuffleManager.play(penguin, puffle, messagingTemplate);
-            case "rest" -> ModernPuffleManager.rest(penguin, puffle, messagingTemplate);
-            case "hat" -> ModernPuffleManager.setHat(penguin, puffle, getInt(data, "hat"), messagingTemplate);
-            case "swap" -> ModernPuffleManager.swapRoom(penguin, puffle, Boolean.TRUE.equals(data.get("backyard")), messagingTemplate);
-            case "return" -> ModernPuffleManager.returnPuffle(penguin, puffle, messagingTemplate);
-            default -> System.out.println("Unknown puffle action " + action);
+            case "walk" -> ModernPuffleManager.setWalking(penguin, puffle, packet.isTrue("walking"));
+            case "move" -> PuffleRoom.MODERN.movePuffle(penguin.getUsername(), puffle.id(), packet.getNumber("x", 0), packet.getNumber("y", 0));
+            case "frame" -> ModernPuffleManager.showFrame(penguin, puffle, packet.getNumber("frame", 0));
+            case "care" -> ModernPuffleManager.care(penguin, puffle, packet.getNumber("item_id", 0), "care");
+            case "play" -> ModernPuffleManager.play(penguin, puffle);
+            case "rest" -> ModernPuffleManager.rest(penguin, puffle);
+            case "hat" -> ModernPuffleManager.setHat(penguin, puffle, packet.getNumber("hat", 0));
+            case "swap" -> ModernPuffleManager.swapRoom(penguin, puffle, packet.isTrue("backyard"));
+            case "return" -> ModernPuffleManager.returnPuffle(penguin, puffle);
         }
-    }
-
-    private int getInt(Map<String, Object> data, String key) {
-        if(data.get(key) instanceof Number number) {
-            return number.intValue();
-        }
-
-        return 0;
-    }
-
-    private String getText(Map<String, Object> data, String key) {
-        if(data.get(key) instanceof String text) {
-            return text;
-        }
-
-        return "";
     }
 }

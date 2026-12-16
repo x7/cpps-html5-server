@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_ICE_BERG } from '../../../sceneNames.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { addHint } from '../../../hintHelper.js';
@@ -53,7 +54,7 @@ export class IceBergScene extends RoomScene {
 		// bergWalkingTrigger
 		const bergWalkingTrigger = this.add.image(760, 480, "berg_walking_trigger");
 		bergWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "berg_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "berg_walking_trigger");
 
 		// bergAquaTrigger
 		const bergAquaTrigger = this.add.image(1033.9, 270.6, "berg", "DefineSprite_57");
@@ -143,7 +144,7 @@ export class IceBergScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("berg_music");
+		playMusic(this, "berg_music");
 
 		super.createContent(640, 480);
 	}

@@ -2,14 +2,31 @@ import { getOpenScene, showScene } from '../../sceneHelper.js';
 import { buyPuffleCare } from '../../prompt/buyPuffleHelper.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
-import { loadClothingTexture } from '../../../penguin/penguinClothing.js';
+import { loadClothingTexture } from '../../../../../shared/game/penguin/clothingHelper.js';
 import { sendGetInventoryPacket } from '../../../../network/packets/penguin/inventoryPacket.js';
 import { SCENE_INTERFACE_PUFFLE } from '../../sceneNames.js';
 
-const PUFFLE_TOYS = [15, 21, 19, 16, 17, 14, 18, 20, 23, 22];
+const TOY_ITEMS = {
+    blue: 15,
+    pink: 21,
+    black: 19,
+    green: 16,
+    purple: 17,
+    red: 14,
+    yellow: 18,
+    white: 20,
+    orange: 23,
+    brown: 22
+};
+
+const TREAT_ITEMS = {
+    food: [3, 6, 7],
+    gum: [5],
+    cookie: [4]
+};
+
 const TOY_SIZE = 116;
 const TOY_SLOT_Y = 264;
-const TREAT_ITEMS = { food: [3, 6, 7], gum: [5], cookie: [4] };
 
 export function showPuffleWidget(puffle) {
     const open = getOpenScene(SCENE_INTERFACE_PUFFLE);
@@ -28,14 +45,14 @@ export function closePuffleWidget(scene) {
 
 export function drawPuffleWidget(scene) {
     const puffle = scene.puffle;
-    const paper = `pufflewidget/paper${Math.min(puffle.data.type, scene.lastPaperType)}_${getMoodFrame(puffle.getHappy())}`;
+    const paperType = Math.min(puffle.data.type, scene.lastPaperType);
 
     scene.nameText.setText(puffle.data.name);
     for(const [stat, bar] of Object.entries(scene.bars)) {
         bar.setFrame(getBarFrame(puffle.data[stat]));
     }
 
-    scene.paper.setFrame(paper);
+    scene.paper.setFrame(`pufflewidget/paper${paperType}_${getMoodFrame(puffle.getHappy())}`);
 
     puffle.scene.events.once("shutdown", () => {
         if(getOpenScene(SCENE_INTERFACE_PUFFLE)?.puffle === puffle) {
@@ -84,7 +101,7 @@ export function refreshPuffleToy() {
         return;
     }
 
-    const toy = PUFFLE_TOYS[scene.puffle.data.type];
+    const toy = TOY_ITEMS[scene.puffle.getColour()];
     scene.toySlot.removeAll(true);
     if(ClientPenguin.getClient().getCareItemCount(toy) < 1) {
         return;
@@ -134,12 +151,13 @@ function getBarFrame(value) {
 }
 
 function getMoodFrame(happy) {
-    const moods = [75, 50, 25];
-    for(let i = 0; i < moods.length; i++) {
-        if(happy > moods[i]) {
-            return i + 1;
-        }
+    if(happy > 75) {
+        return 1;
     }
 
-    return moods.length + 1;
+    if(happy > 50) {
+        return 2;
+    }
+
+    return happy > 25 ? 3 : 4;
 }

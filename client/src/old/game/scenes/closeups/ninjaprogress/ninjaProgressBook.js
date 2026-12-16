@@ -3,10 +3,10 @@ import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.
 import { getCardKey, getCardPower, loadCardArt, preloadCardPower } from '../../../../../shared/game/scenes/games/cardjitsu/ninjaCards.js';
 
 const FRAME_TIME = 1000 / 24;
+const UNROLLED_FRAME = 14;
 const OPENED_FRAME = 20;
 const CLOSE_FRAME = 21;
 const LAST_FRAME = 30;
-const BAR_OPEN_FRAMES = [15, 20];
 const DULL_ALPHA = 0.5;
 
 const ROWS = 3;
@@ -21,14 +21,9 @@ const QUANTITY = { x: 128.4, y: 125.8 };
 const GLOW_ANIM = "ninjaprogress_glow";
 const GLOW_FRAMES = 10;
 
-// CardsView timeline, frames 1-30 in Flash units
-const MASK_X = [...Array(14).fill(87.05), ...Array(16).fill(87.3)];
-const MASK_Y = [...Array(14).fill(134.35), ...Array(6).fill(135.35), 135.3, 135.25, 135.1, 135, 134.9, 134.75, 134.65, 134.55, 134.45, 134.3];
-const MASK_SCALE = [0.0074, 0.0272, 0.0565, 0.0951, 0.1431, 0.2005, 0.2672, 0.3433, 0.4288, 0.5236, 0.6277, 0.7413, 0.8642, 0.9966, ...Array(7).fill(0.9962), 0.826, 0.6274, 0.4583, 0.3151, 0.1936, 0.0982, 0.0319, 0.0099, 0.0037];
-const PANEL_Y = [247.05, 255.65, 266.6, 279.7, 295.15, 312.8, 332.7, 354.85, 379.25, 405.9, 434.75, 465.95, 499.3, 535, ...Array(7).fill(536), 481.4, 432.45, 389.25, 351.8, 319.95, 293.9, 273.6, 258.95, 250.05];
-const BAR_Y = [106.9, 112.65, 121.15, 132.3, 146.25, 162.9, 182.25, 204.3, 229.1, 256.6, 286.85, 319.8, 355.45, 393.8, ...Array(7).fill(395.55), 335, 281.55, 235.2, 196, 163.95, 139, 121.2, 110.5, 106.9];
-const MASK_WIDTH = 50 * 11.84 * 0.9865;
-const MASK_HEIGHT = 50 * 5.441;
+const BOOK_AREA = { x: 174, y: 269, width: 1168, height: 544 };
+const PANEL_SLIDE = { closedY: 495, openY: 1072 };
+const BAR_SLIDE = { closedY: 214, openY: 791 };
 
 export function preloadBook(scene) {
     preloadCardPower(scene);
@@ -40,7 +35,6 @@ function getCardDetails(cards, power) {
     return `Cards Collected: ${cards.length}\nPower Cards: ${owned} of ${Object.keys(power).length}`;
 }
 
-// powerCardClip sparkle, keeps playing while the card itself is stopped
 function createGlowAnimation(scene) {
     if(scene.anims.exists(GLOW_ANIM)) {
         return;
@@ -105,9 +99,9 @@ function createButton(scene, layout, name) {
     return button;
 }
 
-function createSlot(scene, content, idx) {
-    const x = CARDS_X + (idx % COLUMNS) * CARD_STEP_X;
-    const y = CARDS_Y + Math.floor(idx / COLUMNS) * CARD_STEP_Y;
+function createSlot(scene, content, index) {
+    const x = CARDS_X + (index % COLUMNS) * CARD_STEP_X;
+    const y = CARDS_Y + Math.floor(index / COLUMNS) * CARD_STEP_Y;
     const glow = scene.add.sprite(x + CARD_ART.x, y + CARD_ART.y, "ninjaprogress", "ninjaprogress/glow_1").setOrigin(0, 0);
     glow.setTintMode(Phaser.TintModes.FILL);
     glow.play(GLOW_ANIM);
@@ -159,22 +153,37 @@ function playFrames(state, from, to, onEnd) {
     });
 }
 
-function setFrame(state, frame) {
-    const idx = frame - 1;
-    const open = frame >= BAR_OPEN_FRAMES[0] && frame <= BAR_OPEN_FRAMES[1];
-    const barFrame = open ? "barOpen" : "bar";
-    state.frame = frame;
-
-    state.maskShape.clear();
-    state.maskShape.fillStyle(0xffffff);
-    state.maskShape.fillRect(MASK_X[idx] * 2, MASK_Y[idx] * 2, MASK_WIDTH * 2, MASK_HEIGHT * MASK_SCALE[idx] * 2);
-
-    state.panel.setPosition(0.7 + state.layout.panel.x, PANEL_Y[idx] * 2 + state.layout.panel.y);
-    state.bar.setFrame("ninjaprogress/" + barFrame);
-    state.bar.setPosition(645.6 + state.layout[barFrame].x, BAR_Y[idx] * 2 + state.layout[barFrame].y);
+function speedUp(progress, startSpeed) {
+    return progress * (startSpeed + (1 - startSpeed) * progress);
 }
 
-// Pagination + CardsView.handlePageChange
+function getRollProgress(frame) {
+    const isOpening = frame < CLOSE_FRAME;
+    const progress = isOpening ? (frame - 1) / (UNROLLED_FRAME - 1) : (LAST_FRAME - frame) / (LAST_FRAME - CLOSE_FRAME);
+    const startSpeed = isOpening ? 0.2 : 0;
+
+    return {
+        bar: speedUp(Math.min(progress, 1), startSpeed),
+        panel: speedUp(Math.min(progress, 1), startSpeed + 0.2)
+    };
+}
+
+function setFrame(state, frame) {
+    const { layout, maskShape, panel, bar } = state;
+    const progress = getRollProgress(frame);
+    const isOpen = frame > UNROLLED_FRAME && frame <= OPENED_FRAME;
+    const barFrame = isOpen ? "barOpen" : "bar";
+    state.frame = frame;
+
+    maskShape.clear();
+    maskShape.fillStyle(0xffffff);
+    maskShape.fillRect(BOOK_AREA.x, BOOK_AREA.y, BOOK_AREA.width, BOOK_AREA.height * progress.bar);
+
+    panel.setPosition(layout.panel.x, layout.panel.y + Phaser.Math.Linear(PANEL_SLIDE.closedY, PANEL_SLIDE.openY, progress.panel));
+    bar.setFrame("ninjaprogress/" + barFrame);
+    bar.setPosition(646 + layout[barFrame].x, layout[barFrame].y + Phaser.Math.Linear(BAR_SLIDE.closedY, BAR_SLIDE.openY, progress.bar));
+}
+
 function showPage(state, page) {
     const pages = Math.ceil(state.cards.length / PER_PAGE);
     if(page < 1 || page > Math.max(pages, 1)) {
@@ -183,8 +192,8 @@ function showPage(state, page) {
 
     state.page = page;
     const shown = state.cards.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-    state.slots.forEach((slot, idx) => {
-        showSlot(state, slot, shown[idx]);
+    state.slots.forEach((slot, index) => {
+        showSlot(state, slot, shown[index]);
     });
 
     setScrollEnabled(state.up, page !== 1);

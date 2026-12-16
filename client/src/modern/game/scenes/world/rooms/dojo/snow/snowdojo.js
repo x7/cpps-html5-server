@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../../shared/animations/animatio
 import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
+import { createCollisionMap } from "../../roomSceneHelper.js";
 import { SCENE_CATALOG_NINJA, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_SNOW_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
@@ -298,7 +299,7 @@ export class SnowDojoScene extends RoomScene {
 		snowDojoDojoTrigger.alphaBottomRight = 0.001;
 		snowDojoDojoTrigger.body.setSize(248, 147, false);
 
-		this.collisionMap = this.createCollisionMap(this, 759, 481, "snow_dojo_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 759, 481, "snow_dojo_walking_trigger");
 
 		// snowdojoCardJitsuSnowGameTrigger
 		const snowdojoCardJitsuSnowGameTrigger = this.add.rectangle(949.5, 410.4, 233.6, 100.7);

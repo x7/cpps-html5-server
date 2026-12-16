@@ -24,6 +24,14 @@ const ITEM_TYPES = {
     6: "Feet", 7: "Pins", 8: "Backgrounds", 9: "Awards", 10: "Colours"
 };
 
+function getServerLabel(player) {
+    if(!player.online) {
+        return "Not connected";
+    }
+
+    return player.server || "Choosing a server";
+}
+
 export default function PlayerPage({ id, moderator, notify }) {
     const [player, setPlayer] = useState(null);
     const [missing, setMissing] = useState(false);
@@ -87,6 +95,7 @@ export default function PlayerPage({ id, moderator, notify }) {
                         <div><dt>Penguin ID</dt><dd className="mono">#{player.id}</dd></div>
                         <div><dt>Email</dt><dd>{player.email_address}</dd></div>
                         <div><dt>Colour</dt><dd className="capital">{getColorName(player.color)} ({player.color})</dd></div>
+                        <div><dt>Server</dt><dd>{getServerLabel(player)}</dd></div>
                         <div><dt>Room</dt><dd>{player.room ?? "Not in game"}</dd></div>
                         <div><dt>Last IP</dt><dd className="mono">{player.logins.length > 0 ? player.logins[0].ip : "None yet"}</dd></div>
                     </dl>

@@ -1,0 +1,528 @@
+{
+    "wave": [
+        {
+            "name": "Cheer",
+            "frame": 39,
+            "outfits": [
+                {
+                    "face": ["Red Face Paint (133)", "Blue Face Paint (134)"]
+                },
+                {
+                    "body": ["Referee Jersey"]
+                },
+                {
+                    "face": ["Blue Superhero Mask"],
+                    "neck": ["Blue Cape"],
+                    "body": ["Shadow Guy Costume"]
+                },
+                {
+                    "face": ["Pink Superhero Mask"],
+                    "neck": ["Pink Cape"],
+                    "body": ["Gamma Gal Costume"]
+                },
+                {
+                    "head": ["Tour Guide Hat"]
+                },
+                {
+                    "head": ["Snowboard Helmet"],
+                    "body": ["Ski Patrol Jacket"]
+                }
+            ]
+        },
+        {
+            "name": "Take a Photo",
+            "frame": 48,
+            "outfits": [
+                {
+                    "hand": ["Binoculars"]
+                },
+                {
+                    "neck": ["Camera"]
+                }
+            ]
+        },
+        {
+            "name": "Pharaoh Wave",
+            "frame": 49,
+            "outfits": [
+                {
+                    "head": ["Pharaoh Headdress", "nothing"],
+                    "body": ["Pharaoh Costume", "Mummy Costume", "nothing"],
+                    "hand": ["Crook & Flail"]
+                }
+            ]
+        },
+        {
+            "name": "Fire and Ninja Wave",
+            "frame": 62,
+            "outfits": [
+                {
+                    "face": ["Ninja Mask"],
+                    "neck": ["Amulet", "nothing"],
+                    "body": ["Ninja Outfit"],
+                    "hand": ["Cloud Wave Bracers"]
+                },
+                {
+                    "head": ["Fiery Helmet"],
+                    "face": ["Lava Mask"],
+                    "neck": ["Amulet", "nothing"],
+                    "body": ["Magma Coat"],
+                    "feet": ["Flame Sandals"]
+                },
+                {
+                    "head": ["Sensei's Hat"],
+                    "face": ["Senseis Beard"]
+                }
+            ]
+        },
+        {
+            "name": "Ring the Cowbell",
+            "frame": 63,
+            "outfits": [
+                {
+                    "hand": ["Cowbell"]
+                }
+            ]
+        },
+        {
+            "name": "Water Wave",
+            "frame": 73,
+            "outfits": [
+                {
+                    "head": ["Helmet of Oceans"],
+                    "face": ["Torrent Mask"],
+                    "neck": ["Amulet", "nothing"],
+                    "body": ["Waterfall Coat"],
+                    "feet": ["Wave Sandals"]
+                }
+            ]
+        },
+        {
+            "name": "Snow Wave",
+            "frame": 135,
+            "outfits": [
+                {
+                    "head": ["Blizzard Helmet"],
+                    "face": ["Icy Mask"],
+                    "neck": ["Amulet", "nothing"],
+                    "body": ["Coat of Frost"],
+                    "feet": ["Glacial Sandals"]
+                }
+            ]
+        }
+    ],
+    "dance": [
+        {
+            "name": "Hula",
+            "frame": 32,
+            "outfits": [
+                {
+                    "neck": ["Hawaiian Lei", "Blue Lei"],
+                    "body": ["Grass Skirt", "nothing"]
+                },
+                {
+                    "neck": ["Hawaiian Lei", "Blue Lei", "nothing"],
+                    "body": ["Grass Skirt"]
+                }
+            ]
+        },
+        {
+            "name": "Pizza Chef",
+            "frame": 33,
+            "outfits": [
+                {
+                    "head": ["Chef Hat"],
+                    "body": ["Pizza Apron (240)", "Pizza Apron (263)", "nothing"]
+                }
+            ]
+        },
+        {
+            "name": "Serve Ice Cream and Coffee",
+            "frame": 34,
+            "outfits": [
+                {
+                    "body": ["Ice Cream Apron", "Coffee Apron", "Rad Scientist Costume", "Pet Shop Apron"]
+                },
+                {
+                    "head": ["Newspaper Hat", "nothing"],
+                    "body": ["Ice Cream Apron"]
+                },
+                {
+                    "head": ["Rad Scientist Wig", "nothing"],
+                    "body": ["Rad Scientist Costume"]
+                }
+            ]
+        },
+        {
+            "name": "Fly",
+            "frame": 35,
+            "outfits": [
+                {
+                    "head": ["Red Propeller Cap", "Blue Propeller Cap", "Green Propeller Cap"],
+                    "neck": ["Jet Pack", "nothing"],
+                    "hand": ["Green Puffle", "nothing"]
+                },
+                {
+                    "head": ["Red Propeller Cap", "Blue Propeller Cap", "Green Propeller Cap", "nothing"],
+                    "neck": ["Jet Pack"],
+                    "hand": ["Green Puffle", "nothing"]
+                }
+            ]
+        },
+        {
+            "name": "Drill",
+            "frame": 36,
+            "outfits": [
+                {
+                    "head": ["Hard Hat", "Miners Helmet", "Red Hard Hat"],
+                    "body": ["Safety Vest", "nothing"],
+                    "hand": ["Black Puffle", "nothing"]
+                }
+            ]
+        },
+        {
+            "name": "Swim",
+            "frame": 37,
+            "outfits": [
+                {
+                    "body": ["Inflatable Duck", "Green Duck", "Lifeguard Shirt"],
+                    "hand": ["Water Wings", "Blue Water Wings", "nothing"]
+                },
+                {
+                    "body": ["Inflatable Duck", "Green Duck", "Lifeguard Shirt", "nothing"],
+                    "hand": ["Water Wings", "Blue Water Wings"]
+                },
+                {
+                    "body": ["Inflatable Duck", "Green Duck", "Lifeguard Shirt", "Deep Sea Diving Suit"]
+                }
+            ]
+        },
+        {
+            "name": "Lasso",
+            "frame": 38,
+            "outfits": [
+                {
+                    "head": ["Tan Cowboy Hat", "Black Cowboy Hat", "Pink Cowgirl Hat", "nothing"],
+                    "hand": ["Lasso"]
+                }
+            ]
+        },
+        {
+            "name": "Juggle",
+            "frame": 40,
+            "outfits": [
+                {
+                    "head": ["Clown Hair"],
+                    "body": ["Clown Suit (247)"],
+                    "feet": ["Clown Shoes (354)", "nothing"]
+                }
+            ]
+        },
+        {
+            "name": "Matador",
+            "frame": 41,
+            "outfits": [
+                {
+                    "head": ["Black Cowboy Hat", "nothing"],
+                    "body": ["Matador Outfit"]
+                }
+            ]
+        },
+        {
+            "name": "Maracas",
+            "frame": 42,
+            "outfits": [
+                {
+                    "hand": ["Pair of Maracas", "Festive Maracas"]
+                }
+            ]
+        },
+        {
+            "name": "Drums",
+            "frame": 43,
+            "outfits": [
+                {
+                    "head": ["Marching Band Hat", "nothing"],
+                    "neck": ["Snare Drum", "nothing"],
+                    "hand": ["Drumsticks"]
+                },
+                {
+                    "head": ["G Billy's Cowboy Hat"],
+                    "hand": ["G Billy's Silver Drumsticks"]
+                }
+            ]
+        },
+        {
+            "name": "Guitar",
+            "frame": 44,
+            "outfits": [
+                {
+                    "head": ["Marching Band Hat", "nothing"],
+                    "hand": [
+                        "Red Electric Guitar", "Acoustic Guitar", "Black Electric Guitar", "Violin",
+                        "Blue Electric Bass", "Acoustic Sunburst Guitar", "Pink Electric Guitar", "Keytar",
+                        "Double Necked Guitar"
+                    ]
+                },
+                {
+                    "hand": [
+                        "Red Electric Guitar", "Acoustic Guitar", "Black Electric Guitar", "Violin",
+                        "Blue Electric Bass", "Acoustic Sunburst Guitar", "Pink Electric Guitar", "Keytar", "Lute",
+                        "Double Necked Guitar"
+                    ]
+                },
+                {
+                    "head": ["Franky's Cowboy Hat"],
+                    "hand": ["Franky's Guitar"],
+                    "feet": ["Frankys Red Sneakers"]
+                }
+            ]
+        },
+        {
+            "name": "Tuba",
+            "frame": 45,
+            "outfits": [
+                {
+                    "head": ["Marching Band Hat", "nothing"],
+                    "body": ["Tuba"]
+                }
+            ]
+        },
+        {
+            "name": "Firefighter",
+            "frame": 46,
+            "outfits": [
+                {
+                    "head": ["Firefighter Hat", "nothing"],
+                    "body": ["Firefighter Jacket"]
+                }
+            ]
+        },
+        {
+            "name": "Ghost",
+            "frame": 47,
+            "outfits": [
+                {
+                    "body": ["Ghost Costume"],
+                    "hand": ["Flashlight"]
+                }
+            ]
+        },
+        {
+            "name": "Blacksmith",
+            "frame": 50,
+            "outfits": [
+                {
+                    "body": ["Blacksmith Apron", "Goldsmith Apron"]
+                },
+                {
+                    "face": ["Ninja Mask", "nothing"],
+                    "body": ["Goldsmith Apron"]
+                }
+            ]
+        },
+        {
+            "name": "Soccer",
+            "frame": 51,
+            "outfits": [
+                {
+                    "body": ["Red Soccer Jersey", "Blue Soccer Jersey", "Green Soccer Jersey", "Goalie Jersey", "nothing"],
+                    "hand": ["Soccer Ball"],
+                    "feet": ["Cleats", "nothing"]
+                }
+            ]
+        },
+        {
+            "name": "Conductor and Painter",
+            "frame": 52,
+            "outfits": [
+                {
+                    "neck": ["Black Bowtie", "Free Bowtie", "nothing"],
+                    "body": ["Conductor's Suit"]
+                },
+                {
+                    "body": ["Conductor's Suit", "Painter's Overalls"]
+                }
+            ]
+        },
+        {
+            "name": "Shovel",
+            "frame": 53,
+            "outfits": [
+                {
+                    "hand": ["Snow Shovel"]
+                }
+            ]
+        },
+        {
+            "name": "Gong",
+            "frame": 54,
+            "outfits": [
+                {
+                    "hand": ["Hand Gong"]
+                }
+            ]
+        },
+        {
+            "name": "Baker",
+            "frame": 55,
+            "outfits": [
+                {
+                    "head": ["Chef Hat"],
+                    "body": ["Baker's Apron"]
+                }
+            ]
+        },
+        {
+            "name": "Trumpet and Trombone",
+            "frame": 56,
+            "outfits": [
+                {
+                    "hand": ["Trumpet", "Trombone"]
+                }
+            ]
+        },
+        {
+            "name": "Boombox",
+            "frame": 57,
+            "outfits": [
+                {
+                    "hand": ["Boombox"]
+                },
+                {
+                    "head": ["Cadence Hair"],
+                    "neck": ["Cadence Scarf"],
+                    "hand": ["Cadence's Boombox"],
+                    "feet": ["Cadence Shoes"]
+                }
+            ]
+        },
+        {
+            "name": "Accordion and Tambourine",
+            "frame": 58,
+            "outfits": [
+                {
+                    "neck": ["Accordion"]
+                },
+                {
+                    "head": ["Petey K's Old Cowboy Hat"],
+                    "face": ["Petey K's Old Sunglasses"],
+                    "neck": ["Petey's Accordian"]
+                }
+            ]
+        },
+        {
+            "name": "Stompin' Bob's Bass",
+            "frame": 60,
+            "outfits": [
+                {
+                    "head": ["Stompin Bob's Cowboy Hat"],
+                    "face": ["Black Sunglasses"],
+                    "hand": ["Bob's Bass Guitar"]
+                }
+            ]
+        },
+        {
+            "name": "Rake the Garden",
+            "frame": 61,
+            "outfits": [
+                {
+                    "head": ["Straw Hat", "nothing"],
+                    "body": ["Overalls", "nothing"],
+                    "hand": ["Gardening Rake"]
+                }
+            ]
+        },
+        {
+            "name": "Fire Ninja",
+            "frame": 65,
+            "outfits": [
+                {
+                    "head": ["Fiery Helmet"],
+                    "face": ["Lava Mask"],
+                    "neck": ["Amulet", "nothing"],
+                    "body": ["Magma Coat"],
+                    "feet": ["Flame Sandals"]
+                }
+            ]
+        },
+        {
+            "name": "Water Ninja",
+            "frame": 74,
+            "outfits": [
+                {
+                    "head": ["Helmet of Oceans"],
+                    "face": ["Torrent Mask"],
+                    "neck": ["Amulet", "nothing"],
+                    "body": ["Waterfall Coat"],
+                    "feet": ["Wave Sandals"]
+                }
+            ]
+        },
+        {
+            "name": "Water Hammer",
+            "frame": 130,
+            "outfits": [
+                {
+                    "head": ["Blizzard Helmet"],
+                    "face": ["Icy Mask"],
+                    "body": ["Coat of Frost"],
+                    "hand": ["Water Hammer"],
+                    "feet": ["Glacial Sandals"]
+                }
+            ]
+        },
+        {
+            "name": "Fire Nunchaku",
+            "frame": 131,
+            "outfits": [
+                {
+                    "head": ["Blizzard Helmet"],
+                    "face": ["Icy Mask"],
+                    "body": ["Coat of Frost"],
+                    "hand": ["Fire Nunchaku"],
+                    "feet": ["Glacial Sandals"]
+                }
+            ]
+        },
+        {
+            "name": "Snow Shuriken",
+            "frame": 132,
+            "outfits": [
+                {
+                    "head": ["Blizzard Helmet"],
+                    "face": ["Icy Mask"],
+                    "body": ["Coat of Frost"],
+                    "hand": ["Snow Shuriken"],
+                    "feet": ["Glacial Sandals"]
+                }
+            ]
+        },
+        {
+            "name": "Snow Ninja",
+            "frame": 133,
+            "outfits": [
+                {
+                    "head": ["Blizzard Helmet"],
+                    "face": ["Icy Mask"],
+                    "neck": ["Amulet", "nothing"],
+                    "body": ["Coat of Frost"],
+                    "feet": ["Glacial Sandals"]
+                }
+            ]
+        },
+        {
+            "name": "Tusk's Cloak",
+            "frame": 134,
+            "outfits": [
+                {
+                    "head": ["Blizzard Helmet"],
+                    "face": ["Icy Mask"],
+                    "neck": ["Tusk's Cloak"],
+                    "body": ["Coat of Frost"],
+                    "feet": ["Glacial Sandals"]
+                }
+            ]
+        }
+    ]
+}

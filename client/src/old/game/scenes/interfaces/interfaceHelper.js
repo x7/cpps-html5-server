@@ -72,9 +72,9 @@ export function sendSafeMessage(id) {
 }
 
 export function sendJoke() {
-    const idx = Math.floor(Math.random() * jokes.length);
+    const index = Math.floor(Math.random() * jokes.length);
 
-    say(jokes[idx]);
+    say(jokes[index]);
 }
 
 function findSafeMessage(list, id) {
@@ -83,9 +83,9 @@ function findSafeMessage(list, id) {
             return item.message;
         }
 
-        const ret = item.menu != null ? findSafeMessage(item.menu, id) : null;
-        if(ret != null) {
-            return ret;
+        const result = item.menu != null ? findSafeMessage(item.menu, id) : null;
+        if(result != null) {
+            return result;
         }
     }
 

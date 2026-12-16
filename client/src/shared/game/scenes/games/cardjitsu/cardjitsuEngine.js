@@ -1,11 +1,13 @@
 import { AwardMenu, getFirstAwardMenu } from "./cardjitsuAward.js";
-import { BattleController, hasPowerAnim } from "./cardjitsuBattle.js";
+import { BattleController, hasPowerAnimation } from "./cardjitsuBattle.js";
 import { Clock } from "./cardjitsuClock.js";
-import { loadGroups, playSound } from "./cardjitsuHelper.js";
-import { POS_DEALTS, POS_PICKS, SCALE_CARD_FLIP } from "./cardjitsuLayout.js";
-import { createEmptyMovieClip, getChild, getLocaleText, getNextHighestDepth, gotoAndPlay, loadMovie, setDepth, setText } from "./cardjitsuMovie.js";
+import { playSound, stopMusic } from "../movie/movieGameHelper.js";
+import { loadCardGroups } from "./cardjitsuHelper.js";
+import { HANDS, PICKED_CARDS, PICKED_CARD_SCALE } from "./cardjitsuLayout.js";
+import { getLocaleText } from "../movie/moviePlayer.js";
 import { CardPlayer } from "./cardjitsuPlayer.js";
 import { PowerController } from "./cardjitsuPower.js";
+import { getBlockedElement, startsNextRound } from "./cardjitsuPowerTypes.js";
 import { Sequence } from "./cardjitsuSequence.js";
 
 const HAND_SIZE = 5;
@@ -46,7 +48,7 @@ export class GameEngine {
     }
 
     child(path) {
-        return getChild(this.root, path);
+        return this.root.child(path);
     }
 
     changeState(name) {
@@ -61,8 +63,6 @@ export class GameEngine {
     handleEvent(event, data) {
         this[this.state](event, data);
     }
-
-    // network
 
     receive(packet) {
         const handlers = {
@@ -130,8 +130,6 @@ export class GameEngine {
         this.leaveGame();
     }
 
-    // states
-
     stateInit(event) {
         if(event === "enter") {
             this.scene.sendReady();
@@ -191,7 +189,7 @@ export class GameEngine {
                     card.on("tweened", null);
                     this.handleEvent("onCardTween", card);
                 });
-                card.tweenToDealtSlots(this.myPlayer.seat, this.myPlayer.dealtSlots, POS_DEALTS[this.myPlayer.seat]);
+                card.tweenToDealtSlots(this.myPlayer.seat, this.myPlayer.dealtSlots, HANDS[this.myPlayer.seat]);
             });
         }
     }
@@ -199,9 +197,9 @@ export class GameEngine {
     stateInput(event, data) {
         if(event === "enter") {
             this.myPlayer.lockDealts(false);
-            const block = this.power.queryD();
+            const block = this.power.getActiveBlock();
             if(block != null && block.receiver === this.myPlayer.seat) {
-                this.myPlayer.lockAtrCards({ 13: "s", 14: "f", 15: "w" }[block.pow]);
+                this.myPlayer.lockAtrCards(getBlockedElement(block.pow));
             }
 
             this.clock.start();
@@ -221,8 +219,8 @@ export class GameEngine {
         }
 
         if(event === "onGameMove" && data.instr === "pick") {
-            this.myPlayer.pick.setState("front", SCALE_CARD_FLIP);
-            this.myPlayer.pick.tweenTo(POS_PICKS[data.seat].x, POS_PICKS[data.seat].y, 0.5);
+            this.myPlayer.pick.setState("front", PICKED_CARD_SCALE);
+            this.myPlayer.pick.tweenTo(PICKED_CARDS[data.seat].x, PICKED_CARDS[data.seat].y, 0.5);
             this.changeState("stateJudge");
             return;
         }
@@ -238,7 +236,7 @@ export class GameEngine {
         }
 
         if(event === "leave") {
-            gotoAndPlay(this.child("mc_help"), "zero");
+            this.child("mc_help").gotoAndPlay("zero");
             this.helpOn = false;
         }
     }
@@ -260,9 +258,9 @@ export class GameEngine {
         }
 
         const help = this.child("mc_help");
-        gotoAndPlay(help, show ? "down" : "up");
+        help.gotoAndPlay(show ? "down" : "up");
         if(show) {
-            setText(getChild(help, "mc_menu.tf_help"), getLocaleText("help"));
+            help.child("mc_menu.tf_help").setText(getLocaleText("help"));
         }
 
         this.helpOn = null;
@@ -295,13 +293,13 @@ export class GameEngine {
         }
 
         if(data.instr === "power") {
-            const nextRound = data.pow <= 3 || (data.pow >= 13 && data.pow <= 15);
-            this.power.addPow({ owner: data.owner, receiver: data.receiver, pow: data.pow, rems: data.rems, round: nextRound ? this.round + 1 : this.round });
+            const round = startsNextRound(data.pow) ? this.round + 1 : this.round;
+            this.power.addPower({ owner: data.owner, receiver: data.receiver, pow: data.pow, rems: data.rems, round });
             return;
         }
 
         if(data.instr === "power1") {
-            this.power.updatePostA({ owner: data.owner, receiver: data.receiver, pow: data.pow, round: this.round });
+            this.power.updateLowestWins({ owner: data.owner, receiver: data.receiver, pow: data.pow, round: this.round });
         }
     }
 
@@ -315,7 +313,7 @@ export class GameEngine {
         this.sequence.addDelay(1000);
         this.sequence.addFunction(() => this.opponent.pick.flip(0.25));
         this.sequence.addDelay(500);
-        this.power.doPowPreJudge();
+        this.power.playBeforeJudge();
 
         const winner = winseat === -1 ? null : this.seatMap[winseat];
         for(const player of [this.myPlayer, this.opponent]) {
@@ -329,7 +327,7 @@ export class GameEngine {
             });
         }
 
-        this.power.doPowPostJudge();
+        this.power.playAfterJudge();
         if(winner != null) {
             this.sequence.addFunction(() => winner.arrangeWinCards());
         }
@@ -351,7 +349,7 @@ export class GameEngine {
         }
 
         this.clock.end();
-        this.scene.stopMusic();
+        stopMusic(this.scene);
         playSound(this.scene, "end_sfx");
         const { winseat, ids } = this.overData;
         const winner = this.seatMap[winseat];
@@ -381,9 +379,9 @@ export class GameEngine {
             return;
         }
 
-        const holder = createEmptyMovieClip(this.root, "mc_award", getNextHighestDepth(this.root));
-        loadMovie(holder, "award");
-        this.award = new AwardMenu(this, getChild(holder, "menus"), this.awardData.rank);
+        const holder = this.root.createEmpty("mc_award", this.root.nextLayer);
+        holder.load("award");
+        this.award = new AwardMenu(this, holder.child("menus"), this.awardData.rank);
         this.award.loadMenu(getFirstAwardMenu(this.awardData.rank));
     }
 
@@ -391,13 +389,11 @@ export class GameEngine {
         this.award?.handleClick();
     }
 
-    // opponent
-
     handleOpponentDeal(list) {
         for(const data of list) {
             const card = this.opponent.receiveCard(this, data);
             card.createGraphic(this.child("cards_mc"), this.opponent.seat, false);
-            this.sequence.addFunction(() => card.tweenToDealtSlots(this.opponent.seat, this.opponent.dealtSlots, POS_DEALTS[this.opponent.seat]));
+            this.sequence.addFunction(() => card.tweenToDealtSlots(this.opponent.seat, this.opponent.dealtSlots, HANDS[this.opponent.seat]));
         }
     }
 
@@ -407,15 +403,13 @@ export class GameEngine {
             return;
         }
 
-        card.setState("back", SCALE_CARD_FLIP);
-        card.tweenTo(POS_PICKS[seat].x, POS_PICKS[seat].y, 0.5);
+        card.setState("back", PICKED_CARD_SCALE);
+        card.tweenTo(PICKED_CARDS[seat].x, PICKED_CARDS[seat].y, 0.5);
     }
 
-    // battles
-
     preloadBattle(card) {
-        if(hasPowerAnim(card.type)) {
-            loadGroups(this.scene, ["pow_" + card.type], () => {});
+        if(hasPowerAnimation(card.type)) {
+            loadCardGroups(this.scene, ["pow_" + card.type], () => {});
         }
     }
 
@@ -433,27 +427,25 @@ export class GameEngine {
             return;
         }
 
-        if(win.pow === 0 || !hasPowerAnim(win.type)) {
+        if(win.pow === 0 || !hasPowerAnimation(win.type)) {
             this.ninjaAnimate(win.atr, seat);
             return;
         }
 
-        loadGroups(this.scene, ["pow_" + win.type], () => this.ninjaAnimate("pow_" + win.type, seat));
+        loadCardGroups(this.scene, ["pow_" + win.type], () => this.ninjaAnimate("pow_" + win.type, seat));
     }
 
-    // misc
-
-    bringCardToFront(mc) {
-        setDepth(mc, getNextHighestDepth(mc.parent));
+    bringCardToFront(world) {
+        world.setLayer(world.parent.nextLayer);
     }
 
-    playMovie(mc, frame) {
-        gotoAndPlay(mc, frame);
+    playMovie(world, frame) {
+        world?.gotoAndPlay(frame);
     }
 
     updatePlayerNames() {
         this.seatMap.forEach((player, seat) => {
-            setText(this.child("tf_name" + seat), player.nickname.toUpperCase());
+            this.child("tf_name" + seat).setText(player.nickname.toUpperCase());
         });
     }
 

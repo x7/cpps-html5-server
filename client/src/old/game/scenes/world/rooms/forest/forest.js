@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_COVE, SCENE_ROOM_FOREST, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_PLAZA } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -101,7 +102,7 @@ export class ForestScene extends RoomScene {
 		// forestWalkingTrigger
 		const forestWalkingTrigger = this.add.image(760, 480, "forest_walking_trigger");
 		forestWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "forest_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "forest_walking_trigger");
 
 		// forestPlazaExit
 		const forestPlazaExit = this.add.image(-37.7989, 238.75, "forest", "DefineSprite_49");
@@ -195,7 +196,7 @@ export class ForestScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("forest_music");
+		playMusic(this, "forest_music");
 
 		super.createContent(760, 430);
 	}

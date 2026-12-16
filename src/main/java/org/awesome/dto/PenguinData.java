@@ -32,47 +32,47 @@ public class PenguinData {
     }
 
     public int getId() {
-        return this.id;
+        return id;
     }
 
     public String getUsername() {
-        return this.username;
+        return username;
     }
 
     public String getDisplayName() {
-        return this.displayName;
+        return displayName;
     }
 
     public String getPassword() {
-        return this.password;
+        return password;
     }
 
     public String getEmail() {
-        return this.email;
+        return email;
     }
 
     public int getColor() {
-        return this.color;
+        return color;
     }
 
     public int getCoins() {
-        return this.coins;
+        return coins;
     }
 
     public boolean isMember() {
-        return this.member;
+        return member;
     }
 
     public int getMembershipBadge() {
-        return this.membershipBadge;
+        return membershipBadge;
     }
 
     public int getItem(String slot) {
-        return this.items.getOrDefault(slot, 0);
+        return items.getOrDefault(slot, 0);
     }
 
     public Map<String, Integer> getItems() {
-        return this.items;
+        return items;
     }
 
     public static boolean isWearSlot(String slot) {

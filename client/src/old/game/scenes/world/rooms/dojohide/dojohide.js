@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_NINJA, SCENE_CLOSEUP_FIRE_PATH_NOTE, SCENE_CLOSEUP_WATER_PATH_NOTE, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_FIRE_DOJO, SCENE_ROOM_WATER_DOJO } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { hidePath, isPathOpen, playPathSounds, setupPathNote, showPathNote } from './dojohideHelper.js';
@@ -796,7 +797,7 @@ export class DojoHideoutScene extends RoomScene {
 		// dojohideWalkingTrigger
 		const dojohideWalkingTrigger = this.add.image(760, 258.5, "dojohide_walking_trigger");
 		dojohideWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 258.5, "dojohide_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 258.5, "dojohide_walking_trigger");
 
 		// dojohideDojoextExit
 		const dojohideDojoextExit = this.add.image(320, 374, "dojohide", "trigger/dojoext");
@@ -1637,22 +1638,22 @@ export class DojoHideoutScene extends RoomScene {
 
 		dojohideGong01Btn.on("pointerup", () => {
 			dojohideGong01.play("dojohideGong01AnimationPlay");
-			this.playSound("dojohide_sound_364");
+			playSound(this, "dojohide_sound_364");
 		});
 
 		dojohideGong02Btn.on("pointerup", () => {
 			dojohideGong02.play("dojohideGong02AnimationPlay");
-			this.playSound("dojohide_sound_394");
+			playSound(this, "dojohide_sound_394");
 		});
 
 		dojohideGong03Btn.on("pointerup", () => {
 			dojohideGong03.play("dojohideGong03AnimationPlay");
-			this.playSound("dojohide_sound_409");
+			playSound(this, "dojohide_sound_409");
 		});
 
 		dojohideGong04Btn.on("pointerup", () => {
 			dojohideGong04.play("dojohideGong04AnimationPlay");
-			this.playSound("dojohide_sound_379");
+			playSound(this, "dojohide_sound_379");
 		});
 
 		dojohideDojoextBtn.on("pointerup", () => {
@@ -1802,7 +1803,7 @@ export class DojoHideoutScene extends RoomScene {
 			]);
 		}
 
-		this.playMusic("dojohide_music");
+		playMusic(this, "dojohide_music");
 
 		super.createContent(780, 790);
 	}

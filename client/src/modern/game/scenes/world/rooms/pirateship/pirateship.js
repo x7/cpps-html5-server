@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_BEACH, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_NEST } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -355,7 +356,7 @@ export class PirateShipScene extends RoomScene {
 		const pirateShipShipHoldTrigger = this.add.image(548, 496, "pirateship-hit-triggers", "pirateShipShipHoldTrigger");
 		pirateShipShipHoldTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "pirateship_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "pirateship_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([pirateShipWalkingTriggerPng, () => {

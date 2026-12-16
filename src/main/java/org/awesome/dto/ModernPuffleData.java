@@ -21,21 +21,25 @@ public record ModernPuffleData(int id, int ownerId, String name, int type, int s
         return food == 100 && play == 100 && rest == 100 && clean == 100;
     }
 
-    public Map<String, Object> toMap() {
-        Map<String, Object> ret = new HashMap<>();
-        ret.put("id", id);
-        ret.put("name", name);
-        ret.put("type", type);
-        ret.put("subtype", subtype);
-        ret.put("food", food);
-        ret.put("play", play);
-        ret.put("rest", rest);
-        ret.put("clean", clean);
-        ret.put("hat", hat);
-        ret.put("backyard", backyard);
-        ret.put("walking", walking);
-        ret.put("adopted", adopted);
+    public boolean isInIgloo() {
+        return !backyard && !walking;
+    }
 
-        return ret;
+    public Map<String, Object> toMap() {
+        Map<String, Object> puffle = new HashMap<>();
+        puffle.put("id", id);
+        puffle.put("name", name);
+        puffle.put("type", type);
+        puffle.put("subtype", subtype);
+        puffle.put("food", food);
+        puffle.put("play", play);
+        puffle.put("rest", rest);
+        puffle.put("clean", clean);
+        puffle.put("hat", hat);
+        puffle.put("backyard", backyard);
+        puffle.put("walking", walking);
+        puffle.put("adopted", adopted);
+
+        return puffle;
     }
 }

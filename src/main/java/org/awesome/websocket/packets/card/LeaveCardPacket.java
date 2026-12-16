@@ -3,18 +3,15 @@ package org.awesome.websocket.packets.card;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.game.cardjitsu.CardJitsuManager;
-import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
+import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.awesome.websocket.packets.waddle.WaddlePacket;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-
-import java.util.Map;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.LEAVE_CARD, old = true)
-public class LeaveCardPacket extends WaddlePacket {
+public class LeaveCardPacket implements PacketHandler {
     @Override
-    protected void handle(GameWorld world, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        CardJitsuManager.leave(world, username);
+    public void handle(Packet packet) {
+        CardJitsuManager.leave(packet.world(), packet.username());
     }
 }

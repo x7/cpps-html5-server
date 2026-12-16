@@ -15,8 +15,6 @@ import { playNextStamp } from "../../../../shared/game/scenes/stampbook/stampEar
 import { createTricksHud, destroyTricksHud, openTricksHud } from "./puffle/tricksHudHelper";
 import { sendGetNewspaperPacket, sendReadNewspaperPacket } from "../../../network/packets/penguin/newspaperPacket";
 
-// TODO: Fix chat input
-
 export class InterfaceScene extends BaseScene {
     constructor() {
         super(SCENE_INTERFACE);

@@ -4,18 +4,17 @@ import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
 import org.awesome.util.JsonUtil;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
-import java.nio.file.Path;
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @DatabaseModal
 public class InventoryModal {
-    private static final Path itemsFile = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "items.json");
-
     @DatabaseInit(order = 3)
     public static void createInventoryTables(Connection connection) throws SQLException {
         String sql = """
@@ -35,36 +34,26 @@ public class InventoryModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
+        TableSetup.run(connection, sql);
 
         int added = seedItems(connection);
-        System.out.println("Tables 'items' and 'inventory' are ready. Synced " + added + " items from items.json");
+        Logger.log(LogType.DATABASE, "Tables 'items' and 'inventory' are ready. Synced " + added + " items from items.json");
     }
 
     private static int seedItems(Connection connection) throws SQLException {
-        JsonNode items = JsonUtil.readJsonFile(itemsFile);
-        if(items == null) {
-            System.out.println("Couldn't read items.json, items table is empty");
-            return 0;
+        JsonNode items = JsonUtil.readGameData("items.json");
+        List<Object[]> rows = new ArrayList<>();
+        for(Map.Entry<String, JsonNode> entry : items.properties()) {
+            JsonNode item = entry.getValue();
+            rows.add(new Object[] { Integer.parseInt(entry.getKey()), item.get("name").asText(), item.get("type").asInt(), item.get("cost").asInt(), item.get("member").asBoolean() });
         }
 
-        String sql = "INSERT INTO items (id, name, type, cost, member) VALUES (?, ?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, type = EXCLUDED.type, cost = EXCLUDED.cost, member = EXCLUDED.member";
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            for(Map.Entry<String, JsonNode> entry : items.properties()) {
-                JsonNode item = entry.getValue();
-                statement.setInt(1, Integer.parseInt(entry.getKey()));
-                statement.setString(2, item.get("name").asText());
-                statement.setInt(3, item.get("type").asInt());
-                statement.setInt(4, item.get("cost").asInt());
-                statement.setBoolean(5, item.get("member").asBoolean());
-                statement.addBatch();
-            }
+        String sql = """
+            INSERT INTO items (id, name, type, cost, member) VALUES (?, ?, ?, ?, ?)
+            ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, type = EXCLUDED.type, cost = EXCLUDED.cost, member = EXCLUDED.member
+        """;
+        TableSetup.runBatch(connection, sql, rows);
 
-            statement.executeBatch();
-        }
-
-        return items.size();
+        return rows.size();
     }
 }

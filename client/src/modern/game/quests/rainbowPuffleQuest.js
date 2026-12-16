@@ -13,9 +13,6 @@ export function setQuestState(state) {
     receivedAt = Date.now();
 }
 
-export function hasQuestState() {
-    return questState != null;
-}
 
 export function getCurrentTaskIndex() {
     if(questState == null) {
@@ -86,9 +83,6 @@ export function canStartTask(task) {
     return getCurrentTaskIndex() === task - 1 && isNextTaskAvailable() && !isTaskComplete(task);
 }
 
-export function getTaskCount() {
-    return TASK_COUNT;
-}
 
 export function setTaskJustCompleted(completed) {
     taskJustCompleted = completed;

@@ -2,7 +2,8 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_GIFT_SHOP } from "../../sceneNames";
-import { addCatalogSecretStars, buyCatalogItem, hideCatalogSecrets, loadCatalogSecretStars, selectCatalogColour, selectCatalogHoodie, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { addCatalogSecretStars, buyCatalogItem, hideCatalogSecrets, loadCatalogSecretStars, selectCatalogColour, selectCatalogHoodie, showCatalogSecret } from "../catalogHelper";
+import { turnGiftShopPage } from "./giftshopcatalogHelper";
 
 const EYES_ITEMS = {
 	1: 2109,
@@ -40,11 +41,6 @@ export class GiftShopCatalogScene extends BaseScene {
 			name: "cpBurbankSmallBold",
 			paths: ["assets/fonts/cpBurbankSmallBold.ttf"]
 		});
-	}
-
-	turnPage(pages, amount) {
-		this.page11SecretCount = 0;
-		turnCatalogPage(this, pages, amount);
 	}
 
 	createContent() {
@@ -2925,19 +2921,19 @@ export class GiftShopCatalogScene extends BaseScene {
 		});
 
 		giftshopcatalogNextButton1.on("pointerup", () => {
-			this.turnPage(pages, 1);
+			turnGiftShopPage(this, pages, 1);
 		});
 
 		giftshopcatalogNextButton2.on("pointerup", () => {
-			this.turnPage(pages, 1);
+			turnGiftShopPage(this, pages, 1);
 		});
 
 		giftshopcatalogPreviousButton1.on("pointerup", () => {
-			this.turnPage(pages, -1);
+			turnGiftShopPage(this, pages, -1);
 		});
 
 		giftshopcatalogPreviousButton2.on("pointerup", () => {
-			this.turnPage(pages, -1);
+			turnGiftShopPage(this, pages, -1);
 		});
 		giftshopcatalogPage10EyesStyle1Button.on("pointerover", () => {
 			selectCatalogColour(giftshopcatalogEyesStyles, "1");

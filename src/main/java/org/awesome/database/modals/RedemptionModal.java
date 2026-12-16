@@ -3,31 +3,20 @@ package org.awesome.database.modals;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
-import org.awesome.database.Database;
 import org.awesome.util.JsonUtil;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
-import java.nio.file.Path;
 import java.sql.Connection;
-import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @DatabaseModal
 public class RedemptionModal {
-    private static final Path booksFile = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "redemption_books.json");
-
-    @DatabaseInit(order = 4, schema = Database.OLD)
-    public static void createOldRedemptionTables(Connection connection) throws SQLException {
-        createRedemptionTables(connection);
-    }
-
-    @DatabaseInit(order = 4, schema = Database.MODERN)
-    public static void createModernRedemptionTables(Connection connection) throws SQLException {
-        createRedemptionTables(connection);
-    }
-
-    private static void createRedemptionTables(Connection connection) throws SQLException {
+    @DatabaseInit(order = 4)
+    public static void createRedemptionTables(Connection connection) throws SQLException {
         String sql = """
             CREATE TABLE IF NOT EXISTS redemption_codes (
                 id SERIAL PRIMARY KEY,
@@ -66,48 +55,30 @@ public class RedemptionModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
+        TableSetup.run(connection, sql);
 
         int added = seedBooks(connection);
-        System.out.println("Redemption tables are ready. Synced " + added + " books from redemption_books.json");
+        Logger.log(LogType.DATABASE, "Redemption tables are ready. Synced " + added + " books from redemption_books.json");
     }
 
     private static int seedBooks(Connection connection) throws SQLException {
-        JsonNode books = JsonUtil.readJsonFile(booksFile);
-        if(books == null) {
-            System.out.println("Couldn't read redemption_books.json, no books to redeem");
-            return 0;
+        JsonNode books = JsonUtil.readGameData("redemption_books.json");
+        List<Object[]> bookRows = new ArrayList<>();
+        List<Object[]> questionRows = new ArrayList<>();
+        for(Map.Entry<String, JsonNode> entry : books.properties()) {
+            int bookId = Integer.parseInt(entry.getKey());
+            bookRows.add(new Object[] { bookId, entry.getValue().get("name").asText() });
+
+            for(JsonNode question : entry.getValue().get("questions")) {
+                questionRows.add(new Object[] { bookId, question.get(0).asInt(), question.get(1).asInt(), question.get(2).asInt(), question.get(3).asText() });
+            }
         }
 
         String bookSql = "INSERT INTO redemption_books (id, name) VALUES (?, ?) ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name";
         String questionSql = "INSERT INTO redemption_book_questions (book_id, page, line, word, answer) VALUES (?, ?, ?, ?, ?) ON CONFLICT (book_id, page, line, word) DO UPDATE SET answer = EXCLUDED.answer";
-        try(PreparedStatement bookStatement = connection.prepareStatement(bookSql); PreparedStatement questionStatement = connection.prepareStatement(questionSql)) {
-            for(Map.Entry<String, JsonNode> entry : books.properties()) {
-                int bookId = Integer.parseInt(entry.getKey());
-                bookStatement.setInt(1, bookId);
-                bookStatement.setString(2, entry.getValue().get("name").asText());
-                bookStatement.addBatch();
-
-                addQuestions(questionStatement, bookId, entry.getValue().get("questions"));
-            }
-
-            bookStatement.executeBatch();
-            questionStatement.executeBatch();
-        }
+        TableSetup.runBatch(connection, bookSql, bookRows);
+        TableSetup.runBatch(connection, questionSql, questionRows);
 
         return books.size();
-    }
-
-    private static void addQuestions(PreparedStatement statement, int bookId, JsonNode questions) throws SQLException {
-        for(JsonNode question : questions) {
-            statement.setInt(1, bookId);
-            statement.setInt(2, question.get(0).asInt());
-            statement.setInt(3, question.get(1).asInt());
-            statement.setInt(4, question.get(2).asInt());
-            statement.setString(5, question.get(3).asText());
-            statement.addBatch();
-        }
     }
 }

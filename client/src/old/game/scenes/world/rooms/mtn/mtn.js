@@ -1,9 +1,12 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_MTN, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { onWaddleTrigger, setupWaddles } from '../../waddles/waddleHelper.js';
+import { onWaddleTrigger } from '../../waddles/waddleHelper.js';
+import { setupSleds } from './mtnHelper.js';
+import { FOUR_SEAT_SLED, LEFT_TWO_SEAT_SLED, RIGHT_TWO_SEAT_SLED, THREE_SEAT_SLED } from '../../../../../../shared/game/scenes/waddle/waddleIds.js';
 import { addHint } from '../../../hintHelper.js';
 
 export class SkiHillScene extends RoomScene {
@@ -278,7 +281,7 @@ export class SkiHillScene extends RoomScene {
 		// mtnWalkingTrigger
 		const mtnWalkingTrigger = this.add.image(760, 480.1, "mtn_walking_trigger");
 		mtnWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480.1, "mtn_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480.1, "mtn_walking_trigger");
 
 		// mtnVillageExit
 		const mtnVillageExit = this.add.image(737.118, 201.7347, "mtn", "DefineSprite_48");
@@ -294,7 +297,7 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle100Trigger.scaleY = 0.4289;
 		mtnWaddle100Trigger.alpha = 0.001;
 		this.triggers.push([mtnWaddle100Trigger, () => {
-			onWaddleTrigger(this, 100);
+			onWaddleTrigger(this, FOUR_SEAT_SLED);
 		}]);
 
 		// mtnWaddle101Trigger
@@ -302,7 +305,7 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle101Trigger.setOrigin(0, 0);
 		mtnWaddle101Trigger.alpha = 0.001;
 		this.triggers.push([mtnWaddle101Trigger, () => {
-			onWaddleTrigger(this, 101);
+			onWaddleTrigger(this, THREE_SEAT_SLED);
 		}]);
 
 		// mtnWaddle102Trigger
@@ -310,7 +313,7 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle102Trigger.setOrigin(0, 0);
 		mtnWaddle102Trigger.alpha = 0.001;
 		this.triggers.push([mtnWaddle102Trigger, () => {
-			onWaddleTrigger(this, 102);
+			onWaddleTrigger(this, LEFT_TWO_SEAT_SLED);
 		}]);
 
 		// mtnWaddle103Trigger
@@ -318,7 +321,7 @@ export class SkiHillScene extends RoomScene {
 		mtnWaddle103Trigger.setOrigin(0, 0);
 		mtnWaddle103Trigger.alpha = 0.001;
 		this.triggers.push([mtnWaddle103Trigger, () => {
-			onWaddleTrigger(this, 103);
+			onWaddleTrigger(this, RIGHT_TWO_SEAT_SLED);
 		}]);
 
 		// Creating animations starts here
@@ -409,14 +412,14 @@ export class SkiHillScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		setupWaddles(this, {
-			100: [mtnSeat0, mtnSeat1, mtnSeat2, mtnSeat3],
-			101: [mtn101Seat0, mtn101Seat1, mtn101Seat2],
-			102: [mtn102Seat0, mtn102Seat1],
-			103: [mtn103Seat0, mtn103Seat1]
+		setupSleds(this, {
+			[FOUR_SEAT_SLED]: [mtnSeat0, mtnSeat1, mtnSeat2, mtnSeat3],
+			[THREE_SEAT_SLED]: [mtn101Seat0, mtn101Seat1, mtn101Seat2],
+			[LEFT_TWO_SEAT_SLED]: [mtn102Seat0, mtn102Seat1],
+			[RIGHT_TWO_SEAT_SLED]: [mtn103Seat0, mtn103Seat1]
 		});
 
-		this.playMusic("mtn_music");
+		playMusic(this, "mtn_music");
 
 		super.createContent(760, 440);
 	}

@@ -1,22 +1,25 @@
 package org.awesome.websocket.events;
 
+import org.awesome.database.operations.OnlineOperations;
+import org.awesome.dto.OnlinePlayer;
 import org.awesome.game.world.GameWorld;
+import org.awesome.game.world.ServerExit;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 import org.awesome.websocket.DisconnectWebsocket;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.awesome.websocket.ServerRelay;
 import org.springframework.context.event.EventListener;
 import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.messaging.SessionConnectedEvent;
 
-import java.util.*;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Component
 public class Connect {
-    private static final Map<String, String> connections = new ConcurrentHashMap<>(); // Username > Session ID
-
-    @Autowired
-    private DisconnectWebsocket disconnectWebsocket;
+    private static final Map<String, String> sessionIds = new ConcurrentHashMap<>();
 
     @EventListener
     public void onWebsocketConnect(SessionConnectedEvent event) {
@@ -24,50 +27,57 @@ public class Connect {
             return;
         }
 
-        String username = event.getUser().getName();
-        String sessionId = StompHeaderAccessor.wrap(event.getMessage()).getSessionId();
+        String user = event.getUser().getName();
+        disconnect(user);
+        deleteSession(user);
 
-        if(connections.containsKey(username)) {
-            disconnectWebsocket.kickSession(connections.get(username));
-            deleteSession(username);
+        Logger.log(LogType.WEBSOCKET, user + " has now connected to the server");
+        disconnectFromOtherServer(user);
+        OnlineOperations.addPlayer(GameWorld.fromUser(user).getSchema(), GameWorld.getUsername(user));
+        sessionIds.put(user, StompHeaderAccessor.wrap(event.getMessage()).getSessionId());
+    }
+
+    private void disconnectFromOtherServer(String user) {
+        GameWorld world = GameWorld.fromUser(user);
+        OnlinePlayer player = OnlineOperations.getPlayer(world.getSchema(), GameWorld.getUsername(user));
+        if(player != null && !player.isConnectedHere()) {
+            ServerRelay.disconnect(world, player);
         }
-
-        System.out.println(username + " has now connected to the server");
-        connections.put(username, sessionId);
     }
 
-    public static Map<String, String> getConnections() {
-        return connections;
+    public static Set<String> getUsers() {
+        return sessionIds.keySet();
     }
 
-    public static Map<String, String> getConnectionBySessionId(String sessionId) {
-        Map<String, String> connections = getConnections();
+    public static String getSessionId(String user) {
+        return sessionIds.get(user);
+    }
 
-        Map<String, String> returnEvent = new HashMap<>();
-        for(Map.Entry<String, String> connection : connections.entrySet()) {
-            String session = connection.getValue();
-
-            if(!sessionId.equals(session)) {
-                continue;
+    public static String getUserBySession(String sessionId) {
+        for(String user : sessionIds.keySet()) {
+            if(sessionId.equals(sessionIds.get(user))) {
+                return user;
             }
-
-            returnEvent.put(connection.getKey(), session);
-            break;
         }
 
-        if(returnEvent.isEmpty()) {
-            return null;
-        }
-
-        return returnEvent;
+        return null;
     }
 
-    public static void deleteSession(String username) {
-        if(!connections.containsKey(username)) {
+    public static void disconnect(String user) {
+        String sessionId = getSessionId(user);
+        if(sessionId != null) {
+            DisconnectWebsocket.kickSession(sessionId);
+        }
+    }
+
+    public static void deleteSession(String user) {
+        if(sessionIds.remove(user) == null) {
             return;
         }
 
-        connections.remove(username);
-        GameWorld.fromUser(username).getServerManager().removePlayer(GameWorld.getUsername(username));
+        GameWorld world = GameWorld.fromUser(user);
+        String username = GameWorld.getUsername(user);
+        OnlineOperations.removePlayer(world.getSchema(), username);
+        ServerExit.leaveServer(world, username);
     }
 }

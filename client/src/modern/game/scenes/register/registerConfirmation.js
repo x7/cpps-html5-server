@@ -107,13 +107,13 @@ export class RegisterConfirmationScene extends BaseScene {
 		confirmationMemberTitle.setOrigin(0.5, 0);
 
 		// confirmationMemberPerks
-		confirmation.membershipPerks.forEach((perk, idx) => {
-			const posY = 380 + idx * 66;
+		confirmation.membershipPerks.forEach((perk, index) => {
+			const perkY = 380 + index * 66;
 
-			const heading = this.add.text(1221, posY, perk.heading, { "color": "#616161", "fontFamily": FONT, "fontSize": "23px", "resolution": 2 });
+			const heading = this.add.text(1221, perkY, perk.heading, { "color": "#616161", "fontFamily": FONT, "fontSize": "23px", "resolution": 2 });
 			heading.setOrigin(0.5, 0);
 
-			const body = this.add.text(1221, posY + 27, perk.body, { "color": "#616161", "fontFamily": FONT, "fontSize": "23px", "fontStyle": "normal", "resolution": 2 });
+			const body = this.add.text(1221, perkY + 27, perk.body, { "color": "#616161", "fontFamily": FONT, "fontSize": "23px", "fontStyle": "normal", "resolution": 2 });
 			body.setOrigin(0.5, 0);
 		});
 

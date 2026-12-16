@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_LIGHT, SCENE_ROOM_BEACH, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -2844,7 +2845,7 @@ export class LightHouseScene extends RoomScene {
 		// lightWalkingTrigger
 		const lightWalkingTrigger = this.add.image(759, 326, "light_walking_trigger");
 		lightWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 759, 326, "light_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 759, 326, "light_walking_trigger");
 
 		// lightBeaconExit
 		const lightBeaconExit = this.add.image(124.4, 143.1, "light", "DefineSprite_251");

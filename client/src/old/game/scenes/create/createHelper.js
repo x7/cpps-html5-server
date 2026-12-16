@@ -6,15 +6,15 @@ import { postApi } from "../../../network/apiHelper.js";
 import { getColorTint } from "../../penguin/penguin.js";
 
 const RULES_LANGUAGES = [
-    { name: "English", code: "En", buttonX: 1120, buttonY: 814, textX: 1159, textY: 833, termsX: 739.6, termsWidth: 125.3 },
-    { name: "Português", code: "Pt", buttonX: 1102, buttonY: 810, textX: 1137, textY: 829, termsX: 806.3, termsWidth: 143.5 },
-    { name: "Français", code: "Fr", buttonX: 1094, buttonY: 810, textX: 1124, textY: 828, termsX: 736.9, termsWidth: 215.8 },
-    { name: "Español", code: "Es", buttonX: 1102, buttonY: 810, textX: 1137, textY: 829, termsX: 715.3, termsWidth: 188.2 },
-    { name: "Dansk", code: "Da", buttonX: 1102, buttonY: 810, textX: 1137, textY: 829, termsX: 751.3, termsWidth: 194.8 },
-    { name: "Norsk", code: "No", buttonX: 1102, buttonY: 810, textX: 1137, textY: 829, termsX: 729.3, termsWidth: 112.3 },
-    { name: "Svenska", code: "Sv", buttonX: 1102, buttonY: 810, textX: 1137, textY: 829, termsX: 751.8, termsWidth: 154.6 },
-    { name: "Suomi", code: "Fi", buttonX: 1102, buttonY: 810, textX: 1137, textY: 829, termsX: 751.7, termsWidth: 121.1 },
-    { name: "Türkçe", code: "Fi", buttonX: 1102, buttonY: 810, textX: 1137, textY: 829, termsX: 751.7, termsWidth: 121.1 }
+    { name: "English", art: "En", termsX: 740, termsWidth: 125 },
+    { name: "Português", art: "Pt", termsX: 806, termsWidth: 144 },
+    { name: "Français", art: "Fr", termsX: 737, termsWidth: 216 },
+    { name: "Español", art: "Es", termsX: 715, termsWidth: 188 },
+    { name: "Dansk", art: "Da", termsX: 751, termsWidth: 195 },
+    { name: "Norsk", art: "No", termsX: 729, termsWidth: 112 },
+    { name: "Svenska", art: "Sv", termsX: 752, termsWidth: 155 },
+    { name: "Suomi", art: "Fi", termsX: 752, termsWidth: 121 },
+    { name: "Türkçe", art: "Fi", termsX: 752, termsWidth: 121 }
 ];
 
 export function showCreateView(scene, viewName) {
@@ -41,15 +41,18 @@ export function setCheckbox(checkbox, checked) {
     checkbox.setFrame(checked ? "create/checkboxChecked" : "create/checkbox");
 }
 
-export function selectRulesLanguage(scene, idx = 0) {
-    const language = RULES_LANGUAGES[idx];
-    const button = "create/rulesContinue" + language.code;
+export function selectRulesLanguage(scene, name) {
+    const language = RULES_LANGUAGES.find((option) => option.name === name);
+    scene.rulesContinueFrame = `create/rulesContinue${language.art}`;
 
-    scene.rulesPage.setFrame("create/rulesPage" + language.code);
-    scene.rulesContinue.setPosition(language.buttonX, language.buttonY).setFrame(button);
-    scene.rulesContinueText.setPosition(language.textX, language.textY).setFrame("create/rulesContinueText" + language.code);
-    scene.termsLink.setPosition(language.termsX, scene.termsLink.y).setSize(language.termsWidth, scene.termsLink.height);
-    scene.rulesContinueFrame = button;
+    scene.rulesPage.setFrame(`create/rulesPage${language.art}`);
+    scene.rulesContinue.setFrame(scene.rulesContinueFrame);
+    scene.rulesContinueText.setFrame(`create/rulesContinueText${language.art}`);
+
+    const buttonCenter = scene.rulesContinue.getCenter();
+    scene.rulesContinueText.setPosition(buttonCenter.x, buttonCenter.y);
+    scene.termsLink.setPosition(language.termsX, scene.termsLink.y);
+    scene.termsLink.setSize(language.termsWidth, scene.termsLink.height);
 
     scene.languageLabel.setText(language.name);
     scene.languageOptions.visible = false;

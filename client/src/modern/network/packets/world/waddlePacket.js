@@ -1,9 +1,8 @@
 import { PACKET_GET_WADDLES, PACKET_JOIN_WADDLE, PACKET_LEAVE_SLED, PACKET_LEAVE_WADDLE, PACKET_SLED_MOVE, PACKET_SLED_READY, PACKET_CARD_READY, PACKET_CARD_MOVE, PACKET_LEAVE_CARD, PACKET_GET_NINJA, PACKET_JOIN_MATCH, PACKET_LEAVE_MATCH, PACKET_JOIN_SENSEI } from "../../packetTypes.js";
-import { isCurrentRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
-import { onJoinWaddle, onStartWaddle, updateWaddle } from "../../../game/scenes/world/waddles/waddleHelper.js";
+import { getRoom, isCurrentRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
+import { onJoinWaddle, onStartWaddle } from "../../../game/scenes/world/waddles/waddleHelper.js";
+import { updateWaddle } from "../../../../shared/game/scenes/waddle/waddleRoomHelper.js";
 import { getSceneManager } from "../../../main.js";
-import { roomManager } from "../../../game/rooms/roomManager";
-import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
 import { SCENE_GAME_CARD_JITSU, SCENE_GAME_SENSEI, SCENE_GAME_SLED_RACING, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO } from "../../../game/scenes/sceneNames.js";
 
 export function receiveGetWaddlesPacket(response) {
@@ -71,17 +70,9 @@ export function receiveGetNinjaPacket(response) {
 }
 
 function getWaddleRoom() {
-    const room = roomManager.getRoom();
-    if(room == null) {
-        return null;
-    }
+    const room = getRoom();
 
-    const scene = getSceneManager().get(getRoomScene(room.getRoomName()));
-    if(scene?.waddleSeats == null) {
-        return null;
-    }
-
-    return scene;
+    return room?.waddleGame == null ? null : room;
 }
 
 function getActiveScene(key) {

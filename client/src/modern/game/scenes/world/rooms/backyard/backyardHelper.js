@@ -1,15 +1,18 @@
+import Phaser from "phaser";
 import { ClientPenguin } from "../../../../penguin/clientPenguin";
 import { getBackyardRoom, getIglooRoom } from "../../../../../../shared/game/igloo/iglooHelper";
+import { getSpots } from "../../../../../../shared/game/igloo/iglooFloor.js";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { closeHint } from "../../../hintHelper";
 import { SCENE_INTERFACE_BACKYARD_INFO } from "../../../sceneNames";
 
-const PET_AREA = [776, 550, 1188, 460];
-
 let seenBackyard = false;
 
-export function getBackyardPetArea() {
-    return PET_AREA;
+export function getBackyardSpots(petArea) {
+    const bounds = petArea.getBounds();
+    const area = new Phaser.Geom.Ellipse(bounds.centerX, bounds.centerY, bounds.width, bounds.height);
+
+    return getSpots(bounds, (x, y) => area.contains(x, y));
 }
 
 export function joinBackyard() {

@@ -2,11 +2,13 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_GAME_PUFFLE_LAUNCH, SCENE_GAME_PUFFLE_SCAPE, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
-import { startPuffleBounce, startPuffleTubes, stopPuffleBounce } from "./petshopHelper";
+import { startPuffleBounce, stopPuffleBounce } from "./petshopHelper.js";
+import { startPuffleTubes } from "./petshopTubes.js";
 import { PET_SHOP_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { walkToPoint } from "../../walkHelper";
@@ -2010,7 +2012,7 @@ export class PetShopScene extends RoomScene {
 		const petShopPuffleParkTriggerPng = this.add.image(1408, 516, "petshop-hit-triggers", "petShopPuffleParkTriggerPng");
 		petShopPuffleParkTriggerPng.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "pet_shop_walking_trigger0002");
+		this.collisionMap = createCollisionMap(this, 760, 480, "pet_shop_walking_trigger0002");
 
 		this.houseLight = petshopHouseLight;
 		this.puffles = {

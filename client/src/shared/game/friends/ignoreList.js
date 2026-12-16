@@ -6,7 +6,6 @@ export const IGNORE_TEXT = {
 
 const ignored = new Map();
 
-// players are the server's { username, displayName, ... } entries
 export function setIgnoredList(players) {
     ignored.clear();
     for(const player of players ?? []) {

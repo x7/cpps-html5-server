@@ -1,6 +1,9 @@
 import { addButtonStates } from "../scenes/buttonHelper.js";
 
 const PAPER_ORDER = ["feet", "body", "neck", "hand", "face", "head"];
+const BIG_CARD_LIMIT = 3;
+const FOUR_CARDS = { left: 198, right: 898, top: 358, rows: 2, rowHeight: 300 };
+const SIX_CARDS = { left: 240, right: 860, top: 280, rows: 3, rowHeight: 220 };
 
 export function addSavedCards(scene, parent, players, style) {
     const count = players.length;
@@ -8,9 +11,11 @@ export function addSavedCards(scene, parent, players, style) {
     background.setOrigin(0, 0);
     parent.add(background);
 
-    const addCard = count > 3 ? addSmallCard : addBigCard;
-    getCardSpots(count).forEach(([x, y], idx) => {
-        parent.add(addCard(scene, x, y, players[idx], style));
+    const isSmall = count > BIG_CARD_LIMIT;
+    const addCard = isSmall ? addSmallCard : addBigCard;
+    players.forEach((player, index) => {
+        const { x, y } = isSmall ? getSmallCardSpot(index, count) : getBigCardSpot(index, count);
+        parent.add(addCard(scene, x, y, player, style));
     });
 }
 
@@ -18,24 +23,18 @@ export function addLoginCard(scene, parent, player, style) {
     parent.add(addBigCard(scene, 480, 376, player, style));
 }
 
-function getCardSpots(count) {
-    if(count == 1) {
-        return [[760, 362]];
-    }
+function getBigCardSpot(index, count) {
+    const spacing = count == 2 ? 520 : 432;
 
-    if(count == 2) {
-        return [[500, 362], [1020, 362]];
-    }
+    return { x: 760 + (index - (count - 1) / 2) * spacing, y: 362 };
+}
 
-    if(count == 3) {
-        return [[328, 362], [760, 362], [1192, 362]];
-    }
+function getSmallCardSpot(index, count) {
+    const grid = count == 4 ? FOUR_CARDS : SIX_CARDS;
+    const column = Math.floor(index / grid.rows);
+    const row = index % grid.rows;
 
-    if(count == 4) {
-        return [[198, 358], [198, 658], [898, 358], [898, 658]];
-    }
-
-    return [[240, 280], [240, 500], [240, 720], [860, 280], [860, 500], [860, 720]].slice(0, count);
+    return { x: column == 0 ? grid.left : grid.right, y: grid.top + row * grid.rowHeight };
 }
 
 function addBigCard(scene, x, y, player, style) {

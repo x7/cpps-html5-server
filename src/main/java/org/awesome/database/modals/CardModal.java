@@ -2,10 +2,11 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class CardModal {
@@ -25,10 +26,7 @@ public class CardModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Tables 'cards' and 'ninja' are ready");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Tables 'cards' and 'ninja' are ready");
     }
 }

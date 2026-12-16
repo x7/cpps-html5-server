@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_DOCKS, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -438,7 +439,7 @@ export class TownScene extends RoomScene {
 		const townSnowFortsRoomTriggerPng = this.add.image(1410, 569, "town-hit-triggers", "townSnowFortsRoomTriggerPng");
 		townSnowFortsRoomTriggerPng.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "town_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "town_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([townWalkingTriggerPng, () => {

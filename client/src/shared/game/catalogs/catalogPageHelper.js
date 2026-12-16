@@ -44,8 +44,8 @@ export function stepCatalogClip(scene, clip, step) {
 }
 
 function showClipFrame(clip, frame) {
-    for(let idx = 0; idx < clip.frames.length; idx++) {
-        clip.frames[idx].visible = idx + 1 === frame;
+    for(let index = 0; index < clip.frames.length; index++) {
+        clip.frames[index].visible = index + 1 === frame;
     }
 
     clip.current = frame;
@@ -92,9 +92,9 @@ export function setCatalogHitArea(scene, button, frame, scale) {
                 return false;
             }
 
-            const pos = Math.floor(y / scale) * mask.width + Math.floor(x / scale);
+            const position = Math.floor(y / scale) * mask.width + Math.floor(x / scale);
 
-            return mask.alpha[pos * 4 + 3] > 0;
+            return mask.alpha[position * 4 + 3] > 0;
         },
         useHandCursor: true
     });
@@ -109,8 +109,8 @@ function getHitMask(scene, name) {
     canvas.width = width;
     canvas.height = height;
 
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    ctx.drawImage(frame.source.image, frame.cutX, frame.cutY, width, height, 0, 0, width, height);
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    context.drawImage(frame.source.image, frame.cutX, frame.cutY, width, height, 0, 0, width, height);
 
-    return { width, alpha: ctx.getImageData(0, 0, width, height).data };
+    return { width, alpha: context.getImageData(0, 0, width, height).data };
 }

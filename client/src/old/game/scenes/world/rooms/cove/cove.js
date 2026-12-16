@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_COVE, SCENE_ROOM_COVE, SCENE_ROOM_FOREST, SCENE_CLOSEUP_BINOCULARS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -249,7 +250,7 @@ export class CoveScene extends RoomScene {
 		// coveWalkingTrigger
 		const coveWalkingTrigger = this.add.image(760, 480, "cove_walking_trigger");
 		coveWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "cove_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "cove_walking_trigger");
 
 		// coveForestExit
 		const coveForestExit = this.add.image(377.7, 280.6, "cove", "DefineSprite_166");
@@ -358,7 +359,7 @@ export class CoveScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("cove_music");
+		playMusic(this, "cove_music");
 
 		super.createContent(840, 480);
 	}

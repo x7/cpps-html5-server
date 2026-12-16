@@ -1,20 +1,35 @@
 package org.awesome.game.world;
 
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
+import com.fasterxml.jackson.databind.JsonNode;
+import org.awesome.util.PortHelper;
+
+import java.util.Map;
 
 public class Server {
-    private final Set<String> players = ConcurrentHashMap.newKeySet();
+    private static final int FULL_POPULATION = 6;
+
+    private final GameWorld world;
     private final String id;
     private final String displayName;
     private final boolean safeChatOnly;
     private final int maxPlayers;
+    private final int port;
+    private final String address;
+    private final RoomManager roomManager;
 
-    public Server(String id, String displayName, boolean safeChatOnly, int maxPlayers) {
+    public Server(GameWorld world, String id, JsonNode settings, RoomManager roomManager) {
+        this.world = world;
         this.id = id;
-        this.displayName = displayName;
-        this.safeChatOnly = safeChatOnly;
-        this.maxPlayers = maxPlayers;
+        this.roomManager = roomManager;
+        displayName = settings.get("display_name").asText();
+        safeChatOnly = settings.get("safe_chat_only").asBoolean();
+        maxPlayers = settings.get("max_players").asInt();
+        port = settings.path("port").asInt(PortHelper.getDefaultPort());
+        address = settings.path("address").asText("");
+    }
+
+    public GameWorld getWorld() {
+        return world;
     }
 
     public String getId() {
@@ -33,29 +48,44 @@ public class Server {
         return maxPlayers;
     }
 
-    public boolean isFull() {
-        return players.size() >= maxPlayers;
+    public int getPort() {
+        return port;
     }
 
-    public void addPlayer(String username) {
-        players.add(username);
+    public RoomManager getRoomManager() {
+        return roomManager;
     }
 
-    public void removePlayer(String username) {
-        players.remove(username);
+    public String getTopic(String name) {
+        return world.getTopic(id + "/" + name);
     }
 
-    public boolean hasPlayer(String username) {
-        for(String player : players) {
-            if(player.equalsIgnoreCase(username)) {
-                return true;
-            }
+    public boolean isHostedOn(int runningPort) {
+        if(port == runningPort) {
+            return true;
         }
 
-        return false;
+        // a port that no server asks for replaces the default one
+        return port == PortHelper.getDefaultPort() && !ServerManager.isPortUsed(runningPort);
     }
 
-    public Set<String> getPlayers() {
-        return players;
+    public Map<String, Object> toMap(int playerCount, boolean hasBuddy) {
+        return Map.of(
+            "id", id,
+            "name", displayName,
+            "population", getPopulation(playerCount),
+            "safeChat", safeChatOnly,
+            "buddies", hasBuddy,
+            "port", port == PortHelper.getDefaultPort() ? 0 : port,
+            "address", address
+        );
+    }
+
+    private int getPopulation(int playerCount) {
+        if(playerCount >= maxPlayers) {
+            return FULL_POPULATION;
+        }
+
+        return Math.max(1, (int) Math.ceil(playerCount * 5.0 / maxPlayers));
     }
 }

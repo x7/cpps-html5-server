@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_DOCKS, SCENE_GAME_HYDRO_HOPPER, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -287,7 +288,7 @@ export class DocksScene extends RoomScene {
 		const docksTownTrigger = this.add.image(1412, 338, "docks-hit-triggers", "docksTownTrigger");
 		docksTownTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "docks_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "docks_walking_trigger");
 
 		// docksHydroGameTrigger
 		const docksHydroGameTrigger = this.add.image(201, 657, "docks-hit-triggers", "docksHydroGameTrigger");

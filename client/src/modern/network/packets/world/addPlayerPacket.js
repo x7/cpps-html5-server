@@ -1,5 +1,5 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
-import ServerPenguin from "../../../game/penguin/serverPenguin";
+import { Penguin } from "../../../game/penguin/penguin";
 import { roomManager } from "../../../game/rooms/roomManager";
 import { isCurrentRoom, parsePacket } from "../packetUtil";
 
@@ -19,12 +19,12 @@ export function addServerPlayer(room, data) {
         return;
     }
 
-    const penguin = new ServerPenguin(data.username);
+    const penguin = new Penguin(data.username);
     penguin.setOutfit(data.color, data.items);
-    penguin.setMember(data.member);
+    penguin.setMember(data.member ?? true);
     penguin.setMembershipBadge(data.membershipBadge);
     penguin.setPuffle(data.puffle);
-    room.addPlayer(penguin, data.x, data.y, false, room.getRoomName());
+    room.addPlayer(penguin, data.x, data.y);
 
     const animation = data.animation;
     if(animation != null) {

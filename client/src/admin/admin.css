@@ -534,6 +534,38 @@ select {
     background: var(--ice);
 }
 
+.player-server {
+    font-size: 12px;
+    text-align: center;
+    color: var(--ink-soft);
+}
+
+/* servers */
+
+.server {
+    margin-bottom: 34px;
+}
+
+.server > h2, .server-head h2 {
+    font-size: 26px;
+    color: var(--navy);
+}
+
+.server > h2, .server-head {
+    margin-bottom: 14px;
+}
+
+.server-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+}
+
+.server > p {
+    margin: 0;
+}
+
 /* log */
 
 .log {

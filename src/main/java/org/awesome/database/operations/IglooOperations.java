@@ -1,12 +1,9 @@
 package org.awesome.database.operations;
 
 import org.awesome.database.Database;
+import org.awesome.database.Query;
 import org.awesome.util.JsonUtil;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -27,27 +24,14 @@ public class IglooOperations {
             LEFT JOIN igloos igloo ON igloo.user_id = penguin.id
             WHERE penguin.username = ?
         """;
-        Map<String, Object> igloo = new HashMap<>();
-        igloo.put(TYPE, DEFAULT_TYPE);
-        igloo.put(MUSIC, 0);
-        igloo.put(FURNITURE, List.of());
 
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, DEFAULT_TYPE);
-            statement.setString(2, EMPTY_FURNITURE);
-            statement.setString(3, username);
-
-            try(ResultSet resultSet = statement.executeQuery()) {
-                if(resultSet.next()) {
-                    igloo.put(TYPE, resultSet.getInt(1));
-                    igloo.put(MUSIC, resultSet.getInt(2));
-                    igloo.put(FURNITURE, JsonUtil.objectMapper.readValue(resultSet.getString(3), List.class));
-                }
-            }
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error pulling igloo for " + username);
+        Map<String, Object> igloo = Query.getFirst(schema, sql, row -> Map.of(
+            TYPE, row.getInt(1),
+            MUSIC, row.getInt(2),
+            FURNITURE, JsonUtil.objectMapper.readValue(row.getString(3), List.class)
+        ), DEFAULT_TYPE, EMPTY_FURNITURE, username);
+        if(igloo == null) {
+            return Map.of(TYPE, DEFAULT_TYPE, MUSIC, 0, FURNITURE, List.of());
         }
 
         return igloo;
@@ -62,21 +46,13 @@ public class IglooOperations {
         update(schema, userId, MUSIC, "?", music);
     }
 
-    public static void setFurniture(String schema, int userId, List<Map<String, Integer>> furniture) throws Exception {
-        update(schema, userId, FURNITURE, "?::jsonb", JsonUtil.objectMapper.writeValueAsString(furniture));
+    public static void setFurniture(String schema, int userId, List<Map<String, Integer>> furniture) {
+        update(schema, userId, FURNITURE, "?::jsonb", JsonUtil.toJson(furniture));
     }
 
     private static void update(String schema, int userId, String column, String placeholder, Object value) {
         String sql = "INSERT INTO igloos (user_id, " + column + ") VALUES (?, " + placeholder + ") ON CONFLICT (user_id) DO UPDATE SET " + column + " = EXCLUDED." + column;
 
-        Connection connection = Database.getDatabase(schema);
-        try(PreparedStatement statement = connection.prepareStatement(sql)) {
-            statement.setInt(1, userId);
-            statement.setObject(2, value);
-            statement.executeUpdate();
-        } catch (Exception error) {
-            System.out.println(error);
-            System.out.println("Error updating igloo " + column + " for user " + userId);
-        }
+        Query.update(schema, sql, userId, value);
     }
 }

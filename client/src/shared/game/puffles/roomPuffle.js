@@ -1,3 +1,5 @@
+import { getRoomDepth } from "../roomDepth.js";
+
 export class RoomPuffle {
     constructor(scene, data, owned, notifyFrames) {
         this.scene = scene;
@@ -57,7 +59,7 @@ export class RoomPuffle {
     }
 
     updateDepth() {
-        this.sprite.setDepth(Math.floor(this.sprite.y / 2) * 1000 + this.depthOffset);
+        this.sprite.setDepth(getRoomDepth(this.sprite.y, this.depthOffset));
     }
 
     showFrame(frame) {

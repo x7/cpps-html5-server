@@ -11,6 +11,6 @@ import org.springframework.web.bind.annotation.RequestHeader;
 public class ServerListController {
     @GetMapping("/api/servers")
     public ResponseEntity<?> getServers(@RequestHeader(value = "Authorization", required = false) String authorization) {
-        return ServerListHelper.getServerList(GameWorld.MODERN, authorization);
+        return ServerListHelper.sendServers(GameWorld.MODERN, authorization);
     }
 }

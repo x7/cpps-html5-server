@@ -1,4 +1,5 @@
-import { WORLD_SLOTS, getColorTint } from "../../../penguin/penguinClothing";
+import { getColorTint } from "../../../penguin/penguinClothing";
+import { WORLD_SLOTS } from "../../../../../shared/game/penguin/clothingHelper.js";
 import { PAPER_DOLL } from "../playercard/playerCardData";
 
 const avatars = new Map();
@@ -66,38 +67,38 @@ async function renderAvatar(player, size, photo) {
     const clothes = await Promise.all(pending);
 
     let pin = null;
-    let bg = null;
+    let background = null;
     if(photo && items.pin) {
         pin = await getSprite("icons", items.pin);
     }
 
     if(photo && items.background) {
-        bg = await loadImage(`assets/clothing/photos/${items.background}.webp`);
+        background = await loadImage(`assets/clothing/photos/${items.background}.webp`);
     }
 
     const { crop, body, outline, origin } = PAPER_DOLL;
-    const buf = createCanvas(crop.size);
-    const ctx = buf.getContext("2d");
-    ctx.translate(-crop.x, -crop.y);
+    const canvas = createCanvas(crop.size);
+    const context = canvas.getContext("2d");
+    context.translate(-crop.x, -crop.y);
 
-    if(bg) {
-        ctx.drawImage(bg, PAPER_DOLL.photo.x, PAPER_DOLL.photo.y);
+    if(background) {
+        context.drawImage(background, PAPER_DOLL.photo.x, PAPER_DOLL.photo.y);
     }
 
-    ctx.drawImage(tint(card.get("playercard/body"), getColorTint(player.color)), body.x, body.y);
-    draw(ctx, card.get("playercard/outline"), outline.x, outline.y);
+    context.drawImage(tint(card.get("playercard/body"), getColorTint(player.color)), body.x, body.y);
+    draw(context, card.get("playercard/outline"), outline.x, outline.y);
     for(const sprite of clothes) {
-        draw(ctx, sprite, origin.x, origin.y, 0.5);
+        draw(context, sprite, origin.x, origin.y, 0.5);
     }
 
-    draw(ctx, pin, PAPER_DOLL.pin.x, PAPER_DOLL.pin.y, 0.5, PAPER_DOLL.pin.scale);
+    draw(context, pin, PAPER_DOLL.pin.x, PAPER_DOLL.pin.y, 0.5, PAPER_DOLL.pin.scale);
 
-    const out = createCanvas(size);
-    const outCtx = out.getContext("2d");
-    outCtx.imageSmoothingQuality = "high";
-    outCtx.drawImage(buf, 0, 0, size, size);
+    const avatar = createCanvas(size);
+    const avatarContext = avatar.getContext("2d");
+    avatarContext.imageSmoothingQuality = "high";
+    avatarContext.drawImage(canvas, 0, 0, size, size);
 
-    return out;
+    return avatar;
 }
 
 async function getSprite(folder, id) {
@@ -115,21 +116,21 @@ function loadAtlas(path) {
 
 async function fetchAtlas(path) {
     const sprites = new Map();
-    const res = await fetch(path);
-    if(!res.ok) {
+    const result = await fetch(path);
+    if(!result.ok) {
         return sprites;
     }
 
-    const json = await res.json();
-    const dir = path.substring(0, path.lastIndexOf("/"));
+    const json = await result.json();
+    const direction = path.substring(0, path.lastIndexOf("/"));
     for(const texture of json.textures) {
-        const img = await loadImage(`${dir}/${texture.image}`);
-        if(!img) {
+        const image = await loadImage(`${direction}/${texture.image}`);
+        if(!image) {
             continue;
         }
 
         for(const data of texture.frames) {
-            sprites.set(data.filename, { img, data });
+            sprites.set(data.filename, { img: image, data });
         }
     }
 
@@ -138,36 +139,36 @@ async function fetchAtlas(path) {
 
 function loadImage(url) {
     return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = url;
+        const image = new Image();
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = url;
     });
 }
 
-function draw(ctx, sprite, x, y, origin = 0, scale = 1) {
+function draw(context, sprite, x, y, origin = 0, scale = 1) {
     if(!sprite) {
         return;
     }
 
     const frame = sprite.data.frame;
     const trim = sprite.data.spriteSourceSize;
-    const src = sprite.data.sourceSize;
+    const source = sprite.data.sourceSize;
 
-    const left = x + (trim.x - origin * src.w) * scale;
-    const top = y + (trim.y - origin * src.h) * scale;
-    ctx.drawImage(sprite.img, frame.x, frame.y, frame.w, frame.h, left, top, frame.w * scale, frame.h * scale);
+    const left = x + (trim.x - origin * source.w) * scale;
+    const top = y + (trim.y - origin * source.h) * scale;
+    context.drawImage(sprite.img, frame.x, frame.y, frame.w, frame.h, left, top, frame.w * scale, frame.h * scale);
 }
 
 function tint(sprite, color) {
-    const { w, h } = sprite.data.sourceSize;
-    const canvas = createCanvas(w, h);
-    const ctx = canvas.getContext("2d");
-    draw(ctx, sprite, 0, 0);
+    const { w: width, h: height } = sprite.data.sourceSize;
+    const canvas = createCanvas(width, height);
+    const context = canvas.getContext("2d");
+    draw(context, sprite, 0, 0);
 
-    ctx.globalCompositeOperation = "source-in";
-    ctx.fillStyle = "#" + color.toString(16).padStart(6, "0");
-    ctx.fillRect(0, 0, w, h);
+    context.globalCompositeOperation = "source-in";
+    context.fillStyle = "#" + color.toString(16).padStart(6, "0");
+    context.fillRect(0, 0, width, height);
 
     return canvas;
 }

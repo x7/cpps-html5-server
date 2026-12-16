@@ -1,5 +1,4 @@
-import { mc } from "./danceHelper.js";
-import { attachMovie, createEmptyMovieClip, removeMovieClip } from "./danceClip.js";
+import { getClip } from "../timeline/player/missingClip.js";
 
 export const TYPE_LEFT = 0;
 export const TYPE_RIGHT = 1;
@@ -13,7 +12,7 @@ export const RESULT_ALMOST = 3;
 export const RESULT_BOO = 4;
 export const RESULT_MISS = 5;
 export const RESULT_NOT_PRESSED = -1;
-export const RESULT_ALREADY_PRESSED = -2;
+const RESULT_ALREADY_PRESSED = -2;
 export const RESULT_UNKNOWN = -3;
 
 const SIDES = ["Left", "Right", "Up", "Down"];
@@ -22,8 +21,12 @@ const SUBDIVISION_MILLIS = 10000;
 const MAX_DISTANCE_FROM_TARGET = 100;
 const BUCKETS = 3;
 
-// distance thresholds, anything further is a boo
-const RESULT_LIMITS = [[5, RESULT_PERFECT], [10, RESULT_GREAT], [25, RESULT_GOOD], [50, RESULT_ALMOST]];
+const RESULT_DISTANCES = [
+    { closerThan: 5, result: RESULT_PERFECT },
+    { closerThan: 10, result: RESULT_GREAT },
+    { closerThan: 25, result: RESULT_GOOD },
+    { closerThan: 50, result: RESULT_ALMOST }
+];
 
 export function createNoteManager(movie) {
     movie.visible = false;
@@ -32,16 +35,16 @@ export function createNoteManager(movie) {
 }
 
 function travel(manager) {
-    return mc(manager.movie, "noteStart").y - mc(manager.movie, "noteTarget").y;
+    return getClip(manager.movie, "noteStart").y - getClip(manager.movie, "noteTarget").y;
 }
 
-function newNote(manager, type, time, duration) {
+function newNote(manager, { type, time, length }) {
     const movie = manager.movie;
     const note = {
         manager: manager,
         noteType: type,
         noteTime: time,
-        noteDuration: duration ?? 0,
+        noteDuration: length,
         autoReleased: false,
         movie: null,
         pressTime: RESULT_NOT_PRESSED,
@@ -49,36 +52,32 @@ function newNote(manager, type, time, duration) {
     };
 
     note.noteHeight = travel(manager) * note.noteDuration / manager.timeOnScreen;
-    note.noteYPos = mc(movie, "noteStart").y;
-    note.noteXPos = mc(movie, `noteTarget${SIDES[type]}`).x;
+    note.noteYPos = getClip(movie, "noteStart").y;
+    note.noteXPos = getClip(movie, `noteTarget${SIDES[type]}`).x;
 
     return note;
 }
 
-export function initNotes(manager, types, times, lengths, timeOnScreen) {
+export function initNotes(manager, notes, timeOnScreen) {
     manager.timeOnScreen = timeOnScreen;
     manager.noteData = [];
-    for(let i = 0; i < types.length; i++) {
-        const idx = Math.floor(times[i] / SUBDIVISION_MILLIS);
-        if(manager.noteData[idx] == null) {
-            manager.noteData[idx] = [];
-        }
-
-        manager.noteData[idx].push(newNote(manager, types[i], times[i], lengths[i]));
+    for(const note of notes) {
+        const part = Math.floor(note.time / SUBDIVISION_MILLIS);
+        manager.noteData[part] = manager.noteData[part] ?? [];
+        manager.noteData[part].push(newNote(manager, note));
     }
 
     manager.movie.visible = true;
 }
 
-// notes in the 3 buckets around now
 function nearNotes(manager, elapsed) {
     const first = Math.floor(elapsed / SUBDIVISION_MILLIS) - 1;
-    const ret = [];
-    for(let idx = first; idx < first + BUCKETS; idx++) {
-        ret.push(...(manager.noteData[idx] ?? []));
+    const result = [];
+    for(let index = first; index < first + BUCKETS; index++) {
+        result.push(...(manager.noteData[index] ?? []));
     }
 
-    return ret;
+    return result;
 }
 
 export function updateNotes(manager, elapsed) {
@@ -105,7 +104,7 @@ export function hideNotes(manager) {
 }
 
 export function getClosestValidNote(manager, type, elapsed) {
-    let ret = null;
+    let result = null;
     let best = 0;
     for(const note of nearNotes(manager, elapsed)) {
         if(note.noteType !== type || getNotePressResult(note) !== RESULT_NOT_PRESSED) {
@@ -113,13 +112,13 @@ export function getClosestValidNote(manager, type, elapsed) {
         }
 
         const distance = Math.abs(getDistanceFromTarget(note, elapsed));
-        if(ret == null || distance < best) {
-            ret = note;
+        if(result == null || distance < best) {
+            result = note;
             best = distance;
         }
     }
 
-    return ret;
+    return result;
 }
 
 export function handleNotePress(manager, type, elapsed, closest) {
@@ -135,16 +134,14 @@ export function handleNotePress(manager, type, elapsed, closest) {
     return RESULT_MISS;
 }
 
-// note
-
 function inView(note) {
     const movie = note.manager.movie;
 
-    return note.noteYPos + note.noteHeight > mc(movie, "noteFade").y && note.noteYPos < mc(movie, "noteStart").y;
+    return note.noteYPos + note.noteHeight > getClip(movie, "noteFade").y && note.noteYPos < getClip(movie, "noteStart").y;
 }
 
 function updateNote(note, elapsed) {
-    note.noteYPos = mc(note.manager.movie, "noteTarget").y + getDistanceFromTarget(note, elapsed);
+    note.noteYPos = getClip(note.manager.movie, "noteTarget").y + getDistanceFromTarget(note, elapsed);
     if(!inView(note)) {
         const missed = getNotePressResult(note) === RESULT_NOT_PRESSED && note.movie != null;
         destroyNote(note);
@@ -173,20 +170,20 @@ function updateNote(note, elapsed) {
 function addNote(note) {
     const parent = note.manager.movie;
     const name = `note_${note.noteType}_${Math.round(note.noteTime)}`;
-    const depth = parent.getNextHighestDepth();
+    const depth = parent.nextLayer;
     const side = SIDES[note.noteType];
     if(note.noteDuration <= 0) {
-        note.movie = attachMovie(parent, `notePress${side}`, name, depth);
+        note.movie = parent.attach(`notePress${side}`, name, depth);
         return;
     }
 
-    note.movie = createEmptyMovieClip(parent, name, depth);
-    attachMovie(note.movie, `noteBase${side}`, "noteBase", 1);
-    attachMovie(note.movie, `noteStem${side}`, "noteStem", 2);
-    attachMovie(note.movie, `notePress${side}`, "noteTop", 3);
-    const stem = mc(note.movie, "noteStem");
+    note.movie = parent.createEmpty(name, depth);
+    note.movie.attach(`noteBase${side}`, "noteBase", 1);
+    note.movie.attach(`noteStem${side}`, "noteStem", 2);
+    note.movie.attach(`notePress${side}`, "noteTop", 3);
+    const stem = getClip(note.movie, "noteStem");
     stem.height = note.noteHeight;
-    mc(note.movie, "noteBase").y = note.noteHeight;
+    getClip(note.movie, "noteBase").y = note.noteHeight;
     if(note.noteType === TYPE_DOWN) {
         stem.height -= DOWN_ARROW_YSHIFT;
         stem.y += DOWN_ARROW_YSHIFT;
@@ -194,8 +191,8 @@ function addNote(note) {
 }
 
 function hideHoldParts(note) {
-    mc(note.movie, "noteStem").visible = false;
-    mc(note.movie, "noteBase").visible = false;
+    getClip(note.movie, "noteStem").visible = false;
+    getClip(note.movie, "noteBase").visible = false;
 }
 
 function resizeNote(note, elapsed) {
@@ -213,7 +210,7 @@ function resizeNote(note, elapsed) {
         return;
     }
 
-    const stem = mc(note.movie, "noteStem");
+    const stem = getClip(note.movie, "noteStem");
     stem.height = height;
     if(note.noteType === TYPE_DOWN) {
         stem.height -= DOWN_ARROW_YSHIFT;
@@ -223,7 +220,7 @@ function resizeNote(note, elapsed) {
         hideHoldParts(note);
     }
 
-    mc(note.movie, "noteBase").y = height;
+    getClip(note.movie, "noteBase").y = height;
 }
 
 function destroyNote(note) {
@@ -231,13 +228,13 @@ function destroyNote(note) {
         return;
     }
 
-    removeMovieClip(note.movie);
+    note.movie.remove();
     note.movie = null;
 }
 
 function playParts(note, label) {
     for(const part of ["noteTop", "noteBase", "noteStem"]) {
-        mc(note.movie, part).gotoAndPlay(label);
+        getClip(note.movie, part).gotoAndPlay(label);
     }
 }
 
@@ -259,13 +256,9 @@ function handleNotePressEvent(note, time) {
 }
 
 function resultFor(distance) {
-    for(const [limit, result] of RESULT_LIMITS) {
-        if(distance < limit) {
-            return result;
-        }
-    }
+    const match = RESULT_DISTANCES.find(({ closerThan }) => distance < closerThan);
 
-    return RESULT_BOO;
+    return match?.result ?? RESULT_BOO;
 }
 
 export function getNotePressResult(note) {

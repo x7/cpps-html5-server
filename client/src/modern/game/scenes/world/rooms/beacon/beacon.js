@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CLOSEUP_TELESCOPE, SCENE_GAME_JET_PACK_ADVENTURE, SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -241,7 +242,7 @@ export class BeaconScene extends RoomScene {
 		const beaconLightHouseTrigger = this.add.image(148, 634, "beacon-hit-triggers", "beaconLightHouseTrigger");
 		beaconLightHouseTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "beacon_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "beacon_walking_trigger");
 
 		// beaconJetpackGameTrigger
 		const beaconJetpackGameTrigger = this.add.image(1329, 591, "beacon-hit-triggers", "beaconJetpackGameTrigger");

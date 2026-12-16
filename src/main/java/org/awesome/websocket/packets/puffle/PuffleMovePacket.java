@@ -3,17 +3,15 @@ package org.awesome.websocket.packets.puffle;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.game.puffles.PuffleManager;
-import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
+import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-
-import java.util.Map;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.PUFFLE_MOVE, old = true, modern = false)
-public class PuffleMovePacket extends PufflePacket {
+public class PuffleMovePacket implements PacketHandler {
     @Override
-    protected void handle(GameWorld world, int userId, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        PuffleManager.move(world, userId, username, data, messagingTemplate);
+    public void handle(Packet packet) {
+        PuffleManager.move(packet);
     }
 }

@@ -21,11 +21,7 @@ public enum ItemType {
     }
 
     public int getId() {
-        return this.id;
-    }
-
-    public String getSlot() {
-        return this.slot;
+        return id;
     }
 
     public static ItemType fromSlot(String slot) {

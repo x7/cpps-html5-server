@@ -1,29 +1,32 @@
-import { BaseScene } from "../../baseScene.js";
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
-import { uiData, setMovieData } from "./icefishingData.js";
-import { closeGame, setupMusic, SOUND_PREFIX } from "./icefishingHelper.js";
-import { render, resetGameState, startMovie, tick } from "./icefishingGame.js";
-import { pointerDown, pointerMove, pointerUp } from "./icefishingMovie.js";
+import uiData from "../../../gamedata/games/icefishing/ui.json";
+import { playMusic } from "../movie/movieGameHelper.js";
+import { MovieGameScene } from "../movie/movieGameScene.js";
+import { resetGameState } from "./icefishingState.js";
+import { startGame } from "./icefishingGame.js";
 
+const ASSET_KEY = "icefishing_";
 const ASSET_PATH = "/shared/assets/games/icefishing";
 
-export class IceFishingScene extends BaseScene {
+export class IceFishingScene extends MovieGameScene {
     constructor(key) {
         super(key);
+        this.setMovie({
+            assetKey: ASSET_KEY,
+            assetPath: ASSET_PATH,
+            options: { masks: "boxes", exactLabels: true, replaysSameFrame: true, firstNameWins: true }
+        });
     }
 
     preloadContent() {
-        this.assetManager.load({
-            scene: this,
-            type: ASSET_TYPES.MULTIATLAS,
-            name: "icefishing",
-            paths: [`${ASSET_PATH}/icefishing.json`]
-        });
+        if(!this.textures.exists(ASSET_KEY)) {
+            this.load.multiatlas(ASSET_KEY, `${ASSET_PATH}/icefishing.json`, `${ASSET_PATH}/`);
+        }
 
         this.assetManager.load({
             scene: this,
             type: ASSET_TYPES.JSON,
-            name: "icefishingMovie",
+            name: ASSET_KEY + "movie",
             paths: [`${ASSET_PATH}/movie.json`]
         });
 
@@ -37,62 +40,18 @@ export class IceFishingScene extends BaseScene {
         }
 
         for(const [name, file] of Object.entries(uiData.sounds)) {
-            this.load.audio(SOUND_PREFIX + name, `${ASSET_PATH}/${file}`);
+            this.load.audio(ASSET_KEY + name, `${ASSET_PATH}/${file}`);
         }
     }
 
     createContent() {
-        setMovieData(this.cache.json.get("icefishingMovie"));
+        this.cache.json.add(ASSET_KEY + "ui", uiData);
+        super.createContent();
+        playMusic(this, uiData.music.key, uiData.music.volume);
+    }
+
+    startGame(movieHolder) {
         resetGameState(this);
-        this.bodyColor = this.getBodyColor();
-        this.tickAccumulator = 0;
-
-        // movieHolder
-        const movieHolder = this.add.container(0, 0);
-
-        // movie
-        const movie = startMovie(this, movieHolder);
-
-        this.movieHolder = movieHolder;
-
-        // All interactive events start here
-        this.input.on("pointermove", (pointer) => {
-            pointerMove(movie, pointer.x, pointer.y);
-        });
-
-        this.input.on("pointerdown", (pointer) => {
-            pointerDown(movie, pointer.x, pointer.y);
-        });
-
-        this.input.on("pointerup", (pointer) => {
-            pointerUp(movie, pointer.x, pointer.y);
-        });
-        // All interactive events end here
-
-        this.hideWorld();
-        setupMusic(this);
-        render(this);
-
-        this.sceneManager.sendToTop(this.sys.settings.key);
-    }
-
-    closeGame() {
-        closeGame(this);
-    }
-
-    update(time, delta) {
-        const tickTime = 1000 / uiData.frameRate;
-        this.tickAccumulator = Math.min(this.tickAccumulator + delta, tickTime * 5);
-
-        let ticked = false;
-        while(this.tickAccumulator >= tickTime) {
-            this.tickAccumulator -= tickTime;
-            tick(this);
-            ticked = true;
-        }
-
-        if(ticked) {
-            render(this);
-        }
+        startGame(this, movieHolder);
     }
 }

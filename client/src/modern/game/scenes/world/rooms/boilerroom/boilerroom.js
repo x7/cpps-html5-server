@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_INTERFACE_NEWS_ARCHIVE, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -242,7 +243,7 @@ export class BoilerRoomScene extends RoomScene {
 		const boilerRoomCaveTrigger = this.add.image(579, 553, "boilerroom-hit-triggers", "boilerRoomCaveTrigger");
 		boilerRoomCaveTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "boiler_room_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "boiler_room_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([boilerRoomWalkingTrigger, () => {

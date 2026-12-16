@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_INTERFACE_MAP, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_DOJO_HIDEOUT } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -483,7 +484,7 @@ export class DojoCourtyardScene extends RoomScene {
 		// dojoextWalkingTrigger
 		const dojoextWalkingTrigger = this.add.image(760, 480, "dojoext_walking_trigger");
 		dojoextWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "dojoext_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "dojoext_walking_trigger");
 
 		// dojoextDojoninjaExit
 		const dojoextDojoninjaExit = this.add.image(194.2, 656, "dojoext", "DefineSprite_267");
@@ -636,7 +637,7 @@ export class DojoCourtyardScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("dojoext_music");
+		playMusic(this, "dojoext_music");
 
 		super.createContent(780, 790);
 	}

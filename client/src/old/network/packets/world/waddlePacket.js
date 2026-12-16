@@ -1,13 +1,14 @@
 import { PACKET_GET_WADDLES, PACKET_JOIN_WADDLE, PACKET_LEAVE_SLED, PACKET_LEAVE_WADDLE, PACKET_SLED_MOVE, PACKET_SLED_READY, PACKET_CARD_READY, PACKET_CARD_MOVE, PACKET_LEAVE_CARD, PACKET_GET_NINJA, PACKET_JOIN_MATCH, PACKET_LEAVE_MATCH, PACKET_JOIN_SENSEI } from "../../packetTypes.js";
 import { getRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
-import { onJoinWaddle, onStartWaddle, updateWaddle } from "../../../game/scenes/world/waddles/waddleHelper.js";
+import { onJoinWaddle, onStartWaddle } from "../../../game/scenes/world/waddles/waddleHelper.js";
+import { updateWaddle } from "../../../../shared/game/scenes/waddle/waddleRoomHelper.js";
 import { getSceneManager } from "../../../main.js";
 import { SCENE_GAME_CARD_JITSU, SCENE_GAME_SENSEI, SCENE_GAME_SLED_RACING, SCENE_INTERFACE_NINJA_PROGRESS } from "../../../game/scenes/sceneNames.js";
 
 export function receiveGetWaddlesPacket(response) {
     const packet = parsePacket(response.body);
-    const room = getRoom();
+    const room = getWaddleRoom();
     if(room == null || packet.room !== ClientPenguin.getClient().getCurrentRoom()) {
         return;
     }
@@ -19,7 +20,7 @@ export function receiveGetWaddlesPacket(response) {
 
 export function receiveUpdateWaddlePacket(response) {
     const packet = parsePacket(response.body);
-    const room = getRoom();
+    const room = getWaddleRoom();
     if(room == null || packet.room !== ClientPenguin.getClient().getCurrentRoom()) {
         return;
     }
@@ -29,7 +30,7 @@ export function receiveUpdateWaddlePacket(response) {
 
 export function receiveJoinWaddlePacket(response) {
     const packet = parsePacket(response.body);
-    const room = getRoom();
+    const room = getWaddleRoom();
     if(room == null) {
         return;
     }
@@ -39,7 +40,7 @@ export function receiveJoinWaddlePacket(response) {
 
 export function receiveStartWaddlePacket(response) {
     const packet = parsePacket(response.body);
-    const room = getRoom();
+    const room = getWaddleRoom();
     if(room == null) {
         return;
     }
@@ -67,6 +68,12 @@ export function receiveGetNinjaPacket(response) {
     const packet = parsePacket(response.body);
     getActiveScene(SCENE_INTERFACE_NINJA_PROGRESS)?.onNinjaData?.(packet);
     getActiveScene(SCENE_GAME_SENSEI)?.onNinjaData(packet);
+}
+
+function getWaddleRoom() {
+    const room = getRoom();
+
+    return room?.waddleGame == null ? null : room;
 }
 
 function getActiveScene(key) {

@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_THIN_ICE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -2164,7 +2165,7 @@ export class LoungeScene extends RoomScene {
 		const loungeExitTriggerPng = this.add.image(1406, 748, "lounge-hit-triggers", "loungeExitTriggerPng");
 		loungeExitTriggerPng.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "lounge_walk_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "lounge_walk_trigger");
 
 		// loungeThinIceGameTrigger
 		const loungeThinIceGameTrigger = this.add.image(1131, 385, "lounge-hit-triggers", "loungeThinIceGameTrigger");

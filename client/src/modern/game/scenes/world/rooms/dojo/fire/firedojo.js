@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../../shared/animations/animatio
 import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
+import { createCollisionMap } from "../../roomSceneHelper.js";
 import { SCENE_CLOSEUP_FIRE_INSTRUCTIONS, SCENE_CLOSEUP_FIRE_LEGEND, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_FIRE_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
@@ -734,7 +735,7 @@ export class FireDojoScene extends RoomScene {
 		fireDojoDojoTrigger.isFilled = true;
 		this.physics.add.existing(fireDojoDojoTrigger);
 
-		this.collisionMap = this.createCollisionMap(this, 756, 471, "fire_dojo_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 756, 471, "fire_dojo_walking_trigger");
 
 		// firedojoWaddle300GameTrigger
 		const firedojoWaddle300GameTrigger = this.add.rectangle(483.5, 531, 357, 132);

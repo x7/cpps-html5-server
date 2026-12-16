@@ -6,9 +6,9 @@ import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.UnaryOperator;
 
-public record PuffleCare(int cost, UnaryOperator<PuffleData> effect) {
-    public static final int MAX_STAT = 100;
+import static org.awesome.game.puffles.PuffleHelper.clamp;
 
+public record PuffleCare(int cost, UnaryOperator<PuffleData> effect) {
     public static final Map<String, PuffleCare> ACTIONS = Map.of(
         "play", new PuffleCare(0, puffle -> change(puffle, 10, -random(10, 25), -random(10, 25))),
         "rest", new PuffleCare(0, puffle -> change(puffle, 0, 0, random(15, 40))),
@@ -30,7 +30,7 @@ public record PuffleCare(int cost, UnaryOperator<PuffleData> effect) {
     private static final int SUPER_PLAY = 28;
     private static final int GREAT_PLAY = 35;
 
-    public PuffleCare free() {
+    public PuffleCare asFree() {
         return new PuffleCare(0, effect);
     }
 
@@ -42,24 +42,20 @@ public record PuffleCare(int cost, UnaryOperator<PuffleData> effect) {
         return puffle.rest() >= 20 && puffle.hunger() >= 40;
     }
 
-    public static int getFrame(String action, PuffleData before) {
+    public static int getFrame(String action, PuffleData puffle) {
         if(!"play".equals(action)) {
             return FRAMES.get(action);
         }
 
-        if(before.rest() > 80) {
+        if(puffle.rest() > 80) {
             return SUPER_PLAY;
         }
 
         return ThreadLocalRandom.current().nextBoolean() ? NORMAL_PLAY : GREAT_PLAY;
     }
 
-    public static PuffleData change(PuffleData puffle, int health, int hunger, int rest) {
-        return puffle.withStats(clamp(puffle.health() + health), clamp(puffle.hunger() + hunger), clamp(puffle.rest() + rest));
-    }
-
-    private static int clamp(int value) {
-        return Math.max(0, Math.min(MAX_STAT, value));
+    private static PuffleData change(PuffleData puffle, int health, int hunger, int rest) {
+        return puffle.withStats(clamp(puffle.health() + health, 0), clamp(puffle.hunger() + hunger, 0), clamp(puffle.rest() + rest, 0));
     }
 
     private static int random(int min, int max) {

@@ -1,4 +1,10 @@
-import { getChild, getX, getY, gotoAndStop, setX, setXScale, setY, setYScale } from "./pufflerescueMovie.js";
+
+export const STEPS = {
+    up: { x: 0, y: -1 },
+    down: { x: 0, y: 1 },
+    left: { x: -1, y: 0 },
+    right: { x: 1, y: 0 }
+};
 
 const TINT_KEYS = ["tintRed", "tintGreen", "tintBlue"];
 
@@ -11,31 +17,9 @@ export function up(clip, count) {
     return current;
 }
 
-export function named(clip, path) {
-    if(clip == null) {
-        return null;
-    }
-
-    return getChild(clip, path);
-}
-
 export function moveBy(clip, x, y) {
-    setX(clip, getX(clip) + x);
-    setY(clip, getY(clip) + y);
-}
-
-export function placeAt(clip, x, y) {
-    setX(clip, x);
-    setY(clip, y);
-}
-
-export function scaleTo(clip, value) {
-    setXScale(clip, value);
-    setYScale(clip, value);
-}
-
-export function show(clip, path, frame) {
-    gotoAndStop(named(clip, path), frame);
+    clip.x += x;
+    clip.y += y;
 }
 
 export function resetTint(target, light) {
@@ -53,10 +37,10 @@ export function resetTint(target, light) {
     target.vars.tinting = false;
 }
 
-export function state(ctx) {
-    return ctx.scene.gameState;
+export function state(context) {
+    return context.scene.gameState;
 }
 
-export function tileCol(g, x, offset = 0) {
-    return Math.floor((x + offset) / g.tileSize);
+export function tileCol(game, x, offset = 0) {
+    return Math.floor((x + offset) / game.tileSize);
 }

@@ -1,14 +1,12 @@
-import { createEmptyMovieClip, findNamedChild, gotoAndStop, random, setText, setTextColor, swapToDepth } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
-import { playSound } from "../../../../../shared/game/scenes/games/movie/movieSceneHelper.js";
-import { CUSTOMER_COLORS, FPS, MAX_HEALTH, MAX_COMBO, NORMAL, SPECIAL_CUSTOMERS, SURVIVAL } from "./smoothiesmashData.js";
+import { findNamedChild, random } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
+import { playSound } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
+import { CUSTOMER_COLORS, FPS, MAX_HEALTH, MAX_COMBO, NORMAL, SURVIVAL } from "./smoothiesmashData.js";
 import { addItem, destroyItem, getArt, haltClip, isFinished, setMain } from "./smoothiesmashHelper.js";
 
 const CARDS = 7;
 const LOW_TIME_COLOR = "#c91a16";
 const HUD_FRAMES = { [NORMAL]: "lvl", [SURVIVAL]: "surv" };
 const CUSTOMER_STEPS = { approach: "wait", drink: "leave", leave: "gone" };
-
-// background
 
 export function createBackground(game, holder) {
     const background = addItem(game, holder, "BgMC", { update: updateBackground, halts: false });
@@ -40,7 +38,7 @@ export function bumpTreadmill(game) {
 function updateBackground(game, background) {
     const treadmill = getTreadmill(background);
     if(background.treadChanged) {
-        gotoAndStop(treadmill, background.tread);
+        treadmill?.gotoAndStop(background.tread);
         background.treadChanged = false;
     }
 
@@ -53,11 +51,9 @@ export function haltBackground(game) {
     haltClip(getTreadmill(game.background));
 }
 
-// hud
-
 export function createHud(game, holder) {
     const hud = addItem(game, holder, "HudMC", { update: updateTime, halts: false, isLow: false, lastChime: null });
-    hud.customers = createEmptyMovieClip(hud.clip, "customerHolder", 1);
+    hud.customers = hud.clip.createEmpty("customerHolder", 1);
     hud.customerDepth = 0;
 
     return hud;
@@ -76,12 +72,12 @@ export function showHud(game) {
 }
 
 export function setScore(game) {
-    setText(getField(game, "txt_score"), game.score);
+    getField(game, "txt_score")?.setText(game.score);
 }
 
 export function setComboMeter(game) {
     if(game.mode === NORMAL) {
-        gotoAndStop(getField(game, "combometer"), Math.min(game.combo, MAX_COMBO) + 1);
+        getField(game, "combometer")?.gotoAndStop(Math.min(game.combo, MAX_COMBO) + 1);
     }
 }
 
@@ -91,7 +87,7 @@ export function setDamageMeter(game) {
     }
 
     game.health = Math.max(0, Math.min(MAX_HEALTH, game.health));
-    gotoAndStop(getField(game, "damagemeter"), Math.floor(game.health));
+    getField(game, "damagemeter")?.gotoAndStop(Math.floor(game.health));
 }
 
 function updateTime(game) {
@@ -100,7 +96,7 @@ function updateTime(game) {
     const total = Math.floor(frames / FPS);
     const minutes = Math.floor(total / 60);
     const seconds = total % 60;
-    setText(getField(game, "txt_time"), `${minutes}:${String(seconds).padStart(2, "0")}`);
+    getField(game, "txt_time")?.setText(`${minutes}:${String(seconds).padStart(2, "0")}`);
 
     if(isNormal && total < 10) {
         warnTime(game, seconds);
@@ -111,8 +107,8 @@ function warnTime(game, seconds) {
     const { hud } = game;
     if(!hud.isLow) {
         hud.isLow = true;
-        gotoAndStop(getField(game, "clock"), "blink");
-        setTextColor(getField(game, "txt_time"), LOW_TIME_COLOR);
+        getField(game, "clock")?.gotoAndStop("blink");
+        getField(game, "txt_time")?.setTextColor(LOW_TIME_COLOR);
     }
 
     if(seconds <= 5 && hud.lastChime !== seconds) {
@@ -121,18 +117,16 @@ function warnTime(game, seconds) {
     }
 }
 
-// recipe cards
-
-function showCard(game, idx, label) {
-    const card = getField(game, `fruit${idx + 1}`);
-    gotoAndStop(getArt(card, 1), label);
+function showCard(game, position, label) {
+    const card = getField(game, `fruit${position + 1}`);
+    getArt(card, 1)?.gotoAndStop(label);
 
     return card;
 }
 
 export function showRecipe(game) {
     for(let i = 0; i < CARDS; i++) {
-        gotoAndStop(getField(game, `fruit${i + 1}`), game.recipe[i] ?? "hide");
+        getField(game, `fruit${i + 1}`).gotoAndStop(game.recipe[i] ?? "hide");
         showCard(game, i, "empty");
     }
 
@@ -140,22 +134,19 @@ export function showRecipe(game) {
 }
 
 export function showCurrentCard(game) {
-    swapToDepth(showCard(game, game.ingredient, "current"), ++game.depth);
+    showCard(game, game.ingredient, "current")?.setLayer(++game.depth);
 }
 
 export function showFullCard(game) {
     showCard(game, game.ingredient, "full");
 }
 
-// customers
-
-export function addCustomer(game, recipe) {
+export function addCustomer(game, name) {
     const { hud } = game;
-    const main = SPECIAL_CUSTOMERS[recipe] ?? "penguin";
     const customer = addItem(game, hud.customers, "CustomerMC", { x: 52, y: 430, sub: "approach", subChanged: true, update: updateCustomer });
-    swapToDepth(customer.clip, --hud.customerDepth);
-    gotoAndStop(customer.clip, main);
-    if(main === "penguin") {
+    customer.clip.setLayer(--hud.customerDepth);
+    customer.clip.gotoAndStop(name);
+    if(name === "penguin") {
         customer.clip.bodyColor = CUSTOMER_COLORS[random(CUSTOMER_COLORS.length)];
     }
 

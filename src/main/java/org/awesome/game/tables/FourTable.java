@@ -1,6 +1,7 @@
 package org.awesome.game.tables;
 
-import java.util.ArrayList;
+import org.awesome.game.world.Server;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -8,26 +9,20 @@ import java.util.Map;
 public class FourTable extends Table {
     private static final int WIDTH = 7;
     private static final int HEIGHT = 6;
-    private static final int[][] LINES = { { 0, 1 }, { 1, 0 }, { 1, 1 }, { -1, 1 } };
+    private static final int COINS_TO_WIN = 4;
+    private static final int[][] DIRECTIONS = { { 0, 1 }, { 1, 0 }, { 1, 1 }, { -1, 1 } };
 
     private final int[][] board = new int[WIDTH][HEIGHT];
     private Map<String, Object> result;
     private int winner = -1;
 
-    public FourTable(int id, String room) {
-        super(id, room);
+    public FourTable(Server server, int id, String room) {
+        super(server, id, room);
     }
 
     @Override
     public List<Integer> getBoard() {
-        List<Integer> ret = new ArrayList<>();
-        for(int[] column : board) {
-            for(int cell : column) {
-                ret.add(cell);
-            }
-        }
-
-        return ret;
+        return flatten(board);
     }
 
     @Override
@@ -47,13 +42,12 @@ public class FourTable extends Table {
 
         board[column][row] = seat + 1;
         turn = 1 - turn;
-        boolean win = isWin(column, row);
-        if(win) {
+        if(isWin(column, row)) {
             winner = seat;
         }
 
-        if(win || isFull()) {
-            result = Map.of("draw", !win);
+        if(winner >= 0 || isFull()) {
+            result = Map.of("draw", winner < 0);
         }
 
         return Map.of("seat", seat, "x", column, "y", row);
@@ -66,27 +60,13 @@ public class FourTable extends Table {
 
     @Override
     public int[] getPayouts() {
-        return versusPayouts(winner);
+        return getWinnerPayouts(winner);
     }
 
     private boolean isWin(int x, int y) {
-        int coin = board[x][y];
-        for(int[] line : LINES) {
-            int dx = line[0];
-            int dy = line[1];
-            int sx = x;
-            int sy = y;
-            while(isCoin(sx - dx, sy - dy, coin)) {
-                sx -= dx;
-                sy -= dy;
-            }
-
-            int len = 1;
-            while(isCoin(sx + dx * len, sy + dy * len, coin)) {
-                len++;
-            }
-
-            if(len >= 4) {
+        for(int[] direction : DIRECTIONS) {
+            int coins = 1 + countCoins(x, y, direction[0], direction[1]) + countCoins(x, y, -direction[0], -direction[1]);
+            if(coins >= COINS_TO_WIN) {
                 return true;
             }
         }
@@ -94,22 +74,21 @@ public class FourTable extends Table {
         return false;
     }
 
-    private boolean isFull() {
-        for(int[] column : board) {
-            if(column[0] == 0) {
-                return false;
-            }
+    private int countCoins(int x, int y, int stepX, int stepY) {
+        int coins = 0;
+        while(isCoin(x + stepX * (coins + 1), y + stepY * (coins + 1), board[x][y])) {
+            coins++;
         }
 
-        return true;
+        return coins;
     }
 
     private boolean isCoin(int x, int y, int coin) {
-        if(x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT) {
-            return false;
-        }
+        return x >= 0 && y >= 0 && x < WIDTH && y < HEIGHT && board[x][y] == coin;
+    }
 
-        return board[x][y] == coin;
+    private boolean isFull() {
+        return Arrays.stream(board).noneMatch(column -> column[0] == 0);
     }
 
     @Override

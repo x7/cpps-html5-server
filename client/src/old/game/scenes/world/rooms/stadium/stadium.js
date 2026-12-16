@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_ROOM_STADIUM, SCENE_ROOM_SNOW_FORTS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
@@ -501,7 +502,7 @@ export class StadiumScene extends RoomScene {
 		// stadiumWalkingTrigger
 		const stadiumWalkingTrigger = this.add.image(768.5, 480, "stadium_walking_trigger");
 		stadiumWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 768.5, 480, "stadium_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 768.5, 480, "stadium_walking_trigger");
 
 		// stadiumFortsExit
 		const stadiumFortsExit = this.add.image(719.5731, 132.2028, "stadium", "DefineSprite_299");

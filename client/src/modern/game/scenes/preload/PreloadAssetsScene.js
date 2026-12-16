@@ -18,10 +18,6 @@ export class PreloadAssetsScene extends BaseScene {
         super(SceneNames.SCENE_PRELOAD_ASSETS);
     }
 
-    init(data) {
-        super.init(data);
-    }
-
     preloadContent() {
         this.assetManager.load({
 			"scene": this,
@@ -52,44 +48,32 @@ export class PreloadAssetsScene extends BaseScene {
         });
 
         const inlineJsons = [
-            ["penguin-animations", penguinAnimations],
             ["error-json", errorsJson],
             ["audio-json", audioJson],
             ["emoji-json", emojisJson],
             ["safe-chat-json", safeChatJson]
         ];
         for(const [name, data] of inlineJsons) {
-            if(!this.cache.json.exists(name)) {
-                this.cache.json.add(name, data);
-            }
-
+            this.cache.json.add(name, data);
             this.assetManager.loadedAssets.add(name);
         }
     }
 
     createContent() {
-        const penguinAnimations = this.cache.json.get("penguin-animations");
-
-        for(const animation of Object.entries(penguinAnimations)) {
-            const mainKey = animation[0];
-
-            if(animation[1] == null) {
-                return;
-            }
-
-            for(const animationInner of animation[1]) {
+        for(const [mainKey, animations] of Object.entries(penguinAnimations)) {
+            for(const animation of animations) {
                 createAnimation({
                     "scene": this,
                     "logicalAnimationKey": mainKey,
-                    "phaserAnimationKey": animationInner.animation_key,
-                    "textureKey": animationInner.parent_key,
-                    "framePrefix": animationInner.frame_parent,
-                    "frames": animationInner.frames,
-                    "frame_ranges": animationInner.frame_ranges,
-                    "frame_ranges_start": animationInner.frame_ranges_start,
-                    "frame_ranges_end": animationInner.frame_ranges_end,
-                    "frameRate": animationInner.frame_rate,
-                    "repeat": animationInner.repeat
+                    "phaserAnimationKey": animation.animation_key,
+                    "textureKey": animation.parent_key,
+                    "framePrefix": animation.frame_parent,
+                    "frames": animation.frames,
+                    "frame_ranges": animation.frame_ranges,
+                    "frame_ranges_start": animation.frame_ranges_start,
+                    "frame_ranges_end": animation.frame_ranges_end,
+                    "frameRate": animation.frame_rate,
+                    "repeat": animation.repeat
                 });
             }
         }
@@ -97,7 +81,7 @@ export class PreloadAssetsScene extends BaseScene {
         displayLoading(SceneNames.SCENE_PRELOAD_ASSETS, "Loading Assets");
 
         // Preload every single scene so its ready to be used for future use (saves loading time)
-        for (const [key, value] of Object.entries(SceneNames)) {
+        for(const [key, value] of Object.entries(SceneNames)) {
             if(!key.toLowerCase().startsWith("scene") || !value.toLowerCase().endsWith("scene")) {
                 continue;
             }
@@ -110,17 +94,13 @@ export class PreloadAssetsScene extends BaseScene {
         }
 
         // Then call a timed event to load the start screen scene
-        this.removeLoading = this.time.addEvent({
-            delay: 1000,
-            callback: () => {
-                removeLoading({
-                    "currentScene": SceneNames.SCENE_PRELOAD_ASSETS,
-                    "goToScene": SceneNames.SCENE_START_SCREEN,
-                    "goToSceneText": "Loading Start",
-                    "callback": null
-                });
-                this.time.removeEvent(this.removeLoading);
-            }
+        this.time.delayedCall(1000, () => {
+            removeLoading({
+                "currentScene": SceneNames.SCENE_PRELOAD_ASSETS,
+                "goToScene": SceneNames.SCENE_START_SCREEN,
+                "goToSceneText": "Loading Start",
+                "callback": null
+            });
         });
     }
 }

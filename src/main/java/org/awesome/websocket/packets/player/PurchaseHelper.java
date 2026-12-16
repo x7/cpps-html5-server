@@ -1,19 +1,34 @@
 package org.awesome.websocket.packets.player;
 
+import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.awesome.websocket.packets.Packet;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.IntSupplier;
 
 public class PurchaseHelper {
-    public static Map<String, Object> createResponse(ErrorKey errorKey, Map<String, Object> item, int coins) {
+    public static Map<String, Object> buy(Packet packet, PenguinData penguin, ErrorKey error, Map<String, Object> item, IntSupplier purchase) {
+        if(error != null || !packet.isTrue("confirm")) {
+            return createResponse(error, item, penguin.getCoins(), false);
+        }
+
+        int coins = purchase.getAsInt();
+        if(coins < 0) {
+            return createResponse(ErrorKey.NOT_ENOUGH_COINS, item, penguin.getCoins(), false);
+        }
+
+        return createResponse(null, item, coins, true);
+    }
+
+    private static Map<String, Object> createResponse(ErrorKey error, Map<String, Object> item, int coins, boolean bought) {
         Map<String, Object> response = new HashMap<>();
-        response.put("success", errorKey == null);
-        response.put("bought", false);
+        response.put("success", error == null);
+        response.put("bought", bought);
         response.put("coins", coins);
-        if(errorKey != null) {
-            response.put("errorKey", errorKey.getKey());
+        if(error != null) {
+            response.put("errorKey", error.getKey());
         }
 
         if(item != null) {
@@ -21,9 +36,5 @@ public class PurchaseHelper {
         }
 
         return response;
-    }
-
-    public static void send(SimpMessagingTemplate messagingTemplate, String username, String queue, Map<String, Object> response) {
-        messagingTemplate.convertAndSendToUser(username, queue, response);
     }
 }

@@ -1,5 +1,5 @@
 import { advanceTick, getLoopFrame } from "../../../shared/game/penguin/frameHelper";
-import { loadClothingTexture } from "../penguin/penguinClothing";
+import { loadClothingTexture } from "../../../shared/game/penguin/clothingHelper.js";
 import { getPuffleColour, getPuffleTexture, loadPuffleData, loadPuffleSprite } from "./puffleHelper";
 import { showPuffleRadialMenu } from "../scenes/interfaces/puffle/radialMenuHelper";
 
@@ -170,14 +170,14 @@ export class WalkingPuffle {
             const dug = data[this.colour];
             const icon = this.createIcon(scene, dig.icon);
             let noticed = false;
-            this.playClip("dig", `${dig.treasure};`, dug.length, (idx, length, stage) => {
-                placeIcon(icon, dug.items[idx - 1]);
+            this.playClip("dig", `${dig.treasure};`, dug.length, (index, length, stage) => {
+                placeIcon(icon, dug.items[index - 1]);
                 if(icon != null) {
                     stage.add(icon);
                     stage.bringToTop(icon);
                 }
 
-                if(idx !== length - this.coinsEnd) {
+                if(index !== length - this.coinsEnd) {
                     return;
                 }
 
@@ -206,7 +206,8 @@ export class WalkingPuffle {
         const image = scene.add.image(0, 0, "__DEFAULT");
         image.visible = false;
         image.iconScale = icon.scale;
-        image.iconShift = icon.shift;
+        image.offsetX = icon.offsetX;
+        image.offsetY = icon.offsetY;
         loadClothingTexture(scene, icon.key, icon.url, icon.path, () => {
             if(image.active) {
                 image.setTexture(icon.key, icon.frame);
@@ -242,7 +243,7 @@ export class WalkingPuffle {
 
             const clip = { stage, callback, done: false, endsAt: Date.now() + length * this.frameTime };
             stage.once("destroy", () => completeClip(clip));
-            clip.timer = playFrames(sprite, name, length, this.frameTime, (idx) => onFrame?.(idx, length, stage), () => this.finishClip(clip));
+            clip.timer = playFrames(sprite, name, length, this.frameTime, (index) => onFrame?.(index, length, stage), () => this.finishClip(clip));
             this.clip = clip;
             this.busyUntil = clip.endsAt;
             this.sync();
@@ -295,8 +296,8 @@ export class WalkingPuffle {
         text.setOrigin(0.5, 0);
         text.visible = false;
 
-        this.playFx(effect, 0, 0, "coins", () => effect.destroy(), (idx) => {
-            text.visible = idx >= this.coinsFrom;
+        this.playFx(effect, 0, 0, "coins", () => effect.destroy(), (index) => {
+            text.visible = index >= this.coinsFrom;
         });
         effect.add(text);
     }
@@ -376,36 +377,37 @@ function showClipFrame(sprite, frame) {
     }
 }
 
-function placeIcon(icon, offset) {
+function placeIcon(icon, matrix) {
     if(icon == null) {
         return;
     }
 
-    icon.visible = offset != null && icon.texture.key !== "__DEFAULT";
-    if(offset == null) {
+    icon.visible = matrix != null && icon.texture.key !== "__DEFAULT";
+    if(matrix == null) {
         return;
     }
 
-    const [shiftX, shiftY] = icon.iconShift;
-    icon.setPosition(offset[4] + 10 * (offset[0] * shiftX + offset[2] * shiftY), offset[5] + 10 * (offset[1] * shiftX + offset[3] * shiftY));
-    icon.setScale(offset[0] * icon.iconScale, offset[3] * icon.iconScale);
+    const [scaleX, skewY, skewX, scaleY, x, y] = matrix;
+    icon.x = x + scaleX * icon.offsetX + skewX * icon.offsetY;
+    icon.y = y + skewY * icon.offsetX + scaleY * icon.offsetY;
+    icon.setScale(scaleX * icon.iconScale, scaleY * icon.iconScale);
 }
 
 function playFrames(sprite, name, length, delay, onFrame, callback, still) {
-    let idx = 0;
+    let index = 0;
     const timer = sprite.scene.time.addEvent({
         delay: delay,
         loop: true,
         callback: () => {
-            idx += 1;
-            if(idx > length || !sprite.active) {
+            index += 1;
+            if(index > length || !sprite.active) {
                 timer.remove();
                 callback();
                 return;
             }
 
-            showClipFrame(sprite, `${name}${still ?? idx}`);
-            onFrame?.(idx);
+            showClipFrame(sprite, `${name}${still ?? index}`);
+            onFrame?.(index);
         }
     });
 

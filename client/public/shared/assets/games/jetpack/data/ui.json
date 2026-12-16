@@ -1,1 +1,227 @@
-{"width":1520,"height":960,"frameRate":24,"stageScale":2,"background":"#0181b7","commonGroups":["common"],"music":{"prefix":"time","path":[1,2,4,4,2,2,5,6,5,6,2,4,4,5,6,5,7,8],"volume":0.5},"sounds":{"1upSound":"1upSound.mp3","coinSound":"coinSound.mp3","dingSound":"dingSound.mp3","explosionSound":"explosionSound.mp3","fuelSound":"fuelSound.mp3","rocketSound":"rocketSound.mp3","sound292":"sound292.mp3","sound298":"sound298.mp3","sound322":"sound322.mp3","sound341":"sound341.mp3","sound362":"sound362.mp3","sound378":"sound378.mp3","sound381":"sound381.mp3","sound408":"sound408.mp3","sound411":"sound411.mp3","sound427":"sound427.mp3","thumpSound":"thumpSound.mp3","time1":"time1.mp3","time2":"time2.mp3","time4":"time4.mp3","time5":"time5.mp3","time6":"time6.mp3","time7":"time7.mp3","time8":"time8.mp3","tingSound":"tingSound.mp3","toonHitSound":"toonHitSound.mp3","warningSound":"warningSound.mp3"},"fonts":["cpBurbankSmallBold","cpBurbankBgWdBold","cpCCComicrazy","cpCCComicrazyBoldItal","cpGeorgiaBold"],"strings":{"help_title":"Basic Flight Instructions","help_controls_title":"To Move","help_goodstuff_title":"Good Stuff","help_badstuff_title":"Bad Stuff","help_landing_title":"Landing","help_controls_content":"Use your arrow keys to control the jet pack.","help_goodstuff_content":"Collect these items for extra fuel and jet packs.","help_badstuff_content":"Watch out for obstacles like anvils and coffee bags.","help_landing_content":"Complete each level by flying onto a landing pad.","game_1UP":"1-UP","game_ready":"Ready","game_go":"Go!","game_fuel_low":"Fuel Low","game_fuel_empty":"Fuel Empty!","menu_start":"Start","menu_instructions":"Instructions","menu_level":"Level","menu_loading":"Loading...","menu_loaded":"Loaded","menu_game_over":"Game Over","menu_level_complete":"Level Complete","menu_game_complete":"Game Complete","menu_coins_collected":"Coins Collected","menu_extra_fuel":"Fuel Bonus","menu_coins_total":"Total Coins","menu_bonus_text1":"Congratulations! You are a highly skilled pilot.","menu_bonus_text2":"For your extraordinary skill you have been rewarded a %0 coin bonus!","menu_quit":"Quit","menu_finish":"Finish","menu_continue":"Continue"},"levelStarts":[{"playerx":165,"playery":715,"clouds":true,"levelFuel":5},{"playerx":710,"playery":2180,"clouds":true,"levelFuel":4},{"playerx":730,"playery":3380,"clouds":true,"levelFuel":5},{"playerx":235,"playery":1320,"clouds":false,"levelFuel":8},{"playerx":225,"playery":360,"clouds":false,"levelFuel":4}],"grid":{"tileSize":80,"vistx":11,"visty":7,"tileSize2":480,"vistx2":3,"visty2":2,"screenx":760,"screeny":480},"flight":{"playerAlive":true,"cloudSpeed":0,"startGravity":4,"maxGravity":13,"gravity":0,"rotationSpeed":4,"throttleUp":1,"throttleDown":2,"throttleOn":false,"upSpeed":0,"maxUp":14,"maxDown":-3,"fuelTank":100,"fuelUse":0.06,"fuelEmpty":false,"fuelUp":50,"xSpeed":0,"maxSpeed":13,"minSpeed":0,"block":false,"invisible":false,"landing":true,"landed":true,"yMove":0,"messagePlaying":false,"hitTop":false,"hitBottom":false,"hitRight":false,"hitLeft":false,"fuelCollected":0},"puffle":{"currentTime":0,"dt_global":0,"updateInterval_vector":500,"puffle_lastUpdate":0,"dt_vector":0,"updateInterval_art":4000,"puffleArt_lastUpdate":0,"dt_art":0,"puffle_anim":"","puffle_leash":200,"puffle_speedBounds":{"min":5,"max":15,"catchup":20},"puffle_breadCrumb":{"x":0.0,"y":0.0},"puffle_vector":{"dx":0,"dy":0,"scalar":0},"puffle_udx":0,"puffle_acceleration":{"x":0,"y":0,"steps":10},"current_step":0,"puffle_isCollecting":false,"puffle_targetTile":{"a":0,"b":0},"puffle_currentTile":{"a":0,"b":0},"puffle_tileSearch":{"x":3,"y":3}},"totals":{"lives":4,"fuel":26,"gameCoins":650},"winds":{"6":-8,"7":8,"10":-8,"11":8},"clearedTiles":{"2":{"frame":1,"link":1},"3":{"frame":1,"link":1},"4":{"frame":1,"link":1},"5":{"frame":1,"link":1},"10":{"frame":6,"link":6},"11":{"frame":6,"link":7}},"stamps":{"levelFuel":[38,41,42,43,44]},"crashes":[{"level":[1,1],"from":-1000,"to":5,"plain":1,"puffle":4},{"level":[1,1],"from":5,"to":15,"plain":1,"puffle":4},{"level":[1,1],"from":15,"to":1000,"plain":1,"puffle":5},{"level":[2,2],"from":-1000,"to":5,"plain":1,"puffle":5},{"level":[2,2],"from":5,"to":17,"plain":1,"puffle":5},{"level":[2,2],"from":17,"to":1000,"plain":1,"puffle":5},{"level":[3,3],"from":-1000,"to":3,"plain":1,"puffle":6},{"level":[3,3],"from":3,"to":4,"plain":1,"puffle":6,"stamp":40},{"level":[3,3],"from":4,"to":9,"plain":1,"puffle":6},{"level":[3,3],"from":9,"to":18,"plain":2,"puffle":7},{"level":[3,3],"from":18,"to":1000,"plain":1,"puffle":6},{"level":[4,1000],"from":-1000,"to":1000,"plain":3,"puffle":9}]}
+{
+    "width": 1520,
+    "height": 960,
+    "frameRate": 24,
+    "stageScale": 2,
+    "background": "#0181b7",
+    "commonGroups": [
+        "common"
+    ],
+    "music": {
+        "prefix": "time",
+        "path": [
+            1,
+            2,
+            4,
+            4,
+            2,
+            2,
+            5,
+            6,
+            5,
+            6,
+            2,
+            4,
+            4,
+            5,
+            6,
+            5,
+            7,
+            8
+        ],
+        "volume": 0.5
+    },
+    "sounds": {
+        "1upSound": "1upSound.mp3",
+        "coinSound": "coinSound.mp3",
+        "dingSound": "dingSound.mp3",
+        "explosionSound": "explosionSound.mp3",
+        "fuelSound": "fuelSound.mp3",
+        "rocketSound": "rocketSound.mp3",
+        "sound292": "sound292.mp3",
+        "sound298": "sound298.mp3",
+        "sound322": "sound322.mp3",
+        "sound341": "sound341.mp3",
+        "sound362": "sound362.mp3",
+        "sound378": "sound378.mp3",
+        "sound381": "sound381.mp3",
+        "sound408": "sound408.mp3",
+        "sound411": "sound411.mp3",
+        "sound427": "sound427.mp3",
+        "thumpSound": "thumpSound.mp3",
+        "time1": "time1.mp3",
+        "time2": "time2.mp3",
+        "time4": "time4.mp3",
+        "time5": "time5.mp3",
+        "time6": "time6.mp3",
+        "time7": "time7.mp3",
+        "time8": "time8.mp3",
+        "tingSound": "tingSound.mp3",
+        "toonHitSound": "toonHitSound.mp3",
+        "warningSound": "warningSound.mp3"
+    },
+    "fonts": [
+        "cpBurbankSmallBold",
+        "cpBurbankBgWdBold",
+        "cpCCComicrazy",
+        "cpCCComicrazyBoldItal",
+        "cpGeorgiaBold"
+    ],
+    "strings": {
+        "help_title": "Basic Flight Instructions",
+        "help_controls_title": "To Move",
+        "help_goodstuff_title": "Good Stuff",
+        "help_badstuff_title": "Bad Stuff",
+        "help_landing_title": "Landing",
+        "help_controls_content": "Use your arrow keys to control the jet pack.",
+        "help_goodstuff_content": "Collect these items for extra fuel and jet packs.",
+        "help_badstuff_content": "Watch out for obstacles like anvils and coffee bags.",
+        "help_landing_content": "Complete each level by flying onto a landing pad.",
+        "game_1UP": "1-UP",
+        "game_ready": "Ready",
+        "game_go": "Go!",
+        "game_fuel_low": "Fuel Low",
+        "game_fuel_empty": "Fuel Empty!",
+        "menu_start": "Start",
+        "menu_instructions": "Instructions",
+        "menu_level": "Level",
+        "menu_loading": "Loading...",
+        "menu_loaded": "Loaded",
+        "menu_game_over": "Game Over",
+        "menu_level_complete": "Level Complete",
+        "menu_game_complete": "Game Complete",
+        "menu_coins_collected": "Coins Collected",
+        "menu_extra_fuel": "Fuel Bonus",
+        "menu_coins_total": "Total Coins",
+        "menu_bonus_text1": "Congratulations! You are a highly skilled pilot.",
+        "menu_bonus_text2": "For your extraordinary skill you have been rewarded a %0 coin bonus!",
+        "menu_quit": "Quit",
+        "menu_finish": "Finish",
+        "menu_continue": "Continue"
+    },
+    "levelStarts": [
+        {
+            "playerx": 165,
+            "playery": 715,
+            "clouds": true,
+            "levelFuel": 5
+        },
+        {
+            "playerx": 710,
+            "playery": 2180,
+            "clouds": true,
+            "levelFuel": 4
+        },
+        {
+            "playerx": 730,
+            "playery": 3380,
+            "clouds": true,
+            "levelFuel": 5
+        },
+        {
+            "playerx": 235,
+            "playery": 1320,
+            "clouds": false,
+            "levelFuel": 8
+        },
+        {
+            "playerx": 225,
+            "playery": 360,
+            "clouds": false,
+            "levelFuel": 4
+        }
+    ],
+    "grid": {
+        "tileSize": 80,
+        "vistx": 11,
+        "visty": 7,
+        "tileSize2": 480,
+        "vistx2": 3,
+        "visty2": 2,
+        "screenx": 760,
+        "screeny": 480
+    },
+    "flight": {
+        "playerAlive": true,
+        "cloudSpeed": 0,
+        "startGravity": 4,
+        "maxGravity": 13,
+        "gravity": 0,
+        "rotationSpeed": 4,
+        "throttleUp": 1,
+        "throttleDown": 2,
+        "throttleOn": false,
+        "upSpeed": 0,
+        "maxUp": 14,
+        "maxDown": -3,
+        "fuelTank": 100,
+        "fuelUse": 0.06,
+        "fuelEmpty": false,
+        "fuelUp": 50,
+        "xSpeed": 0,
+        "maxSpeed": 13,
+        "minSpeed": 0,
+        "block": false,
+        "invisible": false,
+        "landing": true,
+        "landed": true,
+        "yMove": 0,
+        "messagePlaying": false,
+        "hitTop": false,
+        "hitBottom": false,
+        "hitRight": false,
+        "hitLeft": false,
+        "fuelCollected": 0
+    },
+    "puffle": {
+        "currentTime": 0,
+        "dt_global": 0,
+        "updateInterval_vector": 500,
+        "puffle_lastUpdate": 0,
+        "dt_vector": 0,
+        "updateInterval_art": 4000,
+        "puffleArt_lastUpdate": 0,
+        "dt_art": 0,
+        "puffle_anim": "",
+        "puffle_leash": 200,
+        "puffle_speedBounds": {
+            "min": 5,
+            "max": 15,
+            "catchup": 20
+        },
+        "puffle_breadCrumb": {
+            "x": 0.0,
+            "y": 0.0
+        },
+        "puffle_vector": {
+            "dx": 0,
+            "dy": 0,
+            "scalar": 0
+        },
+        "puffle_udx": 0,
+        "puffle_acceleration": {
+            "x": 0,
+            "y": 0,
+            "steps": 10
+        },
+        "current_step": 0,
+        "puffle_isCollecting": false,
+        "puffle_targetTile": {
+            "a": 0,
+            "b": 0
+        },
+        "puffle_currentTile": {
+            "a": 0,
+            "b": 0
+        },
+        "puffle_tileSearch": {
+            "x": 3,
+            "y": 3
+        }
+    },
+    "totals": {
+        "lives": 4,
+        "fuel": 26,
+        "gameCoins": 650
+    }
+}

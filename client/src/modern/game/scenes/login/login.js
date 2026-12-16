@@ -3,7 +3,7 @@ import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../shared/animations/animations.js';
 import { addButtonStates, addHoverAnimation } from '../../../../shared/game/scenes/buttonHelper.js';
 import { showFirstView, showNewPlayer, forgetPenguin, dropSavedToken } from '../../../../shared/game/login/savedPenguinViews.js';
-import { login, goToStart, SAVED_CLIENT } from './loginHelper.js';
+import { login, goToStart, updatePassword, SAVED_CLIENT } from './loginHelper.js';
 import { SCENE_LOGIN, SCENE_LOGIN_SHARED_DEVICE, SCENE_REGISTER } from '../sceneNames.js';
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 
@@ -206,28 +206,27 @@ export class LoginScene extends BaseScene {
 
 		// Dom elements events start here
 		this.penguinInput.node.addEventListener("keydown", (event) => {
-			if(event.key == "Enter" || event.key == "Tab") {
+			if(event.key === "Enter" || event.key === "Tab") {
 				event.preventDefault();
 				this.passwordInput.node.focus();
 			}
 		});
 
 		this.passwordInput.node.addEventListener("keydown", async (event) => {
-			if(event.key == "Tab") {
+			if(event.key === "Tab") {
 				event.preventDefault();
 				this.penguinInput.node.focus();
 				return;
 			}
 
-			if(event.key == "Enter") {
+			if(event.key === "Enter") {
 				event.preventDefault();
 				await login({ username: this.username, password: this.password, scene: this });
 			}
 		});
 
 		this.penguinInput.node.addEventListener("input", (event) => {
-			const input = event.target.value;
-			this.username = input;
+			this.username = event.target.value;
 		});
 
 		this.passwordInput.node.addEventListener("beforeinput", () => {
@@ -236,34 +235,7 @@ export class LoginScene extends BaseScene {
 
 		this.hiddenPassword = "";
 		this.passwordInput.node.addEventListener("input", (event) => {
-			const input = event.target.value;
-			const inputType = event.inputType;
-
-			if(input.length == 0) {
-				this.password = "";
-				return;
-			}
-
-			if(input.length > 1) {
-				if(inputType == "insertText") {
-					const lastCharacter = input.split('')[input.length - 1];
-					this.password = this.password + lastCharacter;
-				} else {
-					this.password = this.password.slice(0, -1)
-				}
-			} else {
-				this.password = input;
-			}
-
-			if(input.length < this.hiddenPassword.length) {
-				this.hiddenPassword = this.hiddenPassword.slice(0, input.length);
-			}
-
-			if(input.length > this.hiddenPassword.length) {
-				this.hiddenPassword += "*".repeat(input.length - this.hiddenPassword.length);
-			}
-
-			this.passwordInput.node.value = this.hiddenPassword;
+			updatePassword(this, event);
 		});
 		// Dom elements events end here
 

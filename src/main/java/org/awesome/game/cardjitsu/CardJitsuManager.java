@@ -7,145 +7,112 @@ import org.awesome.dto.ItemData;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.world.GameWorld;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.awesome.websocket.Messenger;
 
 import java.util.ArrayList;
-import java.util.EnumMap;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class CardJitsuManager {
-    private static final String QUEUE = "/queue/card_jitsu";
     public static final String SENSEI_NAME = "Sensei";
     public static final int SENSEI_COLOR = 14;
     private static final int SENSEI_RANK = 10;
 
-    private static final Map<GameWorld, Map<String, CardGame>> games = new EnumMap<>(GameWorld.class);
+    private static final Map<String, CardGame> games = new HashMap<>();
 
-    static {
-        for(GameWorld world : GameWorld.values()) {
-            games.put(world, new HashMap<>());
-        }
+    public static synchronized void createGame(GameWorld world, List<Player> players) {
+        addGame(world, new CardGame(world, createPlayer(world, players.get(0), 0), createPlayer(world, players.get(1), 1)));
     }
 
-    public static synchronized void createGame(GameWorld world, List<Player> seated, SimpMessagingTemplate messagingTemplate) {
-        String schema = world.getSchema();
-        CardPlayer[] players = new CardPlayer[seated.size()];
-        for(int seat = 0; seat < seated.size(); seat++) {
-            players[seat] = cardPlayer(schema, seated.get(seat), seat);
-        }
-
-        addGame(world, new CardGame(players, schema, senderOf(world, messagingTemplate)));
-    }
-
-    public static synchronized void createSenseiGame(GameWorld world, Player player, SimpMessagingTemplate messagingTemplate) {
-        String schema = world.getSchema();
+    public static synchronized void createSenseiGame(GameWorld world, Player player) {
         CardPlayer sensei = new CardPlayer(SENSEI_NAME, SENSEI_NAME, -1, 0, SENSEI_COLOR, SENSEI_RANK, CardData.getAllCards());
         sensei.setReady();
-
-        CardPlayer[] players = { sensei, cardPlayer(schema, player, 1) };
-        addGame(world, new CardGame(players, schema, senderOf(world, messagingTemplate)));
+        addGame(world, new CardGame(world, sensei, createPlayer(world, player, 1)));
     }
 
-    private static CardPlayer cardPlayer(String schema, Player player, int seat) {
-        PenguinData data = PenguinOperations.getPenguinByUsername(schema, player.getUsername());
-        int rank = CardOperations.getNinja(schema, data.getId())[0];
+    private static CardPlayer createPlayer(GameWorld world, Player player, int seat) {
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), player.getUsername());
+        int rank = CardOperations.getNinja(world.getSchema(), penguin.getId())[0];
 
-        return new CardPlayer(player.getUsername(), player.getDisplayName(), data.getId(), seat, player.getColor(), rank, getDeck(schema, data.getId()));
+        return new CardPlayer(player.getUsername(), player.getDisplayName(), penguin.getId(), seat, player.getColor(), rank, getDeck(world.getSchema(), penguin.getId()));
     }
 
     private static void addGame(GameWorld world, CardGame game) {
         for(CardPlayer player : game.players()) {
             if(!player.isBot()) {
-                games.get(world).put(player.username(), game);
+                games.put(world.getUser(player.username()), game);
             }
         }
     }
 
-    private static CardGame.Sender senderOf(GameWorld world, SimpMessagingTemplate messagingTemplate) {
-        return (player, message) -> {
-            if(!player.isBot()) {
-                messagingTemplate.convertAndSendToUser(world.getUser(player.username()), QUEUE, message);
-            }
-        };
+    public static void send(GameWorld world, CardPlayer player, Map<String, Object> message) {
+        if(!player.isBot() && !player.hasLeft()) {
+            Messenger.sendToPlayer(world, player.username(), "card_jitsu", message);
+        }
     }
 
     public static synchronized boolean isPlaying(GameWorld world, String username) {
-        return games.get(world).containsKey(username);
+        return games.containsKey(world.getUser(username));
     }
 
-    public static List<Card> getDeck(String schema, int userId) {
-        Map<Integer, Integer> owned = giveStarterDeck(schema, userId);
+    private static List<Card> getDeck(String schema, int userId) {
         List<Card> deck = new ArrayList<>();
-        for(Map.Entry<Integer, Integer> entry : owned.entrySet()) {
-            Card card = CardData.getCard(entry.getKey());
-            for(int i = 0; card != null && i < entry.getValue(); i++) {
-                deck.add(card);
+        for(Map.Entry<Integer, Integer> ownedCard : getOrGiveCards(schema, userId).entrySet()) {
+            Card card = CardData.getCard(ownedCard.getKey());
+            if(card != null) {
+                deck.addAll(Collections.nCopies(ownedCard.getValue(), card));
             }
         }
 
         return deck;
     }
 
-    public static Map<Integer, Integer> giveStarterDeck(String schema, int userId) {
-        Map<Integer, Integer> owned = CardOperations.getCards(schema, userId);
-        if(!owned.isEmpty()) {
-            return owned;
+    public static Map<Integer, Integer> getOrGiveCards(String schema, int userId) {
+        Map<Integer, Integer> ownedCards = CardOperations.getCards(schema, userId);
+        if(!ownedCards.isEmpty()) {
+            return ownedCards;
         }
 
-        CardOperations.addCards(schema, userId, CardData.getStarterDeck());
-        ItemData deck = InventoryOperations.getItem(schema, CardData.STARTER_DECK);
-        if(deck != null) {
-            CardOperations.addItem(schema, userId, deck.id(), deck.type());
-        }
+        CardOperations.addCards(schema, userId, CardData.getStarterCards());
+        giveItem(schema, userId, CardData.STARTER_DECK);
 
         return CardOperations.getCards(schema, userId);
     }
 
-    public static synchronized void ready(GameWorld world, String username) {
-        CardGame game = games.get(world).get(username);
-        if(game == null) {
-            return;
+    static void giveItem(String schema, int userId, int itemId) {
+        ItemData item = InventoryOperations.getItem(schema, itemId);
+        if(item != null) {
+            InventoryOperations.addItem(schema, userId, item.id(), item.type());
         }
-
-        game.ready(game.getPlayer(username));
     }
 
-    public static synchronized void move(GameWorld world, String username, Map<String, Object> data) {
-        CardGame game = games.get(world).get(username);
+    public static synchronized void ready(GameWorld world, String username) {
+        CardGame game = games.get(world.getUser(username));
+        if(game != null) {
+            game.ready(game.getPlayer(username));
+        }
+    }
+
+    public static synchronized void move(GameWorld world, String username, String instruction, int value) {
+        CardGame game = games.get(world.getUser(username));
         if(game == null) {
             return;
         }
 
         CardPlayer player = game.getPlayer(username);
-        int value = ((Number) data.getOrDefault("value", 0)).intValue();
-        String instr = String.valueOf(data.get("instr"));
-        if(instr.equals("deal")) {
-            game.deal(player, value);
-            return;
-        }
-
-        if(instr.equals("pick")) {
-            game.pick(player, value);
-            return;
-        }
-
-        if(instr.equals("death")) {
-            game.suddenDeath(player);
+        switch(instruction) {
+            case "deal" -> game.deal(player, value);
+            case "pick" -> game.pick(player, value);
+            case "death" -> game.suddenDeath(player);
         }
     }
 
     public static synchronized void leave(GameWorld world, String username) {
-        CardGame game = games.get(world).remove(username);
-        if(game == null) {
-            return;
+        CardGame game = games.remove(world.getUser(username));
+        if(game != null) {
+            game.leave(game.getPlayer(username));
         }
-
-        game.leave(game.getPlayer(username));
-    }
-
-    public static void onDisconnect(GameWorld world, String username) {
-        leave(world, username);
     }
 }

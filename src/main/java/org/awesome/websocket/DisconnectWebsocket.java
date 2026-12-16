@@ -1,23 +1,22 @@
 package org.awesome.websocket;
 
-import org.springframework.stereotype.Service;
+import org.awesome.util.Logger;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.WebSocketSession;
 
-@Service
+import java.io.IOException;
+
 public class DisconnectWebsocket {
-    public boolean kickSession(String sessionId) {
+    public static void kickSession(String sessionId) {
         WebSocketSession session = WebSocketConfig.WS_SESSIONS.get(sessionId);
         if(session == null) {
-            return false;
+            return;
         }
 
         try {
             session.close(CloseStatus.NORMAL);
-            return true;
-        } catch (Exception e) {
-            System.out.println(e);
-            return false;
+        } catch(IOException error) {
+            Logger.error("Failed to kick session " + sessionId, error);
         }
     }
 }

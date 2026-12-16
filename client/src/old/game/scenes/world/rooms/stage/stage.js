@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_COSTUME, SCENE_CLOSEUP_FAIRY_FABLES, SCENE_INTERFACE_SCRIPT, SCENE_ROOM_PLAZA, SCENE_ROOM_STAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { playStageClip, playStagePuffle, toggleStageFish } from './stageHelper.js';
@@ -1071,7 +1072,7 @@ export class StageScene extends RoomScene {
 		// stageWalkingTrigger
 		const stageWalkingTrigger = this.add.image(748, 455.8, "stage_walking_trigger");
 		stageWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 748, 455.8, "stage_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 748, 455.8, "stage_walking_trigger");
 
 		// stagePlazaExit
 		const stagePlazaExit = this.add.image(74.2, 590.1, "stage", "DefineSprite_511");

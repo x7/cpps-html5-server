@@ -11,7 +11,7 @@ const PUFFLE_CARE = {
     cookie: { cost: 5, message: "Would you like to buy a Cookie for 5 coins?" }
 };
 
-const PUFFLE_ICONS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const PUFFLE_ICON_COUNT = 10;
 
 export function adoptPuffle(type) {
     sendAdoptPufflePacket(type, "", false);
@@ -29,7 +29,7 @@ export function showAdoptResult(packet) {
         return;
     }
 
-    const icon = PUFFLE_ICONS.includes(packet.type) ? packet.type : null;
+    const icon = packet.type < PUFFLE_ICON_COUNT ? packet.type : null;
     const message = `Would you like to adopt this puffle for 800 coins? ${getCoinsMessage()}`;
     showPrompt("shop", message, icon, () => showNamePrompt(packet.type, icon), "puffle");
 }

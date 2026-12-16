@@ -3,16 +3,11 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { sendGetNinjaPacket } from '../../../../network/packets/world/waddlePacket.js';
 import { SCENE_INTERFACE_NINJA_PROGRESS } from '../../sceneNames.js';
-import { createBook, openBook, preloadBook, setBookCards } from './ninjaProgressBook.js';
+import { createBook, preloadBook, setBookCards } from "./ninjaProgressBook.js";
 import { toCardList } from '../../../../../shared/game/scenes/games/cardjitsu/ninjaCards.js';
-
-const BELTS = ["white", "yellow", "orange", "green", "blue", "red", "purple", "brown", "black"];
-const BLACK_BELT = 9;
-const NO_BELT_ALPHA = 0.25;
+import { showBook, setNinjaLevel, NO_BELT_ALPHA, BAR } from "./ninjaProgressHelper.js";
 
 // progressBarClip, 100 frames, scaled 1.28 in the view
-const BAR = { x: 507.8, scale: 2.56, fillX: 518, fillY: 467, first: -198.3, end: 4.05, step: 202.35 / 99, textRight: 24.4 };
-
 // frame offsets from the atlas layout
 const LAYOUT = {
 	bar: { x: -552.6, y: 12.2 },
@@ -173,7 +168,7 @@ export class NinjaProgressScene extends BaseScene {
 
 		for(const button of [ninjaprogressViewCardsButton, ninjaprogressEmblemButton]) {
 			button.on("pointerup", () => {
-				this.showBook();
+				showBook(this);
 			});
 		}
 
@@ -216,39 +211,7 @@ export class NinjaProgressScene extends BaseScene {
 
 		this.totalCards.text = String(cards.length);
 		setBookCards(this.book, cards);
-		this.setNinjaLevel(packet.rank ?? 0, packet.progress ?? 0);
+		setNinjaLevel(this, packet.rank ?? 0, packet.progress ?? 0);
 		this.view.visible = true;
-	}
-
-	showBook() {
-		this.view.visible = false;
-		openBook(this.book, () => {
-			this.view.visible = true;
-		});
-	}
-
-	setNinjaLevel(rank, percent) {
-		this.currentBelt.alpha = rank > 0 ? 1 : NO_BELT_ALPHA;
-		this.currentBelt.setFrame("ninjaprogress/belt_" + BELTS[Math.max(rank, 1) - 1]);
-		this.nextBelt.setFrame("ninjaprogress/belt_" + BELTS[Math.min(rank, BLACK_BELT - 1)]);
-		this.setProgress(percent);
-
-		if(rank < BLACK_BELT) {
-			return;
-		}
-
-		for(const clip of [this.barTrack, this.barFill, this.percent, this.nextBelt, this.nextBeltLabel]) {
-			clip.visible = false;
-		}
-
-		this.blackBelt.visible = true;
-	}
-
-	// progressBarClip.gotoAndStop(percent), frame 0 stays on 1
-	setProgress(percent) {
-		const local = BAR.first + BAR.step * (Math.max(percent, 1) - 1);
-		this.barFill.x = BAR.fillX + (local - BAR.end) * BAR.scale;
-		this.percent.text = `${percent}%`;
-		this.percent.x = BAR.x + (BAR.textRight + local - BAR.first) * BAR.scale;
 	}
 }

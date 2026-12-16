@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS, SCENE_CLOSEUP_TREASURE_HUNT_HELP, SCENE_CLOSEUP_CORKBOARD } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { preloadTables } from '../../../../../../shared/game/tables/roomTables.js';
@@ -4156,7 +4157,7 @@ export class ShipQuartersScene extends RoomScene {
 		// shipquartersWalkingTrigger
 		const shipquartersWalkingTrigger = this.add.image(760, 480, "shipquarters_walking_trigger");
 		shipquartersWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "shipquarters_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "shipquarters_walking_trigger");
 
 		// shipquartersShipholdExit
 		const shipquartersShipholdExit = this.add.image(93.8, 389.2, "shipquarters", "DefineSprite_332");
@@ -4966,7 +4967,7 @@ export class ShipQuartersScene extends RoomScene {
 
 		setupTables(this, "old_shipquarters", { 300: shipquartersTable300, 301: shipquartersTable301, 302: shipquartersTable302, 303: shipquartersTable303, 304: shipquartersTable304, 305: shipquartersTable305, 306: shipquartersTable306, 307: shipquartersTable307 }, "treasurehunt");
 
-		this.playMusic("shipquarters_music");
+		playMusic(this, "shipquarters_music");
 
 		super.createContent(250, 450);
 	}

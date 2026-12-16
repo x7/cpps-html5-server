@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_DOJO_COURTYARD, SCENE_ROOM_FOREST, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_SCHOOL, SCENE_ROOM_SKATE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -355,7 +356,7 @@ export class MineShackScene extends RoomScene {
 		const mineShackSkateParkTrigger = this.add.image(1325, 502, "mineshack-hit-triggers", "mineShackSkateParkTrigger");
 		mineShackSkateParkTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "mine_shack_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "mine_shack_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([mineShackWalkingTrigger, () => {

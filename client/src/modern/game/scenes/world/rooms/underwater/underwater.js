@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_UNDERWATER } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -323,7 +324,7 @@ export class UnderwaterScene extends RoomScene {
 		const underwaterHiddenLakeTrigger = this.add.image(114, 343, "underwater-hit-triggers", "underwaterHiddenLakeTrigger");
 		underwaterHiddenLakeTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "underwater_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "underwater_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([underwaterWalkingTrigger, () => {

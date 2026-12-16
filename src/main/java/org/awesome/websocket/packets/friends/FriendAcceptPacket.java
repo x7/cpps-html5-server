@@ -5,45 +5,40 @@ import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.FriendOperations;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.FRIEND_ACCEPT, old = true, modern = true)
+@PacketInfo(packetType = PacketTypes.FRIEND_ACCEPT, old = true)
 public class FriendAcceptPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
+    public void handle(Packet packet) {
         FriendPacket friend = FriendPacket.fromPacket(packet);
-        if(friend == null) {
+        if(friend == null || !FriendOperations.takeRequest(friend.schema(), friend.userId(), friend.targetId())) {
             return;
         }
 
-        String requester = friend.target().getUsername();
-        if(!FriendOperations.takeRequest(friend.schema(), friend.userId(), friend.target().getId())) {
+        if(isFull(friend, friend.userId()) || isFull(friend, friend.targetId())) {
+            friend.reply("friend_error", Map.of("errorKey", ErrorKey.BUDDY_LIMIT.getKey()));
             return;
         }
 
-        if(isFull(friend, friend.userId()) || isFull(friend, friend.target().getId())) {
-            friend.send(messagingTemplate, friend.username(), "friend_error", Map.of("errorKey", ErrorKey.BUDDY_LIMIT.getKey()));
+        if(!FriendOperations.addFriend(friend.schema(), friend.userId(), friend.targetId())) {
             return;
         }
 
-        if(!FriendOperations.addFriend(friend.schema(), friend.userId(), friend.target().getId())) {
-            return;
-        }
+        FriendOperations.takeRequest(friend.schema(), friend.targetId(), friend.userId());
 
-        FriendOperations.takeRequest(friend.schema(), friend.target().getId(), friend.userId());
+        Map<String, Object> newFriend = FriendManager.createFriend(friend.world(), friend.username(), friend.targetName());
+        newFriend.put("accepted", false);
+        friend.reply("friend_add", newFriend);
 
-        Map<String, Object> added = FriendManager.createFriend(friend.world(), requester);
-        added.put("accepted", false);
-        friend.send(messagingTemplate, friend.username(), "friend_add", added);
-
-        Map<String, Object> accepted = FriendManager.createFriend(friend.world(), friend.username());
-        accepted.put("accepted", true);
-        friend.send(messagingTemplate, requester, "friend_add", accepted);
+        Map<String, Object> acceptedFriend = FriendManager.createFriend(friend.world(), friend.targetName(), friend.username());
+        acceptedFriend.put("accepted", true);
+        friend.sendToTarget("friend_add", acceptedFriend);
     }
 
     private boolean isFull(FriendPacket friend, int userId) {

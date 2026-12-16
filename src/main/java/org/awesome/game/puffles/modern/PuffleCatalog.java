@@ -3,28 +3,18 @@ package org.awesome.game.puffles.modern;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.util.JsonUtil;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
 public class PuffleCatalog {
-    private static final Path DATA = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "puffles.json");
-    private static JsonNode data = null;
-
-    private static synchronized JsonNode getData() {
-        if(data == null) {
-            data = JsonUtil.readJsonFile(DATA);
-        }
-
-        return data;
-    }
+    private static final JsonNode catalog = JsonUtil.readGameData("puffles.json");
 
     public static JsonNode getPuffle(int kind) {
-        return getData().path("puffles").get(String.valueOf(kind));
+        return catalog.path("puffles").get(String.valueOf(kind));
     }
 
     public static JsonNode getItem(int itemId) {
-        return getData().path("items").get(String.valueOf(itemId));
+        return catalog.path("items").get(String.valueOf(itemId));
     }
 
     public static int getFavouriteFood(int kind) {
@@ -35,12 +25,12 @@ public class PuffleCatalog {
         return getPuffle(kind).path("toy").asInt();
     }
 
-    public static List<Integer> getTreasure(String kind, int puffleKind) {
-        List<Integer> ret = new ArrayList<>();
-        for(JsonNode id : getData().path("treasure").path(kind).path(String.valueOf(puffleKind))) {
-            ret.add(id.asInt());
+    public static List<Integer> getTreasure(String treasureType, int puffleKind) {
+        List<Integer> itemIds = new ArrayList<>();
+        for(JsonNode itemId : catalog.path("treasure").path(treasureType).path(String.valueOf(puffleKind))) {
+            itemIds.add(itemId.asInt());
         }
 
-        return ret;
+        return itemIds;
     }
 }

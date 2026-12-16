@@ -2,10 +2,11 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class MailModal {
@@ -25,10 +26,7 @@ public class MailModal {
             CREATE INDEX IF NOT EXISTS mail_recipient ON mail (recipient_id);
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Table 'mail' is ready");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'mail' is ready");
     }
 }

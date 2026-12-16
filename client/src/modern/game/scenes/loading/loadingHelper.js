@@ -1,5 +1,5 @@
 import { getSceneManager } from "../../../main";
-import { showLoadingScene, hideLoadingScene, updateCurrentLoadingText } from "../../../../shared/game/scenes/loadingHelper.js";
+import { showLoadingScene, hideLoadingScene } from "../../../../shared/game/scenes/loadingHelper.js";
 
 let usedAnimations = [];
 
@@ -32,8 +32,4 @@ export function displayLoading(currentScene, text) {
 
 export function removeLoading(options) {
     hideLoadingScene(getSceneManager(), options);
-}
-
-export function updateLoadingText(text = "No loading text has been provided") {
-    updateCurrentLoadingText(getSceneManager(), text);
 }

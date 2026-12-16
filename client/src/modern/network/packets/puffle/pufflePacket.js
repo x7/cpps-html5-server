@@ -3,10 +3,12 @@ import { displayError } from "../../../game/scenes/error/errorHelper";
 import { refreshCoinTexts, showBuyPuffleItemPrompt, showPuffleItemBought } from "../../../game/scenes/prompt/buyItemHelper";
 import eventEmitter from "../../../util/eventEmitter";
 import { getOpenPlayerCard } from "../../../game/scenes/interfaces/playercard/playerCardHelper";
+import { refreshPaperDoll } from "../../../game/scenes/interfaces/playercard/playerCardDoll.js";
 import { PACKET_PUFFLE } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 import { getRoomPlayer, removeMyPuffle, setCareItems, setMyPuffles, updateMyPuffle } from "../../../game/puffles/puffleHelper";
-import { handlePuffleDig, handlePuffleTrick } from "../../../game/puffles/puffleTrickHelper";
+import { handlePuffleDig } from "../../../game/puffles/puffleDigHelper.js";
+import { handlePuffleTrick } from "../../../game/puffles/puffleTrickHelper";
 import { addRoomPuffle, getCareFrame, getOwnerPuffleScene, getPuffleRoomScene, removeRoomPuffle } from "../../../game/puffles/puffleRoomHelper";
 
 export function sendPufflePacket(action, data) {
@@ -165,7 +167,11 @@ function getRoomPuffle(packet) {
 
 function setPlayerPuffle(username, puffle) {
     getRoomPlayer(username)?.setPuffle(puffle);
-    getOpenPlayerCard(username)?.refreshPaperDoll();
+    const playerCard = getOpenPlayerCard(username);
+    if(playerCard != null) {
+        refreshPaperDoll(playerCard);
+    }
+
     if(username === ClientPenguin.getClient().getUsername()) {
         eventEmitter.emit("my-walking-puffle");
     }

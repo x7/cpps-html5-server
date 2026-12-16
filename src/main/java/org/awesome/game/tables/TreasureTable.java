@@ -1,5 +1,7 @@
 package org.awesome.game.tables;
 
+import org.awesome.game.world.Server;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -13,44 +15,38 @@ public class TreasureTable extends Table {
     private static final int TURNS = 12;
     private static final int RARE_CHANCE = 20;
     private static final int GEM_VALUE = 25;
-    private static final int RARE_BONUS = GEM_VALUE * 3;
+    private static final int RARE_GEM_VALUE = GEM_VALUE * 4;
 
-    private static final int NONE = 0;
+    private static final int EMPTY = 0;
     private static final int COIN = 1;
     private static final int GEM = 2;
     private static final int GEM_PIECE = 3;
-    private static final int GEM_RARE = 4;
+    private static final int RARE_GEM = 4;
 
-    private final int[][] map = new int[SIZE][SIZE];
+    private final int[][] treasures = new int[SIZE][SIZE];
     private final List<Integer> moves = new ArrayList<>();
 
-    public TreasureTable(int id, String room) {
-        super(id, room);
+    public TreasureTable(Server server, int id, String room) {
+        super(server, id, room);
         clearBoard();
     }
 
     @Override
     public List<Integer> getBoard() {
-        List<Integer> ret = new ArrayList<>();
         if(!isStarted()) {
-            return ret;
+            return List.of();
         }
 
-        for(int[] row : map) {
-            for(int cell : row) {
-                ret.add(cell);
-            }
-        }
+        List<Integer> board = new ArrayList<>(flatten(treasures));
+        board.addAll(moves);
 
-        ret.addAll(moves);
-
-        return ret;
+        return board;
     }
 
     @Override
     protected Map<String, Object> play(int seat, int move) {
-        int first = seat * SIZE;
-        if(move < first || move >= first + SIZE || moves.contains(move) || moves.size() >= TURNS) {
+        int firstMove = seat * SIZE;
+        if(move < firstMove || move >= firstMove + SIZE || moves.contains(move) || moves.size() >= TURNS) {
             return null;
         }
 
@@ -62,51 +58,44 @@ public class TreasureTable extends Table {
 
     @Override
     public Map<String, Object> getResult() {
-        if(moves.size() < TURNS) {
-            return null;
-        }
-
-        return Map.of();
+        return moves.size() < TURNS ? null : Map.of();
     }
 
     @Override
     public int[] getPayouts() {
         int total = 0;
-        for(int y = 0; y < SIZE; y++) {
-            for(int x = 0; x < SIZE; x++) {
-                total += getTreasure(y, x);
+        for(int row = 0; row < SIZE; row++) {
+            for(int column = 0; column < SIZE; column++) {
+                total += getTreasureValue(row, column);
             }
         }
 
         return new int[] { total, total };
     }
 
-    private int getTreasure(int y, int x) {
-        int cell = map[y][x];
-        if(cell == COIN) {
-            return isDug(y, x) ? 1 : 0;
+    private int getTreasureValue(int row, int column) {
+        int treasure = treasures[row][column];
+        if(treasure == COIN && isDug(row, column)) {
+            return 1;
         }
 
-        if(cell != GEM && cell != GEM_RARE) {
+        boolean gem = treasure == GEM || treasure == RARE_GEM;
+        if(!gem || !isDug(row, column) || !isDug(row + 1, column + 1)) {
             return 0;
         }
 
-        if(!isDug(y, x) || !isDug(y + 1, x) || !isDug(y, x + 1) || !isDug(y + 1, x + 1)) {
-            return 0;
-        }
-
-        return cell == GEM_RARE ? GEM_VALUE + RARE_BONUS : GEM_VALUE;
+        return treasure == RARE_GEM ? RARE_GEM_VALUE : GEM_VALUE;
     }
 
-    private boolean isDug(int y, int x) {
-        return moves.contains(y) && moves.contains(SIZE + x);
+    private boolean isDug(int row, int column) {
+        return moves.contains(row) && moves.contains(SIZE + column);
     }
 
     @Override
     protected void clearBoard() {
         moves.clear();
-        for(int[] row : map) {
-            Arrays.fill(row, NONE);
+        for(int[] row : treasures) {
+            Arrays.fill(row, EMPTY);
         }
 
         addGems();
@@ -115,46 +104,37 @@ public class TreasureTable extends Table {
 
     private void addGems() {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        List<int[]> anchors = new ArrayList<>();
-        while(anchors.size() < GEMS) {
-            int[] spot = { random.nextInt(SIZE - 1), random.nextInt(SIZE - 1) };
-            if(isNearGem(anchors, spot)) {
+        boolean hasRareGem = false;
+        int gems = 0;
+        while(gems < GEMS) {
+            int row = random.nextInt(SIZE - 1);
+            int column = random.nextInt(SIZE - 1);
+            if(!hasSpaceForGem(row, column)) {
                 continue;
             }
 
-            anchors.add(spot);
-        }
-
-        boolean rare = false;
-        for(int[] spot : anchors) {
-            int y = spot[0];
-            int x = spot[1];
-            boolean isRare = !rare && random.nextInt(RARE_CHANCE) == 0;
-            rare |= isRare;
-            map[y][x] = isRare ? GEM_RARE : GEM;
-            map[y][x + 1] = GEM_PIECE;
-            map[y + 1][x] = GEM_PIECE;
-            map[y + 1][x + 1] = GEM_PIECE;
+            boolean rare = !hasRareGem && random.nextInt(RARE_CHANCE) == 0;
+            hasRareGem = hasRareGem || rare;
+            treasures[row][column] = rare ? RARE_GEM : GEM;
+            treasures[row][column + 1] = GEM_PIECE;
+            treasures[row + 1][column] = GEM_PIECE;
+            treasures[row + 1][column + 1] = GEM_PIECE;
+            gems++;
         }
     }
 
-    private boolean isNearGem(List<int[]> anchors, int[] spot) {
-        for(int[] gem : anchors) {
-            if(Math.abs(gem[0] - spot[0]) <= 1 && Math.abs(gem[1] - spot[1]) <= 1) {
-                return true;
-            }
-        }
-
-        return false;
+    private boolean hasSpaceForGem(int row, int column) {
+        return treasures[row][column] == EMPTY && treasures[row][column + 1] == EMPTY
+            && treasures[row + 1][column] == EMPTY && treasures[row + 1][column + 1] == EMPTY;
     }
 
     private void addCoins() {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        for(int idx = 0; idx < COIN_TRIES; idx++) {
-            int y = random.nextInt(SIZE);
-            int x = random.nextInt(SIZE);
-            if(map[y][x] == NONE) {
-                map[y][x] = COIN;
+        for(int i = 0; i < COIN_TRIES; i++) {
+            int row = random.nextInt(SIZE);
+            int column = random.nextInt(SIZE);
+            if(treasures[row][column] == EMPTY) {
+                treasures[row][column] = COIN;
             }
         }
     }

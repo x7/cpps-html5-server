@@ -3,14 +3,14 @@ package org.awesome.dto;
 import java.util.Map;
 
 public class Player {
-    private String username;
-    private String displayName;
+    private final String username;
+    private final String displayName;
     private double x;
     private double y;
     private int color;
-    private boolean member;
-    private int membershipBadge;
-    private Map<String, Integer> items;
+    private final boolean member;
+    private final int membershipBadge;
+    private final Map<String, Integer> items;
     private String pose = "down";
     private Map<String, Object> animation;
     private Map<String, Object> puffle;
@@ -48,10 +48,6 @@ public class Player {
 
     public String getDisplayName() {
         return displayName;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 
     public boolean isMember() {

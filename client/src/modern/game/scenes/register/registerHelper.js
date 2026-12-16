@@ -12,7 +12,7 @@ const SWATCH_COLUMNS = 7;
 const SWATCH_SPACING_X = 72.4;
 const SWATCH_SPACING_Y = 64;
 
-export function getSwatchColor(swatch) {
+function getSwatchColor(swatch) {
     return parseInt(playerColors[swatch.colorId], 16);
 }
 
@@ -23,9 +23,9 @@ export function getColorById(colorId) {
 }
 
 export function createColorSwatches(scene, x, y, scale) {
-    return colorSwatches.map((swatch, idx) => {
-        const posX = x + (idx % SWATCH_COLUMNS) * SWATCH_SPACING_X;
-        const posY = y + Math.floor(idx / SWATCH_COLUMNS) * SWATCH_SPACING_Y;
+    return colorSwatches.map((swatch, index) => {
+        const posX = x + (index % SWATCH_COLUMNS) * SWATCH_SPACING_X;
+        const posY = y + Math.floor(index / SWATCH_COLUMNS) * SWATCH_SPACING_Y;
 
         const fill = scene.add.image(posX, posY, "create", "create-module/swatchContentFill");
         fill.setOrigin(0, 0);
@@ -73,13 +73,13 @@ export function createErrorBubble(scene, x, y, frame, textX, textY) {
     text.setAlign("center");
     text.setWordWrapWidth(440);
 
-    const ret = { bubble, text };
-    hideError(ret);
+    const result = { bubble, text };
+    hideError(result);
 
-    return ret;
+    return result;
 }
 
-export function hideError(error) {
+function hideError(error) {
     error.bubble.visible = false;
     error.text.visible = false;
 }

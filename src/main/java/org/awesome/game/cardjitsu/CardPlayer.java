@@ -1,25 +1,22 @@
 package org.awesome.game.cardjitsu;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class CardPlayer {
-    private static final Random random = new Random();
-
     private final String username;
     private final String displayName;
     private final int userId;
     private final int seat;
     private final int color;
     private final int rank;
-    private final List<Card> pool = new ArrayList<>();
+    private final List<Card> deck;
     private final Map<Integer, DealtCard> hand = new LinkedHashMap<>();
-    private final List<DealtCard> wins = new ArrayList<>();
-    private DealtCard pick;
+    private final List<DealtCard> wonCards = new ArrayList<>();
+    private DealtCard pickedCard;
     private boolean ready;
     private boolean left;
 
@@ -30,8 +27,7 @@ public class CardPlayer {
         this.seat = seat;
         this.color = color;
         this.rank = rank;
-        pool.addAll(deck);
-        Collections.shuffle(pool);
+        this.deck = new ArrayList<>(deck);
     }
 
     public String username() {
@@ -54,10 +50,6 @@ public class CardPlayer {
         return seat;
     }
 
-    public int color() {
-        return color;
-    }
-
     public int rank() {
         return rank;
     }
@@ -66,12 +58,12 @@ public class CardPlayer {
         return hand;
     }
 
-    public List<DealtCard> wins() {
-        return wins;
+    public List<DealtCard> wonCards() {
+        return wonCards;
     }
 
-    public DealtCard pick() {
-        return pick;
+    public DealtCard pickedCard() {
+        return pickedCard;
     }
 
     public boolean isReady() {
@@ -90,30 +82,23 @@ public class CardPlayer {
         left = true;
     }
 
-    public Card draw() {
-        if(pool.isEmpty()) {
-            return null;
-        }
-
-        return pool.remove(random.nextInt(pool.size()));
+    public Card drawCard() {
+        return deck.isEmpty() ? null : deck.remove(ThreadLocalRandom.current().nextInt(deck.size()));
     }
 
-    public boolean pickCard(int id) {
-        DealtCard card = hand.remove(id);
-        if(card == null) {
-            return false;
-        }
-
-        pick = card;
-
-        return true;
+    public void pickCard(int id) {
+        pickedCard = hand.remove(id);
     }
 
-    public DealtCard takePick() {
-        DealtCard ret = pick;
-        pick = null;
-        pool.add(ret.card());
+    public DealtCard takePickedCard() {
+        DealtCard card = pickedCard;
+        pickedCard = null;
+        deck.add(card.card());
 
-        return ret;
+        return card;
+    }
+
+    public Map<String, Object> toMap() {
+        return Map.of("seat", seat, "name", displayName, "color", color, "rank", rank);
     }
 }

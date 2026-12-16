@@ -3,12 +3,13 @@ import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
 import { closeMailScenes, preloadPostcards } from '../../../../../shared/game/scenes/mail/postcardHelper.js';
-import { closePreview, createBook, openBook, pageBuddies, pageCards, pickBuddy, previewPostcard, sendPostcard } from '../../../../../shared/game/scenes/mail/postcardBookHelper.js';
+import { closePreview, createBook, openBook, pageBuddies, pageCards, sendPostcard } from "../../../../../shared/game/scenes/mail/postcardBookHelper.js";
 import { sendMailPacket } from '../../../../network/packets/penguin/mailPacket.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_INTERFACE_POSTCARDS } from '../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../world/triggers/joinRoomTrigger.js';
 import postcardsData from '../../../gamedata/interfaces/postcards.json';
+import { createRows, createTiles } from "../../../../../shared/game/scenes/mail/postcardBookView.js";
 
 export class InterfacePostcardsScene extends BaseScene {
 	constructor() {
@@ -38,81 +39,6 @@ export class InterfacePostcardsScene extends BaseScene {
 		}
 
 		preloadPostcards(this);
-	}
-
-	createRows(buddyView) {
-		const rows = [];
-		for(let idx = 0; idx < 12; idx++) {
-			const row = this.add.container(0, idx * 57);
-			const hit = this.add.image(1009, 121, "postcards", "postcards/buddyRow");
-			const hover = this.add.image(1009, 121, "postcards", "postcards/buddyHover");
-			const online = this.add.image(1015, 126, "postcards", "postcards/buddyOffline");
-			const name = this.add.text(1069, 144, "", { fontFamily: "cpBurbankSmall", fontSize: "27.5px", color: "#000000" });
-
-			hit.setOrigin(0, 0);
-			hover.setOrigin(0, 0);
-			hover.visible = false;
-			online.setOrigin(0, 0);
-			name.setOrigin(0, 0.5);
-			row.add([hit, hover, online, name]);
-			buddyView.add(row);
-
-			const ret = { container: row, online: online, name: name, buddy: null };
-			hit.setInteractive({ useHandCursor: true });
-			hit.on("pointerover", () => {
-				hover.visible = true;
-			});
-
-			hit.on("pointerout", () => {
-				hover.visible = false;
-			});
-
-			hit.on("pointerup", () => {
-				pickBuddy(this, ret);
-			});
-
-			rows.push(ret);
-		}
-
-		return rows;
-	}
-
-	createTile(postcardView, x, y) {
-		const tile = this.add.container(x, y);
-		const frame = this.add.image(591, 409, "postcards", "postcards/tile");
-		const border = this.add.image(596, 414, "postcards", "postcards/tileHover");
-		const thumb = this.add.image(619.6, 437.8, "postcards", "postcards/tileError");
-		const loading = this.add.sprite(719, 498, "postcards", "postcards/tileLoading_2");
-		const name = this.add.text(758.6, 666.2, "", { fontFamily: "cpBurbankSmall", fontSize: "29px", color: "#000000", align: "center" });
-
-		frame.setOrigin(0, 0);
-		border.setOrigin(0, 0);
-		thumb.setOrigin(0, 0);
-		loading.setOrigin(0, 0);
-		name.setOrigin(0.5, 0);
-		loading.visible = false;
-		loading.play("postcards_tileLoading_play");
-		tile.add([frame, border, thumb, loading, name]);
-		postcardView.add(tile);
-
-		const ret = { container: tile, thumb: thumb, loading: loading, name: name, postcard: null };
-		frame.setInteractive({ useHandCursor: true });
-		frame.on("pointerup", () => {
-			previewPostcard(this, ret);
-		});
-
-		return ret;
-	}
-
-	createTiles(postcardView) {
-		return [
-			this.createTile(postcardView, -377, -168),
-			this.createTile(postcardView, 19, -160),
-			this.createTile(postcardView, 419, -154),
-			this.createTile(postcardView, -377, 136),
-			this.createTile(postcardView, 19, 142),
-			this.createTile(postcardView, 419, 150)
-		];
 	}
 
 	createContent() {
@@ -342,8 +268,8 @@ export class InterfacePostcardsScene extends BaseScene {
 		previewLoading.play("postcards_previewLoading_play");
 
 		this.username = ClientPenguin.getClient().getUsername();
-		this.buddyRows = this.createRows(buddyView);
-		this.tiles = this.createTiles(postcardView);
+		this.buddyRows = createRows(this, buddyView, 1069, "27.5px");
+		this.tiles = createTiles(this, postcardView, 666.2, { fontSize: "29px" });
 		this.cardTitle = postcardTitle;
 		this.cardPageText = postcardPageText;
 		this.previewCard = previewCard;

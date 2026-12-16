@@ -2,97 +2,72 @@ package org.awesome.websocket.packets.igloo;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
-import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.FriendOperations;
 import org.awesome.database.operations.IglooLayoutOperations;
+import org.awesome.database.operations.OnlineOperations;
 import org.awesome.dto.FriendEntry;
+import org.awesome.dto.OnlinePlayer;
 import org.awesome.game.friends.FriendManager;
-import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
+import org.awesome.game.world.Server;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.awesome.websocket.packets.VerifyPacket;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.GET_IGLOO_LIST, old = false, modern = true)
+@PacketInfo(packetType = PacketTypes.GET_IGLOO_LIST, inServer = true)
 public class GetIglooMapListPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        PlayerPrincipal player = VerifyPacket.getPlayer(data);
-        if(player == null) {
-            return;
-        }
-
-        GameWorld world = GameWorld.fromPacket(packet);
-        String username = VerifyPacket.getPacketUsername(data);
-        int userId = player.id();
-
-        List<FriendEntry> friends = FriendOperations.getFriends(world.getSchema(), userId);
-        Set<String> friendNames = new HashSet<>();
-        for(FriendEntry friend : friends) {
-            friendNames.add(friend.username());
-        }
-
-        Map<String, Object> response = new HashMap<>();
-        response.put("igloos", getIgloos(world, friendNames));
-        response.put("friends", getFriendIgloos(world, friends));
-        response.put("likes", IglooLayoutOperations.getTotalLikes(world.getSchema(), userId));
-        response.put("population", getPopulation(world, username));
-        messagingTemplate.convertAndSendToUser(world.getUser(username), "/queue/igloo_list", response);
+    public void handle(Packet packet) {
+        List<FriendEntry> friends = FriendOperations.getFriends(packet.schema(), packet.userId());
+        packet.reply("igloo_list", Map.of(
+            "igloos", getOpenIgloos(packet.server(), friends),
+            "friends", getFriendIgloos(packet.server(), packet.username(), friends),
+            "likes", IglooLayoutOperations.getTotalLikes(packet.schema(), packet.userId()),
+            "population", getPopulation(packet.server(), packet.username())
+        ));
     }
 
-    private List<Map<String, Object>> getIgloos(GameWorld world, Set<String> friendNames) {
+    private List<Map<String, Object>> getOpenIgloos(Server server, List<FriendEntry> friends) {
+        Set<String> friendNames = friends.stream().map(FriendEntry::username).collect(Collectors.toSet());
         List<Map<String, Object>> igloos = new ArrayList<>();
-        for(Map.Entry<String, Integer> entry : IglooLayoutOperations.getOpenIgloos(world.getSchema()).entrySet()) {
-            Map<String, Object> igloo = createIgloo(world, entry.getKey(), entry.getValue());
-            igloo.put("friend", friendNames.contains(entry.getKey()));
-            igloos.add(igloo);
-        }
+        IglooLayoutOperations.getOpenIgloos(server.getWorld().getSchema()).forEach((owner, likes) -> {
+            igloos.add(createIgloo(server, owner, likes, friendNames.contains(owner)));
+        });
 
         return igloos;
     }
 
-    private List<Map<String, Object>> getFriendIgloos(GameWorld world, List<FriendEntry> friends) {
+    private List<Map<String, Object>> getFriendIgloos(Server server, String username, List<FriendEntry> friends) {
+        Map<String, OnlinePlayer> onlinePlayers = OnlineOperations.getPlayers(server.getWorld().getSchema());
         List<Map<String, Object>> igloos = new ArrayList<>();
         for(FriendEntry friend : friends) {
-            if(!FriendManager.isOnline(world, friend.username())) {
-                continue;
+            if(FriendManager.findOnSameServer(onlinePlayers, username, friend.username()) != null) {
+                int likes = IglooLayoutOperations.getTotalLikes(server.getWorld().getSchema(), friend.id());
+                Map<String, Object> igloo = createIgloo(server, friend.username(), likes, true);
+                igloo.put("best", friend.best());
+                igloos.add(igloo);
             }
-
-            Map<String, Object> igloo = createIgloo(world, friend.username(), IglooLayoutOperations.getTotalLikes(world.getSchema(), friend.id()));
-            igloo.put("friend", true);
-            igloo.put("best", friend.best());
-            igloos.add(igloo);
         }
 
         return igloos;
     }
 
-    private Map<String, Object> createIgloo(GameWorld world, String username, int likes) {
-        Map<String, Object> igloo = new HashMap<>();
-        igloo.put("name", username);
-        igloo.put("likes", likes);
-        igloo.put("population", getPopulation(world, username));
-
-        return igloo;
+    private Map<String, Object> createIgloo(Server server, String owner, int likes, boolean friend) {
+        return new HashMap<>(Map.of("name", owner, "likes", likes, "population", getPopulation(server, owner), "friend", friend));
     }
 
-    private int getPopulation(GameWorld world, String username) {
-        Room room = world.getRoomManager().getRoom(RoomManager.IGLOO_PREFIX + username);
-        if(room == null) {
-            return 0;
-        }
+    private int getPopulation(Server server, String owner) {
+        Room room = server.getRoomManager().getRoom(RoomManager.IGLOO_PREFIX + owner);
 
-        return room.getPlayersInRoom().size();
+        return room == null ? 0 : room.getPlayers().size();
     }
 }

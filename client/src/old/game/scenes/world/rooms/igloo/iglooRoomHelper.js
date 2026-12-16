@@ -1,49 +1,26 @@
-import Phaser from 'phaser';
-import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
-import { SCENE_INTERFACE_MAP } from '../../../sceneNames.js';
-import { IGLOO_TYPES } from './iglooTypes.js';
-import { getLayout, isSameLayout, loadThen, queueFurnitureAssets, showFurniture } from '../../../../../../shared/game/igloo/iglooFurniture.js';
-import { setupFurnitureEditing } from './iglooFurnitureEdit.js';
+import { getLayout, isSameLayout, loadThen, showFurniture } from '../../../../../../shared/game/igloo/iglooFurniture.js';
+import { getFloorSpots, pickSpawnSpot } from '../../../../../../shared/game/igloo/iglooFloor.js';
+import { addIglooImage, showIglooLayers } from '../../../../../../shared/game/igloo/iglooLayers.js';
 import { keepPufflesInIgloo } from '../../../../puffles/puffleRoomHelper.js';
 import { sendMovementPacket } from '../../../../../network/packets/penguin/movementPacket.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
+import { getAreasKey, getBlockKey, getIglooKey, getMusicKey, queueIglooAssets } from './iglooAssets.js';
+import { setupIglooDoor, setupIglooExit } from './iglooDoor.js';
+import { setupFurnitureEditing } from './iglooFurnitureEdit.js';
 
-const IGLOO_PATH = "assets/world/rooms/igloo";
 const IGLOO_LAYERS = ["background", "foreground", "door", "trigger"];
 
 export const DEFAULT_IGLOO = { type: 1, music: 0, furniture: [] };
 
-export function queueIglooAssets(scene, igloo) {
-    for(const asset of getIglooAssets(igloo)) {
-        scene.assetManager.load({ scene, ...asset });
-    }
-
-    queueFurnitureAssets(scene, igloo.furniture);
-}
-
 export function createIglooLayers(scene) {
+    const key = getIglooKey(scene.igloo.type);
     scene.iglooLayers = {};
     for(const name of IGLOO_LAYERS) {
-        const image = scene.add.image(0, 0, getIglooKey(scene.igloo.type), name);
-        image.setOrigin(0, 0);
-        scene.iglooLayers[name] = image;
+        scene.iglooLayers[name] = addIglooImage(scene, key, name);
     }
 
-    const { door, trigger } = scene.iglooLayers;
-    trigger.alpha = 0.001;
-
-    door.setInteractive({ hitArea: new Phaser.Geom.Rectangle(0, 0, 1520, 960), hitAreaCallback: isDoorHit, useHandCursor: true });
-    door.on("pointerover", () => {
-        door.setFrame("doorOver");
-    });
-
-    door.on("pointerout", () => {
-        door.setFrame("door");
-    });
-
-    door.on("pointerup", () => {
-        walkToDoor(scene);
-    });
-
+    scene.iglooLayers.trigger.alpha = 0.001;
+    setupIglooDoor(scene);
     showIglooType(scene);
     showIglooMusic(scene);
     setupFurnitureEditing(scene);
@@ -79,59 +56,14 @@ function applyIgloo(scene, igloo) {
 }
 
 function showIglooType(scene) {
-    const key = getIglooKey(scene.igloo.type);
-    for(const [name, image] of Object.entries(scene.iglooLayers)) {
-        setIglooLayer(image, key, name);
-    }
+    const { type } = scene.igloo;
+    showIglooLayers(scene.iglooLayers, getIglooKey(type));
+    setupIglooExit(scene);
 
-    const trigger = scene.iglooLayers.trigger;
-    scene.triggers = scene.triggers.filter(([other]) => other !== trigger);
-    if(trigger.visible) {
-        scene.triggers.push([trigger, () => {
-            scene.sceneManager.launch(SCENE_INTERFACE_MAP);
-        }]);
-    }
-
-    scene.collisionMap = scene.createCollisionMap(scene, 760, 480, getBlockKey(scene.igloo.type));
-    scene.iglooAreasKey = getAreasKey(scene.igloo.type);
+    scene.collisionMap = createCollisionMap(scene, 760, 480, getBlockKey(type));
+    scene.iglooAreasKey = getAreasKey(type);
+    scene.floorSpots = getFloorSpots(scene, scene.iglooAreasKey);
     keepPufflesInIgloo(scene);
-}
-
-function respawnClient(scene) {
-    const client = scene.client;
-    if(client?.getPenguinContainer() == null) {
-        return;
-    }
-
-    const point = getPenguinSpawn(scene);
-    scene.movementManager.cancelMovement(client);
-    client.setX(point.x);
-    client.setY(point.y);
-    sendMovementPacket(point.x, point.y, client.pose);
-}
-
-// random walkable spot in the middle of the floor, same area puffles use
-function getPenguinSpawn(scene) {
-    const type = IGLOO_TYPES[scene.igloo.type];
-    const [x, y] = type?.start ?? [760, 640];
-    const area = type?.pet;
-    if(area == null) {
-        return { x, y };
-    }
-
-    for(let tries = 0; tries < 30; tries++) {
-        const angle = Math.random() * Math.PI * 2;
-        const dist = Math.sqrt(Math.random());
-        const point = {
-            x: Math.round(area[0] + Math.cos(angle) * dist * area[2] / 4),
-            y: Math.round(area[1] + Math.sin(angle) * dist * area[3] / 4)
-        };
-        if(scene.collisionMap.isWalkable(point.x, point.y)) {
-            return point;
-        }
-    }
-
-    return { x, y };
 }
 
 function showIglooMusic(scene) {
@@ -141,75 +73,19 @@ function showIglooMusic(scene) {
     }
 
     if(scene.igloo.music > 0) {
-        scene.playMusic(getMusicKey(scene.igloo.music));
+        playMusic(scene, getMusicKey(scene.igloo.music));
     }
 }
 
-function setIglooLayer(image, key, name) {
-    const texture = image.scene.textures.get(key);
-    image.visible = texture.has(name);
-    if(image.input) {
-        image.input.enabled = image.visible;
-    }
-
-    if(!image.visible) {
+function respawnClient(scene) {
+    const client = scene.client;
+    if(client?.getPenguinContainer() == null) {
         return;
     }
 
-    image.setTexture(key, name);
-}
-
-function isDoorHit(hitArea, x, y, door) {
-    const textures = door.scene.textures;
-    for(const frame of ["door", "doorOver"]) {
-        if(textures.getPixelAlpha(x, y, door.texture.key, frame) > 0) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-function walkToDoor(scene) {
-    const door = IGLOO_TYPES[scene.igloo.type]?.door;
-    if(door != null) {
-        scene.roomMouseMovement.movePlayer(...door);
-        return;
-    }
-
-    const trigger = scene.iglooLayers.trigger;
-    if(trigger.visible) {
-        const bounds = trigger.getBounds();
-        scene.roomMouseMovement.movePlayer(bounds.centerX, bounds.centerY);
-    }
-}
-
-function getIglooAssets(igloo) {
-    const assets = [
-        { type: ASSET_TYPES.MULTIATLAS, name: getIglooKey(igloo.type), paths: [`${IGLOO_PATH}/types/${igloo.type}.json`] },
-        { type: ASSET_TYPES.IMAGE, name: getBlockKey(igloo.type), paths: [`${IGLOO_PATH}/types/${igloo.type}_block.png`] },
-        { type: ASSET_TYPES.IMAGE, name: getAreasKey(igloo.type), paths: [`${IGLOO_PATH}/types/${igloo.type}_areas.png`] }
-    ];
-
-    if(igloo.music > 0) {
-        assets.push({ type: ASSET_TYPES.AUDIO, name: getMusicKey(igloo.music), paths: [`${IGLOO_PATH}/music/${igloo.music}.mp3`] });
-    }
-
-    return assets;
-}
-
-function getIglooKey(type) {
-    return `igloo_type_${type}`;
-}
-
-function getBlockKey(type) {
-    return `igloo_type_${type}_block`;
-}
-
-function getAreasKey(type) {
-    return `igloo_type_${type}_areas`;
-}
-
-function getMusicKey(music) {
-    return `igloo_music_${music}`;
+    const spot = pickSpawnSpot(scene);
+    scene.movementManager.cancelMovement(client);
+    client.setX(spot.x);
+    client.setY(spot.y);
+    sendMovementPacket(spot.x, spot.y, client.pose);
 }

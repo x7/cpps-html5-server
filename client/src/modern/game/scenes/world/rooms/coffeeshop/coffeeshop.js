@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_BOOK_ROOM, SCENE_GAME_BEAN_COUNTERS, SCENE_GAME_SMOOTHIE_SMASH, SCENE_ROOM_COFFEE_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -639,7 +640,7 @@ export class CoffeeShopScene extends RoomScene {
 		const coffeeShopTownTriggerPng = this.add.image(713, 305, "coffeeshop-hit-triggers", "coffeeShopTownTriggerPng");
 		coffeeShopTownTriggerPng.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "coffeeshop_walking_trigger", null);
+		this.collisionMap = createCollisionMap(this, 760, 480, "coffeeshop_walking_trigger", null);
 
 		// coffeeshopBeansGameTrigger
 		const coffeeshopBeansGameTrigger = this.add.image(1415, 775, "coffeeshop-hit-triggers", "coffeeshopBeansGameTrigger");

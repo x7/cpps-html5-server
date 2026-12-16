@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_COVE, SCENE_CLOSEUP_BINOCULARS, SCENE_GAME_CATCHIN_WAVES, SCENE_ROOM_COVE, SCENE_ROOM_FOREST } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -551,7 +552,7 @@ export class CoveScene extends RoomScene {
 		// coveWalkingTrigger
 		const coveWalkingTrigger = this.physics.add.sprite(760, 480, "cove_walking_trigger");
 		coveWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "cove_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "cove_walking_trigger");
 		// coveWavesGameTrigger
 		const coveWavesGameTrigger = this.add.image(1240, 667, "cove-hit-triggers", "coveWavesGameTrigger");
 		coveWavesGameTrigger.visible = false;

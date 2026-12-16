@@ -3,27 +3,22 @@ package org.awesome.game.world;
 import org.awesome.dto.Player;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class Room {
-    private final Set<Player> playersInRoom = ConcurrentHashMap.newKeySet();
+    private final Set<Player> players = ConcurrentHashMap.newKeySet();
     private final String roomName;
     private final String displayName;
     private final boolean available;
-    private final int maxPlayers;
-    private final int spawnX;
-    private final int spawnY;
+    private final int[] spawn;
     private final List<int[]> doorSpawns;
 
-    public Room(String roomName, String displayName, boolean available, int maxPlayers, int spawnX, int spawnY, List<int[]> doorSpawns) {
+    public Room(String roomName, String displayName, boolean available, int[] spawn, List<int[]> doorSpawns) {
         this.roomName = roomName;
         this.displayName = displayName;
         this.available = available;
-        this.maxPlayers = maxPlayers;
-        this.spawnX = spawnX;
-        this.spawnY = spawnY;
+        this.spawn = spawn;
         this.doorSpawns = doorSpawns;
     }
 
@@ -39,63 +34,40 @@ public class Room {
         return available;
     }
 
-    public int getMaxPlayers() {
-        return maxPlayers;
-    }
-
-    public int getSpawnX() {
-        return spawnX;
-    }
-
-    public int getSpawnY() {
-        return spawnY;
-    }
-
     public int[] getSpawn(Integer x, Integer y) {
         if(x == null || y == null) {
-            return new int[] { spawnX, spawnY };
+            return spawn;
         }
 
-        for(int[] door : doorSpawns) {
-            if(door[0] == x && door[1] == y) {
-                return door;
+        for(int[] doorSpawn : doorSpawns) {
+            if(doorSpawn[0] == x && doorSpawn[1] == y) {
+                return doorSpawn;
             }
         }
 
-        return new int[] { spawnX, spawnY };
+        return spawn;
     }
 
     public void addPlayer(Player player) {
-        if(playersInRoom.contains(player)) {
-            return;
-        }
-
-        Player oldPlayer = getPlayerByUsername(player.getUsername());
-        if(oldPlayer != null) {
-            playersInRoom.remove(oldPlayer);
-        }
-
-        playersInRoom.add(player);
+        players.removeIf(oldPlayer -> oldPlayer.getUsername().equals(player.getUsername()));
+        players.add(player);
     }
 
     public void removePlayer(Player player) {
-        if(!playersInRoom.contains(player)) {
-            return;
-        }
-
-        playersInRoom.remove(player);
+        players.remove(player);
     }
 
-    public Player getPlayerByUsername(String username) {
-        Optional<?> playerFound = playersInRoom.stream().filter(player -> player.getUsername().equals(username)).findFirst();
-        if(playerFound.isEmpty()) {
-            return null;
+    public Player getPlayer(String username) {
+        for(Player player : players) {
+            if(player.getUsername().equals(username)) {
+                return player;
+            }
         }
 
-        return (Player) playerFound.get();
+        return null;
     }
 
-    public Set<Player> getPlayersInRoom() {
-        return playersInRoom;
+    public Set<Player> getPlayers() {
+        return players;
     }
 }

@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_WATER_DOJO, SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -615,7 +616,7 @@ export class WaterDojoScene extends RoomScene {
 		// dojowaterWalkingTrigger
 		const dojowaterWalkingTrigger = this.add.image(760, 480, "dojowater_walking_trigger");
 		dojowaterWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "dojowater_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "dojowater_walking_trigger");
 
 		// dojowaterWaddle400Trigger
 		const dojowaterWaddle400Trigger = this.add.image(195.2, 492.4, "dojowater", "DefineSprite_592");
@@ -1093,14 +1094,14 @@ export class WaterDojoScene extends RoomScene {
 
 		dojowaterSenseiBtn.on("pointerover", () => {
 			dojowaterSenseiAnim.play("dojowaterSenseiAnimIntroPlay");
-			this.playSound("dojowater_sound_154");
-			this.playSound("dojowater_sound_155");
+			playSound(this, "dojowater_sound_154");
+			playSound(this, "dojowater_sound_155");
 		});
 
 		dojowaterSenseiBtn.on("pointerout", () => {
 			dojowaterSenseiAnim.play("dojowaterSenseiAnimOutroPlay");
-			this.playSound("dojowater_sound_154");
-			this.playSound("dojowater_sound_155");
+			playSound(this, "dojowater_sound_154");
+			playSound(this, "dojowater_sound_155");
 		});
 
 		dojowaterSenseiBtn.on("pointerdown", () => {
@@ -1110,7 +1111,7 @@ export class WaterDojoScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("dojowater_music");
+		playMusic(this, "dojowater_music");
 
 		super.createContent(760, 700);
 	}

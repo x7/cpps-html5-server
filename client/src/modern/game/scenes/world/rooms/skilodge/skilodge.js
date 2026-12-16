@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_SKI_LODGE, SCENE_GAME_ICE_FISHING, SCENE_ROOM_ATTIC, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -488,7 +489,7 @@ export class SkiLodgeScene extends RoomScene {
 		const skiLodgePuffleWildTrigger = this.add.image(454, 297, "skilodge-hit-triggers", "skiLodgePuffleWildTrigger");
 		skiLodgePuffleWildTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "ski_lodge_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "ski_lodge_walking_trigger");
 
 		// skilodgeFishGameTrigger
 		const skilodgeFishGameTrigger = this.add.image(993, 297, "skilodge-hit-triggers", "skilodgeFishGameTrigger");
@@ -669,27 +670,27 @@ export class SkiLodgeScene extends RoomScene {
 		});
 
 		skilodgeTable2052.on("pointerup", () => {
-			onTableClick(this, 205);
+			onTableClick(this, skilodgeTable205GameTrigger);
 		});
 
 		skilodgeGameBtn3.on("pointerup", () => {
-			onTableClick(this, 205);
+			onTableClick(this, skilodgeTable205GameTrigger);
 		});
 
 		skilodgeTable2062.on("pointerup", () => {
-			onTableClick(this, 206);
+			onTableClick(this, skilodgeTable206GameTrigger);
 		});
 
 		skilodgeGameBtn.on("pointerup", () => {
-			onTableClick(this, 206);
+			onTableClick(this, skilodgeTable206GameTrigger);
 		});
 
 		skilodgeTable2072.on("pointerup", () => {
-			onTableClick(this, 207);
+			onTableClick(this, skilodgeTable207GameTrigger);
 		});
 
 		skilodgeGameBtn2.on("pointerup", () => {
-			onTableClick(this, 207);
+			onTableClick(this, skilodgeTable207GameTrigger);
 		});
 		skilodgeVillageBtn.on("pointerup", () => {
 			walkToPoint(this, 120, 470);

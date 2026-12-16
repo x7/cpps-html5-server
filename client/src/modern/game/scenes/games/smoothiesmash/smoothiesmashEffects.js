@@ -1,4 +1,4 @@
-import { gotoAndStop, random, stop } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
+import { random } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
 import { CLOCK_BONUS, SPLASH_PARTICLES } from "./smoothiesmashData.js";
 import { addItem, destroyItem, getArt, getDistance, isFinished, playEffect, setMain, setSub, syncItem } from "./smoothiesmashHelper.js";
 
@@ -9,13 +9,11 @@ const PLAYER_HEIGHT = 150;
 
 function addTyped(game, holder, name, type, data) {
     const item = addItem(game, holder, name, data);
-    gotoAndStop(item.clip, type);
-    stop(getArt(item.clip, 1));
+    item.clip.gotoAndStop(type);
+    getArt(item.clip, 1).stop();
 
     return item;
 }
-
-// juice
 
 export function splash(game, fruit, getMotionX) {
     for(let i = 0; i < SPLASH_PARTICLES; i++) {
@@ -81,8 +79,6 @@ function updateSplat(game, splat) {
     syncItem(splat);
 }
 
-// combo popups
-
 export function addPopup(game, fruit, type) {
     addTyped(game, game.gameplayHolder, "PopupTextMC", type, {
         x: fruit.x,
@@ -107,8 +103,6 @@ function updatePopup(game, popup) {
 
     syncItem(popup);
 }
-
-// clock
 
 export function addClock(game) {
     const clock = addItem(game, game.powerHolder, "PowerupMC", { x: 900, y: 100, motionX: game.treadmillSpeed, collected: false, halts: false, update: updateClock });

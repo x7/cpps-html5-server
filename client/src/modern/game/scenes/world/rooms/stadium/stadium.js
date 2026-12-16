@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_SCHOOL, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_STADIUM } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -373,7 +373,7 @@ export class StadiumScene extends RoomScene {
 		// stadiumWalkingTrigger
 		const stadiumWalkingTrigger = this.physics.add.sprite(760, 480, "stadium_walking_trigger");
 		stadiumWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "stadium_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "stadium_walking_trigger");
 		this.triggers.push([stadiumWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);

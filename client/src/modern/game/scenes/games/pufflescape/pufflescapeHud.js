@@ -1,216 +1,148 @@
-import { newSymbol } from "./pufflescapeClip.js";
-import { Timer, playEffect } from "./pufflescapeRuntime.js";
-import { glowOn, b2Body, WORLD_RATIO } from "./pufflescapePhysics.js";
+import { Timer } from "./pufflescapeClock.js";
+import { newPart, placePart } from "./pufflescapeParts.js";
+import { b2Body, placeOnBody } from "./pufflescapePhysics.js";
+import { setSkinGlow } from "./pufflescapeSkin.js";
+import { playEffect } from "./pufflescapeSounds.js";
 
-const CC = "com.clubpenguin.games.collisioncourse.";
+const GLOW_DELAY = 16;
+const PULSE_DELAY = 10000;
+const PULSE_GLOW = 1.2;
+const ARROW_HISTORY = 30;
+const ARROW_FRAMES = 12;
 
 export function createHud(game) {
-    const clip = newSymbol(game.scene, "Main", CC + "hud.HUD");
-
-    return { clip: clip, forceArrows: [], externalElements: [], overlay: null, hudMask: null, glowTimerOn: null, glowTimerOff: null, pulseTimer: null };
+    return {
+        clip: newPart(game, "hud.HUD"),
+        mask: newPart(game, "hud.HUDMask"),
+        elements: [],
+        overlay: null,
+        forceArrows: [],
+        glowTimer: new Timer(game, GLOW_DELAY, 30, () => brightenBodies(game)),
+        fadeTimer: new Timer(game, GLOW_DELAY, 60, () => fadeBodies(game)),
+        pulseTimer: new Timer(game, PULSE_DELAY, 0, () => pulseBodies(game))
+    };
 }
 
-export function initHud(game) {
-    const hud = game.hud;
-    game.main.addChild(hud.clip);
-    hud.clip.mouseEnabled = false;
-    hud.clip.mouseChildren = false;
-    hud.hudMask = createHudMask(game);
-
-    hud.glowTimerOn = new Timer(game, 16, 30);
-    hud.glowTimerOn.addEventListener("timer", () => {
-        slowGlowOn(game);
-    });
-
-    hud.glowTimerOff = new Timer(game, 16, 60);
-    hud.glowTimerOff.addEventListener("timer", () => {
-        slowGlowOff(game);
-    });
-
-    hud.pulseTimer = new Timer(game, 10000, 0);
-    hud.pulseTimer.addEventListener("timer", () => {
-        pulseGlow(game);
-    });
-
-    hud.pulseTimer.start();
+export function startHud(game) {
+    const { clip, mask, pulseTimer } = game.hud;
+    game.main.attachClip(clip);
+    clip.mouseEnabled = false;
+    clip.mouseChildren = false;
+    mask.addFrameScript(90, () => finishReveal(game.hud));
+    mask.stop();
+    pulseTimer.start();
     hideHud(game);
 }
 
-export function hudVisible(game) {
-    return game.hud.clip.visible;
-}
-
-export function addForceArrow(game, body) {
-    const arrow = createForceArrow(game, body);
-    game.hud.forceArrows.push(arrow);
-    body.GetUserData().forceArrow = arrow;
-    game.hud.clip.addChild(arrow.clip);
-}
-
-export function removeAllForceArrows(game) {
-    for(const arrow of game.hud.forceArrows) {
-        game.hud.clip.removeChild(arrow.clip);
-    }
-
-    game.hud.forceArrows = [];
-}
-
-export function updateHud(game) {
-    const arrows = game.hud.forceArrows;
-    const len = arrows.length;
-    for(let i = 0; i < len; i++) {
-        updateForceArrow(arrows[i]);
-    }
-}
-
-export function registerHudElement(game, clip) {
-    game.hud.externalElements.push(clip);
-    clip.visible = hudVisible(game);
-}
-
-export function setHudOverlay(game, clip) {
-    game.hud.overlay = clip;
-    game.hud.clip.addChild(clip);
-}
-
-function pulseGlow(game) {
-    const hud = game.hud;
-    hud.glowTimerOff.stop();
-    hud.glowTimerOn.reset();
-    hud.glowTimerOn.start();
-}
-
-export function hideHud(game) {
-    for(const clip of game.hud.externalElements) {
+export function hideHud({ hud }) {
+    for(const clip of [hud.clip, ...hud.elements]) {
         clip.visible = false;
     }
-
-    game.hud.clip.visible = false;
 }
 
 export function showHud(game) {
-    revealMask(game);
-    for(const clip of game.hud.externalElements) {
+    const { hud } = game;
+    for(const clip of [hud.clip, ...hud.elements]) {
+        clip.setMask(hud.mask);
         clip.visible = true;
     }
 
-    game.hud.clip.visible = true;
-    pulseGlow(game);
+    hud.clip.attachClip(hud.mask);
+    hud.mask.play();
+    pulseBodies(game);
     playEffect(game, "ShowHint");
 }
 
-// every 10s the movable pieces pulse, hud or not
-function glowDynamicBodies(game, amount) {
-    const level = game.levelManager.currentLevel;
-    if(level == null) {
-        return;
-    }
-
-    for(const name in level.complexBodies) {
-        const body = level.complexBodies[name];
-        if(body.GetUserData() != null && body.GetType() === b2Body.b2_dynamicBody) {
-            glowOn(body.GetUserData(), amount);
-        }
-    }
-}
-
-function slowGlowOn(game) {
-    const timer = game.hud.glowTimerOn;
-    const ratio = timer.currentCount / timer.repeatCount;
-    glowDynamicBodies(game, 1.2 * ratio);
-    if(ratio === 1) {
-        timer.stop();
-        game.hud.glowTimerOff.start();
-    }
-}
-
-function slowGlowOff(game) {
-    const timer = game.hud.glowTimerOff;
-    const ratio = timer.currentCount / timer.repeatCount;
-    glowDynamicBodies(game, 1.2 - 1.2 * ratio);
-    if(ratio === 1) {
-        timer.stop();
-        timer.reset();
+function finishReveal({ clip, mask, elements }) {
+    mask.stop();
+    mask.detach();
+    for(const maskedClip of [clip, ...elements]) {
+        maskedClip.setMask(null);
     }
 }
 
 export function clearHud(game) {
-    const hud = game.hud;
-    hud.externalElements = [];
-    if(hud.overlay != null) {
-        hud.clip.removeChild(hud.overlay);
-        hud.overlay = null;
+    const { hud } = game;
+    hideHud(game);
+    for(const arrow of hud.forceArrows) {
+        arrow.clip.detach();
     }
+
+    hud.overlay?.detach();
+    hud.overlay = null;
+    hud.forceArrows = [];
+    hud.elements = [];
 }
 
-// HUDMask: a 90 frame wipe that masks the hud and the overlays while it plays
-function createHudMask(game) {
-    const clip = newSymbol(game.scene, "Main", CC + "hud.HUDMask");
-    clip.addFrameScript(89, () => {
-        clip.stop();
-        for(const el of game.hud.externalElements) {
-            el.mask = null;
+export function registerHudElement(game, clip) {
+    game.hud.elements.push(clip);
+    clip.visible = game.hud.clip.visible;
+}
+
+export function setHudOverlay(game, clip) {
+    game.hud.overlay = clip;
+    game.hud.clip.attachClip(clip);
+}
+
+function pulseBodies({ hud }) {
+    hud.fadeTimer.stop();
+    hud.glowTimer.restart();
+}
+
+function setBodyGlow(game, amount) {
+    for(const { body, art } of Object.values(game.currentLevel?.skins ?? {})) {
+        if(body.GetType() === b2Body.b2_dynamicBody) {
+            setSkinGlow({ art: art }, amount);
         }
-
-        game.hud.clip.removeChild(clip);
-        game.hud.clip.mask = null;
-    });
-
-    clip.stop();
-
-    return clip;
-}
-
-function revealMask(game) {
-    const hud = game.hud;
-    for(const el of hud.externalElements) {
-        el.mask = hud.hudMask;
     }
-
-    hud.clip.addChild(hud.hudMask);
-    hud.clip.mask = hud.hudMask;
-    hud.hudMask.play();
 }
 
-// ForceArrow: averaged change in momentum over the last 30 steps
-function createForceArrow(game, body) {
-    const clip = newSymbol(game.scene, "Main", CC + "physics.ForceArrow");
-    const art = clip.getChildByName("art");
-    art.scaleX = 0.7;
-    art.scaleY = 0.7;
-
-    return { clip: clip, art: art, targetBody: body, history: [], lastVelocity: { x: 0, y: 0 } };
+function brightenBodies(game) {
+    const { glowTimer, fadeTimer } = game.hud;
+    setBodyGlow(game, PULSE_GLOW * glowTimer.progress);
+    if(glowTimer.progress === 1) {
+        fadeTimer.start();
+    }
 }
 
-export function angleFromVector(x, y) {
-    const rad = Math.atan2(y, x) - Math.atan2(0, 1);
+function fadeBodies(game) {
+    const { fadeTimer } = game.hud;
+    setBodyGlow(game, PULSE_GLOW - PULSE_GLOW * fadeTimer.progress);
+    if(fadeTimer.progress === 1) {
+        fadeTimer.reset();
+    }
+}
 
-    return rad / (Math.PI * 2) * 360;
+export function addForceArrow(game, body) {
+    const clip = newPart(game, "physics.ForceArrow");
+    const art = clip.getPart("art");
+    const arrow = { clip: clip, art: art, body: body, forces: [], lastVelocity: { x: 0, y: 0 } };
+    placePart(art, art.x, art.y, 0.7);
+    body.GetUserData().forceArrow = arrow;
+    game.hud.forceArrows.push(arrow);
+    game.hud.clip.attachClip(clip);
+}
+
+export function updateHud({ hud }) {
+    for(const arrow of hud.forceArrows) {
+        updateForceArrow(arrow);
+    }
 }
 
 function updateForceArrow(arrow) {
-    const body = arrow.targetBody;
-    arrow.clip.x = body.GetPosition().x * WORLD_RATIO;
-    arrow.clip.y = body.GetPosition().y * WORLD_RATIO;
-
-    const vel = body.GetLinearVelocity();
+    const { clip, art, body, forces, lastVelocity } = arrow;
+    const { x, y } = body.GetLinearVelocity();
     const mass = body.GetMass();
-    arrow.history.push({ x: (vel.x - arrow.lastVelocity.x) * mass, y: (vel.y - arrow.lastVelocity.y) * mass });
-    arrow.lastVelocity = { x: vel.x, y: vel.y };
+    forces.push({ x: (x - lastVelocity.x) * mass, y: (y - lastVelocity.y) * mass });
+    arrow.lastVelocity = { x: x, y: y };
 
-    let sumX = 0;
-    let sumY = 0;
-    for(const force of arrow.history) {
-        sumX += force.x;
-        sumY += force.y;
+    const forceX = forces.reduce((total, force) => total + force.x, 0) / forces.length;
+    const forceY = forces.reduce((total, force) => total + force.y, 0) / forces.length;
+    if(forces.length > ARROW_HISTORY) {
+        forces.shift();
     }
 
-    const avgX = sumX * (1 / arrow.history.length);
-    const avgY = sumY * (1 / arrow.history.length);
-    if(arrow.history.length > 30) {
-        arrow.history.shift();
-    }
-
-    arrow.clip.rotation = angleFromVector(avgX, avgY);
-    arrow.art.gotoAndStop(Math.min(Math.floor(Math.hypot(avgX, avgY) * 4), 12));
+    placeOnBody(clip, body);
+    clip.angle = Math.atan2(forceY, forceX) / (Math.PI * 2) * 360;
+    art.gotoAndStop(Math.min(Math.floor(Math.hypot(forceX, forceY) * 4), ARROW_FRAMES));
 }

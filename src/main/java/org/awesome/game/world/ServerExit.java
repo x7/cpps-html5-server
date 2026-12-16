@@ -1,0 +1,36 @@
+package org.awesome.game.world;
+
+import org.awesome.game.cardjitsu.CardJitsuManager;
+import org.awesome.game.cardjitsu.CardMatchmaking;
+import org.awesome.game.minigames.MinigameManager;
+import org.awesome.game.tables.TableManager;
+import org.awesome.game.waddles.WaddleManager;
+import org.awesome.websocket.Messenger;
+
+import java.util.Map;
+
+public class ServerExit {
+    public static void leaveServer(GameWorld world, String username) {
+        Server server = world.getServerManager().getPlayerServer(username);
+        if(server == null) {
+            return;
+        }
+
+        RoomManager roomManager = server.getRoomManager();
+        Room room = roomManager.getPlayerRoom(username);
+        if(room != null) {
+            roomManager.removePlayer(room, room.getPlayer(username));
+        }
+
+        roomManager.setIglooOpen(username, false);
+        WaddleManager.leaveWaddle(world, username);
+        WaddleManager.leaveGame(world, username);
+        TableManager.leaveTable(world, username);
+        CardJitsuManager.leave(world, username);
+        MinigameManager.forget(world, username);
+        CardMatchmaking.leave(server, username);
+
+        world.getServerManager().removePlayer(username);
+        Messenger.sendToServer(server, "disconnect", Map.of("username", username));
+    }
+}

@@ -1,7 +1,7 @@
 import { getGameManager, getSceneManager } from '../../../main.js';
 import { getVisibleInputs, hideInputs, showInputs } from '../inputHelper.js';
 import { showScene } from '../sceneHelper.js';
-import { loadClothingTexture } from '../../penguin/penguinClothing.js';
+import { loadClothingTexture } from '../../../../shared/game/penguin/clothingHelper.js';
 import { SCENE_PROMPT } from '../sceneNames.js';
 
 const PROMPT_ICONS = {

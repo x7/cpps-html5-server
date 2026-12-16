@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -479,7 +480,7 @@ export class PuffleWildScene extends RoomScene {
 		// pufflewildWalkingTrigger
 		const pufflewildWalkingTrigger = this.physics.add.sprite(760, 480, "pufflewild_walking_trigger");
 		pufflewildWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "pufflewild_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "pufflewild_walking_trigger");
 		this.triggers.push([pufflewildWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);

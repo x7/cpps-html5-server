@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_CAVE, SCENE_ROOM_FOREST, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_STAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -235,7 +236,7 @@ export class PlazaScene extends RoomScene {
 		// plazaWalkingTrigger
 		const plazaWalkingTrigger = this.add.image(760, 480, "plaza_walking_trigger");
 		plazaWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "plaza_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "plaza_walking_trigger");
 
 		// plazaPizzaExit
 		const plazaPizzaExit = this.add.image(1053.1123, 435.9735, "plaza", "DefineSprite_131");
@@ -572,7 +573,7 @@ export class PlazaScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("plaza_music");
+		playMusic(this, "plaza_music");
 
 		super.createContent(760, 680);
 	}

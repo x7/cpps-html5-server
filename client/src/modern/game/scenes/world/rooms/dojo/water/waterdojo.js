@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../../shared/animations/animatio
 import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
+import { createCollisionMap } from "../../roomSceneHelper.js";
 import { SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
@@ -14,9 +15,9 @@ const WATER_BALL_STYLE = {
 	shadow: "waterball/waterballShadow",
 	ball: "waterball/waterball0001",
 	flyAnimation: "waterdojo_waterball_play",
-	flyOrigin: [0.515, 0.576],
+	flyOrigin: { x: 0.515, y: 0.576 },
 	landAnimation: "waterdojo_waterball_splash_play",
-	landOrigin: [0.477, 0.447]
+	landOrigin: { x: 0.477, y: 0.447 }
 };
 
 export class WaterDojoScene extends RoomScene {
@@ -1034,7 +1035,7 @@ export class WaterDojoScene extends RoomScene {
 		waterDojoDojoTrigger.alphaBottomRight = 0.001;
 		waterDojoDojoTrigger.body.setSize(320, 140, false);
 
-		this.collisionMap = this.createCollisionMap(this, 774, 475, "water_dojo_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 774, 475, "water_dojo_walking_trigger");
 
 		// waterdojoWaddle400GameTrigger
 		const waterdojoWaddle400GameTrigger = this.add.rectangle(342.1, 561.4, 293.8, 138);

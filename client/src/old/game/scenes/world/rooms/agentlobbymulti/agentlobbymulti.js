@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_EPF_COMMAND_ROOM, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -167,7 +168,7 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		// agentlobbymultiWalkingTrigger
 		const agentlobbymultiWalkingTrigger = this.add.image(784.3, 455.6, "agentlobbymulti_walking_trigger");
 		agentlobbymultiWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 784.3, 455.6, "agentlobbymulti_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 784.3, 455.6, "agentlobbymulti_walking_trigger");
 
 		// agentlobbymultiVillageExit
 		const agentlobbymultiVillageExit = this.add.image(166, 530, "agentlobbymulti", "DefineSprite_516");
@@ -230,7 +231,7 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("agentlobbymulti_music");
+		playMusic(this, "agentlobbymulti_music");
 
 		super.createContent(300, 610);
 	}

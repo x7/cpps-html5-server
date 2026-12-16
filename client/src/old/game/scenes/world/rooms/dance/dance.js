@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_DANCE, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -597,7 +598,7 @@ export class DanceClubScene extends RoomScene {
 		// danceWalkingTrigger
 		const danceWalkingTrigger = this.add.image(760, 422, "dance_walking_trigger");
 		danceWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 422, "dance_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 422, "dance_walking_trigger");
 
 		// danceTownExit
 		const danceTownExit = this.add.image(154, 484, "dance", "trigger/town");
@@ -1189,7 +1190,7 @@ export class DanceClubScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("dance_music");
+		playMusic(this, "dance_music");
 
 		super.createContent(360, 560);
 	}

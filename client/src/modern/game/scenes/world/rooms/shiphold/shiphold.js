@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_PIRATE, SCENE_CLOSEUP_ROCKHOPPER_NOTE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -163,7 +163,7 @@ export class ShipHoldScene extends RoomScene {
 		const shipHoldCaptainQuartersTrigger = this.add.image(1291, 514, "shiphold-hit-triggers", "shipHoldCaptainQuartersTrigger");
 		shipHoldCaptainQuartersTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "ship_hold_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "ship_hold_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([shipHoldWalkingTriggerPng, () => {

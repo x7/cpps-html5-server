@@ -2,6 +2,7 @@ import levelData from '../../../gamedata/games/roundup/levels.json';
 
 const board = levelData.rules.board;
 
+const DIRECTIONS = 8;
 const MASKS = {
     penMask: { x: 678, y: 548 },
     wallMask: { x: 590, y: 493 }
@@ -28,10 +29,6 @@ export const STYLES = {
     finish: { fontFamily: "cpCCComicrazy", fontSize: "30px", color: "#66ccff" }
 };
 
-export function playSound(scene, key) {
-    scene.sound.play(key);
-}
-
 export function showScreen(scene, screen) {
     scene.titleGroup.visible = screen === "title";
     scene.instructionsGroup.visible = screen === "instructions";
@@ -48,7 +45,7 @@ export function addHighlight(scene, button, sound) {
     button.on("pointerover", () => {
         button.alpha = 1;
         if(sound) {
-            playSound(scene, sound);
+            scene.sound.play(sound);
         }
     });
 
@@ -62,11 +59,11 @@ export function addHighlight(scene, button, sound) {
 }
 
 export function toScreen(x, y) {
-    return [(board.x + x) * board.scale, (board.y + y) * board.scale];
+    return { x: (board.x + x) * board.scale, y: (board.y + y) * board.scale };
 }
 
 export function toBoard(x, y) {
-    return [x / board.scale - board.x, y / board.scale - board.y];
+    return { x: x / board.scale - board.x, y: y / board.scale - board.y };
 }
 
 export function readMasks(scene) {
@@ -82,52 +79,45 @@ function readMask(scene, name) {
     canvas.width = frame.cutWidth;
     canvas.height = frame.cutHeight;
 
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(frame.source.image, frame.cutX, frame.cutY, frame.cutWidth, frame.cutHeight, 0, 0, frame.cutWidth, frame.cutHeight);
+    const context = canvas.getContext("2d");
+    context.drawImage(frame.source.image, frame.cutX, frame.cutY, frame.cutWidth, frame.cutHeight, 0, 0, frame.cutWidth, frame.cutHeight);
 
-    return { width: canvas.width, height: canvas.height, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
+    return { width: canvas.width, height: canvas.height, data: context.getImageData(0, 0, canvas.width, canvas.height).data };
 }
 
 export function hitMask(scene, name, x, y) {
-    const [screenX, screenY] = toScreen(x, y);
+    const point = toScreen(x, y);
     const mask = scene.masks[name];
-    const px = Math.floor(screenX - MASKS[name].x);
-    const py = Math.floor(screenY - MASKS[name].y);
-    if(px < 0 || py < 0 || px >= mask.width || py >= mask.height) {
+    const pointX = Math.floor(point.x - MASKS[name].x);
+    const pointY = Math.floor(point.y - MASKS[name].y);
+    if(pointX < 0 || pointY < 0 || pointX >= mask.width || pointY >= mask.height) {
         return false;
     }
 
-    return mask.data[(py * mask.width + px) * 4 + 3] > 0;
+    return mask.data[(pointY * mask.width + pointX) * 4 + 3] > 0;
 }
 
 export function createPetAnimations(scene) {
-    levelData.pets.forEach((pet, kind) => {
-        pet.loops.forEach((loop, idx) => {
-            createPetAnimation(scene, kind, idx + 1, loop);
-        });
-    });
+    for(const color of Object.keys(levelData.puffles)) {
+        for(let direction = 1; direction <= DIRECTIONS; direction++) {
+            createPetAnimation(scene, color, `still${direction}`);
+            createPetAnimation(scene, color, `run${direction}`);
+        }
+    }
 }
 
-function createPetAnimation(scene, kind, frame, length) {
-    const key = `roundup_pet${kind}_${frame}`;
+function createPetAnimation(scene, color, move) {
+    const key = `roundup_${color}_${move}`;
     if(scene.anims.exists(key)) {
         return;
     }
 
+    const prefix = `${color}/${move}/`;
+    const frameCount = scene.textures.get("roundup").getFrameNames().filter((name) => name.startsWith(prefix)).length;
     scene.anims.create({
         key: key,
-        frames: scene.anims.generateFrameNames("roundup", { prefix: `pet${kind}_${frame}_`, start: 1, end: length }),
+        frames: scene.anims.generateFrameNames("roundup", { prefix: prefix, start: 1, end: frameCount }),
         frameRate: levelData.rules.frameRate,
         repeat: -1
     });
-}
-
-export function setupGame(scene) {
-    scene.hideWorld();
-}
-
-export function closeGame(scene) {
-    scene.showWorld();
-
-    scene.sceneManager.stop(scene.sceneKey);
 }

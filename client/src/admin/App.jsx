@@ -4,6 +4,7 @@ import Login from "./pages/Login.jsx";
 import Players from "./pages/Players.jsx";
 import PlayerPage from "./pages/PlayerPage.jsx";
 import Online from "./pages/Online.jsx";
+import Servers from "./pages/Servers.jsx";
 import Chat from "./pages/Chat.jsx";
 import Log from "./pages/Log.jsx";
 import Staff from "./pages/Staff.jsx";
@@ -13,6 +14,7 @@ import { Badge } from "./components/Art.jsx";
 const PAGES = [
     { key: "players", label: "Players", component: Players, world: true },
     { key: "online", label: "Online", component: Online, world: true },
+    { key: "servers", label: "Servers", component: Servers, world: true },
     { key: "chat", label: "Chat", component: Chat, world: true },
     { key: "log", label: "Log", component: Log, world: true },
     { key: "staff", label: "Staff", component: Staff, adminOnly: true },

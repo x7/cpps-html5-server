@@ -10,6 +10,7 @@ import { receiveMovementPacket } from "./penguin/movementPacket.js";
 import { receiveAddPlayerPacket } from "./world/addPlayerPacket.js";
 import { receiveBannedMessagePacket, receiveChatPacket } from "./world/chatPacket.js";
 import { receiveModerationPacket } from "./world/moderationPacket.js";
+import { receiveServerShutdownPacket } from "./world/serverShutdownPacket.js";
 import { receiveNewspaperPacket } from "./penguin/newspaperPacket.js";
 import { receiveBuyIglooItemPacket, receiveFurnitureListPacket, receiveIglooListPacket, receiveIglooUpdatePacket } from "./world/iglooPacket.js";
 import { receivePlayAnimationPacket } from "./penguin/playAnimationPacket.js";
@@ -63,6 +64,7 @@ const USER_PACKETS = {
     "ignore_update": receiveIgnoreUpdatePacket,
     "banned_message": receiveBannedMessagePacket,
     "moderation": receiveModerationPacket,
+    "server_shutdown": receiveServerShutdownPacket,
     "igloo_list": receiveIglooListPacket,
     "buy_igloo_item": receiveBuyIglooItemPacket,
     "furniture_list": receiveFurnitureListPacket,
@@ -84,16 +86,16 @@ const USER_PACKETS = {
     ...GAME_QUEUES
 };
 
-// Handles registering all packet events
 export function registerPackets() {
-    for(const [topic, callback] of TOPIC_PACKETS) {
-        packetRegistry.addPacket(topic, callback);
+    for(const [packetName, callback] of TOPIC_PACKETS) {
+        packetRegistry.addPacket(packetName, callback);
     }
 }
 
-export function subscribePackets(manager, username) {
-    for(const [topic] of TOPIC_PACKETS) {
-        manager.subscribe(topic);
+export function subscribePackets(manager, username, serverId) {
+    manager.joinServer(serverId);
+    for(const [packetName] of TOPIC_PACKETS) {
+        manager.subscribeToServer(packetName);
     }
 
     for(const [queue, callback] of Object.entries(USER_PACKETS)) {

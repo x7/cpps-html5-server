@@ -1,0 +1,48 @@
+import { onWaddleTrigger, setupWaddles } from "../../waddles/waddleHelper";
+import { isNewTriggerEntry } from "../../triggers/triggerHelper";
+import { displayError } from "../../../error/errorHelper";
+import { SCENE_GAME_CARD_JITSU } from "../../../sceneNames.js";
+import { BOTTOM_LEFT_MAT, BOTTOM_RIGHT_MAT } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
+import { getMatSeats } from "../../../../../../shared/game/scenes/waddle/waddleSeats.js";
+
+const STARTER_DECK_PROMPT = "You need a deck of Cards to play.\nPlease see the Sensei first.";
+
+const CARD_JITSU = {
+	scene: SCENE_GAME_CARD_JITSU,
+	title: "Card-Jitsu",
+	prompt: "Would you like to play\nCard-Jitsu?",
+	loading: "Loading Card-Jitsu"
+};
+
+const SEAT_DISTANCE_FROM_MIDDLE = 61;
+const SEAT_HEIGHT = 12;
+const STEP_OFF_DISTANCE = 60;
+const BOTTOM_MATS = [BOTTOM_LEFT_MAT, BOTTOM_RIGHT_MAT];
+
+export function setupMats(scene, matTriggers) {
+	const waddles = {};
+	for(const [id, matTrigger] of Object.entries(matTriggers)) {
+		waddles[id] = { seats: getMatSeats(matTrigger, SEAT_DISTANCE_FROM_MIDDLE, SEAT_HEIGHT), stepOff: getStepOff(Number(id)) };
+	}
+
+	setupWaddles(scene, CARD_JITSU, waddles);
+}
+
+function getStepOff(id) {
+	if(BOTTOM_MATS.includes(id)) {
+		return { x: 0, y: STEP_OFF_DISTANCE };
+	}
+
+	return { x: 0, y: -STEP_OFF_DISTANCE };
+}
+
+export function onCardWaddle(scene, id) {
+	if(scene.hasDeck) {
+		onWaddleTrigger(scene, id);
+		return;
+	}
+
+	if(isNewTriggerEntry(scene, `waddle${id}`)) {
+		displayError({ errorMessage: STARTER_DECK_PROMPT });
+	}
+}

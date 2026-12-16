@@ -6,7 +6,9 @@ export default function PlayerStatus({ player }) {
     }
 
     if(player.online) {
-        return <span className="pill pill-online">{player.room ?? "Online"}</span>;
+        const room = player.room ?? "Online";
+
+        return <span className="pill pill-online">{player.server ? `${room} · ${player.server}` : room}</span>;
     }
 
     return <span className="pill">Offline</span>;

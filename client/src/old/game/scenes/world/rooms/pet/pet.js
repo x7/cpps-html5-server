@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PETS, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -479,7 +480,7 @@ export class PetShopScene extends RoomScene {
 		// petWalkingTrigger
 		const petWalkingTrigger = this.add.image(760, 480, "pet_walking_trigger");
 		petWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "pet_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "pet_walking_trigger");
 
 		// petRoundupTrigger
 		const petRoundupTrigger = this.add.image(1217.1123, 436.6385, "pet", "DefineSprite_360");
@@ -925,7 +926,7 @@ export class PetShopScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("pet_music");
+		playMusic(this, "pet_music");
 
 		super.createContent(828, 520);
 	}

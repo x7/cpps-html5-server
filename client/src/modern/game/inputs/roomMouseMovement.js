@@ -1,89 +1,54 @@
-/*
-    when a player collides we store the penguin pose it collided in 
-    and if the next mouse click we ge tthe x and y and if its inside a trigger and that trigger is greater or less than based on the pose of the penguins caught pose
-    we deny else we let them through
-*/
-
 import { walkToPoint } from "../scenes/world/walkHelper";
 
-export class RoomMouseMovemenet {
+const FIRST_STEP = 5;
+
+export class RoomMouseMovement {
     constructor(scene, penguin) {
         this.scene = scene;
         this.penguin = penguin;
 
-        this.scene.input.on("pointerdown", (pointer, clickedObjects) => {
+        scene.input.on("pointerdown", (pointer, clickedObjects) => {
             const clickedButton = clickedObjects.some((object) => object.listenerCount("pointerup") > 0 || object.listenerCount("pointerdown") > 0);
-            if(clickedButton || this.penguin.movementLocked) {
-                return;
+            if(!clickedButton && !penguin.movementLocked) {
+                this.clickFloor(pointer.worldX, pointer.worldY);
             }
-
-            const clickX = pointer.worldX;
-            const clickY = pointer.worldY;
-            const penguinPose = penguin.getPose(clickX, clickY);
-            if(penguinPose == 'unknown_pose') {
-                return; 
-            }
-
-            const currentX = this.penguin.getX();
-            const currentY = this.penguin.getY();
-            let checkX = currentX;
-            let checkY = currentY;
-            const threshold = 5;
-
-            if(penguinPose === "up") {
-                checkY -= threshold;
-            }
-
-            if(penguinPose === "down") {
-                checkY += threshold;
-            }
-            
-            if(penguinPose === "left") {
-                checkX -= threshold;
-            }
-
-            if(penguinPose === "right") {
-                checkX += threshold;
-            }
-
-            if(penguinPose === "top_left") { 
-                checkX -= threshold; checkY -= threshold;
-            }
-
-            if(penguinPose === "top_right") {
-                checkX += threshold; checkY -= threshold; 
-            }
-
-            if(penguinPose === "bottom_left") {
-                checkX -= threshold; checkY += threshold; 
-            }
-
-            if(penguinPose === "bottom_right") {
-                checkX += threshold; checkY += threshold;
-            }
-
-            if(!this.scene.collisionMap.isWalkable(checkX, checkY)) {
-                return;
-            }
-
-            this.movePlayer(clickX, clickY);
         });
 
-        // Change the penguin pose based on the players mouse movement
-        this.scene.input.on("pointermove", (pointer) => {
-            const clickX = pointer.worldX;
-            const clickY = pointer.worldY;
-            const penguinPose = penguin.getPose(clickX, clickY);
-            if(penguinPose == 'unknown_pose') {
-                return;
+        scene.input.on("pointermove", (pointer) => {
+            const pose = penguin.getPose(pointer.worldX, pointer.worldY);
+            if(pose !== "unknown_pose" && pose !== penguin.pose) {
+                penguin.setPose(pose);
             }
-
-            if(penguin.pose == penguinPose) {
-                return;
-            }
-
-            penguin.setPose(penguinPose, false);
         });
+    }
+
+    clickFloor(x, y) {
+        const pose = this.penguin.getPose(x, y);
+        if(pose === "unknown_pose") {
+            return;
+        }
+
+        let stepX = this.penguin.getX();
+        let stepY = this.penguin.getY();
+        if(pose.endsWith("left")) {
+            stepX -= FIRST_STEP;
+        }
+
+        if(pose.endsWith("right")) {
+            stepX += FIRST_STEP;
+        }
+
+        if(pose === "up" || pose.startsWith("top")) {
+            stepY -= FIRST_STEP;
+        }
+
+        if(pose === "down" || pose.startsWith("bottom")) {
+            stepY += FIRST_STEP;
+        }
+
+        if(this.scene.collisionMap.isWalkable(stepX, stepY)) {
+            this.movePlayer(x, y);
+        }
     }
 
     movePlayer(x, y) {

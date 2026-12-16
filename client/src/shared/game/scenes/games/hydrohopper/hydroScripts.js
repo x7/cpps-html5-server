@@ -1,126 +1,75 @@
-import { mc, setBodyColor, setupMusic, localeText } from "./hydroHelper.js";
-import { attachPiece } from "./hydroClip.js";
+import { getText, playMusic } from "../timeline/timelineGameHelper.js";
+import { getClip } from "../timeline/player/missingClip.js";
+import { solidColor } from "../timeline/player/timelineMath.js";
 import { createHydro, startGame, stopGame, endGame, jumpDone, crashDone, removeHazard } from "./hydroGame.js";
 
-const BODY_CLIPS = ["117", "124", "137", "144", "156", "161"];
+const LAST_HELP_LEVEL = 9;
 
-// penguin art: [jump done frame, crash done frame]
-const PENGUIN_CLIPS = { "126": [31, 51], "145": [39, 59], "150": [39, 59] };
-
-// hazard item: last frame calls done()
-const HAZARD_ITEMS = { "67": 55, "70": 75, "72": 65, "75": 80, "80": 77, "82": 75, "84": 65, "88": 75, "91": 75, "93": 72 };
-
-const CLIP_SCRIPTS = {};
-
-function addScript(key, frame, script) {
-    if(CLIP_SCRIPTS[key] == null) {
-        CLIP_SCRIPTS[key] = {};
-    }
-
-    CLIP_SCRIPTS[key][frame] = script;
-}
-
-function rootScripts() {
-    addScript("root", 1, (root, game) => {
-        setupMusic(game.scene);
-        attachPiece(mc(root, "splash.title"), "title");
-        mc(root, "play_label").text = localeText("ui_play");
+const SCREEN_SCRIPTS = {
+    "root:1": (root, game) => {
+        playMusic(game.scene, "backgroundLoop", 0.45);
+        getClip(root, "splash.title").attachPiece("title");
+        getClip(root, "play_label").text = getText(root, "ui_play");
         game.hydro = createHydro();
         root.stop();
-    });
-
-    addScript("root", 5, (root) => {
-        mc(root, "instruction").text = localeText("instruction");
-        mc(root, "ready_label").text = localeText("ui_ready");
-    });
-
-    addScript("root", 10, (root, game) => {
-        const level = game.hydro.myGame.currentLevel;
-        mc(root, "help").gotoAndStop(level < 10 ? level - 1 : 8);
-        mc(root, "nextlevel_label").text = localeText("ui_nextlevel");
+    },
+    "root:5": (root) => {
+        getClip(root, "instruction").text = getText(root, "instruction");
+        getClip(root, "ready_label").text = getText(root, "ui_ready");
+    },
+    "root:10": (root, game) => {
+        const level = Math.min(game.hydro.myGame.currentLevel, LAST_HELP_LEVEL);
+        getClip(root, "help").gotoAndStop(level - 1);
+        getClip(root, "nextlevel_label").text = getText(root, "ui_nextlevel");
         root.stop();
-    });
-
-    addScript("root", 20, (root, game) => {
+    },
+    "root:20": (root, game) => {
         endGame(game.scene);
         root.stop();
-    });
-
-    addScript("root", 30, (root, game) => {
+    },
+    "root:30": (root, game) => {
         startGame(game.scene, root);
         root.stop();
-    });
+    }
+};
+
+function finishJump(clip, game) {
+    jumpDone(game.scene);
+    clip.gotoAndStop(1);
 }
 
-function spriteScripts() {
-    for(const key of BODY_CLIPS) {
-        addScript(key, 1, (clip, game) => setBodyColor(game.scene, mc(clip, "body")));
-    }
+function finishCrash(clip, game) {
+    crashDone(game.scene);
+}
 
-    for(const [key, [jumpFrame, crashFrame]] of Object.entries(PENGUIN_CLIPS)) {
-        addScript(key, jumpFrame, (clip, game) => {
-            jumpDone(game.scene);
-            clip.gotoAndStop(1);
-        });
-
-        addScript(key, crashFrame, (clip, game) => crashDone(game.scene));
-    }
-
-    for(const [key, lastFrame] of Object.entries(HAZARD_ITEMS)) {
-        addScript(key, 10, (clip) => {
-            clip.parent.vars.isPlay = true;
-        });
-
-        addScript(key, lastFrame, (clip, game) => removeHazard(game.scene, clip.parent));
-    }
-
-    addScript("94", 1, (clip) => {
+export const FRAME_SCRIPTS = {
+    ...SCREEN_SCRIPTS,
+    "penguinBodies:1": (clip, game) => getClip(clip, "body").setColor(solidColor(game.bodyColor)),
+    "tuber:31": finishJump,
+    "tuber:end": finishCrash,
+    "wakeboarders:39": finishJump,
+    "wakeboarders:end": finishCrash,
+    "hazard:1": (clip) => {
         clip.vars.isPlay = false;
-    });
+    },
+    "hazards:10": (clip) => {
+        clip.parent.vars.isPlay = true;
+    },
+    "hazards:end": (clip, game) => removeHazard(game.scene, clip.parent),
+    "slowHazard:75": (clip, game) => removeHazard(game.scene, clip.parent),
+    "boat:13": (clip) => clip.gotoAndStop(1),
+    "boat:end": (clip) => clip.gotoAndStop(1)
+};
 
-    addScript("107", 13, (clip) => clip.gotoAndStop(1));
-    addScript("107", 33, (clip) => clip.gotoAndStop(1));
-}
-
-rootScripts();
-spriteScripts();
-
-export function runFrameScript(scene, clip, frame) {
-    const def = clip.def;
-    if(def.stops != null && def.stops.includes(frame)) {
-        clip.stop();
-    }
-
-    if(def.plays != null && def.plays.includes(frame)) {
-        clip.play();
-    }
-
-    const script = CLIP_SCRIPTS[clip.key]?.[frame];
-    if(script != null) {
-        script(clip, scene.gameState);
-    }
-}
-
-const BUTTON_SCRIPTS = {
-    "17": (root) => root.gotoAndStop("Instructions"),
-    "23": (root, game) => {
+export const BUTTON_SCRIPTS = {
+    openInstructions: (root) => root.gotoAndStop("Instructions"),
+    quit: (root, game) => {
         stopGame(game.scene);
         root.gotoAndStop("Game Over");
     },
-    "24": (root) => root.gotoAndStop("Game"),
-    "49": (root) => {
+    play: (root) => root.gotoAndStop("Game"),
+    ready: (root) => {
         root.gotoAndStop("Game");
         root.play();
     }
 };
-
-export const SPACE_BUTTONS = ["17", "24", "49"];
-
-export function runButtonScript(scene, button) {
-    const script = BUTTON_SCRIPTS[button.key];
-    if(script == null) {
-        return;
-    }
-
-    script(button.parent, scene.gameState);
-}

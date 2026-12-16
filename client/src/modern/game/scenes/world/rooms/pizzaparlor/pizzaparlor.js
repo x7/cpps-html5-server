@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_GAME_PIZZATRON, SCENE_ROOM_PIZZA_PARLOR, SCENE_ROOM_PLAZA } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -529,7 +530,7 @@ export class PizzaParlorScene extends RoomScene {
 		const pizzaParlorPlazaTrigger = this.add.image(764, 310, "pizzaparlor-hit-triggers", "pizzaParlorPlazaTrigger");
 		pizzaParlorPlazaTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "pizza_parlor_walking_trigger0001");
+		this.collisionMap = createCollisionMap(this, 760, 480, "pizza_parlor_walking_trigger0001");
 
 		// pizzaparlorPizzatronGameTrigger
 		const pizzaparlorPizzatronGameTrigger = this.add.image(335, 310, "pizzaparlor-hit-triggers", "pizzaparlorPizzatronGameTrigger");

@@ -483,12 +483,12 @@ export class InterfaceIglooMapScene extends BaseScene {
 			igloomapMapListTabPaneTab1Label,
 			igloomapMapListTabPaneTab2Label
 		];
-		this.iglooMyIcons = [
-			igloomapMapListLocalPlayerStarIcon,
-			igloomapMapListLocalPlayerEveryoneIcon,
-			igloomapMapListLocalPlayerFriendsIcon,
-			igloomapMapListLocalPlayerBestFriendsIcon
-		];
+		this.iglooMyIcons = {
+			star: igloomapMapListLocalPlayerStarIcon,
+			everyone: igloomapMapListLocalPlayerEveryoneIcon,
+			friends: igloomapMapListLocalPlayerFriendsIcon,
+			bestFriends: igloomapMapListLocalPlayerBestFriendsIcon
+		};
 		this.iglooMyStatusIcons = [
 			igloomapMapListLocalPlayerPenguinIcon,
 			igloomapMapListLocalPlayerLockIcon

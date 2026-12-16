@@ -13,22 +13,21 @@ public abstract class MascotStamp extends StampHandler {
             return;
         }
 
-        if(!event.username().equalsIgnoreCase(mascot)) {
-            if(isInRoom(event, mascot)) {
-                award(event);
-            }
-
+        if(event.username().equalsIgnoreCase(mascot)) {
+            awardRoom(event);
             return;
         }
 
-        for(Player player : event.room().getPlayersInRoom()) {
+        if(event.room().getPlayer(mascot) != null) {
+            award(event);
+        }
+    }
+
+    private void awardRoom(StampEvent event) {
+        for(Player player : event.room().getPlayers()) {
             if(!MascotManager.isMascot(event.world(), player.getUsername())) {
                 award(event, player.getUsername());
             }
         }
-    }
-
-    private boolean isInRoom(StampEvent event, String mascot) {
-        return event.room().getPlayerByUsername(mascot) != null;
     }
 }

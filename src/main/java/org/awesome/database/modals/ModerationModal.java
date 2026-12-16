@@ -2,13 +2,12 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 import org.awesome.util.PasswordHelper;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class ModerationModal {
@@ -65,29 +64,25 @@ public class ModerationModal {
                 details TEXT NOT NULL DEFAULT '',
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
+
+            CREATE TABLE IF NOT EXISTS chat_warnings (
+                username TEXT PRIMARY KEY,
+                warnings INTEGER NOT NULL
+            );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
+        TableSetup.run(connection, sql);
 
         createFirstAdmin(connection);
-        System.out.println("Tables 'moderators', 'bans', 'login_history', 'chat_log' and 'moderation_log' are ready.");
+        Logger.log(LogType.DATABASE, "Tables 'moderators', 'bans', 'login_history', 'chat_log', 'moderation_log' and 'chat_warnings' are ready.");
     }
 
     private static void createFirstAdmin(Connection connection) throws SQLException {
-        try(Statement statement = connection.createStatement(); ResultSet resultSet = statement.executeQuery("SELECT COUNT(*) FROM moderators")) {
-            resultSet.next();
-            if(resultSet.getInt(1) > 0) {
-                return;
-            }
+        if(TableSetup.getInt(connection, "SELECT COUNT(*) FROM moderators") > 0) {
+            return;
         }
 
-        try(PreparedStatement statement = connection.prepareStatement("INSERT INTO moderators (username, password, role) VALUES ('admin', ?, 'admin')")) {
-            statement.setString(1, PasswordHelper.hashPassword("admin"));
-            statement.executeUpdate();
-        }
-
+        TableSetup.update(connection, "INSERT INTO moderators (username, password, role) VALUES ('admin', ?, 'admin')", PasswordHelper.hashPassword("admin"));
         System.out.println("Created the first moderation panel account. Username: admin Password: admin (change it in the panel)");
     }
 }

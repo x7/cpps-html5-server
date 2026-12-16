@@ -15,11 +15,11 @@ const MESSAGES = {
 
 export function queueNotification(scene, notification) {
     const showing = scene.bubble.notification;
-    if(showing?.type === notification.type && showing.players.some((p) => p.id === notification.player.id)) {
+    if(showing?.type === notification.type && showing.players.some((player) => player.id === notification.player.id)) {
         return;
     }
 
-    if(scene.notifications.some((n) => n.type === notification.type && n.player.id === notification.player.id)) {
+    if(scene.notifications.some((number) => number.type === notification.type && number.player.id === notification.player.id)) {
         return;
     }
 
@@ -33,7 +33,7 @@ export function queueNotification(scene, notification) {
 }
 
 function showNext(scene) {
-    const queue = scene.notifications.filter((n) => n.type !== "request" || hasRequest(n.player.id));
+    const queue = scene.notifications.filter((number) => number.type !== "request" || hasRequest(number.player.id));
     if(queue.length === 0) {
         scene.notifications = [];
         scene.bubble.notification = null;
@@ -42,8 +42,8 @@ function showNext(scene) {
     }
 
     const type = queue[0].type;
-    scene.notifications = queue.filter((n) => n.type !== type);
-    setBubble(scene, type, queue.filter((n) => n.type === type).map((n) => n.player));
+    scene.notifications = queue.filter((number) => number.type !== type);
+    setBubble(scene, type, queue.filter((number) => number.type === type).map((number) => number.player));
 
     scene.bubble.visible = true;
     slideBubble(scene, true);
@@ -52,11 +52,11 @@ function showNext(scene) {
 
 export function dropRequest(scene, id) {
     const current = scene.bubble.notification;
-    if(current?.type !== "request" || !current.players.some((p) => p.id === id)) {
+    if(current?.type !== "request" || !current.players.some((player) => player.id === id)) {
         return;
     }
 
-    const left = current.players.filter((p) => p.id !== id && hasRequest(p.id));
+    const left = current.players.filter((player) => player.id !== id && hasRequest(player.id));
     if(left.length === 0) {
         hideBubble(scene);
         return;
@@ -116,21 +116,21 @@ function slideBubble(scene, show, done) {
     });
 }
 
-export function setTextResolution(container, res) {
+export function setTextResolution(container, result) {
     for(const child of container.list) {
         if(child.type === "Container") {
-            setTextResolution(child, res);
+            setTextResolution(child, result);
         }
 
         if(child.type === "Text") {
-            child.setResolution(res);
+            child.setResolution(result);
         }
     }
 }
 
 export function showBestHint(scene) {
     const friends = getFriendList();
-    if(scene.bestHintShown || friends.length < 10 || friends.some((f) => f.best)) {
+    if(scene.bestHintShown || friends.length < 10 || friends.some((friend) => friend.best)) {
         return;
     }
 

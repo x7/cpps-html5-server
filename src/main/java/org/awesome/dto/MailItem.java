@@ -5,15 +5,15 @@ import java.util.Map;
 
 public record MailItem(int id, int senderId, String sender, int postcardId, String details, long date, boolean read) {
     public Map<String, Object> toMap() {
-        Map<String, Object> ret = new HashMap<>();
-        ret.put("id", id);
-        ret.put("sender_id", senderId);
-        ret.put("sender", sender);
-        ret.put("postcard_id", postcardId);
-        ret.put("details", details);
-        ret.put("date", date);
-        ret.put("read", read);
+        Map<String, Object> mail = new HashMap<>();
+        mail.put("id", id);
+        mail.put("sender_id", senderId);
+        mail.put("sender", sender);
+        mail.put("postcard_id", postcardId);
+        mail.put("details", details);
+        mail.put("date", date);
+        mail.put("read", read);
 
-        return ret;
+        return mail;
     }
 }

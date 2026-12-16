@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_MAP, SCENE_ROOM_CLOUD_FOREST } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
@@ -911,7 +912,7 @@ export class CloudForestScene extends RoomScene {
 		// cloudforestWalkingTrigger
 		const cloudforestWalkingTrigger = this.physics.add.sprite(760, 480, "cloudforest_walking_trigger");
 		cloudforestWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "cloudforest_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "cloudforest_walking_trigger");
 		this.triggers.push([cloudforestWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);

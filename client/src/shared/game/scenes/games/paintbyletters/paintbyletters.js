@@ -6,13 +6,11 @@ const ASSET_PATH = "/shared/assets/games/paintbyletters";
 export class PaintByLettersScene extends MovieScene {
     constructor(key, book) {
         super(key);
-        this.setMovie("paintbyletters", ASSET_PATH, book);
-    }
-
-    createContent() {
-        super.createContent();
-        this.hideWorld();
-        this.sceneManager.sendToTop(this.sys.settings.key);
+        this.setMovie({
+            assetKey: `paintbyletters_${book}_`,
+            assetPath: `${ASSET_PATH}/${book}`,
+            fontPath: `${ASSET_PATH}/fonts`
+        });
     }
 
     createShell() {
@@ -21,14 +19,5 @@ export class PaintByLettersScene extends MovieScene {
 
     createExtras(shell) {
         return createBookGlobals(shell);
-    }
-
-    closeGame() {
-        if(this.closed) {
-            return;
-        }
-
-        super.closeGame();
-        this.showWorld();
     }
 }

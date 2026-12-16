@@ -3,10 +3,11 @@ package org.awesome.database.modals;
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
 import org.awesome.database.Database;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class RainbowPuffleQuestModal {
@@ -24,10 +25,7 @@ public class RainbowPuffleQuestModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Table 'rainbow_puffle_quest' is ready");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'rainbow_puffle_quest' is ready");
     }
 }

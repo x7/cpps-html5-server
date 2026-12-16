@@ -1,35 +1,22 @@
-import { mc, playSound } from "./hydroHelper.js";
-import { duplicateMovieClip, removeMovieClip, setDepth, drawLine, localToGlobal, globalToLocal } from "./hydroClip.js";
+import levels from "../../../gamedata/games/hydrohopper/levels.json";
+import movieNames from "../../../gamedata/games/hydrohopper/movieNames.json";
+import { playSound, runButton } from "../timeline/timelineGameHelper.js";
+import { getClip } from "../timeline/player/missingClip.js";
+import { findButton } from "../timeline/player/timelinePlayer.js";
 
-const LEVELS = [
-    null,
-    { numHazards: 2, totalHazards: 20, randomHazards: 10, extraLife: false },
-    { numHazards: 3, totalHazards: 45, randomHazards: 12, extraLife: true },
-    { numHazards: 4, totalHazards: 60, randomHazards: 14, extraLife: true },
-    { numHazards: 6, totalHazards: 90, randomHazards: 16, extraLife: true },
-    { numHazards: 8, totalHazards: 120, randomHazards: 18, extraLife: true },
-    { numHazards: 10, totalHazards: 150, randomHazards: 18, extraLife: true },
-    { numHazards: 12, totalHazards: 180, randomHazards: 18, extraLife: true },
-    { numHazards: 14, totalHazards: 210, randomHazards: 18, extraLife: true },
-    { numHazards: 16, totalHazards: 240, randomHazards: 18, extraLife: true },
-    { numHazards: 18, totalHazards: 270, randomHazards: 18, extraLife: true },
-    { numHazards: 20, totalHazards: 300, randomHazards: 18, extraLife: true },
-    { numHazards: 25, totalHazards: 375, randomHazards: 18, extraLife: true },
-    { numHazards: 30, totalHazards: 450, randomHazards: 18, extraLife: true },
-    { numHazards: 35, totalHazards: 525, randomHazards: 18, extraLife: true },
-    { numHazards: 40, totalHazards: 600, randomHazards: 18, extraLife: true },
-    { numHazards: 50, totalHazards: 750, randomHazards: 18, extraLife: true }
-];
+const { openInstructions, play, ready } = movieNames.buttons;
+const SPACE_BUTTONS = [openInstructions, play, ready].map(String);
 
-// hand item -> art frame and jump points
-const GEAR = {
-    711: { frame: 2, jumpPoint: 20, isTube: false },
-    712: { frame: 3, jumpPoint: 20, isTube: false }
-};
+const FULL_LIVES = 4;
+const LIFE_RING_FRAME = 27;
+const FIRST_BUOY = 10;
+const LAST_BUOY = 11;
 
 const TUBE = { frame: 1, jumpPoint: 10, isTube: true };
-
-const LIVES_FRAMES = { 4: 1, 3: 2, 2: 3, 1: 4, 0: 4 };
+const WAKEBOARDS = {
+    711: { name: "Yellow Arrow Wakeboard", frame: 2, jumpPoint: 20, isTube: false },
+    712: { name: "Pink Striped Wakeboard", frame: 3, jumpPoint: 20, isTube: false }
+};
 
 export function createHydro() {
     return { myGame: null, myPlayer: null, myLevel: null, myHazards: [], mainMC: null, game: null, listening: false };
@@ -44,35 +31,35 @@ export function endGame(scene) {
 export function startGame(scene, mainMC) {
     const hydro = scene.gameState.hydro;
     hydro.mainMC = mainMC;
-    hydro.game = mc(mainMC, "game");
+    hydro.game = getClip(mainMC, "game");
     hydro.myPlayer = { isJumping: false, isCrashed: false, isInvincible: false, invincibleCounter: 0 };
     if(hydro.myGame == null) {
-        hydro.myGame = { currentLevel: 1, currentScore: 0, currentLives: 4 };
+        hydro.myGame = { currentLevel: 1, currentScore: 0, currentLives: FULL_LIVES };
     }
 
     const myGame = hydro.myGame;
-    const gear = GEAR[scene.getHandItem()] ?? TUBE;
+    const gear = WAKEBOARDS[scene.getHandItem()] ?? TUBE;
     myGame.missPoint = 1;
     myGame.jumpPoint = gear.jumpPoint;
     myGame.isTube = gear.isTube;
-    mc(hydro.game, "player.art").gotoAndStop(gear.frame);
-    mc(hydro.game, "crash_mc").gotoAndStop(gear.frame);
+    getClip(hydro.game, "player.art").gotoAndStop(gear.frame);
+    getClip(hydro.game, "crash_mc").gotoAndStop(gear.frame);
 
     myGame.frameCounter = 0;
     myGame.hazardCounter = 0;
-    hydro.myLevel = LEVELS[Math.min(myGame.currentLevel, 16)];
+    hydro.myLevel = levels[Math.min(myGame.currentLevel, levels.length) - 1];
     hydro.myHazards = [];
 
     mainMC.onEnterFrame = () => enterFrameLoop(scene);
     hydro.listening = true;
 
     const game = hydro.game;
-    setDepth(mc(game, "water"), 1000);
-    setDepth(mc(game, "wake"), 1001);
-    setDepth(mc(game, "crash_mc"), 1000000);
-    setDepth(mc(game, "player"), 10000);
-    updateDepth(mc(game, "player"), 300, 1998);
-    updateDepth(mc(game, "boat"), 140, 1999);
+    getClip(game, "water").setDepth(1000);
+    getClip(game, "wake").setDepth(1001);
+    getClip(game, "crash_mc").setDepth(1000000);
+    getClip(game, "player").setDepth(10000);
+    updateDepth(getClip(game, "player"), 300, 1998);
+    updateDepth(getClip(game, "boat"), 140, 1999);
     updatePlayer(scene);
     updateScore(scene);
     updateLevel(scene);
@@ -96,7 +83,7 @@ export function jump(scene) {
 
     playSound(scene, "jump_sound");
     hydro.myPlayer.isJumping = true;
-    mc(hydro.game, "player.art.penguin").gotoAndPlay("Jump");
+    getClip(hydro.game, "player.art.penguin").gotoAndPlay("Jump");
 }
 
 export function jumpDone(scene) {
@@ -122,7 +109,7 @@ function enterFrameLoop(scene) {
     }
 
     if(myPlayer.isInvincible) {
-        mc(hydro.game, "player.art.penguin").gotoAndStop(1);
+        getClip(hydro.game, "player.art.penguin").gotoAndStop(1);
         myPlayer.isInvincible = false;
         myPlayer.invincibleCounter = 0;
         myPlayer.isCrashed = false;
@@ -146,41 +133,41 @@ function tickSpawner(scene) {
 
 function updateWake(scene) {
     const hydro = scene.gameState.hydro;
-    const art = mc(hydro.game, "player.art");
-    const wake = mc(hydro.game, "wake");
-    const first = mc(wake, "wake1");
+    const art = getClip(hydro.game, "player.art");
+    const wake = getClip(hydro.game, "wake");
+    const first = getClip(wake, "wake1");
     first.x = art.x;
     first.y = hydro.myPlayer.isJumping ? 400 : art.y;
 
     for(let i = 30; i > 1; i--) {
-        const prev = mc(wake, `wake${i - 1}`);
-        const cur = mc(wake, `wake${i}`);
-        cur.x = prev.x;
-        cur.y = prev.y + 8;
+        const previous = getClip(wake, `wake${i - 1}`);
+        const current = getClip(wake, `wake${i}`);
+        current.x = previous.x;
+        current.y = previous.y + 8;
     }
 }
 
 function updateRope(scene) {
     const game = scene.gameState.hydro.game;
-    const player = mc(game, "player");
-    const tube = mc(player, "art.penguin.tube");
-    const pos = localToGlobal(mc(player, "art"), tube.x, tube.y);
-    drawLine(mc(player, "rope"), pos.x - 380, pos.y - 122, 2);
+    const player = getClip(game, "player");
+    const tube = getClip(player, "art.penguin.tube");
+    const position = getClip(player, "art").toScreen(tube.x, tube.y);
+    getClip(player, "rope").drawLine(position.x - 380, position.y - 122, 2);
 }
 
 export function updatePlayer(scene) {
     const hydro = scene.gameState.hydro;
-    const player = mc(hydro.game, "player");
+    const player = getClip(hydro.game, "player");
     if(player.removed) {
         return;
     }
 
-    const mouse = globalToLocal(hydro.game, scene.gameState.mouseX, scene.gameState.mouseY);
+    const mouse = hydro.game.fromScreen(scene.gameState.mouseX, scene.gameState.mouseY);
     const step = Math.max(0, Math.min(40, Math.round(mouse.x / 10)));
     player.gotoAndStop(step + 2);
 
     const myPlayer = hydro.myPlayer;
-    const art = mc(player, "art");
+    const art = getClip(player, "art");
     myPlayer.x = art.x + player.x;
     myPlayer.y = art.y + player.y;
     myPlayer.tilex1 = Math.floor((myPlayer.x - 20) / 40);
@@ -192,7 +179,6 @@ export function updatePlayer(scene) {
 function updateHazards(scene) {
     const hydro = scene.gameState.hydro;
 
-    // for..in walks the array backwards in AS2
     const list = hydro.myHazards.slice().reverse();
     for(const hazard of list) {
         if(hazard.vars.isPlay) {
@@ -204,7 +190,7 @@ function updateHazards(scene) {
 function checkHazard(scene, hazard) {
     const hydro = scene.gameState.hydro;
     const hx = hazard.x;
-    const hy = mc(hazard, "item.art").y + hazard.y;
+    const hy = getClip(hazard, "item.art").y + hazard.y;
     updateDepth(hazard, hy, hazard.vars.id);
 
     const tileX = Math.floor(hx / 40);
@@ -225,7 +211,7 @@ function hitHazard(scene, hazard) {
     const myGame = hydro.myGame;
     const myPlayer = hydro.myPlayer;
     if(hazard.vars.isExtraLife) {
-        if(myGame.currentLives < 4) {
+        if(myGame.currentLives < FULL_LIVES) {
             playSound(scene, "bonus_sound");
             myGame.currentLives++;
             updateLives(scene);
@@ -239,7 +225,7 @@ function hitHazard(scene, hazard) {
 
     if(myPlayer.isJumping && !hazard.vars.isBuoy) {
         playSound(scene, "score_sound");
-        mc(hydro.game, "boat").gotoAndPlay("Score");
+        getClip(hydro.game, "boat").gotoAndPlay("Score");
         myGame.currentScore += myGame.jumpPoint;
         hazard.vars.isScored = true;
 
@@ -251,9 +237,8 @@ function hitHazard(scene, hazard) {
     }
 }
 
-// score1/level1 count up one step a frame, the 2 fields hold the zero padding
 function countUp(scoreMc, name, target, pad) {
-    const field = mc(scoreMc, `${name}1`);
+    const field = getClip(scoreMc, `${name}1`);
     let value = Number(field.text);
     if(value >= target) {
         return;
@@ -261,17 +246,17 @@ function countUp(scoreMc, name, target, pad) {
 
     value++;
     field.text = value;
-    mc(scoreMc, `${name}2`).text = pad.substr(field.text.length) + value;
+    getClip(scoreMc, `${name}2`).text = pad.substr(field.text.length) + value;
 }
 
 function updateScore(scene) {
     const hydro = scene.gameState.hydro;
-    countUp(mc(hydro.mainMC, "score_mc"), "score", hydro.myGame.currentScore, "000000");
+    countUp(getClip(hydro.mainMC, "score_mc"), "score", hydro.myGame.currentScore, "000000");
 }
 
 function updateLevel(scene) {
     const hydro = scene.gameState.hydro;
-    countUp(mc(hydro.mainMC, "score_mc"), "level", hydro.myGame.currentLevel, "00");
+    countUp(getClip(hydro.mainMC, "score_mc"), "level", hydro.myGame.currentLevel, "00");
 }
 
 function crash(scene) {
@@ -284,12 +269,12 @@ function crash(scene) {
     playSound(scene, "crash_sound");
     myPlayer.isCrashed = true;
     myPlayer.isJumping = false;
-    mc(hydro.game, "player.art.penguin").gotoAndPlay("Crash");
+    getClip(hydro.game, "player.art.penguin").gotoAndPlay("Crash");
 
-    const crashMc = mc(hydro.game, "crash_mc");
+    const crashMc = getClip(hydro.game, "crash_mc");
     crashMc.x = myPlayer.x;
     crashMc.y = myPlayer.y;
-    mc(crashMc, "art").gotoAndPlay(2);
+    getClip(crashMc, "art").gotoAndPlay(2);
     hydro.myGame.currentLives--;
     updateLives(scene);
 }
@@ -297,7 +282,7 @@ function crash(scene) {
 export function crashDone(scene) {
     const hydro = scene.gameState.hydro;
     if(hydro.myGame.currentLives > 0) {
-        mc(hydro.game, "player.art.penguin").gotoAndStop("Invincible");
+        getClip(hydro.game, "player.art.penguin").gotoAndStop("Invincible");
         hydro.myPlayer.invincibleCounter = 24;
         hydro.myPlayer.isCrashed = true;
         hydro.myPlayer.isJumping = false;
@@ -311,12 +296,8 @@ export function crashDone(scene) {
 
 function updateLives(scene) {
     const hydro = scene.gameState.hydro;
-    const frame = LIVES_FRAMES[hydro.myGame.currentLives];
-    if(frame == null) {
-        return;
-    }
-
-    mc(hydro.mainMC, "lives_mc").gotoAndStop(frame);
+    const livesLost = FULL_LIVES - hydro.myGame.currentLives;
+    getClip(hydro.mainMC, "lives_mc").gotoAndStop(Math.min(livesLost + 1, FULL_LIVES));
 }
 
 function newHazard(scene) {
@@ -326,30 +307,21 @@ function newHazard(scene) {
         return;
     }
 
-    const n = myGame.hazardCounter;
-    const hazard = duplicateMovieClip(mc(hydro.game, "hazard"), `h${n}`, n);
+    const number = myGame.hazardCounter;
+    const hazard = getClip(hydro.game, "hazard").duplicate(`h${number}`, number);
     const lane = Math.floor(Math.random() * 8) + 1;
     hazard.x = lane * 40 + 20;
-    hazard.vars.id = n;
+    hazard.vars.id = number;
     hazard.vars.isScored = false;
-    hazard.vars.isExtraLife = false;
-    hazard.vars.isBuoy = false;
     hazard.vars.isPlay = false;
     if(hazard.x > 160 && hazard.x < 240) {
-        mc(hydro.game, "boat").gotoAndPlay("Bump");
+        getClip(hydro.game, "boat").gotoAndPlay("Bump");
     }
 
-    let type = Math.floor(Math.random() * hydro.myLevel.randomHazards);
-    if(n === 10 && hydro.myLevel.extraLife && myGame.currentLives < 4) {
-        hazard.vars.isExtraLife = true;
-        type = 25;
-    }
-
-    if(type === 10 || type === 11) {
-        hazard.vars.isBuoy = true;
-    }
-
-    hazard.gotoAndStop(type + 2);
+    const type = Math.floor(Math.random() * hydro.myLevel.randomHazards);
+    hazard.vars.isExtraLife = number === 10 && hydro.myLevel.extraLife && myGame.currentLives < FULL_LIVES;
+    hazard.vars.isBuoy = !hazard.vars.isExtraLife && (type === FIRST_BUOY || type === LAST_BUOY);
+    hazard.gotoAndStop(hazard.vars.isExtraLife ? LIFE_RING_FRAME : type + 2);
     hydro.myHazards.push(hazard);
     myGame.hazardCounter++;
 }
@@ -367,7 +339,7 @@ export function removeHazard(scene, hazard) {
         newHazard(scene);
     }
 
-    removeMovieClip(hazard);
+    hazard.remove();
 }
 
 function nextLevel(scene) {
@@ -386,6 +358,22 @@ function nextLevel(scene) {
     hydro.mainMC.gotoAndPlay("Next Level");
 }
 
-function updateDepth(node, y, n) {
-    setDepth(node, n + 2000 * y + 1000);
+function updateDepth(node, y, number) {
+    node.setDepth(number + 2000 * y + 1000);
+}
+
+export function isPlaying(scene) {
+    return scene.gameState.hydro?.listening === true;
+}
+
+export function pressSpace(scene) {
+    const wasPlaying = isPlaying(scene);
+    const button = SPACE_BUTTONS.map((key) => findButton(scene.gameState.root, key)).find(Boolean);
+    if(button != null) {
+        runButton(scene, button);
+    }
+
+    if(wasPlaying && !scene.gameState.closed) {
+        jump(scene);
+    }
 }

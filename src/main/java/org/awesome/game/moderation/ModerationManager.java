@@ -1,15 +1,19 @@
 package org.awesome.game.moderation;
 
-import jakarta.annotation.PostConstruct;
-import org.awesome.database.operations.ModerationOperations;
+import org.awesome.database.operations.BanOperations;
+import org.awesome.database.operations.LogOperations;
+import org.awesome.database.operations.OnlineOperations;
+import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.OnlinePlayer;
+import org.awesome.dto.PenguinData;
 import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.world.GameWorld;
-import org.awesome.game.world.Room;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 import org.awesome.websocket.DisconnectWebsocket;
+import org.awesome.websocket.Messenger;
+import org.awesome.websocket.ServerRelay;
 import org.awesome.websocket.events.Connect;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,113 +21,76 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
-@Component
 public class ModerationManager {
     public static final List<String> BAN_REASONS = List.of("inappropriate_words", "bullying", "personal_info", "cheating");
     private static final int DISCONNECT_DELAY_SECONDS = 3;
-    private static ModerationManager instance;
 
-    @Autowired
-    private SimpMessagingTemplate messagingTemplate;
-
-    @Autowired
-    private DisconnectWebsocket disconnectWebsocket;
-
-    @PostConstruct
-    private void init() {
-        instance = this;
-    }
-
-    public static ModerationManager get() {
-        return instance;
-    }
-
-    public void banPlayer(GameWorld world, String moderator, int penguinId, String username, Integer hours, String reason, String note) {
+    public static void banPlayer(GameWorld world, String moderator, int penguinId, String username, Integer hours, String reason, String note) {
         saveBan(world, moderator, penguinId, username, hours, reason, note);
-        showPromptAndDisconnect(world.getUser(username), reason, hours);
+        showPromptAndDisconnect(world, username, reason, hours);
     }
 
-    public void autoBanOldPlayer(int penguinId, String username, String banWord) {
-        saveBan(GameWorld.OLD, "server", penguinId, username, ChatFilter.AUTO_BAN_HOURS, "inappropriate_words", "said " + banWord);
+    public static void autoBan(GameWorld world, String username, String banWord) {
+        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), username);
+        if(penguin == null) {
+            return;
+        }
 
-        Map<String, Object> packet = new HashMap<>();
-        packet.put("prompt", "auto_ban");
-        packet.put("badword", banWord);
-        sendAndDisconnect(GameWorld.OLD.getUser(username), packet);
+        Logger.log(LogType.WARN, username + " was auto banned for saying " + banWord);
+        saveBan(world, "server", penguin.getId(), penguin.getUsername(), ChatFilter.AUTO_BAN_HOURS, "inappropriate_words", "said " + banWord);
+        if(world == GameWorld.OLD) {
+            sendAndDisconnect(world, penguin.getUsername(), Map.of("prompt", "auto_ban", "badword", banWord));
+            return;
+        }
+
+        showPromptAndDisconnect(world, penguin.getUsername(), "inappropriate_words", ChatFilter.AUTO_BAN_HOURS);
     }
 
-    private void saveBan(GameWorld world, String moderator, int penguinId, String username, Integer hours, String reason, String note) {
-        String schema = world.getSchema();
-        ModerationOperations.addBan(schema, penguinId, moderator, reason, hours);
-
-        String length = hours == null ? "permanent" : hours + " hours";
-        ModerationOperations.addLog(schema, moderator, "ban", username, (length + ", " + reason + " " + note).trim());
+    private static void saveBan(GameWorld world, String moderator, int penguinId, String username, Integer hours, String reason, String note) {
+        String banLength = hours == null ? "permanent" : hours + " hours";
+        BanOperations.addBan(world.getSchema(), penguinId, moderator, reason, hours);
+        LogOperations.addLog(world.getSchema(), moderator, "ban", username, (banLength + ", " + reason + " " + note).trim());
     }
 
-    public void unbanPlayer(GameWorld world, String moderator, int penguinId, String username) {
-        String schema = world.getSchema();
-        ModerationOperations.revokeBans(schema, penguinId, moderator);
-        ModerationOperations.addLog(schema, moderator, "unban", username, "");
+    public static void unbanPlayer(GameWorld world, String moderator, int penguinId, String username) {
+        BanOperations.revokeBans(world.getSchema(), penguinId, moderator);
+        LogOperations.addLog(world.getSchema(), moderator, "unban", username, "");
     }
 
-    public boolean kickPlayer(GameWorld world, String moderator, String username) {
-        String user = world.getUser(username);
-        if(getOnlineName(user) == null) {
+    public static boolean kickPlayer(GameWorld world, String moderator, String username) {
+        if(OnlineOperations.getPlayer(world.getSchema(), username) == null) {
             return false;
         }
 
-        ModerationOperations.addLog(world.getSchema(), moderator, "kick", username, "");
-        showPromptAndDisconnect(user, "kick", null);
+        LogOperations.addLog(world.getSchema(), moderator, "kick", username, "");
+        showPromptAndDisconnect(world, username, "kick", null);
 
         return true;
     }
 
-    public boolean isOnline(GameWorld world, String username) {
-        return getOnlineName(world.getUser(username)) != null;
+    private static void showPromptAndDisconnect(GameWorld world, String username, String prompt, Integer hours) {
+        Map<String, Object> message = new HashMap<>();
+        message.put("prompt", prompt);
+        message.put("hours", hours);
+        sendAndDisconnect(world, username, message);
     }
 
-    public String getOnlineName(String user) {
-        for(String name : Connect.getConnections().keySet()) {
-            if(name.equalsIgnoreCase(user)) {
-                return name;
-            }
-        }
-
-        return null;
-    }
-
-    public String getRoomName(GameWorld world, String username) {
-        String onlineName = getOnlineName(world.getUser(username));
-        if(onlineName == null) {
-            return null;
-        }
-
-        Room room = world.getRoomManager().getRoomByPlayerUsername(GameWorld.getUsername(onlineName));
-        if(room == null) {
-            return null;
-        }
-
-        return room.getDisplayName();
-    }
-
-    private void showPromptAndDisconnect(String username, String prompt, Integer hours) {
-        Map<String, Object> packet = new HashMap<>();
-        packet.put("prompt", prompt);
-        packet.put("hours", hours);
-        sendAndDisconnect(username, packet);
-    }
-
-    private void sendAndDisconnect(String username, Map<String, Object> packet) {
-        String onlineName = getOnlineName(username);
-        if(onlineName == null) {
+    public static void sendAndDisconnect(GameWorld world, String username, Object message) {
+        OnlinePlayer player = OnlineOperations.getPlayer(world.getSchema(), username);
+        if(player == null) {
             return;
         }
 
-        messagingTemplate.convertAndSendToUser(onlineName, "/queue/moderation", packet);
+        if(!player.isConnectedHere()) {
+            ServerRelay.moderate(world, player, message);
+            return;
+        }
 
-        String sessionId = Connect.getConnections().get(onlineName);
-        CompletableFuture.delayedExecutor(DISCONNECT_DELAY_SECONDS, TimeUnit.SECONDS).execute(() -> {
-            disconnectWebsocket.kickSession(sessionId);
-        });
+        Messenger.sendToPlayer(world, player.username(), "moderation", message);
+
+        String sessionId = Connect.getSessionId(world.getUser(player.username()));
+        if(sessionId != null) {
+            CompletableFuture.delayedExecutor(DISCONNECT_DELAY_SECONDS, TimeUnit.SECONDS).execute(() -> DisconnectWebsocket.kickSession(sessionId));
+        }
     }
 }

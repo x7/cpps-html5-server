@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CLOSEUP_TOUR_GUIDE, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_PUFFLE_WILD, SCENE_ROOM_SKI_HILL, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -301,7 +302,7 @@ export class SkiVillageScene extends RoomScene {
 		const skiVillageSkiLodgeTrigger = this.add.image(1008, 401, "skivillage-hit-triggers", "skiVillageSkiLodgeTrigger");
 		skiVillageSkiLodgeTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "ski_village_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "ski_village_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([skiVillageWalkingTrigger, () => {

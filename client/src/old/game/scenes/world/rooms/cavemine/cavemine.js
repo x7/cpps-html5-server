@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE, SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -320,7 +321,7 @@ export class CaveMineScene extends RoomScene {
 		// cavemineWalkingTrigger
 		const cavemineWalkingTrigger = this.add.image(760, 480, "cavemine_walking_trigger");
 		cavemineWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "cavemine_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "cavemine_walking_trigger");
 
 		// cavemineMineExit
 		const cavemineMineExit = this.add.image(-4.4631, 309.5466, "cavemine", "DefineSprite_245");
@@ -508,7 +509,7 @@ export class CaveMineScene extends RoomScene {
 		cavemineBackground12.play("cavemineBackground12IdlePlay");
 		cavemineBackground13.play("cavemineBackground13IdlePlay");
 		cavemineBackground14.play("cavemineBackground14IdlePlay");
-		this.playSound("cavemine_sound_256");
+		playSound(this, "cavemine_sound_256");
 		cavemineSuperCoinRewardAnimClip.play("cavemineSuperCoinRewardAnimClipAnimationPlay");
 		// Creating animations ends here
 
@@ -533,7 +534,7 @@ export class CaveMineScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("cavemine_music");
+		playMusic(this, "cavemine_music");
 
 		super.createContent(190, 520);
 	}

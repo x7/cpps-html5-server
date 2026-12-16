@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_SKATE_PARK, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_SKATE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -327,7 +327,7 @@ export class SkateParkScene extends RoomScene {
 		const skateParkExitTriggerPng = this.add.image(58, 363, "skatepark-hit-triggers", "skateParkExitTriggerPng");
 		skateParkExitTriggerPng.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "skate_park_walking_trigger0002");
+		this.collisionMap = createCollisionMap(this, 760, 480, "skate_park_walking_trigger0002");
 
 		// Setting triggers starts here
 		this.triggers.push([skateParkWalkingTrigger0002Png, () => {

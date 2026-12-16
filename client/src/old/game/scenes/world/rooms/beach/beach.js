@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_LIGHT_HOUSE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -138,7 +139,7 @@ export class BeachScene extends RoomScene {
 		// beachWalkingTrigger
 		const beachWalkingTrigger = this.add.image(760, 480, "beach_walking_trigger");
 		beachWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "beach_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "beach_walking_trigger");
 
 		// beachVillageExit
 		const beachVillageExit = this.add.image(796.5, 236.8806, "beach", "DefineSprite_129");
@@ -232,7 +233,7 @@ export class BeachScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("beach_music");
+		playMusic(this, "beach_music");
 
 		super.createContent(840, 680);
 	}

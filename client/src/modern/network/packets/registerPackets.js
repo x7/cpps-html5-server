@@ -1,10 +1,9 @@
-import packetRegistry from "./packetRegistry";
+import packetRegistry from "./packetRegistry.js";
 import * as packets from '../topics.js'
 
 // Packets below this
-import { receiveJoinRoomPacket } from "./world/joinRoomPacket.js";
 import { receiveLeaveRoomPacket } from "./world/leaveRoomPacket.js";
-import { receiveMovementPacket} from "./penguin/movementPacket.js";
+import { receiveMovementPacket } from "./penguin/movementPacket.js";
 import { receiveAddPlayerPacket } from "./world/addPlayerPacket.js";
 import { receiveChatPacket } from "./world/chatPacket.js";
 import { receivePlayAnimationPacket } from "./penguin/playAnimationPacket.js";
@@ -12,20 +11,87 @@ import { receiveStopAnimationPacket } from "./penguin/stopAnimationPacket.js";
 import { receiveThrowSnowballPacket } from "./penguin/throwSnowballPacket.js";
 import { receiveDisconnectPacket } from "./world/disconnectPacket.js";
 import { receiveUpdateClothingPacket } from "./penguin/updateClothingPacket.js";
-import { receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
-import { receiveUpdateTablePacket } from "./world/tablePacket.js";
+import { receiveUpdateWaddlePacket, WADDLE_QUEUES } from "./world/waddlePacket.js";
+import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
+import { receiveJoinRoomPacket } from "./world/joinRoomPacket.js";
+import { receiveJoinServerPacket } from "./world/joinServerPacket.js";
+import { receiveBannedMessagePacket } from "./world/bannedMessagePacket.js";
+import { receiveModerationPacket } from "./world/moderationPacket.js";
+import { receiveServerShutdownPacket } from "./world/serverShutdownPacket.js";
+import { receiveWarningPacket } from "./world/warningPacket.js";
+import { receiveInventoryPacket } from "./penguin/inventoryPacket.js";
+import { receiveBuyItemPacket } from "./penguin/buyItemPacket.js";
+import { receiveNewspaperPacket } from "./penguin/newspaperPacket.js";
+import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
+import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "./penguin/mailPacket.js";
+import { receiveFindBuddyPacket, receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket, receiveIgnoreUpdatePacket, receiveModeratorPlayerPacket } from "./friends/friendPacket.js";
+import { IGLOO_QUEUES } from "./world/iglooPacket.js";
+import { PUFFLE_QUEUES } from "./puffle/pufflePacket.js";
+import { RAINBOW_PUFFLE_QUEST_QUEUES } from "./quests/rainbowPuffleQuestPacket.js";
+import { GAME_QUEUES } from "./world/gamePacket.js";
 
-// Handles registering all packet events
+const TOPIC_PACKETS = [
+    [packets.CLIENT_CHAT, receiveChatPacket],
+    [packets.CLIENT_ADD_PLAYER, receiveAddPlayerPacket],
+    [packets.CLIENT_PLAY_ANIMATION, receivePlayAnimationPacket],
+    [packets.CLIENT_STOP_ANIMATION, receiveStopAnimationPacket],
+    [packets.CLIENT_THROW_SNOWBALL, receiveThrowSnowballPacket],
+    [packets.CLIENT_DISCONNECT, receiveDisconnectPacket],
+    [packets.CLIENT_LEAVE_ROOM, receiveLeaveRoomPacket],
+    [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket],
+    [packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket],
+    [packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket]
+];
+
+const USER_PACKETS = {
+    "join_room": receiveJoinRoomPacket,
+    "join_server": receiveJoinServerPacket,
+    "banned_message": receiveBannedMessagePacket,
+    "moderation": receiveModerationPacket,
+    "server_shutdown": receiveServerShutdownPacket,
+    "warning": receiveWarningPacket,
+    "inventory": receiveInventoryPacket,
+    "buy_item": receiveBuyItemPacket,
+    "newspaper": receiveNewspaperPacket,
+    "stamp_earned": receiveStampEarnedPacket,
+    "stamps": receiveStampsPacket,
+    "recent_stamps": receiveRecentStampsPacket,
+    "mail": receiveMailPacket,
+    "receive_mail": receiveNewMailPacket,
+    "send_mail": receiveSendMailPacket,
+    "friends": receiveFriendsPacket,
+    "friend_request": receiveFriendRequestPacket,
+    "friend_add": receiveFriendAddPacket,
+    "friend_remove": receiveFriendRemovePacket,
+    "friend_online": receiveFriendOnlinePacket,
+    "friend_error": receiveFriendErrorPacket,
+    "find_player": receiveFindPlayerPacket,
+    "find_buddy": receiveFindBuddyPacket,
+    "moderator_player": receiveModeratorPlayerPacket,
+    "ignore_update": receiveIgnoreUpdatePacket,
+    ...IGLOO_QUEUES,
+    ...PUFFLE_QUEUES,
+    ...RAINBOW_PUFFLE_QUEST_QUEUES,
+    ...WADDLE_QUEUES,
+    ...TABLE_QUEUES,
+    ...GAME_QUEUES
+};
+
 export function registerPackets() {
-    packetRegistry.addPacket(packets.CLIENT_LEAVE_ROOM, receiveLeaveRoomPacket);
+    for(const [packetName, callback] of TOPIC_PACKETS) {
+        packetRegistry.addPacket(packetName, callback);
+    }
+
     packetRegistry.addPacket(packets.CLIENT_MOVE_TOPIC, receiveMovementPacket);
-    packetRegistry.addPacket(packets.CLIENT_ADD_PLAYER, receiveAddPlayerPacket);
-    packetRegistry.addPacket(packets.CLIENT_CHAT, receiveChatPacket);
-    packetRegistry.addPacket(packets.CLIENT_PLAY_ANIMATION, receivePlayAnimationPacket);
-    packetRegistry.addPacket(packets.CLIENT_STOP_ANIMATION, receiveStopAnimationPacket);
-    packetRegistry.addPacket(packets.CLIENT_THROW_SNOWBALL, receiveThrowSnowballPacket);
-    packetRegistry.addPacket(packets.CLIENT_DISCONNECT, receiveDisconnectPacket);
-    packetRegistry.addPacket(packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket);
-    packetRegistry.addPacket(packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket);
-    packetRegistry.addPacket(packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket);
+}
+
+export function subscribePackets(manager, username, serverId) {
+    manager.joinServer(serverId);
+    for(const [packetName] of TOPIC_PACKETS) {
+        manager.subscribeToServer(packetName);
+    }
+
+    for(const [queue, callback] of Object.entries(USER_PACKETS)) {
+        manager.subscribeUserQueue(username, queue, callback);
+    }
 }

@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_BOOK_ROOM, SCENE_ROOM_COFFEE_SHOP, SCENE_CLOSEUP_MANCALA_HELP, SCENE_CLOSEUP_PENGUIN_ART, SCENE_INTERFACE_LIBRARY } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { preloadTables } from '../../../../../../shared/game/tables/roomTables.js';
@@ -428,7 +429,7 @@ export class BookRoomScene extends RoomScene {
 		// bookWalkingTrigger
 		const bookWalkingTrigger = this.add.image(760, 416, "book_walking_trigger");
 		bookWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 416, "book_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 416, "book_walking_trigger");
 
 		// bookCoffeeExit
 		const bookCoffeeExit = this.add.image(1178.2024, 414.8, "book", "DefineSprite_97");
@@ -599,7 +600,7 @@ export class BookRoomScene extends RoomScene {
 
 		setupTables(this, "old_book", { 100: bookTable100States, 101: bookTable101States, 102: bookTable102States, 103: bookTable103States, 104: bookTable104States }, "mancala");
 
-		this.playMusic("book_music");
+		playMusic(this, "book_music");
 
 		super.createContent(1260, 560);
 	}

@@ -1,5 +1,6 @@
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
-import { getOpenPlayerCard, isLocalCard } from "../../../game/scenes/interfaces/playercard/playerCardHelper.js";
+import { getOpenPlayerCard, isLocalCard } from "../../../game/scenes/interfaces/playercard/cardPlayer.js";
+import { drawPaperDoll } from "../../../game/scenes/interfaces/playercard/paperDoll.js";
 import { PACKET_UPDATE_CLOTHING } from "../../packetTypes.js";
 import { getOtherPlayer, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 
@@ -23,5 +24,5 @@ export function receiveUpdateClothingPacket(response) {
         card.cardPlayer.color = packet.item_id;
     }
 
-    card.refreshPaperDoll();
+    drawPaperDoll(card);
 }

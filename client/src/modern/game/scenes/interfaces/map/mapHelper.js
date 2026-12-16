@@ -189,7 +189,6 @@ const MAP_DESTINATIONS = {
 };
 
 export function switchMenu(scene, newMenu) {
-    // disables all open menus (if any)
     if(scene.currentMenu.length > 0) {
         for(const menu of scene.currentMenu) {
             menu.visible = false;

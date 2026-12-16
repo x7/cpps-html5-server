@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_GAME_AQUA_GRABBER, SCENE_ROOM_ICE_BERG } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { walkToPoint } from "../../walkHelper";
@@ -136,7 +137,7 @@ export class IcebergScene extends RoomScene {
 		icebergWalkingTrigger.alphaBottomLeft = 0.001;
 		icebergWalkingTrigger.alphaBottomRight = 0.001;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "iceberg_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "iceberg_walking_trigger");
 
 		// icebergAquaGameTrigger
 		const icebergAquaGameTrigger = this.add.image(1229, 394, "iceberg-hit-triggers", "icebergAquaGameTrigger");

@@ -1,7 +1,5 @@
 import { PACKET_GET_TABLES, PACKET_JOIN_TABLE, PACKET_LEAVE_TABLE, PACKET_TABLE_MOVE } from "../../packetTypes.js";
-import { isCurrentRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
-import { roomManager } from "../../../game/rooms/roomManager";
-import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
+import { getRoom, isCurrentRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { createTableGameQueues, onJoinTable, updateRoomTable } from "../../../../shared/game/tables/roomTables.js";
 import { getSceneManager } from "../../../main.js";
 import { SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA, SCENE_GAME_TREASURE_HUNT } from "../../../game/scenes/sceneNames.js";
@@ -9,17 +7,12 @@ import { SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA, SCENE_GAME_TREASURE_HUNT } fr
 const GAME_SCENES = [SCENE_GAME_FIND_FOUR, SCENE_GAME_MANCALA, SCENE_GAME_TREASURE_HUNT];
 
 function getTableRoom(packet) {
-    const room = roomManager.getRoom();
-    if(room == null || (packet.room != null && !isCurrentRoom(packet))) {
+    const room = getRoom();
+    if(room?.roomTables == null || (packet.room != null && !isCurrentRoom(packet))) {
         return null;
     }
 
-    const scene = getSceneManager().get(getRoomScene(room.getRoomName()));
-    if(scene?.roomTables == null) {
-        return null;
-    }
-
-    return scene;
+    return room;
 }
 
 export function receiveGetTablesPacket(response) {

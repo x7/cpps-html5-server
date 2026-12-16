@@ -2,8 +2,8 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
-import { CARD_PANEL, CARD_TEXTS, PANEL_TITLES, PANELS, PROGRESS_PANEL, SCROLL_LISTS, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
-import { addBoxText, addPanelTitle, addScrollTitle, createCardSlots, createProgressWindow, createScrollList, setNinjaRank, setPanel, showCardPage, turnCardPage } from "./ninjaProgressHelper";
+import { CARD_PANEL, CARD_TEXTS, PROGRESS_PANEL, SCROLL_LISTS, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
+import { addBoxText, createCardSlots, createPanelContent, createPanelScroll, createProgressWindow, createScrollList, setNinjaRank, setPanel, showCardPage, turnCardPage } from "./ninjaProgressHelper";
 import { getCardPower, preloadCardPower, toCardList } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
 import { sendGetNinjaPacket } from "../../../../network/packets/world/waddlePacket";
 import { showFeatureNotAdded } from "../../error/errorHelper";
@@ -62,7 +62,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         }
 
         // ninjaprogress_snow_panel
-        const ninjaprogressSnowContent = this.createPanelContent(SNOW_PANEL, "snowContentBase");
+        const ninjaprogressSnowContent = createPanelContent(this, SNOW_PANEL, "snowContentBase");
 
         const ninjaprogressSagaFrame = this.add.image(146, 269, "ninjaprogress", "ninjaprogress/sagaFrame");
         ninjaprogressSagaFrame.setOrigin(0, 0);
@@ -70,10 +70,10 @@ export class InterfaceNinjaProgressScene extends BaseScene {
 
         createScrollList(this, ninjaprogressSnowContent, SCROLL_LISTS.saga);
         addBoxText(this, ninjaprogressSnowContent, SNOW_SUBTITLE.box, SNOW_SUBTITLE.text, { font: "cpBurbankSmall", size: 28, color: "#240a03" });
-        this.createPanelScroll(SNOW_PANEL, "snowScroll");
+        createPanelScroll(this, SNOW_PANEL, "snowScroll");
 
         // ninjaprogress_card_panel
-        const ninjaprogressCardContent = this.createPanelContent(CARD_PANEL, "cardContent");
+        const ninjaprogressCardContent = createPanelContent(this, CARD_PANEL, "cardContent");
 
         const ninjaprogressCardFrame = this.add.image(248, 265, "ninjaprogress", "ninjaprogress/cardFrame");
         ninjaprogressCardFrame.setOrigin(0, 0);
@@ -105,10 +105,10 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         this.pagePrev = ninjaprogressPagePrev;
         this.pageNext = ninjaprogressPageNext;
 
-        this.createPanelScroll(CARD_PANEL, "cardScroll");
+        createPanelScroll(this, CARD_PANEL, "cardScroll");
 
         // ninjaprogress_progress_panel
-        const ninjaprogressProgressContent = this.createPanelContent(PROGRESS_PANEL, "progressContent");
+        const ninjaprogressProgressContent = createPanelContent(this, PROGRESS_PANEL, "progressContent");
 
         for(const data of WINDOWS) {
             createProgressWindow(this, ninjaprogressProgressContent, data);
@@ -118,7 +118,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         ninjaprogressAmulet.setOrigin(0, 0);
         ninjaprogressProgressContent.add(ninjaprogressAmulet);
 
-        this.createPanelScroll(PROGRESS_PANEL, "progressScroll");
+        createPanelScroll(this, PROGRESS_PANEL, "progressScroll");
 
         // ninjaprogressCloseButton
         const ninjaprogressCloseButton = this.add.image(1442, 14, "ninjaprogress", "ninjaprogress/close");
@@ -173,56 +173,5 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         this.cardCount.text = String(this.cards.length);
         setNinjaRank(this, packet.rank ?? 0, packet.progress ?? 0);
         showCardPage(this, 1);
-    }
-
-    createPanelContent(panel, frame) {
-        const layout = PANELS[panel];
-        const title = PANEL_TITLES[panel];
-        const contentX = layout.content.x;
-        const contentY = layout.content.y;
-
-        // panelContent
-        const panelContent = this.add.container(0, 0);
-
-        // panelBackground
-        const panelBackground = this.add.image(contentX, contentY, "ninjaprogress", `ninjaprogress/${frame}`);
-        panelBackground.setOrigin(0, 0);
-        panelContent.add(panelBackground);
-
-        addPanelTitle(this, panelContent, title.box, layout.title, title.size);
-        this.panels[panel] = { name: panel, content: panelContent };
-
-        return panelContent;
-    }
-
-    createPanelScroll(panel, frame) {
-        const layout = PANELS[panel];
-        const scrollX = layout.scroll.x;
-        const scrollY = layout.scroll.y;
-        const titleBox = layout.scrollTitle;
-
-        // panelScroll
-        const panelScroll = this.add.container(scrollX, scrollY);
-
-        // panelScrollButton
-        const panelScrollButton = this.add.image(0, 0, "ninjaprogress", `ninjaprogress/${frame}`);
-        panelScrollButton.setOrigin(0, 0);
-        panelScroll.add(panelScrollButton);
-
-        const scrollTitleBox = {
-            left: titleBox.left - scrollX,
-            top: titleBox.top - scrollY,
-            right: titleBox.right - scrollX,
-            bottom: titleBox.bottom - scrollY
-        };
-        addScrollTitle(this, panelScroll, scrollTitleBox, layout.title);
-
-        panelScrollButton.setInteractive({ pixelPerfect: true, useHandCursor: true });
-        panelScrollButton.on("pointerup", () => {
-            setPanel(this, panel);
-        });
-
-        this.panels[panel].scroll = panelScroll;
-        this.panels[panel].scrollButton = panelScrollButton;
     }
 }

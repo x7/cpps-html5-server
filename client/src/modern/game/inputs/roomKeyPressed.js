@@ -27,7 +27,6 @@ export class RoomKeyPressed {
             this.playAnimationKey(event, PENGUIN_DANCE_DEFAULT);
         });
 
-        // T shows the snowball crosshair like the original
         scene.input.keyboard.on('keydown-T', (event) => {
             if(!this.canUseKey(event)) {
                 return;

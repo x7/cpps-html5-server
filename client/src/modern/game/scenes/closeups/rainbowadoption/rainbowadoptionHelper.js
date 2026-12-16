@@ -2,29 +2,31 @@ import eventEmitter from "../../../../util/eventEmitter";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacket";
 import { displayError } from "../../error/errorHelper";
-import { addNameInput, addNameMirror, finishAdoption } from "../../catalogs/adopt/adoptDialogHelper";
+import { finishAdoption } from "../../catalogs/adopt/adoptDialogHelper";
+import { addCenteredText } from "../../catalogs/adopt/adoptText.js";
+import { addNameInput, addNameMirror } from "../../catalogs/adopt/nameInput.js";
 import { sendRainbowPuffleQuestPacket } from "../../../../network/packets/quests/rainbowPuffleQuestPacket";
 import { isQuestMember, isRainbowAdoptable } from "../../../quests/rainbowPuffleQuest";
 import { SCENE_CLOSEUP_RAINBOW_ADOPTION, SCENE_ERROR } from "../../sceneNames";
 import { walkToPoint } from "../../world/walkHelper";
 
 const RAINBOW_TYPE = 10;
-const STUMP_POINT = { x: 856, y: 406 };
-const WALK_ICON = { key: "rainbowadoption", frame: "rainbowadoption/puffleIcon" };
-const INVALID_NAME = "redemption_puffle_invalid";
-const NAME_INPUT = { x: 1113, y: 471, width: 560, height: 56, fontSize: 40, align: "center" };
-const TEXTS = [
-    { text: "This rainbow puffle has chosen you!", x: 1134, y: 352, size: 46, width: 748, color: "#2d2d58", font: "cpBurbankSmallBold" },
-    { text: "Choose a name", x: 1135, y: 549, size: 40, width: 748, color: "#000000", font: "cpBurbankSmall" },
-    { text: "Adopt", x: 1111, y: 671, size: 40, width: 252, color: "#ffffff", font: "cpBurbankSmallBold" }
-];
+
+const NAME_BOX = {
+    x: 1113,
+    y: 471,
+    width: 560,
+    height: 56,
+    fontSize: 40,
+    align: "center"
+};
 
 export function trackChosenPuffle() {
     sendRainbowPuffleQuestPacket("get", {});
 }
 
 export function showChosenPuffle(scene, puffles) {
-    walkToPoint(scene, STUMP_POINT.x, STUMP_POINT.y);
+    walkToPoint(scene, 856, 406);
     if(!isRainbowAdoptable() || !isQuestMember() || scene.chosenPuffleShown) {
         return;
     }
@@ -45,23 +47,13 @@ export function showChosenPuffle(scene, puffles) {
 }
 
 export function createRainbowAdoption(scene, adoptButton) {
-    scene.adoptParts = [adoptButton];
-    for(const line of TEXTS) {
-        const text = scene.add.text(line.x, line.y, line.text, {
-            fontFamily: line.font,
-            fontSize: `${line.size}px`,
-            color: line.color,
-            align: "center",
-            wordWrap: { width: line.width }
-        });
-        text.setOrigin(0.5, 0.5);
-        if(line.text === "Adopt") {
-            scene.adoptParts.push(text);
-        }
-    }
+    addCenteredText(scene, 1134, 352, "This rainbow puffle has chosen you!", { fontFamily: "cpBurbankSmallBold", fontSize: "46px", color: "#2d2d58", wordWrap: { width: 748 } });
+    addCenteredText(scene, 1135, 549, "Choose a name", { fontFamily: "cpBurbankSmall", fontSize: "40px", color: "#000000" });
+    const adoptLabel = addCenteredText(scene, 1111, 671, "Adopt", { fontFamily: "cpBurbankSmallBold", fontSize: "40px", color: "#ffffff" });
+    scene.adoptParts = [adoptButton, adoptLabel];
 
-    scene.nameInput = addNameInput(scene, NAME_INPUT);
-    scene.nameMirror = addNameMirror(scene, NAME_INPUT);
+    scene.nameInput = addNameInput(scene, NAME_BOX);
+    scene.nameMirror = addNameMirror(scene, NAME_BOX);
     scene.pendingName = null;
     scene.onPuffleName = (packet) => onPuffleName(scene, packet);
     scene.onPuffleAdopted = (packet) => onRainbowAdopted(scene, packet);
@@ -109,7 +101,12 @@ function onPuffleName(scene, packet) {
 
 function onRainbowAdopted(scene, packet) {
     scene.pendingName = null;
-    if(!finishAdoption(packet, [], { closeWith: [SCENE_CLOSEUP_RAINBOW_ADOPTION], walkIcon: WALK_ICON })) {
+    const adopted = finishAdoption(packet, [], {
+        closeWith: [SCENE_CLOSEUP_RAINBOW_ADOPTION],
+        walkIcon: { key: "rainbowadoption", frame: "rainbowadoption/puffleIcon" }
+    });
+
+    if(!adopted) {
         hideNameUntilErrorClosed(scene);
         return;
     }
@@ -121,7 +118,7 @@ function onRainbowAdopted(scene, packet) {
 }
 
 function showNameError(scene) {
-    displayError({ key: INVALID_NAME });
+    displayError({ key: "redemption_puffle_invalid" });
     hideNameUntilErrorClosed(scene);
 }
 

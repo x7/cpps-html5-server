@@ -2,10 +2,11 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class StampModal {
@@ -21,10 +22,7 @@ public class StampModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-        }
-
-        System.out.println("Table 'stamps' is ready");
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'stamps' is ready");
     }
 }

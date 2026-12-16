@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_BEACH, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_NEST } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -199,7 +200,7 @@ export class PirateShipScene extends RoomScene {
 		// shipWalkingTrigger
 		const shipWalkingTrigger = this.add.image(760, 480, "ship_walking_trigger");
 		shipWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "ship_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "ship_walking_trigger");
 
 		// shipBeachExit
 		const shipBeachExit = this.add.image(831.1998, 677.9, "ship", "DefineSprite_127");
@@ -329,7 +330,7 @@ export class PirateShipScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("ship_music");
+		playMusic(this, "ship_music");
 
 		super.createContent(920, 460);
 	}

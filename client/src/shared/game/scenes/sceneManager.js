@@ -14,85 +14,48 @@ export class SceneManager {
         this.loadingScene = loadingScene;
     }
 
-    getSceneClass(sceneId) {
-        sceneId = sceneId.toLowerCase();
-
-        const scene = this.sceneClasses[sceneId];
-        if(scene == null) {
-            console.log('Invalid scene id ' + sceneId);
+    add({ sceneKey, scene = null, autoStart = false }) {
+        if(this.get(sceneKey) != null || this.addedScenes.has(sceneKey)) {
             return;
         }
 
-        return scene;
-    }
-
-    add({ sceneKey = null, scene, autoStart = false }) {
-        console.log(`CHECKING ${sceneKey} ${this.addedScenes.has(sceneKey)}`)
-        if(sceneKey == null || this.get(sceneKey) != null || this.addedScenes.has(sceneKey)) {
+        const sceneClass = scene ?? this.sceneClasses[sceneKey.toLowerCase()];
+        if(sceneClass == null) {
+            console.log(`Invalid scene id ${sceneKey}`);
             return;
         }
 
-        if(scene == null) {
-            const sceneClass = this.getSceneClass(sceneKey);
-            if(sceneClass == null) {
-                return;
-            }
-
-            scene = sceneClass;
-        }
-
-        this.game.scene.add(sceneKey, scene, autoStart)
+        this.game.scene.add(sceneKey, sceneClass, autoStart);
         this.addedScenes.add(sceneKey);
     }
 
     get(sceneId) {
-        const scene = this.game.scene.getScene(sceneId);
-        if(scene == null) {
-            return;
-        }
-
-        return scene;
+        return this.game.scene.getScene(sceneId);
     }
 
     start(sceneId, data = {}) {
-        let scene = this.get(sceneId);
-        if(scene == null) {
-            console.log("yay " + sceneId)
+        if(this.get(sceneId) == null) {
+            console.log(`Unable to start ${sceneId} it doesnt exist`);
             return;
         }
 
-        const isActive = this.isActive(sceneId);
-        if(isActive && this.currentScene?.scene.key === sceneId) {
+        const currentKey = this.currentScene?.scene.key;
+        if(this.isActive(sceneId) && currentKey === sceneId) {
             return;
         }
 
-        if(this.launchedScenes.size !== 0) {
-            for(const launchedScene of this.launchedScenes) {
-                const sceneKey = launchedScene.scene.key;
-                if(sceneKey === this.loadingScene) {
-                    console.log("didnt stop")
-                    continue;
-                }
-
-                this.stop(sceneKey);
+        for(const launchedScene of this.launchedScenes) {
+            if(launchedScene.scene.key !== this.loadingScene) {
+                this.stop(launchedScene.scene.key);
             }
         }
 
-        if(this.currentScene != null && this.currentScene.scene.key !== this.loadingScene) {
-            this.stop(this.currentScene.scene.key);
+        if(currentKey != null && currentKey !== this.loadingScene) {
+            this.stop(currentKey);
         }
 
         this.game.scene.start(sceneId, data);
         this.currentScene = this.get(sceneId);
-        console.log("woooo " + sceneId)
-    }
-
-    switch(sceneId, data = {}) {
-        if(this.currentScene != null) {
-            this.stop(this.currentScene.scene.key);
-        }
-
-        this.start(sceneId, data);
     }
 
     stop(sceneId) {
@@ -101,15 +64,10 @@ export class SceneManager {
             return;
         }
 
-        if(this.launchedScenes.has(scene)) {
-            this.launchedScenes.delete(scene);
-        }
-
-        this.onStop(scene);
+        this.launchedScenes.delete(scene);
         this.swallowClick();
         this.stopPopupFor(sceneId);
 
-        // a launch still waiting in phaser's queue would run after an instant stop
         if(this.isLaunchQueued(sceneId)) {
             this.game.scene.queueOp("stop", sceneId);
             return;
@@ -118,7 +76,6 @@ export class SceneManager {
         this.game.scene.stop(sceneId);
     }
 
-    // a scene closed before it finished loading never clears its loading popup
     stopPopupFor(sceneId) {
         const popup = this.loadingPopup;
         if(popup == null) {
@@ -146,7 +103,6 @@ export class SceneManager {
         this.game.input._tempSkip = true;
     }
 
-    // opening/closing a scene mid press shouldn't let the release reach the scenes below
     swallowClick() {
         const manager = this.game.input;
         this.swallowInput();
@@ -176,45 +132,23 @@ export class SceneManager {
         };
     }
 
-    onStop(scene) {
-
-    }
-
     run(sceneId, data) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
+        if(this.get(sceneId) != null) {
+            this.game.scene.run(sceneId, data);
         }
-
-        this.game.scene.run(sceneId, data);
     }
 
     sleep(sceneId) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
-        }
-
         this.game.scene.sleep(sceneId);
     }
 
     wake(sceneId) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
-        }
-
         this.game.scene.wake(sceneId);
     }
 
     launch(sceneId, data = {}) {
         const scene = this.get(sceneId);
-        if(scene == null) {
-            console.log(`launch null ${sceneId}`)
-            return;
-        }
-
-        if(this.isActive(sceneId)) {
+        if(scene == null || this.isActive(sceneId)) {
             return;
         }
 
@@ -225,9 +159,7 @@ export class SceneManager {
         this.onLaunch(scene, sceneId);
     }
 
-    onLaunch(scene, sceneId) {
-
-    }
+    onLaunch() {}
 
     showLoadingPopup(scene, sceneId, popupScene, minTime = 0) {
         this.launch(popupScene, { target: sceneId });
@@ -258,97 +190,42 @@ export class SceneManager {
     }
 
     pause(sceneId) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
-        }
-
-        console.log(sceneId)
         this.game.scene.pause(sceneId);
     }
 
     resume(sceneId) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
-        }
-
         this.game.scene.resume(sceneId);
     }
 
     restart(sceneId, data) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
-        }
-
-        scene.scene.restart(data);
-    }
-
-    remove(sceneId) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
-        }
-
-        this.game.scene.remove(sceneId);
+        this.get(sceneId)?.scene.restart(data);
     }
 
     isActive(sceneId) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
-        }
-
         return this.game.scene.isActive(sceneId);
     }
 
     sendToTop(sceneId) {
         const scene = this.get(sceneId);
         if(scene == null) {
-            console.log(`sendtop bad ${sceneId}`)
             return;
         }
 
         this.game.scene.bringToTop(sceneId);
         this.onSendToTop(scene, sceneId);
-        console.log(`sendtop good ${sceneId}`)
     }
 
-    onSendToTop(scene, sceneId) {
-
-    }
-
-    sendToBack(sceneId) {
-        const scene = this.get(sceneId);
-        if(scene == null) {
-            return;
-        }
-
-        this.game.scene.sendToBack(sceneId);
-    }
+    onSendToTop() {}
 
     getCurrentScene() {
         return this.currentScene;
     }
 
     setCurrentScene(scene) {
-        if(!(scene instanceof Phaser.Scene)) {
-            scene = this.get(scene);
-            if(scene == null) {
-                return;
-            }
-        }
-
-        console.log(scene)
         this.currentScene = scene;
     }
 
     getLaunchedScenes() {
         return this.launchedScenes;
-    }
-
-    clearLaunchedScenes() {
-        this.launchedScenes.clear();
     }
 }

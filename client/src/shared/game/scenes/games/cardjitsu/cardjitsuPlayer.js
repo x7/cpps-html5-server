@@ -1,6 +1,5 @@
 import { Card } from "./cardjitsuCard.js";
-import { POS_WINS, POS_WINS_OVER, WIN_SPACER, DEPTH_WINS } from "./cardjitsuLayout.js";
-import { setDepth } from "./cardjitsuMovie.js";
+import { getWinningCardSpot, getWinPileDepth, getWinPileSpot } from "./cardjitsuLayout.js";
 
 export class CardPlayer {
     constructor(seat, nickname, color, rank) {
@@ -27,13 +26,13 @@ export class CardPlayer {
     }
 
     pickCard(id) {
-        const idx = this.dealts.findIndex((card) => card.id === Number(id));
-        if(idx < 0) {
+        const index = this.dealts.findIndex((card) => card.id === Number(id));
+        if(index < 0) {
             return null;
         }
 
-        this.pick = this.dealts[idx];
-        this.dealts.splice(idx, 1);
+        this.pick = this.dealts[index];
+        this.dealts.splice(index, 1);
         for(let i = 0; i < this.dealtSlots.length; i++) {
             if(this.dealtSlots[i]?.id === this.pick.id) {
                 this.dealtSlots[i] = null;
@@ -65,22 +64,22 @@ export class CardPlayer {
     }
 
     showWinCards(winseat, ids) {
-        ids.forEach((id, idx) => {
-            const card = this.findCard(id, this.wins);
-            card?.tweenTo(POS_WINS_OVER[winseat][idx].x, POS_WINS_OVER[winseat][idx].y, 0.5);
+        ids.forEach((id, index) => {
+            const spot = getWinningCardSpot(winseat, index);
+            this.findCard(id, this.wins)?.tweenTo(spot.x, spot.y, 0.5);
         });
     }
 
     discardWinCard(id) {
-        const idx = this.wins.findIndex((card) => card.id === Number(id));
-        if(idx < 0) {
+        const index = this.wins.findIndex((card) => card.id === Number(id));
+        if(index < 0) {
             return;
         }
 
-        const card = this.wins[idx];
+        const card = this.wins[index];
         this.losses.push(card);
         card.destroy();
-        this.wins.splice(idx, 1);
+        this.wins.splice(index, 1);
     }
 
     lockAtrCards(atr) {
@@ -99,13 +98,13 @@ export class CardPlayer {
 
     arrangeWinCards() {
         const counts = { f: 0, w: 0, s: 0 };
-        this.wins.forEach((card, idx) => {
+        this.wins.forEach((card, index) => {
             counts[card.atr]++;
             card.setState("thumbnail");
 
-            const pos = POS_WINS[this.seat][card.atr];
-            card.tweenTo(pos.x, pos.y + WIN_SPACER * counts[card.atr], 0.5);
-            setDepth(card.mc, DEPTH_WINS[this.seat] - idx);
+            const spot = getWinPileSpot(this.seat, card.atr, counts[card.atr]);
+            card.tweenTo(spot.x, spot.y, 0.5);
+            card.mc.setLayer(getWinPileDepth(this.seat, index));
         });
     }
 }

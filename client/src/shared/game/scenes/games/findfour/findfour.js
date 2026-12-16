@@ -1,19 +1,15 @@
 import { ASSET_TYPES } from '../../../assets/assetTypes.js';
 import { addWidgetDrag } from '../../widgetDrag.js';
-import { FRAME_MS, ROW_TURN, ROW_WAIT, TABLE_FONT, TableGameScene } from '../tables/tableGame.js';
+import { TableGameScene } from '../tables/tableGame.js';
+import { bindCloseButton, createSpinAnimation, ROW_TURN, ROW_WAIT, setTurn, TABLE_FONT, updateRows } from '../tables/tableGameHelper.js';
+import { ATLAS, clickColumn, COLUMN_SPACE, COLUMNS, FIND_FOUR_EVENTS, setupBoard, showHover } from './findfourHelper.js';
 
 const ASSET_PATH = "/shared/assets/games/findfour";
-const ATLAS = "findfour";
-const WIDTH = 7;
-const HEIGHT = 6;
-const SPACE = 48.6;
-
-// coin y per frame of the original coindrop clip, frame 1 is above the board
-const DROP_Y = [-40, 0, 48, 98, 146, 194, 242];
 
 export class FindFourScene extends TableGameScene {
 	constructor(key) {
 		super(key);
+		this.tableEvents = FIND_FOUR_EVENTS;
 		this.nameColors = { [ROW_WAIT]: "#d5f1ff", [ROW_TURN]: "#ffffff" };
 	}
 
@@ -38,7 +34,7 @@ export class FindFourScene extends TableGameScene {
 	}
 
 	createContent() {
-		const spin = this.createSpinAnimation(ATLAS);
+		const spin = createSpinAnimation(this, ATLAS);
 
 		// fourBackground
 		const fourBackground = this.add.image(0, 0, ATLAS, "background");
@@ -95,121 +91,44 @@ export class FindFourScene extends TableGameScene {
 		];
 		this.coins = fourCoins;
 		this.hover = fourHover;
-		this.columns = [];
 		// Setting global instances ends here
 
 		// Setting all interactives sprites starts here
 		fourBackground.setInteractive({ pixelPerfect: true });
-		this.bindCloseButton(fourCloseButton);
-		for(let idx = 0; idx < WIDTH; idx++) {
-			const column = this.add.zone(idx * SPACE - 23, -54, 46, 320).setOrigin(0, 0);
+		bindCloseButton(this, fourCloseButton);
+		const columns = [];
+		for(let x = 0; x < COLUMNS; x++) {
+			const column = this.add.zone(x * COLUMN_SPACE - 23, -54, 46, 320).setOrigin(0, 0);
 			column.setInteractive({ useHandCursor: true });
 			fourGame.add(column);
-			this.columns.push(column);
+			columns.push(column);
 		}
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
-		this.columns.forEach((column, idx) => {
+		columns.forEach((column, x) => {
 			column.on("pointerover", () => {
-				this.hover.x = idx * SPACE;
-				this.hover.visible = this.isMyTurn();
+				showHover(this, x);
 			});
 
 			column.on("pointerout", () => {
-				this.hover.visible = false;
+				fourHover.visible = false;
 			});
 
 			column.on("pointerup", () => {
-				this.clickColumn(idx);
+				clickColumn(this, x);
 			});
 		});
 
 		addWidgetDrag(this, fourWidget, fourBackground);
 		// All interactive events end here
 
-		this.setupBoard();
-		this.updateRows();
+		setupBoard(this);
+		updateRows(this);
 		if(this.started) {
-			this.setTurn(this.turn);
+			setTurn(this, this.turn);
 		}
 
 		this.sceneManager.sendToTop(this.scene.key);
-	}
-
-	setupBoard() {
-		for(let x = 0; x < WIDTH; x++) {
-			for(let y = 0; y < HEIGHT; y++) {
-				this.addCoin(this.board[x * HEIGHT + y], x, y);
-			}
-		}
-	}
-
-	addCoin(player, x, y) {
-		if(!player) {
-			return null;
-		}
-
-		this.board[x * HEIGHT + y] = player;
-		const coin = this.add.image(x * SPACE, DROP_Y[y + 1], ATLAS, `coin${player}`);
-		this.coins.add(coin);
-
-		return coin;
-	}
-
-	dropCoin(player, x, y) {
-		const coin = this.addCoin(player, x, y);
-		let frame = 0;
-		coin.y = DROP_Y[0];
-		this.time.addEvent({
-			delay: FRAME_MS,
-			repeat: y,
-			callback: () => {
-				frame++;
-				coin.y = DROP_Y[frame];
-				if(frame === y + 1) {
-					this.sound.play("findfour_drop", { volume: 0.5 });
-					this.setTurn(2 - player);
-				}
-			}
-		});
-	}
-
-	isColumnFull(x) {
-		return this.board[x * HEIGHT] > 0;
-	}
-
-	clickColumn(x) {
-		if(!this.isMyTurn()) {
-			return;
-		}
-
-		if(this.isColumnFull(x)) {
-			this.sound.play("findfour_gromb", { volume: 0.5 });
-			return;
-		}
-
-		this.sendMove(x);
-	}
-
-	setTurn(turn) {
-		super.setTurn(turn);
-		this.hover.visible = this.hover.visible && this.isMyTurn();
-		if(this.seat >= 0) {
-			this.hover.setFrame(`coin${this.seat + 1}`);
-		}
-	}
-
-	receiveMove(packet) {
-		this.dropCoin(packet.seat + 1, packet.x, packet.y);
-	}
-
-	onGameOver(packet) {
-		this.hover.visible = false;
-		if(!packet.draw) {
-			this.sound.play("findfour_win", { volume: 0.5 });
-		}
-
-		this.closeLater();
 	}
 }

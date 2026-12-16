@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_GIFT_SHOP, SCENE_CATALOG_TREASURE_BOOK, SCENE_ROOM_CLOTHES_SHOP, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -392,7 +393,7 @@ export class GiftshopScene extends RoomScene {
 		const giftshopTownTrigger = this.add.image(1095, 355, "giftshop-hit-triggers", "giftshopTownTrigger");
 		giftshopTownTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "giftshop_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "giftshop_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([giftshopWalkingTriggerPng, () => {

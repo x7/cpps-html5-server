@@ -1,4 +1,4 @@
-function getServerHost() {
+export function getServerHost() {
     if(import.meta.env.DEV) {
         return "localhost:8080";
     }
@@ -16,13 +16,24 @@ export function getApiUrl(path) {
     return `${protocol}://${getServerHost()}/api/${path}`;
 }
 
-export function getWebSocketUrl() {
-    const protocol = isSecure() ? "wss" : "ws";
+export function getServerAddress(server) {
+    if(server.address !== "") {
+        return server.address;
+    }
 
-    return `${protocol}://${getServerHost()}/ws`;
+    if(server.port === 0) {
+        return getServerHost();
+    }
+
+    return `${window.location.hostname}:${server.port}`;
 }
 
-// the token lets the server mark worlds where a buddy is online
+export function getWebSocketUrl(address) {
+    const protocol = isSecure() ? "wss" : "ws";
+
+    return `${protocol}://${address}/ws`;
+}
+
 export function loadServerList(scene, key, path, token) {
     scene.cache.json.remove(key);
     scene.load.json({

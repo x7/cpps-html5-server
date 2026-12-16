@@ -1,28 +1,22 @@
 import { ClientPenguin } from '../../../../penguin/clientPenguin.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { playSound } from '../roomSceneHelper.js';
 
-const PATH_OPEN_START = 39;
-const PATH_OPEN_END = 106;
-const NOTE_START = 25;
-const NOTE_HOLD = 39;
-const NOTE_END = 114;
+const PATH_FULLY_OPEN = 39;
+const PATH_STARTS_CLOSING = 106;
+const NOTE_APPEARS = 25;
+const NOTE_DISAPPEARS = 114;
 
-const PATH_SOUNDS = {
-    "0002": "dojohide_sound_268",
-    "0004": "dojohide_sound_273",
-    "0008": "dojohide_sound_273",
-    "0014": "dojohide_sound_282",
-    "0017": "dojohide_sound_288",
-    "0028": "dojohide_sound_344",
-    "0108": "dojohide_sound_344",
-    "0120": "dojohide_sound_282",
-    "0123": "dojohide_sound_273",
-    "0124": "dojohide_sound_288",
-    "0125": "dojohide_sound_273"
-};
+const PATH_SOUNDS = [
+    { sound: "dojohide_sound_268", frames: [2] },
+    { sound: "dojohide_sound_273", frames: [4, 8, 123, 125] },
+    { sound: "dojohide_sound_282", frames: [14, 120] },
+    { sound: "dojohide_sound_288", frames: [17, 124] },
+    { sound: "dojohide_sound_344", frames: [28, 108] }
+];
 
 export function isPathOpen(path) {
-    return isPathBetween(path, PATH_OPEN_START, PATH_OPEN_END);
+    return isPathBetween(path, PATH_FULLY_OPEN, PATH_STARTS_CLOSING);
 }
 
 function isPathBetween(path, start, end) {
@@ -30,33 +24,33 @@ function isPathBetween(path, start, end) {
         return false;
     }
 
-    const frame = getPathFrame(path);
+    const frame = getFrameNumber(path.anims.currentFrame);
 
     return frame >= start && frame <= end;
 }
 
-function getPathFrame(path) {
-    return Number(path.anims.currentFrame.textureFrame.slice(-4));
+function getFrameNumber(animationFrame) {
+    return Number(animationFrame.textureFrame.slice(-4));
 }
 
 export function setupPathNote(path, note, animKey) {
-    const holdIdx = NOTE_HOLD - 2;
+    const openFrameIndex = PATH_FULLY_OPEN - 2;
     let held = false;
-    const update = () => {
-        note.input.enabled = held || isPathBetween(path, NOTE_START, NOTE_END);
+    const updateNote = () => {
+        note.input.enabled = held || isPathBetween(path, NOTE_APPEARS, NOTE_DISAPPEARS);
     };
 
     note.input.enabled = false;
-    path.on("animationupdate", update);
-    path.on("animationcomplete", update);
+    path.on("animationupdate", updateNote);
+    path.on("animationcomplete", updateNote);
 
     note.on("pointerover", () => {
-        if(!isPathBetween(path, NOTE_HOLD, NOTE_END)) {
+        if(!isPathBetween(path, PATH_FULLY_OPEN, NOTE_DISAPPEARS)) {
             return;
         }
 
         held = true;
-        path.anims.pause(path.anims.currentAnim.frames[holdIdx]);
+        path.anims.pause(path.anims.currentAnim.frames[openFrameIndex]);
     });
 
     note.on("pointerout", () => {
@@ -65,7 +59,7 @@ export function setupPathNote(path, note, animKey) {
         }
 
         held = false;
-        path.play({ key: animKey, startFrame: holdIdx });
+        path.play({ key: animKey, startFrame: openFrameIndex });
     });
 }
 
@@ -81,12 +75,11 @@ export function showPathNote(scene, closeup) {
 
 export function playPathSounds(scene, path) {
     const onFrame = (animation, frame) => {
-        const key = PATH_SOUNDS[frame.textureFrame.slice(-4)];
-        if(key == null) {
-            return;
+        const frameNumber = getFrameNumber(frame);
+        const pathSound = PATH_SOUNDS.find(({ frames }) => frames.includes(frameNumber));
+        if(pathSound != null) {
+            playSound(scene, pathSound.sound);
         }
-
-        scene.playSound(key);
     };
 
     path.on("animationstart", onFrame);
@@ -94,8 +87,8 @@ export function playPathSounds(scene, path) {
 }
 
 export function hidePath(objects) {
-    for(let i = 0; i < objects.length; i++) {
-        objects[i].visible = false;
-        objects[i].disableInteractive();
+    for(const object of objects) {
+        object.visible = false;
+        object.disableInteractive();
     }
 }

@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_DOCK, SCENE_ROOM_BEACH, SCENE_ROOM_DOCKS, SCENE_ROOM_SKI_VILLAGE, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -173,7 +174,7 @@ export class DocksScene extends RoomScene {
 		// dockWalkingTrigger
 		const dockWalkingTrigger = this.add.image(759.6, 480, "dock_walking_trigger");
 		dockWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 759.6, 480, "dock_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 759.6, 480, "dock_walking_trigger");
 
 		// dockBoatTrigger
 		const dockBoatTrigger = this.add.image(78, 556, "dock", "DefineSprite_93");
@@ -301,7 +302,7 @@ export class DocksScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("dock_music");
+		playMusic(this, "dock_music");
 
 		super.createContent(800, 400);
 	}

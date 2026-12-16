@@ -2,7 +2,8 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
-import { SCENE_GAME_DANCE_CONTEST, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_CAVE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
+import { createCollisionMap } from "../roomSceneHelper.js";
+import { SCENE_GAME_DANCE_CONTEST, SCENE_ROOM_BOILER_ROOM, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE, SCENE_ROOM_TOWN } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { DANCE_CLUB_ROOM_MUSIC } from "../../../../audio/audioConstants";
@@ -497,7 +498,7 @@ export class DanceclubScene extends RoomScene {
 		const danceclubCaveTriggerPng = this.add.image(1031, 364, "danceclub-hit-triggers", "danceclubCaveTriggerPng");
 		danceclubCaveTriggerPng.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "danceclub_walking_trigger", null);
+		this.collisionMap = createCollisionMap(this, 760, 480, "danceclub_walking_trigger", null);
 
 		// danceclubMixmasterGameTrigger
 		const danceclubMixmasterGameTrigger = this.add.image(695, 350, "danceclub-hit-triggers", "danceclubMixmasterGameTrigger");

@@ -1,4 +1,3 @@
-import { setXScale } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
 import { GROUND_Y } from "./smoothiesmashData.js";
 import { addItem, getArt, isFinished, playEffect, setMain, setSub, syncItem } from "./smoothiesmashHelper.js";
 import { hurtPlayer } from "./smoothiesmashRules.js";
@@ -40,8 +39,11 @@ const REST_POSES = {
     hurt: "airNORMAL"
 };
 
-// up speed, up speed while holding the up key
-const BOUNCES = { fruit: [-20, -26], anvil: [-20, -26], bomb: [-30, -56] };
+const BOUNCES = {
+    fruit: { normal: -20, high: -26 },
+    anvil: { normal: -20, high: -26 },
+    bomb: { normal: -30, high: -56 }
+};
 
 export function addPlayer(game, onLand) {
     const player = addItem(game, game.gameplayHolder, "PlayerMC", {
@@ -74,13 +76,12 @@ function startAir(player, sub) {
     changeSub(player, sub);
 }
 
-// reactions
-
 export function bouncePlayer(game) {
     const { player, bounceType } = game;
     player.scaleX = 0.7;
     player.scaleY = 1.4;
-    player.motionY = BOUNCES[bounceType][game.keys.up ? 1 : 0];
+    const bounce = BOUNCES[bounceType];
+    player.motionY = game.keys.up ? bounce.high : bounce.normal;
     syncItem(player);
     if(bounceType !== "fruit") {
         startAir(player, "hurt");
@@ -105,10 +106,8 @@ export function knockPlayer(game) {
 function respawn(player) {
     Object.assign(player, { x: 500, y: 100, scaleX: 1, scaleY: 1, motionX: 0, motionY: -10, motionZ: 0, crashed: false });
     startAir(player, "airNORMAL");
-    setXScale(getArt(player.clip, 1), 100);
+    getArt(player.clip, 1).scaleX = 1;
 }
-
-// keys
 
 function lean(player, poses, sub) {
     if(player.main === "jump") {
@@ -155,11 +154,9 @@ function dive(player) {
 }
 
 function turn(player, side) {
-    setXScale(getArt(player.clip, 1), side * 100);
+    getArt(player.clip, 1).scaleX = side;
     player.motionX += side * PUSH;
 }
-
-// movement
 
 function movePlayer(player) {
     const isFalling = player.main === "fall";
@@ -200,19 +197,17 @@ function keepInside(player) {
 }
 
 function settle(scale) {
-    let ret = scale;
-    if(ret < 1) {
-        ret += SCALE_STEP;
+    let result = scale;
+    if(result < 1) {
+        result += SCALE_STEP;
     }
 
-    if(ret > 1) {
-        ret -= SCALE_STEP;
+    if(result > 1) {
+        result -= SCALE_STEP;
     }
 
-    return ret;
+    return result;
 }
-
-// poses
 
 function getNextPose(game, sub) {
     const { keys } = game;

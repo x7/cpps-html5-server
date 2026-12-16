@@ -72,7 +72,7 @@ export function receiveFurnitureListPacket(response) {
     setIglooInventory(editor, parsePacket(response.body));
 }
 
-export function receiveIglooLayoutsPacket(response) {
+function receiveIglooLayoutsPacket(response) {
     const editor = getActiveScene(SCENE_IGLOO_EDITOR);
     if(editor == null) {
         return;

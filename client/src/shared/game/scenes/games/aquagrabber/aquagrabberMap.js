@@ -1,109 +1,105 @@
-import { attachMovie, gotoAndStop, hitTest, hitTestPoint, removeMovieClip } from "./aquagrabberMovie.js";
-import { int, kid } from "./aquagrabberWorld.js";
+import { hitTest, hitTestPoint } from "../movie/moviePlayer.js";
 
 const TILE_SIZE = 80;
 const HAZARD_SIZE = 480;
-const VIS_X = 11;
-const VIS_Y = 7;
-const HAZARD_VIS_X = 3;
-const HAZARD_VIS_Y = 2;
+const TILES_ACROSS = 11;
+const TILES_DOWN = 7;
+const HAZARDS_ACROSS = 3;
+const HAZARDS_DOWN = 2;
 const SCREEN_X = 800;
 const SCREEN_Y = 480;
-const TILE_SCALE = 100.625;
-const HAZARD_SCALE = 100.10415;
+const TILE_OVERLAP = 0.5;
 
 export const HALF_SCREEN_X = SCREEN_X / 2;
 export const HALF_SCREEN_Y = SCREEN_Y / 2;
 
-export function setupMaps(g, mc) {
-    g.tileSize = TILE_SIZE;
-    g.tileSize2 = HAZARD_SIZE;
-    g.screenx = SCREEN_X;
-    g.screeny = SCREEN_Y;
+export function setupMaps(game, world) {
+    game.tileSize = TILE_SIZE;
+    game.tileSize2 = HAZARD_SIZE;
+    game.screenx = SCREEN_X;
+    game.screeny = SCREEN_Y;
 
-    const tiles = kid(mc, "tiles_mc").vars.myMap;
+    const tiles = world.child("tiles_mc").vars.myMap;
     wrapMap(tiles, "mc");
-    g.mapWidth = tiles[0].length;
-    g.mapHeight = tiles.length;
-    g.mapx = g.mapWidth * TILE_SIZE;
-    g.mapy = g.mapHeight * TILE_SIZE;
-    g.xBountry = SCREEN_X - g.mapx;
-    g.yBountry = SCREEN_Y - g.mapy;
-    g.tilelist = [];
+    game.mapWidth = tiles[0].length;
+    game.mapHeight = tiles.length;
+    game.mapx = game.mapWidth * TILE_SIZE;
+    game.mapy = game.mapHeight * TILE_SIZE;
+    game.xBountry = SCREEN_X - game.mapx;
+    game.yBountry = SCREEN_Y - game.mapy;
+    game.tilelist = [];
 
-    const hazards = kid(mc, "hazards_mc").vars.myMap2;
+    const hazards = world.child("hazards_mc").vars.myMap2;
     wrapMap(hazards, "mcH");
-    g.mapWidth2 = hazards[0].length;
-    g.mapHeight2 = hazards.length;
-    g.mapx2 = g.mapWidth2 * HAZARD_SIZE;
-    g.mapy2 = g.mapHeight2 * HAZARD_SIZE;
-    g.tilelist2 = [];
+    game.mapWidth2 = hazards[0].length;
+    game.mapHeight2 = hazards.length;
+    game.mapx2 = game.mapWidth2 * HAZARD_SIZE;
+    game.mapy2 = game.mapHeight2 * HAZARD_SIZE;
+    game.tilelist2 = [];
 
-    wrapMap(kid(mc, "fg_mc").vars.myMap3, "mc");
-    g.tilelist3 = [];
+    wrapMap(world.child("fg_mc").vars.myMap3, "mc");
+    game.tilelist3 = [];
 }
 
 function wrapMap(map, field) {
     let id = 0;
     for(const row of map) {
-        for(let col = 0; col < row.length; col++) {
-            row[col] = { id: id++, link: row[col], isActive: false, [field]: null };
+        for(let column = 0; column < row.length; column++) {
+            row[column] = { id: id++, link: row[column], isActive: false, [field]: null };
         }
     }
 }
 
-export function tileMap(mc) {
-    return kid(mc, "tiles_mc").vars.myMap;
+export function tileMap(world) {
+    return world.child("tiles_mc").vars.myMap;
 }
 
-// camera
-
-export function updateMaps(g, mc, x, y) {
-    moveCamera(g, mc, x, y);
-    keepSubOnScreen(g, mc);
-    if(!g.refreshTiles) {
+export function updateMaps(game, world, x, y) {
+    moveCamera(game, world, x, y);
+    keepSubOnScreen(game, world);
+    if(!game.refreshTiles) {
         return;
     }
 
-    const left = -mc._x;
-    const top = -mc._y;
-    g.tilelist = streamTiles(kid(mc, "tiles_mc"), "myMap", "tile", g.tilelist, left, top);
-    streamHazards(g, mc, left, top);
-    g.tilelist3 = streamTiles(kid(mc, "fg_mc"), "myMap3", "fg", g.tilelist3, left, top);
+    const left = -world.x;
+    const top = -world.y;
+    game.tilelist = streamTiles(world.child("tiles_mc"), "myMap", "tile", game.tilelist, left, top);
+    streamHazards(game, world, left, top);
+    game.tilelist3 = streamTiles(world.child("fg_mc"), "myMap3", "fg", game.tilelist3, left, top);
 }
 
-function moveCamera(g, mc, x, y) {
+function moveCamera(game, world, x, y) {
     let damping = 0.8;
-    if(g.cameraLocked == false) {
-        g.mcXtarget = -20 - x - g.subMotionX * 20;
-        g.mcYtarget = -y - g.subMotionY * 24;
+    if(game.cameraLocked == false) {
+        game.mcXtarget = -20 - x - game.subMotionX * 20;
+        game.mcYtarget = -y - game.subMotionY * 24;
         damping = 0.9;
     }
 
-    const targetX = g.mcXtarget;
-    const targetY = g.mcYtarget;
-    const diffX = targetX - mc._x;
-    const diffY = targetY - mc._y;
-    if(mc._x > targetX + 80) {
-        g.mcMotionX += (diffX - 80) / 200;
+    const targetX = game.mcXtarget;
+    const targetY = game.mcYtarget;
+    const diffX = targetX - world.x;
+    const diffY = targetY - world.y;
+    if(world.x > targetX + 80) {
+        game.mcMotionX += (diffX - 80) / 200;
     }
 
-    if(mc._x < targetX - 50) {
-        g.mcMotionX += (diffX + 80) / 200;
+    if(world.x < targetX - 50) {
+        game.mcMotionX += (diffX + 80) / 200;
     }
 
-    if(mc._y > targetY + 50) {
-        g.mcMotionY += (diffY - 50) / 200;
+    if(world.y > targetY + 50) {
+        game.mcMotionY += (diffY - 50) / 200;
     }
 
-    if(mc._y < targetY - 50) {
-        g.mcMotionY += (diffY + 50) / 200;
+    if(world.y < targetY - 50) {
+        game.mcMotionY += (diffY + 50) / 200;
     }
 
-    g.mcMotionX *= damping;
-    g.mcMotionY *= damping;
-    mc._x = clamp(mc._x + g.mcMotionX, g.xBountry, 0);
-    mc._y = clamp(mc._y + g.mcMotionY, g.yBountry, 0);
+    game.mcMotionX *= damping;
+    game.mcMotionY *= damping;
+    world.x = clamp(world.x + game.mcMotionX, game.xBountry, 0);
+    world.y = clamp(world.y + game.mcMotionY, game.yBountry, 0);
 }
 
 function clamp(value, low, high) {
@@ -118,36 +114,34 @@ function clamp(value, low, high) {
     return value;
 }
 
-function keepSubOnScreen(g, mc) {
-    if(g.cameraLocked != true) {
+function keepSubOnScreen(game, world) {
+    if(game.cameraLocked != true) {
         return;
     }
 
-    const sub = kid(mc, "sub");
-    sub._y = clamp(sub._y + mc._y, -100, 580) - mc._y;
-    sub._x = clamp(sub._x + mc._x, -100, 860) - mc._x;
+    const sub = world.child("sub");
+    sub.y = clamp(sub.y + world.y, -100, 580) - world.y;
+    sub.x = clamp(sub.x + world.x, -100, 860) - world.x;
 }
-
-// tiles only exist while they are near the screen
 
 function streamTiles(layer, mapName, exportName, list, left, top) {
     const map = layer.vars[mapName];
-    const startX = int(left / TILE_SIZE);
-    const startY = int(top / TILE_SIZE);
+    const startX = Math.trunc(left / TILE_SIZE);
+    const startY = Math.trunc(top / TILE_SIZE);
     for(const entry of list) {
         entry.isActive = false;
     }
 
-    for(let row = startY; row < startY + VIS_Y + 1; row++) {
-        for(let col = startX; col < startX + VIS_X; col++) {
-            const entry = map[row]?.[col];
+    for(let row = startY; row < startY + TILES_DOWN + 1; row++) {
+        for(let column = startX; column < startX + TILES_ACROSS; column++) {
+            const entry = map[row]?.[column];
             if(entry == null || !isShown(entry.link, exportName)) {
                 continue;
             }
 
             entry.isActive = true;
             if(entry.mc == null) {
-                entry.mc = placeTile(layer, exportName, row, col, entry.id + 1, entry.link, TILE_SIZE, TILE_SCALE);
+                entry.mc = placeTile(layer, exportName, row, column, entry.id + 1, entry.link, TILE_SIZE);
                 list.push(entry);
             }
         }
@@ -164,69 +158,66 @@ function isShown(link, exportName) {
     return link != 1 && link != null;
 }
 
-function streamHazards(g, mc, left, top) {
-    const startX = int((left - 160) / HAZARD_SIZE);
-    const startY = int(top / HAZARD_SIZE);
-    if(startX == g.currentX2 && startY == g.currentY2) {
+function streamHazards(game, world, left, top) {
+    const startX = Math.trunc((left - 160) / HAZARD_SIZE);
+    const startY = Math.trunc(top / HAZARD_SIZE);
+    if(startX == game.currentX2 && startY == game.currentY2) {
         return;
     }
 
-    const layer = kid(mc, "hazards_mc");
+    const layer = world.child("hazards_mc");
     const map = layer.vars.myMap2;
-    for(const entry of g.tilelist2) {
+    for(const entry of game.tilelist2) {
         entry.isActive = false;
     }
 
-    for(let row = startY; row < startY + HAZARD_VIS_Y; row++) {
-        for(let col = startX; col < startX + HAZARD_VIS_X; col++) {
-            g.currentY2 = startY;
-            g.currentX2 = startX;
-            const entry = map[row]?.[col];
+    for(let row = startY; row < startY + HAZARDS_DOWN; row++) {
+        for(let column = startX; column < startX + HAZARDS_ACROSS; column++) {
+            game.currentY2 = startY;
+            game.currentX2 = startX;
+            const entry = map[row]?.[column];
             if(entry == null) {
                 continue;
             }
 
             entry.isActive = true;
             if(entry.mcH == null) {
-                entry.mcH = placeTile(layer, "hazard", row, col, entry.id + 1, entry.link, HAZARD_SIZE, HAZARD_SCALE);
-                g.tilelist2.push(entry);
+                entry.mcH = placeTile(layer, "hazard", row, column, entry.id + 1, entry.link, HAZARD_SIZE);
+                game.tilelist2.push(entry);
             }
         }
     }
 
-    g.tilelist2 = keepActive(g.tilelist2, "mcH");
+    game.tilelist2 = keepActive(game.tilelist2, "mcH");
 }
 
-function placeTile(layer, exportName, row, col, depth, link, size, scale) {
-    const tile = attachMovie(layer, exportName, `t_${row}_${col}`, depth);
-    gotoAndStop(tile, link);
-    tile._x = col * size - 0.5;
-    tile._y = row * size - 0.5;
-    tile._xscale = scale;
-    tile._yscale = scale;
+function placeTile(layer, exportName, row, column, depth, link, size) {
+    const tile = layer.attach(exportName, `t_${row}_${column}`, depth);
+    tile.gotoAndStop(link);
+    tile.x = column * size - TILE_OVERLAP;
+    tile.y = row * size - TILE_OVERLAP;
+    tile.setScale((size + TILE_OVERLAP) / size);
 
     return tile;
 }
 
 function keepActive(list, field) {
-    const ret = [];
+    const result = [];
     for(const entry of list) {
         if(entry.isActive) {
-            ret.push(entry);
+            result.push(entry);
             continue;
         }
 
-        removeMovieClip(entry[field]);
+        entry[field].remove();
         entry[field] = null;
     }
 
-    return ret;
+    return result;
 }
 
-// collisions against the big hazard tiles
-
-export function hazardHit(mc, x, y) {
-    const hazards = kid(mc, "hazards_mc");
+export function hazardHit(world, x, y) {
+    const hazards = world.child("hazards_mc");
     if(hazards == null) {
         return false;
     }
@@ -234,9 +225,9 @@ export function hazardHit(mc, x, y) {
     return hazards.children.some((child) => hitTestPoint(child, x, y));
 }
 
-export function hazardTileHitsSub(mc, sub) {
-    const col = int(sub._x / HAZARD_SIZE);
-    const row = int(sub._y / HAZARD_SIZE);
+export function hazardTileHitsSub(world, sub) {
+    const column = Math.trunc(sub.x / HAZARD_SIZE);
+    const row = Math.trunc(sub.y / HAZARD_SIZE);
 
-    return hitTest(kid(kid(mc, "hazards_mc"), `t_${row}_${col}`), sub);
+    return hitTest(world.child("hazards_mc").child(`t_${row}_${column}`), sub);
 }

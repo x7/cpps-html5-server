@@ -1,28 +1,21 @@
 package org.awesome.game.world;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.Database;
 import org.awesome.game.chat.ChatFilter;
 import org.awesome.game.stamps.StampManager;
 
-import java.util.Map;
-
 public enum GameWorld {
-    MODERN(Database.MODERN, "", ServerManager.MODERN, RoomManager.MODERN, StampManager.MODERN, ChatFilter.MODERN),
-    OLD(Database.OLD, "old", ServerManager.OLD, RoomManager.OLD, StampManager.OLD, ChatFilter.OLD);
+    MODERN(Database.MODERN, "", StampManager.MODERN, ChatFilter.MODERN),
+    OLD(Database.OLD, "old/", StampManager.OLD, ChatFilter.OLD);
 
     private final String schema;
-    private final String prefix;
     private final ServerManager serverManager;
-    private final RoomManager roomManager;
     private final StampManager stampManager;
     private final ChatFilter chatFilter;
 
-    GameWorld(String schema, String prefix, ServerManager serverManager, RoomManager roomManager, StampManager stampManager, ChatFilter chatFilter) {
+    GameWorld(String schema, String folder, StampManager stampManager, ChatFilter chatFilter) {
         this.schema = schema;
-        this.prefix = prefix;
-        this.serverManager = serverManager;
-        this.roomManager = roomManager;
+        this.serverManager = new ServerManager(this, folder);
         this.stampManager = stampManager;
         this.chatFilter = chatFilter;
     }
@@ -35,10 +28,6 @@ public enum GameWorld {
         return serverManager;
     }
 
-    public RoomManager getRoomManager() {
-        return roomManager;
-    }
-
     public StampManager getStampManager() {
         return stampManager;
     }
@@ -48,27 +37,15 @@ public enum GameWorld {
     }
 
     public String getTopic(String name) {
-        if(prefix.isEmpty()) {
-            return "/client/" + name;
-        }
-
-        return "/client/" + prefix + "/" + name;
+        return this == OLD ? "/client/old/" + name : "/client/" + name;
     }
 
     public String getPacketName(String name) {
-        if(prefix.isEmpty()) {
-            return name;
-        }
-
-        return prefix + "_" + name;
+        return this == OLD ? "old_" + name : name;
     }
 
     public String getUser(String username) {
-        if(prefix.isEmpty()) {
-            return username;
-        }
-
-        return prefix + ":" + username;
+        return this == OLD ? "old:" + username : username;
     }
 
     public boolean isEmoteAvailable(String emote) {
@@ -76,37 +53,15 @@ public enum GameWorld {
             return emote.matches("^([1-9]|[12]\\d|30)$");
         }
 
-        JsonNode emoji = EmojiManager.getEmoji(emote);
-
-        return emoji != null && emoji.get("available").asBoolean();
-    }
-
-    public static GameWorld fromPacket(Map<String, Object> packet) {
-        Object world = packet.get("world");
-        if(world instanceof GameWorld gameWorld) {
-            return gameWorld;
-        }
-
-        return MODERN;
+        return EmojiManager.isAvailable(emote);
     }
 
     public static GameWorld fromName(String name) {
-        for(GameWorld world : values()) {
-            if(!world.prefix.isEmpty() && world.prefix.equals(name)) {
-                return world;
-            }
-        }
-
-        return MODERN;
+        return "old".equals(name) ? OLD : MODERN;
     }
 
     public static GameWorld fromUser(String user) {
-        int idx = user.indexOf(':');
-        if(idx < 0) {
-            return MODERN;
-        }
-
-        return fromName(user.substring(0, idx));
+        return user.startsWith("old:") ? OLD : MODERN;
     }
 
     public static String getUsername(String user) {

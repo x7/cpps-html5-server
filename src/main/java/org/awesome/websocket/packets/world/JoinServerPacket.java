@@ -7,62 +7,44 @@ import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Server;
+import org.awesome.game.world.ServerExit;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
+import org.awesome.util.PortHelper;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.JOIN_SERVER, old = true)
 public class JoinServerPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
-        String username = penguinData.get("username").toString();
-        GameWorld world = GameWorld.fromPacket(packet);
-        String user = world.getUser(username);
-
-        Server server = world.getServerManager().getServer(String.valueOf(data.get("server_id")));
-        if(server == null) {
-            send(messagingTemplate, user, createResponse(ErrorKey.SERVER_CONNECTION_FAILED));
+    public void handle(Packet packet) {
+        GameWorld world = packet.world();
+        String username = packet.username();
+        Server server = world.getServerManager().getServer(String.valueOf(packet.data().get("server_id")));
+        boolean hosted = server != null && server.isHostedOn(PortHelper.getPort());
+        if(!hosted || world.getServerManager().isFull(server)) {
+            ErrorKey error = hosted ? ErrorKey.SERVER_FULL : ErrorKey.SERVER_CONNECTION_FAILED;
+            packet.reply("join_server", Map.of("success", false, "errorKey", error.getKey()));
             return;
         }
 
-        if(server.isFull()) {
-            send(messagingTemplate, user, createResponse(ErrorKey.SERVER_FULL));
-            return;
-        }
-
-        world.getServerManager().removePlayer(username);
-        server.addPlayer(username);
+        ServerExit.leaveServer(world, username);
+        world.getServerManager().addPlayer(server, username);
         world.getStampManager().forget(username);
-        System.out.println(username + " joined " + server.getDisplayName());
+        Logger.log(LogType.INFO, username + " joined " + server.getDisplayName());
 
-        int age = PenguinOperations.getPenguinAge(world.getSchema(), username);
-        Map<String, Object> response = createResponse(null);
-        response.put("server_name", server.getDisplayName());
-        response.put("age", age);
-        response.put("moderator", PenguinOperations.isModerator(world.getSchema(), username));
-        send(messagingTemplate, user, response);
-        FriendManager.notifyFriends(world, username, messagingTemplate);
-        world.getStampManager().onJoinServer(world, username, age, messagingTemplate);
-    }
-
-    // errorKey null means it worked
-    private Map<String, Object> createResponse(ErrorKey errorKey) {
-        Map<String, Object> response = new HashMap<>();
-        response.put("success", errorKey == null);
-        if(errorKey != null) {
-            response.put("errorKey", errorKey.getKey());
-        }
-
-        return response;
-    }
-
-    private void send(SimpMessagingTemplate messagingTemplate, String username, Map<String, Object> response) {
-        messagingTemplate.convertAndSendToUser(username, "/queue/join_server", response);
+        int age = PenguinOperations.getPenguinAge(packet.schema(), username);
+        packet.reply("join_server", Map.of(
+            "success", true,
+            "server_name", server.getDisplayName(),
+            "age", age,
+            "moderator", PenguinOperations.isModerator(packet.schema(), username)
+        ));
+        FriendManager.notifyFriends(world, username);
+        world.getStampManager().onJoinServer(world, username, age);
     }
 }

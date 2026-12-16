@@ -10,10 +10,10 @@ export function getCardPower(scene) {
 }
 
 export function toCardList(cards) {
-    const ret = Object.entries(cards ?? {}).map(([id, quantity]) => ({ id: Number(id), quantity: quantity }));
-    ret.sort((a, b) => a.id - b.id);
+    const result = Object.entries(cards ?? {}).map(([id, quantity]) => ({ id: Number(id), quantity: quantity }));
+    result.sort((a, b) => a.id - b.id);
 
-    return ret;
+    return result;
 }
 
 export function getCardKey(id) {

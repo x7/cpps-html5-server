@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { addHint } from '../../../hintHelper.js';
@@ -176,7 +177,7 @@ export class AtticScene extends RoomScene {
 		// atticWalkingTrigger
 		const atticWalkingTrigger = this.add.image(760, 480.1, "attic_walking_trigger");
 		atticWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480.1, "attic_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480.1, "attic_walking_trigger");
 
 		// atticLodgeExit
 		const atticLodgeExit = this.add.image(1049.9, 576, "attic", "DefineSprite_28");
@@ -265,7 +266,7 @@ export class AtticScene extends RoomScene {
 
 		setupTables(this, "old_attic", { 200: atticTable200States, 201: atticTable201States, 202: atticTable202States, 203: atticTable203States, 204: atticTable204States }, "four");
 
-		this.playMusic("attic_music");
+		playMusic(this, "attic_music");
 
 		super.createContent(966, 560);
 	}

@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_MAP, SCENE_ROOM_BOX_DIMENSION } from "../../../sceneNames";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
@@ -252,7 +253,7 @@ export class BoxDimensionScene extends RoomScene {
 		// boxdimensionWalkingTrigger
 		const boxdimensionWalkingTrigger = this.physics.add.sprite(760, 480, "boxdimension_walking_trigger");
 		boxdimensionWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "boxdimension_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "boxdimension_walking_trigger");
 		this.triggers.push([boxdimensionWalkingTrigger, () => {
 			onWalkingTrigger(this);
 		}]);

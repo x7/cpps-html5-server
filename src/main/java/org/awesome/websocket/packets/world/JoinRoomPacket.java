@@ -16,177 +16,171 @@ import org.awesome.game.puffles.modern.ModernPuffleManager;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.IglooSpawns;
+import org.awesome.game.world.PlayerLocation;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.RoomManager;
+import org.awesome.game.world.Server;
+import org.awesome.websocket.Messenger;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.JOIN_ROOM, old = true)
+@PacketInfo(packetType = PacketTypes.JOIN_ROOM, old = true, inServer = true)
 public class JoinRoomPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
-        // Validate its a valid session + valid penguin online or whatever bs
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        Map<String, Object> penguinData = (Map<String, Object>) data.get("penguin");
-        GameWorld world = GameWorld.fromPacket(packet);
-        String roomId = getRoomId(world, data.get("room_id").toString());
-        String user = world.getUser(penguinData.get("username").toString());
-
-        System.out.println("Received a join room packet to join room " + roomId);
-
-        // Room
-        Room room = roomId == null ? null : world.getRoomManager().getRoom(roomId);
-        if(roomId != null && room == null) {
-            world.getRoomManager().addRoom(roomId);
-            room = world.getRoomManager().getRoom(roomId);
-        }
-
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), penguinData.get("username").toString());
+    public void handle(Packet packet) {
+        GameWorld world = packet.world();
+        Server server = packet.server();
+        PenguinData penguin = packet.findPenguin();
         if(penguin == null) {
             return;
         }
 
-        if(room == null || !room.isAvailable()) {
-            sendJoinError(messagingTemplate, user, ErrorKey.ROOM_NOT_AVAILABLE);
+        String roomName = findRoomName(packet);
+        Room room = roomName == null ? null : server.getRoomManager().getOrCreateRoom(roomName);
+        ErrorKey error = checkRoom(world, room, penguin);
+        if(error != null) {
+            packet.reply("join_room", Map.of("packet", "join_room", "success", false, "errorKey", error.getKey()));
             return;
         }
 
-        if(world == GameWorld.MODERN && RoomManager.isIgloo(roomId) && !canVisitIgloo(world, RoomManager.getRoomOwner(roomId), penguin)) {
-            sendJoinError(messagingTemplate, user, ErrorKey.IGLOO_CLOSED);
-            return;
-        }
-
-        if(RoomManager.isBackyard(roomId) && !RoomManager.getRoomOwner(roomId).equals(penguin.getUsername())) {
-            sendJoinError(messagingTemplate, user, ErrorKey.ROOM_NOT_AVAILABLE);
-            return;
-        }
-
-        String username = penguinData.get("username").toString();
-        WaddleManager.leaveGame(world, username, messagingTemplate);
-
-        Room previous = world.getRoomManager().getRoomByPlayerUsername(username);
-        if(previous != null && previous != room) {
-            LeaveRoomPacket.leaveRoom(world, previous, username, messagingTemplate);
-        }
-
-        int[] spawn = room.getSpawn(toInt(data.get("x")), toInt(data.get("y")));
-        if(world == GameWorld.OLD && RoomManager.isIgloo(roomId) && data.get("x") == null) {
-            Object type = IglooOperations.getIgloo(world.getSchema(), RoomManager.getRoomOwner(roomId)).get(IglooOperations.TYPE);
-            spawn = IglooSpawns.get(((Number) type).intValue(), spawn);
-        }
-
-        int[] gameSpawn = MinigameManager.takeSpawn(world, username, roomId);
-        if(gameSpawn != null) {
-            spawn = gameSpawn;
-        }
-
-        Player player = new Player(username, penguin.getDisplayName(), spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), penguin.getMembershipBadge(), new HashMap<>(penguin.getItems()));
+        leaveCurrentRoom(server, packet.username(), room);
+        int[] spawn = findSpawn(packet, room);
+        Player player = new Player(packet.username(), penguin.getDisplayName(), spawn[0], spawn[1], penguin.getColor(), penguin.isMember(), penguin.getMembershipBadge(), new HashMap<>(penguin.getItems()));
         if(world == GameWorld.MODERN) {
             player.setPuffle(ModernPuffleManager.getWalkingPuffle(penguin));
         }
 
-        room = world.getRoomManager().addPlayer(room, player);
-
-        // send to every other client in the room but the person sending the join room packet
-        Set<Player> players = room.getPlayersInRoom();
-        if(players.size() > 1) {
-            Map<String, Object> newUser = new HashMap<>();
-            newUser.put("room", roomId);
-            newUser.put("username", player.getUsername());
-            newUser.put("displayName", player.getDisplayName());
-            newUser.put("x", player.getX());
-            newUser.put("y", player.getY());
-            newUser.put("color", player.getColor());
-            newUser.put("member", player.isMember());
-            newUser.put("membershipBadge", player.getMembershipBadge());
-            newUser.put("items", player.getItems());
-            newUser.put("puffle", player.getPuffle());
-            messagingTemplate.convertAndSend(world.getTopic("add_player"), Optional.of(newUser));
+        room = server.getRoomManager().addPlayer(room, player);
+        PlayerLocation.save(world, packet.username());
+        if(room.getPlayers().size() > 1) {
+            Messenger.sendToServer(server, "add_player", createNewPlayer(room, player));
         }
 
-        Map<String, Object> response = new HashMap<>();
-        response.put("packet", "join_room");
-        response.put("success", true);
-
-        Map<String, Object> returnData = new HashMap<>();
-        returnData.put("room", room.getRoomName());
-        returnData.put("roomDisplayName", room.getDisplayName());
-        returnData.put("x", spawn[0]);
-        returnData.put("y", spawn[1]);
-        returnData.put("penguin", data.get("penguin"));
-        returnData.put("color", player.getColor());
-        returnData.put("member", player.isMember());
-        returnData.put("membershipBadge", player.getMembershipBadge());
-        returnData.put("items", player.getItems());
-        returnData.put("puffle", player.getPuffle());
-        returnData.put("coins", penguin.getCoins());
-        returnData.put("users", players.stream().filter(other -> !other.getUsername().equals(username)).toList());
-        if(RoomManager.isIgloo(roomId)) {
-            returnData.put("igloo", IglooOperations.getIgloo(world.getSchema(), RoomManager.getRoomOwner(roomId)));
+        packet.reply("join_room", Map.of("packet", "join_room", "success", true, "data", createRoomData(packet, room, player, penguin)));
+        if(world == GameWorld.MODERN) {
+            FriendManager.notifyFriends(world, packet.username());
         }
 
-        if(world == GameWorld.OLD && RoomManager.isIgloo(roomId)) {
-            returnData.put("puffles", PuffleManager.getIglooPuffles(world, RoomManager.getRoomOwner(roomId)));
-        }
-
-        if(world == GameWorld.MODERN && (RoomManager.isIgloo(roomId) || RoomManager.isBackyard(roomId))) {
-            returnData.put("puffles", ModernPuffleManager.getRoomPuffles(RoomManager.getRoomOwner(roomId), RoomManager.isBackyard(roomId)));
-        }
-
-        response.put("data", returnData);
-
-        System.out.println("sent join room packet for " + penguinData.get("username"));
-        messagingTemplate.convertAndSendToUser(user, "/queue/join_room", response);
-        FriendManager.notifyRoomChange(world, username, messagingTemplate);
-        world.getStampManager().onJoinRoom(world, username, room, messagingTemplate);
+        world.getStampManager().onJoinRoom(world, packet.username());
     }
 
-    private void sendJoinError(SimpMessagingTemplate messagingTemplate, String user, ErrorKey errorKey) {
-        Map<String, Object> response = new HashMap<>();
-        response.put("packet", "join_room");
-        response.put("success", false);
-        response.put("errorKey", errorKey.getKey());
-        messagingTemplate.convertAndSendToUser(user, "/queue/join_room", response);
-    }
-
-    private boolean canVisitIgloo(GameWorld world, String owner, PenguinData visitor) {
-        if(owner.equals(visitor.getUsername())) {
-            return true;
+    private String findRoomName(Packet packet) {
+        String roomName = packet.getText("room_id");
+        if(!RoomManager.isPlayerRoom(roomName)) {
+            return roomName;
         }
 
-        boolean locked = (boolean) IglooLayoutOperations.getActiveLayout(world.getSchema(), owner).get("locked");
-        if(!locked) {
-            return true;
-        }
-
-        PenguinData ownerPenguin = PenguinOperations.getPenguinByUsername(world.getSchema(), owner);
-
-        return ownerPenguin != null && FriendOperations.isFriend(world.getSchema(), ownerPenguin.getId(), visitor.getId());
-    }
-
-    private String getRoomId(GameWorld world, String roomId) {
-        String prefix = RoomManager.getRoomPrefix(roomId);
-        if(prefix == null) {
-            return roomId;
-        }
-
-        PenguinData owner = PenguinOperations.getPenguinByUsername(world.getSchema(), RoomManager.getRoomOwner(roomId));
+        PenguinData owner = PenguinOperations.getPenguinByUsername(packet.schema(), RoomManager.getRoomOwner(roomName));
         if(owner == null) {
             return null;
         }
 
+        String prefix = RoomManager.isIgloo(roomName) ? RoomManager.IGLOO_PREFIX : RoomManager.BACKYARD_PREFIX;
+
         return prefix + owner.getUsername();
     }
 
-    private Integer toInt(Object value) {
-        if(!(value instanceof Number number)) {
+    private ErrorKey checkRoom(GameWorld world, Room room, PenguinData penguin) {
+        if(room == null || !room.isAvailable()) {
+            return ErrorKey.ROOM_NOT_AVAILABLE;
+        }
+
+        String roomName = room.getRoomName();
+        boolean ownRoom = !RoomManager.isPlayerRoom(roomName) || RoomManager.getRoomOwner(roomName).equals(penguin.getUsername());
+        if(ownRoom || world == GameWorld.OLD) {
             return null;
         }
 
-        return number.intValue();
+        if(RoomManager.isBackyard(roomName)) {
+            return ErrorKey.ROOM_NOT_AVAILABLE;
+        }
+
+        return canVisitIgloo(world, RoomManager.getRoomOwner(roomName), penguin) ? null : ErrorKey.IGLOO_CLOSED;
+    }
+
+    private boolean canVisitIgloo(GameWorld world, String ownerName, PenguinData visitor) {
+        boolean locked = (boolean) IglooLayoutOperations.getActiveLayout(world.getSchema(), ownerName).get("locked");
+        if(!locked) {
+            return true;
+        }
+
+        PenguinData owner = PenguinOperations.getPenguinByUsername(world.getSchema(), ownerName);
+
+        return owner != null && FriendOperations.isFriend(world.getSchema(), owner.getId(), visitor.getId());
+    }
+
+    private void leaveCurrentRoom(Server server, String username, Room newRoom) {
+        WaddleManager.leaveGame(server.getWorld(), username);
+        Room currentRoom = server.getRoomManager().getPlayerRoom(username);
+        if(currentRoom != newRoom) {
+            LeaveRoomPacket.leaveRoom(server, currentRoom, username);
+        }
+    }
+
+    private int[] findSpawn(Packet packet, Room room) {
+        GameWorld world = packet.world();
+        int[] gameSpawn = MinigameManager.takeSpawn(world, packet.username(), room.getRoomName());
+        if(gameSpawn != null) {
+            return gameSpawn;
+        }
+
+        int[] spawn = room.getSpawn(packet.getNumber("x"), packet.getNumber("y"));
+        if(world == GameWorld.MODERN || !RoomManager.isIgloo(room.getRoomName()) || packet.data().get("x") != null) {
+            return spawn;
+        }
+
+        Map<String, Object> igloo = IglooOperations.getIgloo(world.getSchema(), RoomManager.getRoomOwner(room.getRoomName()));
+
+        return IglooSpawns.getSpawn((int) igloo.get(IglooOperations.TYPE), spawn);
+    }
+
+    private Map<String, Object> createPlayerData(Room room, Player player) {
+        Map<String, Object> playerData = new HashMap<>();
+        playerData.put("room", room.getRoomName());
+        playerData.put("x", player.getX());
+        playerData.put("y", player.getY());
+        playerData.put("color", player.getColor());
+        playerData.put("member", player.isMember());
+        playerData.put("membershipBadge", player.getMembershipBadge());
+        playerData.put("items", player.getItems());
+        playerData.put("puffle", player.getPuffle());
+
+        return playerData;
+    }
+
+    private Map<String, Object> createNewPlayer(Room room, Player player) {
+        Map<String, Object> newPlayer = createPlayerData(room, player);
+        newPlayer.put("username", player.getUsername());
+        newPlayer.put("displayName", player.getDisplayName());
+
+        return newPlayer;
+    }
+
+    private Map<String, Object> createRoomData(Packet packet, Room room, Player player, PenguinData penguin) {
+        Map<String, Object> roomData = createPlayerData(room, player);
+        roomData.put("roomDisplayName", room.getDisplayName());
+        roomData.put("penguin", packet.playerInfo());
+        roomData.put("coins", penguin.getCoins());
+        roomData.put("users", room.getPlayers().stream().filter(otherPlayer -> otherPlayer != player).toList());
+        if(RoomManager.isPlayerRoom(room.getRoomName())) {
+            addPlayerRoomData(packet.world(), room.getRoomName(), roomData);
+        }
+
+        return roomData;
+    }
+
+    private void addPlayerRoomData(GameWorld world, String roomName, Map<String, Object> roomData) {
+        String owner = RoomManager.getRoomOwner(roomName);
+        if(RoomManager.isIgloo(roomName)) {
+            roomData.put("igloo", IglooOperations.getIgloo(world.getSchema(), owner));
+        }
+
+        boolean old = world == GameWorld.OLD;
+        roomData.put("puffles", old ? PuffleManager.getIglooPuffles(owner) : ModernPuffleManager.getRoomPuffles(owner, RoomManager.isBackyard(roomName)));
     }
 }

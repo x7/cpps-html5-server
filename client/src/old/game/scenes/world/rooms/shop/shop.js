@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_CLOTHING, SCENE_ROOM_GIFT_SHOP, SCENE_ROOM_TOWN } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { showFeatureNotAdded } from '../../../error/errorHelper.js';
@@ -153,7 +154,7 @@ export class GiftShopScene extends RoomScene {
 		// shopWalkingTrigger
 		const shopWalkingTrigger = this.add.image(760, 411, "shop_walking_trigger");
 		shopWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 411, "shop_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 411, "shop_walking_trigger");
 
 		// shopTownExit
 		const shopTownExit = this.add.image(1009.1998, 371.9, "shop", "DefineSprite_126");
@@ -297,7 +298,7 @@ export class GiftShopScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("shop_music");
+		playMusic(this, "shop_music");
 
 		super.createContent(1000, 560);
 	}

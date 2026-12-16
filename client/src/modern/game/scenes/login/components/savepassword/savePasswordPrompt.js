@@ -1,4 +1,4 @@
-import { closeSavePasswordPrompt, showWarningImage, getWarningImages } from './savePasswordPromptHelper.js';
+import { closeSavePasswordPrompt, startWarningImages } from './savePasswordPromptHelper.js';
 import { BaseScene } from '../../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { SCENE_LOGIN_SHARED_PASSWORD } from '../../../sceneNames.js';
@@ -11,7 +11,6 @@ export class LoginSavePasswordPromptScene extends BaseScene {
     init(data = {}) {
         data["launchScene"] = true;
 		super.init(data);
-        this.warningLoopInterval = 5;
 	}
 
     preload() {
@@ -137,45 +136,7 @@ export class LoginSavePasswordPromptScene extends BaseScene {
         });
         // All interactive events end here
 
-        const totalWarningImages = Object.entries(getWarningImages()).length;
-        let imageIndex = 0;
-        let lastUsedImage = null;
-        let lastUsedText = null;
-
-        this.warningImageInterval = this.time.addEvent({
-            delay: this.warningLoopInterval * 1000,
-            callback: () => {
-                if(lastUsedImage !== null) {
-                    lastUsedImage.destroy();
-                }
-
-                if(lastUsedText !== null) {
-                    lastUsedText.destroy();
-                }
-
-                const {image, text} = showWarningImage(this, imageIndex);
-                lastUsedImage = image;
-                lastUsedText = text;
-
-                if(imageIndex === totalWarningImages - 1) {
-                    imageIndex = 0;
-                    return;
-                }
-
-                imageIndex = imageIndex + 1;
-            },
-            callbackScope: this,
-            loop: true,
-        });
-        
-        // Instantly start the loop
-        this.warningImageInterval.callback(this.warningImageInterval.callbackScope);
+        startWarningImages(this);
         this.sceneManager.sendToTop(SCENE_LOGIN_SHARED_PASSWORD);
-
-        this.events.once("shutdown", this.shutdown, this);
 	}
-
-    shutdown() {
-        this.warningImageInterval.destroy();
-    }
 }

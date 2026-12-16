@@ -3,53 +3,45 @@ package org.awesome.websocket.packets.friends;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.FriendOperations;
-import org.awesome.database.operations.PenguinOperations;
-import org.awesome.dto.PenguinData;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.game.mascots.MascotManager;
+import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-
-import java.util.Map;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.FRIEND_REQUEST, old = true, modern = true)
+@PacketInfo(packetType = PacketTypes.FRIEND_REQUEST, old = true)
 public class FriendRequestPacket implements PacketHandler {
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
+    public void handle(Packet packet) {
         FriendPacket friend = FriendPacket.fromPacket(packet);
         if(friend == null || friend.isSelf()) {
             return;
         }
 
-        if(MascotManager.isMascot(friend.world(), friend.target().getUsername())) {
+        boolean online = FriendManager.isOnline(friend.world(), friend.targetName());
+        if(!canRequest(friend, online) || !FriendOperations.addRequest(friend.schema(), friend.targetId(), friend.userId())) {
             return;
         }
 
-        String target = friend.target().getUsername();
-        boolean online = FriendManager.isOnline(friend.world(), target);
-        if(!online && !FriendManager.keepsRequests(friend.world())) {
-            return;
+        if(online) {
+            friend.sendToTarget("friend_request", FriendManager.createPlayer(packet.findPenguin()));
+        }
+    }
+
+    private boolean canRequest(FriendPacket friend, boolean online) {
+        String schema = friend.schema();
+        int userId = friend.userId();
+        int targetId = friend.targetId();
+        if(!online && friend.world() == GameWorld.OLD) {
+            return false;
         }
 
-        if(FriendOperations.isFriend(friend.schema(), friend.userId(), friend.target().getId())) {
-            return;
-        }
-
-        if(FriendOperations.isIgnored(friend.schema(), friend.target().getId(), friend.userId()) || FriendOperations.isIgnored(friend.schema(), friend.userId(), friend.target().getId())) {
-            return;
-        }
-
-        if(FriendOperations.countFriends(friend.schema(), friend.userId()) >= FriendManager.MAX_FRIENDS) {
-            return;
-        }
-
-        if(!FriendOperations.addRequest(friend.schema(), friend.target().getId(), friend.userId()) || !online) {
-            return;
-        }
-
-        PenguinData sender = PenguinOperations.getPenguinByUsername(friend.schema(), friend.username());
-        friend.send(messagingTemplate, target, "friend_request", FriendManager.createPlayer(sender));
+        return !MascotManager.isMascot(friend.world(), friend.targetName())
+            && !FriendOperations.isFriend(schema, userId, targetId)
+            && !FriendOperations.isIgnored(schema, targetId, userId)
+            && !FriendOperations.isIgnored(schema, userId, targetId)
+            && FriendOperations.countFriends(schema, userId) < FriendManager.MAX_FRIENDS;
     }
 }

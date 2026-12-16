@@ -4,39 +4,30 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.CardOperations;
 import org.awesome.database.operations.InventoryOperations;
-import org.awesome.database.operations.PenguinOperations;
-import org.awesome.dto.PenguinData;
+import org.awesome.dto.ItemType;
 import org.awesome.game.cardjitsu.CardData;
 import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.cardjitsu.CardJitsuProgress;
-import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
+import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.awesome.websocket.packets.waddle.WaddlePacket;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 
-import java.util.HashMap;
 import java.util.Map;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.GET_NINJA, old = true)
-public class GetNinjaPacket extends WaddlePacket {
-    private static final int STARTER_DECK_TYPE = 9;
-
+public class GetNinjaPacket implements PacketHandler {
     @Override
-    protected void handle(GameWorld world, String username, Map<String, Object> data, SimpMessagingTemplate messagingTemplate) {
-        String schema = world.getSchema();
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, username);
-        if(penguin == null) {
-            return;
-        }
+    public void handle(Packet packet) {
+        String schema = packet.schema();
+        int userId = packet.userId();
+        int[] ninja = CardOperations.getNinja(schema, userId);
 
-        int[] ninja = CardOperations.getNinja(schema, penguin.getId());
-        boolean check = Boolean.TRUE.equals(data.get("check"));
-        Map<String, Object> ret = new HashMap<>();
-        ret.put("cards", check ? CardOperations.getCards(schema, penguin.getId()) : CardJitsuManager.giveStarterDeck(schema, penguin.getId()));
-        ret.put("hasDeck", InventoryOperations.hasItem(schema, penguin.getId(), CardData.STARTER_DECK, STARTER_DECK_TYPE));
-        ret.put("rank", ninja[0]);
-        ret.put("progress", CardJitsuProgress.toPercent(ninja[0], ninja[1]));
-        messagingTemplate.convertAndSendToUser(world.getUser(username), "/queue/get_ninja", ret);
+        packet.reply("get_ninja", Map.of(
+            "cards", packet.isTrue("check") ? CardOperations.getCards(schema, userId) : CardJitsuManager.getOrGiveCards(schema, userId),
+            "hasDeck", InventoryOperations.hasItem(schema, userId, CardData.STARTER_DECK, ItemType.AWARD.getId()),
+            "rank", ninja[0],
+            "progress", CardJitsuProgress.getPercent(ninja[0], ninja[1])
+        ));
     }
 }

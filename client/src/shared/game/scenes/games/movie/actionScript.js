@@ -1,36 +1,4 @@
-import {
-    DYNAMIC,
-    attachMovie,
-    createEmptyMovieClip,
-    duplicateMovieClip,
-    findNamedChild,
-    getAlpha,
-    getMouse,
-    getRotation,
-    getSize,
-    getX,
-    getXScale,
-    getY,
-    getYScale,
-    gotoAndPlay,
-    gotoAndStop,
-    hasFrame,
-    hitTest,
-    hitTestPoint,
-    play,
-    random,
-    removeMovieClip,
-    setAlpha,
-    setRotation,
-    setText,
-    setX,
-    setXScale,
-    setY,
-    setYScale,
-    stop,
-    swapDepths,
-    swapToDepth
-} from "./moviePlayer.js";
+import { findNamedChild, hasFrame, hitTest, hitTestPoint, random } from "./moviePlayer.js";
 
 const BREAK = { type: "break" };
 const CONTINUE = { type: "continue" };
@@ -65,60 +33,56 @@ const UNARY = {
     "~": (value) => ~value
 };
 
-// clips
-
 const GETTERS = {
-    _x: getX,
-    _y: getY,
-    _xscale: getXScale,
-    _yscale: getYScale,
-    _rotation: getRotation,
-    _alpha: getAlpha,
+    _x: (clip) => clip.x,
+    _y: (clip) => clip.y,
+    _xscale: (clip) => clip.scaleX * 100,
+    _yscale: (clip) => clip.scaleY * 100,
+    _rotation: (clip) => clip.angle,
+    _alpha: (clip) => clip.alpha * 100,
     _visible: (clip) => clip.visible,
-    _width: (clip) => getSize(clip)[0],
-    _height: (clip) => getSize(clip)[1],
-    _xmouse: (clip) => getMouse(clip)[0],
-    _ymouse: (clip) => getMouse(clip)[1],
+    _width: (clip) => clip.width,
+    _height: (clip) => clip.height,
+    _xmouse: (clip) => clip.mouse.x,
+    _ymouse: (clip) => clip.mouse.y,
     _currentframe: (clip) => clip.frame,
     _name: (clip) => clip.name,
     _parent: (clip) => clip.parent ?? clip.movie.scripts.shell
 };
 
 const SETTERS = {
-    _x: setX,
-    _y: setY,
-    _xscale: setXScale,
-    _yscale: setYScale,
-    _rotation: setRotation,
-    _alpha: setAlpha,
-    _visible: (clip, value) => {
-        clip.visible = Boolean(value);
-    },
-    _width: (clip, value) => setXScale(clip, getXScale(clip) * value / getSize(clip)[0]),
-    _height: (clip, value) => setYScale(clip, getYScale(clip) * value / getSize(clip)[1])
+    _x: (clip, value) => clip.setX(value),
+    _y: (clip, value) => clip.setY(value),
+    _xscale: (clip, value) => clip.setScale(value / 100, clip.scaleY),
+    _yscale: (clip, value) => clip.setScale(clip.scaleX, value / 100),
+    _rotation: (clip, value) => clip.setAngle(value),
+    _alpha: (clip, value) => clip.setAlpha(value / 100),
+    _visible: (clip, value) => clip.setVisible(Boolean(value)),
+    _width: (clip, value) => clip.setScale(clip.scaleX * value / clip.width, clip.scaleY),
+    _height: (clip, value) => clip.setScale(clip.scaleX, clip.scaleY * value / clip.height)
 };
 
-function jump(clip, frame, go) {
+function jump(clip, frame, method) {
     const target = typeof frame === "string" && !hasFrame(clip, frame) ? Number(frame) : frame;
     if(clip.kind === "sprite" && hasFrame(clip, target)) {
-        go(clip, target);
+        clip[method](target);
     }
 }
 
 const CLIP_METHODS = {
-    play: (clip) => play(clip),
-    stop: (clip) => stop(clip),
-    gotoAndStop: (clip, frame) => jump(clip, frame, gotoAndStop),
-    gotoAndPlay: (clip, frame) => jump(clip, frame, gotoAndPlay),
-    nextFrame: (clip) => gotoAndStop(clip, clip.frame + 1),
-    prevFrame: (clip) => jump(clip, clip.frame - 1, gotoAndStop),
+    play: (clip) => clip.play(),
+    stop: (clip) => clip.stop(),
+    gotoAndStop: (clip, frame) => jump(clip, frame, "gotoAndStop"),
+    gotoAndPlay: (clip, frame) => jump(clip, frame, "gotoAndPlay"),
+    nextFrame: (clip) => clip.nextFrame(),
+    prevFrame: (clip) => jump(clip, clip.frame - 1, "gotoAndStop"),
     hitTest: hitTestClip,
-    attachMovie: (clip, exportName, name, depth) => attachMovie(clip, exportName, name, depth),
-    duplicateMovieClip: (clip, name, depth) => duplicateMovieClip(clip, name, depth),
-    swapDepths: (clip, target) => isClip(target) ? swapDepths(clip, target) : swapToDepth(clip, target),
-    createEmptyMovieClip: (clip, name, depth) => createEmptyMovieClip(clip, name, depth),
-    getNextHighestDepth: (clip) => getNextDepth(clip),
-    removeMovieClip: (clip, target) => removeMovieClip(findRemoved(clip, target))
+    attachMovie: (clip, exportName, name, depth) => clip.attach(exportName, name, depth),
+    duplicateMovieClip: (clip, name, depth) => clip.duplicate(name, depth),
+    swapDepths: (clip, target) => isClip(target) ? clip.swapWith(target) : clip.setLayer(target),
+    createEmptyMovieClip: (clip, name, depth) => clip.createEmpty(name, depth),
+    getNextHighestDepth: (clip) => clip.nextLayer,
+    removeMovieClip: (clip, target) => findRemoved(clip, target)?.remove()
 };
 
 function hitTestClip(clip, x, y) {
@@ -127,12 +91,6 @@ function hitTestClip(clip, x, y) {
     }
 
     return hitTestPoint(clip, x, y);
-}
-
-function getNextDepth(clip) {
-    const depths = clip.children.filter((child) => child.dynamic).map((child) => child.depth - DYNAMIC);
-
-    return Math.max(-1, ...depths) + 1;
 }
 
 function findRemoved(clip, target) {
@@ -146,8 +104,6 @@ function findRemoved(clip, target) {
 function isClip(value) {
     return value != null && value.movie != null && value.kind != null;
 }
-
-// members
 
 function getMember(target, name) {
     if(target == null) {
@@ -189,7 +145,7 @@ function setMember(target, name, value) {
     }
 
     if(name === "text" && target.kind === "text") {
-        setText(target, value);
+        target.setText(value);
         return;
     }
 
@@ -211,29 +167,27 @@ function deleteMember(target, name) {
     return delete target.vars[name];
 }
 
-function callMember(target, name, args) {
+function callMember(target, name, values) {
     const method = getMember(target, name);
     if(typeof method === "function") {
-        return method.apply(target, args);
+        return method.apply(target, values);
     }
 
     if(isClip(target)) {
-        return CLIP_METHODS[name]?.(target, ...args);
+        return CLIP_METHODS[name]?.(target, ...values);
     }
 
     return undefined;
 }
 
-// names
-
-function readName(env, name) {
-    if(env.locals != null && name in env.locals) {
-        return env.locals[name];
+function readName(scope, name) {
+    if(scope.locals != null && name in scope.locals) {
+        return scope.locals[name];
     }
 
-    const value = getMember(env.clip, name);
+    const value = getMember(scope.clip, name);
 
-    return value === undefined ? env.clip.movie.scripts.globals[name] : value;
+    return value === undefined ? scope.clip.movie.scripts.globals[name] : value;
 }
 
 function findScope(locals, name) {
@@ -245,98 +199,96 @@ function findScope(locals, name) {
     return scope;
 }
 
-function writeName(env, name, value) {
-    const scope = findScope(env.locals, name);
+function writeName(context, name, value) {
+    const scope = findScope(context.locals, name);
     if(scope != null) {
         scope[name] = value;
         return;
     }
 
-    setMember(env.clip, name, value);
+    setMember(context.clip, name, value);
 }
 
-function callName(env, name, args) {
-    const method = readName(env, name);
+function callName(scope, name, values) {
+    const method = readName(scope, name);
     if(typeof method === "function") {
-        return method.apply(env.clip, args);
+        return method.apply(scope.clip, values);
     }
 
-    return CLIP_METHODS[name]?.(env.clip, ...args);
+    return CLIP_METHODS[name]?.(scope.clip, ...values);
 }
-
-// expressions
 
 const EXPRESSIONS = {
     val: (value) => () => value,
     none: () => () => undefined,
-    this: () => (env) => env.self,
-    id: (name) => (env) => readName(env, name),
+    this: () => (scope) => scope.self,
+    id: (name) => (scope) => readName(scope, name),
     get: (object, key) => {
         const target = compile(object);
         const name = compile(key);
 
-        return (env) => getMember(target(env), name(env));
+        return (scope) => getMember(target(scope), name(scope));
     },
     set: compileSet,
     delete: ([, object, key]) => {
         const target = compile(object);
         const name = compile(key);
 
-        return (env) => deleteMember(target(env), name(env));
+        return (scope) => deleteMember(target(scope), name(scope));
     },
     call: compileCall,
     new: (name, args) => {
         const values = args.map(compile);
 
-        return (env) => new env.clip.movie.scripts.globals[name](...values.map((value) => value(env)));
+        return (scope) => new scope.clip.movie.scripts.globals[name](...values.map((value) => value(scope)));
     },
-    op: (op, first, second) => {
+    op: (operator, first, second) => {
         const left = compile(first);
         const right = compile(second);
-        if(op === "&&") {
-            return (env) => left(env) && right(env);
+        if(operator === "&&") {
+            return (scope) => left(scope) && right(scope);
         }
 
-        if(op === "||") {
-            return (env) => left(env) || right(env);
+        if(operator === "||") {
+            return (scope) => left(scope) || right(scope);
         }
 
-        const apply = OPERATORS[op];
+        const apply = OPERATORS[operator];
 
-        return (env) => apply(left(env), right(env));
+        return (scope) => apply(left(scope), right(scope));
     },
-    post: (target, op) => {
-        const change = compileSet(target, op, ["val", 1]);
-        const undo = op === "+" ? -1 : 1;
+    post: (target, operator) => {
+        const change = compileSet(target, operator, ["val", 1]);
+        const undo = operator === "+" ? -1 : 1;
 
-        return (env) => change(env) + undo;
+        return (scope) => change(scope) + undo;
     },
-    un: (op, value) => {
+    un: (operator, value) => {
         const inner = compile(value);
 
-        return (env) => UNARY[op](inner(env));
+        return (scope) => UNARY[operator](inner(scope));
     },
     "?": (test, first, second) => {
         const check = compile(test);
         const yes = compile(first);
         const no = compile(second);
 
-        return (env) => check(env) ? yes(env) : no(env);
+        return (scope) => check(scope) ? yes(scope) : no(scope);
     },
     list: (items) => {
         const values = items.map(compile);
 
-        return (env) => values.map((value) => value(env));
+        return (scope) => values.map((value) => value(scope));
     },
     obj: (pairs) => {
         const values = pairs.map(([key, value]) => [key, compile(value)]);
 
-        return (env) => Object.fromEntries(values.map(([key, value]) => [key, value(env)]));
+        return (scope) => Object.fromEntries(values.map(([key, value]) => [key, value(scope)]));
     },
     fn: (params, body) => {
         const run = compileBlock(body);
 
-        return (env) => createFunction(env, params, run);
+        return (scope) => createFunction(scope, params, run);
     }
 };
 
@@ -344,15 +296,15 @@ function compile([type, ...parts]) {
     return EXPRESSIONS[type](...parts);
 }
 
-function compileSet(target, op, source) {
+function compileSet(target, operator, source) {
     const value = compile(source);
-    const apply = OPERATORS[op];
+    const apply = OPERATORS[operator];
     if(target[0] === "id") {
         const name = target[1];
 
-        return (env) => {
-            const next = apply == null ? value(env) : apply(readName(env, name), value(env));
-            writeName(env, name, next);
+        return (scope) => {
+            const next = apply == null ? value(scope) : apply(readName(scope, name), value(scope));
+            writeName(scope, name, next);
 
             return next;
         };
@@ -361,10 +313,10 @@ function compileSet(target, op, source) {
     const object = compile(target[1]);
     const key = compile(target[2]);
 
-    return (env) => {
-        const owner = object(env);
-        const name = key(env);
-        const next = apply == null ? value(env) : apply(getMember(owner, name), value(env));
+    return (scope) => {
+        const owner = object(scope);
+        const name = key(scope);
+        const next = apply == null ? value(scope) : apply(getMember(owner, name), value(scope));
         setMember(owner, name, next);
 
         return next;
@@ -373,43 +325,41 @@ function compileSet(target, op, source) {
 
 function compileCall(callee, args) {
     const values = args.map(compile);
-    const read = (env) => values.map((value) => value(env));
+    const read = (scope) => values.map((value) => value(scope));
     if(callee[0] === "id") {
-        return (env) => callName(env, callee[1], read(env));
+        return (scope) => callName(scope, callee[1], read(scope));
     }
 
     const object = compile(callee[1]);
     const key = compile(callee[2]);
 
-    return (env) => callMember(object(env), key(env), read(env));
+    return (scope) => callMember(object(scope), key(scope), read(scope));
 }
 
 function createFunction({ clip, locals: outer }, params, run) {
-    return function(...args) {
+    return function(...values) {
         const locals = Object.create(outer);
-        for(let idx = 0; idx < params.length; idx++) {
-            locals[params[idx]] = args[idx];
+        for(let index = 0; index < params.length; index++) {
+            locals[params[index]] = values[index];
         }
 
         return run({ clip: clip, self: this ?? clip, locals: locals })?.value;
     };
 }
 
-// statements
-
 const STATEMENTS = {
     do: (expression) => {
         const run = compile(expression);
 
-        return (env) => {
-            run(env);
+        return (scope) => {
+            run(scope);
         };
     },
     var: (name, source) => {
         const value = source == null ? () => undefined : compile(source);
 
-        return (env) => {
-            declare(env, name, value(env));
+        return (scope) => {
+            declare(scope, name, value(scope));
         };
     },
     "var!": (name, source) => STATEMENTS.var(name, source),
@@ -418,29 +368,29 @@ const STATEMENTS = {
         const yes = compileBlock(first);
         const no = compileBlock(second ?? []);
 
-        return (env) => check(env) ? yes(env) : no(env);
+        return (scope) => check(scope) ? yes(scope) : no(scope);
     },
     while: (test, source) => {
         const check = compile(test);
         const body = compileBlock(source);
 
-        return (env) => runLoop(env, check, body);
+        return (scope) => runLoop(scope, check, body);
     },
     forin: (name, source, inner) => {
         const list = compile(source);
         const body = compileBlock(inner);
 
-        return (env) => {
-            const keys = Object.keys(list(env) ?? {});
+        return (scope) => {
+            const keys = Object.keys(list(scope) ?? {});
 
-            return runLoop(env, () => nextKey(env, name, keys), body);
+            return runLoop(scope, () => nextKey(scope, name, keys), body);
         };
     },
     with: (target, source) => {
         const object = compile(target);
         const body = compileBlock(source);
 
-        return (env) => body({ ...env, clip: object(env) });
+        return (scope) => body({ ...scope, clip: object(scope) });
     },
     switch: compileSwitch,
     break: () => () => BREAK,
@@ -448,16 +398,16 @@ const STATEMENTS = {
     return: (source) => {
         const value = source == null ? () => undefined : compile(source);
 
-        return (env) => ({ type: "return", value: value(env) });
+        return (scope) => ({ type: "return", value: value(scope) });
     }
 };
 
-function nextKey(env, name, keys) {
+function nextKey(scope, name, keys) {
     if(keys.length === 0) {
         return false;
     }
 
-    declare(env, name, keys.shift());
+    declare(scope, name, keys.shift());
 
     return true;
 }
@@ -467,23 +417,23 @@ function compileSwitch(source, cases) {
     const tests = cases.map(([test]) => test == null ? null : compile(test));
     const bodies = cases.map(([, body]) => compileBlock(body));
 
-    return (env) => {
-        const wanted = value(env);
-        const found = tests.findIndex((test) => test != null && test(env) === wanted);
+    return (scope) => {
+        const wanted = value(scope);
+        const found = tests.findIndex((test) => test != null && test(scope) === wanted);
         const start = found === -1 ? tests.indexOf(null) : found;
         if(start === -1) {
             return undefined;
         }
 
-        const done = runCases(env, bodies.slice(start));
+        const done = runCases(scope, bodies.slice(start));
 
         return done === BREAK ? undefined : done;
     };
 }
 
-function runCases(env, bodies) {
+function runCases(scope, bodies) {
     for(const body of bodies) {
-        const done = body(env);
+        const done = body(scope);
         if(done !== undefined) {
             return done;
         }
@@ -492,18 +442,18 @@ function runCases(env, bodies) {
     return undefined;
 }
 
-function declare(env, name, value) {
-    if(env.locals == null) {
-        setMember(env.clip, name, value);
+function declare(scope, name, value) {
+    if(scope.locals == null) {
+        setMember(scope.clip, name, value);
         return;
     }
 
-    env.locals[name] = value;
+    scope.locals[name] = value;
 }
 
-function runLoop(env, check, body) {
-    while(check(env)) {
-        const done = body(env);
+function runLoop(scope, check, body) {
+    while(check(scope)) {
+        const done = body(scope);
         if(done === BREAK) {
             return undefined;
         }
@@ -519,9 +469,9 @@ function runLoop(env, check, body) {
 function compileBlock(source) {
     const steps = source.map(([type, ...parts]) => STATEMENTS[type](...parts));
 
-    return (env) => {
+    return (scope) => {
         for(const step of steps) {
-            const done = step(env);
+            const done = step(scope);
             if(done !== undefined) {
                 return done;
             }
@@ -530,8 +480,6 @@ function compileBlock(source) {
         return undefined;
     };
 }
-
-// the scripts of one movie
 
 class ClipColor {
     constructor(clip) {
@@ -601,20 +549,20 @@ export function createGlobals(hooks) {
 export function createScripts(code, hooks) {
     const compiled = new Map();
 
-    const getBody = (idx) => {
-        if(!compiled.has(idx)) {
-            compiled.set(idx, compileBlock(code.bodies[idx]));
+    const getBody = (index) => {
+        if(!compiled.has(index)) {
+            compiled.set(index, compileBlock(code.bodies[index]));
         }
 
-        return compiled.get(idx);
+        return compiled.get(index);
     };
 
     const wrapAll = (table, wrap) => Object.fromEntries(Object.entries(table).map(([name, value]) => [name, wrap(value)]));
-    const onClip = (idx) => (clip) => getBody(idx)({ clip: clip, self: clip, locals: null });
-    const onParent = (idx) => (button) => onClip(idx)(button.parent);
+    const onClip = (index) => (clip) => getBody(index)({ clip: clip, self: clip, locals: null });
+    const onParent = (index) => (button) => onClip(index)(button.parent);
 
     return {
-        frames: wrapAll(code.frames, (list) => (clip) => list.forEach((idx) => onClip(idx)(clip))),
+        frames: wrapAll(code.frames, (list) => (clip) => list.forEach((index) => onClip(index)(clip))),
         clipEvents: wrapAll(code.events, (events) => wrapAll(events, onClip)),
         buttons: wrapAll(code.buttons, (events) => wrapAll(events, onParent)),
         ops: {},

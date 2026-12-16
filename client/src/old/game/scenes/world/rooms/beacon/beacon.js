@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_BEACON, SCENE_ROOM_LIGHT_HOUSE, SCENE_CLOSEUP_TELESCOPE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -329,7 +330,7 @@ export class BeaconScene extends RoomScene {
 		// beaconWalkingTrigger
 		const beaconWalkingTrigger = this.add.image(760, 480, "beacon_walking_trigger");
 		beaconWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "beacon_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "beacon_walking_trigger");
 
 		// beaconTelescopeTrigger
 		const beaconTelescopeTrigger = this.add.image(213.9, 387.9, "beacon", "DefineSprite_177");
@@ -442,7 +443,7 @@ export class BeaconScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("beacon_music");
+		playMusic(this, "beacon_music");
 
 		super.createContent(720, 800);
 	}

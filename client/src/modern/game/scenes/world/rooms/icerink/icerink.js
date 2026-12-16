@@ -1,6 +1,6 @@
-import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CATALOG_SKATE_PARK, SCENE_ROOM_ICE_RINK, SCENE_ROOM_SCHOOL, SCENE_ROOM_SNOW_FORTS } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -627,7 +627,7 @@ export class IceRinkScene extends RoomScene {
 		const iceHockeySchoolTrigger = this.add.image(1388, 234, "icerink-hit-triggers", "iceHockeySchoolTrigger");
 		iceHockeySchoolTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "ice_hockey_walk_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "ice_hockey_walk_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([iceHockeyWalkTrigger, () => {

@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_LODGE, SCENE_ROOM_ATTIC, SCENE_ROOM_SKI_LODGE, SCENE_ROOM_SKI_VILLAGE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
@@ -322,7 +323,7 @@ export class SkiLodgeScene extends RoomScene {
 		// lodgeWalkingTrigger
 		const lodgeWalkingTrigger = this.add.image(760, 348, "lodge_walking_trigger");
 		lodgeWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 348, "lodge_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 348, "lodge_walking_trigger");
 
 		// lodgeVillageExit
 		const lodgeVillageExit = this.add.image(289.2, 564.9, "lodge", "DefineSprite_130");
@@ -544,7 +545,7 @@ export class SkiLodgeScene extends RoomScene {
 
 		setupTables(this, "old_lodge", { 205: lodgeTable205States, 206: lodgeTable206States, 207: lodgeTable207States }, "four");
 
-		this.playMusic("lodge_music");
+		playMusic(this, "lodge_music");
 
 		super.createContent(760, 580);
 	}

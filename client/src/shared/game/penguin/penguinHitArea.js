@@ -1,24 +1,27 @@
 import Phaser from "phaser";
 
-const HOTSPOT = { left: 43, top: 69, width: 86, height: 73 };
+const BODY_HALF_WIDTH = 43;
+const BODY_TOP = 69;
+const BODY_BOTTOM = 4;
 
 export function setPenguinInteractive(sprite) {
     const pixelHit = Phaser.Input.CreatePixelPerfectHandler(sprite.scene.textures, 1);
     sprite.setInteractive({
         hitArea: new Phaser.Geom.Rectangle(0, 0, sprite.width, sprite.height),
-        hitAreaCallback: (area, x, y, obj) => isPenguinHit(area, x, y, obj, pixelHit),
+        hitAreaCallback: (area, x, y, object) => isPenguinHit(area, x, y, object, pixelHit),
         useHandCursor: true
     });
 }
 
 function isPenguinHit(area, x, y, sprite, pixelHit) {
     const frame = sprite.frame;
-    if(frame.cutWidth > 1 || frame.cutHeight > 1) {
+    const isBlankFrame = frame.cutWidth <= 1 && frame.cutHeight <= 1;
+    if(!isBlankFrame) {
         return pixelHit(area, x, y, sprite);
     }
 
-    const left = frame.realWidth / 2 - HOTSPOT.left;
-    const top = frame.realHeight / 2 - HOTSPOT.top;
+    const fromMiddleX = Math.abs(x - frame.realWidth / 2);
+    const fromMiddleY = y - frame.realHeight / 2;
 
-    return x >= left && x <= left + HOTSPOT.width && y >= top && y <= top + HOTSPOT.height;
+    return fromMiddleX <= BODY_HALF_WIDTH && fromMiddleY >= -BODY_TOP && fromMiddleY <= BODY_BOTTOM;
 }

@@ -52,7 +52,7 @@ export function countUnread(mail) {
     return mail.filter((item) => !item.read).length;
 }
 
-export function drawMail(scene) {
+function drawMail(scene) {
     const mail = getOpenMail(scene);
     setHasMail(scene, mail != null);
     scene.cardError.visible = false;
@@ -86,12 +86,12 @@ export function drawMail(scene) {
 }
 
 export function pageMail(scene, step) {
-    const pos = scene.mailPos + step;
-    if(pos < 0 || pos >= scene.mail.length) {
+    const position = scene.mailPos + step;
+    if(position < 0 || position >= scene.mail.length) {
         return;
     }
 
-    scene.mailPos = pos;
+    scene.mailPos = position;
     drawMail(scene);
 }
 

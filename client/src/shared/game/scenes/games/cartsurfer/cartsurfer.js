@@ -1,12 +1,14 @@
 import { BaseScene } from "../../baseScene.js";
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
-import { uiData, setTrackData } from "./cartsurferData.js";
-import { addBodyImage, addButton, addField, addImage, closeGame, createClipView, createLifeIcons, setupMusic } from "./cartsurferHelper.js";
-import { gameOver, handleKeyDown, handleKeyUp, render, resetGameState, startPlaying, tick } from "./cartsurferGame.js";
+import uiData from "../../../gamedata/games/cartsurfer/ui.json";
+import { finishGame, handleKeyDown, handleKeyUp, resetGameState, startPlaying, updateGame } from "./cartsurferGame.js";
+import { addBodyImage, addButton, addField, addImage, createLifeIcons } from "./cartsurferHelper.js";
+import { createClipView, drawGame } from "./cartsurferView.js";
+import { ARROW_KEYS, SPACE } from "../keys.js";
 
 const ASSET_PATH = "/shared/assets/games/cartsurfer";
 const FONTS = ["cpBurbankSmall", "cpBurbankSmallBold"];
-const CAPTURE_KEYS = [32, 37, 38, 39, 40];
+const CAPTURE_KEYS = [SPACE, ...ARROW_KEYS];
 
 export class CartSurferScene extends BaseScene {
     constructor(key) {
@@ -44,10 +46,10 @@ export class CartSurferScene extends BaseScene {
     }
 
     createContent() {
-        setTrackData(this.cache.json.get("cartsurferTrack"));
+        this.trackData = this.cache.json.get("cartsurferTrack");
         resetGameState(this);
         this.bodyColor = this.getBodyColor();
-        this.tickAccumulator = 0;
+        this.unplayedTime = 0;
 
         // gameGroup
         const gameGroup = this.add.container(uiData.game.x, uiData.game.y);
@@ -90,13 +92,13 @@ export class CartSurferScene extends BaseScene {
         const pointText = addField(this, pointBox, uiData.texts.point, "aaa");
 
         // restartBox
-        const restart = uiData.images.restartMessage;
-        const restartBox = this.add.container(restart.originX, restart.originY);
+        const restartBox = this.add.container(760, 367);
         restartBox.setVisible(false);
 
         // restartMessage
         const restartMessage = addImage(this, restartBox, "restartMessage");
-        restartMessage.setPosition(restart.x - restart.originX, restart.y - restart.originY);
+        restartMessage.x -= restartBox.x;
+        restartMessage.y -= restartBox.y;
 
         // startScreen
         const startScreen = this.add.container(0, 0);
@@ -174,7 +176,7 @@ export class CartSurferScene extends BaseScene {
         });
 
         exit.on("pointerup", () => {
-            gameOver(this);
+            finishGame(this);
         });
 
         this.input.keyboard.addCapture(CAPTURE_KEYS);
@@ -192,23 +194,22 @@ export class CartSurferScene extends BaseScene {
         // All interactive events end here
 
         this.hideWorld();
-        setupMusic(this);
-        render(this);
+        this.music = this.sound.add("backgroundLoop", { loop: true, volume: 0.75 });
+        this.music.play();
+        drawGame(this);
 
         this.sceneManager.sendToTop(this.sys.settings.key);
     }
 
     closeGame() {
-        closeGame(this);
+        this.music.stop();
+        this.music.destroy();
+        this.showWorld();
+
+        this.sceneManager.stop(this.sys.settings.key);
     }
 
     update(time, delta) {
-        const tickTime = 1000 / uiData.frameRate;
-        this.tickAccumulator = Math.min(this.tickAccumulator + delta, tickTime * 5);
-
-        while(this.tickAccumulator >= tickTime) {
-            this.tickAccumulator -= tickTime;
-            tick(this);
-        }
+        updateGame(this, delta);
     }
 }

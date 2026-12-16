@@ -1,11 +1,20 @@
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { animationExist, createAnimation } from '../../../../shared/animations/animations.js';
 
-export { goToCatalogPage, createCatalogClip, setCatalogClipFrame, stepCatalogClip, refreshCatalogInput, addCatalogButtonStates, setCatalogHitArea } from '../../../../shared/game/catalogs/catalogPageHelper.js';
+export {
+    goToCatalogPage,
+    createCatalogClip,
+    setCatalogClipFrame,
+    stepCatalogClip,
+    refreshCatalogInput,
+    addCatalogButtonStates,
+    setCatalogHitArea
+} from '../../../../shared/game/catalogs/catalogPageHelper.js';
+export { buyItem as buyCatalogItem, buyIglooItem } from '../prompt/buyItemHelper.js';
 
-const SECRET_STARS_X = -52;
-const SECRET_STARS_Y = -64;
-const SECRET_STARS_FRAMES = 50;
+const STARS_LEFT = 52;
+const STARS_UP = 64;
+const STARS_FRAMES = 50;
 
 export function loadCatalogSecretStars(scene) {
     scene.assetManager.load({
@@ -22,9 +31,9 @@ export function addCatalogSecretStars(scene, button, variant = "default") {
         createSecretStarsAnimation(scene, variant, key);
     }
 
-    const x = button.x + button.width / 2 + SECRET_STARS_X;
-    const y = button.y + button.height / 2 + SECRET_STARS_Y;
-    const stars = scene.add.sprite(x, y, "secretstars", `secretstars/${variant}/0001`);
+    const middleX = button.x + button.width / 2;
+    const middleY = button.y + button.height / 2;
+    const stars = scene.add.sprite(middleX - STARS_LEFT, middleY - STARS_UP, "secretstars", `secretstars/${variant}/0001`);
     stars.setOrigin(0, 0);
     stars.visible = false;
 
@@ -47,8 +56,8 @@ export function addCatalogSecretStars(scene, button, variant = "default") {
 
 function createSecretStarsAnimation(scene, variant, key) {
     const frames = [];
-    for(let i = 1; i <= SECRET_STARS_FRAMES; i++) {
-        frames.push(String(i).padStart(4, "0"));
+    for(let frame = 1; frame <= STARS_FRAMES; frame++) {
+        frames.push(String(frame).padStart(4, "0"));
     }
 
     createAnimation({
@@ -67,5 +76,3 @@ function hideSecretStars(stars) {
     stars.stop();
     stars.visible = false;
 }
-
-export { buyItem as buyCatalogItem, buyIglooItem } from '../prompt/buyItemHelper.js';

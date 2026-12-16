@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_UNDERWATER } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -336,7 +337,7 @@ export class UnderwaterScene extends RoomScene {
 		// underwaterWalkingTrigger
 		const underwaterWalkingTrigger = this.add.image(760, 234.5, "underwater_walking_trigger");
 		underwaterWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 234.5, "underwater_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 234.5, "underwater_walking_trigger");
 
 		// underwaterCavelakeExit
 		const underwaterCavelakeExit = this.add.image(-28.9924, 221.9229, "underwater", "DefineSprite_120");
@@ -590,7 +591,7 @@ export class UnderwaterScene extends RoomScene {
 		});
 
 		underwaterMouth.play("underwaterMouthAnimationPlay");
-		this.playSound("underwater_sound_39");
+		playSound(this, "underwater_sound_39");
 		underwaterSwimmerA.play("underwaterSwimmerAIdlePlay");
 		underwater78.play("underwater78IdlePlay");
 		underwater783.play("underwater783IdlePlay");
@@ -606,7 +607,7 @@ export class UnderwaterScene extends RoomScene {
 		underwaterSwimmerF.play("underwaterSwimmerFIdlePlay");
 		underwaterSwimmerF3.play("underwaterSwimmerF3IdlePlay");
 		underwaterMouth2.play("underwaterMouth2AnimationPlay");
-		this.playSound("underwater_sound_39");
+		playSound(this, "underwater_sound_39");
 		underwaterMouth3.play("underwaterMouth3IdlePlay");
 		underwaterMouth33.play("underwaterMouth33IdlePlay");
 		underwaterMouth34.play("underwaterMouth34IdlePlay");
@@ -634,7 +635,7 @@ export class UnderwaterScene extends RoomScene {
 		// All interactive events start here
 		// All interactive events end here
 
-		this.playMusic("underwater_music");
+		playMusic(this, "underwater_music");
 
 		super.createContent(190, 520);
 	}

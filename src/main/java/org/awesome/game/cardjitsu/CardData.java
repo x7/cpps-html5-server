@@ -3,7 +3,6 @@ package org.awesome.game.cardjitsu;
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.util.JsonUtil;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -12,34 +11,18 @@ import java.util.Map;
 public class CardData {
     public static final int STARTER_DECK = 821;
 
-    private static final Path cardsFile = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data", "cards.json");
     private static final Map<Integer, Card> cards = new HashMap<>();
-    private static final Map<Integer, List<int[]>> starterDecks = new HashMap<>();
+    private static final List<int[]> starterCards = new ArrayList<>();
 
     static {
-        JsonNode root = JsonUtil.readJsonFile(cardsFile);
-        if(root == null) {
-            System.out.println("Couldn't read cards.json, Card-Jitsu has no cards");
+        JsonNode cardData = JsonUtil.readGameData("cards.json");
+        for(JsonNode card : cardData.get("cards")) {
+            int id = card.get("id").asInt();
+            cards.put(id, new Card(id, card.get("element").asText(), card.get("color").asText(), card.get("value").asInt(), card.get("power").asInt()));
         }
 
-        if(root != null) {
-            load(root);
-        }
-    }
-
-    private static void load(JsonNode root) {
-        for(JsonNode node : root.get("cards")) {
-            Card card = new Card(node.get("id").asInt(), node.get("element").asText(), node.get("color").asText(), node.get("value").asInt(), node.get("power").asInt());
-            cards.put(card.id(), card);
-        }
-
-        for(Map.Entry<String, JsonNode> entry : root.get("starterDecks").properties()) {
-            List<int[]> deck = new ArrayList<>();
-            for(JsonNode pair : entry.getValue()) {
-                deck.add(new int[] { pair.get(0).asInt(), pair.get(1).asInt() });
-            }
-
-            starterDecks.put(Integer.parseInt(entry.getKey()), deck);
+        for(JsonNode starterCard : cardData.get("starterDecks").path(String.valueOf(STARTER_DECK))) {
+            starterCards.add(new int[] { starterCard.get(0).asInt(), starterCard.get(1).asInt() });
         }
     }
 
@@ -51,7 +34,7 @@ public class CardData {
         return List.copyOf(cards.values());
     }
 
-    public static List<int[]> getStarterDeck() {
-        return starterDecks.getOrDefault(STARTER_DECK, List.of());
+    public static List<int[]> getStarterCards() {
+        return starterCards;
     }
 }

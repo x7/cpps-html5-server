@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_ROOM_ATTIC, SCENE_ROOM_BOX_DIMENSION, SCENE_ROOM_SKI_LODGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -516,7 +517,7 @@ export class AtticScene extends RoomScene {
 		const atticSkiLodgeTrigger = this.add.image(1219, 473, "attic-hit-triggers", "atticSkiLodgeTrigger");
 		atticSkiLodgeTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "attic_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "attic_walking_trigger");
 
 		// atticTable200GameTrigger
 		const atticTable200GameTrigger = this.add.image(234, 658, "attic-hit-triggers", "atticTable200GameTrigger");
@@ -674,35 +675,35 @@ export class AtticScene extends RoomScene {
 		});
 
 		atticTable200.on("pointerup", () => {
-			onTableClick(this, 200);
+			onTableClick(this, atticTable200GameTrigger);
 		});
 
 		atticGameBtn.on("pointerup", () => {
-			onTableClick(this, 200);
+			onTableClick(this, atticTable200GameTrigger);
 		});
 
 		atticTable201.on("pointerup", () => {
-			onTableClick(this, 201);
+			onTableClick(this, atticTable201GameTrigger);
 		});
 
 		atticGameBtn2.on("pointerup", () => {
-			onTableClick(this, 201);
+			onTableClick(this, atticTable201GameTrigger);
 		});
 
 		atticTable202.on("pointerup", () => {
-			onTableClick(this, 202);
+			onTableClick(this, atticTable202GameTrigger);
 		});
 
 		atticGameBtn3.on("pointerup", () => {
-			onTableClick(this, 202);
+			onTableClick(this, atticTable202GameTrigger);
 		});
 
 		atticTable203.on("pointerup", () => {
-			onTableClick(this, 203);
+			onTableClick(this, atticTable203GameTrigger);
 		});
 
 		atticGameBtn4.on("pointerup", () => {
-			onTableClick(this, 203);
+			onTableClick(this, atticTable203GameTrigger);
 		});
 		atticLodgeBtn.on("pointerup", () => {
 			walkToPoint(this, 1242, 504);

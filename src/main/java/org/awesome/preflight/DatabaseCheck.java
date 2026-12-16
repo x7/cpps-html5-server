@@ -2,59 +2,43 @@ package org.awesome.preflight;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.awesome.database.Database;
-import org.awesome.util.config.ConfigHelper;
+import org.awesome.util.ConfigHelper;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
+
+import java.util.List;
 
 public class DatabaseCheck {
     public static boolean checkDatabase() {
-        JsonNode host = ConfigHelper.getValue("database.host");
-        JsonNode port = ConfigHelper.getValue("database.port");
-        JsonNode username = ConfigHelper.getValue("database.username");
-        JsonNode password = ConfigHelper.getValue("database.password");
-        JsonNode databaseName = ConfigHelper.getValue("database.database_name");
+        for(String key : List.of("host", "username", "password", "database_name")) {
+            if(getSetting(key).asText().isBlank()) {
+                Logger.log(LogType.ERROR, "Database " + key + " is not valid");
+                return false;
+            }
+        }
 
-        if(!isValidText(host)) {
-            System.out.println("Database host is not valid");
+        int port = getSetting("port").asInt();
+        if(port < 1 || port > 65535) {
+            Logger.log(LogType.ERROR, "Database port is not valid it must be a number between 1 and 65535");
             return false;
         }
 
-        if(port == null || !port.canConvertToInt() || port.asInt() < 1 || port.asInt() > 65535) {
-            System.out.println("Database port is not valid it must be a number between 1 and 65535");
-            return false;
-        }
-
-        if(!isValidText(username)) {
-            System.out.println("Database username is not valid");
-            return false;
-        }
-
-        if(!isValidText(password)) {
-            System.out.println("Database password is not valid");
-            return false;
-        }
-
-        if(!isValidText(databaseName)) {
-            System.out.println("Database name is not valid");
-            return false;
-        }
-
-        boolean connected = Database.connectToDatabase(host.asText(), port.asInt(), username.asText(), password.asText(), databaseName.asText());
+        boolean connected = Database.connectToDatabase(getSetting("host").asText(), port, getSetting("username").asText(), getSetting("password").asText(), getSetting("database_name").asText());
         if(!connected) {
-            System.out.println("Failed to connect to database exiting program");
+            Logger.log(LogType.ERROR, "Failed to connect to database exiting program");
             return false;
         }
 
         try {
             Database.initAll("org.awesome.database.modals");
-        } catch (Exception error) {
-            System.out.println("Failed to set up the database tables exiting program");
-            error.printStackTrace();
+            return true;
+        } catch(Exception error) {
+            Logger.error("Failed to set up the database tables exiting program", error);
             return false;
         }
-
-        return true;
     }
 
-    private static boolean isValidText(JsonNode node) {
-        return node != null && node.isTextual() && !node.asText().isBlank();
+    private static JsonNode getSetting(String key) {
+        return ConfigHelper.getValue("database." + key);
     }
 }

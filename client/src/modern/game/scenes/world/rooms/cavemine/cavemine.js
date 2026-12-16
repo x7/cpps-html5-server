@@ -1,6 +1,7 @@
 import { createAnimation } from "../../../../../../shared/animations/animations";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_CLOSEUP_CAVE_MINE_DIG_POSTER, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_HIDDEN_LAKE, SCENE_ROOM_MINE } from "../../../sceneNames";
 import { showFeatureNotAdded } from "../../../error/errorHelper";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
@@ -850,7 +851,7 @@ export class CaveMineScene extends RoomScene {
 		const cavemineHardHatTrigger = this.add.image(696, 466, "cavemine-hit-triggers", "cavemineHardHatTrigger");
 		cavemineHardHatTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "cave_mine_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "cave_mine_walking_trigger");
 
 		// Setting triggers starts here
 		this.triggers.push([caveMineWalkingTriggerPng, () => {

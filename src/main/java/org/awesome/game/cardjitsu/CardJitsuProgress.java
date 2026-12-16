@@ -1,88 +1,72 @@
 package org.awesome.game.cardjitsu;
 
 import org.awesome.database.operations.CardOperations;
-import org.awesome.database.operations.InventoryOperations;
-import org.awesome.dto.ItemData;
+import org.awesome.game.world.GameWorld;
 
 import java.util.Map;
 
 public class CardJitsuProgress {
     private static final int MAX_RANK = 9;
-    private static final int WIN_EXP = 5;
-    private static final int LOSS_EXP = 1;
-    private static final int EXP_PER_RANK = 5;
+    private static final int WIN_EXPERIENCE = 5;
+    private static final int LOSS_EXPERIENCE = 1;
+    private static final int EXPERIENCE_PER_RANK = 5;
     private static final int FIRST_BELT = 4024;
     private static final int NINJA_RANK = 10;
     private static final int NINJA_MASK = 104;
 
-    public static void onGameOver(String schema, CardPlayer[] players, int winseat, CardGame.Sender sender) {
-        if(players[0].isBot()) {
-            onSenseiOver(schema, players[1], players[1].seat() == winseat, sender);
+    public static void onGameOver(GameWorld world, CardPlayer[] players, int winner) {
+        boolean beatSensei = players[0].isBot() && winner == players[1].seat();
+        if(beatSensei) {
+            becomeNinja(world, players[1]);
             return;
         }
 
         for(CardPlayer player : players) {
-            addProgress(schema, player, player.seat() == winseat, sender);
+            if(!player.isBot()) {
+                addExperience(world, player, player.seat() == winner ? WIN_EXPERIENCE : LOSS_EXPERIENCE);
+            }
         }
     }
 
-    public static int toPercent(int rank, int exp) {
+    public static int getPercent(int rank, int experience) {
         if(rank >= MAX_RANK) {
             return 0;
         }
 
-        return Math.min(100, exp * 100 / expToNextRank(rank));
+        return Math.min(100, experience * 100 / getNeededExperience(rank));
     }
 
-    private static int expToNextRank(int rank) {
-        return (rank + 1) * EXP_PER_RANK;
+    private static int getNeededExperience(int rank) {
+        return (rank + 1) * EXPERIENCE_PER_RANK;
     }
 
-    private static void onSenseiOver(String schema, CardPlayer player, boolean won, CardGame.Sender sender) {
-        if(!won) {
-            addProgress(schema, player, false, sender);
-            return;
-        }
-
-        if(CardOperations.getNinja(schema, player.userId())[0] != MAX_RANK) {
-            return;
-        }
-
-        CardOperations.setNinja(schema, player.userId(), NINJA_RANK, 0);
-        ItemData mask = InventoryOperations.getItem(schema, NINJA_MASK);
-        if(mask != null) {
-            CardOperations.addItem(schema, player.userId(), mask.id(), mask.type());
-        }
-
-        if(!player.hasLeft()) {
-            sender.send(player, Map.of("type", "award", "rank", NINJA_RANK, "item", NINJA_MASK));
+    private static void becomeNinja(GameWorld world, CardPlayer player) {
+        if(CardOperations.getNinja(world.getSchema(), player.userId())[0] == MAX_RANK) {
+            award(world, player, NINJA_RANK, 0, NINJA_MASK);
         }
     }
 
-    private static void addProgress(String schema, CardPlayer player, boolean won, CardGame.Sender sender) {
-        int[] ninja = CardOperations.getNinja(schema, player.userId());
+    private static void addExperience(GameWorld world, CardPlayer player, int earnedExperience) {
+        int[] ninja = CardOperations.getNinja(world.getSchema(), player.userId());
         int rank = ninja[0];
         if(rank >= MAX_RANK) {
             return;
         }
 
-        int exp = ninja[1] + (won ? WIN_EXP : LOSS_EXP);
-        int needed = expToNextRank(rank);
-        if(exp < needed) {
-            CardOperations.setNinja(schema, player.userId(), rank, exp);
+        int experience = ninja[1] + earnedExperience;
+        int neededExperience = getNeededExperience(rank);
+        if(experience < neededExperience) {
+            CardOperations.setNinja(world.getSchema(), player.userId(), rank, experience);
             return;
         }
 
-        rank++;
-        CardOperations.setNinja(schema, player.userId(), rank, rank >= MAX_RANK ? 0 : exp - needed);
+        int newRank = rank + 1;
+        award(world, player, newRank, newRank >= MAX_RANK ? 0 : experience - neededExperience, FIRST_BELT + newRank);
+    }
 
-        ItemData belt = InventoryOperations.getItem(schema, FIRST_BELT + rank);
-        if(belt != null) {
-            CardOperations.addItem(schema, player.userId(), belt.id(), belt.type());
-        }
-
-        if(!player.hasLeft()) {
-            sender.send(player, Map.of("type", "award", "rank", rank, "item", FIRST_BELT + rank));
-        }
+    private static void award(GameWorld world, CardPlayer player, int rank, int experience, int itemId) {
+        CardOperations.setNinja(world.getSchema(), player.userId(), rank, experience);
+        CardJitsuManager.giveItem(world.getSchema(), player.userId(), itemId);
+        CardJitsuManager.send(world, player, Map.of("type", "award", "rank", rank, "item", itemId));
     }
 }

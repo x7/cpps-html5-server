@@ -1,0 +1,242 @@
+import { getText } from "../timeline/timelineGameHelper.js";
+import { DOWN, LEFT, RIGHT } from "../keys.js";
+import { destroy, getRandomTipText, hideDancer, playApplause, setDifficulty } from "./danceGame.js";
+import { loadMenu, loadNextMenu, playHelpAnimation } from "./danceMenu.js";
+import { showMultiplayerUnavailable } from "./danceHelper.js";
+import { getJudgesOpinion, getPostGameStatsSpeechBubble } from "./danceResults.js";
+import { DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM } from "./danceSongs.js";
+
+const goTo = (menuName) => (menu) => loadMenu(menu, menuName);
+
+const playOn = (difficulty) => (menu) => {
+    setDifficulty(menu.engine, difficulty);
+    loadMenu(menu, "getReady");
+};
+
+const START_MENUS = {
+    enter: {
+        host: "enter",
+        help: "hidden",
+        next: "welcome",
+        onClick: loadNextMenu
+    },
+    welcome: {
+        host: "talk",
+        speech: "menu_welcome_intro",
+        onClick: goTo("mainMenu")
+    },
+    mainMenu: {
+        host: "wait",
+        talk: "talkStart",
+        help: "members_only",
+        speech: "menu_welcome_choice",
+        options: [
+            { text: "menu_welcome_item_singleplayer", onClick: goTo("rules") },
+            { text: (engine) => `         ${getText(engine, "menu_welcome_item_multiplayer")}`, onClick: (menu) => showMultiplayerUnavailable(menu.engine.scene) },
+            { text: "menu_welcome_item_howtoplay", onClick: goTo("lessonWalkIn") },
+            { text: "menu_welcome_item_quit", onClick: (menu) => destroy(menu.engine) }
+        ]
+    }
+};
+
+const GAME_MENUS = {
+    rules: {
+        host: "talk",
+        help: "hidden",
+        speech: (engine) => `${getText(engine, "menu_singleplayer_intro")}\n${getRandomTipText(engine)}`,
+        onClick: goTo("pickSong")
+    },
+    pickSong: {
+        host: "wait",
+        talk: "talkStart",
+        help: "pregame_song",
+        speech: "menu_song_choice",
+        onContinue: goTo("pickDifficulty")
+    },
+    pickDifficulty: {
+        host: "wait",
+        talk: "talkStart",
+        help: "secret_difficulty",
+        speech: "menu_difficulty_choice",
+        options: [
+            { text: "menu_difficulty_item_easy", onClick: playOn(DIFFICULTY_EASY) },
+            { text: "menu_difficulty_item_medium", onClick: playOn(DIFFICULTY_MEDIUM) },
+            { text: "menu_difficulty_item_hard", onClick: playOn(DIFFICULTY_HARD) },
+            { text: "menu_song_item_back", onClick: goTo("mainMenu") }
+        ],
+        onSecret: goTo("secretDifficulty")
+    },
+    secretDifficulty: {
+        host: "wait",
+        talk: "talkStart",
+        help: "hidden",
+        speech: "menu_difficulty_choice_secret",
+        options: [
+            { text: "menu_difficulty_confirm_secret", onClick: playOn(DIFFICULTY_EXPERT) },
+            { text: "menu_difficulty_change", onClick: goTo("pickDifficulty") }
+        ]
+    },
+    getReady: {
+        host: "talk",
+        help: "hidden",
+        speech: "menu_singleplayer_pregame",
+        onClick: goTo("startSong")
+    },
+    startSong: {
+        host: "exit"
+    }
+};
+
+const RESULT_MENUS = {
+    songFinished: {
+        host: "enter",
+        next: "coinsWon",
+        onOpen: playApplause
+    },
+    coinsWon: {
+        host: "talk",
+        speech: getJudgesOpinion,
+        onClick: (menu) => {
+            loadMenu(menu, "playAgain");
+            hideDancer(menu.engine);
+        }
+    },
+    playAgain: {
+        host: "wait",
+        talk: "talkStart",
+        help: "hidden",
+        speech: "menu_singleplayer_postgame",
+        options: [
+            { text: "menu_postgame_viewstats", onClick: goTo("stats") },
+            { text: "menu_postgame_playagain", onClick: goTo("pickDifficulty") },
+            { text: "menu_postgame_newsong", onClick: goTo("pickSong") },
+            { text: "menu_postgame_mainmenu", onClick: goTo("mainMenu") }
+        ]
+    },
+    stats: {
+        host: "talk",
+        talk: "talkStart",
+        help: "postgame_stats",
+        speech: getPostGameStatsSpeechBubble,
+        onContinue: goTo("playAgain")
+    }
+};
+
+const LESSON_MENUS = {
+    lessonWalkIn: {
+        host: "help_on",
+        help: "hidden",
+        next: "lessonIntro"
+    },
+    lessonIntro: {
+        host: "help_talk",
+        help: "hidden",
+        speech: "menu_howtoplay_intro",
+        next: "showTiming",
+        onClick: loadNextMenu
+    },
+
+    showTiming: {
+        host: "help_wait",
+        talk: "talkFinish",
+        help: "howtoplay_hitnote",
+        next: "explainTiming"
+    },
+    explainTiming: {
+        host: "help_wait",
+        talk: "talkStart",
+        speech: "menu_howtoplay_timing",
+        next: "tryTiming"
+    },
+    tryTiming: {
+        keys: [DOWN],
+        next: "showTwoNotes"
+    },
+
+    showTwoNotes: {
+        host: "help_wait",
+        talk: "talkFinish",
+        help: "howtoplay_twoatonce",
+        next: "explainTwoNotes"
+    },
+    explainTwoNotes: {
+        host: "help_wait",
+        talk: "talkStart",
+        speech: "menu_howtoplay_multiple",
+        next: "tryTwoNotes"
+    },
+    tryTwoNotes: {
+        keys: [LEFT, RIGHT],
+        next: "showHolding"
+    },
+
+    showHolding: {
+        host: "help_wait",
+        talk: "talkFinish",
+        help: "howtoplay_holdnote",
+        next: "explainHolding"
+    },
+    explainHolding: {
+        host: "help_wait",
+        talk: "talkStart",
+        speech: "menu_howtoplay_hold",
+        next: "tryHolding"
+    },
+    tryHolding: {
+        keys: [DOWN],
+        next: "showCombo"
+    },
+
+    showCombo: {
+        host: "help_wait",
+        talk: "talkFinish",
+        help: "howtoplay_combo",
+        next: "explainCombo"
+    },
+    explainCombo: {
+        host: "help_wait",
+        talk: "talkStart",
+        speech: "menu_howtoplay_multiplier",
+        next: "comboDown"
+    },
+    comboDown: {
+        keys: [DOWN],
+        next: "showComboLeft"
+    },
+    showComboLeft: {
+        onOpen: playHelpAnimation,
+        next: "comboLeft"
+    },
+    comboLeft: {
+        keys: [LEFT],
+        next: "showComboRight"
+    },
+    showComboRight: {
+        onOpen: playHelpAnimation,
+        next: "comboRight"
+    },
+    comboRight: {
+        keys: [RIGHT],
+        next: "finishCombo"
+    },
+    finishCombo: {
+        onOpen: playHelpAnimation,
+        next: "lessonOutro"
+    },
+
+    lessonOutro: {
+        host: "help_talk",
+        talk: "talkStart",
+        help: "hidden",
+        speech: "menu_howtoplay_outro",
+        next: "lessonWalkOut",
+        onClick: loadNextMenu
+    },
+    lessonWalkOut: {
+        host: "help_off",
+        help: "hidden",
+        next: "mainMenu"
+    }
+};
+
+export const MENUS = { ...START_MENUS, ...GAME_MENUS, ...RESULT_MENUS, ...LESSON_MENUS };

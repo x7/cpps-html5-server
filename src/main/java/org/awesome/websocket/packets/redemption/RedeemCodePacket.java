@@ -3,17 +3,12 @@ package org.awesome.websocket.packets.redemption;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.RedemptionOperations;
-import org.awesome.dto.PenguinData;
 import org.awesome.dto.RedemptionCode;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.redemption.RedemptionAttempts;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-
-import java.util.Map;
-
-import static org.awesome.websocket.packets.redemption.RedemptionHelper.REDEMPTION_QUEUE;
 
 @RegisterPacket
 @PacketInfo(packetType = PacketTypes.REDEEM_CODE, old = true)
@@ -23,50 +18,37 @@ public class RedeemCodePacket implements PacketHandler {
     private static final RedemptionAttempts attempts = new RedemptionAttempts();
 
     @Override
-    public void handle(Map<String, Object> packet, SimpMessagingTemplate messagingTemplate) {
-        Map<String, Object> data = (Map<String, Object>) packet.get("data");
-        PenguinData penguin = RedemptionHelper.getPenguin(packet, data);
-        if(penguin == null || !(data.get("code") instanceof String text)) {
+    public void handle(Packet packet) {
+        if(!(packet.data().get("code") instanceof String text)) {
             return;
         }
 
-        String schema = RedemptionHelper.getSchema(packet);
-        String user = RedemptionHelper.getUser(packet, data);
+        String user = RedemptionHelper.getUser(packet);
         String code = text.trim().toUpperCase();
-        ErrorKey error = checkLength(code);
+        ErrorKey error = checkAttempt(user, code);
         if(error != null) {
-            RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, error);
+            RedemptionHelper.sendError(packet, RedemptionHelper.REDEMPTION, error);
             return;
         }
 
-        if(attempts.isLocked(user)) {
-            RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, ErrorKey.REDEMPTION_TOO_MANY_ATTEMPTS);
-            return;
-        }
-
-        RedemptionCode redemption = code.matches("[A-Z0-9]+") ? RedemptionOperations.getCode(schema, code) : null;
+        RedemptionCode redemption = code.matches("[A-Z0-9]+") ? RedemptionOperations.getCode(packet.schema(), code) : null;
         if(redemption == null) {
             boolean locked = attempts.addFailure(user);
-            RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, locked ? ErrorKey.REDEMPTION_TOO_MANY_ATTEMPTS : ErrorKey.REDEMPTION_CODE_NOT_FOUND);
+            RedemptionHelper.sendError(packet, RedemptionHelper.REDEMPTION, locked ? ErrorKey.REDEMPTION_TOO_MANY_ATTEMPTS : ErrorKey.REDEMPTION_CODE_NOT_FOUND);
             return;
         }
 
-        error = checkCode(schema, penguin.getId(), redemption);
+        error = redeemCode(packet, redemption);
         if(error != null) {
-            RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, error);
-            return;
-        }
-
-        if(!RedemptionOperations.redeemCode(schema, penguin.getId(), redemption)) {
-            RedemptionHelper.sendError(messagingTemplate, user, REDEMPTION_QUEUE, ErrorKey.REDEMPTION_CODE_ALREADY_REDEEMED);
+            RedemptionHelper.sendError(packet, RedemptionHelper.REDEMPTION, error);
             return;
         }
 
         attempts.clear(user);
-        RedemptionHelper.send(messagingTemplate, user, REDEMPTION_QUEUE, RedemptionHelper.createResponse(null, redemption.items(), redemption.coins()));
+        RedemptionHelper.sendAwards(packet, redemption.items(), redemption.coins());
     }
 
-    private ErrorKey checkLength(String code) {
+    private ErrorKey checkAttempt(String user, String code) {
         if(code.length() < MIN_LENGTH) {
             return ErrorKey.REDEMPTION_CODE_TOO_SHORT;
         }
@@ -75,22 +57,22 @@ public class RedeemCodePacket implements PacketHandler {
             return ErrorKey.REDEMPTION_CODE_TOO_LONG;
         }
 
-        return null;
+        return attempts.isLocked(user) ? ErrorKey.REDEMPTION_TOO_MANY_ATTEMPTS : null;
     }
 
-    private ErrorKey checkCode(String schema, int userId, RedemptionCode code) {
+    private ErrorKey redeemCode(Packet packet, RedemptionCode code) {
         if(code.expired()) {
             return ErrorKey.REDEMPTION_CODE_EXPIRED;
         }
 
-        if(code.usedUp() || RedemptionOperations.hasRedeemedCode(schema, code.id(), userId)) {
+        if(code.usedUp() || RedemptionOperations.hasRedeemedCode(packet.schema(), code.id(), packet.userId())) {
             return ErrorKey.REDEMPTION_CODE_ALREADY_REDEEMED;
         }
 
-        if(code.coins() <= 0 && RedemptionOperations.countMissingItems(schema, userId, code.items()) == 0) {
+        if(code.coins() <= 0 && RedemptionOperations.countMissingItems(packet.schema(), packet.userId(), code.items()) == 0) {
             return ErrorKey.REDEMPTION_ALREADY_HAVE_ITEM;
         }
 
-        return null;
+        return RedemptionOperations.redeemCode(packet.schema(), packet.userId(), code) ? null : ErrorKey.REDEMPTION_CODE_ALREADY_REDEEMED;
     }
 }

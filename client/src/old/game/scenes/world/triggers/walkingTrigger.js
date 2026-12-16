@@ -7,7 +7,7 @@ export function onWalkingTrigger(scene, penguin, x, y) {
     const startY = Math.round(penguin.getY());
 
     const steps = Math.round(Math.hypot(targetX - startX, targetY - startY) / 2);
-    let ret = { x: startX, y: startY };
+    let result = { x: startX, y: startY };
     for(let i = 1; i <= steps; i++) {
         const posX = Math.round(startX + (targetX - startX) * i / steps);
         const posY = Math.round(startY + (targetY - startY) * i / steps);
@@ -15,8 +15,8 @@ export function onWalkingTrigger(scene, penguin, x, y) {
             break;
         }
 
-        ret = { x: posX, y: posY };
+        result = { x: posX, y: posY };
     }
 
-    return ret;
+    return result;
 }

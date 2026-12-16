@@ -1,4 +1,4 @@
-import { loadClothingTexture } from "../penguin/penguinClothing";
+import { loadClothingTexture } from "../../../shared/game/penguin/clothingHelper.js";
 import { roomManager } from "../rooms/roomManager";
 
 const PUFFLE_COLOURS = {
@@ -27,7 +27,7 @@ export function getCareIconFrame(asset) {
     return `care_icons/${asset.replace(".swf", "")}`;
 }
 
-export function getPuffleKind(puffle) {
+function getPuffleKind(puffle) {
     if(puffle.subtype > 0) {
         return puffle.subtype;
     }

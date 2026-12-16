@@ -54,12 +54,11 @@ export class CreateScene extends BaseScene {
 		createRulesPage.setOrigin(0, 0);
 
 		// createRulesContinue
-		const createRulesContinue = this.add.image(1120, 814, "create", "create/rulesContinueEn");
-		createRulesContinue.setOrigin(0, 0);
+		const createRulesContinue = this.add.image(1365, 812, "create", "create/rulesContinueEn");
+		createRulesContinue.setOrigin(1, 0);
 
 		// createRulesContinueText
-		const createRulesContinueText = this.add.image(1159, 833, "create", "create/rulesContinueTextEn");
-		createRulesContinueText.setOrigin(0, 0);
+		const createRulesContinueText = this.add.image(1243, 848, "create", "create/rulesContinueTextEn");
 
 		// createTermsLink
 		const createTermsLink = this.add.zone(739.6, 834.2, 125.3, 30);
@@ -364,7 +363,7 @@ export class CreateScene extends BaseScene {
 		// Setting global instances ends here
 
 		selectPenguinColor(this);
-		selectRulesLanguage(this);
+		selectRulesLanguage(this, "English");
 		showCreateView(this, "rules");
 
 		// Setting all interactives sprites starts here
@@ -469,47 +468,47 @@ export class CreateScene extends BaseScene {
 
 		createLanguageEnglish.on("pointerup", () => {
 			createLanguageEnglish.setFrame("create/languageOption");
-			selectRulesLanguage(this, 0);
+			selectRulesLanguage(this, "English");
 		});
 
 		createLanguagePortuguese.on("pointerup", () => {
 			createLanguagePortuguese.setFrame("create/languageOption");
-			selectRulesLanguage(this, 1);
+			selectRulesLanguage(this, "Português");
 		});
 
 		createLanguageFrench.on("pointerup", () => {
 			createLanguageFrench.setFrame("create/languageOption");
-			selectRulesLanguage(this, 2);
+			selectRulesLanguage(this, "Français");
 		});
 
 		createLanguageSpanish.on("pointerup", () => {
 			createLanguageSpanish.setFrame("create/languageOption");
-			selectRulesLanguage(this, 3);
+			selectRulesLanguage(this, "Español");
 		});
 
 		createLanguageDanish.on("pointerup", () => {
 			createLanguageDanish.setFrame("create/languageOption");
-			selectRulesLanguage(this, 4);
+			selectRulesLanguage(this, "Dansk");
 		});
 
 		createLanguageNorwegian.on("pointerup", () => {
 			createLanguageNorwegian.setFrame("create/languageOption");
-			selectRulesLanguage(this, 5);
+			selectRulesLanguage(this, "Norsk");
 		});
 
 		createLanguageSwedish.on("pointerup", () => {
 			createLanguageSwedish.setFrame("create/languageOption");
-			selectRulesLanguage(this, 6);
+			selectRulesLanguage(this, "Svenska");
 		});
 
 		createLanguageFinnish.on("pointerup", () => {
 			createLanguageFinnish.setFrame("create/languageOption");
-			selectRulesLanguage(this, 7);
+			selectRulesLanguage(this, "Suomi");
 		});
 
 		createLanguageTurkish.on("pointerup", () => {
 			createLanguageTurkish.setFrame("create/languageOption");
-			selectRulesLanguage(this, 8);
+			selectRulesLanguage(this, "Türkçe");
 		});
 
 		createSwatch1.on("pointerdown", () => {

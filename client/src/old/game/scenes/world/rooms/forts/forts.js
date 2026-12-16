@@ -1,6 +1,7 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_ROOM_ICE_RINK, SCENE_ROOM_PLAZA, SCENE_ROOM_SNOW_FORTS, SCENE_ROOM_TOWN, SCENE_CLOSEUP_CLOCK_TOWER } from '../../../sceneNames.js';
 import { updateClockTower } from './fortsHelper.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
@@ -167,7 +168,7 @@ export class SnowFortsScene extends RoomScene {
 		// fortsWalkingTrigger
 		const fortsWalkingTrigger = this.add.image(760, 413, "forts_walking_trigger");
 		fortsWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 413, "forts_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 413, "forts_walking_trigger");
 
 		// fortsTownExit
 		const fortsTownExit = this.add.image(128.2005, 366.8, "forts", "DefineSprite_150");
@@ -253,7 +254,7 @@ export class SnowFortsScene extends RoomScene {
 			}
 		});
 
-		this.playMusic("forts_music");
+		playMusic(this, "forts_music");
 
 		super.createContent(960, 620);
 	}

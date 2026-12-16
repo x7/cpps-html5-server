@@ -9,18 +9,18 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @RegisterStamp(id = 10)
 public class UndergroundStamp extends StampHandler {
-    private final Map<String, String> lastRoom = new ConcurrentHashMap<>();
+    private final Map<String, String> lastRooms = new ConcurrentHashMap<>();
 
     @Override
     public void onJoinRoom(StampEvent event) {
-        String prev = lastRoom.put(event.username(), event.room().getRoomName());
-        if(event.inRoom("CaveScene") && "PlazaScene".equals(prev)) {
+        String previousRoom = lastRooms.put(event.username(), event.room().getRoomName());
+        if(event.inRoom("CaveScene") && "PlazaScene".equals(previousRoom)) {
             award(event);
         }
     }
 
     @Override
     public void onLeave(String username) {
-        lastRoom.remove(username);
+        lastRooms.remove(username);
     }
 }

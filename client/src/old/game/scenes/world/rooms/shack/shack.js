@@ -1,5 +1,6 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
 import { SCENE_ROOM_FOREST, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK, SCENE_ROOM_RECYCLING_PLANT } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -388,7 +389,7 @@ export class MineShackScene extends RoomScene {
 		// shackWalkingTrigger
 		const shackWalkingTrigger = this.add.image(756.5, 480, "shack_walking_trigger");
 		shackWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 756.5, 480, "shack_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 756.5, 480, "shack_walking_trigger");
 
 		// shackMineExit
 		const shackMineExit = this.add.image(666.439, 441.2767, "shack", "DefineSprite_496");
@@ -423,7 +424,7 @@ export class MineShackScene extends RoomScene {
 		}]);
 
 		// Creating animations starts here
-		this.playSound("shack_sound_543");
+		playSound(this, "shack_sound_543");
 		// Creating animations ends here
 
 		// Setting all interactives sprites starts here
@@ -446,7 +447,7 @@ export class MineShackScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("shack_music");
+		playMusic(this, "shack_music");
 
 		super.createContent(760, 680);
 	}

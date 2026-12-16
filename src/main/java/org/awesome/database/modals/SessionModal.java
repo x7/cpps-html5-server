@@ -2,10 +2,11 @@ package org.awesome.database.modals;
 
 import org.awesome.annotations.DatabaseInit;
 import org.awesome.annotations.DatabaseModal;
+import org.awesome.util.LogType;
+import org.awesome.util.Logger;
 
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 @DatabaseModal
 public class SessionModal {
@@ -23,14 +24,12 @@ public class SessionModal {
             );
         """;
 
-        try(Statement statement = connection.createStatement()) {
-            statement.execute(sql);
-            statement.execute(migrateOldTable());
-            statement.execute("CREATE UNIQUE INDEX IF NOT EXISTS sessions_refresh_token_unique ON sessions (refresh_token)");
+        TableSetup.run(connection, sql);
+        TableSetup.run(connection, migrateOldTable());
+        TableSetup.run(connection, "CREATE UNIQUE INDEX IF NOT EXISTS sessions_refresh_token_unique ON sessions (refresh_token)");
 
-            int removed = statement.executeUpdate("DELETE FROM sessions WHERE created_at < NOW() - INTERVAL '" + SESSION_DAYS + " days'");
-            System.out.println("Table 'sessions' is ready. Removed " + removed + " expired sessions");
-        }
+        int removed = TableSetup.update(connection, "DELETE FROM sessions WHERE created_at < NOW() - INTERVAL '" + SESSION_DAYS + " days'");
+        Logger.log(LogType.DATABASE, "Table 'sessions' is ready. Removed " + removed + " expired sessions");
     }
 
     private static String migrateOldTable() {

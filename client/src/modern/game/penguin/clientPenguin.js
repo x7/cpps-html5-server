@@ -1,22 +1,17 @@
 import { Penguin } from "./penguin";
 
-/*
-    This is the local penguin class
-*/
+const LOOK_DISTANCE = 50;
+
 export class ClientPenguin extends Penguin {
-    constructor(username, connection) {
-        super(username, connection);
+    static client = null;
 
-        if(this.client != null) {
-            return; // client already created
-        }
-
-        this.client = this;
-        this.currentRoom = null;
-
+    constructor(username) {
+        super(username);
+        this.id = 1;
         this.session = null;
+        this.currentRoom = null;
+        this.movementLocked = false;
         this.coins = 0;
-
         this.age = 0;
         this.moderator = false;
         this.stamps = [];
@@ -31,48 +26,24 @@ export class ClientPenguin extends Penguin {
         this.epfCareerMedals = 0;
     }
 
-    getPose(mouseX, mouseY) {
-        const sideLookThresholdX = 50;
-        const sideLookThresholdY = 50;
+    getId() {
+        return this.id;
+    }
 
-        if(mouseY > (this.getY() + sideLookThresholdY)) {
-            if(mouseX > (this.getX() + sideLookThresholdX)) {
-                return "bottom_right";
-            }
-
-            if(mouseX < (this.getX() - sideLookThresholdX)) {
-                return "bottom_left";
-            }
-
-            return "down";
+    getPose(x, y) {
+        const vertical = getSide(y - this.getY(), "top", "bottom");
+        const horizontal = getSide(x - this.getX(), "left", "right");
+        if(vertical != null && horizontal != null) {
+            return `${vertical}_${horizontal}`;
         }
 
-        if(mouseY < (this.getY() - sideLookThresholdY)) {
-            if(mouseX > (this.getX() + sideLookThresholdX)) {
-                return "top_right";
-            }
+        const straightPoses = { top: "up", bottom: "down" };
 
-            if(mouseX < (this.getX() - sideLookThresholdX)) {
-                return "top_left";
-            }
-
-            return "up";
-        }
-
-        if(mouseX < (this.getX() - sideLookThresholdX) && mouseY < (this.getY() + sideLookThresholdY) && mouseY > (this.getY() - sideLookThresholdY)) {
-            return "left";
-        }
-
-        if(mouseX > (this.getX() + sideLookThresholdX) && mouseY < (this.getY() + sideLookThresholdY) && mouseY > (this.getY() - sideLookThresholdY)) {
-            return "right";
-        }
-
-        return "unknown_pose";
+        return straightPoses[vertical] ?? horizontal ?? "unknown_pose";
     }
 
     onAnimationComplete() {
-        const animation = this.getCurrentAnimation();
-        if(animation == null || !animation.startsWith("penguin_throw_snowball")) {
+        if(!this.animation?.startsWith("penguin_throw_snowball")) {
             super.onAnimationComplete();
             return;
         }
@@ -81,12 +52,7 @@ export class ClientPenguin extends Penguin {
 
         const pointer = this.getPenguinContainer().scene.input.activePointer;
         const pose = this.getPose(pointer.worldX, pointer.worldY);
-        if(pose == "unknown_pose") {
-            this.setPose("down", false, true);
-            return;
-        }
-
-        this.setPose(pose, false, true);
+        this.setPose(pose === "unknown_pose" ? "down" : pose, false, true);
     }
 
     isLocalPlayer() {
@@ -180,15 +146,24 @@ export class ClientPenguin extends Penguin {
     }
 
     static getClient() {
-        return this.client;
+        return ClientPenguin.client;
     }
 
-    static createClient(username, connection) {
-        if(this.client != null) {
+    static createClient(username) {
+        if(ClientPenguin.client != null) {
             return;
         }
 
-        this.client = new ClientPenguin(username, connection);
-        return this.client;
+        ClientPenguin.client = new ClientPenguin(username);
+
+        return ClientPenguin.client;
     }
+}
+
+function getSide(distance, before, after) {
+    if(Math.abs(distance) <= LOOK_DISTANCE) {
+        return null;
+    }
+
+    return distance < 0 ? before : after;
 }

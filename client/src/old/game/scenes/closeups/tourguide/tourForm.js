@@ -60,7 +60,7 @@ export class TourGuideFormScene extends BaseScene {
 
 		// tourFormAnswers
 		const tourFormAnswers = [];
-		for(let idx = 0; idx < 4; idx++) {
+		for(let index = 0; index < 4; index++) {
 			const answer = this.add.image(ANSWER_X, 0, "tourform", "button");
 			quizGroup.add(answer);
 			tourFormAnswers.push(answer);
@@ -105,10 +105,10 @@ export class TourGuideFormScene extends BaseScene {
 			this.sceneManager.stop(SCENE_FORM_TOUR_GUIDE);
 		});
 
-		tourFormAnswers.forEach((answer, idx) => {
+		tourFormAnswers.forEach((answer, index) => {
 			addButtonStates(answer, "button");
 			answer.on("pointerup", () => {
-				answerQuestion(this, idx);
+				answerQuestion(this, index);
 			});
 		});
 		// All interactive events end here
@@ -116,13 +116,5 @@ export class TourGuideFormScene extends BaseScene {
 		showScreen(this, getStartScreen());
 		sendGetInventoryPacket();
 		this.sceneManager.sendToTop(SCENE_FORM_TOUR_GUIDE);
-	}
-
-	refreshStart() {
-		if(this.screen !== "start") {
-			return;
-		}
-
-		showScreen(this, getStartScreen());
 	}
 }

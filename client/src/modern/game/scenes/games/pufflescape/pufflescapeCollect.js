@@ -1,190 +1,135 @@
-import { newSymbol, newEmptyClip } from "./pufflescapeClip.js";
-import { playEffect } from "./pufflescapeRuntime.js";
-import { b2BodyDef, b2Body, b2CircleShape, WORLD_RATIO } from "./pufflescapePhysics.js";
+import { enableHudButton } from "./pufflescapeButtons.js";
 import { createBling, createPoof } from "./pufflescapeEffects.js";
-import { enableHudButton, showKeyExpired } from "./pufflescapeUI.js";
+import { newEmptyClip, newPart, placePart } from "./pufflescapeParts.js";
+import { showKeyExpired } from "./pufflescapePauseScreen.js";
+import { addSensor, b2Body, createBody } from "./pufflescapePhysics.js";
+import { playEffect } from "./pufflescapeSounds.js";
 
-const CC = "com.clubpenguin.games.collisioncourse.";
-const SYMBOLS = { normal: CC + "Collectable", hard: CC + "HardCollectable", key: CC + "KeyCollectable" };
+const PARTS = { normal: "Collectable", hard: "HardCollectable", key: "KeyCollectable" };
+const TAKE_EVENTS = { normal: takeNormal, hard: takeHard, key: takeKey };
+const CLOCK_RADIUS = 30;
+const CLOCK_COLOR = 0xffff00;
 
-// Collectable / HardCollectable / KeyCollectable
-export function createCollectable(game, kind, x, y, width, time) {
-    const clip = newSymbol(game.scene, "Main", SYMBOLS[kind]);
-    const item = { isCollectable: true, kind: kind, clip: clip, body: null, collected: false, timeToCollect: time, elapsedTime: 0, toBeRemoved: false, clock: null };
-    clip.owner = item;
+export function createCollectable(game, kind, { x, y, width }, timeLimit) {
+    const clip = newPart(game, PARTS[kind]);
+    const body = createBody(game, b2Body.b2_staticBody, x, y);
+    const size = game.puffle.clip.scaleX + 0.2;
+    const collectable = { isCollectable: true, kind: kind, clip: clip, body: body, timeLimit: timeLimit * 1000, elapsedTime: 0, clock: null };
+    clip.vars.collectable = collectable;
     clip.stop();
-    clip.x = x;
-    clip.y = y;
-
-    const def = new b2BodyDef();
-    def.position.Set(x / WORLD_RATIO, y / WORLD_RATIO);
-    def.type = b2Body.b2_staticBody;
-    item.body = game.sim.world.CreateBody(def);
-    const fixture = item.body.CreateFixture2(new b2CircleShape(width / WORLD_RATIO / 2), 1);
-    fixture.SetSensor(true);
-    item.body.SetUserData(item);
-    if(time) {
-        item.clock = createClock(game, time);
-        clip.addChildAt(item.clock.clip, 0);
+    placePart(clip, x, y, size);
+    addSensor(body, width, width, true);
+    body.GetFixtureList().GetShape().SetRadius(size);
+    body.SetUserData(collectable);
+    if(timeLimit > 0) {
+        collectable.clock = createClock(game, clip);
     }
 
-    return item;
+    return collectable;
 }
 
-export function changeCollectableScale(item, scale) {
-    const size = scale + 0.2;
-    item.body.GetFixtureList().GetShape().SetRadius(size);
-    item.clip.scaleX = size;
-    item.clip.scaleY = size;
-}
-
-function removeCollectable(game, item) {
-    if(!item.collected) {
-        game.sim.destroyList.push(item.body);
+export function updateCollectable(game, collectable, elapsed) {
+    const { clock, timeLimit } = collectable;
+    collectable.elapsedTime += elapsed;
+    if(collectable.elapsedTime >= timeLimit) {
+        expire(game, collectable);
+        return;
     }
 
-    item.toBeRemoved = true;
-    item.collected = true;
+    drawClock(clock, 1 - collectable.elapsedTime / timeLimit);
 }
 
-// splice(-1, 1) drops the last entry when it's not there, same as the original
-function dropFrom(list, value) {
-    list.splice(list.indexOf(value), 1);
+function removeCollectable(game, collectable) {
+    const { currentLevel, sim } = game;
+    currentLevel.timedCollectables = currentLevel.timedCollectables.filter((other) => other !== collectable);
+    sim.destroyList.push(collectable.body);
 }
 
-export function updateCollectable(game, item, elapsed) {
-    const level = game.levelManager.currentLevel;
-    if(item.timeToCollect) {
-        item.elapsedTime += elapsed;
-        if(item.elapsedTime >= item.timeToCollect * 1000) {
-            expire(game, item, level);
-        }
-
-        updateClock(item.clock, elapsed);
-    }
-
-    if(item.toBeRemoved) {
-        dropFrom(level.timedCollectables, item);
-        dropFrom(level.destroyList, item.body);
-    }
-}
-
-function expire(game, item, level) {
-    item.timeToCollect = 0;
-    removeCollectable(game, item);
-    item.clip.gotoAndStop(2);
-    item.clock.clip.visible = false;
-    if(item.kind === "key") {
+function expire(game, collectable) {
+    const { clip, clock, kind } = collectable;
+    removeCollectable(game, collectable);
+    clip.gotoAndStop(2);
+    clock.clip.visible = false;
+    if(kind === "key") {
         showKeyExpired(game);
         return;
     }
 
-    level.background.addChild(item.clip);
+    game.currentLevel.background.attachClip(clip);
 }
 
-function takeOff(game, item, level) {
-    item.clip.visible = false;
-    level.collectableLayer.removeChild(item.clip);
-    removeCollectable(game, item);
-    dropFrom(level.destroyList, item.body);
-}
-
-const CONTACT = {
-    normal(game, item, level) {
-        takeOff(game, item, level);
-        level.collectedObjects++;
-        const button = game.ui.hudButton;
-        if(level.collectedObjects && !button.clip.buttonMode && level.hasHUD) {
-            enableHudButton(game);
-            createBling(game, button.clip.x, button.clip.y);
-            createPoof(game, button.clip.x, button.clip.y);
-        }
-
-        createBling(game, item.clip.x, item.clip.y);
-        playEffect(game, "PuffleOSingle");
-    },
-
-    hard(game, item, level) {
-        takeOff(game, item, level);
-        level.collectedHardObjects++;
-        createBling(game, item.clip.x, item.clip.y);
-        playEffect(game, "PuffleOBunch");
-    },
-
-    key(game, item, level) {
-        takeOff(game, item, level);
-        level.isKeyCollected = true;
-        createBling(game, item.clip.x, item.clip.y);
-        playEffect(game, "DoorUnlock");
-        playEffect(game, "DoorOpen");
-
-        const gate = level.gateMC;
-        const point = gate.localToGlobal(0, 0);
-        gate.play();
-        gate.addFrameScript(5, () => {
-            createBling(game, point.x, point.y);
-        });
-
-        game.sim.destroyList.push(level.gateBody);
-    }
-};
-
-export function collectableContact(game, item, fixture) {
+export function takeCollectable(game, collectable, fixture) {
     if(fixture !== game.puffle.body.GetFixtureList()) {
         return;
     }
 
-    CONTACT[item.kind](game, item, game.levelManager.currentLevel);
+    const { clip, kind } = collectable;
+    clip.visible = false;
+    clip.detach();
+    removeCollectable(game, collectable);
+    TAKE_EVENTS[kind](game, game.currentLevel);
+    createBling(game, clip.x, clip.y);
 }
 
-// CollectableClock: a ring and a shrinking pie drawn with the Graphics api
-function createClock(game, seconds) {
-    const clip = newEmptyClip(game.scene);
-    const circle = newEmptyClip(game.scene);
-    const sector = newEmptyClip(game.scene);
-    clip.addChild(circle);
-    clip.addChild(sector);
-
-    return { clip: clip, circle: circle, sector: sector, durationMS: seconds * 1000, elapsedTime: 0, radius: 30, startAngle: -Math.PI / 2, endAngle: 0 };
-}
-
-function updateClock(clock, elapsed) {
-    clock.elapsedTime += elapsed;
-    const ratio = clock.elapsedTime / clock.durationMS;
-    if(ratio > 1) {
-        return;
+function takeNormal(game, level) {
+    const button = game.ui.hudButton.clip;
+    level.collectedCount++;
+    playEffect(game, "PuffleOSingle");
+    if(!button.buttonMode && level.hasHints) {
+        enableHudButton(game);
+        createBling(game, button.x, button.y);
+        createPoof(game, button.x, button.y);
     }
-
-    clock.endAngle = 2 * Math.PI * (1 - ratio) + clock.startAngle;
-    drawSweep(clock);
 }
 
-function drawSweep(clock) {
-    const ring = clock.circle.graphics;
-    ring.clear();
-    ring.lineStyle(2, 0xffffff);
-    ring.drawCircle(0, 0, clock.radius);
-
-    const pie = clock.sector.graphics;
-    pie.clear();
-    pie.lineStyle(1, 0xffff00, 0.5);
-    pie.moveTo(0, -clock.radius);
-    pie.beginFill(0xffff00, 0.5);
-    drawSegment(pie, clock.startAngle, clock.endAngle, clock.radius, -1);
-    pie.lineTo(0, 0);
-    pie.endFill();
+function takeHard(game, level) {
+    level.collectedHardCount++;
+    playEffect(game, "PuffleOBunch");
 }
 
-function drawSegment(gfx, start, end, radius, dir) {
-    const span = Math.abs(end - start);
-    const steps = Math.floor(span / (Math.PI / 4)) + 1;
-    const half = dir * span / (2 * steps);
-    const ctrl = radius / Math.cos(half);
-    let angle = start;
-    gfx.moveTo(Math.cos(angle) * radius, Math.sin(angle) * radius);
+function takeKey(game, level) {
+    const { gate, gateBody } = level;
+    const gatePosition = gate.toScreen(0, 0);
+    level.isKeyCollected = true;
+    playEffect(game, "DoorUnlock");
+    playEffect(game, "DoorOpen");
+    gate.play();
+    gate.addFrameScript(6, () => createBling(game, gatePosition.x, gatePosition.y));
+    game.sim.destroyList.push(gateBody);
+}
+
+function createClock(game, parent) {
+    const clock = { clip: newEmptyClip(game), circle: newEmptyClip(game), sector: newEmptyClip(game) };
+    clock.clip.attachClip(clock.circle);
+    clock.clip.attachClip(clock.sector);
+    parent.attachClip(clock.clip, 0);
+
+    return clock;
+}
+
+function drawClock({ circle, sector }, remaining) {
+    circle.graphics.clear();
+    circle.graphics.lineStyle(2, 0xffffff);
+    circle.graphics.drawCircle(0, 0, CLOCK_RADIUS);
+
+    sector.graphics.clear();
+    sector.graphics.lineStyle(1, CLOCK_COLOR, 0.5);
+    sector.graphics.moveTo(0, -CLOCK_RADIUS);
+    sector.graphics.beginFill(CLOCK_COLOR, 0.5);
+    drawArc(sector.graphics, 2 * Math.PI * remaining);
+    sector.graphics.lineTo(0, 0);
+    sector.graphics.endFill();
+}
+
+function drawArc(graphics, size) {
+    const steps = Math.floor(size / (Math.PI / 4)) + 1;
+    const halfStep = -size / (2 * steps);
+    const controlRadius = CLOCK_RADIUS / Math.cos(halfStep);
+    let angle = -Math.PI / 2;
+    graphics.moveTo(Math.cos(angle) * CLOCK_RADIUS, Math.sin(angle) * CLOCK_RADIUS);
     for(let i = 0; i < steps; i++) {
-        const mid = angle + half;
-        angle = mid + half;
-        gfx.curveTo(Math.cos(mid) * ctrl, Math.sin(mid) * ctrl, Math.cos(angle) * radius, Math.sin(angle) * radius);
+        const middle = angle + halfStep;
+        angle = middle + halfStep;
+        graphics.curveTo(Math.cos(middle) * controlRadius, Math.sin(middle) * controlRadius, Math.cos(angle) * CLOCK_RADIUS, Math.sin(angle) * CLOCK_RADIUS);
     }
 }

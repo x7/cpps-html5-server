@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
+import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_PIRATE, SCENE_ROOM_PIRATE_SHIP, SCENE_ROOM_SHIP_HOLD, SCENE_ROOM_SHIP_QUARTERS, SCENE_CLOSEUP_ROCKHOPPER_NOTE } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 
@@ -165,7 +166,7 @@ export class ShipHoldScene extends RoomScene {
 		// shipholdWalkingTrigger
 		const shipholdWalkingTrigger = this.add.image(760, 419, "shiphold_walking_trigger");
 		shipholdWalkingTrigger.alpha = 0.001;
-		this.collisionMap = this.createCollisionMap(this, 760, 419, "shiphold_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 419, "shiphold_walking_trigger");
 
 		// shipholdShipExit
 		const shipholdShipExit = this.add.image(1274.5, 666.6, "shiphold", "DefineSprite_130");
@@ -237,7 +238,7 @@ export class ShipHoldScene extends RoomScene {
 		});
 		// All interactive events end here
 
-		this.playMusic("shiphold_music");
+		playMusic(this, "shiphold_music");
 
 		super.createContent(1220, 780);
 	}

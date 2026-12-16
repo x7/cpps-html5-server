@@ -3,21 +3,18 @@ package org.awesome.websocket.packets.igloo;
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.IglooLayoutOperations;
-import org.awesome.game.world.GameWorld;
+import org.awesome.websocket.packets.Packet;
 import org.awesome.websocket.packets.PacketTypes;
 
-import java.util.Map;
-
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.LOCK_IGLOO_LAYOUT, old = false, modern = true)
+@PacketInfo(packetType = PacketTypes.LOCK_IGLOO_LAYOUT)
 public class LockIglooLayoutPacket extends IglooLayoutPacket {
     @Override
-    protected boolean apply(GameWorld world, int userId, Map<String, Object> data) {
-        Integer layoutId = getLayoutId(data);
-        if(layoutId == null || !(data.get("locked") instanceof Boolean locked)) {
+    protected boolean update(Packet packet) {
+        if(!(packet.data().get("locked") instanceof Boolean locked)) {
             return false;
         }
 
-        return IglooLayoutOperations.setLocked(world.getSchema(), userId, layoutId, locked);
+        return IglooLayoutOperations.setLocked(packet.schema(), packet.userId(), packet.getNumber("layout_id", 0), locked);
     }
 }

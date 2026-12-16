@@ -1,13 +1,11 @@
-import { getBounds, getChild, getLocaleText, getYScale, gotoAndStop, setRGB, setText, setYScale } from "./cardjitsuMovie.js";
-import { BELT_COLOR } from "./cardjitsuBattle.js";
+import { getBounds, getLocaleText } from "../movie/moviePlayer.js";
+import { BELT_COLOURS, BELT_NAMES, NINJA_RANK } from "./cardjitsuBelts.js";
 
 const MENU_BELT_AWARD = 300;
 const MENU_BELT_EARNED = 301;
 const MENU_FINAL_WELLDONE = 401;
 const MENU_FINAL_OUTFIT = 402;
 const MENU_FINAL_ROOM = 403;
-const NINJA_RANK = 10;
-const BELT_NAMES = [null, "white", "yellow", "orange", "green", "blue", "red", "purple", "brown", "black"];
 const BUBBLE_BASE = 80;
 const LINE_HEIGHT = 24;
 const MAX_LINES = 5;
@@ -34,17 +32,17 @@ export class AwardMenu {
         this.child("speech").visible = false;
         this.child("options").visible = false;
         this.child("howtoplay").visible = false;
-        gotoAndStop(this.child("sensei"), "wait");
+        this.child("sensei").gotoAndStop("wait");
     }
 
     child(path) {
-        return getChild(this.movie, path);
+        return this.movie.child(path);
     }
 
     loadMenu(menu) {
         const info = MENUS[menu];
         this.menu = menu;
-        gotoAndStop(this.child("sensei"), info.pose);
+        this.child("sensei").gotoAndStop(info.pose);
         if(info.anim != null) {
             this.showAnimation(info.anim);
         }
@@ -57,12 +55,11 @@ export class AwardMenu {
         const colour = getLocaleText("belt_colour_" + BELT_NAMES[this.rank]);
         this.showSpeechBubble(getLocaleText(info.speech).replace("%0", colour));
 
-        // the belt clip comes and goes with the fade in, keep it tinted
-        const anim = this.child("howtoplay");
-        anim.onEnterFrame = () => {
-            setRGB(getChild(anim, "fadeInAnim.belt.colour"), BELT_COLOR[this.rank]);
+        const animation = this.child("howtoplay");
+        animation.onEnterFrame = () => {
+            animation.child("fadeInAnim.belt.colour").setTint(BELT_COLOURS[this.rank]);
         };
-        anim.onEnterFrame();
+        animation.onEnterFrame();
     }
 
     handleClick() {
@@ -77,7 +74,7 @@ export class AwardMenu {
 
     showSpeechBubble(text) {
         const speech = this.child("speech");
-        setText(getChild(speech, "message"), text);
+        speech.child("message").setText(text);
         this.resizeBubble(text);
         speech.visible = true;
     }
@@ -95,14 +92,14 @@ export class AwardMenu {
         }
 
         const height = BUBBLE_BASE + Math.min(lines, MAX_LINES) * LINE_HEIGHT;
-        const current = box[3] - box[1];
-        setYScale(bubble, getYScale(bubble) * height / current);
+        const [, top, , bottom] = box;
+        bubble.scaleY *= height / (bottom - top);
     }
 
     showAnimation(name) {
-        const anim = this.child("howtoplay");
-        anim.visible = true;
-        gotoAndStop(anim, name);
+        const animation = this.child("howtoplay");
+        animation.visible = true;
+        animation.gotoAndStop(name);
     }
 }
 

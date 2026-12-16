@@ -11,6 +11,6 @@ import org.springframework.web.bind.annotation.RequestHeader;
 public class OldServerListController {
     @GetMapping("/api/old/servers")
     public ResponseEntity<?> getServers(@RequestHeader(value = "Authorization", required = false) String authorization) {
-        return ServerListHelper.getServerList(GameWorld.OLD, authorization);
+        return ServerListHelper.sendServers(GameWorld.OLD, authorization);
     }
 }

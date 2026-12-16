@@ -2,6 +2,7 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
+import { createCollisionMap } from "../roomSceneHelper.js";
 import { SCENE_GAME_CART_SURFER, SCENE_GAME_PUFFLE_RESCUE, SCENE_ROOM_CAVE, SCENE_ROOM_CAVE_MINE, SCENE_ROOM_MINE, SCENE_ROOM_MINE_SHACK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
@@ -331,7 +332,7 @@ export class MineScene extends RoomScene {
 		const mineCavemineTrigger = this.add.image(1259, 739, "mine-hit-triggers", "mineCavemineTrigger");
 		mineCavemineTrigger.visible = false;
 
-		this.collisionMap = this.createCollisionMap(this, 760, 480, "mine_walking_trigger");
+		this.collisionMap = createCollisionMap(this, 760, 480, "mine_walking_trigger");
 
 		// minePuffleRescueGameTrigger
 		const minePuffleRescueGameTrigger = this.add.image(512, 387, "mine-hit-triggers", "minePuffleRescueGameTrigger");

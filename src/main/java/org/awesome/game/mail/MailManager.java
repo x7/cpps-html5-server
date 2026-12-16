@@ -7,33 +7,32 @@ import org.awesome.dto.PenguinData;
 import org.awesome.game.mascots.MascotManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.util.JsonUtil;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.awesome.websocket.Messenger;
 
-import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class MailManager {
-    public static final int POSTCARD_COST = 10;
-    public static final int MAX_MAIL = 100;
+    private static final int POSTCARD_COST = 10;
+    private static final int MAX_MAIL = 100;
 
-    private static final Path DATA = Path.of("").toAbsolutePath().resolve("src", "main", "java", "org", "awesome", "game", "data");
-    private static final Map<GameWorld, Set<Integer>> catalogs = new ConcurrentHashMap<>();
+    private static final Set<Integer> modernPostcards = loadPostcards("postcards.json");
+    private static final Set<Integer> oldPostcards = loadPostcards("old/postcards.json");
 
-    public static boolean inCatalog(GameWorld world, int postcardId) {
-        return catalogs.computeIfAbsent(world, MailManager::loadCatalog).contains(postcardId);
-    }
-
-    // null when it went through, otherwise the reason the book shows
-    public static String sendPostcard(GameWorld world, PenguinData sender, PenguinData recipient, int postcardId, SimpMessagingTemplate messagingTemplate) {
-        if(recipient == null || recipient.getId() == sender.getId()) {
-            return "not_found";
+    private static Set<Integer> loadPostcards(String postcardsFile) {
+        Set<Integer> postcardIds = new HashSet<>();
+        for(JsonNode category : JsonUtil.readGameData(postcardsFile)) {
+            category.get("postcards").forEach(postcard -> postcardIds.add(postcard.get("id").asInt()));
         }
 
-        if(!inCatalog(world, postcardId)) {
+        return postcardIds;
+    }
+
+    public static String sendPostcard(GameWorld world, PenguinData sender, PenguinData recipient, int postcardId) {
+        Set<Integer> postcards = world == GameWorld.OLD ? oldPostcards : modernPostcards;
+        if(recipient == null || recipient.getId() == sender.getId() || !postcards.contains(postcardId)) {
             return "not_found";
         }
 
@@ -54,36 +53,19 @@ public class MailManager {
             return "full";
         }
 
-        messagingTemplate.convertAndSendToUser(world.getUser(recipient.getUsername()), "/queue/receive_mail", mail.toMap());
+        Messenger.sendToPlayer(world, recipient.getUsername(), "receive_mail", mail.toMap());
 
         return null;
     }
 
-    public static void sendSystemPostcard(GameWorld world, int recipientId, String recipient, int postcardId, String details, SimpMessagingTemplate messagingTemplate) {
+    public static void sendSystemPostcard(GameWorld world, int recipientId, String recipient, int postcardId, String details) {
         MailItem mail = MailOperations.sendSystemMail(world.getSchema(), recipientId, postcardId, details, MAX_MAIL);
-        if(mail == null) {
-            return;
+        if(mail != null) {
+            Messenger.sendToPlayer(world, recipient, "receive_mail", mail.toMap());
         }
-
-        messagingTemplate.convertAndSendToUser(world.getUser(recipient), "/queue/receive_mail", mail.toMap());
     }
 
     public static List<Map<String, Object>> getMail(GameWorld world, int userId) {
         return MailOperations.getMail(world.getSchema(), userId).stream().map(MailItem::toMap).toList();
-    }
-
-    private static Set<Integer> loadCatalog(GameWorld world) {
-        Set<Integer> ret = new HashSet<>();
-        Path file = world == GameWorld.OLD ? DATA.resolve("old").resolve("postcards.json") : DATA.resolve("postcards.json");
-        JsonNode json = JsonUtil.readJsonFile(file);
-        if(json == null) {
-            return ret;
-        }
-
-        for(JsonNode category : json) {
-            category.get("postcards").forEach(postcard -> ret.add(postcard.get("id").asInt()));
-        }
-
-        return ret;
     }
 }

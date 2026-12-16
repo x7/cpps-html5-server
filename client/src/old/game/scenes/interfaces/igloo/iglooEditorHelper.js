@@ -5,14 +5,21 @@ import { getLayout, loadThen, queueFurnitureAssets } from '../../../../../shared
 import { placeFurniture, setFurnitureEditing } from '../../world/rooms/igloo/iglooFurnitureEdit.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_GRIDVIEW, SCENE_ROOM_IGLOO } from '../../sceneNames.js';
 import { setPufflesEditing } from '../../../puffles/puffleRoomHelper.js';
+import { setEditing } from "../../world/rooms/roomSceneHelper.js";
 
-const FURNITURE_SORTS = { room: 1, wall: 2, floor: 3, puffle: 4 };
+const FURNITURE_SORTS = {
+    room: 1,
+    wall: 2,
+    floor: 3,
+    puffle: 4
+};
+
 const FURNITURE_ICONS = { key: "furniture_icons_large", path: "assets/furniture/icons_large" };
 const IGLOO_ICONS = { key: "igloo_icons", path: "assets/igloo/icons" };
 const IGLOO_GRID = { perPage: 6, showCount: false, padding: 1.25 };
 
 const DEFAULT_IGLOO = 1;
-const ACTIVATE_WARN = "Are you sure you want to change your igloo? Your flooring will be lost. Igloo items will be saved in your inventory.";
+const CHANGE_IGLOO_WARNING = "Are you sure you want to change your igloo? Your flooring will be lost. Igloo items will be saved in your inventory.";
 
 export function startIglooEdit(scene) {
     openIglooEditor(scene, SCENE_INTERFACE);
@@ -57,8 +64,9 @@ export function setFurnitureList(scene, furniture, igloos) {
 
     setFurnitureButton(scene.furnitureButtons.all, true);
     setFurnitureButton(scene.furnitureButtons.igloo, true);
-    for(const [name, sort] of Object.entries(FURNITURE_SORTS)) {
-        setFurnitureButton(scene.furnitureButtons[name], getFurnitureBySort(scene.furnitureList, sort).length > 0);
+    for(const name of Object.keys(FURNITURE_SORTS)) {
+        const hasFurniture = getFurnitureBySort(scene.furnitureList, name).length > 0;
+        setFurnitureButton(scene.furnitureButtons[name], hasFurniture);
     }
 }
 
@@ -67,19 +75,20 @@ export function openFurnitureGrid(scene, name) {
         return;
     }
 
-    const furniture = name === "all" ? scene.furnitureList : getFurnitureBySort(scene.furnitureList, FURNITURE_SORTS[name]);
-    const room = getIglooRoom(scene);
-    const items = [];
-    for(const item of furniture) {
-        const placed = room.furniture.filter((other) => other.data.id === item.id).length;
-        items.push({ id: item.id, count: Math.max(0, item.quantity - placed) });
-    }
+    const placedFurniture = getIglooRoom(scene).furniture;
+    const furniture = name === "all" ? scene.furnitureList : getFurnitureBySort(scene.furnitureList, name);
+    const items = furniture.map((item) => {
+        const placedCount = placedFurniture.filter((placed) => placed.data.id === item.id).length;
 
-    const onSelect = (itemId) => {
-        addFurnitureById(scene, itemId);
-    };
+        return { id: item.id, count: Math.max(0, item.quantity - placedCount) };
+    });
 
-    scene.sceneManager.launch(SCENE_INTERFACE_GRIDVIEW, { items, icons: FURNITURE_ICONS, onSelect, options: { showCount: true } });
+    scene.sceneManager.launch(SCENE_INTERFACE_GRIDVIEW, {
+        items,
+        icons: FURNITURE_ICONS,
+        options: { showCount: true },
+        onSelect: (itemId) => addFurnitureById(scene, itemId)
+    });
 }
 
 export function openIglooGrid(scene) {
@@ -89,15 +98,17 @@ export function openIglooGrid(scene) {
 
     const current = getIglooRoom(scene).igloo.type;
     const items = scene.iglooList.map((id) => ({ id, count: 1, disabled: id === current }));
-    const onSelect = (iglooId) => {
-        promptActivateIgloo(scene, iglooId);
-    };
 
-    scene.sceneManager.launch(SCENE_INTERFACE_GRIDVIEW, { items, icons: IGLOO_ICONS, onSelect, options: IGLOO_GRID });
+    scene.sceneManager.launch(SCENE_INTERFACE_GRIDVIEW, {
+        items,
+        icons: IGLOO_ICONS,
+        options: IGLOO_GRID,
+        onSelect: (iglooId) => askToChangeIgloo(scene, iglooId)
+    });
 }
 
-function promptActivateIgloo(scene, iglooId) {
-    showPrompt("question", ACTIVATE_WARN, null, () => {
+function askToChangeIgloo(scene, iglooId) {
+    showPrompt("question", CHANGE_IGLOO_WARNING, null, () => {
         closePrompt();
         sendUpdateIglooPacket(iglooId);
         stopIglooEdit(scene, false);
@@ -115,7 +126,7 @@ function addFurnitureById(scene, itemId) {
 
 function setRoomEditing(scene, editing) {
     const room = getIglooRoom(scene);
-    room.setEditing(editing);
+    setEditing(room, editing);
     setFurnitureEditing(room, editing);
     setPufflesEditing(room, editing);
 
@@ -126,15 +137,8 @@ function getIglooRoom(scene) {
     return scene.sceneManager.get(SCENE_ROOM_IGLOO);
 }
 
-function getFurnitureBySort(furniture, sort) {
-    const items = [];
-    for(const item of furniture) {
-        if(item.sort === sort) {
-            items.push(item);
-        }
-    }
-
-    return items;
+function getFurnitureBySort(furniture, name) {
+    return furniture.filter((item) => item.sort === FURNITURE_SORTS[name]);
 }
 
 function compareFurniture(first, second) {
@@ -142,13 +146,7 @@ function compareFurniture(first, second) {
         return first.placement - second.placement;
     }
 
-    const firstId = String(first.id);
-    const secondId = String(second.id);
-    if(firstId === secondId) {
-        return 0;
-    }
-
-    return firstId < secondId ? 1 : -1;
+    return String(second.id).localeCompare(String(first.id));
 }
 
 function setFurnitureButton(button, enabled) {

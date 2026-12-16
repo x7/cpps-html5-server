@@ -1,0 +1,2383 @@
+{
+    "rules": {
+        "lastLevel": 40,
+        "frameRate": 24,
+        "shipMin": 48,
+        "shipMax": 352,
+        "shipStep": 5,
+        "shipY": 459.9,
+        "bulletSpeed": 24,
+        "bulletTop": 60,
+        "turretBulletSpeed": 30,
+        "messageTicks": 57,
+        "maxTicksPerFrame": 5,
+        "shotBonus": 10,
+        "winBonusPerLife": 50,
+        "pointsPerCoin": 10
+    },
+    "board": {"x": 484.1, "y": 78.8, "scale": 1.4, "spriteScale": 0.7},
+    "introLevels": [7, 11, 16, 31],
+    "secretLevelCount": 10,
+    "secretExits": {"1": {"level": 16, "id": "intro16"}, "2": {"level": 31, "id": "level31"}},
+    "skipLevels": {"one": 10, "two": 20, "three": 30},
+    "directions": {
+        "up": {"x": 0, "y": -1},
+        "right": {"x": 1, "y": 0},
+        "down": {"x": 0, "y": 1},
+        "left": {"x": -1, "y": 0}
+    },
+    "turretFrames": {"up": 1, "right": 2, "down": 3, "left": 4, "destroyed": 5},
+    "orangeBlockFrames": 18,
+    "secretFrames": {"idle": 13, "gone": 20},
+    "hitRules": {
+        "target": {"frame": 2, "score": 10, "sound": "barrierHit", "volume": 0.6},
+        "slide": {"frame": 2, "score": 25, "sound": "slide", "volume": 0.6},
+        "bonus": {"frame": 2, "score": 500, "sound": "startgame", "volume": 0.5}
+    },
+    "startState": {
+        "level": 1,
+        "displayLevel": 1,
+        "levelId": "level1",
+        "lives": 2,
+        "score": 0,
+        "savedScore": 0,
+        "levelsStarted": 1,
+        "secretSet": 0,
+        "shots": 8,
+        "hitsNeeded": 4,
+        "ammo": 8,
+        "hits": 0,
+        "shipX": 200,
+        "shipDestroyed": false,
+        "levelCleared": false,
+        "screen": "playing",
+        "message": "",
+        "messageTimer": 0
+    },
+    "levels": [
+        {
+            "id": "level1",
+            "shots": 8,
+            "hits": 4,
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 184},
+                {"art": "trackStraight", "x": 200, "y": 244},
+                {"art": "trackStraight", "x": 200, "y": 304},
+                {"art": "trackStraight", "x": 200, "y": 124}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 55, "y": 303},
+                    {"tick": 41, "x": 350, "y": 303},
+                    {"tick": 81, "x": 55, "y": 303}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 129, "y": 243},
+                    {"tick": 31, "x": 350, "y": 243},
+                    {"tick": 71, "x": 55, "y": 243},
+                    {"tick": 81, "x": 129, "y": 243}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 55, "y": 184},
+                    {"tick": 41, "x": 350, "y": 184},
+                    {"tick": 81, "x": 55, "y": 184}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 129, "y": 124},
+                    {"tick": 31, "x": 350, "y": 124},
+                    {"tick": 71, "x": 55, "y": 124},
+                    {"tick": 81, "x": 129, "y": 124}
+                ]}
+            ]
+        },
+        {
+            "id": "level2",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"art": "trackDip", "x": 200, "y": 140},
+                {"art": "trackStraight", "x": 200, "y": 216},
+                {"art": "trackDip", "x": 200, "y": 288, "angle": 180}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 216},
+                    {"tick": 41, "x": 347, "y": 216},
+                    {"tick": 81, "x": 52, "y": 216}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 324},
+                    {"tick": 7, "x": 96, "y": 324},
+                    {"tick": 13, "x": 96, "y": 268},
+                    {"tick": 41, "x": 304, "y": 268},
+                    {"tick": 47, "x": 304, "y": 324},
+                    {"tick": 53, "x": 348, "y": 324},
+                    {"tick": 59, "x": 304, "y": 324},
+                    {"tick": 65, "x": 304, "y": 268},
+                    {"tick": 93, "x": 96, "y": 268},
+                    {"tick": 99, "x": 96, "y": 324},
+                    {"tick": 105, "x": 52, "y": 324}
+                ]},
+                {"type": "target", "art": "target", "angle": 180, "path": [
+                    {"tick": 1, "x": 304, "y": 160},
+                    {"tick": 29, "x": 96, "y": 160},
+                    {"tick": 35, "x": 96, "y": 104},
+                    {"tick": 41, "x": 52, "y": 104},
+                    {"tick": 47, "x": 96, "y": 104},
+                    {"tick": 53, "x": 96, "y": 160},
+                    {"tick": 81, "x": 304, "y": 160},
+                    {"tick": 87, "x": 304, "y": 104},
+                    {"tick": 93, "x": 348, "y": 104},
+                    {"tick": 99, "x": 304, "y": 104},
+                    {"tick": 105, "x": 304, "y": 160}
+                ]},
+                {"type": "block", "art": "block", "x": 200, "y": 336}
+            ]
+        },
+        {
+            "id": "level3",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 244},
+                {"art": "trackStraight", "x": 200, "y": 304},
+                {"art": "trackStraight", "x": 200, "y": 124}
+            ],
+            "targets": [
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 52, "y": 124},
+                    {"tick": 37, "x": 318, "y": 124},
+                    {"tick": 73, "x": 52, "y": 124}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 124, "y": 244},
+                    {"tick": 31, "x": 345, "y": 244},
+                    {"tick": 71, "x": 50, "y": 244},
+                    {"tick": 81, "x": 124, "y": 244}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 45, "y": 304},
+                    {"tick": 61, "x": 357, "y": 304},
+                    {"tick": 121, "x": 45, "y": 304}
+                ]}
+            ]
+        },
+        {
+            "id": "level4",
+            "shots": 9,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraightThick", "x": 336, "y": 104},
+                {"art": "trackStraightThick", "x": 64, "y": 280, "angle": 180},
+                {"art": "trackStraight", "x": 200, "y": 364}
+            ],
+            "targets": [
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 280},
+                    {"tick": 37, "x": 220, "y": 280},
+                    {"tick": 73, "x": 44, "y": 280}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 229, "y": 104},
+                    {"tick": 27, "x": 356, "y": 104},
+                    {"tick": 63, "x": 180, "y": 104},
+                    {"tick": 73, "x": 229, "y": 104}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 364},
+                    {"tick": 41, "x": 347, "y": 364},
+                    {"tick": 81, "x": 52, "y": 364}
+                ]},
+                {"type": "block", "art": "block", "x": 124, "y": 104},
+                {"type": "block", "art": "block", "x": 276, "y": 280, "angle": 180}
+            ]
+        },
+        {
+            "id": "level5",
+            "shots": 5,
+            "hits": 2,
+            "decor": [
+                {"art": "trackCupThick", "x": 200, "y": 128},
+                {"art": "trackCup", "x": 200, "y": 64}
+            ],
+            "targets": [
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 64, "y": 96},
+                    {"tick": 16, "x": 64, "y": 248},
+                    {"tick": 41, "x": 312, "y": 248},
+                    {"tick": 56, "x": 312, "y": 96},
+                    {"tick": 71, "x": 312, "y": 248},
+                    {"tick": 96, "x": 64, "y": 248},
+                    {"tick": 111, "x": 64, "y": 96}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 268, "y": 88},
+                    {"tick": 21, "x": 268, "y": 188},
+                    {"tick": 51, "x": 132, "y": 188},
+                    {"tick": 71, "x": 132, "y": 88},
+                    {"tick": 91, "x": 132, "y": 188},
+                    {"tick": 121, "x": 268, "y": 188},
+                    {"tick": 141, "x": 268, "y": 88}
+                ]},
+                {"type": "block", "art": "blockWide", "x": 92, "y": 324},
+                {"type": "block", "art": "blockWide", "x": 308, "y": 324}
+            ]
+        },
+        {
+            "id": "level6",
+            "shots": 5,
+            "hits": 3,
+            "decor": [
+                {"art": "trackDip", "x": 200, "y": 336},
+                {"art": "trackCupThick", "x": 200, "y": 240},
+                {"art": "trackStraight", "x": 200, "y": 88}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "angle": 180, "path": [
+                    {"tick": 1, "x": 304, "y": 356},
+                    {"tick": 29, "x": 96, "y": 356},
+                    {"tick": 35, "x": 96, "y": 300},
+                    {"tick": 41, "x": 52, "y": 300},
+                    {"tick": 47, "x": 96, "y": 300},
+                    {"tick": 53, "x": 96, "y": 356},
+                    {"tick": 81, "x": 304, "y": 356},
+                    {"tick": 87, "x": 304, "y": 300},
+                    {"tick": 93, "x": 348, "y": 300},
+                    {"tick": 99, "x": 304, "y": 300},
+                    {"tick": 105, "x": 304, "y": 356}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 268, "y": 200},
+                    {"tick": 21, "x": 268, "y": 300},
+                    {"tick": 51, "x": 132, "y": 300},
+                    {"tick": 71, "x": 132, "y": 200},
+                    {"tick": 91, "x": 132, "y": 300},
+                    {"tick": 121, "x": 268, "y": 300},
+                    {"tick": 141, "x": 268, "y": 200}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 45, "y": 88},
+                    {"tick": 61, "x": 357, "y": 88},
+                    {"tick": 121, "x": 45, "y": 88}
+                ]},
+                {"type": "block", "art": "block", "x": 132, "y": 144},
+                {"type": "block", "art": "block", "x": 264, "y": 144}
+            ]
+        },
+        {
+            "id": "intro7",
+            "intro": true,
+            "shots": 5,
+            "hits": 5,
+            "decor": [],
+            "targets": [
+                {"type": "extraLife", "art": "extraLife", "x": 232, "y": 294},
+                {"type": "target", "art": "target", "x": 168, "y": 294}
+            ]
+        },
+        {
+            "id": "level7",
+            "shots": 4,
+            "hits": 2,
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 144},
+                {"art": "trackDip", "x": 200, "y": 232, "angle": 180}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 124, "y": 332},
+                {"type": "block", "art": "block", "x": 276, "y": 332},
+                {"type": "extraLife", "art": "extraLife", "path": [
+                    {"tick": 1, "x": 52, "y": 144},
+                    {"tick": 41, "x": 347, "y": 144},
+                    {"tick": 81, "x": 52, "y": 144}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 268},
+                    {"tick": 7, "x": 96, "y": 268},
+                    {"tick": 13, "x": 96, "y": 212},
+                    {"tick": 41, "x": 304, "y": 212},
+                    {"tick": 47, "x": 304, "y": 268},
+                    {"tick": 53, "x": 348, "y": 268},
+                    {"tick": 59, "x": 304, "y": 268},
+                    {"tick": 65, "x": 304, "y": 212},
+                    {"tick": 93, "x": 96, "y": 212},
+                    {"tick": 99, "x": 96, "y": 268},
+                    {"tick": 105, "x": 52, "y": 268}
+                ]}
+            ]
+        },
+        {
+            "id": "level8",
+            "shots": 7,
+            "hits": 4,
+            "decor": [
+                {"art": "trackSlope", "x": 200, "y": 194},
+                {"art": "trackStraightBold", "x": 312, "y": 144},
+                {"art": "trackStraightBold", "x": 312, "y": 344},
+                {"art": "trackStraightBold", "x": 100, "y": 344}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 200, "y": 144},
+                {"type": "block", "art": "block", "x": 200, "y": 344},
+                {"type": "block", "art": "block", "x": 44, "y": 244},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 264, "y": 344},
+                    {"tick": 21, "x": 324, "y": 344},
+                    {"tick": 41, "x": 264, "y": 344}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 348, "y": 144},
+                    {"tick": 16, "x": 264, "y": 144},
+                    {"tick": 31, "x": 348, "y": 144}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 80, "y": 144},
+                    {"tick": 7, "x": 52, "y": 144},
+                    {"tick": 13, "x": 80, "y": 144},
+                    {"tick": 37, "x": 180, "y": 244},
+                    {"tick": 67, "x": 348, "y": 244},
+                    {"tick": 97, "x": 180, "y": 244},
+                    {"tick": 121, "x": 80, "y": 144}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 144, "y": 344},
+                    {"tick": 11, "x": 44, "y": 344},
+                    {"tick": 21, "x": 144, "y": 344}
+                ]}
+            ]
+        },
+        {
+            "id": "level9",
+            "shots": 4,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraightBold", "x": 312, "y": 108},
+                {"art": "trackCupThick", "x": 132, "y": 204},
+                {"art": "trackSlope", "x": 200, "y": 292, "angle": 180, "flip": true}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 200, "y": 108},
+                {"type": "block", "art": "block", "x": 64, "y": 108},
+                {"type": "target", "art": "target", "angle": 180, "flip": true, "path": [
+                    {"tick": 1, "x": 320, "y": 242},
+                    {"tick": 7, "x": 348, "y": 242},
+                    {"tick": 13, "x": 320, "y": 242},
+                    {"tick": 37, "x": 220, "y": 342},
+                    {"tick": 67, "x": 52, "y": 342},
+                    {"tick": 97, "x": 220, "y": 342},
+                    {"tick": 121, "x": 320, "y": 242}
+                ]},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 264, "y": 108},
+                    {"tick": 21, "x": 324, "y": 108},
+                    {"tick": 41, "x": 264, "y": 108}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 200, "y": 164},
+                    {"tick": 21, "x": 200, "y": 264},
+                    {"tick": 51, "x": 64, "y": 264},
+                    {"tick": 71, "x": 64, "y": 164},
+                    {"tick": 91, "x": 64, "y": 264},
+                    {"tick": 121, "x": 200, "y": 264},
+                    {"tick": 141, "x": 200, "y": 164}
+                ]}
+            ]
+        },
+        {
+            "id": "level10",
+            "shots": 8,
+            "hits": 5,
+            "decor": [
+                {"art": "trackTee", "x": 200, "y": 112},
+                {"art": "trackLoop", "x": 96, "y": 302},
+                {"art": "trackLoop", "x": 96, "y": 190},
+                {"art": "trackLoop", "x": 304, "y": 302},
+                {"art": "trackLoop", "x": 304, "y": 190}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 96, "y": 328},
+                {"type": "block", "art": "block", "x": 200, "y": 328},
+                {"type": "block", "art": "blockSmall", "x": 96, "y": 216},
+                {"type": "block", "art": "blockSmall", "x": 304, "y": 328},
+                {"type": "block", "art": "blockSmall", "x": 304, "y": 216},
+                {"type": "extraLife", "art": "extraLife", "path": [
+                    {"tick": 1, "x": 52, "y": 112},
+                    {"tick": 26, "x": 200, "y": 112},
+                    {"tick": 51, "x": 200, "y": 264},
+                    {"tick": 76, "x": 200, "y": 112},
+                    {"tick": 101, "x": 348, "y": 112},
+                    {"tick": 126, "x": 200, "y": 112},
+                    {"tick": 151, "x": 200, "y": 264},
+                    {"tick": 176, "x": 200, "y": 112},
+                    {"tick": 201, "x": 52, "y": 112}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 136, "y": 328},
+                    {"tick": 3, "x": 144, "y": 328},
+                    {"tick": 17, "x": 144, "y": 272},
+                    {"tick": 41, "x": 48, "y": 272},
+                    {"tick": 55, "x": 48, "y": 328},
+                    {"tick": 57, "x": 56, "y": 328},
+                    {"tick": 59, "x": 48, "y": 328},
+                    {"tick": 73, "x": 48, "y": 272},
+                    {"tick": 97, "x": 144, "y": 272},
+                    {"tick": 111, "x": 144, "y": 328},
+                    {"tick": 113, "x": 136, "y": 328}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 56, "y": 216},
+                    {"tick": 3, "x": 48, "y": 216},
+                    {"tick": 17, "x": 48, "y": 160},
+                    {"tick": 41, "x": 144, "y": 160},
+                    {"tick": 55, "x": 144, "y": 216},
+                    {"tick": 57, "x": 136, "y": 216},
+                    {"tick": 59, "x": 144, "y": 216},
+                    {"tick": 73, "x": 144, "y": 160},
+                    {"tick": 97, "x": 48, "y": 160},
+                    {"tick": 111, "x": 48, "y": 216},
+                    {"tick": 113, "x": 56, "y": 216}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 264, "y": 328},
+                    {"tick": 3, "x": 256, "y": 328},
+                    {"tick": 17, "x": 256, "y": 272},
+                    {"tick": 41, "x": 352, "y": 272},
+                    {"tick": 55, "x": 352, "y": 328},
+                    {"tick": 57, "x": 344, "y": 328},
+                    {"tick": 59, "x": 352, "y": 328},
+                    {"tick": 73, "x": 352, "y": 272},
+                    {"tick": 97, "x": 256, "y": 272},
+                    {"tick": 111, "x": 256, "y": 328},
+                    {"tick": 113, "x": 264, "y": 328}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 344, "y": 216},
+                    {"tick": 3, "x": 352, "y": 216},
+                    {"tick": 17, "x": 352, "y": 160},
+                    {"tick": 41, "x": 256, "y": 160},
+                    {"tick": 55, "x": 256, "y": 216},
+                    {"tick": 57, "x": 264, "y": 216},
+                    {"tick": 59, "x": 256, "y": 216},
+                    {"tick": 73, "x": 256, "y": 160},
+                    {"tick": 97, "x": 352, "y": 160},
+                    {"tick": 111, "x": 352, "y": 216},
+                    {"tick": 113, "x": 344, "y": 216}
+                ]}
+            ]
+        },
+        {
+            "id": "intro11",
+            "intro": true,
+            "shots": 8,
+            "hits": 5,
+            "decor": [],
+            "targets": [
+                {"type": "target", "art": "target", "x": 316, "y": 148},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 316, "y": 236},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 200, "y": 148},
+                {"type": "secret", "art": "secret", "x": 89, "y": 147}
+            ]
+        },
+        {
+            "id": "level11",
+            "shots": 5,
+            "hits": 2,
+            "decor": [
+                {"art": "trackStraightThick", "x": 148, "y": 244, "angle": 90},
+                {"art": "trackStraightThick", "x": 252, "y": 244, "angle": 90}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 252, "y": 320},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 200, "y": 116},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 148, "y": 320},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 148, "y": 96},
+                    {"tick": 26, "x": 148, "y": 256},
+                    {"tick": 51, "x": 148, "y": 96}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 252, "y": 96},
+                    {"tick": 26, "x": 252, "y": 256},
+                    {"tick": 51, "x": 252, "y": 96}
+                ]}
+            ]
+        },
+        {
+            "id": "level12",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraightBold", "x": 312, "y": 312},
+                {"art": "trackStraight", "x": 200, "y": 96},
+                {"art": "trackStraightBold", "x": 100, "y": 200}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 128, "y": 312},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 348, "y": 232},
+                {"type": "block", "art": "block", "x": 200, "y": 200},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 52, "y": 96},
+                    {"tick": 37, "x": 318, "y": 96},
+                    {"tick": 73, "x": 52, "y": 96}
+                ]},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 264, "y": 312},
+                    {"tick": 21, "x": 324, "y": 312},
+                    {"tick": 41, "x": 264, "y": 312}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 144, "y": 200},
+                    {"tick": 11, "x": 44, "y": 200},
+                    {"tick": 21, "x": 144, "y": 200}
+                ]},
+                {"type": "block", "art": "block", "x": 200, "y": 312},
+                {"type": "block", "art": "block", "x": 56, "y": 312}
+            ]
+        },
+        {
+            "id": "level13",
+            "shots": 4,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 236},
+                {"art": "trackStraight", "x": 200, "y": 108},
+                {"art": "trackStraight", "x": 200, "y": 364}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 96, "y": 172},
+                {"type": "block", "art": "blockWide", "x": 304, "y": 172},
+                {"type": "block", "art": "block", "x": 132, "y": 300},
+                {"type": "block", "art": "block", "x": 268, "y": 300},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 52, "y": 236},
+                    {"tick": 37, "x": 318, "y": 236},
+                    {"tick": 73, "x": 52, "y": 236}
+                ]},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 188, "y": 364},
+                    {"tick": 21, "x": 52, "y": 364},
+                    {"tick": 61, "x": 324, "y": 364},
+                    {"tick": 81, "x": 188, "y": 364}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 128, "y": 108},
+                    {"tick": 31, "x": 349, "y": 108},
+                    {"tick": 71, "x": 54, "y": 108},
+                    {"tick": 81, "x": 128, "y": 108}
+                ]}
+            ]
+        },
+        {
+            "id": "level14",
+            "shots": 7,
+            "hits": 4,
+            "decor": [
+                {"art": "trackStraightBold", "x": 312, "y": 100},
+                {"art": "trackStraightBold", "x": 100, "y": 100},
+                {"art": "trackBracket", "x": 92, "y": 268},
+                {"art": "trackBracket", "x": 308, "y": 268, "angle": 180}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 56, "y": 268},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 344, "y": 268},
+                {"type": "block", "art": "block", "x": 200, "y": 100},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 356, "y": 380},
+                    {"tick": 7, "x": 320, "y": 380},
+                    {"tick": 27, "x": 240, "y": 300},
+                    {"tick": 38, "x": 240, "y": 236},
+                    {"tick": 58, "x": 320, "y": 156},
+                    {"tick": 64, "x": 356, "y": 156},
+                    {"tick": 70, "x": 320, "y": 156},
+                    {"tick": 90, "x": 240, "y": 236},
+                    {"tick": 101, "x": 240, "y": 300},
+                    {"tick": 121, "x": 320, "y": 380},
+                    {"tick": 127, "x": 356, "y": 380}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 144, "y": 100},
+                    {"tick": 11, "x": 44, "y": 100},
+                    {"tick": 21, "x": 144, "y": 100}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 348, "y": 100},
+                    {"tick": 16, "x": 264, "y": 100},
+                    {"tick": 31, "x": 348, "y": 100}
+                ]},
+                {"type": "target", "art": "target", "angle": 180, "path": [
+                    {"tick": 1, "x": 52, "y": 156},
+                    {"tick": 5, "x": 80, "y": 156},
+                    {"tick": 24, "x": 160, "y": 236},
+                    {"tick": 35, "x": 160, "y": 300},
+                    {"tick": 54, "x": 80, "y": 380},
+                    {"tick": 58, "x": 52, "y": 380},
+                    {"tick": 62, "x": 80, "y": 380},
+                    {"tick": 81, "x": 160, "y": 300},
+                    {"tick": 92, "x": 160, "y": 236},
+                    {"tick": 111, "x": 80, "y": 156},
+                    {"tick": 115, "x": 52, "y": 156}
+                ]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 200, "y": 180}
+            ]
+        },
+        {
+            "id": "level15",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 96},
+                {"art": "trackDip", "x": 200, "y": 224},
+                {"art": "trackStraightBold", "x": 100, "y": 308}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 172, "y": 144},
+                {"type": "block", "art": "blockSmall", "x": 228, "y": 144},
+                {"type": "block", "art": "blockSmall", "x": 284, "y": 144},
+                {"type": "block", "art": "blockSmall", "x": 340, "y": 144},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 200, "y": 308},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 284, "y": 308},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 52, "y": 308},
+                    {"tick": 21, "x": 112, "y": 308},
+                    {"tick": 41, "x": 52, "y": 308}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 96},
+                    {"tick": 41, "x": 347, "y": 96},
+                    {"tick": 81, "x": 52, "y": 96}
+                ]},
+                {"type": "target", "art": "target", "angle": 180, "path": [
+                    {"tick": 1, "x": 348, "y": 188},
+                    {"tick": 7, "x": 304, "y": 188},
+                    {"tick": 13, "x": 304, "y": 244},
+                    {"tick": 41, "x": 96, "y": 244},
+                    {"tick": 47, "x": 96, "y": 188},
+                    {"tick": 53, "x": 52, "y": 188},
+                    {"tick": 59, "x": 96, "y": 188},
+                    {"tick": 65, "x": 96, "y": 244},
+                    {"tick": 93, "x": 304, "y": 244},
+                    {"tick": 99, "x": 304, "y": 188},
+                    {"tick": 105, "x": 348, "y": 188}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 60, "y": 144},
+                {"type": "block", "art": "blockSmall", "x": 116, "y": 144}
+            ]
+        },
+        {
+            "id": "intro16",
+            "intro": true,
+            "shots": 6,
+            "hits": 5,
+            "decor": [],
+            "targets": [
+                {"type": "yellow", "art": "yellowTarget", "x": 200, "y": 229}
+            ]
+        },
+        {
+            "id": "level16",
+            "shots": 9,
+            "hits": 5,
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 184},
+                {"art": "trackStraight", "x": 200, "y": 244},
+                {"art": "trackStraight", "x": 200, "y": 304},
+                {"art": "trackStraight", "x": 200, "y": 124}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 304},
+                    {"tick": 41, "x": 347, "y": 304},
+                    {"tick": 81, "x": 52, "y": 304}
+                ]},
+                {"type": "extraLife", "art": "extraLife", "path": [
+                    {"tick": 1, "x": 52, "y": 184},
+                    {"tick": 41, "x": 347, "y": 184},
+                    {"tick": 81, "x": 52, "y": 184}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 126, "y": 244},
+                    {"tick": 31, "x": 347, "y": 244},
+                    {"tick": 71, "x": 52, "y": 244},
+                    {"tick": 81, "x": 126, "y": 244}
+                ]},
+                {"type": "yellow", "art": "yellowTarget", "path": [
+                    {"tick": 1, "x": 126, "y": 124},
+                    {"tick": 31, "x": 348, "y": 124},
+                    {"tick": 71, "x": 52, "y": 124},
+                    {"tick": 81, "x": 126, "y": 124}
+                ]}
+            ]
+        },
+        {
+            "id": "level17",
+            "shots": 9,
+            "hits": 6,
+            "decor": [
+                {"art": "trackDipShallow", "x": 200, "y": 384},
+                {"art": "trackTee", "x": 200, "y": 96},
+                {"art": "trackLoop", "x": 96, "y": 190},
+                {"art": "trackLoop", "x": 304, "y": 190}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 304, "y": 216},
+                {"type": "yellow", "art": "yellowTargetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 344},
+                    {"tick": 11, "x": 112, "y": 344},
+                    {"tick": 19, "x": 152, "y": 384},
+                    {"tick": 33, "x": 248, "y": 384},
+                    {"tick": 41, "x": 288, "y": 344},
+                    {"tick": 51, "x": 356, "y": 344},
+                    {"tick": 61, "x": 288, "y": 344},
+                    {"tick": 69, "x": 248, "y": 384},
+                    {"tick": 83, "x": 152, "y": 384},
+                    {"tick": 91, "x": 112, "y": 344},
+                    {"tick": 101, "x": 44, "y": 344}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 56, "y": 216},
+                    {"tick": 3, "x": 48, "y": 216},
+                    {"tick": 17, "x": 48, "y": 160},
+                    {"tick": 41, "x": 144, "y": 160},
+                    {"tick": 55, "x": 144, "y": 216},
+                    {"tick": 57, "x": 136, "y": 216},
+                    {"tick": 59, "x": 144, "y": 216},
+                    {"tick": 73, "x": 144, "y": 160},
+                    {"tick": 97, "x": 48, "y": 160},
+                    {"tick": 111, "x": 48, "y": 216},
+                    {"tick": 113, "x": 56, "y": 216}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 344, "y": 216},
+                    {"tick": 3, "x": 352, "y": 216},
+                    {"tick": 17, "x": 352, "y": 160},
+                    {"tick": 41, "x": 256, "y": 160},
+                    {"tick": 55, "x": 256, "y": 216},
+                    {"tick": 57, "x": 264, "y": 216},
+                    {"tick": 59, "x": 256, "y": 216},
+                    {"tick": 73, "x": 256, "y": 160},
+                    {"tick": 97, "x": 352, "y": 160},
+                    {"tick": 111, "x": 352, "y": 216},
+                    {"tick": 113, "x": 344, "y": 216}
+                ]},
+                {"type": "yellow", "art": "yellowTarget", "path": [
+                    {"tick": 1, "x": 52, "y": 96},
+                    {"tick": 26, "x": 200, "y": 96},
+                    {"tick": 51, "x": 200, "y": 248},
+                    {"tick": 76, "x": 200, "y": 96},
+                    {"tick": 101, "x": 348, "y": 96},
+                    {"tick": 126, "x": 200, "y": 96},
+                    {"tick": 151, "x": 200, "y": 248},
+                    {"tick": 176, "x": 200, "y": 96},
+                    {"tick": 201, "x": 52, "y": 96}
+                ]},
+                {"type": "block", "art": "block", "x": 200, "y": 312},
+                {"type": "block", "art": "blockSmall", "x": 96, "y": 216}
+            ]
+        },
+        {
+            "id": "level18",
+            "shots": 5,
+            "hits": 3,
+            "decor": [
+                {"art": "trackCircle", "x": 200, "y": 244},
+                {"art": "trackCircleThick", "x": 200, "y": 244},
+                {"art": "trackLoop", "x": 200, "y": 246}
+            ],
+            "targets": [
+                {"type": "target", "art": "targetSmall", "circle": {"x": 200, "y": 245, "radius": 156, "from": -180, "to": -540, "ticks": 101}},
+                {"type": "target", "art": "target", "circle": {"x": 200, "y": 243, "radius": 112, "from": 0, "to": 360, "ticks": 81}},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 240, "y": 272},
+                    {"tick": 3, "x": 248, "y": 272},
+                    {"tick": 17, "x": 248, "y": 216},
+                    {"tick": 41, "x": 152, "y": 216},
+                    {"tick": 55, "x": 152, "y": 272},
+                    {"tick": 57, "x": 160, "y": 272},
+                    {"tick": 59, "x": 152, "y": 272},
+                    {"tick": 73, "x": 152, "y": 216},
+                    {"tick": 97, "x": 248, "y": 216},
+                    {"tick": 111, "x": 248, "y": 272},
+                    {"tick": 113, "x": 240, "y": 272}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 200, "y": 272}
+            ]
+        },
+        {
+            "id": "level19",
+            "shots": 8,
+            "hits": 6,
+            "decor": [
+                {"art": "trackSlope", "x": 200, "y": 254},
+                {"art": "trackSlope", "x": 200, "y": 202, "angle": 180},
+                {"art": "trackStraight", "x": 200, "y": 100},
+                {"art": "trackStraight", "x": 200, "y": 356}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 344, "y": 176},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 188, "y": 356},
+                    {"tick": 21, "x": 52, "y": 356},
+                    {"tick": 61, "x": 324, "y": 356},
+                    {"tick": 81, "x": 188, "y": 356}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 80, "y": 204},
+                    {"tick": 7, "x": 52, "y": 204},
+                    {"tick": 13, "x": 80, "y": 204},
+                    {"tick": 37, "x": 180, "y": 304},
+                    {"tick": 67, "x": 348, "y": 304},
+                    {"tick": 97, "x": 180, "y": 304},
+                    {"tick": 121, "x": 80, "y": 204}
+                ]},
+                {"type": "yellow", "art": "yellowTargetWide", "path": [
+                    {"tick": 1, "x": 324, "y": 100},
+                    {"tick": 51, "x": 52, "y": 100},
+                    {"tick": 101, "x": 324, "y": 100}
+                ]},
+                {"type": "yellow", "art": "yellowTarget", "angle": 180, "path": [
+                    {"tick": 1, "x": 320, "y": 252},
+                    {"tick": 7, "x": 348, "y": 252},
+                    {"tick": 13, "x": 320, "y": 252},
+                    {"tick": 37, "x": 220, "y": 152},
+                    {"tick": 67, "x": 52, "y": 152},
+                    {"tick": 97, "x": 220, "y": 152},
+                    {"tick": 121, "x": 320, "y": 252}
+                ]},
+                {"type": "block", "art": "block", "x": 56, "y": 280},
+                {"type": "block", "art": "block", "x": 200, "y": 228}
+            ]
+        },
+        {
+            "id": "level20",
+            "shots": 6,
+            "hits": 4,
+            "decor": [
+                {"art": "trackStraightThick", "x": 200, "y": 312},
+                {"art": "trackStraightThick", "x": 200, "y": 256},
+                {"art": "trackStraightBold", "x": 100, "y": 172},
+                {"art": "trackStraightThick", "x": 344, "y": 244, "angle": 90}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 276, "y": 284, "angle": 90},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 132, "y": 104},
+                {"type": "target", "art": "target", "angle": -90, "path": [
+                    {"tick": 1, "x": 52, "y": 256},
+                    {"tick": 26, "x": 212, "y": 256},
+                    {"tick": 51, "x": 52, "y": 256}
+                ]},
+                {"type": "extraLife", "art": "extraLifeWide", "path": [
+                    {"tick": 1, "x": 112, "y": 172},
+                    {"tick": 31, "x": 52, "y": 172},
+                    {"tick": 61, "x": 112, "y": 172}
+                ]},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 71, "y": 312},
+                    {"tick": 6, "x": 52, "y": 312},
+                    {"tick": 41, "x": 188, "y": 312},
+                    {"tick": 71, "x": 71, "y": 312}
+                ]},
+                {"type": "block", "art": "block", "x": 200, "y": 172},
+                {"type": "target", "art": "targetSmall", "angle": 90, "path": [
+                    {"tick": 1, "x": 344, "y": 88},
+                    {"tick": 37, "x": 344, "y": 264},
+                    {"tick": 73, "x": 344, "y": 88}
+                ]},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 344, "y": 320}
+            ]
+        },
+        {
+            "id": "level21",
+            "shots": 3,
+            "hits": 2,
+            "decor": [
+                {"art": "trackMaze", "x": 200, "y": 188}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 300, "y": 340},
+                {"type": "block", "art": "block", "x": 200, "y": 220},
+                {"type": "yellow", "art": "yellowTarget", "path": [
+                    {"tick": 1, "x": 56, "y": 280},
+                    {"tick": 16, "x": 56, "y": 220},
+                    {"tick": 37, "x": 140, "y": 220},
+                    {"tick": 52, "x": 140, "y": 160},
+                    {"tick": 73, "x": 56, "y": 160},
+                    {"tick": 89, "x": 56, "y": 96},
+                    {"tick": 129, "x": 176, "y": 96},
+                    {"tick": 145, "x": 176, "y": 160},
+                    {"tick": 156, "x": 220, "y": 160},
+                    {"tick": 172, "x": 220, "y": 96},
+                    {"tick": 181, "x": 256, "y": 96},
+                    {"tick": 197, "x": 256, "y": 160},
+                    {"tick": 206, "x": 292, "y": 160},
+                    {"tick": 222, "x": 292, "y": 96},
+                    {"tick": 235, "x": 344, "y": 96},
+                    {"tick": 260, "x": 344, "y": 196},
+                    {"tick": 280, "x": 264, "y": 196},
+                    {"tick": 290, "x": 264, "y": 236},
+                    {"tick": 310, "x": 344, "y": 236},
+                    {"tick": 321, "x": 344, "y": 280},
+                    {"tick": 346, "x": 56, "y": 280}
+                ]},
+                {"type": "block", "art": "blockWide", "x": 100, "y": 340}
+            ]
+        },
+        {
+            "id": "level22",
+            "shots": 6,
+            "hits": 4,
+            "decor": [
+                {"art": "trackDip", "x": 200, "y": 356},
+                {"art": "trackDip", "x": 200, "y": 228, "angle": 180},
+                {"art": "trackStraightThick", "x": 268, "y": 100},
+                {"art": "trackStraight", "x": 200, "y": 156}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 56, "y": 100},
+                {"type": "block", "art": "block", "x": 344, "y": 100},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 264},
+                    {"tick": 7, "x": 96, "y": 264},
+                    {"tick": 13, "x": 96, "y": 208},
+                    {"tick": 41, "x": 304, "y": 208},
+                    {"tick": 47, "x": 304, "y": 264},
+                    {"tick": 53, "x": 348, "y": 264},
+                    {"tick": 59, "x": 304, "y": 264},
+                    {"tick": 65, "x": 304, "y": 208},
+                    {"tick": 93, "x": 96, "y": 208},
+                    {"tick": 99, "x": 96, "y": 264},
+                    {"tick": 105, "x": 52, "y": 264}
+                ]},
+                {"type": "target", "art": "target", "angle": 180, "path": [
+                    {"tick": 1, "x": 304, "y": 376},
+                    {"tick": 29, "x": 96, "y": 376},
+                    {"tick": 35, "x": 96, "y": 320},
+                    {"tick": 41, "x": 52, "y": 320},
+                    {"tick": 47, "x": 96, "y": 320},
+                    {"tick": 53, "x": 96, "y": 376},
+                    {"tick": 81, "x": 304, "y": 376},
+                    {"tick": 87, "x": 304, "y": 320},
+                    {"tick": 93, "x": 348, "y": 320},
+                    {"tick": 99, "x": 304, "y": 320},
+                    {"tick": 105, "x": 304, "y": 376}
+                ]},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 140, "y": 100},
+                    {"tick": 6, "x": 121, "y": 100},
+                    {"tick": 41, "x": 257, "y": 100},
+                    {"tick": 71, "x": 140, "y": 100}
+                ]},
+                {"type": "extraLife", "art": "extraLifeSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 156},
+                    {"tick": 41, "x": 356, "y": 156},
+                    {"tick": 81, "x": 44, "y": 156}
+                ]},
+                {"type": "block", "art": "blockWide", "x": 200, "y": 292}
+            ]
+        },
+        {
+            "id": "level23",
+            "shots": 10,
+            "hits": 6,
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 100},
+                {"art": "trackHook", "x": 94, "y": 206},
+                {"art": "trackCornerUp", "x": 274, "y": 262},
+                {"art": "trackCornerDown", "x": 342, "y": 352},
+                {"art": "trackCornerShort", "x": 148, "y": 370}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 272, "y": 172},
+                {"type": "block", "art": "block", "x": 128, "y": 172},
+                {"type": "block", "art": "block", "x": 272, "y": 316},
+                {"type": "block", "art": "block", "x": 128, "y": 316},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 56, "y": 316},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 344, "y": 172},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 200, "y": 172},
+                {"type": "yellow", "art": "yellowTargetWide", "path": [
+                    {"tick": 1, "x": 324, "y": 100},
+                    {"tick": 51, "x": 52, "y": 100},
+                    {"tick": 101, "x": 324, "y": 100}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 64, "y": 172},
+                    {"tick": 3, "x": 56, "y": 172},
+                    {"tick": 21, "x": 56, "y": 244},
+                    {"tick": 39, "x": 128, "y": 244},
+                    {"tick": 41, "x": 128, "y": 236},
+                    {"tick": 43, "x": 128, "y": 244},
+                    {"tick": 61, "x": 56, "y": 244},
+                    {"tick": 79, "x": 56, "y": 172},
+                    {"tick": 81, "x": 64, "y": 172}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 344, "y": 236},
+                    {"tick": 3, "x": 344, "y": 244},
+                    {"tick": 25, "x": 200, "y": 244},
+                    {"tick": 41, "x": 200, "y": 316},
+                    {"tick": 43, "x": 208, "y": 316},
+                    {"tick": 45, "x": 200, "y": 316},
+                    {"tick": 61, "x": 200, "y": 244},
+                    {"tick": 82, "x": 344, "y": 244},
+                    {"tick": 84, "x": 344, "y": 236}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 344, "y": 316},
+                    {"tick": 4, "x": 328, "y": 316},
+                    {"tick": 7, "x": 344, "y": 316},
+                    {"tick": 23, "x": 344, "y": 388},
+                    {"tick": 26, "x": 356, "y": 388},
+                    {"tick": 29, "x": 344, "y": 388},
+                    {"tick": 46, "x": 344, "y": 316}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 272, "y": 372},
+                    {"tick": 7, "x": 272, "y": 388},
+                    {"tick": 37, "x": 44, "y": 388},
+                    {"tick": 67, "x": 272, "y": 388},
+                    {"tick": 73, "x": 272, "y": 372}
+                ]}
+            ]
+        },
+        {
+            "id": "level24",
+            "shots": 8,
+            "hits": 4,
+            "decor": [
+                {"art": "trackStraightJoint", "x": 200, "y": 184},
+                {"art": "trackStraightJoint", "x": 200, "y": 244},
+                {"art": "trackStraightJoint", "x": 200, "y": 304},
+                {"art": "trackStraightJoint", "x": 200, "y": 124}
+            ],
+            "targets": [
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 200, "y": 304},
+                    {"tick": 31, "x": 76, "y": 304},
+                    {"tick": 91, "x": 324, "y": 304},
+                    {"tick": 121, "x": 200, "y": 304}
+                ]},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 200, "y": 124},
+                    {"tick": 31, "x": 76, "y": 124},
+                    {"tick": 91, "x": 324, "y": 124},
+                    {"tick": 121, "x": 200, "y": 124}
+                ]},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 76, "y": 244},
+                    {"tick": 61, "x": 324, "y": 244},
+                    {"tick": 121, "x": 76, "y": 244}
+                ]},
+                {"type": "slide", "art": "slideTarget", "angle": 180, "path": [
+                    {"tick": 1, "x": 324, "y": 184},
+                    {"tick": 61, "x": 76, "y": 184},
+                    {"tick": 121, "x": 324, "y": 184}
+                ]}
+            ]
+        },
+        {
+            "id": "level25",
+            "shots": 7,
+            "hits": 4,
+            "decor": [
+                {"art": "trackStraightBoldJoint", "x": 100, "y": 324},
+                {"art": "trackStraightBoldJoint", "x": 312, "y": 180},
+                {"art": "trackStraightJoint", "x": 200, "y": 252},
+                {"art": "trackStraight", "x": 200, "y": 104}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 200, "y": 180},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 200, "y": 252},
+                    {"tick": 31, "x": 76, "y": 252},
+                    {"tick": 91, "x": 324, "y": 252},
+                    {"tick": 121, "x": 200, "y": 252}
+                ]},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 76, "y": 324},
+                    {"tick": 16, "x": 112, "y": 324},
+                    {"tick": 31, "x": 76, "y": 324}
+                ]},
+                {"type": "slide", "art": "slideTarget", "angle": 180, "path": [
+                    {"tick": 1, "x": 324, "y": 180},
+                    {"tick": 16, "x": 288, "y": 180},
+                    {"tick": 31, "x": 324, "y": 180}
+                ]},
+                {"type": "extraLife", "art": "extraLife", "path": [
+                    {"tick": 1, "x": 52, "y": 104},
+                    {"tick": 41, "x": 347, "y": 104},
+                    {"tick": 81, "x": 52, "y": 104}
+                ]},
+                {"type": "block", "art": "block", "x": 200, "y": 324}
+            ]
+        },
+        {
+            "id": "level26",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"art": "trackCorner", "x": 268, "y": 128},
+                {"art": "trackCupThick", "x": 200, "y": 128},
+                {"art": "trackCorner", "x": 168, "y": 212, "angle": 90}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 104, "y": 236},
+                {"type": "block", "art": "blockSmall", "x": 248, "y": 280},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 268, "y": 88},
+                    {"tick": 21, "x": 268, "y": 188},
+                    {"tick": 51, "x": 132, "y": 188},
+                    {"tick": 71, "x": 132, "y": 88},
+                    {"tick": 91, "x": 132, "y": 188},
+                    {"tick": 121, "x": 268, "y": 188},
+                    {"tick": 141, "x": 268, "y": 88}
+                ]},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 60, "y": 112},
+                    {"tick": 31, "x": 60, "y": 280},
+                    {"tick": 51, "x": 176, "y": 280},
+                    {"tick": 71, "x": 60, "y": 280},
+                    {"tick": 101, "x": 60, "y": 112}
+                ]},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 336, "y": 112},
+                    {"tick": 21, "x": 336, "y": 236},
+                    {"tick": 51, "x": 176, "y": 236},
+                    {"tick": 81, "x": 336, "y": 236},
+                    {"tick": 101, "x": 336, "y": 112}
+                ]},
+                {"type": "block", "art": "blockWide", "x": 96, "y": 376},
+                {"type": "block", "art": "blockWide", "x": 304, "y": 376}
+            ]
+        },
+        {
+            "id": "level27",
+            "shots": 8,
+            "hits": 4,
+            "decor": [
+                {"art": "trackArc", "x": 208, "y": 208},
+                {"art": "trackArc", "x": 192, "y": 204, "angle": 180},
+                {"art": "trackStraightBoldJoint", "x": 100, "y": 376},
+                {"art": "trackStraightBoldJoint", "x": 312, "y": 376}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 96, "y": 240},
+                {"type": "block", "art": "blockSmall", "x": 304, "y": 172},
+                {"type": "block", "art": "block", "x": 200, "y": 376},
+                {"type": "target", "art": "targetSmall", "circle": {"x": 191, "y": 201, "radius": 114, "from": 7, "to": 136, "ticks": 81, "andBack": true}, "angle": 180},
+                {"type": "target", "art": "target", "circle": {"x": 207, "y": 212, "radius": 114, "from": -51, "to": -168, "ticks": 71, "andBack": true}},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 76, "y": 376},
+                    {"tick": 16, "x": 112, "y": 376},
+                    {"tick": 31, "x": 76, "y": 376}
+                ]},
+                {"type": "slide", "art": "slideTarget", "angle": 180, "path": [
+                    {"tick": 1, "x": 324, "y": 376},
+                    {"tick": 16, "x": 288, "y": 376},
+                    {"tick": 31, "x": 324, "y": 376}
+                ]}
+            ]
+        },
+        {
+            "id": "level28",
+            "shots": 5,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraightJoint", "x": 200, "y": 336},
+                {"art": "trackStraight", "x": 200, "y": 112}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 128, "y": 268},
+                {"type": "block", "art": "blockWide", "x": 232, "y": 268},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 320, "y": 268},
+                {"type": "block", "art": "blockSmall", "x": 356, "y": 268},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 76, "y": 336},
+                    {"tick": 61, "x": 324, "y": 336},
+                    {"tick": 121, "x": 76, "y": 336}
+                ]},
+                {"type": "yellow", "art": "yellowTarget", "path": [
+                    {"tick": 1, "x": 126, "y": 112},
+                    {"tick": 31, "x": 348, "y": 112},
+                    {"tick": 71, "x": 52, "y": 112},
+                    {"tick": 81, "x": 126, "y": 112}
+                ]},
+                {"type": "block", "art": "block", "x": 60, "y": 268}
+            ]
+        },
+        {
+            "id": "level29",
+            "shots": 7,
+            "hits": 5,
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 96},
+                {"art": "trackStraightJoint", "x": 200, "y": 384},
+                {"art": "trackDipShallow", "x": 200, "y": 180, "angle": 180},
+                {"art": "trackDipShallow", "x": 200, "y": 304}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 116, "y": 340},
+                {"type": "block", "art": "blockSmall", "x": 172, "y": 144},
+                {"type": "block", "art": "blockSmall", "x": 228, "y": 144},
+                {"type": "block", "art": "blockSmall", "x": 284, "y": 340},
+                {"type": "block", "art": "blockSmall", "x": 340, "y": 144},
+                {"type": "block", "art": "blockSmall", "x": 200, "y": 340},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 96},
+                    {"tick": 41, "x": 347, "y": 96},
+                    {"tick": 81, "x": 52, "y": 96}
+                ]},
+                {"type": "yellow", "art": "yellowTargetSmall", "angle": 180, "path": [
+                    {"tick": 1, "x": 356, "y": 220},
+                    {"tick": 11, "x": 288, "y": 220},
+                    {"tick": 19, "x": 248, "y": 180},
+                    {"tick": 33, "x": 152, "y": 180},
+                    {"tick": 41, "x": 112, "y": 220},
+                    {"tick": 51, "x": 44, "y": 220},
+                    {"tick": 61, "x": 112, "y": 220},
+                    {"tick": 69, "x": 152, "y": 180},
+                    {"tick": 83, "x": 248, "y": 180},
+                    {"tick": 91, "x": 288, "y": 220},
+                    {"tick": 101, "x": 356, "y": 220}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 264},
+                    {"tick": 10, "x": 112, "y": 264},
+                    {"tick": 17, "x": 152, "y": 304},
+                    {"tick": 30, "x": 248, "y": 304},
+                    {"tick": 37, "x": 288, "y": 264},
+                    {"tick": 46, "x": 356, "y": 264},
+                    {"tick": 55, "x": 288, "y": 264},
+                    {"tick": 62, "x": 248, "y": 304},
+                    {"tick": 75, "x": 152, "y": 304},
+                    {"tick": 82, "x": 112, "y": 264},
+                    {"tick": 91, "x": 44, "y": 264}
+                ]},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 200, "y": 384},
+                    {"tick": 31, "x": 76, "y": 384},
+                    {"tick": 91, "x": 324, "y": 384},
+                    {"tick": 121, "x": 200, "y": 384}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 60, "y": 144}
+            ]
+        },
+        {
+            "id": "level30",
+            "shots": 9,
+            "hits": 6,
+            "decor": [
+                {"art": "trackCornerUp", "x": 202, "y": 262},
+                {"art": "trackCornerShort", "x": 326, "y": 192, "angle": 90, "flip": true},
+                {"art": "trackCornerShort", "x": 148, "y": 118, "flip": true},
+                {"art": "trackCornerDown", "x": 58, "y": 208, "flip": true},
+                {"art": "trackStraightJoint", "x": 200, "y": 380}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 236, "y": 316},
+                {"type": "block", "art": "blockWide", "x": 239, "y": 172},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 148, "y": 172},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 340, "y": 380},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 60, "y": 380},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 112, "y": 172},
+                {"type": "target", "art": "targetSmall", "angle": 90, "flip": true, "path": [
+                    {"tick": 1, "x": 328, "y": 316},
+                    {"tick": 7, "x": 344, "y": 316},
+                    {"tick": 37, "x": 344, "y": 88},
+                    {"tick": 67, "x": 344, "y": 316},
+                    {"tick": 73, "x": 328, "y": 316}
+                ]},
+                {"type": "yellow", "art": "yellowTargetSmall", "flip": true, "path": [
+                    {"tick": 1, "x": 60, "y": 244},
+                    {"tick": 5, "x": 44, "y": 244},
+                    {"tick": 9, "x": 60, "y": 244},
+                    {"tick": 27, "x": 60, "y": 172},
+                    {"tick": 31, "x": 72, "y": 172},
+                    {"tick": 35, "x": 60, "y": 172},
+                    {"tick": 54, "x": 60, "y": 244}
+                ]},
+                {"type": "target", "art": "targetSmall", "flip": true, "path": [
+                    {"tick": 1, "x": 272, "y": 116},
+                    {"tick": 7, "x": 272, "y": 100},
+                    {"tick": 37, "x": 44, "y": 100},
+                    {"tick": 67, "x": 272, "y": 100},
+                    {"tick": 73, "x": 272, "y": 116}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 272, "y": 236},
+                    {"tick": 3, "x": 272, "y": 244},
+                    {"tick": 25, "x": 128, "y": 244},
+                    {"tick": 41, "x": 128, "y": 316},
+                    {"tick": 43, "x": 136, "y": 316},
+                    {"tick": 45, "x": 128, "y": 316},
+                    {"tick": 61, "x": 128, "y": 244},
+                    {"tick": 82, "x": 272, "y": 244},
+                    {"tick": 84, "x": 272, "y": 236}
+                ]},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 76, "y": 380},
+                    {"tick": 61, "x": 324, "y": 380},
+                    {"tick": 121, "x": 76, "y": 380}
+                ]}
+            ]
+        },
+        {
+            "id": "intro31",
+            "intro": true,
+            "shots": 9,
+            "hits": 6,
+            "turretDirection": "right",
+            "decor": [],
+            "targets": [
+                {"type": "turret", "art": "turret", "x": 52, "y": 100},
+                {"type": "block", "art": "blockWide", "x": 304, "y": 296},
+                {"type": "target", "art": "target", "x": 344, "y": 100},
+                {"type": "secret", "art": "secret", "x": 282, "y": 97}
+            ]
+        },
+        {
+            "id": "level31",
+            "shots": 5,
+            "hits": 3,
+            "turretDirection": "up",
+            "decor": [
+                {"art": "trackStraightBold", "x": 340, "y": 144, "angle": 90},
+                {"art": "trackStraightBold", "x": 100, "y": 104},
+                {"art": "trackSlope", "x": 200, "y": 266}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "angle": 90, "path": [
+                    {"tick": 1, "x": 340, "y": 180},
+                    {"tick": 16, "x": 340, "y": 96},
+                    {"tick": 31, "x": 340, "y": 180}
+                ]},
+                {"type": "turret", "art": "turret", "x": 52, "y": 160},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 80, "y": 216},
+                    {"tick": 7, "x": 52, "y": 216},
+                    {"tick": 13, "x": 80, "y": 216},
+                    {"tick": 37, "x": 180, "y": 316},
+                    {"tick": 67, "x": 348, "y": 316},
+                    {"tick": 97, "x": 180, "y": 316},
+                    {"tick": 121, "x": 80, "y": 216}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 184, "y": 104},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 52, "y": 104},
+                    {"tick": 21, "x": 112, "y": 104},
+                    {"tick": 41, "x": 52, "y": 104}
+                ]},
+                {"type": "block", "art": "block", "x": 340, "y": 244}
+            ]
+        },
+        {
+            "id": "level32",
+            "shots": 7,
+            "hits": 3,
+            "turretDirection": "up",
+            "decor": [
+                {"art": "trackStraightThick", "x": 336, "y": 164},
+                {"art": "trackStraightThick", "x": 64, "y": 280, "angle": 180},
+                {"art": "trackStraight", "x": 200, "y": 364}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 124, "y": 164},
+                {"type": "turret", "art": "turret", "x": 200, "y": 104},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 280},
+                    {"tick": 37, "x": 220, "y": 280},
+                    {"tick": 73, "x": 44, "y": 280}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 229, "y": 164},
+                    {"tick": 27, "x": 356, "y": 164},
+                    {"tick": 63, "x": 180, "y": 164},
+                    {"tick": 73, "x": 229, "y": 164}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 364},
+                    {"tick": 41, "x": 347, "y": 364},
+                    {"tick": 81, "x": 52, "y": 364}
+                ]},
+                {"type": "block", "art": "block", "x": 276, "y": 280, "angle": 180}
+            ]
+        },
+        {
+            "id": "level33",
+            "shots": 5,
+            "hits": 2,
+            "turretDirection": "down",
+            "decor": [
+                {"art": "trackStraightBold", "x": 68, "y": 144, "angle": 90},
+                {"art": "trackCornerShort", "x": 226, "y": 192, "angle": 90}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 136, "y": 172},
+                {"type": "block", "art": "blockWide", "x": 100, "y": 244},
+                {"type": "turret", "art": "turret", "x": 304, "y": 180},
+                {"type": "target", "art": "target", "angle": 90, "path": [
+                    {"tick": 1, "x": 68, "y": 180},
+                    {"tick": 16, "x": 68, "y": 96},
+                    {"tick": 31, "x": 68, "y": 180}
+                ]},
+                {"type": "target", "art": "target", "angle": 90, "flip": true, "path": [
+                    {"tick": 1, "x": 216, "y": 316},
+                    {"tick": 5, "x": 208, "y": 316},
+                    {"tick": 65, "x": 208, "y": 96},
+                    {"tick": 125, "x": 208, "y": 316},
+                    {"tick": 129, "x": 216, "y": 316}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 264, "y": 316},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 348, "y": 180}
+            ]
+        },
+        {
+            "id": "level34",
+            "shots": 5,
+            "hits": 3,
+            "turretDirection": "down",
+            "decor": [
+                {"art": "trackLoop", "x": 116, "y": 270},
+                {"art": "trackLoop", "x": 116, "y": 158},
+                {"art": "trackStraightThick", "x": 320, "y": 244, "angle": 90}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 116, "y": 296},
+                {"type": "turret", "art": "turret", "x": 320, "y": 356},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 156, "y": 296},
+                    {"tick": 3, "x": 164, "y": 296},
+                    {"tick": 17, "x": 164, "y": 240},
+                    {"tick": 41, "x": 68, "y": 240},
+                    {"tick": 55, "x": 68, "y": 296},
+                    {"tick": 57, "x": 76, "y": 296},
+                    {"tick": 59, "x": 68, "y": 296},
+                    {"tick": 73, "x": 68, "y": 240},
+                    {"tick": 97, "x": 164, "y": 240},
+                    {"tick": 111, "x": 164, "y": 296},
+                    {"tick": 113, "x": 156, "y": 296}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 76, "y": 184},
+                    {"tick": 3, "x": 68, "y": 184},
+                    {"tick": 17, "x": 68, "y": 128},
+                    {"tick": 41, "x": 164, "y": 128},
+                    {"tick": 55, "x": 164, "y": 184},
+                    {"tick": 57, "x": 156, "y": 184},
+                    {"tick": 59, "x": 164, "y": 184},
+                    {"tick": 73, "x": 164, "y": 128},
+                    {"tick": 97, "x": 68, "y": 128},
+                    {"tick": 111, "x": 68, "y": 184},
+                    {"tick": 113, "x": 76, "y": 184}
+                ]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 320, "y": 304},
+                {"type": "block", "art": "blockSmall", "x": 116, "y": 184},
+                {"type": "target", "art": "targetSmall", "angle": 90, "path": [
+                    {"tick": 1, "x": 320, "y": 88},
+                    {"tick": 37, "x": 320, "y": 264},
+                    {"tick": 73, "x": 320, "y": 88}
+                ]},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 156, "y": 356}
+            ]
+        },
+        {
+            "id": "level35",
+            "shots": 6,
+            "hits": 4,
+            "turretDirection": "up",
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 404},
+                {"art": "trackStraight", "x": 200, "y": 264},
+                {"art": "trackStraight", "x": 200, "y": 140},
+                {"art": "blockWide1", "x": 96, "y": 200},
+                {"art": "blockWide1", "x": 304, "y": 200}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 304, "y": 328},
+                {"type": "target", "art": "targetSmall", "angle": 180, "path": [
+                    {"tick": 1, "x": 356, "y": 140},
+                    {"tick": 61, "x": 44, "y": 140},
+                    {"tick": 121, "x": 356, "y": 140}
+                ]},
+                {"type": "yellow", "art": "yellowTargetSmall", "angle": 180, "path": [
+                    {"tick": 1, "x": 356, "y": 404},
+                    {"tick": 41, "x": 44, "y": 404},
+                    {"tick": 81, "x": 356, "y": 404}
+                ]},
+                {"type": "extraLife", "art": "extraLifeSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 264},
+                    {"tick": 41, "x": 356, "y": 264},
+                    {"tick": 81, "x": 44, "y": 264}
+                ]},
+                {"type": "turret", "art": "turret", "x": 200, "y": 88},
+                {"type": "block", "art": "blockWide", "x": 96, "y": 328}
+            ]
+        },
+        {
+            "id": "level36",
+            "shots": 6,
+            "hits": 4,
+            "turretDirection": "left",
+            "decor": [
+                {"art": "trackCorner", "x": 168, "y": 128},
+                {"art": "trackCornerShort", "x": 148, "y": 314},
+                {"art": "trackStraightThick", "x": 332, "y": 244, "angle": 90}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 272, "y": 276},
+                {"type": "block", "art": "block", "x": 120, "y": 400},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 120, "y": 284},
+                {"type": "target", "art": "target", "flip": true, "path": [
+                    {"tick": 1, "x": 272, "y": 324},
+                    {"tick": 5, "x": 272, "y": 332},
+                    {"tick": 65, "x": 52, "y": 332},
+                    {"tick": 125, "x": 272, "y": 332},
+                    {"tick": 129, "x": 272, "y": 324}
+                ]},
+                {"type": "yellow", "art": "yellowTargetSmall", "path": [
+                    {"tick": 1, "x": 332, "y": 176},
+                    {"tick": 16, "x": 332, "y": 88},
+                    {"tick": 46, "x": 332, "y": 264},
+                    {"tick": 61, "x": 332, "y": 176}
+                ]},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 236, "y": 112},
+                    {"tick": 21, "x": 236, "y": 236},
+                    {"tick": 51, "x": 76, "y": 236},
+                    {"tick": 81, "x": 236, "y": 236},
+                    {"tick": 101, "x": 236, "y": 112}
+                ]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 332, "y": 304},
+                {"type": "turret", "art": "turret", "x": 120, "y": 120}
+            ]
+        },
+        {
+            "id": "level37",
+            "shots": 6,
+            "hits": 4,
+            "turretDirection": "up",
+            "decor": [
+                {"art": "trackBracket", "x": 92, "y": 208},
+                {"art": "trackBracket", "x": 308, "y": 208, "angle": 180}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 60, "y": 368},
+                {"type": "block", "art": "blockSmall", "x": 340, "y": 368},
+                {"type": "yellow", "art": "yellowTargetSmall", "angle": 180, "path": [
+                    {"tick": 1, "x": 44, "y": 96},
+                    {"tick": 7, "x": 80, "y": 96},
+                    {"tick": 27, "x": 160, "y": 176},
+                    {"tick": 38, "x": 160, "y": 240},
+                    {"tick": 58, "x": 80, "y": 320},
+                    {"tick": 64, "x": 44, "y": 320},
+                    {"tick": 70, "x": 80, "y": 320},
+                    {"tick": 90, "x": 160, "y": 240},
+                    {"tick": 101, "x": 160, "y": 176},
+                    {"tick": 121, "x": 80, "y": 96},
+                    {"tick": 127, "x": 44, "y": 96}
+                ]},
+                {"type": "yellow", "art": "yellowTarget", "path": [
+                    {"tick": 1, "x": 348, "y": 320},
+                    {"tick": 5, "x": 320, "y": 320},
+                    {"tick": 20, "x": 240, "y": 240},
+                    {"tick": 31, "x": 240, "y": 176},
+                    {"tick": 46, "x": 320, "y": 96},
+                    {"tick": 50, "x": 348, "y": 96},
+                    {"tick": 54, "x": 320, "y": 96},
+                    {"tick": 69, "x": 240, "y": 176},
+                    {"tick": 80, "x": 240, "y": 240},
+                    {"tick": 95, "x": 320, "y": 320},
+                    {"tick": 99, "x": 348, "y": 320}
+                ]},
+                {"type": "turret", "art": "turret", "x": 200, "y": 116}
+            ]
+        },
+        {
+            "id": "level38",
+            "shots": 5,
+            "hits": 2,
+            "turretDirection": "up",
+            "decor": [
+                {"art": "trackStraightBold", "x": 208, "y": 96}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 112, "y": 96},
+                {"type": "block", "art": "blockSmall", "x": 292, "y": 96},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 152, "y": 96},
+                    {"tick": 31, "x": 252, "y": 96},
+                    {"tick": 61, "x": 152, "y": 96}
+                ]},
+                {"type": "block", "art": "blockWide", "x": 116, "y": 380},
+                {"type": "block", "art": "blockWide", "x": 284, "y": 380},
+                {"type": "turret", "art": "turret", "x": 160, "y": 140},
+                {"type": "slide", "art": "slideTarget", "x": 160, "y": 320}
+            ]
+        },
+        {
+            "id": "level39",
+            "shots": 9,
+            "hits": 5,
+            "turretDirection": "left",
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 168},
+                {"art": "trackCornerDown", "x": 130, "y": 344},
+                {"art": "trackStraightThick", "x": 336, "y": 104},
+                {"art": "trackHook", "x": 310, "y": 342}
+            ],
+            "targets": [
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 280, "y": 308},
+                    {"tick": 3, "x": 272, "y": 308},
+                    {"tick": 21, "x": 272, "y": 380},
+                    {"tick": 39, "x": 344, "y": 380},
+                    {"tick": 41, "x": 344, "y": 372},
+                    {"tick": 43, "x": 344, "y": 380},
+                    {"tick": 61, "x": 272, "y": 380},
+                    {"tick": 79, "x": 272, "y": 308},
+                    {"tick": 81, "x": 280, "y": 308}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 184, "y": 380},
+                {"type": "block", "art": "blockWide", "x": 144, "y": 228},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 228, "y": 380},
+                {"type": "block", "art": "blockWide", "x": 308, "y": 228},
+                {"type": "block", "art": "blockSmall", "x": 140, "y": 104},
+                {"type": "block", "art": "block", "x": 344, "y": 308},
+                {"type": "block", "art": "block", "x": 60, "y": 308},
+                {"type": "yellow", "art": "yellowTargetSmall", "path": [
+                    {"tick": 1, "x": 132, "y": 308},
+                    {"tick": 5, "x": 116, "y": 308},
+                    {"tick": 9, "x": 132, "y": 308},
+                    {"tick": 27, "x": 132, "y": 380},
+                    {"tick": 31, "x": 144, "y": 380},
+                    {"tick": 35, "x": 132, "y": 380},
+                    {"tick": 54, "x": 132, "y": 308}
+                ]},
+                {"type": "extraLife", "art": "extraLife", "path": [
+                    {"tick": 1, "x": 52, "y": 168},
+                    {"tick": 41, "x": 347, "y": 168},
+                    {"tick": 81, "x": 52, "y": 168}
+                ]},
+                {"type": "turret", "art": "turret", "x": 52, "y": 96},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 48, "y": 228},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 208, "y": 104},
+                    {"tick": 6, "x": 189, "y": 104},
+                    {"tick": 41, "x": 325, "y": 104},
+                    {"tick": 71, "x": 208, "y": 104}
+                ]}
+            ]
+        },
+        {
+            "id": "level40",
+            "shots": 9,
+            "hits": 7,
+            "turretDirection": "up",
+            "decor": [
+                {"art": "trackCornerDown", "x": 146, "y": 248},
+                {"art": "trackCornerDown", "x": 254, "y": 248, "angle": 180, "flip": true},
+                {"art": "trackCornerDown", "x": 254, "y": 144, "angle": 180},
+                {"art": "trackCornerDown", "x": 146, "y": 144, "flip": true},
+                {"art": "trackStraight", "x": 200, "y": 368}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 200, "y": 284},
+                {"type": "block", "art": "blockSmall", "x": 200, "y": 108},
+                {"type": "block", "art": "block", "x": 76, "y": 196},
+                {"type": "block", "art": "block", "x": 324, "y": 196},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 148, "y": 212},
+                    {"tick": 4, "x": 132, "y": 212},
+                    {"tick": 7, "x": 148, "y": 212},
+                    {"tick": 23, "x": 148, "y": 284},
+                    {"tick": 26, "x": 160, "y": 284},
+                    {"tick": 29, "x": 148, "y": 284},
+                    {"tick": 46, "x": 148, "y": 212}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 252, "y": 108},
+                    {"tick": 4, "x": 236, "y": 108},
+                    {"tick": 7, "x": 252, "y": 108},
+                    {"tick": 23, "x": 252, "y": 180},
+                    {"tick": 26, "x": 264, "y": 180},
+                    {"tick": 29, "x": 252, "y": 180},
+                    {"tick": 46, "x": 252, "y": 108}
+                ]},
+                {"type": "yellow", "art": "yellowTargetSmall", "path": [
+                    {"tick": 1, "x": 268, "y": 212},
+                    {"tick": 6, "x": 252, "y": 212},
+                    {"tick": 21, "x": 252, "y": 284},
+                    {"tick": 26, "x": 240, "y": 284},
+                    {"tick": 31, "x": 252, "y": 284},
+                    {"tick": 46, "x": 252, "y": 212},
+                    {"tick": 51, "x": 268, "y": 212}
+                ]},
+                {"type": "yellow", "art": "yellowTargetSmall", "flip": true, "path": [
+                    {"tick": 1, "x": 148, "y": 180},
+                    {"tick": 5, "x": 132, "y": 180},
+                    {"tick": 9, "x": 148, "y": 180},
+                    {"tick": 27, "x": 148, "y": 108},
+                    {"tick": 31, "x": 160, "y": 108},
+                    {"tick": 35, "x": 148, "y": 108},
+                    {"tick": 54, "x": 148, "y": 180}
+                ]},
+                {"type": "turret", "art": "turret", "x": 76, "y": 136},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 368},
+                    {"tick": 41, "x": 347, "y": 368},
+                    {"tick": 81, "x": 52, "y": 368}
+                ]}
+            ]
+        },
+        {
+            "id": "secret1-1",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraightBold", "x": 200, "y": 220, "angle": 90},
+                {"art": "trackStraightBold", "x": 200, "y": 380},
+                {"art": "trackDiagonal", "x": 146, "y": 162}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 200, "y": 108},
+                {"type": "block", "art": "blockSmall", "x": 104, "y": 380},
+                {"type": "block", "art": "blockSmall", "x": 284, "y": 380},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 356, "y": 88},
+                {"type": "block", "art": "blockSmall", "x": 104, "y": 204},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 132, "y": 176},
+                    {"tick": 7, "x": 156, "y": 152},
+                    {"tick": 13, "x": 132, "y": 176}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 236, "y": 380},
+                    {"tick": 16, "x": 152, "y": 380},
+                    {"tick": 31, "x": 236, "y": 380}
+                ]},
+                {"type": "target", "art": "targetSmall", "angle": 90, "path": [
+                    {"tick": 1, "x": 200, "y": 264},
+                    {"tick": 11, "x": 200, "y": 164},
+                    {"tick": 21, "x": 200, "y": 264}
+                ]},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 200, "y": 320}
+            ]
+        },
+        {
+            "id": "secret1-2",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"art": "trackCornerUp", "x": 178, "y": 322},
+                {"art": "trackCupThick", "x": 179, "y": 167, "angle": 180},
+                {"art": "trackStraightBold", "x": 256, "y": 376}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 248, "y": 248},
+                {"type": "block", "art": "blockSmall", "x": 160, "y": 376},
+                {"type": "block", "art": "blockSmall", "x": 112, "y": 248},
+                {"type": "block", "art": "blockSmall", "x": 340, "y": 376},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 292, "y": 376},
+                    {"tick": 16, "x": 208, "y": 376},
+                    {"tick": 31, "x": 292, "y": 376}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 248, "y": 296},
+                    {"tick": 3, "x": 248, "y": 304},
+                    {"tick": 25, "x": 104, "y": 304},
+                    {"tick": 41, "x": 104, "y": 376},
+                    {"tick": 43, "x": 112, "y": 376},
+                    {"tick": 45, "x": 104, "y": 376},
+                    {"tick": 61, "x": 104, "y": 304},
+                    {"tick": 82, "x": 248, "y": 304},
+                    {"tick": 84, "x": 248, "y": 296}
+                ]},
+                {"type": "target", "art": "targetSmall", "angle": 180, "path": [
+                    {"tick": 1, "x": 112, "y": 208},
+                    {"tick": 21, "x": 112, "y": 108},
+                    {"tick": 51, "x": 248, "y": 108},
+                    {"tick": 71, "x": 248, "y": 208},
+                    {"tick": 91, "x": 248, "y": 108},
+                    {"tick": 121, "x": 112, "y": 108},
+                    {"tick": 141, "x": 112, "y": 208}
+                ]}
+            ]
+        },
+        {
+            "id": "secret1-3",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"art": "trackCornerShort", "x": 212, "y": 362},
+                {"art": "trackCornerShort", "x": 212, "y": 114, "flip": true},
+                {"art": "trackTeeSide", "x": 250, "y": 236}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 336, "y": 152},
+                {"type": "block", "art": "blockSmall", "x": 68, "y": 96},
+                {"type": "block", "art": "block", "x": 128, "y": 236},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 336, "y": 364},
+                    {"tick": 7, "x": 336, "y": 380},
+                    {"tick": 37, "x": 108, "y": 380},
+                    {"tick": 67, "x": 336, "y": 380},
+                    {"tick": 73, "x": 336, "y": 364}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 336, "y": 104},
+                    {"tick": 5, "x": 336, "y": 96},
+                    {"tick": 65, "x": 116, "y": 96},
+                    {"tick": 125, "x": 336, "y": 96},
+                    {"tick": 129, "x": 336, "y": 104}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 336, "y": 236},
+                    {"tick": 11, "x": 336, "y": 200},
+                    {"tick": 21, "x": 336, "y": 236},
+                    {"tick": 56, "x": 192, "y": 236},
+                    {"tick": 91, "x": 336, "y": 236},
+                    {"tick": 101, "x": 336, "y": 272},
+                    {"tick": 111, "x": 336, "y": 236}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 336, "y": 320},
+                {"type": "block", "art": "blockSmall", "x": 68, "y": 380}
+            ]
+        },
+        {
+            "id": "secret1-4",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"art": "trackDiagonal", "x": 146, "y": 162},
+                {"art": "trackStraightBold", "x": 200, "y": 216},
+                {"art": "trackStraightThick", "x": 284, "y": 336, "angle": 90}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 236, "y": 108},
+                {"type": "block", "art": "block", "x": 88, "y": 216},
+                {"type": "block", "art": "blockSmall", "x": 284, "y": 216},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 284, "y": 396},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 244, "y": 168},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 152, "y": 216},
+                    {"tick": 21, "x": 212, "y": 216},
+                    {"tick": 41, "x": 152, "y": 216}
+                ]},
+                {"type": "target", "art": "targetSmall", "angle": -90, "path": [
+                    {"tick": 1, "x": 284, "y": 248},
+                    {"tick": 11, "x": 284, "y": 348},
+                    {"tick": 21, "x": 284, "y": 248}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 132, "y": 176},
+                    {"tick": 7, "x": 156, "y": 152},
+                    {"tick": 13, "x": 132, "y": 176}
+                ]}
+            ]
+        },
+        {
+            "id": "secret1-5",
+            "shots": 7,
+            "hits": 3,
+            "decor": [
+                {"art": "trackArc", "x": 192, "y": 300, "angle": 180},
+                {"art": "trackArc", "x": 208, "y": 312},
+                {"art": "trackStraightBold", "x": 208, "y": 96},
+                {"art": "trackStraightBold", "x": 96, "y": 256, "angle": 90}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 96, "y": 136, "angle": 90},
+                {"type": "block", "art": "blockSmall", "x": 292, "y": 96},
+                {"type": "target", "art": "targetSmall", "circle": {"x": 209, "y": 315, "radius": 114, "from": -173, "to": -44, "ticks": 81, "andBack": true}},
+                {"type": "target", "art": "target", "circle": {"x": 191, "y": 297, "radius": 114, "from": 129, "to": 12, "ticks": 71, "andBack": true}, "angle": 180},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 160, "y": 96},
+                    {"tick": 21, "x": 220, "y": 96},
+                    {"tick": 41, "x": 160, "y": 96}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 304, "y": 272}
+            ]
+        },
+        {
+            "id": "secret1-6",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"art": "trackTeeSide", "x": 182, "y": 248, "angle": 180},
+                {"art": "trackArc", "x": 192, "y": 292, "angle": 180},
+                {"art": "trackDiagonal", "x": 138, "y": 122}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 96, "y": 164, "angle": 180},
+                {"type": "block", "art": "blockSmall", "x": 96, "y": 332, "angle": 180},
+                {"type": "block", "art": "block", "x": 304, "y": 248, "angle": 180},
+                {"type": "block", "art": "blockSmall", "x": 180, "y": 96, "angle": 180},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 232, "y": 96},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 136, "y": 332},
+                {"type": "target", "art": "targetSmall", "circle": {"x": 190, "y": 290, "radius": 114, "from": 7, "to": 136, "ticks": 81, "andBack": true}, "angle": 180},
+                {"type": "target", "art": "target", "angle": 180, "path": [
+                    {"tick": 1, "x": 96, "y": 248},
+                    {"tick": 11, "x": 96, "y": 284},
+                    {"tick": 21, "x": 96, "y": 248},
+                    {"tick": 56, "x": 240, "y": 248},
+                    {"tick": 91, "x": 96, "y": 248},
+                    {"tick": 101, "x": 96, "y": 212},
+                    {"tick": 111, "x": 96, "y": 248}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 124, "y": 136},
+                    {"tick": 7, "x": 148, "y": 112},
+                    {"tick": 13, "x": 124, "y": 136}
+                ]}
+            ]
+        },
+        {
+            "id": "secret1-7",
+            "shots": 5,
+            "hits": 2,
+            "decor": [
+                {"art": "trackStraightThick", "x": 268, "y": 156},
+                {"art": "trackStraight", "x": 200, "y": 96}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 296, "y": 196},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 264, "y": 232},
+                {"type": "block", "art": "blockSmall", "x": 232, "y": 268},
+                {"type": "block", "art": "blockSmall", "x": 200, "y": 304},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 168, "y": 340},
+                {"type": "block", "art": "blockSmall", "x": 136, "y": 376},
+                {"type": "block", "art": "blockSmall", "x": 104, "y": 412},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 40, "y": 212},
+                {"type": "block", "art": "block", "x": 356, "y": 384},
+                {"type": "block", "art": "blockSmall", "x": 72, "y": 156},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 188, "y": 96},
+                    {"tick": 21, "x": 52, "y": 96},
+                    {"tick": 61, "x": 324, "y": 96},
+                    {"tick": 81, "x": 188, "y": 96}
+                ]},
+                {"type": "target", "art": "target", "angle": -90, "path": [
+                    {"tick": 1, "x": 120, "y": 156},
+                    {"tick": 26, "x": 280, "y": 156},
+                    {"tick": 51, "x": 120, "y": 156}
+                ]},
+                {"type": "block", "art": "blockSmall", "x": 328, "y": 156}
+            ]
+        },
+        {
+            "id": "secret1-8",
+            "shots": 4,
+            "hits": 3,
+            "decor": [
+                {"art": "trackLoop", "x": 200, "y": 302},
+                {"art": "trackLoop", "x": 200, "y": 190},
+                {"art": "trackRectangle", "x": 200, "y": 244}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 200, "y": 328},
+                {"type": "block", "art": "blockSmall", "x": 200, "y": 216},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 160, "y": 328},
+                    {"tick": 3, "x": 152, "y": 328},
+                    {"tick": 17, "x": 152, "y": 272},
+                    {"tick": 41, "x": 248, "y": 272},
+                    {"tick": 55, "x": 248, "y": 328},
+                    {"tick": 57, "x": 240, "y": 328},
+                    {"tick": 59, "x": 248, "y": 328},
+                    {"tick": 73, "x": 248, "y": 272},
+                    {"tick": 97, "x": 152, "y": 272},
+                    {"tick": 111, "x": 152, "y": 328},
+                    {"tick": 113, "x": 160, "y": 328}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 240, "y": 216},
+                    {"tick": 3, "x": 248, "y": 216},
+                    {"tick": 17, "x": 248, "y": 160},
+                    {"tick": 41, "x": 152, "y": 160},
+                    {"tick": 55, "x": 152, "y": 216},
+                    {"tick": 57, "x": 160, "y": 216},
+                    {"tick": 59, "x": 152, "y": 216},
+                    {"tick": 73, "x": 152, "y": 160},
+                    {"tick": 97, "x": 248, "y": 160},
+                    {"tick": 111, "x": 248, "y": 216},
+                    {"tick": 113, "x": 240, "y": 216}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 308, "y": 388},
+                    {"tick": 41, "x": 308, "y": 100},
+                    {"tick": 71, "x": 92, "y": 100},
+                    {"tick": 111, "x": 92, "y": 388},
+                    {"tick": 141, "x": 308, "y": 388}
+                ]}
+            ]
+        },
+        {
+            "id": "secret1-9",
+            "shots": 4,
+            "hits": 3,
+            "decor": [
+                {"art": "trackTeeSide", "x": 242, "y": 244},
+                {"art": "trackCornerShort", "x": 204, "y": 370},
+                {"art": "trackArc", "x": 232, "y": 200}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockSmall", "x": 328, "y": 160},
+                {"type": "block", "art": "block", "x": 120, "y": 244},
+                {"type": "block", "art": "blockSmall", "x": 60, "y": 388},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 328, "y": 244},
+                    {"tick": 11, "x": 328, "y": 208},
+                    {"tick": 21, "x": 328, "y": 244},
+                    {"tick": 56, "x": 184, "y": 244},
+                    {"tick": 91, "x": 328, "y": 244},
+                    {"tick": 101, "x": 328, "y": 280},
+                    {"tick": 111, "x": 328, "y": 244}
+                ]},
+                {"type": "target", "art": "target", "flip": true, "path": [
+                    {"tick": 1, "x": 328, "y": 380},
+                    {"tick": 5, "x": 328, "y": 388},
+                    {"tick": 65, "x": 108, "y": 388},
+                    {"tick": 125, "x": 328, "y": 388},
+                    {"tick": 129, "x": 328, "y": 380}
+                ]},
+                {"type": "target", "art": "targetSmall", "circle": {"x": 234, "y": 202, "radius": 114, "from": -173, "to": -44, "ticks": 81, "andBack": true}},
+                {"type": "block", "art": "blockSmall", "x": 328, "y": 328}
+            ]
+        },
+        {
+            "id": "secret1-10",
+            "shots": 5,
+            "hits": 1,
+            "decor": [
+                {"art": "trackCircle", "x": 200, "y": 244}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 200, "y": 244},
+                {"type": "target", "art": "target", "circle": {"x": 200, "y": 244, "radius": 156, "from": 126, "to": 414, "ticks": 81}}
+            ]
+        },
+        {
+            "id": "secret2-1",
+            "shots": 10,
+            "hits": 1,
+            "turretDirection": "right",
+            "turretMove": "followShip",
+            "decor": [
+                {"art": "trackCupThick", "x": 200, "y": 156, "angle": 180}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 200, "y": 252},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 268, "y": 252},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 132, "y": 320},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 200, "y": 320},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 268, "y": 320},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 340, "y": 396},
+                {"type": "turret", "art": "turret", "x": 60, "y": 396},
+                {"type": "target", "art": "targetSmall", "angle": 180, "path": [
+                    {"tick": 1, "x": 132, "y": 196},
+                    {"tick": 21, "x": 132, "y": 96},
+                    {"tick": 51, "x": 268, "y": 96},
+                    {"tick": 71, "x": 268, "y": 196},
+                    {"tick": 91, "x": 268, "y": 96},
+                    {"tick": 121, "x": 132, "y": 96},
+                    {"tick": 141, "x": 132, "y": 196}
+                ]},
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 132, "y": 252}
+            ]
+        },
+        {
+            "id": "secret2-2",
+            "shots": 10,
+            "hits": 6,
+            "turretDirection": "left",
+            "decor": [
+                {"art": "trackStraightThick", "x": 200, "y": 320},
+                {"art": "trackStraight", "x": 200, "y": 396},
+                {"art": "trackStraightBold", "x": 100, "y": 244},
+                {"art": "trackStraightBold", "x": 200, "y": 144, "angle": 90},
+                {"art": "trackStraightThick", "x": 276, "y": 244, "angle": 90},
+                {"art": "trackLoop", "x": 104, "y": 146}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 200, "y": 244},
+                {"type": "block", "art": "blockSmall", "x": 104, "y": 172},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 396},
+                    {"tick": 61, "x": 356, "y": 396},
+                    {"tick": 121, "x": 44, "y": 396}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 136, "y": 244},
+                    {"tick": 16, "x": 52, "y": 244},
+                    {"tick": 31, "x": 136, "y": 244}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 64, "y": 172},
+                    {"tick": 3, "x": 56, "y": 172},
+                    {"tick": 17, "x": 56, "y": 116},
+                    {"tick": 41, "x": 152, "y": 116},
+                    {"tick": 55, "x": 152, "y": 172},
+                    {"tick": 57, "x": 144, "y": 172},
+                    {"tick": 59, "x": 152, "y": 172},
+                    {"tick": 73, "x": 152, "y": 116},
+                    {"tick": 97, "x": 56, "y": 116},
+                    {"tick": 111, "x": 56, "y": 172},
+                    {"tick": 113, "x": 64, "y": 172}
+                ]},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 276, "y": 96},
+                    {"tick": 26, "x": 276, "y": 256},
+                    {"tick": 51, "x": 276, "y": 96}
+                ]},
+                {"type": "target", "art": "target", "angle": 90, "path": [
+                    {"tick": 1, "x": 200, "y": 180},
+                    {"tick": 16, "x": 200, "y": 96},
+                    {"tick": 31, "x": 200, "y": 180}
+                ]},
+                {"type": "turret", "art": "turret", "x": 356, "y": 144},
+                {"type": "target", "art": "targetWide", "path": [
+                    {"tick": 1, "x": 52, "y": 320},
+                    {"tick": 101, "x": 188, "y": 320}
+                ]},
+                {"type": "block", "art": "block", "x": 276, "y": 320}
+            ]
+        },
+        {
+            "id": "secret2-3",
+            "shots": 6,
+            "hits": 3,
+            "decor": [
+                {"art": "trackStraightJoint", "x": 200, "y": 236},
+                {"art": "trackStraight", "x": 200, "y": 108},
+                {"art": "trackStraight", "x": 200, "y": 364}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 100, "y": 300},
+                {"type": "block", "art": "blockWide", "x": 300, "y": 300},
+                {"type": "target", "art": "target", "path": [
+                    {"tick": 1, "x": 52, "y": 364},
+                    {"tick": 41, "x": 347, "y": 364},
+                    {"tick": 81, "x": 52, "y": 364}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 108},
+                    {"tick": 61, "x": 356, "y": 108},
+                    {"tick": 121, "x": 44, "y": 108}
+                ]},
+                {"type": "block", "art": "blockWide", "x": 100, "y": 172},
+                {"type": "slide", "art": "slideTarget", "path": [
+                    {"tick": 1, "x": 76, "y": 236},
+                    {"tick": 61, "x": 324, "y": 236},
+                    {"tick": 121, "x": 76, "y": 236}
+                ]},
+                {"type": "block", "art": "blockWide", "x": 300, "y": 172}
+            ]
+        },
+        {
+            "id": "secret2-4",
+            "shots": 4,
+            "hits": 4,
+            "turretDirection": "right",
+            "decor": [
+                {"art": "trackHook", "x": 310, "y": 134, "angle": 180},
+                {"art": "trackLoop", "x": 240, "y": 250},
+                {"art": "trackStraightThick", "x": 120, "y": 148, "angle": -90},
+                {"art": "blockSmall1", "x": 120, "y": 88}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 240, "y": 328},
+                {"type": "block", "art": "blockSmall", "x": 240, "y": 276},
+                {"type": "block", "art": "blockSmall", "x": 312, "y": 384},
+                {"type": "block", "art": "blockSmall", "x": 120, "y": 344},
+                {"type": "target", "art": "target", "angle": 180, "path": [
+                    {"tick": 1, "x": 340, "y": 168},
+                    {"tick": 3, "x": 348, "y": 168},
+                    {"tick": 21, "x": 348, "y": 96},
+                    {"tick": 39, "x": 276, "y": 96},
+                    {"tick": 41, "x": 276, "y": 104},
+                    {"tick": 43, "x": 276, "y": 96},
+                    {"tick": 61, "x": 348, "y": 96},
+                    {"tick": 79, "x": 348, "y": 168},
+                    {"tick": 81, "x": 340, "y": 168}
+                ]},
+                {"type": "turret", "art": "turret", "x": 56, "y": 172},
+                {"type": "block", "art": "block", "x": 276, "y": 168},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 200, "y": 276},
+                    {"tick": 3, "x": 192, "y": 276},
+                    {"tick": 17, "x": 192, "y": 220},
+                    {"tick": 41, "x": 288, "y": 220},
+                    {"tick": 55, "x": 288, "y": 276},
+                    {"tick": 57, "x": 280, "y": 276},
+                    {"tick": 59, "x": 288, "y": 276},
+                    {"tick": 73, "x": 288, "y": 220},
+                    {"tick": 97, "x": 192, "y": 220},
+                    {"tick": 111, "x": 192, "y": 276},
+                    {"tick": 113, "x": 200, "y": 276}
+                ]},
+                {"type": "yellow", "art": "yellowTargetSmall", "path": [
+                    {"tick": 1, "x": 120, "y": 216},
+                    {"tick": 16, "x": 120, "y": 128},
+                    {"tick": 46, "x": 120, "y": 304},
+                    {"tick": 61, "x": 120, "y": 216}
+                ]}
+            ]
+        },
+        {
+            "id": "secret2-5",
+            "shots": 7,
+            "hits": 2,
+            "turretDirection": "down",
+            "turretMove": "followShipDown",
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 384}
+            ],
+            "targets": [
+                {"type": "turret", "art": "turret", "x": 200, "y": 104},
+                {"type": "yellow", "art": "yellowTargetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 384},
+                    {"tick": 41, "x": 356, "y": 384},
+                    {"tick": 81, "x": 44, "y": 384}
+                ]}
+            ]
+        },
+        {
+            "id": "secret2-6",
+            "shots": 7,
+            "hits": 5,
+            "turretDirection": "right",
+            "decor": [
+                {"art": "trackDiagonal", "x": 142, "y": 306, "angle": 180},
+                {"art": "trackStraightBold", "x": 100, "y": 264},
+                {"art": "trackDiagonalBend", "x": 200, "y": 166, "flip": true},
+                {"art": "trackCornerDown", "x": 58, "y": 132, "flip": true}
+            ],
+            "targets": [
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 184, "y": 364},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 132, "y": 316},
+                    {"tick": 7, "x": 156, "y": 292},
+                    {"tick": 13, "x": 132, "y": 316}
+                ]},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 184, "y": 264},
+                {"type": "block", "art": "blockSmall", "x": 112, "y": 96},
+                {"type": "target", "art": "targetSmall", "angle": 180, "flip": true, "path": [
+                    {"tick": 1, "x": 60, "y": 96},
+                    {"tick": 4, "x": 76, "y": 96},
+                    {"tick": 7, "x": 60, "y": 96},
+                    {"tick": 23, "x": 60, "y": 168},
+                    {"tick": 26, "x": 48, "y": 168},
+                    {"tick": 29, "x": 60, "y": 168},
+                    {"tick": 46, "x": 60, "y": 96}
+                ]},
+                {"type": "turret", "art": "turret", "x": 300, "y": 200},
+                {"type": "block", "art": "blockWide", "x": 92, "y": 364},
+                {"type": "yellow", "art": "yellowTarget", "flip": true, "path": [
+                    {"tick": 1, "x": 80, "y": 216},
+                    {"tick": 7, "x": 52, "y": 216},
+                    {"tick": 13, "x": 80, "y": 216},
+                    {"tick": 37, "x": 180, "y": 116},
+                    {"tick": 43, "x": 180, "y": 92},
+                    {"tick": 49, "x": 180, "y": 116},
+                    {"tick": 65, "x": 80, "y": 216}
+                ]},
+                {"type": "extraLife", "art": "extraLifeSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 264},
+                    {"tick": 36, "x": 144, "y": 264},
+                    {"tick": 71, "x": 44, "y": 264}
+                ]}
+            ]
+        },
+        {
+            "id": "secret2-7",
+            "shots": 5,
+            "hits": 4,
+            "turretDirection": "right",
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 192},
+                {"art": "trackStraight", "x": 200, "y": 136},
+                {"art": "trackStraightBold", "x": 312, "y": 248}
+            ],
+            "targets": [
+                {"type": "orangeBlock", "art": "orangeBlock", "x": 60, "y": 316},
+                {"type": "orangeSwitch", "art": "orangeSwitch", "x": 356, "y": 372},
+                {"type": "orangeBlock", "art": "orangeBlockSmall", "x": 216, "y": 248},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 136},
+                    {"tick": 61, "x": 356, "y": 136},
+                    {"tick": 121, "x": 44, "y": 136}
+                ]},
+                {"type": "turret", "art": "turret", "x": 60, "y": 248},
+                {"type": "block", "art": "blockWide", "x": 164, "y": 316},
+                {"type": "yellow", "art": "yellowTargetWide", "path": [
+                    {"tick": 1, "x": 324, "y": 248},
+                    {"tick": 21, "x": 264, "y": 248},
+                    {"tick": 41, "x": 324, "y": 248}
+                ]},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 192},
+                    {"tick": 61, "x": 356, "y": 192},
+                    {"tick": 121, "x": 44, "y": 192}
+                ]},
+                {"type": "block", "art": "blockWide", "x": 304, "y": 316}
+            ]
+        },
+        {
+            "id": "secret2-8",
+            "shots": 9,
+            "hits": 5,
+            "decor": [
+                {"art": "trackMaze", "x": 200, "y": 188}
+            ],
+            "targets": [
+                {"type": "block", "art": "block", "x": 200, "y": 220},
+                {"type": "train", "art": "train", "x": 40, "y": 264}
+            ]
+        },
+        {
+            "id": "secret2-9",
+            "shots": 2,
+            "hits": 4,
+            "turretDirection": "left",
+            "turretMove": "circle",
+            "decor": [
+                {"art": "trackStraight", "x": 200, "y": 128},
+                {"art": "trackStraightBold", "x": 100, "y": 284},
+                {"art": "trackStraightBold", "x": 312, "y": 284}
+            ],
+            "targets": [
+                {"type": "block", "art": "blockWide", "x": 100, "y": 212},
+                {"type": "block", "art": "blockWide", "x": 300, "y": 213},
+                {"type": "block", "art": "block", "x": 200, "y": 284},
+                {"type": "yellow", "art": "yellowTarget", "path": [
+                    {"tick": 1, "x": 128, "y": 128},
+                    {"tick": 31, "x": 350, "y": 128},
+                    {"tick": 71, "x": 54, "y": 128},
+                    {"tick": 81, "x": 128, "y": 128}
+                ]},
+                {"type": "target", "art": "targetSmall", "angle": 180, "path": [
+                    {"tick": 1, "x": 356, "y": 284},
+                    {"tick": 31, "x": 256, "y": 284},
+                    {"tick": 61, "x": 356, "y": 284}
+                ]},
+                {"type": "turret", "art": "turret", "x": 200, "y": 216},
+                {"type": "target", "art": "targetSmall", "path": [
+                    {"tick": 1, "x": 44, "y": 284},
+                    {"tick": 31, "x": 144, "y": 284},
+                    {"tick": 61, "x": 44, "y": 284}
+                ]}
+            ]
+        },
+        {
+            "id": "secret2-10",
+            "shots": 2,
+            "hits": 6,
+            "decor": [],
+            "targets": [
+                {"type": "bonus", "art": "bonus", "x": 64, "y": 108},
+                {"type": "bonus", "art": "bonus", "x": 132, "y": 108},
+                {"type": "bonus", "art": "bonus", "x": 200, "y": 108},
+                {"type": "bonus", "art": "bonus", "x": 268, "y": 108},
+                {"type": "bonus", "art": "bonus", "x": 336, "y": 108}
+            ]
+        }
+    ]
+}

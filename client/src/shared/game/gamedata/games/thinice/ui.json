@@ -1,0 +1,120 @@
+{
+    "assets": {
+        "fonts": ["cpBurbankBgWdBold", "cpBurbankSmallBold"],
+        "sounds": ["click", "melt", "thickIce", "key", "coinBag", "push", "warp", "sink", "ignite", "complete"]
+    },
+    "scale": 2,
+    "board": {"x": 232, "y": 36, "tileSize": 48},
+    "logo": {"x": 454, "y": 74},
+    "close": {"x": 1356, "y": 78},
+    "title": {
+        "start": {"x": 648, "y": 764, "w": 191, "h": 47}
+    },
+    "instructions": {
+        "page": {"x": 288, "y": 48},
+        "pages": ["thinice/title2", "thinice/title3", "thinice/title4", "thinice/title5"],
+        "play": {"x": 317, "y": 765, "w": 189, "h": 46},
+        "back": {"x": 793, "y": 765, "w": 189, "h": 46},
+        "next": {"x": 993, "y": 765, "w": 189, "h": 46},
+        "keysPressed": {"x": 384, "y": 272},
+        "demoStart": {"x": 456, "y": 504},
+        "demos": [
+            {
+                "page": 1,
+                "showKeys": true,
+                "moves": [
+                    {"direction": "right", "steps": 12}
+                ]
+            },
+            {
+                "page": 2,
+                "showKeys": false,
+                "moves": [
+                    {"direction": "right", "steps": 7},
+                    {"direction": "up", "steps": 1},
+                    {"direction": "right", "steps": 2},
+                    {"direction": "down", "steps": 1},
+                    {"direction": "left", "steps": 1},
+                    {"direction": "down", "steps": 1},
+                    {"direction": "right", "steps": 2},
+                    {"direction": "up", "steps": 1},
+                    {"direction": "right", "steps": 2}
+                ]
+            }
+        ]
+    },
+    "game": {
+        "playerOffset": 60,
+        "igniteSoundFrame": 9,
+        "reset": {"x": 310, "y": 820, "w": 176, "h": 31},
+        "hud": {
+            "level": {"x": 498, "y": 53},
+            "melted": {"x": 705, "y": 52},
+            "goal": {"x": 733, "y": 53},
+            "solved": {"x": 1113, "y": 52},
+            "points": {"x": 1103, "y": 816}
+        },
+        "arrows": {
+            "up": {
+                "x": 656.2,
+                "y": 870.1,
+                "frame": "thinice/arrowUp",
+                "flip": false,
+                "zone": {"x": 702, "y": 888, "w": 88, "h": 30}
+            },
+            "down": {
+                "x": 647.4,
+                "y": 914.5,
+                "frame": "thinice/arrowDown",
+                "flip": false,
+                "zone": {"x": 702, "y": 930, "w": 88, "h": 34}
+            },
+            "left": {
+                "x": 643.3,
+                "y": 891.8,
+                "frame": "thinice/arrowSide",
+                "flip": true,
+                "zone": {"x": 658, "y": 902, "w": 46, "h": 46}
+            },
+            "right": {
+                "x": 846.6,
+                "y": 892.0,
+                "frame": "thinice/arrowSide",
+                "flip": false,
+                "zone": {"x": 788, "y": 902, "w": 46, "h": 46}
+            }
+        }
+    },
+    "end": {
+        "getCoins": {"x": 910, "y": 800, "w": 281, "h": 47},
+        "labelX": 500,
+        "valueX": 1020,
+        "rows": [
+            {"label": "LEVELS SOLVED", "value": "solvedStages", "y": 320},
+            {"label": "LEVELS SOLVED ON FIRST TRY", "value": "firstTries", "y": 380},
+            {"label": "COIN BAGS COLLECTED", "value": "coinBags", "y": 440},
+            {"label": "TOTAL ICE MELTED", "value": "iceMelted", "y": 500},
+            {"label": "SOLVED GAME QUICKLY BONUS", "value": "timeBonus", "y": 560},
+            {"label": "TOTAL POINTS", "value": "score", "y": 640},
+            {"label": "COINS EARNED", "value": "coins", "y": 700}
+        ]
+    },
+    "styles": {
+        "hudNumber": {
+            "fontFamily": "cpBurbankBgWdBold",
+            "fontSize": "31.5px",
+            "color": "#004f9d",
+            "letterSpacing": -3.15
+        },
+        "endLabel": {
+            "fontFamily": "cpBurbankBgWdBold",
+            "fontSize": "26px",
+            "color": "#004f9d"
+        },
+        "endValue": {
+            "fontFamily": "cpBurbankBgWdBold",
+            "fontSize": "26px",
+            "color": "#004f9d"
+        }
+    }
+}

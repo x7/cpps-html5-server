@@ -13,7 +13,6 @@ import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js"
 import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
 
 let afterRoomJoin = null;
-
 let joiningRoom = null;
 
 export function receiveJoinRoomPacket(response) {
@@ -41,14 +40,14 @@ export function receiveJoinRoomPacket(response) {
 
     penguin.setOutfit(roomData.color, roomData.items);
     saveRoomPenguin(roomData.color, roomData.items);
-    penguin.setMember(roomData.member);
+    penguin.setMember(roomData.member ?? true);
     penguin.setMembershipBadge(roomData.membershipBadge);
     penguin.setCoins(roomData.coins);
     penguin.setPuffle(roomData.puffle);
     clearChatLog(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG));
     roomManager.setRoom(roomName);
     const room = roomManager.getRoom();
-    penguin.setCurrentRoom(room.getRoomName());
+    penguin.setCurrentRoom(roomName);
     for(const player of players) {
         addServerPlayer(room, player);
     }
@@ -61,13 +60,12 @@ export function receiveJoinRoomPacket(response) {
         callback: null
     });
 
-    room.addPlayer(penguin, roomX, roomY, true, room.getRoomName());
+    room.addClient(penguin);
 
     eventEmitter.off("scene-spawn-player-event");
-    eventEmitter.on("scene-spawn-player-event", (scene) => {
+    eventEmitter.once("scene-spawn-player-event", (scene) => {
         penguin.createPenguin(scene, roomX, roomY);
         spawnWaitingPlayers(room);
-        eventEmitter.deleteEvent("scene-spawn-player-event");
         runRoomJoinCallback();
     });
 }
@@ -79,16 +77,13 @@ export function runAfterRoomJoin(callback) {
 function runRoomJoinCallback() {
     const callback = afterRoomJoin;
     afterRoomJoin = null;
-    if(callback != null) {
-        callback();
-    }
+    callback?.();
 }
 
 export function sendJoinRoomPacket(roomId, x = null, y = null) {
     const sceneManager = getSceneManager();
 
-    // already here just close the map
-    if(ClientPenguin.getClient().getCurrentRoom() == roomId) {
+    if(ClientPenguin.getClient().getCurrentRoom() === roomId) {
         if(sceneManager.isActive(SCENE_MAP)) {
             sceneManager.stop(SCENE_MAP);
         }

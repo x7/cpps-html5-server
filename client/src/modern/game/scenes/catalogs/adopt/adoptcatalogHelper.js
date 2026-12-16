@@ -42,7 +42,7 @@ function getAmbientAnimation(scene, puffle) {
     return `puffle_${puffle.key}_amb`;
 }
 
-export function playNextAmbient(scene, puffle) {
+function playNextAmbient(scene, puffle) {
     const sprite = scene.penSprites[puffle.key];
     if(scene.selectedPuffle === puffle || !sprite.active) {
         return;

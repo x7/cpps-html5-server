@@ -1,4 +1,13 @@
-const BADGES = { 5: "events", 7: "activities", 8: "games" };
+const CATEGORY_BADGES = {
+    5: "events",
+    7: "activities",
+    8: "games"
+};
+
+const SHOWN_Y = 10;
+const HIDDEN_Y = -150;
+const SOUND_DELAY = 420;
+const TIME_ON_SCREEN = 1540;
 
 const queue = [];
 
@@ -14,7 +23,7 @@ export function playNextStamp(scene) {
 
     const next = queue.shift();
     const { root, panel, icon, text } = scene.stampEarned;
-    const badge = BADGES[next.stamp.category] ?? "activities";
+    const badge = CATEGORY_BADGES[next.stamp.category] ?? "activities";
 
     icon.setFrame(`stampearned/${badge}/${Math.max(next.stamp.rank, 1)}`);
     text.setText(next.stamp.name);
@@ -28,19 +37,19 @@ export function playNextStamp(scene) {
     scene.events.once("shutdown", scene.stampEarnedStop);
 
     if(next.shown) {
-        panel.y = 10;
+        panel.y = SHOWN_Y;
         slideOut(scene);
         return;
     }
 
-    panel.y = -150;
-    scene.time.delayedCall(420, () => {
+    panel.y = HIDDEN_Y;
+    scene.time.delayedCall(SOUND_DELAY, () => {
         playStampSound(scene);
     });
 
     scene.tweens.add({
         targets: panel,
-        y: 10,
+        y: SHOWN_Y,
         delay: 250,
         duration: 290,
         ease: "Quad.Out",
@@ -54,8 +63,8 @@ export function playNextStamp(scene) {
 function slideOut(scene) {
     scene.tweens.add({
         targets: scene.stampEarned.panel,
-        y: -150,
-        delay: 1540,
+        y: HIDDEN_Y,
+        delay: TIME_ON_SCREEN,
         duration: 210,
         ease: "Quad.In",
         completeDelay: 210,

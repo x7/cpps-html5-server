@@ -1,7 +1,7 @@
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
 import { INVENTORY_GRID, INVENTORY_AWARD_TYPES, INVENTORY_TYPE_SLOTS, INVENTORY_TYPES } from "./playerCardData";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
-import { loadClothingTexture } from "../../../penguin/penguinClothing";
+import { loadClothingTexture } from "../../../../../shared/game/penguin/clothingHelper.js";
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
 
 export function createInventoryGrid(scene, parent) {
@@ -44,8 +44,8 @@ export function drawInventory(scene) {
     const pageItems = getFilteredItems(scene).slice(start, start + perPage);
 
     scene.inventoryGrid.removeAll(true);
-    for(let idx = 0; idx < perPage; idx++) {
-        addInventorySlot(scene, idx, pageItems[idx]);
+    for(let index = 0; index < perPage; index++) {
+        addInventorySlot(scene, index, pageItems[index]);
     }
 
     scene.pageButtons.prev.input.enabled = scene.inventoryPage > 0;
@@ -67,9 +67,9 @@ export function resetInventoryPage(scene) {
     drawInventory(scene);
 }
 
-function addInventorySlot(scene, idx, item) {
-    const x = INVENTORY_GRID.x + (idx % INVENTORY_GRID.columns) * INVENTORY_GRID.spacing;
-    const y = INVENTORY_GRID.y + Math.floor(idx / INVENTORY_GRID.columns) * INVENTORY_GRID.spacing;
+function addInventorySlot(scene, index, item) {
+    const x = INVENTORY_GRID.x + (index % INVENTORY_GRID.columns) * INVENTORY_GRID.spacing;
+    const y = INVENTORY_GRID.y + Math.floor(index / INVENTORY_GRID.columns) * INVENTORY_GRID.spacing;
 
     if(item == null) {
         const empty = scene.add.image(x, y, "playercard", "playercard/inventorySlotEmpty");

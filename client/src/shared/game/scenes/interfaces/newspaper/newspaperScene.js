@@ -1,8 +1,9 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { BaseScene } from "../../baseScene.js";
 import { addButtonStates } from "../../buttonHelper.js";
-import newspaperShell from "./newspaperShell.json";
-import { canScroll, createPaper, getScrollTarget, getScrollZone, hideScrollButtons, scrollTo, scrollToTopAndFlip, showPage, showScrollButton, stopScrolling } from "./newspaperHelper.js";
+import { createPaper, showPage } from "./newspaperPaper.js";
+import { pressKey } from "./newspaperNavigation.js";
+import { canScroll, hideScrollButtons, hoverScroll, scrollTo, scrollToEnd, stopScrolling } from "./newspaperScroll.js";
 
 const ARCHIVE_PATH = "/shared/assets/interfaces/newsarchive";
 
@@ -53,8 +54,7 @@ export class NewspaperBaseScene extends BaseScene {
         this.shellKey = this.shell.key;
         this.issueKey = this.issue;
 
-        const issueData = this.issue ? this.cache.json.get(`${this.issue}-data`) : this.shell.current;
-        this.newsData = { ...newspaperShell, ...issueData };
+        this.newsData = this.issue ? this.cache.json.get(`${this.issue}-data`) : this.shell.current;
 
         createPaper(this);
         showPage(this, "front");
@@ -69,7 +69,7 @@ export class NewspaperBaseScene extends BaseScene {
         newspaperScrollDownButton.setOrigin(0, 1);
 
         // newspaperCloseButton
-        const newspaperCloseButton = this.add.image(newspaperShell.closeButton.x, newspaperShell.closeButton.y, this.shellKey, "newspaper/close");
+        const newspaperCloseButton = this.add.image(1470, 44, this.shellKey, "newspaper/close");
 
         this.scrollUpButton = newspaperScrollUpButton;
         this.scrollDownButton = newspaperScrollDownButton;
@@ -95,17 +95,17 @@ export class NewspaperBaseScene extends BaseScene {
         });
 
         newspaperScrollUpButton.on("pointerdown", () => {
-            scrollTo(this, getScrollTarget(this, "up"), 4, null);
+            scrollToEnd(this, "up");
         });
 
         newspaperScrollDownButton.on("pointerdown", () => {
-            scrollTo(this, getScrollTarget(this, "down"), 4, null);
+            scrollToEnd(this, "down");
         });
         // All interactive events end here
 
         // input events start here
         this.input.on("pointermove", (pointer) => {
-            this.hoverScroll(pointer.y);
+            hoverScroll(this, pointer.y);
         });
 
         this.input.on("wheel", (pointer, objects, deltaX, deltaY) => {
@@ -113,11 +113,11 @@ export class NewspaperBaseScene extends BaseScene {
                 return;
             }
 
-            scrollTo(this, this.paper.y - Math.sign(deltaY) * 24, 3, null);
+            scrollTo(this, this.paper.y - Math.sign(deltaY) * 24, 3);
         });
 
         this.input.keyboard.on("keydown", (event) => {
-            this.pressKey(event.key);
+            pressKey(this, event.key);
         });
 
         this.input.keyboard.on("keyup", (event) => {
@@ -131,53 +131,5 @@ export class NewspaperBaseScene extends BaseScene {
         this.events.once("shutdown", () => this.shell.onClose?.());
 
         this.sceneManager.sendToTop(this.sceneKey);
-    }
-
-    hoverScroll(y) {
-        if(!canScroll(this)) {
-            return;
-        }
-
-        const zone = getScrollZone(this, y);
-        if(zone === this.scrollZone) {
-            return;
-        }
-
-        this.scrollZone = zone;
-        if(zone == null) {
-            stopScrolling(this);
-            return;
-        }
-
-        showScrollButton(this, this.getScrollButton(zone));
-        scrollTo(this, getScrollTarget(this, zone), 1, null);
-    }
-
-    pressKey(key) {
-        if(!canScroll(this) || this.scrolling) {
-            return;
-        }
-
-        if(key === "ArrowLeft" || key === "ArrowRight") {
-            scrollToTopAndFlip(this, null);
-            return;
-        }
-
-        const zones = { ArrowUp: "up", ArrowDown: "down" };
-        const zone = zones[key];
-        if(zone == null) {
-            return;
-        }
-
-        showScrollButton(this, this.getScrollButton(zone));
-        scrollTo(this, getScrollTarget(this, zone), 4, null);
-    }
-
-    getScrollButton(zone) {
-        if(zone === "up") {
-            return this.scrollUpButton;
-        }
-
-        return this.scrollDownButton;
     }
 }

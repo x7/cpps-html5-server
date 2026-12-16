@@ -15,4 +15,6 @@ public @interface PacketInfo {
     boolean old() default false;
 
     boolean modern() default true;
+
+    boolean inServer() default false;
 }
