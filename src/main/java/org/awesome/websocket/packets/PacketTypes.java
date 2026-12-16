@@ -68,6 +68,8 @@ public enum PacketTypes {
     JOIN_TABLE("join_table"),
     LEAVE_TABLE("leave_table"),
     TABLE_MOVE("table_move"),
+    GET_PUCK("get_puck"),
+    PUCK_MOVE("puck_move"),
     CARD_READY("card_ready"),
     CARD_MOVE("card_move"),
     LEAVE_CARD("leave_card"),

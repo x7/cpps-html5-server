@@ -24,11 +24,13 @@ export default class MovementManager {
         this.frameTime = 1000 / 60;
         this.frameDeltas = [];
         this.maxFrameDeltas = 30;
+        this.skating = null;
     }
 
     moveTo(penguin, pose, x, y, onArrive = null) {
+        const velocity = this.walks.get(penguin)?.velocity;
         penguin.stopAnimation();
-        this.walks.set(penguin, { pose: pose.toLowerCase(), x: x, y: y, animationPlaying: false, onArrive: onArrive });
+        this.walks.set(penguin, { pose: pose.toLowerCase(), x: x, y: y, velocity: velocity, animationPlaying: false, onArrive: onArrive });
 
         if(penguin.isLocalPlayer()) {
             this.clientWalks += 1;
@@ -132,21 +134,37 @@ export default class MovementManager {
             walk.animationPlaying = true;
         }
 
+        if(this.skating != null) {
+            this.skate(penguin, walk, delta);
+            return;
+        }
+
         const distanceX = walk.x - penguin.getX();
         const distanceY = walk.y - penguin.getY();
         const distance = Math.hypot(distanceX, distanceY);
         const step = this.speed * delta / this.frameTime;
 
         if(distance <= step) {
-            penguin.setX(walk.x);
-            penguin.setY(walk.y);
-            this.cancelMovement(penguin);
-            onPlayerMoveDone(penguin);
-            walk.onArrive?.();
+            this.arrive(penguin, walk);
             return;
         }
 
         penguin.setX(penguin.getX() + distanceX / distance * step);
         penguin.setY(penguin.getY() + distanceY / distance * step);
+    }
+
+    skate(penguin, walk, delta) {
+        const walkSpeed = this.speed * 1000 / this.frameTime;
+        if(this.skating.move(penguin, walk, delta, walkSpeed)) {
+            this.arrive(penguin, walk);
+        }
+    }
+
+    arrive(penguin, walk) {
+        penguin.setX(walk.x);
+        penguin.setY(walk.y);
+        this.cancelMovement(penguin);
+        onPlayerMoveDone(penguin);
+        walk.onArrive?.();
     }
 }

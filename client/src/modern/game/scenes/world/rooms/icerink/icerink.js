@@ -5,6 +5,8 @@ import { SCENE_CATALOG_SKATE_PARK, SCENE_ROOM_ICE_RINK, SCENE_ROOM_SCHOOL, SCENE
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { walkToPoint } from "../../walkHelper";
+import { HockeyGame } from "../../../../../../shared/game/hockey/hockeyGame.js";
+import { sendGetPuckPacket, sendPuckMovePacket } from "../../../../../network/packets/world/puckPacket.js";
 
 export class IceRinkScene extends RoomScene {
 	constructor() {
@@ -13,6 +15,7 @@ export class IceRinkScene extends RoomScene {
 
 	init(data) {
 		super.init(data);
+		this.hockeyGame = null;
 	}
 
 	preloadContent() {
@@ -737,9 +740,19 @@ export class IceRinkScene extends RoomScene {
 		// All interactive events end here
 
 		super.createContent(this);
+
+		this.hockeyGame = new HockeyGame(this, {
+			puck: icerinkPuck,
+			corners: [icerinkP0, icerinkP1, icerinkP2, icerinkP3, icerinkP4, icerinkP5, icerinkP6, icerinkP7, icerinkP8, icerinkP9, icerinkP10, icerinkP11],
+			leftNet: icerinkNetBlockLeft,
+			rightNet: icerinkNetBlockRight,
+			boundingBox: icerinkBoundingBox
+		}, sendPuckMovePacket);
+		sendGetPuckPacket();
 	}
 
-	update() {
+	update(time, delta) {
 		super.update();
+		this.hockeyGame?.update(delta);
 	}
 }

@@ -12,6 +12,7 @@ export const CLIENT_DISCONNECT = 'disconnect';
 export const CLIENT_UPDATE_CLOTHING = 'update_clothing';
 export const CLIENT_UPDATE_WADDLE = 'update_waddle';
 export const CLIENT_UPDATE_TABLE = 'update_table';
+export const CLIENT_PUCK_MOVE = 'puck_move';
 // Client Side Packets end here
 
 // Server Side packets start here

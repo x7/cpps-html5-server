@@ -25,6 +25,7 @@ import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "
 import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffleMovePacket, receivePuffleUpdatePacket } from "./penguin/pufflePacket.js";
 import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveCardJitsuPacket, receiveCardMatchPacket, receiveGetNinjaPacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
+import { receivePuckPacket } from "./world/puckPacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
 import { receiveFindBuddyPacket, receiveModeratorPlayerPacket, receiveIgnoreUpdatePacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
@@ -38,7 +39,8 @@ const TOPIC_PACKETS = [
     [packets.CLIENT_DISCONNECT, receiveDisconnectPacket],
     [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket],
     [packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket],
-    [packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket]
+    [packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket],
+    [packets.CLIENT_PUCK_MOVE, receivePuckPacket]
 ];
 
 const USER_PACKETS = {
@@ -82,6 +84,7 @@ const USER_PACKETS = {
     "card_jitsu": receiveCardJitsuPacket,
     "card_match": receiveCardMatchPacket,
     "get_ninja": receiveGetNinjaPacket,
+    "get_puck": receivePuckPacket,
     ...TABLE_QUEUES,
     ...GAME_QUEUES
 };

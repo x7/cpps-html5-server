@@ -7,6 +7,7 @@ export default class MovementManager {
         this.walks = new Map();
         this.speed = 8;
         this.frameTime = 1000 / 24;
+        this.skating = null;
         this.waddleFrames = { down: 9, bottom_left: 10, left: 11, top_left: 12, up: 13, top_right: 14, right: 15, bottom_right: 16 };
     }
 
@@ -23,6 +24,7 @@ export default class MovementManager {
             y: y,
             duration: Math.hypot(x - startX, y - startY) / this.speed,
             time: 0,
+            velocity: this.walks.get(penguin)?.velocity,
             onArrive: onArrive
         });
         penguin.playFrame(this.waddleFrames[pose]);
@@ -30,6 +32,10 @@ export default class MovementManager {
 
     isMoving(penguin) {
         return this.walks.has(penguin);
+    }
+
+    getWalk(penguin) {
+        return this.walks.get(penguin);
     }
 
     cancelMovement(penguin) {
@@ -77,13 +83,14 @@ export default class MovementManager {
             return;
         }
 
+        if(this.skating != null) {
+            this.skate(penguin, walk, delta);
+            return;
+        }
+
         walk.time += delta / this.frameTime;
         if(walk.time >= walk.duration) {
-            penguin.setX(walk.x);
-            penguin.setY(walk.y);
-            this.cancelMovement(penguin);
             this.arrive(penguin, walk);
-
             return;
         }
 
@@ -92,7 +99,18 @@ export default class MovementManager {
         penguin.setY(Math.round(walk.startY + (walk.y - walk.startY) * progress));
     }
 
+    skate(penguin, walk, delta) {
+        const walkSpeed = this.speed * 1000 / this.frameTime;
+        if(this.skating.move(penguin, walk, delta, walkSpeed)) {
+            this.arrive(penguin, walk);
+        }
+    }
+
     arrive(penguin, walk) {
+        penguin.setX(walk.x);
+        penguin.setY(walk.y);
+        this.cancelMovement(penguin);
+
         if(walk.onArrive != null) {
             walk.onArrive();
             return;

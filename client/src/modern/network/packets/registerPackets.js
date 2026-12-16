@@ -13,6 +13,7 @@ import { receiveDisconnectPacket } from "./world/disconnectPacket.js";
 import { receiveUpdateClothingPacket } from "./penguin/updateClothingPacket.js";
 import { receiveUpdateWaddlePacket, WADDLE_QUEUES } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
+import { receivePuckPacket } from "./world/puckPacket.js";
 import { receiveJoinRoomPacket } from "./world/joinRoomPacket.js";
 import { receiveJoinServerPacket } from "./world/joinServerPacket.js";
 import { receiveBannedMessagePacket } from "./world/bannedMessagePacket.js";
@@ -40,7 +41,8 @@ const TOPIC_PACKETS = [
     [packets.CLIENT_LEAVE_ROOM, receiveLeaveRoomPacket],
     [packets.CLIENT_UPDATE_CLOTHING, receiveUpdateClothingPacket],
     [packets.CLIENT_UPDATE_WADDLE, receiveUpdateWaddlePacket],
-    [packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket]
+    [packets.CLIENT_UPDATE_TABLE, receiveUpdateTablePacket],
+    [packets.CLIENT_PUCK_MOVE, receivePuckPacket]
 ];
 
 const USER_PACKETS = {
@@ -73,6 +75,7 @@ const USER_PACKETS = {
     ...PUFFLE_QUEUES,
     ...RAINBOW_PUFFLE_QUEST_QUEUES,
     ...WADDLE_QUEUES,
+    "get_puck": receivePuckPacket,
     ...TABLE_QUEUES,
     ...GAME_QUEUES
 };

@@ -13,6 +13,7 @@ public class Room {
     private final boolean available;
     private final int[] spawn;
     private final List<int[]> doorSpawns;
+    private volatile Puck puck;
 
     public Room(String roomName, String displayName, boolean available, int[] spawn, List<int[]> doorSpawns) {
         this.roomName = roomName;
@@ -46,6 +47,14 @@ public class Room {
         }
 
         return spawn;
+    }
+
+    public Puck getPuck() {
+        return puck;
+    }
+
+    public void setPuck(Puck puck) {
+        this.puck = puck;
     }
 
     public void addPlayer(Player player) {

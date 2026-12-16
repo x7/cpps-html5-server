@@ -3,6 +3,8 @@ import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap } from '../roomSceneHelper.js';
 import { SCENE_CATALOG_SPORT, SCENE_ROOM_ICE_RINK, SCENE_ROOM_SNOW_FORTS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
+import { HockeyGame } from '../../../../../../shared/game/hockey/hockeyGame.js';
+import { sendGetPuckPacket, sendPuckMovePacket } from '../../../../../network/packets/world/puckPacket.js';
 
 export class IceRinkScene extends RoomScene {
 	constructor() {
@@ -11,6 +13,7 @@ export class IceRinkScene extends RoomScene {
 
 	init(data) {
 		super.init(data);
+		this.hockeyGame = null;
 	}
 
 	preloadContent() {
@@ -564,5 +567,19 @@ export class IceRinkScene extends RoomScene {
 		// All interactive events end here
 
 		super.createContent(780, 560);
+
+		this.hockeyGame = new HockeyGame(this, {
+			puck: rinkPuck,
+			corners: [rinkP0, rinkP1, rinkP2, rinkP3, rinkP4, rinkP5, rinkP6, rinkP7, rinkP8, rinkP9, rinkP10, rinkP11],
+			leftNet: rinkNetBlockLeft,
+			rightNet: rinkNetBlockRight,
+			boundingBox: rinkBoundingBox
+		}, sendPuckMovePacket);
+		sendGetPuckPacket();
+	}
+
+	update(time, delta) {
+		super.update();
+		this.hockeyGame?.update(delta);
 	}
 }
