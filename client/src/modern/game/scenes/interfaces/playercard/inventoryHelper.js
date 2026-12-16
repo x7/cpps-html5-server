@@ -2,7 +2,10 @@ import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper"
 import { INVENTORY_GRID, INVENTORY_AWARD_TYPES, INVENTORY_TYPE_SLOTS, INVENTORY_TYPES } from "./playerCardData";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { loadClothingTexture } from "../../../../../shared/game/penguin/clothingHelper.js";
+import { addLoadingSpinner } from "../../../../../shared/game/scenes/loadingSpinner.js";
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
+
+const LOADING_SPINNER = { texture: "load", frame: "load/spinner0001", animation: "load_spinner_animation" };
 
 export function createInventoryGrid(scene, parent) {
     scene.inventoryGrid = scene.add.container(0, 0);
@@ -90,7 +93,10 @@ function addInventorySlot(scene, index, item) {
 
 function addInventoryIcon(scene, slot, itemId) {
     const key = `icons_${itemId}`;
+    const spinner = scene.textures.exists(key) ? null : addLoadingSpinner(scene, scene.inventoryGrid, slot.x, slot.y, LOADING_SPINNER);
+
     loadClothingTexture(scene, key, `assets/clothing/icons/${itemId}.json`, "assets/clothing/icons", () => {
+        spinner?.destroy();
         if(!slot.active) {
             return;
         }

@@ -1,4 +1,5 @@
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
+import { addLoadingSpinner } from '../../../../../shared/game/scenes/loadingSpinner.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { loadItemIcon } from '../../../penguin/penguinClothing.js';
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
@@ -9,6 +10,7 @@ const COLUMNS = 3;
 const ITEMS_PER_PAGE = 12;
 const SLOT_SPACING = 132;
 const SLOT_SIZE = 124;
+const LOADING_SPINNER = { texture: "loading", frame: "loading/spinner0001", animation: "loading_spinner_play" };
 
 const ITEM_TYPES = {
     1: "head",
@@ -102,12 +104,18 @@ function addInventorySlot(scene, position, item) {
 }
 
 function addInventoryIcon(scene, slot, itemId) {
+    const key = `icons_${itemId}`;
+    const x = slot.x + SLOT_SIZE / 2;
+    const y = slot.y + SLOT_SIZE / 2;
+    const spinner = scene.textures.exists(key) ? null : addLoadingSpinner(scene, scene.inventoryGrid, x, y, LOADING_SPINNER);
+
     loadItemIcon(scene, itemId, () => {
+        spinner?.destroy();
         if(!slot.active) {
             return;
         }
 
-        const icon = scene.add.image(slot.x + SLOT_SIZE / 2, slot.y + SLOT_SIZE / 2, `icons_${itemId}`, `icons/${itemId}`);
+        const icon = scene.add.image(x, y, key, `icons/${itemId}`);
         scene.inventoryGrid.add(icon);
     });
 }
