@@ -218,6 +218,28 @@ npm run dev</code></pre>
                     <tr><td><code>from_address</code>, <code>from_name</code></td><td>Who the email comes from. Most providers make you verify this address first.</td></tr>
                     <tr><td><code>site_url</code></td><td>Your website, used for the link in the email.</td></tr>
                 </table>
+                <h3>Setting it up with Resend</h3>
+                <p>You need your own domain. Other providers work the same way, only the login details are different.</p>
+                <ol>
+                    <li>Make an account on <a href="https://resend.com">resend.com</a> and add your domain.</li>
+                    <li>Copy the DNS records it shows you to wherever your domain's DNS is, like Cloudflare. Wait until Resend says the domain is verified.</li>
+                    <li>Go to API Keys and create one with sending access. You only see it once, so copy it.</li>
+                    <li>Open <code>config.json</code> on your server. Fill in <code>email</code> under <code>production</code>, with the API key as the password:
+                        <pre><code>"email": {
+    "host": "smtp.resend.com",
+    "port": 587,
+    "username": "resend",
+    "password": "your API key",
+    "from_address": "noreply@example.com",
+    "from_name": "Club Penguin",
+    "site_url": "https://example.com"
+}</code></pre>
+                        The username is the word <code>resend</code>. Use your own domain in <code>from_address</code> and <code>site_url</code>.</li>
+                    <li>Restart the server. The log should say <code>Connected to the email provider smtp.resend.com</code>.</li>
+                    <li>Create a penguin with your own email and click the link. Check your spam folder if it doesn't show up.</li>
+                </ol>
+                <p class="note">The API key is a password. Don't push a <code>config.json</code> with your key in it to GitHub.</p>
+
                 <p>The server tests the login when it starts and tells you in the log if it fails.</p>
                 <p>If <code>site_url</code> is <code>localhost</code>, or the email settings aren't filled in, no email is sent and new penguins can play straight away.</p>
 
