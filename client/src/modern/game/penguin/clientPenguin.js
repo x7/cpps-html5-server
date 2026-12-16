@@ -12,6 +12,8 @@ export class ClientPenguin extends Penguin {
         this.currentRoom = null;
         this.movementLocked = false;
         this.coins = 0;
+        this.epfMedals = 0;
+        this.epfCareerMedals = 0;
         this.age = 0;
         this.moderator = false;
         this.usernameVerified = true;
@@ -24,8 +26,6 @@ export class ClientPenguin extends Penguin {
         this.maxBuddies = 100;
         this.musicMuted = false;
         this.soundMuted = false;
-        this.epfMedals = 0;
-        this.epfCareerMedals = 0;
     }
 
     getId() {
@@ -113,6 +113,11 @@ export class ClientPenguin extends Penguin {
 
     getEpfMedals() {
         return this.epfMedals;
+    }
+
+    setEpfMedals(medals, careerMedals) {
+        this.epfMedals = medals;
+        this.epfCareerMedals = careerMedals;
     }
 
     getEpfCareerMedals() {

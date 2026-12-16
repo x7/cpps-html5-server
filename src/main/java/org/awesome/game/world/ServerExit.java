@@ -5,6 +5,7 @@ import org.awesome.game.cardjitsu.CardMatchmaking;
 import org.awesome.game.cardjitsu.SenseiVisits;
 import org.awesome.game.cardjitsu.fire.FireManager;
 import org.awesome.game.minigames.MinigameManager;
+import org.awesome.game.spydrills.SpyDrills;
 import org.awesome.game.tables.TableManager;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.websocket.Messenger;
@@ -31,6 +32,7 @@ public class ServerExit {
         CardJitsuManager.leave(world, username);
         FireManager.leave(world, username);
         MinigameManager.forget(world, username);
+        SpyDrills.forget(world, username);
         CardMatchmaking.leave(server, username);
         SenseiVisits.end(world, username);
 

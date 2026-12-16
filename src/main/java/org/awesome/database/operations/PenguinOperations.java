@@ -112,5 +112,17 @@ public class PenguinOperations {
         return Query.getInt(schema, "UPDATE penguins SET coins = coins - ? WHERE id = ? AND coins >= ? RETURNING coins", -1, cost, userId, cost);
     }
 
+    public static int getEpfMedals(String schema, int userId) {
+        return Query.getInt(schema, "SELECT epf_medals FROM penguins WHERE id = ?", 0, userId);
+    }
+
+    public static int getEpfCareerMedals(String schema, int userId) {
+        return Query.getInt(schema, "SELECT epf_career_medals FROM penguins WHERE id = ?", 0, userId);
+    }
+
+    public static void addEpfMedals(String schema, int userId, int amount) {
+        Query.update(schema, "UPDATE penguins SET epf_medals = epf_medals + ?, epf_career_medals = epf_career_medals + ? WHERE id = ?", amount, amount, userId);
+    }
+
     // TODO: getPenguinById, updatePenguin, deletePenguin and getAllPenguins
 }

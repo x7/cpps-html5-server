@@ -168,6 +168,8 @@ public class JoinRoomPacket implements PacketHandler {
         roomData.put("roomDisplayName", room.getDisplayName());
         roomData.put("penguin", createPenguinInfo(penguin));
         roomData.put("coins", penguin.getCoins());
+        roomData.put("epfMedals", PenguinOperations.getEpfMedals(packet.schema(), penguin.getId()));
+        roomData.put("epfCareerMedals", PenguinOperations.getEpfCareerMedals(packet.schema(), penguin.getId()));
         roomData.put("users", room.getPlayers().stream().filter(otherPlayer -> otherPlayer != player).toList());
         if(RoomManager.isPlayerRoom(room.getRoomName())) {
             addPlayerRoomData(packet.world(), room.getRoomName(), roomData);

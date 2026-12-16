@@ -1,0 +1,47 @@
+{
+    "laser": {
+        "button": "laserTowerBtn",
+        "icon": "createLaserTower",
+        "price": "laserTowerCost",
+        "view": "LaserTowerView",
+        "sound": "laserShoot",
+        "cost": 50,
+        "levels": [
+            { "damage": 1, "range": 72, "reload": 500 },
+            { "damage": 4, "range": 84, "reload": 500 },
+            { "damage": 8, "range": 96, "reload": 500 }
+        ]
+    },
+    "rocket": {
+        "button": "rocketTowerBtn",
+        "icon": "createRocketTower",
+        "price": "rocketTowerCost",
+        "view": "RocketTowerView",
+        "sound": "rocketShoot",
+        "cost": 125,
+        "levels": [
+            { "damage": 8, "range": 180, "reload": 2500 },
+            { "damage": 10, "range": 200, "reload": 1750 },
+            { "damage": 12, "range": 220, "reload": 1000 }
+        ]
+    },
+    "snowball": {
+        "button": "snowballTowerBtn",
+        "icon": "createSnowballTower",
+        "price": "snowballTowerCost",
+        "view": "SnowballTowerView",
+        "sound": "snowballShoot",
+        "cost": 200,
+        "levels": [
+            { "damage": 40, "range": 72, "reload": 4000 },
+            { "damage": 70, "range": 72, "reload": 3500 },
+            { "damage": 90, "range": 72, "reload": 3000 }
+        ]
+    },
+    "upgrade": {
+        "button": "upgradeTowerBtn",
+        "icon": "createUpgrade",
+        "price": "upgradeTowerCost",
+        "cost": 500
+    }
+}

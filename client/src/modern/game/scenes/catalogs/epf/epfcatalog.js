@@ -48,11 +48,11 @@ export class EpfCatalogScene extends BaseScene {
 		// epfMedals
 		const epfMedals = this.add.text(1015, 125, String(client.getEpfMedals()), { fontFamily: "cpRasterGothTwentyEightCndBold", fontSize: "87px", color: "#7eecde" });
 
-		// epfCareerMedals
-		const epfCareerMedals = this.add.text(737, 780, String(client.getEpfCareerMedals()), { fontFamily: "cpRasterGothTwentyEightCndBold", fontSize: "47px", color: "#1c2a28" });
-
 		// epfPages
 		const epfPages = createPages(this);
+
+		// epfCareerMedals
+		const epfCareerMedals = this.add.text(737, 780, String(client.getEpfCareerMedals()), { fontFamily: "cpRasterGothTwentyEightCndBold", fontSize: "47px", color: "#1c2a28" });
 
 		// epfScrollBar
 		const epfScrollBar = this.add.image(1281, SCROLL_TOP, "epf", "epf_bar");

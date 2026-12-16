@@ -36,6 +36,10 @@ export function startMinigame(scene) {
     minigames.start(scene);
 }
 
+export function leaveMinigame(scene) {
+    minigames.leave(scene);
+}
+
 export function endMinigame(scene, score, exitRoom = null) {
     minigames.end(scene, score, exitRoom);
 }

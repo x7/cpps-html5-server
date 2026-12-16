@@ -1,0 +1,3246 @@
+{
+    "tutorial": {
+        "board": "TutorialLevelView",
+        "path": [
+            [756.5, 268.45],
+            [608.5, 268.45],
+            [608.5, 141.45],
+            [355.5, 141.45],
+            [355.5, 265.45],
+            [151.5, 265.45]
+        ],
+        "buildSpots": [
+            [630.5, 294],
+            [420, 168],
+            [546, 168],
+            [504, 168],
+            [462, 168],
+            [378, 168],
+            [588, 294],
+            [210, 210],
+            [294, 210],
+            [252, 210],
+            [168, 210],
+            [336, 84],
+            [420, 294],
+            [252, 294],
+            [378, 294],
+            [336, 294],
+            [294, 294],
+            [210, 294],
+            [420, 84],
+            [546, 84],
+            [504, 84],
+            [462, 84],
+            [378, 84]
+        ],
+        "story": [
+            {
+                "speaker": "gary_calm",
+                "text": "Hello Agent. Welcome to the System Defender Training Program.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Your task is simple: build cannons to destroy enemy bots. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "At the top left of your screen are your cannons and gears.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Reds shoot fast... ",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Yellows have long range... ",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Purples are slow but powerful...",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Gears are used to upgrade your cannons. ",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "To build a cannon - click on it, then click where you want it to go. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Take note: you can only build cannons on glowing socket-squares.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "You need energy to build cannons. To get energy, you must destroy bots.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "When enemy bots are approaching, they'll first appear on your scanner.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "There are three kinds of enemy bots: ",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Red bots attack in large groups...",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Yellow bots are fast... ",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "And purple bots can take lots of damage. ",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 3, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 1, "speed": 5, "count": 1 },
+                    { "type": "purple", "health": 6, "speed": 2, "count": 1 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 9000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Watch out for enemy Boss bots too. They're much stronger than normal bots.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 9, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 9000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Sometimes, when you destroy a Boss bot, it will drop a gear. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "That covers everything. Remember, in an emergency, you won't be alone...",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_cocky",
+                "text": "That's right. We'll be here to watch your back. ",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Ready for the real thing? Try the advanced Elite Training Programs.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "director",
+                "text": "And remember - an emergency can happen at any time. Be ready, Agent.",
+                "duration": 7500,
+                "nextAfter": 8000
+            }
+        ]
+    },
+    "level1": {
+        "board": "Level1View",
+        "path": [
+            [756.45, 351.45],
+            [566.45, 351.45],
+            [566.45, 311.45],
+            [440.45, 311.45],
+            [440.45, 351.45],
+            [313.45, 351.45],
+            [313.45, 311.45],
+            [188.45, 311.45],
+            [188.45, 348.45],
+            [105.45, 348.45],
+            [105.45, 140.45],
+            [189.45, 140.45],
+            [189.45, 181.45],
+            [314.45, 181.45],
+            [314.45, 141.45],
+            [439.45, 141.45],
+            [439.45, 183.45],
+            [616.45, 183.45]
+        ],
+        "buildSpots": [
+            [391.8, 177.6],
+            [139.65, 260.7],
+            [138.5, 306],
+            [137.75, 177.6],
+            [95.85, 389.45],
+            [643.45, 388.5],
+            [683.55, 388.6],
+            [559.4, 138.1],
+            [559.65, 389.45],
+            [352.2, 389.85],
+            [395.25, 389.85],
+            [436.2, 389.85],
+            [349.2, 303.75],
+            [390.15, 303.75],
+            [516.9, 347.45],
+            [474.75, 347.45],
+            [602.4, 304.7],
+            [349.35, 177.6],
+            [348.8, 98.1],
+            [391.8, 97.35],
+            [434.25, 219.65],
+            [435, 263.4],
+            [558.6, 218.9],
+            [518.35, 219.65],
+            [519.1, 263.4],
+            [182.95, 220.9],
+            [516.1, 137.35],
+            [55.35, 347.85],
+            [223.75, 347.1],
+            [226, 389.85],
+            [264.7, 347.1],
+            [266.95, 389.85],
+            [55.45, 303.75],
+            [55.35, 221.15],
+            [55.35, 177.6],
+            [477, 263.4],
+            [182.95, 96.15],
+            [223, 138.35],
+            [140.8, 96.15],
+            [263.95, 138.35]
+        ],
+        "story": [
+            {
+                "speaker": "rookie_suprised",
+                "text": "Oh no! Oh bad! Oh bad bad bad!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_suprised",
+                "text": "Agent, you're just in time. We're under attack! Build defense cannons, quick!",
+                "duration": 6500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 5, "speed": 2, "count": 8 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 20000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "Who's behind this?",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "Umm... I am.",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "There were these bugs in G's Lab, and I let them out.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_suprised",
+                "text": "What! Why would you do that?!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "I thought the jar said 'Computer HUGS'...",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 8, "speed": 3, "count": 20 }
+                ],
+                "spawnDelay": 1750,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 7, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 15, "speed": 1, "count": 3 }
+                ],
+                "spawnDelay": 4000,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 6, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 800,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 20, "speed": 1, "count": 3 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 8 }
+                ],
+                "spawnDelay": 800,
+                "nextAfter": 24000
+            },
+            {
+                "speaker": "redbug",
+                "text": "MUST ATTACK EPF! MUST DELETE IMPORTANT FILES!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "They must be after my collection of fish recipes!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "This doesn't look good. I'm picking up multiple red bots.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Build red cannons - they're your best option.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "redbug",
+                "text": "DESTROY! DESTROY!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 8, "speed": 3, "count": 30 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 6, "speed": 4, "count": 5 }
+                ],
+                "spawnDelay": 5000,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 20, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 5000,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 8, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 60, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 24000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "Good work everyone!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "We're not out of the woods yet. I'm detecting more enemies.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "orangebug",
+                "text": "ATTACK EPF SERVERS! OPERATION: SPAM!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "Yuck - I hate spam!",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "I'm detecting LOTS of incoming yellow bots!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "The long range yellow cannons will work best.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 6, "speed": 5, "count": 15 }
+                ],
+                "spawnDelay": 250,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 18, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 20 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 10, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 250,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 100, "speed": 5, "count": 1 }
+                ],
+                "spawnDelay": 250,
+                "nextAfter": 24000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "That's it - we did it! No more bots!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "purplebug",
+                "text": "ATTACK SYSTEM! ATTACK SYSTEM!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "I mean - look out! More enemies!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "purplebug",
+                "text": "DESTROY EPF DATA MAINFRAME! TERMINATE CONNECTIONS!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "Get ready. I'm detecting a swarm of purple bots.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "purplebug",
+                "text": "404! SYSTEM NOT FOUND! RESTART COMPUTER!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 50, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 12, "speed": 1, "count": 20 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 26, "speed": 2, "count": 10 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 15, "speed": 3, "count": 6 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 7500
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 500, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 2500,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 50, "speed": 1, "count": 10 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 61000
+            },
+            {
+                "speaker": "jetpack_cocky",
+                "text": "Nice work. Those bugs won't be bothering US again.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "Phew, that was a close call!",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Rookie - you need to be more careful in the future.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "You said it. I don't even WANT a computer hug anymore.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "From now on I get my hugs from puffles and trees.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_suprised",
+                "text": "Umm... Good...",
+                "duration": 5500,
+                "nextAfter": 6000
+            }
+        ]
+    },
+    "level2": {
+        "board": "Level2View",
+        "path": [
+            [745.5, 274.45],
+            [604.5, 274.45],
+            [604.5, 154.45],
+            [354.5, 154.45],
+            [354.5, 274.45],
+            [158.5, 274.45]
+        ],
+        "buildSpots": [
+            [638.85, 298.2],
+            [596.85, 298.2],
+            [218.85, 214.2],
+            [302.85, 214.2],
+            [260.85, 214.2],
+            [176.85, 214.2],
+            [344.85, 88.2],
+            [428.85, 298.2],
+            [260.85, 298.2],
+            [386.85, 298.2],
+            [344.85, 298.2],
+            [302.85, 298.2],
+            [218.85, 298.2],
+            [428.85, 172.2],
+            [554.85, 172.2],
+            [512.85, 172.2],
+            [470.85, 172.2],
+            [386.85, 172.2]
+        ],
+        "story": [
+            {
+                "speaker": "gary_suprised",
+                "text": "Agents - you're just in time. Someone is attacking the EPF mainframe.",
+                "duration": 7500,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 1, "speed": 2, "count": 1 }
+                ],
+                "spawnDelay": 100,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_suprised",
+                "text": "Quick! Build some defense cannons!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 2, "speed": 4, "count": 2 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_steely",
+                "text": "The system is picking up an enemy signal...",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "MWAHAHA! Look alive, Elite Penguin FOOLS. I'm back!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "Herbert?! What are YOU doing here?",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "Didn't you learn your lesson the last time we defeated you?",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "Think again Elite Penguin Failures! My plans to warm up the island WILL continue.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "But first... I must remove YOU from the equation.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 9, "speed": 3, "count": 5 }
+                ],
+                "spawnDelay": 1800,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 4, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 9000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 9, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 1800,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 4, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 1200,
+                "nextAfter": 9000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 12, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 1800,
+                "nextAfter": 22000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Defenses holding.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "HMPH! That was just a warm up!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "Why are you so obsessed with warming things up?",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Klutzy! Send in the next waves!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_steely",
+                "text": "I'm picking up a lot of incoming yellow bots.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "They're fast bots - built for speed. Make sure you have yellow cannons!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "See if you can survive THIS!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 7, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 1200,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 650,
+                "nextAfter": 4000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 9, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 450,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 10, "speed": 5, "count": 1 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 10, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 10, "speed": 6, "count": 5 }
+                ],
+                "spawnDelay": 450,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 9, "speed": 5, "count": 20 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 16000
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "You know, those bots are kind of cute.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "Stay focused Rookie! We can't let our guard down.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Laugh while you can fools. I've upgraded these next bots.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Klutzy, send in the next wave of bots!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "klutzy_suprised",
+                "text": "Click clickety click!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 10, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 3000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 130, "speed": 2, "count": 1 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 10, "speed": 3, "count": 20 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 15, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 450,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 200, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 0,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 15, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 450,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 20, "speed": 2, "count": 8 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 15000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 18, "speed": 3, "count": 15 }
+                ],
+                "spawnDelay": 900,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 150, "speed": 1, "count": 4 }
+                ],
+                "spawnDelay": 1200,
+                "nextAfter": 15000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "Good work agents! Keep it up.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Enough games! This time I'm sending in my heavy bots.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Your cannons are no match for their armor!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "Klutzy! Send in the next wave of bots!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "Load up on purple cannons. They'll help blast through that armor!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 120, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 75, "speed": 2, "count": 5 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 100, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 100,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 20, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 350,
+                "nextAfter": 12000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 150, "speed": 1, "count": 10 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 20000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 75, "speed": 1, "count": 10 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 150, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 100,
+                "nextAfter": 15000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 100, "speed": 1, "count": 5 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 12000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 250, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 100, "speed": 5, "count": 1 }
+                ],
+                "spawnDelay": 100,
+                "nextAfter": 10000
+            },
+            {
+                "speaker": "jetpack_cocky",
+                "text": "I'm not picking up any more bots. I think we've got Herbert on the run!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Not so fast, you fowl fools! I've got a surprise up my sleeve!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "But you haven't got any sleeves...",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Silence! Anyway, prepare yourselves... FOR MY BOSS BOTS!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "Red alert! Those Boss Bots will cause significant damage.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "Attack!",
+                "duration": 6000,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 200, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 200, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 200, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 1000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "Hey, look over here! HAHAHA! Am I distracting you?",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "Keep focused. Stay on target!",
+                "duration": 6000,
+                "nextAfter": 9000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Make sure to grab those gears, to upgrade your cannons.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "HA! Just when you think you've got things under control...",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "Klutzy! Send in the next Boss!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_steely",
+                "text": "You won't get away with this Herbert!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "Save your breath! Victory will be mine!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 750, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 0,
+                "nextAfter": 23000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "Great job! There's no way Herbert can win now!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "That's what you think! Klutzy, the time has come! Send in...",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "THE CENTIPEDE OF DOOM!!!!!!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "Incoming! Brace for impact!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 7, "speed": 4, "count": 50 }
+                ],
+                "spawnDelay": 100,
+                "nextAfter": 1000
+            },
+            {
+                "speaker": "jetpack_suprised",
+                "text": "It's all up to you!",
+                "duration": 7500,
+                "nextAfter": 25000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "NOOOOOOOOOOO!!!!!!!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "klutzy_suprised",
+                "text": "Cliiiiiiiiiiiiiiiiiiiick!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "You did it Agent! You defeated Herbert!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "You may have won this round. But next time, victory WILL BE MINE!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_steely",
+                "text": "Run while you can Herbert. The EPF WILL track you down.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "We'll see about that. ",
+                "duration": 6000,
+                "nextAfter": 6500
+            },
+            {
+                "speaker": "herbert_worried",
+                "text": "But for now... let's get out of here Klutzy!",
+                "duration": 7500,
+                "nextAfter": 10000
+            }
+        ]
+    },
+    "level3": {
+        "board": "Level3View",
+        "path": [
+            [745.45, 357.45],
+            [105.45, 357.45],
+            [105.45, 148.45],
+            [315.45, 148.45],
+            [315.45, 228.45],
+            [440.45, 228.45],
+            [440.45, 105.45],
+            [608.45, 106.45],
+            [608.45, 222.45]
+        ],
+        "buildSpots": [
+            [260.85, 214.2],
+            [134.85, 256.2],
+            [470.85, 172.2],
+            [428.85, 382.2],
+            [596.85, 382.2],
+            [554.85, 382.2],
+            [512.85, 382.2],
+            [470.85, 382.2],
+            [302.85, 298.2],
+            [218.85, 298.2],
+            [134.85, 298.2],
+            [176.85, 172.2],
+            [260.85, 172.2],
+            [428.85, 256.2],
+            [386.85, 256.2],
+            [344.85, 256.2],
+            [302.85, 256.2],
+            [386.85, 130.2],
+            [386.85, 172.2],
+            [344.85, 130.2],
+            [344.85, 172.2]
+        ],
+        "story": [
+            {
+                "speaker": "rookie_neutral",
+                "text": "Hey what's up? G and I are fixing an important EPF computer system.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Well, actually, we're repairing the coffee machine. But it IS important.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "Hey G? What does this flashing light mean?",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "Wait a second... that's the enemy scanner. We're under attack!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "Gadzooks! Someone call the EPF!!",
+                "duration": 4000,
+                "nextAfter": 4500
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "Wait - that's us!",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 1, "speed": 3, "count": 3 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 12000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "Enemy signal detected!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "klutzy_calm",
+                "text": "Click clickety click!  =D",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "Klutzy? What are you doing here? Where's Herbert?",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "klutzy_calm",
+                "text": "Click ka-click click! ^_^",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "No time to investigate - focus on defending the system!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "red", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "purple", "health": 10, "speed": 3, "count": 1 },
+                    { "type": "yellow", "health": 10, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 1100,
+                "nextAfter": 50000
+            },
+            {
+                "speaker": "klutzy_calm",
+                "text": "Click! Click-click! =P",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_steely",
+                "text": "Klutzy! As an agent of the EPF, I order you to stop!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "klutzy_suprised",
+                "text": "Clicky click???? o_O",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "Ah! Diplomatic talks have failed! Prepare defenses!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 15, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 50, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 9, "speed": 1, "count": 15 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 100, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 8000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 5, "speed": 4, "count": 25 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 50, "speed": 6, "count": 1 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 15000
+            },
+            {
+                "speaker": "klutzy_worried",
+                "text": "CLICK!!! >: p",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "Wait a second - I think I understood that 'click'...",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Rookie, are you certain?",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "Yeah - I think he said 'This game is too hard'.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "He thinks he's playing a game!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "He must be mistaking Herbert's computer for an arcade.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "klutzy_suprised",
+                "text": "Ka-clickty click! >:D",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "Wait here! I'm going to get my typewriter!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 15, "speed": 6, "count": 5 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 2000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 10, "speed": 6, "count": 30 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 9000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 50, "speed": 6, "count": 1 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 1000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 25, "speed": 6, "count": 8 },
+                    { "type": "yellow", "health": 8, "speed": 6, "count": 15 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 25, "speed": 7, "count": 1 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 15000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "*GASP* I'm back... *WHEEZE* Got typewriter...",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "Rookie, simulating crab speech is nearly impossible!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_steely",
+                "text": "I've got to try!",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "*Click* *click* *click!*",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "klutzy_suprised",
+                "text": "Click-a-click?????? o_O",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 15, "speed": 2, "count": 50 }
+                ],
+                "spawnDelay": 0,
+                "nextAfter": 60000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "*Click* *click* *click!*",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "klutzy_suprised",
+                "text": "CLICK CLICK!!!! O_O",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "He retreated! No further enemies detected. Well done agents!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "What did you say to him Rookie?",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "rookie_neutral",
+                "text": "Well, either I said 'Hey! This isn't a game...'",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "Or 'We are armed with garlic and butter.'",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "Astounding! When did you start learning crab speech?",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "rookie_cocky",
+                "text": "I don't know - it just sort of clicked with me.",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "=P",
+                "duration": 3500,
+                "nextAfter": 4000
+            }
+        ]
+    },
+    "level4": {
+        "board": "Level4View",
+        "path": [
+            [-15.45, 351.45],
+            [108.45, 351.45],
+            [108.45, 151.45],
+            [230.45, 151.45],
+            [230.45, 356.45],
+            [358.45, 356.45],
+            [358.45, 149.45],
+            [484.45, 149.45],
+            [484.45, 354.45],
+            [610.45, 354.45],
+            [610.45, 210.45]
+        ],
+        "buildSpots": [
+            [428.85, 298.2],
+            [302.85, 214.2],
+            [260.85, 298.2],
+            [428.85, 88.2],
+            [386.85, 88.2],
+            [638.85, 256.2],
+            [638.85, 298.2],
+            [512.85, 298.2],
+            [554.85, 298.2],
+            [50.85, 298.2],
+            [134.85, 172.2],
+            [596.85, 382.2],
+            [554.85, 382.2],
+            [512.85, 382.2],
+            [470.85, 382.2],
+            [302.85, 298.2],
+            [260.85, 256.2],
+            [134.85, 298.2],
+            [176.85, 172.2],
+            [260.85, 214.2],
+            [428.85, 256.2],
+            [386.85, 256.2],
+            [386.85, 298.2],
+            [302.85, 256.2],
+            [428.85, 172.2],
+            [428.85, 214.2],
+            [386.85, 172.2],
+            [386.85, 214.2]
+        ],
+        "story": [
+            {
+                "speaker": "gary_suprised",
+                "text": "Red alert! The EPF mainframe is under attack.",
+                "duration": 8500,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 4, "speed": 3, "count": 12 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 3000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 4, "speed": 5, "count": 2 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "dot_steely",
+                "text": "I'm detecting multiple enemy signals.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_steely",
+                "text": "Who are you? Identify yourselves!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetbot_calm",
+                "text": "Surprise attack - failed.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "wheelbot_calm",
+                "text": "Switching to speed attack.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "snowbot_calm",
+                "text": "Affirmative. Holding back purple bots.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "The Test Bots? Here? That's impossible!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "We destroyed them after they attacked the island in 2008!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "dot_suprised",
+                "text": "No time to catch up on old times - incoming!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 6, "speed": 5, "count": 20 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 10, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 8 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 20, "speed": 5, "count": 1 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 9, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 450,
+                "nextAfter": 15000
+            },
+            {
+                "speaker": "wheelbot_calm",
+                "text": "Speed attack failed. Yellow bots under construction.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetbot_calm",
+                "text": "Red bot construction complete.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_steely",
+                "text": "Hmm... Each Test Bot controls a certain bot color...",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "snowbot_calm",
+                "text": "Activating purple bots. Attack with red bots. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetbot_calm",
+                "text": "Affirmative. Launching dual attack. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_steely",
+                "text": "Boss Bots detected - stay sharp!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 10, "speed": 2, "count": 25 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 40, "speed": 1, "count": 10 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 50, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 7000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 60, "speed": 1, "count": 5 }
+                ],
+                "spawnDelay": 5000,
+                "nextAfter": 7000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 15, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 8000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 30, "speed": 3, "count": 3 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 55000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "snowbot_calm",
+                "text": "Dual attack failed. Bots depleted.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "wheelbot_calm",
+                "text": "Yellow bots complete. Suggesting Boss Bot attack wave. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetbot_calm",
+                "text": "Affirmative. Launching attack. Code name: Triple-attack.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_suprised",
+                "text": "They're all attacking at the same time!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "I'm trying to find a way to disconnect the Test Bots.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "I need time. Our defenses MUST hold. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 50, "speed": 3, "count": 20 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 180, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 50, "speed": 4, "count": 8 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 7000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 120, "speed": 2, "count": 3 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 110, "speed": 3, "count": 5 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 65, "speed": 5, "count": 1 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 30000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "dot_cocky",
+                "text": "Yeah! Defenses holding - nice work!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "snowbot_calm",
+                "text": "Boss attack failed. Scanning options. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetbot_calm",
+                "text": "Suggestion: overwhelm EPF with all available bots. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "wheelbot_calm",
+                "text": "Affirmative. Launching attack. Code name: Demolition.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_suprised",
+                "text": "Oh no... I'm detecting a huge enemy wave...",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_suprised",
+                "text": "G! I think we may be in trouble...",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "Hold strong agents! I need only a few more moments!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_cocky",
+                "text": "You heard G - let's show these bots who's boss!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 60, "speed": 3, "count": 20 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 40, "speed": 4, "count": 20 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 9000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 80, "speed": 2, "count": 20 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 2000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 40, "speed": 4, "count": 10 }
+                ],
+                "spawnDelay": 950,
+                "nextAfter": 9000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 75, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 9000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 2000, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 100000
+            },
+            {
+                "speaker": "jetbot_mal",
+                "text": "ERROR! ERROR!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "wheelbot_mal",
+                "text": "-multiple connections detected-",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "snowbot_mal",
+                "text": "-connection terminated-",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_calm",
+                "text": "We did it! Great job G!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "I only disconnected their signal. You did the hard part.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "Excellent work, everyone.",
+                "duration": 6500,
+                "nextAfter": 7000
+            }
+        ]
+    },
+    "level5": {
+        "board": "Level5View",
+        "path": [
+            [-12.55, 349.45],
+            [105.45, 349.45],
+            [105.45, 139.45],
+            [440.45, 139.45],
+            [440.45, 59.45],
+            [687.45, 59.45],
+            [687.45, 351.45],
+            [607.45, 351.45],
+            [607.45, 145.45],
+            [523.45, 145.45],
+            [523.45, 349.45],
+            [439.45, 349.45],
+            [439.45, 229.45],
+            [355.45, 229.45],
+            [355.45, 312.45],
+            [245.45, 312.45]
+        ],
+        "buildSpots": [
+            [134.85, 340.2],
+            [134.85, 256.2],
+            [134.85, 298.2],
+            [638.85, 88.2],
+            [386.85, 46.2],
+            [50.85, 256.2],
+            [218.85, 172.2],
+            [470.85, 298.2],
+            [302.85, 214.2],
+            [554.85, 298.2],
+            [428.85, 172.2],
+            [386.85, 88.2],
+            [638.85, 256.2],
+            [638.85, 298.2],
+            [554.85, 214.2],
+            [554.85, 172.2],
+            [50.85, 298.2],
+            [134.85, 172.2],
+            [596.85, 382.2],
+            [554.85, 382.2],
+            [512.85, 382.2],
+            [470.85, 382.2],
+            [386.85, 340.2],
+            [554.85, 256.2],
+            [554.85, 340.2],
+            [176.85, 172.2],
+            [386.85, 256.2],
+            [386.85, 298.2],
+            [302.85, 256.2],
+            [470.85, 214.2],
+            [470.85, 130.2],
+            [386.85, 172.2]
+        ],
+        "story": [
+            {
+                "speaker": "dot_steely",
+                "text": "I'm picking up a powerful enemy signal...",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "It... It looks familiar...",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "BZZZZZZK - Systems online. Begin Operation: Destroy Elite Penguin Force.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_suprised",
+                "text": "It's the Ultimate Protobot! But that's impossible!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_suprised",
+                "text": "We stopped it from wrecking the island over two years ago. It was destroyed!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_steely",
+                "text": "Red alert! All agents - battle stations!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "We're ready sir!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Lower your defenses and surrender. You cannot defeat me.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "We'll see about that! Bring it on, you bucket of bolts!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Commencing attack pattern Beta.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 9, "speed": 3, "count": 20 }
+                ],
+                "spawnDelay": 1600,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 4 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 25, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 9, "speed": 3, "count": 8 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 2000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 30, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 650,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 25, "speed": 1, "count": 3 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 27000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Defenses are holding.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "BZZZZK - error. Reloading battle systems.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Good work agents, keep it up.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Commencing attack pattern Gamma.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_steely",
+                "text": "Lots of fast enemies detected!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Make sure you have yellow cannons to deal with them!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 11, "speed": 5, "count": 30 }
+                ],
+                "spawnDelay": 650,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 30, "speed": 5, "count": 1 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 20, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 15, "speed": 5, "count": 20 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 13, "speed": 4, "count": 15 }
+                ],
+                "spawnDelay": 1300,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 250,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 200, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 35000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Defenses are still holding.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Scanning enemy defenses... Loading new attack pattern...",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "Agents! The Ultimate Protobot is learning from our defenses!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "That means we need to change up our strategies.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Loading complete. Commencing attack pattern Zeta.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_steely",
+                "text": "I'm picking up Boss Bot enemy signals! Get ready!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 60, "speed": 1, "count": 15 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 130, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 35, "speed": 2, "count": 25 }
+                ],
+                "spawnDelay": 1750,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 65, "speed": 2, "count": 3 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 25, "speed": 3, "count": 25 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 50, "speed": 3, "count": 4 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 50000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "dot_calm",
+                "text": "Great work. Grab those gears dropped by the Boss Bots!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Scanning enemy defenses... Multiple cannons detected. Upgrading armor.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "The Ultimate Protobot is making its bots stronger!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "You'll need to upgrade your cannons to keep up.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Armor upgrades complete. Commencing attack pattern Omicron.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_steely",
+                "text": "Here they come!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 35, "speed": 3, "count": 30 }
+                ],
+                "spawnDelay": 1750,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 15, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 160, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 3000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 125, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 3000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 125, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 75, "speed": 1, "count": 10 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 25, "speed": 5, "count": 10 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 75, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 45, "speed": 2, "count": 15 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 35, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 120, "speed": 3, "count": 4 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 50000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Scanning enemy defenses. Calculating final offensive pattern.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_suprised",
+                "text": "Final offensive pattern? Wait, that means...",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "The Ultimate Protobot has only been practicing!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Calculations complete. Surrender now. This is your final chance. ",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "No way! Elite Agents NEVER surrender!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "dot_steely",
+                "text": "We're not going down without a fight!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "We will protect Club Penguin at all costs.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_calm",
+                "text": "Commencing final attack pattern Omega. Prepare for destruction.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "director",
+                "text": "Good luck agents. The fate of the island rests on you.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "director",
+                "text": "Let this be our finest hour.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 125, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 90, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 200, "speed": 1, "count": 3 }
+                ],
+                "spawnDelay": 2500,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 125, "speed": 3, "count": 7 }
+                ],
+                "spawnDelay": 2500,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 155, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 340, "speed": 3, "count": 5 }
+                ],
+                "spawnDelay": 2500,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 195, "speed": 2, "count": 5 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 50000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 120, "speed": 3, "count": 15 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 50000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 100, "speed": 5, "count": 6 }
+                ],
+                "spawnDelay": 500,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 1000, "speed": 1, "count": 3 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 80000
+            },
+            {
+                "speaker": "protobot_mal",
+                "text": "BZZZZZZZK - ERROR - ERROR... WARNING - SYSTEM FAILURE.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "dot_cocky",
+                "text": "The Ultimate Protobot's forces are retreating!",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "jetpack_cocky",
+                "text": "Nice work everyone!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "protobot_mal",
+                "text": "Attention Elite Penguin Force: This defeat means nothing. I will return.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "director",
+                "text": "And we will be ready.",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "director",
+                "text": "Well done everyone. The island is safe for now. Thank you for your bravery.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "But who rebuilt the Protobot? We'll need a full investigation.",
+                "duration": 7500,
+                "nextAfter": 8000
+            },
+            {
+                "speaker": "director",
+                "text": "Indeed. Stay on alert agents. Be ready for anything.",
+                "duration": 7500,
+                "nextAfter": 8000
+            }
+        ]
+    },
+    "level6": {
+        "board": "Level6View",
+        "path": [
+            [-16.45, 274.45],
+            [145.45, 274.45],
+            [145.45, 358.45],
+            [440.45, 358.45],
+            [440.45, 148.45],
+            [593.45, 148.45]
+        ],
+        "buildSpots": [
+            [378, 167],
+            [504, 167],
+            [462, 167],
+            [462.5, 251.75],
+            [462.5, 335.75],
+            [168, 209],
+            [378, 293],
+            [210, 293],
+            [336, 293],
+            [294, 293],
+            [252, 293],
+            [168, 293],
+            [378, 83],
+            [504, 83],
+            [462, 83],
+            [420, 83]
+        ],
+        "story": [
+            {
+                "speaker": "gary_suprised",
+                "text": "Agents, there’s no time to explain. Herbert will attack any second.",
+                "duration": 6000,
+                "nextAfter": 6500
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "Whoa! What’s going on G?",
+                "duration": 4000,
+                "nextAfter": 4500
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "No time. Keep him busy as long as you can. I’m tracking his location.",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Understood, G. We got this. Incoming wave of bots!",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 40, "speed": 3, "count": 1 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 70, "speed": 2, "count": 4 }
+                ],
+                "spawnDelay": 2500,
+                "nextAfter": 15000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "MWAHAHA! Surprise, Epic Penguin Failures! I’m back! ",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "jetpack_steely",
+                "text": "Herbert! Don’t you ever learn? You’ll never defeat the EPF.",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "We’ll see about that, Sunglasses McJetPack. Or whatever your name is.",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "Klutzy! Send in the next wave!",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 2, "speed": 4, "count": 12 }
+                ],
+                "spawnDelay": 800,
+                "nextAfter": 10000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 1, "speed": 4, "count": 15 }
+                ],
+                "spawnDelay": 250,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 8, "speed": 5, "count": 5 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 9, "speed": 4, "count": 8 }
+                ],
+                "spawnDelay": 1250,
+                "nextAfter": 12000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 50, "speed": 5, "count": 1 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 2000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 25, "speed": 1, "count": 5 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 2000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 16, "speed": 5, "count": 3 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 16000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "Good work everyone. I’ve muted the line – Herbert can’t hear us.",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "rookie_suprised",
+                "text": "G what’s happening??? I’m so confused!",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "We’ve known for weeks that Herbert was going to attack. But we couldn’t tell anyone.",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "director",
+                "text": "We got a tip that he had full access to the Comm App. So we closed communications.",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "We have a plan. We’re going to trace his line. But we need to keep him attacking.",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "director",
+                "text": "We’re counting on all of you. G – unmute the line…",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "herbert_confident",
+                "text": "Time for attack pattern: Ultra Orangutan of DOOM!",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 3, "speed": 3, "count": 15 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 16, "speed": 5, "count": 3 }
+                ],
+                "spawnDelay": 1500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 50, "speed": 2, "count": 5 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 12000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 50, "speed": 3, "count": 3 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 9000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 2, "speed": 3, "count": 20 }
+                ],
+                "spawnDelay": 200,
+                "nextAfter": 14000
+            },
+            {
+                "speaker": "herbert_calm",
+                "text": "You agents are much quieter than usual. Scared speechless, are we?",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "More like we’re bored. Is that all you got?",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "What?! I’ll show you! Klutzy, send in the next wave! Full power!",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "klutzy_worried",
+                "text": "Click click click. =(",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "jetpack_suprised",
+                "text": "If we're going to survive, I think we're going to need more purple cannons...",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 500, "speed": 1, "count": 1 }
+                ],
+                "spawnDelay": 100,
+                "nextAfter": 27000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellow", "health": 16, "speed": 4, "count": 10 }
+                ],
+                "spawnDelay": 250,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 32, "speed": 3, "count": 6 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 30, "speed": 4, "count": 10 }
+                ],
+                "spawnDelay": 5100,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 10, "speed": 4, "count": 10 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "purple", "health": 50, "speed": 2, "count": 15 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 1000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 80, "speed": 2, "count": 4 }
+                ],
+                "spawnDelay": 5000,
+                "nextAfter": 12000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "red", "health": 1, "speed": 2, "count": 20 }
+                ],
+                "spawnDelay": 200,
+                "nextAfter": 29000
+            },
+            {
+                "speaker": "gary_suprised",
+                "text": "Line Muted. We’re safe to talk for a moment.",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Did you track Herbert’s location, G? Do you know where he is?",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "Halfway there. We know for sure he’s in the mountains somewhere. Still processing…",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "director",
+                "text": "If Herbert attempts to retreat, do whatever you can to keep him on the line.",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "gary_calm",
+                "text": "It’s dangerous, but we’re counting on you – keep it up! Unmuting Line.",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "HELLO? Anyone there?! How dare you ignore me!?  Well, try to ignore THIS!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 8, "speed": 2, "count": 70 }
+                ],
+                "spawnDelay": 100,
+                "nextAfter": 36000,
+                "dropsUpgrade": true
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Blast it all! There are too many cannons now. We need to retreat, Klutzy.",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "You fools may have won, but I’ll be back! With better bots than ever!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "jetpack_cocky",
+                "text": "We all know that’s a waste of time. Admit it - your inventions stink. ",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "WHAT??? You fool!",
+                "duration": 2500,
+                "nextAfter": 3000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "You want to see TRUE power?",
+                "duration": 2500,
+                "nextAfter": 3000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "I’ll SHOW you true power!",
+                "duration": 2500,
+                "nextAfter": 3000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "Klutzy! Send in our most powerful wave! SEND IN EVERYTHING!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "NO ONE INSULTS HERBERT P. BEAR ESQUIRE!",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 100, "speed": 4, "count": 5 }
+                ],
+                "spawnDelay": 1000,
+                "nextAfter": 4000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 400, "speed": 2, "count": 1 }
+                ],
+                "spawnDelay": 2000,
+                "nextAfter": 6000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 120, "speed": 4, "count": 5 }
+                ],
+                "spawnDelay": 6000,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 250, "speed": 3, "count": 5 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 16000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 30, "speed": 4, "count": 6 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 1000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "purpleBoss", "health": 500, "speed": 1, "count": 3 }
+                ],
+                "spawnDelay": 3000,
+                "nextAfter": 6000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 50, "speed": 4, "count": 7 }
+                ],
+                "spawnDelay": 760,
+                "nextAfter": 25000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 50, "speed": 4, "count": 7 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 5000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 150, "speed": 4, "count": 5 }
+                ],
+                "spawnDelay": 3600,
+                "nextAfter": 20000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "redBoss", "health": 100, "speed": 3, "count": 10 }
+                ],
+                "spawnDelay": 800,
+                "nextAfter": 4000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 80, "speed": 4, "count": 5 }
+                ],
+                "spawnDelay": 750,
+                "nextAfter": 10000,
+                "dropsUpgrade": true
+            },
+            {
+                "enemies": [
+                    { "type": "yellowBoss", "health": 16, "speed": 3, "count": 50 }
+                ],
+                "spawnDelay": 200,
+                "nextAfter": 25000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "It’s done! We’ve got him!",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "director",
+                "text": "Disconnect Herbert from the mainframe, now!",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "herbert_suprised",
+                "text": "What? What are you….",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "herbert_suprised",
+                "text": "**ERROR – CONNECTION TERMINATED**",
+                "duration": 3500,
+                "nextAfter": 4000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "Great work everyone! We have Herbert’s location!",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "gary_happy",
+                "text": "His hideout is at Toughest Mountain. I knew it! We can begin our next operation!",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "jetpack_neutral",
+                "text": "Director, with all due respect, what is going on?",
+                "duration": 4500,
+                "nextAfter": 5000
+            },
+            {
+                "speaker": "director",
+                "text": "In short, we’ve been preparing a plan to finally capture Herbert.",
+                "duration": 5500,
+                "nextAfter": 6000
+            },
+            {
+                "speaker": "director",
+                "text": "G will provide more information soon. Be ready… for Operation: Hibernation.",
+                "duration": 6500,
+                "nextAfter": 7000
+            },
+            {
+                "speaker": "herbert_angry",
+                "text": "The quick brown fox jumped over the lazy dog.",
+                "duration": 7500,
+                "nextAfter": 5000
+            }
+        ]
+    }
+}

@@ -3,7 +3,8 @@ import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_CATALOG_EPF, SCENE_CLOSEUP_EPF_HANDBOOK, SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
+import { SCENE_CATALOG_EPF, SCENE_CLOSEUP_EPF_HANDBOOK, SCENE_GAME_SPY_DRILLS, SCENE_GAME_SYSTEM_DEFENDER, SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY } from "../../../sceneNames";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
@@ -1818,15 +1819,11 @@ export class AgentLobbyScene extends RoomScene {
 		}]);
 
 		this.triggers.push([agentlobbySpyDrills2, () => {
-			if(isNewTriggerEntry(this, "agentlobby_spy_drills")) {
-				showFeatureNotAdded();
-			}
+			onGamePromptTrigger(this, "agentlobby_spy_drills_game_trigger", "Would you like to play\nSpy Drills?", SCENE_GAME_SPY_DRILLS);
 		}]);
 
 		this.triggers.push([agentlobbySystemDefender, () => {
-			if(isNewTriggerEntry(this, "agentlobby_sys_def")) {
-				showFeatureNotAdded();
-			}
+			onGamePromptTrigger(this, "agentlobby_system_defender_game_trigger", "Would you like to play\nSystem Defender?", SCENE_GAME_SYSTEM_DEFENDER);
 		}]);
 
 		this.triggers.push([agentlobbyMissionsTrigger, () => {

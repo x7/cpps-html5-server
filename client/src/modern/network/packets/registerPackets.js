@@ -30,6 +30,7 @@ import { IGLOO_QUEUES } from "./world/iglooPacket.js";
 import { PUFFLE_QUEUES } from "./puffle/pufflePacket.js";
 import { RAINBOW_PUFFLE_QUEST_QUEUES } from "./quests/rainbowPuffleQuestPacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
+import { receiveDrillsRolledPacket } from "./world/drillsPacket.js";
 
 const TOPIC_PACKETS = [
     [packets.CLIENT_CHAT, receiveChatPacket],
@@ -77,6 +78,7 @@ const USER_PACKETS = {
     ...RAINBOW_PUFFLE_QUEST_QUEUES,
     ...WADDLE_QUEUES,
     "get_puck": receivePuckPacket,
+    "drills_rolled": receiveDrillsRolledPacket,
     ...TABLE_QUEUES,
     ...GAME_QUEUES
 };

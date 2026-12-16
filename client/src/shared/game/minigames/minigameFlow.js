@@ -22,6 +22,12 @@ export function createMinigameFlow(deps) {
         deps.sendGameOver(Math.max(0, Math.floor(score || 0)));
     }
 
+    function leave(scene) {
+        const back = lastRoom;
+        lastRoom = null;
+        returnToRoom(scene, back);
+    }
+
     function returnToRoom(scene, room) {
         scene.closeGame();
         goToRoom(room);
@@ -67,5 +73,5 @@ export function createMinigameFlow(deps) {
         current.onClose(null);
     }
 
-    return { start: start, end: end, receive: receive };
+    return { start: start, end: end, leave: leave, receive: receive };
 }

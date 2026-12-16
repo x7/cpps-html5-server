@@ -151,6 +151,10 @@ export function collectClip(movie, clip, parentMatrix, context, items) {
         tintClip: clip.tint == null ? context.tintClip : clip
     };
 
+    if(clip.kind !== "button" && isClickable(clip)) {
+        addHitBox(movie, clip, getHitBox(clip, matrix));
+    }
+
     const collect = COLLECTORS[clip.kind];
     if(clip.glow && !context.outline) {
         collect(movie, clip, matrix, { ...clipContext, outline: true }, items);
@@ -159,11 +163,11 @@ export function collectClip(movie, clip, parentMatrix, context, items) {
     collect(movie, clip, matrix, clipContext, items);
 }
 
-function collectSprite(movie, clip, matrix, context, items) {
-    if(clip.onPress != null || clip.onRelease != null || clip.onRollOver != null || clip.onRollOut != null) {
-        addHitBox(movie, clip, getHitBox(clip, matrix));
-    }
+function isClickable(clip) {
+    return clip.onPress != null || clip.onRelease != null || clip.onRollOver != null || clip.onRollOut != null;
+}
 
+function collectSprite(movie, clip, matrix, context, items) {
     const grid = getGrid(clip);
     if(grid != null) {
         collectGridSprite(movie, clip, matrix, context, items, grid);

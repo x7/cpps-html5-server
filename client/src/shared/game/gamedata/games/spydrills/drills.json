@@ -1,0 +1,73 @@
+{
+    "circuits": [
+        {"path": 1, "start": {"x": 24, "y": 12}, "end": {"x": 247, "y": 25}},
+        {"path": 2, "start": {"x": 82, "y": 19}, "end": {"x": 205, "y": 223}},
+        {"path": 3, "start": {"x": 20, "y": 248}, "end": {"x": 270, "y": 242}},
+        {"path": 4, "start": {"x": 115, "y": 106}, "end": {"x": 172, "y": 83}},
+        {"path": 5, "start": {"x": 34, "y": 204}, "end": {"x": 157, "y": 262}},
+        {"path": 6, "start": {"x": 256, "y": 90}, "end": {"x": 355, "y": 264}},
+        {"path": 7, "start": {"x": 33, "y": 165}, "end": {"x": 333, "y": 216}},
+        {"path": 8, "start": {"x": 60, "y": 64}, "end": {"x": 230, "y": 213}},
+        {"path": 9, "start": {"x": 130, "y": 233}, "end": {"x": 304, "y": 234}},
+        {"path": 10, "start": {"x": 144, "y": 140}, "end": {"x": 279, "y": 261}},
+        {"path": 11, "start": {"x": 77, "y": 109}, "end": {"x": 77, "y": 223}},
+        {"path": 12, "start": {"x": 3, "y": 14}, "end": {"x": 280, "y": 87}},
+        {"path": 13, "start": {"x": 182, "y": 19}, "end": {"x": 322, "y": 32}},
+        {"path": 14, "start": {"x": 52, "y": 30}, "end": {"x": 210, "y": 153}},
+        {"path": 15, "start": {"x": 341, "y": 37}, "end": {"x": 326, "y": 248}},
+        {"path": 16, "start": {"x": 320, "y": 11}, "end": {"x": 286, "y": 204}}
+    ],
+    "tumblers": [
+        {"speed": 3, "quarters": true},
+        {"speed": 6, "quarters": true},
+        {"speed": 3, "backwards": true, "quarters": true},
+        {"speed": 6, "backwards": true},
+        {"speed": 9},
+        {"speed": 9, "backwards": true},
+        {"speed": 4, "changesSpeed": true},
+        {"speed": 6, "changesSpeed": true},
+        {"speed": 9, "changesSpeed": true},
+        {"speed": 4, "backwards": true, "changesSpeed": true, "turnsAround": true},
+        {"speed": 6, "backwards": true, "changesSpeed": true, "turnsAround": true},
+        {"speed": 6, "backwards": true, "changesSpeed": true, "turnsAround": true},
+        {"speed": 9, "backwards": true, "changesSpeed": true, "turnsAround": true}
+    ],
+    "rhythmLock": {
+        "measures": ["x-x-x---", "x-x-xxx-", "x---x-x-", "xxx-x-x-", "xxxxx---", "x-xxx-x-", "xx--x-x-", "xxxxx-x-", "xxx-x---"],
+        "introSounds": { "13": "Click", "61": "Beep", "84": "Beep", "108": "Beep", "156": "Click", "180": "Click" }
+    },
+    "codeDecrypt": {
+        "easyShapes": ["circle", "rectangle", "square", "triangle"],
+        "mediumShapes": ["circle", "rectangle", "square", "triangle", "isosceles", "obtuse"],
+        "hardShapes": ["isosceles", "obtuse", "scalene", "triangle"],
+        "colors": ["#ff2828", "#ff3b97", "#ff17bb", "#ff17fc", "#c154ff", "#8c54ff", "#7572ff", "#6796ff", "#67bdff", "#67efff", "#67ffe1", "#67ffa7", "#1eff29", "#bdff1e", "#fffc1e", "#ffc21e", "#ff7d1e"]
+    },
+    "chipMaze": {
+        "hazards": {
+            "lib_tesla_anim": {
+                "sound": "zap1",
+                "soundFrames": [15, 49, 83, 117],
+                "offset": 1,
+                "burns": { "up": [15, 34], "right": [49, 68], "down": [83, 102], "left": [117, 136] }
+            },
+            "lib_welder_anim": {
+                "sound": "zap2",
+                "soundFrames": [145, 211, 31, 93],
+                "offset": 3,
+                "burns": { "up": [143, 162], "right": [209, 228], "down": [29, 48], "left": [91, 110] }
+            }
+        },
+        "chipShape": [
+            "xxx",
+            "xxx",
+            "x x",
+            "x x"
+        ],
+        "crossShape": [
+            "x x",
+            " x ",
+            "x x"
+        ],
+        "sceneryShapes": [["xx", "xx"], ["x", "x"], ["xx"], ["x"], ["x", "x"], ["xx"], ["x"]]
+    }
+}

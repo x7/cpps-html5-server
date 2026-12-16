@@ -1,0 +1,29 @@
+{
+    "width": 1520,
+    "height": 960,
+    "frameRate": 25,
+    "stageScale": 2,
+    "commonGroups": [
+        "common",
+        "menu",
+        "game"
+    ],
+    "pages": [],
+    "sounds": {
+        "music": "music.mp3",
+        "gameWin": "gameWin.mp3",
+        "laserShoot": "laserShoot.mp3",
+        "towerDropped": "towerDropped.mp3",
+        "rocketShoot": "rocketShoot.mp3",
+        "snowballShoot": "snowballShoot.mp3",
+        "enemyHitCpu": "enemyHitCpu.mp3",
+        "sound593": "sound593.mp3",
+        "sound984": "sound984.mp3"
+    },
+    "fonts": [
+        "systemdefender_cpRasterGothTwelveCnd",
+        "systemdefender_cpRasterGothTwelveCndBold",
+        "systemdefender_cpRasterGothTwentyEightCndBold"
+    ],
+    "strings": {}
+}

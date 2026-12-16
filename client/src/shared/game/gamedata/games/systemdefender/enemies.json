@@ -1,0 +1,8 @@
+{
+    "red": { "view": "RedEnemyView", "radarIcon": "EnemyRadarViewRed", "cpuDamage": 1 },
+    "yellow": { "view": "YellowEnemyView", "radarIcon": "EnemyRadarViewYellow", "cpuDamage": 1 },
+    "purple": { "view": "PurpleEnemyView", "radarIcon": "EnemyRadarViewPurple", "cpuDamage": 1 },
+    "redBoss": { "view": "RedBossView", "radarIcon": "EnemyRadarViewRedBoss", "cpuDamage": 5 },
+    "yellowBoss": { "view": "YellowBossView", "radarIcon": "EnemyRadarViewYellowBoss", "cpuDamage": 5 },
+    "purpleBoss": { "view": "PurpleBossView", "radarIcon": "EnemyRadarViewPurpleBoss", "cpuDamage": 5 }
+}

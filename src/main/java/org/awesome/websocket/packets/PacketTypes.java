@@ -84,7 +84,9 @@ public enum PacketTypes {
     VISIT_SENSEI("visit_sensei"),
     JOIN_SENSEI("join_sensei"),
     JOIN_GAME("join_game"),
-    GAME_OVER("game_over");
+    GAME_OVER("game_over"),
+    ROLL_DRILLS("roll_drills"),
+    COMPLETE_DRILLS("complete_drills");
 
     private final String packetName;
 

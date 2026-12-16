@@ -13,6 +13,8 @@ import { PuffleRescueScene } from "./games/pufflerescue/pufflerescue.js";
 import { JetPackAdventureScene } from "./games/jetpack/jetpack.js";
 import { PizzatronScene } from "./games/pizzatron/pizzatron.js";
 import { SmoothieSmashScene } from "./games/smoothiesmash/smoothiesmash.js";
+import { SystemDefenderScene } from "./games/systemdefender/systemdefender.js";
+import { SpyDrillsScene } from "./games/spydrills/spydrills.js";
 import { BurntOutBulbsScene, LimeGreenDojoCleanScene, MyPuffleScene } from "./games/paintbyletters/paintbyletters.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
@@ -198,6 +200,8 @@ export const classScenes = {
     "jetpackadventurescene": JetPackAdventureScene,
     "pizzatronscene": PizzatronScene,
     "smoothiesmashscene": SmoothieSmashScene,
+    "systemdefenderscene": SystemDefenderScene,
+    "spydrillsscene": SpyDrillsScene,
     "mypufflescene": MyPuffleScene,
     "burntoutbulbsscene": BurntOutBulbsScene,
     "limegreendojocleanscene": LimeGreenDojoCleanScene,
