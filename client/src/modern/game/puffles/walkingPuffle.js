@@ -1,6 +1,7 @@
 import { advanceTick, getLoopFrame } from "../../../shared/game/penguin/frameHelper";
 import { loadClothingTexture } from "../../../shared/game/penguin/clothingHelper.js";
-import { getPuffleColour, getPuffleTexture, loadPuffleData, loadPuffleSprite } from "./puffleHelper";
+import { getPuffleColour, getPuffleTexture, loadPuffleJson, loadPuffleSprite } from "./puffleHelper";
+import { PuffleHat } from "./puffleHat";
 import { showPuffleRadialMenu } from "../scenes/interfaces/puffle/radialMenuHelper";
 
 const FX = "pufflefx";
@@ -15,6 +16,7 @@ export class WalkingPuffle {
         this.holder = null;
         this.ground = null;
         this.sprite = null;
+        this.hat = null;
         this.clip = null;
         this.emote = null;
         this.tick = { pose: null, count: 1 };
@@ -91,11 +93,21 @@ export class WalkingPuffle {
             this.sprite.on("pointerup", () => showPuffleRadialMenu(this.puffle, this.sprite));
         }
 
+        if(this.puffle.hat > 0) {
+            this.putOnHat(scene);
+        }
+
         if(this.isBusy()) {
             scene.time.delayedCall(this.busyUntil - Date.now(), () => this.sync());
         }
 
         this.sync();
+    }
+
+    putOnHat(scene) {
+        this.hat = new PuffleHat(scene, this.puffle.hat, "walk", () => this.sync());
+        this.holder.addAt(this.hat.back, this.holder.getIndex(this.sprite));
+        this.holder.add(this.hat.front);
     }
 
     setHidden(hidden) {
@@ -158,6 +170,13 @@ export class WalkingPuffle {
         if(frame != null) {
             this.sprite.setFrame(frame);
         }
+
+        if(!this.sprite.visible) {
+            this.hat?.hide();
+            return;
+        }
+
+        this.hat?.show(frame);
     }
 
     playTrick(trick, callback) {
@@ -166,7 +185,7 @@ export class WalkingPuffle {
 
     playDig(dig, callback) {
         const scene = this.holder.scene;
-        loadPuffleData(scene, (data) => {
+        loadPuffleJson(scene, "puffle_dig_items", "assets/puffles/dig/items.json", (data) => {
             const dug = data[this.colour];
             const icon = this.createIcon(scene, dig.icon);
             let noticed = false;
@@ -335,6 +354,7 @@ export class WalkingPuffle {
         this.holder = null;
         this.ground = null;
         this.sprite = null;
+        this.hat = null;
         this.emote = null;
         this.tick = { pose: null, count: 1 };
     }

@@ -1,6 +1,7 @@
 import { RoomPuffle } from "../../../shared/game/puffles/roomPuffle";
 import { sendPuffleActionPacket } from "../../network/packets/puffle/pufflePacket";
 import { getPuffleColour, getPuffleTexture } from "./puffleHelper";
+import { PuffleHat } from "./puffleHat";
 import { pickSpotInReach } from "../../../shared/game/igloo/iglooFloor.js";
 import { showPuffleRadialMenu } from "../scenes/interfaces/puffle/radialMenuHelper";
 
@@ -10,11 +11,34 @@ export class IglooPuffle extends RoomPuffle {
         this.lowStat = 20;
         this.angryAverage = 9;
         this.superHappyAverage = 80;
+        this.hat = null;
+        this.followPuffle = () => this.moveHat();
     }
 
     createPuffle(x, y) {
         const colour = getPuffleColour(this.data);
         this.createSprite(x, y, getPuffleTexture("igloo", colour), colour);
+        this.scene.events.on("postupdate", this.followPuffle);
+        this.sprite.once("destroy", () => this.scene.events.off("postupdate", this.followPuffle));
+        this.putOnHat();
+    }
+
+    putOnHat() {
+        this.hat?.destroy();
+        this.hat = null;
+        if(this.data.hat > 0) {
+            this.hat = new PuffleHat(this.scene, this.data.hat, "igloo");
+        }
+    }
+
+    moveHat() {
+        if(!this.sprite.visible) {
+            this.hat?.hide();
+            return;
+        }
+
+        this.hat?.show(this.sprite.frame.name, this.sprite.x, this.sprite.y);
+        this.hat?.setDepth(this.sprite.depth);
     }
 
     onClick() {
@@ -22,7 +46,11 @@ export class IglooPuffle extends RoomPuffle {
     }
 
     setStats(data) {
+        const oldHat = this.data.hat;
         this.data = { ...this.data, ...data };
+        if(this.data.hat !== oldHat) {
+            this.putOnHat();
+        }
     }
 
     getAverage() {
@@ -52,5 +80,11 @@ export class IglooPuffle extends RoomPuffle {
     requestMove() {
         const point = pickSpotInReach(this.scene, this.sprite);
         sendPuffleActionPacket(this.data.id, "move", { x: point.x, y: point.y });
+    }
+
+    destroy() {
+        this.hat?.destroy();
+        this.hat = null;
+        super.destroy();
     }
 }

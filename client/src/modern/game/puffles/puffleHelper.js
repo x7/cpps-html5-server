@@ -52,15 +52,14 @@ export function loadPuffleSprite(scene, folder, colour, callback) {
     loadClothingTexture(scene, getPuffleTexture(folder, colour), `${path}/${colour}.json`, path, callback);
 }
 
-export function loadPuffleData(scene, callback) {
-    const key = "puffle_dig_items";
+export function loadPuffleJson(scene, key, url, callback) {
     if(scene.cache.json.exists(key)) {
         callback(scene.cache.json.get(key));
         return;
     }
 
     scene.load.once(`filecomplete-json-${key}`, () => callback(scene.cache.json.get(key)));
-    scene.load.json(key, "assets/puffles/dig/items.json");
+    scene.load.json(key, url);
     if(!scene.load.isLoading()) {
         scene.load.start();
     }

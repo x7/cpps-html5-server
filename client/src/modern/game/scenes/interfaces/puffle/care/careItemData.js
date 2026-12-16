@@ -4,13 +4,21 @@ const DISLIKES = 0;
 const LIKES = 2;
 const FAVOURITE = 3;
 
+export function getCareItem(scene, id) {
+    const info = scene.cache.json.get("puffle_care_items")[id];
+    if(info == null) {
+        return null;
+    }
+
+    return { id: Number(id), quantity: getCareItems()[id] ?? 0, info, reaction: info.reaction[scene.puffle.type] };
+}
+
 export function getTabItems(scene, tab) {
-    const itemData = scene.cache.json.get("puffle_care_items");
     const items = [];
-    for(const [id, quantity] of Object.entries(getCareItems())) {
-        const info = itemData[id];
-        if(info?.type === tab && quantity > 0) {
-            items.push({ id: Number(id), quantity, info, reaction: info.reaction[scene.puffle.type] });
+    for(const id of Object.keys(getCareItems())) {
+        const item = getCareItem(scene, id);
+        if(item?.info.type === tab && item.quantity > 0) {
+            items.push(item);
         }
     }
 

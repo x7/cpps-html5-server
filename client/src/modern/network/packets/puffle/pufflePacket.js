@@ -120,7 +120,7 @@ function handleHat(packet) {
     const puffle = packet.puffle;
     getRoomPuffle(packet)?.setStats(puffle);
     if(puffle.walking) {
-        getRoomPlayer(packet.owner)?.setPuffle(puffle);
+        setPlayerPuffle(packet.owner, puffle);
     }
 }
 

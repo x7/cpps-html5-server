@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { followSimplePuffle, removeCareHat, showCareHat } from "./careHat";
 import { createSimplePuffle, playSimpleReaction } from "./careSimplePuffle";
 import { createGestureAreas, endGesture, trackGesture } from "./puffleGestures";
 import { getPuffleLook, isHungry, isTired } from "./puffleMood";
@@ -24,11 +25,25 @@ export function getPuffleTexture(artColour) {
     return `carerig_${artColour}`;
 }
 
-export function createCarePuffle(scene) {
-    scene.carePuffle = { simplePuffle: null, idle: null, reaction: null, waitingReactions: [], gettingReady: false, timeSinceFrame: 0 };
+export function createCarePuffle(scene, onHatPressed) {
+    scene.carePuffle = {
+        holder: null,
+        simplePuffle: null,
+        idle: null,
+        hat: null,
+        onHatPressed,
+        reaction: null,
+        waitingReactions: [],
+        gettingReady: false,
+        timeSinceFrame: 0
+    };
+
     // TODO: green, purple, yellow, brown, cat and dog use their adoption art, their care art isn't archived
     if(!RIGGED_COLOURS.includes(scene.artColour)) {
-        scene.carePuffle.simplePuffle = createSimplePuffle(scene, getPuffleTexture(scene.artColour));
+        const simplePuffle = createSimplePuffle(scene, getPuffleTexture(scene.artColour));
+        scene.carePuffle.simplePuffle = simplePuffle;
+        scene.carePuffle.holder = scene.add.container(0, 0, [simplePuffle]);
+        showCareHat(scene);
         return;
     }
 
@@ -47,6 +62,7 @@ export function updateCarePuffle(scene, delta) {
         return;
     }
 
+    followSimplePuffle(carePuffle);
     if(carePuffle.idle != null) {
         followPointer(scene, carePuffle.idle.pupils, delta);
     }
@@ -110,6 +126,7 @@ function showIdle(scene) {
     carePuffle.holder.moveAbove(pupils, idle.eyes.sprites[0]);
     carePuffle.holder.add(createGestureAreas(scene, (gesture) => reactToGesture(scene, gesture)));
     carePuffle.idle = idle;
+    showCareHat(scene);
 
     playPart(idle.mouth, START_FRAME);
     waitToBlink(scene, idle);
@@ -191,6 +208,7 @@ function showNextReaction(scene) {
     }
 
     if(carePuffle.idle != null) {
+        removeCareHat(carePuffle);
         carePuffle.holder.removeAll(true);
         carePuffle.idle = null;
         scene.gesture = null;

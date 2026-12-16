@@ -2,7 +2,8 @@ import Phaser from "phaser";
 import { sendPuffleActionPacket } from "../../../../../network/packets/puffle/pufflePacket";
 import { SCENE_INTERFACE_PUFFLE_CARE } from "../../../sceneNames";
 import { ITEM_ICON_SCALE, addItemIcon } from "./careImageHelper";
-import { isDisliked, isFavourite, isLiked } from "./careItemData";
+import { fadeCareHat } from "./careHat";
+import { getCareItem, isDisliked, isFavourite, isLiked } from "./careItemData";
 import { isOverPuffle, playReaction } from "./carePuffle";
 
 const PICK_UP_TIME = 250;
@@ -12,6 +13,9 @@ const LONGEST_RETURN_TIME = 500;
 const SHORTEST_RETURN_TIME = 100;
 const SHADOW_OFFSET = 14;
 const SHADOW_ALPHA = 0.5;
+
+const NO_HAT = 0;
+const TAKEN_OFF_ALPHA = 0.5;
 
 const USE_REACTIONS = { brush: "Brush", bathe: "Bath" };
 
@@ -27,7 +31,7 @@ export function startDrag(scene, item, pointer) {
     shadow.filters.internal.addBlur(1, 2, 2, 1).setPaddingOverride(null);
 
     const icon = addDragIcon(scene, item, pointer, 1);
-    const drag = { item, icon, shadow, startX: pointer.x, startY: pointer.y, canDrop: false, dropped: false };
+    const drag = { item, icon, shadow, startX: pointer.x, startY: pointer.y, canDrop: false, dropped: false, takenOff: false };
     scene.careDrag = drag;
     scene.time.delayedCall(DROP_DELAY, () => {
         drag.canDrop = true;
@@ -36,6 +40,17 @@ export function startDrag(scene, item, pointer) {
     if(item.info.type !== "head") {
         playReaction(scene, getPickUpReaction(item));
     }
+}
+
+export function takeOffHat(scene, pointer) {
+    const hat = getCareItem(scene, scene.puffle.hat);
+    if(hat == null || scene.careDrag != null) {
+        return;
+    }
+
+    startDrag(scene, hat, pointer);
+    scene.careDrag.takenOff = true;
+    fadeCareHat(scene, TAKEN_OFF_ALPHA);
 }
 
 function addDragIcon(scene, item, pointer, alpha) {
@@ -79,13 +94,25 @@ export function dropItem(scene) {
     }
 
     drag.dropped = true;
-    if(isOverPuffle(scene, drag.icon) && canGiveItem(scene, drag.item)) {
+    const overPuffle = isOverPuffle(scene, drag.icon);
+    if(drag.takenOff && !overPuffle) {
+        shrinkAway(scene, drag);
+        sendHat(scene, NO_HAT);
+        return;
+    }
+
+    if(overPuffle && canGiveItem(scene, drag.item)) {
         shrinkAway(scene, drag);
         giveItem(scene, drag.item);
         return;
     }
 
     returnToList(scene, drag);
+    if(drag.takenOff) {
+        fadeCareHat(scene, 1);
+        return;
+    }
+
     if(enjoysItem(drag.item)) {
         playReaction(scene, "Disappointment");
     }
@@ -102,7 +129,7 @@ function canGiveItem(scene, item) {
 function giveItem(scene, item) {
     const { type, consumption, play } = item.info;
     if(type === "head") {
-        sendPuffleActionPacket(scene.puffle.id, "hat", { hat: item.id });
+        sendHat(scene, item.id);
         return;
     }
 
@@ -111,6 +138,10 @@ function giveItem(scene, item) {
     if(play !== "none") {
         scene.sceneManager.stop(SCENE_INTERFACE_PUFFLE_CARE);
     }
+}
+
+function sendHat(scene, hatId) {
+    sendPuffleActionPacket(scene.puffle.id, "hat", { hat: hatId });
 }
 
 function shrinkAway(scene, { icon, shadow }) {

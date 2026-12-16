@@ -3,12 +3,14 @@ import { sendPuffleActionPacket } from "../../../../network/packets/puffle/puffl
 import { getColorTint } from "../../../penguin/penguinClothing";
 import { loadClothingTexture, loadImageTexture, WORLD_SLOTS } from "../../../../../shared/game/penguin/clothingHelper.js";
 import { getPuffleColour } from "../../../puffles/puffleHelper";
+import { loadPuffleHat } from "../../../puffles/puffleHat";
 import { roomManager } from "../../../rooms/roomManager";
 import { PAPER_DOLL } from "./playerCardData";
 import { isMascot } from "../../../../../shared/game/penguin/mascots.js";
 import { getCardPenguin } from "./playerCardHelper.js";
 
 const PUFFLE_PAPER = { key: "pufflepaper", url: "assets/puffles/paper/pufflepaper.json", path: "assets/puffles/paper" };
+const PUFFLE_HAT = { x: 27, y: 62.6, scale: 0.319, artMiddle: { x: 144, y: 240 } };
 
 export function drawPaperDoll(scene, penguin) {
     const paperDoll = scene.paperDoll;
@@ -93,12 +95,16 @@ function addPin(scene, parent, itemId) {
 
 function addPufflePaper(scene, parent, puffle) {
     loadClothingTexture(scene, PUFFLE_PAPER.key, PUFFLE_PAPER.url, PUFFLE_PAPER.path, () => {
-        // TODO: puffle hats go in the paper's hatBackground_mc/hatForeground_mc once hats are added
         const paper = scene.add.image(PAPER_DOLL.origin.x, PAPER_DOLL.origin.y, PUFFLE_PAPER.key, `paper/${getPuffleColour(puffle)}`);
         paper.setOrigin(0.5, 0.5);
         paper.depth = WORLD_SLOTS.length;
         parent.add(paper);
         parent.sort("depth");
+        const isCreature = puffle.subtype > 0;
+        if(puffle.hat > 0 && !isCreature) {
+            addPuffleHat(scene, parent, puffle.hat);
+        }
+
         if(!scene.isMine) {
             return;
         }
@@ -108,6 +114,31 @@ function addPufflePaper(scene, parent, puffle) {
             sendPuffleActionPacket(puffle.id, "walk", { walking: false });
         });
     });
+}
+
+function addPuffleHat(scene, parent, hatId) {
+    loadPuffleHat(scene, hatId, (texture) => {
+        if(!parent.active) {
+            return;
+        }
+
+        const puffleDepth = WORLD_SLOTS.length;
+        addHatPaper(scene, parent, texture, "care/back", puffleDepth - 0.5);
+        addHatPaper(scene, parent, texture, "care/front", puffleDepth + 0.5);
+        parent.sort("depth");
+    });
+}
+
+function addHatPaper(scene, parent, texture, frame, depth) {
+    if(!scene.textures.get(texture).has(frame)) {
+        return;
+    }
+
+    const paper = scene.add.image(PAPER_DOLL.origin.x + PUFFLE_HAT.x, PAPER_DOLL.origin.y + PUFFLE_HAT.y, texture, frame);
+    paper.setDisplayOrigin(PUFFLE_HAT.artMiddle.x, PUFFLE_HAT.artMiddle.y);
+    paper.setScale(PUFFLE_HAT.scale);
+    paper.depth = depth;
+    parent.add(paper);
 }
 
 function addRemoveOnClick(scene, image, slot) {

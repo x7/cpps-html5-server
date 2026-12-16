@@ -4,7 +4,8 @@ import { getMyPuffle } from "../../../../puffles/puffleHelper";
 import { SCENE_INTERFACE_PUFFLE_CARE, SCENE_INTERFACE_PUFFLE_HANDBOOK } from "../../../sceneNames";
 import { addCareImage, addCareText, setCareButton } from "./careImageHelper";
 import { createCareCatalog } from "./careCatalog";
-import { dropItem, moveDraggedItem } from "./careItemDrag";
+import { dropItem, moveDraggedItem, takeOffHat } from "./careItemDrag";
+import { refreshCareHat } from "./careHat";
 import { createItemList, refreshItemQuantities } from "./careItemList";
 import { createPetPapers } from "./carePetPapers";
 import { createCarePuffle, playReaction } from "./carePuffle";
@@ -59,7 +60,7 @@ export function createPuffleCare(scene) {
 
 function showCareScreen(scene) {
     createName(scene);
-    createCarePuffle(scene);
+    createCarePuffle(scene, (pointer) => takeOffHat(scene, pointer));
     createHandbook(scene);
     createCareCatalog(scene, CATALOG.x, CATALOG.y).setScale(CATALOG.scale);
 
@@ -98,6 +99,7 @@ function onPuffleUpdate(scene, packet) {
     const wasFull = areStatsFull(scene.puffle);
     scene.puffle = packet.puffle;
     updateStats(scene);
+    refreshCareHat(scene);
     if(packet.celebration && !wasFull) {
         playReaction(scene, "HundredPercent");
     }
