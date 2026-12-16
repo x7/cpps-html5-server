@@ -1,9 +1,8 @@
 import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap } from '../roomSceneHelper.js';
-import { SCENE_ROOM_STADIUM, SCENE_ROOM_SNOW_FORTS } from '../../../sceneNames.js';
+import { SCENE_CATALOG_SPORT, SCENE_ROOM_STADIUM, SCENE_ROOM_SNOW_FORTS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 
 export class StadiumScene extends RoomScene {
 	constructor() {
@@ -519,7 +518,7 @@ export class StadiumScene extends RoomScene {
 		stadiumSportsTrigger.setOrigin(0, 0);
 		stadiumSportsTrigger.alpha = 0.001;
 		this.triggers.push([stadiumSportsTrigger, () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_SPORT);
 		}]);
 
 		// Setting all interactives sprites starts here
@@ -603,7 +602,7 @@ export class StadiumScene extends RoomScene {
 		});
 
 		stadiumSportsBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_CATALOG_SPORT);
 		});
 		stadiumSnackdoorBtn.on("pointerover", () => {
 			stadiumSnackdoorBtnStates.setFrame("stadiumSnackdoorBtnStates0002");

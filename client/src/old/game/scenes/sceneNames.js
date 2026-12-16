@@ -47,6 +47,7 @@ export const SCENE_CATALOG_MTN = "MtnCatalogScene";
 export const SCENE_CATALOG_NINJA = "NinjaCatalogScene";
 export const SCENE_CATALOG_PETS = "PetsCatalogScene";
 export const SCENE_CATALOG_PIRATE = "PirateCatalogScene";
+export const SCENE_CATALOG_SPORT = "SportCatalogScene";
 export const SCENE_CLOSEUP_BINOCULARS = "BinocularsScene";
 export const SCENE_CLOSEUP_TELESCOPE = "TelescopeScene";
 export const SCENE_CLOSEUP_FAIRY_FABLES = "FairyFablesScene";
