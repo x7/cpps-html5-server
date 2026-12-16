@@ -2,7 +2,7 @@ import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
 import { restrictInput } from '../inputHelper.js';
-import { showCreateView, startAgain, setCheckbox, selectRulesLanguage, submitRules, selectPenguinColor, submitChoose, submitProtect } from './createHelper.js';
+import { showCreateView, startAgain, setCheckbox, selectRulesLanguage, submitRules, selectPenguinColor, submitChoose, submitProtect, openActivatePage } from './createHelper.js';
 import { SCENE_CREATE } from '../sceneNames.js';
 
 export class CreateScene extends BaseScene {
@@ -295,7 +295,10 @@ export class CreateScene extends BaseScene {
 		// createAlmostPenguin
 		const createAlmostPenguin = this.add.image(163, 318, "create", "create/almostPenguin");
 		createAlmostPenguin.setOrigin(0, 0);
-		createAlmostView.add([createAlmostNotification, createAlmostPage, createAlmostPenguinBody, createAlmostPenguin]);
+
+		// createAlmostResend
+		const createAlmostResend = this.add.text(652.9, 600, "Didn't get an email?", { fontFamily: "Arial", fontSize: "24px", color: "#0066cc" });
+		createAlmostView.add([createAlmostNotification, createAlmostPage, createAlmostPenguinBody, createAlmostPenguin, createAlmostResend]);
 
 		// Dom elements start here
 		const inputStyle = `
@@ -357,6 +360,7 @@ export class CreateScene extends BaseScene {
 		this.passwordTip = createPasswordTip;
 		this.confirmPasswordTip = createConfirmPasswordTip;
 		this.almostNotification = createAlmostNotification;
+		this.resendText = createAlmostResend;
 		this.swatches = { 1: createSwatch1, 2: createSwatch2, 3: createSwatch3, 4: createSwatch4, 5: createSwatch5, 6: createSwatch6, 7: createSwatch7, 8: createSwatch8, 9: createSwatch9, 10: createSwatch10, 11: createSwatch11, 12: createSwatch12, 13: createSwatch13, 15: createSwatch15 };
 		this.swatchSelected = createSwatchSelected;
 		this.penguinBodies = [createChoosePenguinBody, createProtectPenguinBody, createAlmostPenguinBody];
@@ -368,6 +372,7 @@ export class CreateScene extends BaseScene {
 
 		// Setting all interactives sprites starts here
 		createSafety.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		createAlmostResend.setInteractive({ useHandCursor: true });
 		createStartAgain.setInteractive({ useHandCursor: true });
 		createRulesCheckbox.setInteractive({ useHandCursor: true });
 		createTermsCheckbox.setInteractive({ useHandCursor: true });
@@ -402,6 +407,10 @@ export class CreateScene extends BaseScene {
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
+		createAlmostResend.on("pointerup", () => {
+			openActivatePage(this);
+		});
+
 		addButtonStates(createSafety, "create/safety");
 		addButtonStates(createStartAgain, "create/startAgain");
 		addButtonStates(createChooseContinue, "create/chooseContinue");

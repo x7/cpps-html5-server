@@ -2,7 +2,7 @@ import { connect } from "../../../network/network.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
 import { rememberDisplayNames } from "../../../../shared/game/penguin/displayNames.js";
 import { displayError } from "../error/errorHelper";
-import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes";
+import { ACCOUNT_NOT_ACTIVATE, LOGIN_NO_USERNAME_PROVIDED, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_INFORMATION_DOESNT_MATCH } from "../error/errorTypes";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { SCENE_LOGIN, SCENE_SERVER_SELECTION, SCENE_START_SCREEN } from "../sceneNames.js";
 import { getApiUrl } from "../../../../shared/network/serverUrl";
@@ -10,6 +10,7 @@ import { getColorTint } from "../../penguin/penguinClothing.js";
 import { loadClothingTexture } from "../../../../shared/game/penguin/clothingHelper.js";
 import { getLoginRequest, rememberLogin } from "../../../../shared/game/login/savedPenguins.js";
 import { dropSavedToken } from "../../../../shared/game/login/savedPenguinViews.js";
+import { openActivation } from "../activation/activationHelper.js";
 import { PlayerSession } from "../../../../shared/network/playerSession.js";
 
 const FIELD_SPOTS = {
@@ -80,7 +81,7 @@ export async function login({ username, password, scene }) {
                 "goToScene": null,
                 "goToSceneText": null,
                 "callback": () => {
-                    displayError({ key: response.errorKey, replacements: response.data ?? {} });
+                    showLoginError(scene, response, username, password);
                 }
             });
             return;
@@ -117,6 +118,15 @@ export async function login({ username, password, scene }) {
             }
         });
     }
+}
+
+function showLoginError(scene, { errorKey, data }, username, password) {
+    if(errorKey === ACCOUNT_NOT_ACTIVATE) {
+        openActivation({ username, password, inputs: [scene.penguinInput, scene.passwordInput] });
+        return;
+    }
+
+    displayError({ key: errorKey, replacements: data ?? {} });
 }
 
 function validateUsername(username) {

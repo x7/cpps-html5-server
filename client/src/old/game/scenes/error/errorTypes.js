@@ -12,6 +12,7 @@ export const LOGIN_USERNAME_TOO_SHORT = "login_username_too_short";
 export const LOGIN_NO_PASSWORD_PROVIDED = "login_no_password_provided";
 export const LOGIN_PASSWORD_TOO_SHORT = "login_password_too_short";
 export const LOGIN_USERNAME_NOT_FOUND = "login_username_not_found";
+export const ACCOUNT_NOT_ACTIVATE = "account_not_activate";
 export const LOGIN_INFORMATION_DOESNT_MATCH = "login_information_doesnt_match";
 // Login errors end here
 

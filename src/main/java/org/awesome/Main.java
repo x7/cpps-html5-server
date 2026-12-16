@@ -4,6 +4,7 @@ import org.awesome.database.Database;
 import org.awesome.game.world.ServerStatus;
 import org.awesome.preflight.ConfigCheck;
 import org.awesome.preflight.DatabaseCheck;
+import org.awesome.preflight.EmailCheck;
 import org.awesome.preflight.GameDataCheck;
 import org.awesome.preflight.PacketCheck;
 import org.awesome.preflight.PortCheck;
@@ -35,6 +36,7 @@ public class Main {
         }
 
         ProductionCheck.showWarnings();
+        EmailCheck.showWarnings();
         ServerStatus.start();
         ServerRelay.start();
         IdleTimer.start();

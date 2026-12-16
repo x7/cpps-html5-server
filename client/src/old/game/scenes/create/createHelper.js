@@ -4,6 +4,8 @@ import { CREATE_TERMS, CREATE_NAME_MISSING, CREATE_NAME_SHORT, CREATE_PASSWORD_S
 import { MIN_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, getLengthError, toTitleCase } from "../inputHelper.js";
 import { postApi } from "../../../network/apiHelper.js";
 import { getColorTint } from "../../penguin/penguin.js";
+import { loadScene } from "../loading/loadingHelper.js";
+import { SCENE_ACTIVATE } from "../sceneNames.js";
 
 const RULES_LANGUAGES = [
     { name: "English", art: "En", termsX: 740, termsWidth: 125 },
@@ -125,6 +127,7 @@ export async function submitProtect(scene) {
     }
 
     scene.almostNotification.setText(`An email has been sent to ${response.data.email} with the next steps to activate your penguin.`);
+    scene.resendText.visible = response.data.email_sent;
     showCreateView(scene, "almost");
 }
 
@@ -137,4 +140,12 @@ function showErrorView(scene, field) {
     if(field == "name") {
         showCreateView(scene, "choose");
     }
+}
+
+export function openActivatePage(scene) {
+    loadScene(scene, SCENE_ACTIVATE, "Loading", {
+        username: scene.penguinName,
+        password: scene.passwordInput.node.value,
+        email: scene.emailInput.node.value
+    });
 }

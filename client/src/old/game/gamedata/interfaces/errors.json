@@ -43,6 +43,26 @@
         "text": "Incorrect Password. \nNOTE: Passwords are CaSe SeNsiTIVE",
         "code": "s101"
     },
+    "account_not_activate": {
+        "text": "Your account has not been activated",
+        "code": "s900"
+    },
+    "account_already_activated": {
+        "text": "Your penguin is already activated. You can log in now!",
+        "code": ""
+    },
+    "activation_email_sent": {
+        "text": "An email has been sent to %0 with the next steps to activate your penguin.",
+        "code": ""
+    },
+    "activation_email_match": {
+        "text": "That email address doesn't match the one for this penguin.",
+        "code": ""
+    },
+    "activation_email_wait": {
+        "text": "An email was just sent. Please wait a minute before sending another.",
+        "code": ""
+    },
     "login_flooding": {
         "text": "Maximum login attempts exceeded. Please try again in an hour",
         "code": "s150"

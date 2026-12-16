@@ -148,7 +148,9 @@ export async function registerPenguin(scene) {
             "goToSceneData": {
                 username: response.data.username,
                 email: response.data.email,
-                penguinColor: response.data.color
+                penguinColor: response.data.color,
+                password: scene.password,
+                emailSent: response.data.email_sent
             },
             "callback": null
         });

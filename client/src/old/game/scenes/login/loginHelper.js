@@ -1,8 +1,8 @@
 import { displayError } from "../error/errorHelper.js";
-import { LOGIN_NO_USERNAME_PROVIDED, LOGIN_USERNAME_TOO_SHORT, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_PASSWORD_TOO_SHORT, LOGIN_USERNAME_NOT_FOUND, LOGIN_INFORMATION_DOESNT_MATCH, SERVER_CONNECTION_FAILED } from "../error/errorTypes.js";
+import { ACCOUNT_NOT_ACTIVATE, LOGIN_NO_USERNAME_PROVIDED, LOGIN_USERNAME_TOO_SHORT, LOGIN_NO_PASSWORD_PROVIDED, LOGIN_PASSWORD_TOO_SHORT, LOGIN_USERNAME_NOT_FOUND, LOGIN_INFORMATION_DOESNT_MATCH, SERVER_CONNECTION_FAILED } from "../error/errorTypes.js";
 import { MIN_USERNAME_LENGTH, MIN_PASSWORD_LENGTH, getLengthError, toTitleCase, hideInputs, showInputs } from "../inputHelper.js";
 import { showLoading, hideLoading, switchScene, loadScene } from "../loading/loadingHelper.js";
-import { SCENE_REDEMPTION, SCENE_SERVER_SELECTION, SCENE_START_SCREEN } from "../sceneNames.js";
+import { SCENE_ACTIVATE, SCENE_REDEMPTION, SCENE_SERVER_SELECTION, SCENE_START_SCREEN } from "../sceneNames.js";
 import { postApi } from "../../../network/apiHelper.js";
 import { connect } from "../../../network/network.js";
 import { ClientPenguin } from "../../penguin/clientPenguin.js";
@@ -127,7 +127,7 @@ function showLoginError(scene, { errorKey, data }) {
     }
 
     hideLoading(scene, () => {
-        displayError({ key: errorKey, replacements: data ?? {}, callback: () => focusErrorInput(scene, errorKey) });
+        displayError({ key: errorKey, replacements: data ?? {}, callback: () => closeLoginError(scene, errorKey) });
     });
 }
 
@@ -155,7 +155,15 @@ async function startSession(scene, player) {
     switchScene(scene, scene.redemption ? SCENE_REDEMPTION : SCENE_SERVER_SELECTION);
 }
 
-function focusErrorInput(scene, errorKey) {
+function closeLoginError(scene, errorKey) {
+    if(errorKey == ACCOUNT_NOT_ACTIVATE) {
+        loadScene(scene, SCENE_ACTIVATE, "Loading", {
+            username: scene.usernameInput.node.value,
+            password: scene.passwordInput.node.value
+        });
+        return;
+    }
+
     if(errorKey == LOGIN_USERNAME_NOT_FOUND) {
         scene.usernameInput.node.focus();
         return;

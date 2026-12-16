@@ -32,9 +32,18 @@ public class ConfigHelper {
                 "password": "%s",
                 "database_name": ""
             },
+            "email": {
+                "host": "%s",
+                "port": 587,
+                "username": "",
+                "password": "",
+                "from_address": "%s",
+                "from_name": "Club Penguin",
+                "site_url": "http://localhost:5173"
+            },
             "jwt_secret": "%s"
         }
-    """.formatted(DEFAULT_VALUE, DEFAULT_VALUE);
+    """.replace("%s", DEFAULT_VALUE);
 
     private static JsonNode config;
 

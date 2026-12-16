@@ -28,6 +28,7 @@
             <h2>Setting up</h2>
             <a href="#install">Install and run</a>
             <a href="#config">config.json</a>
+            <a href="#email">Activation emails</a>
             <a href="#layout">Where things are</a>
 
             <h2>Hosting</h2>
@@ -156,6 +157,7 @@ npm run dev</code></pre>
                 <table>
                     <tr><th>Setting</th><th>What it does</th></tr>
                     <tr><td><code>database</code></td><td>Host, port, username, password and name of your PostgreSQL database.</td></tr>
+                    <tr><td><code>email</code></td><td>Who sends the activation emails. See <a href="#email">Activation emails</a>.</td></tr>
                     <tr><td><code>jwt_secret</code></td><td>Signs the login tokens. Base64, at least 32 bytes. Changing it logs everyone out.</td></tr>
                     <tr><td><code>logging</code></td><td>Turns each kind of log on or off.</td></tr>
                 </table>
@@ -194,6 +196,47 @@ npm run dev</code></pre>
                     <li><a href="https://github.com/x7/Atlas-Packer">Atlas Packer</a> packs images into an atlas.</li>
                     <li><a href="https://github.com/x7/Phaser-Editor">Phaser Editor</a> lays out scenes in your browser.</li>
                 </ul>
+            </section>
+
+            <section id="email">
+                <h2>Activation emails</h2>
+                <p>New players get an email with a link, and can't log in until it's clicked. This works with any provider that has SMTP, like Gmail, Brevo, Mailgun or your own mail server. Fill in <code>email</code> in <code>config.json</code>:</p>
+                <pre><code>"email": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "username": "your login",
+    "password": "your password",
+    "from_address": "penguins@example.com",
+    "from_name": "Club Penguin",
+    "site_url": "https://example.com"
+}</code></pre>
+
+                <table>
+                    <tr><th>Setting</th><th>What it does</th></tr>
+                    <tr><td><code>host</code>, <code>port</code></td><td>Your provider's SMTP server. The port is usually 587, or 465 for SSL.</td></tr>
+                    <tr><td><code>username</code>, <code>password</code></td><td>Your SMTP login. Gmail needs an app password, not your normal one.</td></tr>
+                    <tr><td><code>from_address</code>, <code>from_name</code></td><td>Who the email comes from. Most providers make you verify this address first.</td></tr>
+                    <tr><td><code>site_url</code></td><td>Your website, used for the link in the email.</td></tr>
+                </table>
+                <p>The server tests the login when it starts and tells you in the log if it fails.</p>
+                <p>If <code>site_url</code> is <code>localhost</code>, or the email settings aren't filled in, no email is sent and new penguins can play straight away.</p>
+
+                <p>Players who didn't get the email can send a new one after signing up, or when they try to log in. The email address has to match the one they signed up with. The old link stops working, and they can do it once a minute.</p>
+
+                <h3>Changing the emails</h3>
+                <p>They're in <code>game/data/emails</code>, with a folder for modern and one for old. You don't need to restart after editing them.</p>
+                <table>
+                    <tr><th>File</th><th>What it is</th></tr>
+                    <tr><td><code>activation.html</code></td><td>The email. Its <code>&lt;title&gt;</code> is the subject.</td></tr>
+                    <tr><td><code>activation.txt</code></td><td>The same email for mail apps that only show text</td></tr>
+                    <tr><td><code>page.html</code></td><td>The page you see after clicking the link</td></tr>
+                    <tr><td><code>images</code></td><td>Pictures. Use one with <code>&lt;img src="cid:picture.png"&gt;</code>.</td></tr>
+                </table>
+                <p>The emails can use <code>{{penguin_name}}</code>, <code>{{email}}</code> and <code>{{activation_link}}</code>.</p>
+
+                <h3>Activating a penguin yourself</h3>
+                <p><code>email_verified</code> is 1 when a penguin is activated and 0 when it isn't. Use <code>old.penguins</code> for the old island.</p>
+                <pre><code>UPDATE modern.penguins SET email_verified = 1 WHERE username = 'Name';</code></pre>
             </section>
 
             <section id="servers">

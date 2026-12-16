@@ -7,17 +7,16 @@ let errorCallback = null;
 
 export function displayError({ errorMessage = "No error message provided", key = null, replacements = {}, callback = null, button = "Okay" }) {
     const sceneManager = getSceneManager();
-    const gameManager = getGameManager();
-
-    if(errors == null) {
-        errors = gameManager.getGame().cache.json.get("error-json");
-    }
 
     errorCallback = callback;
-    sceneManager.launch(SCENE_ERROR, { "message": getErrorText(key, errorMessage, replacements), "button": button });
+    sceneManager.launch(SCENE_ERROR, { "message": getErrorText(key, replacements, errorMessage), "button": button });
 }
 
-function getErrorText(key, errorMessage, replacements) {
+export function getErrorText(key, replacements = {}, errorMessage = "") {
+    if(errors == null) {
+        errors = getGameManager().getGame().cache.json.get("error-json");
+    }
+
     if(key == null || errors[key] == null) {
         return errorMessage;
     }

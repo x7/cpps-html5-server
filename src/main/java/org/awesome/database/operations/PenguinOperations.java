@@ -10,9 +10,11 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class PenguinOperations {
+    private static final int RESEND_SECONDS = 60;
+
     public static PenguinData getPenguinByUsername(String schema, String username) {
         String sql = """
-            SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background, membership, membership_badge_status, COALESCE(display_name, username) AS display_name
+            SELECT id, username, password, email_address, color, coins, head, face, neck, body, hand, feet, pin, background, membership, membership_badge_status, email_verified, COALESCE(display_name, username) AS display_name
             FROM penguins
             WHERE LOWER(username) = LOWER(?)
         """;
@@ -36,6 +38,7 @@ public class PenguinOperations {
             row.getInt("coins"),
             row.getInt("membership") == 1,
             row.getInt("membership_badge_status"),
+            row.getInt("email_verified") == 1,
             items
         );
     }
@@ -48,10 +51,23 @@ public class PenguinOperations {
         return Query.getInt(schema, "SELECT moderator FROM penguins WHERE LOWER(username) = LOWER(?)", 0, username) == 1;
     }
 
-    public static boolean createPenguin(String schema, String username, String password, String email, int color) {
-        String sql = "INSERT INTO penguins (username, password, email_address, color) VALUES (?, ?, ?, ?)";
+    public static boolean createPenguin(String schema, String username, String password, String email, int color, boolean emailVerified) {
+        String sql = "INSERT INTO penguins (username, password, email_address, color, email_verified) VALUES (?, ?, ?, ?, ?)";
 
-        return Query.update(schema, sql, username, PasswordHelper.hashPassword(password), email, color) > 0;
+        return Query.update(schema, sql, username, PasswordHelper.hashPassword(password), email, color, emailVerified ? 1 : 0) > 0;
+    }
+
+    public static boolean setActivationCode(String schema, String username, String code) {
+        String sql = """
+            UPDATE penguins SET activation_code = ?, activation_sent_at = NOW()
+            WHERE LOWER(username) = LOWER(?) AND (activation_sent_at IS NULL OR activation_sent_at < NOW() - make_interval(secs => ?))
+        """;
+
+        return Query.update(schema, sql, code, username, RESEND_SECONDS) > 0;
+    }
+
+    public static String activatePenguin(String schema, String code) {
+        return Query.getFirst(schema, "UPDATE penguins SET email_verified = 1 WHERE activation_code = ? RETURNING username", row -> row.getString(1), code);
     }
 
     public static boolean updateItem(String schema, String username, String slot, int itemId) {

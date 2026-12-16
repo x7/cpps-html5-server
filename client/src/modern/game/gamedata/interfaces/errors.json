@@ -94,6 +94,21 @@
         "color": "",
         "redirect": "close"
     },
+    "account_already_activated": {
+        "text": "Your penguin is already activated. You can log in now!",
+        "color": "",
+        "redirect": "close"
+    },
+    "activation_email_match": {
+        "text": "That email address doesn't match the one for this penguin.",
+        "color": "",
+        "redirect": "close"
+    },
+    "activation_email_wait": {
+        "text": "An email was just sent. Please wait a minute before sending another.",
+        "color": "",
+        "redirect": "close"
+    },
     "login_flooding": {
         "text": "Maximum login attempts exceeded. Please try again in an hour",
         "color": "",

@@ -19,6 +19,15 @@
       "password" : "Catlol123!!",
       "database_name" : "club_penguin_html"
     },
+    "email" : {
+      "host" : "",
+      "port" : 587,
+      "username" : "",
+      "password" : "",
+      "from_address" : "",
+      "from_name" : "Club Penguin",
+      "site_url" : "http://localhost:5173"
+    },
     "jwt_secret" : "/0DnhN2/vKiwL4AwUwUYppnnVBsxB6PqFuRsMz+19+M="
   },
   "production" : {
@@ -40,6 +49,15 @@
       "username" : "CHANGE_THIS_IF_PRODUCTION",
       "password" : "CHANGE_THIS_IF_PRODUCTION",
       "database_name" : "CHANGE_THIS_IF_PRODUCTION"
+    },
+    "email" : {
+      "host" : "CHANGE_THIS_IF_PRODUCTION",
+      "port" : 587,
+      "username" : "CHANGE_THIS_IF_PRODUCTION",
+      "password" : "CHANGE_THIS_IF_PRODUCTION",
+      "from_address" : "CHANGE_THIS_IF_PRODUCTION",
+      "from_name" : "Club Penguin",
+      "site_url" : "CHANGE_THIS_IF_PRODUCTION"
     },
     "jwt_secret" : "CHANGE_THIS_IF_PRODUCTION"
   }

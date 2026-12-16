@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { getColorById } from './registerHelper.js';
 import { addButtonStates } from '../../../../shared/game/scenes/buttonHelper.js';
+import { openActivation } from "../activation/activationHelper.js";
 import { displayLoading, removeLoading } from '../loading/loadingHelper.js';
 import { BaseScene } from '../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../shared/game/assets/assetTypes.js';
@@ -20,6 +21,8 @@ export class RegisterConfirmationScene extends BaseScene {
 		this.username = data.username ?? "";
 		this.email = data.email ?? "";
 		this.penguinColor = data.penguinColor ?? 15;
+		this.password = data.password;
+		this.emailSent = data.emailSent ?? false;
 	}
 
 	preload() {
@@ -90,12 +93,18 @@ export class RegisterConfirmationScene extends BaseScene {
 		confirmationInfoText.setWordWrapWidth(810);
 
 		// confirmationActivationText
-		const confirmationActivationText = this.add.text(538, 836, confirmation.activation, { "color": "#616161", "fontFamily": FONT, "fontSize": "20px", "fontStyle": "normal", "resolution": 2 });
+		const confirmationActivationText = this.add.text(538, 820, confirmation.activation, { "color": "#616161", "fontFamily": FONT, "fontSize": "20px", "fontStyle": "normal", "resolution": 2 });
 		confirmationActivationText.setOrigin(0.5, 0);
 
 		// confirmationEmailText
-		const confirmationEmailText = this.add.text(538, 860, this.email, { "color": "#616161", "fontFamily": FONT, "fontSize": "20px", "resolution": 2 });
+		const confirmationEmailText = this.add.text(538, 844, this.email, { "color": "#616161", "fontFamily": FONT, "fontSize": "20px", "resolution": 2 });
 		confirmationEmailText.setOrigin(0.5, 0);
+
+		// confirmationResendText
+		const confirmationResendText = this.add.text(538, 870, "Didn't get an email?", { "color": "#22A4F3", "fontFamily": FONT, "fontSize": "20px", "resolution": 2 });
+		confirmationResendText.setOrigin(0.5, 0);
+		confirmationResendText.setInteractive({ useHandCursor: true });
+		confirmationResendText.visible = this.emailSent;
 
 		// confirmationBadge
 		const confirmationBadge = this.add.image(1221, 222, "create", "create-module/badge0001");
@@ -130,6 +139,15 @@ export class RegisterConfirmationScene extends BaseScene {
 
 		// events
 		addButtonStates(confirmationMemberButton, "create-module/memberButton");
+
+		confirmationResendText.on("pointerup", () => {
+			openActivation({
+				view: "change",
+				username: this.username,
+				password: this.password,
+				email: this.email
+			});
+		});
 
 		confirmationLogo.on("pointerup", () => {
 			displayLoading(SCENE_REGISTER_CONFIRMATION, "Loading");

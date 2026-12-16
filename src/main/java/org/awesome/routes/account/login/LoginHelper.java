@@ -12,6 +12,8 @@ import org.awesome.dto.ApiResponse;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.world.GameWorld;
+import org.awesome.routes.account.activate.ActivationHelper;
+import org.awesome.routes.account.register.RegisterHelper;
 import org.awesome.util.PasswordHelper;
 import org.awesome.util.RequestHelper;
 import org.springframework.http.HttpStatus;
@@ -28,9 +30,7 @@ public class LoginHelper {
     private static final int MIN_MASK_LENGTH = 4;
 
     public static ResponseEntity<?> login(GameWorld world, HttpServletRequest request, Map<String, Object> body) {
-        String password = RequestHelper.getString(body, "password");
-
-        return login(world, request, body, penguin -> PasswordHelper.checkPassword(password, penguin.getPassword())).send();
+        return login(world, request, body, createPasswordCheck(body)).send();
     }
 
     public static ResponseEntity<?> tokenLogin(GameWorld world, HttpServletRequest request, Map<String, Object> body) {
@@ -54,8 +54,45 @@ public class LoginHelper {
         return new ApiResponse(Map.of()).send();
     }
 
-    private static ApiResponse login(GameWorld world, HttpServletRequest request, Map<String, Object> body, Predicate<PenguinData> credentialCheck) {
-        PenguinData penguin = PenguinOperations.getPenguinByUsername(world.getSchema(), RequestHelper.getString(body, "username").trim());
+    public static ResponseEntity<?> resendActivation(GameWorld world, HttpServletRequest request, Map<String, Object> body) {
+        PenguinData penguin = findPenguin(world, body);
+        ApiResponse loginError = checkCredentials(world, request, penguin, createPasswordCheck(body));
+        if(loginError != null) {
+            return loginError.send();
+        }
+
+        if(penguin.isEmailVerified()) {
+            return new ApiResponse(ErrorKey.ACCOUNT_ALREADY_ACTIVATED, HttpStatus.BAD_REQUEST).send();
+        }
+
+        String email = penguin.getEmail();
+        String typedEmail = RequestHelper.getString(body, "email").trim();
+        if(!RegisterHelper.isEmailValid(typedEmail)) {
+            return new ApiResponse(ErrorKey.CREATE_EMAIL_INVALID, HttpStatus.BAD_REQUEST).send();
+        }
+
+        if(!typedEmail.equalsIgnoreCase(email)) {
+            return new ApiResponse(ErrorKey.ACTIVATION_EMAIL_MATCH, HttpStatus.BAD_REQUEST).send();
+        }
+
+        if(!ActivationHelper.sendActivationEmail(world, penguin.getUsername(), email)) {
+            return new ApiResponse(ErrorKey.ACTIVATION_EMAIL_WAIT, HttpStatus.TOO_MANY_REQUESTS).send();
+        }
+
+        return new ApiResponse(Map.of("email", email)).send();
+    }
+
+    private static Predicate<PenguinData> createPasswordCheck(Map<String, Object> body) {
+        String password = RequestHelper.getString(body, "password");
+
+        return penguin -> PasswordHelper.checkPassword(password, penguin.getPassword());
+    }
+
+    private static PenguinData findPenguin(GameWorld world, Map<String, Object> body) {
+        return PenguinOperations.getPenguinByUsername(world.getSchema(), RequestHelper.getString(body, "username").trim());
+    }
+
+    private static ApiResponse checkCredentials(GameWorld world, HttpServletRequest request, PenguinData penguin, Predicate<PenguinData> credentialCheck) {
         if(penguin == null) {
             return new ApiResponse(ErrorKey.LOGIN_USERNAME_NOT_FOUND, HttpStatus.BAD_REQUEST);
         }
@@ -71,6 +108,20 @@ public class LoginHelper {
 
         LoginAttemptOperations.clear(world.getSchema(), penguin.getId(), ip);
 
+        return null;
+    }
+
+    private static ApiResponse login(GameWorld world, HttpServletRequest request, Map<String, Object> body, Predicate<PenguinData> credentialCheck) {
+        PenguinData penguin = findPenguin(world, body);
+        ApiResponse loginError = checkCredentials(world, request, penguin, credentialCheck);
+        if(loginError != null) {
+            return loginError;
+        }
+
+        if(!penguin.isEmailVerified()) {
+            return new ApiResponse(ErrorKey.ACCOUNT_NOT_ACTIVATE, HttpStatus.FORBIDDEN);
+        }
+
         Map<String, Object> ban = BanOperations.getActiveBan(world.getSchema(), penguin.getId());
         if(ban != null) {
             return createBanResponse(ban);
@@ -81,7 +132,7 @@ public class LoginHelper {
             return new ApiResponse(ErrorKey.DEFAULT_ERROR, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        LogOperations.addLogin(world.getSchema(), penguin.getId(), penguin.getUsername(), ip);
+        LogOperations.addLogin(world.getSchema(), penguin.getId(), penguin.getUsername(), RequestHelper.getClientIp(request));
 
         Map<String, Object> loginData = createLoginData(world, penguin, tokens);
         if(RequestHelper.getBoolean(body, "remember_password")) {

@@ -16,9 +16,10 @@ public class PenguinData {
     private final int coins;
     private final boolean member;
     private final int membershipBadge;
+    private final boolean emailVerified;
     private final Map<String, Integer> items;
 
-    public PenguinData(int id, String username, String displayName, String password, String email, int color, int coins, boolean member, int membershipBadge, Map<String, Integer> items) {
+    public PenguinData(int id, String username, String displayName, String password, String email, int color, int coins, boolean member, int membershipBadge, boolean emailVerified, Map<String, Integer> items) {
         this.id = id;
         this.username = username;
         this.displayName = displayName;
@@ -28,6 +29,7 @@ public class PenguinData {
         this.coins = coins;
         this.member = member;
         this.membershipBadge = membershipBadge;
+        this.emailVerified = emailVerified;
         this.items = items;
     }
 
@@ -65,6 +67,10 @@ public class PenguinData {
 
     public int getMembershipBadge() {
         return membershipBadge;
+    }
+
+    public boolean isEmailVerified() {
+        return emailVerified;
     }
 
     public int getItem(String slot) {

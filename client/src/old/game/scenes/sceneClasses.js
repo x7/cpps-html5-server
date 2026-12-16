@@ -4,6 +4,7 @@ import { LoadingPopupScene } from "./loading/loadingpopup/loadingPopup.js";
 import { StartScene } from "./start/start.js";
 import { LoginScene } from "./login/login.js";
 import { CreateScene } from "./create/create.js";
+import { ActivateScene } from "./activate/activate.js";
 import { ErrorScene } from "./error/error.js";
 import { PromptScene } from "./prompt/prompt.js";
 import { EndGameScene } from "./interfaces/endgame/endGame.js";
@@ -140,6 +141,7 @@ export const classScenes = {
     "startscene": StartScene,
     "loginscene": LoginScene,
     "createscene": CreateScene,
+    "activatescene": ActivateScene,
     "errorscene": ErrorScene,
     "promptscene": PromptScene,
     "endgamescene": EndGameScene,
