@@ -6,7 +6,7 @@ import { showAdoptDialog } from "./adoptDialogHelper";
 import { SCENE_CATALOG_ADOPT, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../sceneNames";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import adoptData from "../../../gamedata/catalogs/adopt.json";
-import { clearSelection, createPuffleAnimations, queueAmbient, selectPuffle } from "./adoptcatalogHelper";
+import { clearSelection, createPuffleAnimations, queueAmbient, selectPuffle, showChosenPuffle } from "./adoptcatalogHelper";
 
 const ADOPT_FONTS = [
 	"cpBurbankSmall",
@@ -23,6 +23,11 @@ const SPARKLE_SPOTS = [
 export class AdoptCatalogScene extends BaseScene {
 	constructor() {
 		super(SCENE_CATALOG_ADOPT);
+	}
+
+	init(data) {
+		super.init(data);
+		this.puffleName = data.puffleName;
 	}
 
 	preloadContent() {
@@ -407,6 +412,8 @@ export class AdoptCatalogScene extends BaseScene {
 		this.factSnacks = adoptSnackText;
 		this.factCool = adoptCoolText;
 		this.factPrice = adoptPrice;
+		this.posters = { gold: goldPopup, rainbow: rainbowPopup };
+		showChosenPuffle(this);
 
 		this.sceneManager.sendToTop(SCENE_CATALOG_ADOPT);
 	}

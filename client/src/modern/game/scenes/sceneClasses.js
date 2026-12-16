@@ -75,6 +75,7 @@ import { InterfacePostcardsScene } from "./interfaces/mail/postcards.js";
 import { InterfaceChatLogScene } from "./interfaces/chatlog/chatLog.js";
 import { InterfaceNewspaperScene } from "./interfaces/newspaper/newspaper.js";
 import { BookScene, LibraryScene } from "./interfaces/library/library.js";
+import { PuffleHandbookScene } from "./interfaces/puffle/handbook/puffleHandbook.js";
 import { NewsArchiveScene } from "./interfaces/newsarchive/newsArchive.js";
 import { IglooEditorScene } from "./interfaces/igloo/iglooEditor.js";
 import { InterfaceIglooMapScene } from "./interfaces/igloo/iglooMap.js";
@@ -254,6 +255,7 @@ export const classScenes = {
     "interfacenewspaperscene": InterfaceNewspaperScene,
     "libraryscene": LibraryScene,
     "bookscene": BookScene,
+    "pufflehandbookscene": PuffleHandbookScene,
     "newsarchivescene": NewsArchiveScene,
     "iglooeditorscene": IglooEditorScene,
     "interfaceigloomapscene": InterfaceIglooMapScene,

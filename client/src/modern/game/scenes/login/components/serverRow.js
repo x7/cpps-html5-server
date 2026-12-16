@@ -1,5 +1,5 @@
 import { SCENE_SERVER_SELECTION } from "../../sceneNames.js";
-import { displayLoading, removeLoading } from "../../loading/loadingHelper.js";
+import { displayLogoLoading, removeLoading } from "../../loading/loadingHelper.js";
 import { displayError } from "../../error/errorHelper.js";
 import { FAILED_TO_CONNECT_TO_SERVER, SERVER_FULL } from "../../error/errorTypes.js";
 import { connect, getManager } from "../../../../network/network.js";
@@ -70,7 +70,7 @@ function setupTile(tile, server) {
 }
 
 async function joinServer(server) {
-	displayLoading(SCENE_SERVER_SELECTION, "Connecting to websocket");
+	displayLogoLoading(SCENE_SERVER_SELECTION);
 	const client = ClientPenguin.getClient();
 	const connected = await connectToServer(getManager(), server, (address) => connect(client.getToken(), address)).then(() => true, () => false);
 	if(!connected) {

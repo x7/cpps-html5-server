@@ -30,6 +30,10 @@ export function displayLoading(currentScene, text) {
     showLoadingScene(getSceneManager(), currentScene, text);
 }
 
+export function displayLogoLoading(currentScene) {
+    showLoadingScene(getSceneManager(), currentScene, "", { showLogo: true });
+}
+
 export function removeLoading(options) {
     hideLoadingScene(getSceneManager(), options);
 }

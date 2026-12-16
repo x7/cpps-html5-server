@@ -3,7 +3,7 @@ import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_GAME_PUFFLE_LAUNCH, SCENE_GAME_PUFFLE_SCAPE, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
+import { SCENE_CATALOG_ADOPT, SCENE_CATALOG_PET_SHOP, SCENE_GAME_PUFFLE_LAUNCH, SCENE_GAME_PUFFLE_SCAPE, SCENE_INTERFACE_PUFFLE_HANDBOOK, SCENE_ROOM_PET_SHOP, SCENE_ROOM_PLAZA, SCENE_ROOM_PUFFLE_HOTEL_LOBBY, SCENE_ROOM_PUFFLE_PARK } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { onCatalogTrigger } from "../../triggers/catalogTrigger";
@@ -2220,8 +2220,8 @@ export class PetShopScene extends RoomScene {
 			petshopCatalogueButtonDownOver.visible = false;
 		});
 
-		petshopBook.on("pointerdown", () => {
-			// TODO: showPuffleManual()
+		petshopBook.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_INTERFACE_PUFFLE_HANDBOOK);
 		});
 
 		petshopClipBoardButton.on("pointerup", () => {

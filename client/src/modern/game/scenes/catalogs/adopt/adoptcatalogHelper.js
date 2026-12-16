@@ -115,3 +115,16 @@ export function clearSelection(scene) {
     scene.factsGroup.visible = false;
     scene.defaultGroup.visible = true;
 }
+
+export function showChosenPuffle(scene) {
+    const poster = scene.posters[scene.puffleName];
+    if(poster != null) {
+        poster.visible = true;
+        return;
+    }
+
+    const puffle = adoptData.puffles.find((option) => option.key === scene.puffleName);
+    if(puffle != null) {
+        selectPuffle(scene, puffle);
+    }
+}

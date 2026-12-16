@@ -112,7 +112,8 @@ function runAction(scene, button) {
         close: () => scene.sceneManager.stop(scene.sceneKey),
         pickUpItem: () => scene.hooks.pickUpItem(button.item),
         openBook: () => scene.sceneManager.launch(scene.hooks.bookScene, { book: button.book }),
-        playGame: () => playGame(scene, button.game)
+        playGame: () => playGame(scene, button.game),
+        adoptPuffle: () => scene.hooks.adoptPuffle(button.puffle)
     };
 
     actions[button.action]();

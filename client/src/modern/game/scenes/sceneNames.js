@@ -60,6 +60,7 @@ export const SCENE_INTERFACE_POSTCARDS = "InterfacePostcardsScene";
 export const SCENE_INTERFACE_NEWSPAPER = "InterfaceNewspaperScene";
 export const SCENE_INTERFACE_LIBRARY = "LibraryScene";
 export const SCENE_INTERFACE_BOOK = "BookScene";
+export const SCENE_INTERFACE_PUFFLE_HANDBOOK = "PuffleHandbookScene";
 export const SCENE_INTERFACE_NEWS_ARCHIVE = "NewsArchiveScene";
 export const SCENE_IGLOO_EDITOR = "IglooEditorScene";
 export const SCENE_INTERFACE_IGLOO_MAP = "InterfaceIglooMapScene";

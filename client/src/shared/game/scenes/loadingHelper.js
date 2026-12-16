@@ -2,10 +2,10 @@ import Phaser from "phaser";
 
 const LOADING_DELAY = 500;
 
-export function launchLoadingScene(sceneManager, text) {
+export function launchLoadingScene(sceneManager, text, options = {}) {
     const loadingScene = sceneManager.loadingScene;
     sceneManager.add({ sceneKey: loadingScene, scene: null, autoStart: false });
-    sceneManager.launch(loadingScene, { text: text });
+    sceneManager.launch(loadingScene, { ...options, text: text });
     sceneManager.sendToTop(loadingScene);
 }
 
@@ -17,8 +17,8 @@ export function launchWithLoading(sceneManager, sceneKey, text) {
     });
 }
 
-export function showLoadingScene(sceneManager, currentScene, text) {
-    launchLoadingScene(sceneManager, text);
+export function showLoadingScene(sceneManager, currentScene, text, options = {}) {
+    launchLoadingScene(sceneManager, text, options);
     sceneManager.pause(currentScene);
 }
 

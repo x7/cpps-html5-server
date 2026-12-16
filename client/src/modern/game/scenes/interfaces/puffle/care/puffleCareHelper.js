@@ -1,8 +1,7 @@
 import { getSceneManager } from "../../../../../main";
 import eventEmitter from "../../../../../util/eventEmitter";
-import { showFeatureNotAdded } from "../../../error/errorHelper";
 import { getMyPuffle } from "../../../../puffles/puffleHelper";
-import { SCENE_INTERFACE_PUFFLE_CARE } from "../../../sceneNames";
+import { SCENE_INTERFACE_PUFFLE_CARE, SCENE_INTERFACE_PUFFLE_HANDBOOK } from "../../../sceneNames";
 import { addCareImage, addCareText, setCareButton } from "./careImageHelper";
 import { createCareCatalog } from "./careCatalog";
 import { dropItem, moveDraggedItem } from "./careItemDrag";
@@ -117,8 +116,7 @@ function createHandbook(scene) {
     setCareButton(handbook);
     handbook.on("pointerover", () => handbook.setFrame("pufflecare/handbook/2"));
     handbook.on("pointerout", () => handbook.setFrame("pufflecare/handbook/1"));
-    // TODO: port the puffle handbook (puffle_manual.swf)
-    handbook.on("pointerup", () => showFeatureNotAdded());
+    handbook.on("pointerup", () => scene.sceneManager.launch(SCENE_INTERFACE_PUFFLE_HANDBOOK));
 }
 
 function createClose(scene) {

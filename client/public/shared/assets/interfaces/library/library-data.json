@@ -1571,5 +1571,211 @@
                 ]
             }
         ]
+    },
+    "pufflehandbook": {
+        "pages": [
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 1, "area": { "x": 482, "y": 36, "width": 570, "height": 787 }, "hover": { "type": "showPiece", "piece": "hover0-0" } },
+                    { "action": "close", "area": { "x": 924, "y": 40, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover0-1" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 10, "area": { "x": 798, "y": 394, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-0" } },
+                    { "action": "turnToPage", "page": 14, "area": { "x": 972, "y": 460, "width": 174, "height": 50 }, "hover": { "type": "showPiece", "piece": "hover1-1" } },
+                    { "action": "turnToPage", "page": 15, "area": { "x": 972, "y": 520, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-2" } },
+                    { "action": "turnToPage", "page": 16, "area": { "x": 972, "y": 584, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-3" } },
+                    { "action": "turnToPage", "page": 17, "area": { "x": 1146, "y": 396, "width": 174, "height": 50 }, "hover": { "type": "showPiece", "piece": "hover1-4" } },
+                    { "action": "turnToPage", "page": 9, "area": { "x": 1146, "y": 456, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-5" } },
+                    { "action": "turnToPage", "page": 18, "area": { "x": 1146, "y": 520, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-6" } },
+                    { "action": "turnToPage", "page": 2, "area": { "x": 809, "y": 168, "width": 241, "height": 45 }, "hover": { "type": "showPiece", "piece": "hover1-7" } },
+                    { "action": "turnToPage", "page": 7, "area": { "x": 809, "y": 218, "width": 241, "height": 44 }, "hover": { "type": "showPiece", "piece": "hover1-8" } },
+                    { "action": "turnToPage", "page": 5, "area": { "x": 1049, "y": 167, "width": 247, "height": 44 }, "hover": { "type": "showPiece", "piece": "hover1-9" } },
+                    { "action": "turnToPage", "page": 5, "area": { "x": 1056, "y": 216, "width": 241, "height": 45 }, "hover": { "type": "showPiece", "piece": "hover1-10" } },
+                    { "action": "turnToPage", "page": 3, "area": { "x": 809, "y": 267, "width": 241, "height": 44 }, "hover": { "type": "showPiece", "piece": "hover1-11" } },
+                    { "action": "turnToPage", "page": 6, "area": { "x": 1057, "y": 267, "width": 241, "height": 45 }, "hover": { "type": "showPiece", "piece": "hover1-12" } },
+                    { "action": "turnToPage", "page": 8, "area": { "x": 798, "y": 456, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-13" } },
+                    { "action": "turnToPage", "page": 11, "area": { "x": 798, "y": 520, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-14" } },
+                    { "action": "turnToPage", "page": 13, "area": { "x": 972, "y": 394, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-15" } },
+                    { "action": "turnToPage", "page": 19, "area": { "x": 1146, "y": 582, "width": 174, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-16" } },
+                    { "action": "turnToPage", "page": 12, "area": { "x": 798, "y": 580, "width": 175, "height": 51 }, "hover": { "type": "showPiece", "piece": "hover1-17" } },
+                    { "action": "turnToPage", "page": 22, "area": { "x": 794, "y": 702, "width": 234, "height": 44 }, "hover": { "type": "showPiece", "piece": "hover1-18" } },
+                    { "action": "turnToPage", "page": 21, "area": { "x": 794, "y": 631, "width": 178, "height": 68 }, "hover": { "type": "showPiece", "piece": "hover1-19" } },
+                    { "action": "turnToPage", "page": 20, "area": { "x": 972, "y": 630, "width": 174, "height": 68 }, "hover": { "type": "showPiece", "piece": "hover1-20" } },
+                    { "action": "turnToPage", "page": 4, "area": { "x": 810, "y": 313, "width": 241, "height": 44 }, "hover": { "type": "showPiece", "piece": "hover1-21" } },
+                    { "action": "turnToPage", "page": 0, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover1-22" } },
+                    { "action": "turnToPage", "page": 2, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover1-23" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover1-24" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 1, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover2-0" } },
+                    { "action": "turnToPage", "page": 3, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover2-1" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover2-2" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 2, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover3-0" } },
+                    { "action": "turnToPage", "page": 4, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover3-1" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover3-2" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 3, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover4-0" } },
+                    { "action": "turnToPage", "page": 5, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover4-1" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover4-2" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 4, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover5-0" } },
+                    { "action": "turnToPage", "page": 6, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover5-1" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover5-2" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 5, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover6-0" } },
+                    { "action": "turnToPage", "page": 7, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover6-1" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover6-2" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 6, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover7-0" } },
+                    { "action": "turnToPage", "page": 8, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover7-1" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover7-2" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "blue", "area": { "x": 893, "y": 646, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover8-0" } },
+                    { "action": "turnToPage", "page": 7, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover8-1" } },
+                    { "action": "turnToPage", "page": 9, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover8-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover8-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "red", "area": { "x": 893, "y": 646, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover9-0" } },
+                    { "action": "turnToPage", "page": 8, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover9-1" } },
+                    { "action": "turnToPage", "page": 10, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover9-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover9-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "black", "area": { "x": 893, "y": 634, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover10-0" } },
+                    { "action": "turnToPage", "page": 9, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover10-1" } },
+                    { "action": "turnToPage", "page": 11, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover10-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover10-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "brown", "area": { "x": 893, "y": 634, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover11-0" } },
+                    { "action": "turnToPage", "page": 10, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover11-1" } },
+                    { "action": "turnToPage", "page": 12, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover11-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover11-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "gold", "area": { "x": 873, "y": 639, "width": 355, "height": 77 }, "hover": { "type": "showPiece", "piece": "hover12-0" } },
+                    { "action": "turnToPage", "page": 11, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover12-1" } },
+                    { "action": "turnToPage", "page": 13, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover12-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover12-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "green", "area": { "x": 893, "y": 634, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover13-0" } },
+                    { "action": "turnToPage", "page": 12, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover13-1" } },
+                    { "action": "turnToPage", "page": 14, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover13-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover13-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "orange", "area": { "x": 893, "y": 634, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover14-0" } },
+                    { "action": "turnToPage", "page": 13, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover14-1" } },
+                    { "action": "turnToPage", "page": 15, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover14-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover14-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "pink", "area": { "x": 893, "y": 654, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover15-0" } },
+                    { "action": "turnToPage", "page": 14, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover15-1" } },
+                    { "action": "turnToPage", "page": 16, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover15-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover15-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "purple", "area": { "x": 893, "y": 634, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover16-0" } },
+                    { "action": "turnToPage", "page": 15, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover16-1" } },
+                    { "action": "turnToPage", "page": 17, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover16-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover16-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "rainbow", "area": { "x": 873, "y": 639, "width": 355, "height": 77 }, "hover": { "type": "showPiece", "piece": "hover17-0" } },
+                    { "action": "turnToPage", "page": 16, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover17-1" } },
+                    { "action": "turnToPage", "page": 18, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover17-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover17-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "white", "area": { "x": 893, "y": 634, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover18-0" } },
+                    { "action": "turnToPage", "page": 17, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover18-1" } },
+                    { "action": "turnToPage", "page": 19, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover18-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover18-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "yellow", "area": { "x": 893, "y": 634, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover19-0" } },
+                    { "action": "turnToPage", "page": 18, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover19-1" } },
+                    { "action": "turnToPage", "page": 20, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover19-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover19-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "cat", "area": { "x": 893, "y": 594, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover20-0" } },
+                    { "action": "turnToPage", "page": 19, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover20-1" } },
+                    { "action": "turnToPage", "page": 21, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover20-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover20-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "adoptPuffle", "puffle": "dog", "area": { "x": 893, "y": 594, "width": 296, "height": 86 }, "hover": { "type": "showPiece", "piece": "hover21-0" } },
+                    { "action": "turnToPage", "page": 20, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover21-1" } },
+                    { "action": "turnToPage", "page": 22, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover21-2" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover21-3" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 21, "area": { "x": 192, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover22-0" } },
+                    { "action": "turnToPage", "page": 23, "area": { "x": 1202, "y": 592, "width": 128, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover22-1" } },
+                    { "action": "close", "area": { "x": 1203, "y": 42, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover22-2" } }
+                ]
+            },
+            {
+                "buttons": [
+                    { "action": "turnToPage", "page": 22, "area": { "x": 493, "y": 591, "width": 128, "height": 219 }, "hover": { "type": "showPiece", "piece": "hover23-0" } },
+                    { "action": "close", "area": { "x": 494, "y": 40, "width": 126, "height": 219 }, "hover": { "type": "swapPage", "piece": "hover23-1" } }
+                ]
+            }
+        ]
     }
 }
