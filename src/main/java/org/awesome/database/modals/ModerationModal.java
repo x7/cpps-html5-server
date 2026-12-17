@@ -55,6 +55,7 @@ public class ModerationModal {
                 created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
             );
             CREATE INDEX IF NOT EXISTS chat_log_username ON chat_log (LOWER(username));
+            ALTER TABLE chat_log ADD COLUMN IF NOT EXISTS server TEXT NOT NULL DEFAULT '';
 
             CREATE TABLE IF NOT EXISTS moderation_log (
                 id SERIAL PRIMARY KEY,

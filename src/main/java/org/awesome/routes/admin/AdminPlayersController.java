@@ -27,17 +27,17 @@ import java.util.Map;
 @RequestMapping("/api/admin")
 public class AdminPlayersController {
     private static final int MAX_COINS = 1_000_000_000;
-    private static final int PLAYER_CHAT_LIMIT = 150;
+    private static final List<String> MEMBERSHIP_BADGES = List.of("no stripes", "1 stripe", "2 stripes", "3 stripes", "3 stripes and star");
 
     @GetMapping("/players")
-    public ResponseEntity<?> searchPlayers(HttpServletRequest request, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "modern") String world) {
+    public ResponseEntity<?> searchPlayers(HttpServletRequest request, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "") String filter, @RequestParam(defaultValue = "") String sort, @RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "modern") String world) {
         AdminSecurity.requireModerator(request);
         GameWorld gameWorld = GameWorld.fromName(world);
-        int total = AdminOperations.countPenguins(gameWorld.getSchema(), search.trim());
+        int total = AdminOperations.countPenguins(gameWorld.getSchema(), search.trim(), filter);
         int pages = AdminHelper.countPages(total, AdminOperations.PLAYERS_PER_PAGE);
         int currentPage = Math.clamp(page, 1, pages);
 
-        List<Map<String, Object>> players = AdminOperations.searchPenguins(gameWorld.getSchema(), search.trim(), currentPage);
+        List<Map<String, Object>> players = AdminOperations.searchPenguins(gameWorld.getSchema(), search.trim(), filter, sort, currentPage);
         players.forEach(player -> addStatus(gameWorld, player));
 
         return AdminHelper.send(Map.of("players", players, "total", total, "page", currentPage, "pages", pages));
@@ -54,20 +54,25 @@ public class AdminPlayersController {
     }
 
     @GetMapping("/players/{id}")
-    public ResponseEntity<?> getPlayer(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
+    public ResponseEntity<?> getPlayer(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "false") boolean showPrivate, @RequestParam(defaultValue = "modern") String world) {
         AdminSecurity.requireModerator(request);
         GameWorld gameWorld = GameWorld.fromName(world);
         String schema = gameWorld.getSchema();
         Map<String, Object> player = AdminHelper.findPlayer(schema, id);
         String username = player.get("username").toString();
 
+        List<Map<String, Object>> logins = LogOperations.getLogins(schema, id);
+        List<Map<String, Object>> sameIp = LogOperations.getSameIpPenguins(schema, id);
+        if(!showPrivate) {
+            AdminHelper.hidePrivateInfo(player, logins, sameIp);
+        }
+
         addStatus(gameWorld, player);
         player.put("bans", BanOperations.getBans(schema, id));
-        player.put("logins", LogOperations.getLogins(schema, id));
+        player.put("logins", logins);
         player.put("loginCounts", LogOperations.getLoginCounts(schema, id));
-        player.put("sameIp", LogOperations.getSameIpPenguins(schema, id));
+        player.put("sameIp", sameIp);
         player.put("actions", LogOperations.getLogForTarget(schema, username));
-        player.put("chat", LogOperations.getChat(schema, username, "", "", Integer.MAX_VALUE, PLAYER_CHAT_LIMIT));
         player.put("chatCounts", LogOperations.getChatCounts(schema, username));
         player.put("warnings", WarningOperations.getWarnings(schema, username));
         player.put("maxWarnings", ChatFilter.MAX_WARNINGS);
@@ -87,6 +92,32 @@ public class AdminPlayersController {
         int coins = number.intValue();
         AdminOperations.setCoins(schema, id, coins);
         LogOperations.addLog(schema, moderator.username(), "set coins", player.get("username").toString(), player.get("coins") + " to " + coins);
+
+        return AdminHelper.sendSuccess();
+    }
+
+    @PostMapping("/players/{id}/verify-email")
+    public ResponseEntity<?> verifyEmail(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
+        ModeratorData moderator = AdminSecurity.requireModerator(request);
+        String schema = GameWorld.fromName(world).getSchema();
+        String username = AdminHelper.findUsername(schema, id);
+        AdminOperations.verifyEmail(schema, id);
+        LogOperations.addLog(schema, moderator.username(), "verify email", username, "");
+
+        return AdminHelper.sendSuccess();
+    }
+
+    @PostMapping("/players/{id}/membership-badge")
+    public ResponseEntity<?> setMembershipBadge(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body, @RequestParam(defaultValue = "modern") String world) {
+        ModeratorData moderator = AdminSecurity.requireAdmin(request);
+        String schema = GameWorld.fromName(world).getSchema();
+        String username = AdminHelper.findUsername(schema, id);
+        if(!(body.get("badge") instanceof Integer badge) || badge < 1 || badge > MEMBERSHIP_BADGES.size()) {
+            throw new AdminException("Pick one of the stripes", HttpStatus.BAD_REQUEST);
+        }
+
+        AdminOperations.setMembershipBadge(schema, id, badge);
+        LogOperations.addLog(schema, moderator.username(), "set stripes", username, MEMBERSHIP_BADGES.get(badge - 1));
 
         return AdminHelper.sendSuccess();
     }

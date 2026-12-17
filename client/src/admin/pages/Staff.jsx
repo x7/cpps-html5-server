@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { request } from "../api.js";
-import { formatDate, timeAgo } from "../format.js";
-import PageHead from "../components/PageHead.jsx";
+import { formatDate, formatDay, timeAgo } from "../format.js";
+import Icon from "../components/Icon.jsx";
+import Window from "../components/Window.jsx";
 
 export default function Staff({ notify }) {
     const [staff, setStaff] = useState([]);
@@ -27,35 +28,37 @@ export default function Staff({ notify }) {
     };
 
     return (
-        <>
-            <PageHead title="Staff" detail="Who can sign in to this panel" />
-
-            <table className="grid static">
-                <thead>
-                    <tr><th>Name</th><th>Role</th><th>Last login</th><th>Added</th></tr>
-                </thead>
-                <tbody>
+        <Window title="Staff">
+            <div className="staff-split">
+                <ul className="staff-list">
                     {staff.map((member) => (
-                        <tr key={member.id}>
-                            <td>{member.username}</td>
-                            <td><span className={"role role-" + member.role}>{member.role}</span></td>
-                            <td title={member.last_login_at == null ? "" : formatDate(member.last_login_at)}>{member.last_login_at == null ? "Never" : timeAgo(member.last_login_at)}</td>
-                            <td className="mono">{formatDate(member.created_at)}</td>
-                        </tr>
+                        <li key={member.id}>
+                            <Icon name={member.role === "admin" ? "badge" : "star"} size={56} />
+                            <div>
+                                <h2>{member.username}</h2>
+                                <p className="capital">{member.role}</p>
+                                <p title={member.last_login_at == null ? "" : formatDate(member.last_login_at)}>{member.last_login_at == null ? "Never signed in" : `Signed in ${timeAgo(member.last_login_at)}`}</p>
+                                <p>Added {formatDay(member.created_at)}</p>
+                            </div>
+                        </li>
                     ))}
-                </tbody>
-            </table>
+                </ul>
 
-            <form className="panel form-row" onSubmit={submit}>
-                <h2>Add someone</h2>
-                <input placeholder="Username" value={form.username} onChange={change("username")} autoComplete="off" required />
-                <input placeholder="Password (10+ characters)" type="password" value={form.password} onChange={change("password")} autoComplete="new-password" required />
-                <select value={form.role} onChange={change("role")}>
-                    <option value="moderator">Moderator</option>
-                    <option value="admin">Admin</option>
-                </select>
-                <button className="primary">Add</button>
-            </form>
-        </>
+                <form className="sheet form" onSubmit={submit}>
+                    <h2>Add someone</h2>
+                    <label>Username<input value={form.username} onChange={change("username")} autoComplete="off" required /></label>
+                    <label>Password<input placeholder="At least 10 characters" type="password" value={form.password} onChange={change("password")} autoComplete="new-password" required /></label>
+                    <label>
+                        Role
+                        <select value={form.role} onChange={change("role")}>
+                            <option value="moderator">Moderator</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </label>
+                    <p>Moderators can check chat, kick, ban and review names. Admins can also change coins, items, stripes and staff.</p>
+                    <button className="button gold">Add to staff</button>
+                </form>
+            </div>
+        </Window>
     );
 }

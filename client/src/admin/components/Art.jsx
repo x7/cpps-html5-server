@@ -6,14 +6,12 @@ import { WORLD_SLOTS } from "../../modern/game/penguin/penguinClothing.js";
 const CLOTHING = "/modern/assets/clothing";
 
 const SHEETS = {
-    playercard: "/modern/assets/interfaces/playercard/playercard-0.webp",
-    moderator: "/modern/assets/interfaces/moderator/moderator-0.webp"
+    playercard: "/modern/assets/interfaces/playercard/playercard-0.webp"
 };
 
 const FRAMES = {
     body: { sheet: "playercard", x: 1001, y: 317, width: 270, height: 259 },
-    outline: { sheet: "playercard", x: 1001, y: 0, width: 281, height: 315 },
-    badge: { sheet: "moderator", x: 580, y: 848, width: 174, height: 173 }
+    outline: { sheet: "playercard", x: 1001, y: 0, width: 281, height: 315 }
 };
 
 const COLOR_IDS = {
@@ -161,24 +159,31 @@ function getPenguinKey(penguin) {
     return [penguin.color, penguin.background, ...WORLD_SLOTS.map((slot) => penguin[slot]), penguin.pin].join(",");
 }
 
+function renderMissingIcon() {
+    const canvas = makeCanvas(100, 100);
+    const context = canvas.getContext("2d");
+    context.strokeStyle = "#c8281e";
+    context.lineWidth = 14;
+    context.lineCap = "round";
+    context.moveTo(28, 28);
+    context.lineTo(72, 72);
+    context.moveTo(72, 28);
+    context.lineTo(28, 72);
+    context.stroke();
+
+    return canvas;
+}
+
 async function renderIcon(id) {
     const item = await loadItem("icons", id);
     if(item == null) {
-        return makeCanvas(1, 1);
+        return renderMissingIcon();
     }
 
     const { frame } = item.frame;
     const side = Math.max(frame.w, frame.h);
     const canvas = makeCanvas(side, side);
     canvas.getContext("2d").drawImage(item.image, frame.x, frame.y, frame.w, frame.h, (side - frame.w) / 2, (side - frame.h) / 2, frame.w, frame.h);
-
-    return canvas;
-}
-
-async function renderBadge() {
-    const image = await loadSheet("moderator");
-    const canvas = makeCanvas(FRAMES.badge.width, FRAMES.badge.height);
-    drawFrame(canvas.getContext("2d"), image, FRAMES.badge, 0, 0);
 
     return canvas;
 }
@@ -218,14 +223,26 @@ function ArtCanvas({ artKey, render, width, height, className }) {
     return <canvas ref={ref} className={className} style={{ width: width, height: height }} />;
 }
 
-export function Badge({ size }) {
-    return <ArtCanvas artKey="badge" render={renderBadge} width={size} height={size * 173 / 174} className="art" />;
-}
-
 export function ItemIcon({ id, size }) {
     return <ArtCanvas artKey={"icon:" + id} render={() => renderIcon(id)} width={size} height={size} className="art item-icon" />;
 }
 
 export function Penguin({ penguin, size }) {
     return <ArtCanvas artKey={getPenguinKey(penguin)} render={() => renderPenguin(penguin)} width={size} height={size} className="art penguin" />;
+}
+
+async function renderHead(penguin) {
+    const body = await renderPenguin({ ...penguin, background: 0, pin: 0 });
+    const canvas = makeCanvas(260, 260);
+    canvas.getContext("2d").drawImage(body, -75, -20);
+
+    return canvas;
+}
+
+export function PenguinHead({ penguin, size }) {
+    return <ArtCanvas artKey={"head:" + getPenguinKey(penguin)} render={() => renderHead(penguin)} width={size} height={size} className="art" />;
+}
+
+export function StandingPenguin({ penguin, size }) {
+    return <Penguin penguin={{ ...penguin, background: 0, pin: 0 }} size={size} />;
 }

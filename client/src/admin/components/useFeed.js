@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { request } from "../api.js";
 
-export function useFeed(path, filters, notify, refreshSeconds) {
+const SMALLEST_PAGE = 60;
+
+export function useFeed(path, filters, notify, refreshSeconds, paused = false) {
     const [entries, setEntries] = useState(null);
     const [hasMore, setHasMore] = useState(false);
     const [fresh, setFresh] = useState(new Set());
-    const query = new URLSearchParams(filters).toString();
+    const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value !== "")).toString();
     const shownQuery = useRef(null);
 
     const load = useCallback(() => {
@@ -13,7 +15,7 @@ export function useFeed(path, filters, notify, refreshSeconds) {
             setEntries((current) => {
                 if(current == null || shownQuery.current !== query) {
                     shownQuery.current = query;
-                    setHasMore(rows.length > 0);
+                    setHasMore(rows.length >= SMALLEST_PAGE);
                     setFresh(new Set());
 
                     return rows;
@@ -25,20 +27,24 @@ export function useFeed(path, filters, notify, refreshSeconds) {
     }, [path, query, notify]);
 
     useEffect(() => {
+        if(paused && shownQuery.current === query) {
+            return;
+        }
+
         const timer = setTimeout(load, 200);
-        const refresh = setInterval(load, refreshSeconds * 1000);
+        const refresh = paused ? null : setInterval(load, refreshSeconds * 1000);
 
         return () => {
             clearTimeout(timer);
             clearInterval(refresh);
         };
-    }, [load, refreshSeconds]);
+    }, [load, refreshSeconds, paused, query]);
 
     const loadMore = async () => {
         const last = entries[entries.length - 1];
         const older = await request("GET", `${path}?${query}&before=${last.id}`);
         setEntries([...entries, ...older]);
-        setHasMore(older.length > 0);
+        setHasMore(older.length >= SMALLEST_PAGE);
     };
 
     return { entries: entries, hasMore: hasMore, loadMore: loadMore, fresh: fresh };
@@ -54,14 +60,4 @@ function addNewRows(current, rows, setFresh) {
     setFresh(new Set(added.map((row) => row.id)));
 
     return [...added, ...current];
-}
-
-export function Chips({ options, value, onChange }) {
-    return (
-        <div className="chips">
-            {options.map((option) => (
-                <button key={option.key} className={value === option.key ? "chip on" : "chip"} onClick={() => onChange(option.key)}>{option.label}</button>
-            ))}
-        </div>
-    );
 }

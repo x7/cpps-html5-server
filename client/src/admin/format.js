@@ -14,16 +14,6 @@ export const BAN_LENGTHS = [
     { label: "Permanent", hours: null }
 ];
 
-export function getReasonLabel(key) {
-    for(const reason of BAN_REASONS) {
-        if(reason.key === key) {
-            return reason.label;
-        }
-    }
-
-    return key;
-}
-
 export function readableDetails(details) {
     let text = details;
     for(const reason of BAN_REASONS) {
@@ -53,9 +43,13 @@ export function formatDate(iso) {
     return new Date(iso).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
+export function formatDay(iso) {
+    return new Date(iso).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+}
+
 export function getBanTimeLeft(ban) {
     if(ban.expires_at == null) {
-        return "Permanent";
+        return "Banned for good";
     }
 
     const hours = (new Date(ban.expires_at).getTime() - Date.now()) / 3600000;
@@ -78,7 +72,7 @@ export const CHAT_STATUS = {
 };
 
 export const LOG_ACTIONS = [
-    { key: "", label: "Everything" },
+    { key: "", label: "Any action" },
     { key: "ban", label: "Bans" },
     { key: "unban", label: "Unbans" },
     { key: "kick", label: "Kicks" },
@@ -86,12 +80,36 @@ export const LOG_ACTIONS = [
     { key: "deny username", label: "Names denied" },
     { key: "change username", label: "Names changed" },
     { key: "reset warnings", label: "Warnings" },
+    { key: "verify email", label: "Emails verified" },
+    { key: "set stripes", label: "Stripes" },
     { key: "set coins", label: "Coins" },
     { key: "give item", label: "Items given" },
     { key: "remove item", label: "Items removed" },
     { key: "login", label: "Sign ins" },
     { key: "add moderator", label: "Staff" }
 ];
+
+const ACTION_ICONS = {
+    "ban": "padlock", "unban": "key", "kick": "whistle", "reset warnings": "megaphone",
+    "accept username": "pencil", "deny username": "pencil", "change username": "pencil",
+    "verify email": "mail", "set stripes": "stripes", "set coins": "coin", "give item": "shirt", "remove item": "shirt",
+    "login": "online", "add moderator": "badge", "change password": "padlock"
+};
+
+const GOOD_ACTIONS = ["unban", "accept username", "verify email", "give item"];
+const BAD_ACTIONS = ["ban", "deny username", "remove item"];
+
+export function getActionIcon(action) {
+    return ACTION_ICONS[action] ?? "certificate";
+}
+
+export function getActionTone(action) {
+    if(BAD_ACTIONS.includes(action)) {
+        return "bad";
+    }
+
+    return GOOD_ACTIONS.includes(action) ? "good" : "";
+}
 
 export function clock(iso) {
     return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });

@@ -1,45 +1,46 @@
-import { useState } from "react";
-import { LOG_ACTIONS, clock, formatDate, groupByDay, readableDetails } from "../format.js";
-import { useFeed, Chips } from "../components/Feed.jsx";
-import { ActionTag, Who } from "../components/Tags.jsx";
-import PageHead from "../components/PageHead.jsx";
+import { useEffect, useState } from "react";
+import { request } from "../api.js";
+import { LOG_ACTIONS } from "../format.js";
+import LogTable from "../components/LogTable.jsx";
+import Select from "../components/Select.jsx";
+import Window from "../components/Window.jsx";
+import { useFeed } from "../components/useFeed.js";
+
+const DATES = [
+    { key: "", label: "Any date" },
+    { key: "1", label: "Last 24 hours" },
+    { key: "7", label: "Last 7 days" },
+    { key: "30", label: "Last 30 days" }
+];
 
 export default function Log({ notify }) {
-    const [action, setAction] = useState("");
-    const [search, setSearch] = useState("");
-    const feed = useFeed("/log", { action: action, search: search }, notify, 20);
+    const [filters, setFilters] = useState({ action: "", staff: "", days: "", target: "", search: "" });
+    const [staff, setStaff] = useState([]);
+    const feed = useFeed("/log", filters, notify, 20);
+
+    useEffect(() => {
+        request("GET", "/log/staff").then(setStaff).catch(() => null);
+    }, []);
+
+    const change = (field) => (value) => setFilters({ ...filters, [field]: value });
+    const staffOptions = staff.map((name) => ({ key: name, label: name === "server" ? "Auto filter" : name }));
 
     return (
-        <>
-            <PageHead title="Action log" detail="Everything staff and the auto filter have done">
-                <input className="search" placeholder="Search names or notes" value={search} onChange={(event) => setSearch(event.target.value)} />
-            </PageHead>
-
-            <Chips options={LOG_ACTIONS} value={action} onChange={setAction} />
-
-            {feed.entries != null && feed.entries.length === 0 && <div className="empty">Nothing logged here yet.</div>}
-
-            <div className="day-groups feed">
-                {groupByDay(feed.entries ?? []).map((group) => (
-                    <section key={group.label}>
-                        <h4 className="day">{group.label}</h4>
-                        <ol className="log">
-                            {group.entries.map((entry) => (
-                                <li key={entry.id} className={"edge-" + entry.action.replace(/ /g, "-") + (feed.fresh.has(entry.id) ? " fresh" : "")}>
-                                    <time title={formatDate(entry.created_at)}>{clock(entry.created_at)}</time>
-                                    <Who name={entry.moderator} />
-                                    <ActionTag action={entry.action} />
-                                    {entry.target_id == null && <span className="log-target">{entry.target}</span>}
-                                    {entry.target_id != null && <a className="log-target link" href={"/admin/players/" + entry.target_id}>{entry.target}</a>}
-                                    <span className="log-details">{readableDetails(entry.details)}</span>
-                                </li>
-                            ))}
-                        </ol>
-                    </section>
-                ))}
+        <Window title="Action log">
+            <div className="tools">
+                <Select label="Action" options={LOG_ACTIONS} value={filters.action} onChange={change("action")} />
+                <Select label="Staff" options={[{ key: "", label: "Any staff" }, ...staffOptions]} value={filters.staff} onChange={change("staff")} />
+                <Select label="Date" options={DATES} value={filters.days} onChange={change("days")} />
+                <input type="search" placeholder="Penguin" value={filters.target} onChange={(event) => change("target")(event.target.value)} />
+                <span className="spacer" />
+                <input type="search" placeholder="Search names and details" value={filters.search} onChange={(event) => change("search")(event.target.value)} />
             </div>
 
-            {feed.hasMore && <button className="ghost more" onClick={feed.loadMore}>Load older entries</button>}
-        </>
+            <div className="sheet">
+                {feed.entries != null && feed.entries.length === 0 && <p className="empty">Nothing in the log matches that.</p>}
+                {feed.entries != null && feed.entries.length > 0 && <LogTable entries={feed.entries} fresh={feed.fresh} />}
+                {feed.hasMore && <button className="more" onClick={feed.loadMore}>Load older entries</button>}
+            </div>
+        </Window>
     );
 }

@@ -3,6 +3,8 @@ package org.awesome.routes.admin;
 import jakarta.servlet.http.HttpServletRequest;
 import org.awesome.database.operations.LogOperations;
 import org.awesome.database.operations.WarningOperations;
+import org.awesome.dto.ChatSearch;
+import org.awesome.dto.LogSearch;
 import org.awesome.dto.ModeratorData;
 import org.awesome.game.moderation.ModerationManager;
 import org.awesome.game.world.GameWorld;
@@ -25,6 +27,7 @@ public class AdminModerationController {
     private static final int MAX_BAN_HOURS = 8760;
     private static final int MAX_NOTE_LENGTH = 300;
     private static final int CHAT_LIMIT = 100;
+    private static final int AROUND_LIMIT = 6;
     private static final int LOG_LIMIT = 60;
 
     @PostMapping("/players/{id}/ban")
@@ -84,20 +87,37 @@ public class AdminModerationController {
     }
 
     @GetMapping("/chat")
-    public ResponseEntity<?> getChat(HttpServletRequest request, @RequestParam(defaultValue = "") String status, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "0") int before, @RequestParam(defaultValue = "modern") String world) {
+    public ResponseEntity<?> getChat(HttpServletRequest request, ChatSearch search, @RequestParam(defaultValue = "modern") String world) {
         AdminSecurity.requireModerator(request);
 
-        return AdminHelper.send(LogOperations.getChat(GameWorld.fromName(world).getSchema(), "", status, search.trim(), getBeforeId(before), CHAT_LIMIT));
+        return AdminHelper.send(LogOperations.getChat(GameWorld.fromName(world).getSchema(), search, CHAT_LIMIT));
+    }
+
+    @GetMapping("/chat/rooms")
+    public ResponseEntity<?> getChatRooms(HttpServletRequest request, @RequestParam(defaultValue = "modern") String world) {
+        AdminSecurity.requireModerator(request);
+
+        return AdminHelper.send(LogOperations.getChatRooms(GameWorld.fromName(world).getSchema()));
+    }
+
+    @GetMapping("/chat/{id}/around")
+    public ResponseEntity<?> getChatAround(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
+        AdminSecurity.requireModerator(request);
+
+        return AdminHelper.send(LogOperations.getChatAround(GameWorld.fromName(world).getSchema(), id, AROUND_LIMIT));
     }
 
     @GetMapping("/log")
-    public ResponseEntity<?> getLog(HttpServletRequest request, @RequestParam(defaultValue = "") String action, @RequestParam(defaultValue = "") String search, @RequestParam(defaultValue = "0") int before, @RequestParam(defaultValue = "modern") String world) {
+    public ResponseEntity<?> getLog(HttpServletRequest request, LogSearch search, @RequestParam(defaultValue = "modern") String world) {
         AdminSecurity.requireModerator(request);
 
-        return AdminHelper.send(LogOperations.getLog(GameWorld.fromName(world).getSchema(), action, search.trim(), getBeforeId(before), LOG_LIMIT));
+        return AdminHelper.send(LogOperations.getLog(GameWorld.fromName(world).getSchema(), search, LOG_LIMIT));
     }
 
-    private int getBeforeId(int before) {
-        return before > 0 ? before : Integer.MAX_VALUE;
+    @GetMapping("/log/staff")
+    public ResponseEntity<?> getStaffInLog(HttpServletRequest request, @RequestParam(defaultValue = "modern") String world) {
+        AdminSecurity.requireModerator(request);
+
+        return AdminHelper.send(LogOperations.getStaffInLog(GameWorld.fromName(world).getSchema()));
     }
 }

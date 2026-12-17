@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { request } from "../api.js";
 import { formatDate, timeAgo } from "../format.js";
-import { Penguin } from "../components/Art.jsx";
-import { Chips } from "../components/Feed.jsx";
-import PageHead from "../components/PageHead.jsx";
+import { StandingPenguin } from "../components/Art.jsx";
+import Tabs from "../components/Tabs.jsx";
+import Window from "../components/Window.jsx";
 
 const REFRESH_MS = 10000;
 const LISTS = [
@@ -41,43 +41,33 @@ export default function Usernames({ notify }) {
         setResult(null);
     };
 
-    const penguins = result?.penguins ?? [];
-    const detail = result == null ? "Loading…" : `${result.total} ${denied ? "denied" : "waiting for approval"}`;
+    const side = (
+        <>
+            {result != null && <p className="counts"><b>{result.total}</b> {denied ? "denied" : "waiting"}</p>}
+            <Tabs options={LISTS} value={denied} onChange={changeList} />
+        </>
+    );
 
     return (
-        <>
-            <PageHead title="Usernames" detail={detail} />
-            <Chips options={LISTS} value={denied} onChange={changeList} />
+        <Window title="Usernames" side={side}>
+            <p className="lead">Is this name okay to show in the game? Until it's accepted, everyone sees P and the ID.</p>
+            {result == null && <p className="empty">Loading…</p>}
+            {result != null && result.penguins.length === 0 && <p className="empty">{denied ? "No denied names." : "No names left to check."}</p>}
 
-            {result != null && penguins.length === 0 && <div className="empty">{denied ? "No denied usernames." : "No usernames to check."}</div>}
-
-            {penguins.length > 0 && (
-                <table className="grid static username-list">
-                    <thead>
-                        <tr><th>Username</th><th>Shown as</th><th>Signed up</th><th /></tr>
-                    </thead>
-                    <tbody>
-                        {penguins.map((penguin) => (
-                            <tr key={penguin.id}>
-                                <td>
-                                    <a className="username-penguin" href={"/admin/players/" + penguin.id}>
-                                        <Penguin penguin={penguin} size={48} />
-                                        <span className="player-name">{penguin.username}</span>
-                                    </a>
-                                </td>
-                                <td className="mono">P{penguin.id}</td>
-                                <td title={formatDate(penguin.created_at)}>{timeAgo(penguin.created_at)}</td>
-                                <td>
-                                    <div className="username-actions">
-                                        <button className="ghost" onClick={() => review(penguin, "accept", "accepted")}>Accept</button>
-                                        {!denied && <button className="danger" onClick={() => review(penguin, "deny", "denied")}>Deny</button>}
-                                    </div>
-                                </td>
-                            </tr>
-                        ))}
-                    </tbody>
-                </table>
-            )}
-        </>
+            <ul className="name-tags">
+                {(result?.penguins ?? []).map((penguin) => (
+                    <li key={penguin.id}>
+                        <StandingPenguin penguin={penguin} size={148} />
+                        <a href={"/admin/players/" + penguin.id}>{penguin.username}</a>
+                        <p title={formatDate(penguin.created_at)}>P{penguin.id}, signed up {timeAgo(penguin.created_at)}</p>
+                        <p className="same">{penguin.same_ip > 0 && `${penguin.same_ip} other ${penguin.same_ip === 1 ? "penguin" : "penguins"} on this IP`}</p>
+                        <div className="buttons">
+                            <button className="button gold" onClick={() => review(penguin, "accept", "accepted")}>Accept</button>
+                            {!denied && <button className="button orange" onClick={() => review(penguin, "deny", "denied")}>Deny</button>}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </Window>
     );
 }

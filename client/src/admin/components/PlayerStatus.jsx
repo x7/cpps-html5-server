@@ -1,15 +1,20 @@
-import { getBanTimeLeft } from "../format.js";
+import { timeAgo } from "../format.js";
+import Icon from "./Icon.jsx";
 
-export default function PlayerStatus({ player }) {
+export function PlayerFace({ player, size }) {
     if(player.activeBan != null) {
-        return <span className="pill pill-ban">Banned · {getBanTimeLeft(player.activeBan)}</span>;
+        return <Icon name="skull" size={size} />;
     }
 
+    return <Icon name={player.online ? "online" : "offline"} size={size} />;
+}
+
+export function getPlace(player) {
     if(player.online) {
-        const room = player.room ?? "Online";
-
-        return <span className="pill pill-online">{player.server ? `${room} · ${player.server}` : room}</span>;
+        return [player.room, player.server].filter(Boolean).join(", ") || "Choosing a server";
     }
 
-    return <span className="pill">Offline</span>;
+    const lastLogin = player.last_login ?? player.logins?.[0]?.created_at;
+
+    return lastLogin == null ? "Never logged in" : `Seen ${timeAgo(lastLogin)}`;
 }

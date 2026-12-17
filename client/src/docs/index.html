@@ -143,7 +143,7 @@ npm run dev</code></pre>
                 <h3>First logins</h3>
                 <p>A new database gets a penguin on each island and a panel account, all with the username <code>admin</code> and password <code>admin</code>. Change these before anyone else can reach your server:</p>
                 <ul>
-                    <li>The panel password is on the panel's Account page.</li>
+                    <li>The panel password is under your name at the top of the panel, in Change password.</li>
                     <li>A penguin's password is changed in the database. Write the new one as plain text and restart, and the server hashes it when it starts. Do the same in <code>old.penguins</code>.</li>
                 </ul>
                 <pre><code>UPDATE modern.penguins SET password = 'your new password' WHERE username = 'admin';</code></pre>
@@ -553,17 +553,15 @@ git stash pop</code></pre>
 
             <section id="panel">
                 <h2>Moderation panel</h2>
-                <p>The panel is at <code>/admin</code>. The switch at the top changes between modern and old.</p>
+                <p>The panel is at <code>/admin</code>. The menu under your name changes between modern and old.</p>
                 <table>
                     <tr><th>Page</th><th>What it's for</th></tr>
-                    <tr><td>Players</td><td>Find an account, see its chat, items and logins, and ban, kick, or change its coins and items.</td></tr>
-                    <tr><td>Online</td><td>Who's playing and which server they're on.</td></tr>
+                    <tr><td>Players</td><td>Find an account, see its chat, items and logins, and ban, kick, or change its coins, items and membership stripes. You can also verify its email here. Emails and IPs stay hidden until you press Show.</td></tr>
                     <tr><td>Servers</td><td>Every server, its rooms and who's in them.</td></tr>
                     <tr><td>Usernames</td><td>New usernames waiting to be accepted or denied.</td></tr>
-                    <tr><td>Chat</td><td>The chat log.</td></tr>
-                    <tr><td>Log</td><td>What your moderators did.</td></tr>
+                    <tr><td>Chat</td><td>Live chat. Click a message to see what was said around it.</td></tr>
+                    <tr><td>Log</td><td>What your moderators and the chat filter did.</td></tr>
                     <tr><td>Staff</td><td>Add panel accounts. Only admins see it.</td></tr>
-                    <tr><td>Account</td><td>Change your own password.</td></tr>
                 </table>
                 <p>A new penguin shows up as <code>P</code> and its ID, like <code>P123</code>, until someone accepts its username. On modern the player also sees their real username under it. On old a denied username just stays as <code>P123</code>. On modern the player has to pick a new one the next time they log in, and it goes back to the waiting list. The setting is <code>username_verified</code> in the <code>penguins</code> table: 0 is no, 1 is yes.</p>
                 <p>Panel accounts aren't penguin accounts. To give a penguin the moderator tools in the game, set it in the database and have them log in again:</p>

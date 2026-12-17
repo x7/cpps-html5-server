@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { request } from "../api.js";
-import { Badge } from "../components/Art.jsx";
+import Icon from "../components/Icon.jsx";
+import Window from "../components/Window.jsx";
 
 export default function Login({ onSignedIn }) {
     const [username, setUsername] = useState("");
@@ -24,28 +25,16 @@ export default function Login({ onSignedIn }) {
     };
 
     return (
-        <div className="login">
-            <form className="login-card" onSubmit={submit}>
-                <div className="login-head">
-                    <Badge size={88} />
-                    <h1>Moderator HQ</h1>
-                    <p>Staff only. Every action here is logged.</p>
-                </div>
-
-                {error !== "" && <div className="form-error">{error}</div>}
-
-                <label>
-                    Username
-                    <input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" autoFocus required />
-                </label>
-
-                <label>
-                    Password
-                    <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required />
-                </label>
-
-                <button className="primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-            </form>
-        </div>
+        <main className="login">
+            <Icon name="badge" size={130} />
+            <Window title="Moderator HQ">
+                <form className="sheet form" onSubmit={submit}>
+                    {error !== "" && <p className="form-error">{error}</p>}
+                    <label>Username<input value={username} onChange={(event) => setUsername(event.target.value)} autoComplete="username" autoFocus required /></label>
+                    <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} autoComplete="current-password" required /></label>
+                    <button className="button gold" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+                </form>
+            </Window>
+        </main>
     );
 }

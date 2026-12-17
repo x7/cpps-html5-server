@@ -5,9 +5,9 @@ export default function Pager({ page, pages, onChange }) {
 
     return (
         <nav className="pager">
-            <button className="ghost" disabled={page <= 1} onClick={() => onChange(page - 1)}>Previous</button>
+            <button className="arrow back" aria-label="Previous page" disabled={page <= 1} onClick={() => onChange(page - 1)} />
             <span>Page {page} of {pages}</span>
-            <button className="ghost" disabled={page >= pages} onClick={() => onChange(page + 1)}>Next</button>
+            <button className="arrow" aria-label="Next page" disabled={page >= pages} onClick={() => onChange(page + 1)} />
         </nav>
     );
 }
