@@ -5,6 +5,8 @@ export function getEmptyItems() {
 }
 
 export function loadClothingTexture(scene, key, url, path, callback) {
+    trackClothing(scene, key, url);
+
     if(scene.textures.exists(key)) {
         callback();
         return;
@@ -16,6 +18,8 @@ export function loadClothingTexture(scene, key, url, path, callback) {
 }
 
 export function loadImageTexture(scene, key, url, callback) {
+    trackClothing(scene, key, url);
+
     if(scene.textures.exists(key)) {
         callback();
         return;
@@ -24,6 +28,12 @@ export function loadImageTexture(scene, key, url, callback) {
     scene.load.once(`filecomplete-image-${key}`, callback);
     scene.load.image(key, url);
     startLoading(scene);
+}
+
+function trackClothing(scene, key, url) {
+    if(url.startsWith("assets/clothing/")) {
+        scene.game.registry.get("assetManager").memory.trackClothing(key);
+    }
 }
 
 function startLoading(scene) {

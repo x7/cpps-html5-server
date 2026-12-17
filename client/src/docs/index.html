@@ -409,10 +409,19 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/cpps.plist</code></pre>
 
                 <h3>4. Set up nginx</h3>
                 <p>nginx serves the website and passes <code>/api</code> and <code>/ws</code> to the server. This is the config, with <code>root</code> set to where your project is:</p>
-                <pre><code>server {
+                <pre><code>map $arg_v $asset_cache {
+    "" "";
+    default "public, max-age=31536000, immutable";
+}
+
+server {
     listen 80;
     server_name example.com;
     root /opt/cpps-html5-server/client/dist;
+
+    add_header Cache-Control $asset_cache;
+    gzip on;
+    gzip_types application/json text/css text/javascript application/javascript font/ttf;
 
     location / {
         try_files $uri $uri/ =404;
@@ -437,6 +446,7 @@ sudo launchctl bootstrap system /Library/LaunchDaemons/cpps.plist</code></pre>
         proxy_read_timeout 1h;
     }
 }</code></pre>
+                <p>The <code>map</code> part lets browsers keep the game files, so rooms load much faster the second time. The build puts a version on every file, so players still get new art after an update. Commit your changes in <code>client/public</code> before you build, the version comes from git.</p>
                 <p>Without <code>X-Client-IP</code> every player looks like they have the same IP. Where it goes:</p>
                 <div class="os">
                     <div data-os="windows">

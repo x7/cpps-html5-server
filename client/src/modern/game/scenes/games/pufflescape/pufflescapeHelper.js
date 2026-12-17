@@ -24,7 +24,7 @@ const CLASS_PREFIX = "com.clubpenguin.games.collisioncourse.";
 const BACKUP_FONTS = { BurbankSmallBold: "cpBurbankSmallBold" };
 
 export function preloadGame(scene) {
-    if(libraries.Main != null) {
+    if(scene.textures.exists(`${ASSET_KEY}Main`)) {
         return;
     }
 

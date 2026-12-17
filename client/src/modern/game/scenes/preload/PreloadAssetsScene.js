@@ -93,14 +93,11 @@ export class PreloadAssetsScene extends BaseScene {
             });
         }
 
-        // Then call a timed event to load the start screen scene
-        this.time.delayedCall(1000, () => {
-            removeLoading({
-                "currentScene": SceneNames.SCENE_PRELOAD_ASSETS,
-                "goToScene": SceneNames.SCENE_START_SCREEN,
-                "goToSceneText": "Loading Start",
-                "callback": null
-            });
+        removeLoading({
+            "currentScene": SceneNames.SCENE_PRELOAD_ASSETS,
+            "goToScene": SceneNames.SCENE_START_SCREEN,
+            "goToSceneText": "Loading Start",
+            "callback": null
         });
     }
 }

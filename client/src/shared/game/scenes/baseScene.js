@@ -28,6 +28,7 @@ export class BaseScene extends Phaser.Scene {
     }
 
     preload() {
+        this.assetManager.memory.trackLoader(this);
         this.preloadContent();
     }
 
@@ -37,6 +38,9 @@ export class BaseScene extends Phaser.Scene {
 
     async create() {
         await this.createContent();
+        this.events.once("shutdown", () => {
+            this.assetManager.memory.leaveScene(this);
+        });
 
         if(this.loading) {
             this.input.enabled = true;

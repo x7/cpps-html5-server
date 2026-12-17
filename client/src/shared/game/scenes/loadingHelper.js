@@ -1,7 +1,5 @@
 import Phaser from "phaser";
 
-const LOADING_DELAY = 500;
-
 export function launchLoadingScene(sceneManager, text, options = {}) {
     const loadingScene = sceneManager.loadingScene;
     sceneManager.add({ sceneKey: loadingScene, scene: null, autoStart: false });
@@ -28,7 +26,7 @@ export function hideLoadingScene(sceneManager, { currentScene, goToScene = null,
             sceneManager.stop(sceneManager.loadingScene);
             sceneManager.resume(currentScene);
             callback?.();
-        }, LOADING_DELAY);
+        });
 
         return;
     }
@@ -44,7 +42,7 @@ export function hideLoadingScene(sceneManager, { currentScene, goToScene = null,
             sceneManager.sendToTop(goToScene);
             sceneManager.stop(sceneManager.loadingScene);
         });
-    }, LOADING_DELAY);
+    });
 }
 
 function setLoadingText(sceneManager, text) {

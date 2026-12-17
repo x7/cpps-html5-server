@@ -31,6 +31,11 @@ export class AudioManager {
             return;
         }
 
+        if(!this.assetManager.isAudioReady(key)) {
+            this.assetManager.runWhenAudioReady(scene, key, () => this.play(key));
+            return;
+        }
+
         if(this.isPlaying(key)) {
             this.stop(key);
         }

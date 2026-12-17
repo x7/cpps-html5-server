@@ -4,8 +4,8 @@
       "image": "docks-0.webp",
       "format": "RGBA8888",
       "size": {
-        "w": 2985,
-        "h": 3431
+        "w": 2045,
+        "h": 2048
       },
       "scale": 1,
       "frames": [
@@ -13,7 +13,7 @@
           "filename": "DefineSprite_174",
           "frame": {
             "x": 0,
-            "y": 1906,
+            "y": 944,
             "w": 1623,
             "h": 382
           },
@@ -54,8 +54,8 @@
         {
           "filename": "DefineSprite_187",
           "frame": {
-            "x": 2568,
-            "y": 485,
+            "x": 1736,
+            "y": 0,
             "w": 290,
             "h": 278
           },
@@ -75,8 +75,8 @@
         {
           "filename": "DefineSprite_197",
           "frame": {
-            "x": 1522,
-            "y": 944,
+            "x": 885,
+            "y": 1328,
             "w": 569,
             "h": 514
           },
@@ -96,8 +96,8 @@
         {
           "filename": "DefineSprite_200",
           "frame": {
-            "x": 2397,
-            "y": 769,
+            "x": 1566,
+            "y": 1916,
             "w": 78,
             "h": 124
           },
@@ -117,8 +117,8 @@
         {
           "filename": "DefineSprite_202",
           "frame": {
-            "x": 2108,
-            "y": 575,
+            "x": 1908,
+            "y": 1296,
             "w": 77,
             "h": 144
           },
@@ -136,31 +136,10 @@
           }
         },
         {
-          "filename": "DefineSprite_208/DefineSprite_208_0001",
-          "frame": {
-            "x": 1091,
-            "y": 2774,
-            "w": 178,
-            "h": 150
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 78,
-            "w": 178,
-            "h": 150
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
           "filename": "DefineSprite_208/DefineSprite_208_0002",
           "frame": {
-            "x": 1298,
-            "y": 2290,
+            "x": 1836,
+            "y": 1156,
             "w": 207,
             "h": 138
           },
@@ -180,8 +159,8 @@
         {
           "filename": "DefineSprite_208/DefineSprite_208_0003",
           "frame": {
-            "x": 811,
-            "y": 2554,
+            "x": 975,
+            "y": 1916,
             "w": 236,
             "h": 126
           },
@@ -201,8 +180,8 @@
         {
           "filename": "DefineSprite_208/DefineSprite_208_0004",
           "frame": {
-            "x": 540,
-            "y": 3219,
+            "x": 459,
+            "y": 1916,
             "w": 265,
             "h": 113
           },
@@ -222,8 +201,8 @@
         {
           "filename": "DefineSprite_208/DefineSprite_208_0005",
           "frame": {
-            "x": 868,
-            "y": 2774,
+            "x": 1213,
+            "y": 1844,
             "w": 221,
             "h": 132
           },
@@ -241,115 +220,10 @@
           }
         },
         {
-          "filename": "DefineSprite_208/DefineSprite_208_0006",
-          "frame": {
-            "x": 1091,
-            "y": 2774,
-            "w": 178,
-            "h": 150
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 78,
-            "w": 178,
-            "h": 150
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0007",
-          "frame": {
-            "x": 867,
-            "y": 2996,
-            "w": 178,
-            "h": 165
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 49,
-            "w": 178,
-            "h": 165
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0008",
-          "frame": {
-            "x": 578,
-            "y": 2290,
-            "w": 178,
-            "h": 177
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 28,
-            "w": 178,
-            "h": 177
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0009",
-          "frame": {
-            "x": 180,
-            "y": 3219,
-            "w": 178,
-            "h": 191
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 12,
-            "w": 178,
-            "h": 191
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0010",
-          "frame": {
-            "x": 0,
-            "y": 3219,
-            "w": 178,
-            "h": 202
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 3,
-            "w": 178,
-            "h": 202
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
           "filename": "DefineSprite_208/DefineSprite_208_0011",
           "frame": {
-            "x": 392,
-            "y": 2777,
+            "x": 1736,
+            "y": 726,
             "w": 178,
             "h": 214
           },
@@ -369,8 +243,8 @@
         {
           "filename": "DefineSprite_208/DefineSprite_208_0012",
           "frame": {
-            "x": 2781,
-            "y": 2327,
+            "x": 1828,
+            "y": 1630,
             "w": 178,
             "h": 225
           },
@@ -388,52 +262,10 @@
           }
         },
         {
-          "filename": "DefineSprite_208/DefineSprite_208_0013",
-          "frame": {
-            "x": 202,
-            "y": 2777,
-            "w": 188,
-            "h": 213
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 40,
-            "y": 15,
-            "w": 188,
-            "h": 213
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0014",
-          "frame": {
-            "x": 2781,
-            "y": 2554,
-            "w": 198,
-            "h": 195
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 35,
-            "y": 33,
-            "w": 198,
-            "h": 195
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
           "filename": "DefineSprite_208/DefineSprite_208_0015",
           "frame": {
-            "x": 2766,
-            "y": 765,
+            "x": 1625,
+            "y": 1156,
             "w": 209,
             "h": 169
           },
@@ -453,8 +285,8 @@
         {
           "filename": "DefineSprite_208/DefineSprite_208_0016",
           "frame": {
-            "x": 1047,
-            "y": 2996,
+            "x": 1828,
+            "y": 1857,
             "w": 199,
             "h": 135
           },
@@ -472,388 +304,10 @@
           }
         },
         {
-          "filename": "DefineSprite_208/DefineSprite_208_0017",
-          "frame": {
-            "x": 1347,
-            "y": 3104,
-            "w": 196,
-            "h": 132
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 37,
-            "y": 96,
-            "w": 196,
-            "h": 132
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0018",
-          "frame": {
-            "x": 1347,
-            "y": 3238,
-            "w": 183,
-            "h": 140
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 43,
-            "y": 88,
-            "w": 183,
-            "h": 140
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0019",
-          "frame": {
-            "x": 1167,
-            "y": 3284,
-            "w": 178,
-            "h": 147
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 81,
-            "w": 178,
-            "h": 147
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0020",
-          "frame": {
-            "x": 938,
-            "y": 2290,
-            "w": 178,
-            "h": 160
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 68,
-            "w": 178,
-            "h": 160
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0021",
-          "frame": {
-            "x": 360,
-            "y": 3219,
-            "w": 178,
-            "h": 169
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 59,
-            "w": 178,
-            "h": 169
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0022",
-          "frame": {
-            "x": 2781,
-            "y": 2751,
-            "w": 178,
-            "h": 175
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 53,
-            "w": 178,
-            "h": 175
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0023",
-          "frame": {
-            "x": 758,
-            "y": 2290,
-            "w": 178,
-            "h": 176
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 52,
-            "w": 178,
-            "h": 176
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0024",
-          "frame": {
-            "x": 2781,
-            "y": 2928,
-            "w": 178,
-            "h": 174
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 54,
-            "w": 178,
-            "h": 174
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0025",
-          "frame": {
-            "x": 807,
-            "y": 3219,
-            "w": 178,
-            "h": 168
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 60,
-            "w": 178,
-            "h": 168
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0026",
-          "frame": {
-            "x": 1118,
-            "y": 2290,
-            "w": 178,
-            "h": 158
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 70,
-            "w": 178,
-            "h": 158
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0027",
-          "frame": {
-            "x": 1298,
-            "y": 2582,
-            "w": 180,
-            "h": 144
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 84,
-            "w": 180,
-            "h": 144
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0028",
-          "frame": {
-            "x": 1428,
-            "y": 2914,
-            "w": 178,
-            "h": 144
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 84,
-            "w": 178,
-            "h": 144
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0029",
-          "frame": {
-            "x": 1461,
-            "y": 2728,
-            "w": 178,
-            "h": 144
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 84,
-            "w": 178,
-            "h": 144
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0030",
-          "frame": {
-            "x": 1480,
-            "y": 2554,
-            "w": 178,
-            "h": 144
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 84,
-            "w": 178,
-            "h": 144
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0031",
-          "frame": {
-            "x": 1248,
-            "y": 2926,
-            "w": 178,
-            "h": 147
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 81,
-            "w": 178,
-            "h": 147
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0032",
-          "frame": {
-            "x": 1167,
-            "y": 3133,
-            "w": 178,
-            "h": 149
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 79,
-            "w": 178,
-            "h": 149
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0033",
-          "frame": {
-            "x": 1298,
-            "y": 2430,
-            "w": 178,
-            "h": 150
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 78,
-            "w": 178,
-            "h": 150
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
-          "filename": "DefineSprite_208/DefineSprite_208_0034",
-          "frame": {
-            "x": 1091,
-            "y": 2774,
-            "w": 178,
-            "h": 150
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 45,
-            "y": 78,
-            "w": 178,
-            "h": 150
-          },
-          "sourceSize": {
-            "w": 265,
-            "h": 228
-          }
-        },
-        {
           "filename": "DefineSprite_210",
           "frame": {
-            "x": 1981,
-            "y": 1460,
+            "x": 1916,
+            "y": 726,
             "w": 91,
             "h": 163
           },
@@ -873,8 +327,8 @@
         {
           "filename": "DefineSprite_212",
           "frame": {
-            "x": 2188,
-            "y": 273,
+            "x": 459,
+            "y": 1601,
             "w": 378,
             "h": 270
           },
@@ -894,8 +348,8 @@
         {
           "filename": "DefineSprite_214",
           "frame": {
-            "x": 2093,
-            "y": 0,
+            "x": 0,
+            "y": 1328,
             "w": 883,
             "h": 271
           },
@@ -915,8 +369,8 @@
         {
           "filename": "DefineSprite_216",
           "frame": {
-            "x": 1049,
-            "y": 2554,
+            "x": 726,
+            "y": 1916,
             "w": 247,
             "h": 116
           },
@@ -931,34 +385,13 @@
           "sourceSize": {
             "w": 247,
             "h": 116
-          }
-        },
-        {
-          "filename": "DefineSprite_218",
-          "frame": {
-            "x": 1271,
-            "y": 2774,
-            "w": 188,
-            "h": 138
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 188,
-            "h": 138
-          },
-          "sourceSize": {
-            "w": 188,
-            "h": 138
           }
         },
         {
           "filename": "DefineSprite_220",
           "frame": {
-            "x": 2477,
-            "y": 545,
+            "x": 1646,
+            "y": 1916,
             "w": 84,
             "h": 123
           },
@@ -973,76 +406,13 @@
           "sourceSize": {
             "w": 84,
             "h": 123
-          }
-        },
-        {
-          "filename": "DefineSprite_222",
-          "frame": {
-            "x": 0,
-            "y": 2777,
-            "w": 200,
-            "h": 213
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 200,
-            "h": 213
-          },
-          "sourceSize": {
-            "w": 200,
-            "h": 213
-          }
-        },
-        {
-          "filename": "DefineSprite_224",
-          "frame": {
-            "x": 1836,
-            "y": 861,
-            "w": 97,
-            "h": 80
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 97,
-            "h": 80
-          },
-          "sourceSize": {
-            "w": 97,
-            "h": 80
-          }
-        },
-        {
-          "filename": "DefineSprite_228/DefineSprite_228_0001",
-          "frame": {
-            "x": 1736,
-            "y": 861,
-            "w": 98,
-            "h": 81
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 5,
-            "y": 3,
-            "w": 98,
-            "h": 81
-          },
-          "sourceSize": {
-            "w": 103,
-            "h": 101
           }
         },
         {
           "filename": "DefineSprite_228/DefineSprite_228_0002",
           "frame": {
-            "x": 1522,
-            "y": 1804,
+            "x": 326,
+            "y": 1945,
             "w": 100,
             "h": 85
           },
@@ -1062,8 +432,8 @@
         {
           "filename": "DefineSprite_228/DefineSprite_228_0003",
           "frame": {
-            "x": 811,
-            "y": 2682,
+            "x": 221,
+            "y": 1945,
             "w": 103,
             "h": 87
           },
@@ -1083,8 +453,8 @@
         {
           "filename": "DefineSprite_228/DefineSprite_228_0004",
           "frame": {
-            "x": 1118,
-            "y": 2450,
+            "x": 116,
+            "y": 1945,
             "w": 103,
             "h": 101
           },
@@ -1095,6 +465,458 @@
             "y": 0,
             "w": 103,
             "h": 101
+          },
+          "sourceSize": {
+            "w": 103,
+            "h": 101
+          }
+        },
+        {
+          "filename": "DefineSprite_241",
+          "frame": {
+            "x": 0,
+            "y": 1601,
+            "w": 457,
+            "h": 342
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 457,
+            "h": 342
+          },
+          "sourceSize": {
+            "w": 457,
+            "h": 342
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0016",
+          "frame": {
+            "x": 1736,
+            "y": 502,
+            "w": 287,
+            "h": 222
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 287,
+            "h": 222
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "Shape_179",
+          "frame": {
+            "x": 1625,
+            "y": 944,
+            "w": 414,
+            "h": 210
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 414,
+            "h": 210
+          },
+          "sourceSize": {
+            "w": 414,
+            "h": 210
+          }
+        },
+        {
+          "filename": "Shape_181",
+          "frame": {
+            "x": 1456,
+            "y": 1328,
+            "w": 450,
+            "h": 300
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 450,
+            "h": 300
+          },
+          "sourceSize": {
+            "w": 450,
+            "h": 300
+          }
+        },
+        {
+          "filename": "Shape_183",
+          "frame": {
+            "x": 1456,
+            "y": 1630,
+            "w": 370,
+            "h": 284
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 370,
+            "h": 284
+          },
+          "sourceSize": {
+            "w": 370,
+            "h": 284
+          }
+        },
+        {
+          "filename": "Shape_194",
+          "frame": {
+            "x": 1736,
+            "y": 280,
+            "w": 288,
+            "h": 220
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 288,
+            "h": 220
+          },
+          "sourceSize": {
+            "w": 289,
+            "h": 220
+          }
+        },
+        {
+          "filename": "Shape_229",
+          "frame": {
+            "x": 1436,
+            "y": 1916,
+            "w": 128,
+            "h": 128
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 128,
+            "h": 128
+          },
+          "sourceSize": {
+            "w": 128,
+            "h": 128
+          }
+        },
+        {
+          "filename": "Shape_232",
+          "frame": {
+            "x": 0,
+            "y": 1945,
+            "w": 114,
+            "h": 98
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 114,
+            "h": 98
+          },
+          "sourceSize": {
+            "w": 114,
+            "h": 98
+          }
+        },
+        {
+          "filename": "Shape_233",
+          "frame": {
+            "x": 1908,
+            "y": 1442,
+            "w": 125,
+            "h": 107
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 125,
+            "h": 107
+          },
+          "sourceSize": {
+            "w": 125,
+            "h": 107
+          }
+        },
+        {
+          "filename": "Shape_236",
+          "frame": {
+            "x": 839,
+            "y": 1601,
+            "w": 42,
+            "h": 62
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 42,
+            "h": 62
+          },
+          "sourceSize": {
+            "w": 42,
+            "h": 62
+          }
+        }
+      ]
+    },
+    {
+      "image": "docks-1.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 2044,
+        "h": 2047
+      },
+      "scale": 1,
+      "frames": [
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0009",
+          "frame": {
+            "x": 1156,
+            "y": 1854,
+            "w": 178,
+            "h": 191
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 12,
+            "w": 178,
+            "h": 191
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0010",
+          "frame": {
+            "x": 1811,
+            "y": 675,
+            "w": 178,
+            "h": 202
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 3,
+            "w": 178,
+            "h": 202
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0013",
+          "frame": {
+            "x": 1811,
+            "y": 460,
+            "w": 188,
+            "h": 213
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 40,
+            "y": 15,
+            "w": 188,
+            "h": 213
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0014",
+          "frame": {
+            "x": 1811,
+            "y": 879,
+            "w": 198,
+            "h": 195
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 35,
+            "y": 33,
+            "w": 198,
+            "h": 195
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0017",
+          "frame": {
+            "x": 0,
+            "y": 962,
+            "w": 196,
+            "h": 132
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 37,
+            "y": 96,
+            "w": 196,
+            "h": 132
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0018",
+          "frame": {
+            "x": 388,
+            "y": 962,
+            "w": 183,
+            "h": 140
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 43,
+            "y": 88,
+            "w": 183,
+            "h": 140
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0027",
+          "frame": {
+            "x": 578,
+            "y": 1185,
+            "w": 180,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 84,
+            "w": 180,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_218",
+          "frame": {
+            "x": 198,
+            "y": 962,
+            "w": 188,
+            "h": 138
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 188,
+            "h": 138
+          },
+          "sourceSize": {
+            "w": 188,
+            "h": 138
+          }
+        },
+        {
+          "filename": "DefineSprite_222",
+          "frame": {
+            "x": 1811,
+            "y": 245,
+            "w": 200,
+            "h": 213
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 200,
+            "h": 213
+          },
+          "sourceSize": {
+            "w": 200,
+            "h": 213
+          }
+        },
+        {
+          "filename": "DefineSprite_224",
+          "frame": {
+            "x": 1047,
+            "y": 1408,
+            "w": 97,
+            "h": 80
+          },
+          "rotated": false,
+          "trimmed": false,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 97,
+            "h": 80
+          },
+          "sourceSize": {
+            "w": 97,
+            "h": 80
+          }
+        },
+        {
+          "filename": "DefineSprite_228/DefineSprite_228_0001",
+          "frame": {
+            "x": 760,
+            "y": 1185,
+            "w": 98,
+            "h": 81
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 5,
+            "y": 3,
+            "w": 98,
+            "h": 81
           },
           "sourceSize": {
             "w": 103,
@@ -1105,7 +927,7 @@
           "filename": "DefineSprite_239",
           "frame": {
             "x": 0,
-            "y": 944,
+            "y": 0,
             "w": 1520,
             "h": 960
           },
@@ -1120,34 +942,13 @@
           "sourceSize": {
             "w": 1520,
             "h": 960
-          }
-        },
-        {
-          "filename": "DefineSprite_241",
-          "frame": {
-            "x": 1522,
-            "y": 1460,
-            "w": 457,
-            "h": 342
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 457,
-            "h": 342
-          },
-          "sourceSize": {
-            "w": 457,
-            "h": 342
           }
         },
         {
           "filename": "DefineSprite_243",
           "frame": {
-            "x": 578,
-            "y": 2473,
+            "x": 1811,
+            "y": 0,
             "w": 231,
             "h": 243
           },
@@ -1165,115 +966,10 @@
           }
         },
         {
-          "filename": "docks_boat_boat_btn_over_0001",
-          "frame": {
-            "x": 2686,
-            "y": 989,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0002",
-          "frame": {
-            "x": 2686,
-            "y": 989,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0003",
-          "frame": {
-            "x": 2686,
-            "y": 989,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0004",
-          "frame": {
-            "x": 2686,
-            "y": 1212,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0005",
-          "frame": {
-            "x": 2686,
-            "y": 1212,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
           "filename": "docks_boat_boat_btn_over_0006",
           "frame": {
-            "x": 2093,
-            "y": 993,
+            "x": 578,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -1293,8 +989,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0007",
           "frame": {
-            "x": 2093,
-            "y": 993,
+            "x": 578,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -1314,8 +1010,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0008",
           "frame": {
-            "x": 2382,
-            "y": 1213,
+            "x": 867,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1335,8 +1031,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0009",
           "frame": {
-            "x": 2093,
-            "y": 1216,
+            "x": 578,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1356,8 +1052,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0010",
           "frame": {
-            "x": 2671,
-            "y": 1435,
+            "x": 1734,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -1377,8 +1073,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0011",
           "frame": {
-            "x": 2382,
-            "y": 1436,
+            "x": 1156,
+            "y": 1408,
             "w": 287,
             "h": 221
           },
@@ -1398,29 +1094,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0012",
           "frame": {
-            "x": 2093,
-            "y": 1439,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 1,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0013",
-          "frame": {
-            "x": 2671,
-            "y": 1658,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -1440,8 +1115,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0014",
           "frame": {
-            "x": 2382,
-            "y": 1213,
+            "x": 867,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1461,8 +1136,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0015",
           "frame": {
-            "x": 2382,
-            "y": 1659,
+            "x": 867,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -1471,48 +1146,6 @@
           "spriteSourceSize": {
             "x": 0,
             "y": 1,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0016",
-          "frame": {
-            "x": 1736,
-            "y": 0,
-            "w": 287,
-            "h": 222
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 1,
-            "w": 287,
-            "h": 222
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0017",
-          "frame": {
-            "x": 2671,
-            "y": 1658,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 2,
             "w": 287,
             "h": 221
           },
@@ -1524,8 +1157,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0018",
           "frame": {
-            "x": 2093,
-            "y": 1216,
+            "x": 578,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1545,8 +1178,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0019",
           "frame": {
-            "x": 2382,
-            "y": 1436,
+            "x": 1156,
+            "y": 1408,
             "w": 287,
             "h": 221
           },
@@ -1564,31 +1197,10 @@
           }
         },
         {
-          "filename": "docks_boat_boat_btn_over_0020",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 3,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
           "filename": "docks_boat_boat_btn_over_0021",
           "frame": {
-            "x": 1981,
-            "y": 1662,
+            "x": 1734,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -1608,8 +1220,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0022",
           "frame": {
-            "x": 1625,
-            "y": 1804,
+            "x": 289,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1629,8 +1241,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0023",
           "frame": {
-            "x": 2093,
-            "y": 1439,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -1650,8 +1262,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0024",
           "frame": {
-            "x": 2270,
-            "y": 1882,
+            "x": 1734,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -1671,8 +1283,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0025",
           "frame": {
-            "x": 2093,
-            "y": 1216,
+            "x": 578,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1692,8 +1304,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0026",
           "frame": {
-            "x": 1625,
-            "y": 1804,
+            "x": 289,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1713,8 +1325,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0027",
           "frame": {
-            "x": 2188,
-            "y": 545,
+            "x": 1522,
+            "y": 224,
             "w": 287,
             "h": 222
           },
@@ -1732,31 +1344,10 @@
           }
         },
         {
-          "filename": "docks_boat_boat_btn_over_0028",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 5,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
           "filename": "docks_boat_boat_btn_over_0029",
           "frame": {
-            "x": 2093,
-            "y": 993,
+            "x": 578,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -1776,8 +1367,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0030",
           "frame": {
-            "x": 2093,
-            "y": 1216,
+            "x": 578,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1797,8 +1388,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0031",
           "frame": {
-            "x": 1914,
-            "y": 1885,
+            "x": 867,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -1818,8 +1409,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0032",
           "frame": {
-            "x": 1625,
-            "y": 1804,
+            "x": 289,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -1839,8 +1430,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0033",
           "frame": {
-            "x": 2382,
-            "y": 1436,
+            "x": 1156,
+            "y": 1408,
             "w": 287,
             "h": 221
           },
@@ -1860,8 +1451,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0034",
           "frame": {
-            "x": 2188,
-            "y": 545,
+            "x": 1522,
+            "y": 224,
             "w": 287,
             "h": 222
           },
@@ -1881,8 +1472,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0035",
           "frame": {
-            "x": 2093,
-            "y": 1439,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -1902,155 +1493,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0036",
           "frame": {
-            "x": 2093,
-            "y": 1439,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 6,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0037",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 6,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0038",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 6,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0039",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 6,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0040",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 6,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0041",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 6,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0042",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 6,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0043",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2070,8 +1514,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0044",
           "frame": {
-            "x": 2093,
-            "y": 1439,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2091,8 +1535,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0045",
           "frame": {
-            "x": 2093,
-            "y": 1439,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2112,8 +1556,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0046",
           "frame": {
-            "x": 2188,
-            "y": 545,
+            "x": 1522,
+            "y": 224,
             "w": 287,
             "h": 222
           },
@@ -2133,8 +1577,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0047",
           "frame": {
-            "x": 2188,
-            "y": 545,
+            "x": 1522,
+            "y": 224,
             "w": 287,
             "h": 222
           },
@@ -2154,8 +1598,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0048",
           "frame": {
-            "x": 2382,
-            "y": 1436,
+            "x": 1156,
+            "y": 1408,
             "w": 287,
             "h": 221
           },
@@ -2175,8 +1619,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0049",
           "frame": {
-            "x": 1625,
-            "y": 1804,
+            "x": 289,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -2196,8 +1640,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0050",
           "frame": {
-            "x": 2093,
-            "y": 1216,
+            "x": 578,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -2217,8 +1661,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0051",
           "frame": {
-            "x": 1625,
-            "y": 2027,
+            "x": 289,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2238,8 +1682,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0052",
           "frame": {
-            "x": 2270,
-            "y": 1882,
+            "x": 1734,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -2259,8 +1703,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0053",
           "frame": {
-            "x": 2093,
-            "y": 1439,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2280,8 +1724,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0054",
           "frame": {
-            "x": 2382,
-            "y": 1436,
+            "x": 1156,
+            "y": 1408,
             "w": 287,
             "h": 221
           },
@@ -2301,8 +1745,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0055",
           "frame": {
-            "x": 1914,
-            "y": 1885,
+            "x": 867,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -2322,8 +1766,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0056",
           "frame": {
-            "x": 2093,
-            "y": 993,
+            "x": 578,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -2343,8 +1787,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0057",
           "frame": {
-            "x": 2093,
-            "y": 1439,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2364,8 +1808,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0058",
           "frame": {
-            "x": 1625,
-            "y": 1804,
+            "x": 289,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -2385,29 +1829,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0059",
           "frame": {
-            "x": 1981,
-            "y": 1662,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 3,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0060",
-          "frame": {
-            "x": 2671,
-            "y": 1881,
+            "x": 1734,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -2427,8 +1850,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0061",
           "frame": {
-            "x": 2382,
-            "y": 1436,
+            "x": 1156,
+            "y": 1408,
             "w": 287,
             "h": 221
           },
@@ -2448,29 +1871,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0062",
           "frame": {
-            "x": 2093,
-            "y": 1216,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 2,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0063",
-          "frame": {
-            "x": 2671,
-            "y": 1658,
+            "x": 578,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -2490,8 +1892,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0064",
           "frame": {
-            "x": 2093,
-            "y": 1439,
+            "x": 578,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2511,8 +1913,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0065",
           "frame": {
-            "x": 2671,
-            "y": 1435,
+            "x": 1734,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2532,8 +1934,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0066",
           "frame": {
-            "x": 2093,
-            "y": 1216,
+            "x": 578,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -2553,29 +1955,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0067",
           "frame": {
-            "x": 2093,
-            "y": 993,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 1,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0068",
-          "frame": {
-            "x": 2686,
-            "y": 989,
+            "x": 578,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -2595,8 +1976,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0069",
           "frame": {
-            "x": 2477,
-            "y": 765,
+            "x": 1522,
+            "y": 672,
             "w": 287,
             "h": 222
           },
@@ -2616,8 +1997,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0070",
           "frame": {
-            "x": 2671,
-            "y": 1435,
+            "x": 1734,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2637,8 +2018,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0071",
           "frame": {
-            "x": 2382,
-            "y": 1659,
+            "x": 867,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2658,8 +2039,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0072",
           "frame": {
-            "x": 2093,
-            "y": 1216,
+            "x": 578,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -2679,8 +2060,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0073",
           "frame": {
-            "x": 2382,
-            "y": 1213,
+            "x": 867,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -2700,134 +2081,8 @@
         {
           "filename": "docks_boat_boat_btn_over_0074",
           "frame": {
-            "x": 2093,
-            "y": 993,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0075",
-          "frame": {
-            "x": 2686,
-            "y": 1212,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0076",
-          "frame": {
-            "x": 2686,
-            "y": 1212,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0077",
-          "frame": {
-            "x": 2686,
-            "y": 989,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0078",
-          "frame": {
-            "x": 2686,
-            "y": 989,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0079",
-          "frame": {
-            "x": 2686,
-            "y": 989,
-            "w": 287,
-            "h": 221
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 287,
-            "h": 221
-          },
-          "sourceSize": {
-            "w": 287,
-            "h": 227
-          }
-        },
-        {
-          "filename": "docks_boat_boat_btn_over_0080",
-          "frame": {
-            "x": 2686,
-            "y": 989,
+            "x": 578,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -2847,8 +2102,8 @@
         {
           "filename": "docks_boat_idle_0001",
           "frame": {
-            "x": 2559,
-            "y": 2104,
+            "x": 1445,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2868,8 +2123,8 @@
         {
           "filename": "docks_boat_idle_0002",
           "frame": {
-            "x": 2559,
-            "y": 2104,
+            "x": 1445,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2889,8 +2144,8 @@
         {
           "filename": "docks_boat_idle_0003",
           "frame": {
-            "x": 2559,
-            "y": 2104,
+            "x": 1445,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -2910,8 +2165,8 @@
         {
           "filename": "docks_boat_idle_0004",
           "frame": {
-            "x": 2203,
-            "y": 2105,
+            "x": 867,
+            "y": 1185,
             "w": 287,
             "h": 221
           },
@@ -2931,8 +2186,8 @@
         {
           "filename": "docks_boat_idle_0005",
           "frame": {
-            "x": 2203,
-            "y": 2105,
+            "x": 867,
+            "y": 1185,
             "w": 287,
             "h": 221
           },
@@ -2952,8 +2207,8 @@
         {
           "filename": "docks_boat_idle_0006",
           "frame": {
-            "x": 1914,
-            "y": 2108,
+            "x": 1156,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -2973,8 +2228,8 @@
         {
           "filename": "docks_boat_idle_0007",
           "frame": {
-            "x": 1914,
-            "y": 2108,
+            "x": 1156,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -2994,8 +2249,8 @@
         {
           "filename": "docks_boat_idle_0008",
           "frame": {
-            "x": 1625,
-            "y": 2250,
+            "x": 578,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -3015,8 +2270,8 @@
         {
           "filename": "docks_boat_idle_0009",
           "frame": {
-            "x": 2492,
-            "y": 2327,
+            "x": 1156,
+            "y": 1631,
             "w": 287,
             "h": 221
           },
@@ -3036,8 +2291,8 @@
         {
           "filename": "docks_boat_idle_0010",
           "frame": {
-            "x": 2203,
-            "y": 2328,
+            "x": 1156,
+            "y": 1185,
             "w": 287,
             "h": 221
           },
@@ -3057,8 +2312,8 @@
         {
           "filename": "docks_boat_idle_0011",
           "frame": {
-            "x": 1914,
-            "y": 2331,
+            "x": 1445,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3078,8 +2333,8 @@
         {
           "filename": "docks_boat_idle_0012",
           "frame": {
-            "x": 2492,
-            "y": 2550,
+            "x": 1445,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -3099,8 +2354,8 @@
         {
           "filename": "docks_boat_idle_0013",
           "frame": {
-            "x": 2203,
-            "y": 2551,
+            "x": 1445,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3120,8 +2375,8 @@
         {
           "filename": "docks_boat_idle_0014",
           "frame": {
-            "x": 1625,
-            "y": 2250,
+            "x": 578,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -3141,8 +2396,8 @@
         {
           "filename": "docks_boat_idle_0015",
           "frame": {
-            "x": 2492,
-            "y": 2773,
+            "x": 1734,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -3162,8 +2417,8 @@
         {
           "filename": "docks_boat_idle_0016",
           "frame": {
-            "x": 2108,
-            "y": 769,
+            "x": 1522,
+            "y": 0,
             "w": 287,
             "h": 222
           },
@@ -3183,8 +2438,8 @@
         {
           "filename": "docks_boat_idle_0017",
           "frame": {
-            "x": 2203,
-            "y": 2551,
+            "x": 1445,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3204,8 +2459,8 @@
         {
           "filename": "docks_boat_idle_0018",
           "frame": {
-            "x": 2492,
-            "y": 2327,
+            "x": 1156,
+            "y": 1631,
             "w": 287,
             "h": 221
           },
@@ -3225,8 +2480,8 @@
         {
           "filename": "docks_boat_idle_0019",
           "frame": {
-            "x": 1914,
-            "y": 2331,
+            "x": 1445,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3247,7 +2502,7 @@
           "filename": "docks_boat_idle_0020",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3268,7 +2523,7 @@
           "filename": "docks_boat_idle_0021",
           "frame": {
             "x": 0,
-            "y": 2554,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3288,8 +2543,8 @@
         {
           "filename": "docks_boat_idle_0022",
           "frame": {
-            "x": 0,
-            "y": 2290,
+            "x": 1522,
+            "y": 896,
             "w": 287,
             "h": 221
           },
@@ -3309,8 +2564,8 @@
         {
           "filename": "docks_boat_idle_0023",
           "frame": {
-            "x": 2492,
-            "y": 2550,
+            "x": 1445,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -3331,7 +2586,7 @@
           "filename": "docks_boat_idle_0024",
           "frame": {
             "x": 289,
-            "y": 2996,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3351,8 +2606,8 @@
         {
           "filename": "docks_boat_idle_0025",
           "frame": {
-            "x": 289,
-            "y": 2554,
+            "x": 0,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -3372,8 +2627,8 @@
         {
           "filename": "docks_boat_idle_0026",
           "frame": {
-            "x": 0,
-            "y": 2290,
+            "x": 1522,
+            "y": 896,
             "w": 287,
             "h": 221
           },
@@ -3393,8 +2648,8 @@
         {
           "filename": "docks_boat_idle_0027",
           "frame": {
-            "x": 2108,
-            "y": 769,
+            "x": 1522,
+            "y": 0,
             "w": 287,
             "h": 222
           },
@@ -3415,7 +2670,7 @@
           "filename": "docks_boat_idle_0028",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3435,8 +2690,8 @@
         {
           "filename": "docks_boat_idle_0029",
           "frame": {
-            "x": 1914,
-            "y": 2108,
+            "x": 1156,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -3456,8 +2711,8 @@
         {
           "filename": "docks_boat_idle_0030",
           "frame": {
-            "x": 2492,
-            "y": 2327,
+            "x": 1156,
+            "y": 1631,
             "w": 287,
             "h": 221
           },
@@ -3477,8 +2732,8 @@
         {
           "filename": "docks_boat_idle_0031",
           "frame": {
-            "x": 289,
-            "y": 2290,
+            "x": 0,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -3498,8 +2753,8 @@
         {
           "filename": "docks_boat_idle_0032",
           "frame": {
-            "x": 0,
-            "y": 2290,
+            "x": 1522,
+            "y": 896,
             "w": 287,
             "h": 221
           },
@@ -3519,8 +2774,8 @@
         {
           "filename": "docks_boat_idle_0033",
           "frame": {
-            "x": 1914,
-            "y": 2331,
+            "x": 1445,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3540,8 +2795,8 @@
         {
           "filename": "docks_boat_idle_0034",
           "frame": {
-            "x": 2108,
-            "y": 769,
+            "x": 1522,
+            "y": 0,
             "w": 287,
             "h": 222
           },
@@ -3561,8 +2816,8 @@
         {
           "filename": "docks_boat_idle_0035",
           "frame": {
-            "x": 578,
-            "y": 2996,
+            "x": 289,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3582,8 +2837,8 @@
         {
           "filename": "docks_boat_idle_0036",
           "frame": {
-            "x": 578,
-            "y": 2996,
+            "x": 289,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3604,7 +2859,7 @@
           "filename": "docks_boat_idle_0037",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3625,7 +2880,7 @@
           "filename": "docks_boat_idle_0038",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3646,7 +2901,7 @@
           "filename": "docks_boat_idle_0039",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3667,7 +2922,7 @@
           "filename": "docks_boat_idle_0040",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3688,7 +2943,7 @@
           "filename": "docks_boat_idle_0041",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3709,7 +2964,7 @@
           "filename": "docks_boat_idle_0042",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3730,7 +2985,7 @@
           "filename": "docks_boat_idle_0043",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3750,8 +3005,8 @@
         {
           "filename": "docks_boat_idle_0044",
           "frame": {
-            "x": 578,
-            "y": 2996,
+            "x": 289,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3771,8 +3026,8 @@
         {
           "filename": "docks_boat_idle_0045",
           "frame": {
-            "x": 578,
-            "y": 2996,
+            "x": 289,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3792,8 +3047,8 @@
         {
           "filename": "docks_boat_idle_0046",
           "frame": {
-            "x": 2108,
-            "y": 769,
+            "x": 1522,
+            "y": 0,
             "w": 287,
             "h": 222
           },
@@ -3813,8 +3068,8 @@
         {
           "filename": "docks_boat_idle_0047",
           "frame": {
-            "x": 2108,
-            "y": 769,
+            "x": 1522,
+            "y": 0,
             "w": 287,
             "h": 222
           },
@@ -3834,8 +3089,8 @@
         {
           "filename": "docks_boat_idle_0048",
           "frame": {
-            "x": 1914,
-            "y": 2331,
+            "x": 1445,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3855,8 +3110,8 @@
         {
           "filename": "docks_boat_idle_0049",
           "frame": {
-            "x": 0,
-            "y": 2290,
+            "x": 1522,
+            "y": 896,
             "w": 287,
             "h": 221
           },
@@ -3876,8 +3131,8 @@
         {
           "filename": "docks_boat_idle_0050",
           "frame": {
-            "x": 2492,
-            "y": 2327,
+            "x": 1156,
+            "y": 1631,
             "w": 287,
             "h": 221
           },
@@ -3898,7 +3153,7 @@
           "filename": "docks_boat_idle_0051",
           "frame": {
             "x": 0,
-            "y": 2554,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3919,7 +3174,7 @@
           "filename": "docks_boat_idle_0052",
           "frame": {
             "x": 289,
-            "y": 2996,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3939,8 +3194,8 @@
         {
           "filename": "docks_boat_idle_0053",
           "frame": {
-            "x": 578,
-            "y": 2996,
+            "x": 289,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -3960,8 +3215,8 @@
         {
           "filename": "docks_boat_idle_0054",
           "frame": {
-            "x": 1914,
-            "y": 2331,
+            "x": 1445,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -3981,8 +3236,8 @@
         {
           "filename": "docks_boat_idle_0055",
           "frame": {
-            "x": 289,
-            "y": 2290,
+            "x": 0,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -4002,8 +3257,8 @@
         {
           "filename": "docks_boat_idle_0056",
           "frame": {
-            "x": 1914,
-            "y": 2108,
+            "x": 1156,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -4023,8 +3278,8 @@
         {
           "filename": "docks_boat_idle_0057",
           "frame": {
-            "x": 2492,
-            "y": 2550,
+            "x": 1445,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -4044,8 +3299,8 @@
         {
           "filename": "docks_boat_idle_0058",
           "frame": {
-            "x": 0,
-            "y": 2290,
+            "x": 1522,
+            "y": 896,
             "w": 287,
             "h": 221
           },
@@ -4066,7 +3321,7 @@
           "filename": "docks_boat_idle_0059",
           "frame": {
             "x": 0,
-            "y": 2554,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -4087,7 +3342,7 @@
           "filename": "docks_boat_idle_0060",
           "frame": {
             "x": 0,
-            "y": 2996,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -4107,8 +3362,8 @@
         {
           "filename": "docks_boat_idle_0061",
           "frame": {
-            "x": 1914,
-            "y": 2331,
+            "x": 1445,
+            "y": 1119,
             "w": 287,
             "h": 221
           },
@@ -4128,8 +3383,8 @@
         {
           "filename": "docks_boat_idle_0062",
           "frame": {
-            "x": 2492,
-            "y": 2327,
+            "x": 1156,
+            "y": 1631,
             "w": 287,
             "h": 221
           },
@@ -4149,8 +3404,8 @@
         {
           "filename": "docks_boat_idle_0063",
           "frame": {
-            "x": 2203,
-            "y": 2551,
+            "x": 1445,
+            "y": 1342,
             "w": 287,
             "h": 221
           },
@@ -4170,8 +3425,8 @@
         {
           "filename": "docks_boat_idle_0064",
           "frame": {
-            "x": 2492,
-            "y": 2550,
+            "x": 1445,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -4191,8 +3446,8 @@
         {
           "filename": "docks_boat_idle_0065",
           "frame": {
-            "x": 2203,
-            "y": 2328,
+            "x": 1156,
+            "y": 1185,
             "w": 287,
             "h": 221
           },
@@ -4212,8 +3467,8 @@
         {
           "filename": "docks_boat_idle_0066",
           "frame": {
-            "x": 2492,
-            "y": 2327,
+            "x": 1156,
+            "y": 1631,
             "w": 287,
             "h": 221
           },
@@ -4233,8 +3488,8 @@
         {
           "filename": "docks_boat_idle_0067",
           "frame": {
-            "x": 1914,
-            "y": 2108,
+            "x": 1156,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -4254,8 +3509,8 @@
         {
           "filename": "docks_boat_idle_0068",
           "frame": {
-            "x": 2559,
-            "y": 2104,
+            "x": 1445,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -4275,8 +3530,8 @@
         {
           "filename": "docks_boat_idle_0069",
           "frame": {
-            "x": 2397,
-            "y": 989,
+            "x": 1522,
+            "y": 448,
             "w": 287,
             "h": 222
           },
@@ -4296,8 +3551,8 @@
         {
           "filename": "docks_boat_idle_0070",
           "frame": {
-            "x": 2203,
-            "y": 2328,
+            "x": 1156,
+            "y": 1185,
             "w": 287,
             "h": 221
           },
@@ -4317,8 +3572,8 @@
         {
           "filename": "docks_boat_idle_0071",
           "frame": {
-            "x": 2492,
-            "y": 2773,
+            "x": 1734,
+            "y": 1565,
             "w": 287,
             "h": 221
           },
@@ -4338,8 +3593,8 @@
         {
           "filename": "docks_boat_idle_0072",
           "frame": {
-            "x": 2492,
-            "y": 2327,
+            "x": 1156,
+            "y": 1631,
             "w": 287,
             "h": 221
           },
@@ -4359,8 +3614,8 @@
         {
           "filename": "docks_boat_idle_0073",
           "frame": {
-            "x": 1625,
-            "y": 2250,
+            "x": 578,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -4380,8 +3635,8 @@
         {
           "filename": "docks_boat_idle_0074",
           "frame": {
-            "x": 1914,
-            "y": 2108,
+            "x": 1156,
+            "y": 962,
             "w": 287,
             "h": 221
           },
@@ -4401,8 +3656,8 @@
         {
           "filename": "docks_boat_idle_0075",
           "frame": {
-            "x": 2203,
-            "y": 2105,
+            "x": 867,
+            "y": 1185,
             "w": 287,
             "h": 221
           },
@@ -4422,8 +3677,8 @@
         {
           "filename": "docks_boat_idle_0076",
           "frame": {
-            "x": 2203,
-            "y": 2105,
+            "x": 867,
+            "y": 1185,
             "w": 287,
             "h": 221
           },
@@ -4443,8 +3698,8 @@
         {
           "filename": "docks_boat_idle_0077",
           "frame": {
-            "x": 2559,
-            "y": 2104,
+            "x": 1445,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -4464,8 +3719,8 @@
         {
           "filename": "docks_boat_idle_0078",
           "frame": {
-            "x": 2559,
-            "y": 2104,
+            "x": 1445,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -4485,8 +3740,8 @@
         {
           "filename": "docks_boat_idle_0079",
           "frame": {
-            "x": 2559,
-            "y": 2104,
+            "x": 1445,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -4506,8 +3761,8 @@
         {
           "filename": "docks_boat_idle_0080",
           "frame": {
-            "x": 2559,
-            "y": 2104,
+            "x": 1445,
+            "y": 1788,
             "w": 287,
             "h": 221
           },
@@ -4525,94 +3780,10 @@
           }
         },
         {
-          "filename": "Shape_179",
-          "frame": {
-            "x": 2568,
-            "y": 273,
-            "w": 414,
-            "h": 210
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 414,
-            "h": 210
-          },
-          "sourceSize": {
-            "w": 414,
-            "h": 210
-          }
-        },
-        {
-          "filename": "Shape_181",
-          "frame": {
-            "x": 1736,
-            "y": 273,
-            "w": 450,
-            "h": 300
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 450,
-            "h": 300
-          },
-          "sourceSize": {
-            "w": 450,
-            "h": 300
-          }
-        },
-        {
-          "filename": "Shape_183",
-          "frame": {
-            "x": 1736,
-            "y": 575,
-            "w": 370,
-            "h": 284
-          },
-          "rotated": false,
-          "trimmed": false,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 370,
-            "h": 284
-          },
-          "sourceSize": {
-            "w": 370,
-            "h": 284
-          }
-        },
-        {
-          "filename": "Shape_194",
-          "frame": {
-            "x": 578,
-            "y": 2774,
-            "w": 288,
-            "h": 220
-          },
-          "rotated": false,
-          "trimmed": true,
-          "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 288,
-            "h": 220
-          },
-          "sourceSize": {
-            "w": 289,
-            "h": 220
-          }
-        },
-        {
           "filename": "Shape_206",
           "frame": {
-            "x": 987,
-            "y": 3163,
+            "x": 867,
+            "y": 1408,
             "w": 178,
             "h": 153
           },
@@ -4628,89 +3799,940 @@
             "w": 179,
             "h": 153
           }
-        },
+        }
+      ]
+    },
+    {
+      "image": "docks-2.webp",
+      "format": "RGBA8888",
+      "size": {
+        "w": 1876,
+        "h": 518
+      },
+      "scale": 1,
+      "frames": [
         {
-          "filename": "Shape_229",
+          "filename": "DefineSprite_208/DefineSprite_208_0001",
           "frame": {
-            "x": 2848,
-            "y": 2104,
-            "w": 128,
-            "h": 128
+            "x": 180,
+            "y": 223,
+            "w": 178,
+            "h": 150
           },
           "rotated": false,
-          "trimmed": false,
+          "trimmed": true,
           "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 128,
-            "h": 128
+            "x": 45,
+            "y": 78,
+            "w": 178,
+            "h": 150
           },
           "sourceSize": {
-            "w": 128,
-            "h": 128
+            "w": 265,
+            "h": 228
           }
         },
         {
-          "filename": "Shape_232",
+          "filename": "DefineSprite_208/DefineSprite_208_0006",
           "frame": {
-            "x": 1049,
-            "y": 2672,
-            "w": 114,
-            "h": 98
+            "x": 180,
+            "y": 223,
+            "w": 178,
+            "h": 150
           },
           "rotated": false,
-          "trimmed": false,
+          "trimmed": true,
           "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 114,
-            "h": 98
+            "x": 45,
+            "y": 78,
+            "w": 178,
+            "h": 150
           },
           "sourceSize": {
-            "w": 114,
-            "h": 98
+            "w": 265,
+            "h": 228
           }
         },
         {
-          "filename": "Shape_233",
+          "filename": "DefineSprite_208/DefineSprite_208_0007",
           "frame": {
-            "x": 2860,
-            "y": 485,
-            "w": 125,
-            "h": 107
+            "x": 1336,
+            "y": 178,
+            "w": 178,
+            "h": 165
           },
           "rotated": false,
-          "trimmed": false,
+          "trimmed": true,
           "spriteSourceSize": {
-            "x": 0,
-            "y": 0,
-            "w": 125,
-            "h": 107
+            "x": 45,
+            "y": 49,
+            "w": 178,
+            "h": 165
           },
           "sourceSize": {
-            "w": 125,
-            "h": 107
+            "w": 265,
+            "h": 228
           }
         },
         {
-          "filename": "Shape_236",
+          "filename": "DefineSprite_208/DefineSprite_208_0008",
           "frame": {
-            "x": 868,
-            "y": 2926,
-            "w": 42,
-            "h": 62
+            "x": 1156,
+            "y": 0,
+            "w": 178,
+            "h": 177
           },
           "rotated": false,
-          "trimmed": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 28,
+            "w": 178,
+            "h": 177
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0019",
+          "frame": {
+            "x": 720,
+            "y": 223,
+            "w": 178,
+            "h": 147
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 81,
+            "w": 178,
+            "h": 147
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0020",
+          "frame": {
+            "x": 1156,
+            "y": 179,
+            "w": 178,
+            "h": 160
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 68,
+            "w": 178,
+            "h": 160
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0021",
+          "frame": {
+            "x": 1696,
+            "y": 176,
+            "w": 178,
+            "h": 169
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 59,
+            "w": 178,
+            "h": 169
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0022",
+          "frame": {
+            "x": 1516,
+            "y": 0,
+            "w": 178,
+            "h": 175
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 53,
+            "w": 178,
+            "h": 175
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0023",
+          "frame": {
+            "x": 1336,
+            "y": 0,
+            "w": 178,
+            "h": 176
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 52,
+            "w": 178,
+            "h": 176
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0024",
+          "frame": {
+            "x": 1696,
+            "y": 0,
+            "w": 178,
+            "h": 174
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 54,
+            "w": 178,
+            "h": 174
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0025",
+          "frame": {
+            "x": 1516,
+            "y": 177,
+            "w": 178,
+            "h": 168
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 60,
+            "w": 178,
+            "h": 168
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0026",
+          "frame": {
+            "x": 0,
+            "y": 223,
+            "w": 178,
+            "h": 158
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 70,
+            "w": 178,
+            "h": 158
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0028",
+          "frame": {
+            "x": 1080,
+            "y": 341,
+            "w": 178,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 84,
+            "w": 178,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0029",
+          "frame": {
+            "x": 1260,
+            "y": 345,
+            "w": 178,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 84,
+            "w": 178,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0030",
+          "frame": {
+            "x": 720,
+            "y": 372,
+            "w": 178,
+            "h": 144
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 84,
+            "w": 178,
+            "h": 144
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0031",
+          "frame": {
+            "x": 900,
+            "y": 223,
+            "w": 178,
+            "h": 147
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 81,
+            "w": 178,
+            "h": 147
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0032",
+          "frame": {
+            "x": 540,
+            "y": 223,
+            "w": 178,
+            "h": 149
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 79,
+            "w": 178,
+            "h": 149
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0033",
+          "frame": {
+            "x": 360,
+            "y": 223,
+            "w": 178,
+            "h": 150
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 78,
+            "w": 178,
+            "h": 150
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "DefineSprite_208/DefineSprite_208_0034",
+          "frame": {
+            "x": 180,
+            "y": 223,
+            "w": 178,
+            "h": 150
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 45,
+            "y": 78,
+            "w": 178,
+            "h": 150
+          },
+          "sourceSize": {
+            "w": 265,
+            "h": 228
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0001",
+          "frame": {
+            "x": 578,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
           "spriteSourceSize": {
             "x": 0,
             "y": 0,
-            "w": 42,
-            "h": 62
+            "w": 287,
+            "h": 221
           },
           "sourceSize": {
-            "w": 42,
-            "h": 62
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0002",
+          "frame": {
+            "x": 578,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0003",
+          "frame": {
+            "x": 578,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0004",
+          "frame": {
+            "x": 867,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0005",
+          "frame": {
+            "x": 867,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0013",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0017",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0020",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 3,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0028",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 5,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0037",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0038",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0039",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0040",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0041",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0042",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0043",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 6,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0060",
+          "frame": {
+            "x": 289,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 3,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0063",
+          "frame": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 2,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0068",
+          "frame": {
+            "x": 578,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 1,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0075",
+          "frame": {
+            "x": 867,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0076",
+          "frame": {
+            "x": 867,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0077",
+          "frame": {
+            "x": 578,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0078",
+          "frame": {
+            "x": 578,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0079",
+          "frame": {
+            "x": 578,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
+          }
+        },
+        {
+          "filename": "docks_boat_boat_btn_over_0080",
+          "frame": {
+            "x": 578,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "rotated": false,
+          "trimmed": true,
+          "spriteSourceSize": {
+            "x": 0,
+            "y": 0,
+            "w": 287,
+            "h": 221
+          },
+          "sourceSize": {
+            "w": 287,
+            "h": 227
           }
         }
       ]

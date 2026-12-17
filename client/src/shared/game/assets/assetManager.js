@@ -1,4 +1,5 @@
 import { ASSET_TYPES, ALLOWED_ASSET_EXTENSIONS } from "./assetTypes.js";
+import { AssetMemory } from "./assetMemory.js";
 
 // Todo: Validate the paths exist after verifying the extensions
 
@@ -12,6 +13,10 @@ const LOADERS = {
     [ASSET_TYPES.IMAGE]: (loader, name, [path]) => loader.image(name, path)
 };
 
+function isRoomMusic(type, path) {
+    return type === ASSET_TYPES.AUDIO && path.includes("assets/world/rooms/") && !path.includes("/igloo/") && path.includes("music");
+}
+
 function getExtension(path) {
     return path.split("?")[0].split("#")[0].split(".").pop();
 }
@@ -20,13 +25,11 @@ export class AssetManager {
     constructor(game) {
         this.game = game;
         this.loadedAssets = new Set();
-        this.roomAssets = new Map();
+        this.memory = new AssetMemory(game, this.loadedAssets);
     }
 
     load({ scene, type, name, paths }) {
-        if(paths[0].includes("assets/world/rooms/")) {
-            this.trackRoomAsset(scene, type, name);
-        }
+        this.memory.track(scene, type, name, paths[0]);
 
         if(this.exist(name)) {
             return;
@@ -39,52 +42,69 @@ export class AssetManager {
             return;
         }
 
-        LOADERS[type](scene.load, name, paths);
-    }
-
-    trackRoomAsset(scene, type, name) {
-        if(!this.roomAssets.has(name)) {
-            this.roomAssets.set(name, { type: type, scenes: new Set() });
-        }
-
-        this.roomAssets.get(name).scenes.add(scene.sys.settings.key);
-    }
-
-    unloadRoomAssets(scene) {
-        const sceneKey = scene.sys.settings.key;
-        const removedTextures = new Set();
-
-        for(const [name, asset] of this.roomAssets) {
-            if(!asset.scenes.delete(sceneKey) || asset.scenes.size > 0) {
-                continue;
-            }
-
-            this.removeAsset(name, asset.type, removedTextures);
-            this.roomAssets.delete(name);
-            this.loadedAssets.delete(name);
-        }
-
-        for(const animation of this.game.anims.anims.getArray()) {
-            if(animation.frames.length > 0 && removedTextures.has(animation.frames[0].textureKey)) {
-                this.game.anims.remove(animation.key);
-            }
-        }
-    }
-
-    removeAsset(name, type, removedTextures) {
-        if(type === ASSET_TYPES.AUDIO) {
-            this.removeAudio(name);
+        if(isRoomMusic(type, paths[0])) {
+            this.loadMusic(scene, name, paths[0]);
             return;
         }
 
-        this.game.textures.remove(name);
-        this.game.cache.json.remove(name);
-        removedTextures.add(name);
+        this.forgetIfInterrupted(scene, type, name);
+        LOADERS[type](scene.load, name, paths);
     }
 
-    removeAudio(key) {
-        this.game.sound.removeByKey(key);
-        this.game.cache.audio.remove(key);
+    // a scene can close before its files are in, they have to load again next time
+    forgetIfInterrupted(scene, type, name) {
+        const forget = () => {
+            if(this.isLoaded(type, name)) {
+                return;
+            }
+
+            this.game.cache.json.remove(name);
+            this.loadedAssets.delete(name);
+        };
+
+        scene.events.once("shutdown", forget);
+        scene.load.once("complete", () => scene.events.off("shutdown", forget));
+    }
+
+    isLoaded(type, name) {
+        const { audio, bitmapFont, json } = this.game.cache;
+        if(type === ASSET_TYPES.JSON) {
+            return json.exists(name);
+        }
+
+        return this.game.textures.exists(name) || audio.exists(name) || bitmapFont.exists(name);
+    }
+
+    // the room opens first, its music follows
+    loadMusic(scene, name, path) {
+        scene.events.once("create", () => {
+            scene.load.audio(name, path);
+            scene.load.start();
+        });
+
+        scene.events.once("shutdown", () => {
+            if(!this.game.cache.audio.exists(name)) {
+                this.loadedAssets.delete(name);
+            }
+        });
+    }
+
+    isAudioReady(name) {
+        return this.game.cache.audio.exists(name);
+    }
+
+    runWhenAudioReady(scene, name, callback) {
+        const check = () => {
+            if(!this.isAudioReady(name) || !scene.sys.settings.visible) {
+                return;
+            }
+
+            scene.events.off("update", check);
+            callback();
+        };
+
+        scene.events.on("update", check);
+        scene.events.once("shutdown", () => scene.events.off("update", check));
     }
 
     exist(name) {

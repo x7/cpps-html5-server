@@ -36,6 +36,8 @@ export class RoomScene extends BaseScene {
     }
 
     createContent(spawnX, spawnY) {
+        this.assetManager.memory.unloadOldClothing();
+
         this.client = ClientPenguin.getClient();
         this.client.createPenguin(this, this.spawnX ?? spawnX, this.spawnY ?? spawnY);
 

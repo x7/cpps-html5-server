@@ -36,7 +36,7 @@ export function createCollisionMap(scene, x, y, atlasKey, frameKey) {
     canvas.width = width;
     canvas.height = height;
     const ctx = canvas.getContext("2d");
-    ctx.drawImage(texture.source[0].image, frame.x, frame.y, width, height, 0, 0, width, height);
+    ctx.drawImage(frame.source.image, frame.x, frame.y, width, height, 0, 0, width, height);
 
     const pixels = ctx.getImageData(0, 0, width, height).data;
     const blocked = new Uint8Array(width * height);

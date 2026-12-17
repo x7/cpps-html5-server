@@ -1,3 +1,5 @@
+import { execSync } from "node:child_process";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -45,9 +47,36 @@ const sitePages = {
     }
 };
 
-export default defineConfig({
-    plugins: [react(), sitePages],
+const smallJson = {
+    name: "small-json",
+    apply: "build",
+    writeBundle({ dir }) {
+        const files = readdirSync(dir, { recursive: true }).filter((file) => file.endsWith(".json"));
+        for(const file of files) {
+            const path = `${dir}/${file}`;
+            writeFileSync(path, JSON.stringify(JSON.parse(readFileSync(path, "utf8"))));
+        }
+    }
+};
+
+// changes with every commit that touches public, so browsers can keep the files until then
+function getAssetVersion() {
+    try {
+        return execSync("git log -1 --format=%h -- public", { encoding: "utf8" }).trim();
+    } catch {
+        return String(Date.now());
+    }
+}
+
+export default defineConfig(({ command }) => ({
+    plugins: [react(), sitePages, smallJson],
+    define: {
+        ASSET_VERSION: JSON.stringify(command === "build" ? getAssetVersion() : "")
+    },
     server: {
+        watch: {
+            ignored: ["**/public/**"]
+        },
         proxy: {
             "/api/admin": "http://localhost:8080"
         }
@@ -62,4 +91,4 @@ export default defineConfig({
             }
         }
     }
-});
+}));

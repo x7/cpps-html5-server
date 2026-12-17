@@ -75,6 +75,11 @@ export function hitTest(scene, trigger, x, y) {
 }
 
 export function playMusic(scene, key) {
+    if(!scene.assetManager.isAudioReady(key)) {
+        scene.assetManager.runWhenAudioReady(scene, key, () => playMusic(scene, key));
+        return;
+    }
+
     scene.music = playSound(scene, key, true);
     updateMusic(scene);
 }
