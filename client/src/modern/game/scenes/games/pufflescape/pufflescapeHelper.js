@@ -259,6 +259,7 @@ export function updateScore(game, name, score) {
     const { levelIcons, levelSelect } = game.ui;
     const showScore = name === "LevelFinal1" ? showFinalScore : showWinScore;
     levelIcons[name].updateScore(score);
+    game.scene.saveLevel(name, levelIcons[name].score);
     showScore(game, score);
     addStamps(game, score);
     levelSelect.coins = countCoins(Object.values(levelIcons));
@@ -280,10 +281,10 @@ function addStamps({ currentLevel, stamps }, { normalCollectables, totalNormalCo
 
 function countCoins(icons) {
     let coins = 0;
-    for(const { isChallenge, score } of icons) {
+    for(const { isChallenge, earned } of icons) {
         const bonus = isChallenge ? 3 : 1;
-        const hardCoins = score.hardCollectable ? 75 : 0;
-        coins += (score.normalCollectables * 15 + hardCoins) * bonus;
+        const hardCoins = earned.hardCollectable ? 75 : 0;
+        coins += (earned.normalCollectables * 15 + hardCoins) * bonus;
     }
 
     return coins;

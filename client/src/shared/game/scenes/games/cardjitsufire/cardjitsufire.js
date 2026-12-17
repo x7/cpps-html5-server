@@ -21,7 +21,6 @@ export class CardJitsuFireScene extends MovieGameScene {
 
     createContent() {
         this.sceneManager.stop(this.sceneManager.loadingScene);
-        this.hideWorld();
         startCards(this, "root", [], createFireScripts(), (movie) => {
             this.engine = new FireEngine(this, movie.root.child("fire_mc"));
             this.music = playSound(this, "music", { loop: true });

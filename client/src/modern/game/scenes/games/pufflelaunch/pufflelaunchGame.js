@@ -5,7 +5,7 @@ import { createButtonActions, createFrameScripts, OPS } from "./pufflelaunchFram
 import { LaunchLevel, LOAD_BATCH } from "./pufflelaunchLevel.js";
 import { Menus } from "./pufflelaunchMenus.js";
 import { BoxDragon, FireBox } from "./pufflelaunchCreatures.js";
-import { LEVELS_PER_AREA, SLOW_MOTION_REWARD, readPuffles, readSave, SAVE_KEY } from "./pufflelaunchProgress.js";
+import { LEVELS_PER_AREA, SLOW_MOTION_REWARD, readPuffles } from "./pufflelaunchProgress.js";
 import { A } from "../../../../../shared/game/scenes/games/keys.js";
 
 const MUSIC = { gameplay: "music124", boss: "music123", win: "music122" };
@@ -20,8 +20,6 @@ class LaunchGame extends LaunchLevel {
         this.puffles = readPuffles(scene.puffles);
         this.roomId = "petshop";
         this.cannonId = 0;
-        // TODO: progress is saved per browser, not on the server yet
-        this.saveKey = `${SAVE_KEY}.${scene.penguinId}`;
         this.stamps = [];
         this.windowShown = false;
         this.musicTrack = "none";
@@ -57,7 +55,7 @@ class LaunchGame extends LaunchLevel {
 
     init() {
         this.clip.stop();
-        this.penguin = readSave(this.saveKey);
+        this.penguin = this.scene.savedGame;
         this.saveDataOn = true;
         this.clip.gotoAndPlay("begin");
     }

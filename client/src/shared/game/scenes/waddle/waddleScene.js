@@ -85,8 +85,12 @@ export class WaddleScene extends BaseScene {
 		addWidgetDrag(this, waddleContainer, waddleBackground);
 		// All interactive events end here
 
-		refreshWaddle(this);
+		this.refreshWaddle();
 		this.sceneManager.sendToTop(this.scene.key);
+	}
+
+	refreshWaddle() {
+		refreshWaddle(this);
 	}
 
 	update(time, delta) {

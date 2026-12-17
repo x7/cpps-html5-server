@@ -25,7 +25,9 @@ const MINIGAMES = {
     SledRacingScene: { room: 999, name: "Sled Race", logo: "sled" },
     FindFourScene: { name: "Find Four", logo: "four" },
     MancalaScene: { name: "Mancala", logo: "mancala" },
-    TreasureHuntScene: { name: "Treasure Hunt", logo: "treasurehunt" }
+    TreasureHuntScene: { name: "Treasure Hunt", logo: "treasurehunt" },
+    SenseiScene: { name: "Card-Jitsu" },
+    FireSenseiScene: { name: "Card-Jitsu Fire" }
 };
 
 export const TABLE_GAMES = ["FindFourScene", "MancalaScene", "TreasureHuntScene"];

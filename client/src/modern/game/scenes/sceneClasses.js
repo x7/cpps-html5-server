@@ -169,6 +169,7 @@ import { FindFourScene } from "./games/findfour/findfour.js";
 import { MancalaScene } from "./games/mancala/mancala.js";
 import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
+import { InterfaceCardWaddleScene } from "./interfaces/cardwaddle/cardWaddle.js";
 import { EndGameScene } from "./interfaces/endgame/endGame.js";
 
 export const classScenes = {
@@ -194,6 +195,7 @@ export const classScenes = {
     "mancalascene": MancalaScene,
     "treasurehuntscene": TreasureHuntScene,
     "interfacewaddlescene": InterfaceWaddleScene,
+    "interfacecardwaddlescene": InterfaceCardWaddleScene,
     "dancecontestscene": DanceContestScene,
     "catchinwavesscene": CatchinWavesScene,
     "pufflerescuescene": PuffleRescueScene,

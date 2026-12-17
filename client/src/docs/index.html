@@ -843,6 +843,7 @@ public class FirstDanceStamp extends StampHandler {
                     <tr><th>Setting</th><th>What it does</th></tr>
                     <tr><td><code>scoreIsCoins</code></td><td><code>true</code> pays the score as coins. <code>false</code> pays a tenth of it, so 500 points is 50 coins.</td></tr>
                     <tr><td><code>stampGroup</code></td><td>Optional. The game's list of stamps, from <code>groups</code> at the bottom of the same file. Players with all of them get double coins.</td></tr>
+                    <tr><td><code>savesProgress</code></td><td>Optional. <code>true</code> lets the game keep progress for each penguin. Read it with <code>await loadProgress(this)</code> and save it with <code>saveProgress(this, { level: 2 })</code>, both from <code>gameHelper.js</code>.</td></tr>
                 </table>
 
                 <h3>2. Make the game</h3>

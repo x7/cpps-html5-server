@@ -72,4 +72,6 @@ export const PACKET_GET_PUCK = "old_get_puck";
 export const PACKET_PUCK_MOVE = "old_puck_move";
 export const PACKET_JOIN_GAME = "old_join_game";
 export const PACKET_GAME_OVER = "old_game_over";
+export const PACKET_GET_GAME_SAVE = "old_get_game_save";
+export const PACKET_SAVE_GAME = "old_save_game";
 export const PACKET_MODERATOR_PLAYER = "old_moderator_player";

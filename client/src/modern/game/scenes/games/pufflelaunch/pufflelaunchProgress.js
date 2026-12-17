@@ -2,7 +2,6 @@ export const LEVELS_PER_AREA = 12;
 export const SLOW_MOTION_REWARD = 11;
 const TIME_GOALS = [35 * 60, 25 * 60, 18 * 60];
 
-export const SAVE_KEY = "pufflelaunch.save";
 export const PUFFLE_COLORS = ["blue", "pink", "black", "green", "purple", "red", "yellow", "white", "orange", "brown", "rainbow"];
 
 export class LaunchProgress {
@@ -176,7 +175,7 @@ export class LaunchProgress {
         }
 
         this.penguin = save;
-        localStorage.setItem(this.saveKey, JSON.stringify(save));
+        this.scene.saveProgress(save);
     }
 
     levelComplete() {
@@ -262,12 +261,13 @@ export function readPuffles(puffles) {
     return result.filter((puffle) => puffle.typeID >= 0);
 }
 
-export function readSave(key) {
-    try {
-        return JSON.parse(localStorage.getItem(key)) ?? {};
-    } catch(e) {
-        return {};
-    }
+// progress used to be kept in the browser, the first penguin to play gets it
+export function takeBrowserSave() {
+    const key = "pufflelaunch.save.1";
+    const save = JSON.parse(localStorage.getItem(key));
+    localStorage.removeItem(key);
+
+    return save;
 }
 
 function isNumber(value) {

@@ -26,24 +26,33 @@ export class SenseiScene extends CardJitsuMovieScene {
         this.menu = null;
         this.rank = 0;
         this.gameClip = null;
-
-        startCards(this, "sensei", ["sensei"], this.createScripts(), (movie) => {
-            this.gameClip = movie.root.child("gameMC");
-            this.gameClip.child("closeBtn").onRelease = () => this.closeGame();
-            this.requestNinja();
-        });
+        this.hasStarted = false;
 
         this.leaveRoom();
-        this.hideWorld();
-        this.sceneManager.sendToTop(this.sys.settings.key);
+        this.requestNinja();
+
+        return new Promise((showScene) => {
+            this.showScene = showScene;
+        });
     }
 
     onNinjaData(packet) {
         this.rank = packet.rank;
-        if(this.closed || this.gameClip == null || this.menu != null) {
+        if(this.closed || this.hasStarted) {
             return;
         }
 
+        this.hasStarted = true;
+        startCards(this, "sensei", ["sensei"], this.createScripts(), (movie) => {
+            this.gameClip = movie.root.child("gameMC");
+            this.gameClip.child("closeBtn").onRelease = () => this.closeGame();
+            this.openMenu(packet);
+            this.sceneManager.sendToTop(this.sys.settings.key);
+            this.showScene();
+        });
+    }
+
+    openMenu(packet) {
         this.menu = new SenseiMenu(this, this.gameClip.child("menus"), this.getMenuSettings(packet));
     }
 

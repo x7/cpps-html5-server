@@ -3,7 +3,6 @@ import { checkMoveTime, finishTrick, handleAction, resetStance, showPoints, stop
 import { drawGame, getCart, getTrackItems, LAST_POINT_FRAME } from "./cartsurferView.js";
 import { SPACE } from "../keys.js";
 
-const FINISH_ROOM = "MineShackScene";
 const FRAME_DURATION = 1000 / uiData.frameRate;
 
 const { rules, messages } = uiData;
@@ -158,7 +157,7 @@ function crash(scene, cartState) {
     state.messagePlaying = true;
 }
 
-export function finishGame(scene, exitRoom = null) {
+export function finishGame(scene) {
     const state = scene.gameState;
     if(state.isGameOver) {
         return;
@@ -167,7 +166,7 @@ export function finishGame(scene, exitRoom = null) {
     state.isGameOver = true;
     state.isListening = false;
     state.isRiding = false;
-    scene.sendGameOver(Math.floor(state.score / 10), exitRoom);
+    scene.sendGameOver(Math.floor(state.score / 10));
 }
 
 function enterNextSegment({ gameState }) {
@@ -213,7 +212,7 @@ function loopCorner({ gameState }) {
 }
 
 function finishTrack(scene) {
-    finishGame(scene, FINISH_ROOM);
+    finishGame(scene);
     scene.gameState.trackStopped = true;
     for(const holder of [scene.cartView.container, scene.livesHolder, scene.scoreHolder, scene.pointHolder]) {
         holder.setVisible(false);

@@ -74,7 +74,16 @@ export function fillLevelSelect(game) {
         }
     }
 
+    for(const [name, score] of Object.entries(game.scene.savedLevels)) {
+        levelIcons[name]?.showScore(score);
+    }
+
     changeTab(levelSelect, firstTab);
+}
+
+function keepBest(best, score) {
+    best.normalCollectables = Math.max(best.normalCollectables, score.normalCollectables);
+    best.hardCollectable ||= score.hardCollectable;
 }
 
 function takeIconMarkers(tab) {
@@ -127,6 +136,7 @@ class LevelIcon {
         this.id = this.isChallenge ? levelIcons[this.name.replace("Challenge", "")].id : normalLevelIcons.length;
         this.isFinal = this.id + 1 === TOTAL_LEVELS;
         this.score = { normalCollectables: 0, totalNormalCollectables: Number(levelInfo.NumberOfNormalPuffleOs ?? 0), hardCollectable: false };
+        this.earned = { normalCollectables: 0, hardCollectable: false };
         this.collectableIcons = [];
         this.clip.stop();
         this.clip.mouseChildren = false;
@@ -212,11 +222,16 @@ class LevelIcon {
     }
 
     updateScore(score) {
+        this.score.totalNormalCollectables = score.totalNormalCollectables;
+        keepBest(this.earned, score);
+        this.showScore(score);
+    }
+
+    // saved levels only go through here, so their coins aren't paid again
+    showScore(score) {
         const { levelIcons } = this.game.ui;
         const challengeIcon = this.clip.getPart("challengeIcon");
-        this.score.totalNormalCollectables = score.totalNormalCollectables;
-        this.score.normalCollectables = Math.max(this.score.normalCollectables, score.normalCollectables);
-        this.score.hardCollectable ||= score.hardCollectable;
+        keepBest(this.score, score);
         if(!this.isFinal) {
             challengeIcon.visible = true;
         }

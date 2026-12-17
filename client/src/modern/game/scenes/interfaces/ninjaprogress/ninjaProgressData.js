@@ -57,9 +57,7 @@ export const PANEL_TITLES = {
 };
 
 export const WINDOW_TEXTS = {
-    body: { left: 19, top: 95, right: 241 },
-    myProgress: { left: 7, top: 458, right: 177 },
-    goBack: { left: 20, top: 458, right: 175 }
+    body: { left: 19, top: 95, right: 241 }
 };
 
 const BELT_COUNT = 9;
@@ -90,6 +88,8 @@ export const WINDOWS = [
         body: "Talk to Sensei to begin your Ninja journey.",
         total: 10,
         position: { x: 354, y: 223 },
+        progressArrow: { x: 175, y: 478 },
+        backArrow: { x: 175, y: 478 },
         progressSize: 24,
         progressBox: { left: 19, top: 127, right: 243 },
         atlas: "ninjaprogressbelts",
@@ -101,6 +101,8 @@ export const WINDOWS = [
         body: "Become a Fire Ninja. Discover the power of the flame.",
         total: 4,
         position: { x: 622, y: 258 },
+        progressArrow: { x: 184, y: 476 },
+        backArrow: { x: 180, y: 479 },
         progressSize: 24,
         progressBox: { left: 19, top: 123, right: 243 },
         atlas: "ninjaprogressfire",
@@ -112,6 +114,8 @@ export const WINDOWS = [
         body: "Become a Water Ninja. Discover the power of the wave.",
         total: 4,
         position: { x: 890, y: 233 },
+        progressArrow: { x: 175, y: 478 },
+        backArrow: { x: 172, y: 482 },
         progressSize: 24,
         progressBox: { left: 19, top: 124, right: 243 }
     },
@@ -120,6 +124,8 @@ export const WINDOWS = [
         body: "Become a Snow Ninja. Discover the power of the flurry.",
         total: 24,
         position: { x: 1158, y: 267 },
+        progressArrow: { x: 183, y: 475 },
+        backArrow: { x: 183, y: 475 },
         progressSize: 28,
         progressBox: { left: 19, top: 103, right: 243 }
     }

@@ -49,6 +49,7 @@ export const SCENE_INTERFACE_DANCE = "InterfaceDanceScene";
 export const SCENE_INTERFACE_EMOJIS = "InterfaceEmojiScene";
 export const SCENE_INTERFACE_QUICK_CHAT = "InterfaceQuickChatScene";
 export const SCENE_INTERFACE_WADDLE = "InterfaceWaddleScene";
+export const SCENE_INTERFACE_CARD_WADDLE = "InterfaceCardWaddleScene";
 export const SCENE_INTERFACE_MODERATOR = "InterfaceModeratorScene";
 export const SCENE_INTERFACE_SAFETY_QUIZ = "InterfaceSafetyQuizScene";
 export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";

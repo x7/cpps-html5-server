@@ -6,12 +6,13 @@ import { SCENE_GAME_PROMPT, SCENE_INTERFACE_WADDLE } from "../../sceneNames";
 import { canJoinWaddle, launchWaddleGame, leaveSeat, prepareWaddles, takeSeat } from "../../../../../shared/game/scenes/waddle/waddleRoomHelper.js";
 
 export function setupWaddles(scene, game, waddles, seatImages) {
-    prepareWaddles(scene, { game, waddles, seatImages, widget: SCENE_INTERFACE_WADDLE });
+    prepareWaddles(scene, { game, waddles, seatImages, widget: game.widget ?? SCENE_INTERFACE_WADDLE });
+    scene.waddleStart = null;
 
     scene.events.once("shutdown", () => {
         scene.waddleGame = null;
         ClientPenguin.getClient().movementLocked = false;
-        scene.sceneManager.stop(SCENE_INTERFACE_WADDLE);
+        scene.sceneManager.stop(scene.waddleWidget);
     });
 
     sendGetWaddlesPacket(scene.scene.key);
@@ -58,7 +59,16 @@ export function onStartWaddle(scene, packet) {
     finishSeatWalk(scene, penguin);
     penguin.movementLocked = false;
     penguin.setCurrentRoom(null);
-    launchWaddleGame(scene, packet);
+    if(scene.activeWaddle == null || scene.waddleGame.widget == null) {
+        launchWaddleGame(scene, packet);
+        return;
+    }
+
+    // the card window shows who's fighting first, then starts the game
+    scene.waddleStart = packet;
+    if(scene.sceneManager.isActive(scene.waddleWidget)) {
+        scene.sceneManager.get(scene.waddleWidget).showVersus();
+    }
 }
 
 function finishSeatWalk(scene, penguin) {

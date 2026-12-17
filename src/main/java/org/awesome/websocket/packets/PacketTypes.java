@@ -85,6 +85,8 @@ public enum PacketTypes {
     JOIN_SENSEI("join_sensei"),
     JOIN_GAME("join_game"),
     GAME_OVER("game_over"),
+    GET_GAME_SAVE("get_game_save"),
+    SAVE_GAME("save_game"),
     ROLL_DRILLS("roll_drills"),
     COMPLETE_DRILLS("complete_drills"),
     GET_EPF_PHONE("get_epf_phone");

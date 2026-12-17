@@ -1,7 +1,7 @@
 import { onWaddleTrigger, setupWaddles } from "../../waddles/waddleHelper";
 import { isNewTriggerEntry } from "../../triggers/triggerHelper";
 import { displayError } from "../../../error/errorHelper";
-import { SCENE_GAME_CARD_JITSU } from "../../../sceneNames.js";
+import { SCENE_GAME_CARD_JITSU, SCENE_INTERFACE_CARD_WADDLE } from "../../../sceneNames.js";
 import { BOTTOM_LEFT_MAT, BOTTOM_RIGHT_MAT } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
 import { getMatSeats } from "../../../../../../shared/game/scenes/waddle/waddleSeats.js";
 
@@ -9,7 +9,7 @@ const STARTER_DECK_PROMPT = "You need a deck of Cards to play.\nPlease see the S
 
 const CARD_JITSU = {
 	scene: SCENE_GAME_CARD_JITSU,
-	title: "Card-Jitsu",
+	widget: SCENE_INTERFACE_CARD_WADDLE,
 	prompt: "Would you like to play\nCard-Jitsu?",
 	loading: "Loading Card-Jitsu"
 };

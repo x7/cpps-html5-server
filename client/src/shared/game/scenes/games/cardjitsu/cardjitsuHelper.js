@@ -31,6 +31,7 @@ export function startCards(scene, rootName, groups, scripts, onReady) {
     };
 
     loadCardGroups(scene, groups, () => {
+        scene.hideWorld();
         createGameMovie(scene);
         listenToInput(scene);
     });

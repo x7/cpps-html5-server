@@ -16,6 +16,13 @@ export class JetPackAdventureScene extends MovieGameScene {
         });
     }
 
+    async createContent() {
+        const progress = await this.loadProgress();
+        this.savedLevel = progress.level ?? 1;
+
+        super.createContent();
+    }
+
     startGame(movieHolder) {
         resetGameState(this);
         startMovie(this, movieHolder, createScripts(this), { names: movieNames });

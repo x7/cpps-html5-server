@@ -3,6 +3,7 @@ import { TABLE_GAMES, getMinigame } from "./minigames.js";
 export function createMinigameFlow(deps) {
     let lastRoom = null;
     let ending = null;
+    let onProgress = null;
 
     function start(scene) {
         lastRoom = deps.getCurrentRoom();
@@ -26,6 +27,22 @@ export function createMinigameFlow(deps) {
         const back = lastRoom;
         lastRoom = null;
         returnToRoom(scene, back);
+    }
+
+    function loadProgress(scene) {
+        return new Promise((resolve) => {
+            onProgress = resolve;
+            deps.sendGetGameSave(getMinigame(scene.sys.settings.key).room);
+        });
+    }
+
+    function receiveProgress(packet) {
+        onProgress?.(packet.progress);
+        onProgress = null;
+    }
+
+    function saveProgress(scene, progress) {
+        deps.sendSaveGame(getMinigame(scene.sys.settings.key).room, progress);
     }
 
     function returnToRoom(scene, room) {
@@ -73,5 +90,13 @@ export function createMinigameFlow(deps) {
         current.onClose(null);
     }
 
-    return { start: start, end: end, leave: leave, receive: receive };
+    return {
+        start: start,
+        end: end,
+        leave: leave,
+        receive: receive,
+        loadProgress: loadProgress,
+        receiveProgress: receiveProgress,
+        saveProgress: saveProgress
+    };
 }

@@ -1,5 +1,4 @@
 import { launchLoadingScene } from "../loadingHelper.js";
-import { refreshWaddle } from "./waddleSceneHelper.js";
 
 export function prepareWaddles(scene, setup) {
 	scene.waddleGame = setup.game;
@@ -25,7 +24,7 @@ export function updateWaddle(scene, id, seats) {
 	});
 
 	if(scene.sceneManager.isActive(scene.waddleWidget)) {
-		refreshWaddle(scene.sceneManager.get(scene.waddleWidget));
+		scene.sceneManager.get(scene.waddleWidget).refreshWaddle();
 	}
 }
 

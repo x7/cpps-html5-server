@@ -41,15 +41,13 @@ export function addScrollTitle(scene, parent, box, text) {
 export function createProgressWindow(scene, parent, data) {
     const position = data.position;
     const brown = "#240a03";
-    const buttonBrown = "#806035";
-    const buttonBox = offsetBox(WINDOW_TEXTS.myProgress, position);
 
     const notPlayed = scene.add.container(0, 0);
     const notPlayedImage = scene.add.image(position.x, position.y, "ninjaprogress", "ninjaprogress/" + data.name + "NotPlayed");
     notPlayedImage.setOrigin(0, 0);
     notPlayed.add(notPlayedImage);
     addBoxText(scene, notPlayed, offsetBox(WINDOW_TEXTS.body, position), data.body, { font: "cpBurbankSmall", size: 24, color: brown });
-    addBoxText(scene, notPlayed, buttonBox, "My progress", { font: "cpBurbankSmallBold", size: 20, color: buttonBrown }, "right");
+    addArrowText(scene, notPlayed, position, data.progressArrow, "My progress", 20);
 
     const detail = scene.add.container(0, 0);
     const detailImage = scene.add.image(position.x, position.y, "ninjaprogress", "ninjaprogress/" + data.name + "Detail");
@@ -58,7 +56,7 @@ export function createProgressWindow(scene, parent, data) {
 
     const progress = addBoxText(scene, detail, offsetBox(data.progressBox, position), "0/" + data.total, { font: "cpBurbankSmall", size: data.progressSize, color: brown });
     scene.windowProgress[data.name] = progress;
-    addBoxText(scene, detail, offsetBox(WINDOW_TEXTS.goBack, position), "Go back", { font: "cpBurbankSmallBold", size: 24, color: buttonBrown }, "right");
+    addArrowText(scene, detail, position, data.backArrow, "Go back", 24);
     detail.visible = false;
 
     parent.add([notPlayed, detail]);
@@ -75,9 +73,9 @@ export function createProgressWindow(scene, parent, data) {
         entry.played = createPlayedView(scene, parent, data);
     }
 
-    const left = buttonBox.left;
+    const left = position.x + 7;
     const right = position.x + notPlayedImage.width;
-    const top = buttonBox.top - 10;
+    const top = position.y + 448;
     const bottom = position.y + notPlayedImage.height;
 
     const corner = scene.add.zone((left + right) / 2, (top + bottom) / 2, right - left, bottom - top);
@@ -124,11 +122,18 @@ function createPlayedView(scene, parent, data) {
     percent.setOrigin(0, 0.5);
 
     view.add([reward, track, fill, percent]);
-    addBoxText(scene, view, offsetBox(WINDOW_TEXTS.myProgress, position), "My progress", { font: "cpBurbankSmallBold", size: 20, color: "#806035" }, "right");
+    addArrowText(scene, view, position, data.progressArrow, "My progress", 20);
     view.visible = false;
     parent.add(view);
 
     return { view: view, count: count, reward: reward, bar: [track, fill, percent], fill: fill, percent: percent };
+}
+
+// the arrow is part of the window art, the text goes right before it
+function addArrowText(scene, parent, position, arrow, text, size) {
+    const label = scene.add.text(position.x + arrow.x - 8, position.y + arrow.y - 2, text, { fontFamily: "cpBurbankSmallBold", fontSize: `${size}px`, color: "#806035" });
+    label.setOrigin(1, 0.5);
+    parent.add(label);
 }
 
 function offsetBox(box, position) {

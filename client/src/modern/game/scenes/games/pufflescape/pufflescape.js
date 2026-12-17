@@ -1,6 +1,6 @@
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene.js";
 import { SCENE_GAME_PUFFLE_SCAPE } from "../../sceneNames.js";
-import { endMinigame, showRoom, startMinigame } from "../gameHelper.js";
+import { endMinigame, loadProgress, saveProgress, showRoom, startMinigame } from "../gameHelper.js";
 import { runActions } from "./player/displayPlayer.js";
 import { runClock } from "./pufflescapeHud.js";
 import { createGame } from "./pufflescapeGame.js";
@@ -20,6 +20,7 @@ export class PuffleScapeScene extends BaseScene {
 
     async createContent() {
         const { getMyPuffles, getPuffleBaseColour } = await import("../../../puffles/puffleHelper.js");
+        this.savedLevels = await loadProgress(this);
         prepareTimeline(this);
 
         // stageLayer
@@ -69,6 +70,11 @@ export class PuffleScapeScene extends BaseScene {
 
         startMinigame(this);
         this.sceneManager.sendToTop(SCENE_GAME_PUFFLE_SCAPE);
+    }
+
+    saveLevel(name, score) {
+        this.savedLevels[name] = { normalCollectables: score.normalCollectables, hardCollectable: score.hardCollectable };
+        saveProgress(this, this.savedLevels);
     }
 
     sendGameOver(score) {

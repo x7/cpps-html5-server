@@ -43,3 +43,11 @@ export function leaveMinigame(scene) {
 export function endMinigame(scene, score, exitRoom = null) {
     minigames.end(scene, score, exitRoom);
 }
+
+export function loadProgress(scene) {
+    return minigames.loadProgress(scene);
+}
+
+export function saveProgress(scene, progress) {
+    minigames.saveProgress(scene, progress);
+}

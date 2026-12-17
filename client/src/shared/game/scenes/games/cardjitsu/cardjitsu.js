@@ -24,7 +24,6 @@ export class CardJitsuScene extends CardJitsuMovieScene {
             }
         };
         this.sceneManager.stop(this.sceneManager.loadingScene);
-        this.hideWorld();
         startCards(this, "root", [], scripts, (movie) => {
             this.engine = new GameEngine(this, movie.root);
             this.music = playSound(this, "music", { loop: true });

@@ -70,7 +70,7 @@ public class Waddle {
     public List<Map<String, Object>> getSeats() {
         List<Map<String, Object>> takenSeats = new ArrayList<>();
         for(Player player : seats) {
-            takenSeats.add(player == null ? null : Map.of("username", player.getUsername(), "displayName", player.getDisplayName()));
+            takenSeats.add(player == null ? null : Map.of("username", player.getUsername(), "displayName", player.getDisplayName(), "color", player.getColor()));
         }
 
         return takenSeats;

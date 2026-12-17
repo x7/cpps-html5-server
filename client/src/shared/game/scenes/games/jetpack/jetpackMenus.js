@@ -43,7 +43,8 @@ export function titleFrame(scene, clip) {
     state.lives = 2;
     state.fuelCollectedTotal = 0;
     state.roomNum = 1;
-    state.levelNum = 1;
+    state.levelNum = scene.savedLevel;
+    state.continued = scene.savedLevel > 1;
     state.earnedCoinStamp = false;
     clip.createEmpty("borderSwap", 10);
     clip.createEmpty("interFaceSwap", 5);
@@ -115,7 +116,7 @@ function clearLevel(scene, clip) {
     named(gameClip, "hazards_mc")?.remove();
     named(gameClip, "tiles_mc")?.remove();
     named(gameClip, "player_mc")?.remove();
-    named(gameClip, "puffle_mc").remove();
+    named(gameClip, "puffle_mc")?.remove();
     named(clip, "messages").remove();
     named(clip, "interFace_mc").visible = false;
     state.fuelBonus = Math.floor(state.fuelTank / 2);
@@ -126,7 +127,8 @@ export function gameCompleteFrame(scene, clip) {
     const state = scene.gameState;
     clip.stop();
     clearLevel(scene, clip);
-    if(state.totalCoins === 0) {
+    // the bonus is for finishing all five levels in one go
+    if(state.totalCoins === 0 && !state.continued) {
         clip.gotoAndStop("superBonus");
         sendStamp(scene, STAMPS.acePilot);
         sendStamp(scene, STAMPS.kerching);
@@ -134,9 +136,7 @@ export function gameCompleteFrame(scene, clip) {
         return;
     }
 
-    if(state.totalCoins > 0) {
-        clip.gotoAndStop("gameEnd");
-    }
+    clip.gotoAndStop("gameEnd");
 }
 
 export function superBonusFrame(scene, clip) {

@@ -99,6 +99,10 @@ public class MinigameManager {
         sessions.remove(world.getUser(username));
     }
 
+    public static boolean savesProgress(int gameId) {
+        return getGame(gameId).path("savesProgress").asBoolean();
+    }
+
     private static JsonNode getGame(int gameId) {
         return minigames.path("games").path(String.valueOf(gameId));
     }

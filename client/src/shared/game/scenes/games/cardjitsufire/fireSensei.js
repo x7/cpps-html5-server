@@ -18,12 +18,9 @@ export class FireSenseiScene extends SenseiScene {
         return new FireSenseiWidget(this);
     }
 
-    onNinjaData(packet) {
-        const hadMenu = this.menu != null;
-        super.onNinjaData(packet);
-        if(this.menu != null && !hadMenu) {
-            setupQuestions(this.menu);
-        }
+    openMenu(packet) {
+        super.openMenu(packet);
+        setupQuestions(this.menu);
     }
 
     getMenuSettings({ hasFireDeck }) {

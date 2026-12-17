@@ -1,4 +1,4 @@
-import { PACKET_GAME_OVER, PACKET_JOIN_GAME } from "../../packetTypes.js";
+import { PACKET_GAME_OVER, PACKET_GET_GAME_SAVE, PACKET_JOIN_GAME, PACKET_SAVE_GAME } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { runAfterRoomJoin, sendJoinRoomPacket } from "./joinRoomPacket.js";
 import { createMinigameFlow } from "../../../../shared/game/minigames/minigameFlow.js";
@@ -16,9 +16,19 @@ export function sendGameOverPacket(score) {
     sendGatewayPacket(PACKET_GAME_OVER, { "score": score });
 }
 
+export function sendGetGameSavePacket(game) {
+    sendGatewayPacket(PACKET_GET_GAME_SAVE, { "game": game });
+}
+
+export function sendSaveGamePacket(game, progress) {
+    sendGatewayPacket(PACKET_SAVE_GAME, { "game": game, "progress": progress });
+}
+
 const minigames = createMinigameFlow({
     sendJoinGame: sendJoinGamePacket,
     sendGameOver: sendGameOverPacket,
+    sendGetGameSave: sendGetGameSavePacket,
+    sendSaveGame: sendSaveGamePacket,
     joinRoom: (room) => sendJoinRoomPacket(room),
     getCurrentRoom: () => ClientPenguin.getClient().getCurrentRoom(),
     setCurrentRoom: (room) => ClientPenguin.getClient().setCurrentRoom(room),
@@ -35,6 +45,11 @@ export function receiveGameOverPacket(response) {
     minigames.receive(parsePacket(response.body));
 }
 
+export function receiveGameSavePacket(response) {
+    minigames.receiveProgress(parsePacket(response.body));
+}
+
 export const GAME_QUEUES = {
-    "game_over": receiveGameOverPacket
+    "game_over": receiveGameOverPacket,
+    "game_save": receiveGameSavePacket
 };

@@ -281,10 +281,12 @@ function finishLevel(scene, player) {
         rootClip?.play();
         sendStamp(scene, STAMPS.jetPack5);
         state.levelNum = 1;
+        scene.saveProgress({ level: 1 });
 
         return;
     }
 
+    scene.saveProgress({ level: state.levelNum + 1 });
     rootClip?.gotoAndStop("levelComplete");
     rootClip?.play();
 }

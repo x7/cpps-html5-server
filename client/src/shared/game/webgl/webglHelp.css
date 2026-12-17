@@ -1,0 +1,54 @@
+.webgl-help {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    height: 100%;
+    padding: 24px max(24px, 12%);
+    overflow-y: auto;
+    background: #0b5ea8;
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+.webgl-help h1 {
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.webgl-help ul {
+    padding-left: 22px;
+}
+
+.webgl-help li + li {
+    margin-top: 8px;
+}
+
+.webgl-help button {
+    padding: 10px 26px;
+    border: 3px solid #063a6e;
+    border-radius: 12px;
+    background: #ffcc00;
+    color: #063a6e;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.webgl-help button:hover {
+    background: #ffdd55;
+}
+
+@media (max-width: 760px) {
+    .webgl-help {
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 16px;
+        font-size: 16px;
+    }
+
+    .webgl-help h1 {
+        font-size: 24px;
+    }
+}
