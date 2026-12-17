@@ -29,6 +29,8 @@ import { FindFourScene } from "./games/findfour/findfour.js";
 import { MancalaScene } from "./games/mancala/mancala.js";
 import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
 import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
+import { SystemDefenderScene } from "./games/systemdefender/systemdefender.js";
+import { SpyDrillsScene } from "./games/spydrills/spydrills.js";
 import { PuffleRoundupScene } from "./games/roundup/roundup.js";
 import { ServerSelectionScene } from "./servers/servers.js";
 import { RedemptionScene } from "./redemption/redemption.js";
@@ -90,6 +92,7 @@ import { TourGuideScene } from "./closeups/tourguide/tourguide.js";
 import { PenguinArtScene } from "./closeups/penguinart/penguinArt.js";
 import { TourGuideFormScene } from "./closeups/tourguide/tourForm.js";
 import { MancalaHelpScene } from "./closeups/mancalahelp/mancalahelp.js";
+import { EpfWelcomeScene } from "./closeups/epfwelcome/epfwelcome.js";
 import { TownScene } from "./world/rooms/town/town.js";
 import { SnowFortsScene } from "./world/rooms/forts/forts.js";
 import { DocksScene } from "./world/rooms/dock/dock.js";
@@ -108,7 +111,7 @@ import { SkiHillScene } from "./world/rooms/mtn/mtn.js";
 import { DojoCourtyardScene } from "./world/rooms/dojoext/dojoext.js";
 import { SkiLodgeScene } from "./world/rooms/lodge/lodge.js";
 import { AtticScene } from "./world/rooms/attic/attic.js";
-import { EverydayPhoningFacilityScene } from "./world/rooms/agentlobbymulti/agentlobbymulti.js";
+import { EpfCommandRoomScene, EpfRecruitmentScene, EpfVrRoomScene, EverydayPhoningFacilityScene } from "./world/rooms/epf/epfRooms.js";
 import { DojoScene } from "./world/rooms/dojo/dojo.js";
 import { DojoHideoutScene } from "./world/rooms/dojohide/dojohide.js";
 import { FireDojoScene } from "./world/rooms/dojofire/dojofire.js";
@@ -207,6 +210,7 @@ export const classScenes = {
     "penguinartscene": PenguinArtScene,
     "tourguideformscene": TourGuideFormScene,
     "mancalahelpscene": MancalaHelpScene,
+    "epfwelcomescene": EpfWelcomeScene,
     "townscene": TownScene,
     "snowfortsscene": SnowFortsScene,
     "docksscene": DocksScene,
@@ -226,6 +230,9 @@ export const classScenes = {
     "skilodgescene": SkiLodgeScene,
     "atticscene": AtticScene,
     "everydayphoningfacilityscene": EverydayPhoningFacilityScene,
+    "epfrecruitmentscene": EpfRecruitmentScene,
+    "epfcommandroomscene": EpfCommandRoomScene,
+    "epfvrroomscene": EpfVrRoomScene,
     "dojoscene": DojoScene,
     "dojohideoutscene": DojoHideoutScene,
     "firedojoscene": FireDojoScene,
@@ -273,5 +280,7 @@ export const classScenes = {
     "findfourscene": FindFourScene,
     "mancalascene": MancalaScene,
     "treasurehuntscene": TreasureHuntScene,
-    "aquagrabberscene": AquaGrabberScene
+    "aquagrabberscene": AquaGrabberScene,
+    "systemdefenderscene": SystemDefenderScene,
+    "spydrillsscene": SpyDrillsScene
 };

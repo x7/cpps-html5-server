@@ -207,7 +207,41 @@
     "spawn_x": 300,
     "spawn_y": 610,
     "door_spawns": [
-      [270, 600]
+      [270, 600],
+      [1030, 520]
+    ]
+  },
+  "EpfRecruitmentScene": {
+    "display_name": "Everyday Phoning Facility",
+    "available": true,
+    "solo": true,
+    "max_players": 60,
+    "spawn_x": 760,
+    "spawn_y": 680,
+    "door_spawns": [
+      [270, 600],
+      [760, 480]
+    ]
+  },
+  "EpfCommandRoomScene": {
+    "display_name": "EPF Command Room",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 1130,
+    "spawn_y": 300,
+    "door_spawns": [
+      [1130, 300],
+      [760, 320]
+    ]
+  },
+  "EpfVrRoomScene": {
+    "display_name": "EPF VR Room",
+    "available": true,
+    "max_players": 60,
+    "spawn_x": 770,
+    "spawn_y": 670,
+    "door_spawns": [
+      [280, 650]
     ]
   },
   "DojoScene": {

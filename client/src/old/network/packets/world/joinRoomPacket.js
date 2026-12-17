@@ -35,6 +35,7 @@ export function receiveJoinRoomPacket(response) {
     client.setItems(roomData.items);
     saveRoomPenguin(roomData.color, roomData.items);
     client.setCoins(roomData.coins);
+    client.setEpfAgent(roomData.epfAgent);
     client.setCurrentRoom(roomData.room);
     clearChatLog();
 

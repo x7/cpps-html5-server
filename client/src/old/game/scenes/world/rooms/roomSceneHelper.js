@@ -33,6 +33,7 @@ export function removePlayer(scene, username) {
 
     player.deletePenguin();
     scene.players.delete(username);
+    scene.events.emit("player-removed");
 }
 
 export function setEditing(scene, editing) {
@@ -55,7 +56,7 @@ export function checkTriggers(scene) {
     const x = scene.client.getX();
     const y = scene.client.getY();
     for(const [trigger, callback] of scene.triggers) {
-        if(hitTest(scene, trigger, x, y)) {
+        if(scene.isOnTrigger(trigger, x, y)) {
             callback();
             return;
         }

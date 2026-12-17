@@ -17,7 +17,7 @@ export function startScriptedMovie(scene, parent) {
         stopAllSounds: () => stopAllSounds(scene),
         shell: shell
     };
-    hooks.globals = { ...createGlobals(hooks), _root: shell, ...scene.createExtras(shell) };
+    hooks.globals = Object.assign(createGlobals(hooks), { _root: shell }, scene.createExtras(shell));
 
     const { scripts } = scene.cache.json.get(scene.assetKey + "movie");
 

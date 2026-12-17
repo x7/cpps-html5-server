@@ -46,7 +46,8 @@ const HINTS = {
     water_hint: "Practice Card-Jitsu Water",
     dancing_hint: "Dance Contest",
     rescue_hint: "Puffle Rescue",
-    systemdefend_hint: "System Defender"
+    systemdefend_hint: "System Defender",
+    fieldOps: "Field-Ops"
 };
 
 const GROW_SIZES = [

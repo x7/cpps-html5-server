@@ -8,7 +8,7 @@ export class RoomMouseMovement {
         this.locked = false;
 
         this.scene.input.on("pointerdown", (pointer, clickedObjects) => {
-            if(this.scene.editing || clickedObjects.some((object) => object.listenerCount("pointerup") > 0 || object.listenerCount("pointerdown") > 0)) {
+            if(this.scene.editing || this.scene.isOverButton() || clickedObjects.some((object) => object.listenerCount("pointerup") > 0 || object.listenerCount("pointerdown") > 0)) {
                 return;
             }
 

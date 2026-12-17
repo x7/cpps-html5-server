@@ -16,9 +16,10 @@ export function createMask(movie, clip, parentMatrix, context) {
         mask.shape = collectShapes(movie, clip, parentMatrix, context);
     }
 
-    if(current.options.masks === "groups" && !isRectangle(clip)) {
+    const shape = getMaskShape(clip);
+    if(current.options.masks === "groups" && !isRectangle(shape)) {
         mask.box = null;
-        mask.shape = { clip: clip, key: getPieceKey(clip), matrix: matrix };
+        mask.shape = { clip: clip, key: getPieceKey(shape), matrix: shape === clip ? matrix : getScreenMatrix(shape) };
     }
 
     if(current.options.masks === "textures" && !isRectangle(clip) && current.movie.pieces[getPieceKey(clip)] != null) {

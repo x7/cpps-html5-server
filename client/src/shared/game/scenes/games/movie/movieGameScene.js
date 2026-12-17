@@ -1,8 +1,6 @@
 import { BaseScene } from "../../baseScene.js";
-import { createGameMovie, loadMissing, queueAssets, render, stopAllSounds } from "./movieGameHelper.js";
+import { countTicks, createGameMovie, loadMissing, queueMovie, render, stopAllSounds } from "./movieGameHelper.js";
 import { pointerDown, pointerMove, pointerUp, tickMovie } from "./moviePlayer.js";
-
-const MAX_TICKS_PER_FRAME = 5;
 
 export class MovieGameScene extends BaseScene {
     setMovie({ assetKey, assetPath, atlasPrefix = "", fontPath = `${assetPath}/fonts`, keys = [], firstGroups = [], options = {} }) {
@@ -58,17 +56,7 @@ export class MovieGameScene extends BaseScene {
     }
 
     preloadContent() {
-        const uiKey = this.assetKey + "ui";
-        if(this.cache.json.exists(uiKey)) {
-            queueAssets(this, this.cache.json.get(uiKey));
-            return;
-        }
-
-        this.load.json(uiKey, `${this.assetPath}/data/ui.json`);
-        this.load.json(this.assetKey + "movie", `${this.assetPath}/data/movie.json`);
-        this.load.once(`filecomplete-json-${uiKey}`, (key, type, ui) => {
-            queueAssets(this, ui);
-        });
+        queueMovie(this);
     }
 
     createContent() {
@@ -94,17 +82,12 @@ export class MovieGameScene extends BaseScene {
             return;
         }
 
-        const tickTime = 1000 / this.ui.frameRate;
-        this.tickAccumulator = Math.min(this.tickAccumulator + delta, tickTime * MAX_TICKS_PER_FRAME);
-
-        let ticked = false;
-        while(this.tickAccumulator >= tickTime && !this.closed) {
-            this.tickAccumulator -= tickTime;
+        const ticks = countTicks(this, delta);
+        for(let i = 0; i < ticks && !this.closed; i++) {
             this.tick();
-            ticked = true;
         }
 
-        if(ticked && !this.closed) {
+        if(ticks > 0 && !this.closed) {
             render(this);
             this.afterRender();
         }

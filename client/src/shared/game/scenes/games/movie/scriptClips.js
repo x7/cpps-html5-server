@@ -6,6 +6,7 @@ const READ_ONLY = {
     _xmouse: (clip) => clip.mouse.x,
     _ymouse: (clip) => clip.mouse.y,
     _currentframe: (clip) => clip.frame,
+    _totalframes: (clip) => clip.totalFrames,
     _name: (clip) => clip.name,
     _parent: (clip) => clip.parent ?? clip.movie.scripts.shell
 };

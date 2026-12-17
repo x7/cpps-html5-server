@@ -26,6 +26,7 @@ import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffle
 import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveCardFirePacket, receiveCardJitsuPacket, receiveCardMatchPacket, receiveGetNinjaPacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
 import { receiveUpdateTablePacket, TABLE_QUEUES } from "./world/tablePacket.js";
 import { receivePuckPacket } from "./world/puckPacket.js";
+import { receiveDrillsRolledPacket } from "./world/epfPacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
 import { receiveFindBuddyPacket, receiveModeratorPlayerPacket, receiveIgnoreUpdatePacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket } from "./friends/friendPacket.js";
 
@@ -87,6 +88,7 @@ const USER_PACKETS = {
     "card_match": receiveCardMatchPacket,
     "get_ninja": receiveGetNinjaPacket,
     "get_puck": receivePuckPacket,
+    "drills_rolled": receiveDrillsRolledPacket,
     ...TABLE_QUEUES,
     ...GAME_QUEUES
 };

@@ -19,6 +19,7 @@ export class ClientPenguin extends Penguin {
         this.careItems = {};
         this.stamps = [];
         this.buddies = [];
+        this.epfAgent = false;
     }
 
     isLocalPlayer() {
@@ -125,6 +126,14 @@ export class ClientPenguin extends Penguin {
         this.stamps.push(stampId);
 
         return true;
+    }
+
+    isEpfAgent() {
+        return this.epfAgent;
+    }
+
+    setEpfAgent(agent) {
+        this.epfAgent = agent;
     }
 
     getBuddies() {

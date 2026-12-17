@@ -1,6 +1,8 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { createMovie, createMovieView, destroyMasks, listGroups, releaseGroup, renderMovie, resetMaskTextures, useMovie } from "./moviePlayer.js";
 
+const MAX_TICKS_PER_FRAME = 5;
+
 export function createGameMovie(scene) {
     scene.ui = scene.cache.json.get(scene.assetKey + "ui");
     useMovie(scene.ui, scene.cache.json.get(scene.assetKey + "movie"), scene.assetKey, scene.movieOptions);
@@ -20,6 +22,7 @@ export function createGameMovie(scene) {
     scene.input.on("pointerdown", (pointer) => scene.pressMouse(pointer));
     scene.input.on("pointerup", (pointer) => scene.releaseMouse(pointer));
     scene.events.once("shutdown", () => {
+        scene.input.setDefaultCursor("default");
         removeKeys(scene);
         releaseAllGroups(scene);
     });
@@ -38,6 +41,15 @@ export function startMovie(scene, parent, scripts, settings) {
 
 export function render(scene) {
     renderMovie(scene.movie, scene.bodyColor);
+}
+
+export function countTicks(scene, delta) {
+    const tickTime = 1000 / scene.ui.frameRate;
+    const waited = Math.min(scene.tickAccumulator + delta, tickTime * MAX_TICKS_PER_FRAME);
+    const ticks = Math.floor(waited / tickTime);
+    scene.tickAccumulator = waited - ticks * tickTime;
+
+    return ticks;
 }
 
 function addKeys(scene) {
@@ -64,7 +76,21 @@ export function isKeyDown(scene, code) {
     return scene.keys[code]?.isDown === true;
 }
 
-export function queueAssets(scene, ui) {
+export function queueMovie(scene) {
+    const uiKey = scene.assetKey + "ui";
+    if(scene.cache.json.exists(uiKey)) {
+        queueAssets(scene, scene.cache.json.get(uiKey));
+        return;
+    }
+
+    scene.load.json(uiKey, `${scene.assetPath}/data/ui.json`);
+    scene.load.json(scene.assetKey + "movie", `${scene.assetPath}/data/movie.json`);
+    scene.load.once(`filecomplete-json-${uiKey}`, (key, type, ui) => {
+        queueAssets(scene, ui);
+    });
+}
+
+function queueAssets(scene, ui) {
     for(const group of getFirstGroups(scene, ui)) {
         queueGroup(scene, group);
     }

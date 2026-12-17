@@ -86,7 +86,8 @@ public enum PacketTypes {
     JOIN_GAME("join_game"),
     GAME_OVER("game_over"),
     ROLL_DRILLS("roll_drills"),
-    COMPLETE_DRILLS("complete_drills");
+    COMPLETE_DRILLS("complete_drills"),
+    GET_EPF_PHONE("get_epf_phone");
 
     private final String packetName;
 

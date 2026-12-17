@@ -110,6 +110,7 @@ export default class MovementManager {
         penguin.setX(walk.x);
         penguin.setY(walk.y);
         this.cancelMovement(penguin);
+        this.scene.events.emit("player-arrived");
 
         if(walk.onArrive != null) {
             walk.onArrive();

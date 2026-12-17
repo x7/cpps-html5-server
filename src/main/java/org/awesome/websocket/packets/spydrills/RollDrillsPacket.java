@@ -8,7 +8,7 @@ import org.awesome.websocket.packets.PacketHandler;
 import org.awesome.websocket.packets.PacketTypes;
 
 @RegisterPacket
-@PacketInfo(packetType = PacketTypes.ROLL_DRILLS, inServer = true)
+@PacketInfo(packetType = PacketTypes.ROLL_DRILLS, old = true, inServer = true)
 public class RollDrillsPacket implements PacketHandler {
     @Override
     public void handle(Packet packet) {

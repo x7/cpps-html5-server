@@ -9,6 +9,7 @@ import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.SenseiVisits;
+import org.awesome.game.epf.EpfAgents;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
 import org.awesome.game.minigames.MinigameManager;
@@ -58,7 +59,7 @@ public class JoinRoomPacket implements PacketHandler {
 
         room = server.getRoomManager().addPlayer(room, player);
         PlayerLocation.save(world, packet.username());
-        if(room.getPlayers().size() > 1) {
+        if(!room.getVisiblePlayers(player).isEmpty()) {
             Messenger.sendToServer(server, "add_player", createNewPlayer(room, player));
         }
 
@@ -170,7 +171,11 @@ public class JoinRoomPacket implements PacketHandler {
         roomData.put("coins", penguin.getCoins());
         roomData.put("epfMedals", PenguinOperations.getEpfMedals(packet.schema(), penguin.getId()));
         roomData.put("epfCareerMedals", PenguinOperations.getEpfCareerMedals(packet.schema(), penguin.getId()));
-        roomData.put("users", room.getPlayers().stream().filter(otherPlayer -> otherPlayer != player).toList());
+        roomData.put("users", room.getVisiblePlayers(player));
+        if(packet.world() == GameWorld.OLD) {
+            roomData.put("epfAgent", EpfAgents.isAgent(packet.schema(), penguin.getId()));
+        }
+
         if(RoomManager.isPlayerRoom(room.getRoomName())) {
             addPlayerRoomData(packet.world(), room.getRoomName(), roomData);
         }

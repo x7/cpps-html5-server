@@ -111,6 +111,10 @@ function findOwner(locals, name) {
 }
 
 function declareVariable(scope, name, source) {
+    if(source == null && scope.locals == null) {
+        return;
+    }
+
     const value = source == null ? undefined : evaluate(scope, source);
     setLocal(scope, name, value);
 }

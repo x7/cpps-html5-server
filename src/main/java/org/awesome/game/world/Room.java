@@ -11,14 +11,16 @@ public class Room {
     private final String roomName;
     private final String displayName;
     private final boolean available;
+    private final boolean solo;
     private final int[] spawn;
     private final List<int[]> doorSpawns;
     private volatile Puck puck;
 
-    public Room(String roomName, String displayName, boolean available, int[] spawn, List<int[]> doorSpawns) {
+    public Room(String roomName, String displayName, boolean available, boolean solo, int[] spawn, List<int[]> doorSpawns) {
         this.roomName = roomName;
         this.displayName = displayName;
         this.available = available;
+        this.solo = solo;
         this.spawn = spawn;
         this.doorSpawns = doorSpawns;
     }
@@ -78,5 +80,13 @@ public class Room {
 
     public Set<Player> getPlayers() {
         return players;
+    }
+
+    public List<Player> getVisiblePlayers(Player viewer) {
+        if(solo) {
+            return List.of();
+        }
+
+        return players.stream().filter(player -> player != viewer).toList();
     }
 }

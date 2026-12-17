@@ -5,7 +5,7 @@ import MovementManager from '../../../penguin/movementManager.js';
 import { RoomMouseMovement } from '../../../inputs/roomMouseMovement.js';
 import { RoomKeyPressed } from '../../../inputs/roomKeyPressed.js';
 import { SCENE_INTERFACE } from '../../sceneNames.js';
-import { addPlayer } from "./roomSceneHelper.js";
+import { addPlayer, hitTest } from "./roomSceneHelper.js";
 
 export const FOREGROUND_DEPTH = 900000;
 
@@ -51,6 +51,14 @@ export class RoomScene extends BaseScene {
 
         this.sceneManager.launch(SCENE_INTERFACE);
         this.startUpdate = true;
+    }
+
+    isOverButton() {
+        return false;
+    }
+
+    isOnTrigger(trigger, x, y) {
+        return hitTest(this, trigger, x, y);
     }
 
     update() {

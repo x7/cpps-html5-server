@@ -133,7 +133,7 @@ export function pointerMove(movie, x, y) {
 
     const target = findButton(movie, x, y);
     const hasHand = target != null && target.useHandCursor !== false;
-    movie.scene.input.setDefaultCursor(hasHand ? "pointer" : "default");
+    setHandCursor(movie, hasHand);
     if(target === movie.hover) {
         return;
     }
@@ -152,6 +152,15 @@ export function pointerMove(movie, x, y) {
     }
 
     runQueue(movie);
+}
+
+function setHandCursor(movie, hasHand) {
+    if(movie.hasHand === hasHand) {
+        return;
+    }
+
+    movie.hasHand = hasHand;
+    movie.scene.input.setDefaultCursor(hasHand ? "pointer" : "default");
 }
 
 export function pointerDown(movie, x, y) {

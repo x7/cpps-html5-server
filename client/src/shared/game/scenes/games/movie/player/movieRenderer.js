@@ -24,7 +24,19 @@ export function createMovieView(scene, parent) {
 }
 
 export function renderMovie(movie, bodyColor) {
-    const { view } = movie;
+    movie.hitList = [];
+    renderClip(movie, movie.view, movie.root, bodyColor);
+}
+
+// every clip gets its own view, so a room can put penguins between them
+export function renderLayers(movie, layers) {
+    movie.hitList = [];
+    for(const { clip, view } of layers) {
+        renderClip(movie, view, clip);
+    }
+}
+
+function renderClip(movie, view, clip, bodyColor) {
     const { stageScale, width, height } = current.ui;
     const items = [];
     const context = {
@@ -39,19 +51,17 @@ export function renderMovie(movie, bodyColor) {
         outline: false,
         screen: [0, 0, width, height]
     };
-    movie.hitList = [];
     view.missing.clear();
     view.used.clear();
-    collectClip(movie, movie.root, scaleMatrix(stageScale), context, items);
+    collectClip(movie, clip, scaleMatrix(stageScale), context, items);
 
     const { list } = view.container;
-    const layers = drawItems(movie, items);
+    const layers = drawItems(movie, view, items);
     list.length = 0;
     list.push(...layers);
 }
 
-function drawItems(movie, items) {
-    const { view } = movie;
+function drawItems(movie, view, items) {
     const layers = [];
     const shownTexts = new Set();
     let usedSlots = 0;
@@ -64,6 +74,7 @@ function drawItems(movie, items) {
         const layer = item.tintClip == null ? layers : getTintLayer(view, item.tintClip, layers);
         if(item.clip != null) {
             layer.push(drawText(movie, item));
+            item.clip.view = view;
             shownTexts.add(item.clip);
             continue;
         }
@@ -80,7 +91,7 @@ function drawItems(movie, items) {
     }
 
     const unusedSlots = view.slots.slice(usedSlots).map((slot) => slot.holder);
-    const unusedTexts = [...movie.texts].filter((clip) => !shownTexts.has(clip)).map((clip) => clip.textObject);
+    const unusedTexts = [...movie.texts].filter((clip) => clip.view === view && !shownTexts.has(clip)).map((clip) => clip.textObject);
     for(const hidden of [...unusedSlots, ...unusedTexts]) {
         hidden.setVisible(false);
         layers.push(hidden);

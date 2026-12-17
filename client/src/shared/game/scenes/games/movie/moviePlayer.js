@@ -3,7 +3,7 @@ export { getBounds, getSize, hitTest, hitTestPoint, pointerDown, pointerMove, po
 export { destroyMasks, resetMaskTextures } from "./player/masks.js";
 export { multiply } from "./player/matrix.js";
 export { DYNAMIC_DEPTH, getGroupKey, getLocaleText, hasFrame, useMovie } from "./player/movieData.js";
-export { createMovieView, renderMovie } from "./player/movieRenderer.js";
+export { createMovieView, renderLayers, renderMovie } from "./player/movieRenderer.js";
 export { getTextWidth, localizeText } from "./player/movieText.js";
 export { listGroups, releaseGroup } from "./player/pieces.js";
 export { findMember, getMember, isProperty, random, resolvePath, setMember } from "./player/scripts.js";
