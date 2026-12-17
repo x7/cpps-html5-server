@@ -462,7 +462,7 @@ export class InterfaceScene extends BaseScene {
 		// All interactive events end here
 
 		// input events start here
-		checkSafeChat(this.chatText);
+		checkSafeChat([this.chatText, interfaceChatBox, interfaceChatInput, interfaceChatSendButton, interfaceChatSendIcon]);
 		addChatInputEvents(this);
 
 		this.input.on("pointermove", (pointer) => {

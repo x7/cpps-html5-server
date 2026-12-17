@@ -6,7 +6,6 @@ import jokes from '../../gamedata/chat/jokes.json';
 import { sendChatPacket } from '../../../network/packets/world/chatPacket.js';
 import { sendThrowSnowballPacket } from '../../../network/packets/penguin/throwSnowballPacket.js';
 import { bounceIcons } from '../../../../shared/game/scenes/mail/mailHelper.js';
-import { lockChatInput } from '../../../../shared/game/inputs/safeChatInput.js';
 
 export function closeMenu(scene, sceneKey) {
     scene.time.delayedCall(0, () => {
@@ -59,9 +58,13 @@ export function sendEmote(emote) {
     sendChatPacket("", emote);
 }
 
-export function checkSafeChat(chatInput) {
-    if(ClientPenguin.getClient().isSafeChat()) {
-        lockChatInput(chatInput);
+export function checkSafeChat(chatParts) {
+    if(!ClientPenguin.getClient().isSafeChat()) {
+        return;
+    }
+
+    for(const part of chatParts) {
+        part.setVisible(false);
     }
 }
 

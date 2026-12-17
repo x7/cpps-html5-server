@@ -339,7 +339,7 @@ export class InterfaceScene extends BaseScene {
 		};
 		document.addEventListener("pointerdown", this.blurChatInput);
 
-		checkSafeChat(this.chatInput);
+		checkSafeChat([this.chatInput, interfaceBottomBarChatInput, interfaceBottomBarChatSendButton, interfaceBottomBarChatSendIcon]);
 		this.sys.game.domContainer.style.display = 'block';
 		// Dom elements end here
 
