@@ -21,6 +21,7 @@ import { AquaGrabberScene } from "./games/aquagrabber/aquagrabber.js";
 import { GamePromptScene } from "./prompt/gamePrompt.js";
 import { BuyItemPromptScene } from "./prompt/buyItemPrompt.js";
 import { PuffleWalkPromptScene } from "./prompt/puffleWalkPrompt.js";
+import { PowerCardsPromptScene } from "./prompt/powerCardsPrompt.js";
 import { PreloadAssetsScene } from "./preload/PreloadAssetsScene.js";
 import { LoadingScene } from "./loading/loading.js";
 import { LoadingPopupScene } from "./loading/loadingpopup/loadingPopup.js";
@@ -180,6 +181,7 @@ export const classScenes = {
     "gamepromptscene": GamePromptScene,
     "buyitempromptscene": BuyItemPromptScene,
     "pufflewalkpromptscene": PuffleWalkPromptScene,
+    "powercardspromptscene": PowerCardsPromptScene,
     "beancountersscene": BeanCountersScene,
     "thinicescene": ThinIceScene,
     "astrobarrierscene": AstroBarrierScene,

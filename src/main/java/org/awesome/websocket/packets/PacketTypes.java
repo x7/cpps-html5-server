@@ -83,6 +83,7 @@ public enum PacketTypes {
     LEAVE_WATER("leave_water"),
     GET_WATER_DECK("get_water_deck"),
     GET_NINJA("get_ninja"),
+    BUY_CARDS("buy_cards"),
     JOIN_MATCH("join_match"),
     LEAVE_MATCH("leave_match"),
     VISIT_SENSEI("visit_sensei"),

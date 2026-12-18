@@ -68,14 +68,6 @@ export const DOJO_ROOM_SNOW_DOOR_OPEN = "dojo_room_snow_door_open";
 export const DOJO_ROOM_SNOW_DOOR_CLOSE = "dojo_room_snow_door_close";
 // Dojo room audio ends here
 
-// Dojo Fire audio starts here
-export const DOJO_FIRE_ROOM_MUSIC = "dojo_fire_room_music";
-// Dojo Fire room audio ends here
-
-// Dojo Water audio starts here
-export const DOJO_WATER_ROOM_MUSIC = "dojo_water_room_music";
-// Dojo Water room audio ends here
-
 // Docks audio starts here
 export const DOCKS_ROOM_MUSIC = "docks_room_music";
 export const DOCKS_ROOM_BOUNCY_CIRCLES = "docks_room_bouncy_circles";

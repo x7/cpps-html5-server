@@ -1,6 +1,6 @@
 import { SCENE_BUY_ITEM_PROMPT } from "../sceneNames";
 import { GamePromptScene } from "./gamePrompt";
-import { addBuyButtons, addBuyIcon } from "./promptHelper.js";
+import { addBuyButtons, addBuyIcon, addPromptCover } from "./promptHelper.js";
 
 export class BuyItemPromptScene extends GamePromptScene {
     constructor(key = SCENE_BUY_ITEM_PROMPT) {
@@ -14,9 +14,7 @@ export class BuyItemPromptScene extends GamePromptScene {
     }
 
     createContent() {
-        const promptCover = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
-        promptCover.setOrigin(0, 0);
-        promptCover.setInteractive();
+        addPromptCover(this);
 
         const promptBg = this.add.nineslice(404, 146, "interface", "prompt_bg", 712, 588, 50, 50, 50, 50);
         promptBg.setOrigin(0, 0);

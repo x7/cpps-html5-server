@@ -4,7 +4,7 @@ import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper"
 import { SCENE_INTERFACE_NINJA_PROGRESS } from "../../sceneNames";
 import { CARD_PANEL, CARD_TEXTS, PROGRESS_PANEL, SCROLL_LISTS, SNOW_PANEL, SNOW_SUBTITLE, WINDOWS } from "./ninjaProgressData";
 import { addBoxText, createCardSlots, createPanelContent, createPanelScroll, createProgressWindow, createScrollList, setPanel, setWindowRank, showCardPage, turnCardPage } from "./ninjaProgressHelper";
-import { getCardPower, preloadCardPower, toCardList } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
+import { createPowerOutline, getCardPower, preloadCardPower, toCardList } from "../../../../../shared/game/scenes/games/cardjitsu/ninjaCards";
 import { sendGetNinjaPacket } from "../../../../network/packets/world/waddlePacket";
 import { showFeatureNotAdded } from "../../error/errorHelper";
 
@@ -66,14 +66,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         this.cards = [];
         this.cardPower = getCardPower(this);
 
-        if(!this.anims.exists("ninjaprogress_power_outline")) {
-            this.anims.create({
-                key: "ninjaprogress_power_outline",
-                frames: this.anims.generateFrameNames("ninjaprogress", { prefix: "ninjaprogress/powerOutline", start: 1, end: 10, zeroPad: 2 }),
-                frameRate: 24,
-                repeat: -1
-            });
-        }
+        createPowerOutline(this, "ninjaprogress");
 
         // ninjaprogress_snow_panel
         const ninjaprogressSnowContent = createPanelContent(this, SNOW_PANEL, "snowContentBase");

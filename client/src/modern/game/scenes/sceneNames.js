@@ -142,6 +142,7 @@ export const SCENE_ROOM_STADIUM = "StadiumScene";
 export const SCENE_GAME_PROMPT = "GamePromptScene";
 export const SCENE_BUY_ITEM_PROMPT = "BuyItemPromptScene";
 export const SCENE_PUFFLE_WALK_PROMPT = "PuffleWalkPromptScene";
+export const SCENE_POWER_CARDS_PROMPT = "PowerCardsPromptScene";
 export const SCENE_GAME_BEAN_COUNTERS = "BeanCountersScene";
 export const SCENE_GAME_THIN_ICE = "ThinIceScene";
 export const SCENE_GAME_ASTRO_BARRIER = "AstroBarrierScene";

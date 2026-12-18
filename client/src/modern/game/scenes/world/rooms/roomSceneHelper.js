@@ -1,3 +1,5 @@
+import { hitTest } from "../../../../../shared/game/scenes/world/rooms/roomHitTest.js";
+
 export function checkHitTriggers(scene) {
     const x = scene.client.getX();
     const y = scene.client.getY();
@@ -14,16 +16,6 @@ export function runTrigger(scene, callback) {
     }
 
     callback();
-}
-
-export function hitTest(scene, trigger, x, y) {
-    const localX = Math.floor(x - trigger.x + trigger.width * trigger.originX);
-    const localY = Math.floor(y - trigger.y + trigger.height * trigger.originY);
-    if(localX < 0 || localY < 0 || localX >= trigger.width || localY >= trigger.height) {
-        return false;
-    }
-
-    return scene.textures.getPixelAlpha(localX, localY, trigger.texture.key, trigger.frame.name) > 0;
 }
 
 export function createCollisionMap(scene, x, y, atlasKey, frameKey) {

@@ -5,9 +5,10 @@ import MovementManager from '../../../penguin/movementManager.js';
 import { RoomMouseMovement } from '../../../inputs/roomMouseMovement.js';
 import { RoomKeyPressed } from '../../../inputs/roomKeyPressed.js';
 import { SCENE_INTERFACE } from '../../sceneNames.js';
-import { addPlayer, hitTest } from "./roomSceneHelper.js";
+import { addPlayer } from "./roomSceneHelper.js";
+import { hitTest } from "../../../../../shared/game/scenes/world/rooms/roomHitTest.js";
 
-export const FOREGROUND_DEPTH = 900000;
+export { FOREGROUND_DEPTH } from '../../../../../shared/game/roomDepth.js';
 
 export class RoomScene extends BaseScene {
     constructor(key, roomName) {

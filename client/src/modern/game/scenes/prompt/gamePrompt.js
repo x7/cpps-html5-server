@@ -1,7 +1,7 @@
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene";
 import { SCENE_GAME_PROMPT } from "../sceneNames";
-import { addQuestionButtons } from "./promptHelper.js";
+import { addPromptCover, addQuestionButtons } from "./promptHelper.js";
 
 const PROMPT_FONTS = [
     "cpBurbankSmall",
@@ -41,9 +41,7 @@ export class GamePromptScene extends BaseScene {
 
     createContent() {
         // promptCover
-        const promptCover = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
-        promptCover.setOrigin(0, 0);
-        promptCover.setInteractive();
+        addPromptCover(this);
 
         // promptBg
         const promptBg = this.add.image(404, 217, "interface", "prompt_bg");

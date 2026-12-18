@@ -1,6 +1,4 @@
-import { ClientPenguin } from "../../../game/penguin/clientPenguin";
-import { displayError } from "../../../game/scenes/error/errorHelper";
-import { refreshCoinTexts, showBuyItemPrompt } from "../../../game/scenes/prompt/buyItemHelper";
+import { readPurchase, showBuyItemPrompt } from "../../../game/scenes/prompt/buyItemHelper";
 import { PACKET_BUY_ITEM } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 
@@ -14,11 +12,7 @@ export function sendMascotItemPacket(mascot, confirm) {
 
 export function receiveBuyItemPacket(response) {
     const packet = parsePacket(response.body);
-    ClientPenguin.getClient().setCoins(packet.coins);
-    refreshCoinTexts();
-
-    if(!packet.success) {
-        displayError({ key: packet.errorKey, replacements: { "%type%": "this item" } });
+    if(!readPurchase(packet)) {
         return;
     }
 

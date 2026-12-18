@@ -60,6 +60,7 @@ public enum ErrorKey {
     NOT_ENOUGH_MEDALS("not_enough_medals"),
     ITEM_IN_HOUSE("item_in_house"),
     ITEM_NOT_EXIST("item_not_exist"),
+    ALL_POWER_CARDS("all_power_cards"),
     DUPLICATE_IGLOO("duplicate_igloo"),
     DUPLICATE_FLOOR("duplicate_floor"),
     BUDDY_LIMIT("buddy_limit"),

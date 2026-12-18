@@ -1,10 +1,11 @@
 import { getSceneManager } from "../../../main";
 import { sendBuyItemPacket, sendMascotItemPacket } from "../../../network/packets/penguin/buyItemPacket";
+import { sendBuyCardsPacket } from "../../../network/packets/penguin/buyCardsPacket";
 import { sendBuyIglooItemPacket } from "../../../network/packets/world/iglooPacket";
 import { sendPufflePacket } from "../../../network/packets/puffle/pufflePacket";
 import { displayError } from "../error/errorHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
-import { SCENE_BUY_ITEM_PROMPT, SCENE_GAME_PROMPT } from "../sceneNames";
+import { SCENE_BUY_ITEM_PROMPT, SCENE_GAME_PROMPT, SCENE_POWER_CARDS_PROMPT } from "../sceneNames";
 
 const COINS_TEXT = /^(Your [Cc]oins:\s*)[\d,]+$/;
 
@@ -54,17 +55,39 @@ export function showBuyItemPrompt(item, bought) {
     getSceneManager().launch(SCENE_BUY_ITEM_PROMPT, { item: item, message: getBuyMessage(item), onConfirm: confirmBuyItem });
 }
 
+export function buyPowerCards() {
+    sendBuyCardsPacket(false);
+}
+
+export function showPowerCardsPrompt(packet) {
+    if(packet.bought) {
+        getSceneManager().launch(SCENE_POWER_CARDS_PROMPT, { message: `These ${packet.cards.length} Power Cards have been added to your inventory.`, cards: packet.cards });
+        return;
+    }
+
+    const message = `Would you like to buy 3 Power Cards for ${packet.cost} coins? You currently have ${packet.coins} coins.`;
+    getSceneManager().launch(SCENE_POWER_CARDS_PROMPT, { message: message, onConfirm: () => sendBuyCardsPacket(true) });
+}
+
 export function buyIglooItem(catalogType, itemId) {
     sendBuyIglooItemPacket(CATALOG_IGLOO_TYPES[catalogType], itemId, false);
 }
 
-export function showBuyIglooItemResult(packet) {
+export function readPurchase(packet, type = "this item") {
     ClientPenguin.getClient().setCoins(packet.coins);
     refreshCoinTexts();
 
-    const igloo = IGLOO_ITEMS[packet.item?.type];
     if(!packet.success) {
-        displayError({ key: packet.errorKey, replacements: { "%type%": igloo?.label ?? "this item" } });
+        displayError({ key: packet.errorKey, replacements: { "%type%": type } });
+        return false;
+    }
+
+    return true;
+}
+
+export function showBuyIglooItemResult(packet) {
+    const igloo = IGLOO_ITEMS[packet.item?.type];
+    if(!readPurchase(packet, igloo?.label)) {
         return;
     }
 
@@ -118,6 +141,11 @@ function updateCoinTexts(objects, coins) {
     for(const object of objects) {
         if(object.list) {
             updateCoinTexts(object.list, coins);
+            continue;
+        }
+
+        if(object.isCoinText) {
+            object.setText(coins);
             continue;
         }
 

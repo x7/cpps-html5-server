@@ -17,18 +17,24 @@ export function closePrompt(scene) {
     scene.sceneManager.stop(scene.scene.key);
 }
 
-export function addQuestionButtons(scene) {
+export function addPromptCover(scene) {
+    const promptCover = scene.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
+    promptCover.setOrigin(0, 0);
+    promptCover.setInteractive();
+}
+
+export function addQuestionButtons(scene, y = 384) {
     if(scene.promptType === "ok") {
-        addPromptButton(scene, 659, 384, "Ok", () => closePrompt(scene));
+        addPromptButton(scene, 659, y, "Ok", () => closePrompt(scene));
         return;
     }
 
-    addPromptButton(scene, 549, 384, "Yes", () => {
+    addPromptButton(scene, 549, y, "Yes", () => {
         closePrompt(scene);
         confirmPrompt(scene);
     });
 
-    addPromptButton(scene, 769, 384, "No", () => closePrompt(scene));
+    addPromptButton(scene, 769, y, "No", () => closePrompt(scene));
 }
 
 function confirmPrompt(scene) {

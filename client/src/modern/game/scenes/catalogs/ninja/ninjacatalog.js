@@ -4,7 +4,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_NINJA } from "../../sceneNames";
 import { showFeatureNotAdded } from "../../error/errorHelper";
-import { buyCatalogItem, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { buyCatalogItem, buyPowerCards, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
 
 export class NinjaCatalogScene extends BaseScene {
 	constructor() {
@@ -180,6 +180,7 @@ export class NinjaCatalogScene extends BaseScene {
 		ninjacatalogCoinsText.setOrigin(0.5, 0.5);
 		ninjacatalogCoinsText.angle = 0.7;
 		ninjacatalogCoinsText.visible = false;
+		ninjacatalogCoinsText.isCoinText = true;
 
 		// ninjacatalogSecretOverlay
 		const ninjacatalogSecretOverlay = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.4);
@@ -418,8 +419,7 @@ export class NinjaCatalogScene extends BaseScene {
 		});
 
 		ninjacatalogBuyCardsButton1.on("pointerup", () => {
-			// TODO: buy power cards
-			showFeatureNotAdded();
+			buyPowerCards();
 		});
 
 		ninjacatalogNextButton2.on("pointerup", () => {

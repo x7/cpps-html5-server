@@ -59,6 +59,7 @@ export const NOT_ENOUGH_COINS = "not_enough_coins";
 export const NOT_ENOUGH_MEDALS = "not_enough_medals";
 export const ITEM_IN_HOUSE = "item_in_house";
 export const ITEM_NOT_EXIST = "item_not_exist";
+export const ALL_POWER_CARDS = "all_power_cards";
 // Shopping and items errors end here
 
 // Buddies, puffles, igloo and stamps errors start here
