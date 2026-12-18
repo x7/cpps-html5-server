@@ -1,6 +1,6 @@
 import { hitTestPoint } from "../movie/moviePlayer.js";
-import { STAMPS, addSFX, getDistance, letGo, stopSFX, tileLink } from "./aquagrabberHelper.js";
-import { checkTile, clawDetectBig, hazardHit, hazardTileHitsSub, setupMaps, subDetectBig, tileMap, updateMaps } from "./aquagrabberMap.js";
+import { STAMPS, addSFX, getDistance, letGo, stopSFX } from "./aquagrabberHelper.js";
+import { checkTile, clawDetectBig, hazardHit, hazardTileHitsSub, linkAt, setupMaps, subDetectBig, updateMaps } from "./aquagrabberMap.js";
 import { pinkPuffleTick, setupPuffle, startCrumbs } from "./aquagrabberPuffle.js";
 import { carryPart, keepInMap, moveSub, steer, updatePilot, useClaw } from "./aquagrabberSub.js";
 
@@ -21,7 +21,7 @@ export function startGameplay(scene, root) {
 
     const sub = world.attach("sub", "sub", 4);
     sub.setX(game.playerx);
-    sub?.setY(game.playery);
+    sub.setY(game.playery);
     world.x = 380 - sub.x;
     world.y = 240 - sub.y;
 
@@ -101,7 +101,9 @@ function changeDepth(root, game, world) {
 }
 
 function engineTick(scene, root) {
-    const { g: game, mc: world, sub } = parts(root);
+    const game = root.vars;
+    const world = root.child("mc");
+    const sub = world?.child("sub");
     if(sub == null) {
         return;
     }
@@ -118,9 +120,9 @@ function engineTick(scene, root) {
         slowUpdate(root, game, world);
     }
 
-    checkTile(scene, game, world, sub);
+    checkTile(game, world, sub);
     if(thread > 0 && hazardTileHitsSub(game, world, sub)) {
-        subDetectBig(scene, game, world, sub);
+        subDetectBig(game, world, sub);
     }
 
     if(game.mouthOpen) {
@@ -140,7 +142,7 @@ function engineTick(scene, root) {
         evacuateSub(scene, root, game, world, sub);
     }
 
-    updateShipParts(scene, root, game, world, sub);
+    updateShipParts(root, game, world, sub);
     if(game.hasPuffle) {
         pinkPuffleTick(game, world, sub);
     }
@@ -275,23 +277,9 @@ function pointArrow(game, world, sub) {
     arrow.y = sub.y + 35 + unitY * distance / 2;
 }
 
-export function bubbleFound(game, bubble) {
-    game.foundBubble3 = game.foundBubble2;
-    game.foundBubble2 = game.foundBubble1;
-    game.foundBubble1 = bubble;
-}
-
-function parts(clip) {
-    const game = clip.vars;
-    const world = clip.child("mc");
-    const sub = world?.child("sub");
-
-    return { g: game, mc: world, sub };
-}
-
 function evacuateSub(scene, root, game, world, sub) {
     showHud(root);
-    const cabin = sub?.child("cabin");
+    const cabin = sub.child("cabin");
     if(cabin?.visible) {
         ejectCabin(scene, game, world, sub, cabin);
     }
@@ -301,12 +289,12 @@ function evacuateSub(scene, root, game, world, sub) {
 }
 
 function ejectCabin(scene, game, world, sub, cabin) {
-    const pod = world?.attach("sub_cabin_evacuate", "cabin", 3002);
+    const pod = world.attach("sub_cabin_evacuate", "cabin", 3002);
     pod.x = sub.x + cabin.x;
     pod.y = sub.y + cabin.y;
     pod.vars.speedX = game.speedX;
     pod.vars.speedY = game.speedY;
-    sub?.gotoAndStop("flooded");
+    sub.gotoAndStop("flooded");
     cabin.visible = false;
     game.steerDirection = "none";
     stopSFX(scene, "sndArmRetract");
@@ -316,27 +304,25 @@ function ejectCabin(scene, game, world, sub, cabin) {
     game.pickup = false;
 }
 
-function updateShipParts(scene, root, game, world, sub) {
-    const carry = { center: undefined };
+function updateShipParts(root, game, world, sub) {
+    let center;
     for(let i = 1; i <= game.shipparts; i++) {
         const part = world.child("shippart" + i);
-        if(part != null) {
-            updateShipPart(scene, root, game, world, sub, part, carry);
+        if(part == null) {
+            continue;
         }
-    }
-}
 
-function updateShipPart(scene, root, game, world, sub, part, carry) {
-    const vars = part.vars;
-    vars.inSafe = false;
-    showPartIfNear(world, part);
-    if(vars.pauseMode == false && vars.collected == false) {
-        moveLoosePart(scene, root, game, world, sub, part, carry);
-        return;
-    }
+        const vars = part.vars;
+        vars.inSafe = false;
+        showPartIfNear(world, part);
+        if(vars.pauseMode == false && vars.collected == false) {
+            center = moveLoosePart(root, game, world, sub, part, center);
+            continue;
+        }
 
-    if(vars.pickup == false && vars.collected == false && vars.pauseMode == true && vars.popped == false) {
-        settlePart(world, sub, part);
+        if(vars.pickup == false && vars.collected == false && vars.pauseMode == true && vars.popped == false) {
+            settlePart(world, sub, part);
+        }
     }
 }
 
@@ -354,26 +340,26 @@ function showPartIfNear(world, part) {
     }
 }
 
-function moveLoosePart(scene, root, game, world, sub, part, carry) {
+function moveLoosePart(root, game, world, sub, part, lastCenter) {
     const vars = part.vars;
     const halfWidth = part.width * 0.5;
     const halfHeight = part.height * 0.5;
     const left = hazardHit(world, world.x + part.x - halfWidth, world.y + part.y - halfHeight);
     const right = hazardHit(world, world.x + part.x + halfWidth, world.y + part.y - halfHeight);
-    const column = Math.trunc(part.x / game.tileSize);
-    const row = Math.trunc(part.y / game.tileSize);
-    const link = tileLink(tileMap(world), row, column);
-    carry.center = partCenter(game, world, sub, part, link, carry.center);
-    vars.collision = left || right || carry.center == true;
+    const link = linkAt(world, part.x, part.y);
+    const center = partCenterHit(game, world, sub, part, link, lastCenter);
+    vars.collision = left || right || center == true;
     if(vars.pickup == false) {
-        driftPart(scene, root, game, world, part, { left, right, center: carry.center, row, col: column, link });
-        return;
+        driftPart(root, game, world, part, left, right, center, link);
+        return center;
     }
 
     heldPart(game, world, part, left, right);
+
+    return center;
 }
 
-function partCenter(game, world, sub, part, link, last) {
+function partCenterHit(game, world, sub, part, link, lastCenter) {
     const vars = part.vars;
     if(hazardHit(world, world.x + part.x, world.y + part.y)) {
         return true;
@@ -383,42 +369,43 @@ function partCenter(game, world, sub, part, link, last) {
         vars.motionX *= -1;
         vars.inSafe = true;
 
-        return last;
+        return lastCenter;
     }
 
-    if(vars.pickup == true && sub?.child("arm.arm")?.y > game.armYLimit) {
+    const armY = sub.child("arm.arm")?.y;
+    if(vars.pickup == true && armY > game.armYLimit) {
         game.speedY += vars.gravity;
     }
 
-    if(vars.pickup == true && sub?.child("arm.arm")?.y <= game.armYLimit) {
+    if(vars.pickup == true && armY <= game.armYLimit) {
         game.armY += vars.gravity * 10;
     }
 
     return false;
 }
 
-function driftPart(scene, root, game, world, part, hits) {
+function driftPart(root, game, world, part, left, right, center, link) {
     const vars = part.vars;
     lockCameraOnNet(game, part);
-    if(hits.link > 1099 && hits.link < 1200 && vars.collected == false) {
-        checkNet(root, game, world, part, hits);
+    if(link > 1099 && link < 1200 && vars.collected == false) {
+        checkNet(root, game, world, part);
     }
 
     const free = vars.pauseMode == false && vars.collected == false;
-    if(hits.center === false && vars.inSafe != true && free) {
+    if(center === false && vars.inSafe != true && free) {
         vars.motionY += 0.6;
         part.angle *= 0.98;
     }
 
-    if(hits.center === true) {
+    if(center === true) {
         landPart(vars);
     }
 
-    if(hits.left && free) {
+    if(left && free) {
         vars.motionX = Math.abs(vars.motionX);
     }
 
-    if(!hits.left && hits.right && free) {
+    if(!left && right && free) {
         vars.motionX = Math.abs(vars.motionX) * -1;
     }
 
@@ -458,8 +445,10 @@ function lockCameraOnNet(game, part) {
     }
 }
 
-function checkNet(root, game, world, part, hits) {
-    const net = world.child(`tiles_mc.t_${hits.row}_${hits.col}.art`);
+function checkNet(root, game, world, part) {
+    const row = Math.trunc(part.y / game.tileSize);
+    const column = Math.trunc(part.x / game.tileSize);
+    const net = world.child(`tiles_mc.t_${row}_${column}.art`);
     if(!hitTestPoint(net, world.x + part.x, world.y + part.y)) {
         return;
     }
@@ -521,16 +510,16 @@ function settlePart(world, sub, part) {
         return;
     }
 
-    const lifted = liftPart(world, part, { probe: part.height - 10, step: part.height, tries: 4 })
-        || liftPart(world, part, { probe: 20, step: 10, tries: 3 })
-        || liftPart(world, part, { probe: 11, step: 1, tries: 2 })
-        || liftPart(world, part, { probe: 10, step: 0.1, tries: 1 });
+    const lifted = liftPart(world, part, part.height - 10, part.height, 4)
+        || liftPart(world, part, 20, 10, 3)
+        || liftPart(world, part, 11, 1, 2)
+        || liftPart(world, part, 10, 0.1, 1);
     if(!lifted) {
         part.vars.popped = true;
     }
 }
 
-function liftPart(world, part, { probe, step, tries }) {
+function liftPart(world, part, probe, step, tries) {
     let lifted = false;
     for(let i = 0; i < tries; i++) {
         if(!hazardHit(world, world.x + part.x, world.y + part.y - probe)) {

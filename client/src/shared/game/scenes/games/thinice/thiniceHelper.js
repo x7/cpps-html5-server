@@ -1,70 +1,70 @@
 import Phaser from "phaser";
-import uiData from "../../../gamedata/games/thinice/ui.json";
-import levelData from "../../../gamedata/games/thinice/levels.json";
-import { TILE_ANIMATIONS } from "./thiniceLevel.js";
+import { HIDDEN_POSITION, TILE_ANIMATIONS } from "./thiniceLevel.js";
 
 const IDLE_ARROW_FRAME = 1;
 const PRESSED_ARROW_FRAME = 2;
 
-const gameData = uiData.game;
+export const DIRECTIONS = {
+    up: { x: 0, y: -1 },
+    down: { x: 0, y: 1 },
+    left: { x: -1, y: 0 },
+    right: { x: 1, y: 0 }
+};
 
 export function toScreen(x, y) {
-    const screenX = uiData.board.x + (x - levelData.board.x) * uiData.scale;
-    const screenY = uiData.board.y + (y - levelData.board.y) * uiData.scale;
+    const screenX = 232 + (x - 156) * 2;
+    const screenY = 36 + (y - 60) * 2;
 
     return { x: screenX, y: screenY };
 }
 
 function moveSprite(scene, sprite, x, y) {
     const position = toScreen(x, y);
-    const offset = sprite === scene.player ? gameData.playerOffset : 0;
+    const offset = sprite === scene.player ? 60 : 0;
     sprite.setPosition(position.x - offset, position.y - offset);
 }
 
 export function drawPlayer(scene) {
-    const { playerX, playerY } = scene.gameState;
-    moveSprite(scene, scene.player, playerX, playerY);
+    moveSprite(scene, scene.player, scene.gameState.playerX, scene.gameState.playerY);
 }
 
 export function drawBlock(scene) {
-    const { blockX, blockY } = scene.gameState;
-    moveSprite(scene, scene.block, blockX, blockY);
+    moveSprite(scene, scene.block, scene.gameState.blockX, scene.gameState.blockY);
 }
 
 export function recordMotion(scene) {
-    const { playerX, playerY, blockX, blockY } = scene.gameState;
-    scene.lastPositions = { playerX: playerX, playerY: playerY, blockX: blockX, blockY: blockY };
+    const game = scene.gameState;
+    scene.lastPositions = { playerX: game.playerX, playerY: game.playerY, blockX: game.blockX, blockY: game.blockY };
 }
 
 export function smoothMotion(scene, progress) {
-    const { gameState, lastPositions } = scene;
-    if(lastPositions == null || gameState.sinking) {
+    const game = scene.gameState;
+    const last = scene.lastPositions;
+    if(last == null || game.sinking) {
         return;
     }
 
-    const { playerX, playerY, blockX, blockY } = gameState;
-    smoothSprite(scene, scene.player, lastPositions.playerX, lastPositions.playerY, playerX, playerY, progress);
-    if(blockX < levelData.hiddenPosition.x) {
-        smoothSprite(scene, scene.block, lastPositions.blockX, lastPositions.blockY, blockX, blockY, progress);
+    smoothSprite(scene, scene.player, last.playerX, last.playerY, game.playerX, game.playerY, progress);
+    if(game.blockX < HIDDEN_POSITION.x) {
+        smoothSprite(scene, scene.block, last.blockX, last.blockY, game.blockX, game.blockY, progress);
     }
 }
 
 function smoothSprite(scene, sprite, lastX, lastY, x, y, progress) {
-    const { stepPixels } = levelData.rules;
-    if(Math.abs(x - lastX) <= stepPixels && Math.abs(y - lastY) <= stepPixels) {
+    if(Math.abs(x - lastX) <= 8 && Math.abs(y - lastY) <= 8) {
         moveSprite(scene, sprite, Phaser.Math.Linear(lastX, x, progress), Phaser.Math.Linear(lastY, y, progress));
     }
 }
 
 export function playIgnite(scene) {
-    const { player } = scene;
+    const player = scene.player;
     player.chain();
     player.play("thinice_ignite_play");
     player.chain("thinice_puffle_play");
 
     player.off("animationupdate");
     player.on("animationupdate", (animation, frame) => {
-        if(animation.key === "thinice_ignite_play" && frame.index === gameData.igniteSoundFrame) {
+        if(animation.key === "thinice_ignite_play" && frame.index === 9) {
             playSound(scene, "ignite", 1);
         }
     });
@@ -92,11 +92,10 @@ export function buildGrid(scene) {
     const grid = scene.add.container(0, 0);
     scene.tiles = [];
 
-    const { x, y, tileSize } = uiData.board;
-    for(let row = 0; row < levelData.board.rows; row++) {
+    for(let row = 0; row < 15; row++) {
         const tileRow = [];
-        for(let column = 0; column < levelData.board.cols; column++) {
-            const tile = scene.add.sprite(x + column * tileSize, y + row * tileSize, "thinice", "thinice/tile2");
+        for(let column = 0; column < 19; column++) {
+            const tile = scene.add.sprite(232 + column * 48, 36 + row * 48, "thinice", "thinice/tile2");
             tile.setOrigin(0, 0);
             tile.visible = false;
             grid.add(tile);
@@ -110,12 +109,12 @@ export function buildGrid(scene) {
 }
 
 export function updateHud(scene) {
-    const { level, melted, goal, solved, shownScore } = scene.gameState;
-    scene.levelValue.setText(String(level));
-    scene.meltedValue.setText(String(melted));
-    scene.goalValue.setText(String(goal));
-    scene.solvedValue.setText(String(solved));
-    scene.pointsValue.setText(String(Math.floor(shownScore)));
+    const game = scene.gameState;
+    scene.levelValue.setText(String(game.level));
+    scene.meltedValue.setText(String(game.melted));
+    scene.goalValue.setText(String(game.goal));
+    scene.solvedValue.setText(String(game.solved));
+    scene.pointsValue.setText(String(Math.floor(game.shownScore)));
 }
 
 export function showScreen(scene, screen) {
@@ -125,8 +124,8 @@ export function showScreen(scene, screen) {
     scene.endGroup.visible = screen === "end";
 }
 
-function getReleasedFrame({ pressFrame }) {
-    return pressFrame === PRESSED_ARROW_FRAME ? 3 : IDLE_ARROW_FRAME;
+function getReleasedFrame(arrow) {
+    return arrow.pressFrame === PRESSED_ARROW_FRAME ? 3 : IDLE_ARROW_FRAME;
 }
 
 export function updateArrows(scene, pressedDirection) {
@@ -137,19 +136,18 @@ export function updateArrows(scene, pressedDirection) {
         }
 
         arrow.pressFrame = frame;
-        arrow.setFrame(`${gameData.arrows[direction].frame}${frame}`);
+        arrow.setFrame(`${arrow.baseFrame}${frame}`);
     }
 }
 
-export function addArrow(scene, parent, direction) {
-    const arrowData = gameData.arrows[direction];
-    const arrow = scene.add.image(arrowData.x, arrowData.y, "thinice", `${arrowData.frame}1`);
+export function addArrow(scene, parent, direction, baseFrame, x, y, button) {
+    const arrow = scene.add.image(x, y, "thinice", `${baseFrame}1`);
     arrow.setOrigin(0.5, 0.5);
-    arrow.flipX = arrowData.flip;
+    arrow.baseFrame = baseFrame;
     arrow.pressFrame = IDLE_ARROW_FRAME;
     parent.add(arrow);
 
-    const zone = addZone(scene, parent, arrowData.zone);
+    const zone = addZone(scene, parent, button);
     zone.on("pointerdown", () => {
         scene.held[direction] = true;
     });

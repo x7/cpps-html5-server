@@ -1,43 +1,50 @@
-import levelData from "../../../gamedata/games/thinice/levels.json";
-import uiData from "../../../gamedata/games/thinice/ui.json";
-import { showScreen } from "./thiniceHelper.js";
+import { DIRECTIONS, showScreen } from "./thiniceHelper.js";
 
-const { pages, demos, demoStart } = uiData.instructions;
-const { rules, directions } = levelData;
-const { tileSize } = uiData.board;
-
+const PAGES = ["thinice/title2", "thinice/title3", "thinice/title4", "thinice/title5"];
 const WAIT_FRAMES = 15;
 const FRAMES_PER_STEP = 5;
 const MOVING_FRAMES = 4;
 
 export function showInstructions(scene, page) {
     scene.instructionPage = page;
-    scene.instructionImage.setFrame(pages[page]);
+    scene.instructionImage.setFrame(PAGES[page]);
     scene.instructionBack.input.enabled = page > 0;
-    scene.instructionNext.input.enabled = page < pages.length - 1;
+    scene.instructionNext.input.enabled = page < PAGES.length - 1;
     stopDemo(scene);
     startDemo(scene, page);
     showScreen(scene, "instructions");
 }
 
+function demoSteps(page) {
+    if(page === 1) {
+        return Array(12).fill("right");
+    }
+
+    if(page === 2) {
+        return [...Array(7).fill("right"), "up", "right", "right", "down", "left", "down", "right", "right", "up", "right", "right"];
+    }
+
+    return null;
+}
+
 function startDemo(scene, page) {
-    const demo = demos.find((entry) => entry.page === page);
-    if(demo == null) {
+    const steps = demoSteps(page);
+    if(steps == null) {
         return;
     }
 
-    const steps = demo.moves.flatMap(({ direction, steps: count }) => Array(count).fill(direction));
+    const showKeys = page === 1;
     restartDemo(scene);
     scene.demoPuffle.visible = true;
     scene.demoTimer = scene.time.addEvent({
-        delay: 1000 / rules.frameRate,
+        delay: 1000 / 23,
         loop: true,
-        callback: () => playDemoFrame(scene, steps, demo.showKeys)
+        callback: () => playDemoFrame(scene, steps, showKeys)
     });
-    playDemoFrame(scene, steps, demo.showKeys);
+    playDemoFrame(scene, steps, showKeys);
 }
 
-function stopDemo(scene) {
+export function stopDemo(scene) {
     scene.demoTimer?.remove();
     scene.demoTimer = null;
     scene.demoPuffle.visible = false;
@@ -48,16 +55,16 @@ function stopDemo(scene) {
 function restartDemo(scene) {
     scene.demoFrame = 0;
     scene.demoMelts.removeAll(true);
-    scene.demoPuffle.setPosition(demoStart.x, demoStart.y);
+    scene.demoPuffle.setPosition(456, 504);
 }
 
 function playDemoFrame(scene, steps, showKeys) {
-    const { demoPuffle, demoKeysPressed } = scene;
+    const demoPuffle = scene.demoPuffle;
     const movedFrames = scene.demoFrame - WAIT_FRAMES;
     const frameInStep = movedFrames % FRAMES_PER_STEP;
     const direction = steps[Math.floor(movedFrames / FRAMES_PER_STEP)];
     scene.demoFrame++;
-    demoKeysPressed.visible = showKeys && direction != null && frameInStep < 2;
+    scene.demoKeysPressed.visible = showKeys && direction != null && frameInStep < 2;
     if(direction == null) {
         restartWhenFinished(scene, steps);
         return;
@@ -68,8 +75,8 @@ function playDemoFrame(scene, steps, showKeys) {
     }
 
     if(frameInStep < MOVING_FRAMES) {
-        demoPuffle.x += directions[direction].x * tileSize / MOVING_FRAMES;
-        demoPuffle.y += directions[direction].y * tileSize / MOVING_FRAMES;
+        demoPuffle.x += DIRECTIONS[direction].x * 48 / MOVING_FRAMES;
+        demoPuffle.y += DIRECTIONS[direction].y * 48 / MOVING_FRAMES;
     }
 }
 

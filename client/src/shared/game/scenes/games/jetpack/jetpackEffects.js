@@ -1,5 +1,5 @@
 import { random } from "../movie/moviePlayer.js";
-import { rootOf, moveBy, named } from "./jetpackGame.js";
+import { moveBy, rootOf } from "./jetpackGame.js";
 
 export const STAMPS = {
     liftOff: 37,
@@ -26,18 +26,17 @@ export const FUEL_RANK_STAMPS = {
 };
 
 export function smokeEmitter(clip) {
+    let count = 0;
     clip.stop();
-    clip.vars.smokeCounter = 1;
-    clip.vars.smokeLimit = 25;
-    named(clip, "smoke").duplicate("smoke" + clip.vars.smokeCounter, 16384 + clip.vars.smokeCounter + 100);
     clip.onEnterFrame = () => {
-        if(clip.vars.smokeCounter > clip.vars.smokeLimit) {
+        if(count === 25) {
             return;
         }
 
-        named(clip, "smoke").duplicate("smoke" + clip.vars.smokeCounter, 16384 + clip.vars.smokeCounter + 100);
-        clip.vars.smokeCounter++;
+        count++;
+        clip.child("smoke").duplicate("smoke" + count, 16384 + count + 100);
     };
+    clip.onEnterFrame();
 }
 
 export function smokeLoad(clip) {
@@ -79,15 +78,15 @@ export function smokeMove(clip) {
 
 export function snowBall(clip, x, y, direction, limit) {
     const sign = direction === "-" ? -1 : 1;
+    const speedX = random(11) + 13;
+    let speedY = 11;
     clip.stop();
-    clip.vars.yMove = 11;
-    clip.vars.xMove = random(11) + 13;
     clip.x = x;
     clip.y = y;
     clip.onEnterFrame = () => {
-        clip.x += sign * clip.vars.xMove;
-        clip.y += clip.vars.yMove;
-        clip.vars.yMove *= 1.1;
+        clip.x += sign * speedX;
+        clip.y += speedY;
+        speedY *= 1.1;
         if(clip.y > limit) {
             clip.remove();
         }

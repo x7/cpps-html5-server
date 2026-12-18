@@ -1,6 +1,5 @@
 import colorData from "../../../gamedata/games/beancounters/colors.json";
 import levelData from "../../../gamedata/games/beancounters/levels.json";
-import uiData from "../../../gamedata/games/beancounters/ui.json";
 import { updateReturnBag, clearCandyStack, playSound } from "./beancountersHelper.js";
 import { isRoundOver, updateTryAgain, updateHud, showGroups } from "./beancountersHud.js";
 import { smoothItems, spawnItems, updateEffects, updateItems, clearItems } from "./beancountersItems.js";
@@ -11,8 +10,6 @@ const TRUCK_RETURNS_FRAME = 56;
 const TRUCK_BACK_FRAME = 97;
 
 export const TRUCK_X = 1350;
-
-const { text: gameText } = uiData;
 
 const DIFFICULTIES = ["hard", "expert", "extreme"];
 const wheelNames = Object.keys(colorData.wheel);
@@ -74,12 +71,13 @@ function updateLevelUp(scene) {
         if(game.level === 5) {
             scene.youWinGroup.visible = true;
             game.airborne = GROUNDED;
+
             return true;
         }
 
         game.levelUpFrame = 1;
         game.truckFrame = 2;
-        scene.levelUpText.setText(gameText.truckUnloaded);
+        scene.levelUpText.setText("TRUCK UNLOADED!!");
         scene.levelUpText.visible = true;
         playSound(scene, "sound_truck", 1);
     }
@@ -91,7 +89,7 @@ function updateLevelUp(scene) {
     game.airborne = GROUNDED;
     game.levelUpFrame++;
     if(game.levelUpFrame === 63) {
-        scene.levelUpText.setText(gameText.nextTruck);
+        scene.levelUpText.setText("NEXT TRUCK!!");
     }
 
     if(game.levelUpFrame >= 89) {
@@ -222,12 +220,58 @@ function nextLevel(scene) {
     loadLevel(scene);
 }
 
+export function newGameState() {
+    return {
+        level: 1,
+        score: 0,
+        lives: 3,
+        heldColors: [],
+        rightStacked: 0,
+        wrongStacked: 0,
+        stackX: 0,
+        stackY: 0,
+        bagDropsLeft: 10,
+        maxBagDrops: 10,
+        bagActivity: 10,
+        maxAirborne: 1,
+        airborne: 0,
+        spawnCount: 1,
+        oneUpReady: true,
+        shieldReady: true,
+        shieldCount: 0,
+        shieldMax: 0,
+        shieldActive: false,
+        shieldTime: 0,
+        fishCount: 0,
+        fishMax: 2,
+        hazardsOut: {},
+        lostLife: false,
+        truckUnloaded: false,
+        unplayedTime: 0,
+        levelUpFrame: 0,
+        tryAgainFrame: 0,
+        matchColorsFrame: 0,
+        truckFrame: 0,
+
+        returnFrame: 0,
+        pengFrame: 1,
+        cryTick: 0,
+        pengX: 783,
+        stackFrame: 1,
+        effects: {},
+        targetColors: [],
+        otherColors: [],
+        items: [],
+        stackBags: []
+    };
+}
+
 export function startGame(scene, mode, difficulty) {
     clearItems(scene);
     clearCandyStack(scene);
 
     const isCandy = mode === 2;
-    scene.gameState = { ...structuredClone(levelData.startState), mode: mode, difficulty: difficulty, prefix: isCandy ? "candy_" : "" };
+    scene.gameState = { ...newGameState(), mode: mode, difficulty: difficulty, prefix: isCandy ? "candy_" : "" };
     scene.playing = true;
     scene.player = isCandy ? scene.candyPengSprite : scene.pengSprite;
     scene.truck = isCandy ? scene.candyTruckSprite : scene.truckSprite;

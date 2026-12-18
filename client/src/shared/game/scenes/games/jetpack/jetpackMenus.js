@@ -1,6 +1,6 @@
 import { createSound, loadGroups, playMusicClips, releaseGroups, stopAllSounds, stopMusic } from "../movie/movieGameHelper.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
-import { named, sendStamp } from "./jetpackGame.js";
+import { sendStamp } from "./jetpackGame.js";
 import { STAMPS } from "./jetpackEffects.js";
 
 function prefetchLevel(scene) {
@@ -18,22 +18,28 @@ function prefetchLevel(scene) {
 }
 
 export function startMusic(scene) {
-    const { prefix, path, volume } = scene.ui.music;
-    const clips = path.map((track) => prefix + track);
+    const music = scene.ui.music;
+    const clips = [];
+    for(const track of music.path) {
+        clips.push(music.prefix + track);
+    }
+
     stopMusic(scene);
-    playMusicClips(scene, clips, volume, (index) => index + 1 < clips.length ? index + 1 : 1);
+    playMusicClips(scene, clips, music.volume, (index) => index + 1 < clips.length ? index + 1 : 1);
 }
 
 export function createSounds(scene) {
-    const state = scene.gameState;
-    state.coin_sfx = createSound(scene, "dingSound", 60);
-    state.explosion_sfx = createSound(scene, "explosionSound", 70);
-    state.toonHit_sfx = createSound(scene, "toonHitSound", 100);
-    state.warning_sfx = createSound(scene, "warningSound", 50);
-    state.rocket_sfx = createSound(scene, "rocketSound", 100);
-    state.rocket_sfx.start(true);
-    state.fuel_sfx = createSound(scene, "fuelSound", 100);
-    state.lifeUp_sfx = createSound(scene, "1upSound", 100);
+    const sounds = {
+        coin: createSound(scene, "dingSound", 60),
+        explosion: createSound(scene, "explosionSound", 70),
+        toonHit: createSound(scene, "toonHitSound", 100),
+        warning: createSound(scene, "warningSound", 50),
+        rocket: createSound(scene, "rocketSound", 100)
+    };
+    sounds.rocket.start(true);
+    sounds.fuel = createSound(scene, "fuelSound", 100);
+    sounds.lifeUp = createSound(scene, "1upSound", 100);
+    scene.gameState.sounds = sounds;
 }
 
 export function titleFrame(scene, clip) {
@@ -42,34 +48,33 @@ export function titleFrame(scene, clip) {
     state.coins = 0;
     state.lives = 2;
     state.fuelCollectedTotal = 0;
-    state.roomNum = 1;
     state.levelNum = scene.savedLevel;
     state.continued = scene.savedLevel > 1;
     state.earnedCoinStamp = false;
     clip.createEmpty("borderSwap", 10);
     clip.createEmpty("interFaceSwap", 5);
-    named(clip, "border_mc")?.swapWith(named(clip, "borderSwap"));
-    named(clip, "interFace_mc")?.swapWith(named(clip, "interFaceSwap"));
+    clip.child("border_mc")?.swapWith(clip.child("borderSwap"));
+    clip.child("interFace_mc")?.swapWith(clip.child("interFaceSwap"));
     state.coinsCollected = 0;
     state.livesCollected = 0;
     state.puffleCoins = 0;
 
     startMusic(scene);
-    const title = named(clip, "titleScreen");
-    named(title, "localeTitle").load("title");
-    named(title, "java1").load("java");
-    named(title, "java2").load("java");
+    const title = clip.child("titleScreen");
+    title.child("localeTitle").load("title");
+    title.child("java1").load("java");
+    title.child("java2").load("java");
     clip.gotoAndStop(2);
 }
 
-export function menuFrame(scene, clip) {
-    named(clip, "buttonStart").setText(getLocaleText("menu_start", true));
-    named(clip, "buttonInstructions").setText(getLocaleText("menu_instructions", true));
-    named(clip, "key_btn").onRelease = () => {
+export function menuFrame(clip) {
+    clip.child("buttonStart").setText(getLocaleText("menu_start", true));
+    clip.child("buttonInstructions").setText(getLocaleText("menu_instructions", true));
+    clip.child("key_btn").onRelease = () => {
         clip.gotoAndStop("preload");
     };
-    named(clip, "instruct_btn").onRelease = () => {
-        named(clip, "instructions_mc").nextFrame();
+    clip.child("instruct_btn").onRelease = () => {
+        clip.child("instructions_mc").nextFrame();
     };
     clip.stop();
 }
@@ -77,11 +82,11 @@ export function menuFrame(scene, clip) {
 export function preloadFrame(scene, clip) {
     const state = scene.gameState;
     stopAllSounds(scene);
-    const gameClip = clip.createEmpty("game_mc", 1);
-    state.myGame = { mc: gameClip };
-    gameClip.load(`level${state.levelNum}`);
+    const worldClip = clip.createEmpty("game_mc", 1);
+    state.world = { clip: worldClip };
+    worldClip.load(`level${state.levelNum}`);
     prefetchLevel(scene);
-    named(clip, "loadingMC.levelText").setText(String(state.levelNum));
+    clip.child("loadingMC.levelText").setText(String(state.levelNum));
     clip.gotoAndStop("checkload1");
     clip.play();
 }
@@ -92,11 +97,11 @@ export function checkLoadFrame(scene, clip) {
         clip.play();
     }
 
-    named(clip, "loadingMC.levelText").setText(String(scene.gameState.levelNum));
+    clip.child("loadingMC.levelText").setText(String(scene.gameState.levelNum));
 }
 
 export function loadedFrame(scene, clip) {
-    named(clip, "loadingMC.levelText").setText(String(scene.gameState.levelNum));
+    clip.child("loadingMC.levelText").setText(String(scene.gameState.levelNum));
 }
 
 export function levelCompleteFrame(scene, clip) {
@@ -111,14 +116,14 @@ export function gameOverFrame(scene, clip) {
 
 function clearLevel(scene, clip) {
     const state = scene.gameState;
-    const gameClip = state.myGame.mc;
+    const worldClip = state.world.clip;
     stopAllSounds(scene);
-    named(gameClip, "hazards_mc")?.remove();
-    named(gameClip, "tiles_mc")?.remove();
-    named(gameClip, "player_mc")?.remove();
-    named(gameClip, "puffle_mc")?.remove();
-    named(clip, "messages").remove();
-    named(clip, "interFace_mc").visible = false;
+    worldClip.child("hazards_mc")?.remove();
+    worldClip.child("tiles_mc")?.remove();
+    worldClip.child("player_mc")?.remove();
+    worldClip.child("puffle_mc")?.remove();
+    clip.child("messages").remove();
+    clip.child("interFace_mc").visible = false;
     state.fuelBonus = Math.floor(state.fuelTank / 2);
     state.totalCoins = state.fuelBonus + state.coins;
 }
@@ -127,7 +132,6 @@ export function gameCompleteFrame(scene, clip) {
     const state = scene.gameState;
     clip.stop();
     clearLevel(scene, clip);
-    // the bonus is for finishing all five levels in one go
     if(state.totalCoins === 0 && !state.continued) {
         clip.gotoAndStop("superBonus");
         sendStamp(scene, STAMPS.acePilot);
@@ -146,31 +150,25 @@ export function superBonusFrame(scene, clip) {
 
 export function crashSceneFrame(clip) {
     clip.stop();
-    const button = named(clip, "button");
+    const button = clip.child("button");
     if(button != null) {
         button.onRelease = () => clip.nextFrame();
     }
 }
 
-export function instructionsFrame(scene, clip) {
-    const labels = [
-        ["labelBadStuff2", "help_badstuff_title", true],
-        ["labelControls2", "help_controls_title", true],
-        ["labelGoodStuff2", "help_goodstuff_title", true],
-        ["labelLanding2", "help_landing_title", true],
-        ["labelBadStuffContent2", "help_badstuff_content", false],
-        ["labelControlsContent2", "help_controls_content", false],
-        ["labelGoodStuffContent2", "help_goodstuff_content", false],
-        ["labelLandingContent2", "help_landing_content", false],
-        ["oneUpPack.oneUp2", "game_1UP", false],
-        ["buttonStart", "menu_start", true]
-    ];
-    for(const [path, id, upper] of labels) {
-        named(clip, path).setText(getLocaleText(id, upper));
-    }
-
-    named(clip, "javaBag").load("coffee");
-    named(clip, "key_btn").onRelease = () => {
+export function instructionsFrame(clip) {
+    clip.child("labelBadStuff2").setText(getLocaleText("help_badstuff_title", true));
+    clip.child("labelControls2").setText(getLocaleText("help_controls_title", true));
+    clip.child("labelGoodStuff2").setText(getLocaleText("help_goodstuff_title", true));
+    clip.child("labelLanding2").setText(getLocaleText("help_landing_title", true));
+    clip.child("labelBadStuffContent2").setText(getLocaleText("help_badstuff_content", false));
+    clip.child("labelControlsContent2").setText(getLocaleText("help_controls_content", false));
+    clip.child("labelGoodStuffContent2").setText(getLocaleText("help_goodstuff_content", false));
+    clip.child("labelLandingContent2").setText(getLocaleText("help_landing_content", false));
+    clip.child("oneUpPack.oneUp2").setText(getLocaleText("game_1UP", false));
+    clip.child("buttonStart").setText(getLocaleText("menu_start", true));
+    clip.child("javaBag").load("coffee");
+    clip.child("key_btn").onRelease = () => {
         clip.parent.gotoAndStop("preload");
     };
 }
@@ -181,24 +179,24 @@ export function messageDone(scene, clip) {
 }
 
 function tallyLabels(clip) {
-    named(clip, "labelCoins").setText(getLocaleText("menu_coins_collected", false));
-    named(clip, "labelFuel")?.setText(getLocaleText("menu_extra_fuel", false));
-    named(clip, "labelTotalCoins")?.setText(getLocaleText("menu_coins_total", false));
+    clip.child("labelCoins").setText(getLocaleText("menu_coins_collected", false));
+    clip.child("labelFuel")?.setText(getLocaleText("menu_extra_fuel", false));
+    clip.child("labelTotalCoins")?.setText(getLocaleText("menu_coins_total", false));
 }
 
 export function tallyCoins(scene, clip) {
     tallyLabels(clip);
-    named(clip, "coinsText").setText(String(scene.gameState.coins));
+    clip.child("coinsText").setText(String(scene.gameState.coins));
 }
 
 export function tallyFuel(scene, clip) {
     tallyCoins(scene, clip);
-    named(clip, "fuelText").setText(String(scene.gameState.fuelBonus));
+    clip.child("fuelText").setText(String(scene.gameState.fuelBonus));
 }
 
 export function tallyTotal(scene, clip) {
     tallyFuel(scene, clip);
-    named(clip, "totalCoinsText").setText(String(scene.gameState.totalCoins));
+    clip.child("totalCoinsText").setText(String(scene.gameState.totalCoins));
 }
 
 export function coinStamp(scene) {
@@ -209,24 +207,20 @@ export function coinStamp(scene) {
     }
 }
 
-function tallyFinish(scene, clip) {
-    tallyLabels(clip);
-    named(clip, "labelFinish")?.setText(getLocaleText("menu_finish", true));
-    clip.stop();
-}
-
 export function tallyContinue(scene, clip) {
     const state = scene.gameState;
-    tallyFinish(scene, clip);
-    named(clip, "labelContinue")?.setText(getLocaleText("menu_continue", true));
-    named(clip, "continue_btn").onRelease = () => {
+    tallyLabels(clip);
+    clip.child("labelFinish")?.setText(getLocaleText("menu_finish", true));
+    clip.stop();
+    clip.child("labelContinue")?.setText(getLocaleText("menu_continue", true));
+    clip.child("continue_btn").onRelease = () => {
         state.levelNum += 1;
         state.coins = state.totalCoins;
         clip.parent?.gotoAndStop("preload");
     };
 }
 
-export function bonusText(scene, clip) {
+export function bonusText(clip) {
     const text = getLocaleText("menu_bonus_text1", false) + "\n\n" + getLocaleText("menu_bonus_text2", false).replace("%0", "1000");
-    named(clip, "labelBonusText")?.setText(text);
+    clip.child("labelBonusText")?.setText(text);
 }

@@ -1,12 +1,13 @@
-import movieNames from "../../../gamedata/games/cardjitsufire/movieNames.json";
+import symbols from "../../../gamedata/games/cardjitsufire/symbols.json";
 import { SenseiScene } from "../cardjitsu/sensei.js";
+import { setupQuestions, SuitSenseiWidget } from "../cardjitsu/suitSenseiHelper.js";
 import { FIRE_MOVIE } from "./fireHelper.js";
-import { createFireSenseiScripts, FIRE_MENUS, FireSenseiWidget, getGreeting, setupQuestions } from "./fireSenseiHelper.js";
+import { createFireSenseiScripts, FIRE_MENUS, FIRE_QUESTIONS, getGreeting } from "./fireSenseiHelper.js";
 
 export class FireSenseiScene extends SenseiScene {
     constructor(key) {
         super(key);
-        this.movieNames = movieNames;
+        this.symbols = symbols;
         this.setMovie(FIRE_MOVIE);
     }
 
@@ -15,12 +16,12 @@ export class FireSenseiScene extends SenseiScene {
     }
 
     createWidget() {
-        return new FireSenseiWidget(this);
+        return new SuitSenseiWidget(this);
     }
 
     openMenu(packet) {
         super.openMenu(packet);
-        setupQuestions(this.menu);
+        setupQuestions(this.menu, FIRE_QUESTIONS);
     }
 
     getMenuSettings({ hasFireDeck }) {

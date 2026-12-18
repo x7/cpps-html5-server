@@ -1,4 +1,4 @@
-import movieNames from "../../../gamedata/games/catchinwaves/movieNames.json";
+import symbols from "../../../gamedata/games/catchinwaves/symbols.json";
 import { playMusic } from "../timeline/timelineGameHelper.js";
 import { TimelineGameScene } from "../timeline/timelineGameScene.js";
 import { BUTTON_SCRIPTS, FRAME_SCRIPTS } from "./wavesScripts.js";
@@ -17,7 +17,7 @@ export class CatchinWavesScene extends TimelineGameScene {
             keys: TRICK_KEYS,
             frameScripts: FRAME_SCRIPTS,
             buttonScripts: BUTTON_SCRIPTS,
-            names: movieNames
+            names: symbols
         });
     }
 

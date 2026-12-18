@@ -11,64 +11,98 @@ export class Drill {
         this.ended = false;
         this.timers = [];
         this.tweens = [];
+        this.listeners = [];
     }
-
-    // hooks the drills fill in
 
     showInstructions() {}
 
-    skipInstructions() {}
+    startGame() {}
+
+    skipInstructions() {
+        this.startGame();
+    }
 
     update() {}
 
     step() {
-        for(const part of [...this.timers, ...this.tweens]) {
-            if(!this.ended && !part.stopped) {
-                part.step();
-            }
+        const timerCount = this.timers.length;
+        const tweenCount = this.tweens.length;
+        for(let i = 0; i < timerCount; i++) {
+            this.stepTimer(this.timers[i]);
         }
 
-        this.timers = this.timers.filter((timer) => !timer.stopped);
-        this.tweens = this.tweens.filter((tween) => !tween.stopped);
+        for(let i = 0; i < tweenCount; i++) {
+            this.stepTween(this.tweens[i]);
+        }
+
+        removeStopped(this.timers);
+        removeStopped(this.tweens);
         if(!this.ended) {
             this.update();
         }
     }
 
     after(time, action) {
-        const timer = { left: time, stopped: false };
-        timer.step = () => {
-            timer.left -= this.tickTime;
-            if(timer.left <= 0) {
-                timer.stopped = true;
-                action();
-            }
-        };
+        const timer = { left: time, action: action, stopped: false };
         this.timers.push(timer);
 
         return timer;
     }
 
-    // the target is { x: 5 }, or { x: [2, 5] } to start somewhere else
-    tween(clip, target, seconds, ease = Phaser.Math.Easing.Expo.Out, onDone = () => {}) {
-        const steps = Object.entries(target).map(([name, value]) => Array.isArray(value) ? [name, ...value] : [name, clip[name], value]);
-        const tween = { time: 0, stopped: false };
-        tween.step = () => {
-            tween.time += this.tickTime;
-            const progress = Math.min(tween.time / (seconds * 1000), 1);
-            const eased = progress === 1 ? 1 : ease(progress);
-            for(const [name, from, to] of steps) {
-                clip[name] = from + (to - from) * eased;
-            }
+    stepTimer(timer) {
+        if(this.ended || timer.stopped) {
+            return;
+        }
 
-            if(progress === 1) {
-                tween.stopped = true;
-                onDone();
+        timer.left -= this.tickTime;
+        if(timer.left <= 0) {
+            timer.stopped = true;
+            timer.action();
+        }
+    }
+
+    tween(clip, target, seconds, ease, onDone) {
+        const tween = { clip: clip, from: {}, to: {}, duration: seconds * 1000, ease: ease, onDone: onDone, time: 0, stopped: false };
+        for(const name of Object.keys(target)) {
+            const value = target[name];
+            tween.from[name] = clip[name];
+            tween.to[name] = value;
+            if(Array.isArray(value)) {
+                tween.from[name] = value[0];
+                tween.to[name] = value[1];
             }
-        };
+        }
+
         this.tweens.push(tween);
 
         return tween;
+    }
+
+    stepTween(tween) {
+        if(this.ended || tween.stopped) {
+            return;
+        }
+
+        tween.time += this.tickTime;
+        const progress = Math.min(tween.time / tween.duration, 1);
+        const eased = progress === 1 ? 1 : tween.ease(progress);
+        for(const name of Object.keys(tween.to)) {
+            tween.clip[name] = tween.from[name] + (tween.to[name] - tween.from[name]) * eased;
+        }
+
+        if(progress < 1) {
+            return;
+        }
+
+        tween.stopped = true;
+        if(tween.onDone != null) {
+            tween.onDone();
+        }
+    }
+
+    listen(emitter, event, handler) {
+        emitter.on(event, handler);
+        this.listeners.push({ emitter: emitter, event: event, handler: handler });
     }
 
     attach(exportName, x = 0, y = 0, parent = this.stage) {
@@ -87,15 +121,19 @@ export class Drill {
         return button;
     }
 
-    // a pie of small slices that runs empty clockwise
     drawClock(clip, sliceCount, emptySlices) {
-        clip.slices ??= Array.from({ length: sliceCount }, (slice, index) => {
-            const piece = this.attach("clockSlice", 0, 0, clip);
-            piece.angle = index * 360 / sliceCount;
+        if(clip.slices == null) {
+            clip.slices = [];
+            for(let i = 0; i < sliceCount; i++) {
+                const slice = this.attach("clockSlice", 0, 0, clip);
+                slice.angle = i * 360 / sliceCount;
+                clip.slices.push(slice);
+            }
+        }
 
-            return piece;
-        });
-        clip.slices.forEach((slice, index) => slice.setVisible(index >= emptySlices));
+        for(let i = 0; i < clip.slices.length; i++) {
+            clip.slices[i].setVisible(i >= emptySlices);
+        }
     }
 
     isKeyDown(name) {
@@ -115,9 +153,28 @@ export class Drill {
     }
 
     end(won) {
-        if(!this.ended) {
-            this.ended = true;
-            this.onEnd(won);
+        if(this.ended) {
+            return;
+        }
+
+        this.close();
+        this.onEnd(won);
+    }
+
+    close() {
+        this.ended = true;
+        for(const listener of this.listeners) {
+            listener.emitter.off(listener.event, listener.handler);
+        }
+
+        this.listeners = [];
+    }
+}
+
+function removeStopped(parts) {
+    for(let i = parts.length - 1; i >= 0; i--) {
+        if(parts[i].stopped) {
+            parts.splice(i, 1);
         }
     }
 }
@@ -126,12 +183,13 @@ export function shuffle(list) {
     return Phaser.Utils.Array.Shuffle([...list]);
 }
 
-// deals the cards in a random order, and shuffles again when there are none left
 export function createDeck(cards) {
     let left = [];
 
     return () => {
-        left = left.length === 0 ? shuffle(cards) : left;
+        if(left.length === 0) {
+            left = shuffle(cards);
+        }
 
         return left.pop();
     };

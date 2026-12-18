@@ -1,4 +1,4 @@
-import tiles from "../../../gamedata/games/pufflerescue/tiles.json";
+import tileTypes from "../../../gamedata/games/pufflerescue/tileTypes.json";
 import { random } from "../movie/moviePlayer.js";
 import { addBalloonScripts } from "./pufflerescueFlyers.js";
 import { addPlayerScripts } from "./pufflerescuePlayer.js";
@@ -74,7 +74,7 @@ function addTileArtScripts(add) {
     });
     add(["crumblingFloor:95"], (context, clip) => {
         clip.parent.vars.forcePlayerDetect = true;
-        clip.parent?.gotoAndStop(tiles.templeTile.crumbling);
+        clip.parent?.gotoAndStop(tileTypes.templeTile.crumbling);
     });
     add(["sharkBite:1"], (context, clip) => {
         clip.onEnterFrame = () => {
@@ -94,7 +94,7 @@ function addTileArtScripts(add) {
             context.engine.achievementUnlocked("snapcracklepop", tile.x, tile.y);
         }
 
-        tile.gotoAndStop(tiles.snowTile.water[0]);
+        tile.gotoAndStop(tileTypes.snowTile.water[0]);
     });
     add(["octopusArt:1", "octopusArt:12"], (context, clip, key) => {
         clip.vars.ready = key.endsWith(":12");
@@ -107,7 +107,7 @@ function addTileArtScripts(add) {
     add(["sharkEatsRight:2", "sharkEatsLeft:2", "sharkEatsUp:2", "sharkEatsDown:2"], (context, clip) => {
         const shark = up(clip, 2);
         const target = shark.vars.target;
-        target?.gotoAndStop(tiles.snowTile.bittenIce);
+        target?.gotoAndStop(tileTypes.snowTile.bittenIce);
         if(target != null) {
             target.vars.shark = shark;
             target.vars.countN = shark.vars.eatenN;
@@ -221,7 +221,7 @@ function createTileScripts(scene, engine) {
     const context = { scene, engine };
     const frames = {};
     const add = (sprite, kinds, handler) => {
-        for(const frame of kinds.flatMap((kind) => tiles[sprite][kind])) {
+        for(const frame of kinds.flatMap((kind) => tileTypes[sprite][kind])) {
             frames[`${sprite}:${frame}`] = (clip) => handler(context, clip);
         }
     };

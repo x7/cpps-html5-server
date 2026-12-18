@@ -1,44 +1,6 @@
 import { random } from "../movie/moviePlayer.js";
 import { STAMPS, angleTo, clawGap, clawReady, dropSmallItem, getGame, hasSub, letGo, markHit, onScreen, subGap } from "./aquagrabberHelper.js";
 
-const CRABBY_MOVES = {
-    walktotreasure: (clip, vars) => {
-        if(!(clip.x < vars.treasureX)) {
-            vars.decisionMade = false;
-            return;
-        }
-
-        if(vars.motionX < vars.crabspeed) {
-            vars.motionX += vars.crabspeed / 4;
-        }
-
-        clip.child("crabby")?.gotoAndStop("walk");
-    },
-    pickuptreasure: (clip) => clip.child("crabby")?.gotoAndStop("pickup"),
-    carrytreasure: (clip, vars) => {
-        if(walkTo(clip, vars, vars.crabspeed * -1, vars.crabspeed / 4, "carry")) {
-            return;
-        }
-
-        vars.carry = false;
-        vars.crabspeed++;
-        addGold(vars);
-    },
-    shocked: (clip) => clip.child("crabby")?.gotoAndStop("shocked"),
-    startled: (clip) => clip.child("crabby")?.gotoAndStop("startled"),
-    run: (clip, vars) => walkTo(clip, vars, -8, 2, "run"),
-    gohome: (clip, vars) => walkTo(clip, vars, -4, 1, "walk"),
-    done: (clip) => clip.child("crabby")?.gotoAndStop("done"),
-    fail: (clip, vars) => {
-        clip.child("crabby")?.gotoAndStop("fail");
-        vars.decisionMade = true;
-    },
-    win: (clip, vars) => {
-        clip.child("crabby")?.gotoAndStop("win");
-        vars.decisionMade = true;
-    }
-};
-
 export function bumpPuffy(clip) {
     const game = getGame(clip);
     const vars = clip.vars;
@@ -86,6 +48,7 @@ function puffyReact(clip, vars, gap) {
 
         puffy?.gotoAndStop("startled");
         vars.startled = true;
+
         return;
     }
 
@@ -186,7 +149,7 @@ export function orbitPuffies(clip, field) {
 
 function setPuffies(clip, frame) {
     for(const name of ["puffy5", "puffy6"]) {
-        clip.parent?.child(name)?.gotoAndStop(frame);
+        clip.parent.child(name).gotoAndStop(frame);
     }
 }
 
@@ -206,7 +169,7 @@ function grandLook(clip, vars, game) {
         setPuffies(clip, "hide");
     }
 
-    game.mc()?.child("grandbubbles")?.gotoAndStop("hidebubbles");
+    game.mc().child("grandbubbles").gotoAndStop("hidebubbles");
     clip.gotoAndStop("hide");
 }
 
@@ -238,7 +201,7 @@ export function grandTick(clip) {
     const angle = angleTo(clip.x + 380, clip.y + 240, gap.subX, gap.subY);
     game.speedX = Math.cos(angle) * 4;
     game.speedY = Math.sin(angle) * 4;
-    if(clip.parent?.child("puffy6") != null) {
+    if(clip.parent.child("puffy6") != null) {
         game.addSFX("PUSNDbump", 1);
     }
 
@@ -357,27 +320,29 @@ function crabbyGone(clip, vars) {
     }
 
     clip.child("crabby")?.gotoAndStop("still");
-    clip.parent?.child("crabbyhouse")?.gotoAndStop("househide");
+    clip.parent.child("crabbyhouse")?.gotoAndStop("househide");
     clip.gotoAndStop("hide");
 }
 
 function decide(clip, vars, game) {
-    const pile = clip.parent?.child("treasurepile");
+    const pile = clip.parent.child("treasurepile");
     if(pile?.vars.mass > 1) {
         vars.objective = clip.x >= vars.treasureX ? "pickuptreasure" : "walktotreasure";
         vars.decisionMade = true;
+
         return;
     }
 
     if(vars.objective == "walktotreasure") {
         vars.objective = "shocked";
         vars.decisionMade = true;
+
         return;
     }
 
     clip.x = vars.groundX;
     vars.decisionMade = true;
-    if(vars.gold >= 100 && vars.gold !== undefined) {
+    if(vars.gold >= 100) {
         vars.objective = "win";
         return;
     }
@@ -395,7 +360,7 @@ function crabbyWatch(clip, vars, game) {
         return;
     }
 
-    const sub = game.mc()?.child("sub");
+    const sub = game.mc().child("sub");
     game.cameraLocked = sub.y > 2300 && vars.decisionMade != null;
     if(game.cameraLocked) {
         game.mcXtarget = (clip.x - 180) * -1;
@@ -439,14 +404,74 @@ function grabFromCrabby(clip, vars, game) {
         dropSmallItem(game, "emerald");
         vars.objective = "done";
         vars.finished = true;
+
         return;
     }
 
     dropSmallItem(game, "change");
     vars.objective = "startled";
-    const crabby = clip.parent?.child("crabby");
-    if(crabby != null) {
-        crabby.vars.crabspeed++;
+    vars.crabspeed++;
+}
+
+function walkToTreasure(clip, vars) {
+    if(!(clip.x < vars.treasureX)) {
+        vars.decisionMade = false;
+        return;
+    }
+
+    if(vars.motionX < vars.crabspeed) {
+        vars.motionX += vars.crabspeed / 4;
+    }
+
+    clip.child("crabby")?.gotoAndStop("walk");
+}
+
+function carryTreasure(clip, vars) {
+    if(walkTo(clip, vars, vars.crabspeed * -1, vars.crabspeed / 4, "carry")) {
+        return;
+    }
+
+    vars.carry = false;
+    vars.crabspeed++;
+    addGold(vars);
+}
+
+function followObjective(clip, vars) {
+    const objective = vars.objective;
+    const crabby = clip.child("crabby");
+    if(objective == "walktotreasure") {
+        walkToTreasure(clip, vars);
+        return;
+    }
+
+    if(objective == "pickuptreasure") {
+        crabby?.gotoAndStop("pickup");
+        return;
+    }
+
+    if(objective == "carrytreasure") {
+        carryTreasure(clip, vars);
+        return;
+    }
+
+    if(objective == "run") {
+        walkTo(clip, vars, -8, 2, "run");
+        return;
+    }
+
+    if(objective == "gohome") {
+        walkTo(clip, vars, -4, 1, "walk");
+        return;
+    }
+
+    if(objective == "shocked" || objective == "startled" || objective == "done") {
+        crabby?.gotoAndStop(objective);
+        return;
+    }
+
+    if(objective == "fail" || objective == "win") {
+        crabby?.gotoAndStop(objective);
+        vars.decisionMade = true;
     }
 }
 
@@ -462,7 +487,7 @@ export function crabbyTick(clip) {
     }
 
     if(vars.decisionMade == true) {
-        CRABBY_MOVES[vars.objective]?.(clip, vars);
+        followObjective(clip, vars);
     }
 
     if(clip.x < vars.groundX) {
@@ -481,23 +506,24 @@ export function crabbyHidden(clip) {
     const vars = clip.vars;
     const sub = game.mc().child("sub");
     if(game.thread == 5 && sub != null && sub.y > 2000 && subGap(game, clip.x, clip.y).dist < 900) {
-        clip.parent?.child("crabbyhouse")?.gotoAndStop("house");
+        clip.parent.child("crabbyhouse")?.gotoAndStop("house");
         clip.gotoAndStop("show");
     }
 
     if(vars.decisionMade == null) {
-        clip.parent?.child("crabbyhouse")?.remove();
+        clip.parent.child("crabbyhouse")?.remove();
         clip.remove();
     }
 }
 
 export function crabbyTakes(clip) {
     const crabby = clip.parent.parent;
-    const pile = crabby.parent?.child("treasurepile");
+    const pile = crabby.parent.child("treasurepile");
     if(pile?.vars.mass > 1) {
         pile.vars.mass -= 10;
-        pile?.child("art")?.gotoAndStop(pile.vars.mass);
+        pile.child("art")?.gotoAndStop(pile.vars.mass);
         crabby.vars.carry = true;
+
         return;
     }
 
@@ -531,7 +557,7 @@ export function pileTick(clip) {
         vars.mass -= 10;
         dropSmallItem(game, "change");
         clip.child("art")?.gotoAndStop(vars.mass);
-        const crabby = clip.parent?.child("crabby");
+        const crabby = clip.parent.child("crabby");
         if(crabby != null) {
             crabby.vars.crabspeed++;
         }

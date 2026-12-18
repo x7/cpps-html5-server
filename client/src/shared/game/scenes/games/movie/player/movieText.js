@@ -156,6 +156,12 @@ export function getTextWidth(clip) {
     return measureText(clip.field, clip.fontSize ?? clip.field.size, String(clip.text)).width;
 }
 
+export function getLineCount({ field, text }) {
+    const width = field.bounds[2] - field.bounds[0] - FIELD_PADDING * 2;
+
+    return countLines(field, field.size, text, width);
+}
+
 function measureText(field, fontSize, text) {
     measureContext ??= document.createElement("canvas").getContext("2d");
     measureContext.font = `${fontSize}px ${getFontFamily(field)}`;

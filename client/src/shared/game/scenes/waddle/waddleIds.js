@@ -12,3 +12,8 @@ export const FIRE_TOP_LEFT_MAT = 300;
 export const FIRE_TOP_RIGHT_MAT = 301;
 export const FIRE_BOTTOM_LEFT_MAT = 302;
 export const FIRE_BOTTOM_RIGHT_MAT = 303;
+
+export const WATER_TOP_LEFT_MAT = 400;
+export const WATER_BOTTOM_LEFT_MAT = 401;
+export const WATER_BOTTOM_RIGHT_MAT = 402;
+export const WATER_TOP_RIGHT_MAT = 403;

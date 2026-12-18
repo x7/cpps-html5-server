@@ -2,8 +2,7 @@ import { createAnimation } from "../../../../animations/animations.js";
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { BaseScene } from "../../baseScene.js";
 import { addButtonStates } from "../../buttonHelper.js";
-import uiData from "../../../gamedata/games/thinice/ui.json";
-import { showInstructions } from "./thiniceDemo.js";
+import { showInstructions, stopDemo } from "./thiniceDemo.js";
 import { updateGame } from "./thiniceGame.js";
 import { addArrow, addZone, buildGrid, playSound, showScreen } from "./thiniceHelper.js";
 import { resetLevel, startGame } from "./thiniceLevel.js";
@@ -21,7 +20,7 @@ export class ThinIceScene extends BaseScene {
             paths: ["assets/games/thinice/thinice.json"]
         });
 
-        for(const font of uiData.assets.fonts) {
+        for(const font of ["cpBurbankBgWdBold", "cpBurbankSmallBold"]) {
             this.assetManager.load({
                 scene: this,
                 type: ASSET_TYPES.FONT,
@@ -30,7 +29,7 @@ export class ThinIceScene extends BaseScene {
             });
         }
 
-        for(const sound of uiData.assets.sounds) {
+        for(const sound of ["click", "melt", "thickIce", "key", "coinBag", "push", "warp", "sink", "ignite", "complete"]) {
             this.load.audio(sound, `assets/games/thinice/${sound}.mp3`);
         }
 
@@ -52,13 +51,13 @@ export class ThinIceScene extends BaseScene {
         titleBackground.setOrigin(0, 0);
 
         // titleLogo
-        const titleLogo = this.add.image(uiData.logo.x, uiData.logo.y, "thinice", "thinice/logo");
+        const titleLogo = this.add.image(454, 74, "thinice", "thinice/logo");
         titleLogo.setOrigin(0, 0);
 
         titleGroup.add([titleBackground, titleLogo]);
 
         // titleStart
-        const titleStart = addZone(this, titleGroup, uiData.title.start);
+        const titleStart = addZone(this, titleGroup, { x: 648, y: 764, w: 191, h: 47 });
 
         // instructionsGroup
         const instructionsGroup = this.add.container(0, 0);
@@ -68,7 +67,7 @@ export class ThinIceScene extends BaseScene {
         instructionsBackground.setOrigin(0, 0);
 
         // instructionImage
-        const instructionImage = this.add.image(uiData.instructions.page.x, uiData.instructions.page.y, "thinice", uiData.instructions.pages[0]);
+        const instructionImage = this.add.image(288, 48, "thinice", "thinice/title2");
         instructionImage.setOrigin(0, 0);
 
         // demoMelts
@@ -80,25 +79,24 @@ export class ThinIceScene extends BaseScene {
         demoPuffle.visible = false;
 
         // demoKeysPressed
-        const keysPressed = uiData.instructions.keysPressed;
-        const demoKeysPressed = this.add.image(keysPressed.x, keysPressed.y, "thinice", "thinice/keysRight");
+        const demoKeysPressed = this.add.image(384, 272, "thinice", "thinice/keysRight");
         demoKeysPressed.setOrigin(0, 0);
         demoKeysPressed.visible = false;
 
         // instructionsLogo
-        const instructionsLogo = this.add.image(uiData.logo.x, uiData.logo.y, "thinice", "thinice/logo");
+        const instructionsLogo = this.add.image(454, 74, "thinice", "thinice/logo");
         instructionsLogo.setOrigin(0, 0);
 
         instructionsGroup.add([instructionsBackground, instructionImage, demoMelts, demoPuffle, demoKeysPressed, instructionsLogo]);
 
         // instructionPlay
-        const instructionPlay = addZone(this, instructionsGroup, uiData.instructions.play);
+        const instructionPlay = addZone(this, instructionsGroup, { x: 317, y: 765, w: 189, h: 46 });
 
         // instructionBack
-        const instructionBack = addZone(this, instructionsGroup, uiData.instructions.back);
+        const instructionBack = addZone(this, instructionsGroup, { x: 793, y: 765, w: 189, h: 46 });
 
         // instructionNext
-        const instructionNext = addZone(this, instructionsGroup, uiData.instructions.next);
+        const instructionNext = addZone(this, instructionsGroup, { x: 993, y: 765, w: 189, h: 46 });
 
         // gameGroup
         const gameGroup = this.add.container(0, 0);
@@ -129,41 +127,41 @@ export class ThinIceScene extends BaseScene {
         const player = this.add.sprite(-500, -500, "thinice", "thinice/puffle_0001");
         player.setOrigin(0, 0);
 
-        const hud = uiData.game.hud;
-        const hudStyle = uiData.styles.hudNumber;
+        const hudStyle = { fontFamily: "cpBurbankBgWdBold", fontSize: "31.5px", color: "#004f9d", letterSpacing: -3.15 };
 
         // levelValue
-        const levelValue = this.add.text(hud.level.x, hud.level.y, "1", hudStyle);
+        const levelValue = this.add.text(498, 53, "1", hudStyle);
         levelValue.setOrigin(0, 0);
 
         // meltedValue
-        const meltedValue = this.add.text(hud.melted.x, hud.melted.y, "0", hudStyle);
+        const meltedValue = this.add.text(705, 52, "0", hudStyle);
         meltedValue.setOrigin(1, 0);
 
         // goalValue
-        const goalValue = this.add.text(hud.goal.x, hud.goal.y, "12", hudStyle);
+        const goalValue = this.add.text(733, 53, "12", hudStyle);
         goalValue.setOrigin(0, 0);
 
         // solvedValue
-        const solvedValue = this.add.text(hud.solved.x, hud.solved.y, "0", hudStyle);
+        const solvedValue = this.add.text(1113, 52, "0", hudStyle);
         solvedValue.setOrigin(0, 0);
 
         // pointsValue
-        const pointsValue = this.add.text(hud.points.x, hud.points.y, "0", hudStyle);
+        const pointsValue = this.add.text(1103, 816, "0", hudStyle);
         pointsValue.setOrigin(0, 0);
 
         gameGroup.add([gameBackground, grid, block, warp1, warp2, player, levelValue, meltedValue, goalValue, solvedValue, pointsValue]);
 
         // gameReset
-        const gameReset = addZone(this, gameGroup, uiData.game.reset);
+        const gameReset = addZone(this, gameGroup, { x: 310, y: 820, w: 176, h: 31 });
 
         // arrows
         const arrows = {
-            up: addArrow(this, gameGroup, "up"),
-            down: addArrow(this, gameGroup, "down"),
-            left: addArrow(this, gameGroup, "left"),
-            right: addArrow(this, gameGroup, "right")
+            up: addArrow(this, gameGroup, "up", "thinice/arrowUp", 656.2, 870.1, { x: 702, y: 888, w: 88, h: 30 }),
+            down: addArrow(this, gameGroup, "down", "thinice/arrowDown", 647.4, 914.5, { x: 702, y: 930, w: 88, h: 34 }),
+            left: addArrow(this, gameGroup, "left", "thinice/arrowSide", 643.3, 891.8, { x: 658, y: 902, w: 46, h: 46 }),
+            right: addArrow(this, gameGroup, "right", "thinice/arrowSide", 846.6, 892, { x: 788, y: 902, w: 46, h: 46 })
         };
+        arrows.left.flipX = true;
 
         // endGroup
         const endGroup = this.add.container(0, 0);
@@ -171,26 +169,82 @@ export class ThinIceScene extends BaseScene {
         // endBg
         const endBackground = this.add.image(0, 0, "thinice", "thinice/bgEnd");
         endBackground.setOrigin(0, 0);
-        endGroup.add(endBackground);
 
-        // endValues
-        const endValues = {};
-        for(const row of uiData.end.rows) {
-            const label = this.add.text(uiData.end.labelX, row.y, row.label, uiData.styles.endLabel);
-            label.setOrigin(0, 0.5);
+        const endStyle = { fontFamily: "cpBurbankBgWdBold", fontSize: "26px", color: "#004f9d" };
 
-            const value = this.add.text(uiData.end.valueX, row.y, "0", uiData.styles.endValue);
-            value.setOrigin(1, 0.5);
+        // solvedStagesLabel
+        const solvedStagesLabel = this.add.text(500, 320, "LEVELS SOLVED", endStyle);
+        solvedStagesLabel.setOrigin(0, 0.5);
 
-            endGroup.add([label, value]);
-            endValues[row.value] = value;
-        }
+        // solvedStagesValue
+        const solvedStagesValue = this.add.text(1020, 320, "0", endStyle);
+        solvedStagesValue.setOrigin(1, 0.5);
+
+        // firstTriesLabel
+        const firstTriesLabel = this.add.text(500, 380, "LEVELS SOLVED ON FIRST TRY", endStyle);
+        firstTriesLabel.setOrigin(0, 0.5);
+
+        // firstTriesValue
+        const firstTriesValue = this.add.text(1020, 380, "0", endStyle);
+        firstTriesValue.setOrigin(1, 0.5);
+
+        // coinBagsLabel
+        const coinBagsLabel = this.add.text(500, 440, "COIN BAGS COLLECTED", endStyle);
+        coinBagsLabel.setOrigin(0, 0.5);
+
+        // coinBagsValue
+        const coinBagsValue = this.add.text(1020, 440, "0", endStyle);
+        coinBagsValue.setOrigin(1, 0.5);
+
+        // iceMeltedLabel
+        const iceMeltedLabel = this.add.text(500, 500, "TOTAL ICE MELTED", endStyle);
+        iceMeltedLabel.setOrigin(0, 0.5);
+
+        // iceMeltedValue
+        const iceMeltedValue = this.add.text(1020, 500, "0", endStyle);
+        iceMeltedValue.setOrigin(1, 0.5);
+
+        // timeBonusLabel
+        const timeBonusLabel = this.add.text(500, 560, "SOLVED GAME QUICKLY BONUS", endStyle);
+        timeBonusLabel.setOrigin(0, 0.5);
+
+        // timeBonusValue
+        const timeBonusValue = this.add.text(1020, 560, "0", endStyle);
+        timeBonusValue.setOrigin(1, 0.5);
+
+        // scoreLabel
+        const scoreLabel = this.add.text(500, 640, "TOTAL POINTS", endStyle);
+        scoreLabel.setOrigin(0, 0.5);
+
+        // scoreValue
+        const scoreValue = this.add.text(1020, 640, "0", endStyle);
+        scoreValue.setOrigin(1, 0.5);
+
+        // coinsLabel
+        const coinsLabel = this.add.text(500, 700, "COINS EARNED", endStyle);
+        coinsLabel.setOrigin(0, 0.5);
+
+        // coinsValue
+        const coinsValue = this.add.text(1020, 700, "0", endStyle);
+        coinsValue.setOrigin(1, 0.5);
+
+        endGroup.add([endBackground, solvedStagesLabel, solvedStagesValue, firstTriesLabel, firstTriesValue, coinBagsLabel, coinBagsValue, iceMeltedLabel, iceMeltedValue, timeBonusLabel, timeBonusValue, scoreLabel, scoreValue, coinsLabel, coinsValue]);
+
+        const endValues = {
+            solvedStages: solvedStagesValue,
+            firstTries: firstTriesValue,
+            coinBags: coinBagsValue,
+            iceMelted: iceMeltedValue,
+            timeBonus: timeBonusValue,
+            score: scoreValue,
+            coins: coinsValue
+        };
 
         // endGetCoins
-        const endGetCoins = addZone(this, endGroup, uiData.end.getCoins);
+        const endGetCoins = addZone(this, endGroup, { x: 910, y: 800, w: 281, h: 47 });
 
         // closeButton
-        const closeButton = this.add.image(uiData.close.x, uiData.close.y, "thinice", "thinice/close");
+        const closeButton = this.add.image(1356, 78, "thinice", "thinice/close");
         closeButton.setOrigin(0.5, 0.5);
 
         this.titleGroup = titleGroup;
@@ -342,6 +396,7 @@ export class ThinIceScene extends BaseScene {
 
         instructionPlay.on("pointerup", () => {
             playSound(this, "click", 1);
+            stopDemo(this);
             startGame(this);
         });
 

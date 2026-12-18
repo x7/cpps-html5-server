@@ -1,3 +1,4 @@
+import { playOnce } from "../cardjitsu/cardjitsuHelper.js";
 import { FireHand } from "./fireCards.js";
 import { FireFight } from "./fireFight.js";
 import { FirePlayer } from "./firePlayer.js";
@@ -86,17 +87,7 @@ export class FireEngine {
 
     playThrough(clip, lastFrame = clip.totalFrames) {
         this.animations.add(clip);
-        this.playOnce(clip, lastFrame, () => this.animations.delete(clip));
-    }
-
-    playOnce(clip, lastFrame, onEnd) {
-        clip.onEnterFrame = () => {
-            if(clip.frame >= lastFrame) {
-                clip.onEnterFrame = null;
-                clip.stop();
-                onEnd?.();
-            }
-        };
+        playOnce(clip, lastFrame, () => this.animations.delete(clip));
     }
 
     moveLava() {
@@ -120,7 +111,7 @@ export class FireEngine {
         const content = glow.child("content");
         content.glow = glow.glow;
         content.setText(text);
-        this.playOnce(this.status, this.status.totalFrames);
+        playOnce(this.status, this.status.totalFrames);
     }
 
     getPlaying() {

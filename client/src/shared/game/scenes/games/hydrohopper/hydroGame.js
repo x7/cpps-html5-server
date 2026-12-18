@@ -1,10 +1,10 @@
 import levels from "../../../gamedata/games/hydrohopper/levels.json";
-import movieNames from "../../../gamedata/games/hydrohopper/movieNames.json";
+import symbols from "../../../gamedata/games/hydrohopper/symbols.json";
 import { getClip } from "../timeline/player/missingClip.js";
 import { findButton } from "../timeline/player/timelinePlayer.js";
 import { playSound, runButton } from "../timeline/timelineGameHelper.js";
 
-const { openInstructions, play, ready } = movieNames.buttons;
+const { openInstructions, play, ready } = symbols.buttons;
 const SPACE_BUTTONS = [openInstructions, play, ready].map(String);
 
 const FULL_LIVES = 4;
@@ -123,7 +123,7 @@ function tickSpawner(scene) {
         return;
     }
 
-    if(myGame.hazardCounter < hydro.myLevel.numHazards + 1) {
+    if(myGame.hazardCounter < hydro.myLevel.hazardsAtOnce) {
         newHazard(scene);
     }
 
@@ -302,7 +302,7 @@ function updateLives(scene) {
 function newHazard(scene) {
     const hydro = scene.gameState.hydro;
     const myGame = hydro.myGame;
-    if(myGame.hazardCounter >= hydro.myLevel.totalHazards) {
+    if(myGame.hazardCounter >= hydro.myLevel.hazardsInLevel) {
         return;
     }
 
@@ -317,7 +317,7 @@ function newHazard(scene) {
         getClip(hydro.game, "boat").gotoAndPlay("Bump");
     }
 
-    const type = Math.floor(Math.random() * hydro.myLevel.randomHazards);
+    const type = Math.floor(Math.random() * hydro.myLevel.hazardKinds);
     hazard.vars.isExtraLife = number === 10 && hydro.myLevel.extraLife && myGame.currentLives < FULL_LIVES;
     hazard.vars.isBuoy = !hazard.vars.isExtraLife && (type === 10 || type === 11);
     hazard.gotoAndStop(hazard.vars.isExtraLife ? 27 : type + 2);
@@ -329,7 +329,7 @@ export function removeHazard(scene, hazard) {
     const hydro = scene.gameState.hydro;
     hydro.myHazards = hydro.myHazards.filter((item) => item !== hazard);
 
-    const allSpawned = hydro.myGame.hazardCounter === hydro.myLevel.totalHazards;
+    const allSpawned = hydro.myGame.hazardCounter === hydro.myLevel.hazardsInLevel;
     if(allSpawned && hydro.myHazards.length === 0) {
         nextLevel(scene);
     }

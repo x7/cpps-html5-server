@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import drillData from "../../../gamedata/games/spydrills/drills.json";
+import drillLayouts from "../../../gamedata/games/spydrills/drillLayouts.json";
 import { Drill, createDeck } from "./drill.js";
 import { COLUMNS, DIRECTIONS, ROWS, createMaze, hasWall, removeWall } from "./chipMazeMap.js";
 
@@ -9,6 +9,8 @@ const MAX_ENERGY = 10;
 const ENERGY_SPEED = 0.25;
 const IRIS_OPEN_FRAME = 48;
 const IRIS_CLOSED_FRAME = 88;
+const SIDEWAYS = ["left", "right"];
+const UPRIGHT = ["up", "down"];
 
 export class ChipMaze extends Drill {
     showInstructions() {
@@ -23,10 +25,6 @@ export class ChipMaze extends Drill {
         this.sparks = [];
         this.trails = this.createLayer("trails");
         this.music = this.playSound("bkg_intro", { loop: true, volume: 0.15 });
-    }
-
-    skipInstructions() {
-        this.startGame();
     }
 
     createLayer(name) {
@@ -56,61 +54,71 @@ export class ChipMaze extends Drill {
         this.display.setMask(this.iris);
     }
 
-    attachToCell(name, { x, y }, layer = this.display) {
+    attachToCell(name, x, y, layer) {
         return this.attach(name, x * CELL, y * CELL, layer);
     }
 
     drawMaze() {
-        const { charger, chips, hazards, lock, key } = this.maze;
+        const maze = this.maze;
         this.drawCells(this.createLayer("paths"));
-        this.chips = chips.map((spot) => this.createChip(spot));
-        this.charger = this.attachToCell("lib_charger_anim", { x: charger.x - 1, y: charger.y - 1 });
+        this.chips = [];
+        for(const spot of maze.chips) {
+            this.chips.push(this.createChip(spot.x, spot.y));
+        }
+
+        this.charger = this.attachToCell("lib_charger_anim", maze.charger.x - 1, maze.charger.y - 1, this.display);
         this.charger.gotoAndPlay("power_up");
         this.trails = this.createLayer("trails");
-        this.lock = this.attachToCell("lib_lock_anim", { x: lock.x - 1, y: lock.y });
+        this.lock = this.attachToCell("lib_lock_anim", maze.lock.x - 1, maze.lock.y, this.display);
         this.lock.gotoAndStop("normal");
-        this.key = this.attachToCell("lib_key_anim", key);
+        this.key = this.attachToCell("lib_key_anim", maze.key.x, maze.key.y, this.display);
         this.key.gotoAndStop("normal");
-        this.player = this.attachToCell("lib_player_anim", charger);
+        this.player = this.attachToCell("lib_player_anim", maze.charger.x, maze.charger.y, this.display);
         this.player.gotoAndPlay("normal");
 
-        const dealHazard = createDeck(Object.keys(drillData.chipMaze.hazards));
-        this.hazards = hazards.map((spot) => this.createHazard(spot, dealHazard()));
+        const dealHazard = createDeck(Object.keys(drillLayouts.chipMaze.hazards));
+        this.hazards = [];
+        for(const spot of maze.hazards) {
+            this.hazards.push(this.createHazard(spot.x, spot.y, dealHazard()));
+        }
     }
 
     drawCells(layer) {
         const dealScenery = createDeck([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
-        for(let spot = 0; spot < COLUMNS * ROWS; spot++) {
-            const x = spot % COLUMNS;
-            const y = Math.floor(spot / COLUMNS);
-            const { walls, obstacle } = this.maze.cells[y][x];
-            if(obstacle === "scenery") {
-                const scenery = this.attachToCell("scenery", { x: x, y: y }, layer);
-                scenery.y += 5;
-                scenery.gotoAndStop(dealScenery());
-            }
-
-            if(obstacle == null && walls < 15) {
-                this.attachToCell("pathways", { x: x, y: y }, layer).gotoAndStop(walls + 1);
+        for(let y = 0; y < ROWS; y++) {
+            for(let x = 0; x < COLUMNS; x++) {
+                this.drawCell(this.maze.cells[y][x], x, y, layer, dealScenery);
             }
         }
     }
 
-    createChip({ x, y }) {
-        const clip = this.attachToCell("lib_chip_anim", { x: x, y: y });
+    drawCell(cell, x, y, layer, dealScenery) {
+        if(cell.obstacle === "scenery") {
+            const scenery = this.attachToCell("scenery", x, y, layer);
+            scenery.y += 5;
+            scenery.gotoAndStop(dealScenery());
+        }
+
+        if(cell.obstacle == null && cell.walls < 15) {
+            this.attachToCell("pathways", x, y, layer).gotoAndStop(cell.walls + 1);
+        }
+    }
+
+    createChip(x, y) {
+        const clip = this.attachToCell("lib_chip_anim", x, y, this.display);
         clip.gotoAndPlay("ambient");
         setEnergy(clip, 1);
 
         return { clip: clip, x: x + 1, y: y + 2, energy: 1, isCharging: false };
     }
 
-    createHazard({ x, y }, name) {
-        const clip = this.attachToCell(name, { x: x - 1, y: y - 1 });
-        const hazard = drillData.chipMaze.hazards[name];
-        clip.y += hazard.offset;
+    createHazard(x, y, name) {
+        const hazardData = drillLayouts.chipMaze.hazards[name];
+        const clip = this.attachToCell(name, x - 1, y - 1, this.display);
+        clip.y += hazardData.offset;
         clip.gotoAndPlay(Math.floor(Math.random() * clip.totalFrames) + 1);
 
-        return { ...hazard, clip: clip, x: x, y: y };
+        return { clip: clip, x: x, y: y, sound: hazardData.sound, soundFrames: hazardData.soundFrames, burns: hazardData.burns };
     }
 
     update() {
@@ -134,7 +142,7 @@ export class ChipMaze extends Drill {
     }
 
     updateInstructions() {
-        const { frame } = this.instructions.child("animation");
+        const frame = this.instructions.child("animation").frame;
         if(frame >= 195 && frame <= 207) {
             this.addSpark(215, 140);
         }
@@ -146,7 +154,7 @@ export class ChipMaze extends Drill {
     }
 
     updatePlayer() {
-        const { player } = this;
+        const player = this.player;
         const cell = { x: Math.floor(player.x / CELL), y: Math.floor(player.y / CELL) };
         const isOnCell = player.x % CELL === 0 && player.y % CELL === 0;
         const canMove = this.iris.frame >= IRIS_OPEN_FRAME;
@@ -166,37 +174,53 @@ export class ChipMaze extends Drill {
         }
     }
 
-    // a new way can only be picked on a cell, turns go before straight on
     movePlayer(cell, isOnCell) {
-        const sideways = ["left", "right"];
-        const upright = ["up", "down"];
-        const straight = this.isSideways ? sideways : upright;
-        const turns = this.isSideways ? upright : sideways;
-        const isOpen = (side) => !hasWall(this.maze, cell.x, cell.y, side);
-        const pressed = (side) => this.isKeyDown(side.toUpperCase());
-        const turn = isOnCell ? turns.find((side) => pressed(side) && isOpen(side)) : null;
-        const side = turn ?? straight.find(pressed);
+        const side = this.pickSide(cell, isOnCell);
         if(isOnCell) {
             this.move = { x: 0, y: 0 };
         }
 
-        if(side != null && (!isOnCell || isOpen(side))) {
+        if(side != null && (!isOnCell || !hasWall(this.maze, cell.x, cell.y, side))) {
             this.move = DIRECTIONS[side];
-            this.isSideways = sideways.includes(side);
+            this.isSideways = side === "left" || side === "right";
         }
 
         this.player.x += this.move.x * 4;
         this.player.y += this.move.y * 4;
     }
 
-    checkKey({ x, y }) {
-        const { key, lock } = this.maze;
-        if(!this.isLocked || x !== key.x || y !== key.y) {
+    pickSide(cell, isOnCell) {
+        const straight = this.isSideways ? SIDEWAYS : UPRIGHT;
+        const turns = this.isSideways ? UPRIGHT : SIDEWAYS;
+        if(isOnCell) {
+            const turn = this.findPressedSide(turns, cell);
+            if(turn != null) {
+                return turn;
+            }
+        }
+
+        return this.findPressedSide(straight, null);
+    }
+
+    findPressedSide(sides, openFrom) {
+        for(const side of sides) {
+            const isOpen = openFrom == null || !hasWall(this.maze, openFrom.x, openFrom.y, side);
+            if(isOpen && this.isKeyDown(side.toUpperCase())) {
+                return side;
+            }
+        }
+
+        return null;
+    }
+
+    checkKey(cell) {
+        const key = this.maze.key;
+        if(!this.isLocked || cell.x !== key.x || cell.y !== key.y) {
             return;
         }
 
         this.isLocked = false;
-        removeWall(this.maze, lock.x, lock.y, "down");
+        removeWall(this.maze, this.maze.lock.x, this.maze.lock.y, "down");
         this.key.gotoAndPlay("unlocked");
         this.playSound("key", { volume: 0.2 });
         this.lock.gotoAndPlay("unlocked");
@@ -208,9 +232,9 @@ export class ChipMaze extends Drill {
         setEnergy(this.player, Math.round(this.energy));
     }
 
-    checkCharger({ x, y }) {
-        const { charger } = this.maze;
-        const isCharging = x === charger.x && y === charger.y;
+    checkCharger(cell) {
+        const charger = this.maze.charger;
+        const isCharging = cell.x === charger.x && cell.y === charger.y;
         if(isCharging && !this.isCharging) {
             this.charger.gotoAndPlay("power_up");
             this.playSound("charger", { volume: 0.3 });
@@ -227,9 +251,13 @@ export class ChipMaze extends Drill {
         }
     }
 
-    checkChips({ x, y }) {
-        for(const chip of this.chips.filter(({ energy }) => energy < MAX_ENERGY)) {
-            const canCharge = x === chip.x && y === chip.y && this.energy > 1;
+    checkChips(cell) {
+        for(const chip of this.chips) {
+            if(chip.energy >= MAX_ENERGY) {
+                continue;
+            }
+
+            const canCharge = cell.x === chip.x && cell.y === chip.y && this.energy > 1;
             if(canCharge) {
                 this.chargeChip(chip);
                 continue;
@@ -296,10 +324,10 @@ export class ChipMaze extends Drill {
 
     playHazardSounds(cell) {
         const hearingDistance = 3.5;
-        for(const { clip, x, y, sound, soundFrames } of this.hazards) {
-            const closeness = hearingDistance - Phaser.Math.Distance.Between(x, y, cell.x, cell.y);
-            if(closeness >= 0 && soundFrames.includes(clip.frame)) {
-                this.playSound(sound, { volume: 0.05 + closeness / hearingDistance * 0.3 });
+        for(const hazard of this.hazards) {
+            const closeness = hearingDistance - Phaser.Math.Distance.Between(hazard.x, hazard.y, cell.x, cell.y);
+            if(closeness >= 0 && hazard.soundFrames.includes(hazard.clip.frame)) {
+                this.playSound(hazard.sound, { volume: 0.05 + closeness / hearingDistance * 0.3 });
             }
         }
     }
@@ -319,9 +347,18 @@ export class ChipMaze extends Drill {
     }
 
     updateShake() {
-        const shift = () => this.shaking === 0 ? 0 : Math.floor((Math.random() - 0.5) * this.shaking);
-        this.display.setPosition(shift(), TOP + shift());
+        const x = this.getShakeOffset();
+        const y = this.getShakeOffset();
+        this.display.setPosition(x, TOP + y);
         this.shaking = Math.max(this.shaking - 1, 0);
+    }
+
+    getShakeOffset() {
+        if(this.shaking === 0) {
+            return 0;
+        }
+
+        return Math.floor((Math.random() - 0.5) * this.shaking);
     }
 
     addSpark(x, y) {
@@ -345,13 +382,17 @@ export class ChipMaze extends Drill {
             spark.frame += spark.frameSpeed;
         }
 
-        this.sparks = this.sparks.filter(({ frame }) => frame < 8);
-        for(const { x, y, frame } of this.sparks) {
-            this.drawSpark(x, y, Math.floor(frame));
+        for(let i = this.sparks.length - 1; i >= 0; i--) {
+            if(this.sparks[i].frame >= 8) {
+                this.sparks.splice(i, 1);
+            }
+        }
+
+        for(const spark of this.sparks) {
+            this.drawSpark(spark.x, spark.y, Math.floor(spark.frame));
         }
     }
 
-    // sparks leave a fading trail behind
     drawSpark(x, y, frame) {
         const picture = this.attach("spark", x, y, this.trails);
         picture.gotoAndStop(frame);
@@ -368,14 +409,24 @@ function setEnergy(clip, energy) {
     clip.child("energy.level").scaleY = energy / 11;
 }
 
-function isBurning({ clip, x, y, burns }, cell) {
-    const isOn = ([start, end]) => clip.frame >= start && clip.frame <= end;
-    const side = Object.keys(burns).find((name) => isOn(burns[name]));
+function getBurningSide(hazard) {
+    for(const side of Object.keys(hazard.burns)) {
+        const frames = hazard.burns[side];
+        if(hazard.clip.frame >= frames.from && hazard.clip.frame <= frames.to) {
+            return side;
+        }
+    }
+
+    return null;
+}
+
+function isBurning(hazard, cell) {
+    const side = getBurningSide(hazard);
     if(side == null) {
         return false;
     }
 
     const direction = DIRECTIONS[side];
 
-    return cell.x === x + direction.x && cell.y === y + direction.y;
+    return cell.x === hazard.x + direction.x && cell.y === hazard.y + direction.y;
 }

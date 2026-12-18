@@ -107,7 +107,7 @@ export function sharkDistance(scene, name) {
     const shark = find(scene, name);
     const hook = find(scene, "hook");
     const gap = distance(shark.matrix[4], shark.matrix[5], hook.matrix[4], hook.matrix[5]);
-    if(gap < scene.ui.rules.sharkRange && !scene.gameState.lineisCut) {
+    if(gap < 150 && !scene.gameState.lineisCut) {
         shark?.gotoAndStop(2);
         return;
     }
@@ -158,10 +158,9 @@ function oneupHit(scene) {
     const state = scene.gameState;
     const oneup = find(scene, "oneup");
     const hook = find(scene, "hook");
-    const fade = scene.ui.rules.oneupFade;
     let alpha = Math.round(oneup.alpha * 100);
     if(hitTest(oneup?.child("obj.hotspot"), hook?.child("hotspot")) && alpha === 100 && hook.frame < 50) {
-        alpha -= fade;
+        alpha -= 10;
         state.lives++;
         setText(find(scene, "lives_mc"), "lives", String(state.lives));
         showOneupText(scene);
@@ -169,10 +168,10 @@ function oneupHit(scene) {
     }
 
     if(alpha < 100) {
-        alpha -= fade;
+        alpha -= 10;
     }
 
-    if(alpha < fade) {
+    if(alpha < 10) {
         oneup?.gotoAndStop(1);
         alpha = 100;
     }
@@ -182,10 +181,9 @@ function oneupHit(scene) {
 
 function showOneupText(scene) {
     const oneupText = find(scene, "oneupText");
-    const position = scene.ui.rules.oneupText;
     setText(oneupText, "mc.label", getLocaleText("ingame_1UP"));
-    oneupText?.setX(position.x);
-    oneupText?.setY(position.y);
+    oneupText?.setX(367);
+    oneupText?.setY(330);
     oneupText?.play();
 }
 
@@ -206,7 +204,7 @@ export function bigFishHit(scene) {
 function addFish(scene, color) {
     const state = scene.gameState;
     const icebox = find(scene, "icebox");
-    const full = state.currentFish === scene.ui.rules.iceboxSteps[state.iceboxArrayPos];
+    const full = state.currentFish === [6, 8, 6, 16, 18][state.iceboxArrayPos];
     state.currentFish = full ? 1 : state.currentFish + 1;
     if(full) {
         state.iceboxArrayPos++;

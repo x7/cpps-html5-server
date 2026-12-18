@@ -1,5 +1,4 @@
 import Phaser from "phaser";
-import uiData from "../../../gamedata/games/cartsurfer/ui.json";
 
 export const LAST_POINT_FRAME = 17;
 
@@ -16,8 +15,6 @@ const CART_STATES = [
 const POINT_START = 3;
 const POINT_GROWN = 7;
 const NO_CHANGE = [1, 0, 0, 1, 0, 0];
-
-const { messages } = uiData;
 
 export function getTrackItems({ gameState, trackData }) {
     return trackData.game[TRACKS.indexOf(gameState.track)];
@@ -137,6 +134,7 @@ function tintPiece(image, { isBody, fill }, bodyColor) {
     if(!isBody && fill == null) {
         image.clearTint();
         image.setTintMode(Phaser.TintModes.MULTIPLY);
+
         return;
     }
 
@@ -158,11 +156,11 @@ function drawHud({ lifeIcons, pointBox, restartBox }, { lives, pointFrame, messa
     pointBox.setVisible(pointFrame >= POINT_START);
     if(pointBox.visible) {
         const { rise, scale } = getPointPose(pointFrame);
-        pointBox.setPosition(uiData.point.x, uiData.point.y - rise);
+        pointBox.setPosition(746.9, 261.4 - rise);
         pointBox.setScale(scale);
     }
 
-    restartBox.setVisible(messageFrame >= messages.readyFrame && messageFrame < messages.endFrame);
+    restartBox.setVisible(messageFrame >= 50 && messageFrame < 71);
     if(restartBox.visible) {
         restartBox.setScale(getMessageScale(messageFrame));
     }

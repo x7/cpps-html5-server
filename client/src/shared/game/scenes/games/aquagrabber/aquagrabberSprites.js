@@ -1,7 +1,7 @@
 import { getLocaleText, getTextWidth, hitTestPoint } from "../movie/moviePlayer.js";
-import { STAMPS, clawPoint, emitterFrame, getDistance, getGame, subGap, tileLink } from "./aquagrabberHelper.js";
-import { tileMap } from "./aquagrabberMap.js";
-import { updateFloodGraphics } from "./aquagrabberSub.js";
+import { STAMPS, clawPoint, emitterFrame, getDistance, getGame, hasSub, subGap, updateFloodGraphics } from "./aquagrabberHelper.js";
+import { LEVELS } from "./aquagrabberLevels.js";
+import { isSand, linkAt } from "./aquagrabberMap.js";
 
 function clamWatersBubble(clip, bubble, resetSpeed) {
     const bubbleVars = bubble.vars;
@@ -34,75 +34,79 @@ function sodaSeasBubble(clip, bubble, timeout2) {
     });
 }
 
-function generateBubble(clip, place) {
+function blowBubble(clip, isSoda, fromHidden) {
     const game = getGame(clip);
     game.bubbleN = game.bubbleN < 20 ? game.bubbleN + 1 : 1;
     const bubble = clip.parent.attach("bubble", "bubble" + game.bubbleN, 200 + game.bubbleN);
-    place(bubble);
+    if(isSoda) {
+        sodaSeasBubble(clip, bubble, fromHidden ? 230 : 240);
+    }
+
+    if(!isSoda) {
+        clamWatersBubble(clip, bubble, fromHidden);
+    }
+
     clip.vars.bubbleCount = 0;
     bubble.vars.thread = game.thread;
 }
 
 function nearSub(clip) {
     const game = getGame(clip);
-    if(game.thread != 5 || game.mc().child("sub") == null) {
+    if(game.thread != 5 || !hasSub(game)) {
         return NaN;
     }
 
     return subGap(game, clip.x, clip.y).dist;
 }
 
-function countBubbles(clip, ready) {
+function bubbleTimerDone(clip) {
     const vars = clip.vars;
     if(vars.bubbleCount < 240) {
         vars.bubbleCount++;
-        return;
+        return false;
     }
 
-    const mcVars = clip.parent.vars;
-    mcVars.bubbleN = mcVars.bubbleN < 20 ? mcVars.bubbleN + 1 : 1;
-    ready();
+    const worldVars = clip.parent.vars;
+    worldVars.bubbleN = worldVars.bubbleN < 20 ? worldVars.bubbleN + 1 : 1;
+
+    return true;
 }
 
-function waiting(place) {
-    return (clip) => {
-        clip.stop();
-        clip.vars.generateBubble = () => generateBubble(clip, (bubble) => place(clip, bubble, 1));
-        clip.onEnterFrame = () => {
-            if(nearSub(clip) > 600) {
-                clip.gotoAndStop("hide");
-            }
+function craterWaiting(clip, isSoda) {
+    clip.stop();
+    clip.vars.generateBubble = () => blowBubble(clip, isSoda, false);
+    clip.onEnterFrame = () => {
+        if(nearSub(clip) > 600) {
+            clip.gotoAndStop("hide");
+        }
 
-            countBubbles(clip, () => clip.gotoAndStop("bubble"));
-        };
+        if(bubbleTimerDone(clip)) {
+            clip.gotoAndStop("bubble");
+        }
     };
 }
 
-function hidden(place) {
-    return (clip) => {
-        clip.stop();
-        const blow = () => generateBubble(clip, (bubble) => place(clip, bubble, 2));
-        clip.vars.generateBubble = blow;
-        clip.onEnterFrame = () => {
-            if(nearSub(clip) < 600) {
-                clip.gotoAndStop("still");
-            }
+function craterHidden(clip, isSoda) {
+    clip.stop();
+    clip.vars.generateBubble = () => blowBubble(clip, isSoda, true);
+    clip.onEnterFrame = () => {
+        if(nearSub(clip) < 600) {
+            clip.gotoAndStop("still");
+        }
 
-            countBubbles(clip, blow);
-        };
-        clip.vars.bubbleCount = 0;
+        if(bubbleTimerDone(clip)) {
+            blowBubble(clip, isSoda, true);
+        }
     };
+    clip.vars.bubbleCount = 0;
 }
 
 function startCount(clip) {
     clip.vars.bubbleCount = 0;
 }
 
-const clamPlace = (clip, bubble, frame) => clamWatersBubble(clip, bubble, frame == 2);
-const sodaPlace = (clip, bubble, frame) => sodaSeasBubble(clip, bubble, frame == 2 ? 230 : 240);
-
 function geyserBubble(clip) {
-    const bubble = clip.parent?.attach("bubble", "bubble121", 121);
+    const bubble = clip.parent.attach("bubble", "bubble121", 121);
     bubble.x = clip.x;
     bubble.y = clip.y + 100;
     clip.vars.bubbleCount = 0;
@@ -139,18 +143,18 @@ function geyserHidden(clip) {
 }
 
 function geyserDone(clip) {
-    if(clip.parent.parent?.child("bubble121")?.y === undefined) {
-        clip.parent?.gotoAndStop("still");
+    if(clip.parent.parent.child("bubble121") == null) {
+        clip.parent.gotoAndStop("still");
     }
 }
 
 export const CRATER_FRAMES = {
     "crater:1": startCount,
-    "crater:2": waiting(clamPlace),
-    "crater:4": hidden(clamPlace),
+    "crater:2": (clip) => craterWaiting(clip, false),
+    "crater:4": (clip) => craterHidden(clip, false),
     "crater2:1": startCount,
-    "crater2:2": waiting(sodaPlace),
-    "crater2:4": hidden(sodaPlace),
+    "crater2:2": (clip) => craterWaiting(clip, true),
+    "crater2:4": (clip) => craterHidden(clip, true),
     "crater2b:1": startCount,
     "crater2b:2": geyserWaiting,
     "crater2b:3": (clip) => {
@@ -162,20 +166,13 @@ export const CRATER_FRAMES = {
     "craterBubbles:19": geyserDone
 };
 
-function linkUnder(game, world, x, y, round) {
-    return tileLink(tileMap(world), round((y + 30) / game.tileSize), round(x / game.tileSize));
-}
-
-function isSand(link) {
-    return link > 1 && link < 600;
-}
-
 function tinyBubbleHit(clip, vars, game, world) {
     const sub = world.child("sub");
-    const link = linkUnder(game, world, clip.x, clip.y, Math.floor);
+    const link = linkAt(world, clip.x, clip.y + 30, Math.floor);
     if(isSand(link) || sub == null) {
         vars.hitAble = false;
         clip.gotoAndStop("pop");
+
         return;
     }
 
@@ -183,6 +180,7 @@ function tinyBubbleHit(clip, vars, game, world) {
     if(distance > 500) {
         vars.hitAble = false;
         clip.gotoAndStop("pop");
+
         return;
     }
 
@@ -191,6 +189,7 @@ function tinyBubbleHit(clip, vars, game, world) {
         vars.hitAble = false;
         game.addSFX("sndReplenishAir", 1, 100);
         clip.gotoAndStop("pop");
+
         return;
     }
 
@@ -251,6 +250,7 @@ function bubbleTiming(clip, vars, game) {
     if(vars.currentTime == vars.timeout2) {
         vars.speedY = -10;
         vars.speedX = vars.direction2;
+
         return;
     }
 
@@ -309,7 +309,7 @@ function bubbleHit(clip, vars, game, world) {
         clip.gotoAndStop("hide");
     }
 
-    if(isSand(linkUnder(game, world, clip.x, clip.y, Math.trunc))) {
+    if(isSand(linkAt(world, clip.x, clip.y + 30))) {
         popBubble(clip, vars);
     }
 }
@@ -350,14 +350,15 @@ function bubbleStart(clip) {
 
     vars.hitAble = true;
     if(game.helperOver == false) {
-        game.bubbleFound(clip);
+        game.foundBubble3 = game.foundBubble2;
+        game.foundBubble2 = game.foundBubble1;
+        game.foundBubble1 = clip;
     }
 }
 
 function podTick(clip) {
     const vars = clip.vars;
-    const game = getGame(clip);
-    const link = tileLink(tileMap(clip.parent), Math.floor((clip.y + 100) / game.tileSize), Math.floor(clip.x / game.tileSize));
+    const link = linkAt(clip.parent, clip.x, clip.y + 100, Math.floor);
     vars.speedY += isSand(link) ? 0.4 : -0.8;
     vars.speedX *= 0.9;
     clip.x += vars.speedX;
@@ -367,7 +368,7 @@ function podTick(clip) {
 
 function smallItemTick(clip) {
     const game = getGame(clip);
-    const sub = game.mc()?.child("sub");
+    const sub = game.mc().child("sub");
     if(game.pickupSmall != true || sub?.child("arm") == null) {
         return;
     }
@@ -410,33 +411,13 @@ function popupResize(clip) {
     clip.child("baseEnd").x += number;
 }
 
-const CLAM_WATERS_STAMPS = {
-    main: STAMPS.clamSuccess,
-    noSub: STAMPS.clamMaster,
-    timeTrial: STAMPS.clamTimer,
-    compressed: STAMPS.clamCompress,
-    compressedNoSub: STAMPS.clamPressure
-};
-
-const SODA_SEAS_STAMPS = {
-    main: STAMPS.sodaSuccess,
-    noSub: STAMPS.sodaMaster,
-    timeTrial: STAMPS.sodaTimer,
-    compressed: STAMPS.sodaCompress,
-    compressedNoSub: STAMPS.sodaPressure
-};
-
-function levelStamp(game, key) {
-    const stamps = game.levelNum == 1 ? CLAM_WATERS_STAMPS : SODA_SEAS_STAMPS;
-    game.detectAchievement(stamps[key]);
-}
-
 function scoreChallenges(game) {
     const level = "l" + game.levelNum;
     const mode = game[level + "challengeMode"];
+    const stamps = LEVELS[game.levelNum].stamps;
     if(game.mainTreasureFound == true) {
         game[level + "s1"] = true;
-        levelStamp(game, "main");
+        game.detectAchievement(stamps.complete);
     }
 
     if(game.completeC2 == true) {
@@ -449,19 +430,19 @@ function scoreChallenges(game) {
 
     if(game.completeC3 == true) {
         game[level + "s3"] = true;
-        levelStamp(game, "noSub");
+        game.detectAchievement(stamps.noSubsLost);
     }
 
     if(mode == 4 && game.completeC4 > 0) {
         game[level + "s4"] = true;
-        levelStamp(game, "timeTrial");
+        game.detectAchievement(stamps.timeTrial);
     }
 
     if(mode == 5) {
         game[level + "s5"] = true;
-        levelStamp(game, "compressed");
+        game.detectAchievement(stamps.compressed);
         if(game.completeC3 == true) {
-            levelStamp(game, "compressedNoSub");
+            game.detectAchievement(stamps.compressedNoSubsLost);
         }
     }
 }
@@ -486,13 +467,21 @@ function allPartsFound(clip) {
     game.lives++;
     scoreChallenges(game);
     unlockChallenges(game);
-    clip.parent?.gotoAndStop("levelSelect");
+    clip.parent.gotoAndStop("levelSelect");
     clip.remove();
 }
 
 function endPenguin(clip) {
     const coins = getGame(clip).coins;
-    const frame = coins > 100 ? 3 : coins > 0 ? 2 : 1;
+    let frame = 1;
+    if(coins > 100) {
+        frame = 3;
+    }
+
+    if(coins > 0 && coins <= 100) {
+        frame = 2;
+    }
+
     clip.child("penguin")?.gotoAndStop(frame);
 }
 

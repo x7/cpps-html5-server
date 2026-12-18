@@ -1,41 +1,27 @@
 import { random } from "../movie/moviePlayer.js";
 import { bubblesTick, bumpPuffy, crabbyDone, crabbyHidden, crabbyTakes, crabbyTick, dotTick, grandHidden, grandTick, orbitPuffies, pileHidden, pileTick, puffyHidden, puffyTick } from "./aquagrabberCreatures.js";
 import { baitHidden, baitTick, fluffyHidden, fluffyPart, fluffySwim, mulletHidden, mulletPart, mulletRunAway, mulletSwim, wormPart } from "./aquagrabberFish.js";
-import { angleTo, getDistance, getGame, hasSub, hitNet, inView, onScreen, partStart, subGap } from "./aquagrabberHelper.js";
+import { angleTo, collectPart, getDistance, getGame, hasSub, inView, onScreen, startPart, startTick, subGap } from "./aquagrabberHelper.js";
 
-const PLANT_PUSH = {
-    up: (game, angle) => {
-        game.speedY = Math.min(Math.sin(angle) * 7, -5);
-    },
-    down: (game, angle) => {
-        game.speedY = Math.max(Math.sin(angle) * 7, 5);
-    },
-    left: (game, angle) => {
-        game.speedX = Math.min(Math.cos(angle) * 7, -5);
-    },
-    right: (game, angle) => {
-        game.speedX = Math.max(Math.cos(angle) * 7, 5);
+function settleScale(clip, vars, scaleName, wobbleName) {
+    const scale = clip[scaleName];
+    if(scale > 1.01) {
+        vars[wobbleName] -= 2;
+        return;
     }
-};
+
+    if(scale < 0.99) {
+        vars[wobbleName] += 2;
+        return;
+    }
+
+    vars[wobbleName] = 0;
+    clip[scaleName] = 1;
+}
 
 function wobblePlant(clip, vars) {
-    const settle = (axis, wobble) => {
-        const scale = clip[axis];
-        if(scale > 1.01) {
-            vars[wobble] -= 2;
-            return;
-        }
-
-        if(scale < 0.99) {
-            vars[wobble] += 2;
-            return;
-        }
-
-        vars[wobble] = 0;
-        clip[axis] = 1;
-    };
-    settle("scaleX", "wobbleX");
-    settle("scaleY", "wobbleY");
+    settleScale(clip, vars, "scaleX", "wobbleX");
+    settleScale(clip, vars, "scaleY", "wobbleY");
     if(clip.scaleY == 1 && clip.scaleX == 1) {
         vars.wobble = false;
         return;
@@ -67,7 +53,7 @@ function plantNear(clip, vars, game) {
     }
 
     const art = clip.child("art");
-    art?.vars.specificBehavior?.();
+    art.vars.specificBehavior?.();
     art.child("art").gotoAndStop(vars.stateN);
 }
 
@@ -83,20 +69,35 @@ function plantTick(clip) {
     }
 }
 
+function pushSubAway(game, direct, angle) {
+    if(direct == "up") {
+        game.speedY = Math.min(Math.sin(angle) * 7, -5);
+        return;
+    }
+
+    if(direct == "down") {
+        game.speedY = Math.max(Math.sin(angle) * 7, 5);
+        return;
+    }
+
+    if(direct == "left") {
+        game.speedX = Math.min(Math.cos(angle) * 7, -5);
+        return;
+    }
+
+    if(direct == "right") {
+        game.speedX = Math.max(Math.cos(angle) * 7, 5);
+        return;
+    }
+
+    game.speedX = Math.cos(angle) * 7;
+    game.speedY = Math.sin(angle) * 7;
+}
+
 function bouncePlant(clip) {
     const vars = clip.vars;
     const game = getGame(clip);
-    const angle = angleTo(vars.thisx, vars.thisy, vars.subx, vars.suby);
-    const push = PLANT_PUSH[vars.direct];
-    if(push != null) {
-        push(game, angle);
-    }
-
-    if(push == null) {
-        game.speedX = Math.cos(angle) * 7;
-        game.speedY = Math.sin(angle) * 7;
-    }
-
+    pushSubAway(game, vars.direct, angleTo(vars.thisx, vars.thisy, vars.subx, vars.suby));
     if(vars.wobble != false || vars.hardEmpact != true) {
         return;
     }
@@ -139,66 +140,95 @@ function plantHidden(clip) {
     }
 }
 
-const DOOR_SIDES = {
-    6: { radius: 100, direct: "up", side: (sub, plant) => sub.y > plant.y - 50, hard: (game) => game.speedY > 1 },
-    7: { radius: 180, direct: "right", side: (sub, plant) => sub.x < plant.x + 100, hard: (game) => game.speedX < -1 },
-    8: { radius: 140, direct: "left", side: (sub, plant) => sub.x > plant.x - 50, hard: (game) => game.speedX > 1 },
-    9: { radius: 200, direct: "down", side: (sub, plant) => sub.y < plant.y - 20, hard: (game) => game.speedY < -1 }
-};
+function subOnDoorSide(direct, sub, plant) {
+    if(direct == "up") {
+        return sub.y > plant.y - 50;
+    }
 
-function doorFrame(frame) {
-    const door = DOOR_SIDES[frame];
+    if(direct == "right") {
+        return sub.x < plant.x + 100;
+    }
 
-    return (clip) => {
-        clip.vars.myRadius = door.radius;
-        clip.vars.direct = door.direct;
-        clip.vars.specificBehavior = () => {
-            const plant = clip.parent;
-            const game = getGame(clip);
-            const sub = game.mc()?.child("sub");
-            if(!(plant.vars.dist < door.radius) || !door.side(sub, plant) || plant.vars.blocked != true) {
-                return;
-            }
+    if(direct == "left") {
+        return sub.x > plant.x - 50;
+    }
 
-            plant.vars.hardEmpact = door.hard(game);
-            plant.vars.direct = door.direct;
-            plant.vars.bounce();
-            if(door.direct == "down") {
-                sub.y += 10;
-            }
-        };
-    };
+    return sub.y < plant.y - 20;
+}
+
+function hitsDoorHard(direct, game) {
+    if(direct == "up") {
+        return game.speedY > 1;
+    }
+
+    if(direct == "right") {
+        return game.speedX < -1;
+    }
+
+    if(direct == "left") {
+        return game.speedX > 1;
+    }
+
+    return game.speedY < -1;
+}
+
+function pushThroughDoor(clip) {
+    const { myRadius, direct } = clip.vars;
+    const plant = clip.parent;
+    const game = getGame(clip);
+    const sub = game.mc().child("sub");
+    if(!(plant.vars.dist < myRadius) || !subOnDoorSide(direct, sub, plant) || plant.vars.blocked != true) {
+        return;
+    }
+
+    plant.vars.hardEmpact = hitsDoorHard(direct, game);
+    plant.vars.direct = direct;
+    plant.vars.bounce();
+    if(direct == "down") {
+        sub.y += 10;
+    }
+}
+
+function startDoor(clip, radius, direct) {
+    clip.vars.myRadius = radius;
+    clip.vars.direct = direct;
+    clip.vars.specificBehavior = () => pushThroughDoor(clip);
 }
 
 function windyNext(clip, wanted, frame) {
-    const plant = clip.parent?.parent?.parent;
     if(wanted != null && clip.vars.nextPlant != wanted) {
         return;
     }
 
-    const next = getGame(clip).mc()?.child("plantWindy" + (plant?.vars.idN + 1));
+    const plant = clip.parent.parent.parent;
+    const next = getGame(clip).mc().child("plantWindy" + (plant.vars.idN + 1));
     next?.child("art.art")?.gotoAndStop(frame);
 }
 
-function doorBlock(clip, vars, game) {
-    const world = game.mc();
-    const blocked = (name) => world.child(name)?.vars.blocked == true;
-    const near = (x, y) => {
-        vars.dist = getDistance(x, y, clip.x, clip.y);
+function isDoorBlocked(world, name) {
+    return world.child(name)?.vars.blocked == true;
+}
 
-        return vars.dist;
-    };
-    if(vars.motionX > 0 && blocked("door1") && clip.x > 1815 && near(1825, 1765) < 140) {
+function measureDistance(clip, x, y) {
+    clip.vars.dist = getDistance(x, y, clip.x, clip.y);
+
+    return clip.vars.dist;
+}
+
+function bottleHitsDoor(clip) {
+    const vars = clip.vars;
+    const world = getGame(clip).mc();
+    if(vars.motionX > 0 && isDoorBlocked(world, "door1") && clip.x > 1815 && measureDistance(clip, 1825, 1765) < 140) {
         vars.motionX = Math.abs(vars.motionX) * -1;
         vars.pickup = false;
     }
 
-    if(vars.motionX < 0 && blocked("door4") && clip.x < 610 && near(600, 1200) < 140) {
+    if(vars.motionX < 0 && isDoorBlocked(world, "door4") && clip.x < 610 && measureDistance(clip, 600, 1200) < 140) {
         vars.motionX = Math.abs(vars.motionX) * 2;
         vars.pickup = false;
     }
 
-    if(vars.motionY > 0 && blocked("door2") && clip.y > 1970 && near(990, 1970) < 300) {
+    if(vars.motionY > 0 && isDoorBlocked(world, "door2") && clip.y > 1970 && measureDistance(clip, 990, 1970) < 300) {
         vars.motionY = Math.abs(vars.motionX) * -2;
         vars.motionX += random(6) - 3;
         vars.pickup = false;
@@ -206,21 +236,18 @@ function doorBlock(clip, vars, game) {
 }
 
 function bottlePart(clip) {
-    clip.stop();
-    partStart(clip, "pickup_creamsoda", 50, 0.02, false);
+    startPart(clip, "pickup_creamsoda", 50, 0.02, false);
     clip.onEnterFrame = () => {
-        const game = getGame(clip);
-        if(game.thread == 5) {
-            doorBlock(clip, clip.vars, game);
+        if(getGame(clip).thread == 5) {
+            bottleHitsDoor(clip);
         }
     };
 }
 
 function amethystPart(clip) {
-    clip.stop();
-    partStart(clip, "pickup_amethyst", 600, 0.01, true);
+    startPart(clip, "pickup_amethyst", 600, 0.01, true);
     clip.vars.hitNet = () => {
-        hitNet(clip, true);
+        collectPart(clip, true);
         clip.remove();
     };
 }
@@ -233,14 +260,14 @@ function bottleFound(clip) {
     }
 
     const game = getGame(clip);
-    game.bg()?.child("seaGradient.sea")?.gotoAndStop(game.partsFound + 1);
-    const plants = game.mc()?.children.filter(({ name, vars }) => vars.plantType != null && !name.startsWith("plantWindy")) ?? [];
+    game.bg().child("seaGradient.sea").gotoAndStop(game.partsFound + 1);
+    const plants = game.mc().children.filter(({ name, vars }) => vars.plantType != null && !name.startsWith("plantWindy"));
     for(const plant of plants) {
         plant.vars.newStateN = game.partsFound + 1;
         plant.vars.stateN = game.partsFound;
     }
 
-    part?.remove();
+    part.remove();
 }
 
 function trapFrame(clip) {
@@ -251,30 +278,38 @@ function trapFrame(clip) {
     }
 
     part.vars.trapSet = true;
-    const grand = getGame(clip).mc()?.child("creatures.grandpuffy");
-    if(grand != null) {
-        grand.vars.passed = true;
-    }
+    getGame(clip).mc().child("creatures.grandpuffy").vars.passed = true;
 }
 
-const SEA_ZONES = [
-    [(world) => world.y < -2885 && world.y > -4650 && world.x < -850, "underground"],
-    [(world) => world.y < -2150 && world.y > -3530 && world.x > -1144, "undergroundlight"],
-    [(world) => world.y < -1912 && world.y > -2592 && world.x < -1280, "undergrounddark"]
-];
+function seaZone(world) {
+    if(world.y < -2885 && world.y > -4650 && world.x < -850) {
+        return "underground";
+    }
+
+    if(world.y < -2150 && world.y > -3530 && world.x > -1144) {
+        return "undergroundlight";
+    }
+
+    if(world.y < -1912 && world.y > -2592 && world.x < -1280) {
+        return "undergrounddark";
+    }
+
+    return null;
+}
 
 function sodaCaveTick(clip) {
     const game = getGame(clip);
     const sea = game.bg().child("seaGradient.sea");
-    const zone = SEA_ZONES.find(([test]) => test(clip.parent));
+    const zone = seaZone(clip.parent);
     if(zone != null) {
-        sea?.gotoAndStop(zone[1]);
+        sea.gotoAndStop(zone);
         clip.vars.inZone = true;
+
         return;
     }
 
     if(clip.vars.inZone == true) {
-        sea?.gotoAndStop(game.partsFound + 1);
+        sea.gotoAndStop(game.partsFound + 1);
         clip.vars.inZone = false;
     }
 }
@@ -283,20 +318,41 @@ export function startSodaCaveController(clip) {
     clip.onEnterFrame = () => sodaCaveTick(clip);
 }
 
-function withTick(tick, setup) {
-    return (clip) => {
-        clip.stop();
-        setup?.(clip);
-        clip.onEnterFrame = () => tick(clip);
-    };
+export function setupSodaSeas(world) {
+    world.child("shippart7.art").gotoAndStop("hide");
+    world.child("creatures.treasurepile.art").gotoAndStop(100);
+}
+
+function startPuffy(clip) {
+    const vars = clip.vars;
+    clip.stop();
+    vars.bounce = () => bumpPuffy(clip);
+    Object.assign(vars, { startled: false, inflated: false, motionX: 0, motionY: 0 });
+    clip.x = vars.groundX;
+    clip.y = vars.groundY;
+    if(vars.inOrbit == true) {
+        clip.child("puffy").gotoAndStop("orbit");
+    }
+
+    clip.onEnterFrame = () => puffyTick(clip);
+}
+
+function startGrandPuffy(clip) {
+    clip.stop();
+    clip.vars.radius = 0;
+    if(clip.vars.passed != true) {
+        orbitPuffies(clip, "position");
+    }
+
+    clip.onEnterFrame = () => grandTick(clip);
 }
 
 export const SODA_SEAS_FRAMES = {
     "bait:1": (clip) => {
         Object.assign(clip.vars, { isAlive: true, hasWorm: true, wormHasGrip: true, wormMotionY: 0 });
     },
-    "bait:2": withTick(baitTick),
-    "bait:3": withTick(baitHidden),
+    "bait:2": (clip) => startTick(clip, baitTick),
+    "bait:3": (clip) => startTick(clip, baitHidden),
     "crabby:1": (clip) => {
         clip.stop();
         Object.assign(clip.vars, {
@@ -310,54 +366,51 @@ export const SODA_SEAS_FRAMES = {
             crabspeed: 4
         });
     },
-    "crabby:4": withTick(crabbyTick),
-    "crabby:5": withTick(crabbyHidden, (clip) => {
+    "crabby:4": (clip) => startTick(clip, crabbyTick),
+    "crabby:5": (clip) => {
+        clip.stop();
         getGame(clip).cameraLocked = false;
-    }),
+        clip.onEnterFrame = () => crabbyHidden(clip);
+    },
     "crabbyClaw:11": crabbyTakes,
     "crabbyTakes:99": crabbyDone,
     "crabbyLeaves:32": crabbyDone,
     "treasurePile:1": (clip) => {
         clip.vars.mass = 101;
     },
-    "treasurePile:2": withTick(pileTick, (clip) => clip.child("art").gotoAndStop(clip.vars.mass)),
-    "treasurePile:3": withTick(pileHidden),
+    "treasurePile:2": (clip) => {
+        clip.stop();
+        clip.child("art").gotoAndStop(clip.vars.mass);
+        clip.onEnterFrame = () => pileTick(clip);
+    },
+    "treasurePile:3": (clip) => startTick(clip, pileHidden),
     "puffy:1": (clip) => {
         clip.stop();
         Object.assign(clip.vars, { groundX: clip.x, groundY: clip.y, offsetX: 100, offsetY: 100 });
     },
-    "puffy:2": withTick(puffyTick, (clip) => {
-        const vars = clip.vars;
-        vars.bounce = () => bumpPuffy(clip);
-        Object.assign(vars, { startled: false, inflated: false, motionX: 0, motionY: 0 });
-        clip.x = vars.groundX;
-        clip.y = vars.groundY;
-        if(vars.inOrbit == true) {
-            clip.child("puffy").gotoAndStop("orbit");
-        }
-    }),
-    "puffy:3": withTick(puffyHidden),
+    "puffy:2": startPuffy,
+    "puffy:3": (clip) => startTick(clip, puffyHidden),
     "grandpuffy:1": (clip) => {
         clip.stop();
         clip.vars.groundX = clip.x;
         clip.vars.groundY = clip.y;
     },
-    "grandpuffy:2": withTick(grandTick, (clip) => {
-        clip.vars.radius = 0;
-        if(clip.vars.passed != true) {
-            orbitPuffies(clip, "position");
-        }
-    }),
-    "grandpuffy:3": withTick(bubblesTick, (clip) => {
+    "grandpuffy:2": startGrandPuffy,
+    "grandpuffy:3": (clip) => {
+        clip.stop();
         clip.vars.hideBubbles = false;
         clip.vars.dotN = 1;
-    }),
+        clip.onEnterFrame = () => bubblesTick(clip);
+    },
     "grandpuffy:4": (clip) => {
         clip.stop();
         clip.vars.hideBubbles = true;
     },
-    "grandpuffy:5": withTick(grandHidden),
-    "puffyDot:1": withTick((clip) => dotTick(clip, false)),
+    "grandpuffy:5": (clip) => startTick(clip, grandHidden),
+    "puffyDot:1": (clip) => {
+        clip.stop();
+        clip.onEnterFrame = () => dotTick(clip, false);
+    },
     "fluffy2:1": (clip) => {
         Object.assign(clip.vars, {
             isAlive: true,
@@ -371,11 +424,13 @@ export const SODA_SEAS_FRAMES = {
             pickup: false
         });
     },
-    "fluffy2:2": withTick(fluffySwim),
-    "fluffy2:3": withTick(fluffyHidden, (clip) => {
+    "fluffy2:2": (clip) => startTick(clip, fluffySwim),
+    "fluffy2:3": (clip) => {
+        clip.stop();
         getGame(clip).cameraLocked = false;
         clip.vars.dropTime = 100;
-    }),
+        clip.onEnterFrame = () => fluffyHidden(clip);
+    },
     "fluffyTurn:18": (clip) => {
         clip.parent.parent.scaleX *= -1;
         clip.parent.gotoAndStop("still");
@@ -383,21 +438,23 @@ export const SODA_SEAS_FRAMES = {
     "mullet2:1": (clip) => {
         Object.assign(clip.vars, { offsetX: 100, offsetY: 100, pickup: false });
     },
-    "mullet2:2": withTick(mulletSwim),
-    "mullet2:3": withTick(mulletHidden, (clip) => {
+    "mullet2:2": (clip) => startTick(clip, mulletSwim),
+    "mullet2:3": (clip) => {
+        clip.stop();
         clip.vars.dropTime = 100;
-    }),
-    "mullet2:4": withTick(mulletRunAway),
+        clip.onEnterFrame = () => mulletHidden(clip);
+    },
+    "mullet2:4": (clip) => startTick(clip, mulletRunAway),
     "foilage:1": (clip) => {
         Object.assign(clip.vars, { wobble: false, blocked: true });
         clip.stop();
     },
     "foilage:2": plantStart,
-    "foilage:3": withTick(plantHidden),
-    "plantArt:6": doorFrame(6),
-    "plantArt:7": doorFrame(7),
-    "plantArt:8": doorFrame(8),
-    "plantArt:9": doorFrame(9),
+    "foilage:3": (clip) => startTick(clip, plantHidden),
+    "plantArt:6": (clip) => startDoor(clip, 100, "up"),
+    "plantArt:7": (clip) => startDoor(clip, 180, "right"),
+    "plantArt:8": (clip) => startDoor(clip, 140, "left"),
+    "plantArt:9": (clip) => startDoor(clip, 200, "down"),
     "windyPlant:1": (clip) => {
         clip.vars.nextPlant = random(3) + 1;
     },

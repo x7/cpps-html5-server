@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import movieNames from "../../../gamedata/games/pufflerescue/movieNames.json";
+import symbols from "../../../gamedata/games/pufflerescue/symbols.json";
 import { playMusic, playSound, startMovie, stopAllSounds } from "../movie/movieGameHelper.js";
 import { getLocaleText, random } from "../movie/moviePlayer.js";
 import { followTarget, moveCamera } from "./pufflerescueCamera.js";
@@ -17,7 +17,7 @@ export function startGame(scene, movieHolder) {
         clipEvents: createClipEvents(scene, engine),
         buttons: createButtonActions(scene, engine),
         playSound: (name) => playSound(scene, name)
-    }, { rootVars: scene.gameState, names: movieNames });
+    }, { rootVars: scene.gameState, names: symbols });
 }
 
 export function keyDown(scene) {

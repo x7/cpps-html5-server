@@ -1,11 +1,9 @@
-import uiData from "../../../gamedata/games/cartsurfer/ui.json";
+import mines from "../../../gamedata/games/cartsurfer/mines.json";
 import { checkMoveTime, finishTrick, handleAction, resetStance, showPoints, stopMove } from "./cartsurferMoves.js";
 import { drawGame, getCart, getTrackItems, LAST_POINT_FRAME } from "./cartsurferView.js";
 import { SPACE } from "../keys.js";
 
-const FRAME_DURATION = 1000 / uiData.frameRate;
-
-const { rules, messages } = uiData;
+const FRAME_DURATION = 1000 / 24;
 
 const TRACK_CALLS = {
     nextSeg: enterNextSegment,
@@ -21,10 +19,8 @@ const CART_CALLS = {
 };
 
 export function resetGameState(scene) {
-    const { mines } = uiData;
-
     scene.gameState = {
-        lives: rules.lives,
+        lives: 4,
         score: 0,
         shownScore: 0,
         segments: mines[Math.floor(Math.random() * mines.length)],
@@ -99,10 +95,10 @@ export function setCartState({ gameState }, cartState) {
 
 export function handleKeyDown(scene, { keyCode }) {
     const state = scene.gameState;
-    const isRestartReady = state.messageFrame >= messages.readyFrame && state.messageFrame < messages.restartDoneFrame;
+    const isRestartReady = state.messageFrame >= 50 && state.messageFrame < 65;
     state.heldKeys.add(keyCode);
     if(keyCode === SPACE && isRestartReady) {
-        state.messageFrame = messages.restartDoneFrame;
+        state.messageFrame = 65;
         state.messagePlaying = true;
         startRide(scene);
 
@@ -153,7 +149,7 @@ function crash(scene, cartState) {
 
     state.isListening = false;
     state.isRiding = false;
-    state.messageFrame = messages.restartFrame;
+    state.messageFrame = 20;
     state.messagePlaying = true;
 }
 
@@ -198,11 +194,11 @@ function stopCorner(scene) {
     }
 
     if(ride.move === "grind" || ride.move === "slide") {
-        ride.bonusPoints = rules.cornerBonus;
+        ride.bonusPoints = 10;
         return;
     }
 
-    showPoints(scene, rules.scores.lean);
+    showPoints(scene, 10);
 }
 
 function loopCorner({ gameState }) {
@@ -281,11 +277,11 @@ function playMessages({ gameState }) {
     }
 
     gameState.messageFrame++;
-    if(gameState.messageFrame === messages.waitFrame) {
+    if(gameState.messageFrame === 60) {
         gameState.messagePlaying = false;
     }
 
-    if(gameState.messageFrame >= messages.endFrame) {
+    if(gameState.messageFrame >= 71) {
         gameState.messageFrame = 1;
         gameState.messagePlaying = false;
     }

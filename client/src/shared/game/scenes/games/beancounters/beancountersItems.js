@@ -196,6 +196,7 @@ function updateItem(scene, item) {
     if(canCatch(scene, item, x, y) && catchItem(scene, item)) {
         lowerAirborne(game);
         item.sprite.destroy();
+
         return false;
     }
 
@@ -229,6 +230,7 @@ function catchItem(scene, item) {
         playSound(scene, "sound_beanbagLand", 0.3);
         updateHud(scene);
         updatePenguin(scene);
+
         return true;
     }
 
@@ -241,6 +243,7 @@ function catchItem(scene, item) {
         playSound(scene, "sound_boing", 1);
         playEffect(scene, "oneUp", game.pengX);
         updateHud(scene);
+
         return true;
     }
 
@@ -249,6 +252,7 @@ function catchItem(scene, item) {
         game.shieldActive = true;
         playSound(scene, "sound_powerUpPickUp", 1);
         updatePenguin(scene);
+
         return true;
     }
 
@@ -261,10 +265,11 @@ function hitHazard(scene, item) {
     if(game.shieldActive) {
         playEffect(scene, "poof", game.pengX);
         playSound(scene, "sound_poof", 1);
+
         return;
     }
 
-    game.pengFrame = item.hazard.pengFrame;
+    game.pengFrame = item.hazard.penguinFrame;
     playEffect(scene, "crash", game.pengX);
     playSound(scene, item.hazard.sound, 1);
     playSound(scene, "sound_toonhit", 1);

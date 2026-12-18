@@ -1,6 +1,6 @@
+import { getAwardSpeeches, setButtonText, setPlaceText, showSpeeches } from "../cardjitsu/suitDialogs.js";
 import { playSound, stopMusic } from "../movie/movieGameHelper.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
-import { setButtonText, setPlaceText } from "./fireHelper.js";
 
 const LOADING_SECONDS = 60;
 const ELEMENT_BUTTONS = { btn1: "f", btn2: "s", btn3: "w" };
@@ -165,33 +165,13 @@ export class FireEnding {
     showAward(rank) {
         const items = this.award.child("sensei_art.items_mc");
         items.gotoAndStop(`rank${rank}`);
-        if(rank < FIRE_NINJA_RANK) {
-            this.showSpeeches([getLocaleText(`text_award${rank}`)]);
-            return;
-        }
-
-        for(const gem of ["fire", "water", "snow"]) {
-            items.child(`item_art.amulet_art.gem_${gem}`).gotoAndStop("empty");
-        }
-
-        this.showSpeeches([
-            getLocaleText("text_award5_part1"),
-            getLocaleText("text_award5_part2"),
-            getLocaleText("text_award5_part3").replace("%0", this.game.localPlayer.name)
-        ]);
-    }
-
-    showSpeeches([speech, ...nextSpeeches]) {
-        const isLast = nextSpeeches.length === 0;
-        this.award.child("sensei_art.speech.message").setText(speech);
-        setButtonText(this.award.child("btn_ok_txt"), isLast ? "ui_btn_ok" : "ui_btn_next");
-        this.award.child("btn_ok").onRelease = () => {
-            if(isLast) {
-                this.scene.closeGame();
-                return;
+        if(rank === FIRE_NINJA_RANK) {
+            for(const gem of ["fire", "water", "snow"]) {
+                items.child(`item_art.amulet_art.gem_${gem}`).gotoAndStop("empty");
             }
+        }
 
-            this.showSpeeches(nextSpeeches);
-        };
+        const message = this.award.child("sensei_art.speech.message");
+        showSpeeches(this.award, message, getAwardSpeeches(rank, this.game.localPlayer.name), () => this.scene.closeGame());
     }
 }

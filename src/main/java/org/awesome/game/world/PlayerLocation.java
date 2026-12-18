@@ -4,6 +4,7 @@ import org.awesome.database.operations.OnlineOperations;
 import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.cardjitsu.SenseiVisits;
 import org.awesome.game.cardjitsu.fire.FireManager;
+import org.awesome.game.cardjitsu.water.WaterManager;
 import org.awesome.game.minigames.MinigameManager;
 import org.awesome.game.waddles.WaddleManager;
 
@@ -25,6 +26,10 @@ public class PlayerLocation {
 
         if(FireManager.isPlaying(world, username)) {
             return "fire";
+        }
+
+        if(WaterManager.isPlaying(world, username)) {
+            return "water";
         }
 
         if(WaddleManager.isSledding(world, username)) {

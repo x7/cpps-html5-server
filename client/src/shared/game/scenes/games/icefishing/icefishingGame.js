@@ -1,4 +1,5 @@
-import movieNames from "../../../gamedata/games/icefishing/movieNames.json";
+import levelData from "../../../gamedata/games/icefishing/levels.json";
+import symbols from "../../../gamedata/games/icefishing/symbols.json";
 import { playSound, startMovie } from "../movie/movieGameHelper.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
 import { bigFishHit, crabHit, fishDrop, sharkDistance } from "./icefishingFish.js";
@@ -11,7 +12,7 @@ export function startGame(scene, movieHolder) {
         clipEvents: createClipEvents(scene),
         buttons: createButtonActions(scene),
         playSound: (name) => playSound(scene, name)
-    }, { names: movieNames });
+    }, { names: symbols });
 }
 
 function startNewGame(scene, clip) {
@@ -26,28 +27,27 @@ function startNewGame(scene, clip) {
 
 function showTitle(scene, clip) {
     clip.stop();
-    clip.child("start_screen.logo_title").load(scene.ui.loads.logo_title);
+    clip.child("start_screen.logo_title").load("title");
 }
 
 function showWormCan(scene) {
-    find(scene, "oneup.obj.canOWorms").load(scene.ui.loads.canOWorms);
+    find(scene, "oneup.obj.canOWorms").load("worms");
 }
 
 function startFishing(scene, clip) {
     const state = scene.gameState;
-    const rules = scene.ui.rules;
     clip.stop();
     Object.assign(state, {
         isBigFishCaught: false,
         consecutiveFishCaught: 0,
         hasLostLife: false,
         gameRunning: true,
-        icepoint: rules.icepoint,
+        icepoint: 122,
         hookEmpty: true,
         hookPrevPos: mouseY(scene),
         hookCurrPos: mouseY(scene),
         hookisFalling: false,
-        lives: rules.lives,
+        lives: 3,
         level: 1,
         levelBlock: false,
         fishCaught: 0,
@@ -58,8 +58,8 @@ function startFishing(scene, clip) {
         lineisCut: false,
         timer: getTimer(scene),
         speedTimer: getTimer(scene),
-        speed: rules.speed,
-        lineExtra: state.grayFishMode ? rules.grayLineExtra : 0,
+        speed: 4000,
+        lineExtra: state.grayFishMode ? 35 : 0,
         linesCutByCrab: 0,
         iceboxArrayPos: 0,
         currentFish: 0,
@@ -192,9 +192,6 @@ function hideWithoutGray(scene, clip) {
 }
 
 function createClipEvents(scene) {
-    const rules = scene.ui.rules;
-    const sharkStep = rules.sharkSpeed;
-    const kickerStep = rules.kickerSpeed;
     const grayLoad = { load: (clip) => hideWithoutGray(scene, clip) };
     const bigFishScore = { load: (clip) => setText(clip, "fishNum", menus.getBigFishScore(scene)) };
     const grayBigFishScore = { load: (clip) => setGrayBigFishScore(scene, clip) };
@@ -205,10 +202,10 @@ function createClipEvents(scene) {
         penguin: { enterFrame: () => pengCtrl(scene) },
         iceboxCount: { enterFrame: (clip) => updateIceboxCount(scene, clip) },
         bigFish: { enterFrame: (clip) => watchBigFish(scene, clip) },
-        sharkLeft: { enterFrame: (clip) => moveAcross(scene, clip, "sharkLeft", sharkStep, 1500, -100) },
-        sharkRight: { enterFrame: (clip) => moveAcross(scene, clip, "sharkRight", -sharkStep, -700, 1000) },
-        kickerRight: { enterFrame: (clip) => moveAcross(scene, clip, "kickerRight", -kickerStep, -300, 1000) },
-        kickerLeft: { enterFrame: (clip) => moveAcross(scene, clip, "kickerLeft", kickerStep, 1000, -300) },
+        sharkLeft: { enterFrame: (clip) => moveAcross(scene, clip, "sharkLeft", 12, 1500, -100) },
+        sharkRight: { enterFrame: (clip) => moveAcross(scene, clip, "sharkRight", -12, -700, 1000) },
+        kickerRight: { enterFrame: (clip) => moveAcross(scene, clip, "kickerRight", -4, -300, 1000) },
+        kickerLeft: { enterFrame: (clip) => moveAcross(scene, clip, "kickerLeft", 4, 1000, -300) },
         lineMask: { enterFrame: () => lineMask(scene) },
         gameOver: { load: menus.hideGameOver },
         grayRodParts: grayLoad,
@@ -263,7 +260,7 @@ function createButtonActions(scene) {
         wormCan: { release: () => getWorm(scene, 30) },
         exit: { release: () => menus.exitGame(scene) },
         collectCoins: Object.assign({ release: () => menus.finishGame(scene) }, collect),
-        collectBigFishCoins: Object.assign({ release: () => menus.finishGame(scene, scene.ui.rules.coins.bigFish) }, collect)
+        collectBigFishCoins: Object.assign({ release: () => menus.finishGame(scene, 100) }, collect)
     };
 }
 
@@ -319,17 +316,18 @@ export function distance(x1, y1, x2, y2) {
 
 function engineLoop(scene) {
     const state = scene.gameState;
-    const rules = scene.ui.rules;
-    if(state.fishCaught < rules.maxFish && state.levelBlock === false && state.gameRunning === true) {
+    if(state.fishCaught < 60 && state.levelBlock === false && state.gameRunning === true) {
         gameSpeed(scene);
     }
 
-    for(const tip of rules.levelTips) {
-        endOfLevel(scene, tip.level, tip.fish, getLocaleText(tip.tip));
-    }
+    levelData.levels.forEach((level, index) => {
+        if(level.tip != null) {
+            endOfLevel(scene, index + 1, level.tip.afterFish, getLocaleText(level.tip.text));
+        }
+    });
 
     const bigFish = find(scene, "bigFish");
-    if(state.fishCaught === rules.maxFish && bigFish != null && bigFish.frame === 1) {
+    if(state.fishCaught === 60 && bigFish != null && bigFish.frame === 1) {
         find(scene, "bigFishApproach")?.play();
     }
 }
@@ -350,7 +348,7 @@ function endOfLevel(scene, level, numberOfFish, tip) {
 export function levelUp(scene) {
     const state = scene.gameState;
     state.level++;
-    state.speed -= scene.ui.rules.speedStep;
+    state.speed -= 500;
     state.levelBlock = false;
     find(scene, "puffle").visible = false;
 }
@@ -368,16 +366,16 @@ function gameSpeed(scene) {
 
 function groupChoose(scene) {
     const state = scene.gameState;
-    const range = scene.ui.rules.levelGroups[state.level];
-    if(range == null) {
+    const level = levelData.levels[state.level - 1];
+    if(level == null) {
         return;
     }
 
-    state.groups = Math.floor(Math.random() * (range.last - range.first + 1)) + range.first;
+    state.groups = Math.floor(Math.random() * (level.lastWave - level.firstWave + 1)) + level.firstWave;
 }
 
 function groupPlay(scene) {
-    const group = scene.ui.groups[scene.gameState.groups];
+    const group = levelData.waves[scene.gameState.groups];
     if(group == null) {
         return;
     }
@@ -390,7 +388,7 @@ function groupPlay(scene) {
 function launchAfter(scene, delay, name) {
     const state = scene.gameState;
     const elapsed = state.speedTimer - state.timer;
-    if(elapsed < delay || elapsed > delay + scene.ui.rules.chooseWindow) {
+    if(elapsed < delay || elapsed > delay + 200) {
         return;
     }
 
@@ -407,7 +405,7 @@ function launchAfter(scene, delay, name) {
 function canLaunch(scene, name) {
     const state = scene.gameState;
     if(name === "oneup") {
-        return state.lives < scene.ui.rules.lives;
+        return state.lives < 3;
     }
 
     if(name.startsWith("fin")) {
@@ -419,7 +417,7 @@ function canLaunch(scene, name) {
     }
 
     if(name.startsWith("grayfish")) {
-        return state.fishCaught < scene.ui.rules.grayFishLimit && state.grayFishMode;
+        return state.fishCaught < 56 && state.grayFishMode;
     }
 
     return true;
@@ -432,8 +430,7 @@ function launchKicker(scene, name) {
     }
 
     const kicker = find(scene, name);
-    const range = scene.ui.rules.kickerY;
     kicker.child("obj").gotoAndStop(Math.round(Math.random() + 1));
-    kicker.y = Math.random() * range.spread + range.base;
+    kicker.y = Math.random() * 200 + 235;
     state[`${name}Move`] = true;
 }

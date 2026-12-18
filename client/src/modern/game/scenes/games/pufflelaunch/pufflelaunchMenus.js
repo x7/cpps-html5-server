@@ -1,4 +1,3 @@
-import blueprintTexts from "../../../gamedata/games/pufflelaunch/blueprintTexts.json";
 import { getLocaleText } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
 import { findAngle, findDistance, motionX, motionY } from "./pufflelaunchHelper.js";
 
@@ -216,6 +215,41 @@ export class Menus {
         this.art?.child("areabtns")?.gotoAndStop(locked ? "hide" : "show");
     }
 
+    localizeBlueprint(rewardN) {
+        if(rewardN >= 11) {
+            localize(this.icons, "blueprint.slomotxt", "txt_slomo");
+            localize(this.icons, "art.gamecompletetxt", "txt_gamecomplete");
+            localize(this.icons, "blueprint.besttimetxt", "txt_besttime");
+
+            return;
+        }
+
+        if(rewardN >= 10) {
+            localize(this.icons, "blueprint.dareturbotxt", "txt_dareturbo");
+            localize(this.icons, "blueprint.besttimetxt", "txt_besttime");
+
+            return;
+        }
+
+        if(rewardN >= 7) {
+            localize(this.icons, "blueprint.timetrialtxt", "txt_timetrial");
+            localize(this.icons, "blueprint.theclocktxt", "txt_theclock");
+            localize(this.icons, "blueprint.besttimetxt", "txt_besttime");
+
+            return;
+        }
+
+        if(rewardN >= 4) {
+            localize(this.icons, "blueprint.buildcannonepictxt", "txt_buildcannonepic");
+            localize(this.icons, "blueprint.nextparttxt", "txt_nextpart");
+
+            return;
+        }
+
+        localize(this.icons, "blueprint.buildcannontxt", "txt_buildcannon");
+        localize(this.icons, "blueprint.nextparttxt", "txt_nextpart");
+    }
+
     openRewardPopup() {
         if(this.selectingEnabled !== true) {
             return;
@@ -230,10 +264,7 @@ export class Menus {
 
         this.icons?.child("blueprint")?.gotoAndStop(game.targetRewardN);
         this.rewardPopupOpen = true;
-        const stage = blueprintTexts.find((entry) => game.targetRewardN >= entry.fromReward);
-        for(const [path, id] of Object.entries(stage.texts)) {
-            localize(this.icons, path, id);
-        }
+        this.localizeBlueprint(game.targetRewardN);
 
         const goal = TIME_GOALS[game.targetRewardN];
         if(goal != null) {

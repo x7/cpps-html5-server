@@ -13,7 +13,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public class SenseiVisits {
     private static final Map<String, String> GAMES_BY_ROOM = Map.of(
         WaddleManager.DOJO_ROOM, WaddleManager.CARD,
-        WaddleManager.FIRE_DOJO_ROOM, WaddleManager.FIRE
+        WaddleManager.FIRE_DOJO_ROOM, WaddleManager.FIRE,
+        WaddleManager.WATER_DOJO_ROOM, WaddleManager.WATER
     );
 
     private static final Map<String, Visit> visits = new ConcurrentHashMap<>();

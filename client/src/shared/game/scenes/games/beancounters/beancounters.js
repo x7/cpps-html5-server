@@ -3,11 +3,9 @@ import { ASSET_TYPES } from "../../../assets/assetTypes.js";
 import { BaseScene } from "../../baseScene.js";
 import { addButtonStates } from "../../buttonHelper.js";
 import colorData from "../../../gamedata/games/beancounters/colors.json";
-import levelData from "../../../gamedata/games/beancounters/levels.json";
-import uiData from "../../../gamedata/games/beancounters/ui.json";
-import { addArt, addBanner, addButtonLabel, addHudText, addImage, addInstructionTexts, playSound, throwBag } from "./beancountersHelper.js";
+import { addArt, addBanner, addButtonLabel, addHudText, addImage, addInstruction, playSound, throwBag } from "./beancountersHelper.js";
 import { backAdvPage, nextAdvPage, showAdvPage, showMenu } from "./beancountersHud.js";
-import { startGame, TRUCK_X, updateGame } from "./beancountersGame.js";
+import { newGameState, startGame, TRUCK_X, updateGame } from "./beancountersGame.js";
 import { EFFECTS } from "./beancountersItems.js";
 import { PENGUIN_START_X, PENGUIN_Y } from "./beancountersPenguin.js";
 
@@ -48,16 +46,13 @@ export class BeanCountersScene extends BaseScene {
             });
         }
 
-        for(const sound of uiData.sounds) {
+        for(const sound of ["sound_anvil", "sound_beanbagLand", "sound_beanbagPlace", "sound_boing", "sound_fish", "sound_poof", "sound_powerUpPickUp", "sound_splop", "sound_switch", "sound_toonhit", "sound_truck", "sound_truckReverse", "sound_vase", "music_101"]) {
             this.load.audio(sound, `assets/games/beancounters/${sound}.mp3`);
         }
     }
 
     createContent() {
         this.flights = this.cache.json.get("beancountersFlights");
-
-        const gameText = uiData.text;
-        const styles = uiData.styles;
 
         // beansBlocker
         const beansBlocker = this.add.rectangle(0, 0, 1520, 960, 0x000000, 0.001);
@@ -79,11 +74,11 @@ export class BeanCountersScene extends BaseScene {
 
         // playBtn
         const playButton = addImage(this, normGroup, "play_btn", 1050, 660);
-        addButtonLabel(this, normGroup, playButton, gameText.play);
+        addButtonLabel(this, normGroup, playButton, "PLAY");
 
         // instBtn
         const instButton = addImage(this, normGroup, "inst_btn", 1050, 799);
-        addButtonLabel(this, normGroup, instButton, gameText.instructions);
+        addButtonLabel(this, normGroup, instButton, "INSTRUCTIONS");
 
         // normInstGroup
         const normInstGroup = this.add.container(0, 0);
@@ -102,47 +97,71 @@ export class BeanCountersScene extends BaseScene {
         instMouse.setOrigin(0, 0);
         instMouse.setScale(0.488);
         normInstGroup.add([instHeavyTop, instHeavyBottom, instMouse]);
-        addInstructionTexts(this, normInstGroup, uiData.instructions.normal);
+        addInstruction(this, normInstGroup, 685, 88, 168, "MOVE", "Move penguin to catch bags.");
+        addInstruction(this, normInstGroup, 1345, 88, 168, "TOO HEAVY", "Bags get heavy!\nDon't hold too many.");
+        addInstruction(this, normInstGroup, 655, 504, 584, "DROP OFF BAGS", "Drop off bags at the platform.");
+        addInstruction(this, normInstGroup, 1345, 504, 584, "WATCH OUT", "Careful what you catch!");
 
         // normStartBtn
         const normStartButton = addImage(this, normInstGroup, "norm_start_btn", 1196, 859);
-        addButtonLabel(this, normInstGroup, normStartButton, gameText.start);
+        addButtonLabel(this, normInstGroup, normStartButton, "START");
 
         // advGroup
         const advGroup = this.add.container(0, 0);
 
         // hardBtn
         const hardButton = addImage(this, advGroup, "hard_btn", 1047, 566);
-        addButtonLabel(this, advGroup, hardButton, gameText.hard);
+        addButtonLabel(this, advGroup, hardButton, "HARD");
 
         // expertBtn
         const expertButton = addImage(this, advGroup, "expert_btn", 1047, 690);
-        addButtonLabel(this, advGroup, expertButton, gameText.expert);
+        addButtonLabel(this, advGroup, expertButton, "EXPERT");
 
         // extremeBtn
         const extremeButton = addImage(this, advGroup, "extreme_btn", 1047, 814);
-        addButtonLabel(this, advGroup, extremeButton, gameText.extreme);
+        addButtonLabel(this, advGroup, extremeButton, "EXTREME");
 
         // advInstGroup
         const advInstGroup = this.add.container(0, 0);
 
-        // advPages
-        const advPages = [];
-        for(let i = 0; i < uiData.instructions.advanced.length; i++) {
-            const page = this.add.container(0, 0);
-            addArt(this, page, `adv_screen_${i + 2}`, 208, 0);
-            addInstructionTexts(this, page, uiData.instructions.advanced[i]);
-            advInstGroup.add(page);
-            advPages.push(page);
-        }
+        // advPage1
+        const advPage1 = this.add.container(0, 0);
+        addArt(this, advPage1, "adv_screen_2", 208, 0);
+        addInstruction(this, advPage1, 655, 88, 168, "MOVE", "Move penguin to catch jellybean bags.");
+        addInstruction(this, advPage1, 1345, 88, 168, "TOO HEAVY", "Even jellybeans get heavy! Don't hold too many.");
+        addInstruction(this, advPage1, 655, 504, 584, "MATCH & TOSS", "Throw matching bags on the platform. Toss the wrong color bags back.");
+        addInstruction(this, advPage1, 1345, 504, 584, "WATCH OUT", "Careful what you catch. (Hint: some things help you!)");
+
+        // advPage2
+        const advPage2 = this.add.container(0, 0);
+        addArt(this, advPage2, "adv_screen_3", 208, 0);
+        addInstruction(this, advPage2, 655, 88, 188, "HUE", "Sort bags of jelly beans that have one color called hues.");
+        addInstruction(this, advPage2, 1345, 88, 240, "COMPLEMENTARY COLORS", "Sort bags into complementary colors. These colors are across from each other.");
+
+        // advPage3
+        const advPage3 = this.add.container(0, 0);
+        addArt(this, advPage3, "adv_screen_4", 208, 0);
+        addInstruction(this, advPage3, 655, 88, 240, "ANALOGOUS COLORS", "Sort bags into analogous colors. These colors come in sets of three and are next to each other.");
+        addInstruction(this, advPage3, 1345, 88, 240, "COMPLEMENTARY COLORS", "Sort bags into complementary colors. These colors are across from each other.");
+
+        // advPage4
+        const advPage4 = this.add.container(0, 0);
+        addArt(this, advPage4, "adv_screen_5", 208, 0);
+        addInstruction(this, advPage4, 655, 88, 168, "PRIMARY COLORS", "Sort bags into primary colors. Primary colors are red, yellow and blue.");
+        addInstruction(this, advPage4, 1345, 88, 168, "SECONDARY COLORS", "Sort bags into secondary colors (green, orange and violet). Secondary colors are made by mixing two primary colors.");
+        addInstruction(this, advPage4, 655, 484, 564, "TERTIARY COLORS", "Sort bags into tertiary colors Red-Orange, Blue-Green, Yellow-Orange). Tertiary colors are made by combining a primary color with a secondary color that is not its complementary color.");
+        addInstruction(this, advPage4, 1345, 484, 564, "WARM/COOL COLORS", "Sort bags into warm and cool colors. Warm colors are more like red. Cooler colors are more like blue.");
+
+        advInstGroup.add([advPage1, advPage2, advPage3, advPage4]);
+        const advPages = [advPage1, advPage2, advPage3, advPage4];
 
         // advBackBtn
         const advBackButton = addImage(this, advInstGroup, "adv_back_btn", 70, 861);
-        addButtonLabel(this, advInstGroup, advBackButton, gameText.back);
+        addButtonLabel(this, advInstGroup, advBackButton, "BACK");
 
         // advNextBtn
         const advNextButton = addImage(this, advInstGroup, "adv_next_btn", 1190, 861);
-        const advNextLabel = addButtonLabel(this, advInstGroup, advNextButton, gameText.next);
+        const advNextLabel = addButtonLabel(this, advInstGroup, advNextButton, "NEXT");
 
         // gameGroup
         const gameGroup = this.add.container(0, 0);
@@ -187,6 +206,7 @@ export class BeanCountersScene extends BaseScene {
 
         // returnBag
         const returnBag = addArt(this, gameGroup, "candy_bag_spin_1", 0, 0);
+
         returnBag.visible = false;
 
         // flyingLayer
@@ -210,16 +230,16 @@ export class BeanCountersScene extends BaseScene {
         }
 
         // hud
-        const livesValue = addHudText(this, gameGroup, gameText.lives, 245);
-        const truckValue = addHudText(this, gameGroup, gameText.truck, 530);
-        const scoreValue = addHudText(this, gameGroup, gameText.score, 785);
-        const bagDropsValue = addHudText(this, gameGroup, gameText.bagDrops, 1295);
+        const livesValue = addHudText(this, gameGroup, "LIVES:", 245);
+        const truckValue = addHudText(this, gameGroup, "TRUCK:", 530);
+        const scoreValue = addHudText(this, gameGroup, "SCORE:", 785);
+        const bagDropsValue = addHudText(this, gameGroup, "BAG DROPS:", 1295);
 
         // banners
-        const levelUpText = addBanner(this, gameGroup, 769.2, 292.4, gameText.truckUnloaded);
-        const tryAgainText = addBanner(this, gameGroup, 774.2, 492.4, gameText.tryAgain);
-        const matchColorsText = addBanner(this, gameGroup, 760, 178.5, gameText.matchColors);
-        const gameOverText = addBanner(this, gameGroup, 779.8, 533.1, gameText.gameOver);
+        const levelUpText = addBanner(this, gameGroup, 769.2, 292.4, "TRUCK UNLOADED!!");
+        const tryAgainText = addBanner(this, gameGroup, 774.2, 492.4, "TRY AGAIN...");
+        const matchColorsText = addBanner(this, gameGroup, 760, 178.5, "MATCH COLORS");
+        const gameOverText = addBanner(this, gameGroup, 779.8, 533.1, "GAME OVER");
 
         // youWinGroup
         const youWinGroup = this.add.container(0, 0);
@@ -228,11 +248,11 @@ export class BeanCountersScene extends BaseScene {
         addImage(this, youWinGroup, "youwin_box", 289, 119);
 
         // youWinTitle
-        const youWinTitle = this.add.text(779.8, 220, gameText.congratulations, styles.winTitle);
+        const youWinTitle = this.add.text(779.8, 220, "CONGRATULATIONS!!!", { fontFamily: "Klickclack", fontSize: "70px", color: "#ffffff", stroke: "#003399", strokeThickness: 6 });
         youWinTitle.setOrigin(0.5, 0.5);
 
         // youWinBonus
-        const youWinBonus = this.add.text(779.8, 390, gameText.bonus, styles.winBonus);
+        const youWinBonus = this.add.text(779.8, 390, "All the trucks have been unloaded! You are a perfect employee! You get a 60 coin bonus!", { fontFamily: "cpBurbankSmallBold", fontSize: "36px", color: "#003399", align: "center", wordWrap: { width: 780 } });
         youWinBonus.setOrigin(0.5, 0.5);
         youWinGroup.add([youWinTitle, youWinBonus]);
 
@@ -240,7 +260,7 @@ export class BeanCountersScene extends BaseScene {
         const youwinGetpaidButton = addImage(this, youWinGroup, "youwin_getpaid_btn", 356, 550);
 
         // youWinPaid
-        const youWinPaid = this.add.text(779.8, 595, gameText.getPaid, styles.winPaid);
+        const youWinPaid = this.add.text(779.8, 595, "CLICK HERE to GET PAID!!!", { fontFamily: "Klickclack", fontSize: "48px", color: "#ffffff", stroke: "#003399", strokeThickness: 5 });
         youWinPaid.setOrigin(0.5, 0.5);
         youWinGroup.add(youWinPaid);
 
@@ -381,7 +401,7 @@ export class BeanCountersScene extends BaseScene {
         this.playing = false;
         this.difficulty = 0;
         this.advPage = 0;
-        this.gameState = structuredClone(levelData.startState);
+        this.gameState = newGameState();
         this.music = this.sound.add("music_101", { loop: true, volume: 0.7 });
         this.music.play();
         this.hideWorld();

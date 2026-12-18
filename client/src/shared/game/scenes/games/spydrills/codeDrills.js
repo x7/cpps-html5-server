@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import drillData from "../../../gamedata/games/spydrills/drills.json";
+import drillLayouts from "../../../gamedata/games/spydrills/drillLayouts.json";
 import { Drill } from "./drill.js";
 
 const CODE_LENGTH = 4;
@@ -11,10 +11,6 @@ export class CodeBreak extends Drill {
         this.message.child("startBtn").onRelease = () => this.startGame();
     }
 
-    skipInstructions() {
-        this.startGame();
-    }
-
     startGame() {
         this.message.remove();
         this.playSound("click");
@@ -22,22 +18,39 @@ export class CodeBreak extends Drill {
 
         this.line = 0;
         this.checking = false;
-        this.code = Array.from({ length: CODE_LENGTH }, () => Phaser.Math.Between(2, 5));
-        this.hiddenCode = this.code.map((symbol, index) => this.attach("master_color", 30, getSymbolY(index)));
-        this.lines = Array.from({ length: 7 }, (line, index) => this.createLine(index));
-        this.lines.forEach((line, index) => setBrightness(line, index === 0 ? 1 : 0.8 - index * 0.1));
+        this.statusTimer = null;
+        this.code = [];
+        for(let i = 0; i < CODE_LENGTH; i++) {
+            this.code.push(Phaser.Math.Between(2, 5));
+        }
+
+        this.hiddenCode = [];
+        for(let i = 0; i < CODE_LENGTH; i++) {
+            this.hiddenCode.push(this.attach("master_color", 30, getSymbolY(i)));
+        }
+
+        this.lines = [];
+        for(let i = 0; i < 7; i++) {
+            this.lines.push(this.createLine(i));
+        }
+
+        for(let i = 0; i < this.lines.length; i++) {
+            setBrightness(this.lines[i], i === 0 ? 1 : 0.8 - i * 0.1);
+        }
 
         this.highlight = this.attach("highlight", 60, 30);
         this.highlight.child("check_btn").onRelease = () => this.startCheck();
     }
 
     createLine(lineIndex) {
-        return Array.from({ length: CODE_LENGTH }, (symbol, index) => {
-            const clip = this.attach("color_select", 90 + 60 * lineIndex, getSymbolY(index));
+        const line = [];
+        for(let i = 0; i < CODE_LENGTH; i++) {
+            const clip = this.attach("color_select", 90 + 60 * lineIndex, getSymbolY(i));
             clip.onRelease = () => this.changeSymbol(clip, lineIndex);
+            line.push(clip);
+        }
 
-            return clip;
-        });
+        return line;
     }
 
     changeSymbol(clip, lineIndex) {
@@ -47,7 +60,7 @@ export class CodeBreak extends Drill {
 
         clip.child("indicator").gotoAndStop(1);
         clip.gotoAndStop(clip.frame === 5 ? 2 : clip.frame + 1);
-        if(this.lines[this.line].every(({ frame }) => frame > 1)) {
+        if(findFirstEmpty(this.lines[this.line]) === CODE_LENGTH) {
             this.highlight.gotoAndStop("flash");
         }
     }
@@ -59,21 +72,24 @@ export class CodeBreak extends Drill {
 
         this.checking = true;
         this.playSound("check");
-        this.status.setText("SCANNING...");
+        this.setStatus("SCANNING...");
         this.highlight.gotoAndStop("norm");
         this.after(1000, () => this.checkLine());
     }
 
     checkLine() {
         const line = this.lines[this.line];
-        const firstEmpty = line.findIndex((clip) => clip.frame === 1);
-        this.markSymbols(firstEmpty === -1 ? line : line.slice(0, firstEmpty));
-        if(firstEmpty !== -1) {
-            this.askForSymbols(line.slice(firstEmpty));
+        const firstEmpty = findFirstEmpty(line);
+        for(let i = 0; i < firstEmpty; i++) {
+            line[i].child("indicator").gotoAndStop(line[i].frame === this.code[i] ? 2 : 4);
+        }
+
+        if(firstEmpty < CODE_LENGTH) {
+            this.askForSymbols(line, firstEmpty);
             return;
         }
 
-        if(line.every((clip, index) => clip.frame === this.code[index])) {
+        if(this.countRightSpots(line) === CODE_LENGTH) {
             this.unlock();
             return;
         }
@@ -82,30 +98,40 @@ export class CodeBreak extends Drill {
         this.goToNextLine();
     }
 
-    markSymbols(clips) {
-        clips.forEach((clip, index) => {
-            const isCorrect = clip.frame === this.code[index];
-            clip.child("indicator").gotoAndStop(isCorrect ? 2 : 4);
-        });
+    countRightSpots(line) {
+        let count = 0;
+        for(let i = 0; i < CODE_LENGTH; i++) {
+            if(line[i].frame === this.code[i]) {
+                count++;
+            }
+        }
+
+        return count;
     }
 
-    askForSymbols(clips) {
+    askForSymbols(line, firstEmpty) {
         this.playSound("error");
         this.showStatus("ERROR", 1800);
-        for(const clip of clips) {
-            clip.child("indicator").gotoAndStop("flash");
+        for(let i = firstEmpty; i < CODE_LENGTH; i++) {
+            line[i].child("indicator").gotoAndStop("flash");
         }
 
         this.checking = false;
     }
 
     markWrongSpots(line) {
-        const missed = this.code.filter((symbol, index) => symbol !== line[index].frame);
-        for(const clip of line.filter((symbol, index) => symbol.frame !== this.code[index])) {
-            const index = missed.indexOf(clip.frame);
-            if(index !== -1) {
-                missed.splice(index, 1);
-                clip.child("indicator").gotoAndStop(3);
+        const missed = [];
+        for(let i = 0; i < CODE_LENGTH; i++) {
+            if(line[i].frame !== this.code[i]) {
+                missed.push(this.code[i]);
+            }
+        }
+
+        for(let i = 0; i < CODE_LENGTH; i++) {
+            const missedIndex = missed.indexOf(line[i].frame);
+            if(line[i].frame !== this.code[i] && missedIndex !== -1) {
+                missed.splice(missedIndex, 1);
+                line[i].child("indicator").gotoAndStop(3);
             }
         }
     }
@@ -120,19 +146,35 @@ export class CodeBreak extends Drill {
         }
 
         this.playSound("fail");
-        this.lines.slice(this.line).forEach((line, index) => setBrightness(line, index === 0 ? 1 : 0.7 - index * 0.1));
-        this.tween(this.highlight, { x: this.highlight.x + 60 }, 0.6);
+        for(let i = this.line; i < this.lines.length; i++) {
+            const step = i - this.line;
+            setBrightness(this.lines[i], step === 0 ? 1 : 0.7 - step * 0.1);
+        }
+
+        this.tween(this.highlight, { x: this.highlight.x + 60 }, 0.6, Phaser.Math.Easing.Expo.Out, null);
         this.checking = false;
     }
 
-    showStatus(text, time) {
+    setStatus(text) {
+        if(this.statusTimer != null) {
+            this.statusTimer.stopped = true;
+            this.statusTimer = null;
+        }
+
         this.status.setText(text);
-        this.after(time, () => this.status.setText("ENTER SYMBOLS"));
+    }
+
+    showStatus(text, time) {
+        this.setStatus(text);
+        this.statusTimer = this.after(time, () => this.setStatus("ENTER SYMBOLS"));
     }
 
     unlock() {
-        this.status.setText("CODE CONFIRMED");
-        this.lines.forEach((line, index) => setBrightness(line, index === this.line ? 1 : 0.3));
+        this.setStatus("CODE CONFIRMED");
+        for(let i = 0; i < this.lines.length; i++) {
+            setBrightness(this.lines[i], i === this.line ? 1 : 0.3);
+        }
+
         this.revealSymbol(0);
     }
 
@@ -148,6 +190,16 @@ export class CodeBreak extends Drill {
         this.playSound("pop");
         this.after(5 * this.tickTime, () => this.revealSymbol(index + 1));
     }
+}
+
+function findFirstEmpty(line) {
+    for(let i = 0; i < line.length; i++) {
+        if(line[i].frame === 1) {
+            return i;
+        }
+    }
+
+    return line.length;
 }
 
 function getSymbolY(index) {
@@ -169,10 +221,6 @@ export class CodeDecrypt extends Drill {
         this.round = 0;
         this.instructions = this.attach("lib_screen_instruction");
         this.attach("lib_btn_engage_holder", 315, 232.4, this.instructions).child("button").onRelease = () => this.startGame();
-    }
-
-    skipInstructions() {
-        this.startGame();
     }
 
     startGame() {
@@ -199,50 +247,49 @@ export class CodeDecrypt extends Drill {
         const wrongShapes = getWrongShapes(shapes, master);
         const match = Math.floor(Math.random() * CARDS);
         this.showMaster(master);
-        this.cards = Array.from({ length: CARDS }, (card, index) => {
-            const shape = index === match ? master : Phaser.Utils.Array.GetRandom(wrongShapes);
-
-            return this.createCard(index, shape, index === match);
-        });
+        this.cards = [];
+        for(let i = 0; i < CARDS; i++) {
+            const shape = i === match ? master : Phaser.Utils.Array.GetRandom(wrongShapes);
+            this.cards.push(this.createCard(i, shape, i === match));
+        }
     }
 
     showMaster(name) {
         const card = this.attach("lib_flipcard_anim", 357, 1, this.board);
-        const { width, height } = card;
         const shape = this.attach(`lib_${name}_shape`, 0, 0, card);
         shape.gotoAndStop(17);
-        shape.setPosition((width - shape.width) / 2 - (name === "isosceles" ? 10 : 0), (height - shape.height) / 2 + 30);
+        shape.setPosition((card.width - shape.width) / 2 - (name === "isosceles" ? 10 : 0), (card.height - shape.height) / 2 + 30);
         shape.setScale(shape.scaleX * 2.3, shape.scaleY * 2.3);
     }
 
     createCard(index, name, isMatch) {
-        const card = this.attach("lib_flipcard_anim", index % 5 * 63 + 19, index % 4 * 63 + 24, this.board);
-        const { width, height } = card;
-        const { color } = Phaser.Display.Color.HexStringToColor(Phaser.Utils.Array.GetRandom(drillData.codeDecrypt.colors));
-        const shape = this.attach(`lib_${name}_shape`, 0, 0, card);
-        shape.setPosition((width - shape.width) / 2, (height - shape.height) / 2);
+        const clip = this.attach("lib_flipcard_anim", index % 5 * 63 + 19, index % 4 * 63 + 24, this.board);
+        const color = Phaser.Display.Color.HexStringToColor(Phaser.Utils.Array.GetRandom(drillLayouts.codeDecrypt.colors)).color;
+        const shape = this.attach(`lib_${name}_shape`, 0, 0, clip);
+        shape.setPosition((clip.width - shape.width) / 2, (clip.height - shape.height) / 2);
         shape.setTint(color);
-        card.onPress = () => this.pressCard({ card: card, shape: shape, color: color, isMatch: isMatch });
 
-        return { card: card, shape: shape };
+        const card = { clip: clip, shape: shape, color: color, isMatch: isMatch };
+        clip.onPress = () => this.pressCard(card);
+
+        return card;
     }
 
-    pressCard({ card, shape, color, isMatch }) {
+    pressCard(card) {
         if(!this.picking) {
             return;
         }
 
         this.picking = false;
-        if(!isMatch) {
+        if(!card.isMatch) {
             this.fail();
             return;
         }
 
         this.playSound("explosion", { volume: 2 });
-        this.matchedShape = shape;
-        // the rest of the shape's frames are its explosion
-        shape.gotoAndPlay(18);
-        explode(this, card.x + 30, card.y + 55, { lines: 30, speed: 40, color: color, fade: 0.1 });
+        this.matchedShape = card.shape;
+        card.shape.gotoAndPlay(18);
+        explode(this, card.clip.x + 30, card.clip.y + 55, { lines: 30, speed: 40, speedSpread: 0, spin: 0, color: card.color, fade: 0.1 });
         if(this.round === ROUNDS) {
             this.succeed();
         }
@@ -253,8 +300,8 @@ export class CodeDecrypt extends Drill {
             return;
         }
 
-        for(const { shape } of this.cards) {
-            const inner = shape.child("inner");
+        for(const card of this.cards) {
+            const inner = card.shape.child("inner");
             if(inner != null) {
                 inner.angle += 45 * this.tickTime / 1000;
             }
@@ -281,40 +328,51 @@ export class CodeDecrypt extends Drill {
 }
 
 function getShapes(round) {
-    const { easyShapes, mediumShapes, hardShapes } = drillData.codeDecrypt;
     if(round < 5) {
-        return easyShapes;
+        return drillLayouts.codeDecrypt.easyShapes;
     }
 
-    return round < 8 ? mediumShapes : hardShapes;
+    return round < 8 ? drillLayouts.codeDecrypt.mediumShapes : drillLayouts.codeDecrypt.hardShapes;
 }
 
-// the original leaves one more shape out, unless the right one is the last of its list
 function getWrongShapes(shapes, master) {
-    return shapes.filter((shape) => shape !== master).filter((shape, index) => index !== shapes.indexOf(master));
+    const masterIndex = shapes.indexOf(master);
+    const wrongShapes = [];
+    for(let i = 0; i < shapes.length; i++) {
+        if(i !== masterIndex && i !== masterIndex + 1) {
+            wrongShapes.push(shapes[i]);
+        }
+    }
+
+    return wrongShapes;
 }
 
-// lines flying away from a point, used by both drills
-function explode(drill, x, y, { lines, speed, speedSpread = 0, spin = 0, color, fade }) {
+function createExplosionLine(drill, explosion, direction, settings) {
+    const clip = drill.attach("explosionLine", Math.random() * 10 * Math.cos(direction), Math.random() * 10 * Math.sin(direction), explosion);
+    clip.angle = direction * 180 / Math.PI;
+    clip.setTint(settings.color);
+
+    return { clip: clip, direction: direction, spin: settings.spin === 0 ? 0 : settings.spin + Math.random() * 60 };
+}
+
+function explode(drill, x, y, settings) {
     const explosion = drill.stage.createEmpty("explosion", drill.stage.nextLayer);
     explosion.setPosition(x, y);
-    const parts = Array.from({ length: lines }, (part, index) => {
-        const direction = 360 / lines * index + Math.random() * 20 - 10;
-        const clip = drill.attach("explosionLine", Math.random() * 10 * Math.cos(direction), Math.random() * 10 * Math.sin(direction), explosion);
-        clip.angle = direction * 180 / Math.PI;
-        clip.setTint(color);
+    const lines = [];
+    for(let i = 0; i < settings.lines; i++) {
+        const direction = 360 / settings.lines * i + Math.random() * 20 - 10;
+        lines.push(createExplosionLine(drill, explosion, direction, settings));
+    }
 
-        return { clip: clip, direction: direction, spin: spin === 0 ? 0 : spin + Math.random() * 60 };
-    });
     explosion.onEnterFrame = () => {
-        for(const { clip, direction, spin: turn } of parts) {
-            const distance = speed + Math.floor(Math.random() * speedSpread);
-            clip.x += distance * Math.cos(direction);
-            clip.y += distance * Math.sin(direction);
-            clip.angle += turn;
+        for(const line of lines) {
+            const distance = settings.speed + Math.floor(Math.random() * settings.speedSpread);
+            line.clip.x += distance * Math.cos(line.direction);
+            line.clip.y += distance * Math.sin(line.direction);
+            line.clip.angle += line.spin;
         }
 
-        explosion.alpha -= fade;
+        explosion.alpha -= settings.fade;
         if(explosion.alpha <= 0) {
             explosion.remove();
         }

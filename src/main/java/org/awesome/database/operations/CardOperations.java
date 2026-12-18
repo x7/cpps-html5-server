@@ -28,8 +28,8 @@ public class CardOperations {
         return getProgress(schema, userId, "SELECT rank, progress FROM ninja WHERE user_id = ?");
     }
 
-    public static int[] getFireNinja(String schema, int userId) {
-        return getProgress(schema, userId, "SELECT fire_rank, fire_progress FROM ninja WHERE user_id = ?");
+    public static int[] getSuitNinja(String schema, int userId, String suit) {
+        return getProgress(schema, userId, "SELECT " + suit + "_rank, " + suit + "_progress FROM ninja WHERE user_id = ?");
     }
 
     private static int[] getProgress(String schema, int userId, String sql) {
@@ -47,8 +47,13 @@ public class CardOperations {
         Query.update(schema, sql, userId, rank, progress);
     }
 
-    public static void setFireNinja(String schema, int userId, int rank, int progress) {
-        String sql = "INSERT INTO ninja (user_id, fire_rank, fire_progress) VALUES (?, ?, ?) ON CONFLICT (user_id) DO UPDATE SET fire_rank = EXCLUDED.fire_rank, fire_progress = EXCLUDED.fire_progress";
+    public static void setSuitNinja(String schema, int userId, String suit, int rank, int progress) {
+        String rankColumn = suit + "_rank";
+        String progressColumn = suit + "_progress";
+        String sql = """
+            INSERT INTO ninja (user_id, %1$s, %2$s) VALUES (?, ?, ?)
+            ON CONFLICT (user_id) DO UPDATE SET %1$s = EXCLUDED.%1$s, %2$s = EXCLUDED.%2$s
+        """.formatted(rankColumn, progressColumn);
 
         Query.update(schema, sql, userId, rank, progress);
     }

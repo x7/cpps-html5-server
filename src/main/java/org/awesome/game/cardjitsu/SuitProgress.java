@@ -1,0 +1,72 @@
+package org.awesome.game.cardjitsu;
+
+import org.awesome.database.operations.CardOperations;
+import org.awesome.game.world.GameWorld;
+
+import java.util.List;
+import java.util.Map;
+
+public class SuitProgress {
+    public static final int FULL_SUIT_RANK = 4;
+    private static final List<String> SUITS = List.of("fire", "water");
+
+    private final String suit;
+    private final List<Integer> rankExperience;
+    private final List<Integer> rankItems;
+
+    public SuitProgress(String suit, List<Integer> rankExperience, List<Integer> rankItems) {
+        this.suit = suit;
+        this.rankExperience = rankExperience;
+        this.rankItems = rankItems;
+    }
+
+    public int getRank(String schema, int userId) {
+        return CardOperations.getSuitNinja(schema, userId, suit)[0];
+    }
+
+    public int getPercent(String schema, int userId) {
+        int[] ninja = CardOperations.getSuitNinja(schema, userId, suit);
+        int rank = ninja[0];
+        if(rank >= FULL_SUIT_RANK) {
+            return 0;
+        }
+
+        int rankStart = rankExperience.get(rank);
+
+        return (ninja[1] - rankStart) * 100 / (rankExperience.get(rank + 1) - rankStart);
+    }
+
+    public void addExperience(GameWorld world, CardPlayer player, int earnedExperience) {
+        int[] ninja = CardOperations.getSuitNinja(world.getSchema(), player.userId(), suit);
+        int rank = ninja[0];
+        if(rank >= FULL_SUIT_RANK) {
+            return;
+        }
+
+        int experience = ninja[1] + earnedExperience;
+        if(experience >= rankExperience.get(rank + 1)) {
+            rankUp(world, player, rank, experience);
+            return;
+        }
+
+        CardOperations.setSuitNinja(world.getSchema(), player.userId(), suit, rank, experience);
+    }
+
+    public void beatSensei(GameWorld world, CardPlayer player) {
+        int[] ninja = CardOperations.getSuitNinja(world.getSchema(), player.userId(), suit);
+        if(ninja[0] == FULL_SUIT_RANK) {
+            rankUp(world, player, ninja[0], ninja[1]);
+        }
+    }
+
+    private void rankUp(GameWorld world, CardPlayer player, int rank, int experience) {
+        int itemId = rankItems.get(rank);
+        CardOperations.setSuitNinja(world.getSchema(), player.userId(), suit, rank + 1, experience);
+        CardJitsuManager.giveItem(world.getSchema(), player.userId(), itemId);
+        CardJitsuManager.send(world, player, "card_" + suit, Map.of("type", "award", "rank", rank + 1, "item", itemId, "gems", getGems(world.getSchema(), player.userId())));
+    }
+
+    private static List<String> getGems(String schema, int userId) {
+        return SUITS.stream().filter(suit -> CardOperations.getSuitNinja(schema, userId, suit)[0] > FULL_SUIT_RANK).toList();
+    }
+}

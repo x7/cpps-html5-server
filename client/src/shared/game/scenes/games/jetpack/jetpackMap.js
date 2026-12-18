@@ -1,5 +1,3 @@
-import { named } from "./jetpackGame.js";
-
 export const TILES = {
     empty: 1,
     fuel: 2,
@@ -14,41 +12,38 @@ export const TILES = {
     firstDanger: 15
 };
 
-export function buildMap(scene) {
-    const game = scene.gameState.myGame;
-    game.map = numberCells(game.mc.vars.myMap, "id", "mc");
-    game.mapWidth = game.map[0].length;
-    game.mapHeight = game.map.length;
-    game.mapx = game.mapWidth * game.tileSize;
-    game.mapy = game.mapHeight * game.tileSize;
-    game.xBountry = game.mapx - game.screenx;
-    game.yBountry = game.mapy - game.screeny;
-    game.tilelist = [];
-    game.mc.createEmpty("tiles_mc", 1);
-    updateMap(scene, game.playerx - game.halfScreenx, game.playery - game.halfScreeny);
+export function buildTiles(scene) {
+    const world = scene.gameState.world;
+    world.tiles = createCells(world.clip.vars.tileMap);
+    world.columns = world.tiles[0].length;
+    world.width = world.columns * world.tileSize;
+    world.height = world.tiles.length * world.tileSize;
+    world.maxScrollX = world.width - world.screenWidth;
+    world.maxScrollY = world.height - world.screenHeight;
+    world.shownTiles = [];
+    world.clip.createEmpty("tiles_mc", 1);
+    updateTiles(scene, world.startX - world.halfScreenWidth, world.startY - world.halfScreenHeight);
 }
 
-export function buildMap2(scene) {
-    const game = scene.gameState.myGame;
-    game.map2 = numberCells(game.mc.vars.myMap2, "idH", "mcH");
-    game.mapWidth2 = game.map2[0].length;
-    game.mapHeight2 = game.map2.length;
-    game.mapx2 = game.mapWidth2 * game.tileSize2;
-    game.mapy2 = game.mapHeight2 * game.tileSize2;
-    game.xBountry2 = game.mapx2 - game.screenx;
-    game.yBountry2 = game.mapy2 - game.screeny;
-    game.tilelist2 = [];
-    game.mc.createEmpty("hazards_mc", 2);
-    updateMap2(scene, game.playerx - game.halfScreenx, game.playery - game.halfScreeny);
+export function buildHazards(scene) {
+    const world = scene.gameState.world;
+    world.hazards = createCells(world.clip.vars.hazardMap);
+    world.hazardColumns = world.hazards[0].length;
+    world.hazardMaxScrollX = world.hazardColumns * world.hazardTileSize - world.screenWidth;
+    world.hazardMaxScrollY = world.hazards.length * world.hazardTileSize - world.screenHeight;
+    world.shownHazards = [];
+    world.clip.createEmpty("hazards_mc", 2);
+    updateHazards(scene, world.startX - world.halfScreenWidth, world.startY - world.halfScreenHeight);
 }
 
-function numberCells(rows, idField, clipField) {
+function createCells(rows) {
     const cells = [];
-    let id = 0;
+    let depth = 1;
     for(let row = rows.length - 1; row >= 0; row--) {
         cells[row] = [];
         for(let column = rows[row].length - 1; column >= 0; column--) {
-            cells[row][column] = { [idField]: id++, link: rows[row][column], isActive: false, [clipField]: undefined };
+            cells[row][column] = { depth: depth, tile: rows[row][column], isShown: false, clip: null };
+            depth++;
         }
     }
 
@@ -56,135 +51,113 @@ function numberCells(rows, idField, clipField) {
 }
 
 function clampView(x, y, maxX, maxY) {
-    const view = { x: x, y: y, moveX: true, moveY: true };
+    const view = { x: x, y: y, movesX: true, movesY: true };
     if(x > maxX) {
         view.x = maxX;
-        view.moveX = false;
+        view.movesX = false;
     }
 
     if(x <= maxX && x < 0) {
         view.x = 0;
-        view.moveX = false;
+        view.movesX = false;
     }
 
     if(y > maxY) {
         view.y = maxY;
-        view.moveY = false;
+        view.movesY = false;
     }
 
     if(y <= maxY && y < 0) {
         view.y = 0;
-        view.moveY = false;
+        view.movesY = false;
     }
 
     return view;
 }
 
-export function updateMap(scene, x, y) {
+export function updateTiles(scene, x, y) {
     const state = scene.gameState;
-    const game = state.myGame;
-    const view = clampView(x, y, game.xBountry, game.yBountry);
-    state.cloudMoveX = view.moveX;
-    state.cloudMoveY = view.moveY;
-    game.mc.x = -view.x;
-    game.mc.y = -view.y;
+    const world = state.world;
+    const view = clampView(x, y, world.maxScrollX, world.maxScrollY);
+    state.cloudMoveX = view.movesX;
+    state.cloudMoveY = view.movesY;
+    world.clip.x = -view.x;
+    world.clip.y = -view.y;
 
-    const startCol = Math.trunc(view.x / game.tileSize);
-    const startRow = Math.trunc(view.y / game.tileSize);
-    for(const cell of game.tilelist) {
-        cell.isActive = false;
+    const firstColumn = Math.trunc(view.x / world.tileSize);
+    const firstRow = Math.trunc(view.y / world.tileSize);
+    for(const cell of world.shownTiles) {
+        cell.isShown = false;
     }
 
-    for(let row = startRow; row < startRow + game.visty + 1; row++) {
-        for(let column = startCol; column < startCol + game.vistx; column++) {
-            showTile(scene, row, column);
+    for(let row = firstRow; row < firstRow + world.visibleRows + 1; row++) {
+        for(let column = firstColumn; column < firstColumn + world.visibleColumns; column++) {
+            showCell(world, world.tiles, world.shownTiles, "tiles_mc", "tile", world.tileSize, row, column);
         }
     }
 
-    game.tilelist = keepActive(game.tilelist, "mc");
+    world.shownTiles = removeHiddenCells(world.shownTiles);
 }
 
-function showTile(scene, row, column) {
-    const game = scene.gameState.myGame;
-    const cell = game.map[row]?.[column];
+export function updateHazards(scene, x, y) {
+    const state = scene.gameState;
+    const world = state.world;
+    const view = clampView(x, y, world.hazardMaxScrollX, world.hazardMaxScrollY);
+    world.clip.x = -view.x;
+    world.clip.y = -view.y;
+
+    const firstColumn = Math.trunc(view.x / world.hazardTileSize);
+    const firstRow = Math.trunc(view.y / world.hazardTileSize);
+    if(firstColumn === state.firstHazardColumn && firstRow === state.firstHazardRow) {
+        return;
+    }
+
+    state.firstHazardColumn = firstColumn;
+    state.firstHazardRow = firstRow;
+    for(const cell of world.shownHazards) {
+        cell.isShown = false;
+    }
+
+    for(let row = firstRow; row < firstRow + world.visibleHazardRows; row++) {
+        for(let column = firstColumn; column < firstColumn + world.visibleHazardColumns; column++) {
+            showCell(world, world.hazards, world.shownHazards, "hazards_mc", "hazard", world.hazardTileSize, row, column);
+        }
+    }
+
+    world.shownHazards = removeHiddenCells(world.shownHazards);
+}
+
+function showCell(world, cells, shownCells, layerName, exportName, size, row, column) {
+    const cell = cells[row]?.[column];
     if(cell == null) {
         return;
     }
 
-    cell.isActive = true;
-    if(cell.mc != null) {
+    cell.isShown = true;
+    if(cell.clip != null) {
         return;
     }
 
-    const tile = named(game.mc, "tiles_mc").attach("tile", `t_${row}_${column}`, cell.id + 1);
-    cell.mc = tile;
-    tile.gotoAndStop(cell.link);
-    tile.x = column * game.tileSize;
-    tile.y = row * game.tileSize;
-    game.tilelist.push(cell);
+    cell.clip = world.clip.child(layerName).attach(exportName, `t_${row}_${column}`, cell.depth);
+    cell.clip.gotoAndStop(cell.tile);
+    cell.clip.x = column * size;
+    cell.clip.y = row * size;
+    shownCells.push(cell);
 }
 
-function keepActive(list, clipField) {
+function removeHiddenCells(cells) {
     const kept = [];
-    for(const cell of list) {
-        if(cell.isActive) {
+    for(const cell of cells) {
+        if(cell.isShown) {
             kept.push(cell);
             continue;
         }
 
-        cell[clipField].remove();
-        cell[clipField] = undefined;
+        cell.clip.remove();
+        cell.clip = null;
     }
 
     return kept;
-}
-
-export function updateMap2(scene, x, y) {
-    const state = scene.gameState;
-    const game = state.myGame;
-    const view = clampView(x, y, game.xBountry2, game.yBountry2);
-    game.mc.x = -view.x;
-    game.mc.y = -view.y;
-
-    const startCol = Math.trunc(view.x / game.tileSize2);
-    const startRow = Math.trunc(view.y / game.tileSize2);
-    if(startCol === state.currentX2 && startRow === state.currentY2) {
-        return;
-    }
-
-    for(const cell of game.tilelist2) {
-        cell.isActive = false;
-    }
-
-    for(let row = startRow; row < startRow + game.visty2; row++) {
-        for(let column = startCol; column < startCol + game.vistx2; column++) {
-            state.currentY2 = startRow;
-            state.currentX2 = startCol;
-            showHazard(scene, row, column);
-        }
-    }
-
-    game.tilelist2 = keepActive(game.tilelist2, "mcH");
-}
-
-function showHazard(scene, row, column) {
-    const game = scene.gameState.myGame;
-    const cell = game.map2[row]?.[column];
-    if(cell == null) {
-        return;
-    }
-
-    cell.isActive = true;
-    if(cell.mcH != null) {
-        return;
-    }
-
-    const hazard = named(game.mc, "hazards_mc").attach("hazard", `t_${row}_${column}`, cell.idH + 1);
-    cell.mcH = hazard;
-    hazard.gotoAndStop(cell.link);
-    hazard.x = column * game.tileSize2;
-    hazard.y = row * game.tileSize2;
-    game.tilelist2.push(cell);
 }
 
 export function getWind(tile) {
@@ -212,5 +185,5 @@ export function getCollectedTile(tile) {
 }
 
 export function canCollect(tile) {
-    return [TILES.fuel, TILES.coin, TILES.bigCoin, TILES.life, TILES.coinInLeftWind, TILES.coinInRightWind].includes(tile);
+    return tile === TILES.fuel || tile === TILES.coin || tile === TILES.bigCoin || tile === TILES.life || tile === TILES.coinInLeftWind || tile === TILES.coinInRightWind;
 }

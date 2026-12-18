@@ -1,5 +1,5 @@
 import { random } from "../movie/moviePlayer.js";
-import tiles from "../../../gamedata/games/pufflerescue/tiles.json";
+import tileTypes from "../../../gamedata/games/pufflerescue/tileTypes.json";
 import { resetTint, state, STEPS, tileCol, cellCheckpoint, distanceToPlayer, getTilesAround, hasNeighbour, neighbour, onPlayer, ownCell, setVars, speedOf, tilesOf } from "./pufflerescueTileHelper.js";
 import { homeTile, pickupPuffle } from "./pufflerescueMenus.js";
 import { lightFromTile, lightingEffect, lightOnPlayer, simpleLight, startPartTint, startTint, templeLit, tileLit } from "./pufflerescueCamera.js";
@@ -183,8 +183,8 @@ function pushPlatform(context, clip) {
     }
 
     const [column, row] = ownCell(state(context), clip);
-    neighbour(clip, column + 1, row)?.gotoAndStop(tiles.templeTile.darkRock);
-    clip.gotoAndStop(tiles.templeTile.floor);
+    neighbour(clip, column + 1, row)?.gotoAndStop(tileTypes.templeTile.darkRock);
+    clip.gotoAndStop(tileTypes.templeTile.floor);
 }
 
 export function setBridge(tile, next) {

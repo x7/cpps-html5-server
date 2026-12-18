@@ -1,13 +1,9 @@
-import drillData from "../../../gamedata/games/spydrills/drills.json";
+import drillLayouts from "../../../gamedata/games/spydrills/drillLayouts.json";
 import { Drill, shuffle } from "./drill.js";
 
 export class CircuitMatch extends Drill {
     showInstructions() {
         this.stage.child("found_screen.start_btn").onRelease = () => this.startGame();
-    }
-
-    skipInstructions() {
-        this.startGame();
     }
 
     startGame() {
@@ -17,18 +13,25 @@ export class CircuitMatch extends Drill {
         this.matched = 0;
         this.selected = null;
 
-        const picked = shuffle(drillData.circuits).slice(0, 5);
+        const picked = shuffle(drillLayouts.circuits).slice(0, 5);
         this.hud = this.attach("com.clubpenguin.hack.DefaultHudView", 380, 10);
-        this.lights = picked.map((circuit, index) => this.attach("progress", 410, 51 + index * 20));
-        this.paths = this.attach("com.clubpenguin.hack.DefaultPathsView");
+        this.lights = [];
+        for(let i = 0; i < picked.length; i++) {
+            this.lights.push(this.attach("progress", 410, 51 + i * 20));
+        }
 
-        for(const end of ["start", "end"]) {
-            picked.forEach((circuit, index) => this.addPoint(circuit, circuit[end], `symbol${index + 1}`));
+        this.paths = this.attach("com.clubpenguin.hack.DefaultPathsView");
+        for(let i = 0; i < picked.length; i++) {
+            this.addPoint(picked[i], picked[i].start, `symbol${i + 1}`);
+        }
+
+        for(let i = 0; i < picked.length; i++) {
+            this.addPoint(picked[i], picked[i].end, `symbol${i + 1}`);
         }
     }
 
-    addPoint(circuit, { x, y }, symbol) {
-        const clip = this.attach("com.clubpenguin.hack.points.DefaultPointsView", x, y);
+    addPoint(circuit, position, symbol) {
+        const clip = this.attach("com.clubpenguin.hack.points.DefaultPointsView", position.x, position.y);
         const point = { clip: clip, path: circuit.path };
         clip.onRollOver = () => {
             clip.child("symbolViews.symbols")?.gotoAndStop(symbol);
@@ -51,7 +54,7 @@ export class CircuitMatch extends Drill {
         }
 
         if(previous?.path === point.path) {
-            this.connect([previous, point]);
+            this.connect(previous, point);
             return;
         }
 
@@ -59,16 +62,10 @@ export class CircuitMatch extends Drill {
         this.selected = point;
     }
 
-    connect(points) {
-        for(const { clip } of points) {
-            clip.gotoAndStop("connected");
-            clip.onRollOver = null;
-            clip.onRollOut = null;
-            clip.onReleaseOutside = null;
-            clip.onRelease = null;
-        }
-
-        this.paths.child(`path${points[0].path}`).gotoAndStop(2);
+    connect(first, second) {
+        disconnectPoint(first.clip);
+        disconnectPoint(second.clip);
+        this.paths.child(`path${first.path}`).gotoAndStop(2);
         this.hud.child("viewSymbol").gotoAndStop(1);
         this.lights[this.matched].gotoAndStop("connected");
         this.matched++;
@@ -94,6 +91,14 @@ export class CircuitMatch extends Drill {
     }
 }
 
+function disconnectPoint(clip) {
+    clip.gotoAndStop("connected");
+    clip.onRollOver = null;
+    clip.onRollOut = null;
+    clip.onReleaseOutside = null;
+    clip.onRelease = null;
+}
+
 function padNumber(value) {
     return String(value).padStart(2, "0");
 }
@@ -105,10 +110,6 @@ const PLAYER_Y = 200;
 export class Firewall extends Drill {
     showInstructions() {
         this.stage.child("introscreen.goThere_btn").onRelease = () => this.startGame();
-    }
-
-    skipInstructions() {
-        this.startGame();
     }
 
     startGame() {
@@ -138,8 +139,14 @@ export class Firewall extends Drill {
 
         this.makeRows();
         this.movePlayer();
-        for(const row of [...this.rows]) {
+        for(const row of this.rows) {
             this.updateRow(row);
+        }
+
+        for(let i = this.rows.length - 1; i >= 0; i--) {
+            if(this.rows[i].isGone) {
+                this.rows.splice(i, 1);
+            }
         }
     }
 
@@ -172,7 +179,10 @@ export class Firewall extends Drill {
         const clip = this.wallHolder.attach("firerow", `row${this.rowsMade}`, this.rowsMade);
         clip.alpha = 0;
         const symbols = shuffle([2, 3, 4, 5, 6]);
-        const walls = symbols.map((symbol, index) => ({ clip: this.attach("wall", COLUMN_WIDTH * (index + 1), 0, clip), symbol: symbol }));
+        const walls = [];
+        for(let i = 0; i < symbols.length; i++) {
+            walls.push({ clip: this.attach("wall", COLUMN_WIDTH * (i + 1), 0, clip), symbol: symbols[i] });
+        }
 
         this.rows.push({
             clip: clip,
@@ -183,18 +193,25 @@ export class Firewall extends Drill {
             fadedIn: 0,
             falls: false,
             hitWall: null,
-            askedNext: false
+            askedNext: false,
+            isGone: false
         });
     }
 
-    // the first row is a free one, later the player always has to move
     pickPlayerSymbol(symbols) {
         const above = symbols[this.player.x / COLUMN_WIDTH - 1];
         if(this.rowsMade === 1) {
             return above;
         }
 
-        return shuffle(symbols.filter((symbol) => symbol !== above))[0];
+        const others = [];
+        for(const symbol of symbols) {
+            if(symbol !== above) {
+                others.push(symbol);
+            }
+        }
+
+        return shuffle(others)[0];
     }
 
     movePlayer() {
@@ -253,11 +270,12 @@ export class Firewall extends Drill {
     }
 
     hitPlayer(row) {
-        const wall = row.walls.find(({ clip }) => clip.x === this.player.x);
+        const wall = this.findWallAbovePlayer(row);
         if(wall.symbol !== this.playerSymbol) {
             row.clip.y = PLAYER_Y - 24;
             this.player.child("variants").gotoAndStop("error");
             this.fail();
+
             return;
         }
 
@@ -272,6 +290,16 @@ export class Firewall extends Drill {
         this.progress.gotoAndStop(this.score + 1);
     }
 
+    findWallAbovePlayer(row) {
+        for(const wall of row.walls) {
+            if(wall.clip.x === this.player.x) {
+                return wall;
+            }
+        }
+
+        return null;
+    }
+
     dropBrokenRow(row) {
         row.fadedIn -= 5;
         row.clip.alpha = row.fadedIn / 100;
@@ -281,7 +309,7 @@ export class Firewall extends Drill {
         row.hitWall.y += row.wallSpeed - row.speed;
         if(row.fadedIn === 0) {
             row.clip.remove();
-            this.rows.splice(this.rows.indexOf(row), 1);
+            row.isGone = true;
         }
     }
 }

@@ -1,6 +1,5 @@
 package org.awesome.game.cardjitsu.fire;
 
-import org.awesome.database.operations.CardOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
@@ -40,7 +39,7 @@ public class FireManager {
     private static FirePlayer createPlayer(GameWorld world, Player player, int seat) {
         String schema = world.getSchema();
         PenguinData penguin = PenguinOperations.getPenguinByUsername(schema, player.getUsername());
-        int rank = CardOperations.getFireNinja(schema, penguin.getId())[0];
+        int rank = FireProgress.PROGRESS.getRank(schema, penguin.getId());
 
         return new FirePlayer(player.getUsername(), player.getDisplayName(), penguin.getId(), seat, player.getColor(), rank, CardJitsuManager.getDeck(schema, penguin.getId()), FireBoard.getStartSpace(seat));
     }

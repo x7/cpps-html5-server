@@ -1,5 +1,5 @@
-import movieNames from "../../../gamedata/games/cardjitsu/movieNames.json";
-import { createGameMovie, hasGroup, playSound, queueGroup, startMovie } from "../movie/movieGameHelper.js";
+import symbols from "../../../gamedata/games/cardjitsu/symbols.json";
+import { createGameMovie, hasGroup, playFrameSound, queueGroup, startMovie } from "../movie/movieGameHelper.js";
 import { MovieGameScene } from "../movie/movieGameScene.js";
 
 const MERGED_KINDS = ["sprites", "buttons", "texts", "bounds", "grids", "pieces"];
@@ -26,7 +26,7 @@ export function startCards(scene, rootName, groups, scripts, onReady) {
     scene.ui = scene.cache.json.get(scene.assetKey + "ui");
     scene.loadingGroups = new Set();
     scene.startGame = (movieHolder) => {
-        startMovie(scene, movieHolder, { playSound: (name) => playSound(scene, name), ...scripts }, { rootName, names: scene.movieNames });
+        startMovie(scene, movieHolder, { playSound: (sound) => playFrameSound(scene, sound), ...scripts }, { rootName, names: scene.symbols });
         onReady(scene.movie);
     };
 
@@ -144,6 +144,16 @@ export function tweenClip(scene, clip, seconds, props, onComplete) {
     });
 }
 
+export function playOnce(clip, lastFrame, onEnd) {
+    clip.onEnterFrame = () => {
+        if(clip.frame >= lastFrame) {
+            clip.onEnterFrame = null;
+            clip.stop();
+            onEnd?.();
+        }
+    };
+}
+
 export class Clock {
     constructor(scene, world, onTimeUp) {
         this.scene = scene;
@@ -258,7 +268,7 @@ export class Sequence {
 export class CardJitsuMovieScene extends MovieGameScene {
     constructor(key) {
         super(key);
-        this.movieNames = movieNames;
+        this.symbols = symbols;
         this.setMovie({
             assetKey: "cardjitsu_",
             assetPath: "/shared/assets/games/cardjitsu",

@@ -2,11 +2,12 @@ import { ASSET_TYPES } from '../../../../../../shared/game/assets/assetTypes.js'
 import { createAnimation } from '../../../../../../shared/animations/animations.js';
 import { RoomScene, FOREGROUND_DEPTH } from '../roomScene.js';
 import { createCollisionMap, playMusic, playSound } from '../roomSceneHelper.js';
-import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_WATER_DOJO, SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND } from '../../../sceneNames.js';
+import { SCENE_ROOM_DOJO_HIDEOUT, SCENE_ROOM_WATER_DOJO, SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND, SCENE_INTERFACE_NINJA_PROGRESS } from '../../../sceneNames.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { addHint } from '../../../hintHelper.js';
+import { onWaterWaddle, setupWaterMats } from "./dojowaterHelper.js";
+import { WATER_BOTTOM_LEFT_MAT, WATER_BOTTOM_RIGHT_MAT, WATER_TOP_LEFT_MAT, WATER_TOP_RIGHT_MAT } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
 
 export class WaterDojoScene extends RoomScene {
 	constructor() {
@@ -623,7 +624,7 @@ export class WaterDojoScene extends RoomScene {
 		dojowaterWaddle400Trigger.setOrigin(0, 0);
 		dojowaterWaddle400Trigger.alpha = 0.001;
 		this.triggers.push([dojowaterWaddle400Trigger, () => {
-			onGameTrigger(this, "cardjitsuwater");
+			onWaterWaddle(this, WATER_TOP_LEFT_MAT);
 		}]);
 
 		// dojowaterWaddle401Trigger
@@ -631,7 +632,7 @@ export class WaterDojoScene extends RoomScene {
 		dojowaterWaddle401Trigger.setOrigin(0, 0);
 		dojowaterWaddle401Trigger.alpha = 0.001;
 		this.triggers.push([dojowaterWaddle401Trigger, () => {
-			onGameTrigger(this, "cardjitsuwater");
+			onWaterWaddle(this, WATER_BOTTOM_LEFT_MAT);
 		}]);
 
 		// dojowaterWaddle403Trigger
@@ -640,7 +641,7 @@ export class WaterDojoScene extends RoomScene {
 		dojowaterWaddle403Trigger.scaleX = -1.0027;
 		dojowaterWaddle403Trigger.alpha = 0.001;
 		this.triggers.push([dojowaterWaddle403Trigger, () => {
-			onGameTrigger(this, "cardjitsuwater");
+			onWaterWaddle(this, WATER_TOP_RIGHT_MAT);
 		}]);
 
 		// dojowaterWaddle402Trigger
@@ -650,7 +651,7 @@ export class WaterDojoScene extends RoomScene {
 		dojowaterWaddle402Trigger.scaleY = 1.0048;
 		dojowaterWaddle402Trigger.alpha = 0.001;
 		this.triggers.push([dojowaterWaddle402Trigger, () => {
-			onGameTrigger(this, "cardjitsuwater");
+			onWaterWaddle(this, WATER_BOTTOM_RIGHT_MAT);
 		}]);
 
 		// dojowaterDojohideExit
@@ -1038,7 +1039,7 @@ export class WaterDojoScene extends RoomScene {
 		});
 
 		dojowaterCardsBtn.on("pointerup", () => {
-			showFeatureNotAdded();
+			this.sceneManager.launch(SCENE_INTERFACE_NINJA_PROGRESS);
 		});
 
 		dojowaterDojohideBtn.on("pointerup", () => {
@@ -1112,6 +1113,8 @@ export class WaterDojoScene extends RoomScene {
 		// All interactive events end here
 
 		playMusic(this, "dojowater_music");
+
+		setupWaterMats(this);
 
 		super.createContent(760, 700);
 	}

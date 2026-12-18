@@ -1,9 +1,3 @@
-import uiData from "../../../gamedata/games/astrobarrier/ui.json";
-import levelData from "../../../gamedata/games/astrobarrier/levels.json";
-
-const { board, rules } = levelData;
-const { strings, styles } = uiData;
-
 export function playSound(scene, key, volume) {
     scene.sound.play(key, { volume: volume });
 }
@@ -24,23 +18,23 @@ export function addZone(scene, parent, button) {
     return zone;
 }
 
-export function addBodyText(scene, layout, text) {
-    const style = { ...styles.body, wordWrap: { width: layout.width } };
-    const label = scene.add.text(layout.x, layout.y, text, style);
+export function addBodyText(scene, x, y, width, text) {
+    const style = { fontFamily: "cpBurbankSmall", fontSize: "28px", color: "#ffffff", align: "center", lineSpacing: 6, wordWrap: { width: width } };
+    const label = scene.add.text(x, y, text, style);
     label.setOrigin(0.5, 0);
 
     return label;
 }
 
 export function moveSprite(sprite, x, y) {
-    sprite.setPosition(board.x + x * board.scale, board.y + y * board.scale);
+    sprite.setPosition(484.1 + x * 1.4, 78.8 + y * 1.4);
 }
 
 export function updateHud(scene) {
     const { secretSet, displayLevel, lives, score, levelCleared, ammo } = scene.gameState;
-    scene.hudTitle.setText(secretSet > 0 ? strings.secret : strings.title);
+    scene.hudTitle.setText(secretSet > 0 ? "Secret Levels" : "Astro Barrier");
     scene.hudLevel.setText(String(displayLevel));
-    scene.hudLives.setText(strings.lives + lives);
+    scene.hudLives.setText("Lives: " + lives);
     scene.hudScore.setText(String(score));
     scene.hudNoShots.visible = levelCleared;
     scene.hudShots.forEach((shot, index) => {
@@ -59,16 +53,16 @@ function addBox(scene, { x, y, width, height, color, border, radius }) {
 }
 
 export function createMessage(scene) {
-    const { x, y, width, height, button } = uiData.message;
     const messageContainer = scene.add.container(0, 0);
     messageContainer.visible = false;
 
-    const messageBox = addBox(scene, { x: x - width / 2, y: y - height / 2, width: width, height: height, color: 0x000000, border: 6, radius: 16 });
-    const messageText = scene.add.text(x, y - 14, "", styles.message);
+    const messageBox = addBox(scene, { x: 584, y: 262, width: 352, height: 250, color: 0x000000, border: 6, radius: 16 });
+    const messageText = scene.add.text(760, 373, "", { fontFamily: "cpBurbankSmallBold", fontSize: "26px", color: "#ffffff", align: "center" });
     messageText.setOrigin(0.5, 0.5);
 
-    const messageButton = addBox(scene, { x: button.x, y: button.y, width: button.w, height: button.h, color: 0xcc0000, border: 4, radius: 10 });
-    const messageButtonText = scene.add.text(button.x + button.w / 2, button.y + button.h / 2, strings.continue, styles.button);
+    const button = { x: 660, y: 470, w: 200, h: 54 };
+    const messageButton = addBox(scene, { x: 660, y: 470, width: 200, height: 54, color: 0xcc0000, border: 4, radius: 10 });
+    const messageButtonText = scene.add.text(760, 497, "CONTINUE", { fontFamily: "cpBurbankSmallBold", fontSize: "30px", color: "#ffff00" });
     messageButtonText.setOrigin(0.5, 0.5);
     messageContainer.add([messageBox, messageText, messageButton, messageButtonText]);
 
@@ -102,13 +96,13 @@ export function showEndScreen(scene, title) {
     endValues.level.setText(String(gameState.displayLevel));
     endValues.score.setText(String(gameState.score));
     endValues.lives.setText(String(gameState.lives));
-    endValues.coins.setText(String(Math.floor(gameState.score / rules.pointsPerCoin)));
+    endValues.coins.setText(String(Math.floor(gameState.score / 10)));
     showScreen(scene, "end");
 }
 
 export function pressClose(scene) {
     if(scene.gameGroup.visible && scene.gameState.screen !== "end") {
-        showEndScreen(scene, strings.gameOver);
+        showEndScreen(scene, "Game Over");
         return;
     }
 

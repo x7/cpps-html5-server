@@ -189,7 +189,7 @@ export class PuffleRoundupScene extends BaseScene {
         const clock = this.add.image(1384, 63, "roundup", "clock1");
 
         // timerText
-        const timerText = this.add.text(1383, 48.2, String(levelData.rules.totalSeconds), STYLES.timer);
+        const timerText = this.add.text(1383, 48.2, String(levelData.timeLimitSeconds), STYLES.timer);
         timerText.setOrigin(0.5, 0);
 
         hudGroup.add([caughtLabel, escapedLabel, capturedText, escapedText, clock, timerText]);

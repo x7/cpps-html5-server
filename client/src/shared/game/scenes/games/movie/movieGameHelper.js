@@ -185,26 +185,50 @@ export function loadMissing(scene) {
     });
 }
 
-export function playSound(scene, name, { loops = 1, ...config } = {}) {
+export function playSound(scene, name, { loops = 1, part = null, ...config } = {}) {
     const key = scene.assetKey + name;
     if(scene.closed || !scene.cache.audio.exists(key)) {
         return null;
     }
 
     const sound = scene.sound.add(key, config);
+    const marker = part == null ? "" : addPart(sound, part, config);
     let left = loops;
     sound.on("complete", () => {
         left--;
         if(left > 0 && !scene.closed) {
-            sound.play();
+            sound.play(marker);
             return;
         }
 
         sound.destroy();
     });
-    sound.play();
+    sound.play(marker);
 
     return sound;
+}
+
+function addPart(sound, { start = 0, end = sound.totalDuration }, config) {
+    const duration = Math.min(end, sound.totalDuration) - start;
+    sound.addMarker({ name: "part", start: start, duration: duration, config: config });
+
+    return "part";
+}
+
+export function playFrameSound(scene, sound) {
+    if(typeof sound === "string") {
+        return playSound(scene, sound);
+    }
+
+    const { name, volume = 1, loops = 1, single = false, start, end } = sound;
+    const key = scene.assetKey + name;
+    if(single && scene.sound.getAllPlaying().some((playing) => playing.key === key)) {
+        return null;
+    }
+
+    const part = start == null && end == null ? null : { start, end };
+
+    return playSound(scene, name, { volume: volume, loops: loops, part: part });
 }
 
 export function createSound(scene, name, volume = 100, pan = 0) {
@@ -218,6 +242,10 @@ export function createSound(scene, name, volume = 100, pan = 0) {
         setVolume: (value) => {
             volume = value;
             for(const sound of playing) {
+                if(sound.manager == null) {
+                    continue;
+                }
+
                 sound.setVolume(value / 100);
             }
         }

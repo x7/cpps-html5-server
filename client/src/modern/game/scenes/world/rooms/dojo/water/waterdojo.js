@@ -3,12 +3,15 @@ import { addHint } from "../../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../../RoomScene";
 import { createCollisionMap } from "../../roomSceneHelper.js";
-import { SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../../sceneNames";
+import { SCENE_CLOSEUP_WATER_INSTRUCTIONS, SCENE_CLOSEUP_WATER_LEGEND, SCENE_GAME_WATER_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS, SCENE_ROOM_DOJO, SCENE_ROOM_WATER_DOJO } from "../../../../sceneNames";
 import { onJoinRoomTrigger } from "../../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../../triggers/walkingTrigger";
 import { DOJO_WATER_ROOM_MUSIC } from "../../../../../audio/audioConstants";
-import { onGameTrigger } from "../../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../../triggers/gameTrigger";
+import { sendGetNinjaPacket } from "../../../../../../network/packets/world/waddlePacket";
 import { walkToPoint } from "../../../walkHelper";
+import { onWaterWaddle, setupWaterMats } from "./waterdojoHelper.js";
+import { WATER_BOTTOM_LEFT_MAT, WATER_BOTTOM_RIGHT_MAT, WATER_TOP_LEFT_MAT, WATER_TOP_RIGHT_MAT } from "../../../../../../../shared/game/scenes/waddle/waddleIds.js";
 
 const WATER_BALL_STYLE = {
 	texture: "waterdojo",
@@ -1069,20 +1072,25 @@ export class WaterDojoScene extends RoomScene {
 		this.triggers.push([waterDojoDojoTrigger, () => {
 			onJoinRoomTrigger(SCENE_ROOM_DOJO, 580, 420);
 		}]);
+
+		this.triggers.push([waterdojoSensei2, () => {
+			onGamePromptTrigger(this, "waterdojo_sensei_trigger", "Would you like to talk\nto the Sensei?", SCENE_GAME_WATER_SENSEI);
+		}]);
+
 		this.triggers.push([waterdojoWaddle400GameTrigger, () => {
-			onGameTrigger(this, "waterdojo_waddle400_game_trigger");
+			onWaterWaddle(this, WATER_TOP_LEFT_MAT);
 		}]);
 
 		this.triggers.push([waterdojoWaddle401GameTrigger, () => {
-			onGameTrigger(this, "waterdojo_waddle401_game_trigger");
+			onWaterWaddle(this, WATER_BOTTOM_LEFT_MAT);
 		}]);
 
 		this.triggers.push([waterdojoWaddle402GameTrigger, () => {
-			onGameTrigger(this, "waterdojo_waddle402_game_trigger");
+			onWaterWaddle(this, WATER_BOTTOM_RIGHT_MAT);
 		}]);
 
 		this.triggers.push([waterdojoWaddle403GameTrigger, () => {
-			onGameTrigger(this, "waterdojo_waddle403_game_trigger");
+			onWaterWaddle(this, WATER_TOP_RIGHT_MAT);
 		}]);
 		// Setting triggers ends here
 
@@ -1304,11 +1312,23 @@ export class WaterDojoScene extends RoomScene {
 		waterdojoGameBtn2.on("pointerup", () => {
 			walkToPoint(this, 1180, 550);
 		});
+
+		waterdojoGameBtn4.on("pointerup", () => {
+			walkToPoint(this, 1000, 630);
+		});
 		// All interactive events end here
 
 		this.audioManager.play(DOJO_WATER_ROOM_MUSIC);
 
+		setupWaterMats(this);
+		this.hasDeck = false;
+		sendGetNinjaPacket(true);
+
 		super.createContent(this);
+	}
+
+	onNinjaData(packet) {
+		this.hasDeck = packet.hasWaterDeck;
 	}
 
 	update() {

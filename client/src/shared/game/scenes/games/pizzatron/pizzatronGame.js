@@ -1,4 +1,4 @@
-import movieNames from "../../../gamedata/games/pizzatron/movieNames.json";
+import symbols from "../../../gamedata/games/pizzatron/symbols.json";
 import { playSound, startMovie, stopSound, playMusicClips } from "../movie/movieGameHelper.js";
 import { getLocaleText, resolvePath } from "../movie/moviePlayer.js";
 import { CANDY_ORDERS, checkEnd, loadPizzas, makeOrder, placePizza, removePizza, updateOrderMarks } from "./pizzatronOrders.js";
@@ -38,7 +38,7 @@ export function createGame(scene, parent) {
         playSound: (name) => {
             playSound(scene, name);
         }
-    }, { names: movieNames });
+    }, { names: symbols });
 }
 
 export function vars(scene) {
@@ -181,6 +181,7 @@ function updateSpeed(scene, game, pizza) {
     if(game.splatN > -111) {
         game.pizzaspeed += 1;
         overflowSauce(game, pizza?.child("overflow"));
+
         return;
     }
 

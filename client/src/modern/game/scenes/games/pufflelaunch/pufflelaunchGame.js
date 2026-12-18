@@ -1,5 +1,5 @@
 import { bosses, obstacles } from "../../../gamedata/games/pufflelaunch/levelItems.json";
-import movieNames from "../../../gamedata/games/pufflelaunch/movieNames.json";
+import symbols from "../../../gamedata/games/pufflelaunch/symbols.json";
 import { isKeyDown, playMusic, playSound, startMovie, stopAllSounds, stopMusic } from "../../../../../shared/game/scenes/games/movie/movieGameHelper.js";
 import { createButtonActions, createFrameScripts, OPS } from "./pufflelaunchFrames.js";
 import { LaunchLevel, LOAD_BATCH } from "./pufflelaunchLevel.js";
@@ -26,7 +26,7 @@ class LaunchGame extends LaunchLevel {
     }
 
     get clip() {
-        return this.scene.movie.root.children.find((child) => child.key === String(movieNames.sprites.game));
+        return this.scene.movie.root.children.find((child) => child.key === String(symbols.sprites.game));
     }
 
     get hud() {
@@ -333,7 +333,7 @@ export function startGame(scene, movieHolder) {
         buttons: createButtonActions(scene),
         ops: OPS,
         playSound: (sound) => playGameSound(scene, sound)
-    }, { names: movieNames });
+    }, { names: symbols });
 }
 
 function playGameSound(scene, sound) {

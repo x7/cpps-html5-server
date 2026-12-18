@@ -1,5 +1,5 @@
 import { random } from "../movie/moviePlayer.js";
-import tiles from "../../../gamedata/games/pufflerescue/tiles.json";
+import tileTypes from "../../../gamedata/games/pufflerescue/tileTypes.json";
 import { moveBy, state, STEPS, tileCol, up, cullArt, distanceToPlayer, getTilesAround, hasNeighbour, isOffScreen, neighbour, ownCell, setVars, speedOf } from "./pufflerescueTileHelper.js";
 import { groundPuffle, homeTile } from "./pufflerescueMenus.js";
 import { setBridge } from "./pufflerescueTempleTiles.js";
@@ -262,7 +262,7 @@ function shark(context, clip) {
     setVars(clip, { swimDirection: "right", swim: true, render: true, eatenN: 0 });
     const start = up(clip, 2)?.child(`tiles.t_${tileCol(game, clip.x, 25)}_${tileCol(game, clip.y, 25)}`);
     if(start?.vars.behaves === "ground") {
-        start?.gotoAndStop(tiles.snowTile.bittenIce);
+        start?.gotoAndStop(tileTypes.snowTile.bittenIce);
         start.vars.shark = clip;
         start.vars.countN = clip.vars.eatenN;
     }

@@ -1,7 +1,5 @@
 import levelData from '../../../gamedata/games/roundup/levels.json';
 
-const board = levelData.rules.board;
-
 const MASKS = {
     penMask: { x: 678, y: 548 },
     wallMask: { x: 590, y: 493 }
@@ -58,11 +56,11 @@ export function addHighlight(scene, button, sound) {
 }
 
 export function toScreen(x, y) {
-    return { x: (board.x + x) * board.scale, y: (board.y + y) * board.scale };
+    return { x: (80.3 + x) * 2, y: (52 + y) * 2 };
 }
 
 export function toBoard(x, y) {
-    return { x: x / board.scale - board.x, y: y / board.scale - board.y };
+    return { x: x / 2 - 80.3, y: y / 2 - 52 };
 }
 
 export function readMasks(scene) {
@@ -116,7 +114,7 @@ function createPetAnimation(scene, color, move) {
     scene.anims.create({
         key: key,
         frames: scene.anims.generateFrameNames("roundup", { prefix: prefix, start: 1, end: frameCount }),
-        frameRate: levelData.rules.frameRate,
+        frameRate: 24,
         repeat: -1
     });
 }

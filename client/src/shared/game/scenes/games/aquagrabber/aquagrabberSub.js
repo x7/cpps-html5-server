@@ -2,20 +2,8 @@ import Phaser from "phaser";
 import { DOWN, LEFT, RIGHT, SPACE, UP } from "../keys.js";
 import { isKeyDown } from "../movie/movieGameHelper.js";
 import { hitTestPoint, random } from "../movie/moviePlayer.js";
-import { STAMPS, SUB_TILT, addSFX, clawPoint, getDistance, letGo, spawnTinyBubble, stopSFX } from "./aquagrabberHelper.js";
-
-const EMITTERS = {
-    left: ["emitR_up"],
-    right: ["emitL_up"],
-    up: ["emitR_up", "emitL_up"],
-    down: ["emitR_down", "emitL_down"]
-};
-
-export function updateFloodGraphics(game, sub) {
-    const frame = Math.round(game.flood);
-    sub.child("cabin.water")?.gotoAndStop(frame);
-    sub.child("cabin.water2")?.gotoAndStop(frame);
-}
+import { STAMPS, SUB_TILT, addSFX, clawPoint, getDistance, letGo, spawnTinyBubble, stopSFX, updateFloodGraphics } from "./aquagrabberHelper.js";
+import { LEVELS } from "./aquagrabberLevels.js";
 
 function updateFloodRotation(sub) {
     const water = sub.child("cabin.water");
@@ -84,18 +72,18 @@ function startEvacuate(game, world, sub) {
     setEmitters(sub, "none");
     letGo(game, world);
     game.armY = 0;
-    sub?.child("arm.arm")?.setY(-60.1);
+    sub.child("arm.arm")?.setY(-60.1);
     game.disableExit = true;
 }
 
 export function steer(scene, game, sub) {
     if(isKeyDown(scene, UP)) {
-        thrust(game, sub, "UP", "up", 100, 40);
+        thrust(game, sub, "up", 100, 40);
         return;
     }
 
     if(isKeyDown(scene, DOWN)) {
-        thrust(game, sub, "DOWN", "down", 70, 16);
+        thrust(game, sub, "down", 70, 16);
         return;
     }
 
@@ -122,13 +110,14 @@ export function steer(scene, game, sub) {
     }
 }
 
-function thrust(game, sub, paddle, direction, reach, angle) {
+function thrust(game, sub, direction, reach, angle) {
     if(game.flood >= 100) {
         return;
     }
 
-    sub.child("flipperL").gotoAndStop("paddle" + paddle);
-    sub.child("flipperR").gotoAndStop("paddle" + paddle);
+    const paddle = "paddle" + direction.toUpperCase();
+    sub.child("flipperL").gotoAndStop(paddle);
+    sub.child("flipperR").gotoAndStop(paddle);
     sub.child("cabin.pilot.penguin").gotoAndStop(direction);
     game.steerDirection = direction;
     if(direction === "up" && game.atsurface == false) {
@@ -229,10 +218,16 @@ function loseAir(game, world, sub) {
 }
 
 function pushBubble(game, bubble, odd) {
-    const { steerDirection } = game;
-    const sides = { left: 1, right: -1 };
-    const side = sides[steerDirection] ?? (odd ? -1 : 1);
-    const isDown = steerDirection === "down";
+    let side = odd ? -1 : 1;
+    if(game.steerDirection === "left") {
+        side = 1;
+    }
+
+    if(game.steerDirection === "right") {
+        side = -1;
+    }
+
+    const isDown = game.steerDirection === "down";
     const push = game.compressed ? 20 : 5;
     bubble.speedX = side * (random(10) + (isDown ? 0 : push));
     bubble.speedY = (isDown ? -1 : 1) * (push + random(10));
@@ -267,10 +262,23 @@ export function moveSub(game, sub) {
 }
 
 function clampOneSpeed(game) {
-    const limits = [["speedX", 6], ["speedX", -6], ["speedY", 6], ["speedY", -6]];
-    const hit = limits.find(([name, limit]) => limit > 0 ? game[name] > limit : game[name] < limit);
-    if(hit != null) {
-        game[hit[0]] = hit[1];
+    if(game.speedX > 6) {
+        game.speedX = 6;
+        return;
+    }
+
+    if(game.speedX < -6) {
+        game.speedX = -6;
+        return;
+    }
+
+    if(game.speedY > 6) {
+        game.speedY = 6;
+        return;
+    }
+
+    if(game.speedY < -6) {
+        game.speedY = -6;
     }
 }
 
@@ -328,10 +336,26 @@ function boostSpeed(game) {
     game.subMotionY *= game.speedBoost;
 }
 
+function emitterShows(direction, name) {
+    if(direction == "up") {
+        return name == "emitR_up" || name == "emitL_up";
+    }
+
+    if(direction == "down") {
+        return name == "emitR_down" || name == "emitL_down";
+    }
+
+    if(direction == "left") {
+        return name == "emitR_up";
+    }
+
+    return direction == "right" && name == "emitL_up";
+}
+
 function setEmitters(sub, direction) {
     const emitters = sub.children.filter(({ name }) => name?.startsWith("emit"));
     for(const emitter of emitters) {
-        if(EMITTERS[direction]?.includes(emitter.name)) {
+        if(emitterShows(direction, emitter.name)) {
             emitter.gotoAndStop("show");
             continue;
         }
@@ -419,6 +443,7 @@ function extendArm(scene, game, world, sub, armArm) {
         letGo(game, world);
         armArm.y -= 20;
         game.armY -= 10;
+
         return;
     }
 
@@ -471,13 +496,13 @@ function grabPart(root, game, world, sub, index) {
     game.pickup = true;
     part.vars.pickup = true;
     part.vars.pauseMode = false;
-    part?.child("art")?.gotoAndStop("wobble");
+    part.child("art")?.gotoAndStop("wobble");
 
     const popup = root.attach("ItemFoundpopup", "popuptxt", 3003);
     popup.x = 7;
     popup.y = 434;
     popup.vars.displaytxt = part.vars.displaytxt;
-    const field = popup?.child("popup.displaytxt");
+    const field = popup.child("popup.displaytxt");
     if(field != null) {
         field.text = part.vars.displaytxt;
     }
@@ -517,7 +542,8 @@ function bankSmallItem(scene, game, world) {
     art?.gotoAndStop("collected");
     if(art?.vars.secret == true) {
         game.completeC2 = true;
-        game.detectAchievement(game.levelNum == 1 ? STAMPS.clamTreasure : STAMPS.sodaTreasure);
+        game.detectAchievement(LEVELS[game.levelNum].stamps.treasure);
+
         return;
     }
 
@@ -536,9 +562,9 @@ export function carryPart(game, world, sub) {
     }
 
     const part = world.child("shippart" + game.partN);
-    const armArm = sub?.child("arm.arm");
+    const armArm = sub.child("arm.arm");
     game.gravity = part.vars.gravity;
-    const reach = armArm.scaleY * 100 + (armArm.y - game.armGround) - sub?.child("arm").y + part.vars.offsetY;
+    const reach = armArm.scaleY * 100 + (armArm.y - game.armGround) - sub.child("arm").y + part.vars.offsetY;
     const angle = Phaser.Math.DegToRad(sub.angle + 90);
     part.x = reach * Math.cos(angle) + sub.x;
     part.y = reach * Math.sin(angle) + sub.y;

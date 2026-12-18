@@ -234,6 +234,22 @@ export function showCardFace(clip, card) {
     glowCard(clip, card.color, card.pow !== 0);
 }
 
+export function showCardArt(scene, art, card) {
+    const iconName = `icon_${card.type}`;
+    art.vars.iconName = iconName;
+    art.visible = art.sprite === iconName;
+    if(art.visible) {
+        return;
+    }
+
+    loadCardGroups(scene, [iconName], () => {
+        if(art.vars.iconName === iconName && !art.removed) {
+            art.load(iconName);
+            art.visible = true;
+        }
+    });
+}
+
 function glowCard(clip, color, enable) {
     const glow = clip.child("mc_glow");
     if(glow == null) {

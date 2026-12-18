@@ -3,6 +3,7 @@ package org.awesome.game.waddles;
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.CardJitsuManager;
 import org.awesome.game.cardjitsu.fire.FireManager;
+import org.awesome.game.cardjitsu.water.WaterManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Room;
 import org.awesome.game.world.Server;
@@ -18,8 +19,10 @@ import java.util.Map;
 public class WaddleManager {
     public static final String DOJO_ROOM = "DojoScene";
     public static final String FIRE_DOJO_ROOM = "FireDojoScene";
+    public static final String WATER_DOJO_ROOM = "WaterDojoScene";
     public static final String CARD = "card";
     public static final String FIRE = "fire";
+    public static final String WATER = "water";
     private static final String SLED_ROOM = "SkiHillScene";
     private static final String SLED = "sled";
     private static final int MODE_MATCH = 2;
@@ -43,7 +46,11 @@ public class WaddleManager {
             new Waddle(server, 300, FIRE_DOJO_ROOM, FIRE, 2),
             new Waddle(server, 301, FIRE_DOJO_ROOM, FIRE, 2),
             new Waddle(server, 302, FIRE_DOJO_ROOM, FIRE, 3),
-            new Waddle(server, 303, FIRE_DOJO_ROOM, FIRE, 4)
+            new Waddle(server, 303, FIRE_DOJO_ROOM, FIRE, 4),
+            new Waddle(server, 400, WATER_DOJO_ROOM, WATER, 2),
+            new Waddle(server, 401, WATER_DOJO_ROOM, WATER, 2),
+            new Waddle(server, 402, WATER_DOJO_ROOM, WATER, 3),
+            new Waddle(server, 403, WATER_DOJO_ROOM, WATER, 4)
         ));
         for(int id = 200; id <= 203; id++) {
             serverWaddles.add(new Waddle(server, id, DOJO_ROOM, CARD, 2));
@@ -173,6 +180,7 @@ public class WaddleManager {
         switch(game) {
             case CARD -> CardJitsuManager.createGame(world, players);
             case FIRE -> FireManager.createGame(world, players);
+            case WATER -> WaterManager.createGame(world, players);
         }
     }
 
@@ -182,13 +190,17 @@ public class WaddleManager {
     }
 
     public static void startSenseiMatch(Server server, String game, Player player) {
-        if(game.equals(FIRE)) {
-            FireManager.createSenseiGame(server.getWorld(), player);
-            sendStart(server, NO_WADDLE, FIRE, MODE_SENSEI, List.of(getPlayerInfo(player)));
+        switch(game) {
+            case CARD -> CardJitsuManager.createSenseiGame(server.getWorld(), player);
+            case FIRE -> FireManager.createSenseiGame(server.getWorld(), player);
+            case WATER -> WaterManager.createSenseiGame(server.getWorld(), player);
+        }
+
+        if(!game.equals(CARD)) {
+            sendStart(server, NO_WADDLE, game, MODE_SENSEI, List.of(getPlayerInfo(player)));
             return;
         }
 
-        CardJitsuManager.createSenseiGame(server.getWorld(), player);
         Map<String, Object> sensei = Map.of(
             "username", CardJitsuManager.SENSEI_NAME,
             "displayName", CardJitsuManager.SENSEI_NAME,

@@ -1,23 +1,22 @@
 import { isKeyDown } from "../movie/movieGameHelper.js";
 import { checkHazards, checkLanding, checkTile, hurtPlayer } from "./jetpackCollisions.js";
-import { updateMap, updateMap2 } from "./jetpackMap.js";
-import { moveBy, named, root, sendStamp } from "./jetpackGame.js";
+import { updateHazards, updateTiles } from "./jetpackMap.js";
+import { moveBy, sendStamp } from "./jetpackGame.js";
 import { DOWN, LEFT, RIGHT, UP } from "../keys.js";
 import { STAMPS } from "./jetpackEffects.js";
 
-function movePlayer(scene) {
-    const game = scene.gameState.myGame;
-    const player = named(game.mc, "player_mc");
-    const x = player.x - game.halfScreenx;
-    const y = player.y - game.halfScreeny;
-    updateMap(scene, x, y);
-    updateMap2(scene, x, y);
+function followWithCamera(scene, player) {
+    const world = scene.gameState.world;
+    const x = player.x - world.halfScreenWidth;
+    const y = player.y - world.halfScreenHeight;
+    updateTiles(scene, x, y);
+    updateHazards(scene, x, y);
 }
 
 export function playerEnterFrame(scene, player) {
     const state = scene.gameState;
-    movePlayer(scene);
-    if(state.block === false && state.hitTop === false) {
+    followWithCamera(scene, player);
+    if(state.hitTop === false) {
         state.yMove = state.gravity - state.upSpeed;
         moveBy(player, 0, state.yMove);
     }
@@ -39,18 +38,17 @@ export function playerEnterFrame(scene, player) {
 
     burnFuel(scene, player);
 
-    const game = state.myGame;
-    state.locationX = player.x + game.mc.x;
-    state.locationY = player.y + game.mc.y;
-    const interFace = named(root(scene), "interFace_mc");
-    named(interFace, "scoreText").setText(String(state.coins));
-    named(interFace, "levelText").setText(String(state.levelNum));
+    const world = state.world;
+    state.playerScreenX = player.x + world.clip.x;
+    state.playerScreenY = player.y + world.clip.y;
+    const interFace = scene.movie.root.child("interFace_mc");
+    interFace.child("scoreText").setText(String(state.coins));
+    interFace.child("levelText").setText(String(state.levelNum));
 }
 
 function steerPlayer(scene, player) {
     const state = scene.gameState;
-    const rotation = player.angle;
-    state.xSpeed = state.fuelEmpty === true ? rotation / 10 : rotation / 4;
+    state.xSpeed = state.fuelEmpty === true ? player.angle / 10 : player.angle / 4;
     state.totalSpeed = state.xSpeed + state.wind;
     moveBy(player, state.totalSpeed, 0);
     state.cloudSpeed = state.totalSpeed * 0.65;
@@ -66,24 +64,22 @@ function steerPlayer(scene, player) {
     }
 
     if(isKeyDown(scene, DOWN) && state.landed === false && state.hitTop === false && state.hitBottom === false) {
-        state.downKey = true;
-        state.trottleOff = true;
-        state.rocket_sfx.setVolume(0);
+        state.isDiving = true;
+        state.sounds.rocket.setVolume(0);
 
         return;
     }
 
-    state.trottleOff = false;
-    state.downKey = false;
+    state.isDiving = false;
 }
 
 function throttle(scene) {
     const state = scene.gameState;
-    if(isKeyDown(scene, UP) && state.fuelEmpty === false && state.downKey === false && state.hitTop === false) {
+    if(isKeyDown(scene, UP) && state.fuelEmpty === false && state.isDiving === false && state.hitTop === false) {
         state.upSpeed += state.throttleUp;
         state.fuelUse = 0.14;
         state.throttleOn = true;
-        state.rocket_sfx.setVolume(45);
+        state.sounds.rocket.setVolume(45);
 
         return;
     }
@@ -91,14 +87,14 @@ function throttle(scene) {
     state.upSpeed -= state.throttleDown;
     state.fuelUse = 0.06;
     state.throttleOn = false;
-    state.rocket_sfx.setVolume(20);
+    state.sounds.rocket.setVolume(20);
 }
 
 function turnRight(scene, player) {
     const state = scene.gameState;
     if(isKeyDown(scene, RIGHT) && state.landed === false && state.hitRight === false) {
         player.angle += state.rotationSpeed;
-        state.rocket_sfx.setVolume(45);
+        state.sounds.rocket.setVolume(45);
         state.throttleOn = true;
         if(player.angle >= 50) {
             player.angle = 50;
@@ -109,7 +105,6 @@ function turnRight(scene, player) {
 
     if(state.landed === false) {
         player.angle *= 0.9;
-        state.playerMove = false;
     }
 }
 
@@ -120,8 +115,7 @@ function turnLeft(scene, player) {
     }
 
     player.angle -= state.rotationSpeed;
-    state.playerMove = true;
-    state.rocket_sfx.setVolume(45);
+    state.sounds.rocket.setVolume(45);
     state.throttleOn = true;
     if(player.angle <= -50) {
         player.angle = -50;
@@ -130,16 +124,12 @@ function turnLeft(scene, player) {
 
 function clampPlayer(scene, player) {
     const state = scene.gameState;
-    const game = state.myGame;
-    state.startGravity = state.invisible === true ? 3 : 4;
-    if(state.invisible !== true) {
-        state.block = false;
-    }
-
+    const world = state.world;
+    state.startGravity = state.isInvulnerable === true ? 3 : 4;
     state.gravity = Math.max(Math.min(state.gravity, state.maxGravity), state.startGravity);
     state.upSpeed = Math.max(Math.min(state.upSpeed, state.maxUp), 0);
-    if(player.x > game.mapx - 25) {
-        player.x = game.mapx - 25;
+    if(player.x > world.width - 25) {
+        player.x = world.width - 25;
     }
 
     if(player.x < 25) {
@@ -153,12 +143,11 @@ function clampPlayer(scene, player) {
 
 function pickPlayerFrame(scene, player) {
     const state = scene.gameState;
-    const rotation = player.angle;
     if(state.landed !== false) {
         return;
     }
 
-    if(rotation >= 7 || rotation <= -7) {
+    if(player.angle >= 7 || player.angle <= -7) {
         player.gotoAndStop("side");
         return;
     }
@@ -170,25 +159,25 @@ function pickPlayerFrame(scene, player) {
 
 function checkFall(scene, player) {
     const state = scene.gameState;
-    const game = state.myGame;
-    if(player.y > game.mapy + 15 && state.fuelEmpty === false) {
-        player.y = game.mapy - 60;
+    const world = state.world;
+    if(player.y > world.height + 15 && state.fuelEmpty === false) {
+        player.y = world.height - 60;
         hurtPlayer(scene);
 
         return;
     }
 
-    if(player.y > game.mapy + 250) {
+    if(player.y > world.height + 250) {
         state.lives -= 1;
-        named(player, "peng").gotoAndPlay("start");
-        player.y = game.mapy - 240;
+        player.child("peng").gotoAndPlay("start");
+        player.y = world.height - 240;
         state.fuelTank = 100;
     }
 }
 
 function updateFlame(scene, player) {
     const state = scene.gameState;
-    const flame = named(player, "flame");
+    const flame = player.child("flame");
     if(state.throttleOn === true) {
         flame.gotoAndStop(2);
     }
@@ -197,44 +186,44 @@ function updateFlame(scene, player) {
         flame.gotoAndStop(1);
     }
 
-    if(state.throttleOff === true) {
+    if(state.isEngineOff === true) {
         flame.gotoAndStop(3);
     }
 }
 
 function crash(scene) {
     const state = scene.gameState;
-    const rootClip = root(scene);
-    state.gameOver = pickCrash(scene);
-    rootClip.gotoAndStop("gameOver");
-    rootClip.play();
+    const root = scene.movie.root;
+    state.crashScene = pickCrashScene(scene);
+    root.gotoAndStop("gameOver");
+    root.play();
     state.throttleOn = false;
     state.fuelTank = 0;
 }
 
-function pickCrash(scene) {
-    const { levelNum, hazardTileX, hasPuffle } = scene.gameState;
-    if(levelNum === 1) {
-        return hasPuffle ? getFirstLevelCrash(hazardTileX) : 1;
+function pickCrashScene(scene) {
+    const state = scene.gameState;
+    if(state.levelNum === 1) {
+        return state.hasPuffle ? getFirstLevelCrash(state.hazardTileX) : 1;
     }
 
-    if(levelNum === 2) {
-        return hasPuffle ? 5 : 1;
+    if(state.levelNum === 2) {
+        return state.hasPuffle ? 5 : 1;
     }
 
-    if(levelNum >= 4) {
-        return hasPuffle ? 9 : 3;
+    if(state.levelNum >= 4) {
+        return state.hasPuffle ? 9 : 3;
     }
 
-    if(hazardTileX === 3) {
+    if(state.hazardTileX === 3) {
         sendStamp(scene, STAMPS.crash);
     }
 
-    if(hazardTileX >= 9 && hazardTileX < 18) {
-        return hasPuffle ? 7 : 2;
+    if(state.hazardTileX >= 9 && state.hazardTileX < 18) {
+        return state.hasPuffle ? 7 : 2;
     }
 
-    return hasPuffle ? 6 : 1;
+    return state.hasPuffle ? 6 : 1;
 }
 
 function getFirstLevelCrash(hazardTileX) {
@@ -243,15 +232,15 @@ function getFirstLevelCrash(hazardTileX) {
 
 function burnFuel(scene, player) {
     const state = scene.gameState;
-    const falling = state.fuelEmpty === true || state.playerAlive === false && state.landed === false || state.trottleOff === true;
-    if(falling) {
+    const isFalling = state.fuelEmpty === true || state.playerAlive === false && state.landed === false || state.isDiving === true;
+    if(isFalling) {
         state.throttleOn = false;
         state.gravity += state.throttleUp;
         state.fuelUse = 0;
-        named(player, "flame").gotoAndStop(3);
+        player.child("flame").gotoAndStop(3);
     }
 
-    if(!falling && state.landed === false) {
+    if(!isFalling && state.landed === false) {
         state.gravity -= state.throttleUp;
     }
 
@@ -264,12 +253,12 @@ export function fuelGaugeEnterFrame(scene, gauge) {
     const state = scene.gameState;
     if(state.landed === false) {
         state.fuelTank -= state.fuelUse;
-        named(gauge, "mask").scaleY = state.fuelTank / 100;
+        gauge.child("mask").scaleY = state.fuelTank / 100;
     }
 
     if(state.fuelTank <= 0) {
         state.fuelEmpty = true;
-        state.rocket_sfx.setVolume(0);
+        state.sounds.rocket.setVolume(0);
         state.fuelTank = 0;
     }
 
@@ -287,18 +276,18 @@ export function fuelGaugeEnterFrame(scene, gauge) {
 
 function fuelWarnings(scene) {
     const state = scene.gameState;
-    const messages = named(root(scene), "messages");
+    const messages = scene.movie.root.child("messages");
     if(state.fuelTank <= 25 && state.fuelTank > 0 && state.fuelWarningPlayed === false) {
         messages.gotoAndPlay("fuelLow");
         state.fuelWarningPlayed = true;
-        state.warning_sfx.start();
+        state.sounds.warning.start();
     }
 
-    const player = named(state.myGame.mc, "player_mc");
+    const player = state.world.clip.child("player_mc");
     if(state.fuelTank <= 0 && state.emptyPlayed === false && player?.y < 550) {
-        state.invisible = false;
+        state.isInvulnerable = false;
         messages.gotoAndPlay("fuelEmpty");
-        state.warning_sfx.start();
+        state.sounds.warning.start();
         state.emptyPlayed = true;
     }
 }

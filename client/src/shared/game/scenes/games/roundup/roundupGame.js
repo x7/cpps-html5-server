@@ -2,14 +2,13 @@ import Phaser from 'phaser';
 import levelData from '../../../gamedata/games/roundup/levels.json';
 import { hitMask, showScreen, toBoard, toScreen } from './roundupHelper.js';
 
-const { rules } = levelData;
-const FRAME_DURATION = 1000 / rules.frameRate;
+const FRAME_DURATION = 1000 / 24;
 
 export function startRound(scene) {
     clearPets(scene);
 
-    const colors = Phaser.Utils.Array.Shuffle([...Phaser.Utils.Array.GetRandom(levelData.groups)]);
-    scene.pets = colors.map((color, index) => createPet(scene, color, levelData.starts[index], index));
+    const colors = Phaser.Utils.Array.Shuffle([...Phaser.Utils.Array.GetRandom(levelData.lineups)]);
+    scene.pets = colors.map((color, index) => createPet(scene, color, levelData.startPositions[index], index));
     scene.startTime = scene.time.now;
     scene.unplayedTime = 0;
     scene.playing = true;
@@ -108,7 +107,7 @@ function movePet(scene, pet, mouse) {
     placePet(pet);
     pet.sprite.setDepth(3 + nextY / 1000);
 
-    if(nextX < 0 || nextX > rules.maxWidth || nextY < 0 || nextY > rules.maxHeight) {
+    if(nextX < 0 || nextX > 600 || nextY < 0 || nextY > 400) {
         pet.sprite.visible = false;
         pet.isEscaped = true;
         scene.sound.play("roundupEscape");
@@ -142,8 +141,8 @@ function findDirection(angle) {
 function updateScore(scene) {
     const escaped = scene.pets.filter((pet) => pet.isEscaped).length;
     const captured = scene.pets.filter((pet) => pet.isCaptured).length;
-    const seconds = rules.totalSeconds - Math.floor((scene.time.now - scene.startTime) / 500);
-    const clockFrame = Math.min(Math.floor((rules.totalSeconds - seconds) / 10 + 1), 13);
+    const seconds = levelData.timeLimitSeconds - Math.floor((scene.time.now - scene.startTime) / 500);
+    const clockFrame = Math.min(Math.floor((levelData.timeLimitSeconds - seconds) / 10 + 1), 13);
 
     scene.escapedText.setText(String(escaped));
     scene.capturedText.setText(String(captured));

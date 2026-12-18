@@ -1,5 +1,5 @@
 import { ASSET_TYPES } from "../../../assets/assetTypes.js";
-import uiData from "../../../gamedata/games/icefishing/ui.json";
+import gameSettings from "../../../gamedata/games/icefishing/gameSettings.json";
 import { playMusic } from "../movie/movieGameHelper.js";
 import { MovieGameScene } from "../movie/movieGameScene.js";
 import { resetGameState, startGame } from "./icefishingGame.js";
@@ -29,7 +29,7 @@ export class IceFishingScene extends MovieGameScene {
             paths: [`${ASSET_PATH}/movie.json`]
         });
 
-        for(const font of uiData.fonts) {
+        for(const font of gameSettings.fonts) {
             this.assetManager.load({
                 scene: this,
                 type: ASSET_TYPES.FONT,
@@ -38,15 +38,15 @@ export class IceFishingScene extends MovieGameScene {
             });
         }
 
-        for(const [name, file] of Object.entries(uiData.sounds)) {
+        for(const [name, file] of Object.entries(gameSettings.sounds)) {
             this.load.audio(ASSET_KEY + name, `${ASSET_PATH}/${file}`);
         }
     }
 
     createContent() {
-        this.cache.json.add(ASSET_KEY + "ui", uiData);
+        this.cache.json.add(ASSET_KEY + "ui", gameSettings);
         super.createContent();
-        playMusic(this, uiData.music.key, uiData.music.volume);
+        playMusic(this, "backgroundLoop", 0.45);
     }
 
     startGame(movieHolder) {

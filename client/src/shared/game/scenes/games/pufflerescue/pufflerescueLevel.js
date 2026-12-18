@@ -1,4 +1,4 @@
-import tiles from "../../../gamedata/games/pufflerescue/tiles.json";
+import tileTypes from "../../../gamedata/games/pufflerescue/tileTypes.json";
 import { random } from "../movie/moviePlayer.js";
 import { layerPlayer, zoomCamera } from "./pufflerescueCamera.js";
 import { resetTint } from "./pufflerescueTileHelper.js";
@@ -74,7 +74,7 @@ function levelExtras(scene, level, when) {
     }
 
     if(level === "snow2" && when === "goal3" && game.secretpuzzle1Done === true && game.secretpuzzle2Done === false) {
-        game.levelMap[4][5] = tiles.snowTile.keyhole;
+        game.levelMap[4][5] = tileTypes.snowTile.keyhole;
         balloons?.attach("secretkeyballoon", "secretkeyballoon", 1).setPosition(275, 700);
 
         return;
@@ -101,7 +101,7 @@ function placeCoinBags(game, bags) {
             continue;
         }
 
-        game.partsMap[row][column] = tiles.templePart.coinBag;
+        game.partsMap[row][column] = tileTypes.templePart.coinBag;
         game[`coinbag${name}X`] = game.tileSize * column;
         game[`coinbag${name}Y`] = game.tileSize * row;
     }

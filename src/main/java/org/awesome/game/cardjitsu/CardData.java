@@ -11,6 +11,7 @@ import java.util.Map;
 public class CardData {
     public static final int STARTER_DECK = 821;
     public static final int FIRE_DECK = 8006;
+    public static final int WATER_DECK = 8010;
 
     private static final Map<Integer, Card> cards = new HashMap<>();
     private static final Map<Integer, List<int[]>> deckCards = new HashMap<>();
@@ -22,8 +23,9 @@ public class CardData {
             cards.put(id, new Card(id, card.get("element").asText(), card.get("color").asText(), card.get("value").asInt(), card.get("power").asInt()));
         }
 
-        deckCards.put(STARTER_DECK, readDeck(cardData, STARTER_DECK));
-        deckCards.put(FIRE_DECK, readDeck(cardData, FIRE_DECK));
+        for(int deckId : List.of(STARTER_DECK, FIRE_DECK, WATER_DECK)) {
+            deckCards.put(deckId, readDeck(cardData, deckId));
+        }
     }
 
     private static List<int[]> readDeck(JsonNode cardData, int deckId) {

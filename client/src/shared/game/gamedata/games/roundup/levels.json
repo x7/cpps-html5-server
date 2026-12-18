@@ -1,40 +1,34 @@
 {
-    "rules": {
-        "frameRate": 24,
-        "totalSeconds": 120,
-        "maxWidth": 600,
-        "maxHeight": 400,
-        "board": {"x": 80.3, "y": 52, "scale": 2}
-    },
+    "timeLimitSeconds": 120,
     "puffles": {
-        "blue": {"scaredDistance": 45, "speed": 7},
-        "pink": {"scaredDistance": 55, "speed": 11},
-        "green": {"scaredDistance": 90, "speed": 12},
-        "black": {"scaredDistance": 100, "speed": 9},
-        "purple": {"scaredDistance": 100, "speed": 10},
-        "red": {"scaredDistance": 120, "speed": 10},
-        "yellow": {"scaredDistance": 70, "speed": 7},
-        "white": {"scaredDistance": 40, "speed": 5},
-        "orange": {"scaredDistance": 110, "speed": 12},
-        "brown": {"scaredDistance": 110, "speed": 12}
+        "blue": { "scaredDistance": 45, "speed": 7 },
+        "pink": { "scaredDistance": 55, "speed": 11 },
+        "green": { "scaredDistance": 90, "speed": 12 },
+        "black": { "scaredDistance": 100, "speed": 9 },
+        "purple": { "scaredDistance": 100, "speed": 10 },
+        "red": { "scaredDistance": 120, "speed": 10 },
+        "yellow": { "scaredDistance": 70, "speed": 7 },
+        "white": { "scaredDistance": 40, "speed": 5 },
+        "orange": { "scaredDistance": 110, "speed": 12 },
+        "brown": { "scaredDistance": 110, "speed": 12 }
     },
-    "groups": [
+    "lineups": [
         ["blue", "pink", "green", "brown", "black", "orange", "purple", "red", "brown", "white"],
         ["blue", "pink", "orange", "orange", "green", "black", "black", "purple", "purple", "purple"],
         ["blue", "blue", "pink", "green", "black", "purple", "brown", "red", "red", "red"],
         ["blue", "pink", "pink", "green", "brown", "brown", "black", "orange", "purple", "red"],
         ["blue", "blue", "brown", "pink", "orange", "green", "black", "black", "purple", "yellow"]
     ],
-    "starts": [
-        {"x": 220, "y": 140},
-        {"x": 380, "y": 140},
-        {"x": 340, "y": 80},
-        {"x": 460, "y": 220},
-        {"x": 180, "y": 300},
-        {"x": 120, "y": 100},
-        {"x": 190, "y": 24},
-        {"x": 100, "y": 280},
-        {"x": 500, "y": 280},
-        {"x": 302, "y": 154}
+    "startPositions": [
+        { "x": 220, "y": 140 },
+        { "x": 380, "y": 140 },
+        { "x": 340, "y": 80 },
+        { "x": 460, "y": 220 },
+        { "x": 180, "y": 300 },
+        { "x": 120, "y": 100 },
+        { "x": 190, "y": 24 },
+        { "x": 100, "y": 280 },
+        { "x": 500, "y": 280 },
+        { "x": 302, "y": 154 }
     ]
 }

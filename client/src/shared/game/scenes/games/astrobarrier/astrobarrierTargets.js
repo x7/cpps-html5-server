@@ -1,16 +1,13 @@
 import Phaser from "phaser";
-import levelData from "../../../gamedata/games/astrobarrier/levels.json";
 import { moveSprite, playSound } from "./astrobarrierHelper.js";
 
 const NEVER_HIT = ["secret", "train"];
-
-const { board, hitRules, orangeBlockFrames, secretFrames, turretFrames } = levelData;
 
 const SNAP_DISTANCE = 60;
 
 function placeSprite(sprite, { x, y }, { angle = 0, flip = false }) {
     sprite.setAngle(angle);
-    sprite.setScale(board.spriteScale, flip ? -board.spriteScale : board.spriteScale);
+    sprite.setScale(0.7, flip ? -0.7 : 0.7);
     moveSprite(sprite, x, y);
 }
 
@@ -76,13 +73,13 @@ function animateTarget(target) {
         return;
     }
 
-    if(type === "orangeBlock" && target.opening && target.frame < orangeBlockFrames) {
+    if(type === "orangeBlock" && target.opening && target.frame < 18) {
         target.frame++;
     }
 
     if(type === "secret") {
-        target.frame = Math.min(target.frame + 1, target.opening ? secretFrames.gone : secretFrames.idle);
-        target.visible = target.frame < secretFrames.gone;
+        target.frame = Math.min(target.frame + 1, target.opening ? 20 : 13);
+        target.visible = target.frame < 20;
     }
 }
 
@@ -97,7 +94,7 @@ function canHit(scene, target, bullet) {
     }
 
     if(type === "orangeBlock") {
-        return target.frame < orangeBlockFrames;
+        return target.frame < 18;
     }
 
     if(type === "turret") {
@@ -110,12 +107,7 @@ function canHit(scene, target, bullet) {
 export function hitTargets(scene, bullet) {
     const hitList = scene.targets.filter((target) => canHit(scene, target, bullet) && overlaps(bullet, target.sprite));
     for(const target of hitList) {
-        const { type } = target.data;
-        const rule = hitRules[type];
-        HIT_HANDLERS[type]?.(scene, target);
-        if(rule != null) {
-            scoreHit(scene, target, rule);
-        }
+        HIT_HANDLERS[target.data.type]?.(scene, target);
     }
 
     return hitList.length > 0;
@@ -135,6 +127,15 @@ function scoreHit(scene, target, { frame, score, sound, volume }) {
 }
 
 const HIT_HANDLERS = {
+    target: (scene, target) => {
+        scoreHit(scene, target, { frame: 2, score: 10, sound: "barrierHit", volume: 0.6 });
+    },
+    slide: (scene, target) => {
+        scoreHit(scene, target, { frame: 2, score: 25, sound: "slide", volume: 0.6 });
+    },
+    bonus: (scene, target) => {
+        scoreHit(scene, target, { frame: 2, score: 500, sound: "startgame", volume: 0.5 });
+    },
     yellow: (scene, target) => {
         if(target.frame > 1) {
             scoreHit(scene, target, { frame: 3, score: 10, sound: "barrierHit", volume: 0.6 });
@@ -170,7 +171,7 @@ const HIT_HANDLERS = {
     },
     turret: (scene, target) => {
         target.destroyed = true;
-        target.frame = turretFrames.destroyed;
+        target.frame = 5;
         scene.gameState.score += 5;
         playSound(scene, "turretSplode", 0.5);
     }

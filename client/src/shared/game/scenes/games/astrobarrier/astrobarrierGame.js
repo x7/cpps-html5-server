@@ -1,5 +1,4 @@
 import Phaser from "phaser";
-import uiData from "../../../gamedata/games/astrobarrier/ui.json";
 import levelData from "../../../gamedata/games/astrobarrier/levels.json";
 import { hideMessage, playSound, showEndScreen, showMessage, showScreen, updateHud } from "./astrobarrierHelper.js";
 import { recordMotion, restoreMotion, smoothMotion, getPathTicks, buildLevel, findTarget, hitTargets, overlaps, positionTarget, updateTargets } from "./astrobarrierTargets.js";
@@ -7,14 +6,36 @@ import { fireShot, moveShip, moveShot, moveTurretShot, setupWeapons, stopShot, u
 
 const MEMBER_LEVEL = 5;
 
-const { rules, levels, introLevels, secretExits, secretLevelCount, skipLevels, startState } = levelData;
-const { strings } = uiData;
-const FRAME_DURATION = 1000 / rules.frameRate;
+const { levels } = levelData;
+const FRAME_DURATION = 1000 / 24;
 const isPressed = Phaser.Input.Keyboard.JustDown;
+
+function newGameState() {
+    return {
+        level: 1,
+        displayLevel: 1,
+        levelId: "level1",
+        lives: 2,
+        score: 0,
+        savedScore: 0,
+        levelsStarted: 1,
+        secretSet: 0,
+        shots: 8,
+        hitsNeeded: 4,
+        ammo: 8,
+        hits: 0,
+        shipX: 200,
+        shipDestroyed: false,
+        levelCleared: false,
+        screen: "playing",
+        message: "",
+        messageTimer: 0
+    };
+}
 
 export function startGame(scene) {
     playSound(scene, "startgame", 0.5);
-    scene.gameState = structuredClone(startState);
+    scene.gameState = newGameState();
     scene.shot = { flying: false, x: 0, y: 0 };
     scene.turretShot = { flying: false, x: 0, y: 0 };
     scene.unplayedTime = 0;
@@ -35,18 +56,18 @@ function enterLevel(scene, id) {
         hits: 0,
         levelCleared: false,
         shipDestroyed: false,
-        shipX: startState.shipX,
+        shipX: 200,
         displayLevel: gameState.level,
-        screen: level.intro ? "intro" : "playing"
+        screen: level.introText != null ? "intro" : "playing"
     });
 
     buildLevel(scene, level);
     setupWeapons(scene, level);
     updateHud(scene);
-    scene.hudEnter.visible = level.intro === true;
+    scene.hudEnter.visible = level.introText != null;
     hideMessage(scene);
-    if(level.intro) {
-        showMessage(scene, strings.intros[id], false);
+    if(level.introText != null) {
+        showMessage(scene, level.introText, false);
     }
 }
 
@@ -63,7 +84,7 @@ export function advanceLevel(scene) {
     gameState.levelsStarted++;
     gameState.savedScore = gameState.score;
 
-    if(gameState.secretSet === 0 && gameState.level > rules.lastLevel) {
+    if(gameState.secretSet === 0 && gameState.level > 40) {
         winGame(scene);
         return;
     }
@@ -74,18 +95,25 @@ export function advanceLevel(scene) {
 function getNextLevelId(gameState) {
     const { level, secretSet } = gameState;
     if(secretSet === 0) {
-        return introLevels.includes(level) ? `intro${level}` : `level${level}`;
+        const hasIntro = levels.some((entry) => entry.id === `intro${level}`);
+
+        return hasIntro ? `intro${level}` : `level${level}`;
     }
 
-    if(level <= secretLevelCount) {
+    if(level <= 10) {
         return `secret${secretSet}-${level}`;
     }
 
-    const exit = secretExits[secretSet];
     gameState.secretSet = 0;
-    gameState.level = exit.level;
+    if(secretSet === 1) {
+        gameState.level = 16;
 
-    return exit.id;
+        return "intro16";
+    }
+
+    gameState.level = 31;
+
+    return "level31";
 }
 
 function enterSecretLevels(scene, secretSet) {
@@ -105,14 +133,14 @@ function jumpToLevel(scene, level) {
 }
 
 function winGame(scene) {
-    scene.gameState.score += scene.gameState.lives * rules.winBonusPerLife;
+    scene.gameState.score += scene.gameState.lives * 50;
     playSound(scene, "win", 1);
-    showEndScreen(scene, strings.youWin);
+    showEndScreen(scene, "You Win!");
 }
 
 function loseGame(scene) {
     playSound(scene, "gameOver", 1);
-    showEndScreen(scene, strings.gameOver);
+    showEndScreen(scene, "Game Over");
 }
 
 function hitSecret(scene, sprite, secretSet) {
@@ -168,14 +196,14 @@ function destroyShip(scene) {
     scene.gameState.shipDestroyed = true;
     scene.ship.setFrame("astrobarrier/ship2");
     playSound(scene, "gunSplode", 0.5);
-    showRestart(scene, strings.shipDestroyed);
+    showRestart(scene, "Ship destroyed.\nRestarting Level...");
 }
 
 function showRestart(scene, text) {
     const { gameState } = scene;
     gameState.screen = "message";
     gameState.message = "restart";
-    gameState.messageTimer = rules.messageTicks;
+    gameState.messageTimer = 57;
     showMessage(scene, text, false);
 }
 
@@ -185,12 +213,12 @@ function clearLevel(scene) {
     gameState.screen = "message";
 
     if(gameState.ammo > 0) {
-        gameState.score += gameState.ammo * rules.shotBonus;
+        gameState.score += gameState.ammo * 10;
         gameState.ammo = 0;
         playSound(scene, "levelDone", 0.6);
     }
 
-    const scoreText = `${strings.currentScore}\n\n${gameState.score}`;
+    const scoreText = `Current Score\n\n${gameState.score}`;
     if(gameState.level === MEMBER_LEVEL && gameState.levelsStarted === MEMBER_LEVEL) {
         gameState.message = "member";
         showMessage(scene, scoreText, true);
@@ -199,8 +227,8 @@ function clearLevel(scene) {
     }
 
     gameState.message = "next";
-    gameState.messageTimer = rules.messageTicks;
-    showMessage(scene, `${scoreText}\n\n${strings.loadingNext}`, false);
+    gameState.messageTimer = 57;
+    showMessage(scene, `${scoreText}\n\nLoading Next Level`, false);
 }
 
 function checkProgress(scene) {
@@ -223,7 +251,7 @@ function checkProgress(scene) {
         return;
     }
 
-    showRestart(scene, strings.noShots);
+    showRestart(scene, "No shots left.\nRestarting Level...");
 }
 
 function updateMessage(scene) {
@@ -269,10 +297,16 @@ function updateIntro(scene) {
 }
 
 function checkLevelSkip(scene) {
-    for(const [key, level] of Object.entries(skipLevels)) {
-        if(isPressed(scene.keys[key])) {
-            jumpToLevel(scene, level);
-        }
+    if(isPressed(scene.keys.one)) {
+        jumpToLevel(scene, 10);
+    }
+
+    if(isPressed(scene.keys.two)) {
+        jumpToLevel(scene, 20);
+    }
+
+    if(isPressed(scene.keys.three)) {
+        jumpToLevel(scene, 30);
     }
 }
 
@@ -315,7 +349,7 @@ export function updateGame(scene, delta) {
 
     scene.unplayedTime += delta;
     restoreMotion(scene);
-    for(let i = 0; i < rules.maxTicksPerFrame && scene.unplayedTime >= FRAME_DURATION; i++) {
+    for(let i = 0; i < 5 && scene.unplayedTime >= FRAME_DURATION; i++) {
         scene.unplayedTime -= FRAME_DURATION;
         recordMotion(scene);
         playFrame(scene);

@@ -13,6 +13,13 @@ const COMMAND_SPACE = 34.1;
 const SHOWN_COMMANDS = 5;
 const COMMANDS_X = -56.5;
 
+const NEIGHBOURS = [
+    { column: 0, row: 1 },
+    { column: 0, row: -1 },
+    { column: 1, row: 0 },
+    { column: -1, row: 0 }
+];
+
 export class Navigator extends Drill {
     showInstructions() {
         this.attachEngageButton(this.stage.child("instruction"), () => this.startGame());
@@ -26,10 +33,6 @@ export class Navigator extends Drill {
         this.setTimelineEnabled(false);
     }
 
-    skipInstructions() {
-        this.startGame();
-    }
-
     startGame() {
         this.stage.child("instruction").visible = false;
         this.commands = [];
@@ -38,9 +41,9 @@ export class Navigator extends Drill {
         this.runs = 0;
         this.goals = 0;
 
-        const { cells, startRow } = createMap();
-        this.cells = cells;
-        this.position = { column: cells.length - 1, row: startRow };
+        const map = createMap();
+        this.cells = map.cells;
+        this.position = { column: map.cells.length - 1, row: map.startRow };
         this.drawMap();
         this.bot.swapWith(this.grid);
         this.bot.angle = 270;
@@ -55,7 +58,9 @@ export class Navigator extends Drill {
         const walls = this.stage.createEmpty("walls", this.stage.nextLayer);
         walls.setPosition(this.grid.x, this.grid.y);
         for(let column = this.cells.length - 1; column >= 0; column--) {
-            this.cells[column].forEach((cell, row) => this.drawCell(cell, column * CELL, row * CELL, walls));
+            for(let row = 0; row < this.cells[column].length; row++) {
+                this.drawCell(this.cells[column][row], column * CELL, row * CELL, walls);
+            }
         }
     }
 
@@ -77,18 +82,28 @@ export class Navigator extends Drill {
     }
 
     placeBot() {
-        const { x, y } = this.getCellCenter(this.position);
-        this.bot.setPosition(x, y);
+        const center = this.getCellCenter(this.position);
+        this.bot.setPosition(center.x, center.y);
     }
 
-    getCellCenter({ column, row }) {
-        return { x: this.grid.x + CELL * (column + 0.5), y: this.grid.y + CELL * (row + 0.5) };
+    getCellCenter(spot) {
+        return { x: this.grid.x + CELL * (spot.column + 0.5), y: this.grid.y + CELL * (spot.row + 0.5) };
     }
 
     setShelfEnabled(enabled) {
-        for(const name of ["left", "forward", "right"]) {
-            this.shelf.child(`${name}CommandBlock`).onPress = enabled ? () => this.addCommand(name) : null;
+        this.setCommandBlockEnabled("left", enabled);
+        this.setCommandBlockEnabled("forward", enabled);
+        this.setCommandBlockEnabled("right", enabled);
+    }
+
+    setCommandBlockEnabled(name, enabled) {
+        const block = this.shelf.child(`${name}CommandBlock`);
+        if(!enabled) {
+            block.onPress = null;
+            return;
         }
+
+        block.onPress = () => this.addCommand(name);
     }
 
     setTimelineEnabled(enabled) {
@@ -110,11 +125,10 @@ export class Navigator extends Drill {
 
         const x = 43 + this.commands.length * COMMAND_SPACE;
         const clip = this.attach(`CommandBlock${Phaser.Utils.String.UppercaseFirst(name)}`, x, 2.2, this.row);
-        const { width, height } = clip;
         clip.stop();
         this.commands.push({ name: name, clip: clip });
         this.row.child("commandCursor").x = x + COMMAND_SPACE;
-        this.tween(clip, { x: [x + width / 2, x], y: [2.2 + height / 2, 2.2], scaleX: [0, 1], scaleY: [0, 1] }, 0.6, Quintic.Out);
+        this.tween(clip, { x: [x + clip.width / 2, x], y: [2.2 + clip.height / 2, 2.2], scaleX: [0, 1], scaleY: [0, 1] }, 0.6, Quintic.Out, null);
         if(this.commands.length === 80) {
             this.setShelfEnabled(false);
         }
@@ -137,13 +151,13 @@ export class Navigator extends Drill {
 
     dropCommand() {
         this.containers.pop()?.remove();
-        const { clip } = this.commands.pop();
+        const clip = this.commands.pop().clip;
         this.row.child("commandCursor").x = clip.x;
         this.tween(clip, { x: clip.x + clip.width / 2, y: clip.y + clip.height / 2, scaleX: 0, scaleY: 0 }, 0.6, Quintic.In, () => clip.remove());
     }
 
     scrollBy(distance) {
-        this.scrollTo(this.scroll + distance, 0.5);
+        this.scrollTo(this.scroll + distance, 0.5, null);
     }
 
     scrollTo(x, seconds, onDone) {
@@ -174,13 +188,13 @@ export class Navigator extends Drill {
             return;
         }
 
-        const { time, next } = this.run;
-        if(time > this.commands.length * COMMAND_TIME) {
+        const next = this.run.next;
+        if(this.run.time > this.commands.length * COMMAND_TIME) {
             this.finishRun();
             return;
         }
 
-        if(time >= next * COMMAND_TIME && next < this.commands.length) {
+        if(this.run.time >= next * COMMAND_TIME && next < this.commands.length) {
             this.run.next++;
             this.runCommand(next);
         }
@@ -191,10 +205,10 @@ export class Navigator extends Drill {
     }
 
     runCommand(index) {
-        const { name, clip } = this.commands[index];
-        const previous = this.commands[index - 1]?.clip;
-        if(previous?.frame === 10) {
-            previous.gotoAndStop("standby");
+        const command = this.commands[index];
+        const clip = command.clip;
+        if(index > 0 && this.commands[index - 1].clip.frame === 10) {
+            this.commands[index - 1].clip.gotoAndStop("standby");
         }
 
         if(index > 0) {
@@ -203,19 +217,19 @@ export class Navigator extends Drill {
 
         clip.gotoAndStop("go");
         this.bot.child("turtleArt").gotoAndStop("go");
-        if(name === "forward") {
+        if(command.name === "forward") {
             this.moveForward(clip);
             return;
         }
 
-        this.turn(name);
+        this.turn(command.name);
     }
 
     turn(side) {
         const degrees = side === "left" ? -90 : 90;
         this.playSound("Rotate", { volume: 5 });
         this.bot.child("turtleArt").gotoAndPlay(side);
-        this.tween(this.bot, { angle: [this.heading, this.heading + degrees] }, 0.8, Elastic.Out);
+        this.tween(this.bot, { angle: [this.heading, this.heading + degrees] }, 0.8, Elastic.Out, null);
         this.heading += degrees;
     }
 
@@ -229,6 +243,7 @@ export class Navigator extends Drill {
         if(cell == null || cell.type === "trap") {
             commandClip.gotoAndPlay("error");
             this.fallOff(target);
+
             return;
         }
 
@@ -236,6 +251,7 @@ export class Navigator extends Drill {
             commandClip.gotoAndPlay("error");
             this.bot.child("turtleArt").gotoAndPlay("bump");
             this.playSound("Bump", { volume: 2 });
+
             return;
         }
 
@@ -248,7 +264,7 @@ export class Navigator extends Drill {
 
     slideTo(point) {
         this.playSound("Move", { volume: 3 });
-        this.tween(this.bot, point, 0.8, Back.Out);
+        this.tween(this.bot, { x: point.x, y: point.y }, 0.8, Back.Out, null);
     }
 
     cleanGoal(cell) {
@@ -263,11 +279,11 @@ export class Navigator extends Drill {
     }
 
     fallOff(target) {
-        const { x, y } = this.getCellCenter(target);
+        const center = this.getCellCenter(target);
         this.run = null;
         this.playSound("Death");
-        this.slideTo({ x: (x * 2 + this.bot.x) / 3, y: (y * 2 + this.bot.y) / 3 });
-        this.tween(this.bot, { scaleX: 1 / 30, scaleY: 1 / 30 }, 1, Phaser.Math.Easing.Linear);
+        this.slideTo({ x: (center.x * 2 + this.bot.x) / 3, y: (center.y * 2 + this.bot.y) / 3 });
+        this.tween(this.bot, { scaleX: 1 / 30, scaleY: 1 / 30 }, 1, Phaser.Math.Easing.Linear, null);
         this.tween(this.bot, { angle: [this.heading, this.heading + 720] }, 2, Quadratic.Out, () => this.fail());
         this.clearCommands();
     }
@@ -278,7 +294,7 @@ export class Navigator extends Drill {
             this.dropCommand();
         }
 
-        this.scrollTo(COMMANDS_X, seconds);
+        this.scrollTo(COMMANDS_X, seconds, null);
         this.setTimelineEnabled(false);
     }
 
@@ -296,48 +312,78 @@ export class Navigator extends Drill {
     }
 }
 
-// keeps rolling maps until every goal can be reached
 function createMap() {
-    const startRow = getRandomRow();
-    const cells = Array.from({ length: COLUMNS }, (cell, column) => createColumn(column));
-    cells[COLUMNS - 1][startRow].type = "start";
-    for(const column of [0, 4, 8]) {
-        cells[column][getRandomRow()].type = "goal";
+    let map = rollMap();
+    while(countReachableGoals(map.cells, map.startRow) !== GOALS) {
+        map = rollMap();
     }
 
-    return countReachableGoals(cells, startRow) === GOALS ? { cells: cells, startRow: startRow } : createMap();
+    return map;
+}
+
+function rollMap() {
+    const startRow = getRandomRow();
+    const cells = [];
+    for(let column = 0; column < COLUMNS; column++) {
+        cells.push(createColumn(column));
+    }
+
+    cells[COLUMNS - 1][startRow].type = "start";
+    cells[0][getRandomRow()].type = "goal";
+    cells[4][getRandomRow()].type = "goal";
+    cells[8][getRandomRow()].type = "goal";
+
+    return { cells: cells, startRow: startRow };
 }
 
 function getRandomRow() {
     return Math.floor(Math.random() * ROWS);
 }
 
-// the further from the start, the more walls and holes
 function createColumn(column) {
     const distance = 1 - column / COLUMNS;
+    const cells = [];
+    for(let row = 0; row < ROWS; row++) {
+        cells.push(createCell(distance));
+    }
 
-    return Array.from({ length: ROWS }, () => {
-        const roll = Math.random();
-        if(roll < 0.3 * distance + 0.1) {
-            return { type: "wall" };
-        }
+    return cells;
+}
 
-        return { type: roll < 0.7 * distance + 0.1 ? "trap" : "empty" };
-    });
+function createCell(distance) {
+    const roll = Math.random();
+    if(roll < 0.3 * distance + 0.1) {
+        return { type: "wall" };
+    }
+
+    return { type: roll < 0.7 * distance + 0.1 ? "trap" : "empty" };
 }
 
 function countReachableGoals(cells, startRow) {
     const reached = new Set([cells[COLUMNS - 1][startRow]]);
-    const queue = [[COLUMNS - 1, startRow]];
-    for(const [column, row] of queue) {
-        for(const [stepX, stepY] of [[0, 1], [0, -1], [1, 0], [-1, 0]]) {
-            const next = cells[column + stepX]?.[row + stepY];
-            if(next != null && !reached.has(next) && next.type !== "wall" && next.type !== "trap") {
-                reached.add(next);
-                queue.push([column + stepX, row + stepY]);
-            }
+    const queue = [{ column: COLUMNS - 1, row: startRow }];
+    for(let i = 0; i < queue.length; i++) {
+        for(const step of NEIGHBOURS) {
+            reachCell(cells, reached, queue, queue[i].column + step.column, queue[i].row + step.row);
         }
     }
 
-    return [...reached].filter((cell) => cell.type === "goal").length;
+    let goals = 0;
+    for(const cell of reached) {
+        if(cell.type === "goal") {
+            goals++;
+        }
+    }
+
+    return goals;
+}
+
+function reachCell(cells, reached, queue, column, row) {
+    const cell = cells[column]?.[row];
+    if(cell == null || reached.has(cell) || cell.type === "wall" || cell.type === "trap") {
+        return;
+    }
+
+    reached.add(cell);
+    queue.push({ column: column, row: row });
 }

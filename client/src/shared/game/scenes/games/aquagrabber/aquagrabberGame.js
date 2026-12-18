@@ -1,32 +1,21 @@
-import clamWaters from "../../../gamedata/games/aquagrabber/clamWaters.json";
-import movieNames from "../../../gamedata/games/aquagrabber/movieNames.json";
-import sodaSeas from "../../../gamedata/games/aquagrabber/sodaSeas.json";
+import symbols from "../../../gamedata/games/aquagrabber/symbols.json";
 import { loadGroups, playMusic, startMovie, stopMusic } from "../movie/movieGameHelper.js";
 import { random } from "../movie/moviePlayer.js";
-import { CLAM_WATERS_FRAMES, startCaveController } from "./aquagrabberClamWaters.js";
-import { bubbleFound, startGameplay } from "./aquagrabberEngine.js";
-import { STAMPS, addSFX, playSound, stopAllSounds, stopSFX } from "./aquagrabberHelper.js";
+import { CLAM_WATERS_FRAMES } from "./aquagrabberClamWaters.js";
+import { startGameplay } from "./aquagrabberEngine.js";
+import { STAMPS, addSFX, playSound, stopAllSounds, updateFloodGraphics } from "./aquagrabberHelper.js";
+import { LEVELS } from "./aquagrabberLevels.js";
 import { hurtPlayer } from "./aquagrabberMap.js";
-import { MENU_BUTTONS, MENU_FRAMES } from "./aquagrabberMenus.js";
+import { MENU_BUTTONS, menuFrames } from "./aquagrabberMenus.js";
 import { addPuffleCalls, setupPuffle } from "./aquagrabberPuffle.js";
-import { SODA_SEAS_FRAMES, startSodaCaveController } from "./aquagrabberSodaSeas.js";
+import { SODA_SEAS_FRAMES } from "./aquagrabberSodaSeas.js";
 import { CRATER_FRAMES, SPRITE_FRAMES } from "./aquagrabberSprites.js";
-import { updateFloodGraphics } from "./aquagrabberSub.js";
-
-const LEVELS = {
-    1: clamWaters,
-    2: sodaSeas
-};
-
-const PLANT_FRAMES = ["starfish", "shellfish", "seaweed", "anemones", "coral", "doorUp", "doorRight", "doorLeft", "doorDown", "tallAnemones", "windy"];
-const FOREGROUND_DEPTH = 3001;
-const CAVES = { 1: startCaveController, 2: startSodaCaveController };
 
 function createLevelClips(world, level) {
     world.createEmpty("tiles_mc", 1);
     world.createEmpty("hazards_mc", 2);
     world.createEmpty("creatures", 3);
-    world.createEmpty("fg_mc", FOREGROUND_DEPTH);
+    world.createEmpty("fg_mc", 3001);
 
     level.creatures.forEach((creature, position) => {
         createClip(world.child("creatures"), creature, position + 1);
@@ -44,7 +33,11 @@ function getDepth(object) {
     }
 
     if(object.layer === "front") {
-        return object.name === "clam_big_front" ? FOREGROUND_DEPTH - 2 : FOREGROUND_DEPTH + 2;
+        return 2999;
+    }
+
+    if(object.layer === "top") {
+        return 3003;
     }
 
     return null;
@@ -80,33 +73,45 @@ function loadLevelArt(world, level) {
     }
 }
 
-function setupPlants(world, level) {
-    for(const plant of level.plants) {
+function setupClips(parent, entries) {
+    for(const entry of entries) {
+        const clip = parent.child(entry.name);
+        Object.assign(clip.vars, entry.vars);
+        if(entry.frame !== undefined) {
+            clip.gotoAndStop(entry.frame);
+        }
+
+        if(entry.name.startsWith("shippart")) {
+            const partN = Number(entry.name.slice("shippart".length));
+            Object.assign(clip.vars, { partN: partN, collected: false, pauseMode: true, popped: false });
+        }
+    }
+}
+
+function setupPlants(world, plants) {
+    const kinds = ["starfish", "shellfish", "seaweed", "anemones", "coral", "doorUp", "doorRight", "doorLeft", "doorDown", "tallAnemones", "windy"];
+    let windyN = 0;
+    for(const plant of plants) {
         const clip = world.child(plant.name);
-        clip.vars.plantType = PLANT_FRAMES.indexOf(plant.kind) + 1;
+        clip.vars.plantType = kinds.indexOf(plant.kind) + 1;
         clip.gotoAndStop("show");
         clip.vars.stateN = 1;
         clip.vars.thread = plant.kind === "tallAnemones" ? 4 : Math.min(clip.vars.plantType, 5);
+        if(plant.kind === "windy") {
+            windyN++;
+            clip.vars.idN = windyN;
+        }
     }
-
-    const windyPlants = level.plants.filter(({ kind }) => kind === "windy");
-    windyPlants.forEach((plant, position) => {
-        world.child(plant.name).vars.idN = position + 1;
-    });
 }
 
 function createRootVars(scene) {
-    const game = {};
     const root = () => scene.movie.root;
-    Object.assign(game, {
+    const game = {
         mc: () => root().child("mc"),
         bg: () => root().child("bg_mc"),
-        hurtPlayer: () => hurtPlayer(scene, game),
+        hurtPlayer: () => hurtPlayer(game),
         addSFX: (name, loops, volume, delay) => addSFX(scene, name, loops, volume, delay),
-        stopSFX: (name) => stopSFX(scene, name),
         stopAllSounds: () => stopAllSounds(scene),
-        updatefloodgraphics: () => updateFloodGraphics(game, game.mc()?.child("sub")),
-        bubbleFound: (bubble) => bubbleFound(game, bubble),
         sendStamp: (id) => scene.sendStamp(id),
         detectAchievement: (id) => {
             if(game["achievement" + id + "Done"] == false) {
@@ -119,15 +124,24 @@ function createRootVars(scene) {
         loadLevel1: () => loadLevel(root(), 1),
         loadLevel2: () => loadLevel(root(), 2),
         getCoins: () => scene.sendGameOver(game.coins ?? 0)
-    });
-    addPuffleCalls(game, game.mc);
+    };
+    addPuffleCalls(game);
 
     return game;
 }
 
+function allStampIds() {
+    const ids = Object.values(STAMPS);
+    for(const level of Object.values(LEVELS)) {
+        ids.push(...Object.values(level.stamps));
+    }
+
+    return ids.sort((first, second) => first - second);
+}
+
 function firstFrame(root) {
     root.stop();
-    for(const id of Object.values(STAMPS)) {
+    for(const id of allStampIds()) {
         root.vars["achievement" + id + "Done"] = false;
     }
 
@@ -178,14 +192,12 @@ function loadLevel(root, levelNumber) {
         playerx: level.player.x,
         playery: level.player.y,
         depthFactor: level.depthFactor,
-        shipparts: level.shipparts,
-        shippartsNeeded: level.shippartsNeeded,
+        shipparts: level.objects.filter((object) => object.name.startsWith("shippart")).length,
+        shippartsNeeded: level.partsNeeded,
         netX: level.net.x,
-        netY: level.net.y
+        netY: level.net.y,
+        ...level.gameVars
     });
-    if(levelNumber == 1) {
-        game.whitepearlsfound = 0;
-    }
 
     const sea = game.bg().child("seaGradient");
     sea.gotoAndStop(game.levelNum);
@@ -193,104 +205,37 @@ function loadLevel(root, levelNumber) {
     root.child("preloader_mc")?.gotoAndStop("loadlevel" + game.levelNum);
 }
 
-function loadLevelClips(root, levelNumber) {
+function preloadLevel(scene, clip, levelNumber) {
+    clip.stop();
+    const root = scene.movie.root;
     const game = root.vars;
     const level = LEVELS[levelNumber];
+    Object.assign(game, { completeC2: false, completeC3: true, timeLimit: level.timeLimit, completeC4: level.timeLimit });
+
     const world = game.mc();
     loadLevelArt(world, level);
-    CAVES[levelNumber](world.child("bgController"));
+    level.startCave(world.child("bgController"));
+    loadGroups(scene, [level.tiles], () => {});
+
+    const started = performance.now();
+    clip.onEnterFrame = () => {
+        if(performance.now() > started + 5000) {
+            clip.onEnterFrame = null;
+            finishLoading(scene, root, clip, level);
+        }
+    };
 }
 
-function setPart(world, index, frame) {
-    const part = world.child("shippart" + index);
-    part.gotoAndStop(frame);
-    Object.assign(part.vars, { partN: index, collected: false, pauseMode: true, popped: false });
-}
-
-function finishClamWaters(game, world) {
-    setPart(world, 1, 1);
-    setPart(world, 2, 2);
-    const creatures = world.child("creatures");
-    creatures.child("fluffy").gotoAndStop("show");
-    const back = creatures.child("clam_big_back");
-    back.gotoAndStop("back");
-    back.vars.clamPart = "back";
-    const front = world.child("clam_big_front");
-    front.gotoAndStop("front");
-    front.vars.clamPart = "front";
-    for(let i = 1; i <= 5; i++) {
-        creatures.child("clam_small" + i).gotoAndStop("show");
-    }
-
-    creatures.child("clam_small" + (random(5) + 1)).vars.blackPearl = true;
-    world.child("crater1").vars.popTime = 60;
-}
-
-function finishSodaSeas(game, world) {
-    for(let i = 1; i <= 5; i++) {
-        setPart(world, i, 1);
-    }
-
-    setPart(world, 6, 2);
-    world.child("shippart6").vars.trapSet = false;
-    const worm = world.child("shippart7");
-    worm.gotoAndStop(3);
-    worm.child("art").gotoAndStop("hide");
-    Object.assign(worm.vars, { partN: 7, collected: false, pauseMode: true, popped: false, definition: "worm" });
-    setupPlants(world, LEVELS[2]);
-    finishSodaCreatures(world.child("creatures"), world);
-}
-
-function finishSodaCreatures(creatures, world) {
-    const names = ["puffy", "puffy2", "puffy3", "puffy4", "puffy5", "puffy6"];
-    names.forEach((name, index) => {
-        creatures.child(name).vars.inOrbit = index >= 4;
-    });
-    for(const name of names) {
-        creatures.child(name).gotoAndStop("show");
-    }
-
-    creatures.child("grandpuffy").gotoAndStop("hide");
-    world.child("grandbubbles").gotoAndStop("hidebubbles");
-    creatures.child("crabby").gotoAndStop("hide");
-    creatures.child("crabbyhouse").gotoAndStop("househide");
-    creatures.child("treasurepile.art").gotoAndStop(100);
-}
-
-const FINISH = { 1: finishClamWaters, 2: finishSodaSeas };
-
-function finishedLoading(scene, root, preloader, levelNumber) {
-    const game = root.vars;
-    FINISH[levelNumber](game, game.mc());
-    playMusic(scene, LEVELS[levelNumber].music);
+function finishLoading(scene, root, preloader, level) {
+    const world = root.vars.mc();
+    setupClips(world, level.objects);
+    setupPlants(world, level.plants ?? []);
+    setupClips(world.child("creatures"), level.creatures);
+    level.setup(world);
+    playMusic(scene, level.music);
     root.child("art").remove();
     root.gotoAndStop("game");
     preloader.gotoAndStop(1);
-}
-
-function preloadLevel(scene, levelNumber) {
-    return (clip) => {
-        clip.stop();
-        const root = scene.movie.root;
-        const game = root.vars;
-        const level = LEVELS[levelNumber];
-        Object.assign(game, { completeC2: false, completeC3: true, timeLimit: level.timeLimit, completeC4: level.timeLimit });
-        loadLevelClips(root, levelNumber);
-        loadGroups(scene, [level.tiles], () => {});
-        const started = performance.now();
-        clip.onEnterFrame = () => {
-            if(performance.now() > started + 5000) {
-                clip.onEnterFrame = null;
-                finishedLoading(scene, root, clip, levelNumber);
-            }
-        };
-    };
-}
-
-function levelMaps(scene, name) {
-    return (clip) => {
-        Object.assign(clip.vars, structuredClone(scene.ui.maps[name]));
-    };
 }
 
 function deleteGameplay(scene, root) {
@@ -318,7 +263,7 @@ function resetSub(game, world) {
     sub.scaleX = 1;
     sub.scaleY = 1;
     sub.visible = true;
-    sub?.child("jaw")?.gotoAndStop("still");
+    sub.child("jaw")?.gotoAndStop("still");
 }
 
 function endGame(scene, root, frame) {
@@ -365,37 +310,36 @@ function exitButton(scene, clip) {
     if(root.frame != 4) {
         game.getCoins();
         root.gotoAndStop("gameover");
-        clip.parent?.parent?.parent.gotoAndStop("hide");
+        clip.parent.parent.parent.gotoAndStop("hide");
+
         return;
     }
 
     deleteGameplay(scene, root);
     game.hudSetting = "show";
     root.gotoAndStop("levelSelect");
-    clip.parent?.parent?.parent.gotoAndStop("hide");
+    clip.parent.parent.parent.gotoAndStop("hide");
 }
 
-function qualityButton(scene, mode) {
-    return (clip) => {
-        scene.movie.root.vars.qualityMode = mode;
-        clip.parent.gotoAndStop(mode);
-    };
+function setQuality(scene, clip, mode) {
+    scene.movie.root.vars.qualityMode = mode;
+    clip.parent.gotoAndStop(mode);
 }
 
 function createButtons(scene) {
     return {
         exit: { release: (clip) => exitButton(scene, clip) },
-        lowQuality: { release: qualityButton(scene, "low") },
-        highQuality: { release: qualityButton(scene, "high") },
+        lowQuality: { release: (clip) => setQuality(scene, clip, "low") },
+        highQuality: { release: (clip) => setQuality(scene, clip, "high") },
         collectCoins: { release: () => scene.movie.root.vars.getCoins() },
         playAgain: {
             release: () => {
                 scene.movie.root.vars.lives = 2;
-                scene.movie.root?.gotoAndStop("levelSelect");
+                scene.movie.root.gotoAndStop("levelSelect");
             }
         },
         startLevel: {
-            press: (clip) => clip.parent?.gotoAndStop("loadlevel" + scene.movie.root.vars.levelNum)
+            press: (clip) => clip.parent.gotoAndStop("loadlevel" + scene.movie.root.vars.levelNum)
         },
         ...MENU_BUTTONS
     };
@@ -409,12 +353,12 @@ function createFrames(scene) {
         "root:4": (root) => startGameplay(scene, root),
         "root:5": gameOverFrame,
         "preloader:1": (clip) => clip.stop(),
-        "preloader:2": preloadLevel(scene, 1),
-        "preloader:3": preloadLevel(scene, 2),
-        "level1:1": levelMaps(scene, "level1"),
-        "level2:1": levelMaps(scene, "level2"),
+        "preloader:2": (clip) => preloadLevel(scene, clip, 1),
+        "preloader:3": (clip) => preloadLevel(scene, clip, 2),
+        "level1:1": (clip) => Object.assign(clip.vars, structuredClone(scene.ui.maps.level1)),
+        "level2:1": (clip) => Object.assign(clip.vars, structuredClone(scene.ui.maps.level2)),
         ...SPRITE_FRAMES,
-        ...MENU_FRAMES(scene),
+        ...menuFrames(scene),
         ...CLAM_WATERS_FRAMES,
         ...SODA_SEAS_FRAMES,
         ...CRATER_FRAMES
@@ -426,5 +370,5 @@ export function startGame(scene, movieHolder) {
         frames: createFrames(scene),
         buttons: createButtons(scene),
         playSound: (sound) => playSound(scene, sound)
-    }, { names: movieNames, rootVars: createRootVars(scene) });
+    }, { names: symbols, rootVars: createRootVars(scene) });
 }

@@ -1,8 +1,9 @@
 import { readCard } from "../cardjitsu/cardjitsuCard.js";
+import { raiseText } from "../cardjitsu/suitDialogs.js";
 import { playSound } from "../movie/movieGameHelper.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
 import { showBack, showFace } from "./fireCards.js";
-import { mixColours, raiseText } from "./fireHelper.js";
+import { mixColours } from "./fireHelper.js";
 
 const ORANGE = 0xff9600;
 const ELEMENT_NAMES = { f: "fire", w: "water", s: "snow" };

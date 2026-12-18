@@ -1,4 +1,4 @@
-import movieNames from "../../../gamedata/games/hydrohopper/movieNames.json";
+import symbols from "../../../gamedata/games/hydrohopper/symbols.json";
 import { TimelineGameScene } from "../timeline/timelineGameScene.js";
 import { isPlaying, jump, pressSpace, updatePlayer, wrapText } from "./hydroGame.js";
 import { BUTTON_SCRIPTS, FRAME_SCRIPTS } from "./hydroScripts.js";
@@ -16,7 +16,7 @@ export class HydroHopperScene extends TimelineGameScene {
             keys: [SPACE],
             frameScripts: FRAME_SCRIPTS,
             buttonScripts: BUTTON_SCRIPTS,
-            names: movieNames,
+            names: symbols,
             textGlow: false,
             wrapText: wrapText
         });

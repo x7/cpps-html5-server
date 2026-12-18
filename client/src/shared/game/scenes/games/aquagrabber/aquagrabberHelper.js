@@ -5,29 +5,12 @@ import { getLocaleText } from "../movie/moviePlayer.js";
 export const STAMPS = {
     squidSpotter: 72,
     aquaPuffle: 73,
-    sodaSuccess: 74,
-    clamSuccess: 75,
-    sodaMaster: 76,
-    clamMaster: 77,
     getFluffy: 78,
     getTheWorm: 79,
     bubbleCatch: 80,
     pearlCapture: 81,
-    clamTreasure: 82,
-    sodaTreasure: 83,
-    clamCompress: 84,
-    sodaCompress: 85,
-    clamPressure: 86,
-    sodaPressure: 87,
-    clamTimer: 88,
-    sodaTimer: 89,
     crabsTreasure: 91,
     mulletCapture: 92
-};
-
-export const TASK_STAMPS = {
-    1: [STAMPS.clamSuccess, STAMPS.clamTreasure, STAMPS.clamMaster, STAMPS.clamTimer, STAMPS.clamCompress],
-    2: [STAMPS.sodaSuccess, STAMPS.sodaTreasure, STAMPS.sodaMaster, STAMPS.sodaTimer, STAMPS.sodaCompress]
 };
 
 export const SUB_TILT = Math.PI / 200;
@@ -75,6 +58,12 @@ export function playSound(scene, sound) {
     addSFX(scene, sound.n, 1, sound.v * 100);
 }
 
+export function updateFloodGraphics(game, sub) {
+    const frame = Math.round(game.flood);
+    sub.child("cabin.water")?.gotoAndStop(frame);
+    sub.child("cabin.water2")?.gotoAndStop(frame);
+}
+
 export function getGame(clip) {
     return clip.movie.root.vars;
 }
@@ -95,33 +84,84 @@ export function inView(x, y, offsetX = 0, offsetY = 0) {
     return y < 520 + offsetY && y > -40 - offsetY;
 }
 
+export function hasSub(game) {
+    return game.mc().child("sub") != null;
+}
+
+export function onScreen(clip, x, y, offsetX = 0, offsetY = 0) {
+    const world = getGame(clip).mc();
+
+    return inView(x + world.x, y + world.y, offsetX, offsetY);
+}
+
 export function tileLink(map, row, column) {
-    return map?.[row]?.[column]?.link;
+    return map[row]?.[column]?.link;
+}
+
+export function angleTo(fromX, fromY, toX, toY) {
+    const degrees = Math.round(Math.atan2(toY - fromY, toX - fromX) / Math.PI * 180);
+
+    return Phaser.Math.DegToRad(degrees);
 }
 
 export function clawPoint(sub) {
-    const arm = sub?.child("arm");
-    const inner = arm?.child("arm");
+    const arm = sub.child("arm");
+    const claw = sub.child("arm.arm");
 
     return {
-        x: sub.x + arm?.x + inner?.x - sub.angle * 1.5,
-        y: sub.y + arm?.y + inner?.y
+        x: sub.x + arm?.x + claw?.x - sub.angle * 1.5,
+        y: sub.y + arm?.y + claw?.y
     };
 }
 
-export function markHit(game, thisX, thisY, subX, subY) {
-    const below = thisY > subY;
-    if(thisX > subX + 5) {
+export function subGap(game, x, y, scaleY = 1) {
+    const sub = game.mc().child("sub");
+    const distanceX = Math.round(sub.x - x);
+    const distanceY = Math.round(sub.y + 30 - y) * scaleY;
+
+    return { dx: distanceX, dy: distanceY, dist: getLength(distanceX, distanceY), subX: sub.x, subY: sub.y + 30 };
+}
+
+export function clawGap(game, x, y, scaleX = 1) {
+    const claw = clawPoint(game.mc().child("sub"));
+
+    return getLength(Math.round(claw.x - x) * scaleX, Math.round(claw.y + 30 - y));
+}
+
+export function clawReady(game) {
+    if(game.pickup != false || game.pickupSmall != false || game.clawOpen != false) {
+        return false;
+    }
+
+    return game.mc().child("sub.arm.arm")?.y > game.armGround;
+}
+
+export function markHit(game, x, y, subX, subY) {
+    const below = y > subY;
+    if(x > subX + 5) {
         game[below ? "hitBottomRight" : "hitTopRight"] = 1;
         return;
     }
 
-    if(thisX < subX - 5) {
+    if(x < subX - 5) {
         game[below ? "hitBottomLeft" : "hitTopLeft"] = 1;
         return;
     }
 
     game[below ? "hitBottom" : "hitTop"] = 1;
+}
+
+export function bumpSub(game, x, y, gap) {
+    markHit(game, x, y, gap.subX, gap.subY);
+    game.hurtPlayer();
+}
+
+export function letGo(game, world) {
+    game.pickup = false;
+    const part = world.child("shippart" + game.partN);
+    if(part != null) {
+        part.vars.pickup = false;
+    }
 }
 
 export function spawnTinyBubble(game, world, prefix) {
@@ -142,42 +182,21 @@ export function spawnTinyBubble(game, world, prefix) {
     return bubble;
 }
 
-export function subGap(game, x, y, scaleY = 1) {
-    const sub = game.mc()?.child("sub");
-    const distanceX = Math.round(sub.x - x);
-    const distanceY = Math.round(sub.y + 30 - y) * scaleY;
-
-    return { dx: distanceX, dy: distanceY, dist: getLength(distanceX, distanceY), subX: sub.x, subY: sub.y + 30 };
-}
-
-export function clawGap(game, x, y, scaleX = 1) {
-    const claw = clawPoint(game.mc()?.child("sub"));
-
-    return getLength(Math.round(claw.x - x) * scaleX, Math.round(claw.y + 30 - y));
-}
-
-export function bumpSub(game, x, y, subX, subY) {
-    markHit(game, x, y, subX, subY);
-    game.hurtPlayer();
-}
-
-export function letGo(game, world) {
-    game.pickup = false;
-    const part = world.child("shippart" + game.partN);
-    if(part != null) {
-        part.vars.pickup = false;
-    }
+export function startTick(clip, tick) {
+    clip.stop();
+    clip.onEnterFrame = () => tick(clip);
 }
 
 export function emitterFrame(clip) {
-    const emitter = clip.parent?.parent;
-    if(emitter == null || emitter.vars.bubbleEffect != false) {
+    const emitter = clip.parent.parent;
+    if(emitter.vars.bubbleEffect != false) {
         return;
     }
 
     if(emitter.vars.bubblesRemain > 0) {
         emitter.vars.bubblesRemain--;
         clip.playing = false;
+
         return;
     }
 
@@ -185,35 +204,12 @@ export function emitterFrame(clip) {
 }
 
 export function dropSmallItem(game, frame) {
-    const item = game.mc()?.attach("smallItem", "smallItem", 1030);
-    item?.child("art")?.gotoAndStop(frame);
+    const item = game.mc().attach("smallItem", "smallItem", 1030);
+    item.child("art").gotoAndStop(frame);
 }
 
-export function hasSub(game) {
-    return game.mc().child("sub") != null;
-}
-
-export function onScreen(clip, x, y, offsetX = 0, offsetY = 0) {
-    const world = getGame(clip).mc();
-
-    return inView(x + world.x, y + world.y, offsetX, offsetY);
-}
-
-export function angleTo(fromX, fromY, toX, toY) {
-    const angle = Math.round(Math.atan2(toY - fromY, toX - fromX) / Math.PI * 180);
-
-    return Phaser.Math.DegToRad(angle);
-}
-
-export function clawReady(game) {
-    if(game.pickup != false || game.pickupSmall != false || game.clawOpen != false) {
-        return false;
-    }
-
-    return game.mc()?.child("sub.arm.arm")?.y > game.armGround;
-}
-
-export function partStart(clip, textId, appraise, gravity, main) {
+export function startPart(clip, textId, appraise, gravity, isMainTreasure) {
+    clip.stop();
     Object.assign(clip.vars, {
         displaytxt: getLocaleText(textId),
         appraise: appraise,
@@ -223,11 +219,11 @@ export function partStart(clip, textId, appraise, gravity, main) {
         motionX: 0,
         offsetX: 0,
         offsetY: 0,
-        hitNet: () => hitNet(clip, main)
+        hitNet: () => collectPart(clip, isMainTreasure)
     });
 }
 
-export function hitNet(clip, main) {
+export function collectPart(clip, isMainTreasure) {
     const vars = clip.vars;
     const game = getGame(clip);
     game.coins += vars.appraise;
@@ -240,7 +236,7 @@ export function hitNet(clip, main) {
     clip.child("art")?.gotoAndStop("hide");
     game.addSFX("sndCowbell", 1, 80);
     game.treasure++;
-    if(main) {
+    if(isMainTreasure) {
         game.mainTreasureFound = true;
     }
 }

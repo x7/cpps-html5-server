@@ -233,7 +233,7 @@ function addHitBox(movie, clip, box) {
 
 function collectText(movie, clip, matrix, context, items) {
     if(!context.outline) {
-        items.push({ clip: clip, matrix: matrix, alpha: context.alpha, tintClip: context.tintClip, mask: context.textMask });
+        items.push({ clip: clip, matrix: matrix, alpha: context.alpha, tintClip: context.tintClip, mask: current.options.masksText ? context.mask : context.textMask });
     }
 }
 

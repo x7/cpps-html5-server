@@ -1,5 +1,5 @@
 import { playSound } from "../movie/movieGameHelper.js";
-import movieNames from "../../../gamedata/games/cardjitsu/movieNames.json";
+import symbols from "../../../gamedata/games/cardjitsu/symbols.json";
 import powerCards from "../../../gamedata/games/cardjitsu/powerCards.json";
 import { getBelt } from "./cardjitsuHelper.js";
 
@@ -122,7 +122,7 @@ export class BattleController {
         }
 
         for(const child of battle.children) {
-            if(movieNames.sprites.extraBodyParts.includes(child.sprite)) {
+            if(symbols.sprites.extraBodyParts.includes(child.sprite)) {
                 child.setTint(player.color);
             }
         }

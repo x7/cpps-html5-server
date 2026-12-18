@@ -1,8 +1,14 @@
-import levelData from "../../../gamedata/games/astrobarrier/levels.json";
 import { moveSprite, playSound } from "./astrobarrierHelper.js";
 import { findTarget, positionTarget } from "./astrobarrierTargets.js";
 
-const { rules, directions, turretFrames } = levelData;
+const DIRECTIONS = {
+    up: { x: 0, y: -1 },
+    right: { x: 1, y: 0 },
+    down: { x: 0, y: 1 },
+    left: { x: -1, y: 0 }
+};
+
+const TURRET_FRAMES = { up: 1, right: 2, down: 3, left: 4 };
 
 const TURRET_MOVES = {
     followShip: (position, shipX) => {
@@ -25,7 +31,7 @@ export function setupWeapons(scene, { turretDirection }) {
     scene.turret = findTarget(scene, "turret");
     if(scene.turret != null) {
         scene.turret.direction = turretDirection;
-        scene.turret.frame = turretFrames[turretDirection];
+        scene.turret.frame = TURRET_FRAMES[turretDirection];
         positionTarget(scene.turret);
     }
 }
@@ -35,15 +41,15 @@ export function moveShip({ gameState, keys, ship }) {
         return;
     }
 
-    if((keys.left.isDown || keys.a.isDown) && gameState.shipX > rules.shipMin) {
-        gameState.shipX -= rules.shipStep;
+    if((keys.left.isDown || keys.a.isDown) && gameState.shipX > 48) {
+        gameState.shipX -= 5;
     }
 
-    if((keys.right.isDown || keys.d.isDown) && gameState.shipX < rules.shipMax) {
-        gameState.shipX += rules.shipStep;
+    if((keys.right.isDown || keys.d.isDown) && gameState.shipX < 352) {
+        gameState.shipX += 5;
     }
 
-    moveSprite(ship, gameState.shipX, rules.shipY);
+    moveSprite(ship, gameState.shipX, 459.9);
 }
 
 export function updateTurret({ turret, level, gameState }) {
@@ -79,17 +85,17 @@ export function stopShot(scene) {
 export function moveShot(scene) {
     const { shot, bullet, gameState } = scene;
     if(shot.flying) {
-        shot.y = Math.max(shot.y - rules.bulletSpeed, rules.bulletTop);
+        shot.y = Math.max(shot.y - 24, 60);
     }
 
     if(!shot.flying) {
         stopShot(scene);
         shot.x = gameState.shipX;
-        shot.y = rules.shipY;
+        shot.y = 459.9;
     }
 
     moveSprite(bullet, shot.x, shot.y);
-    if(shot.y <= rules.bulletTop) {
+    if(shot.y <= 60) {
         stopShot(scene);
     }
 }
@@ -104,9 +110,9 @@ export function moveTurretShot({ turret, turretShot, turretBullet }) {
     }
 
     if(turretShot.flying && !turret.destroyed) {
-        const direction = directions[turret.direction];
-        turretShot.x += direction.x * rules.turretBulletSpeed;
-        turretShot.y += direction.y * rules.turretBulletSpeed;
+        const direction = DIRECTIONS[turret.direction];
+        turretShot.x += direction.x * 30;
+        turretShot.y += direction.y * 30;
     }
 
     const { x, y } = turretShot;

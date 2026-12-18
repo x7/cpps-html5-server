@@ -8,7 +8,7 @@ export function catchFish(scene) {
 
 export function updateHook(scene) {
     hookMove(scene);
-    if(find(scene, "hook").matrix[5] > scene.ui.rules.hookActive) {
+    if(find(scene, "hook").matrix[5] > 120) {
         hazardHit(scene);
     }
 }
@@ -17,7 +17,7 @@ export function hookMove(scene) {
     const state = scene.gameState;
     const hook = find(scene, "hook");
     const line = find(scene, "line");
-    const bottom = scene.ui.rules.hookBottom;
+    const bottom = 440;
     const mouse = mouseY(scene);
     const top = line.matrix[5] + state.lineExtra;
     hook.y = Math.min(Math.max(mouse, top), bottom);
@@ -52,7 +52,7 @@ export function lineScale(scene) {
     const state = scene.gameState;
     const line = find(scene, "line");
     const mouse = mouseY(scene);
-    const bottom = scene.ui.rules.hookBottom;
+    const bottom = 440;
     const lineY = line.matrix[5];
     if(lineY < mouse && mouse < bottom) {
         if(state.lineisCut === false || (state.lineisCut === true && mouse < state.cutPoint + lineY)) {
@@ -111,9 +111,9 @@ export function lineMask(scene) {
         return;
     }
 
-    if(state.lineisCut === true && hookFall.matrix[5] < scene.ui.rules.hookFallBottom) {
+    if(state.lineisCut === true && hookFall.matrix[5] < 800) {
         hookFall.gotoAndStop(2);
-        hookFall.y = hookFall.matrix[5] + scene.ui.rules.hookFallSpeed;
+        hookFall.y = hookFall.matrix[5] + 20;
 
         return;
     }
@@ -123,7 +123,7 @@ export function lineMask(scene) {
     }
 
     hookFall.gotoAndStop(1);
-    hookFall.x = scene.ui.rules.hookFallHome;
+    hookFall.x = 900;
     state.hookisFalling = false;
 }
 

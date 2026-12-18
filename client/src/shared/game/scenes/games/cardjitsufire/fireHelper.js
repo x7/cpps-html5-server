@@ -1,15 +1,7 @@
 import Phaser from "phaser";
-import { getLocaleText } from "../movie/moviePlayer.js";
+import { createSuitMovie } from "../cardjitsu/suitGame.js";
 
-export const FIRE_MOVIE = {
-    assetKey: "cardjitsufire_",
-    assetPath: "/shared/assets/games/cardjitsufire",
-    atlasPrefix: "cardjitsufire-",
-    options: { masks: "groups", tints: "folded", exactLabels: true, firstNameWins: true, keepFieldText: true }
-};
-
-const TEXT_LIFT = 3.5;
-const BUTTON_TEXT_LIFT = 2.5;
+export const FIRE_MOVIE = createSuitMovie("cardjitsufire");
 
 export function createFireScripts() {
     return {
@@ -42,17 +34,4 @@ export function mixColours(base, colour, amount) {
 
 function toRGB(colour) {
     return Phaser.Display.Color.IntegerToRGB(colour);
-}
-
-export function setPlaceText(clip, place) {
-    clip.setText(getLocaleText(`ui_after_num${place}`));
-}
-
-export function raiseText(clip) {
-    clip.offsetY = -TEXT_LIFT;
-}
-
-export function setButtonText(clip, textId) {
-    clip.offsetY = -BUTTON_TEXT_LIFT;
-    clip.setText(getLocaleText(textId));
 }

@@ -1,194 +1,177 @@
 import { random } from "../movie/moviePlayer.js";
-import { cellAt, clearTile, collectCoins, collectFuel, collectLife } from "./jetpackCollisions.js";
-import { getTimer, moveBy, named, sendStamp } from "./jetpackGame.js";
+import { cellAt, collectPickup, getTileClip } from "./jetpackCollisions.js";
+import { getTimer, moveBy, sendStamp } from "./jetpackGame.js";
 import { STAMPS } from "./jetpackEffects.js";
-import { canCollect, getCollectedTile, TILES } from "./jetpackMap.js";
+import { canCollect, TILES } from "./jetpackMap.js";
 
 export function setupPuffle(scene) {
     const state = scene.gameState;
-    const game = state.myGame;
-    Object.assign(state, structuredClone(scene.ui.puffle));
+    const world = state.world;
+    state.puffle = structuredClone(scene.ui.puffle);
     state.hasPuffle = false;
     if(!scene.hasPuffle()) {
         return;
     }
 
     state.hasPuffle = true;
-    const puffle = game.mc.attach("puffle", "puffle_mc", 5);
-    puffle.x = game.playerx;
-    puffle.y = game.playery;
-    puffle.onEnterFrame = () => puffleUpdate(scene);
+    const puffleClip = world.clip.attach("puffle", "puffle_mc", 5);
+    puffleClip.x = world.startX;
+    puffleClip.y = world.startY;
+    puffleClip.onEnterFrame = () => updatePuffle(scene, puffleClip);
     sendStamp(scene, STAMPS.pufflePilot);
 }
 
-function puffleClip(scene) {
-    return named(scene.gameState.myGame.mc, "puffle_mc");
-}
-
-function puffleUpdate(scene) {
-    const state = scene.gameState;
+function updatePuffle(scene, puffleClip) {
+    const puffle = scene.gameState.puffle;
     const now = getTimer(scene);
-    state.dt_global = now - state.puffle_lastUpdate;
-    state.dt_vector += state.dt_global;
-    state.dt_art += state.dt_global;
-    state.puffle_lastUpdate = now;
-    movePuffle(scene);
-    puffleCollectSomething(scene);
-    checkPuffleCollisions(scene);
-    updatePuffleVector(scene);
-    updatePuffleArt(scene);
+    const elapsed = now - puffle.lastUpdate;
+    puffle.sinceMove += elapsed;
+    puffle.sinceAnimation += elapsed;
+    puffle.lastUpdate = now;
+    movePuffle(scene, puffleClip);
+    findPickup(scene);
+    collectWithPuffle(scene);
+    steerPuffle(scene, puffleClip);
+    animatePuffle(scene, puffleClip);
 }
 
-function updatePuffleArt(scene) {
+function animatePuffle(scene, puffleClip) {
     const state = scene.gameState;
-    const puffle = puffleClip(scene);
-    if(puffle.vars.animating) {
+    const puffle = state.puffle;
+    if(puffleClip.vars.animating) {
         return;
     }
 
-    if(state.dt_art >= state.updateInterval_art) {
-        state.dt_art = 0;
-        choosePuffleAnimation(scene, puffle);
+    if(puffle.sinceAnimation >= puffle.animationInterval) {
+        puffle.sinceAnimation = 0;
+        pickAnimation(scene, puffleClip);
 
         return;
     }
 
     if(state.fuelTank > 30) {
-        state.puffle_tileSearch.x = 3;
-        state.puffle_tileSearch.y = 3;
-        puffle.gotoAndPlay("normal");
-        named(puffle, "puffle").gotoAndPlay(state.puffle_vector.dx < 0 ? "left" : "right");
+        puffle.searchSize.x = 3;
+        puffle.searchSize.y = 3;
+        puffleClip.gotoAndPlay("normal");
+        puffleClip.child("puffle").gotoAndPlay(puffle.velocity.x < 0 ? "left" : "right");
     }
 }
 
-function choosePuffleAnimation(scene, puffle) {
+function pickAnimation(scene, puffleClip) {
     const state = scene.gameState;
-    puffle.vars.animating = true;
+    const puffle = state.puffle;
+    puffleClip.vars.animating = true;
     if(state.fuelTank <= 30) {
-        state.puffle_anim = "concerned";
-        state.puffle_tileSearch.x = 6;
-        state.puffle_tileSearch.y = 6;
-        puffle.gotoAndPlay("concerned");
-        named(puffle, "puffle").gotoAndPlay("moving");
+        puffle.animation = "concerned";
+        puffle.searchSize.x = 6;
+        puffle.searchSize.y = 6;
+        puffleClip.gotoAndPlay("concerned");
+        puffleClip.child("puffle").gotoAndPlay("moving");
 
         return;
     }
 
-    if(!puffleTooFarAway(scene) && random(3) < 0.01) {
-        state.puffle_anim = "bubbling";
-        puffle.gotoAndPlay("bubbling");
+    if(!isTooFarAway(scene, puffleClip) && random(3) < 0.01) {
+        puffle.animation = "bubbling";
+        puffleClip.gotoAndPlay("bubbling");
 
         return;
     }
 
-    state.puffle_anim = "move" + Math.ceil(random(9) + 1);
-    puffle.gotoAndPlay(state.puffle_anim);
-    if(state.puffle_anim === "move5") {
-        state.puffle_vector.dx = 0;
-        state.puffle_vector.dy = 0;
-        state.puffle_vector.scalar = 0;
-        state.puffle_acceleration.x = 1.5;
-        state.puffle_acceleration.y = 1.5;
-        state.current_step = 0;
+    puffle.animation = "move" + Math.ceil(random(9) + 1);
+    puffleClip.gotoAndPlay(puffle.animation);
+    if(puffle.animation === "move5") {
+        puffle.velocity.x = 0;
+        puffle.velocity.y = 0;
+        puffle.velocity.speed = 0;
+        puffle.acceleration.x = 1.5;
+        puffle.acceleration.y = 1.5;
+        puffle.step = 0;
     }
 }
 
-function updatePuffleVector(scene) {
-    const state = scene.gameState;
-    if(state.dt_vector < state.updateInterval_vector) {
+function steerPuffle(scene, puffleClip) {
+    const puffle = scene.gameState.puffle;
+    if(puffle.sinceMove < puffle.moveInterval) {
         return;
     }
 
-    state.dt_vector = 0;
-    if(state.puffle_anim === "move5") {
+    puffle.sinceMove = 0;
+    if(puffle.animation === "move5") {
         return;
     }
 
-    const player = named(state.myGame.mc, "player_mc");
-    pickBreadCrumb(scene, player);
+    pickTarget(scene, puffleClip);
 
-    const puffle = puffleClip(scene);
-    const phi = Math.atan2(state.puffle_breadCrumb.y - puffle.y, state.puffle_breadCrumb.x - puffle.x);
-    const udx = Math.cos(phi) * state.puffle_vector.scalar;
-    const udy = Math.sin(phi) * state.puffle_vector.scalar;
-    state.puffle_acceleration.x = (udx - state.puffle_vector.dx) / state.puffle_acceleration.steps;
-    state.puffle_acceleration.y = (udy - state.puffle_vector.dy) / state.puffle_acceleration.steps;
-    state.current_step = 0;
-    state.puffle_udx = udx;
+    const angle = Math.atan2(puffle.target.y - puffleClip.y, puffle.target.x - puffleClip.x);
+    const wantedX = Math.cos(angle) * puffle.velocity.speed;
+    const wantedY = Math.sin(angle) * puffle.velocity.speed;
+    puffle.acceleration.x = (wantedX - puffle.velocity.x) / puffle.acceleration.steps;
+    puffle.acceleration.y = (wantedY - puffle.velocity.y) / puffle.acceleration.steps;
+    puffle.step = 0;
 }
 
-function pickBreadCrumb(scene, player) {
+function pickTarget(scene, puffleClip) {
     const state = scene.gameState;
-    const game = state.myGame;
-    const speed = state.puffle_speedBounds;
-    if(puffleTooFarAway(scene)) {
-        state.puffle_isCollecting = false;
-        state.puffle_breadCrumb = { x: player.x, y: player.y };
-        state.puffle_vector.scalar = speed.catchup;
-        state.puffle_acceleration.steps = 10;
-        state.updateInterval_vector = 1000;
-
-        return;
-    }
-
-    state.puffle_vector.scalar = random(speed.max - speed.min + 1) + speed.min;
-    if(state.puffle_isCollecting) {
-        state.puffle_breadCrumb = { x: state.puffle_targetTile.b * game.tileSize + game.tileSize / 2, y: state.puffle_targetTile.a * game.tileSize + game.tileSize / 2 };
-        state.puffle_acceleration.steps = 3;
-        state.updateInterval_vector = 200;
+    const puffle = state.puffle;
+    const world = state.world;
+    const player = world.clip.child("player_mc");
+    if(isTooFarAway(scene, puffleClip)) {
+        puffle.isCollecting = false;
+        puffle.target = { x: player.x, y: player.y };
+        puffle.velocity.speed = puffle.speed.catchup;
+        puffle.acceleration.steps = 10;
+        puffle.moveInterval = 1000;
 
         return;
     }
 
-    state.puffle_breadCrumb = { x: player.x + (random(3) - 1) * state.puffle_leash, y: player.y + (random(3) - 1) * state.puffle_leash };
-    state.updateInterval_vector = 800;
-}
+    puffle.velocity.speed = random(puffle.speed.max - puffle.speed.min + 1) + puffle.speed.min;
+    if(puffle.isCollecting) {
+        puffle.target = {
+            x: puffle.targetTile.column * world.tileSize + world.tileSize / 2,
+            y: puffle.targetTile.row * world.tileSize + world.tileSize / 2
+        };
+        puffle.acceleration.steps = 3;
+        puffle.moveInterval = 200;
 
-function movePuffle(scene) {
-    const state = scene.gameState;
-    const game = state.myGame;
-    const puffle = puffleClip(scene);
-    if(state.current_step < state.puffle_acceleration.steps) {
-        state.puffle_vector.dx += state.puffle_acceleration.x;
-        state.puffle_vector.dy += state.puffle_acceleration.y;
-        state.current_step++;
+        return;
     }
 
-    moveBy(puffle, state.puffle_vector.dx, state.puffle_vector.dy);
-    state.puffle_currentTile.b = Math.floor(puffle.x / game.tileSize);
-    state.puffle_currentTile.a = Math.floor(puffle.y / game.tileSize);
-}
-
-function puffleTooFarAway(scene) {
-    const state = scene.gameState;
-    const player = named(state.myGame.mc, "player_mc");
-    const puffle = puffleClip(scene);
-    const distance = (player.x - puffle.x) ** 2 + (player.y - puffle.y) ** 2;
-
-    return distance > state.puffle_leash * state.puffle_leash;
-}
-
-function checkPuffleCollisions(scene) {
-    const state = scene.gameState;
-    const game = state.myGame;
-    const row = state.puffle_currentTile.a;
-    const column = state.puffle_currentTile.b;
-    const type = cellAt(scene, row, column)?.link;
-    const hitTile = named(named(game.mc, "tiles_mc"), `t_${row}_${column}`);
-    const pickups = {
-        [TILES.fuel]: () => collectFuel(scene, STAMPS.puffleBoost),
-        [TILES.coin]: () => puffleCoins(scene, 1, state.levelNum === 5 && state.coinsCollected + 1 === state.totalCoins),
-        [TILES.bigCoin]: () => puffleCoins(scene, 10, state.levelNum === 5 && state.coinsCollected + 10 === state.totalCoins),
-        [TILES.life]: () => collectLife(scene),
-        [TILES.coinInLeftWind]: () => puffleCoins(scene, 1, state.levelNum === 5 && state.coinsCollected + 1 === state.totalCoins),
-        [TILES.coinInRightWind]: () => puffleCoins(scene, 1, state.coins + 1 === scene.ui.totals.gameCoins)
+    puffle.target = {
+        x: player.x + (random(3) - 1) * puffle.leash,
+        y: player.y + (random(3) - 1) * puffle.leash
     };
-    const pickup = pickups[type];
-    if(pickup != null) {
-        clearTile(scene, row, column, hitTile, getCollectedTile(type));
-        pickup();
+    puffle.moveInterval = 800;
+}
+
+function movePuffle(scene, puffleClip) {
+    const state = scene.gameState;
+    const puffle = state.puffle;
+    if(puffle.step < puffle.acceleration.steps) {
+        puffle.velocity.x += puffle.acceleration.x;
+        puffle.velocity.y += puffle.acceleration.y;
+        puffle.step++;
     }
 
+    moveBy(puffleClip, puffle.velocity.x, puffle.velocity.y);
+    puffle.tile.column = Math.floor(puffleClip.x / state.world.tileSize);
+    puffle.tile.row = Math.floor(puffleClip.y / state.world.tileSize);
+}
+
+function isTooFarAway(scene, puffleClip) {
+    const state = scene.gameState;
+    const player = state.world.clip.child("player_mc");
+    const distance = (player.x - puffleClip.x) ** 2 + (player.y - puffleClip.y) ** 2;
+
+    return distance > state.puffle.leash * state.puffle.leash;
+}
+
+function collectWithPuffle(scene) {
+    const state = scene.gameState;
+    const row = state.puffle.tile.row;
+    const column = state.puffle.tile.column;
+    collectPickup(scene, cellAt(scene, row, column)?.tile, row, column, getTileClip(scene, row, column), true);
     if(state.puffleCoins >= 200) {
         sendStamp(scene, STAMPS.puffleBonus);
     }
@@ -198,43 +181,34 @@ function checkPuffleCollisions(scene) {
     }
 }
 
-function puffleCoins(scene, amount, stamped) {
-    collectCoins(scene, amount, stamped);
-    scene.gameState.puffleCoins += amount;
-}
+function findPickup(scene) {
+    const puffle = scene.gameState.puffle;
+    const row = puffle.tile.row;
+    const column = puffle.tile.column;
+    if(puffle.isCollecting) {
+        if(column === puffle.targetTile.column && row === puffle.targetTile.row) {
+            puffle.isCollecting = false;
+        }
 
-function puffleCollectSomething(scene) {
-    const state = scene.gameState;
-    const row = state.puffle_currentTile.a;
-    const column = state.puffle_currentTile.b;
-    if(!state.puffle_isCollecting) {
-        searchRings(scene, row, column);
         return;
     }
 
-    if(column === state.puffle_targetTile.b && row === state.puffle_targetTile.a) {
-        state.puffle_isCollecting = false;
-    }
-}
-
-function searchRings(scene, row, column) {
-    const search = scene.gameState.puffle_tileSearch;
-    for(let ring = -1; ring > -search.x && ring > -search.y; ring--) {
-        if(searchRing(scene, row, column, ring)) {
+    for(let distance = 1; distance < puffle.searchSize.x && distance < puffle.searchSize.y; distance++) {
+        if(searchRing(scene, row, column, distance)) {
             return;
         }
     }
 }
 
-function searchRing(scene, row, column, ring) {
-    for(let offset = ring; offset <= -ring; offset++) {
-        if(puffleAttemptTargetTile(scene, row + ring, column + offset) || puffleAttemptTargetTile(scene, row - ring, column + offset)) {
+function searchRing(scene, row, column, distance) {
+    for(let offset = -distance; offset <= distance; offset++) {
+        if(tryTarget(scene, row - distance, column + offset) || tryTarget(scene, row + distance, column + offset)) {
             return true;
         }
     }
 
-    for(let offset = ring + 1; offset < -ring; offset++) {
-        if(puffleAttemptTargetTile(scene, row + offset, column + ring) || puffleAttemptTargetTile(scene, row + offset, column - ring)) {
+    for(let offset = -distance + 1; offset < distance; offset++) {
+        if(tryTarget(scene, row + offset, column - distance) || tryTarget(scene, row + offset, column + distance)) {
             return true;
         }
     }
@@ -242,26 +216,27 @@ function searchRing(scene, row, column, ring) {
     return false;
 }
 
-function puffleAttemptTargetTile(scene, row, column) {
+function tryTarget(scene, row, column) {
     const state = scene.gameState;
-    const game = state.myGame;
-    const type = cellAt(scene, row, column)?.link;
-    if(!canCollect(type)) {
-        return state.puffle_isCollecting;
+    const puffle = state.puffle;
+    const world = state.world;
+    const tile = cellAt(scene, row, column)?.tile;
+    if(!canCollect(tile)) {
+        return puffle.isCollecting;
     }
 
-    if(type !== TILES.fuel && state.puffle_anim === "concerned") {
+    if(tile !== TILES.fuel && puffle.animation === "concerned") {
         return false;
     }
 
-    const player = named(game.mc, "player_mc");
-    const distanceX = (column - Math.floor(player.x / game.tileSize)) * game.tileSize;
-    const distanceY = (row - Math.floor(player.y / game.tileSize)) * game.tileSize;
-    if(distanceX * distanceX + distanceY * distanceY < state.puffle_leash * state.puffle_leash) {
-        state.puffle_isCollecting = true;
-        state.puffle_targetTile.b = column;
-        state.puffle_targetTile.a = row;
+    const player = world.clip.child("player_mc");
+    const distanceX = (column - Math.floor(player.x / world.tileSize)) * world.tileSize;
+    const distanceY = (row - Math.floor(player.y / world.tileSize)) * world.tileSize;
+    if(distanceX * distanceX + distanceY * distanceY < puffle.leash * puffle.leash) {
+        puffle.isCollecting = true;
+        puffle.targetTile.column = column;
+        puffle.targetTile.row = row;
     }
 
-    return state.puffle_isCollecting;
+    return puffle.isCollecting;
 }

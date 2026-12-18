@@ -4,6 +4,7 @@ import org.awesome.database.operations.CardOperations;
 import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.ItemData;
+import org.awesome.dto.ItemType;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
 import org.awesome.game.world.GameWorld;
@@ -82,6 +83,13 @@ public class CardJitsuManager {
         giveDeck(schema, userId, CardData.STARTER_DECK);
 
         return CardOperations.getCards(schema, userId);
+    }
+
+    public static void giveBoosterDeck(String schema, int userId, int deckId) {
+        getOrGiveCards(schema, userId);
+        if(!InventoryOperations.hasItem(schema, userId, deckId, ItemType.AWARD.getId())) {
+            giveDeck(schema, userId, deckId);
+        }
     }
 
     public static void giveDeck(String schema, int userId, int deckId) {

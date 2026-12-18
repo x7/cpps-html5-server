@@ -1,67 +1,5 @@
 import { hitTest, hitTestPoint, random } from "../movie/moviePlayer.js";
-import { addSFX, clawPoint, letGo, spawnTinyBubble, tileLink } from "./aquagrabberHelper.js";
-import { updateFloodGraphics } from "./aquagrabberSub.js";
-
-const HURT_RULES = [
-    {
-        test: (game) => game.hitTopLeft + game.hitTop + game.hitTopRight > 1 || game.hitTop == 1,
-        loud: (game) => game.speedY < -2,
-        soft: (game) => game.speedY < 0,
-        apply: (game, sub) => {
-            game.speedY = Math.abs(game.speedY) + 0.5;
-            sub.y++;
-        }
-    },
-    {
-        test: (game) => game.hitBottomLeft + game.hitBottom + game.hitBottomRight > 1 || game.hitBottom == 1,
-        loud: (game) => Math.abs(game.speedY) > 2,
-        soft: (game) => Math.abs(game.speedY) > 0,
-        apply: (game, sub) => {
-            game.speedY = Math.abs(game.speedY) * -1 - 0.5;
-            sub.y--;
-        }
-    },
-    {
-        test: (game) => game.hitTopRight == 1 && game.hitBottomRight == 1,
-        loud: (game) => game.speedX > 2,
-        soft: (game) => game.speedX > 0,
-        apply: (game) => {
-            game.speedX = Math.abs(game.speedX) * -1 - 0.5;
-        }
-    },
-    {
-        test: (game) => game.hitTopLeft == 1 && game.hitBottomLeft == 1,
-        loud: (game) => game.speedX < -2,
-        soft: (game) => game.speedX < 0,
-        apply: (game) => {
-            game.speedX = Math.abs(game.speedX) + 0.5;
-        }
-    },
-    {
-        test: (game) => game.hitTopRight == 1,
-        loud: (game) => game.speedX > 2 || game.speedY < -2,
-        soft: (game) => game.speedX > 0 || game.speedY < 0,
-        apply: (game, sub) => bumpCorner(game, sub, sub.angle < 5, 10, -1, 1)
-    },
-    {
-        test: (game) => game.hitTopLeft == 1,
-        loud: (game) => game.speedX < -2 || game.speedY < -2,
-        soft: (game) => game.speedX < 0 || game.speedY < 0,
-        apply: (game, sub) => bumpCorner(game, sub, sub.angle > -5, -10, 1, 1)
-    },
-    {
-        test: (game) => game.hitBottomRight == 1,
-        loud: (game) => game.speedX > 2 || game.speedY > 2,
-        soft: (game) => game.speedX > 0 || game.speedY > 0,
-        apply: (game, sub) => bumpCorner(game, sub, sub.angle > -5, -10, -1, -1)
-    },
-    {
-        test: (game) => game.hitBottomLeft == 1,
-        loud: (game) => game.speedX < -2 || game.speedY > 2,
-        soft: (game) => game.speedX < 0 || game.speedY > 0,
-        apply: (game, sub) => bumpCorner(game, sub, sub.angle < 5, 10, 1, -1)
-    }
-];
+import { clawPoint, getGame, letGo, spawnTinyBubble, tileLink, updateFloodGraphics } from "./aquagrabberHelper.js";
 
 export function setupMaps(game, world) {
     game.tileSize = 80;
@@ -98,8 +36,14 @@ function wrapMap(map) {
     }
 }
 
-export function tileMap(world) {
-    return world.child("tiles_mc").vars.myMap;
+export function linkAt(world, x, y, round = Math.trunc) {
+    const size = getGame(world).tileSize;
+
+    return tileLink(world.child("tiles_mc").vars.myMap, round(y / size), round(x / size));
+}
+
+export function isSand(link) {
+    return link > 1 && link < 600;
 }
 
 export function updateMaps(game, world) {
@@ -113,7 +57,7 @@ export function updateMaps(game, world) {
     const top = -world.y;
     const row = Math.trunc(top / game.tileSize);
     const column = Math.trunc(left / game.tileSize);
-    const area = { row, column, rows: 8, columns: 11, size: game.tileSize };
+    const area = { row: row, column: column, rows: 8, columns: 11, size: game.tileSize };
     game.tilelist = showTiles(world.child("tiles_mc"), "myMap", "tile", game.tilelist, area);
     updateHazards(game, world, left, top);
     game.tilelist3 = showTiles(world.child("fg_mc"), "myMap3", "fg", game.tilelist3, area);
@@ -130,22 +74,20 @@ function moveCamera(game, world) {
 
     const targetX = game.mcXtarget;
     const targetY = game.mcYtarget;
-    const diffX = targetX - world.x;
-    const diffY = targetY - world.y;
     if(world.x > targetX + 80) {
-        game.mcMotionX += (diffX - 80) / 200;
+        game.mcMotionX += (targetX - world.x - 80) / 200;
     }
 
     if(world.x < targetX - 50) {
-        game.mcMotionX += (diffX + 80) / 200;
+        game.mcMotionX += (targetX - world.x + 80) / 200;
     }
 
     if(world.y > targetY + 50) {
-        game.mcMotionY += (diffY - 50) / 200;
+        game.mcMotionY += (targetY - world.y - 50) / 200;
     }
 
     if(world.y < targetY - 50) {
-        game.mcMotionY += (diffY + 50) / 200;
+        game.mcMotionY += (targetY - world.y + 50) / 200;
     }
 
     game.mcMotionX *= damping;
@@ -184,31 +126,45 @@ function showTiles(layer, mapName, tileName, shownTiles, area) {
 
     for(let row = area.row; row < area.row + area.rows; row++) {
         for(let column = area.column; column < area.column + area.columns; column++) {
-            showTile(layer, tileName, shownTiles, map[row]?.[column], { row, column, size: area.size });
+            showTile(layer, tileName, shownTiles, map[row]?.[column], row, column, area.size);
         }
     }
 
-    return removeHidden(shownTiles);
+    for(const tile of shownTiles) {
+        if(!tile.isActive) {
+            tile.mc.remove();
+            tile.mc = null;
+        }
+    }
+
+    return shownTiles.filter((tile) => tile.isActive);
 }
 
-function showTile(layer, tileName, shownTiles, tile, spot) {
-    if(tile == null || isEmpty(tile.link, tileName)) {
+function showTile(layer, tileName, shownTiles, tile, row, column, size) {
+    if(tile == null || isEmptyTile(tile.link, tileName)) {
         return;
     }
 
     tile.isActive = true;
-    if(tile.mc == null) {
-        tile.mc = placeTile(layer, tileName, tile, spot);
-        shownTiles.push(tile);
+    if(tile.mc != null) {
+        return;
     }
+
+    const overlap = 0.5;
+    tile.mc = layer.attach(tileName, `t_${row}_${column}`, tile.id + 1);
+    tile.mc.gotoAndStop(tile.link);
+    tile.mc.x = column * size - overlap;
+    tile.mc.y = row * size - overlap;
+    tile.mc.setScale((size + overlap) / size);
+    shownTiles.push(tile);
 }
 
-function isEmpty(link, tileName) {
+function isEmptyTile(link, tileName) {
     if(tileName === "hazard") {
         return false;
     }
 
-    return link == 1 || link == (tileName === "tile" ? 1400 : null);
+    return link == 1 || tileName === "tile" && link == 1400;
 }
 
 function updateHazards(game, world, left, top) {
@@ -220,36 +176,12 @@ function updateHazards(game, world, left, top) {
 
     game.currentX2 = column;
     game.currentY2 = row;
-    game.tilelist2 = showTiles(world.child("hazards_mc"), "myMap2", "hazard", game.tilelist2, { row, column, rows: 2, columns: 3, size: game.tileSize2 });
-}
-
-function placeTile(layer, tileName, { id, link }, { row, column, size }) {
-    const overlap = 0.5;
-    const tile = layer.attach(tileName, `t_${row}_${column}`, id + 1);
-    tile.gotoAndStop(link);
-    tile.x = column * size - overlap;
-    tile.y = row * size - overlap;
-    tile.setScale((size + overlap) / size);
-
-    return tile;
-}
-
-function removeHidden(tiles) {
-    for(const tile of tiles.filter(({ isActive }) => !isActive)) {
-        tile.mc.remove();
-        tile.mc = null;
-    }
-
-    return tiles.filter(({ isActive }) => isActive);
+    const area = { row: row, column: column, rows: 2, columns: 3, size: game.tileSize2 };
+    game.tilelist2 = showTiles(world.child("hazards_mc"), "myMap2", "hazard", game.tilelist2, area);
 }
 
 export function hazardHit(world, x, y) {
-    const hazards = world.child("hazards_mc");
-    if(hazards == null) {
-        return false;
-    }
-
-    return hazards.children.some((child) => hitTestPoint(child, x, y));
+    return world.child("hazards_mc").children.some((hazard) => hitTestPoint(hazard, x, y));
 }
 
 export function hazardTileHitsSub(game, world, sub) {
@@ -259,42 +191,43 @@ export function hazardTileHitsSub(game, world, sub) {
     return hitTest(world.child("hazards_mc").child(`t_${row}_${column}`), sub);
 }
 
-export function checkTile(scene, game, world, sub) {
+export function checkTile(game, world, sub) {
     const column = Math.trunc(sub.x / game.tileSize);
     const row = Math.trunc(sub.y / game.tileSize);
-    const map = tileMap(world);
+    const map = world.child("tiles_mc").vars.myMap;
     const here = tileLink(map, row, column);
     const below = tileLink(map, row + 1, column);
     const tiles = world.child("tiles_mc");
     const hereTile = tiles.child(`t_${row}_${column}`);
     if(here == 1) {
+        // TODO: empty tiles are never placed, so hereTile is null and the safe spot is always NaN
         game.safeX = hereTile?.x + 0.5 * game.tileSize;
         game.safeY = hereTile?.y + 0.5 * game.tileSize;
     }
 
     if(game.thread % 2 == 0 && here >= 2) {
-        detectCollision(scene, game, sub, here, hereTile);
+        touchTile(game, sub, here, hereTile);
     }
 
     if(game.thread % 2 != 0 && below >= 2) {
-        detectCollision(scene, game, sub, below, tiles.child(`t_${row + 1}_${column}`));
+        touchTile(game, sub, below, tiles.child(`t_${row + 1}_${column}`));
     }
 
-    if(here > 1 && here < 499) {
-        if(game.splashPlaced == false && game.subMotionY < -2) {
-            const splash = world.attach("splash", "splash", 100);
-            splash.x = sub.x;
-            splash.y = sub.y + 26;
-        }
-
-        game.splashPlaced = true;
+    if(!(here > 1 && here < 499)) {
+        game.splashPlaced = false;
         return;
     }
 
-    game.splashPlaced = false;
+    if(game.splashPlaced == false && game.subMotionY < -2) {
+        const splash = world.attach("splash", "splash", 100);
+        splash.x = sub.x;
+        splash.y = sub.y + 26;
+    }
+
+    game.splashPlaced = true;
 }
 
-function detectCollision(scene, game, sub, type, tile) {
+function touchTile(game, sub, link, tile) {
     if(tile == null || tile.vars.affectPenguin != true) {
         return;
     }
@@ -303,17 +236,17 @@ function detectCollision(scene, game, sub, type, tile) {
         return;
     }
 
-    if(type > 1999) {
-        hurtPlayer(scene, game);
+    if(link > 1999) {
+        hurtPlayer(game);
         return;
     }
 
-    if(type > 1199) {
-        tile?.gotoAndStop(1);
+    if(link > 1199) {
+        tile.gotoAndStop(1);
         return;
     }
 
-    if(type > 499) {
+    if(link > 499) {
         if(game.speedY > 0) {
             game.speedY *= 0.98;
         }
@@ -331,77 +264,70 @@ function detectCollision(scene, game, sub, type, tile) {
     game.atsurface = true;
 }
 
-function edgeHitsHazard(world, sub, edge) {
-    const isTop = edge.startsWith("hitTop");
-    const reach = isTop ? 30 : 45;
-    let x = sub.x + world.x;
-    if(edge.endsWith("Left")) {
-        x -= reach;
-    }
-
-    if(edge.endsWith("Right")) {
-        x += reach;
-    }
-
-    const y = sub.y + world.y + (isTop ? 6 : 60);
-
-    return hazardHit(world, x, y);
-}
-
-function findHits(game, world, sub) {
-    const isHit = (edge) => edgeHitsHazard(world, sub, edge);
-    const isLeft = game.subMotionX < 0;
-    if(game.subMotionY >= 0) {
-        const edges = ["hitBottom", "hitBottomLeft", "hitBottomRight", isLeft ? "hitTopLeft" : "hitTopRight"];
-
-        return edges.filter(isHit);
-    }
-
-    const hits = ["hitTopLeft", "hitTop", "hitTopRight"].filter(isHit);
-    if(isHit(isLeft ? "hitBottomLeft" : "hitBottomRight")) {
-        hits.push(isLeft ? "hitBottomRight" : "hitBottomLeft");
-    }
-
-    return hits;
-}
-
-export function subDetectBig(scene, game, world, sub) {
+export function subDetectBig(game, world, sub) {
     const hits = findHits(game, world, sub);
-    const edges = ["hitTopLeft", "hitTop", "hitTopRight", "hitBottomLeft", "hitBottom", "hitBottomRight"];
-    for(const edge of edges) {
-        game[edge] = hits.includes(edge) ? 1 : 0;
+    game.totalHits = 0;
+    for(const [edge, hit] of Object.entries(hits)) {
+        game[edge] = hit ? 1 : 0;
+        game.totalHits += game[edge];
     }
 
-    game.totalHits = hits.length;
     if(game.totalHits >= 5) {
         sub.x = game.safeX;
         sub.y = game.safeY;
         game.speedX = 0;
         game.speedY = 0;
+
         return;
     }
 
     if(game.totalHits > 0 && game.playerInvincible == false) {
-        hurtPlayer(scene, game);
+        hurtPlayer(game);
     }
 }
 
+function findHits(game, world, sub) {
+    const movingLeft = game.subMotionX < 0;
+    const hitsAt = (offsetX, offsetY) => hazardHit(world, sub.x + world.x + offsetX, sub.y + world.y + offsetY);
+    if(game.subMotionY >= 0) {
+        return {
+            hitTopLeft: movingLeft && hitsAt(-30, 6),
+            hitTop: false,
+            hitTopRight: !movingLeft && hitsAt(30, 6),
+            hitBottomLeft: hitsAt(-45, 60),
+            hitBottom: hitsAt(0, 60),
+            hitBottomRight: hitsAt(45, 60)
+        };
+    }
+
+    const backCorner = movingLeft ? hitsAt(-45, 60) : hitsAt(45, 60);
+
+    return {
+        hitTopLeft: hitsAt(-30, 6),
+        hitTop: hitsAt(0, 6),
+        hitTopRight: hitsAt(30, 6),
+        hitBottomLeft: !movingLeft && backCorner,
+        hitBottom: false,
+        hitBottomRight: movingLeft && backCorner
+    };
+}
+
 export function clawDetectBig(game, world, sub) {
-    if(sub.child("arm") == null) {
+    const arm = sub.child("arm");
+    if(arm == null) {
         game.seaGround = undefined;
         return;
     }
 
-    const part = world.child("shippart" + game.partN);
-    const armY = sub.y + sub.child("arm").y + sub.child("arm.arm").y;
+    const armY = sub.y + arm.y + sub.child("arm.arm").y;
     game.offsetClaw = 0;
     if(game.pickup) {
+        const part = world.child("shippart" + game.partN);
         game.offsetClaw = part.height * 0.5 - (part.height - (part.y - armY));
     }
 
-    const claw = clawPoint(sub);
-    const x = world.x + claw.x;
-    const grounded = hazardHit(world, x, world.y + armY + 40 + game.offsetClaw);
+    const clawX = world.x + clawPoint(sub).x;
+    const grounded = hazardHit(world, clawX, world.y + armY + 40 + game.offsetClaw);
     if(grounded) {
         game.seaGround = armY + game.offsetClaw;
         if(game.subMotionY > 0) {
@@ -415,7 +341,7 @@ export function clawDetectBig(game, world, sub) {
         game.seaGround = undefined;
     }
 
-    const sideX = game.subMotionX < 0 ? x - 20 : x + 20;
+    const sideX = game.subMotionX < 0 ? clawX - 20 : clawX + 20;
     if(!hazardHit(world, sideX, world.y + armY + 30)) {
         return;
     }
@@ -426,28 +352,14 @@ export function clawDetectBig(game, world, sub) {
     }
 }
 
-function bumpCorner(game, sub, spin, wallspin, signX, signY) {
-    if(spin) {
-        game.wallspin = wallspin;
-    }
-
-    game.speedX = Math.abs(game.speedX) * signX + 0.5 * signX;
-    game.speedY = Math.abs(game.speedY) * signY + 0.5 * signY;
-}
-
-export function hurtPlayer(scene, game) {
-    const world = scene.movie.root.child("mc");
+export function hurtPlayer(game) {
+    const world = game.mc();
     const sub = world.child("sub");
     if(sub == null) {
         return;
     }
 
-    const rule = HURT_RULES.find((entry) => entry.test(game));
-    if(rule != null) {
-        crashSound(scene, rule, game);
-        rule.apply(game, sub);
-    }
-
+    bounceOffHit(game, sub);
     if(game.pickup) {
         letGo(game, world);
         game.armY -= 10;
@@ -474,13 +386,81 @@ export function hurtPlayer(scene, game) {
     bubble.y = sub.y - 4;
 }
 
-function crashSound(scene, rule, game) {
-    if(rule.loud(game)) {
-        addSFX(scene, "sndCrashLoud", 1, 90);
+function bounceOffHit(game, sub) {
+    const { speedX, speedY } = game;
+    if(game.hitTopLeft + game.hitTop + game.hitTopRight > 1 || game.hitTop == 1) {
+        crashSound(game, speedY < -2, speedY < 0);
+        game.speedY = Math.abs(speedY) + 0.5;
+        sub.y++;
+
         return;
     }
 
-    if(rule.soft(game)) {
-        addSFX(scene, "sndCrashSoft", 1, 80);
+    if(game.hitBottomLeft + game.hitBottom + game.hitBottomRight > 1 || game.hitBottom == 1) {
+        crashSound(game, Math.abs(speedY) > 2, Math.abs(speedY) > 0);
+        game.speedY = Math.abs(speedY) * -1 - 0.5;
+        sub.y--;
+
+        return;
+    }
+
+    if(game.hitTopRight == 1 && game.hitBottomRight == 1) {
+        crashSound(game, speedX > 2, speedX > 0);
+        game.speedX = Math.abs(speedX) * -1 - 0.5;
+
+        return;
+    }
+
+    if(game.hitTopLeft == 1 && game.hitBottomLeft == 1) {
+        crashSound(game, speedX < -2, speedX < 0);
+        game.speedX = Math.abs(speedX) + 0.5;
+
+        return;
+    }
+
+    if(game.hitTopRight == 1) {
+        crashSound(game, speedX > 2 || speedY < -2, speedX > 0 || speedY < 0);
+        bounceOffCorner(game, sub.angle < 5, 10, -1, 1);
+
+        return;
+    }
+
+    if(game.hitTopLeft == 1) {
+        crashSound(game, speedX < -2 || speedY < -2, speedX < 0 || speedY < 0);
+        bounceOffCorner(game, sub.angle > -5, -10, 1, 1);
+
+        return;
+    }
+
+    if(game.hitBottomRight == 1) {
+        crashSound(game, speedX > 2 || speedY > 2, speedX > 0 || speedY > 0);
+        bounceOffCorner(game, sub.angle > -5, -10, -1, -1);
+
+        return;
+    }
+
+    if(game.hitBottomLeft == 1) {
+        crashSound(game, speedX < -2 || speedY > 2, speedX < 0 || speedY > 0);
+        bounceOffCorner(game, sub.angle < 5, 10, 1, -1);
+    }
+}
+
+function bounceOffCorner(game, spins, wallspin, signX, signY) {
+    if(spins) {
+        game.wallspin = wallspin;
+    }
+
+    game.speedX = Math.abs(game.speedX) * signX + 0.5 * signX;
+    game.speedY = Math.abs(game.speedY) * signY + 0.5 * signY;
+}
+
+function crashSound(game, loud, soft) {
+    if(loud) {
+        game.addSFX("sndCrashLoud", 1, 90);
+        return;
+    }
+
+    if(soft) {
+        game.addSFX("sndCrashSoft", 1, 80);
     }
 }

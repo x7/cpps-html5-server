@@ -1,4 +1,4 @@
-import movieNames from "../../../gamedata/games/dancecontest/movieNames.json";
+import symbols from "../../../gamedata/games/dancecontest/symbols.json";
 import { runActions } from "../timeline/player/timelinePlayer.js";
 import { findHover } from "../timeline/timelineGameHelper.js";
 import { TimelineGameScene } from "../timeline/timelineGameScene.js";
@@ -18,7 +18,7 @@ export class DanceContestScene extends TimelineGameScene {
             keys: ARROW_KEYS,
             frameScripts: FRAME_SCRIPTS,
             buttonScripts: BUTTON_SCRIPTS,
-            names: movieNames,
+            names: symbols,
             mouseClips: MOUSE_CLIPS,
             wrapText: wrapText
         });

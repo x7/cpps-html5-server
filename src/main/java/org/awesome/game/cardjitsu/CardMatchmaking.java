@@ -2,6 +2,7 @@ package org.awesome.game.cardjitsu;
 
 import org.awesome.dto.Player;
 import org.awesome.game.cardjitsu.fire.FireManager;
+import org.awesome.game.cardjitsu.water.WaterManager;
 import org.awesome.game.waddles.WaddleManager;
 import org.awesome.game.world.GameWorld;
 import org.awesome.game.world.Server;
@@ -51,13 +52,14 @@ public class CardMatchmaking {
     private static List<MatchQueue> getQueues(Server server) {
         return queues.computeIfAbsent(server, newServer -> List.of(
             new MatchQueue(server, WaddleManager.CARD, 2),
-            new MatchQueue(server, WaddleManager.FIRE, 4)
+            new MatchQueue(server, WaddleManager.FIRE, 4),
+            new MatchQueue(server, WaddleManager.WATER, 4)
         ));
     }
 
     private static MatchQueue findQueue(Server server, String username) {
         GameWorld world = server.getWorld();
-        if(CardJitsuManager.isPlaying(world, username) || FireManager.isPlaying(world, username)) {
+        if(CardJitsuManager.isPlaying(world, username) || FireManager.isPlaying(world, username) || WaterManager.isPlaying(world, username)) {
             return null;
         }
 

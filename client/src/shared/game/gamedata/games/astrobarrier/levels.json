@@ -1,59 +1,4 @@
 {
-    "rules": {
-        "lastLevel": 40,
-        "frameRate": 24,
-        "shipMin": 48,
-        "shipMax": 352,
-        "shipStep": 5,
-        "shipY": 459.9,
-        "bulletSpeed": 24,
-        "bulletTop": 60,
-        "turretBulletSpeed": 30,
-        "messageTicks": 57,
-        "maxTicksPerFrame": 5,
-        "shotBonus": 10,
-        "winBonusPerLife": 50,
-        "pointsPerCoin": 10
-    },
-    "board": {"x": 484.1, "y": 78.8, "scale": 1.4, "spriteScale": 0.7},
-    "introLevels": [7, 11, 16, 31],
-    "secretLevelCount": 10,
-    "secretExits": {"1": {"level": 16, "id": "intro16"}, "2": {"level": 31, "id": "level31"}},
-    "skipLevels": {"one": 10, "two": 20, "three": 30},
-    "directions": {
-        "up": {"x": 0, "y": -1},
-        "right": {"x": 1, "y": 0},
-        "down": {"x": 0, "y": 1},
-        "left": {"x": -1, "y": 0}
-    },
-    "turretFrames": {"up": 1, "right": 2, "down": 3, "left": 4, "destroyed": 5},
-    "orangeBlockFrames": 18,
-    "secretFrames": {"idle": 13, "gone": 20},
-    "hitRules": {
-        "target": {"frame": 2, "score": 10, "sound": "barrierHit", "volume": 0.6},
-        "slide": {"frame": 2, "score": 25, "sound": "slide", "volume": 0.6},
-        "bonus": {"frame": 2, "score": 500, "sound": "startgame", "volume": 0.5}
-    },
-    "startState": {
-        "level": 1,
-        "displayLevel": 1,
-        "levelId": "level1",
-        "lives": 2,
-        "score": 0,
-        "savedScore": 0,
-        "levelsStarted": 1,
-        "secretSet": 0,
-        "shots": 8,
-        "hitsNeeded": 4,
-        "ammo": 8,
-        "hits": 0,
-        "shipX": 200,
-        "shipDestroyed": false,
-        "levelCleared": false,
-        "screen": "playing",
-        "message": "",
-        "messageTimer": 0
-    },
     "levels": [
         {
             "id": "level1",
@@ -266,7 +211,7 @@
         },
         {
             "id": "intro7",
-            "intro": true,
+            "introText": "If you hit a blue target before hitting any other targets, you recieve an extra life.",
             "shots": 5,
             "hits": 5,
             "decor": [],
@@ -467,7 +412,7 @@
         },
         {
             "id": "intro11",
-            "intro": true,
+            "introText": "Hit an orange switch...\n\n... and any orange wall block will disappear.",
             "shots": 8,
             "hits": 5,
             "decor": [],
@@ -665,7 +610,7 @@
         },
         {
             "id": "intro16",
-            "intro": true,
+            "introText": "A yellow barrier, when hit, turns into a green barrier.",
             "shots": 6,
             "hits": 5,
             "decor": [],
@@ -1321,7 +1266,7 @@
         },
         {
             "id": "intro31",
-            "intro": true,
+            "introText": "A turret shoots at the same time you do. Be careful, though... a turret's bullets can hurt you!\n\nYou do not have to destroy a turret to pass a level.",
             "shots": 9,
             "hits": 6,
             "turretDirection": "right",

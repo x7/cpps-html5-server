@@ -1,71 +1,79 @@
 import levelData from "../../../gamedata/games/thinice/levels.json";
-import { drawBlock, drawPlayer, drawTile, playSound, recordMotion, showScreen, smoothMotion, updateArrows, updateHud } from "./thiniceHelper.js";
-import { buildLevel, openSecretArea, resetLevel, setBlock, setPlayer, setTile, TILES, UNDER_KEY } from "./thiniceLevel.js";
+import { DIRECTIONS, drawBlock, drawPlayer, drawTile, playSound, recordMotion, showScreen, smoothMotion, updateArrows, updateHud } from "./thiniceHelper.js";
+import { buildLevel, HIDDEN_POSITION, openSecretArea, resetLevel, setBlock, setPlayer, setTile, TILES, UNDER_KEY } from "./thiniceLevel.js";
 
-const { rules, board, directions, hiddenPosition } = levelData;
-const directionNames = Object.keys(directions);
-const FRAME_DURATION = 1000 / rules.frameRate;
+const directionNames = Object.keys(DIRECTIONS);
+const FRAME_DURATION = 1000 / 23;
 
 function getTilePosition(x, y) {
-    return { column: Math.floor((x - board.x) / board.tileSize), row: Math.floor((y - board.y) / board.tileSize) };
+    return { column: Math.floor((x - 156) / 24), row: Math.floor((y - 60) / 24) };
 }
 
 function getNeighbor(game, direction) {
-    const offset = directions[direction];
+    const offset = DIRECTIONS[direction];
 
     return game.map[game.tileY + offset.y][game.tileX + offset.x];
 }
 
 function isBlockInFront(game, direction) {
-    const offset = directions[direction];
-    const frontX = game.playerX + offset.x * rules.moveSpeed;
-    const frontY = game.playerY + offset.y * rules.moveSpeed;
+    const offset = DIRECTIONS[direction];
+    const frontX = game.playerX + offset.x * 24;
+    const frontY = game.playerY + offset.y * 24;
 
     return game.blockTargetX === frontX && game.blockTargetY === frontY;
 }
 
-function isWall(scene, direction) {
+function openLock(scene, direction) {
     const game = scene.gameState;
-    const offset = directions[direction];
-    const tile = getNeighbor(game, direction);
-    if(tile === TILES.lock && game.keys > 0) {
-        game.keys--;
-        setTile(scene, game.tileY + offset.y, game.tileX + offset.x, TILES.ice);
-        playSound(scene, "key", 1);
-    }
-
-    return tile >= TILES.wall;
-}
-
-function findBlockWalls(game) {
-    if(game.blockX >= hiddenPosition.x) {
+    if(getNeighbor(game, direction) !== TILES.lock || game.keys <= 0) {
         return;
     }
 
-    const { column, row } = getTilePosition(game.blockTargetX, game.blockTargetY);
+    const offset = DIRECTIONS[direction];
+    game.keys--;
+    setTile(scene, game.tileY + offset.y, game.tileX + offset.x, TILES.ice);
+    playSound(scene, "key", 1);
+}
+
+function findBlockWalls(game) {
+    if(game.blockX >= HIDDEN_POSITION.x) {
+        return;
+    }
+
+    const position = getTilePosition(game.blockTargetX, game.blockTargetY);
     for(const direction of directionNames) {
-        const offset = directions[direction];
-        game.blockWalls[direction] = game.map[row + offset.y][column + offset.x] >= TILES.wall;
+        const offset = DIRECTIONS[direction];
+        game.blockWalls[direction] = game.map[position.row + offset.y][position.column + offset.x] >= TILES.wall;
     }
 }
 
 function findWalls(scene) {
     const game = scene.gameState;
-    const { column, row } = getTilePosition(game.playerX, game.playerY);
-    game.tileX = column;
-    game.tileY = row;
-    game.currentTile = game.map[row][column];
+    const position = getTilePosition(game.playerX, game.playerY);
+    game.tileX = position.column;
+    game.tileY = position.row;
+    game.currentTile = game.map[position.row][position.column];
     findBlockWalls(game);
     for(const direction of directionNames) {
+        const isWall = getNeighbor(game, direction) >= TILES.wall;
         const isBlocked = isBlockInFront(game, direction) && game.blockWalls[direction];
-        game.walls[direction] = isWall(scene, direction) || isBlocked;
+        openLock(scene, direction);
+        game.walls[direction] = isWall || isBlocked;
     }
 }
 
-function getWarpExit({ warps }, x, y) {
-    const index = warps.findIndex((warp) => warp.x === x && warp.y === y);
+function getWarpExit(game, x, y) {
+    const first = game.warps[0];
+    const second = game.warps[1];
+    if(first.x === x && first.y === y) {
+        return second;
+    }
 
-    return index === -1 ? null : warps[1 - index];
+    if(second.x === x && second.y === y) {
+        return first;
+    }
+
+    return null;
 }
 
 function enterWarp(scene) {
@@ -104,18 +112,19 @@ function sinkWhenTrapped(scene) {
     });
 }
 
-function updateWarps({ gameState, warp1, warp2 }) {
-    if(!gameState.warpsActive) {
-        warp1.visible = false;
-        warp2.visible = false;
+function updateWarps(scene) {
+    if(!scene.gameState.warpsActive) {
+        scene.warp1.visible = false;
+        scene.warp2.visible = false;
+
         return;
     }
 
-    const isNearWarp = directionNames.some((direction) => getNeighbor(gameState, direction) === TILES.warp);
+    const isNearWarp = directionNames.some((direction) => getNeighbor(scene.gameState, direction) === TILES.warp);
     const animation = isNearWarp ? "thinice_warpCharge_play" : "thinice_warpNormal_play";
-    if(warp1.anims.currentAnim.key !== animation) {
-        warp1.play(animation);
-        warp2.play(animation);
+    if(scene.warp1.anims.currentAnim.key !== animation) {
+        scene.warp1.play(animation);
+        scene.warp2.play(animation);
     }
 }
 
@@ -155,7 +164,10 @@ function addTotals(game) {
     game.totalMelted += game.melted;
     game.totalBags += game.bags;
     game.totalIceMelted += game.iceMelted;
-    Object.assign(game, { melted: 0, bags: 0, iceMelted: 0, tries: 1 });
+    game.melted = 0;
+    game.bags = 0;
+    game.iceMelted = 0;
+    game.tries = 1;
 }
 
 function enterExit(scene) {
@@ -166,8 +178,9 @@ function enterExit(scene) {
 
     scoreLevel(scene);
     addTotals(game);
-    if(game.level === rules.lastLevel) {
-        game.timeBonus = game.solved === rules.lastLevel ? game.countdown * 6 : 0;
+    if(game.level === levelData.levels.length) {
+        game.timeBonus = game.solved === levelData.levels.length ? game.countdown * 6 : 0;
+        game.score = calculateScore(game);
         endGame(scene);
 
         return true;
@@ -182,16 +195,16 @@ function enterExit(scene) {
 }
 
 function endGame(scene) {
-    const { solved, firstTries, totalBags, totalIceMelted, timeBonus, score } = scene.gameState;
-    const { endValues } = scene;
+    const game = scene.gameState;
+    const endValues = scene.endValues;
     scene.playing = false;
-    endValues.solvedStages.setText(String(solved));
-    endValues.firstTries.setText(String(firstTries));
-    endValues.coinBags.setText(String(totalBags));
-    endValues.iceMelted.setText(String(totalIceMelted));
-    endValues.timeBonus.setText(String(timeBonus));
-    endValues.score.setText(String(score));
-    endValues.coins.setText(String(Math.floor(score / 10)));
+    endValues.solvedStages.setText(String(game.solved));
+    endValues.firstTries.setText(String(game.firstTries));
+    endValues.coinBags.setText(String(game.totalBags));
+    endValues.iceMelted.setText(String(game.totalIceMelted));
+    endValues.timeBonus.setText(String(game.timeBonus));
+    endValues.score.setText(String(game.score));
+    endValues.coins.setText(String(Math.floor(game.score / 10)));
     showScreen(scene, "end");
 }
 
@@ -228,12 +241,12 @@ function startMove(scene, direction) {
 
     meltCurrentTile(scene);
     game.moveCooldown = 4;
-    game.targetX += directions[direction].x * rules.moveSpeed;
-    game.targetY += directions[direction].y * rules.moveSpeed;
+    game.targetX += DIRECTIONS[direction].x * 24;
+    game.targetY += DIRECTIONS[direction].y * 24;
 }
 
 function stepTowards(current, target) {
-    return current + Math.sign(target - current) * rules.stepPixels;
+    return current + Math.sign(target - current) * 8;
 }
 
 function movePlayer(scene) {
@@ -247,18 +260,18 @@ function movePlayer(scene) {
 }
 
 function slideBlock(game) {
-    const { slideDirection } = game;
-    if(slideDirection == null || game.slideCooldown !== 0) {
+    const direction = game.slideDirection;
+    if(direction == null || game.slideCooldown !== 0) {
         return;
     }
 
-    if(game.blockWalls[slideDirection]) {
+    if(game.blockWalls[direction]) {
         game.slideDirection = null;
         return;
     }
 
-    game.blockTargetX += directions[slideDirection].x * rules.moveSpeed;
-    game.blockTargetY += directions[slideDirection].y * rules.moveSpeed;
+    game.blockTargetX += DIRECTIONS[direction].x * 24;
+    game.blockTargetY += DIRECTIONS[direction].y * 24;
     game.slideCooldown = 3;
 }
 
@@ -271,7 +284,7 @@ function moveBlock(scene) {
     }
 
     slideBlock(game);
-    if(game.blockX >= hiddenPosition.x) {
+    if(game.blockX >= HIDDEN_POSITION.x) {
         return;
     }
 
@@ -283,14 +296,31 @@ function moveBlock(scene) {
     drawBlock(scene);
 }
 
-function updateScore(game) {
+function calculateScore(game) {
     const bagPoints = (game.bags + game.totalBags) * 100;
-    game.score = game.melted + game.totalMelted + game.solvedPoints + bagPoints + game.firstTryPoints + game.timeBonus;
+
+    return game.melted + game.totalMelted + game.solvedPoints + bagPoints + game.firstTryPoints + game.timeBonus;
+}
+
+function updateScore(game) {
+    game.score = calculateScore(game);
 
     const missing = game.score - game.shownScore;
-    const step = [110, 11].find((limit) => missing > limit) ?? 1;
-    game.shownScore = missing > 0 ? game.shownScore + step : game.score;
-    updateCountdown(game);
+    if(missing <= 0) {
+        game.shownScore = game.score;
+        return;
+    }
+
+    let step = 1;
+    if(missing > 11) {
+        step = 11;
+    }
+
+    if(missing > 110) {
+        step = 110;
+    }
+
+    game.shownScore += step;
 }
 
 function updateCountdown(game) {
@@ -331,6 +361,7 @@ function playFrame(scene) {
     movePlayer(scene);
     moveBlock(scene);
     updateScore(game);
+    updateCountdown(game);
     updateHud(scene);
 }
 

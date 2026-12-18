@@ -3,8 +3,7 @@ import { MovieGameScene } from "../movie/movieGameScene.js";
 import { revealChallenge } from "./drillsChallenge.js";
 import { createHub, updateHub } from "./drillsHub.js";
 
-const { LEFT, RIGHT, UP, DOWN, SPACE, ONE } = Phaser.Input.Keyboard.KeyCodes;
-const NUMBER_KEYS = Array.from({ length: 9 }, (key, index) => ONE + index);
+const KEY_CODES = Phaser.Input.Keyboard.KeyCodes;
 
 export class SpyDrillsScene extends MovieGameScene {
     constructor(key) {
@@ -12,12 +11,26 @@ export class SpyDrillsScene extends MovieGameScene {
         this.setMovie({
             assetKey: "spydrills_",
             assetPath: "/shared/assets/games/spydrills",
-            keys: [LEFT, RIGHT, UP, DOWN, SPACE, ...NUMBER_KEYS],
+            keys: [
+                KEY_CODES.LEFT,
+                KEY_CODES.RIGHT,
+                KEY_CODES.UP,
+                KEY_CODES.DOWN,
+                KEY_CODES.SPACE,
+                KEY_CODES.ENTER,
+                KEY_CODES.ONE,
+                KEY_CODES.TWO,
+                KEY_CODES.THREE,
+                KEY_CODES.FOUR,
+                KEY_CODES.FIVE,
+                KEY_CODES.SIX,
+                KEY_CODES.SEVEN,
+                KEY_CODES.EIGHT,
+                KEY_CODES.NINE
+            ],
             options: { masks: "groups" }
         });
     }
-
-    // hooks the versions fill in
 
     askQuit() {}
 

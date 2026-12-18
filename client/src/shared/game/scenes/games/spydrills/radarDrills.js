@@ -16,10 +16,6 @@ export class GridCommand extends Drill {
         this.playSound("loop", { loop: true });
     }
 
-    skipInstructions() {
-        this.startGame();
-    }
-
     startGame() {
         this.stage.gotoAndStop("game");
         this.playSound("start");
@@ -31,23 +27,21 @@ export class GridCommand extends Drill {
         this.entry = {};
         this.shot = null;
 
-        this.columnLines = this.createLines(COLUMNS, (index) => this.createColumn(index));
-        this.rowLines = this.createLines(ROWS, (index) => this.createRow(index));
+        this.columnLines = [];
+        for(let column = 0; column <= COLUMNS; column++) {
+            this.columnLines.push(this.createColumn(column));
+        }
+
+        this.rowLines = [];
+        for(let row = 0; row <= ROWS; row++) {
+            this.rowLines.push(this.createRow(row));
+        }
+
         this.crosshairs = this.attach("crosshairs", -2000, 0);
         this.rowCannon = this.attach("cannon_h", 65, 255);
         this.columnCannon = this.attach("cannon_v", GRID_X, 288);
-        this.keyHandler = (event) => this.pressKey(event);
-        this.scene.input.keyboard.on("keydown", this.keyHandler);
+        this.listen(this.scene.input.keyboard, "keydown", (event) => this.pressKey(event.key));
         this.showEntry();
-    }
-
-    end(won) {
-        this.scene.input.keyboard.off("keydown", this.keyHandler);
-        super.end(won);
-    }
-
-    createLines(count, createLine) {
-        return Array.from({ length: count + 1 }, (line, index) => createLine(index));
     }
 
     createColumn(column) {
@@ -58,7 +52,7 @@ export class GridCommand extends Drill {
 
         const button = this.attach("vbtn_clip", x, GRID_Y + ROWS * SPACE + 15);
         button.child("lineNumber").setText(String(column));
-        button.child("vbtn").onPress = () => this.clickLine({ column: column });
+        button.child("vbtn").onPress = () => this.clickLine("column", column);
 
         return line;
     }
@@ -71,23 +65,23 @@ export class GridCommand extends Drill {
 
         const button = this.attach("hbtn_clip", GRID_X - 15, y);
         button.child("lineNumber").setText(String(row));
-        button.child("hbtn").onPress = () => this.clickLine({ row: row });
+        button.child("hbtn").onPress = () => this.clickLine("row", row);
 
         return line;
     }
 
-    clickLine(line) {
+    clickLine(axis, number) {
         if(this.shot?.isAiming) {
             return;
         }
 
-        Object.assign(this.entry, line);
+        this.entry[axis] = number;
         this.showEntry();
         this.aim();
         this.playSound("button");
     }
 
-    pressKey({ key }) {
+    pressKey(key) {
         if(/^[0-9]$/.test(key)) {
             this.typeNumber(Number(key));
             this.aim();
@@ -95,10 +89,19 @@ export class GridCommand extends Drill {
     }
 
     typeNumber(number) {
-        const { column, row } = this.entry;
-        if(column == null || row != null) {
-            this.entry = column == null && row != null ? { column: number, row: row } : { column: number };
+        const column = this.entry.column;
+        const row = this.entry.row;
+        if(column == null && row != null) {
+            this.entry = { column: number, row: row };
             this.showEntry();
+
+            return;
+        }
+
+        if(column == null || row != null) {
+            this.entry = { column: number };
+            this.showEntry();
+
             return;
         }
 
@@ -109,7 +112,8 @@ export class GridCommand extends Drill {
     }
 
     showEntry() {
-        const { column, row } = this.entry;
+        const column = this.entry.column;
+        const row = this.entry.row;
         const coords = this.stage.child("coords_clip");
         coords.child("x_val").setText(column == null ? "" : String(column));
         coords.child("y_val").setText(row == null ? "" : String(row));
@@ -117,15 +121,16 @@ export class GridCommand extends Drill {
     }
 
     aim() {
-        const { column, row } = this.entry;
-        this.columnLines.forEach((line, index) => line.setAlpha(index === column ? 1 : 0));
-        this.rowLines.forEach((line, index) => line.setAlpha(index === row ? 1 : 0));
+        const column = this.entry.column;
+        const row = this.entry.row;
+        showLine(this.columnLines, column);
+        showLine(this.rowLines, row);
         if(column != null) {
-            this.tween(this.columnCannon, { x: getColumnX(column) }, 0.1, Quadratic.Out);
+            this.tween(this.columnCannon, { x: getColumnX(column) }, 0.1, Quadratic.Out, null);
         }
 
         if(row != null) {
-            this.tween(this.rowCannon, { y: getRowY(row) }, 0.1, Quadratic.Out);
+            this.tween(this.rowCannon, { y: getRowY(row) }, 0.1, Quadratic.Out, null);
         }
 
         if(column != null && row != null) {
@@ -147,28 +152,36 @@ export class GridCommand extends Drill {
     }
 
     shoot() {
-        const { column, row } = this.shot;
-        const { angle, frame } = getShotPose(column, row);
-        this.shot.isAiming = false;
+        const shot = this.shot;
+        shot.isAiming = false;
         this.explosion?.remove();
-        this.explosion = this.attach("explosion_animation", getColumnX(column), getRowY(row));
-        this.explosion.angle = angle;
-        this.explosion.gotoAndPlay(frame);
+        this.explosion = this.attach("explosion_animation", getColumnX(shot.column), getRowY(shot.row));
+        this.explosion.angle = getShotAngle(shot.column, shot.row);
+        this.explosion.gotoAndPlay(getShotFrame(shot.column, shot.row));
+    }
+
+    findEnemy(column, row) {
+        for(const enemy of this.enemies) {
+            if(enemy.column === column && enemy.row === row) {
+                return enemy;
+            }
+        }
+
+        return null;
     }
 
     finishShot() {
-        const { column, row } = this.shot;
-        const enemy = this.enemies.find((target) => target.column === column && target.row === row);
+        const enemy = this.findEnemy(this.shot.column, this.shot.row);
         this.shot = null;
         this.crosshairs.alpha = 0;
-        for(const line of [...this.columnLines, ...this.rowLines]) {
-            line.alpha = 0;
-        }
+        showLine(this.columnLines, null);
+        showLine(this.rowLines, null);
 
         this.showEntry();
         if(enemy == null) {
             this.explosion.remove();
             this.explosion = null;
+
             return;
         }
 
@@ -182,14 +195,26 @@ export class GridCommand extends Drill {
         }
     }
 
+    getFreeSpots() {
+        const spots = [];
+        for(let i = 0; i < (COLUMNS + 1) * (ROWS + 1); i++) {
+            const column = i % (COLUMNS + 1);
+            const row = Math.floor(i / (COLUMNS + 1));
+            if(this.findEnemy(column, row) == null) {
+                spots.push({ column: column, row: row });
+            }
+        }
+
+        return spots;
+    }
+
     addEnemy() {
-        const spots = getSpots().filter(({ column, row }) => !this.enemies.some((enemy) => enemy.column === column && enemy.row === row));
-        const { column, row } = Phaser.Utils.Array.GetRandom(spots);
-        const clip = this.attach("badguy", getColumnX(column), getRowY(row));
+        const spot = Phaser.Utils.Array.GetRandom(this.getFreeSpots());
+        const clip = this.attach("badguy", getColumnX(spot.column), getRowY(spot.row));
         clip.setScale(2);
         clip.alpha = 0;
-        this.tween(clip, { scaleX: 1, scaleY: 1, alpha: 1 }, 1, Quadratic.Out);
-        this.enemies.push({ clip: clip, column: column, row: row });
+        this.tween(clip, { scaleX: 1, scaleY: 1, alpha: 1 }, 1, Quadratic.Out, null);
+        this.enemies.push({ clip: clip, column: spot.column, row: spot.row });
 
         this.enemyDelay -= 100;
         this.nextEnemy = this.time + this.enemyDelay;
@@ -211,7 +236,6 @@ export class GridCommand extends Drill {
         }
 
         this.drawClock(this.stage.child("clock.clockSweep"), 60, Math.floor(this.time / 1000));
-        // the shot lands on frame 12
         if(this.shot?.isAiming === false && this.explosion.frame >= 12) {
             this.finishShot();
         }
@@ -226,13 +250,10 @@ function getRowY(row) {
     return GRID_Y + (ROWS - row) * SPACE;
 }
 
-function getSpots() {
-    const spots = [];
-    for(let spot = 0; spot < (COLUMNS + 1) * (ROWS + 1); spot++) {
-        spots.push({ column: spot % (COLUMNS + 1), row: Math.floor(spot / (COLUMNS + 1)) });
+function showLine(lines, shown) {
+    for(let i = 0; i < lines.length; i++) {
+        lines[i].setAlpha(i === shown ? 1 : 0);
     }
-
-    return spots;
 }
 
 function getEntryFrame(column, row) {
@@ -243,13 +264,20 @@ function getEntryFrame(column, row) {
     return row == null ? 3 : 1;
 }
 
-// the shot flies in from the closest side of the grid
-function getShotPose(column, row) {
+function getShotAngle(column, row) {
     if(column < 4) {
-        return row < 3 ? { angle: 0, frame: column + 2 } : { angle: 90, frame: 11 - row };
+        return row < 3 ? 0 : 90;
     }
 
-    return row < 3 ? { angle: -90, frame: 6 - row } : { angle: 180, frame: 11 - column };
+    return row < 3 ? -90 : 180;
+}
+
+function getShotFrame(column, row) {
+    if(column < 4) {
+        return row < 3 ? column + 2 : 11 - row;
+    }
+
+    return row < 3 ? 6 - row : 11 - column;
 }
 
 const WIDTH = 480;
@@ -266,7 +294,11 @@ const DIRECTIONS = {
 export class RadarStrike extends Drill {
     showInstructions() {
         this.display = this.stage.createEmpty("display", this.stage.nextLayer);
-        this.tiles = [0, 1, 2, 3].map(() => this.attach("backgroundTile", 0, 0, this.display));
+        this.tiles = [];
+        for(let i = 0; i < 4; i++) {
+            this.tiles.push(this.attach("backgroundTile", 0, 0, this.display));
+        }
+
         this.ground = this.createLayer("ground");
         this.ping = this.attach("lib_ping", WIDTH / 2, 270, this.display);
         this.ping.gotoAndStop("normal");
@@ -279,10 +311,6 @@ export class RadarStrike extends Drill {
 
         this.start = this.attach("lib_interface_start_screen");
         this.start.child("button").onRelease = () => this.startGame();
-    }
-
-    skipInstructions() {
-        this.startGame();
     }
 
     createLayer(name) {
@@ -301,9 +329,9 @@ export class RadarStrike extends Drill {
         this.isPinging = true;
         this.moveCamera(0);
 
-        this.addScreen({ x: 0, y: 0 });
+        this.addScreen({ x: 0, y: 0 }, false);
         this.addJunction(this.getScreenAhead(1));
-        this.tween(this.ping, { y: HEIGHT / 2 }, 0.5, (progress) => progress, () => {
+        this.tween(this.ping, { y: HEIGHT / 2 }, 0.5, Phaser.Math.Easing.Linear, () => {
             this.scroll(this.getScreenSize(), () => this.askDirection());
         });
     }
@@ -313,15 +341,15 @@ export class RadarStrike extends Drill {
     }
 
     getScreenAhead(count) {
-        const { x, y } = DIRECTIONS[this.direction];
+        const direction = DIRECTIONS[this.direction];
 
-        return { x: this.camera.x + x * WIDTH * count, y: this.camera.y + y * HEIGHT * count };
+        return { x: this.camera.x + direction.x * WIDTH * count, y: this.camera.y + direction.y * HEIGHT * count };
     }
 
-    // one screen full of the road
-    addScreen(corner, hasScenery = false) {
-        const screen = { ground: this.ground.createEmpty(`screen${this.ground.nextLayer}`, this.ground.nextLayer), circles: null, ...corner };
-        screen.ground.setPosition(corner.x, corner.y);
+    addScreen(corner, hasScenery) {
+        const ground = this.ground.createEmpty(`screen${this.ground.nextLayer}`, this.ground.nextLayer);
+        const screen = { ground: ground, circles: null, x: corner.x, y: corner.y };
+        ground.setPosition(corner.x, corner.y);
         if(hasScenery) {
             this.addScenery(screen.ground);
         }
@@ -333,9 +361,16 @@ export class RadarStrike extends Drill {
     }
 
     addScenery(ground) {
-        const spots = [0, 270].flatMap((x) => [0, 35, 70, 180, 215, 250].map((y) => ({ x: x, y: y })));
-        for(const { x, y } of shuffle(spots).slice(0, 6)) {
-            this.attach("lib_scenery", x, y, ground).gotoAndStop(Math.min(Math.floor(Math.random() * 4) + 1, 3));
+        const spots = [];
+        for(const x of [0, 270]) {
+            for(const y of [0, 35, 70, 180, 215, 250]) {
+                spots.push({ x: x, y: y });
+            }
+        }
+
+        const picked = shuffle(spots);
+        for(let i = 0; i < 6; i++) {
+            this.attach("lib_scenery", picked[i].x, picked[i].y, ground).gotoAndStop(Math.min(Math.floor(Math.random() * 4) + 1, 3));
         }
     }
 
@@ -353,7 +388,13 @@ export class RadarStrike extends Drill {
         this.addRoad(screen.ground, DIRECTIONS[this.direction].x === 0 ? "left" : "up");
         screen.circles = this.attach("lib_circle", corner.x + WIDTH / 2 - 25.5, corner.y + HEIGHT / 2 - 25.5, this.circles);
 
-        const answers = Object.keys(DIRECTIONS).filter((name) => name !== DIRECTIONS[this.direction].opposite);
+        const answers = [];
+        for(const name of Object.keys(DIRECTIONS)) {
+            if(name !== DIRECTIONS[this.direction].opposite) {
+                answers.push(name);
+            }
+        }
+
         this.answer = shuffle(answers)[0];
     }
 
@@ -407,14 +448,14 @@ export class RadarStrike extends Drill {
 
     driveToTarget(name) {
         const road = this.addScreen(this.getScreenAhead(1), true);
-        const { x, y } = DIRECTIONS[this.direction];
+        const direction = DIRECTIONS[this.direction];
         const target = this.attach(name, 0, 0, this.circles);
         target.gotoAndStop("idle");
-        const { width, height } = target;
-        target.setPosition(road.x + (WIDTH - width) / 2 + x * (WIDTH + width) / 2, road.y + (HEIGHT - height) / 2 + y * (HEIGHT + height) / 2);
+        const width = target.width;
+        const height = target.height;
+        target.setPosition(road.x + (WIDTH - width) / 2 + direction.x * (WIDTH + width) / 2, road.y + (HEIGHT - height) / 2 + direction.y * (HEIGHT + height) / 2);
 
-        // up and down the original stops a bit before the middle of the target
-        const lastPart = x === 0 ? HEIGHT - height / 2 : (WIDTH + width) / 2;
+        const lastPart = direction.x === 0 ? HEIGHT - height / 2 : (WIDTH + width) / 2;
         this.scroll(this.getScreenSize() + lastPart, () => {
             this.ping.visible = false;
             this.isPinging = false;
@@ -471,38 +512,43 @@ export class RadarStrike extends Drill {
             return;
         }
 
-        const { left, onDone } = this.scrolling;
-        const distance = Math.min(this.speed, left);
-        this.scrolling.left -= distance;
+        const scrolling = this.scrolling;
+        const distance = Math.min(this.speed, scrolling.left);
+        scrolling.left -= distance;
         this.moveCamera(distance);
-        if(this.scrolling.left === 0) {
+        if(scrolling.left === 0) {
             this.scrolling = null;
-            onDone();
+            scrolling.onDone();
         }
     }
 
     moveCamera(distance) {
-        const { x, y } = DIRECTIONS[this.direction];
-        this.camera.x += x * distance;
-        this.camera.y += y * distance;
+        const direction = DIRECTIONS[this.direction];
+        this.camera.x += direction.x * distance;
+        this.camera.y += direction.y * distance;
         this.ground.setPosition(-this.camera.x, -this.camera.y);
         this.circles.setPosition(-this.camera.x, -this.camera.y);
 
-        // the four tiles wrap around the screen
         const left = wrap(-this.camera.x, WIDTH) - WIDTH;
         const top = wrap(-this.camera.y, HEIGHT) - HEIGHT;
-        this.tiles.forEach((tile, index) => tile.setPosition(left + index % 2 * WIDTH, top + Math.floor(index / 2) * HEIGHT));
+        for(let i = 0; i < this.tiles.length; i++) {
+            this.tiles[i].setPosition(left + i % 2 * WIDTH, top + Math.floor(i / 2) * HEIGHT);
+        }
+
         this.removePassedScreens();
     }
 
     removePassedScreens() {
-        const passed = this.screens.filter((screen) => Math.abs(screen.x - this.camera.x) > WIDTH * 2 || Math.abs(screen.y - this.camera.y) > HEIGHT * 2);
-        for(const { ground, circles } of passed) {
-            ground.remove();
-            circles?.remove();
-        }
+        for(let i = this.screens.length - 1; i >= 0; i--) {
+            const screen = this.screens[i];
+            if(Math.abs(screen.x - this.camera.x) <= WIDTH * 2 && Math.abs(screen.y - this.camera.y) <= HEIGHT * 2) {
+                continue;
+            }
 
-        this.screens = this.screens.filter((screen) => !passed.includes(screen));
+            screen.ground.remove();
+            screen.circles?.remove();
+            this.screens.splice(i, 1);
+        }
     }
 
     checkKeys() {
@@ -510,10 +556,12 @@ export class RadarStrike extends Drill {
             return;
         }
 
-        const { opposite } = DIRECTIONS[this.direction];
-        const picked = Object.keys(DIRECTIONS).find((name) => name !== opposite && this.isKeyDown(name.toUpperCase()));
-        if(picked != null) {
-            this.pickDirection(picked);
+        const opposite = DIRECTIONS[this.direction].opposite;
+        for(const name of Object.keys(DIRECTIONS)) {
+            if(name !== opposite && this.isKeyDown(name.toUpperCase())) {
+                this.pickDirection(name);
+                return;
+            }
         }
     }
 }

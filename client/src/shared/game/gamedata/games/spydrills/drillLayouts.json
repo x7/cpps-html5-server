@@ -48,13 +48,13 @@
                 "sound": "zap1",
                 "soundFrames": [15, 49, 83, 117],
                 "offset": 1,
-                "burns": { "up": [15, 34], "right": [49, 68], "down": [83, 102], "left": [117, 136] }
+                "burns": { "up": { "from": 15, "to": 34 }, "right": { "from": 49, "to": 68 }, "down": { "from": 83, "to": 102 }, "left": { "from": 117, "to": 136 } }
             },
             "lib_welder_anim": {
                 "sound": "zap2",
                 "soundFrames": [145, 211, 31, 93],
                 "offset": 3,
-                "burns": { "up": [143, 162], "right": [209, 228], "down": [29, 48], "left": [91, 110] }
+                "burns": { "up": { "from": 143, "to": 162 }, "right": { "from": 209, "to": 228 }, "down": { "from": 29, "to": 48 }, "left": { "from": 91, "to": 110 } }
             }
         },
         "chipShape": [

@@ -25,6 +25,8 @@ import { CardJitsuScene } from "./games/cardjitsu/cardjitsu.js";
 import { SenseiScene } from "./games/cardjitsu/sensei.js";
 import { CardJitsuFireScene } from "./games/cardjitsufire/cardjitsufire.js";
 import { FireSenseiScene } from "./games/cardjitsufire/fireSensei.js";
+import { CardJitsuWaterScene } from "./games/cardjitsuwater/cardjitsuwater.js";
+import { WaterSenseiScene } from "./games/cardjitsuwater/waterSensei.js";
 import { FindFourScene } from "./games/findfour/findfour.js";
 import { MancalaScene } from "./games/mancala/mancala.js";
 import { TreasureHuntScene } from "./games/treasurehunt/treasurehunt.js";
@@ -277,6 +279,8 @@ export const classScenes = {
     "senseiscene": SenseiScene,
     "cardjitsufirescene": CardJitsuFireScene,
     "firesenseiscene": FireSenseiScene,
+    "cardjitsuwaterscene": CardJitsuWaterScene,
+    "watersenseiscene": WaterSenseiScene,
     "findfourscene": FindFourScene,
     "mancalascene": MancalaScene,
     "treasurehuntscene": TreasureHuntScene,

@@ -20,25 +20,23 @@ export function gameOver(scene) {
 
 export function getGrayScore(scene) {
     const state = scene.gameState;
-    const coins = scene.ui.rules.coins;
-    const orange = fillText("ingame_yellowfishscore", [String(state.orangeFishTotal), String(state.orangeFishTotal * coins.orange)]);
-    const gray = fillText("ingame_grayfishscore", [String(state.grayFishTotal), String(state.grayFishTotal * coins.gray)]);
+    const orange = fillText("ingame_yellowfishscore", [String(state.orangeFishTotal), String(state.orangeFishTotal * 4)]);
+    const gray = fillText("ingame_grayfishscore", [String(state.grayFishTotal), String(state.grayFishTotal * 8)]);
 
     return `${orange}\n${gray}`;
 }
 
 export function getBigFishScore(scene) {
     const state = scene.gameState;
-    const coins = scene.ui.rules.coins;
     const bonus = getLocaleText("ingame_bigfishscore");
     if(!state.grayFishMode) {
-        const fish = fillText("ingame_yellowfishscore", [String(state.fishCaught), String(state.fishCaught * coins.orange)]);
-        const total = fillText("ingame_totalcoins", [String(state.fishCaught * coins.orange + coins.bigFish)]);
+        const fish = fillText("ingame_yellowfishscore", [String(state.fishCaught), String(state.fishCaught * 4)]);
+        const total = fillText("ingame_totalcoins", [String(state.fishCaught * 4 + 100)]);
 
         return `${fish}\n${bonus}\n${total}`;
     }
 
-    const total = state.orangeFishTotal * coins.orange + state.grayFishTotal * coins.gray + coins.bigFish;
+    const total = state.orangeFishTotal * 4 + state.grayFishTotal * 8 + 100;
 
     return `${getGrayScore(scene)}\n${bonus}\n${fillText("ingame_totalcoins", [String(total)])}`;
 }
@@ -50,8 +48,7 @@ export function finishGame(scene, bonus = 0) {
     }
 
     state.finished = true;
-    const coins = scene.ui.rules.coins;
-    scene.sendGameOver((state.orangeFishTotal ?? 0) * coins.orange + (state.grayFishTotal ?? 0) * coins.gray + bonus);
+    scene.sendGameOver((state.orangeFishTotal ?? 0) * 4 + (state.grayFishTotal ?? 0) * 8 + bonus);
 }
 
 export function exitGame(scene) {
@@ -70,7 +67,7 @@ export function resetToStart(clip) {
 
 export function resetFlee(scene, clip) {
     clip.gotoAndStop(1);
-    clip.x = scene.ui.rules.hookFallHome;
+    clip.x = 900;
 }
 
 export function setCollectLabel(clip) {

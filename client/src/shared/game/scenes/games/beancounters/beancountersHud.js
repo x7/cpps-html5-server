@@ -1,7 +1,4 @@
-import uiData from "../../../gamedata/games/beancounters/ui.json";
 import { continueLevel, startGame } from "./beancountersGame.js";
-
-const { text: gameText } = uiData;
 
 export function updateHud(scene) {
     const game = scene.gameState;
@@ -39,7 +36,7 @@ function setCountdownText(scene, text) {
 
 function showTryAgain(scene) {
     scene.gameState.tryAgainFrame = 1;
-    setCountdownText(scene, gameText.tryAgain);
+    setCountdownText(scene, "TRY AGAIN...");
     scene.tryAgainText.visible = true;
 }
 
@@ -66,6 +63,7 @@ export function updateTryAgain(scene) {
         game.tryAgainFrame = 0;
         scene.tryAgainText.visible = false;
         continueLevel(scene);
+
         return;
     }
 
@@ -110,7 +108,7 @@ export function showAdvPage(scene, difficulty, page) {
         advPage.visible = index === page;
     });
 
-    scene.advNextLabel.setText(page === 0 ? gameText.next : gameText.start);
+    scene.advNextLabel.setText(page === 0 ? "NEXT" : "START");
 }
 
 export function nextAdvPage(scene) {

@@ -1,11 +1,9 @@
 import { stopMusic } from "../movie/movieGameHelper.js";
 import { getLocaleText, localizeText, random } from "../movie/moviePlayer.js";
 import { blowDots, dotTick } from "./aquagrabberCreatures.js";
-import { TASK_STAMPS } from "./aquagrabberHelper.js";
+import { LEVELS } from "./aquagrabberLevels.js";
 
 const CONSOLE = "art.consoleGeneral.console";
-const KRAKEN_WAIT = 300;
-const FISH_WAIT = 480;
 
 function up(clip, count) {
     let result = clip;
@@ -14,10 +12,6 @@ function up(clip, count) {
     }
 
     return result;
-}
-
-function consoleOf(menu) {
-    return menu.child(CONSOLE);
 }
 
 function setVisible(clip, visible) {
@@ -35,13 +29,13 @@ function showTask(console, locked) {
 
 function setTask(scene, menu) {
     const vars = menu.vars;
-    const console = consoleOf(menu);
+    const console = menu.child(CONSOLE);
     showTask(console, false);
     vars.taskN = 1;
     let index = 1;
     while(scene.hasStamp(vars.tasks[index - 1])) {
         vars.taskN = index + 1;
-        console?.child("lights.light" + index).gotoAndStop("open");
+        console.child("lights.light" + index).gotoAndStop("open");
         index++;
     }
 
@@ -72,7 +66,7 @@ function tasksBefore(scene, vars) {
 
 function moveTask(scene, menu, step) {
     const vars = menu.vars;
-    const console = consoleOf(menu);
+    const console = menu.child(CONSOLE);
     vars.taskN += step;
     const open = tasksBefore(scene, vars);
     if(open) {
@@ -93,7 +87,7 @@ function moveTask(scene, menu, step) {
 
 function updateGraphics(menu) {
     const levelNumber = menu.vars.levelNum;
-    const console = consoleOf(menu);
+    const console = menu.child(CONSOLE);
     menu.child("art.particles").gotoAndStop(levelNumber);
     console.child("playbtn").gotoAndStop(levelNumber);
     console.child("smallscreens.map").gotoAndStop(levelNumber);
@@ -101,18 +95,10 @@ function updateGraphics(menu) {
     console.child("smallscreens.task_locked.art").gotoAndStop(levelNumber);
 }
 
-const MENU_BUTTON_PATHS = [
-    "level1btn",
-    "level2btn",
-    `${CONSOLE}.playbtn`,
-    `${CONSOLE}.smallscreens.instructionsbtn`,
-    `${CONSOLE}.smallscreens.taskupbtn`,
-    `${CONSOLE}.smallscreens.taskdownbtn`
-];
-
 function instructions(menu, frame, shift) {
     menu.child("instructions").gotoAndStop(frame);
-    for(const path of MENU_BUTTON_PATHS) {
+    const buttons = ["level1btn", "level2btn", CONSOLE + ".playbtn", CONSOLE + ".smallscreens.instructionsbtn", CONSOLE + ".smallscreens.taskupbtn", CONSOLE + ".smallscreens.taskdownbtn"];
+    for(const path of buttons) {
         const clip = menu.child(path);
         if(clip != null) {
             clip.y += shift;
@@ -123,10 +109,11 @@ function instructions(menu, frame, shift) {
 function chooseLevel(scene, menu, levelNumber) {
     const vars = menu.vars;
     const art = menu.child("art");
-    vars.tasks = TASK_STAMPS[levelNumber];
+    const stamps = LEVELS[levelNumber].stamps;
+    vars.tasks = [stamps.complete, stamps.treasure, stamps.noSubsLost, stamps.timeTrial, stamps.compressed];
     art.child("level1").gotoAndStop(levelNumber == 1 ? "highlite" : "normal");
     art.child("level2").gotoAndStop(levelNumber == 2 ? "highlite" : "normal");
-    consoleOf(menu).child("headlights").gotoAndStop("level" + levelNumber);
+    menu.child(CONSOLE).child("headlights").gotoAndStop("level" + levelNumber);
     vars.levelNum = levelNumber;
     menu.parent.vars.levelNum = levelNumber;
     setTask(scene, menu);
@@ -184,7 +171,7 @@ function fishTick(menu) {
         return;
     }
 
-    vars.fishWait = FISH_WAIT;
+    vars.fishWait = 480;
     const fishes = menu.child("art.fishes");
     fishes.gotoAndStop("hide");
     fishes.gotoAndStop("show");
@@ -216,20 +203,24 @@ function titleScreen(scene, menu) {
         maxTime: 12,
         recentL: [],
         recentR: [],
-        krakenWait: KRAKEN_WAIT,
+        krakenWait: 300,
         fishWait: 120,
         fishOn: true,
-        krakenOnRadar: "gone"
-    });
-    Object.assign(vars, {
-        setTask: () => setTask(scene, menu),
-        taskUp: () => vars.taskN < 5 && moveTask(scene, menu, 1),
-        taskDown: () => vars.taskN > 1 && moveTask(scene, menu, -1),
+        krakenOnRadar: "gone",
+        taskUp: () => {
+            if(vars.taskN < 5) {
+                moveTask(scene, menu, 1);
+            }
+        },
+        taskDown: () => {
+            if(vars.taskN > 1) {
+                moveTask(scene, menu, -1);
+            }
+        },
         instructionsOn: () => instructions(menu, "show", 1000),
         instructionsOff: () => instructions(menu, "hide", -1000),
         chooseClamWaters: () => chooseLevel(scene, menu, 1),
-        chooseSodaSeas: () => chooseLevel(scene, menu, 2),
-        updateGraphics: () => updateGraphics(menu)
+        chooseSodaSeas: () => chooseLevel(scene, menu, 2)
     });
     chooseLevel(scene, menu, vars.levelNum == 2 ? 2 : 1);
     menu.child("puffle").vars.nervous = false;
@@ -257,7 +248,7 @@ function loadingScreen(scene, clip) {
     console.child("smallscreens.map").gotoAndStop(vars.levelNum);
     let index = 1;
     while(scene.hasStamp(vars.tasks[index - 1])) {
-        console?.child("lights.light" + index).gotoAndStop("open");
+        console.child("lights.light" + index).gotoAndStop("open");
         index++;
     }
 
@@ -288,33 +279,32 @@ function startPressed(scene, clip) {
     up(clip, 3).gotoAndStop("loading");
 }
 
-function playButton(scene, field, button) {
-    return (clip) => {
-        localizeText(clip.child(field), getLocaleText("interface_startgame_content"), "center");
-        const target = clip.child(button);
-        if(target != null) {
-            target.onRelease = () => startPressed(scene, clip);
-        }
+function setupPlayButton(scene, clip, field, button) {
+    localizeText(clip.child(field), getLocaleText("interface_startgame_content"), "center");
+    const target = clip.child(button);
+    if(target != null) {
+        target.onRelease = () => startPressed(scene, clip);
+    }
 
-        clip.stop();
-    };
+    clip.stop();
+}
+
+function callWhenIdle(menu, name) {
+    if(menu?.vars.busyLoading === false) {
+        menu.vars[name]();
+    }
 }
 
 function taskButtons(clip) {
     const menu = up(clip, 3);
-    const press = (name) => () => {
-        if(menu?.vars.busyLoading === false) {
-            menu.vars[name]();
-        }
-    };
-    const down = clip.child("smallscreens.taskdownbtn") ?? clip.child("taskdownbtn");
+    const downButton = clip.child("smallscreens.taskdownbtn") ?? clip.child("taskdownbtn");
     const upButton = clip.child("smallscreens.taskupbtn") ?? clip.child("taskupbtn");
-    if(down != null) {
-        down.onRelease = press("taskDown");
+    if(downButton != null) {
+        downButton.onRelease = () => callWhenIdle(menu, "taskDown");
     }
 
     if(upButton != null) {
-        upButton.onRelease = press("taskUp");
+        upButton.onRelease = () => callWhenIdle(menu, "taskUp");
     }
 }
 
@@ -326,27 +316,16 @@ function instructionsButton(clip) {
         return;
     }
 
-    button.onRelease = () => {
-        if(menu?.vars.busyLoading === false) {
-            menu.vars.instructionsOn();
-        }
-    };
+    button.onRelease = () => callWhenIdle(menu, "instructionsOn");
 }
 
-const INSTRUCTION_TEXT = {
-    net_content: "instructions_net_content",
-    air_content: "instructions_air_content",
-    move_content: "instructions_move_content",
-    claw_content: "instructions_claw_content",
-    net_txt: "instructions_net",
-    air_txt: "instructions_air",
-    move_txt: "instructions_move",
-    claw_txt: "instructions_claw"
-};
-
 function instructionsText(clip) {
-    for(const [name, id] of Object.entries(INSTRUCTION_TEXT)) {
-        localizeText(clip.child(name), getLocaleText(id));
+    for(const name of ["net", "air", "move", "claw"]) {
+        localizeText(clip.child(name + "_content"), getLocaleText("instructions_" + name + "_content"));
+    }
+
+    for(const name of ["net", "air", "move", "claw"]) {
+        localizeText(clip.child(name + "_txt"), getLocaleText("instructions_" + name));
     }
 
     if(clip.movie.root.vars.l2s6 == true) {
@@ -354,16 +333,10 @@ function instructionsText(clip) {
     }
 }
 
-function levelName(id) {
-    return (clip) => clip.child("labelFinish").setText(getLocaleText(id));
-}
-
-function showKrakenOnRadar(spot, light) {
-    return (clip) => {
-        if(up(clip, 5)?.vars.krakenOnRadar == spot) {
-            clip.child(light).gotoAndStop("show");
-        }
-    };
+function radarBleep(clip, spot, light) {
+    if(up(clip, 5)?.vars.krakenOnRadar == spot) {
+        clip.child(light).gotoAndStop("show");
+    }
 }
 
 function loadingDots(clip) {
@@ -384,17 +357,15 @@ function loadingDots(clip) {
     clip.onEnterFrame = () => blowDots(clip, 6, -5, vars.wind, "dotloading");
 }
 
-function randomStart(range, first) {
-    return (clip) => {
-        if(clip.vars.firstPlay == 1) {
-            clip.gotoAndPlay(random(range) + 2);
-            return;
-        }
+function playFromRandomFrame(clip, range, firstRange) {
+    if(clip.vars.firstPlay == 1) {
+        clip.gotoAndPlay(random(range) + 2);
+        return;
+    }
 
-        if(first != null) {
-            clip.gotoAndPlay(random(first) + 2);
-        }
-    };
+    if(firstRange != null) {
+        clip.gotoAndPlay(random(firstRange) + 2);
+    }
 }
 
 function blink(clip) {
@@ -407,6 +378,7 @@ function blinkEnd(clip) {
         clip.gotoAndStop("doubleBlink");
         clip.play();
         clip.vars.doubleBlink = 0;
+
         return;
     }
 
@@ -414,42 +386,36 @@ function blinkEnd(clip) {
     clip.play();
 }
 
-export function MENU_FRAMES(scene) {
-    const krakenInMiddle = showKrakenOnRadar("middle", "bleepM");
-    const krakenOnRight = showKrakenOnRadar("right", "bleepR");
-    const krakenFarRight = showKrakenOnRadar("farRight", "bleepRfar");
-    const krakenOnLeft = showKrakenOnRadar("left", "bleepL");
-    const krakenFarLeft = showKrakenOnRadar("farLeft", "bleepLfar");
-
+export function menuFrames(scene) {
     return {
-        "radar:1": krakenInMiddle,
-        "radar:7": krakenOnRight,
-        "radar:12": krakenFarRight,
-        "radar:36": krakenFarLeft,
-        "radar:41": krakenOnLeft,
-        "radar:46": krakenInMiddle,
-        "radar:52": krakenOnRight,
-        "radar:56": krakenFarRight,
-        "radar:80": krakenFarLeft,
-        "radar:85": krakenOnLeft,
+        "radar:1": (clip) => radarBleep(clip, "middle", "bleepM"),
+        "radar:7": (clip) => radarBleep(clip, "right", "bleepR"),
+        "radar:12": (clip) => radarBleep(clip, "farRight", "bleepRfar"),
+        "radar:36": (clip) => radarBleep(clip, "farLeft", "bleepLfar"),
+        "radar:41": (clip) => radarBleep(clip, "left", "bleepL"),
+        "radar:46": (clip) => radarBleep(clip, "middle", "bleepM"),
+        "radar:52": (clip) => radarBleep(clip, "right", "bleepR"),
+        "radar:56": (clip) => radarBleep(clip, "farRight", "bleepRfar"),
+        "radar:80": (clip) => radarBleep(clip, "farLeft", "bleepLfar"),
+        "radar:85": (clip) => radarBleep(clip, "left", "bleepL"),
         "titlescreens:1": (clip) => titleScreen(scene, clip),
         "titleArt:2": (clip) => loadingScreen(scene, clip),
-        "playButton:1": playButton(scene, "labelFinish", "startButton"),
-        "playButton:2": playButton(scene, "labelFinish2", "memberStartButton"),
+        "playButton:1": (clip) => setupPlayButton(scene, clip, "labelFinish", "startButton"),
+        "playButton:2": (clip) => setupPlayButton(scene, clip, "labelFinish2", "memberStartButton"),
         "titleConsole:1": taskButtons,
         "instructionsButton:1": instructionsButton,
         "instructions:1": instructionsText,
-        "levelOneLabel:1": levelName("map_levelName_one"),
-        "levelTwoLabel:1": levelName("map_levelName_two"),
+        "levelOneLabel:1": (clip) => clip.child("labelFinish").setText(getLocaleText("map_levelName_one")),
+        "levelTwoLabel:1": (clip) => clip.child("labelFinish").setText(getLocaleText("map_levelName_two")),
         "loadingText:1": loadingDots,
         "titleDot:1": (clip) => {
             clip.stop();
             clip.vars.addedMotionX = 0;
             clip.onEnterFrame = () => dotTick(clip, true);
         },
-        "titleParticles:2": randomStart(48, 24),
-        "titlePuffle:2": randomStart(30),
-        "introPuffle:2": randomStart(30),
+        "titleParticles:2": (clip) => playFromRandomFrame(clip, 48, 24),
+        "titlePuffle:2": (clip) => playFromRandomFrame(clip, 30),
+        "introPuffle:2": (clip) => playFromRandomFrame(clip, 30),
         "puffleEyes:1": blink,
         "puffleEyes:99": blinkEnd,
         "swimmingPuffle:33": (clip) => {
@@ -461,17 +427,8 @@ export function MENU_FRAMES(scene) {
     };
 }
 
-function menuButton(name) {
-    return (clip) => {
-        const menu = clip.parent;
-        if(menu.vars.busyLoading == false) {
-            menu.vars[name]();
-        }
-    };
-}
-
 export const MENU_BUTTONS = {
-    chooseClamWaters: { release: menuButton("chooseClamWaters") },
-    chooseSodaSeas: { release: menuButton("chooseSodaSeas") },
+    chooseClamWaters: { release: (clip) => callWhenIdle(clip.parent, "chooseClamWaters") },
+    chooseSodaSeas: { release: (clip) => callWhenIdle(clip.parent, "chooseSodaSeas") },
     closeInstructions: { release: (clip) => clip.parent.parent.vars.instructionsOff?.() }
 };

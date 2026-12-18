@@ -12,6 +12,10 @@ public class CardRules {
     private static final int DISCARD_COLOR = 7;
     private static final int DISCARD_EVERY_COLOR = 19;
 
+    public static boolean beats(String element, String otherElement) {
+        return otherElement.equals(BEATS.get(element));
+    }
+
     public static boolean swapsElements(int power) {
         return ELEMENT_SWAPS.containsKey(power);
     }
@@ -29,11 +33,11 @@ public class CardRules {
     }
 
     public static int findWinner(String[] elements, int[] values, boolean lowestWins) {
-        if(BEATS.get(elements[0]).equals(elements[1])) {
+        if(beats(elements[0], elements[1])) {
             return 0;
         }
 
-        if(BEATS.get(elements[1]).equals(elements[0])) {
+        if(beats(elements[1], elements[0])) {
             return 1;
         }
 

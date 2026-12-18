@@ -49,6 +49,13 @@ export class InterfaceNinjaProgressScene extends BaseScene {
             paths: ["assets/interfaces/ninjaprogress/ninjaprogressfire.json"]
         });
 
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "ninjaprogresswater",
+            paths: ["assets/interfaces/ninjaprogress/ninjaprogresswater.json"]
+        });
+
         preloadCardPower(this);
     }
 
@@ -180,6 +187,7 @@ export class InterfaceNinjaProgressScene extends BaseScene {
         this.cardCount.text = String(this.cards.length);
         setWindowRank(this, "ninja", { hasStarted: packet.rank > 0 || packet.progress > 0, rank: packet.rank, progress: packet.progress });
         setWindowRank(this, "fire", { hasStarted: packet.hasFireDeck, rank: packet.fireRank, progress: packet.fireProgress });
+        setWindowRank(this, "water", { hasStarted: packet.hasWaterDeck, rank: packet.waterRank, progress: packet.waterProgress });
         showCardPage(this, 1);
     }
 }

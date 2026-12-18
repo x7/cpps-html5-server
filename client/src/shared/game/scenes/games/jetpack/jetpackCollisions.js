@@ -1,73 +1,98 @@
 import { hitTest, hitTestPoint } from "../movie/moviePlayer.js";
-import { moveBy, named, root, sendStamp, setInterval } from "./jetpackGame.js";
+import { getTimer, moveBy, sendStamp } from "./jetpackGame.js";
 import { FUEL_RANK_STAMPS, STAMPS } from "./jetpackEffects.js";
-import { getCollectedTile, getWind, TILES } from "./jetpackMap.js";
+import { canCollect, getCollectedTile, getWind, TILES } from "./jetpackMap.js";
 
 export function cellAt(scene, row, column) {
-    return scene.gameState.myGame.map[row]?.[column];
+    return scene.gameState.world.tiles[row]?.[column];
+}
+
+export function getTileClip(scene, row, column) {
+    return scene.gameState.world.clip.child("tiles_mc")?.child(`t_${row}_${column}`);
 }
 
 export function checkTile(scene, player) {
     const state = scene.gameState;
-    const game = state.myGame;
-    const column = Math.floor(player.x / game.tileSize);
-    const row = Math.floor(player.y / game.tileSize);
-    const type = cellAt(scene, row, column)?.link;
-    const hitTile = named(named(game.mc, "tiles_mc"), `t_${row}_${column}`);
-    state.wind = getWind(type);
-    if(type === TILES.empty && hitTile != null) {
-        state.safeX = hitTile.x + 40;
-        state.safeY = hitTile.y + 40;
+    const world = state.world;
+    const column = Math.floor(player.x / world.tileSize);
+    const row = Math.floor(player.y / world.tileSize);
+    const tile = cellAt(scene, row, column)?.tile;
+    const tileClip = getTileClip(scene, row, column);
+    state.wind = getWind(tile);
+    if(tile === TILES.empty && tileClip != null) {
+        state.safeX = tileClip.x + 40;
+        state.safeY = tileClip.y + 40;
     }
 
-    if(!(type > TILES.empty) || hitTile == null || !hitTest(named(player, "hit"), named(hitTile, "art"))) {
+    if(!(tile > TILES.empty) || tileClip == null || !hitTest(player.child("hit"), tileClip.child("art"))) {
         return;
     }
 
-    collectTile(scene, player, type, row, column, hitTile);
-    if(type === TILES.ledge) {
+    collectPickup(scene, tile, row, column, tileClip, false);
+    if(tile === TILES.ledge) {
         moveBy(player, 0, -3);
         state.gravity = 0;
     }
 
-    if(type !== TILES.ledge) {
-        state.block = false;
-    }
-
-    if(type >= TILES.firstDanger) {
+    if(tile >= TILES.firstDanger) {
         hurtPlayer(scene);
         state.smallHit = true;
     }
 }
 
-export function clearTile(scene, row, column, hitTile, newTile) {
-    hitTile?.gotoAndStop(newTile);
-    cellAt(scene, row, column).link = newTile;
-}
-
-function collectTile(scene, player, type, row, column, hitTile) {
+export function collectPickup(scene, tile, row, column, tileClip, byPuffle) {
     const state = scene.gameState;
-    const pickups = {
-        [TILES.fuel]: () => collectFuel(scene, STAMPS.fuelWings),
-        [TILES.coin]: () => collectCoins(scene, 1, state.coins + 1 >= scene.ui.totals.gameCoins && !state.earnedCoinStamp),
-        [TILES.bigCoin]: () => collectCoins(scene, 10, state.coins + 10 === scene.ui.totals.gameCoins),
-        [TILES.life]: () => collectLife(scene),
-        [TILES.coinInLeftWind]: () => collectCoins(scene, 1, state.coinsCollected + 1 === scene.ui.totals.gameCoins),
-        [TILES.coinInRightWind]: () => collectCoins(scene, 1, state.coins + 1 === scene.ui.totals.gameCoins)
-    };
-    const pickup = pickups[type];
-    if(pickup == null) {
+    if(!canCollect(tile)) {
         return;
     }
 
-    clearTile(scene, row, column, hitTile, getCollectedTile(type));
-    pickup();
+    tileClip?.gotoAndStop(getCollectedTile(tile));
+    cellAt(scene, row, column).tile = getCollectedTile(tile);
+    if(tile === TILES.fuel) {
+        collectFuel(scene, byPuffle ? STAMPS.puffleBoost : STAMPS.fuelWings);
+        return;
+    }
+
+    if(tile === TILES.life) {
+        collectLife(scene);
+        return;
+    }
+
+    const amount = tile === TILES.bigCoin ? 10 : 1;
+    const earnsStamp = byPuffle ? isPuffleCoinStamp(scene, tile, amount) : isPlayerCoinStamp(scene, tile, amount);
+    collectCoins(scene, amount, earnsStamp);
+    if(byPuffle) {
+        state.puffleCoins += amount;
+    }
 }
 
-export function collectFuel(scene, emptyStamp) {
+function isPlayerCoinStamp(scene, tile, amount) {
+    const state = scene.gameState;
+    const gameCoins = scene.ui.totals.gameCoins;
+    if(tile === TILES.coin) {
+        return state.coins + amount >= gameCoins && !state.earnedCoinStamp;
+    }
+
+    if(tile === TILES.coinInLeftWind) {
+        return state.coinsCollected + amount === gameCoins;
+    }
+
+    return state.coins + amount === gameCoins;
+}
+
+function isPuffleCoinStamp(scene, tile, amount) {
+    const state = scene.gameState;
+    if(tile === TILES.coinInRightWind) {
+        return state.coins + amount === scene.ui.totals.gameCoins;
+    }
+
+    return state.levelNum === 5 && state.coinsCollected + amount === state.totalCoins;
+}
+
+function collectFuel(scene, emptyStamp) {
     const state = scene.gameState;
     state.fuelTank += state.fuelUp;
-    state.fuel_sfx.start();
+    state.sounds.fuel.start();
     state.fuelCollected++;
     state.fuelCollectedTotal++;
     if(state.fuelCollected === state.levelFuel) {
@@ -87,21 +112,21 @@ function sendFuelStamps(scene) {
     }
 }
 
-export function collectCoins(scene, amount, stamped) {
+function collectCoins(scene, amount, earnsStamp) {
     const state = scene.gameState;
     state.coins += amount;
-    state.coin_sfx.start();
+    state.sounds.coin.start();
     state.coinsCollected += amount;
-    if(stamped) {
+    if(earnsStamp) {
         sendStamp(scene, STAMPS.kerching);
     }
 }
 
-export function collectLife(scene) {
+function collectLife(scene) {
     const state = scene.gameState;
     state.lives += 1;
-    named(root(scene), "messages")?.gotoAndPlay("1up");
-    state.lifeUp_sfx.start();
+    scene.movie.root.child("messages")?.gotoAndPlay("1up");
+    state.sounds.lifeUp.start();
     state.livesCollected++;
     if(state.livesCollected === 2) {
         sendStamp(scene, STAMPS.oneUpLeader);
@@ -115,48 +140,46 @@ export function collectLife(scene) {
 
 export function checkHazards(scene, player) {
     const state = scene.gameState;
-    if(state.landing === false && state.landed === false) {
-        const hazards = named(state.myGame.mc, "hazards_mc");
-        state.hit1 = probe(scene, hazards, 0, -18, "hitTop");
-        state.hit2 = probe(scene, hazards, -18, 5, "hitLeft");
-        state.hit3 = probe(scene, hazards, 15, 5, "hitRight");
-        state.hit4 = probe(scene, hazards, 0, 25, "hitBottom");
+    if(state.landing !== false || state.landed !== false) {
+        return;
     }
 
-    state.totalHits = state.hit1 + state.hit2 + state.hit3 + state.hit4;
-    if(state.totalHits >= 3 && state.landing === false) {
+    const hazards = state.world.clip.child("hazards_mc");
+    let hits = 0;
+    hits += probeHazard(scene, hazards, 0, -18, "hitTop");
+    hits += probeHazard(scene, hazards, -18, 5, "hitLeft");
+    hits += probeHazard(scene, hazards, 15, 5, "hitRight");
+    hits += probeHazard(scene, hazards, 0, 25, "hitBottom");
+    if(hits >= 3) {
         player.x = state.safeX;
         player.y = state.safeY;
     }
 }
 
-function probe(scene, hazards, offsetX, offsetY, flag) {
+function probeHazard(scene, hazards, offsetX, offsetY, side) {
     const state = scene.gameState;
-    if(hitTestPoint(hazards, state.locationX + offsetX, state.locationY + offsetY)) {
-        hurtPlayer(scene);
-        state[flag] = true;
-
-        return 1;
+    if(!hitTestPoint(hazards, state.playerScreenX + offsetX, state.playerScreenY + offsetY)) {
+        state[side] = false;
+        return 0;
     }
 
-    state[flag] = false;
+    hurtPlayer(scene);
+    state[side] = true;
 
-    return 0;
+    return 1;
 }
 
 export function hurtPlayer(scene) {
     const state = scene.gameState;
-    const player = named(state.myGame.mc, "player_mc");
+    const player = state.world.clip.child("player_mc");
     knockBack(scene, player);
-    if(state.invisible === false) {
-        state.toonHit_sfx.start();
-        state.invisible = true;
-        named(player, "peng").gotoAndPlay("crash");
-        state.rocket_sfx.setVolume(0);
+    if(state.isInvulnerable === false) {
+        state.sounds.toonHit.start();
+        state.isInvulnerable = true;
+        state.invulnerableUntil = getTimer(scene) + 2000;
+        player.child("peng").gotoAndPlay("crash");
+        state.sounds.rocket.setVolume(0);
         state.fuelTank -= 25;
-        setInterval(scene, () => {
-            state.invisible = false;
-        }, 2000);
     }
 
     if(state.fuelEmpty !== true) {
@@ -185,12 +208,14 @@ function knockBack(scene, player) {
     if(state.hitRight === true) {
         moveBy(player, state.totalSpeed * -3 - 10 * facing, 0);
         player.angle *= -0.3;
+
         return;
     }
 
     if(state.hitLeft === true) {
         moveBy(player, state.totalSpeed * -3 + 10 * facing, 0);
         player.angle *= -0.3;
+
         return;
     }
 
@@ -198,60 +223,53 @@ function knockBack(scene, player) {
         moveBy(player, state.totalSpeed * -3 - 5 * facing, state.yMove * -4);
         player.angle *= -0.3;
         state.smallHit = false;
-        return;
-    }
-
-    if(state.landingHit === true) {
-        moveBy(player, 0, state.yMove * -4 - 20);
-        state.landingHit = false;
     }
 }
 
 function explode(scene, player) {
     const state = scene.gameState;
-    const blast = state.myGame.mc.attach("explode", "explode_mc", 100);
+    const blast = state.world.clip.attach("explode", "explode_mc", 100);
     blast.x = player.x;
     blast.y = player.y;
     state.fuelTank = 100;
     state.fuelEmpty = false;
-    named(player, "peng").gotoAndPlay("fuelCrash");
+    player.child("peng").gotoAndPlay("fuelCrash");
 }
 
 export function spawning(scene) {
     const state = scene.gameState;
-    const player = named(state.myGame.mc, "player_mc");
+    const player = state.world.clip.child("player_mc");
     moveBy(player, 0, -12);
     state.gravity = 0;
-    named(player, "flame").gotoAndStop(2);
+    player.child("flame").gotoAndStop(2);
     state.throttleOn = true;
-    state.rocket_sfx.setVolume(45);
+    state.sounds.rocket.setVolume(45);
 }
 
 export function checkLanding(scene, player) {
     const state = scene.gameState;
-    const game = state.myGame;
-    state.hazardTileX = Math.floor(player.x / game.tileSize2);
-    state.hazardTileY = Math.floor(player.y / game.tileSize2);
-    const hazard = named(named(game.mc, "hazards_mc"), `t_${state.hazardTileY}_${state.hazardTileX}`);
-    const hit = named(player, "hit");
-    state.landing = hitTest(named(hazard, "landingArea"), hit);
+    const world = state.world;
+    state.hazardTileX = Math.floor(player.x / world.hazardTileSize);
+    const hazardRow = Math.floor(player.y / world.hazardTileSize);
+    const hazard = world.clip.child("hazards_mc")?.child(`t_${hazardRow}_${state.hazardTileX}`);
+    const hit = player.child("hit");
+    state.landing = hitTest(hazard?.child("landingArea"), hit);
     if(!state.landing) {
-        state.leftPad = true;
+        state.hasLeftPad = true;
     }
 
-    state.prevPos = player.y;
-    state.landed = state.landing && hitTest(named(hazard, "landingPad"), hit);
-    if(state.landed && state.hazardTileX <= 1 && state.leftPad && !state.haveStamp67) {
+    state.landed = state.landing && hitTest(hazard?.child("landingPad"), hit);
+    if(state.landed && state.hazardTileX <= 1 && state.hasLeftPad && !state.earnedLiftOff) {
         sendStamp(scene, STAMPS.liftOff);
-        state.haveStamp67 = true;
+        state.earnedLiftOff = true;
     }
 
-    state.throttleOff = state.landed;
+    state.isEngineOff = state.landed;
     if(state.landed) {
         touchDown(scene, player);
     }
 
-    if(state.landed && state.hazardTileX > game.mapWidth2 / 2 && state.messagePlaying === false) {
+    if(state.landed && state.hazardTileX > world.hazardColumns / 2 && state.messagePlaying === false) {
         finishLevel(scene, player);
     }
 }
@@ -264,21 +282,21 @@ function touchDown(scene, player) {
     state.gravity = 0;
     player.angle = 0;
     player.gotoAndStop("landed");
-    named(player, "flame").gotoAndStop(3);
-    state.rocket_sfx.setVolume(0);
+    player.child("flame").gotoAndStop(3);
+    state.sounds.rocket.setVolume(0);
 }
 
 function finishLevel(scene, player) {
     const state = scene.gameState;
-    const rootClip = root(scene);
-    state.throttleOff = true;
+    const root = scene.movie.root;
+    state.isEngineOff = true;
     state.playerAlive = false;
     touchDown(scene, player);
     state.messagePlaying = true;
-    named(rootClip, "messages")?.gotoAndPlay("levelComplete");
+    root.child("messages")?.gotoAndPlay("levelComplete");
     if(state.levelNum === 5) {
-        rootClip?.gotoAndStop("gameComplete");
-        rootClip?.play();
+        root.gotoAndStop("gameComplete");
+        root.play();
         sendStamp(scene, STAMPS.jetPack5);
         state.levelNum = 1;
         scene.saveProgress({ level: 1 });
@@ -287,6 +305,6 @@ function finishLevel(scene, player) {
     }
 
     scene.saveProgress({ level: state.levelNum + 1 });
-    rootClip?.gotoAndStop("levelComplete");
-    rootClip?.play();
+    root.gotoAndStop("levelComplete");
+    root.play();
 }

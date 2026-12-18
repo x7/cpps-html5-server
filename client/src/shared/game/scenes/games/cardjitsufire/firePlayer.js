@@ -1,5 +1,6 @@
+import { raiseText, setPlaceText } from "../cardjitsu/suitDialogs.js";
 import { getLocaleText } from "../movie/moviePlayer.js";
-import { mixColours, raiseText, setPlaceText } from "./fireHelper.js";
+import { mixColours } from "./fireHelper.js";
 import { FirePenguin } from "./firePenguin.js";
 
 const WAITING_EMOTIONS = ["blink", "look_left", "look_right", "waiting"];

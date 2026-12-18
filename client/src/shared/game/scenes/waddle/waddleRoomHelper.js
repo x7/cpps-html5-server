@@ -37,8 +37,11 @@ export function takeSeat(scene, id, seat) {
 
 export function leaveSeat(scene) {
 	const { id, seat } = scene.activeWaddle;
-	const { seats, stepOff } = scene.waddleSetups[id];
+	const { seats, stepOff, exit } = scene.waddleSetups[id];
 	scene.activeWaddle = null;
+	if(exit != null) {
+		return exit;
+	}
 
 	return { x: seats[seat].x + stepOff.x, y: seats[seat].y + stepOff.y };
 }

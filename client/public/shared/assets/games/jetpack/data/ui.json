@@ -101,45 +101,45 @@
     },
     "levelStarts": [
         {
-            "playerx": 165,
-            "playery": 715,
-            "clouds": true,
+            "startX": 165,
+            "startY": 715,
+            "hasClouds": true,
             "levelFuel": 5
         },
         {
-            "playerx": 710,
-            "playery": 2180,
-            "clouds": true,
+            "startX": 710,
+            "startY": 2180,
+            "hasClouds": true,
             "levelFuel": 4
         },
         {
-            "playerx": 730,
-            "playery": 3380,
-            "clouds": true,
+            "startX": 730,
+            "startY": 3380,
+            "hasClouds": true,
             "levelFuel": 5
         },
         {
-            "playerx": 235,
-            "playery": 1320,
-            "clouds": false,
+            "startX": 235,
+            "startY": 1320,
+            "hasClouds": false,
             "levelFuel": 8
         },
         {
-            "playerx": 225,
-            "playery": 360,
-            "clouds": false,
+            "startX": 225,
+            "startY": 360,
+            "hasClouds": false,
             "levelFuel": 4
         }
     ],
     "grid": {
         "tileSize": 80,
-        "vistx": 11,
-        "visty": 7,
-        "tileSize2": 480,
-        "vistx2": 3,
-        "visty2": 2,
-        "screenx": 760,
-        "screeny": 480
+        "visibleColumns": 11,
+        "visibleRows": 7,
+        "hazardTileSize": 480,
+        "visibleHazardColumns": 3,
+        "visibleHazardRows": 2,
+        "screenWidth": 760,
+        "screenHeight": 480
     },
     "flight": {
         "playerAlive": true,
@@ -153,16 +153,12 @@
         "throttleOn": false,
         "upSpeed": 0,
         "maxUp": 14,
-        "maxDown": -3,
         "fuelTank": 100,
         "fuelUse": 0.06,
         "fuelEmpty": false,
         "fuelUp": 50,
         "xSpeed": 0,
-        "maxSpeed": 13,
-        "minSpeed": 0,
-        "block": false,
-        "invisible": false,
+        "isInvulnerable": false,
         "landing": true,
         "landed": true,
         "yMove": 0,
@@ -174,47 +170,43 @@
         "fuelCollected": 0
     },
     "puffle": {
-        "currentTime": 0,
-        "dt_global": 0,
-        "updateInterval_vector": 500,
-        "puffle_lastUpdate": 0,
-        "dt_vector": 0,
-        "updateInterval_art": 4000,
-        "puffleArt_lastUpdate": 0,
-        "dt_art": 0,
-        "puffle_anim": "",
-        "puffle_leash": 200,
-        "puffle_speedBounds": {
+        "lastUpdate": 0,
+        "sinceMove": 0,
+        "sinceAnimation": 0,
+        "moveInterval": 500,
+        "animationInterval": 4000,
+        "animation": "",
+        "leash": 200,
+        "speed": {
             "min": 5,
             "max": 15,
             "catchup": 20
         },
-        "puffle_breadCrumb": {
+        "target": {
             "x": 0.0,
             "y": 0.0
         },
-        "puffle_vector": {
-            "dx": 0,
-            "dy": 0,
-            "scalar": 0
+        "velocity": {
+            "x": 0,
+            "y": 0,
+            "speed": 0
         },
-        "puffle_udx": 0,
-        "puffle_acceleration": {
+        "acceleration": {
             "x": 0,
             "y": 0,
             "steps": 10
         },
-        "current_step": 0,
-        "puffle_isCollecting": false,
-        "puffle_targetTile": {
-            "a": 0,
-            "b": 0
+        "step": 0,
+        "isCollecting": false,
+        "targetTile": {
+            "row": 0,
+            "column": 0
         },
-        "puffle_currentTile": {
-            "a": 0,
-            "b": 0
+        "tile": {
+            "row": 0,
+            "column": 0
         },
-        "puffle_tileSearch": {
+        "searchSize": {
             "x": 3,
             "y": 3
         }

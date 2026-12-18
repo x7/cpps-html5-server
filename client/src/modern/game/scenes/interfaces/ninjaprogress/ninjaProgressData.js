@@ -82,6 +82,15 @@ const FIRE_ITEMS = [
     { x: 142, y: 309, frame: "helmet" }
 ];
 
+const WATER_ITEMS = [
+    { x: 29, y: 212, frame: "sandals" },
+    { x: 135, y: 203, frame: "coat" },
+    { x: 28, y: 293, frame: "mask" },
+    { x: 146, y: 295, frame: "helmet" }
+];
+
+const SUIT_REWARDS = ["bigSandals", "bigCoat", "bigMask", "bigHelmet", "bigAmulet"];
+
 export const WINDOWS = [
     {
         name: "ninja",
@@ -107,7 +116,7 @@ export const WINDOWS = [
         progressBox: { left: 19, top: 123, right: 243 },
         atlas: "ninjaprogressfire",
         items: FIRE_ITEMS,
-        rewards: ["bigSandals", "bigCoat", "bigMask", "bigHelmet", "bigAmulet"]
+        rewards: SUIT_REWARDS
     },
     {
         name: "water",
@@ -117,7 +126,10 @@ export const WINDOWS = [
         progressArrow: { x: 175, y: 478 },
         backArrow: { x: 172, y: 482 },
         progressSize: 24,
-        progressBox: { left: 19, top: 124, right: 243 }
+        progressBox: { left: 19, top: 124, right: 243 },
+        atlas: "ninjaprogresswater",
+        items: WATER_ITEMS,
+        rewards: SUIT_REWARDS
     },
     {
         name: "snow",

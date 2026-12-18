@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import movieNames from "../../../gamedata/games/dancecontest/movieNames.json";
+import symbols from "../../../gamedata/games/dancecontest/symbols.json";
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText } from "../timeline/timelineGameHelper.js";
 import { createEngine, destroy, enterFrame, getQualityMode, handleSongSelect, setQualityMode, setSong, startSong, showStats } from "./danceGame.js";
@@ -201,7 +201,7 @@ export const BUTTON_SCRIPTS = {
     option: pickOption
 };
 
-export const MOUSE_CLIPS = movieNames.buttons.option.map(String);
+export const MOUSE_CLIPS = symbols.buttons.option.map(String);
 
 export function setLightColours(animation, colours) {
     const lights = getClip(animation.movie, "background.lights");

@@ -1,7 +1,7 @@
-import movieNames from "../../../gamedata/games/jetpack/movieNames.json";
+import symbols from "../../../gamedata/games/jetpack/symbols.json";
 import { startMovie } from "../movie/movieGameHelper.js";
 import { MovieGameScene } from "../movie/movieGameScene.js";
-import { createScripts, resetGameState, runIntervals } from "./jetpackGame.js";
+import { createScripts, endInvulnerability, resetGameState } from "./jetpackGame.js";
 import { ARROW_KEYS } from "../keys.js";
 
 export class JetPackAdventureScene extends MovieGameScene {
@@ -25,11 +25,11 @@ export class JetPackAdventureScene extends MovieGameScene {
 
     startGame(movieHolder) {
         resetGameState(this);
-        startMovie(this, movieHolder, createScripts(this), { names: movieNames });
+        startMovie(this, movieHolder, createScripts(this), { names: symbols });
     }
 
     tick() {
-        runIntervals(this);
+        endInvulnerability(this);
         super.tick();
     }
 }

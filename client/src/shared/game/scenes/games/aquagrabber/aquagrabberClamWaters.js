@@ -1,23 +1,18 @@
 import { random } from "../movie/moviePlayer.js";
-import { FLUFFY, MULLET, fishSwimming, fishWaiting } from "./aquagrabberFish.js";
-import { STAMPS, clawGap, dropSmallItem, emitterFrame, getDistance, getGame, partStart, subGap } from "./aquagrabberHelper.js";
+import { passingFish, waitingFish } from "./aquagrabberFish.js";
+import { STAMPS, clawGap, dropSmallItem, emitterFrame, getDistance, getGame, hasSub, startPart, subGap, updateFloodGraphics } from "./aquagrabberHelper.js";
+import { LEVELS } from "./aquagrabberLevels.js";
 
-function pullSub(sub, amount) {
-    if(sub.y > 2640) {
-        sub.y -= amount;
+function moveTowards(value, amount, high, low) {
+    if(value > high) {
+        value -= amount;
     }
 
-    if(sub.y < 2630) {
-        sub.y += amount;
+    if(value < low) {
+        value += amount;
     }
 
-    if(sub.x > 285) {
-        sub.x -= amount;
-    }
-
-    if(sub.x < 275) {
-        sub.x += amount;
-    }
+    return value;
 }
 
 function pullTick(vars, game, sub) {
@@ -28,23 +23,16 @@ function pullTick(vars, game, sub) {
         return;
     }
 
-    if(vars.blowOver == false) {
-        vars.blowCurrent++;
-        game.speedX = 0;
-        game.speedY = 0;
-        pullSub(sub, vars.blowCurrent);
-        return;
-    }
-
-    if(vars.blowCurrent <= 0) {
+    if(vars.blowOver != false && vars.blowCurrent <= 0) {
         vars.pull = false;
         return;
     }
 
-    vars.blowCurrent--;
+    vars.blowCurrent += vars.blowOver == false ? 1 : -1;
     game.speedX = 0;
     game.speedY = 0;
-    pullSub(sub, vars.blowCurrent);
+    sub.y = moveTowards(sub.y, vars.blowCurrent, 2640, 2630);
+    sub.x = moveTowards(sub.x, vars.blowCurrent, 285, 275);
 }
 
 function blowOut(vars, game, sub) {
@@ -58,7 +46,7 @@ function blowOut(vars, game, sub) {
         game.wallspin += vars.blowCurrent * 1.5;
         game.speedX = 0;
         sub.x += vars.blowCurrent;
-        nudgeY(sub, vars.blowCurrent, 2750, 2650);
+        sub.y = moveTowards(sub.y, vars.blowCurrent, 2750, 2650);
     }
 
     if(sub.x > 1500) {
@@ -66,17 +54,8 @@ function blowOut(vars, game, sub) {
     }
 }
 
-function nudgeY(sub, amount, high, low) {
-    if(sub.y > high) {
-        sub.y -= amount;
-    }
-
-    if(sub.y < low) {
-        sub.y += amount;
-    }
-}
-
-function blowStep(vars, game, sub) {
+function blowTick(vars, game, sub) {
+    game.thread = 0;
     if(vars.blowOver == false) {
         blowOut(vars, game, sub);
         return;
@@ -87,7 +66,8 @@ function blowStep(vars, game, sub) {
         game.wallspin += vars.blowCurrent * 0.5;
         game.speedX = 0;
         sub.x += vars.blowCurrent;
-        nudgeY(sub, vars.blowCurrent, 2700, 2600);
+        sub.y = moveTowards(sub.y, vars.blowCurrent, 2700, 2600);
+
         return;
     }
 
@@ -95,15 +75,10 @@ function blowStep(vars, game, sub) {
     game.playerInvincible = false;
 }
 
-function blowTick(vars, game, sub) {
-    blowStep(vars, game, sub);
-    game.thread = 0;
-}
-
 function startle(clip, back) {
-    clip.child("clam")?.gotoAndStop("startled");
-    back?.child("tongue")?.gotoAndStop("startled");
-    back?.child("throat")?.gotoAndStop("absorb");
+    clip.child("clam").gotoAndStop("startled");
+    back.child("tongue").gotoAndStop("startled");
+    back.child("throat").gotoAndStop("absorb");
 }
 
 function setBackParts(clip, back, frame) {
@@ -117,9 +92,9 @@ function lockTongue(clip, game, back, part) {
     if(clip.vars.tongueLocked != true) {
         clip.vars.tongueLocked = true;
         back.vars.tongueLocked = true;
-        back?.child("tongue")?.gotoAndStop("wobble");
+        back.child("tongue").gotoAndStop("wobble");
         Object.assign(partVars, { collected: true, pauseMode: true, popped: false, motionY: 0, motionX: 0 });
-        part?.child("art")?.gotoAndStop("wobble");
+        part.child("art")?.gotoAndStop("wobble");
         game.addSFX("sndCowbell", 1, 80);
         clip.vars.finished = true;
     }
@@ -147,9 +122,7 @@ function pearlOnTongue(clip, game, back, part) {
         return;
     }
 
-    if(clip.vars.tongueLocked != false) {
-        clip.vars.tongueLocked = false;
-    }
+    clip.vars.tongueLocked = false;
 }
 
 function weighTongue(clip, back, part) {
@@ -176,7 +149,7 @@ function weighTongue(clip, back, part) {
 function clamNearby(clip, game, world, back) {
     const pearl = world.child("shippart1");
     if(pearl.vars.collected == true) {
-        pearl?.child("art")?.gotoAndStop("still");
+        pearl.child("art")?.gotoAndStop("still");
     }
 
     pearlOnTongue(clip, game, back, pearl);
@@ -205,13 +178,14 @@ function clamFar(clip, game, world, back) {
         clip.vars.nearby = true;
         back.vars.nearby = true;
         setBackParts(clip, back, "still");
+
         return;
     }
 
     setBackParts(clip, back, "hide");
     const pearl = world.child("shippart1");
     if(pearl.vars.collected == true) {
-        pearl?.child("art")?.gotoAndStop("hide");
+        pearl.child("art")?.gotoAndStop("hide");
     }
 }
 
@@ -231,8 +205,8 @@ function clamBigTick(clip) {
 
     if(game.evacuate != true && vars.limitCurrent == true) {
         Object.assign(vars, { limitCurrent: false, pull: false, blow: false, blowOver: true });
-        back?.child("throat.art")?.stop();
-        back?.child("tongue.art")?.stop();
+        back.child("throat.art")?.stop();
+        back.child("tongue.art")?.stop();
         clip.child("clam.art")?.stop();
     }
 
@@ -262,13 +236,11 @@ function clamAteSub(clip) {
     Object.assign(pearl.vars, { pickup: false, motionX: 0, motionY: 0, pauseMode: true });
     pearl.x = 400;
     pearl.y = 2645;
-    pearl?.child("art")?.gotoAndStop("hide");
+    pearl.child("art")?.gotoAndStop("hide");
     game.flood += 50;
-    game.updatefloodgraphics();
-    const sub = world.child("sub");
-    if(sub != null) {
-        sub.visible = false;
-    }
+    const sub = game.mc().child("sub");
+    updateFloodGraphics(game, sub);
+    sub.visible = false;
 }
 
 function clamGraphics(clip) {
@@ -319,8 +291,7 @@ function grabPearl(clip, game) {
 
 function reachIntoClam(clip, game) {
     const vars = clip.vars;
-    const armDown = game.mc().child("sub.arm.arm")?.y > game.armGround;
-    if(!armDown) {
+    if(!(game.mc().child("sub.arm.arm")?.y > game.armGround)) {
         return;
     }
 
@@ -348,7 +319,7 @@ function sleepingClam(clip, game, gap) {
 function clamSmallTick(clip) {
     const vars = clip.vars;
     const game = getGame(clip);
-    if(game.mc().child("sub") == null) {
+    if(!hasSub(game)) {
         return;
     }
 
@@ -418,11 +389,11 @@ function pearlCamera(clip) {
     const game = getGame(clip);
     const part = clip.parent;
     const clam = game.mc().child("clam_big_front");
-    if(game.mc().child("sub") == null) {
+    if(!hasSub(game)) {
         return;
     }
 
-    if(!(game.pickup == false && clam?.vars.blowCurrent == 0)) {
+    if(!(game.pickup == false && clam.vars.blowCurrent == 0)) {
         game.cameraLocked = false;
         return;
     }
@@ -439,13 +410,15 @@ function pearlCamera(clip) {
 
 function pearlFound(clip) {
     clip.stop();
-    if(clip.parent.parent?.child("shippart1")?.vars.collected != true) {
+    if(clip.parent.parent.child("shippart1").vars.collected != true) {
         return;
     }
 
-    const creatures = getGame(clip).mc()?.child("creatures");
-    for(const name of ["mullet", "fluffy2", "fluffy3"]) {
-        creatures?.child(name)?.gotoAndStop("show");
+    const creatures = getGame(clip).mc().child("creatures");
+    for(const creature of LEVELS[1].creatures) {
+        if(creature.appearsAfterPearl) {
+            creatures.child(creature.name).gotoAndStop("show");
+        }
     }
 }
 
@@ -454,10 +427,11 @@ function caveTick(clip) {
     const world = clip.parent;
     const background = game.bg();
     if(world.y < -1908) {
-        background?.child("seaGradient.sea")?.gotoAndStop("underground");
-        background?.gotoAndStop(1);
+        background.child("seaGradient.sea").gotoAndStop("underground");
+        background.gotoAndStop(1);
         game.depthLocked = true;
         clip.vars.inZone = true;
+
         return;
     }
 
@@ -465,8 +439,8 @@ function caveTick(clip) {
         return;
     }
 
-    background?.child("seaGradient.sea")?.gotoAndStop("water");
-    background?.gotoAndStop(100);
+    background.child("seaGradient.sea").gotoAndStop("water");
+    background.gotoAndStop(100);
     game.depthLocked = false;
     clip.vars.inZone = false;
 }
@@ -490,31 +464,29 @@ function krakenNear(clip) {
 
 function krakenSign(clip) {
     const game = getGame(clip);
-    const sub = game.mc()?.child("sub");
+    const sub = game.mc().child("sub");
     if(game.thread != 5 || sub == null) {
         return;
     }
 
     if(getDistance(sub.x, sub.y, clip.parent.x + clip.x, clip.parent.y + clip.y) < 200) {
-        game.mc()?.child("kraken")?.gotoAndStop("show");
+        game.mc().child("kraken").gotoAndStop("show");
     }
 }
 
-function showWhenNear(frame, limit) {
-    return (clip) => {
-        const game = getGame(clip);
-        if(game.thread != 5 || game.mc().child("sub") == null) {
-            return;
-        }
+function smallClamHidden(clip) {
+    const game = getGame(clip);
+    if(game.thread != 5 || !hasSub(game)) {
+        return;
+    }
 
-        if(subGap(game, clip.x, clip.y).dist < limit) {
-            clip.gotoAndStop(frame);
-        }
-    };
+    if(subGap(game, clip.x, clip.y).dist < 600) {
+        clip.gotoAndStop("show");
+    }
 }
 
-function stopped(clip) {
-    clip.stop();
+export function setupClamWaters(world) {
+    world.child("creatures.clam_small" + (random(5) + 1)).vars.blackPearl = true;
 }
 
 export const CLAM_WATERS_FRAMES = {
@@ -534,28 +506,28 @@ export const CLAM_WATERS_FRAMES = {
     "clamSmall:2": wakeSmallClam,
     "clamSmall:3": (clip) => {
         clip.stop();
-        clip.onEnterFrame = showWhenNear("show", 600);
+        clip.onEnterFrame = () => smallClamHidden(clip);
     },
     "smallClam:1": smallClamPearl,
     "smallClamSnore:1": () => {},
     "smallClamSnore:3": () => {},
-    "fluffy:1": stopped,
+    "fluffy:1": (clip) => clip.stop(),
     "fluffy:2": (clip) => {
         clip.stop();
-        fishSwimming(FLUFFY)(clip);
+        clip.onEnterFrame = () => passingFish(clip, "fluffy", 200, 60, 50);
     },
     "fluffy:3": (clip) => {
         clip.stop();
-        fishWaiting("fluffy")(clip);
+        clip.onEnterFrame = () => waitingFish(clip, "fluffy");
     },
-    "mullet:1": stopped,
+    "mullet:1": (clip) => clip.stop(),
     "mullet:2": (clip) => {
         clip.stop();
-        fishSwimming(MULLET)(clip);
+        clip.onEnterFrame = () => passingFish(clip, "mullet", 450, 100, 80);
     },
     "mullet:3": (clip) => {
         clip.stop();
-        fishWaiting("mullet")(clip);
+        clip.onEnterFrame = () => waitingFish(clip, "mullet");
     },
     "kraken:1": (clip) => {
         clip.stop();
@@ -565,14 +537,8 @@ export const CLAM_WATERS_FRAMES = {
         clip.stop();
         clip.onEnterFrame = null;
     },
-    "shippartL1:1": (clip) => {
-        clip.stop();
-        partStart(clip, "pickup_pearlshapedrock", 1, 0.02, false);
-    },
-    "shippartL1:2": (clip) => {
-        clip.stop();
-        partStart(clip, "pickup_grandpearl", 300, 0.01, true);
-    },
+    "shippartL1:1": (clip) => startPart(clip, "pickup_pearlshapedrock", 1, 0.02, false),
+    "shippartL1:2": (clip) => startPart(clip, "pickup_grandpearl", 300, 0.01, true),
     "clamShipPart:1": (clip) => {
         clip.stop();
         clip.onEnterFrame = () => pearlCamera(clip);

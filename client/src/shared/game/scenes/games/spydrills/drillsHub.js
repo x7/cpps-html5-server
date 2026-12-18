@@ -22,7 +22,7 @@ const DRILLS = {
 
 export function createHub(scene, movieHolder) {
     scene.movie = startMovie(scene, movieHolder, { frames: {}, playSound: (name) => playSound(scene, name) });
-    const { root } = scene.movie;
+    const root = scene.movie.root;
     const loading = root.attach("loadbar", "loadbar", 10);
     loading.setPosition((scene.ui.width / 2 - loading.width) / 2, (scene.ui.height / 2 - loading.height) / 2);
     loading.visible = false;
@@ -38,7 +38,7 @@ export function createHub(scene, movieHolder) {
         drillName: null,
         challenge: null,
         hasSeenPractice: false,
-        updates: new Map()
+        animationWaits: new Map()
     };
     bindTitle(hub);
     bindPractice(hub);
@@ -57,25 +57,32 @@ function createScreens(root) {
         "ChallengeGameEndView",
         "ChallengeProgressView"
     ];
+    const screens = {};
+    for(let i = 0; i < names.length; i++) {
+        screens[names[i]] = root.attach(names[i], names[i], i);
+    }
 
-    return Object.fromEntries(names.map((name, index) => [name, root.attach(name, name, index)]));
+    return screens;
 }
 
 export function updateHub(hub) {
-    hub.drill?.step();
-    for(const update of [...hub.updates.values()]) {
-        update();
+    if(hub.drill != null) {
+        hub.drill.step();
+    }
+
+    for(const clip of hub.animationWaits.keys()) {
+        if(clip.frame === clip.totalFrames) {
+            const onDone = hub.animationWaits.get(clip);
+            hub.animationWaits.delete(clip);
+            onDone();
+
+            return;
+        }
     }
 }
 
-// runs once the animation reaches its last frame
 export function afterAnimation(hub, clip, onDone) {
-    hub.updates.set(clip, () => {
-        if(clip.frame === clip.totalFrames) {
-            hub.updates.delete(clip);
-            onDone();
-        }
-    });
+    hub.animationWaits.set(clip, onDone);
 }
 
 export function playHubSound(hub, name, config) {
@@ -104,9 +111,9 @@ export function disableButton(button) {
     button.gotoAndStop("_disabled");
 }
 
-export function showScreen(hub, name, { fullFrame = false } = {}) {
-    for(const [screenName, screen] of Object.entries(hub.screens)) {
-        screen.visible = screenName === name;
+export function showScreen(hub, name, fullFrame) {
+    for(const screenName of Object.keys(hub.screens)) {
+        hub.screens[screenName].visible = screenName === name;
     }
 
     hub.frame.gotoAndStop(fullFrame ? "fullFrame" : "closeButtonOnly");
@@ -123,7 +130,7 @@ export function showScreen(hub, name, { fullFrame = false } = {}) {
 export function showTitle(hub) {
     hub.mode = null;
     hideChallengeScreens(hub);
-    showScreen(hub, "TitleScreenView");
+    showScreen(hub, "TitleScreenView", false);
 }
 
 function bindTitle(hub) {
@@ -142,8 +149,8 @@ function bindTitle(hub) {
 
 function bindPractice(hub) {
     const select = hub.screens.PracticeGameSelectView;
-    for(const [name, { button }] of Object.entries(DRILLS)) {
-        bindButton(hub, select.child(button), () => {
+    for(const name of Object.keys(DRILLS)) {
+        bindButton(hub, select.child(DRILLS[name].button), () => {
             launchDrill(hub, name);
             playHubSound(hub, "select_game");
         });
@@ -156,32 +163,46 @@ function bindPractice(hub) {
 
 function showPractice(hub) {
     hub.mode = "practice";
-    const select = showScreen(hub, "PracticeGameSelectView", { fullFrame: true });
-    const buttons = Object.values(DRILLS).map(({ button }) => select.child(button));
+    const select = showScreen(hub, "PracticeGameSelectView", true);
     if(hub.hasSeenPractice) {
-        buttons.forEach((button) => button.gotoAndStop("_up"));
+        for(const name of Object.keys(DRILLS)) {
+            select.child(DRILLS[name].button).gotoAndStop("_up");
+        }
+
         return;
     }
 
-    // the drills load in one by one the first time
     hub.hasSeenPractice = true;
-    buttons.forEach((button) => button.gotoAndPlay("start"));
-    select.children.filter(({ name }) => name?.endsWith("TextClip")).forEach((label) => label.gotoAndPlay(2));
+    for(const name of Object.keys(DRILLS)) {
+        select.child(DRILLS[name].button).gotoAndPlay("start");
+    }
+
+    for(const label of select.children) {
+        if(label.name?.endsWith("TextClip")) {
+            label.gotoAndPlay(2);
+        }
+    }
 }
 
 function showPracticeEnd(hub, won) {
-    const end = showScreen(hub, "PracticeGameEndView");
+    const end = showScreen(hub, "PracticeGameEndView", false);
     end.gotoAndStop(won ? "success" : "fail");
-    const animations = won ? ["checkmarkAnim", "successTextAnim"] : ["failAnim", "failTextAnim"];
-    for(const name of animations) {
-        end.child(name).gotoAndPlay(1);
+    if(won) {
+        end.child("checkmarkAnim").gotoAndPlay(1);
+        end.child("successTextAnim").gotoAndPlay(1);
+
+        return;
     }
+
+    end.child("failAnim").gotoAndPlay(1);
+    end.child("failTextAnim").gotoAndPlay(1);
 }
 
 function pressClose(hub) {
     if(hub.mode === "practice" && hub.drillName != null && isPlaying(hub)) {
         closeDrill(hub);
         showPractice(hub);
+
         return;
     }
 
@@ -193,13 +214,12 @@ function isPlaying(hub) {
 }
 
 export function launchDrill(hub, name) {
-    const { scene } = hub;
+    const scene = hub.scene;
     closeDrill(hub);
-    showScreen(hub, null);
+    showScreen(hub, null, false);
     hub.drillName = name;
     hub.loading.visible = !hasGroup(scene, name);
     loadGroups(scene, [name], () => {
-        // closed or swapped while it was loading
         if(hub.drillName !== name || hub.drill != null) {
             return;
         }
@@ -211,13 +231,12 @@ export function launchDrill(hub, name) {
 }
 
 function startDrill(hub, name) {
-    const { scene, root } = hub;
-    const { Drill } = DRILLS[name];
-    const stage = root.createEmpty("drill", 11);
+    const scene = hub.scene;
+    const stage = hub.root.createEmpty("drill", 11);
     stage.load(name);
     stage.setScale(scene.ui.width / 2 / 480, scene.ui.height / 2 / 300);
 
-    hub.drill = new Drill(scene, stage, name, (won) => endDrill(hub, won));
+    hub.drill = new DRILLS[name].Drill(scene, stage, name, (won) => endDrill(hub, won));
     hub.drill.showInstructions();
     if(hub.mode === "challenge") {
         hub.drill.skipInstructions();
@@ -227,7 +246,11 @@ function startDrill(hub, name) {
 function closeDrill(hub) {
     stopAllSounds(hub.scene);
     hub.loading.visible = false;
-    hub.drill?.stage.remove();
+    if(hub.drill != null) {
+        hub.drill.close();
+        hub.drill.stage.remove();
+    }
+
     hub.drill = null;
     hub.drillName = null;
 }

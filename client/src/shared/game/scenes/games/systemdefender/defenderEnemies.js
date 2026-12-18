@@ -38,10 +38,10 @@ function moveEnemy(enemy, path) {
         return;
     }
 
-    const [cornerX, cornerY] = path[enemy.corner];
+    const corner = path[enemy.corner];
     const { clip } = enemy;
-    const angle = Math.atan2(cornerY - clip.y, cornerX - clip.x);
-    const distance = Math.hypot(cornerX - clip.x, cornerY - clip.y);
+    const angle = Math.atan2(corner.y - clip.y, corner.x - clip.x);
+    const distance = Math.hypot(corner.x - clip.x, corner.y - clip.y);
     enemy.turning = distance < 7;
     clip.x += enemy.speed * Math.cos(angle);
     clip.y += enemy.speed * Math.sin(angle);
@@ -49,13 +49,14 @@ function moveEnemy(enemy, path) {
 
 function turnCorner(enemy, path) {
     const from = path[enemy.corner];
-    enemy.clip.setPosition(...from);
+    enemy.clip.setPosition(from.x, from.y);
     enemy.corner++;
 
     const to = path[enemy.corner];
     if(to == null) {
         enemy.arrived = true;
         enemy.clip.visible = false;
+
         return;
     }
 
@@ -63,12 +64,12 @@ function turnCorner(enemy, path) {
     enemy.clip.child("animation").gotoAndPlay(enemy.direction);
 }
 
-function getDirection([fromX, fromY], [toX, toY]) {
-    if(Math.abs(toY - fromY) < 2) {
-        return toX < fromX ? "left" : "right";
+function getDirection(from, to) {
+    if(Math.abs(to.y - from.y) < 2) {
+        return to.x < from.x ? "left" : "right";
     }
 
-    return toY < fromY ? "back" : "forward";
+    return to.y < from.y ? "back" : "forward";
 }
 
 export function hitEnemies(game, { x, y }, damage) {

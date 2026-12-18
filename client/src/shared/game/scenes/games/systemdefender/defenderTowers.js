@@ -8,7 +8,7 @@ const CELL_SIZE = 42;
 const BUILD_TIME = 1900;
 
 export function findBuildSpots(points) {
-    return new Set(points.map(([x, y]) => getSpotName(snap(x + CELL_SIZE / 2), snap(y + CELL_SIZE / 2))));
+    return new Set(points.map(({ x, y }) => getSpotName(snap(x + CELL_SIZE / 2), snap(y + CELL_SIZE / 2))));
 }
 
 function getSpotName(x, y) {
@@ -102,6 +102,7 @@ export function placeHeldTower(game) {
     if(!game.buildSpots.delete(getSpotName(tower.clip.x, tower.clip.y))) {
         removeTower(tower);
         finishBuying(game, 0);
+
         return;
     }
 

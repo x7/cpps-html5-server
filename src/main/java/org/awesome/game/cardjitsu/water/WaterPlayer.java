@@ -1,0 +1,111 @@
+package org.awesome.game.cardjitsu.water;
+
+import org.awesome.game.cardjitsu.Card;
+import org.awesome.game.cardjitsu.CardPlayer;
+import org.awesome.game.cardjitsu.DealtCard;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class WaterPlayer extends CardPlayer {
+    private static final int START_CARDS = 5;
+    private static final int MAX_CARDS = 10;
+
+    private final List<Card> ownedCards;
+    private final List<Card> pile = new ArrayList<>();
+    private WaterCell cell;
+    private DealtCard chosenCard;
+    private int dealtCards;
+    private int place;
+
+    public WaterPlayer(String username, String displayName, int userId, int seat, int color, int rank, List<Card> ownedCards) {
+        super(username, displayName, userId, seat, color, rank, ownedCards);
+        this.ownedCards = ownedCards;
+        if(!isBot()) {
+            dealStartCards();
+        }
+    }
+
+    private void dealStartCards() {
+        for(int count = 0; count < START_CARDS; count++) {
+            dealCard();
+        }
+    }
+
+    public DealtCard dealCard() {
+        DealtCard card = new DealtCard(dealtCards, drawCard());
+        dealtCards++;
+        hand().put(card.id(), card);
+
+        DealtCard oldCard = hand().remove(card.id() - MAX_CARDS);
+        if(oldCard != null && oldCard == chosenCard) {
+            chosenCard = null;
+        }
+
+        return card;
+    }
+
+    @Override
+    public Card drawCard() {
+        if(pile.isEmpty()) {
+            pile.addAll(ownedCards);
+            Collections.shuffle(pile);
+        }
+
+        return pile.remove(0);
+    }
+
+    public void chooseCard(int id) {
+        chosenCard = hand().get(id);
+    }
+
+    public Card chosenCard() {
+        return chosenCard == null ? null : chosenCard.card();
+    }
+
+    public void useCard() {
+        hand().remove(chosenCard.id());
+        chosenCard = null;
+    }
+
+    public WaterCell cell() {
+        return cell;
+    }
+
+    public void jumpTo(WaterCell newCell) {
+        if(cell != null) {
+            cell.setOccupied(false);
+        }
+
+        cell = newCell;
+        cell.setOccupied(true);
+    }
+
+    public int place() {
+        return place;
+    }
+
+    public void setPlace(int place) {
+        this.place = place;
+    }
+
+    public boolean isRacing() {
+        return place == 0;
+    }
+
+    public List<String> getHandData() {
+        return hand().values().stream().map(DealtCard::toData).toList();
+    }
+
+    @Override
+    public Map<String, Object> toMap() {
+        Map<String, Object> info = new HashMap<>(super.toMap());
+        info.put("cell", cell.id());
+        info.put("sensei", isBot());
+
+        return info;
+    }
+}

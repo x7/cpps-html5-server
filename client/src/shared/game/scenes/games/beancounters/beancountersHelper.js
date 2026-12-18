@@ -1,8 +1,5 @@
-import uiData from "../../../gamedata/games/beancounters/ui.json";
 import { isRoundOver, updateHud } from "./beancountersHud.js";
 import { HOLD_FRAME_LIMIT, updatePenguin } from "./beancountersPenguin.js";
-
-const { styles } = uiData;
 
 export function addImage(scene, parent, frame, x, y) {
     const image = scene.add.image(x, y, "beancounters", `beancounters/${frame}`);
@@ -28,30 +25,29 @@ function addText(scene, parent, x, y, text, style) {
 }
 
 export function addButtonLabel(scene, parent, button, text) {
-    return addText(scene, parent, button.x + button.width / 2, button.y + button.height / 2, text, styles.button);
+    return addText(scene, parent, button.x + button.width / 2, button.y + button.height / 2, text, { fontFamily: "Klickclack", fontSize: "36px", color: "#ffffff", stroke: "#402a14", strokeThickness: 5 });
 }
 
 export function addBanner(scene, parent, x, y, text) {
-    const banner = addText(scene, parent, x, y, text, styles.banner);
+    const banner = addText(scene, parent, x, y, text, { fontFamily: "Klickclack", fontSize: "96px", color: "#ffffff", stroke: "#000000", strokeThickness: 8, align: "center" });
     banner.visible = false;
 
     return banner;
 }
 
-export function addInstructionTexts(scene, parent, sections) {
-    for(const section of sections) {
-        const title = scene.add.text(section.x, section.y, section.title, styles.instructionTitle);
-        const content = scene.add.text(section.x, section.bodyY, section.text, styles.instructionBody);
-        title.setOrigin(1, 0);
-        content.setOrigin(1, 0);
-        parent.add([title, content]);
-    }
+export function addInstruction(scene, parent, x, y, bodyY, title, text) {
+    const titleText = scene.add.text(x, y, title, { fontFamily: "Klickclack", fontSize: "48px", color: "#ffffff", stroke: "#003366", strokeThickness: 6, align: "right" });
+    const bodyText = scene.add.text(x, bodyY, text, { fontFamily: "cpBurbankSmallBold", fontSize: "26px", color: "#000000", align: "right", wordWrap: { width: 380 } });
+    titleText.setOrigin(1, 0);
+    bodyText.setOrigin(1, 0);
+    parent.add([titleText, bodyText]);
 }
 
 export function addHudText(scene, parent, text, x) {
     const hud = scene.add.container(0, 0);
-    const label = scene.add.text(x, 22, text, styles.hud);
-    const value = scene.add.text(x + 15, 22, "", styles.hud);
+    const style = { fontFamily: "Klickclack", fontSize: "42px", color: "#ffffff", stroke: "#000000", strokeThickness: 5 };
+    const label = scene.add.text(x, 22, text, style);
+    const value = scene.add.text(x + 15, 22, "", style);
     label.setOrigin(1, 0);
     hud.add([label, value]);
     parent.add(hud);
@@ -109,6 +105,7 @@ function stackBag(scene, color) {
         scene.stackSprite.visible = true;
         scene.stackSprite.setFrame(`beancounters/stack_${game.stackFrame}`);
         addRightBag(game);
+
         return;
     }
 
@@ -134,7 +131,7 @@ function stackBag(scene, color) {
     game.score = Math.max(0, game.score + penalty);
     game.wrongStacked++;
 
-    const penaltyText = addText(scene, scene.gameGroup, x + 30, y - 20, String(penalty), styles.penalty);
+    const penaltyText = addText(scene, scene.gameGroup, x + 30, y - 20, String(penalty), { fontFamily: "Klickclack", fontSize: "40px", color: "#ffffff", stroke: "#000000", strokeThickness: 5 });
     fadeAway(scene, [penaltyText], 200);
     fadeAway(scene, [colorBag, baseBag], 0);
 }

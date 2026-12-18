@@ -1,5 +1,4 @@
-import { readCard, showCardFace } from "../cardjitsu/cardjitsuCard.js";
-import { loadCardGroups } from "../cardjitsu/cardjitsuHelper.js";
+import { readCard, showCardArt, showCardFace } from "../cardjitsu/cardjitsuCard.js";
 
 const HAND_SIZE = 5;
 
@@ -81,7 +80,7 @@ export function showFace(scene, clip, card) {
     clip.card = card;
     clip.visible = true;
     clip.child("battle_anim").visible = false;
-    showIcon(scene, clip);
+    showCardArt(scene, artwork.child("mc_art"), card);
 }
 
 export function showBack(clip) {
@@ -95,22 +94,4 @@ function showDisabled(clip) {
     const artwork = clip.child("artwork");
     artwork.gotoAndStop("disabled");
     artwork.child("mc_glow").visible = false;
-}
-
-function showIcon(scene, clip) {
-    const iconName = `icon_${clip.card.type}`;
-    const art = clip.child("artwork.mc_art");
-    if(art.sprite === iconName) {
-        art.visible = true;
-        return;
-    }
-
-    art.visible = false;
-    const { card } = clip;
-    loadCardGroups(scene, [iconName], () => {
-        if(clip.card === card) {
-            art.load(iconName);
-            art.visible = true;
-        }
-    });
 }

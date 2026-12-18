@@ -1,10 +1,10 @@
-import { PACKET_GET_WADDLES, PACKET_JOIN_WADDLE, PACKET_LEAVE_SLED, PACKET_LEAVE_WADDLE, PACKET_SLED_MOVE, PACKET_SLED_READY, PACKET_CARD_READY, PACKET_CARD_MOVE, PACKET_LEAVE_CARD, PACKET_GET_NINJA, PACKET_JOIN_MATCH, PACKET_LEAVE_MATCH, PACKET_VISIT_SENSEI, PACKET_JOIN_SENSEI, PACKET_FIRE_READY, PACKET_FIRE_MOVE, PACKET_LEAVE_FIRE, PACKET_GET_FIRE_DECK } from "../../packetTypes.js";
+import { PACKET_GET_WADDLES, PACKET_JOIN_WADDLE, PACKET_LEAVE_SLED, PACKET_LEAVE_WADDLE, PACKET_SLED_MOVE, PACKET_SLED_READY, PACKET_CARD_READY, PACKET_CARD_MOVE, PACKET_LEAVE_CARD, PACKET_GET_NINJA, PACKET_JOIN_MATCH, PACKET_LEAVE_MATCH, PACKET_VISIT_SENSEI, PACKET_JOIN_SENSEI, PACKET_FIRE_READY, PACKET_FIRE_MOVE, PACKET_LEAVE_FIRE, PACKET_GET_FIRE_DECK, PACKET_WATER_READY, PACKET_WATER_MOVE, PACKET_LEAVE_WATER, PACKET_GET_WATER_DECK } from "../../packetTypes.js";
 import { getRoom, parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin.js";
 import { onJoinWaddle, onStartWaddle } from "../../../game/scenes/world/waddles/waddleHelper.js";
 import { updateWaddle } from "../../../../shared/game/scenes/waddle/waddleRoomHelper.js";
 import { getSceneManager } from "../../../main.js";
-import { SCENE_GAME_CARD_JITSU, SCENE_GAME_CARD_JITSU_FIRE, SCENE_GAME_FIRE_SENSEI, SCENE_GAME_SENSEI, SCENE_GAME_SLED_RACING, SCENE_INTERFACE_NINJA_PROGRESS } from "../../../game/scenes/sceneNames.js";
+import { SCENE_GAME_CARD_JITSU, SCENE_GAME_CARD_JITSU_FIRE, SCENE_GAME_CARD_JITSU_WATER, SCENE_GAME_FIRE_SENSEI, SCENE_GAME_SENSEI, SCENE_GAME_SLED_RACING, SCENE_GAME_WATER_SENSEI, SCENE_INTERFACE_NINJA_PROGRESS } from "../../../game/scenes/sceneNames.js";
 
 export function receiveGetWaddlesPacket(response) {
     const packet = parsePacket(response.body);
@@ -64,10 +64,15 @@ export function receiveCardFirePacket(response) {
     getActiveScene(SCENE_GAME_CARD_JITSU_FIRE)?.receive(parsePacket(response.body));
 }
 
+export function receiveCardWaterPacket(response) {
+    getActiveScene(SCENE_GAME_CARD_JITSU_WATER)?.receive(parsePacket(response.body));
+}
+
 export function receiveCardMatchPacket(response) {
     const packet = parsePacket(response.body);
     getActiveScene(SCENE_GAME_SENSEI)?.receiveMatch(packet);
     getActiveScene(SCENE_GAME_FIRE_SENSEI)?.receiveMatch(packet);
+    getActiveScene(SCENE_GAME_WATER_SENSEI)?.receiveMatch(packet);
 }
 
 export function receiveGetNinjaPacket(response) {
@@ -75,6 +80,7 @@ export function receiveGetNinjaPacket(response) {
     getActiveScene(SCENE_INTERFACE_NINJA_PROGRESS)?.onNinjaData?.(packet);
     getActiveScene(SCENE_GAME_SENSEI)?.onNinjaData(packet);
     getActiveScene(SCENE_GAME_FIRE_SENSEI)?.onNinjaData(packet);
+    getActiveScene(SCENE_GAME_WATER_SENSEI)?.onNinjaData(packet);
 }
 
 function getWaddleRoom() {
@@ -162,4 +168,20 @@ export function sendLeaveFirePacket() {
 
 export function sendGetFireDeckPacket() {
     sendGatewayPacket(PACKET_GET_FIRE_DECK);
+}
+
+export function sendWaterReadyPacket() {
+    sendGatewayPacket(PACKET_WATER_READY);
+}
+
+export function sendWaterMovePacket(choice, value) {
+    sendGatewayPacket(PACKET_WATER_MOVE, { "choice": choice, "value": value });
+}
+
+export function sendLeaveWaterPacket() {
+    sendGatewayPacket(PACKET_LEAVE_WATER);
+}
+
+export function sendGetWaterDeckPacket() {
+    sendGatewayPacket(PACKET_GET_WATER_DECK);
 }

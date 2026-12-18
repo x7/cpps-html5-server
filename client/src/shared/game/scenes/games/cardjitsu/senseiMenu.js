@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { getLocaleText } from "../movie/moviePlayer.js";
+import { getLineCount, getLocaleText } from "../movie/moviePlayer.js";
 import { joinMatch, joinSensei } from "./senseiHelper.js";
 import { CLOSE, FIGHT_SENSEI, PLAY } from "./senseiMenus.js";
 
@@ -64,6 +64,7 @@ export class SenseiMenu {
         this.sensei.gotoAndStop(menu.pose);
         this.applySpeech(menu.speech);
         this.applyAnimation(menu.anim);
+        this.applyTexts(menu.texts ?? {});
         this.applyOptions(menu.options);
         if(menu.idleNext != null) {
             this.idleTimer = this.scene.time.delayedCall(Phaser.Math.Between(4000, 7000), () => this.loadMenu(menu.idleNext));
@@ -109,6 +110,12 @@ export class SenseiMenu {
         }
 
         this.showAnimation(animation);
+    }
+
+    applyTexts(texts) {
+        for(const [name, textId] of Object.entries(texts)) {
+            this.howToPlay.child(name).setText(getLocaleText(textId));
+        }
     }
 
     applyOptions(options) {
@@ -169,7 +176,7 @@ export class SenseiMenu {
         const message = this.speech.child("message");
         message.setText(text);
 
-        const lines = text.split("\n").length;
+        const lines = getLineCount(message);
         const textHeight = lines * (message.field.size * 1.15 + message.field.leading);
         const shownLines = Math.max(1, Math.floor(textHeight / 24 + 0.5));
         if(shownLines <= 5) {
@@ -204,6 +211,7 @@ export class SenseiMenu {
         if(iconName == null) {
             item.child("icon")?.remove();
             label.x = 0;
+
             return;
         }
 
