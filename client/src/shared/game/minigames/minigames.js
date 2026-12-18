@@ -19,6 +19,7 @@ const MINIGAMES = {
     SystemDefenderScene: { room: 950, name: "System Defender", logo: "systemdefend" },
     DanceContestScene: { room: 952, name: "Dance Contest", logo: "dancing" },
     PuffleLaunchScene: { room: 955, name: "Puffle Launch", logo: "cannon" },
+    BitsAndBoltsScene: { room: 956, name: "Bits & Bolts", logo: "bitsandbolts" },
     PuffleScapeScene: { room: 957, name: "Pufflescape", logo: "pufflescape" },
     SmoothieSmashScene: { room: 959, name: "Smoothie Smash", logo: "smoothie" },
     SpyDrillsScene: { room: 963, name: "Spy Drills", logo: "spydrills" },

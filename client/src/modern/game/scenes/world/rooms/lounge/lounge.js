@@ -3,11 +3,11 @@ import { addHint } from "../../../hintHelper";
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_THIN_ICE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
+import { SCENE_GAME_ASTRO_BARRIER, SCENE_GAME_BITS_AND_BOLTS, SCENE_GAME_THIN_ICE, SCENE_ROOM_DANCE_CLUB, SCENE_ROOM_LOUNGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { LOUNGE_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { onGameTrigger, onGamePromptTrigger } from "../../triggers/gameTrigger";
+import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { walkToPoint } from "../../walkHelper";
 
 export class LoungeScene extends RoomScene {
@@ -2196,7 +2196,7 @@ export class LoungeScene extends RoomScene {
 		}]);
 
 		this.triggers.push([loungeBitsGameTrigger, () => {
-			onGameTrigger(this, "lounge_bits_game_trigger");
+			onGamePromptTrigger(this, "lounge_bits_game_trigger", "Would you like to play Bits & Bolts?", SCENE_GAME_BITS_AND_BOLTS);
 		}]);
 		// Setting triggers ends here
 

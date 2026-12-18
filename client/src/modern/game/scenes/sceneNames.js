@@ -167,6 +167,7 @@ export const SCENE_GAME_PUFFLE_RESCUE = "PuffleRescueScene";
 export const SCENE_GAME_JET_PACK_ADVENTURE = "JetPackAdventureScene";
 export const SCENE_GAME_PIZZATRON = "PizzatronScene";
 export const SCENE_GAME_SMOOTHIE_SMASH = "SmoothieSmashScene";
+export const SCENE_GAME_BITS_AND_BOLTS = "BitsAndBoltsScene";
 export const SCENE_GAME_SYSTEM_DEFENDER = "SystemDefenderScene";
 export const SCENE_GAME_SPY_DRILLS = "SpyDrillsScene";
 export const SCENE_GAME_MY_PUFFLE = "MyPuffleScene";
