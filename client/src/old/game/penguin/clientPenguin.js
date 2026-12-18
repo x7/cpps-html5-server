@@ -1,4 +1,5 @@
 import { Penguin } from "./penguin.js";
+import { setMemberCheck } from "../../../shared/game/membership/membership.js";
 import { sendPlayAnimationPacket, sendSitPacket } from "../../network/packets/penguin/playAnimationPacket.js";
 
 export class ClientPenguin extends Penguin {
@@ -205,3 +206,5 @@ export class ClientPenguin extends Penguin {
         return ClientPenguin.client;
     }
 }
+
+setMemberCheck(() => ClientPenguin.getClient()?.isMember() ?? true);

@@ -1,5 +1,4 @@
 import eventEmitter from "../../../../util/eventEmitter";
-import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { sendPufflePacket } from "../../../../network/packets/puffle/pufflePacket";
 import { displayError } from "../../error/errorHelper";
 import { finishAdoption } from "../../catalogs/adopt/adoptDialogHelper";
@@ -7,6 +6,7 @@ import { addCenteredText } from "../../catalogs/adopt/adoptText.js";
 import { addNameInput, addNameMirror } from "../../catalogs/adopt/nameInput.js";
 import { sendRainbowPuffleQuestPacket } from "../../../../network/packets/quests/rainbowPuffleQuestPacket";
 import { isQuestMember, isRainbowAdoptable } from "../../../quests/rainbowPuffleQuest";
+import { checkMember } from "../../../../../shared/game/membership/membership.js";
 import { SCENE_CLOSEUP_RAINBOW_ADOPTION, SCENE_ERROR } from "../../sceneNames";
 import { walkToPoint } from "../../world/walkHelper";
 
@@ -76,8 +76,7 @@ export function adoptRainbowPuffle(scene) {
         return;
     }
 
-    // TODO: non-members got the members only oops prompt here
-    if(!ClientPenguin.getClient().isMember()) {
+    if(!checkMember(scene, "puffle_rainbow")) {
         return;
     }
 

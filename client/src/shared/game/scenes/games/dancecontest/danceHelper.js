@@ -27,6 +27,8 @@ export const DIFFICULTY_MEDIUM = 1;
 export const DIFFICULTY_HARD = 2;
 export const DIFFICULTY_EXPERT = 3;
 
+export const FIRST_MEMBER_SONG = 3;
+
 const BEATS_PER_BAR = 4;
 
 export function getTimer() {

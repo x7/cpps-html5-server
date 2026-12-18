@@ -1742,11 +1742,11 @@ export class DojoHideoutScene extends RoomScene {
 		setupPathNote(dojohidePathwaterstate, dojohideNotewaterBtn, "dojohidePathwaterRisePlay");
 
 		dojohideNotefireBtn.on("pointerup", () => {
-			showPathNote(this, SCENE_CLOSEUP_FIRE_PATH_NOTE);
+			showPathNote(this, SCENE_CLOSEUP_FIRE_PATH_NOTE, "game_fire");
 		});
 
 		dojohideNotewaterBtn.on("pointerup", () => {
-			showPathNote(this, SCENE_CLOSEUP_WATER_PATH_NOTE);
+			showPathNote(this, SCENE_CLOSEUP_WATER_PATH_NOTE, "game_water");
 		});
 		// All interactive events end here
 

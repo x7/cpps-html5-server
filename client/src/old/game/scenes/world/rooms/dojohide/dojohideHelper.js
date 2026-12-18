@@ -1,5 +1,4 @@
-import { ClientPenguin } from '../../../../penguin/clientPenguin.js';
-import { showFeatureNotAdded } from '../../../error/errorHelper.js';
+import { checkMember } from '../../../../../../shared/game/membership/membership.js';
 import { playSound } from '../roomSceneHelper.js';
 
 const PATH_FULLY_OPEN = 39;
@@ -63,10 +62,8 @@ export function setupPathNote(path, note, animKey) {
     });
 }
 
-export function showPathNote(scene, closeup) {
-    if(!ClientPenguin.getClient().isMember()) {
-        // TODO: oops_game_fire / oops_game_water membership popups
-        showFeatureNotAdded();
+export function showPathNote(scene, closeup, popup) {
+    if(!checkMember(scene, popup)) {
         return;
     }
 

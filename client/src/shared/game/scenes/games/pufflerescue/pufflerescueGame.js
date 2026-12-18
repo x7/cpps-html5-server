@@ -4,7 +4,7 @@ import { playMusic, playSound, startMovie, stopAllSounds } from "../movie/movieG
 import { getLocaleText, random } from "../movie/moviePlayer.js";
 import { followTarget, moveCamera } from "./pufflerescueCamera.js";
 import { buildNextLevel, firstSetup, getInfo, showSaved, updateColor, volcanoFrame, tileIndex, SKY_CONDITIONS } from "./pufflerescueLevel.js";
-import { chooseTheme, climateSelectionFrame, countScore, fitLabel, gameOverInfo, handleEndGame, hideInstructions, hudFrame, introFrame, introLabel, introPopupDone, localeLabel, menuFrame, rescueRating, scaleText, seaButtonFrame, setBackdrop, showInstructions, showWindow, stageCompleteFrame, stageCompleteInfo } from "./pufflerescueMenus.js";
+import { chooseMemberTheme, chooseTheme, climateSelectionFrame, countScore, fitLabel, gameOverInfo, handleEndGame, hideInstructions, hudFrame, introFrame, introLabel, introPopupDone, localeLabel, menuFrame, rescueRating, scaleText, seaButtonFrame, setBackdrop, showInstructions, showWindow, stageCompleteFrame, stageCompleteInfo } from "./pufflerescueMenus.js";
 import { forceSide, readInput, waterCheck } from "./pufflerescueMovement.js";
 import { createPartScripts } from "./pufflerescueParts.js";
 
@@ -223,9 +223,8 @@ function createButtonActions(scene, engine) {
             rollOut: shift("play1", 0)
         },
         playTemple: {
-            // TODO: the members check is skipped, everyone gets the temple
             release: (clip) => {
-                chooseTheme(scene, "temple");
+                chooseMemberTheme(scene, "temple", "game_rescue_level1");
                 shift("play2", -5)(clip);
                 clip.parent.vars.play2Down = false;
             },

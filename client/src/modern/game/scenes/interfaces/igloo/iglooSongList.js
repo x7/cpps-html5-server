@@ -1,4 +1,5 @@
 import { changeIgloo, saveIglooLayout } from "./iglooEditorHelper";
+import { checkMember } from "../../../../../shared/game/membership/membership.js";
 
 const SONGS = [
     { id: 3, name: "I've Been Delayed" },
@@ -60,6 +61,10 @@ function createSong(scene, song, x, y) {
 
 function selectSong(scene, songId) {
     const music = scene.editIgloo.music === songId ? 0 : songId;
+    if(music !== 0 && !checkMember(scene, "igloo_play_music")) {
+        return;
+    }
+
     changeIgloo(scene, { music });
     showSelectedSong(scene);
     saveIglooLayout(scene);

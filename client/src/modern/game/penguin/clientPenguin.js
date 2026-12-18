@@ -1,4 +1,5 @@
 import { Penguin } from "./penguin";
+import { setMemberCheck } from "../../../shared/game/membership/membership.js";
 
 const LOOK_DISTANCE = 50;
 
@@ -182,6 +183,8 @@ export class ClientPenguin extends Penguin {
         return ClientPenguin.client;
     }
 }
+
+setMemberCheck(() => ClientPenguin.getClient()?.isMember() ?? true);
 
 function getSide(distance, before, after) {
     if(Math.abs(distance) <= LOOK_DISTANCE) {

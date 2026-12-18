@@ -1,8 +1,10 @@
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { sendAdoptPufflePacket, sendBuyPuffleCareItemPacket } from '../../../network/packets/penguin/pufflePacket.js';
 import { getErrorText } from '../error/errorHelper.js';
-import { NOT_ENOUGH_COINS, PUFFLE_LIMIT_M, PUFFLE_LIMIT_NM } from '../error/errorTypes.js';
+import { NOT_ENOUGH_COINS, NOT_MEMBER, PUFFLE_LIMIT_M, PUFFLE_LIMIT_NM } from '../error/errorTypes.js';
 import { closePrompt, showPrompt } from './promptHelper.js';
+import { showMembersOnly } from '../../../../shared/game/membership/membership.js';
+import { getSceneManager } from '../../../main.js';
 
 const PUFFLE_CARE = {
     food: { cost: 10, message: "Would you like to buy some Pet Food for 10 coins?" },
@@ -13,11 +15,18 @@ const PUFFLE_CARE = {
 
 const PUFFLE_ICON_COUNT = 10;
 
+const MEMBER_ERRORS = [NOT_MEMBER, PUFFLE_LIMIT_NM];
+
 export function adoptPuffle(type) {
     sendAdoptPufflePacket(type, "", false);
 }
 
 export function showAdoptResult(packet) {
+    if(MEMBER_ERRORS.includes(packet.errorKey)) {
+        showPuffleMembersOnly();
+        return;
+    }
+
     if(!packet.success) {
         const limits = { [PUFFLE_LIMIT_M]: packet.max, [PUFFLE_LIMIT_NM]: packet.maxFree };
         showPrompt("warn", getErrorText(packet.errorKey, { "%type%": "this puffle", "%number%": limits[packet.errorKey] }));
@@ -71,7 +80,16 @@ export function showCareItemPrompt(item, bought) {
 }
 
 export function showCareError(errorKey) {
+    if(errorKey === NOT_MEMBER) {
+        showPuffleMembersOnly();
+        return;
+    }
+
     showPrompt("warn", getErrorText(errorKey));
+}
+
+function showPuffleMembersOnly() {
+    showMembersOnly(getSceneManager().getCurrentScene(), "puffle");
 }
 
 function getCoinsMessage() {

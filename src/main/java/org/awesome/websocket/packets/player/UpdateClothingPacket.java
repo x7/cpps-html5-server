@@ -4,6 +4,7 @@ import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
 import org.awesome.database.operations.InventoryOperations;
 import org.awesome.database.operations.PenguinOperations;
+import org.awesome.dto.ItemData;
 import org.awesome.dto.ItemType;
 import org.awesome.dto.PenguinData;
 import org.awesome.dto.Player;
@@ -48,7 +49,14 @@ public class UpdateClothingPacket implements PacketHandler {
             return !PenguinData.COLOR_SLOT.equals(slot);
         }
 
-        return InventoryOperations.hasItem(packet.schema(), packet.userId(), itemId, ItemType.fromSlot(slot).getId());
+        if(!InventoryOperations.hasItem(packet.schema(), packet.userId(), itemId, ItemType.fromSlot(slot).getId())) {
+            return false;
+        }
+
+        ItemData item = InventoryOperations.getItem(packet.schema(), itemId);
+        PenguinData penguin = packet.findPenguin();
+
+        return item == null || !item.member() || (penguin != null && penguin.isMember());
     }
 
     public static boolean setItem(GameWorld world, String username, String slot, int itemId) {

@@ -6,6 +6,7 @@ import { placeFurniture, setFurnitureEditing } from '../../world/rooms/igloo/igl
 import { SCENE_INTERFACE, SCENE_INTERFACE_GRIDVIEW, SCENE_ROOM_IGLOO } from '../../sceneNames.js';
 import { setPufflesEditing } from '../../../puffles/puffleRoomHelper.js';
 import { setEditing } from "../../world/rooms/roomSceneHelper.js";
+import { isMember } from '../../../../../shared/game/membership/membership.js';
 
 const FURNITURE_SORTS = {
     room: 1,
@@ -32,7 +33,7 @@ export function stopIglooEdit(scene, save = true) {
     const room = setRoomEditing(scene, false);
     const changed = room.furnitureChanged;
     room.furnitureChanged = false;
-    if(!save || !changed) {
+    if(!save || !changed || !isMember()) {
         return;
     }
 

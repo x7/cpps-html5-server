@@ -1,6 +1,7 @@
 import { showIglooPanel } from "../../../../../shared/game/igloo/iglooEditorHelper";
 import { sendAddIglooLayoutPacket, sendRemoveIglooLayoutPacket } from "../../../../network/packets/world/iglooPacket";
 import { createIglooPreview } from "../../world/rooms/igloo/iglooPreview.js";
+import { checkMember } from "../../../../../shared/game/membership/membership.js";
 
 const CARD_Y = 590;
 const CARD_CENTER_X = 158;
@@ -32,6 +33,10 @@ export function createAddCard(scene, x) {
     addCardText(scene, card, LABEL_Y, "Add Igloo", CARD_TEXT);
 
     card.background.on("pointerup", () => {
+        if(!checkMember(scene, "add_igloo")) {
+            return;
+        }
+
         card.background.disableInteractive();
         sendAddIglooLayoutPacket();
     });

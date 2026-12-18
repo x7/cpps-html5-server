@@ -1,9 +1,11 @@
 import levelData from "../../../gamedata/games/thinice/levels.json";
 import { DIRECTIONS, drawBlock, drawPlayer, drawTile, playSound, recordMotion, showScreen, smoothMotion, updateArrows, updateHud } from "./thiniceHelper.js";
 import { buildLevel, HIDDEN_POSITION, openSecretArea, resetLevel, setBlock, setPlayer, setTile, TILES, UNDER_KEY } from "./thiniceLevel.js";
+import { isMember } from "../../../membership/membership.js";
 
 const directionNames = Object.keys(DIRECTIONS);
 const FRAME_DURATION = 1000 / 23;
+const NON_MEMBER_LAST_LEVEL = 10;
 
 function getTilePosition(x, y) {
     return { column: Math.floor((x - 156) / 24), row: Math.floor((y - 60) / 24) };
@@ -178,7 +180,8 @@ function enterExit(scene) {
 
     scoreLevel(scene);
     addTotals(game);
-    if(game.level === levelData.levels.length) {
+    const lastLevel = isMember() ? levelData.levels.length : NON_MEMBER_LAST_LEVEL;
+    if(game.level === lastLevel) {
         game.timeBonus = game.solved === levelData.levels.length ? game.countdown * 6 : 0;
         game.score = calculateScore(game);
         endGame(scene);
@@ -205,6 +208,11 @@ function endGame(scene) {
     endValues.timeBonus.setText(String(game.timeBonus));
     endValues.score.setText(String(game.score));
     endValues.coins.setText(String(Math.floor(game.score / 10)));
+
+    const member = isMember();
+    endValues.timeBonusLabel.visible = member;
+    endValues.timeBonus.visible = member;
+    endValues.memberContinue.visible = !member;
     showScreen(scene, "end");
 }
 

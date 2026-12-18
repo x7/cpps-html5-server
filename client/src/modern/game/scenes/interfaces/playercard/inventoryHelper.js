@@ -4,6 +4,7 @@ import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { loadClothingTexture } from "../../../../../shared/game/penguin/clothingHelper.js";
 import { addLoadingSpinner } from "../../../../../shared/game/scenes/loadingSpinner.js";
 import { sendUpdateClothingPacket } from "../../../../network/packets/penguin/updateClothingPacket";
+import { checkMember } from "../../../../../shared/game/membership/membership.js";
 
 const LOADING_SPINNER = { texture: "load", frame: "load/spinner0001", animation: "load_spinner_animation" };
 
@@ -84,7 +85,7 @@ function addInventorySlot(scene, index, item) {
     slot.setInteractive({ useHandCursor: true });
     addButtonStates(slot, "playercard/inventorySlot");
     slot.on("pointerup", () => {
-        wearItem(item);
+        wearItem(scene, item);
     });
 
     scene.inventoryGrid.add(slot);
@@ -106,7 +107,7 @@ function addInventoryIcon(scene, slot, itemId) {
     });
 }
 
-function wearItem(item) {
+function wearItem(scene, item) {
     const slot = INVENTORY_TYPE_SLOTS[item.type] ?? item.type;
     // TODO: awards need their own packet
     if(slot === "other") {
@@ -122,6 +123,10 @@ function wearItem(item) {
     const worn = client.getItems()[slot] === item.id;
     if(worn) {
         sendUpdateClothingPacket(slot, 0);
+        return;
+    }
+
+    if(item.member && !checkMember(scene, "inventory_equip")) {
         return;
     }
 

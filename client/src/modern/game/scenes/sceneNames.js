@@ -178,5 +178,6 @@ export const SCENE_GAME_AQUA_GRABBER = "AquaGrabberScene";
 export const SCENE_END_GAME = "EndGameScene";
 export const SCENE_CLOSEUP_PENGUIN_ART = "PenguinArtScene";
 export const SCENE_CLOSEUP_MANCALA_HELP = "MancalaHelpScene";
+export { SCENE_MEMBERSHIP } from "../../../shared/game/membership/membership.js";
 // Scene names end here
 

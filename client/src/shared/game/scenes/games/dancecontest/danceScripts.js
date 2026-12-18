@@ -3,9 +3,10 @@ import symbols from "../../../gamedata/games/dancecontest/symbols.json";
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText } from "../timeline/timelineGameHelper.js";
 import { createEngine, destroy, enterFrame, getQualityMode, handleSongSelect, setQualityMode, setSong, startSong, showStats } from "./danceGame.js";
-import { COLOURS, SONGS, startMusic } from "./danceHelper.js";
+import { COLOURS, FIRST_MEMBER_SONG, SONGS, startMusic } from "./danceHelper.js";
 import { clickMenu, clickOption, loadNextMenu } from "./danceMenus.js";
 import { PENGUIN_PARTS } from "./danceMoves.js";
+import { isMember } from "../../../membership/membership.js";
 
 const LIGHT_COLOURS = {
     1: [COLOURS.offWhite, COLOURS.white, COLOURS.offWhite],
@@ -105,7 +106,7 @@ const MENU_SCRIPTS = {
 function showRecords(firstRecord) {
     return (clip, game) => {
         const { currentSong } = game.engine;
-        getClip(clip, "badge").visible = currentSong >= 3;
+        getClip(clip, "badge").visible = !isMember() && currentSong >= FIRST_MEMBER_SONG;
         for(let position = 0; position < 4; position++) {
             const song = SONGS[(currentSong + firstRecord + position) % SONGS.length];
             getClip(clip, `disk${4 - position}_mc.label_mc`).setTint(song.recordColour);

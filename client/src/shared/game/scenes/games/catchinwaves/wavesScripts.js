@@ -4,6 +4,7 @@ import { finishGame, showEndScreen, showPrizeScreen, showTitle, showDrop, startG
 import { endWaveJudges, JUDGE_SCRIPTS, judgeStops } from "./wavesJudges.js";
 import { puffleState } from "./wavesPuffle.js";
 import { TRICK_SCRIPTS } from "./wavesTricks.js";
+import { checkMember } from "../../../membership/membership.js";
 
 const FAR_FROM_WAVE = -2400;
 
@@ -38,8 +39,8 @@ export const BUTTON_SCRIPTS = {
     },
     playLesson: (owner, game) => chooseMode(game, "freestyle", "beginner", true),
     playFreestyle: (owner, game) => chooseMode(game, "freestyle", "freestyle", false),
-    playSurvival: (owner, game) => chooseMode(game, "survival", "survival", false),
-    playCompetition: (owner, game) => chooseMode(game, "competition", "competition", false),
+    playSurvival: (owner, game) => chooseMemberMode(game, "survival"),
+    playCompetition: (owner, game) => chooseMemberMode(game, "competition"),
     howToPlay: (owner) => owner.gotoAndStop("howtoplay1"),
     closeHowToPlay: (owner) => {
         owner.gotoAndStop("main");
@@ -49,6 +50,14 @@ export const BUTTON_SCRIPTS = {
     previousPage: (owner) => owner.prevFrame(),
     collectCoins: (owner, game) => getCoins(game)
 };
+
+function chooseMemberMode(game, mode) {
+    if(!checkMember(game.scene, `game_waves_${mode}`)) {
+        return;
+    }
+
+    chooseMode(game, mode, mode, false);
+}
 
 function boardFrame(game) {
     return game.boardArt + 1;

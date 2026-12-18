@@ -176,6 +176,8 @@ import { InterfaceWaddleScene } from "./interfaces/waddle/waddle.js";
 import { InterfaceCardWaddleScene } from "./interfaces/cardwaddle/cardWaddle.js";
 import { EndGameScene } from "./interfaces/endgame/endGame.js";
 
+import { MembershipScene } from "../../../shared/game/membership/membershipScene.js";
+
 export const classScenes = {
     "endgamescene": EndGameScene,
     "gamepromptscene": GamePromptScene,
@@ -357,4 +359,5 @@ export const classScenes = {
     "cloudforestscene": CloudForestScene,
     "shipquartersscene": ShipQuartersScene,
     "stadiumscene": StadiumScene,
+    "membershipscene": MembershipScene,
 };

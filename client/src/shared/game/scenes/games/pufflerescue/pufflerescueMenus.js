@@ -3,6 +3,7 @@ import { getLocaleText, getTextWidth, random, runQueue } from "../movie/moviePla
 import { rootClip } from "./pufflerescueGame.js";
 import { buildNextLevel } from "./pufflerescueLevel.js";
 import { state, cellCheckpoint, cullArt, onPlayer } from "./pufflerescueTileHelper.js";
+import { checkMember } from "../../../membership/membership.js";
 
 const INTROS = { snow: "iceIntro", temple: "caveIntro", volcanoe: "underwaterIntro" };
 export const STYLES = { snow: "skier", temple: "indy", volcanoe: "jet" };
@@ -255,9 +256,8 @@ export function seaButtonFrame(scene, clip) {
         return;
     }
 
-    // TODO: the members check is skipped, everyone gets the volcano
     sea.onRelease = () => {
-        chooseTheme(scene, "volcanoe");
+        chooseMemberTheme(scene, "volcanoe", "game_rescue_level2");
         over();
         vars.play3Down = false;
     };
@@ -267,6 +267,14 @@ export function seaButtonFrame(scene, clip) {
     };
     sea.onRollOver = over;
     sea.onRollOut = out;
+}
+
+export function chooseMemberTheme(scene, theme, popup) {
+    if(!checkMember(scene, popup)) {
+        return;
+    }
+
+    chooseTheme(scene, theme);
 }
 
 export function chooseTheme(scene, theme) {

@@ -1,5 +1,6 @@
 import { getLocaleText } from "../../../../../shared/game/scenes/games/movie/moviePlayer.js";
 import { findAngle, findDistance, motionX, motionY } from "./pufflelaunchHelper.js";
+import { checkMember } from "../../../../../shared/game/membership/membership.js";
 
 const TIME_GOALS = { 7: "time1", 8: "time2", 9: "time3" };
 
@@ -66,6 +67,14 @@ export class Menus {
         return this.art?.child("popup.art.art");
     }
 
+    checkArea(area) {
+        if(area === 1 || checkMember(this.game.scene, "game_puffle_launch")) {
+            return area;
+        }
+
+        return 1;
+    }
+
     setArtVar(name, value) {
         const art = this.art;
         if(art != null) {
@@ -73,10 +82,10 @@ export class Menus {
         }
     }
 
-    // TODO: members check skipped, every area is open
-    setup(area, levelJustCompleted) {
+    setup(selectedArea, levelJustCompleted) {
         const game = this.game;
         game.inGameplay = false;
+        const area = this.checkArea(selectedArea);
         this.popupShowing = false;
         this.popupDone = false;
         this.popupPhaseN = 0;

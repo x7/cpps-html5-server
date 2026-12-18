@@ -138,6 +138,7 @@ import { ShipNestScene } from "./world/rooms/shipnest/shipnest.js";
 import { HiddenLakeScene } from "./world/rooms/lake/lake.js";
 import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 import { IglooScene } from "./world/rooms/igloo/igloo.js";
+import { MembershipScene } from "../../../shared/game/membership/membershipScene.js";
 
 export const classScenes = {
     "preloadscene": PreloadScene,
@@ -286,5 +287,6 @@ export const classScenes = {
     "treasurehuntscene": TreasureHuntScene,
     "aquagrabberscene": AquaGrabberScene,
     "systemdefenderscene": SystemDefenderScene,
-    "spydrillsscene": SpyDrillsScene
+    "spydrillsscene": SpyDrillsScene,
+    "membershipscene": MembershipScene
 };

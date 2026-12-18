@@ -4,6 +4,8 @@ import { sendBuyIglooItemPacket } from '../../../network/packets/world/iglooPack
 import { ClientPenguin } from '../../penguin/clientPenguin.js';
 import { getErrorText } from '../error/errorHelper.js';
 import { showPrompt } from './promptHelper.js';
+import { showMembersOnly } from '../../../../shared/game/membership/membership.js';
+import { NOT_MEMBER } from '../error/errorTypes.js';
 
 const COINS_TEXT = /^(your coins:\s*)\d+$/i;
 
@@ -14,9 +16,9 @@ const CATALOG_IGLOO_TYPES = {
 };
 
 const IGLOO_ITEMS = {
-    furniture: { style: "shop", icon: "furniture", label: "furniture", found: "Would you like to pick it up?" },
-    igloo: { style: "question", icon: null, label: "igloos", found: "Would you like to upgrade your igloo?" },
-    floor: { style: "question", icon: null, label: "flooring", found: "Would you like to pick it up?" }
+    furniture: { style: "shop", icon: "furniture", label: "furniture", found: "Would you like to pick it up?", popup: "furniture" },
+    igloo: { style: "question", icon: null, label: "igloos", found: "Would you like to upgrade your igloo?", popup: "igloo" },
+    floor: { style: "question", icon: null, label: "flooring", found: "Would you like to pick it up?", popup: "igloo" }
 };
 
 let mascotItem = null;
@@ -52,6 +54,11 @@ export function showBuyItemPrompt(item, bought) {
 }
 
 export function showBuyItemError(errorKey) {
+    if(errorKey === NOT_MEMBER) {
+        showMembersOnly(getSceneManager().getCurrentScene(), "inventory");
+        return;
+    }
+
     showPrompt("warn", getErrorText(errorKey, { "%type%": "this item" }));
 }
 
@@ -75,6 +82,11 @@ export function showBuyIglooItemPrompt(item, bought) {
 }
 
 export function showBuyIglooItemError(errorKey, item) {
+    if(errorKey === NOT_MEMBER) {
+        showMembersOnly(getSceneManager().getCurrentScene(), IGLOO_ITEMS[item?.type]?.popup ?? "furniture");
+        return;
+    }
+
     showPrompt("warn", getErrorText(errorKey, { "%type%": IGLOO_ITEMS[item?.type]?.label ?? "this item" }));
 }
 

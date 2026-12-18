@@ -3,6 +3,7 @@ import { addLoadingSpinner } from '../../../../../shared/game/scenes/loadingSpin
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { loadItemIcon } from '../../../penguin/penguinClothing.js';
 import { sendUpdateClothingPacket } from '../../../../network/packets/penguin/updateClothingPacket.js';
+import { checkMember } from '../../../../../shared/game/membership/membership.js';
 
 const GRID_LEFT = 688;
 const GRID_TOP = 186;
@@ -94,7 +95,7 @@ function addInventorySlot(scene, position, item) {
     slot.setInteractive({ useHandCursor: true });
     addButtonStates(slot, "playercard/slot");
     slot.on("pointerup", () => {
-        wearItem(item);
+        wearItem(scene, item);
     });
 
     scene.inventoryGrid.add(slot);
@@ -120,7 +121,7 @@ function addInventoryIcon(scene, slot, itemId) {
     });
 }
 
-function wearItem(item) {
+function wearItem(scene, item) {
     const type = ITEM_TYPES[item.type];
     // TODO: awards need their own packet
     if(type === "award") {
@@ -136,6 +137,10 @@ function wearItem(item) {
 
     if(client.getItems()[slot] === item.id) {
         sendUpdateClothingPacket(slot, 0);
+        return;
+    }
+
+    if(item.member && !checkMember(scene, "inventory_equip")) {
         return;
     }
 

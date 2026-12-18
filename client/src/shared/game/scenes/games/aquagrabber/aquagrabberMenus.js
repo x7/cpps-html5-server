@@ -2,6 +2,7 @@ import { stopMusic } from "../movie/movieGameHelper.js";
 import { getLocaleText, localizeText, random } from "../movie/moviePlayer.js";
 import { blowDots, dotTick } from "./aquagrabberCreatures.js";
 import { LEVELS } from "./aquagrabberLevels.js";
+import { checkMember } from "../../../membership/membership.js";
 
 const CONSOLE = "art.consoleGeneral.console";
 
@@ -279,11 +280,17 @@ function startPressed(scene, clip) {
     up(clip, 3).gotoAndStop("loading");
 }
 
-function setupPlayButton(scene, clip, field, button) {
+function setupPlayButton(scene, clip, field, button, memberOnly = false) {
     localizeText(clip.child(field), getLocaleText("interface_startgame_content"), "center");
     const target = clip.child(button);
     if(target != null) {
-        target.onRelease = () => startPressed(scene, clip);
+        target.onRelease = () => {
+            if(memberOnly && !checkMember(scene, "game_aquagrabber")) {
+                return;
+            }
+
+            startPressed(scene, clip);
+        };
     }
 
     clip.stop();
@@ -401,7 +408,7 @@ export function menuFrames(scene) {
         "titlescreens:1": (clip) => titleScreen(scene, clip),
         "titleArt:2": (clip) => loadingScreen(scene, clip),
         "playButton:1": (clip) => setupPlayButton(scene, clip, "labelFinish", "startButton"),
-        "playButton:2": (clip) => setupPlayButton(scene, clip, "labelFinish2", "memberStartButton"),
+        "playButton:2": (clip) => setupPlayButton(scene, clip, "labelFinish2", "memberStartButton", true),
         "titleConsole:1": taskButtons,
         "instructionsButton:1": instructionsButton,
         "instructions:1": instructionsText,

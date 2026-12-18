@@ -1,4 +1,9 @@
 import adoptData from "../../../gamedata/catalogs/adopt.json";
+import { isMember, showMembersOnly } from "../../../../../shared/game/membership/membership.js";
+import { getMyPuffles } from "../../../puffles/puffleHelper";
+
+const FREE_PUFFLES = ["blue", "red"];
+const NON_MEMBER_PUFFLE_LIMIT = 2;
 
 function createPuffleAnimation(scene, key, indexes, repeat) {
     if(indexes == null || scene.anims.exists(key)) {
@@ -86,6 +91,24 @@ function drawSpotlight(scene, puffle) {
     spotlight.fillStyle(0xffffb8, 0.25);
     spotlight.fillEllipse(puffle.penX, puffle.penY - 12, 190, 80);
     spotlight.visible = true;
+}
+
+export function canAdopt(scene, puffle) {
+    if(isMember()) {
+        return true;
+    }
+
+    if(!FREE_PUFFLES.includes(puffle.key)) {
+        showMembersOnly(scene, puffle.subtype === 0 ? `puffle_${puffle.key}` : "general");
+        return false;
+    }
+
+    if(getMyPuffles().length >= NON_MEMBER_PUFFLE_LIMIT) {
+        showMembersOnly(scene, "adoption_ovr2puffle");
+        return false;
+    }
+
+    return true;
 }
 
 export function selectPuffle(scene, puffle) {

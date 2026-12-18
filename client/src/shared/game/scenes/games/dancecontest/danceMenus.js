@@ -2,7 +2,8 @@ import { DOWN, LEFT, RIGHT } from "../keys.js";
 import { getClip } from "../timeline/player/missingClip.js";
 import { getText } from "../timeline/timelineGameHelper.js";
 import { destroy, getRandomTipText, hideDancer, playApplause, setDifficulty, getJudgesOpinion, getPostGameStatsSpeechBubble } from "./danceGame.js";
-import { showMultiplayerUnavailable, DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM } from "./danceHelper.js";
+import { showMultiplayerUnavailable, DIFFICULTY_EASY, DIFFICULTY_EXPERT, DIFFICULTY_HARD, DIFFICULTY_MEDIUM, FIRST_MEMBER_SONG } from "./danceHelper.js";
+import { checkMember } from "../../../membership/membership.js";
 
 const goTo = (menuName) => (menu) => loadMenu(menu, menuName);
 
@@ -10,6 +11,22 @@ const playOn = (difficulty) => (menu) => {
     setDifficulty(menu.engine, difficulty);
     loadMenu(menu, "getReady");
 };
+
+function pickMultiplayer(menu) {
+    if(!checkMember(menu.engine.scene, "game_dance")) {
+        return;
+    }
+
+    showMultiplayerUnavailable(menu.engine.scene);
+}
+
+function pickSong(menu) {
+    if(menu.engine.currentSong >= FIRST_MEMBER_SONG && !checkMember(menu.engine.scene, "game_dance_songs")) {
+        return;
+    }
+
+    loadMenu(menu, "pickDifficulty");
+}
 
 const START_MENUS = {
     enter: {
@@ -30,7 +47,7 @@ const START_MENUS = {
         speech: "menu_welcome_choice",
         options: [
             { text: "menu_welcome_item_singleplayer", onClick: goTo("rules") },
-            { text: (engine) => `         ${getText(engine, "menu_welcome_item_multiplayer")}`, onClick: (menu) => showMultiplayerUnavailable(menu.engine.scene) },
+            { text: (engine) => `         ${getText(engine, "menu_welcome_item_multiplayer")}`, onClick: pickMultiplayer },
             { text: "menu_welcome_item_howtoplay", onClick: goTo("lessonWalkIn") },
             { text: "menu_welcome_item_quit", onClick: (menu) => destroy(menu.engine) }
         ]
@@ -49,7 +66,7 @@ const GAME_MENUS = {
         talk: "talkStart",
         help: "pregame_song",
         speech: "menu_song_choice",
-        onContinue: goTo("pickDifficulty")
+        onContinue: pickSong
     },
     pickDifficulty: {
         host: "wait",

@@ -5,6 +5,7 @@ import { createIglooPreview } from "../../world/rooms/igloo/iglooPreview.js";
 import { queueIglooAssets } from "../../world/rooms/igloo/iglooAssets.js";
 import { openEditor } from "./iglooEditorHelper";
 import { createAddCard, createLayoutCard, createTextButton, setCardSelected } from "./iglooLayoutCards.js";
+import { checkMember } from "../../../../../shared/game/membership/membership.js";
 
 const MAX_IGLOOS = 3;
 const PREVIEW_SCALE = 0.4;
@@ -55,6 +56,10 @@ export function editSelectedLayout(scene) {
 export function toggleSelectedLock(scene) {
     const layout = getSelectedLayout(scene);
     if(layout == null) {
+        return;
+    }
+
+    if(layout.locked && !checkMember(scene, "igloo_unlock")) {
         return;
     }
 
@@ -110,6 +115,10 @@ function getCardX(index) {
 }
 
 function selectLayout(scene, layout) {
+    if(!layout.active && !checkMember(scene, "igloo_access_storage")) {
+        return;
+    }
+
     scene.selectedLayout = layout.id;
     showSelectedLayout(scene);
 }

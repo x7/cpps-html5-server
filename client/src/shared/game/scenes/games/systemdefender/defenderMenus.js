@@ -1,6 +1,8 @@
 import { leaveGame, loadLevel, startLevel } from "./defenderGame.js";
+import { checkMember } from "../../../membership/membership.js";
 
 const LEVEL_NAMES = ["level1", "level2", "level3", "level4", "level5", "level6"];
+const MEMBER_LEVELS = ["level4", "level5"];
 
 export function showStartScreen(game) {
     const screen = game.root.attach("startScreen", "screen", 0);
@@ -72,6 +74,10 @@ function showLevelSelect(game) {
     for(const levelName of LEVEL_NAMES) {
         const button = screen.child(levelName);
         button.onRelease = () => {
+            if(MEMBER_LEVELS.includes(levelName) && !checkMember(game.scene, "game_system_defender")) {
+                return;
+            }
+
             LEVEL_NAMES.forEach((name) => disableButton(screen.child(name)));
             playLevel(game, screen, levelName);
         };

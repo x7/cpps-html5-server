@@ -2,6 +2,7 @@ import { createSound, loadGroups, playMusicClips, releaseGroups, stopAllSounds, 
 import { getLocaleText } from "../movie/moviePlayer.js";
 import { sendStamp } from "./jetpackGame.js";
 import { STAMPS } from "./jetpackEffects.js";
+import { checkMember } from "../../../membership/membership.js";
 
 function prefetchLevel(scene) {
     const state = scene.gameState;
@@ -214,6 +215,10 @@ export function tallyContinue(scene, clip) {
     clip.stop();
     clip.child("labelContinue")?.setText(getLocaleText("menu_continue", true));
     clip.child("continue_btn").onRelease = () => {
+        if(!checkMember(scene, "game_jetpack")) {
+            return;
+        }
+
         state.levelNum += 1;
         state.coins = state.totalCoins;
         clip.parent?.gotoAndStop("preload");

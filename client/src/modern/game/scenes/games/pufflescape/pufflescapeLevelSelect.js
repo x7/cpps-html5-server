@@ -3,6 +3,7 @@ import { playIntroMusic, setMusicVolume } from "./pufflescapeEffects.js";
 import { config, libraries, localize, makeButton, newPart, placePart } from "./pufflescapeHelper.js";
 import { loadLevel } from "./pufflescapeLevel.js";
 import { showInstructions } from "./pufflescapePauseScreen.js";
+import { checkMember } from "../../../../../shared/game/membership/membership.js";
 
 const TEXTS = ["levelselect_part1_text", "levelselect_part2_text", "levelselect_part3_text", "levelselect_instructions_button_text"];
 
@@ -64,7 +65,7 @@ export function fillLevelSelect(game) {
         tab.stop();
         tab.getPart("tabButton").mouseChildren = false;
         tab.getPart("tabButton").buttonMode = true;
-        tab.getPart("tabButton").on("click", () => changeTab(levelSelect, tab));
+        tab.getPart("tabButton").on("click", () => clickTab(game, tab));
     }
 
     for(const icon of normalLevelIcons) {
@@ -106,6 +107,14 @@ function addLevelIcons(game, tab, levels) {
         icon.clip.y = markers[i].y;
         icon.clip.angle = markers[i].angle;
     }
+}
+
+function clickTab(game, tab) {
+    if(tab.name !== "tab0" && !checkMember(game.scene, "game_pufflescape")) {
+        return;
+    }
+
+    changeTab(game.ui.levelSelect, tab);
 }
 
 function changeTab(levelSelect, tab) {

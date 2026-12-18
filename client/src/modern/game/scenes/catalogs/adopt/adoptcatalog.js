@@ -6,7 +6,7 @@ import { showAdoptDialog } from "./adoptDialogHelper";
 import { SCENE_CATALOG_ADOPT, SCENE_ROOM_PUFFLE_HOTEL_LOBBY } from "../../sceneNames";
 import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import adoptData from "../../../gamedata/catalogs/adopt.json";
-import { clearSelection, createPuffleAnimations, queueAmbient, selectPuffle, showChosenPuffle } from "./adoptcatalogHelper";
+import { canAdopt, clearSelection, createPuffleAnimations, queueAmbient, selectPuffle, showChosenPuffle } from "./adoptcatalogHelper";
 
 const ADOPT_FONTS = [
 	"cpBurbankSmall",
@@ -335,6 +335,10 @@ export class AdoptCatalogScene extends BaseScene {
 
 		adoptButton.on("pointerup", () => {
 			adoptButton.setFrame("adopt_over");
+			if(!canAdopt(this, this.selectedPuffle)) {
+				return;
+			}
+
 			showAdoptDialog(this, this.selectedPuffle);
 		});
 

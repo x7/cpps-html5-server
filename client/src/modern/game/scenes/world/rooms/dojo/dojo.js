@@ -10,7 +10,7 @@ import { onGamePromptTrigger } from "../../triggers/gameTrigger";
 import { DOJO_ROOM_MUSIC } from "../../../../audio/audioConstants";
 import { sendGetNinjaPacket } from "../../../../../network/packets/world/waddlePacket";
 import { walkToPoint } from "../../walkHelper";
-import { onCardWaddle, setupMats } from "./dojoHelper.js";
+import { joinMemberDojo, onCardWaddle, setupMats } from "./dojoHelper.js";
 import { BOTTOM_LEFT_MAT, BOTTOM_RIGHT_MAT, TOP_LEFT_MAT, TOP_RIGHT_MAT } from "../../../../../../shared/game/scenes/waddle/waddleIds.js";
 
 const ROOM_SOUNDS = [
@@ -760,11 +760,11 @@ export class DojoScene extends RoomScene {
 		}]);
 
 		this.triggers.push([dojoFireDojoTriggerOld, () => {
-			onJoinRoomTrigger(SCENE_ROOM_FIRE_DOJO, 1300, 636);
+			joinMemberDojo(this, SCENE_ROOM_FIRE_DOJO, 1300, 636, "game_fire");
 		}]);
 
 		this.triggers.push([dojoWaterDojoTriggerOld, () => {
-			onJoinRoomTrigger(SCENE_ROOM_WATER_DOJO, 760, 660);
+			joinMemberDojo(this, SCENE_ROOM_WATER_DOJO, 760, 660, "game_water");
 		}]);
 
 		this.triggers.push([dojoSnowDojoTriggerOld, () => {

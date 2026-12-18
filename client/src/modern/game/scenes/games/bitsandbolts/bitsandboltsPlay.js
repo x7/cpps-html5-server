@@ -3,6 +3,7 @@ import { showGameOver } from "./bitsandboltsGame.js";
 import { addTimer, attachClip, child, isMusicMuted, playEffect, setMuted, startMusic, watchClip } from "./bitsandboltsHelper.js";
 import { createMachines, pauseMachines, pullLever, resumeMachines, setBotType, updateEarl, updateOutfeed } from "./bitsandboltsMachine.js";
 import { updatePuffles } from "./bitsandboltsPuffle.js";
+import { checkMember } from "../../../../../shared/game/membership/membership.js";
 
 export const SPACE_KEY = 32;
 const GAME_OVER_DELAY = 1500;
@@ -143,6 +144,10 @@ function levelShown(game) {
 
     const button = child(dialog, "continue_button");
     button.onRelease = () => {
+        if(!checkMember(game.scene, "game_bits_and_bolts")) {
+            return;
+        }
+
         dialog.remove();
         resumeStage(game);
     };

@@ -5,6 +5,7 @@ import { addButtonStates } from "../../buttonHelper.js";
 import { advanceLevel, startGame, updateGame, updateInstructions } from "./astrobarrierGame.js";
 import { addBodyText, addZone, createMessage, playSound, pressClose, showScreen } from "./astrobarrierHelper.js";
 import { addDecor, createTarget, positionTarget } from "./astrobarrierTargets.js";
+import { checkMember } from "../../../membership/membership.js";
 
 export class AstroBarrierScene extends BaseScene {
     constructor(key) {
@@ -281,6 +282,10 @@ export class AstroBarrierScene extends BaseScene {
         });
 
         this.messageZone.on("pointerup", () => {
+            if(this.gameState.message === "member" && !checkMember(this, "game_astrobarrier")) {
+                return;
+            }
+
             playSound(this, "startgame", 0.5);
             advanceLevel(this);
         });

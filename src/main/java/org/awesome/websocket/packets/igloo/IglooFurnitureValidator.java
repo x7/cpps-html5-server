@@ -19,21 +19,21 @@ public class IglooFurnitureValidator {
             return null;
         }
 
-        Map<Integer, Map<String, Integer>> ownedItems = new HashMap<>();
-        for(Map<String, Integer> ownedItem : IglooInventoryOperations.getFurniture(packet.schema(), packet.userId())) {
-            ownedItems.put(ownedItem.get("id"), ownedItem);
+        Map<Integer, Map<String, Object>> ownedItems = new HashMap<>();
+        for(Map<String, Object> ownedItem : IglooInventoryOperations.getFurniture(packet.schema(), packet.userId())) {
+            ownedItems.put((Integer) ownedItem.get("id"), ownedItem);
         }
 
         List<Map<String, Integer>> furniture = new ArrayList<>();
         Map<Integer, Integer> usedItems = new HashMap<>();
         for(Object placedItem : placedItems) {
             Map<String, Integer> item = readItem(placedItem);
-            Map<String, Integer> ownedItem = item == null ? null : ownedItems.get(item.get("id"));
-            if(ownedItem == null || usedItems.merge(item.get("id"), 1, Integer::sum) > ownedItem.get("quantity")) {
+            Map<String, Object> ownedItem = item == null ? null : ownedItems.get(item.get("id"));
+            if(ownedItem == null || usedItems.merge(item.get("id"), 1, Integer::sum) > (Integer) ownedItem.get("quantity")) {
                 return null;
             }
 
-            item.put("placement", ownedItem.get("placement"));
+            item.put("placement", (Integer) ownedItem.get("placement"));
             furniture.add(item);
         }
 

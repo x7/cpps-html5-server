@@ -32,15 +32,15 @@ public class IglooInventoryOperations {
         return Query.getInt(schema, sql, -1, userId, item.type(), item.id(), userId, item.cost(), item.maxQuantity(), item.cost());
     }
 
-    public static List<Map<String, Integer>> getFurniture(String schema, int userId) {
+    public static List<Map<String, Object>> getFurniture(String schema, int userId) {
         String sql = """
-            SELECT item.id, item.sort, item.placement, inventory.quantity FROM igloo_inventory inventory
+            SELECT item.id, item.sort, item.placement, inventory.quantity, item.member FROM igloo_inventory inventory
             JOIN igloo_items item ON item.type = inventory.type AND item.id = inventory.item_id
             WHERE inventory.user_id = ? AND inventory.type = 'furniture'
             ORDER BY inventory.obtained_at DESC, item.id DESC
         """;
 
-        return Query.getAll(schema, sql, row -> Map.of("id", row.getInt(1), "sort", row.getInt(2), "placement", row.getInt(3), "quantity", row.getInt(4)), userId);
+        return Query.getAll(schema, sql, row -> Map.of("id", row.getInt(1), "sort", row.getInt(2), "placement", row.getInt(3), "quantity", row.getInt(4), "member", row.getBoolean(5)), userId);
     }
 
     public static List<Integer> getOwnedIds(String schema, int userId, String type) {

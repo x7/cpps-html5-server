@@ -5,6 +5,7 @@ import { useDisplayInputOrder } from "../../../../../shared/game/scenes/inputOrd
 import { setIglooIcon } from "./iglooIcons";
 import { beginInventoryDrag } from "./iglooDrag";
 import { getEditRoom } from "./iglooEditorRoom";
+import { isMember, showMembersOnly } from "../../../../../shared/game/membership/membership.js";
 
 const STRIP = { x: 72.8, y: 17.9, width: 1300, height: 118 };
 const CELL = { width: 110, x: 4, y: 24 };
@@ -20,6 +21,7 @@ const DEFAULT_BUILDING = 1;
 const DEFAULT_LOCATION = 1;
 
 const FURNITURE_TYPES = { 1: "furniture_room", 2: "furniture_wall", 3: "furniture_room", 4: "furniture_pet" };
+const FREE_MEMBER_FURNITURE = [43, 76, 78, 97];
 
 const FURNITURE_CATALOG = "the Furniture Catalog";
 const IGLOO_CATALOG = "the Igloo Catalog";
@@ -93,7 +95,7 @@ export function setIglooInventory(scene, packet) {
     add("igloo", withDefault(packet.igloos, DEFAULT_BUILDING));
     add("flooring", packet.floors ?? []);
     for(const [order, item] of (packet.furniture ?? []).entries()) {
-        items.push({ type: "furniture", id: item.id, order, total: item.quantity, used: 0, sort: item.sort, placement: item.placement, typeValue: FURNITURE_TYPES[item.sort] ?? "furniture_room" });
+        items.push({ type: "furniture", id: item.id, order, total: item.quantity, used: 0, sort: item.sort, placement: item.placement, member: item.member, typeValue: FURNITURE_TYPES[item.sort] ?? "furniture_room" });
     }
 
     items.sort(compareItems);
@@ -234,6 +236,11 @@ function createCell(scene, strip) {
 
     background.on("pointerdown", (pointer) => {
         background.setFrame("iglooeditor16/inventoryCellBackground1");
+        if(cell.memberLocked) {
+            showMembersOnly(scene, "igloo_access_invintory");
+            return;
+        }
+
         if(cell.enabled && cell.item != null) {
             beginInventoryDrag(scene, cell.item, pointer);
         }
@@ -254,16 +261,21 @@ function showCell(scene, cell, item, x) {
     cell.icon.setScale(ICON_SCALE);
 
     const available = item.total - item.used;
-    cell.enabled = available > 0;
+    cell.memberLocked = isMemberLocked(item);
+    cell.enabled = available > 0 && !cell.memberLocked;
     cell.disabled.alpha = cell.enabled ? 0 : 0.75;
     cell.background.input.enabled = true;
-    cell.background.input.cursor = cell.enabled ? "pointer" : "default";
+    cell.background.input.cursor = cell.enabled || cell.memberLocked ? "pointer" : "default";
 
     const count = available <= 0 ? 0 : available;
     const shown = available !== 1;
     cell.quantityBg.visible = shown;
     cell.quantity.visible = shown;
     cell.quantity.setText(String(count));
+}
+
+function isMemberLocked(item) {
+    return item.member === true && !isMember() && !FREE_MEMBER_FURNITURE.includes(item.id);
 }
 
 function withDefault(ids = [], fallback) {

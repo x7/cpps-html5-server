@@ -7,10 +7,14 @@ import java.util.List;
 import java.util.Map;
 
 public class InventoryOperations {
-    public static List<Map<String, Integer>> getInventory(String schema, int userId) {
-        String sql = "SELECT item_id, type FROM inventory WHERE user_id = ? ORDER BY type, item_id";
+    public static List<Map<String, Object>> getInventory(String schema, int userId) {
+        String sql = """
+            SELECT inventory.item_id, inventory.type, COALESCE(items.member, FALSE) FROM inventory
+            LEFT JOIN items ON items.id = inventory.item_id
+            WHERE inventory.user_id = ? ORDER BY inventory.type, inventory.item_id
+            """;
 
-        return Query.getAll(schema, sql, row -> Map.of("id", row.getInt(1), "type", row.getInt(2)), userId);
+        return Query.getAll(schema, sql, row -> Map.of("id", row.getInt(1), "type", row.getInt(2), "member", row.getBoolean(3)), userId);
     }
 
     public static boolean hasItem(String schema, int userId, int itemId, int type) {

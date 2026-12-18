@@ -3,6 +3,7 @@ import levelData from "../../../gamedata/games/astrobarrier/levels.json";
 import { hideMessage, playSound, showEndScreen, showMessage, showScreen, updateHud } from "./astrobarrierHelper.js";
 import { recordMotion, restoreMotion, smoothMotion, getPathTicks, buildLevel, findTarget, hitTargets, overlaps, positionTarget, updateTargets } from "./astrobarrierTargets.js";
 import { fireShot, moveShip, moveShot, moveTurretShot, setupWeapons, stopShot, updateTurret } from "./astrobarrierWeapons.js";
+import { checkMember } from "../../../membership/membership.js";
 
 const MEMBER_LEVEL = 5;
 
@@ -258,7 +259,7 @@ function updateMessage(scene) {
     const { gameState } = scene;
     const enterPressed = isPressed(scene.keys.enter);
     if(gameState.message === "member") {
-        if(enterPressed) {
+        if(enterPressed && checkMember(scene, "game_astrobarrier")) {
             advanceLevel(scene);
         }
 
@@ -297,17 +298,13 @@ function updateIntro(scene) {
 }
 
 function checkLevelSkip(scene) {
-    if(isPressed(scene.keys.one)) {
-        jumpToLevel(scene, 10);
+    const keys = [scene.keys.one, scene.keys.two, scene.keys.three];
+    const pressed = keys.findIndex((key) => isPressed(key));
+    if(pressed < 0 || !checkMember(scene, "game_astrobarrier")) {
+        return;
     }
 
-    if(isPressed(scene.keys.two)) {
-        jumpToLevel(scene, 20);
-    }
-
-    if(isPressed(scene.keys.three)) {
-        jumpToLevel(scene, 30);
-    }
+    jumpToLevel(scene, (pressed + 1) * 10);
 }
 
 function playFrame(scene) {

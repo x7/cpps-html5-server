@@ -11,7 +11,7 @@ import org.awesome.websocket.packets.PacketTypes;
 public class LockIglooLayoutPacket extends IglooLayoutPacket {
     @Override
     protected boolean update(Packet packet) {
-        if(!(packet.data().get("locked") instanceof Boolean locked)) {
+        if(!(packet.data().get("locked") instanceof Boolean locked) || (!locked && !isMember(packet))) {
             return false;
         }
 

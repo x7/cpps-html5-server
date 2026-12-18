@@ -4,6 +4,7 @@ import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.
 import { showIglooLock, showIglooPanel, toggleIglooLock } from '../../../../../shared/game/igloo/iglooEditorHelper.js';
 import { openFurnitureGrid, openIglooGrid, startIglooEdit, stopIglooEdit, toggleFurnitureSelector } from './iglooEditorHelper.js';
 import { sendIglooLockPacket } from '../../../../network/packets/world/iglooPacket.js';
+import { checkMember } from '../../../../../shared/game/membership/membership.js';
 import { SCENE_CATALOG_FURNITURE, SCENE_CATALOG_IGLOO, SCENE_IGLOO_EDITOR, SCENE_INTERFACE_IGLOO_MUSIC } from '../../sceneNames.js';
 
 export class IglooEditorScene extends BaseScene {
@@ -180,10 +181,18 @@ export class IglooEditorScene extends BaseScene {
 		addButtonStates(iglooeditorEditorFurnitureListBtn, "iglooeditor/editorFurnitureListBtn");
 
 		iglooeditorEditorFurnitureListBtn.on("pointerup", () => {
+			if(!checkMember(this, "igloo")) {
+				return;
+			}
+
 			toggleFurnitureSelector(this);
 		});
 
 		iglooeditorEditorMusicBtn.on("pointerup", () => {
+			if(!checkMember(this, "general")) {
+				return;
+			}
+
 			this.sceneManager.launch(SCENE_INTERFACE_IGLOO_MUSIC);
 		});
 
