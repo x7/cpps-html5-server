@@ -37,7 +37,7 @@ public class ModernPuffleShop {
     public static void adopt(PenguinData penguin, int type, int subtype, String name) {
         int kind = subtype > 0 ? subtype : type;
         JsonNode puffle = PuffleCatalog.getPuffle(kind);
-        ErrorKey error = checkAdopt(penguin, type, puffle);
+        ErrorKey error = checkAdopt(penguin, type, subtype, puffle);
         if(error == null) {
             error = PuffleHelper.checkName(WORLD, name.trim());
         }
@@ -69,9 +69,10 @@ public class ModernPuffleShop {
         sendAdoptResponse(penguin, null, adopted[1], ModernPuffleOperations.getPuffle(penguin.getId(), adopted[0]));
     }
 
-    private static ErrorKey checkAdopt(PenguinData penguin, int type, JsonNode puffle) {
+    private static ErrorKey checkAdopt(PenguinData penguin, int type, int subtype, JsonNode puffle) {
         boolean locked = type == GOLD_TYPE || (type == RAINBOW_TYPE && !RainbowPuffleQuest.canAdopt(penguin));
-        if(puffle == null || locked) {
+        boolean wrongParent = subtype > 0 && puffle != null && puffle.path("parent").asInt(-1) != type;
+        if(puffle == null || locked || wrongParent) {
             return ErrorKey.ITEM_NOT_EXIST;
         }
 
