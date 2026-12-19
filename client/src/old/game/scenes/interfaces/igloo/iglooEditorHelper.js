@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { closeIglooEditor, openIglooEditor, showIglooPanel } from '../../../../../shared/game/igloo/iglooEditorHelper.js';
 import { closePrompt, showPrompt } from '../../prompt/promptHelper.js';
 import { sendGetFurnitureListPacket, sendUpdateIglooFurniturePacket, sendUpdateIglooPacket } from '../../../../network/packets/world/iglooPacket.js';
-import { getLayout, loadThen, queueFurnitureAssets } from '../../../../../shared/game/igloo/iglooFurniture.js';
+import { getLayout } from '../../../../../shared/game/igloo/iglooFurniture.js';
 import { placeFurniture, setFurnitureEditing } from '../../world/rooms/igloo/iglooFurnitureEdit.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_GRIDVIEW, SCENE_ROOM_IGLOO } from '../../sceneNames.js';
 import { setPufflesEditing } from '../../../puffles/puffleRoomHelper.js';
@@ -149,11 +149,7 @@ function askToChangeIgloo(scene, iglooId) {
 
 function addFurnitureById(scene, itemId) {
     const item = scene.furnitureList.find((other) => other.id === itemId);
-    const room = getIglooRoom(scene);
-    queueFurnitureAssets(room, [item]);
-    loadThen(room, () => {
-        placeFurniture(room, itemId, item.placement);
-    });
+    placeFurniture(getIglooRoom(scene), itemId, item.placement);
 }
 
 function setRoomEditing(scene, editing) {

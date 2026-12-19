@@ -120,7 +120,7 @@ function isSameItem(first, second) {
     return ["id", "x", "y", "rotation", "frame"].every((field) => first[field] === second[field]);
 }
 
-function getFurnitureDepth(placement, x, y) {
+export function getFurnitureDepth(placement, x, y) {
     if(placement === PLACEMENT.wall) {
         return getFlatDepth(WALL_DEPTH, x, y);
     }

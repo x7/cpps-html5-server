@@ -1,11 +1,17 @@
 import iglooTypes from '../../../../gamedata/world/iglooTypes.json';
 import { WALL_ROTATIONS, changeFurnitureArt, rotateFurniture, setFurnitureRotation } from '../../../../../../shared/game/igloo/furnitureArt.js';
 import { isFurnitureArea, isTrashArea } from '../../../../../../shared/game/igloo/iglooAreas.js';
-import { MAX_FURNITURE, PLACEMENT, addFurniture, liftFurniture, moveFurniture } from '../../../../../../shared/game/igloo/iglooFurniture.js';
+import { MAX_FURNITURE, PLACEMENT, addFurniture, getFurnitureDepth, liftFurniture, loadThen, moveFurniture, queueFurnitureAssets } from '../../../../../../shared/game/igloo/iglooFurniture.js';
+import { getBoxKey } from './iglooAssets.js';
 import { setFurnitureBoxOpen, showBoxIcon } from '../../../interfaces/igloo/iglooEditorHelper.js';
 import { SCENE_IGLOO_EDITOR } from '../../../sceneNames.js';
 
 const ROOM_MARGIN = 40;
+const ROOM_BOX_DROP = 60;
+const BOX_REGISTRATION = 1000;
+const BOX_FPS = 60;
+const BOX_SHOW_FRAME = "31";
+const BOX_LAST_FRAME = 59;
 const TRASH_SPOT = { x: 1420, y: 460 };
 const TRASH_TIME = 875;
 
@@ -44,17 +50,63 @@ export function placeFurniture(scene, id, placement) {
     }
 
     const type = iglooTypes[scene.igloo.type] ?? iglooTypes[1];
-    const { x, y } = placement === PLACEMENT.wall ? type.newWallItemSpot : type.newFloorItemSpot;
-    const rotation = placement === PLACEMENT.wall ? WALL_ROTATIONS.center : 1;
+    const spot = placement === PLACEMENT.wall ? type.newWallItemSpot : type.newFloorItemSpot;
+    const box = playLoadBox(scene, placement, spot);
 
-    // TODO: play the room/wall box animation when an item is added
-    const item = addFurniture(scene, { id, x, y, rotation, frame: 1, placement });
+    queueFurnitureAssets(scene, [{ id }]);
+    loadThen(scene, () => {
+        addPlacedFurniture(scene, id, placement, spot, box);
+    });
+}
+
+function addPlacedFurniture(scene, id, placement, spot, box) {
+    if(!scene.sys.isActive() || scene.furniture.length >= MAX_FURNITURE) {
+        return;
+    }
+
+    const rotation = placement === PLACEMENT.wall ? WALL_ROTATIONS.center : 1;
+    const item = addFurniture(scene, { id, x: spot.x, y: spot.y, rotation, frame: 1, placement });
     if(item == null) {
         return;
     }
 
     setFurnitureInput(scene, item, scene.furnitureEditing);
     scene.furnitureChanged = true;
+    item.container.alpha = box.landed ? 1 : 0;
+    box.placedItem = item;
+}
+
+function playLoadBox(scene, placement, { x, y }) {
+    const isWall = placement === PLACEMENT.wall;
+    const key = getBoxKey(isWall ? "wall" : "room");
+    const boxY = isWall ? y : y + ROOM_BOX_DROP;
+    const box = scene.add.sprite(x, boxY, key, "1");
+    box.setOrigin(BOX_REGISTRATION / box.width, BOX_REGISTRATION / box.height);
+    box.setDepth(getFurnitureDepth(isWall ? PLACEMENT.wall : PLACEMENT.room, x, boxY));
+    box.landed = false;
+    box.placedItem = null;
+
+    if(!scene.anims.exists(key)) {
+        scene.anims.create({ key, frames: scene.anims.generateFrameNames(key, { start: 1, end: BOX_LAST_FRAME }), frameRate: BOX_FPS });
+    }
+
+    box.on("animationupdate", (anim, frame) => {
+        if(frame.textureFrame !== BOX_SHOW_FRAME) {
+            return;
+        }
+
+        box.landed = true;
+        if(box.placedItem != null) {
+            box.placedItem.container.alpha = 1;
+        }
+    });
+    box.once("animationcomplete", () => {
+        box.landed = true;
+        box.destroy();
+    });
+    box.play(key);
+
+    return box;
 }
 
 function setFurnitureInput(scene, item, enabled) {

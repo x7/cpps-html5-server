@@ -11,6 +11,10 @@ const TOP_BAR_HIDDEN_Y = -186;
 const TOP_BAR_TWEEN = 300;
 const ITEM_FIELDS = { igloo: "building", location: "location", flooring: "flooring" };
 const ADD_IGLOO_PROMPT = "Are you sure you want to add an igloo? Your flooring and igloo furniture will be saved in your inventory.";
+const CHANGE_LOCATION_PROMPT = "Are you sure you want to move your igloo? Your flooring and igloo furniture will be saved in your inventory.";
+const REMOVE_IGLOO_PROMPT = "Are you sure you want to remove your igloo? Your flooring and igloo furniture will be saved in your inventory.";
+const INVISIBLE_BUILDINGS = { 1: 45, 2: 46, 3: 47, 4: 48, 5: 59, 6: 72, 7: 74, 8: 80 };
+const SAVED_INVISIBLE_BUILDING = 0;
 
 export function openEditor(scene) {
     const room = getEditRoom(scene);
@@ -42,7 +46,8 @@ export function saveIglooLayout(scene) {
     room.igloo = { ...room.igloo, furniture };
     scene.editStart = getEditKey(scene.editIgloo, furniture);
 
-    sendUpdateIglooLayoutPacket({ ...scene.editIgloo, furniture });
+    const building = isInvisibleBuilding(scene.editIgloo.building) ? SAVED_INVISIBLE_BUILDING : scene.editIgloo.building;
+    sendUpdateIglooLayoutPacket({ ...scene.editIgloo, building, furniture });
 }
 
 export function changeIgloo(scene, changes) {
@@ -52,24 +57,47 @@ export function changeIgloo(scene, changes) {
 }
 
 export function applyIglooItem(scene, entry) {
-    const field = ITEM_FIELDS[entry.type];
-    if(entry.type !== "igloo") {
-        changeIgloo(scene, { [field]: entry.id });
+    if(entry.type === "igloo") {
+        confirmIfFurnished(scene, ADD_IGLOO_PROMPT, () => replaceBuilding(scene, { building: entry.id }));
         return;
     }
 
-    if(!hasFurnitureOrFloor(scene)) {
-        changeIgloo(scene, { building: entry.id });
+    if(entry.type === "location" && isInvisibleBuilding(scene.editIgloo.building)) {
+        confirmIfFurnished(scene, CHANGE_LOCATION_PROMPT, () => replaceBuilding(scene, { location: entry.id, building: INVISIBLE_BUILDINGS[entry.id] }));
+        return;
+    }
+
+    changeIgloo(scene, { [ITEM_FIELDS[entry.type]]: entry.id });
+}
+
+export function useSpecialItem(scene, entry) {
+    if(entry.type === "flooring") {
+        changeIgloo(scene, { flooring: 0 });
         return;
     }
 
     scene.sceneManager.launch(SCENE_GAME_PROMPT, {
-        message: ADD_IGLOO_PROMPT,
-        onConfirm: () => {
-            showIglooFurniture(getEditRoom(scene), []);
-            changeIgloo(scene, { building: entry.id, flooring: 0 });
-        }
+        message: REMOVE_IGLOO_PROMPT,
+        onConfirm: () => replaceBuilding(scene, { building: INVISIBLE_BUILDINGS[scene.editIgloo.location] })
     });
+}
+
+function confirmIfFurnished(scene, message, onConfirm) {
+    if(!hasFurnitureOrFloor(scene)) {
+        onConfirm();
+        return;
+    }
+
+    scene.sceneManager.launch(SCENE_GAME_PROMPT, { message, onConfirm });
+}
+
+function replaceBuilding(scene, changes) {
+    showIglooFurniture(getEditRoom(scene), []);
+    changeIgloo(scene, { ...changes, flooring: 0 });
+}
+
+function isInvisibleBuilding(building) {
+    return Object.values(INVISIBLE_BUILDINGS).includes(building);
 }
 
 function hasFurnitureOrFloor(scene) {

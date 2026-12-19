@@ -37,7 +37,6 @@ export const PACKET_BUY_IGLOO_ITEM = "buy_igloo_item";
 export const PACKET_GET_IGLOO_LAYOUTS = "get_igloo_layouts";
 export const PACKET_UPDATE_IGLOO_LAYOUT = "update_igloo_layout";
 export const PACKET_ADD_IGLOO_LAYOUT = "add_igloo_layout";
-export const PACKET_REMOVE_IGLOO_LAYOUT = "remove_igloo_layout";
 export const PACKET_ACTIVATE_IGLOO_LAYOUT = "activate_igloo_layout";
 export const PACKET_LOCK_IGLOO_LAYOUT = "lock_igloo_layout";
 export const PACKET_GET_IGLOO_LIST = "get_igloo_list";

@@ -3,6 +3,7 @@ import { queueFurnitureAssets } from '../../../../../../shared/game/igloo/iglooF
 import iglooTypes from '../../../../gamedata/world/iglooTypes.json';
 
 const IGLOO_PATH = "assets/world/rooms/igloo";
+const LOAD_BOXES = ["room", "wall"];
 
 export function queueIglooAssets(scene, igloo) {
     const { type, music, furniture, flooring } = igloo;
@@ -10,6 +11,9 @@ export function queueIglooAssets(scene, igloo) {
     loadAsset(scene, ASSET_TYPES.MULTIATLAS, getFloorKey(type), `types/${type}_floor.json`);
     loadAsset(scene, ASSET_TYPES.IMAGE, getBlockKey(type), `types/${type}_block.png`);
     loadAsset(scene, ASSET_TYPES.IMAGE, getAreasKey(type), `types/${type}_areas.png`);
+    for(const box of LOAD_BOXES) {
+        loadAsset(scene, ASSET_TYPES.MULTIATLAS, getBoxKey(box), `box/${box}.json`);
+    }
 
     if(flooring > 0) {
         const frame = getFloorFrame(type);
@@ -49,6 +53,10 @@ export function getFlooringKey(flooring, frame) {
 
 export function getFloorFrame(type) {
     return (iglooTypes[type] ?? iglooTypes[1]).floorFrame;
+}
+
+export function getBoxKey(box) {
+    return `igloo_box_${box}`;
 }
 
 export function getMusicKey(music) {

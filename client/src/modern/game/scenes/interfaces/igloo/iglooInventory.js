@@ -4,6 +4,7 @@ import { setIglooFrame } from "../../../../../shared/game/igloo/iglooEditorHelpe
 import { useDisplayInputOrder } from "../../../../../shared/game/scenes/inputOrderHelper";
 import { setIglooIcon } from "./iglooIcons";
 import { beginInventoryDrag } from "./iglooDrag";
+import { useSpecialItem } from "./iglooEditorHelper";
 import { getEditRoom } from "./iglooEditorRoom";
 import { isMember, showMembersOnly } from "../../../../../shared/game/membership/membership.js";
 
@@ -20,6 +21,7 @@ const BUY_MORE_LABEL = { x: 192, y: 85 };
 const DEFAULT_BUILDING = 1;
 const DEFAULT_LOCATION = 1;
 const NO_FLOORING = 0;
+const IGLOO_REMOVAL = 0;
 
 const FURNITURE_TYPES = { 1: "furniture_room", 2: "furniture_wall", 3: "furniture_room", 4: "furniture_pet" };
 const FREE_MEMBER_FURNITURE = [43, 76, 78, 97];
@@ -94,7 +96,12 @@ export function setIglooInventory(scene, packet) {
 
     add("location", withDefault(packet.locations, DEFAULT_LOCATION));
     add("igloo", withDefault(packet.igloos, DEFAULT_BUILDING));
-    add("flooring", withDefault(packet.floors, NO_FLOORING));
+    add("flooring", packet.floors ?? []);
+    items.push(createSpecialItem("igloo", IGLOO_REMOVAL));
+    if(packet.floors?.length > 0) {
+        items.push(createSpecialItem("flooring", NO_FLOORING));
+    }
+
     for(const [order, item] of (packet.furniture ?? []).entries()) {
         items.push({ type: "furniture", id: item.id, order, total: item.quantity, used: 0, sort: item.sort, placement: item.placement, member: item.member, typeValue: FURNITURE_TYPES[item.sort] ?? "furniture_room" });
     }
@@ -102,6 +109,10 @@ export function setIglooInventory(scene, packet) {
     items.sort(compareItems);
     scene.inventory = items;
     selectInventoryTab(scene, scene.inventoryTab);
+}
+
+function createSpecialItem(type, id) {
+    return { type, id, order: -1, total: 1, used: 0, typeValue: type, special: true };
 }
 
 export function selectInventoryTab(scene, index) {
@@ -246,9 +257,16 @@ function createCell(scene, strip) {
             return;
         }
 
-        if(cell.enabled && cell.item != null) {
-            beginInventoryDrag(scene, cell.item, pointer);
+        if(!cell.enabled || cell.item == null) {
+            return;
         }
+
+        if(cell.item.special) {
+            useSpecialItem(scene, cell.item);
+            return;
+        }
+
+        beginInventoryDrag(scene, cell.item, pointer);
     });
 
     return Object.assign(cell, { background, icon, disabled, quantityBg: quantityBackground, quantity, item: null, enabled: false });

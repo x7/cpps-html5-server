@@ -16,6 +16,7 @@ import java.util.Set;
 @PacketInfo(packetType = PacketTypes.UPDATE_IGLOO_LAYOUT)
 public class UpdateIglooLayoutPacket extends IglooLayoutPacket {
     private static final Set<Integer> MUSIC = Set.of(0, 3, 8, 28, 55, 56, 57, 58, 101, 222, 242, 342, 351, 506, 596);
+    private static final int NO_BUILDING = 0;
     private static final Map<String, String> ITEM_TYPES = Map.of("building", "igloo", "location", "location", "flooring", "floor");
     private static final Map<String, Integer> DEFAULT_ITEMS = Map.of(
         "building", IglooLayoutOperations.DEFAULT_BUILDING,
@@ -46,6 +47,10 @@ public class UpdateIglooLayoutPacket extends IglooLayoutPacket {
     }
 
     private boolean isOwned(Packet packet, String part, int itemId) {
+        if(part.equals("building") && itemId == NO_BUILDING) {
+            return true;
+        }
+
         return DEFAULT_ITEMS.get(part) == itemId || IglooInventoryOperations.getOwnedIds(packet.schema(), packet.userId(), ITEM_TYPES.get(part)).contains(itemId);
     }
 }

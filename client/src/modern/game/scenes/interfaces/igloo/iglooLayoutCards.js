@@ -1,5 +1,4 @@
-import { showIglooPanel } from "../../../../../shared/game/igloo/iglooEditorHelper";
-import { sendAddIglooLayoutPacket, sendRemoveIglooLayoutPacket } from "../../../../network/packets/world/iglooPacket";
+import { sendAddIglooLayoutPacket } from "../../../../network/packets/world/iglooPacket";
 import { createIglooPreview } from "../../world/rooms/igloo/iglooPreview.js";
 import { checkMember } from "../../../../../shared/game/membership/membership.js";
 
@@ -9,7 +8,6 @@ const LABEL_Y = 228;
 const THUMBNAIL_SCALE = 0.2;
 
 const CARD_TEXT = { fontFamily: "cpBurbankSmallBold", fontSize: "24px", color: "#1f5380", align: "center" };
-const DELETE_TEXT = { ...CARD_TEXT, color: "#ffffff", wordWrap: { width: 280 } };
 
 export function createLayoutCard(scene, layout, x, onSelect) {
     const card = createCard(scene, x);
@@ -19,10 +17,7 @@ export function createLayoutCard(scene, layout, x, onSelect) {
     const thumbnail = createThumbnail(scene, card, layout);
     card.addAt(thumbnail, card.getIndex(card.thumbnailFrame));
 
-    const label = addCardText(scene, card, LABEL_Y, layout.active ? "Current Igloo" : `Igloo ${layout.slot}`, CARD_TEXT);
-    if(!layout.active) {
-        addDeleteButton(scene, card, [thumbnail, card.thumbnailFrame, label]);
-    }
+    addCardText(scene, card, LABEL_Y, layout.active ? "Current Igloo" : `Igloo ${layout.slot}`, CARD_TEXT);
 
     return card;
 }
@@ -45,11 +40,6 @@ export function createAddCard(scene, x) {
 }
 
 export function setCardSelected(card, selected) {
-    if(card.deleting) {
-        card.background.setFrame("iglooeditor16/layoutCardDelete");
-        return;
-    }
-
     card.background.setFrame(selected ? "iglooeditor16/layoutCardSelected" : "iglooeditor16/layoutCardUnselected");
 }
 
@@ -81,27 +71,6 @@ function createThumbnail(scene, card, layout) {
     thumbnail.y -= card.y;
 
     return thumbnail;
-}
-
-function addDeleteButton(scene, card, hiddenParts) {
-    const prompt = scene.add.container(0, 0);
-    addCardText(scene, prompt, 80, "Delete this igloo?", DELETE_TEXT);
-    prompt.add(createTextButton(scene, 68, 140, "Delete", () => {
-        sendRemoveIglooLayoutPacket(card.layoutId);
-    }));
-    showIglooPanel(prompt, false);
-
-    const deleteButton = addHoverButton(scene, 275, 12, "removeIglooButton", () => {
-        card.deleting = !card.deleting;
-        showIglooPanel(prompt, card.deleting);
-        for(const part of hiddenParts) {
-            part.visible = !card.deleting;
-        }
-
-        setCardSelected(card, card.layoutId === scene.selectedLayout);
-    });
-
-    card.add([prompt, deleteButton]);
 }
 
 function addCardText(scene, parent, y, text, style) {

@@ -1,6 +1,6 @@
 import { getSceneManager } from "../../../main";
 import { ClientPenguin } from "../../../game/penguin/clientPenguin";
-import { PACKET_ACTIVATE_IGLOO_LAYOUT, PACKET_ADD_IGLOO_LAYOUT, PACKET_BUY_IGLOO_ITEM, PACKET_GET_FURNITURE_LIST, PACKET_GET_IGLOO_LAYOUTS, PACKET_GET_IGLOO_LIST, PACKET_LOCK_IGLOO_LAYOUT, PACKET_REMOVE_IGLOO_LAYOUT, PACKET_UPDATE_IGLOO_LAYOUT } from "../../packetTypes";
+import { PACKET_ACTIVATE_IGLOO_LAYOUT, PACKET_ADD_IGLOO_LAYOUT, PACKET_BUY_IGLOO_ITEM, PACKET_GET_FURNITURE_LIST, PACKET_GET_IGLOO_LAYOUTS, PACKET_GET_IGLOO_LIST, PACKET_LOCK_IGLOO_LAYOUT, PACKET_UPDATE_IGLOO_LAYOUT } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 import { SCENE_IGLOO_EDITOR, SCENE_INTERFACE_IGLOO_MAP, SCENE_ROOM_IGLOO } from "../../../game/scenes/sceneNames";
 import { getIglooRoom } from "../../../../shared/game/igloo/iglooHelper";
@@ -35,10 +35,6 @@ export function sendUpdateIglooLayoutPacket(layout) {
 
 export function sendAddIglooLayoutPacket() {
     sendGatewayPacket(PACKET_ADD_IGLOO_LAYOUT);
-}
-
-export function sendRemoveIglooLayoutPacket(layoutId) {
-    sendGatewayPacket(PACKET_REMOVE_IGLOO_LAYOUT, { "layout_id": layoutId });
 }
 
 export function sendActivateIglooLayoutPacket(layoutId) {
