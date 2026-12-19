@@ -1,6 +1,7 @@
 import { StampBookScene } from "../../../../../shared/game/scenes/stampbook/stampbook.js";
-import { loadStampBook } from "../../../../network/packets/penguin/stampPacket.js";
-import { showFeatureNotAdded } from "../../error/errorHelper.js";
+import { loadStampBook, sendSetStampbookCoverPacket } from "../../../../network/packets/penguin/stampPacket.js";
+import { displayError } from "../../error/errorHelper.js";
+import { MAX_STAMPBOOK_COVER_ITEMS } from "../../error/errorTypes.js";
 import { SCENE_INTERFACE_STAMP_BOOK } from "../../sceneNames.js";
 import stampsData from "../../../gamedata/interfaces/stamps.json";
 
@@ -32,7 +33,11 @@ export class InterfaceStampBookScene extends StampBookScene {
         loadStampBook(this);
     }
 
-    editCover() {
-        showFeatureNotAdded();
+    saveCover(cover) {
+        sendSetStampbookCoverPacket(cover);
+    }
+
+    showCoverLimit(max) {
+        displayError({ key: MAX_STAMPBOOK_COVER_ITEMS, replacements: { "%number%": `${max}` } });
     }
 }

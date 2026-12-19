@@ -25,4 +25,21 @@ public class StampModal {
         TableSetup.run(connection, sql);
         Logger.log(LogType.DATABASE, "Table 'stamps' is ready");
     }
+
+    @DatabaseInit(order = 4)
+    public static void createStampbookCoversTable(Connection connection) throws SQLException {
+        String sql = """
+            CREATE TABLE IF NOT EXISTS stampbook_covers (
+                user_id INTEGER PRIMARY KEY REFERENCES penguins(id) ON DELETE CASCADE,
+                colour SMALLINT NOT NULL DEFAULT 1,
+                highlight SMALLINT NOT NULL DEFAULT 1,
+                pattern SMALLINT NOT NULL DEFAULT 0,
+                clasp SMALLINT NOT NULL DEFAULT 1,
+                items JSONB NOT NULL DEFAULT '[]'
+            );
+        """;
+
+        TableSetup.run(connection, sql);
+        Logger.log(LogType.DATABASE, "Table 'stampbook_covers' is ready");
+    }
 }

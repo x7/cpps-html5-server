@@ -44,3 +44,7 @@ export const NOT_ENOUGH_COINS = "not_enough_coins";
 export const PUFFLE_LIMIT_M = "puffle_limit_m";
 export const PUFFLE_LIMIT_NM = "puffle_limit_nm";
 // Puffle errors end here
+
+// Stampbook errors start here
+export const MAX_STAMPBOOK_COVER_ITEMS = "max_stampbook_cover_items";
+// Stampbook errors end here

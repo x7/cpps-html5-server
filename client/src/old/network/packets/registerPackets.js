@@ -20,7 +20,7 @@ import { receiveUpdateClothingPacket } from "./penguin/updateClothingPacket.js";
 import { receiveInventoryPacket } from "./penguin/inventoryPacket.js";
 import { receiveBuyItemPacket } from "./penguin/buyItemPacket.js";
 import { receivePlayerPacket } from "./penguin/playerPacket.js";
-import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
+import { receiveRecentStampsPacket, receiveStampbookCoverPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
 import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "./penguin/mailPacket.js";
 import { receiveAdoptPufflePacket, receiveBuyPuffleCareItemPacket, receivePuffleMovePacket, receivePuffleUpdatePacket } from "./penguin/pufflePacket.js";
 import { receiveGetWaddlesPacket, receiveJoinWaddlePacket, receiveCardFirePacket, receiveCardWaterPacket, receiveCardJitsuPacket, receiveCardMatchPacket, receiveGetNinjaPacket, receiveSledMovePacket, receiveSledStartPacket, receiveStartWaddlePacket, receiveUpdateWaddlePacket } from "./world/waddlePacket.js";
@@ -53,6 +53,7 @@ const USER_PACKETS = {
     "stamp_earned": receiveStampEarnedPacket,
     "stamps": receiveStampsPacket,
     "recent_stamps": receiveRecentStampsPacket,
+    "stampbook_cover": receiveStampbookCoverPacket,
     "mail": receiveMailPacket,
     "receive_mail": receiveNewMailPacket,
     "send_mail": receiveSendMailPacket,

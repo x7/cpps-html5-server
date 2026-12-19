@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { BaseScene } from '../baseScene.js';
 import { ASSET_TYPES } from '../../assets/assetTypes.js';
 import { addButtonStates } from '../buttonHelper.js';
@@ -5,6 +6,8 @@ import { CONTENTS_PAGE, clickStartCurl, createCoverText, createStampLists, nextP
 import { createBook } from './stampCounts.js';
 import { closeRecentStamps, pageRecentList } from './recentStamps.js';
 import { createPolaroids } from './polaroidHelper.js';
+import { DEFAULT_COVER, loadCoverArt } from './stampbookCover.js';
+import { createCoverEditor, enterEditMode } from './coverEditor.js';
 
 export class StampBookScene extends BaseScene {
 	constructor(sceneKey, look) {
@@ -34,6 +37,23 @@ export class StampBookScene extends BaseScene {
 			paths: ["assets/interfaces/stampbook/recent.json"]
 		});
 
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "stampbookCover",
+			paths: ["/shared/assets/interfaces/stampbook/cover.json"]
+		});
+
+		loadCoverArt(this, DEFAULT_COVER);
+		if(this.editable) {
+			this.assetManager.load({
+				scene: this,
+				type: ASSET_TYPES.MULTIATLAS,
+				name: "stampbookEdit",
+				paths: ["assets/interfaces/stampbook/coverEdit.json"]
+			});
+		}
+
 		for(const font of this.look.fonts) {
 			this.assetManager.load({
 				scene: this,
@@ -62,8 +82,7 @@ export class StampBookScene extends BaseScene {
 		const cover = this.add.container(0, 0);
 
 		// coverColour
-		const coverColour = this.add.image(94, 135, "stampbook", "stampbook/coverColour");
-		coverColour.setOrigin(0, 0);
+		const coverColour = this.add.image(80.2, 120.4, "stampbookCover_1", "cover/1");
 		cover.add(coverColour);
 
 		// coverClasp
@@ -72,20 +91,24 @@ export class StampBookScene extends BaseScene {
 		cover.add(coverClasp);
 
 		// coverClaspIcon
-		const coverClaspIcon = this.add.image(1308, 486, "stampbook", "stampbook/coverClaspIcon");
-		coverClaspIcon.setOrigin(0, 0);
+		const coverClaspIcon = this.add.image(1281, 462.2, "stampbookCover", "clasp/1");
 		cover.add(coverClaspIcon);
+
+		// coverClaspShade
+		const coverClaspShade = this.add.image(1281, 462.2, "stampbookCover", "claspShade/1");
+		coverClaspShade.setBlendMode(Phaser.BlendModes.MULTIPLY);
+		cover.add(coverClaspShade);
 
 		// coverText
 		createCoverText(this, cover, this.username);
 
-		// coverClaspHighlight
-		const coverClaspHighlight = this.add.image(1254, 446, "stampbook", "stampbook/coverClaspHighlight");
-		coverClaspHighlight.setOrigin(0, 0);
-		cover.add(coverClaspHighlight);
+		// coverHighlight
+		const coverHighlight = this.add.image(1249, 446.4, "stampbookCover", "highlight/1");
+		coverHighlight.setBlendMode(Phaser.BlendModes.MULTIPLY);
+		cover.add(coverHighlight);
 
 		// coverWordmark
-		const coverWordmark = this.add.image(1106, 669, "stampbook", "stampbook/coverWordmark");
+		const coverWordmark = this.add.zone(1106, 669, 228, 151);
 		coverWordmark.setOrigin(0, 0);
 		cover.add(coverWordmark);
 
@@ -99,6 +122,10 @@ export class StampBookScene extends BaseScene {
 		coverEdit.setOrigin(0, 0);
 		coverEdit.visible = this.editable;
 		cover.add(coverEdit);
+
+		// coverItemLayer
+		const coverItemLayer = this.add.container(0, 0);
+		cover.add(coverItemLayer);
 
 		// inside
 		const inside = this.add.container(0, 0);
@@ -363,6 +390,17 @@ export class StampBookScene extends BaseScene {
 		descBox.add(descText);
 
 		this.cover = cover;
+		this.coverColour = coverColour;
+		this.coverClasp = coverClasp;
+		this.coverClaspIcon = coverClaspIcon;
+		this.coverClaspShade = coverClaspShade;
+		this.coverHighlight = coverHighlight;
+		this.coverWordmark = coverWordmark;
+		this.coverClose = coverClose;
+		this.coverEdit = coverEdit;
+		this.coverItemLayer = coverItemLayer;
+		this.coverItems = [];
+		this.savedCover = DEFAULT_COVER;
 		this.inside = inside;
 		this.insidePage = insidePage;
 		this.startCurl = startCurl;
@@ -449,7 +487,7 @@ export class StampBookScene extends BaseScene {
 		});
 
 		coverEdit.on("pointerup", () => {
-			this.editCover();
+			enterEditMode(this.coverEditor);
 		});
 
 		startCurl.on("pointerup", () => {
@@ -498,6 +536,10 @@ export class StampBookScene extends BaseScene {
 		// All interactive events end here
 
 		createPolaroids(this, [stampsPolaroid1, stampsPolaroid2, stampsPolaroid3]);
+		if(this.editable) {
+			this.coverEditor = createCoverEditor(this, (savedCover) => this.saveCover(savedCover));
+		}
+
 		showCover(this);
 		this.loadStamps();
 		this.sceneManager.sendToTop(this.sceneKey);

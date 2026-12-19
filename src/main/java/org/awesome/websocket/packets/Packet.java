@@ -38,6 +38,12 @@ public record Packet(PlayerPrincipal player, Map<String, Object> data) {
         return PenguinOperations.getPenguinByUsername(schema(), username());
     }
 
+    public boolean isMember() {
+        PenguinData penguin = findPenguin();
+
+        return penguin != null && penguin.isMember();
+    }
+
     public Integer getNumber(String key) {
         return data.get(key) instanceof Number number ? number.intValue() : null;
     }

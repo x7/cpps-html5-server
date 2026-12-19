@@ -27,6 +27,8 @@ public enum PacketTypes {
     GET_PLAYER("get_player"),
     GET_STAMPS("get_stamps"),
     GET_RECENT_STAMPS("get_recent_stamps"),
+    GET_STAMPBOOK_COVER("get_stampbook_cover"),
+    SET_STAMPBOOK_COVER("set_stampbook_cover"),
     GET_MAIL("get_mail"),
     SEND_MAIL("send_mail"),
     DELETE_MAIL("delete_mail"),

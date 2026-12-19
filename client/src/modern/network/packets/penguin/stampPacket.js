@@ -5,10 +5,11 @@ import { SCENE_INTERFACE, SCENE_INTERFACE_STAMP_BOOK } from "../../../game/scene
 import { isSameUsername } from "../../../../shared/game/penguin/displayNames.js";
 import { showRecentStamps } from "../../../../shared/game/scenes/stampbook/recentStamps.js";
 import { setOwnedStamps } from "../../../../shared/game/scenes/stampbook/stampbookHelper.js";
+import { setCover } from "../../../../shared/game/scenes/stampbook/stampbookCover.js";
 import { findStamp } from "../../../../shared/game/scenes/stampbook/stampCounts.js";
 import { queueStampEarned } from "../../../../shared/game/scenes/stampbook/stampEarnedHelper.js";
 import stampsData from "../../../game/gamedata/interfaces/stamps.json";
-import { PACKET_GET_RECENT_STAMPS, PACKET_GET_STAMPS } from "../../packetTypes";
+import { PACKET_GET_RECENT_STAMPS, PACKET_GET_STAMPBOOK_COVER, PACKET_GET_STAMPS, PACKET_SET_STAMPBOOK_COVER } from "../../packetTypes";
 import { parsePacket, sendGatewayPacket } from "../packetUtil";
 
 export function sendGetStampsPacket(username) {
@@ -17,6 +18,24 @@ export function sendGetStampsPacket(username) {
 
 export function sendGetRecentStampsPacket() {
     sendGatewayPacket(PACKET_GET_RECENT_STAMPS);
+}
+
+export function sendGetStampbookCoverPacket(username) {
+    sendGatewayPacket(PACKET_GET_STAMPBOOK_COVER, { "target": username });
+}
+
+export function sendSetStampbookCoverPacket(cover) {
+    sendGatewayPacket(PACKET_SET_STAMPBOOK_COVER, cover);
+}
+
+export function receiveStampbookCoverPacket(response) {
+    const packet = parsePacket(response.body);
+    const book = getOpenScene(SCENE_INTERFACE_STAMP_BOOK);
+    if(book == null || book.editing || !isSameUsername(book.username, packet.username)) {
+        return;
+    }
+
+    setCover(book, packet);
 }
 
 export function receiveStampEarnedPacket(response) {
@@ -55,6 +74,7 @@ export function receiveRecentStampsPacket(response) {
 export function loadStampBook(scene) {
     const client = ClientPenguin.getClient();
     scene.polaroidTint = getColorTint(client.getColor());
+    sendGetStampbookCoverPacket(scene.username);
     if(!isSameUsername(scene.username, client.getUsername())) {
         setOwnedStamps(scene, []);
         sendGetStampsPacket(scene.username);

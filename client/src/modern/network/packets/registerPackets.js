@@ -24,7 +24,7 @@ import { receiveInventoryPacket } from "./penguin/inventoryPacket.js";
 import { receiveBuyItemPacket } from "./penguin/buyItemPacket.js";
 import { receiveBuyCardsPacket } from "./penguin/buyCardsPacket.js";
 import { receiveNewspaperPacket } from "./penguin/newspaperPacket.js";
-import { receiveRecentStampsPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
+import { receiveRecentStampsPacket, receiveStampbookCoverPacket, receiveStampEarnedPacket, receiveStampsPacket } from "./penguin/stampPacket.js";
 import { receiveMailPacket, receiveNewMailPacket, receiveSendMailPacket } from "./penguin/mailPacket.js";
 import { receiveFindBuddyPacket, receiveFindPlayerPacket, receiveFriendAddPacket, receiveFriendErrorPacket, receiveFriendOnlinePacket, receiveFriendRemovePacket, receiveFriendRequestPacket, receiveFriendsPacket, receiveIgnoreUpdatePacket, receiveModeratorPlayerPacket } from "./friends/friendPacket.js";
 import { IGLOO_QUEUES } from "./world/iglooPacket.js";
@@ -62,6 +62,7 @@ const USER_PACKETS = {
     "stamp_earned": receiveStampEarnedPacket,
     "stamps": receiveStampsPacket,
     "recent_stamps": receiveRecentStampsPacket,
+    "stampbook_cover": receiveStampbookCoverPacket,
     "mail": receiveMailPacket,
     "receive_mail": receiveNewMailPacket,
     "send_mail": receiveSendMailPacket,

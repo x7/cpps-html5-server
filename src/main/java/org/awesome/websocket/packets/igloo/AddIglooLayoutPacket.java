@@ -11,6 +11,6 @@ import org.awesome.websocket.packets.PacketTypes;
 public class AddIglooLayoutPacket extends IglooLayoutPacket {
     @Override
     protected boolean update(Packet packet) {
-        return isMember(packet) && IglooLayoutOperations.addLayout(packet.schema(), packet.userId());
+        return packet.isMember() && IglooLayoutOperations.addLayout(packet.schema(), packet.userId());
     }
 }
