@@ -16,6 +16,7 @@ export class ClientPenguin extends Penguin {
         this.epfMedals = 0;
         this.epfCareerMedals = 0;
         this.epfAgent = false;
+        this.elitePuffleWhistle = false;
         this.age = 0;
         this.moderator = false;
         this.usernameVerified = true;
@@ -132,6 +133,14 @@ export class ClientPenguin extends Penguin {
 
     setEpfAgent(agent) {
         this.epfAgent = agent;
+    }
+
+    hasElitePuffleWhistle() {
+        return this.elitePuffleWhistle;
+    }
+
+    setElitePuffleWhistle(owned) {
+        this.elitePuffleWhistle = owned;
     }
 
     getServerName() {

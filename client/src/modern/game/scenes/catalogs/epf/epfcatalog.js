@@ -16,6 +16,11 @@ export class EpfCatalogScene extends BaseScene {
 		super(SCENE_CATALOG_EPF);
 	}
 
+	init(data = {}) {
+		super.init(data);
+		this.onClose = data.onClose;
+	}
+
 	preloadContent() {
 		this.assetManager.load({
 			scene: this,
@@ -104,7 +109,11 @@ export class EpfCatalogScene extends BaseScene {
 		});
 
 		epfClose.on("pointerup", () => {
+			const onClose = this.onClose;
 			this.sceneManager.stop(SCENE_CATALOG_EPF);
+			if(onClose) {
+				onClose();
+			}
 		});
 
 		for(let i = 0; i < epfTabs.length; i++) {

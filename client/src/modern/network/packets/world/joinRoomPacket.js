@@ -11,6 +11,7 @@ import { getSceneManager } from "../../../main.js";
 import { displayError } from "../../../game/scenes/error/errorHelper.js";
 import { saveRoomPenguin } from "../../../../shared/game/login/savedPenguins.js";
 import { getRoomScene } from "../../../../shared/game/igloo/iglooHelper.js";
+import { closeEpfPhone } from "../../../game/scenes/interfaces/epfphone/epfphoneHelper.js";
 
 let afterRoomJoin = null;
 let joiningRoom = null;
@@ -45,6 +46,8 @@ export function receiveJoinRoomPacket(response) {
     penguin.setCoins(roomData.coins);
     penguin.setEpfMedals(roomData.epfMedals, roomData.epfCareerMedals);
     penguin.setEpfAgent(roomData.epfAgent);
+    penguin.setElitePuffleWhistle(roomData.elitePuffleWhistle);
+    closeEpfPhone();
     refreshEpfPhoneIcon();
     penguin.setUsernameVerified(roomData.penguin.usernameVerified);
     penguin.setPuffle(roomData.puffle);

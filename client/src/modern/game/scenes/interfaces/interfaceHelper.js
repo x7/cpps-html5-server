@@ -9,7 +9,7 @@ import { isEmoteChord } from "../../../../shared/game/inputs/emoteChord.js";
 import { bounceIcons } from "../../../../shared/game/scenes/mail/mailHelper.js";
 import { getDisplayName } from "../../../../shared/game/penguin/displayNames.js";
 import { getSceneManager } from "../../../main.js";
-import { SCENE_INTERFACE } from "../sceneNames.js";
+import { SCENE_INTERFACE, SCENE_INTERFACE_EPF_PHONE } from "../sceneNames.js";
 
 export function sendChatMessage(chatInput) {
     const message = chatInput.node.value;
@@ -278,11 +278,13 @@ export function showNewMail(scene, count, bounce) {
     }
 }
 
-export function refreshEpfPhoneIcon() {
+export function refreshEpfPhoneIcon(phoneOpen = getSceneManager().isActive(SCENE_INTERFACE_EPF_PHONE)) {
     const icon = getSceneManager().get(SCENE_INTERFACE)?.interface_epfPhone;
     if(icon == null || !icon.active) {
         return;
     }
 
-    icon.visible = ClientPenguin.getClient().isEpfAgent();
+    icon.setFrame("epfphone/icon");
+    icon.setPosition(50, 699);
+    icon.visible = ClientPenguin.getClient().isEpfAgent() && !phoneOpen;
 }

@@ -3,6 +3,7 @@ import { addHint } from "../hintHelper";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene";
 import { checkSafeChat, handleEmojiShortcut, moveSnowballCrosshair, refreshEpfPhoneIcon, sendChatMessage, showNewMail, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
 import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper";
+import { openEpfPhone } from "./epfphone/epfphoneHelper";
 import { getUnreadMail } from "../../../network/packets/penguin/mailPacket";
 import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
@@ -620,7 +621,6 @@ export class InterfaceScene extends BaseScene {
 			this.sceneManager.launch(SCENE_INTERFACE_SAFETY_QUIZ);
 		});
 		
-		// TODO: open the spy phone once phone.swf is ported
 		addButtonStates(interfaceEpfPhone, "epfphone/icon");
 		interfaceEpfPhone.on("pointerover", () => {
 			interfaceEpfPhone.setPosition(41, 690);
@@ -628,6 +628,12 @@ export class InterfaceScene extends BaseScene {
 
 		interfaceEpfPhone.on("pointerout", () => {
 			interfaceEpfPhone.setPosition(50, 699);
+		});
+
+		interfaceEpfPhone.on("pointerdown", () => {
+			interfaceEpfPhone.setFrame("epfphone/icon");
+			interfaceEpfPhone.setPosition(50, 699);
+			openEpfPhone(this);
 		});
 
 		interfaceCrosshair.on("pointerdown", () => {
