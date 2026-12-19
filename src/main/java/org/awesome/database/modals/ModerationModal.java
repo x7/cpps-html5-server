@@ -70,12 +70,25 @@ public class ModerationModal {
                 username TEXT PRIMARY KEY,
                 warnings INTEGER NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS reports (
+                id SERIAL PRIMARY KEY,
+                reporter TEXT NOT NULL,
+                target_id INTEGER NOT NULL REFERENCES penguins(id) ON DELETE CASCADE,
+                reason INTEGER NOT NULL,
+                server TEXT NOT NULL DEFAULT '',
+                room TEXT NOT NULL DEFAULT '',
+                handled_by TEXT,
+                handled_at TIMESTAMPTZ,
+                created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            );
+            CREATE INDEX IF NOT EXISTS reports_open ON reports (id) WHERE handled_at IS NULL;
         """;
 
         TableSetup.run(connection, sql);
 
         createFirstAdmin(connection);
-        Logger.log(LogType.DATABASE, "Tables 'moderators', 'bans', 'login_history', 'chat_log', 'moderation_log' and 'chat_warnings' are ready.");
+        Logger.log(LogType.DATABASE, "Tables 'moderators', 'bans', 'login_history', 'chat_log', 'moderation_log', 'chat_warnings' and 'reports' are ready.");
     }
 
     private static void createFirstAdmin(Connection connection) throws SQLException {

@@ -64,6 +64,17 @@ export function getBanTimeLeft(ban) {
     return `${Math.round(hours / 24)}d left`;
 }
 
+export const REPORT_REASONS = [
+    "Swearing",
+    "Sexual language",
+    "Racial words",
+    "Phone or street address",
+    "Email address",
+    "Real name",
+    "Name calling",
+    "Bad penguin name"
+];
+
 export const CHAT_STATUS = {
     sent: "Sent",
     blocked: "Blocked",
@@ -80,6 +91,7 @@ export const LOG_ACTIONS = [
     { key: "deny username", label: "Names denied" },
     { key: "change username", label: "Names changed" },
     { key: "reset warnings", label: "Warnings" },
+    { key: "handle report", label: "Reports handled" },
     { key: "verify email", label: "Emails verified" },
     { key: "set stripes", label: "Stripes" },
     { key: "set coins", label: "Coins" },
@@ -91,7 +103,7 @@ export const LOG_ACTIONS = [
 
 const ACTION_ICONS = {
     "ban": "padlock", "unban": "key", "kick": "whistle", "reset warnings": "megaphone",
-    "accept username": "pencil", "deny username": "pencil", "change username": "pencil",
+    "handle report": "certificate", "accept username": "pencil", "deny username": "pencil", "change username": "pencil",
     "verify email": "mail", "set stripes": "stripes", "set coins": "coin", "give item": "shirt", "remove item": "shirt",
     "login": "online", "add moderator": "badge", "change password": "padlock"
 };

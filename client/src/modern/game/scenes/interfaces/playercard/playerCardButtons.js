@@ -1,6 +1,5 @@
 import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper";
-import { sendFindBuddyPacket } from "../../../../network/packets/friends/friendPacket";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+import { sendFindBuddyPacket, sendReportPacket } from "../../../../network/packets/friends/friendPacket";
 import { closeHint, showHint } from "../../hintHelper";
 import { getMascotBackground } from "../../prompt/buyItemHelper";
 import { SCENE_INTERFACE_PLAYER_CARD } from "../../sceneNames";
@@ -8,6 +7,7 @@ import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import { clickBuddyButton, clickIgnoreButton, getBuddyButton, getIgnoreHint, isFriend, isFriendOnline } from "../friends/friendsHelper";
 import { isMascot } from "../../../../../shared/game/penguin/mascots.js";
 import { openPostcards, openStampBook } from "./playerCardHelper.js";
+import { SCENE_REPORT } from "../../../../../shared/game/scenes/interfaces/report/reportScene.js";
 
 const CARD_BUTTONS = [
     { name: "buddy", x: 262.1 },
@@ -44,7 +44,10 @@ const BUTTON_ACTIONS = {
         closeHint(scene);
         clickBuddyButton(scene.username);
     },
-    report: () => showFeatureNotAdded()
+    report: (scene) => {
+        closeHint(scene);
+        scene.sceneManager.launch(SCENE_REPORT, { username: scene.username, sendReport: sendReportPacket });
+    }
 };
 
 export function createOtherCardButtons(scene, container) {

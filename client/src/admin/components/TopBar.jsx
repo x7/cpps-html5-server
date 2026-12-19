@@ -7,22 +7,25 @@ const WORLDS = [
     { key: "old", label: "Old" }
 ];
 
-function useWaitingNames(world) {
+function useWaitingCount(path, world) {
     const [waiting, setWaiting] = useState(0);
 
     useEffect(() => {
-        const load = () => request("GET", "/usernames").then((result) => setWaiting(result.total)).catch(() => null);
+        const load = () => request("GET", path).then((result) => setWaiting(result.total)).catch(() => null);
         load();
         const timer = setInterval(load, 15000);
 
         return () => clearInterval(timer);
-    }, [world]);
+    }, [path, world]);
 
     return waiting;
 }
 
 export default function TopBar({ pages, current, moderator, world, onWorld, onSignOut }) {
-    const waiting = useWaitingNames(world);
+    const waiting = {
+        usernames: useWaitingCount("/usernames", world),
+        reports: useWaitingCount("/reports/count", world)
+    };
 
     return (
         <header className="topbar">
@@ -36,7 +39,7 @@ export default function TopBar({ pages, current, moderator, world, onWorld, onSi
                     <a key={page.key} className={page.key === current ? "dock-link on" : "dock-link"} href={"/admin/" + page.key}>
                         <Icon name={page.icon} size={34} />
                         <span>{page.label}</span>
-                        {page.key === "usernames" && waiting > 0 && <b className="waiting">{waiting}</b>}
+                        {waiting[page.key] > 0 && <b className="waiting">{waiting[page.key]}</b>}
                     </a>
                 ))}
             </nav>

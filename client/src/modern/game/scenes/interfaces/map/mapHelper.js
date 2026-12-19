@@ -1,5 +1,4 @@
 import { addHint } from "../../hintHelper";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 import { sendJoinRoomPacket } from "../../../../network/packets/world/joinRoomPacket";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { getIglooRoom } from "../../../../../shared/game/igloo/iglooHelper";
@@ -119,11 +118,9 @@ const MAP_HINTS = {
     "cat4_14": "w.map.igloos"
 };
 
-const UNDER_DEVELOPMENT = ["cat3_5"];
-
 const IGLOO_MAP = ["room14Hover", "cat4_14"];
 
-const OWN_IGLOO = ["room15Hover", "cat4_15"];
+const OWN_IGLOO = ["room15Hover", "cat4_15", "cat3_5"];
 
 const MAP_DESTINATIONS = {
     "cat1_1": SCENE_ROOM_SKI_HILL,
@@ -294,10 +291,6 @@ export function addMapNavigation(scene) {
 }
 
 function getMapAction(scene, frame) {
-    if(UNDER_DEVELOPMENT.includes(frame)) {
-        return () => showFeatureNotAdded();
-    }
-
     if(IGLOO_MAP.includes(frame)) {
         return () => scene.sceneManager.launch(SCENE_INTERFACE_IGLOO_MAP);
     }

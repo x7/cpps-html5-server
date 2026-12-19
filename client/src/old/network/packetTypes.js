@@ -16,6 +16,7 @@ export const PACKET_FRIEND_REMOVE = "old_friend_remove";
 export const PACKET_FIND_BUDDY = "old_find_buddy";
 export const PACKET_IGNORE_ADD = "old_ignore_add";
 export const PACKET_IGNORE_REMOVE = "old_ignore_remove";
+export const PACKET_REPORT_PLAYER = "old_report_player";
 export const PACKET_GET_PLAYER = "old_get_player";
 export const PACKET_GET_STAMPS = "old_get_stamps";
 export const PACKET_GET_RECENT_STAMPS = "old_get_recent_stamps";

@@ -3,8 +3,7 @@ import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { ClientPenguin } from "../../../penguin/clientPenguin";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { SCENE_CATALOG_NINJA } from "../../sceneNames";
-import { showFeatureNotAdded } from "../../error/errorHelper";
-import { buyCatalogItem, buyPowerCards, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
+import { buyCatalogItem, buyIglooItem, buyPowerCards, hideCatalogSecrets, showCatalogSecret, turnCatalogPage } from "../catalogHelper";
 
 export class NinjaCatalogScene extends BaseScene {
 	constructor() {
@@ -157,6 +156,18 @@ export class NinjaCatalogScene extends BaseScene {
 		const ninjacatalogPage6Furniture525BuyButton = this.add.zone(903, 692, 132, 66);
 		ninjacatalogPage6Furniture525BuyButton.visible = false;
 
+		// ninjacatalogPage6Igloo24BuyButton
+		const ninjacatalogPage6Igloo24BuyButton = this.add.zone(466.5, 702.5, 196, 84);
+		ninjacatalogPage6Igloo24BuyButton.visible = false;
+
+		// ninjacatalogPage6Furniture461BuyButton
+		const ninjacatalogPage6Furniture461BuyButton = this.add.zone(1073.5, 692, 132, 66);
+		ninjacatalogPage6Furniture461BuyButton.visible = false;
+
+		// ninjacatalogPage6Furniture460BuyButton
+		const ninjacatalogPage6Furniture460BuyButton = this.add.zone(1239.5, 692, 132, 66);
+		ninjacatalogPage6Furniture460BuyButton.visible = false;
+
 		// ninjacatalogPage7
 		const ninjacatalogPage7 = this.add.image(450, 61, "ninjacatalog", "ninjacatalog/page7");
 		ninjacatalogPage7.setOrigin(0, 0);
@@ -240,7 +251,7 @@ export class NinjaCatalogScene extends BaseScene {
 			[ninjacatalogPage3, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage3Item5040BuyButton, ninjacatalogPage3Item4034BuyButton, ninjacatalogCoinsText],
 			[ninjacatalogPage4, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage4Item1230BuyButton, ninjacatalogPage4Item4332BuyButton, ninjacatalogPage4Item4132BuyButton, ninjacatalogPage4Item5012BuyButton, ninjacatalogPage4Secret885Button, ninjacatalogCoinsText],
 			[ninjacatalogPage5, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage5Secret979Button, ninjacatalogPage5Item4337BuyButton, ninjacatalogPage5Item1232BuyButton, ninjacatalogPage5Item4335BuyButton, ninjacatalogPage5Item4075BuyButton, ninjacatalogPage5Secret887Button, ninjacatalogCoinsText],
-			[ninjacatalogPage6, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage6Furniture786BuyButton, ninjacatalogPage6Furniture525BuyButton, ninjacatalogCoinsText],
+			[ninjacatalogPage6, ninjacatalogCloseButton2, ninjacatalogNextButton2, ninjacatalogPreviousButton1, ninjacatalogPage6Furniture786BuyButton, ninjacatalogPage6Furniture525BuyButton, ninjacatalogPage6Igloo24BuyButton, ninjacatalogPage6Furniture461BuyButton, ninjacatalogPage6Furniture460BuyButton, ninjacatalogCoinsText],
 			[ninjacatalogPage7, ninjacatalogPreviousButton2, ninjacatalogCloseButton3]
 		];
 
@@ -291,6 +302,9 @@ export class NinjaCatalogScene extends BaseScene {
 		ninjacatalogPage5Secret887Button.setInteractive({ useHandCursor: true });
 		ninjacatalogPage6Furniture786BuyButton.setInteractive({ useHandCursor: true });
 		ninjacatalogPage6Furniture525BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage6Igloo24BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage6Furniture461BuyButton.setInteractive({ useHandCursor: true });
+		ninjacatalogPage6Furniture460BuyButton.setInteractive({ useHandCursor: true });
 		ninjacatalogPreviousButton2.setInteractive({ useHandCursor: true });
 		ninjacatalogCloseButton3.setInteractive({ useHandCursor: true });
 		ninjacatalogSecret48CloseButton.setInteractive({ useHandCursor: true });
@@ -345,13 +359,23 @@ export class NinjaCatalogScene extends BaseScene {
 		});
 
 		ninjacatalogPage6Furniture786BuyButton.on("pointerup", () => {
-			// TODO: buy furniture 786
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 786);
 		});
 
 		ninjacatalogPage6Furniture525BuyButton.on("pointerup", () => {
-			// TODO: buy furniture 525
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 525);
+		});
+
+		ninjacatalogPage6Igloo24BuyButton.on("pointerup", () => {
+			buyIglooItem("IglooUpgrade", 24);
+		});
+
+		ninjacatalogPage6Furniture461BuyButton.on("pointerup", () => {
+			buyIglooItem("Furniture", 461);
+		});
+
+		ninjacatalogPage6Furniture460BuyButton.on("pointerup", () => {
+			buyIglooItem("Furniture", 460);
 		});
 
 		ninjacatalogSecret48CloseButton.on("pointerup", () => {

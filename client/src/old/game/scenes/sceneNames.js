@@ -149,3 +149,4 @@ export const SCENE_GAME_SPY_DRILLS = "SpyDrillsScene";
 export const SCENE_END_GAME = "EndGameScene";
 export const SCENE_CLOSEUP_PENGUIN_ART = "PenguinArtScene";
 export { SCENE_MEMBERSHIP } from "../../../shared/game/membership/membership.js";
+export { SCENE_REPORT } from "../../../shared/game/scenes/interfaces/report/reportScene.js";

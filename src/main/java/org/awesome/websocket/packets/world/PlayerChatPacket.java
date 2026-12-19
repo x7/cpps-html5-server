@@ -59,9 +59,7 @@ public class PlayerChatPacket implements PacketHandler {
     }
 
     private void saveMessage(Packet packet, String message, String status) {
-        String roomName = packet.getText("currentRoom");
-        Room room = packet.server().getRoomManager().getRoom(roomName);
-        LogOperations.addChat(packet.schema(), packet.username(), packet.server().getDisplayName(), room == null ? roomName : room.getDisplayName(), message, status);
+        LogOperations.addChat(packet.schema(), packet.username(), packet.server().getDisplayName(), packet.roomName(), message, status);
     }
 
     private void handleBanWord(Packet packet, String message, String banWord) {

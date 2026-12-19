@@ -2,7 +2,6 @@ import Phaser from 'phaser';
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates, addModeratorButton } from '../../../../../shared/game/scenes/buttonHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { getColorTint } from '../../../penguin/penguin.js';
 import { addWidgetDrag } from '../../../../../shared/game/scenes/widgetDrag.js';
@@ -13,7 +12,8 @@ import { addSortRowEvents, closeSortMenu, toggleSortMenu } from "./sortMenu.js";
 import { changeInventoryPage } from "./inventoryHelper.js";
 import { askAddBuddy, askAddIgnore, askRemoveBuddy, askRemoveIgnore } from '../buddy/buddyHelper.js';
 import { showPrompt } from '../../prompt/promptHelper.js';
-import { sendFindBuddyPacket, sendModeratorPlayerPacket } from '../../../../network/packets/friends/friendPacket.js';
+import { sendFindBuddyPacket, sendModeratorPlayerPacket, sendReportPacket } from '../../../../network/packets/friends/friendPacket.js';
+import { SCENE_REPORT } from '../../../../../shared/game/scenes/interfaces/report/reportScene.js';
 import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 import { getMascotBackground } from '../../prompt/buyItemHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';
@@ -666,12 +666,9 @@ export class InterfacePlayerCardScene extends BaseScene {
 			askRemoveIgnore(player.username);
 		});
 
-		// TODO: report
-		for(const button of [playercardReportOn]) {
-			button.on("pointerup", () => {
-				showFeatureNotAdded();
-			});
-		}
+		playercardReportOn.on("pointerup", () => {
+			this.sceneManager.launch(SCENE_REPORT, { username: player.username, sendReport: sendReportPacket });
+		});
 
 		playercardSortBack.on("pointerover", () => {
 			closeSortMenu(this);

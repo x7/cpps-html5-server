@@ -6,6 +6,7 @@ import PlayerPage from "./pages/PlayerPage.jsx";
 import Servers from "./pages/Servers.jsx";
 import Chat from "./pages/Chat.jsx";
 import Log from "./pages/Log.jsx";
+import Reports from "./pages/Reports.jsx";
 import Usernames from "./pages/Usernames.jsx";
 import Staff from "./pages/Staff.jsx";
 import Account from "./pages/Account.jsx";
@@ -15,6 +16,7 @@ const PAGES = [
     { key: "players", label: "Players", icon: "penguins", component: Players },
     { key: "usernames", label: "Usernames", icon: "pencil", component: Usernames },
     { key: "chat", label: "Chat", icon: "chat", component: Chat },
+    { key: "reports", label: "Reports", icon: "whistle", component: Reports },
     { key: "servers", label: "Servers", icon: "map", component: Servers },
     { key: "log", label: "Log", icon: "certificate", component: Log },
     { key: "staff", label: "Staff", icon: "badge", component: Staff, adminOnly: true }

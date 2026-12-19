@@ -24,6 +24,7 @@ public enum PacketTypes {
     MODERATOR_PLAYER("moderator_player"),
     IGNORE_ADD("ignore_add"),
     IGNORE_REMOVE("ignore_remove"),
+    REPORT_PLAYER("report_player"),
     GET_PLAYER("get_player"),
     GET_STAMPS("get_stamps"),
     GET_RECENT_STAMPS("get_recent_stamps"),

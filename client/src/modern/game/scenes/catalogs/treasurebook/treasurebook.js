@@ -1,9 +1,8 @@
 import { ASSET_TYPES } from "../../../../../shared/game/assets/assetTypes";
 import { BaseScene } from "../../../../../shared/game/scenes/baseScene";
 import { addButtonStates } from "../../../../../shared/game/scenes/buttonHelper";
-import { showFeatureNotAdded } from "../../error/errorHelper";
 import { SCENE_CATALOG_TREASURE_BOOK } from "../../sceneNames";
-import { showPage } from "./treasurebookHelper";
+import { confirmLogout, showPage } from "./treasurebookHelper";
 
 const SPREAD_FRAMES = [
 	"treasurebook/interstitial",
@@ -58,9 +57,6 @@ export class TreasureBookScene extends BaseScene {
 			treasureBookSpreads.push(spread);
 		}
 
-		// treasureBookUnlockZone
-		const treasureBookUnlockZone = this.add.zone(756, 540, 1360, 680);
-
 		// treasureBookViewToysZone
 		const treasureBookViewToysZone = this.add.zone(932.5, 109, 265, 80);
 
@@ -76,7 +72,6 @@ export class TreasureBookScene extends BaseScene {
 		// treasureBookBgClose
 		const treasureBookBgClose = this.add.image(1406, 74, "treasurebook", "treasurebook/bg_close");
 
-		const featureZones = [treasureBookUnlockZone, treasureBookViewToysZone, treasureBookGotCodeZone];
 
 		// Setting all interactives sprites starts here
 		treasureBookBlocker.setInteractive();
@@ -86,9 +81,8 @@ export class TreasureBookScene extends BaseScene {
 		treasureBookNextZone.setInteractive({ useHandCursor: true });
 		treasureBookBgClose.setInteractive({ useHandCursor: true });
 
-		for(const zone of featureZones) {
-			zone.setInteractive({ useHandCursor: true });
-		}
+		treasureBookViewToysZone.setInteractive({ useHandCursor: true });
+		treasureBookGotCodeZone.setInteractive({ useHandCursor: true });
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
@@ -115,17 +109,18 @@ export class TreasureBookScene extends BaseScene {
 			this.sceneManager.stop(SCENE_CATALOG_TREASURE_BOOK);
 		});
 
-		for(const zone of featureZones) {
-			zone.on("pointerup", () => {
-				showFeatureNotAdded();
-			});
-		}
+		treasureBookViewToysZone.on("pointerup", () => {
+			confirmLogout(this, "To look at toys, you will be logged out of the game.\nDo you want to continue?");
+		});
+
+		treasureBookGotCodeZone.on("pointerup", () => {
+			confirmLogout(this, "To unlock your toy code, you will be logged out of the game.\nDo you want to continue?");
+		});
 		// All interactive events end here
 
 		this.coverObjects = [treasureBookCover, treasureBookOpenZone, treasureBookCoverClose];
 		this.bookObjects = [treasureBookBg, treasureBookViewToysZone, treasureBookGotCodeZone, treasureBookPrevZone, treasureBookBgClose];
 		this.spreads = treasureBookSpreads;
-		this.unlockZone = treasureBookUnlockZone;
 		this.nextZone = treasureBookNextZone;
 
 		showPage(this, 0);

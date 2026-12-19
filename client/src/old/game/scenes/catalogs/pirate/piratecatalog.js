@@ -1,7 +1,6 @@
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
-import { addCatalogButtonStates, buyCatalogItem, refreshCatalogInput, setCatalogHitArea } from '../catalogHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
+import { addCatalogButtonStates, buyCatalogItem, buyIglooItem, refreshCatalogInput, setCatalogHitArea } from '../catalogHelper.js';
 import { SCENE_CATALOG_PIRATE } from '../../sceneNames.js';
 
 export class PirateCatalogScene extends BaseScene {
@@ -147,7 +146,7 @@ export class PirateCatalogScene extends BaseScene {
 		addCatalogButtonStates(piratecatalogPage1Buy1Button, piratecatalogPage1Buy1, "piratecatalog/page1Buy1");
 
 		piratecatalogPage1Buy1Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 574);
 		});
 
 		addCatalogButtonStates(piratecatalogPage1Buy2Button, piratecatalogPage1Buy2, "piratecatalog/page1Buy2");
@@ -159,7 +158,7 @@ export class PirateCatalogScene extends BaseScene {
 		addCatalogButtonStates(piratecatalogPage1Buy3Button, piratecatalogPage1Buy3, "piratecatalog/page1Buy3");
 
 		piratecatalogPage1Buy3Button.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 80);
 		});
 
 		addCatalogButtonStates(piratecatalogPage1Buy4Button, piratecatalogPage1Buy4, "piratecatalog/page1Buy4");

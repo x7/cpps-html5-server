@@ -177,6 +177,7 @@ import { InterfaceCardWaddleScene } from "./interfaces/cardwaddle/cardWaddle.js"
 import { EndGameScene } from "./interfaces/endgame/endGame.js";
 
 import { MembershipScene } from "../../../shared/game/membership/membershipScene.js";
+import { ReportScene } from "../../../shared/game/scenes/interfaces/report/reportScene.js";
 
 export const classScenes = {
     "endgamescene": EndGameScene,
@@ -360,4 +361,5 @@ export const classScenes = {
     "shipquartersscene": ShipQuartersScene,
     "stadiumscene": StadiumScene,
     "membershipscene": MembershipScene,
+    "reportscene": ReportScene,
 };

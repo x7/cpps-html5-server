@@ -2,7 +2,7 @@ import { ClientPenguin } from '../../../game/penguin/clientPenguin.js';
 import { addBuddyAccepted, addBuddyRequest, refreshBuddyViews, showBuddyOnline } from '../../../game/scenes/interfaces/buddy/buddyHelper.js';
 import { closePrompt, showPrompt } from '../../../game/scenes/prompt/promptHelper.js';
 import { getErrorText } from '../../../game/scenes/error/errorHelper.js';
-import { PACKET_FIND_BUDDY, PACKET_MODERATOR_PLAYER, PACKET_IGNORE_ADD, PACKET_IGNORE_REMOVE, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from '../../packetTypes.js';
+import { PACKET_FIND_BUDDY, PACKET_MODERATOR_PLAYER, PACKET_IGNORE_ADD, PACKET_IGNORE_REMOVE, PACKET_REPORT_PLAYER, PACKET_FRIEND_ACCEPT, PACKET_FRIEND_REMOVE, PACKET_FRIEND_REQUEST, PACKET_GET_FRIENDS } from '../../packetTypes.js';
 import { parsePacket, sendGatewayPacket } from '../packetUtil.js';
 import { getFindMessage } from '../../../../shared/game/friends/findHelper.js';
 import { getDisplayName } from '../../../../shared/game/penguin/displayNames.js';
@@ -49,6 +49,10 @@ export function receiveFriendsPacket(response) {
 
 export function sendIgnorePacket(username, add) {
     sendGatewayPacket(add ? PACKET_IGNORE_ADD : PACKET_IGNORE_REMOVE, { "target": username });
+}
+
+export function sendReportPacket(username, reason) {
+    sendGatewayPacket(PACKET_REPORT_PLAYER, { "target": username, "reason": reason });
 }
 
 export function receiveIgnoreUpdatePacket(response) {

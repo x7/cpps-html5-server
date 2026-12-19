@@ -2,6 +2,7 @@ package org.awesome.routes.admin;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.awesome.database.operations.LogOperations;
+import org.awesome.database.operations.ReportOperations;
 import org.awesome.database.operations.WarningOperations;
 import org.awesome.dto.ChatSearch;
 import org.awesome.dto.LogSearch;
@@ -29,6 +30,7 @@ public class AdminModerationController {
     private static final int CHAT_LIMIT = 100;
     private static final int AROUND_LIMIT = 6;
     private static final int LOG_LIMIT = 60;
+    private static final int REPORT_CHAT_LIMIT = 40;
 
     @PostMapping("/players/{id}/ban")
     public ResponseEntity<?> banPlayer(HttpServletRequest request, @PathVariable int id, @RequestBody Map<String, Object> body, @RequestParam(defaultValue = "modern") String world) {
@@ -112,6 +114,46 @@ public class AdminModerationController {
         AdminSecurity.requireModerator(request);
 
         return AdminHelper.send(LogOperations.getLog(GameWorld.fromName(world).getSchema(), search, LOG_LIMIT));
+    }
+
+    @GetMapping("/reports")
+    public ResponseEntity<?> getReports(HttpServletRequest request, @RequestParam(defaultValue = "false") boolean handled,
+                                        @RequestParam(defaultValue = "2147483647") int before, @RequestParam(defaultValue = "modern") String world) {
+        AdminSecurity.requireModerator(request);
+
+        return AdminHelper.send(ReportOperations.getReports(GameWorld.fromName(world).getSchema(), handled, before, LOG_LIMIT));
+    }
+
+    @GetMapping("/reports/count")
+    public ResponseEntity<?> countReports(HttpServletRequest request, @RequestParam(defaultValue = "modern") String world) {
+        AdminSecurity.requireModerator(request);
+
+        return AdminHelper.send(Map.of("total", ReportOperations.countOpen(GameWorld.fromName(world).getSchema())));
+    }
+
+    @GetMapping("/reports/{id}/chat")
+    public ResponseEntity<?> getReportChat(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
+        AdminSecurity.requireModerator(request);
+
+        return AdminHelper.send(ReportOperations.getChatBefore(GameWorld.fromName(world).getSchema(), id, REPORT_CHAT_LIMIT));
+    }
+
+    @PostMapping("/reports/{id}/handle")
+    public ResponseEntity<?> handleReport(HttpServletRequest request, @PathVariable int id, @RequestParam(defaultValue = "modern") String world) {
+        ModeratorData moderator = AdminSecurity.requireModerator(request);
+        String schema = GameWorld.fromName(world).getSchema();
+        Map<String, Object> report = ReportOperations.getReport(schema, id);
+        if(report == null) {
+            throw new AdminException("Report not found", HttpStatus.NOT_FOUND);
+        }
+
+        if(!ReportOperations.handleReport(schema, id, moderator.username())) {
+            throw new AdminException("Someone already handled that report", HttpStatus.BAD_REQUEST);
+        }
+
+        LogOperations.addLog(schema, moderator.username(), "handle report", report.get("username").toString(), "");
+
+        return AdminHelper.sendSuccess();
     }
 
     @GetMapping("/log/staff")

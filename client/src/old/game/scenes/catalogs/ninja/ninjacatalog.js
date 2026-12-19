@@ -1,8 +1,7 @@
 import Phaser from 'phaser';
 import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
-import { addCatalogButtonStates, addCatalogSecretStars, buyCatalogItem, createCatalogClip, goToCatalogPage, loadCatalogSecretStars, refreshCatalogInput, setCatalogClipFrame, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
-import { showFeatureNotAdded } from '../../error/errorHelper.js';
+import { addCatalogButtonStates, addCatalogSecretStars, buyCatalogItem, buyIglooItem, createCatalogClip, goToCatalogPage, loadCatalogSecretStars, refreshCatalogInput, setCatalogClipFrame, setCatalogHitArea, stepCatalogClip } from '../catalogHelper.js';
 import { ClientPenguin } from '../../../penguin/clientPenguin.js';
 import { SCENE_CATALOG_NINJA } from '../../sceneNames.js';
 
@@ -1483,7 +1482,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage7BuyButton, ninjacatalogPage7Buy, "ninjacatalog/page7Buy");
 
 		ninjacatalogPage7BuyButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 525);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage7NextButton, ninjacatalogPage7Next, "ninjacatalog/page7Next");
@@ -1507,7 +1506,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage8BuyButton, ninjacatalogPage8Buy, "ninjacatalog/page8Buy");
 
 		ninjacatalogPage8BuyButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("IglooUpgrade", 24);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage8NextButton, ninjacatalogPage8Next, "ninjacatalog/page8Next");
@@ -1531,7 +1530,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage9BuyButton, ninjacatalogPage9Buy, "ninjacatalog/page9Buy");
 
 		ninjacatalogPage9BuyButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 461);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage9NextButton, ninjacatalogPage9Next, "ninjacatalog/page9Next");
@@ -1555,7 +1554,7 @@ export class NinjaCatalogScene extends BaseScene {
 		addCatalogButtonStates(ninjacatalogPage10BuyButton, ninjacatalogPage10Buy, "ninjacatalog/page10Buy");
 
 		ninjacatalogPage10BuyButton.on("pointerup", () => {
-			showFeatureNotAdded();
+			buyIglooItem("Furniture", 460);
 		});
 
 		addCatalogButtonStates(ninjacatalogPage10NextButton, ninjacatalogPage10Next, "ninjacatalog/page10Next");

@@ -1,3 +1,5 @@
+import { SCENE_GAME_PROMPT } from "../../sceneNames";
+
 export function showPage(scene, page) {
     if(page < 0 || page > scene.spreads.length) {
         return;
@@ -18,6 +20,9 @@ export function showPage(scene, page) {
         scene.spreads[i].visible = i === page - 1;
     }
 
-    scene.unlockZone.visible = page >= 2;
     scene.nextZone.visible = isOpen && page < scene.spreads.length;
+}
+
+export function confirmLogout(scene, message) {
+    scene.sceneManager.launch(SCENE_GAME_PROMPT, { message: message, onConfirm: () => window.location.reload() });
 }

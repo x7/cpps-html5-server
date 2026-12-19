@@ -22,6 +22,7 @@ export const PACKET_FIND_PLAYER = "find_player";
 export const PACKET_FIND_BUDDY = "find_buddy";
 export const PACKET_IGNORE_ADD = "ignore_add";
 export const PACKET_IGNORE_REMOVE = "ignore_remove";
+export const PACKET_REPORT_PLAYER = "report_player";
 export const PACKET_GET_STAMPS = "get_stamps";
 export const PACKET_GET_RECENT_STAMPS = "get_recent_stamps";
 export const PACKET_GET_STAMPBOOK_COVER = "get_stampbook_cover";

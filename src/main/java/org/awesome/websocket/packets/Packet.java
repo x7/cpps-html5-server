@@ -4,6 +4,7 @@ import org.awesome.auth.PlayerPrincipal;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.dto.PenguinData;
 import org.awesome.game.world.GameWorld;
+import org.awesome.game.world.Room;
 import org.awesome.game.world.Server;
 import org.awesome.websocket.Messenger;
 
@@ -28,6 +29,13 @@ public record Packet(PlayerPrincipal player, Map<String, Object> data) {
 
     public String username() {
         return player.username();
+    }
+
+    public String roomName() {
+        String roomName = getText("currentRoom");
+        Room room = server().getRoomManager().getRoom(roomName);
+
+        return room == null ? roomName : room.getDisplayName();
     }
 
     public Map<String, Object> playerInfo() {

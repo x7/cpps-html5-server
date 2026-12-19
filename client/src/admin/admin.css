@@ -122,6 +122,10 @@ table .day th { padding: 9px 14px 5px; font-size: 13px; color: var(--soft); }
 .line.banned .when { color: #ffd9d5; }
 .line.open { box-shadow: inset 5px 0 0 var(--blue); }
 .fresh { animation: arrive 1.6s; }
+.reports .reason { font-weight: 700; }
+.around .handled { margin-top: 10px; font-size: 14px; color: var(--soft); }
+.report-actions { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.report-actions .actions { margin-top: 0; }
 @keyframes arrive { from { background: #9fdcff; } }
 .more { display: block; width: 100%; padding: 12px; text-align: center; font-weight: 700; color: var(--deep); border-top: 1px solid var(--line); }
 .more:hover { background: #e2eef8; }
