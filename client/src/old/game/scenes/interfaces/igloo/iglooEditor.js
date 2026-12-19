@@ -2,7 +2,7 @@ import { BaseScene } from '../../../../../shared/game/scenes/baseScene.js';
 import { ASSET_TYPES } from '../../../../../shared/game/assets/assetTypes.js';
 import { addButtonStates } from '../../../../../shared/game/scenes/buttonHelper.js';
 import { showIglooLock, showIglooPanel, toggleIglooLock } from '../../../../../shared/game/igloo/iglooEditorHelper.js';
-import { openFurnitureGrid, openIglooGrid, startIglooEdit, stopIglooEdit, toggleFurnitureSelector } from './iglooEditorHelper.js';
+import { hideFurnitureSelector, openFurnitureGrid, setupSelectorHitArea, openIglooGrid, startIglooEdit, stopIglooEdit, toggleFurnitureSelector } from './iglooEditorHelper.js';
 import { sendIglooLockPacket } from '../../../../network/packets/world/iglooPacket.js';
 import { checkMember } from '../../../../../shared/game/membership/membership.js';
 import { SCENE_CATALOG_FURNITURE, SCENE_CATALOG_IGLOO, SCENE_IGLOO_EDITOR, SCENE_INTERFACE_IGLOO_MUSIC } from '../../sceneNames.js';
@@ -60,6 +60,10 @@ export class IglooEditorScene extends BaseScene {
 		const iglooeditorEditorIglooUpgradeBtn = this.add.image(1372, 713, "iglooeditor", "iglooeditor/editorIglooUpgradeBtn");
 		iglooeditorEditorIglooUpgradeBtn.setOrigin(0, 0);
 
+		// iglooeditorEditorFurnitureSelectorMcHitAreaMc
+		const iglooeditorEditorFurnitureSelectorMcHitAreaMc = this.add.zone(0, 0, 1520, 960);
+		iglooeditorEditorFurnitureSelectorMcHitAreaMc.setOrigin(0, 0);
+
 		// iglooeditorEditorFurnitureSelectorMcArt1
 		const iglooeditorEditorFurnitureSelectorMcArt1 = this.add.image(1152, 202, "iglooeditor", "iglooeditor/editorFurnitureSelectorMcArt1");
 		iglooeditorEditorFurnitureSelectorMcArt1.setOrigin(0, 0);
@@ -115,6 +119,7 @@ export class IglooEditorScene extends BaseScene {
 
 		// iglooeditorEditorFurnitureSelectorMc
 		const iglooeditorEditorFurnitureSelectorMc = this.add.container(0, 0, [
+			iglooeditorEditorFurnitureSelectorMcHitAreaMc,
 			iglooeditorEditorFurnitureSelectorMcArt1,
 			iglooeditorEditorFurnitureSelectorMcButtonsMc
 		]);
@@ -122,6 +127,12 @@ export class IglooEditorScene extends BaseScene {
 		// iglooeditorSaveSaveBtn
 		const iglooeditorSaveSaveBtn = this.add.image(1382, 830, "iglooeditor", "iglooeditor/saveSaveBtn");
 		iglooeditorSaveSaveBtn.setOrigin(0, 0);
+
+		// iglooeditorBoxIcon
+		const iglooeditorBoxIcon = this.add.image(0, 0, "iglooeditor", "iglooeditor/editorFurnitureListBtn");
+		iglooeditorBoxIcon.setOrigin(0.4846, 0.5960);
+		iglooeditorBoxIcon.setScale(0.4318, 0.4299);
+		iglooeditorBoxIcon.visible = false;
 
 		// iglooeditorEditor
 		const iglooeditorEditor = this.add.container(0, 0, [
@@ -132,7 +143,8 @@ export class IglooEditorScene extends BaseScene {
 			iglooeditorEditorFurnitureCatalogBtn,
 			iglooeditorEditorIglooUpgradeBtn,
 			iglooeditorEditorFurnitureSelectorMc,
-			iglooeditorSaveSaveBtn
+			iglooeditorSaveSaveBtn,
+			iglooeditorBoxIcon
 		]);
 
 		// Setting global instances starts here
@@ -140,6 +152,8 @@ export class IglooEditorScene extends BaseScene {
 		this.iglooEditor = iglooeditorEditor;
 		this.iglooLock = iglooeditorRoomLockIglooBtn;
 		this.iglooSelector = iglooeditorEditorFurnitureSelectorMc;
+		this.furnitureListButton = iglooeditorEditorFurnitureListBtn;
+		this.boxIcon = iglooeditorBoxIcon;
 		this.furnitureButtons = {
 			all: iglooeditorEditorFurnitureSelectorMcButtonsMcAllMc,
 			floor: iglooeditorEditorFurnitureSelectorMcButtonsMcFloorMc,
@@ -165,6 +179,7 @@ export class IglooEditorScene extends BaseScene {
 		iglooeditorEditorFurnitureListBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		iglooeditorRoomLockIglooBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		iglooeditorRoomEditBtn.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		setupSelectorHitArea(iglooeditorEditorFurnitureSelectorMcHitAreaMc);
 		// Setting all interactives sprites ends here
 
 		// All interactive events start here
@@ -244,6 +259,10 @@ export class IglooEditorScene extends BaseScene {
 
 		iglooeditorSaveSaveBtn.on("pointerup", () => {
 			stopIglooEdit(this);
+		});
+
+		iglooeditorEditorFurnitureSelectorMcHitAreaMc.on("pointerover", () => {
+			hideFurnitureSelector(this);
 		});
 		// All interactive events end here
 

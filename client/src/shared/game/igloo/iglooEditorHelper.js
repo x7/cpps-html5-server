@@ -50,7 +50,10 @@ export function closeIglooEditor(scene, interfaceScene) {
     scene.sceneManager.wake(interfaceScene);
 }
 
-// TODO: save the lock in the database once igloos are stored
+export function setIglooLocked(locked) {
+    iglooLocked = locked;
+}
+
 export function toggleIglooLock(scene) {
     iglooLocked = !iglooLocked;
     showIglooLock(scene);

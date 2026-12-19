@@ -7,10 +7,11 @@ import { createCollisionMap, playMusic } from '../roomSceneHelper.js';
 import { getAreasKey, getBlockKey, getIglooKey, getMusicKey, queueIglooAssets } from './iglooAssets.js';
 import { setupIglooDoor, setupIglooExit } from './iglooDoor.js';
 import { setupFurnitureEditing } from './iglooFurnitureEdit.js';
+import { showIglooFlooring } from './iglooFlooring.js';
 
 const IGLOO_LAYERS = ["background", "foreground", "door", "trigger"];
 
-export const DEFAULT_IGLOO = { type: 1, music: 0, furniture: [] };
+export const DEFAULT_IGLOO = { type: 1, music: 0, furniture: [], flooring: 0 };
 
 export function createIglooLayers(scene) {
     const key = getIglooKey(scene.igloo.type);
@@ -22,6 +23,7 @@ export function createIglooLayers(scene) {
     scene.iglooLayers.trigger.alpha = 0.001;
     setupIglooDoor(scene);
     showIglooType(scene);
+    showIglooFlooring(scene);
     showIglooMusic(scene);
     setupFurnitureEditing(scene);
     showFurniture(scene, scene.igloo.furniture);
@@ -44,6 +46,10 @@ function applyIgloo(scene, igloo) {
     if(previous.type !== igloo.type) {
         showIglooType(scene);
         respawnClient(scene);
+    }
+
+    if(previous.type !== igloo.type || previous.flooring !== igloo.flooring) {
+        showIglooFlooring(scene);
     }
 
     if(previous.music !== igloo.music) {

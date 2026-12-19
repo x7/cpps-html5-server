@@ -2,6 +2,8 @@ package org.awesome.websocket.packets.world;
 
 import org.awesome.annotations.PacketInfo;
 import org.awesome.annotations.RegisterPacket;
+import org.awesome.database.Database;
+import org.awesome.database.operations.IglooOperations;
 import org.awesome.database.operations.PenguinOperations;
 import org.awesome.game.errors.ErrorKey;
 import org.awesome.game.friends.FriendManager;
@@ -38,14 +40,27 @@ public class JoinServerPacket implements PacketHandler {
         Logger.log(LogType.INFO, username + " joined " + server.getDisplayName());
 
         int age = PenguinOperations.getPenguinAge(packet.schema(), username);
+        boolean iglooLocked = openSavedIgloo(packet, server);
         packet.reply("join_server", Map.of(
             "success", true,
             "server_name", server.getDisplayName(),
             "safe_chat", server.isSafeChatOnly(),
             "age", age,
-            "moderator", PenguinOperations.isModerator(packet.schema(), username)
+            "moderator", PenguinOperations.isModerator(packet.schema(), username),
+            "igloo_locked", iglooLocked
         ));
         FriendManager.notifyFriends(world, username);
         world.getStampManager().onJoinServer(world, username, age);
+    }
+
+    private boolean openSavedIgloo(Packet packet, Server server) {
+        if(!Database.OLD.equals(packet.schema())) {
+            return true;
+        }
+
+        boolean locked = IglooOperations.isLocked(packet.schema(), packet.userId());
+        server.getRoomManager().setIglooOpen(packet.username(), !locked);
+
+        return locked;
     }
 }

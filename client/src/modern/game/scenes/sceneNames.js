@@ -179,6 +179,6 @@ export const SCENE_END_GAME = "EndGameScene";
 export const SCENE_CLOSEUP_PENGUIN_ART = "PenguinArtScene";
 export const SCENE_CLOSEUP_MANCALA_HELP = "MancalaHelpScene";
 export { SCENE_MEMBERSHIP } from "../../../shared/game/membership/membership.js";
-export { SCENE_REPORT } from "../../../shared/game/scenes/interfaces/report/reportScene.js";
+export { SCENE_REPORT } from "../../../shared/game/scenes/interfaces/report/reportHelper.js";
 // Scene names end here
 

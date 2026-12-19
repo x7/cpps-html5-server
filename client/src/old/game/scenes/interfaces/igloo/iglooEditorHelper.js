@@ -1,3 +1,4 @@
+import Phaser from "phaser";
 import { closeIglooEditor, openIglooEditor, showIglooPanel } from '../../../../../shared/game/igloo/iglooEditorHelper.js';
 import { closePrompt, showPrompt } from '../../prompt/promptHelper.js';
 import { sendGetFurnitureListPacket, sendUpdateIglooFurniturePacket, sendUpdateIglooPacket } from '../../../../network/packets/world/iglooPacket.js';
@@ -19,6 +20,8 @@ const FURNITURE_ICONS = { key: "furniture_icons_large", path: "assets/furniture/
 const IGLOO_ICONS = { key: "igloo_icons", path: "assets/igloo/icons" };
 const IGLOO_GRID = { perPage: 6, showCount: false, padding: 1.25 };
 
+const SELECTOR_HOLE = [1521.9, 408, 1365.9, 186, 1131.9, 186, 1132, 888, 1370, 888, 1365.9, 556, 1521.9, 536];
+
 const DEFAULT_IGLOO = 1;
 const CHANGE_IGLOO_WARNING = "Are you sure you want to change your igloo? Your flooring will be lost. Igloo items will be saved in your inventory.";
 
@@ -28,7 +31,8 @@ export function startIglooEdit(scene) {
 }
 
 export function stopIglooEdit(scene, save = true) {
-    showIglooPanel(scene.iglooSelector, false);
+    hideFurnitureSelector(scene);
+    scene.boxIcon.visible = false;
     closeIglooEditor(scene, SCENE_INTERFACE);
     const room = setRoomEditing(scene, false);
     const changed = room.furnitureChanged;
@@ -41,12 +45,13 @@ export function stopIglooEdit(scene, save = true) {
 }
 
 export function toggleFurnitureSelector(scene) {
-    const shown = !scene.iglooSelector.visible;
-    showIglooPanel(scene.iglooSelector, shown);
-    if(!shown) {
+    if(scene.iglooSelector.visible) {
+        hideFurnitureSelector(scene);
         return;
     }
 
+    showIglooPanel(scene.iglooSelector, true);
+    setFurnitureBoxOpen(scene, true);
     scene.furnitureList = null;
     scene.iglooList = null;
     for(const button of Object.values(scene.furnitureButtons)) {
@@ -54,6 +59,32 @@ export function toggleFurnitureSelector(scene) {
     }
 
     sendGetFurnitureListPacket();
+}
+
+export function setupSelectorHitArea(zone) {
+    const hole = new Phaser.Geom.Polygon(SELECTOR_HOLE);
+    zone.setInteractive({
+        hitArea: new Phaser.Geom.Rectangle(0, 0, zone.width, zone.height),
+        hitAreaCallback: (area, x, y) => Phaser.Geom.Rectangle.Contains(area, x, y) && !Phaser.Geom.Polygon.Contains(hole, x, y)
+    });
+}
+
+export function hideFurnitureSelector(scene) {
+    showIglooPanel(scene.iglooSelector, false);
+    setFurnitureBoxOpen(scene, false);
+}
+
+export function setFurnitureBoxOpen(scene, open) {
+    const frame = open ? "iglooeditor/editorFurnitureListBtnOver" : "iglooeditor/editorFurnitureListBtn";
+    scene.furnitureListButton.setFrame(frame);
+}
+
+export function showBoxIcon(scene, x, y, shown) {
+    scene.boxIcon.visible = shown;
+    scene.boxIcon.setPosition(x, y);
+    if(shown) {
+        setFurnitureBoxOpen(scene, true);
+    }
 }
 
 export function setFurnitureList(scene, furniture, igloos) {

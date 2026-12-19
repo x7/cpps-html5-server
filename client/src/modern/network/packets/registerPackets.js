@@ -30,6 +30,7 @@ import { receiveFindBuddyPacket, receiveFindPlayerPacket, receiveFriendAddPacket
 import { IGLOO_QUEUES } from "./world/iglooPacket.js";
 import { PUFFLE_QUEUES } from "./puffle/pufflePacket.js";
 import { RAINBOW_PUFFLE_QUEST_QUEUES } from "./quests/rainbowPuffleQuestPacket.js";
+import { SAFETY_QUIZ_QUEUES } from "./quests/safetyQuizPacket.js";
 import { GAME_QUEUES } from "./world/gamePacket.js";
 import { receiveDrillsRolledPacket } from "./world/drillsPacket.js";
 
@@ -79,6 +80,7 @@ const USER_PACKETS = {
     ...IGLOO_QUEUES,
     ...PUFFLE_QUEUES,
     ...RAINBOW_PUFFLE_QUEST_QUEUES,
+    ...SAFETY_QUIZ_QUEUES,
     ...WADDLE_QUEUES,
     "get_puck": receivePuckPacket,
     "drills_rolled": receiveDrillsRolledPacket,

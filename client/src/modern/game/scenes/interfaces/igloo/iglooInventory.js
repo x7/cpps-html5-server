@@ -19,6 +19,7 @@ const BUY_MORE_LABEL = { x: 192, y: 85 };
 
 const DEFAULT_BUILDING = 1;
 const DEFAULT_LOCATION = 1;
+const NO_FLOORING = 0;
 
 const FURNITURE_TYPES = { 1: "furniture_room", 2: "furniture_wall", 3: "furniture_room", 4: "furniture_pet" };
 const FREE_MEMBER_FURNITURE = [43, 76, 78, 97];
@@ -93,7 +94,7 @@ export function setIglooInventory(scene, packet) {
 
     add("location", withDefault(packet.locations, DEFAULT_LOCATION));
     add("igloo", withDefault(packet.igloos, DEFAULT_BUILDING));
-    add("flooring", packet.floors ?? []);
+    add("flooring", withDefault(packet.floors, NO_FLOORING));
     for(const [order, item] of (packet.furniture ?? []).entries()) {
         items.push({ type: "furniture", id: item.id, order, total: item.quantity, used: 0, sort: item.sort, placement: item.placement, member: item.member, typeValue: FURNITURE_TYPES[item.sort] ?? "furniture_room" });
     }
@@ -223,7 +224,11 @@ function createCell(scene, strip) {
     const cell = scene.add.container(0, CELL.y, [background, icon, disabled, quantityBackground, quantity]);
     strip.add(cell);
 
-    background.setInteractive({ useHandCursor: true });
+    background.setInteractive({
+        hitArea: new Phaser.Geom.Rectangle(0, 0, background.width, background.height),
+        hitAreaCallback: (area, x, y) => Phaser.Geom.Rectangle.Contains(area, x, y) && isInsideStrip(cell.x + background.x + x),
+        useHandCursor: true
+    });
     background.on("pointerover", () => {
         if(cell.enabled) {
             background.setFrame("iglooeditor16/inventoryCellBackground2");
@@ -272,6 +277,10 @@ function showCell(scene, cell, item, x) {
     cell.quantityBg.visible = shown;
     cell.quantity.visible = shown;
     cell.quantity.setText(String(count));
+}
+
+function isInsideStrip(x) {
+    return x >= 0 && x <= STRIP.width;
 }
 
 function isMemberLocked(item) {

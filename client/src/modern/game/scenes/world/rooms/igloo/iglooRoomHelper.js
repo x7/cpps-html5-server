@@ -5,7 +5,7 @@ import { roomManager } from "../../../../rooms/roomManager.js";
 import { createCollisionMap } from "../roomSceneHelper.js";
 import { getAreasKey, getBlockKey, getBuildingKey, getLocationKey, getMusicKey, queueIglooAssets } from "./iglooAssets.js";
 import { setupIglooDoor } from "./iglooDoor.js";
-import { getFloorTexture } from "./iglooFlooring.js";
+import { getFloorTexture, startFloorLights } from "./iglooFlooring.js";
 
 const LAYERS_BEHIND_PENGUINS = ["location", "base", "flooring", "background", "door", "trigger"];
 const IN_FRONT_OF_PENGUINS = 999999;
@@ -88,7 +88,7 @@ function showIglooBuilding(scene) {
     scene.collisionMap = createCollisionMap(scene, 760, 480, getBlockKey(building));
     scene.floorSpots = getFloorSpots(scene, getIglooAreasKey(scene));
 
-    const floorTexture = getFloorTexture(scene, scene.igloo);
+    const floorTexture = startFloorLights(scene, scene.igloo) ?? getFloorTexture(scene, scene.igloo);
     scene.iglooFloor.visible = floorTexture != null;
     if(floorTexture != null) {
         scene.iglooFloor.setTexture(floorTexture);

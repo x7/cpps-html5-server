@@ -2,9 +2,12 @@ import iglooTypes from '../../../../gamedata/world/iglooTypes.json';
 import { WALL_ROTATIONS, changeFurnitureArt, rotateFurniture, setFurnitureRotation } from '../../../../../../shared/game/igloo/furnitureArt.js';
 import { isFurnitureArea, isTrashArea } from '../../../../../../shared/game/igloo/iglooAreas.js';
 import { MAX_FURNITURE, PLACEMENT, addFurniture, liftFurniture, moveFurniture } from '../../../../../../shared/game/igloo/iglooFurniture.js';
+import { setFurnitureBoxOpen, showBoxIcon } from '../../../interfaces/igloo/iglooEditorHelper.js';
+import { SCENE_IGLOO_EDITOR } from '../../../sceneNames.js';
 
 const ROOM_MARGIN = 40;
-const TRASH_FROM_RIGHT = 100;
+const TRASH_SPOT = { x: 1420, y: 460 };
+const TRASH_TIME = 875;
 
 export function setupFurnitureEditing(scene) {
     scene.furnitureEditing = false;
@@ -97,6 +100,7 @@ function dragFurniture(scene, pointer) {
     moveFurniture(drag.item, pointer.worldX - drag.diffX, pointer.worldY - drag.diffY);
     drag.valid = isInArea(scene, drag.item);
     drag.item.container.alpha = drag.valid ? 1 : 0.5;
+    showTrashBox(scene, drag.item);
     if(drag.valid) {
         snapToWall(scene, drag.item);
     }
@@ -185,15 +189,29 @@ function trashFurniture(scene, item) {
     scene.furnitureChanged = true;
     scene.furniture = scene.furniture.filter((other) => other !== item);
     setFurnitureInput(scene, item, false);
+    const editor = scene.sceneManager.get(SCENE_IGLOO_EDITOR);
+    showBoxIcon(editor, 0, 0, false);
+    setFurnitureBoxOpen(editor, true);
     scene.tweens.add({
         targets: item.container,
-        x: scene.scale.width - TRASH_FROM_RIGHT,
-        y: scene.scale.height / 2,
+        x: TRASH_SPOT.x,
+        y: TRASH_SPOT.y,
         scale: 0.5,
-        duration: 800,
+        duration: TRASH_TIME,
         ease: "Back.easeOut",
-        onComplete: () => item.container.destroy()
+        easeParams: [0.5],
+        onComplete: () => {
+            item.container.destroy();
+            setFurnitureBoxOpen(editor, false);
+        }
     });
+}
+
+function showTrashBox(scene, item) {
+    const editor = scene.sceneManager.get(SCENE_IGLOO_EDITOR);
+    const { x, y } = item.container;
+    const width = item.container.getBounds().width;
+    showBoxIcon(editor, x + width / 2, y, isInTrash(scene, item));
 }
 
 function isInArea(scene, item) {

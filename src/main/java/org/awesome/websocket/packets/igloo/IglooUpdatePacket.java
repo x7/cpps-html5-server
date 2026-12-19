@@ -22,7 +22,7 @@ public abstract class IglooUpdatePacket implements PacketHandler {
         }
     }
 
-    private void sendIgloo(Packet packet) {
+    public static void sendIgloo(Packet packet) {
         GameWorld world = packet.world();
         String owner = packet.username();
         Server server = packet.server();

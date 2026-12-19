@@ -4,6 +4,7 @@ import iglooBuildings from "../../../../gamedata/world/iglooBuildings.json";
 
 const IGLOO_PATH = "assets/world/rooms/igloo";
 const DEFAULT_BUILDING = 1;
+const LIGHT_FLOORS = [7];
 
 export function queueIglooAssets(scene, igloo) {
     const { location, flooring, music } = igloo;
@@ -18,6 +19,11 @@ export function queueIglooAssets(scene, igloo) {
 
     if(flooring > 0) {
         loadAsset(scene, ASSET_TYPES.MULTIATLAS, getFlooringKey(flooring), `${IGLOO_PATH}/floors/${flooring}.json`);
+    }
+
+    if(LIGHT_FLOORS.includes(flooring)) {
+        const shape = getFlooringShape(building);
+        loadAsset(scene, ASSET_TYPES.MULTIATLAS, getLightsKey(flooring, shape), `${IGLOO_PATH}/floors/${flooring}_lights/${shape}.json`);
     }
 
     if(music > 0) {
@@ -65,6 +71,10 @@ export function getLocationKey(location) {
 
 export function getFlooringKey(flooring) {
     return `igloo_flooring_${flooring}`;
+}
+
+export function getLightsKey(flooring, shape) {
+    return `${getFlooringKey(flooring)}_lights_${shape}`;
 }
 
 export function getMusicKey(music) {

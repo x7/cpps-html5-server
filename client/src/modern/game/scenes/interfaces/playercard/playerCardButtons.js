@@ -7,7 +7,7 @@ import { onJoinRoomTrigger } from "../../world/triggers/joinRoomTrigger";
 import { clickBuddyButton, clickIgnoreButton, getBuddyButton, getIgnoreHint, isFriend, isFriendOnline } from "../friends/friendsHelper";
 import { isMascot } from "../../../../../shared/game/penguin/mascots.js";
 import { openPostcards, openStampBook } from "./playerCardHelper.js";
-import { SCENE_REPORT } from "../../../../../shared/game/scenes/interfaces/report/reportScene.js";
+import { SCENE_REPORT } from "../../../../../shared/game/scenes/interfaces/report/reportHelper.js";
 
 const CARD_BUTTONS = [
     { name: "buddy", x: 262.1 },

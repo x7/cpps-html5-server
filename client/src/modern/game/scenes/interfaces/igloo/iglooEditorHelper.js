@@ -10,10 +10,7 @@ import { INVENTORY_TABS, refreshIglooInventory, updateInventoryMask } from "./ig
 const TOP_BAR_HIDDEN_Y = -186;
 const TOP_BAR_TWEEN = 300;
 const ITEM_FIELDS = { igloo: "building", location: "location", flooring: "flooring" };
-const ITEM_PROMPTS = {
-    igloo: "Are you sure you want to add an igloo? Your flooring and igloo furniture will be saved in your inventory.",
-    location: "Are you sure you want to move your igloo? Your flooring and igloo furniture will be saved in your inventory."
-};
+const ADD_IGLOO_PROMPT = "Are you sure you want to add an igloo? Your flooring and igloo furniture will be saved in your inventory.";
 
 export function openEditor(scene) {
     const room = getEditRoom(scene);
@@ -56,19 +53,27 @@ export function changeIgloo(scene, changes) {
 
 export function applyIglooItem(scene, entry) {
     const field = ITEM_FIELDS[entry.type];
-    const prompt = ITEM_PROMPTS[entry.type];
-    if(prompt == null) {
+    if(entry.type !== "igloo") {
         changeIgloo(scene, { [field]: entry.id });
         return;
     }
 
+    if(!hasFurnitureOrFloor(scene)) {
+        changeIgloo(scene, { building: entry.id });
+        return;
+    }
+
     scene.sceneManager.launch(SCENE_GAME_PROMPT, {
-        message: prompt,
+        message: ADD_IGLOO_PROMPT,
         onConfirm: () => {
             showIglooFurniture(getEditRoom(scene), []);
-            changeIgloo(scene, { [field]: entry.id, flooring: 0 });
+            changeIgloo(scene, { building: entry.id, flooring: 0 });
         }
     });
+}
+
+function hasFurnitureOrFloor(scene) {
+    return getEditRoom(scene).furniture.length > 0 || scene.editIgloo.flooring > 0;
 }
 
 export function toggleTopBar(scene) {

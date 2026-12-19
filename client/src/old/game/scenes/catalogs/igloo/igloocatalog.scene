@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 199,
+ "nextId": 201,
  "objects": [
   {
    "name": "igloocatalogBlocker",
@@ -784,6 +784,40 @@
    "flipY": false,
    "tint": "#ffffff",
    "id": "o43"
+  },
+  {
+   "name": "igloocatalogPage3Buy5",
+   "x": 850,
+   "y": 664,
+   "angle": 0,
+   "alpha": 1,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/igloocatalog.json",
+   "frame": "igloocatalog/page3Buy5",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff",
+   "id": "o200"
+  },
+  {
+   "name": "igloocatalogPage3Buy5Button",
+   "x": 909.0,
+   "y": 697.0,
+   "angle": 0,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 118,
+   "height": 66,
+   "type": "zone",
+   "id": "o199"
   },
   {
    "name": "igloocatalogPage3Prev5",

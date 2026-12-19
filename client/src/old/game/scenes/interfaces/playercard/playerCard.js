@@ -13,7 +13,7 @@ import { changeInventoryPage } from "./inventoryHelper.js";
 import { askAddBuddy, askAddIgnore, askRemoveBuddy, askRemoveIgnore } from '../buddy/buddyHelper.js';
 import { showPrompt } from '../../prompt/promptHelper.js';
 import { sendFindBuddyPacket, sendModeratorPlayerPacket, sendReportPacket } from '../../../../network/packets/friends/friendPacket.js';
-import { SCENE_REPORT } from '../../../../../shared/game/scenes/interfaces/report/reportScene.js';
+import { SCENE_REPORT } from '../../../../../shared/game/scenes/interfaces/report/reportHelper.js';
 import { getDisplayName } from '../../../../../shared/game/penguin/displayNames.js';
 import { getMascotBackground } from '../../prompt/buyItemHelper.js';
 import { createAnimation } from '../../../../../shared/animations/animations.js';

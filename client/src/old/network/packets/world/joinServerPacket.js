@@ -10,6 +10,7 @@ import { sendJoinRoomPacket } from "./joinRoomPacket.js";
 import { sendGetFriendsPacket } from "../friends/friendPacket.js";
 import { sendGetStampsPacket } from "../penguin/stampPacket.js";
 import { sendGetMailPacket } from "../penguin/mailPacket.js";
+import { setIglooLocked } from "../../../../shared/game/igloo/iglooEditorHelper.js";
 
 export function receiveJoinServerPacket(response) {
     const packet = parsePacket(response.body);
@@ -19,6 +20,7 @@ export function receiveJoinServerPacket(response) {
         client.setSafeChat(packet.safe_chat);
         client.setAge(packet.age);
         client.setModerator(packet.moderator);
+        setIglooLocked(packet.igloo_locked);
         watchActivity(() => sendGatewayPacket(PACKET_PLAYER_ACTIVE));
 
         sendGetFriendsPacket();

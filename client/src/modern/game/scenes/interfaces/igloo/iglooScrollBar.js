@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { setContainerInput } from "../../../../../shared/game/scenes/buttonHelper.js";
 
 const BAR = { size: 32, line: 4, radius: 16, minHandle: 50 };
 
@@ -32,6 +33,7 @@ export function createScrollBar(scene, parent, options) {
 export function showScrollBar(state, shown, ratio, position) {
     state.bar.visible = shown;
     state.position = position;
+    setContainerInput(state.bar, isOnScreen(state.bar));
     if(!shown) {
         return;
     }
@@ -41,6 +43,19 @@ export function showScrollBar(state, shown, ratio, position) {
     state.handleX = state.bounds.start + position * (state.bounds.width - state.handleWidth);
     state.handle.x = state.handleX;
     drawHandle(state, state.colors.fill);
+}
+
+function isOnScreen(object) {
+    let current = object;
+    while(current != null) {
+        if(!current.visible) {
+            return false;
+        }
+
+        current = current.parentContainer;
+    }
+
+    return true;
 }
 
 function setupArrow(state, arrow, x, flipped, direction) {

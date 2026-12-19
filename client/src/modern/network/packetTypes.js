@@ -43,6 +43,7 @@ export const PACKET_LOCK_IGLOO_LAYOUT = "lock_igloo_layout";
 export const PACKET_GET_IGLOO_LIST = "get_igloo_list";
 export const PACKET_PUFFLE = "puffle";
 export const PACKET_RAINBOW_PUFFLE_QUEST = "rainbow_puffle_quest";
+export const PACKET_SAFETY_QUIZ = "safety_quiz";
 export const PACKET_REDEEM_CODE = "redeem_code";
 export const PACKET_GET_BOOK_QUESTION = "get_book_question";
 export const PACKET_SEND_BOOK_ANSWER = "send_book_answer";

@@ -1,3 +1,4 @@
+import { sendSafetyQuizPacket } from "../../../../network/packets/quests/safetyQuizPacket";
 import { SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_SAFETY_QUIZ } from "../../sceneNames";
 
 const QUESTIONS = {
@@ -18,11 +19,14 @@ const PROGRESS_OFFSETS = {
     congrats: { x: -340, y: -100 }
 };
 
-// TODO: comes from the server once the sweater can be collected
 let hasSafetyQuizReward = false;
 
 export function getHasSafetyQuizReward() {
     return hasSafetyQuizReward;
+}
+
+export function setSafetyQuizReward(collected) {
+    hasSafetyQuizReward = collected;
 }
 
 export function showScreen(scene, name) {
@@ -134,9 +138,9 @@ function showRewardButton(scene, name) {
     scene.safetyquiz_done_button.visible = name == "done";
 }
 
-// TODO: send the safety sweater to the server
 export function collectReward(scene) {
     hasSafetyQuizReward = true;
+    sendSafetyQuizPacket(true);
     scene.safetyquiz_reward.stop();
     scene.safetyquiz_reward.setFrame("safetyquiz/rewardCheck");
     showRewardButton(scene, "done");

@@ -11,6 +11,7 @@ import { sendGetFriendsPacket } from "../friends/friendPacket";
 import { sendGetStampsPacket } from "../penguin/stampPacket";
 import { sendGetMailPacket } from "../penguin/mailPacket";
 import { sendPufflePacket } from "../puffle/pufflePacket";
+import { sendSafetyQuizPacket } from "../quests/safetyQuizPacket";
 
 export function receiveJoinServerPacket(response) {
     const packet = parsePacket(response.body);
@@ -25,6 +26,7 @@ export function receiveJoinServerPacket(response) {
         sendGetStampsPacket(client.getUsername());
         sendGetMailPacket();
         sendPufflePacket("list");
+        sendSafetyQuizPacket(false);
         sendJoinRoomPacket(SCENE_ROOM_TOWN);
         return;
     }

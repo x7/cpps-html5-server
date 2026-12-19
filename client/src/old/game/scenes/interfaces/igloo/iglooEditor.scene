@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 20,
+ "nextId": 22,
  "objects": [
   {
    "name": "iglooeditorRoomEditBtn",
@@ -155,6 +155,20 @@
    "flipY": false,
    "tint": "#ffffff",
    "id": "o8"
+  },
+  {
+   "name": "iglooeditorEditorFurnitureSelectorMcHitAreaMc",
+   "x": 760.0,
+   "y": 480.0,
+   "angle": 0,
+   "visible": true,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "width": 1520,
+   "height": 960,
+   "type": "zone",
+   "id": "o20"
   },
   {
    "name": "iglooeditorEditorFurnitureSelectorMcArt1",
@@ -375,6 +389,26 @@
    "flipY": false,
    "tint": "#ffffff",
    "id": "o19"
+  },
+  {
+   "name": "iglooeditorBoxIcon",
+   "x": 0,
+   "y": 0,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 0.4318,
+   "scaleY": 0.4299,
+   "type": "image",
+   "asset": "assets/iglooeditor.json",
+   "frame": "iglooeditor/editorFurnitureListBtn",
+   "originX": 0.4846,
+   "originY": 0.596,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff",
+   "id": "o21"
   }
  ],
  "interactions": [],

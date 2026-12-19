@@ -247,6 +247,14 @@ export class IglooCatalogScene extends BaseScene {
 		const igloocatalogPage3Art5 = this.add.image(531, 39, "igloocatalog", "igloocatalog/page3Art5");
 		igloocatalogPage3Art5.setOrigin(0, 0);
 
+		// igloocatalogPage3Buy5
+		const igloocatalogPage3Buy5 = this.add.image(850, 664, "igloocatalog", "igloocatalog/page3Buy5");
+		igloocatalogPage3Buy5.setOrigin(0, 0);
+
+		// igloocatalogPage3Buy5Button
+		const igloocatalogPage3Buy5Button = this.add.zone(850, 664, 118, 66);
+		igloocatalogPage3Buy5Button.setOrigin(0, 0);
+
 		// igloocatalogPage3Prev5
 		const igloocatalogPage3Prev5 = this.add.image(190, 590, "igloocatalog", "igloocatalog/page3Prev5");
 		igloocatalogPage3Prev5.setOrigin(0, 0);
@@ -343,6 +351,8 @@ export class IglooCatalogScene extends BaseScene {
 			igloocatalogPage3Buy4,
 			igloocatalogPage3Buy4Button,
 			igloocatalogPage3Art5,
+			igloocatalogPage3Buy5,
+			igloocatalogPage3Buy5Button,
 			igloocatalogPage3Prev5,
 			igloocatalogPage3Prev5Button,
 			igloocatalogPage3Next6,
@@ -1284,6 +1294,7 @@ export class IglooCatalogScene extends BaseScene {
 		setCatalogHitArea(this, igloocatalogPage3Next6Button, "igloocatalog/page3Next6Hit", 4);
 		setCatalogHitArea(this, igloocatalogPage3Prev5Button, "igloocatalog/page3Prev5Hit", 4);
 		setCatalogHitArea(this, igloocatalogPage3Buy4Button, "igloocatalog/page3Buy4Hit", 4);
+		igloocatalogPage3Buy5Button.setInteractive({ useHandCursor: true });
 		setCatalogHitArea(this, igloocatalogPage3Buy3Button, "igloocatalog/page3Buy3Hit", 4);
 		setCatalogHitArea(this, igloocatalogPage3Buy2Button, "igloocatalog/page3Buy2Hit", 4);
 		setCatalogHitArea(this, igloocatalogPage3Buy1Button, "igloocatalog/page3Buy1Hit", 4);
@@ -1383,6 +1394,12 @@ export class IglooCatalogScene extends BaseScene {
 
 		igloocatalogPage3Buy4Button.on("pointerup", () => {
 			buyIglooItem("IglooFloor", 4);
+		});
+
+		addCatalogButtonStates(igloocatalogPage3Buy5Button, igloocatalogPage3Buy5, "igloocatalog/page3Buy5");
+
+		igloocatalogPage3Buy5Button.on("pointerup", () => {
+			buyIglooItem("IglooFloor", 0);
 		});
 
 		addCatalogButtonStates(igloocatalogPage3Prev5Button, igloocatalogPage3Prev5, "igloocatalog/page3Prev5");

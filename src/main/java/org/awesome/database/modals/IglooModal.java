@@ -20,6 +20,8 @@ public class IglooModal {
                 music INTEGER NOT NULL DEFAULT 0
             );
             ALTER TABLE igloos ADD COLUMN IF NOT EXISTS furniture JSONB NOT NULL DEFAULT '[]';
+            ALTER TABLE igloos ADD COLUMN IF NOT EXISTS locked BOOLEAN NOT NULL DEFAULT TRUE;
+            ALTER TABLE igloos ADD COLUMN IF NOT EXISTS flooring INTEGER NOT NULL DEFAULT 0;
         """;
 
         TableSetup.run(connection, sql);

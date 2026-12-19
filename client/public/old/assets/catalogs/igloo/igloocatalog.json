@@ -6405,6 +6405,80 @@
      }
     }
    ]
+  },
+  {
+   "image": "igloocatalog-2.webp",
+   "format": "RGBA8888",
+   "size": {
+    "w": 118,
+    "h": 204
+   },
+   "scale": 1,
+   "frames": [
+    {
+     "filename": "igloocatalog/page3Buy5",
+     "rotated": false,
+     "trimmed": false,
+     "sourceSize": {
+      "w": 118,
+      "h": 66
+     },
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 118,
+      "h": 66
+     },
+     "frame": {
+      "x": 0,
+      "y": 0,
+      "w": 118,
+      "h": 66
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy5Over",
+     "rotated": false,
+     "trimmed": false,
+     "sourceSize": {
+      "w": 118,
+      "h": 66
+     },
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 118,
+      "h": 66
+     },
+     "frame": {
+      "x": 0,
+      "y": 68,
+      "w": 118,
+      "h": 66
+     }
+    },
+    {
+     "filename": "igloocatalog/page3Buy5Down",
+     "rotated": false,
+     "trimmed": false,
+     "sourceSize": {
+      "w": 118,
+      "h": 66
+     },
+     "spriteSourceSize": {
+      "x": 0,
+      "y": 0,
+      "w": 118,
+      "h": 66
+     },
+     "frame": {
+      "x": 0,
+      "y": 136,
+      "w": 118,
+      "h": 66
+     }
+    }
+   ]
   }
  ]
 }

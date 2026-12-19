@@ -11,6 +11,8 @@ public class IglooOperations {
     public static final String TYPE = "type";
     public static final String MUSIC = "music";
     public static final String FURNITURE = "furniture";
+    public static final String LOCKED = "locked";
+    public static final String FLOORING = "flooring";
     public static final int DEFAULT_TYPE = 1;
     private static final String EMPTY_FURNITURE = "[]";
 
@@ -20,7 +22,7 @@ public class IglooOperations {
         }
 
         String sql = """
-            SELECT COALESCE(igloo.type, ?), COALESCE(igloo.music, 0), COALESCE(igloo.furniture::text, ?) FROM penguins penguin
+            SELECT COALESCE(igloo.type, ?), COALESCE(igloo.music, 0), COALESCE(igloo.furniture::text, ?), COALESCE(igloo.flooring, 0) FROM penguins penguin
             LEFT JOIN igloos igloo ON igloo.user_id = penguin.id
             WHERE penguin.username = ?
         """;
@@ -28,10 +30,11 @@ public class IglooOperations {
         Map<String, Object> igloo = Query.getFirst(schema, sql, row -> Map.of(
             TYPE, row.getInt(1),
             MUSIC, row.getInt(2),
-            FURNITURE, JsonUtil.objectMapper.readValue(row.getString(3), List.class)
+            FURNITURE, JsonUtil.objectMapper.readValue(row.getString(3), List.class),
+            FLOORING, row.getInt(4)
         ), DEFAULT_TYPE, EMPTY_FURNITURE, username);
         if(igloo == null) {
-            return Map.of(TYPE, DEFAULT_TYPE, MUSIC, 0, FURNITURE, List.of());
+            return Map.of(TYPE, DEFAULT_TYPE, MUSIC, 0, FURNITURE, List.of(), FLOORING, 0);
         }
 
         return igloo;
@@ -40,6 +43,11 @@ public class IglooOperations {
     public static void setType(String schema, int userId, int type) {
         update(schema, userId, TYPE, "?", type);
         update(schema, userId, FURNITURE, "?::jsonb", EMPTY_FURNITURE);
+        update(schema, userId, FLOORING, "?", 0);
+    }
+
+    public static void setFlooring(String schema, int userId, int flooring) {
+        update(schema, userId, FLOORING, "?", flooring);
     }
 
     public static void setMusic(String schema, int userId, int music) {
@@ -48,6 +56,14 @@ public class IglooOperations {
 
     public static void setFurniture(String schema, int userId, List<Map<String, Integer>> furniture) {
         update(schema, userId, FURNITURE, "?::jsonb", JsonUtil.toJson(furniture));
+    }
+
+    public static void setLocked(String schema, int userId, boolean locked) {
+        update(schema, userId, LOCKED, "?", locked);
+    }
+
+    public static boolean isLocked(String schema, int userId) {
+        return Query.getInt(schema, "SELECT COUNT(*) FROM igloos WHERE user_id = ? AND NOT locked", 0, userId) == 0;
     }
 
     private static void update(String schema, int userId, String column, String placeholder, Object value) {

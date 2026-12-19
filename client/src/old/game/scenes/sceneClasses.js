@@ -139,7 +139,7 @@ import { HiddenLakeScene } from "./world/rooms/lake/lake.js";
 import { UnderwaterScene } from "./world/rooms/underwater/underwater.js";
 import { IglooScene } from "./world/rooms/igloo/igloo.js";
 import { MembershipScene } from "../../../shared/game/membership/membershipScene.js";
-import { ReportScene } from "../../../shared/game/scenes/interfaces/report/reportScene.js";
+import { ReportScene } from "../../../shared/game/scenes/interfaces/report/report.js";
 
 export const classScenes = {
     "preloadscene": PreloadScene,
