@@ -5,7 +5,7 @@ import { SCENE_INTERFACE_CHAT_LOG, SCENE_MAP } from "../../../game/scenes/sceneN
 import { PACKET_JOIN_ROOM } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { addServerPlayer, spawnWaitingPlayers } from "./addPlayerPacket.js";
-import { clearChatLog } from "../../../game/scenes/interfaces/interfaceHelper.js";
+import { clearChatLog, refreshEpfPhoneIcon } from "../../../game/scenes/interfaces/interfaceHelper.js";
 import eventEmitter from "../../../util/eventEmitter.js";
 import { getSceneManager } from "../../../main.js";
 import { displayError } from "../../../game/scenes/error/errorHelper.js";
@@ -44,6 +44,8 @@ export function receiveJoinRoomPacket(response) {
     penguin.setMembershipBadge(roomData.membershipBadge);
     penguin.setCoins(roomData.coins);
     penguin.setEpfMedals(roomData.epfMedals, roomData.epfCareerMedals);
+    penguin.setEpfAgent(roomData.epfAgent);
+    refreshEpfPhoneIcon();
     penguin.setUsernameVerified(roomData.penguin.usernameVerified);
     penguin.setPuffle(roomData.puffle);
     clearChatLog(getSceneManager().get(SCENE_INTERFACE_CHAT_LOG));

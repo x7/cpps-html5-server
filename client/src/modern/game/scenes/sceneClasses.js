@@ -94,6 +94,7 @@ import { InterfaceFirstDigScene } from "./interfaces/puffle/firstDig.js";
 import { InterfaceTreasureNoticeScene } from "./interfaces/puffle/treasureNotice.js";
 import { InterfacePuffleCareScene } from "./interfaces/puffle/care/puffleCare.js";
 import { InterfaceSafetyQuizScene } from "./interfaces/safetyquiz/safetyquiz.js";
+import { InterfaceEpfRecruitScene } from "./interfaces/epfrecruit/epfrecruit.js";
 import { BinocularsScene } from "./closeups/binoculars/binoculars.js";
 import { TelescopeScene } from "./closeups/telescope/telescope.js";
 import { RockhopperNoteScene } from "./closeups/rockhoppernote/rockhoppernote.js";
@@ -294,6 +295,7 @@ export const classScenes = {
     "interfacetreasurenoticescene": InterfaceTreasureNoticeScene,
     "interfacepufflecarescene": InterfacePuffleCareScene,
     "interfacesafetyquizscene": InterfaceSafetyQuizScene,
+    "interfaceepfrecruitscene": InterfaceEpfRecruitScene,
     "binocularsscene": BinocularsScene,
     "telescopescene": TelescopeScene,
     "rockhoppernotescene": RockhopperNoteScene,

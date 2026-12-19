@@ -15,6 +15,7 @@ export class ClientPenguin extends Penguin {
         this.coins = 0;
         this.epfMedals = 0;
         this.epfCareerMedals = 0;
+        this.epfAgent = false;
         this.age = 0;
         this.moderator = false;
         this.usernameVerified = true;
@@ -123,6 +124,14 @@ export class ClientPenguin extends Penguin {
 
     getEpfCareerMedals() {
         return this.epfCareerMedals;
+    }
+
+    isEpfAgent() {
+        return this.epfAgent;
+    }
+
+    setEpfAgent(agent) {
+        this.epfAgent = agent;
     }
 
     getServerName() {

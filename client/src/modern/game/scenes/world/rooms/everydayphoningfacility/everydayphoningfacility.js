@@ -2,11 +2,11 @@ import { createAnimation } from "../../../../../../shared/animations/animations"
 import { ASSET_TYPES } from "../../../../../../shared/game/assets/assetTypes";
 import { RoomScene } from "../RoomScene";
 import { createCollisionMap } from "../roomSceneHelper.js";
-import { SCENE_ROOM_AGENT_LOBBY, SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
+import { SCENE_ROOM_EVERYDAY_PHONING_FACILITY, SCENE_ROOM_SKI_VILLAGE } from "../../../sceneNames";
 import { onJoinRoomTrigger } from "../../triggers/joinRoomTrigger";
 import { onWalkingTrigger } from "../../triggers/walkingTrigger";
 import { EVERYDAY_PHONING_FACILITY_ROOM_MUSIC } from "../../../../audio/audioConstants";
-import { phoneRollOut, phoneRollOver, setupPhoneScreen } from "./everydayphoningfacilityHelper";
+import { enterCommandRoom, onBecomeAgentTrigger, phoneRelease, phoneRollOut, phoneRollOver, secretDoorRelease, setupAgentState, setupPhoneScreen } from "./everydayphoningfacilityHelper";
 import { walkToPoint } from "../../walkHelper";
 
 const ROOM_SOUNDS = [
@@ -54,6 +54,13 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 			type: ASSET_TYPES.MULTIATLAS,
 			name: "everydayphoningfacility-hit-triggers",
 			paths: ["assets/world/rooms/everydayphoningfacility/everydayphoningfacility-hit-triggers.json"]
+		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "everydayphoningfacility-agent",
+			paths: ["assets/world/rooms/everydayphoningfacility/everydayphoningfacility-agent.json"]
 		});
 
 		this.assetManager.load({
@@ -261,6 +268,11 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		const everydayphoningfacilitySecretDoor0238Cover = this.add.image(550, 140, "everydayphoningfacility", "everydayphoningfacility_secret_door02_38_cover_idle_0001");
 		everydayphoningfacilitySecretDoor0238Cover.setOrigin(0, 0);
 
+		// everydayphoningfacilitySecretDoor02FirstTime
+		const everydayphoningfacilitySecretDoor02FirstTime = this.add.sprite(0, 0, "everydayphoningfacility-agent", "door02/1");
+		everydayphoningfacilitySecretDoor02FirstTime.setOrigin(0, 0);
+		everydayphoningfacilitySecretDoor02FirstTime.visible = false;
+
 		// everydayphoningfacilityPhoneWall
 		const everydayphoningfacilityPhoneWall = this.add.sprite(986, -170, "everydayphoningfacility", "DefineSprite_107/DefineSprite_107_0001");
 		everydayphoningfacilityPhoneWall.setOrigin(0, 0);
@@ -285,6 +297,11 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		const everydayphoningfacilityPhone4 = this.add.sprite(1031.8054, 267.6329, "everydayphoningfacility", "everydayphoningfacility_phone_4_idle_0001");
 		everydayphoningfacilityPhone4.setOrigin(0, 0);
 
+		// everydayphoningfacilityPhoneOff
+		const everydayphoningfacilityPhoneOff = this.add.image(0, 0, "everydayphoningfacility-agent", "phoneOff");
+		everydayphoningfacilityPhoneOff.setOrigin(0, 0);
+		everydayphoningfacilityPhoneOff.visible = false;
+
 		// everydayphoningfacilityPhoneBtn
 		const everydayphoningfacilityPhoneBtn = this.add.zone(1075.8, 272.65, 184.8, 325.3);
 
@@ -304,6 +321,11 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		// everydayphoningfacilitySecretDoor012
 		const everydayphoningfacilitySecretDoor012 = this.add.sprite(518.3221, 152.8954, "everydayphoningfacility", "everydayphoningfacility_secret_door01_2_idle_0001");
 		everydayphoningfacilitySecretDoor012.setOrigin(0, 0);
+
+		// everydayphoningfacilitySecretDoor01FirstTime
+		const everydayphoningfacilitySecretDoor01FirstTime = this.add.sprite(0, 0, "everydayphoningfacility-agent", "door01/1");
+		everydayphoningfacilitySecretDoor01FirstTime.setOrigin(0, 0);
+		everydayphoningfacilitySecretDoor01FirstTime.visible = false;
 
 		// everydayphoningfacilitySecretDoorBtn
 		const everydayphoningfacilitySecretDoorBtn = this.add.image(540, 44, "everydayphoningfacility", "Shape_191");
@@ -646,6 +668,19 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		// everydayphoningfacility452
 		const everydayphoningfacility452 = this.add.image(-120, -80, "everydayphoningfacility", "DefineSprite_452");
 		everydayphoningfacility452.setOrigin(0, 0);
+
+		// Setting instances starts here
+		this.everydayphoningfacility_phoneScreen = everydayphoningfacilityPhoneScreen;
+		this.everydayphoningfacility_phoneWall = everydayphoningfacilityPhoneWall;
+		this.everydayphoningfacility_phoneOff = everydayphoningfacilityPhoneOff;
+		this.everydayphoningfacility_phoneRinging = [everydayphoningfacilityPhone2, everydayphoningfacilityPhone3, everydayphoningfacilityPhone4];
+		this.everydayphoningfacility_becomeAgent = everydayphoningfacilityBecomeAgent;
+		this.everydayphoningfacility_secretDoorBtn = everydayphoningfacilitySecretDoorBtn;
+		this.everydayphoningfacility_secretDoor01FirstTime = everydayphoningfacilitySecretDoor01FirstTime;
+		this.everydayphoningfacility_secretDoor02FirstTime = everydayphoningfacilitySecretDoor02FirstTime;
+		this.everydayphoningfacility_secretDoor01Parts = [everydayphoningfacilitySecretDoor01, everydayphoningfacilitySecretDoor012];
+		this.everydayphoningfacility_secretDoor02Parts = [everydayphoningfacilitySecretDoor02, everydayphoningfacilitySecretDoor022, everydayphoningfacilitySecretDoor023, everydayphoningfacilitySecretDoor024, everydayphoningfacilitySecretDoor025, everydayphoningfacilitySecretDoor026, everydayphoningfacilitySecretDoor027, everydayphoningfacilitySecretDoor028, everydayphoningfacilitySecretDoor029, everydayphoningfacilitySecretDoor0210, everydayphoningfacilitySecretDoor0211, everydayphoningfacilitySecretDoor0212, everydayphoningfacilitySecretDoor0213, everydayphoningfacilitySecretDoor0214, everydayphoningfacilitySecretDoor0215, everydayphoningfacilitySecretDoor0216, everydayphoningfacilitySecretDoor0217, everydayphoningfacilitySecretDoor0218, everydayphoningfacilitySecretDoor0219, everydayphoningfacilitySecretDoor0220, everydayphoningfacilitySecretDoor0221, everydayphoningfacilitySecretDoor0222, everydayphoningfacilitySecretDoor0222Cover, everydayphoningfacilitySecretDoor0223, everydayphoningfacilitySecretDoor0224, everydayphoningfacilitySecretDoor0225, everydayphoningfacilitySecretDoor0226, everydayphoningfacilitySecretDoor0227, everydayphoningfacilitySecretDoor0228, everydayphoningfacilitySecretDoor0229, everydayphoningfacilitySecretDoor0230, everydayphoningfacilitySecretDoor0231, everydayphoningfacilitySecretDoor0232, everydayphoningfacilitySecretDoor0233, everydayphoningfacilitySecretDoor0234, everydayphoningfacilitySecretDoor0235, everydayphoningfacilitySecretDoor0236, everydayphoningfacilitySecretDoor0237, everydayphoningfacilitySecretDoor0238, everydayphoningfacilitySecretDoor0238Cover];
+		// Setting instances ends here
 
 		// Creating animations starts here
 
@@ -1892,6 +1927,27 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		everydayphoningfacilityClock2.play("everydayphoningfacility_clock_2_idle_play");
 		everydayphoningfacilityClock3.play("everydayphoningfacility_clock_3_idle_play");
 		everydayphoningfacilityWorkersDesks388.play("everydayphoningfacility_workers_desks_388_animation_play");
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "everydayphoningfacility_secret_door01_first_time",
+			"phaserAnimationKey": "everydayphoningfacility_secret_door01_first_time_play",
+			"textureKey": "everydayphoningfacility-agent",
+			"framePrefix": "door01/",
+			"frames": Array.from({ length: 65 }, (_, i) => String(i + 1)),
+			"frameRate": 24,
+			"repeat": 0
+		});
+
+		createAnimation({
+			"scene": this,
+			"logicalAnimationKey": "everydayphoningfacility_secret_door02_first_time",
+			"phaserAnimationKey": "everydayphoningfacility_secret_door02_first_time_play",
+			"textureKey": "everydayphoningfacility-agent",
+			"framePrefix": "door02/",
+			"frames": Array.from({ length: 65 }, (_, i) => String(i + 1)),
+			"frameRate": 24,
+			"repeat": 0
+		});
 		// Creating animations ends here
 
 		// everydayphoningfacilityWalkingTrigger
@@ -1913,10 +1969,12 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		const everydayphoningfacilityAgentCommandExit = this.add.image(760, 319, "everydayphoningfacility-hit-triggers", "everydayphoningfacilityAgentCommandExit");
 		everydayphoningfacilityAgentCommandExit.visible = false;
 		this.triggers.push([everydayphoningfacilityAgentCommandExit, () => {
-			onJoinRoomTrigger(SCENE_ROOM_AGENT_LOBBY, 1260, 380);
+			enterCommandRoom(this);
 		}]);
 
-		// TODO: becomeAgent_mc doesn't go anywhere yet
+		this.triggers.push([everydayphoningfacilityBecomeAgent, () => {
+			onBecomeAgentTrigger(this);
+		}]);
 
 		// Setting all interactives sprites starts here
 		everydayphoningfacilityPhoneBtn.setInteractive({ useHandCursor: true });
@@ -1937,6 +1995,7 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 
 		// All interactive events start here
 		setupPhoneScreen(this, everydayphoningfacilityPhoneScreen);
+		setupAgentState(this);
 
 		everydayphoningfacilityPhoneBtn.on("pointerover", () => {
 			phoneRollOver(this, everydayphoningfacilityPhoneScreen);
@@ -2009,6 +2068,10 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		});
 
 		everydayphoningfacilitySecretDoorBtn.on("pointerover", () => {
+			if(!this.isEpfAgent || this.secretDoorFirstTime) {
+				return;
+			}
+
 			// only opens from rest, hovering back mid way doesn't start it over
 			if(everydayphoningfacilitySecretDoor012.anims.currentAnim && everydayphoningfacilitySecretDoor012.anims.currentAnim.key !== "everydayphoningfacility_secret_door01_2_idle_play") {
 				return;
@@ -2038,6 +2101,10 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 		});
 
 		everydayphoningfacilitySecretDoorBtn.on("pointerout", () => {
+			if(!this.isEpfAgent || this.secretDoorFirstTime) {
+				return;
+			}
+
 			const doorAnim = everydayphoningfacilitySecretDoor012.anims.currentAnim ? everydayphoningfacilitySecretDoor012.anims.currentAnim.key : "";
 			// the opening plays out first, like flash
 			if(everydayphoningfacilitySecretDoor012.anims.isPlaying && doorAnim === "everydayphoningfacility_secret_door01_2_secret_door_btn_over_in_play") {
@@ -2118,13 +2185,14 @@ export class EverydayPhoningFacilityScene extends RoomScene {
 			everydayphoningfacilitySecretDoor012.chain({ key: "everydayphoningfacility_secret_door01_2_idle_play", startFrame: 0 });
 		});
 
-		everydayphoningfacilitySecretDoorBtn.on("pointerup", () => {
-			walkToPoint(this, 760, 340);
+		everydayphoningfacilitySecretDoorBtn.on("pointerup", (pointer) => {
+			secretDoorRelease(this, pointer);
 		});
 
 		everydayphoningfacilityPhoneBtn.on("pointerup", (pointer) => {
-			walkToPoint(this, pointer.worldX, pointer.worldY);
+			phoneRelease(this, pointer);
 		});
+
 		everydayphoningfacilityChairReception01Btn.on("pointerup", () => {
 			walkToPoint(this, 604, 380);
 		});

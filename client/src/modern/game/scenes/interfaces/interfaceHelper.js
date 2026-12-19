@@ -8,6 +8,8 @@ import { isTypingInText } from "../../inputs/textFocus";
 import { isEmoteChord } from "../../../../shared/game/inputs/emoteChord.js";
 import { bounceIcons } from "../../../../shared/game/scenes/mail/mailHelper.js";
 import { getDisplayName } from "../../../../shared/game/penguin/displayNames.js";
+import { getSceneManager } from "../../../main.js";
+import { SCENE_INTERFACE } from "../sceneNames.js";
 
 export function sendChatMessage(chatInput) {
     const message = chatInput.node.value;
@@ -274,4 +276,13 @@ export function showNewMail(scene, count, bounce) {
     if(bounce) {
         bounceIcons(scene, [...scene.mailIcons, badge, text]);
     }
+}
+
+export function refreshEpfPhoneIcon() {
+    const icon = getSceneManager().get(SCENE_INTERFACE)?.interface_epfPhone;
+    if(icon == null || !icon.active) {
+        return;
+    }
+
+    icon.visible = ClientPenguin.getClient().isEpfAgent();
 }

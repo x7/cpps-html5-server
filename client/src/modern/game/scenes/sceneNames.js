@@ -52,6 +52,7 @@ export const SCENE_INTERFACE_WADDLE = "InterfaceWaddleScene";
 export const SCENE_INTERFACE_CARD_WADDLE = "InterfaceCardWaddleScene";
 export const SCENE_INTERFACE_MODERATOR = "InterfaceModeratorScene";
 export const SCENE_INTERFACE_SAFETY_QUIZ = "InterfaceSafetyQuizScene";
+export const SCENE_INTERFACE_EPF_RECRUIT = "InterfaceEpfRecruitScene";
 export const SCENE_INTERFACE_SETTINGS = "InterfaceSettingsScene";
 export const SCENE_INTERFACE_IGNORE_LIST = "InterfaceIgnoreListScene";
 export const SCENE_INTERFACE_NINJA_PROGRESS = "InterfaceNinjaProgressScene";

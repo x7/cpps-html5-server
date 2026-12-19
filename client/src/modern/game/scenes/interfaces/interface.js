@@ -1,7 +1,8 @@
 import { ASSET_TYPES } from "../../../../shared/game/assets/assetTypes";
 import { addHint } from "../hintHelper";
 import { BaseScene } from "../../../../shared/game/scenes/baseScene";
-import { checkSafeChat, handleEmojiShortcut, moveSnowballCrosshair, sendChatMessage, showNewMail, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { checkSafeChat, handleEmojiShortcut, moveSnowballCrosshair, refreshEpfPhoneIcon, sendChatMessage, showNewMail, throwSnowballAtCrosshair, toggleSnowballCrosshair } from "./interfaceHelper";
+import { addButtonStates } from "../../../../shared/game/scenes/buttonHelper";
 import { getUnreadMail } from "../../../network/packets/penguin/mailPacket";
 import { toggleMyPlayerCard } from "./playercard/playerCardHelper";
 import { ClientPenguin } from "../../penguin/clientPenguin";
@@ -51,6 +52,13 @@ export class InterfaceScene extends BaseScene {
             type: ASSET_TYPES.MULTIATLAS,
             name: "crosshair",
             paths: ["assets/interfaces/crosshair/crosshair.json"]
+        });
+
+        this.assetManager.load({
+            scene: this,
+            type: ASSET_TYPES.MULTIATLAS,
+            name: "epfphone",
+            paths: ["assets/interfaces/epfphone/epfphone.json"]
         });
 
         this.assetManager.load({
@@ -224,6 +232,11 @@ export class InterfaceScene extends BaseScene {
 		// interfaceModeratorNotHovered
 		const interfaceModeratorNotHovered = this.add.image(1426, 80, "interface", "interface_moderator_icon.png");
 
+		// interfaceEpfPhone
+		const interfaceEpfPhone = this.add.image(50, 699, "epfphone", "epfphone/icon");
+		interfaceEpfPhone.setOrigin(0, 0);
+		interfaceEpfPhone.visible = false;
+
 		// interfaceMapOpened
 		const interfaceMapOpened = this.add.image(96, 880, "interface", "interface_map0002.png");
 		interfaceMapOpened.visible = false;
@@ -360,6 +373,7 @@ export class InterfaceScene extends BaseScene {
 		interfaceNewspaperNotHover.setInteractive({ useHandCursor: true });
 		interfaceMailNotHovered.setInteractive({ useHandCursor: true });
 		interfaceModeratorNotHovered.setInteractive({ useHandCursor: true });
+		interfaceEpfPhone.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceCrosshair.setInteractive({ useHandCursor: true });
         // Setting all interactives sprites ends here
 
@@ -606,6 +620,16 @@ export class InterfaceScene extends BaseScene {
 			this.sceneManager.launch(SCENE_INTERFACE_SAFETY_QUIZ);
 		});
 		
+		// TODO: open the spy phone once phone.swf is ported
+		addButtonStates(interfaceEpfPhone, "epfphone/icon");
+		interfaceEpfPhone.on("pointerover", () => {
+			interfaceEpfPhone.setPosition(41, 690);
+		});
+
+		interfaceEpfPhone.on("pointerout", () => {
+			interfaceEpfPhone.setPosition(50, 699);
+		});
+
 		interfaceCrosshair.on("pointerdown", () => {
 			throwSnowballAtCrosshair(this);
 		});
@@ -619,6 +643,8 @@ export class InterfaceScene extends BaseScene {
 		});
         // All interactive events ends here
 
+		this.interface_epfPhone = interfaceEpfPhone;
+		refreshEpfPhoneIcon();
 		createTricksHud(this, interfaceBottomBarPuffleIcon);
 		sendGetNewspaperPacket();
 
