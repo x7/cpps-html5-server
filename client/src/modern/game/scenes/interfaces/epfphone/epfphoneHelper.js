@@ -16,7 +16,6 @@ export function openEpfPhone(scene) {
         return;
     }
 
-    scene.interface_epfPhone.visible = false;
     scene.sceneManager.launch(SCENE_INTERFACE_EPF_PHONE);
 }
 
@@ -30,6 +29,7 @@ export function closeEpfPhone() {
 }
 
 export function setupPhone(scene) {
+    refreshEpfPhoneIcon(true);
     scene.trackerReady = true;
     showMenu(scene);
 

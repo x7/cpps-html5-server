@@ -34,15 +34,23 @@ public class InventoryOperations {
     }
 
     public static int buyItem(String schema, int userId, ItemData item) {
+        return buyWith(schema, userId, item, "coins");
+    }
+
+    public static int buyEpfItem(String schema, int userId, ItemData item) {
+        return buyWith(schema, userId, item, "epf_medals");
+    }
+
+    private static int buyWith(String schema, int userId, ItemData item, String currency) {
         String sql = """
             WITH added AS (
                 INSERT INTO inventory (user_id, type, item_id)
-                SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM penguins WHERE id = ? AND coins >= ?)
+                SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM penguins WHERE id = ? AND %1$s >= ?)
                 ON CONFLICT DO NOTHING
                 RETURNING user_id
             )
-            UPDATE penguins SET coins = coins - ? WHERE id IN (SELECT user_id FROM added) RETURNING coins
-        """;
+            UPDATE penguins SET %1$s = %1$s - ? WHERE id IN (SELECT user_id FROM added) RETURNING %1$s
+        """.formatted(currency);
 
         return Query.getInt(schema, sql, -1, userId, item.type(), item.id(), userId, item.cost(), item.cost());
     }

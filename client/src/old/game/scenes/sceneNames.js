@@ -14,6 +14,7 @@ export const SCENE_INTERFACE = "InterfaceScene";
 export const SCENE_INTERFACE_EMOJIS = "InterfaceEmojiScene";
 export const SCENE_INTERFACE_DANCE = "InterfaceDanceScene";
 export const SCENE_INTERFACE_MAP = "InterfaceMapScene";
+export const SCENE_INTERFACE_EPF_PHONE = "InterfaceEpfPhoneScene";
 export const SCENE_INTERFACE_IGLOO_MAP = "InterfaceIglooMapScene";
 export const SCENE_INTERFACE_IGLOO_MUSIC = "InterfaceIglooMusicScene";
 export const SCENE_INTERFACE_GRIDVIEW = "InterfaceGridviewScene";

@@ -14,6 +14,7 @@ import { showBuddyRequest, showBuddyRequestIcon } from './buddy/buddyHelper.js';
 import { createChatLog } from './chatlog/chatLogHelper.js';
 import { playNextStamp } from '../../../../shared/game/scenes/stampbook/stampEarnedHelper.js';
 import { sendGetNewspaperPacket, sendReadNewspaperPacket } from '../../../network/packets/penguin/newspaperPacket.js';
+import { openEpfPhone, refreshEpfPhoneIcon } from './epfphone/epfphoneHelper.js';
 import { SCENE_INTERFACE, SCENE_INTERFACE_BUDDY, SCENE_INTERFACE_DANCE, SCENE_INTERFACE_EMOJIS, SCENE_INTERFACE_MAIL, SCENE_INTERFACE_MAP, SCENE_INTERFACE_MODERATOR, SCENE_INTERFACE_NEWSPAPER, SCENE_INTERFACE_SAFE, SCENE_INTERFACE_SETTINGS } from '../sceneNames.js';
 
 export class InterfaceScene extends BaseScene {
@@ -102,6 +103,22 @@ export class InterfaceScene extends BaseScene {
 			name: "cpBurbankBigRegBold",
 			paths: ["assets/fonts/cpBurbankBigRegBold.ttf"]
 		});
+
+		this.assetManager.load({
+			scene: this,
+			type: ASSET_TYPES.MULTIATLAS,
+			name: "epfphoneicon",
+			paths: ["assets/interfaces/epfphone/icon.json"]
+		});
+
+		if(ClientPenguin.getClient().isEpfAgent()) {
+			this.assetManager.load({
+				scene: this,
+				type: ASSET_TYPES.MULTIATLAS,
+				name: "epfphone",
+				paths: ["assets/interfaces/epfphone/phone.json"]
+			});
+		}
 	}
 
 	createContent() {
@@ -262,6 +279,11 @@ export class InterfaceScene extends BaseScene {
 		const interfaceBuddyOnline = this.add.container(0, 0, [interfaceBuddyOnlineShort, interfaceBuddyOnlineLong, interfaceBuddyOnlineText]);
 		interfaceBuddyOnline.visible = false;
 
+		// interfaceEpfPhone
+		const interfaceEpfPhone = this.add.image(51, 705, "epfphoneicon", "epfphone/icon/up");
+		interfaceEpfPhone.setOrigin(0, 0);
+		interfaceEpfPhone.visible = false;
+
 		// interfaceCrosshair
 		const interfaceCrosshair = this.add.image(760, 480, "chat", "chat/crosshair");
 		interfaceCrosshair.visible = false;
@@ -319,6 +341,7 @@ export class InterfaceScene extends BaseScene {
 		this.mailBadge = { badge: interfaceMailBadge, text: interfaceMailCount };
 		this.chatText = interfaceChatText;
 		this.crosshair = interfaceCrosshair;
+		this.epfPhoneIcon = interfaceEpfPhone;
 		this.playerIcon = { member: interfacePlayerIconMember, free: interfacePlayerIcon };
 		this.buddyRequest = { icon: interfaceBuddyRequest, y: interfaceBuddyRequest.y };
 		this.buddyOnline = { container: interfaceBuddyOnline, short: interfaceBuddyOnlineShort, long: interfaceBuddyOnlineLong, text: interfaceBuddyOnlineText };
@@ -356,6 +379,7 @@ export class InterfaceScene extends BaseScene {
 		interfaceMail.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceNews.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceBuddyRequest.setInteractive({ pixelPerfect: true, useHandCursor: true });
+		interfaceEpfPhone.setInteractive({ pixelPerfect: true, useHandCursor: true });
 		interfaceCrosshair.setInteractive({ hitArea: new Phaser.Geom.Rectangle(24, 24, 120, 120), hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
 		// Setting all interactives sprites ends here
 
@@ -456,6 +480,19 @@ export class InterfaceScene extends BaseScene {
 			showBuddyRequest();
 		});
 
+		interfaceEpfPhone.on("pointerover", () => {
+			interfaceEpfPhone.setFrame("epfphone/icon/over");
+			interfaceEpfPhone.setPosition(39, 694);
+		});
+
+		interfaceEpfPhone.on("pointerout", () => {
+			refreshEpfPhoneIcon();
+		});
+
+		interfaceEpfPhone.on("pointerdown", () => {
+			openEpfPhone();
+		});
+
 		interfaceCrosshair.on("pointerup", () => {
 			throwAtCrosshair(interfaceCrosshair);
 		});
@@ -472,6 +509,7 @@ export class InterfaceScene extends BaseScene {
 
 		showBuddyRequestIcon(this);
 		showMemberIcon(this.playerIcon, ClientPenguin.getClient().isMember());
+		refreshEpfPhoneIcon();
 		playNextStamp(this);
 		showNewMail(this, getUnreadMail(), false);
 		sendGetNewspaperPacket();

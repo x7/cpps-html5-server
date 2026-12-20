@@ -3,34 +3,34 @@
         {
             "tabY": 378,
             "sections": [
-                {"y": 345, "items": ["EPF Earpiece"]},
-                {"y": 461, "items": ["Delta Fedora", "Delta Shades", "Delta Suit", "Delta Sneaks"]},
-                {"y": 755, "items": ["Alpha Fedora", "Alpha Shades", "Alpha Suit", "Alpha Sneaks"]}
+                {"y": 345, "items": [{"name": "EPF Earpiece", "id": 21029}]},
+                {"y": 461, "items": [{"name": "Delta Fedora", "id": 21030}, {"name": "Delta Shades", "id": 2169}, {"name": "Delta Suit", "id": 24313}, {"name": "Delta Sneaks", "id": 6266}]},
+                {"y": 755, "items": [{"name": "Alpha Fedora", "id": 21031}, {"name": "Alpha Shades", "id": 2170}, {"name": "Alpha Suit", "id": 24314}, {"name": "Alpha Sneaks", "id": 6267}]}
             ]
         },
         {
             "tabY": 449,
             "sections": [
-                {"y": 337, "items": ["Delta Headset", "Alpha Headset"]},
-                {"y": 527, "items": ["H2O Pack", "Range Finder", "Tactical Gear", "Tactical Boots"]}
+                {"y": 337, "items": [{"name": "Delta Headset", "id": 1171, "cost": 2}, {"name": "Alpha Headset", "id": 1170, "cost": 2}]},
+                {"y": 527, "items": [{"name": "H2O Pack", "id": 3055, "cost": 15}, {"name": "Range Finder", "id": 5075, "cost": 10}, {"name": "Tactical Gear", "id": 4258, "cost": 20}, {"name": "Tactical Boots", "id": 6049, "cost": 10}]}
             ]
         },
         {
             "tabY": 523,
             "sections": [
-                {"y": 337, "items": ["Comm Helmet", "Sat-Pack", "Comm Gear", "Comm Boots"]}
+                {"y": 337, "items": [{"name": "Comm Helmet", "id": 1201, "cost": 15}, {"name": "Sat-Pack", "id": 3061, "cost": 15}, {"name": "Comm Gear", "id": 4282, "cost": 20}, {"name": "Comm Boots", "id": 6057, "cost": 10}]}
             ]
         },
         {
             "tabY": 596,
             "sections": [
-                {"y": 340, "items": ["Optic Headset", "Tech Coat", "Tech Satchel", "Tech-book 3000"]}
+                {"y": 340, "items": [{"name": "Optic Headset", "id": 1217, "cost": 15}, {"name": "Tech Coat", "id": 4300, "cost": 20}, {"name": "Tech Satchel", "id": 3063, "cost": 10}, {"name": "Tech-book 3000", "id": 5089, "cost": 15}]}
             ]
         },
         {
             "tabY": 669,
             "sections": [
-                {"y": 340, "items": ["Night Vision Goggles", "Stealth Pack", "Stealth Suit", "Stealth Boots"]}
+                {"y": 340, "items": [{"name": "Night Vision Goggles", "id": 102, "cost": 10}, {"name": "Stealth Pack", "id": 3073, "cost": 20}, {"name": "Stealth Suit", "id": 4367, "cost": 20}, {"name": "Stealth Boots", "id": 6072, "cost": 10}]}
             ]
         }
     ]

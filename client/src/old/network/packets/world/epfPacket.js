@@ -1,10 +1,19 @@
-import { PACKET_COMPLETE_DRILLS, PACKET_GET_EPF_PHONE, PACKET_ROLL_DRILLS } from "../../packetTypes.js";
+import { PACKET_BUY_EPF_ITEM, PACKET_COMPLETE_DRILLS, PACKET_GET_EPF_PHONE, PACKET_ROLL_DRILLS } from "../../packetTypes.js";
 import { parsePacket, sendGatewayPacket } from "../packetUtil.js";
 import { getSceneManager } from "../../../main.js";
-import { SCENE_GAME_SPY_DRILLS } from "../../../game/scenes/sceneNames.js";
+import { SCENE_GAME_SPY_DRILLS, SCENE_INTERFACE_EPF_PHONE } from "../../../game/scenes/sceneNames.js";
+import { receiveGearBought } from "../../../game/scenes/interfaces/epfphone/epfphoneAgent.js";
 
 export function sendGetPhonePacket() {
     sendGatewayPacket(PACKET_GET_EPF_PHONE);
+}
+
+export function sendBuyEpfItemPacket(itemId) {
+    sendGatewayPacket(PACKET_BUY_EPF_ITEM, { "item_id": itemId, "confirm": true });
+}
+
+export function receiveBuyEpfItemPacket(response) {
+    receiveGearBought(getSceneManager().get(SCENE_INTERFACE_EPF_PHONE), parsePacket(response.body));
 }
 
 export function sendRollDrillsPacket() {

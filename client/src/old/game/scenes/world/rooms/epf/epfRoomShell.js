@@ -10,6 +10,7 @@ import { showFeatureNotAdded } from '../../../error/errorHelper.js';
 import { onGameTrigger } from '../../triggers/gameTrigger.js';
 import { onJoinRoomTrigger } from '../../triggers/joinRoomTrigger.js';
 import { listenInRoom } from './epfRoomHelper.js';
+import { refreshEpfPhoneIcon } from '../../../interfaces/epfphone/epfphoneHelper.js';
 
 export function createRoomShell(scene) {
     const engine = createEngine(scene);
@@ -75,6 +76,7 @@ function createShell(scene) {
         sendEPFPhoneRequest: () => {
             client.setEpfAgent(true);
             sendGetPhonePacket();
+            refreshEpfPhoneIcon();
         }
     };
 }

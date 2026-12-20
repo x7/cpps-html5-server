@@ -85,4 +85,5 @@ export const PACKET_SAVE_GAME = "save_game";
 export const PACKET_ROLL_DRILLS = "roll_drills";
 export const PACKET_COMPLETE_DRILLS = "complete_drills";
 export const PACKET_GET_EPF_PHONE = "get_epf_phone";
+export const PACKET_BUY_EPF_ITEM = "buy_epf_item";
 export const PACKET_MODERATOR_PLAYER = "moderator_player";

@@ -1,12 +1,14 @@
 import epfData from "../../../gamedata/catalogs/epf.json";
-import { showFeatureNotAdded } from "../../error/errorHelper";
+import { pressGear } from "./epfcatalogBuy.js";
 import { moveScrollBar, setShown } from "./epfcatalogScroll.js";
 
 export const TAB_X = 78;
 const NAME_X = 869;
+const COST_X = 782;
 const ROW_SPACING = 60.5;
 
 const NAME_STYLE = { fontFamily: "cpRasterGothTwentyEightCnd", fontSize: "31px", color: "#7eecde", letterSpacing: 1 };
+const COST_STYLE = { ...NAME_STYLE, fontSize: "42px" };
 
 export function createPages(scene) {
     return epfData.pages.map((page, index) => createPage(scene, page, index));
@@ -39,6 +41,9 @@ function createPage(scene, page, index) {
     const objects = [list, tab];
     for(const row of rows) {
         objects.push(row.name, row.button);
+        if(row.cost != null) {
+            objects.push(row.cost);
+        }
     }
 
     if(content != null) {
@@ -49,19 +54,20 @@ function createPage(scene, page, index) {
 }
 
 function createSection(scene, section) {
-    return section.items.map((itemName, index) => createRow(scene, itemName, section.y + index * ROW_SPACING));
+    return section.items.map((item, index) => createRow(scene, item, section.y + index * ROW_SPACING));
 }
 
-function createRow(scene, itemName, y) {
-    const name = scene.add.text(NAME_X, y, itemName, NAME_STYLE);
+function createRow(scene, item, y) {
+    const name = scene.add.text(NAME_X, y, item.name, NAME_STYLE);
+    const cost = item.cost == null ? null : scene.add.text(COST_X, y - 6, String(item.cost), COST_STYLE);
     const button = scene.add.zone(688, y - 11, 566, 55);
     button.setOrigin(0, 0);
     button.setInteractive({ useHandCursor: true });
     button.on("pointerup", () => {
-        showFeatureNotAdded();
+        pressGear(scene, item.id);
     });
 
-    return { name, button, y };
+    return { name, cost, button, y };
 }
 
 function addImage(scene, x, y, frame) {

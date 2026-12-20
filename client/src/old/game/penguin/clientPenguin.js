@@ -21,6 +21,8 @@ export class ClientPenguin extends Penguin {
         this.stamps = [];
         this.buddies = [];
         this.epfAgent = false;
+        this.epfMedals = 0;
+        this.epfCareerMedals = 0;
     }
 
     isLocalPlayer() {
@@ -135,6 +137,19 @@ export class ClientPenguin extends Penguin {
 
     setEpfAgent(agent) {
         this.epfAgent = agent;
+    }
+
+    getEpfMedals() {
+        return this.epfMedals;
+    }
+
+    getEpfCareerMedals() {
+        return this.epfCareerMedals;
+    }
+
+    setEpfMedals(medals, careerMedals) {
+        this.epfMedals = medals ?? 0;
+        this.epfCareerMedals = careerMedals ?? 0;
     }
 
     getBuddies() {

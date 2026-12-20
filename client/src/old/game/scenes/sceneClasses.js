@@ -40,6 +40,7 @@ import { InterfaceScene } from "./interfaces/interface.js";
 import { InterfaceEmojiScene } from "./interfaces/emoji/emoji.js";
 import { InterfaceDanceScene } from "./interfaces/dance/dance.js";
 import { InterfaceMapScene } from "./interfaces/map/map.js";
+import { InterfaceEpfPhoneScene } from "./interfaces/epfphone/epfphone.js";
 import { InterfaceSafeScene } from "./interfaces/safe/safe.js";
 import { InterfacePlayerCardScene } from "./interfaces/playercard/playerCard.js";
 import { InterfacePuffleScene } from "./interfaces/puffle/puffleWidget.js";
@@ -158,6 +159,7 @@ export const classScenes = {
     "interfaceemojiscene": InterfaceEmojiScene,
     "interfacedancescene": InterfaceDanceScene,
     "interfacemapscene": InterfaceMapScene,
+    "interfaceepfphonescene": InterfaceEpfPhoneScene,
     "interfaceigloomapscene": InterfaceIglooMapScene,
     "interfaceigloomusicscene": InterfaceIglooMusicScene,
     "interfacegridviewscene": InterfaceGridviewScene,

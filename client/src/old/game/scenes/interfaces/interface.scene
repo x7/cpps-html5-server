@@ -1,6 +1,6 @@
 {
  "version": 2,
- "nextId": 38,
+ "nextId": 39,
  "objects": [
   {
    "id": "o1",
@@ -747,6 +747,26 @@
    "paddingBottom": 0,
    "originX": 0.5,
    "originY": 0.5
+  },
+  {
+   "id": "o38",
+   "name": "interfaceEpfPhone",
+   "x": 51,
+   "y": 705,
+   "angle": 0,
+   "alpha": 1,
+   "visible": false,
+   "scope": "local",
+   "scaleX": 1,
+   "scaleY": 1,
+   "type": "image",
+   "asset": "assets/icon.json",
+   "frame": "epfphone/icon/up",
+   "originX": 0,
+   "originY": 0,
+   "flipX": false,
+   "flipY": false,
+   "tint": "#ffffff"
   },
   {
    "id": "o35",

@@ -98,7 +98,8 @@ public enum PacketTypes {
     SAVE_GAME("save_game"),
     ROLL_DRILLS("roll_drills"),
     COMPLETE_DRILLS("complete_drills"),
-    GET_EPF_PHONE("get_epf_phone");
+    GET_EPF_PHONE("get_epf_phone"),
+    BUY_EPF_ITEM("buy_epf_item");
 
     private final String packetName;
 
